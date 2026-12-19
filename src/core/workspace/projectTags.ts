@@ -153,6 +153,35 @@ export async function holds(
 }
 
 /**
+ * Which of `tips` hold `commit` in their history, a tip holding itself, from
+ * one `git rev-list --ancestry-path` over them all instead of a
+ * `merge-base --is-ancestor` for each: a look that met a new merge or tag
+ * asked git once per tag, thousands of processes at a start (INF-15439).
+ * Undefined when the folder's history is not complete, where a missing
+ * parent hides a path, or when git fails: then only `holds` answers. Every
+ * commit must be one the folder holds.
+ */
+export async function tipsHolding(
+  repoDir: string,
+  commit: string,
+  tips: readonly string[],
+): Promise<Set<string> | undefined> {
+  if (!completeHistory(repoDir)) return undefined;
+  const others = [...new Set(tips)].filter((tip) => tip !== commit);
+  const held = new Set(tips.filter((tip) => tip === commit));
+  if (others.length === 0) return held;
+  // Read from stdin: a project with thousands of tags would pass the argument limit.
+  const listed = await git(repoDir, ["rev-list", "--ancestry-path", "--stdin"], {
+    input: `${[...others, `^${commit}`].join("\n")}\n`,
+    env: NO_LAZY_FETCH,
+  }).catch(() => undefined);
+  if (listed === undefined) return undefined;
+  const descendants = new Set(listed.split("\n"));
+  for (const tip of others) if (descendants.has(tip)) held.add(tip);
+  return held;
+}
+
+/**
  * Fetches the commits of origin's tags `names` into the folder's objects,
  * creating no tag or branch; the caller runs it as one of the folder's
  * fetches (`WorkspaceService.oneFetchAtATime`).

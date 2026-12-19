@@ -1041,7 +1041,7 @@ A `delivery.firstRelease` an earlier build saved stays in the record, and nothin
 
 A `tasks/task_tagged` rule or a tag-moment side-effect task waits until one of the project's tags holds every merged part of the work it names (`TagWaits`, `src/core/orchestrator/tagWaits.ts`).
 The host files no task to look for a release: it reads the tags itself, and a project that makes no tags never ends a tag wait, so the first mate tells the person a tag wait needs their releases tagged.
-A tag holds a merge once the merge commit (`mergedSha`) is in the tag's history, which git answers in the project's folder with `merge-base --is-ancestor`.
+A tag holds a merge once the merge commit (`mergedSha`) is in the tag's history, which git answers in the project's folder.
 A wait may give a regular expression the tag's name must match, such as `^v[0-9]` for one kind of tag; it names a kind of tag, never a predicted tag name, and one that does not compile is refused when the wait is made (`tagExpressionRefusal`, `src/shared/tagExpression.ts`).
 The answer is the earliest matching tag, by its commit's time and then by name with numbers in order, that holds every merge; a tag belongs to one project, so work merged in more than one project never reaches one.
 A merge the record names no commit for is in no tag, and work that closed with nothing merged never reaches one.
@@ -1049,11 +1049,13 @@ The host reads origin's tags with `git ls-remote --tags`, each annotated tag pee
 A listing is shared by every read made while it is being read, a task's `first_tag` among them, and dropped once read.
 The folder's own fetches skip tags, so the host fetches the commits of matching tags the folder lacks with `fetchTagCommits` (`src/core/workspace/projectTags.ts`), run as one of the folder's fetches through `WorkspaceService.oneFetchAtATime`, which writes objects only: no tag, branch or `FETCH_HEAD`.
 Its reads ask no partial clone's remote for a missing object.
-It keeps no list of tags it has seen: every look lists them again, so a tag that came while the app was closed is found at the first look.
-It keeps, in memory only, git's answer for each pair of commits it asked about (`holds`): a commit names its parents, so the answer never changes and a later look asks git only about a tag or merge it has not met.
-It keeps "not an ancestor" only from git's own answer in a folder with complete history, so a failed read, or a shallow folder that could later be deepened, is asked again; it keeps at most `ANCESTRY_ANSWERS_KEPT` answers, dropping the one asked longest ago.
+Every look lists the tags again, so a tag that came while the app was closed is found at the first look.
+In a folder with complete history, one `git rev-list --ancestry-path` for each merge answers which of the matching tags hold it, all at once (`tipsHolding`).
+A shallow folder, or a read that fails, asks `merge-base --is-ancestor` tag by tag instead (`holds`), keeping in memory only git's answer for each pair: a commit names its parents, so a yes never changes, and "not an ancestor" is kept only from git's own answer in a folder with complete history; it keeps at most `ANCESTRY_ANSWERS_KEPT` answers, dropping the one asked longest ago.
+The reader keeps, in memory only, each answer it settled with the listing it was worked out from, and a later read of the same expression and merges reuses it while origin lists the same tags with the same commits, asking git nothing more (`TagReader`, at most `TAG_ANSWERS_KEPT` answers).
+An answer is settled only when every merge and every matching tag's commit was in a folder with complete history; a merge not fetched yet, a shallow folder or a failed read is worked out again by the next read.
 The waits read at the same time, those of one look and the rules one tick looks at, share one listing of each project's tags, dropped once read so the next look lists them again.
-An expression runs over the tag names on a thread of its own with a one-second limit, so a slow one fails that look and never holds the app; a fetch first reads again, inside the folder's fetch turn, which commits a wait read at the same time already fetched.
+An expression runs over the tag names on a thread of its own with a one-second limit, so a slow one fails that look and never holds the app, and the reads of one listing share one thread for each expression; a fetch first reads again, inside the folder's fetch turn, which commits a wait read at the same time already fetched.
 A rule looks every five minutes (`TAG_LOOK_MINUTES`), and the host looks at the open tag-moment tasks whose waits all finished on the same cadence; only those rules' and tasks' projects are read.
 Each look of the tag-moment tasks replaces the graph's last answer (`TaskGraph.holdTagged`), which lives only in memory, so after a restart such a task waits for the first look.
 Each answer is bound to the expression and the exact merges the look read (`TaskGraph.tagInputs`), so a task whose expression or waits changed meanwhile keeps waiting for the next look.

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "tag-look-stalls",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Waiting for a release tag no longer makes the app stutter",
+      "body": "With many tasks waiting for a release tag, the app paused for a moment every five minutes while it checked the project's tags, and for several seconds just after it started. It now keeps each answer until the project's tags change and checks every tag at once, so these checks no longer hold up the window.",
+      "noPicture": "The fix changes how often the app runs git for tag waits, not how any view looks.",
+      "noDocsSite": "The Automation page's account of Work reaches a tag stays true; only the work behind each look changed.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

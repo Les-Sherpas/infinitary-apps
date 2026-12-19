@@ -25,9 +25,9 @@ export type TagWaitsHost = {
  * expression, holds the merge commit of every merged part of the work it
  * names. The host answers that itself with git in the project's folder
  * (`TagReader`): it lists origin's tags, fetches the commits of tags the
- * folder lacks and tests ancestry. It keeps no memory of tags it has seen,
- * so every look works the answer out again and a tag that came while the
- * app was closed is found at the first look.
+ * folder lacks and tests ancestry. Every look lists the tags again, so a
+ * tag that came while the app was closed is found at the first look; the
+ * reader reuses an answer only while origin lists the same tags.
  */
 export class TagWaits {
   private looking = false;
