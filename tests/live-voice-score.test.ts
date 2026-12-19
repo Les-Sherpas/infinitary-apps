@@ -205,3 +205,39 @@ describe("the call replay's claims fault", () => {
     expect(score.faults.claims).toEqual([]);
   });
 });
+
+/** The request a call cut at its pause: the voice heard "Show me the next", then "important card." while that work ran. */
+function finishedLater(started: string[], saidBefore: string): RequestRecord {
+  return {
+    call: "Call 7",
+    say: "Show me the next",
+    rest: "important card.",
+    work: true,
+    spokenAt: 1_000,
+    answeredAt: 1_800,
+    started: started.map((request, index) => ({ request, at: 1_200 + index * 2_000 })),
+    heard: "Show me the next important card.",
+    saidBefore,
+    saidAfter: "",
+  };
+}
+
+// Words that finish a request under way go to work as the whole request
+// (docs/live-voice.md, "What the voice is told"); on a real call the voice
+// said it was still on it and "important card" never reached the first mate.
+describe("the call replay's unfinished fault", () => {
+  it("lists a request whose added words never reached work", () => {
+    const score = scoreReplay([finishedLater(["Show me the next."], "On it. Still on it.")]);
+    expect(score.faults.unfinished).toEqual([
+      `"Show me the next … important card." → Show me the next.`,
+    ]);
+  });
+
+  it("lists nothing, and no repeat, when the whole request went to work again", () => {
+    const score = scoreReplay([
+      finishedLater(["Show me the next.", "Show me the next important card."], "On it."),
+    ]);
+    expect(score.faults.unfinished).toEqual([]);
+    expect(score.faults.repeated).toEqual([]);
+  });
+});
