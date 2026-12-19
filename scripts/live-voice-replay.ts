@@ -430,6 +430,8 @@ async function holdCall(
       records.push(record);
       line("SAYS", request.say);
       record.spokenAt = await microphone.say(speech(request.say, speechFolder));
+      // The voice's answer to the first part of a two-part request does not answer its rest.
+      let restAt = 0;
       if (request.rest) {
         // The pause ends the turn; the rest comes once work on the first part
         // started, or once the voice answered it without starting any.
@@ -442,10 +444,10 @@ async function holdCall(
         )
           await wait(50);
         line("SAYS", request.rest);
-        await microphone.say(speech(request.rest, speechFolder));
+        restAt = await microphone.say(speech(request.rest, speechFolder));
       }
       const until = Date.now() + REQUEST_MS;
-      while (!ended && Date.now() < until && !finished(record)) {
+      while (!ended && Date.now() < until && !(finished(record) && lastVoiceAt > restAt)) {
         if (request.overlap && record.started.length > 0 && record.answeredAt) break;
         await wait(50);
       }
