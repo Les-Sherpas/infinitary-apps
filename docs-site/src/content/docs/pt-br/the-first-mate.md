@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "31c77a2810282e93"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,8 @@ Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral]
 
 Em uma ligação, você fala com o seu imediato em voz alta, e ele responde em voz alta.
 Ele sabe qual cartão está à sua frente e faz o que você pede, como faria com uma mensagem digitada.
+Numa chamada do seu computador, ele também percorre seus cartões assim que você pede: o próximo cartão, o anterior ou o próximo novo, um cartão pelo título, rolar o cartão à sua frente, maximizá-lo, sua conversa e as abas de um cartão de tarefa, e deixar o cartão à sua frente de lado ou trazer todos os cartões de volta.
+Isso funciona com todo modelo de voz ao vivo, menos o GPT-Live, que só conversa.
 
 Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.
 A lista mostra as vozes que os seus logins alcançam: o Grok Voice com uma assinatura do Grok, os modelos ao vivo do Gemini com uma chave do Gemini que você adiciona ali, o GPT-Live e o GPT-Realtime com uma [API personalizada](/pt-br/subscriptions-and-quota/#custom-api) que usa a sua chave da OpenAI em `https://api.openai.com/v1`, o Nova Sonic com uma conta do Amazon Bedrock e o Grok Voice pelo OpenRouter.

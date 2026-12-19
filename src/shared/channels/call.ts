@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   callAudioSchema,
+  callMovedSchema,
   callStartedSchema,
   callStartSchema,
   liveVoiceSetSchema,
@@ -77,6 +78,14 @@ export const callChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([callIdSchema, z.string().min(1).max(128).nullable()]),
+    response: okSchema,
+  },
+  /** What the window's run of a voice move came to, which the voice says. */
+  "inf:call:moved": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callIdSchema, z.string().min(1).max(128), callMovedSchema]),
     response: okSchema,
   },
   "inf:call:end": {

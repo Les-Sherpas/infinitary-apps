@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "voice-card-moves",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Move through your cards by voice on a call",
+      "body": "On a call from your computer, ask your first mate to show the next or previous card, go to a card by its title, scroll the card in front, open its tabs or thread, put it aside or bring every card back. The card moves right away, without waiting for your first mate to think, and the voice says what moved. Choosing, answering and closing cards still go through your first mate. Works with every live voice model except GPT-Live, which only talks.",
+      "noPicture": "The cards move exactly as they do from the keyboard; only the voice asking for the move is new, and a still picture cannot show it.",
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

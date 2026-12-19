@@ -81,6 +81,8 @@ To change the key, or turn dictation off, use **Dictation** in [Settings → Gen
 
 On a call you talk with your first mate out loud, and it answers out loud.
 It knows which card is in front of you and does what you ask, as it would for a typed message.
+On a call from your computer, it also moves through your cards the moment you ask: the next, previous or next new card, a card by its title, scrolling the card in front, maximizing it, its thread and a task card's tabs, and putting the card in front aside or bringing every card back.
+This works with every live voice model but GPT-Live, which only talks.
 
 First pick a live voice model in Settings → **Intelligence** → **Models** → **Live voice**.
 It lists the voices your sign-ins reach: Grok Voice with a Grok subscription, Gemini's live models with a Gemini key you add there, GPT-Live and GPT-Realtime with a [custom API](/subscriptions-and-quota/#custom-api) that uses your OpenAI key at `https://api.openai.com/v1`, Nova Sonic with an Amazon Bedrock account, and Grok Voice through OpenRouter.

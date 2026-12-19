@@ -1,4 +1,4 @@
-import type { CallEnd, CallLive, CallStarted } from "@shared/liveVoice";
+import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
 import { vi } from "vitest";
 
 /**
@@ -18,6 +18,8 @@ export class CallComputer {
   call: { id: string; opening: Asked<CallStarted> | null } | null = null;
   calls = 0;
   spoken: string[] = [];
+  /** What the window answered each voice move, in order. */
+  moved: ({ moveId: string } & CallMoved)[] = [];
 
   push(live: CallLive) {
     for (const listener of [...this.listeners]) listener(live);
@@ -185,6 +187,8 @@ export function stubCallStage(): void {
         callAudio: async (_id: string, pcm: string) => void stage.computer.spoken.push(pcm),
         callCard: async () => {},
         callEnd: async (id: string) => stage.computer.end(id, "hung-up"),
+        callMoved: async (_id: string, moveId: string, moved: CallMoved) =>
+          void stage.computer.moved.push({ moveId, ...moved }),
         micAccess: async () => "granted",
       },
     },
