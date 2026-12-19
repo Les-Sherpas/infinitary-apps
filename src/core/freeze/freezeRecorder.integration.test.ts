@@ -1052,9 +1052,9 @@ describe("the freeze recorder", () => {
   });
 
   // INF-15537's quiet-heartbeat part, and docs/freeze-recorder.md: a pause of
-  // the whole process is no freeze. The watchdog now sleeps until the line
-  // between looks, and only a look the line past its due time is a pause; a
-  // process stopped 300 ms at rest, past either rule's reach, records no stall.
+  // the whole process is no freeze. The watchdog sleeps until a silence would
+  // reach the line, and only a look the line or more past its due time is a
+  // pause, so a process stopped 300 ms at rest, well past that, records no stall.
   it.skipIf(process.platform === "win32")(
     "records no stall while the whole process is stopped",
     async () => {
