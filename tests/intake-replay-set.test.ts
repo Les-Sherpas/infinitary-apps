@@ -235,11 +235,12 @@ async function seat(test: IntakeCase, prefix: string): Promise<Host> {
  */
 async function saveEveryRead(host: Host, owed: string): Promise<string[][]> {
   const loops: string[][] = [];
-  let answer = await call(host, "shell", { command: `mkdir -p list && ${owed}` });
+  let answer = await call(host, "shell", { command: owed });
   while (!answer.includes("GitHub reads are saved")) {
     expect(loops.length, `reads still printed after ${loops.length} loops: ${answer}`).toBeLessThan(
       4,
     );
+    expect(answer).toMatch(/^exit 0\n/);
     const reads = answer.split("\n").slice(1).filter(Boolean);
     loops.push(reads);
     expect(await call(host, "shell", { command: reads.join("\n") })).toBe("exit 0");

@@ -7,7 +7,7 @@
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -436,8 +436,10 @@ describe("owed-items.mjs, what a round lists", () => {
   // INF-15873: the list seat never prints a saved file, so it could not learn the oldest open item's
   // filing to write the comments read; it printed a read or skipped the comments, and bounded out.
   it("names each GitHub read still to save as a command, comments from the oldest open item, until every page is saved", () => {
-    const dir = mkdtempSync(join(tmpdir(), "owed-items-reads-"));
-    dirs.push(dir);
+    const base = mkdtempSync(join(tmpdir(), "owed-items-reads-"));
+    dirs.push(base);
+    // The list step runs `reads` first, before its folder exists; a shell's `> FILE` makes none.
+    const dir = join(base, "list");
     const reads = (...extra: string[]) =>
       spawnSync(
         process.execPath,
@@ -474,6 +476,7 @@ describe("owed-items.mjs, what a round lists", () => {
     ];
     const first = reads();
     expect(first.status).toBe(0);
+    expect(existsSync(dir)).toBe(true);
     // Comments wait for the first open page, which names the oldest open item.
     expect(files(first.stdout)).toEqual(
       ["open-1", "closed-1", "pulls-1", "pushes-1"].map((f) => join(dir, f)),

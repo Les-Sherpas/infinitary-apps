@@ -7,7 +7,7 @@
  * and so cannot learn a time such as the oldest open item's filing to write a read's path itself.
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -343,6 +343,8 @@ function main() {
         throw new Error("--repo takes OWNER/REPO, the GitHub repository the project lives in");
       }
       const since = sinceOf(values.since);
+      // The commands it prints save into DIR, and a shell's `> FILE` makes no folder.
+      mkdirSync(values.dir, { recursive: true });
       const refused = [];
       const saved = readSaved(values.dir, refused);
       const reads = readsToSave(saved, { repo: values.repo, since });
