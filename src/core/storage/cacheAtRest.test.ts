@@ -18,8 +18,13 @@ beforeEach(() => {
   db = openDatabase(scratchDir("infinitary-cache-rest-"));
   tasks = new TaskService({ db, now: () => Date.now() });
   gaveBack = [];
-  stop = giveCacheBackAtRest(db, { giveBack: () => gaveBack.push(Date.now()) });
+  stop = giveCacheBackAtRest(db, { giveBack: shrinkAndCount });
 });
+
+const shrinkAndCount = () => {
+  db.pragma("shrink_memory");
+  gaveBack.push(Date.now());
+};
 
 afterEach(() => {
   stop();
@@ -74,9 +79,20 @@ it("gives back a start's pages when nothing writes after the open", () => {
   expect(gaveBack).toHaveLength(1);
 });
 
+it("waits out a read still walking its rows instead of throwing from the timer", () => {
+  for (const id of ["a", "b", "c"]) seedTask(tasks, { id, title: `Task ${id}`, status: "queued" });
+  const walk = db.prepare("SELECT id FROM tasks ORDER BY id").iterate();
+  walk.next();
+  vi.advanceTimersByTime(CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 2));
+  expect(gaveBack).toEqual([]);
+  walk.return?.();
+  vi.advanceTimersByTime(CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 1));
+  expect(gaveBack).toHaveLength(1);
+});
+
 it("stops looking once the record is closed", () => {
   stop();
-  stop = giveCacheBackAtRest(db, { giveBack: () => gaveBack.push(Date.now()) });
+  stop = giveCacheBackAtRest(db, { giveBack: shrinkAndCount });
   db.close();
   vi.advanceTimersByTime(CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 1));
   expect(gaveBack).toEqual([]);

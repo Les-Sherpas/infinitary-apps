@@ -60,8 +60,16 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
     }
     quiet += 1;
     if (givenBack || quiet < quietChecks) return;
+    try {
+      giveBack();
+    } catch (error) {
+      // better-sqlite3 refuses a pragma while another statement is still
+      // walking its rows: that read is under way, so the next look tries
+      // again. Anything else is a real fault.
+      if (error instanceof TypeError && /busy executing a query/.test(error.message)) return;
+      throw error;
+    }
     givenBack = true;
-    giveBack();
     // i18n-exempt: a log line, never shown to a person
     options.log?.(
       `[storage] gave the record's page cache back after ${Math.round((quiet * checkMs) / 1000)} s without writes`,
