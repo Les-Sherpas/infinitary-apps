@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "terminal-steps-once-per-push",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Fewer pauses when a large task board goes to several windows",
+      "body": "When the task board is large and other windows, such as one on another Mac or on your phone, are connected, the app now prepares the board once for all windows that read it alike, instead of once for each window. Each window still shows Run in Terminal only where the step would open.",
+      "noPicture": "Nothing on screen changes; the app pauses less often while sending a large board.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

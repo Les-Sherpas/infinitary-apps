@@ -122,10 +122,9 @@ import { phoneNamedPush } from "./phoneNamed";
 import { socketRoute } from "./remoteRoute";
 import { readBody } from "./requestBody";
 import {
-  carriesTerminalStep,
   TERMINAL_STEP,
   type TerminalStepReads,
-  terminalStepFor,
+  terminalStepFrames,
 } from "./terminalStepCompatibility";
 
 /** A phone says how long its catch-up took (`catch-up-shown.md`). */
@@ -209,13 +208,6 @@ function terminalReadsOf(client: {
       ? [TERMINAL_HOME_ID, ...(local ? [] : [client.device.id])]
       : [client.device.id];
   return { reads: local || listsChange(client.changes, TERMINAL_STEP), here };
-}
-
-/** A pushed frame with its terminal steps as this window reads them. */
-function terminalStepPush(text: string, reads: TerminalStepReads): string {
-  if (!carriesTerminalStep(text)) return text;
-  const frame = JSON.parse(text);
-  return JSON.stringify({ ...frame, payload: terminalStepFor(frame.payload, reads) });
 }
 
 /**
@@ -642,6 +634,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // A whole list pushed is what a reload would read of it now.
         const read = WHOLE_LIST_READS[channel];
         if (read) reloadWeights.set(read, Buffer.byteLength(entry.frame));
+        const terminalSteps = terminalStepFrames(entry, { payload });
         for (const client of clients)
           if (client.welcomed && client.role === "view")
             send(
@@ -649,7 +642,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
               phoneNamedPush(
                 client,
                 channel,
-                terminalStepPush(
+                terminalSteps(
                   cardPushFor(
                     entry,
                     client.spelling,
@@ -658,6 +651,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                     client.actionReads,
                     client.unreadLook,
                   ),
+                  client.spelling,
                   terminalReadsOf(client),
                 ),
                 homeName(),
@@ -924,7 +918,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             : phoneNamedPush(
                 client,
                 entry.channel,
-                terminalStepPush(
+                terminalStepFrames(entry)(
                   cardPushFor(
                     entry,
                     client.spelling,
@@ -933,6 +927,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                     client.actionReads,
                     client.unreadLook,
                   ),
+                  client.spelling,
                   terminalReadsOf(client),
                 ),
                 name,
