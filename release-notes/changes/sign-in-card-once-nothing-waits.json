@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "sign-in-card-once-nothing-waits",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A sign-in card goes away once no task waits for that sign-in",
+      "body": "When a task for a project on GitHub, GitLab or Bitbucket waited for your sign-in and was then dropped, replaced or started, its Sign in card now comes down on its own. Before, the card stayed with only its Sign in button, even after a restart. A card asking another computer to sign in comes down the same way, unless a project still runs on that computer. A Sign in again card, which means the host stopped accepting the sign-in you have, stays until you sign in again.",
+      "noPicture": "The fix takes down a card that no longer applies; nothing new appears on screen.",
+      "noDocsSite": "No docs site page describes the sign-in card a waiting task raises.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,6 +1,7 @@
 import type { Card } from "@shared/cards";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import type { CardServiceHost } from "./cardStackTypes";
+import { isWaitingSignInCard } from "./forgeSignInWaits";
 import {
   authDecisionCard,
   claudeBypassThereCard,
@@ -135,6 +136,11 @@ export class HostCardStack {
    * own: raised when Runs on names such a computer, or when its clone there
    * is refused for want of the sign-in; cleared once the computer reports
    * one, and not raised while its setup card already asks for it.
+   *
+   * A card already up under the id stays as it is, except that the host's
+   * refusal turns a waiting task's card into "Sign in to GitHub again" in
+   * place: a refused sign-in is asked for whatever the tasks do, and only a
+   * waiting task's card comes down once no task waits (`ForgeSignInWaits`).
    */
   addForgeSignInCard(
     id: string,
@@ -143,11 +149,16 @@ export class HostCardStack {
     waitingChanges: number,
     options: Parameters<typeof forgeSignInCard>[4] = {},
   ): void {
-    if (this.cards.has(id)) return;
-    this.put({
-      ...forgeSignInCard(id, host, name, waitingChanges, options),
-      createdAt: this.host.now(),
-    });
+    const previous = this.cards.get(id);
+    const refused = (options.reauth ?? true) && !options.there;
+    if (previous && !(refused && isWaitingSignInCard(previous))) return;
+    this.put(
+      {
+        ...forgeSignInCard(id, host, name, waitingChanges, options),
+        createdAt: previous?.createdAt ?? this.host.now(),
+      },
+      { revise: previous !== undefined },
+    );
   }
 
   /**

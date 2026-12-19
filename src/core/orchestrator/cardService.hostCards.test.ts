@@ -240,9 +240,9 @@ describe("host cards", () => {
     cards.hostCards.addForgeSignInCard("card-forge-first", "gitlab.com", "GitLab", 2, {
       reauth: false,
     });
-    const signIn = (label: string, host = "github.com") => [
+    const signIn = (label: string, host = "github.com", id = "sign-in") => [
       {
-        id: "sign-in",
+        id,
         label,
         variant: "primary",
         effect: { kind: "open", target: "projects", signIn: host },
@@ -270,11 +270,12 @@ describe("host cards", () => {
       body: `<p>${forgeCliRefusedText("GitHub")} One pull request is waiting on it.</p><p>${LOCAL_PROJECTS_UNAFFECTED}</p>`,
       actions: signIn(INTEGRATIONS_WORDS.open),
     });
-    // A first sign-in names the task waiting for it, not a refusal.
+    // A first sign-in names the task waiting for it, not a refusal, and its
+    // action marks it as that task's card, which a saved stack keeps (#2089).
     expect(face(cards.get("card-forge-first"))).toMatchObject({
       title: forgeSignInTitle("GitLab", false),
       body: `<p>A task for a project on GitLab is waiting for your sign-in. 2 pull requests are waiting on it.</p><p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
-      actions: signIn("Sign in to GitLab", "gitlab.com"),
+      actions: signIn("Sign in to GitLab", "gitlab.com", "sign-in-waiting"),
     });
     cards.hostCards.addForgeSignInCard("card-forge-0", "github.com", "GitHub", 5);
     expect(cards.get("card-forge-0")?.body).not.toContain("5 pull requests");

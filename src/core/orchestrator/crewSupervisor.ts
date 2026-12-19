@@ -54,6 +54,7 @@ import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { mergeCardBehindWake } from "./deliveryWakes";
+import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
 import { HostOps } from "./hostOps";
@@ -214,6 +215,8 @@ export class CrewSupervisor {
   private readonly storyNotes: StoryNoteReads;
   private readonly stopAllowedLinks: () => void;
   private readonly stopDirectionWatch: () => void;
+  /** Takes a sign-in card where projects live down once nothing waits on it (#2089). */
+  readonly forgeSignInWaits: ForgeSignInWaits;
   /** A rule's notes as a file: bound once the Scheduler exists, which is built after the crew. */
   private ruleNotes: RuleNotes | undefined;
 
@@ -672,6 +675,15 @@ export class CrewSupervisor {
       runtime: (taskId) => this.tasks.get(taskId),
       sweepTaskLane: (taskId, at) => this.watch.sweepTaskLane(taskId, at),
       captainCaption: (cardId, messageId) => options.cardStore.captainCaption(cardId, messageId),
+    });
+    this.forgeSignInWaits = new ForgeSignInWaits({
+      tasks: options.tasks,
+      repos: options.repos,
+      cards: {
+        values: () => this.cards.values(),
+        withdraw: (id, reason) => this.cards.hostCards.withdrawHostCard(id, reason),
+      },
+      disposed: () => this.disposed,
     });
     // A task that now carries on earlier work reads that work's yeses too (INF-3170 piece 2).
     // The notice writes, so it runs after the change notification, never inside it.
@@ -1718,6 +1730,7 @@ export class CrewSupervisor {
     this.cards.dispose();
     this.stopAllowedLinks();
     this.stopDirectionWatch();
+    this.forgeSignInWaits.dispose();
     // Each program runs again from its record at the next start.
     this.programs.dispose();
     this.watch.stopWatchdog();

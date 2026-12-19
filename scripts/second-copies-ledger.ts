@@ -121,6 +121,9 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/doneClose.ts": [
       stands("owns", "a close reads the working copy on the computer the task's record names, wherever it holds one", 1),
     ],
+    "src/core/orchestrator/forgeSignInWaits.ts": [
+      stands("owns", "a sign-in where projects live and its health are kept by the computer that holds it, so only this Mac's card can be the host's refusal of one it reads, and another computer's card is asked for by the projects set to run there too", 1),
+    ],
     "src/core/orchestrator/homeCrew.ts": [
       stands("link", "a computer's load line is confirmed from that computer over the connection, and this Mac's is keyed by null", 1),
       stands("older", "a computer reads its load line only when its contract has the load reading", 1),

@@ -586,9 +586,8 @@ describe("where a task runs", () => {
     await tick();
     expect(cards().map((shown) => shown.id)).not.toContain(card);
 
-    const second = tasks.get("t-second");
-    if (!second) throw new Error("t-second is seeded");
-    supervisor.placement.sayPlacedWait(supervisor.placement.waitSubject(second), MINI, forge);
+    // The next wait holds its task behind that sign-in, as an Automatic start does.
+    supervisor.placement.waitForSetup("t-second", MINI, forge);
     await tick();
     expect(cards().map((shown) => shown.id)).toContain(card);
   });
@@ -617,5 +616,48 @@ describe("where a task runs", () => {
       deviceForgeWaitLine("website's next task", MINI_NAME),
       `website's next task started on ${MINI_NAME}.`,
     ]);
+  });
+
+  // #2089, for a computer's own sign-in: the card stays only while a task
+  // waits for it there or a project on that host runs there, and a task
+  // held again after it came down raises it again.
+  it("takes a computer's GitHub card down once no task waits for that sign-in and no project runs there", async () => {
+    const { machines } = oneComputer();
+    const { supervisor, tasks, repos, db, cards } = setup(fakeCrewmate(), { machines });
+    const forge = { kind: "forge", host: "github.com" } as const;
+    const card = forgeSignInCardId("github.com", MINI);
+    const shown = () => cards().some((one) => one.id === card);
+    for (const id of ["t-first", "t-second"])
+      seedTask(tasks, { id, title: "website", prompt: "Fix the footer.", status: "queued" });
+    supervisor.placement.waitForSetup("t-first", MINI, forge);
+    supervisor.placement.waitForSetup("t-second", MINI, forge);
+    await tick();
+    expect(shown()).toBe(true);
+    supervisor.intake.dropTask("t-first", { reason: "done elsewhere" });
+    await tick();
+    expect(shown()).toBe(true);
+
+    // The captain's Start lifts the wait first; refused again, it waits again.
+    tasks.placement.setGate("t-second", null, "started on request");
+    await tick();
+    expect(shown()).toBe(false);
+    supervisor.placement.waitForSetup("t-second", MINI, forge);
+    await tick();
+    expect(shown()).toBe(true);
+
+    const meter = seedProject(db, {
+      id: "meter",
+      name: "meter",
+      path: "/code/meter",
+      origin: "https://github.com/acme/meter.git",
+      delivery: "queue-pr",
+    });
+    repos.setRunsOn(meter.id, MINI);
+    supervisor.intake.dropTask("t-second", { reason: "done elsewhere" });
+    await tick();
+    expect(shown()).toBe(true);
+    repos.setRunsOn(meter.id, null);
+    await tick();
+    expect(shown()).toBe(false);
   });
 });

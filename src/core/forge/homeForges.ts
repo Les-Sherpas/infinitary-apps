@@ -78,7 +78,10 @@ export type HomeForges = {
    * the crew holds the stack; then the first read of every sign-in.
    */
   attachCrew: (crew: {
-    supervisor: Pick<CrewSupervisor, "cards" | "resumeForgeSignInTasks" | "finishCardForgeSignIn">;
+    supervisor: Pick<
+      CrewSupervisor,
+      "cards" | "resumeForgeSignInTasks" | "finishCardForgeSignIn" | "forgeSignInWaits"
+    >;
     tasks: Pick<TaskService, "listLive">;
     broadcastEvent: (event: FmEvent) => void;
     /** The version tracking record, where the star ask keeps the github.com sign-in's answer. */
@@ -358,6 +361,12 @@ export function startHomeForges(options: {
           console.warn("[forge] sign-in resume failed:", caught);
         });
       };
+      // A sign-in card saved before the waiting mark is a waiting task's only
+      // where no sign-in is on file: the host's refusal needs one on file.
+      supervisor.forgeSignInWaits.readsSignIns((forgeHost) => {
+        const signIn = forgeSignIns.signInOn(forgeHost);
+        return signIn === undefined ? undefined : signIn !== null;
+      });
       // The one host card when the host refused it - "sign in again", gone
       // the moment the host answers again - and a feed line when the host
       // cannot be reached, when a project lives there, or when a sign-in
