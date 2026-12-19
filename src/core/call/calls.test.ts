@@ -732,6 +732,24 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
+  // INF-15560: on a desktop call "Show me the next" can be a press, and a voice that then sends
+  // "Show me the next important card" flagged as finishing its last request must not take back
+  // the earlier, unanswered question.
+  it("replaces no earlier message with a flagged request said after a press", async () => {
+    const callId = await startMovingCall();
+    standIn.askForWork("What's waiting on me?");
+    await until(() => asked[0], "the question reaching the first mate");
+    broadcast({ type: "user_turn", text: "What's waiting on me?", spoken: true, askId: "ask-1" });
+    standIn.press("cards.next");
+    await until(() => movesHeard()[0], "the move pushed to the window");
+    standIn.askForWork("Show me the next important card.", true);
+
+    const turn = await until(() => asked[1], "the flagged request reaching the first mate");
+    expect(turn.text).toBe("Show me the next important card.");
+    expect(turn.replaces).toBeUndefined();
+    calls.end(callId);
+  });
+
   it("tells the voice nothing moved when the window never answers", async () => {
     calls = new Calls({
       voices: models,

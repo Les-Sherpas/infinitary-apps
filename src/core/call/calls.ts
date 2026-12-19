@@ -380,6 +380,10 @@ export class Calls {
    */
   private press(call: Call, press: { id: string; move: string } & VoicePressArgs): void {
     if (call.ended || call.moves.has(press.id)) return;
+    // A press opens no message, so the voice's newest request has none a
+    // flagged request could finish: words after "Show me the next" pressed
+    // as a move would otherwise take back an earlier, unanswered request.
+    delete call.lastAsk;
     const session = call.opened?.session;
     if (call.listener.moves && isVoiceCardAct(press.move)) {
       this.answer(call, press.id, press.move, press);
