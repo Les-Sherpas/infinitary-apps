@@ -6056,6 +6056,10 @@ public enum PhoneMessages {
     public static func `settingsKeyboardNoMatch`() -> String { PhoneWords.format("settingsKeyboardNoMatch", []) }
     public static func `settingsKeyboardNotTyping`() -> String { PhoneWords.format("settingsKeyboardNotTyping", []) }
     public static func `settingsKeyboardOwn`() -> String { PhoneWords.format("settingsKeyboardOwn", []) }
+    public static func `settingsKeyboardPlaceMainMessage`() -> String { PhoneWords.format("settingsKeyboardPlaceMainMessage", []) }
+    public static func `settingsKeyboardPlaceMessageField`() -> String { PhoneWords.format("settingsKeyboardPlaceMessageField", []) }
+    public static func `settingsKeyboardPlacePanel`(`panel`: String) -> String { PhoneWords.format("settingsKeyboardPlacePanel", [`panel`]) }
+    public static func `settingsKeyboardPlaceWindow`() -> String { PhoneWords.format("settingsKeyboardPlaceWindow", []) }
     public static func `settingsKeyboardPrefix`() -> String { PhoneWords.format("settingsKeyboardPrefix", []) }
     public static func `settingsKeyboardPrefixAlone`(`key`: String) -> String { PhoneWords.format("settingsKeyboardPrefixAlone", [`key`]) }
     public static func `settingsKeyboardPrefixCancel`() -> String { PhoneWords.format("settingsKeyboardPrefixCancel", []) }
@@ -6098,6 +6102,9 @@ public enum PhoneMessages {
     public static func `settingsKeyboardTypingMarkEnabled`() -> String { PhoneWords.format("settingsKeyboardTypingMarkEnabled", []) }
     public static func `settingsKeyboardUnknownCommand`() -> String { PhoneWords.format("settingsKeyboardUnknownCommand", []) }
     public static func `settingsKeyboardUnreadable`() -> String { PhoneWords.format("settingsKeyboardUnreadable", []) }
+    public static func `settingsKeyboardWarningClose`() -> String { PhoneWords.format("settingsKeyboardWarningClose", []) }
+    public static func `settingsKeyboardWarningOption`(`key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOption", [`key`]) }
+    public static func `settingsKeyboardWarningOptionTypes`(`character`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOptionTypes", [`character`, `key`]) }
     public static func `settingsKeyboardWhereLabel`(`command`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWhereLabel", [`command`, `key`]) }
     public static func `settingsLanguage`() -> String { PhoneWords.format("settingsLanguage", []) }
     public static func `settingsLanguageDefault`(`language`: String) -> String { PhoneWords.format("settingsLanguageDefault", [`language`]) }
@@ -14353,6 +14360,10 @@ extension PhoneWords {
         "settingsKeyboardNoMatch": [],
         "settingsKeyboardNotTyping": [],
         "settingsKeyboardOwn": [],
+        "settingsKeyboardPlaceMainMessage": [],
+        "settingsKeyboardPlaceMessageField": [],
+        "settingsKeyboardPlacePanel": ["panel"],
+        "settingsKeyboardPlaceWindow": [],
         "settingsKeyboardPrefix": [],
         "settingsKeyboardPrefixAlone": ["key"],
         "settingsKeyboardPrefixCancel": [],
@@ -14395,6 +14406,9 @@ extension PhoneWords {
         "settingsKeyboardTypingMarkEnabled": [],
         "settingsKeyboardUnknownCommand": [],
         "settingsKeyboardUnreadable": [],
+        "settingsKeyboardWarningClose": [],
+        "settingsKeyboardWarningOption": ["key"],
+        "settingsKeyboardWarningOptionTypes": ["character", "key"],
         "settingsKeyboardWhereLabel": ["command", "key"],
         "settingsLanguage": [],
         "settingsLanguageDefault": ["language"],

@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "一致するコマンドはありません";
 "settingsKeyboardNotTyping" = "入力中以外";
 "settingsKeyboardOwn" = "すでにこのコマンドのキーです。";
+"settingsKeyboardPlaceMainMessage" = "メインのメッセージ欄";
+"settingsKeyboardPlaceMessageField" = "メインのメッセージ欄とカードの返信";
+"settingsKeyboardPlacePanel" = "%1$@ · ウインドウのどこでも";
+"settingsKeyboardPlaceWindow" = "ウインドウのどこでも";
 "settingsKeyboardPrefix" = "プレフィックス";
 "settingsKeyboardPrefixAlone" = "%1$@ がプレフィックスです。続くキーを押してください";
 "settingsKeyboardPrefixCancel" = "キャンセル";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "文字ショートカットの目印をオンにしました";
 "settingsKeyboardUnknownCommand" = "このバージョンの Infinitary にはないコマンドです。キーは対応するバージョンのために保存されたままで、ここでは何も実行しません。";
 "settingsKeyboardUnreadable" = "保存したキーを読み取れなかったため、Infinitary 本来のキーを使っています。キーを変更すると、保存内容が上書きされます。";
+"settingsKeyboardWarningClose" = "このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。Infinitary がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。";
+"settingsKeyboardWarningOption" = "ショートカットにすると、%1$@ ではどのテキスト欄にも入力できなくなります。";
+"settingsKeyboardWarningOptionTypes" = "%2$@ では「%1$@」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。";
 "settingsKeyboardWhereLabel" = "%1$@ の %2$@ が使える場所";
 "settingsLanguage" = "言語";
 "settingsLanguageDefault" = "%1$@（既定）";

@@ -6994,6 +6994,10 @@
     <string name="settingsKeyboardNoMatch">Ningún comando coincide</string>
     <string name="settingsKeyboardNotTyping">Cuando no escribes</string>
     <string name="settingsKeyboardOwn">Esa ya es su tecla.</string>
+    <string name="settingsKeyboardPlaceMainMessage">En el mensaje principal</string>
+    <string name="settingsKeyboardPlaceMessageField">En el mensaje principal y la respuesta de una tarjeta</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · en cualquier lugar de la ventana</string>
+    <string name="settingsKeyboardPlaceWindow">En cualquier lugar de la ventana</string>
     <string name="settingsKeyboardPrefix">Prefijo</string>
     <string name="settingsKeyboardPrefixAlone">%1$s es el prefijo; presiona la tecla que va después</string>
     <string name="settingsKeyboardPrefixCancel">Cancelar</string>
@@ -7036,6 +7040,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">aviso de atajos de letras activado</string>
     <string name="settingsKeyboardUnknownCommand">No está en esta versión de Infinitary. Sus teclas siguen guardadas para la versión que lo tiene y aquí no ejecutan nada.</string>
     <string name="settingsKeyboardUnreadable">No se pudieron leer tus teclas guardadas, así que se usan las teclas propias de Infinitary. Cambiar una tecla las sobrescribe.</string>
+    <string name="settingsKeyboardWarningClose">Una sola pulsación de esta tecla puede responder o cerrar una tarjeta. También puede pasar mientras escribes dentro de una tarjeta si Infinitary no reconoce su campo de texto.</string>
+    <string name="settingsKeyboardWarningOption">%1$s dejará de escribir en cualquier campo de texto en cuanto sea un atajo.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s escribe «%1$s», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.</string>
     <string name="settingsKeyboardWhereLabel">Dónde funciona %2$s para %1$s</string>
     <string name="settingsLanguage">Idioma</string>
     <string name="settingsLanguageDefault">%1$s (predeterminado)</string>

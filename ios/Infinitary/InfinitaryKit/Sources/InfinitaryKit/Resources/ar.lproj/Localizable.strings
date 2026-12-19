@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "لا يطابق أي أمر";
 "settingsKeyboardNotTyping" = "في غير أثناء الكتابة";
 "settingsKeyboardOwn" = "هذا مفتاحه بالفعل.";
+"settingsKeyboardPlaceMainMessage" = "في الرسالة الرئيسية";
+"settingsKeyboardPlaceMessageField" = "في الرسالة الرئيسية والرد على بطاقة";
+"settingsKeyboardPlacePanel" = "%1$@ · في أي مكان في النافذة";
+"settingsKeyboardPlaceWindow" = "في أي مكان في النافذة";
 "settingsKeyboardPrefix" = "البادئة";
 "settingsKeyboardPrefixAlone" = "%1$@ هو البادئة؛ اضغط المفتاح الذي يليه";
 "settingsKeyboardPrefixCancel" = "إلغاء";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "تم تفعيل علامة اختصارات الحروف";
 "settingsKeyboardUnknownCommand" = "غير موجود في هذا الإصدار من Infinitary. تبقى مفاتيحه محفوظة للإصدار الذي يتضمنه، ولا تشغّل شيئًا هنا.";
 "settingsKeyboardUnreadable" = "تعذّرت قراءة مفاتيحك المحفوظة، لذا تُستخدم مفاتيح Infinitary الأصلية. تغيير أي مفتاح يحفظ فوقها.";
+"settingsKeyboardWarningClose" = "ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف Infinitary على حقل النص فيها.";
+"settingsKeyboardWarningOption" = "لن يكتب %1$@ في أي حقل نص بعد أن يصبح اختصارًا.";
+"settingsKeyboardWarningOptionTypes" = "يكتب %2$@ «%1$@»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.";
 "settingsKeyboardWhereLabel" = "أين يعمل %2$@ لـ %1$@";
 "settingsLanguage" = "اللغة";
 "settingsLanguageDefault" = "%1$@ (الافتراضية)";

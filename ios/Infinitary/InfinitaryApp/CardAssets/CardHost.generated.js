@@ -176482,6 +176482,139 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That is already its key.`;
   }
+  function settingsKeyboardPlaceMainMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الرسالة الرئيسية`;
+      case "de":
+        return `In der Hauptnachricht`;
+      case "es":
+        return `En el mensaje principal`;
+      case "fr":
+        return `Dans le message principal`;
+      case "ja":
+        return `メインのメッセージ欄`;
+      case "ko":
+        return `메인 메시지 칸`;
+      case "pl":
+        return `W głównej wiadomości`;
+      case "pt-BR":
+        return `Na mensagem principal`;
+      case "ru":
+        return `В главном сообщении`;
+      case "vi":
+        return `Trong tin nhắn chính`;
+      case "zh-Hans":
+        return `在主消息框中`;
+      case "zh-Hant":
+        return `在主要訊息中`;
+      case "en-XA":
+        return `[Îñ ţĥé ɱáîñ ɱéššáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮In the main message‬`;
+    }
+    return `In the main message`;
+  }
+  function settingsKeyboardPlaceMessageField() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الرسالة الرئيسية والرد على بطاقة`;
+      case "de":
+        return `In der Hauptnachricht und der Antwort einer Karte`;
+      case "es":
+        return `En el mensaje principal y la respuesta de una tarjeta`;
+      case "fr":
+        return `Dans le message principal et la réponse d’une carte`;
+      case "ja":
+        return `メインのメッセージ欄とカードの返信`;
+      case "ko":
+        return `메인 메시지 칸과 카드 답장`;
+      case "pl":
+        return `W głównej wiadomości i w odpowiedzi na kartę`;
+      case "pt-BR":
+        return `Na mensagem principal e na resposta de um cartão`;
+      case "ru":
+        return `В главном сообщении и в ответе на карточку`;
+      case "vi":
+        return `Trong tin nhắn chính và phần trả lời của thẻ`;
+      case "zh-Hans":
+        return `在主消息框和卡片回复中`;
+      case "zh-Hant":
+        return `在主要訊息和卡片回覆中`;
+      case "en-XA":
+        return `[Îñ ţĥé ɱáîñ ɱéššáĝé áñð á çáŕð'š ŕéþļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮In the main message and a card's reply‬`;
+    }
+    return `In the main message and a card's reply`;
+  }
+  function settingsKeyboardPlacePanel(input2) {
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${panel} · في أي مكان في النافذة`;
+      case "de":
+        return `${panel} · überall im Fenster`;
+      case "es":
+        return `${panel} · en cualquier lugar de la ventana`;
+      case "fr":
+        return `${panel} · partout dans la fenêtre`;
+      case "ja":
+        return `${panel} · ウインドウのどこでも`;
+      case "ko":
+        return `${panel} · 창 어디서나`;
+      case "pl":
+        return `${panel} · wszędzie w oknie`;
+      case "pt-BR":
+        return `${panel} · em qualquer lugar da janela`;
+      case "ru":
+        return `${panel} · везде в окне`;
+      case "vi":
+        return `${panel} · mọi nơi trong cửa sổ`;
+      case "zh-Hans":
+        return `${panel} · 窗口内任何地方`;
+      case "zh-Hant":
+        return `${panel} · 視窗內任何地方`;
+      case "en-XA":
+        return `[${panel} · áñýŵĥéŕé îñ ţĥé ŵîñðöŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${panel}‮ · anywhere in the window‬`;
+    }
+    return `${panel} · anywhere in the window`;
+  }
+  function settingsKeyboardPlaceWindow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في أي مكان في النافذة`;
+      case "de":
+        return `Überall im Fenster`;
+      case "es":
+        return `En cualquier lugar de la ventana`;
+      case "fr":
+        return `Partout dans la fenêtre`;
+      case "ja":
+        return `ウインドウのどこでも`;
+      case "ko":
+        return `창 어디서나`;
+      case "pl":
+        return `Wszędzie w oknie`;
+      case "pt-BR":
+        return `Em qualquer lugar da janela`;
+      case "ru":
+        return `Везде в окне`;
+      case "vi":
+        return `Mọi nơi trong cửa sổ`;
+      case "zh-Hans":
+        return `窗口内任何地方`;
+      case "zh-Hant":
+        return `視窗內任何地方`;
+      case "en-XA":
+        return `[Åñýŵĥéŕé îñ ţĥé ŵîñðöŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Anywhere in the window‬`;
+    }
+    return `Anywhere in the window`;
+  }
   function settingsKeyboardPrefix() {
     switch (currentLanguage()) {
       case "ar":
@@ -177875,6 +178008,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your saved keys could not be read, so Infinitary's own keys are in use. Changing a key saves over them.‬`;
     }
     return `Your saved keys could not be read, so Infinitary's own keys are in use. Changing a key saves over them.`;
+  }
+  function settingsKeyboardWarningClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف Infinitary على حقل النص فيها.`;
+      case "de":
+        return `Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn Infinitary ihr Textfeld nicht erkennt.`;
+      case "es":
+        return `Una sola pulsación de esta tecla puede responder o cerrar una tarjeta. También puede pasar mientras escribes dentro de una tarjeta si Infinitary no reconoce su campo de texto.`;
+      case "fr":
+        return `Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si Infinitary ne reconnaît pas son champ de texte.`;
+      case "ja":
+        return `このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。Infinitary がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。`;
+      case "ko":
+        return `이 키를 한 번만 눌러도 카드에 답하거나 카드를 닫을 수 있어요. Infinitary가 카드의 입력란을 알아보지 못하면 카드 안에서 입력하는 중에도 그럴 수 있어요.`;
+      case "pl":
+        return `Jedno naciśnięcie tego klawisza może odpowiedzieć na kartę lub ją zamknąć. Może się to zdarzyć także podczas pisania w karcie, jeśli Infinitary nie rozpozna jej pola tekstowego.`;
+      case "pt-BR":
+        return `Pressionar esta tecla uma vez pode responder ou fechar um cartão. Isso também pode acontecer enquanto você digita dentro de um cartão se o Infinitary não reconhecer o campo de texto dele.`;
+      case "ru":
+        return `Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если Infinitary не распознает её текстовое поле.`;
+      case "vi":
+        return `Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu Infinitary không nhận ra ô nhập văn bản của thẻ.`;
+      case "zh-Hans":
+        return `按一下这个键就可能回答或关闭卡片。如果 Infinitary 无法识别卡片里的文本框，在卡片中打字时也可能发生这种情况。`;
+      case "zh-Hant":
+        return `按一下這個鍵就可能回答或關閉卡片。如果 Infinitary 無法辨識卡片裡的文字欄位，在卡片中打字時也可能發生這種情況。`;
+      case "en-XA":
+        return `[Öñé þŕéšš öƒ ţĥîš ķéý çáñ áñšŵéŕ öŕ çļöšé á çáŕð. Ţĥîš çáñ áļšö ĥáþþéñ ŵĥîļé ţýþîñĝ îñšîðé á çáŕð îƒ Îñƒîñîţáŕý ðöéš ñöţ ŕéçöĝñîžé îţš ţéẋţ ƒîéļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One press of this key can answer or close a card. This can also happen while typing inside a card if Infinitary does not recognize its text field.‬`;
+    }
+    return `One press of this key can answer or close a card. This can also happen while typing inside a card if Infinitary does not recognize its text field.`;
+  }
+  function settingsKeyboardWarningOption(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لن يكتب ${key} في أي حقل نص بعد أن يصبح اختصارًا.`;
+      case "de":
+        return `${key} tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.`;
+      case "es":
+        return `${key} dejará de escribir en cualquier campo de texto en cuanto sea un atajo.`;
+      case "fr":
+        return `${key} ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.`;
+      case "ja":
+        return `ショートカットにすると、${key} ではどのテキスト欄にも入力できなくなります。`;
+      case "ko":
+        return `단축키로 정하면 어떤 입력란에서도 ${key} 키로 입력할 수 없게 돼요.`;
+      case "pl":
+        return `Gdy ten klawisz stanie się skrótem, ${key} nie będzie już pisać w żadnym polu tekstowym.`;
+      case "pt-BR":
+        return `${key} não vai mais digitar em nenhum campo de texto quando for um atalho.`;
+      case "ru":
+        return `Как только ${key} станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.`;
+      case "vi":
+        return `Khi đã thành phím tắt, ${key} sẽ không còn gõ được vào ô nhập văn bản nào nữa.`;
+      case "zh-Hans":
+        return `设为快捷键后，${key} 将无法再在任何文本框中输入。`;
+      case "zh-Hant":
+        return `設為快速鍵後，${key} 將無法再在任何文字欄位中輸入。`;
+      case "en-XA":
+        return `[${key} ŵîļļ ñö ļöñĝéŕ ţýþé îñ áñý ţéẋţ ƒîéļð öñçé îţ îš á šĥöŕţçûţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ will no longer type in any text field once it is a shortcut.‬`;
+    }
+    return `${key} will no longer type in any text field once it is a shortcut.`;
+  }
+  function settingsKeyboardWarningOptionTypes(input2) {
+    const character = input2.character;
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتب ${key} «${character}»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.`;
+      case "de":
+        return `${key} tippt „${character}“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.`;
+      case "es":
+        return `${key} escribe «${character}», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.`;
+      case "fr":
+        return `${key} saisit « ${character} » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.`;
+      case "ja":
+        return `${key} では「${character}」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。`;
+      case "ko":
+        return `${key} 키를 누르면 “${character}” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.`;
+      case "pl":
+        return `${key} wpisuje „${character}”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.`;
+      case "pt-BR":
+        return `${key} digita “${character}”, que nenhum campo de texto vai aceitar desta tecla quando ela for um atalho.`;
+      case "ru":
+        return `${key} печатает «${character}»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.`;
+      case "vi":
+        return `${key} gõ ra “${character}”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.`;
+      case "zh-Hans":
+        return `${key} 会输入“${character}”，设为快捷键后，任何文本框都无法再通过这个键输入它。`;
+      case "zh-Hant":
+        return `${key} 會輸入「${character}」，設為快速鍵後，任何文字欄位都無法再透過這個鍵輸入它。`;
+      case "en-XA":
+        return `[${key} ţýþéš “${character}”, ŵĥîçĥ ñö ţéẋţ ƒîéļð ŵîļļ ţáķé ƒŕöɱ ţĥîš ķéý öñçé îţ îš á šĥöŕţçûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ types “‬${character}‮”, which no text field will take from this key once it is a shortcut.‬`;
+    }
+    return `${key} types “${character}”, which no text field will take from this key once it is a shortcut.`;
   }
   function settingsKeyboardWhereLabel(input2) {
     const command = input2.command;
@@ -260301,6 +260536,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
     settingsKeyboardOwn,
+    settingsKeyboardPlaceMainMessage,
+    settingsKeyboardPlaceMessageField,
+    settingsKeyboardPlacePanel,
+    settingsKeyboardPlaceWindow,
     settingsKeyboardPrefix,
     settingsKeyboardPrefixAlone,
     settingsKeyboardPrefixCancel,
@@ -260343,6 +260582,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardTypingMarkEnabled,
     settingsKeyboardUnknownCommand,
     settingsKeyboardUnreadable,
+    settingsKeyboardWarningClose,
+    settingsKeyboardWarningOption,
+    settingsKeyboardWarningOptionTypes,
     settingsKeyboardWhereLabel,
     settingsLanguage,
     settingsLanguageDefault,
@@ -267209,6 +267451,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],
     "settingsKeyboardOwn": [],
+    "settingsKeyboardPlaceMainMessage": [],
+    "settingsKeyboardPlaceMessageField": [],
+    "settingsKeyboardPlacePanel": ["panel"],
+    "settingsKeyboardPlaceWindow": [],
     "settingsKeyboardPrefix": [],
     "settingsKeyboardPrefixAlone": ["key"],
     "settingsKeyboardPrefixCancel": [],
@@ -267251,6 +267497,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardTypingMarkEnabled": [],
     "settingsKeyboardUnknownCommand": [],
     "settingsKeyboardUnreadable": [],
+    "settingsKeyboardWarningClose": [],
+    "settingsKeyboardWarningOption": ["key"],
+    "settingsKeyboardWarningOptionTypes": ["character", "key"],
     "settingsKeyboardWhereLabel": ["command", "key"],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
