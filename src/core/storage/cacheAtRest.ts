@@ -62,6 +62,7 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
     givenBack = true;
     giveBack();
     options.log?.(
+      // i18n-exempt: a log line, never shown to a person
       `[storage] gave the record's page cache back after ${Math.round((quiet * checkMs) / 1000)} s without writes`,
     );
   }, checkMs);

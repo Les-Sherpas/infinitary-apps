@@ -40,15 +40,17 @@ it("keeps the cache while a task writes and gives it back once after the record 
   // A turn writing a line every 20 s for ten minutes: never two quiet looks in a row.
   noteEvery(20_000, 30, task.id);
   expect(gaveBack).toEqual([]);
-  const lastWrite = Date.now();
+  const lastWrite = Date.now() - 20_000;
   vi.advanceTimersByTime(CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 1));
+  const [given] = gaveBack;
   expect(gaveBack).toHaveLength(1);
-  // Given back between two and three looks after the last write.
-  expect(gaveBack[0]! - lastWrite).toBeGreaterThan(CACHE_REST_CHECK_MS * CACHE_REST_QUIET_CHECKS - 1);
-  expect(gaveBack[0]! - lastWrite).toBeLessThanOrEqual(
+  // The look that sees the last write comes within one look of it, and two
+  // quiet looks follow it.
+  expect((given ?? 0) - lastWrite).toBeGreaterThan(CACHE_REST_CHECK_MS * CACHE_REST_QUIET_CHECKS);
+  expect((given ?? 0) - lastWrite).toBeLessThanOrEqual(
     CACHE_REST_CHECK_MS * (CACHE_REST_QUIET_CHECKS + 1),
   );
-  expect(gaveBack[0]! - start).toBeGreaterThan(600_000);
+  expect((given ?? 0) - start).toBeGreaterThan(600_000);
   // An hour more at rest, board reads included, gives nothing back again.
   for (let i = 0; i < 120; i++) {
     tasks.list();
