@@ -646,6 +646,23 @@ Two wordings past 600 pieces on either side, or sharing fewer than a quarter of 
 The two sides stand side by side while each keeps 20rem and stack on a narrower card, and a body holding the figure is wide (`src/core/pi/cardWidth.ts`).
 A figure the app cannot draw - one missing a quote, holding two of one kind, or left unclosed, or whose quote holds markup or is left unclosed - stays as written, as does the figure in a view or phone too old to know it: the two quotes still read whole, one above the other.
 
+### Text to take out
+
+Text the captain will take out of the app as written - a drafted email, a message or reply to paste, a command - sits whole in one block marked `data-inf-copy`, holding only that text (outside request #501; INF-11793's plan, part block-copy, the captain's choice: marked blocks only).
+One sentence in the shared card rules (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`) tells every author, the first mate included; the administrator command a step's card draws is such a block (`terminalBlock`, `src/core/orchestrator/requiredActionCard.ts`).
+Any element but a form control may carry the mark: a `<div>` of paragraphs for an email, a `<pre>` for a command.
+An unmarked block, a `<pre>` of logs or code among them, gets no Copy; the captain's selected words still copy with Copy beside Annotate.
+
+The card frame's bridge draws the Copy (`FRAME_COPY_SCRIPT`, `src/shared/plugins/frameCopyScript.ts`), so every reader draws the same one: the window, a window on another computer, the iPhone, iPad and Android apps, a shared card and a past card.
+The block sits in a `--line-1` box on `--bg-1` with `--radius-m`, and the Copy floats in its top-right corner (top-left in a right-to-left language) as a small `--text-xs` button on `--bg-2`, so the text wraps beside it and never under it.
+Its word is the catalog's Copy, in the frame's language, drawn from an attribute rather than as text, so the block's text holds no Copy; a press shows Copied in `--ok` for 1.5 seconds.
+It is a Tab stop with the focus ring, and Enter or Space presses it (`docs/keyboard.md`, "A new feature").
+
+A press copies the block's shown text as plain text: every line, blank line and indent the captain sees, without the button's word, a hidden part, or the app's colors and fonts.
+Only a person's press copies - a click, a tap, a finger's held press, or Enter or Space on the focused button; a body's script that clicks it does nothing.
+Where the browser refuses the copy, as a phone's web view may, the frame posts the one-way `copy` message, and a phone's host puts the text on the device's own clipboard only inside the captain's press; the window needs it never.
+A past card's Copy keeps working, since copying answers nothing.
+
 ### Style
 
 Prefer the design system, so a card looks like the app: design-token CSS variables (`--fg-1`, `--accent`, `--line-2`, `--font-mono`, ...) and the helper classes `inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, `inf-panel`.
@@ -688,7 +705,7 @@ A `<button data-inf-draft="words">` starts the captain's message for the captain
 Words already typed stay after them, and a second such press replaces the first one's words while the box still starts with them.
 The bridge posts the press as its `draft` message, and the window takes it only as it opens a link: from the card on screen, its frame holding the window's focus, so a script that clicks the button or posts the message while focus is elsewhere moves nothing.
 While the message box is held - a recording, the dictation key's pick, the first-launch gate - a press does nothing, as Go to the main message does.
-A past card keeps its starters working, since talking to the first mate while it is shown is how a person acts on it: its other body buttons are disabled and dim as its footer's do (`docs/renderer.md`, "Solid cards and task-record stack").
+A past card keeps its starters and its Copy working, since talking to the first mate while it is shown is how a person acts on it and a copy answers nothing: its other body buttons are disabled and dim as its footer's do (`docs/renderer.md`, "Solid cards and task-record stack").
 
 ### Scripting
 

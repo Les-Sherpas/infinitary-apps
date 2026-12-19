@@ -32,6 +32,8 @@ source:
     "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -259,6 +261,14 @@ Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.
 Một địa chỉ mà ứng dụng không mở được sẽ giữ nguyên là chữ, trong thẻ và trong chuỗi trao đổi, để không bao giờ trông như một liên kết không làm gì cả.
 Một địa chỉ trong chuỗi trao đổi của thẻ, trong câu trả lời của bạn và của thủy thủ đoàn, cũng mở theo cách đó.
+
+## Sao chép văn bản từ thẻ {#copying-text-from-a-card}
+
+Khi một thẻ có văn bản để bạn mang ra khỏi ứng dụng đúng như đã viết, chẳng hạn một email nháp, một câu trả lời để dán hoặc một lệnh, văn bản đó nằm trong một khung riêng có **Sao chép** ở góc trên bên phải.
+Nhấp hoặc chạm vào **Sao chép**, hoặc dùng Tab để đến đó rồi nhấn Enter, và toàn bộ khung được đưa vào bộ nhớ tạm dưới dạng văn bản thuần, giữ mọi dòng, dòng trống và thụt lề.
+Nút hiện **Đã sao chép** trong chốc lát.
+Không có gì được gửi đi: bạn dán văn bản vào nơi bạn muốn.
+**Sao chép** hoạt động giống nhau trên máy tính của bạn, trong cửa sổ trên một máy tính khác, trên iPhone, iPad và điện thoại Android, và trên một thẻ đã qua.
 
 ## Thẻ gộp {#merge-cards}
 

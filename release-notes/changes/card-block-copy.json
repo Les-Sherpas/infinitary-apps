@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "card-block-copy",
+      "kind": "feature",
+      "title": "Copy a drafted email or command from a card in one press",
+      "body": "When a card holds text for you to take out of the app, such as a drafted email, a reply to paste or a command, it sits in its own box with Copy in the corner. One press copies the whole box as plain text, every line and indent included, on your computer and on your phone. Nothing is sent.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-block-copy-dark.webp",
+        "light": "card-block-copy-light.webp",
+        "alt": "A first mate card with a drafted email to a venue in its own box, with Copy in the box's top-right corner"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

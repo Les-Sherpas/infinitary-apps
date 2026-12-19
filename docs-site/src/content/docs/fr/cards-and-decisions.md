@@ -32,6 +32,8 @@ source:
     "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -259,6 +261,14 @@ Cela concerne les adresses qui commencent par https://, et les adresses http:// 
 Une longue adresse passe à la ligne dans la carte.
 Une adresse que l’app ne peut pas ouvrir reste du texte, dans la carte et dans son fil, pour ne jamais ressembler à un lien qui ne fait rien.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
+
+## Copier le texte d'une carte {#copying-text-from-a-card}
+
+Quand une carte contient un texte à sortir de l'app tel quel, comme un e-mail rédigé, une réponse à coller ou une commande, ce texte se trouve dans son propre cadre avec **Copier** dans le coin supérieur droit.
+Cliquez ou touchez **Copier**, ou atteignez-le avec Tab et appuyez sur Entrée, et tout le cadre part dans votre presse-papiers en texte brut, avec chaque ligne, chaque ligne vide et chaque retrait.
+Le bouton affiche **Copié** un instant.
+Rien n'est envoyé : vous collez le texte où vous voulez.
+**Copier** fonctionne de la même façon sur votre ordinateur, dans une fenêtre d'un autre ordinateur, sur votre iPhone, iPad et téléphone Android, et sur une carte passée.
 
 ## Cartes de fusion {#merge-cards}
 
