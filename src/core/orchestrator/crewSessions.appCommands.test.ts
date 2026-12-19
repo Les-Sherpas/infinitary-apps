@@ -229,6 +229,23 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
     expect(mentions(on.brief)).toEqual([]);
   });
 
+  // Formal verification (bounded check), the rule of readerCommandTool.bounded.test.ts at the
+  // seat: a bare command, which a crewmate's tool answers with its task's state, shows a reader
+  // none, since a reader on tools reads neither its status nor its open cards.
+  it("shows a reader's bare command no task state, as it shows a crewmate's", async () => {
+    const reader = await opened(backend, true, true);
+    const crewmate = await opened(backend, true, false, undefined, false);
+    for (const command of ["infinitary-task-axi", "infinitary-card-axi"]) {
+      const answer = async (seat: typeof reader) => {
+        const tool = seat.spec.tools.find((each) => each.name === "app_command");
+        if (!tool) throw new Error("no command tool");
+        return (await tool.run({ command }, new AbortController().signal)).text;
+      };
+      expect(await answer(crewmate), command).toContain("openCards");
+      expect(await answer(reader), command).not.toContain("openCards");
+    }
+  });
+
   it("is a crewmate whose computer opened no channel served its tools through its command tool", async () => {
     const withChannel = await opened(backend, true);
     const { spec, granted } = await opened(backend, true, false, undefined, [], false);

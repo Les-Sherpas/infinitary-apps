@@ -115,6 +115,17 @@ describe("the first mate's commands", () => {
     expect(wordForWord).toBeGreaterThan(10);
   });
 
+  // Intent: a first mate keeps the integrations template it had before an unsafe data reader's
+  // verbs joined the crew's table (INF-15538's approved plan, part 6, names no first mate change),
+  // and the crew's entry for the same verb is merged into the first mate's (`seatVerb`).
+  it("keep the first mate's use-integration template as it was before the reader's verbs joined", async () => {
+    const note = seatCommandsNote(await firstmateTools());
+    const line = note.split("\n").find((candidate) => candidate.startsWith("- use_integration: `"));
+    expect(line?.slice(0, line.indexOf("` - ") + 1)).toBe(
+      '- use_integration: `infinitary-app-axi use-integration --name "<name>" --action "<action>"`',
+    );
+  });
+
   // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call
   // templates so that a command's first use in a conversation no longer costs a help read. A line
   // copied from a verb's template, each placeholder filled with a value its field takes, must run

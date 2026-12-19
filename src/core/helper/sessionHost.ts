@@ -902,7 +902,8 @@ export class SessionHost {
       const appHome = listsChange(this.options.homeChanges?.(), TASK_COMMAND_FACTS)
         ? (command: string) => this.taskCommandFacts(held, command)
         : undefined;
-      // A reader's answers reach it whole, since its fence refuses the temporary folder.
+      // A reader's answers reach it whole, since its fence refuses the temporary
+      // folder, and its bare command shows no task state, as a reader on tools reads none.
       const heldTool =
         split && commandTool
           ? heldCommandTool(
@@ -910,7 +911,7 @@ export class SessionHost {
                 tools: split.commands,
                 files: !spec.fenced,
                 shell: !spec.fenced,
-                ...(appHome ? { home: appHome } : {}),
+                ...(appHome && !spec.fenced ? { home: appHome } : {}),
               },
               folders.work,
             )

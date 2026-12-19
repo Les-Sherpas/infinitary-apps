@@ -232,7 +232,6 @@ export const APP_TOOL_COMMANDS = [
         verb: "use-integration",
         tool: "use_integration",
         does: "run an integration's action",
-        showsWhenNeeded: ["reason"],
         describedWhole: true,
       },
       { verb: "web-read", tool: "web_read", does: "read public web pages", describedWhole: true },
@@ -314,7 +313,7 @@ export function isBridgedAppTool(toolName: string): boolean {
 }
 
 /**
- * Recognizes a shell command line that invokes one of the six bridged app-tool
+ * Recognizes a shell command line that invokes one of the seven app-tool
  * commands, returning its normalized command name, verb (if present and known),
  * and underlying app tool name (if a known verb is present). Handles leading
  * directory paths, quotes, and Windows `.cmd` suffixes.

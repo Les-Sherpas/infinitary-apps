@@ -8,7 +8,7 @@ import {
 import { SEAT_TOOL_NAMES, type SeatToolName, seatCommandWords } from "./seatRegistry";
 
 /**
- * The one words helper for served mentions of the 22 bridged crewmate app
+ * The one words helper for served mentions of the 25 bridged crewmate app
  * tools (INF-9584 part 3, `served-words`).
  *
  * Until part 6 turns a runtime's switch on, mode is `"tools"` and every
