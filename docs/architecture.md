@@ -1017,7 +1017,8 @@ The task protocol holds its board timer over the same sweep, then sends one boar
 That push carries each written row as its write read it, and the refresh after it publishes again only a row whose posture or place the board or the row's last change lacks, so a sweep whose writes moved only their own rows sends no second push (`TaskProtocol.refreshPresentation`).
 A throwing pass does not skip the rest, and every throw of a tick is raised after it; tests move that clock instead of faking `Date` through the synchronous `tick()` driver.
 Separate turns shorten the combined task, not an individual SQLite call: they are not a frame-time guarantee.
-SQLite keeps an advisory 32 MiB page cache, and task-card and feed-event indexes avoid scanning unrelated historical rows.
+SQLite keeps an advisory 32 MiB page cache while work runs, and task-card and feed-event indexes avoid scanning unrelated historical rows.
+Once two looks 30 seconds apart find no new write on the record's connection, the background gives the cache's pages back with `shrink_memory`, once per quiet stretch; reads refill it from the system's file cache (`src/core/storage/cacheAtRest.ts`).
 The desktop transport groups a pass's consecutive event announcements into one `inf:events` push after its synchronous work; the preload delivers every event in order in that renderer task, letting reads and renders coalesce.
 It flushes pending announcements before a different push channel to preserve ordering; the core and paired connections keep their existing individual-event contract.
 Pushes reach the window in the order main sent them, but an invoke's answer arrives on a separate queue and can reach the window ahead of a push main sent before it.
