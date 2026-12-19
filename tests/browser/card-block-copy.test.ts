@@ -249,7 +249,8 @@ test("a past card's Copy still copies", async () => {
 // Live authors also write an email as raw lines in a marked <div>, with no
 // paragraphs: half the email cards in the card rule's live round did. Its lines
 // are the text's own, so the block shows and copies each one.
-const RAW_EMAIL = "Subject: Booking confirmation, Harbour Room\n\nDear Marta,\n\nThe details are:\n- Date: Friday 14 March\n  - Lunch: the vegetarian option\n\nKind regards,\n[Your name]";
+const RAW_EMAIL =
+  "Subject: Booking confirmation, Harbour Room\n\nDear Marta,\n\nThe details are:\n- Date: Friday 14 March\n  - Lunch: the vegetarian option\n\nKind regards,\n[Your name]";
 
 test("a marked block of raw lines shows and copies every line, blank line and indent", async () => {
   await mount();
