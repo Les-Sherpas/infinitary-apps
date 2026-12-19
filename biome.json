@@ -718,6 +718,7 @@
         "!src/core/workspace/savedWorkRefs.bounded.test.ts",
         "!src/core/workspace/commitName.test.ts",
         "!src/core/workspace/gitWorktreeCommands.test.ts",
+        "!src/core/workspace/gitRouteReads.test.ts",
         "!src/core/workspace/taskBranches.test.ts",
         "!src/core/knowledge/knowledgeSources.integration.test.ts",
         "!src/core/workspace/changeLines.test.ts",
