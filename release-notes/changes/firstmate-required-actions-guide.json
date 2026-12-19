@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "firstmate-required-actions-guide",
+      "reason": "The first mate reads a required action's terminal, site, wait and card rules in a guide before declaring one instead of on every turn, so its fixed prompt fits its budget. No app view changes."
+    }
+  ]
+}

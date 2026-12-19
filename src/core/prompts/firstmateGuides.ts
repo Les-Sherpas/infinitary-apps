@@ -7,6 +7,12 @@ import {
   FIRSTMATE_TRADEOFFS_GUIDE,
 } from "./cardContract";
 import { HELD_MERGE_GUIDE } from "./heldMergeGuide";
+import {
+  STEP_OWN_CARD,
+  STEP_SITE_FIELD,
+  STEP_TERMINAL_FIELD,
+  STEP_WAITS,
+} from "./requiredActionWords";
 
 /**
  * The first mate's own guides (INF-10098, docs/orchestrator-contract.md,
@@ -66,6 +72,9 @@ const TASK_SETTINGS_GUIDE = [
 const START_PLAN_CHANGES =
   "update_task start_plan, on an approved plan's key, files every part and step its card declared, with each link, in one write, and answers each key and when it starts; a second call files nothing new. Its changes field is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part or step whose when the answers missed, title? with short_title? (a new title without one drops the old), goal?, repo?, kind?: what it delivers, as the card's kinds, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.";
 
+/** A required action's fields, waits and card beyond the names emit_card's required_actions keeps; read before declaring one. */
+const REQUIRED_ACTIONS_GUIDE = `A required action also takes ${STEP_TERMINAL_FIELD}, and ${STEP_SITE_FIELD}. ${STEP_WAITS} ${STEP_OWN_CARD}`;
+
 export const FIRSTMATE_GUIDES = {
   plans: FIRSTMATE_PLANS_GUIDE,
   "start-plan": START_PLAN_CHANGES,
@@ -77,6 +86,7 @@ export const FIRSTMATE_GUIDES = {
   delivery: DELIVERY_GUIDE,
   "task-settings": TASK_SETTINGS_GUIDE,
   "outside-actions": `${FIRSTMATE_OUTSIDE_ACTIONS_GUIDE}\n${OUTSIDE_ACTIONS_FIELDS}`,
+  "required-actions": REQUIRED_ACTIONS_GUIDE,
 } as const satisfies Record<string, string>;
 
 export type FirstmateGuideName = keyof typeof FIRSTMATE_GUIDES;
