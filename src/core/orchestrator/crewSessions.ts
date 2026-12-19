@@ -205,6 +205,11 @@ export class CrewSessions {
       ...this.core.placement.computersFor(crewmate.machineId),
       // Its app reads here are answerable by the quiet check; there, that computer keeps its own.
       ...(crewmate.machineId === LOCAL_MACHINE_ID ? { openReads: task.openReads } : {}),
+      // A bare command run through its command tool shows what the channel's would; a computer
+      // that runs work builds its own, since a function does not cross to it.
+      ...(crewmate.appCommandTool
+        ? { appHome: (command: string) => this.core.toolHooks.appCommandHome(task.id, command) }
+        : {}),
       ...(crewmate.machineId === LOCAL_MACHINE_ID ||
       this.core.options.machines?.listsChange?.(crewmate.machineId, CODEX_WEB_SEARCH)
         ? {}

@@ -106,6 +106,7 @@ export const PLACED_SPEC_FIELDS = {
   runbooks: { carries: ["runbooks"] },
   tools: { carries: ["tools"] },
   appCommands: { carries: ["appCommands", "tools"] },
+  appCommandTool: { carries: ["appCommandTool", "tools"] },
   shape: { carries: ["resume", "reattach", "fresh"] },
   bounds: { carries: ["retries"] },
   compaction: { carries: ["compaction"] },

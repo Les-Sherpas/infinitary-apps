@@ -31,6 +31,7 @@ import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/p
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
+import { heldCommandTool } from "../axi/crewCommandTool";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -863,10 +864,15 @@ export class SessionHost {
       // Served commands, the home's prompt names them, and so do the tools'
       // descriptions their help reads and the grant its command processes
       // render in (docs/axi-commands.md, "The switch").
+      // With no task channel to carry them, or for an unsafe data reader, which
+      // has no shell, the home asks for a command tool over them instead
+      // (docs/axi-commands.md, "With no task channel").
+      const commandTool = spec.appCommandTool === true;
       const commands =
-        spec.appCommands === true &&
-        !spec.fenced &&
-        this.options.commands?.grantAppTools !== undefined;
+        commandTool ||
+        (spec.appCommands === true &&
+          !spec.fenced &&
+          this.options.commands?.grantAppTools !== undefined);
       const words = appToolWordsFor(commands);
       const hosted = conversationHostedTools(this.options, spec, {
         ask: (channel, args) => this.call(held, channel, { callId: randomUUID(), ...args }),
@@ -893,24 +899,42 @@ export class SessionHost {
         folders.temp,
       );
       const split = commands ? splitAppCommands(bound) : undefined;
-      const tools = split ? split.kept : bound;
-      // Grant the forwarded bound app tools to this computer's AxiChannel so
-      // the bridged task commands work here too (panel tools stay home-only).
-      const bridged = spec.fenced
+      const appHome = listsChange(this.options.homeChanges?.(), TASK_COMMAND_FACTS)
+        ? (command: string) => this.taskCommandFacts(held, command)
+        : undefined;
+      // A reader's answers reach it whole, since its fence refuses the temporary
+      // folder, and its bare command shows no task state, as a reader on tools reads none.
+      const heldTool =
+        split && commandTool
+          ? heldCommandTool(
+              {
+                tools: split.commands,
+                files: !spec.fenced,
+                shell: !spec.fenced,
+                ...(appHome && !spec.fenced ? { home: appHome } : {}),
+              },
+              folders.work,
+            )
+          : undefined;
+      const carried = !heldTool
         ? []
-        : split
-          ? split.commands
-          : bound.filter((tool) => isBridgedAppTool(tool.name));
+        : spec.fenced
+          ? [heldTool]
+          : serveAnswerFiles([heldTool], folders.temp);
+      const tools = split ? [...split.kept, ...carried] : bound;
+      // Grant the forwarded bound app tools to this computer's AxiChannel so
+      // the bridged task commands work here too (panel tools stay home-only);
+      // commands its command tool runs are granted to no shell.
+      const bridged =
+        spec.fenced || commandTool
+          ? []
+          : split
+            ? split.commands
+            : bound.filter((tool) => isBridgedAppTool(tool.name));
       const appShell =
         bridged.length > 0
           ? withAppToolWords(words, () =>
-              this.options.commands?.grantAppTools?.(
-                held.task,
-                bridged,
-                listsChange(this.options.homeChanges?.(), TASK_COMMAND_FACTS)
-                  ? (command) => this.taskCommandFacts(held, command)
-                  : undefined,
-              ),
+              this.options.commands?.grantAppTools?.(held.task, bridged, appHome),
             )
           : undefined;
       // Its git reaches a code host only through this computer's endpoint,

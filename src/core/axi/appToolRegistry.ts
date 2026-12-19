@@ -1,10 +1,12 @@
 import { ownTaskCommand } from "./names";
 
 /**
- * The six task commands that bridge 22 crewmate app tools onto the task
- * channel (INF-9584 part 1, `command-bridge`). The three unsafe-data-reader
- * tools (`web_read`, `integrations`, `use_integration`) are never bridged
- * because a reader has no shell.
+ * The task commands that carry the crew's app tools: six bridge 22 crewmate
+ * app tools onto the task channel (INF-9584 part 1, `command-bridge`), and
+ * `infinitary-app-axi` holds an unsafe data reader's own three (`integrations`,
+ * `use_integration`, `web_read`), which only its command tool runs, in the
+ * app's own process: a reader has no shell and no channel grant
+ * (docs/agents-reach.md, "An unsafe data reader").
  *
  * This module is the single source of truth for command names, verb-to-tool
  * mappings, and shell-command recognition (used by AxiChannel, axiProcess,
@@ -17,6 +19,8 @@ export const CHANGE_AXI_COMMAND = "infinitary-change-axi";
 export const FORGE_AXI_COMMAND = "infinitary-forge-axi";
 export const KNOWLEDGE_AXI_COMMAND = "infinitary-knowledge-axi";
 export const PANEL_AXI_COMMAND = "infinitary-panel-axi";
+/** The first mate's command for the same tools under the same names (`seatRegistry.ts`). */
+export const APP_AXI_COMMAND = "infinitary-app-axi";
 
 export type AppToolVerbDef = {
   readonly verb: string;
@@ -210,6 +214,29 @@ export const APP_TOOL_COMMANDS = [
       },
     ],
   },
+  {
+    command: APP_AXI_COMMAND,
+    // i18n-exempt: served to the crew in English
+    description:
+      "List the captain's integrations and run their actions, and read public web pages (an unsafe data reader's own).",
+    // Each tool's description sits whole: it says when to call and what not to do after.
+    // i18n-exempt: served to the crew in English
+    verbs: [
+      {
+        verb: "integrations",
+        tool: "integrations",
+        does: "list the captain's integrations",
+        describedWhole: true,
+      },
+      {
+        verb: "use-integration",
+        tool: "use_integration",
+        does: "run an integration's action",
+        describedWhole: true,
+      },
+      { verb: "web-read", tool: "web_read", does: "read public web pages", describedWhole: true },
+    ],
+  },
 ] as const satisfies readonly AppToolCommandDef[];
 
 export type BridgedAppToolName = (typeof APP_TOOL_COMMANDS)[number]["verbs"][number]["tool"];
@@ -286,7 +313,7 @@ export function isBridgedAppTool(toolName: string): boolean {
 }
 
 /**
- * Recognizes a shell command line that invokes one of the six bridged app-tool
+ * Recognizes a shell command line that invokes one of the seven app-tool
  * commands, returning its normalized command name, verb (if present and known),
  * and underlying app tool name (if a known verb is present). Handles leading
  * directory paths, quotes, and Windows `.cmd` suffixes.

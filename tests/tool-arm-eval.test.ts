@@ -223,7 +223,9 @@ describe("what each arm serves", () => {
     );
   });
 
-  it("serves the pictures and outside-intake modules in the run's arm, and keeps a reader typed", async () => {
+  // Intent: INF-15538's approved plan, part 6 (`shell-less`): the app serves an unsafe data reader
+  // its commands through a command tool, so the commands arm serves the reader that way too.
+  it("serves the pictures and outside-intake modules in the run's arm, a reader through its command tool", async () => {
     const run = { ...options(scratchDir("eval-arm-modules-")), arm: "commands" as const };
     const pictures = await prepareHost(
       picturesEvaluation,
@@ -256,9 +258,12 @@ describe("what each arm serves", () => {
       }
       expect(pictures.spec.instructions.base).toContain("infinitary-task-axi report");
       const readerNames = reader.spec.tools.map((tool) => tool.name);
-      expect(readerNames).toEqual(expect.arrayContaining(["github_read", "report"]));
+      expect(readerNames).toContain("app_command");
+      expect(readerNames.filter((name) => isBridgedAppTool(name))).toEqual([]);
       expect(readerNames).not.toContain(SHELL_STAND_IN);
       expect(reader.spec.instructions.base).not.toContain(COMMANDS_NOTE);
+      expect(reader.spec.instructions.base).toContain("  - `infinitary-forge-axi read");
+      expect(reader.spec.instructions.base).not.toContain("@file");
     } finally {
       await pictures.close();
       await send.close();

@@ -32,7 +32,7 @@ import {
   showMergeCardToolFor,
 } from "./forgeTools";
 import { GENERATE_IMAGE_TOOL } from "./generateImageTool";
-import { READER_INTEGRATIONS_TOOL, READER_USE_INTEGRATION_TOOL } from "./integrationTools";
+import { READER_USE_INTEGRATION_TOOL, readerIntegrationsToolFor } from "./integrationTools";
 import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panelTools";
 import { SHORT_TITLE_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
@@ -718,7 +718,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     downloadArtifactToolFor(mode),
     GITHUB_READ_TOOL,
     githubWriteToolFor(mode),
-    READER_INTEGRATIONS_TOOL,
+    readerIntegrationsToolFor(mode),
     READER_USE_INTEGRATION_TOOL,
     WEB_READ_TOOL,
     WEB_SEARCH_TOOL,

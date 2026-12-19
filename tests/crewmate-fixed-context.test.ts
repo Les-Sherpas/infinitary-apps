@@ -39,6 +39,7 @@ import {
 import { bindTools } from "../src/core/session/tools";
 import {
   appToolCommandLines,
+  CREWMATE_COMMANDS,
   NON_BRIDGED_CREWMATE_TOOLS,
   renderCommandHelp,
   servedCommandHelp,
@@ -452,9 +453,9 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
 
   it("counts the bridged command lines and stays under budget in command mode (INF-9584 part 4)", () => {
     const lines = appToolCommandLines();
-    expect(lines).toHaveLength(APP_TOOL_COMMANDS.length);
+    expect(lines).toHaveLength(CREWMATE_COMMANDS.length);
     const block = lines.join("\n");
-    for (const def of APP_TOOL_COMMANDS) {
+    for (const def of CREWMATE_COMMANDS) {
       expect(block).toContain(def.command);
     }
     const lineTokens = Math.ceil(block.length / 4);
@@ -470,7 +471,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // counted with the described descriptions, and the captain raised the templates' cap from 720
     // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
     // Claude and from 0.52 to 0.40 on Codex with no case passing less often.
-    const verbs = APP_TOOL_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
+    const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs
       .filter((verb) => verb.describedWhole)

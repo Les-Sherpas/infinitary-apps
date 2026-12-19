@@ -88,6 +88,25 @@ describe("a bare task command on a computer that runs work", () => {
     held.open();
   });
 
+  // Intent: INF-15538's approved plan, part 6 (`shell-less`): "a reader on commands reaches
+  // nothing a reader on tools cannot", so a reader's bare command through its command tool
+  // there shows none of the task state a crewmate's shows.
+  it("shows a reader's bare command through its command tool none of the home's facts", async () => {
+    const bare = async (fenced: boolean) => {
+      const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
+      at.home.answer("inf:work:task-command-facts", { facts: FACTS });
+      at.spec.appCommandTool = true;
+      if (fenced) at.spec.fenced = true;
+      await at.open();
+      const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
+      if (!tool) throw new Error("no command tool");
+      return (await tool.run({ command: "infinitary-task-axi" }, new AbortController().signal))
+        .text;
+    };
+    expect(await bare(false)).toContain("Fix the footer");
+    expect(await bare(true)).not.toContain("Fix the footer");
+  });
+
   it("serves only the verbs when the home is older", async () => {
     const { commands, homes } = channel();
     const at = await placed({ commands, homeChanges: changesWithout("task-command-facts") });

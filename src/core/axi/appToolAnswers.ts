@@ -2,7 +2,7 @@ import { type ForgeCheckState, isRedCheckState } from "@shared/checkSnapshot";
 import { encode } from "@toon-format/toon";
 
 /**
- * AXI output shaping for the six bridged crewmate app-tool commands
+ * AXI output shaping for the bridged app-tool commands
  * (INF-9584 part 2, `answer-shapes`). Runs in the isolated command process
  * (`axiProcess.ts`) with zero imports from core tool implementations.
  *
