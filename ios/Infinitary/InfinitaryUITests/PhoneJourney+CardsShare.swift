@@ -58,7 +58,10 @@ extension PhoneJourney {
         let voted = try await home("share-card-vote")
         XCTAssertEqual(voted["votes"] as? Int, 1)
         XCTAssertEqual(voted["notes"] as? Int, 1)
+        // The count shows only once the computer's counts reach the phone, and reading a missing element's label fails
+        // the test at once, so the wait for its words starts after it is there.
         let count = app.buttons["card-link-input"]
+        XCTAssertTrue(count.waitForPresence(timeout: 30), "The card shows no count after the vote\n\(app.debugDescription)")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "From the link: 1 vote · 1 note"), object: count, timeout: 30),
                        .completed, "The card's count did not follow the vote\n\(app.debugDescription)")
         waitForShownBodyRevealed()
