@@ -20,6 +20,7 @@ import {
   integrationKindSchema,
   integrationMcpAddSchema,
 } from "./integrations";
+import { LOCALHOST_SUFFIX, LOOPBACK_HOSTS } from "./linkify";
 import { GOOGLE_DATA_FENCE } from "./outsideData";
 import { isSlackAddress } from "./slack";
 import { withOptional } from "./withOptional";
@@ -43,6 +44,23 @@ function mcpOfferCardId(server: { name: string; runs: string }): string {
 }
 
 /**
+ * An address the MCP form signs in to: https, or plain http on this
+ * computer, which the form allows (docs/integrations.md, "MCP servers").
+ * Read from the name alone, since the offer resolves nothing; the form's
+ * Connect holds the address to its network rules.
+ */
+function signsInAt(runs: string): boolean {
+  if (/^https:\/\//i.test(runs)) return true;
+  if (!/^http:\/\//i.test(runs)) return false;
+  try {
+    const host = new URL(runs).hostname.toLowerCase();
+    return LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The first mate's offer of an MCP server that asks for a sign-in: the
  * captain's click opens the MCP form filled in, and their Connect opens the
  * sign-in page, so the browser never opens from the first mate's turn.
@@ -50,9 +68,9 @@ function mcpOfferCardId(server: { name: string; runs: string }): string {
 function mcpSignInOffer(v: Record<string, unknown>, view: IntegrationsView) {
   const server = integrationMcpAddSchema.parse({ name: v.name, runs: v.runs });
   if (v.host) throw new Error("An MCP server takes no host; its address is runs.");
-  if (!/^https:\/\//i.test(server.runs))
+  if (!signsInAt(server.runs))
     throw new Error(
-      "Only an MCP server at an https address signs in; add a program through integration-add-mcp.",
+      "Only an MCP server at an https address, or an http address on this computer, signs in; add a program through integration-add-mcp.",
     );
   if (view.integrations.some((row) => row.kind === "mcp" && row.name === server.name))
     throw new Error(`An MCP server named ${server.name} is already added; integrations lists it.`);

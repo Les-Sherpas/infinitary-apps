@@ -349,12 +349,13 @@ describe("an MCP server that asks for a sign-in", () => {
     );
   });
 
-  it("refuses the first mate's addition with words, opening no browser", async () => {
+  // #1929: the refusal names the call that offers the form, with its values.
+  it("refuses the first mate's addition naming the offer that passes, opening no browser", async () => {
     const world = await signInWorld("modern");
     await expect(
       world.service.add("mcp", { name: "Notes", runs: world.standIn.url }),
     ).rejects.toThrow(
-      /^Notes asks for a sign-in, which you make in your browser from Settings → Integrations → MCP server\.$/,
+      `Notes asks for a sign-in, which the captain makes in their browser. Offer it with app_change integration-add, value {"kind":"mcp","name":"Notes","runs":"${world.standIn.url}"}: its card opens the MCP server form filled in.`,
     );
     expect(world.pages).toEqual([]);
     expect(world.service.view().integrations).toEqual([]);
