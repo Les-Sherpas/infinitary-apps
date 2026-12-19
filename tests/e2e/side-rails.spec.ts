@@ -110,7 +110,7 @@ test("collapse is host chrome: the header stays, the body goes out of sight, the
   await expect(title).toContainText(dockTitle("activity"));
 });
 
-test("settings is home-only territory for the rails, and the dock survives the trip", async () => {
+test("settings folds the rails away out of reach, and the dock survives the trip", async () => {
   const { page } = launched;
   const key = await commissionFirstTask(page);
   await page.getByRole("button", { name: "Settings" }).click();
@@ -118,16 +118,17 @@ test("settings is home-only territory for the rails, and the dock survives the t
     "data-screen-label",
     "Settings",
   );
-  expect(await page.locator("[data-rail]").count()).toBe(0);
-  expect(await page.locator("[data-side-panel]").count()).toBe(0);
+  // Outside request #2080: Settings keeps both rails and their panels'
+  // pages, folded away, hidden and inert, so nothing on them is in reach.
+  await expect(page.locator("[data-rail][inert]")).toHaveCount(2);
+  await expect(page.locator("[data-side-panel]:visible")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-screen-label]")).toHaveAttribute(
     "data-screen-label",
     "Null state",
   );
-  expect(await page.locator("[data-rail]").count()).toBe(2);
-  // Back home, the panels still have something to show: the rail is open
-  // at once, with the feed's lines painted again in a fresh mount.
+  expect(await page.locator("[data-rail]:not([inert])").count()).toBe(2);
+  // Back home, the rail is open at once, with the feed's lines as they were.
   await expect(startedLine(page, key)).toBeVisible({ timeout: 10_000 });
   await expect(nowFrame(page).locator("[data-now-group]").first()).toBeVisible({ timeout: 10_000 });
 });
