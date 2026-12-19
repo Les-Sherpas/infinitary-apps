@@ -788,6 +788,7 @@ Without a screen asking, only crew work keeps samples going (`crewAtWork`): a cr
 A task that only waits on the captain, a review or a check keeps nothing going, so an app at rest with a card up starts no sampling programs every two seconds; a turn's start and end are task writes, so the feed hears both at once.
 Automatic placement asks with `readCurrent`, which renews demand and, when no round is running, as at rest, starts one and waits for it, so a start at rest still reads fresh numbers; while a round is already running it waits for that round instead.
 Memory warnings read every completed round, and on a Mac the host's one-minute clock also reads each Mac in reach for them, so a warning at rest arrives within a minute.
+That one-minute reading exists only for Macs, where it also watches the file change service, so a Linux or Windows home, and a work computer that is not a Mac, reads no memory at rest: a warning there, such as one for a finished task's leftover programs, waits for the next crew work or screen ask.
 A read already in flight stays bounded by its timeout.
 Closing the core stops the loop and invalidates the receiver.
 Ordinary samples write no database row, task event, activity line or panel-store value.
