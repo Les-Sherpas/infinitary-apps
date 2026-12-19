@@ -519,6 +519,7 @@
   "cardRecordYouSaid": "你说了",
   "cardReplyHint": "还有要补充的吗？",
   "cardRequiredActionCrewBrowser": "在船员的浏览器中完成",
+  "cardRequiredActionMergedApart": "{task} 合并到了 {project}，其余工作合并到了 {rest}，因此不会有一个标签包含全部工作。",
   "cardRequiredActionNothingMerged": "{task} 未合并就已关闭，因此不会有标签包含它的工作。",
   "cardRequiredActionTagFound": "标签 {tag} 已包含此步骤等待的工作。",
   "cardRequiredActionTerminalClosed": "什么都没有运行：在你按下 Return 键之前终端已关闭。",

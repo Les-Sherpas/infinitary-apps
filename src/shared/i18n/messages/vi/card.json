@@ -519,6 +519,7 @@
   "cardRecordYouSaid": "Bạn đã nói",
   "cardReplyHint": "có gì muốn thêm không?",
   "cardRequiredActionCrewBrowser": "Làm trong trình duyệt của thủy thủ đoàn",
+  "cardRequiredActionMergedApart": "{task} đã được gộp ở {project} và phần công việc còn lại ở {rest}, nên sẽ không có tag nào chứa tất cả.",
   "cardRequiredActionNothingMerged": "{task} đã đóng mà không được hợp nhất, nên sẽ không có tag nào chứa công việc của nó.",
   "cardRequiredActionTagFound": "Tag {tag} đã chứa công việc mà bước này chờ.",
   "cardRequiredActionTerminalClosed": "Không có gì chạy: terminal đã đóng trước khi bạn nhấn Return.",

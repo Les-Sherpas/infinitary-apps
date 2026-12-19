@@ -14,9 +14,11 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { git, shop } from "../../../tests/helpers/tagShop";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { queueWaitOf } from "../tasks/queueWait";
 import { seedTask } from "../tasks/seedTask";
+import { queryTasks } from "../tasks/taskQuery";
 import { fetchTagCommits } from "../workspace/projectTags";
 import { seedProject } from "../workspace/seedProject";
 import { WorkspaceService } from "../workspace/workspaceService";
@@ -24,6 +26,7 @@ import { Scheduler } from "./scheduler";
 import { TagWaits } from "./tagWaits";
 import { TASK_EVENTS_ID, TASK_TAGGED_EVENT, withTaskEvents } from "./taskEvents";
 import { Ticker } from "./ticker";
+import { renderWake } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -36,6 +39,18 @@ vi.mock("../workspace/projectTags", async (importOriginal) => {
   const real = await importOriginal<typeof import("../workspace/projectTags")>();
   return { ...real, fetchTagCommits: vi.fn(real.fetchTagCommits) };
 });
+
+/** A second project, pad, with real git and no origin, where `id` merged as its own commit. */
+function padMerge(h: ReturnType<typeof shop>, id: string, title: string): void {
+  const pad = scratchDir("infinitary-tag-pad-");
+  git(pad, "init", "--quiet", "--initial-branch=main");
+  git(pad, "commit", "--allow-empty", "-m", title);
+  git(pad, "tag", "v1.0.0");
+  seedProject(h.db, { id: "pad", name: "pad", path: pad, delivery: "direct-pr" });
+  seedTask(h.tasks, { id, title, status: "queued", startPolicy: "on-request", repoId: "pad" });
+  seedDelivery(h.tasks, id, { mergedSha: git(pad, "rev-parse", "HEAD") });
+  h.tasks.close(id, { status: "done", reason: "merged", actor: "host" });
+}
 
 describe("a tag wait (INF-7716 Part 1)", () => {
   // Plan: "It fires once when, for every named task, every merged part has its merge
@@ -359,6 +374,62 @@ describe("a tag-moment side-effect task (INF-7716 Part 1)", () => {
   });
 });
 
+describe("a tag-moment side-effect task whose waits merged in two projects (INF-15656's audit)", () => {
+  // INF-14514 sat unstarted for hours with its line still waiting for a tag, and nobody heard:
+  // its waits merged in two projects, and a tag belongs to one. The fix's goal: its line says
+  // the wait cannot clear by itself, naming the other project's work, and the first mate hears
+  // once, as with nothing merged.
+  it("says it cannot start by itself, wakes the first mate once, and never starts on either project's tag", async () => {
+    const h = shop();
+    h.supervisor.setFirstmateHooks({
+      notifyOp: (text, origin, ref) => {
+        h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, text, origin, ref);
+      },
+      retryConverse: vi.fn(),
+    });
+    h.merge("fix", "Fix the negative reading");
+    h.merge("chart", "Chart the readings by hour");
+    padMerge(h, "runner", "Ship the reading runner");
+    seedTask(h.tasks, {
+      id: "tell-item",
+      title: "Tell the issue how the fix ended",
+      status: "queued",
+      startPolicy: "when-ready",
+      repoId: "shop",
+      blockedBy: ["fix", "chart", "runner"],
+      shape: {
+        kind: "unclear",
+        side_effect: true,
+        side_effect_moment: "tag",
+        side_effect_tag: "^v[0-9]",
+      },
+    });
+    const key = (id: string) => h.tasks.get(id)?.key ?? id;
+    const wakes = () =>
+      h.inbox
+        .allFor(FIRSTMATE_RECIPIENT)
+        .filter((row) => renderWake(row).includes("merged in more than one project"));
+    // Each project's own tag holds its share: shop's v0.8.15-alpha.1 and pad's v1.0.0.
+    h.tag("v0.8.15-alpha.1");
+    for (let pass = 0; pass < 3; pass++) {
+      await h.supervisor.inPlaceWork.tagWaits.look();
+      await h.supervisor.watch.sweepGates(Date.now());
+    }
+
+    expect(h.tasks.get("tell-item")?.status).toBe("open");
+    expect(h.crewmate.promptCalls).toHaveLength(0);
+    expect(queryTasks(h.tasks, { key: key("tell-item") }).rows[0]?.waiting?.split(" · ")[0]).toBe(
+      `Cannot start by itself: no one tag holds work merged in more than one project (${key("runner")} in pad; the rest in shop)`,
+    );
+    expect(wakes().map((row) => row.ref)).toEqual(["tell-item"]);
+    expect(wakes().map((row) => renderWake(row))).toEqual([
+      expect.stringContaining(
+        `(${key("fix")} "Fix the negative reading", ${key("chart")} "Chart the readings by hour" in shop; ${key("runner")} "Ship the reading runner" in pad)`,
+      ),
+    ]);
+  });
+});
+
 describe("a tag-moment task's match (INF-7716 Part 1)", () => {
   // Plan: the task starts "once a matching tag holds every merged part"; a match read for
   // other inputs, or a wait with nothing merged, never lets it start.
@@ -649,6 +720,22 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     await lookAndSweep(h);
     expect(shownCard(h, step)?.body).toContain(
       m.cardRequiredActionNothingMerged({ task: "Fix the negative reading" }),
+    );
+    expect(shownCard(h, step)?.body).not.toContain("holds the work this step waited for");
+  });
+
+  // INF-15656's audit: a step whose waits merged in two projects waited for a tag no project
+  // has. Its card comes back at once, naming the work that merged apart from the rest.
+  it("brings its card back at once, saying why, when the work it waits on merged in two projects", async () => {
+    const h = shop();
+    h.merge("fix", "Fix the negative reading");
+    padMerge(h, "runner", "Ship the reading runner");
+    const step = putOffStep(h, ["fix", "runner"]);
+    h.tasks.updateFields(step, { sideEffect: true, moment: "tag" }, "firstmate");
+    h.tag("v0.8.17");
+    await lookAndSweep(h);
+    expect(shownCard(h, step)?.body).toContain(
+      "Ship the reading runner merged in pad and the rest of the work in shop, so no one tag will hold all of it.",
     );
     expect(shownCard(h, step)?.body).not.toContain("holds the work this step waited for");
   });

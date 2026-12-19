@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "You said";
 "cardReplyHint" = "anything to add?";
 "cardRequiredActionCrewBrowser" = "Do it in the crew's browser";
+"cardRequiredActionMergedApart" = "%3$@ merged in %1$@ and the rest of the work in %2$@, so no one tag will hold all of it.";
 "cardRequiredActionNothingMerged" = "%1$@ closed without merging, so no tag will hold its work.";
 "cardRequiredActionTagFound" = "%1$@ holds the work this step waited for.";
 "cardRequiredActionTerminalClosed" = "Nothing ran: the terminal closed before you pressed Return.";
@@ -7607,6 +7608,8 @@
 "taskQueueWaitSince" = "%2$@ · since %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · start of wait not recorded";
 "taskQueueWaitTag" = "Waiting for a tag holding %1$@";
+"taskQueueWaitTagApart" = "Cannot start by itself: no one tag holds work merged in more than one project (%1$@; the rest in %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ in %1$@";
 "taskRecordCrashHeldGuidance" = "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.";
 "taskRecordCrashHeldNote" = "Held, not carried on, because the app stopped unexpectedly twice during its turn.";
 "taskRecordCrewRefusedNote" = "Your first mate read this task's report as %1$@ refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.";

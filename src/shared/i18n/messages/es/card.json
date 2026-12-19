@@ -577,6 +577,7 @@
   "cardRecordYouSaid": "Dijiste",
   "cardReplyHint": "¿algo que agregar?",
   "cardRequiredActionCrewBrowser": "Hacerlo en el navegador de la tripulación",
+  "cardRequiredActionMergedApart": "{task} se fusionó en {project} y el resto del trabajo en {rest}, así que ningún tag contendrá todo.",
   "cardRequiredActionNothingMerged": "{task} se cerró sin fusionarse, así que ningún tag contendrá su trabajo.",
   "cardRequiredActionTagFound": "El tag {tag} contiene el trabajo que esperaba este paso.",
   "cardRequiredActionTerminalClosed": "No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.",

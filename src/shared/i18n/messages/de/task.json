@@ -94,6 +94,8 @@
   "taskQueueWaitSince": "{wait} · seit {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · Beginn der Wartezeit nicht erfasst",
   "taskQueueWaitTag": "Wartet auf ein Tag, das {tasks} enthält",
+  "taskQueueWaitTagApart": "Kann nicht von selbst starten: Kein einzelnes Tag enthält Arbeit, die in mehr als einem Projekt zusammengeführt wurde ({apart}; der Rest in {project})",
+  "taskQueueWaitTagApartIn": "{tasks} in {project}",
   "taskRecordCrashHeldGuidance": "Vielleicht hat genau dieser Zug die App zum Absturz gebracht, deshalb führt die App ihn nicht mehr aus und behält seine Nachricht. Dein erster Offizier entscheidet, ob er sie lenkt, in einem neuen Gespräch neu startet oder zu einem anderen Modell verschiebt.",
   "taskRecordCrashHeldNote": "Angehalten statt fortgesetzt, weil die App während ihres Zugs zweimal unerwartet beendet wurde.",
   "taskRecordCrewRefusedNote": "Dein erster Offizier hat den Bericht dieser Aufgabe als Ablehnung ihres Kontos durch {provider} gelesen. Dieses Konto übernimmt keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt.",

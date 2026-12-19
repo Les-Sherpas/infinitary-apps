@@ -10,6 +10,7 @@ import {
 } from "@shared/terminalStep";
 import type { CardStore } from "../storage/cardStore";
 import { stepWaits } from "../tasks/stepWaits";
+import type { ProjectShares } from "../tasks/tagProjects";
 import type { TaskService } from "../tasks/taskService";
 import { escapeCardText } from "./cardText";
 
@@ -24,9 +25,14 @@ export type RequiredActionProvenance = {
   waitingOn?: (taskId: string) => string[];
   /**
    * How the step's tag wait ended (docs/required-actions.md, "A step's waits"): the tag found
-   * holding the work it waited for, or the titles of the waits no tag will hold.
+   * holding the work it waited for, the titles of the waits no tag will hold, or for work
+   * merged in more than one project each title merged apart from the rest (`projectShares`).
    */
-  waitEnded?: (taskId: string) => { tag?: string; unmerged?: string[] };
+  waitEnded?: (taskId: string) => {
+    tag?: string;
+    unmerged?: string[];
+    apart?: { task: string; project: string; rest: string }[];
+  };
   /** A computer's name by the id a terminal step names it with; absent, the card shows the id. */
   computerName?: (id: string) => string;
   /**
@@ -48,6 +54,7 @@ export function requiredActionProvenance(
       return {
         ...(waits.tag ? { tag: waits.tag } : {}),
         ...(waits.unmerged ? { unmerged: waits.unmerged.map((wait) => wait.title) } : {}),
+        ...(waits.projects ? { apart: apartLines(waits.projects) } : {}),
       };
     },
     computerName: (id) => tasks.delivery.terminalComputers.name(id),
@@ -60,6 +67,13 @@ export function requiredActionProvenance(
         }
       : {}),
   };
+}
+
+/** Each wait merged apart from the project holding the most merges, the first share (`projectShares`). */
+function apartLines([rest, ...apart]: ProjectShares) {
+  return apart.flatMap((share) =>
+    share.merged.map((task) => ({ task: task.title, project: share.project, rest: rest.project })),
+  );
 }
 
 /**
@@ -132,6 +146,9 @@ export function requiredActionCard(
         .map(
           (title) => `<p>${saidMark(said("cardRequiredActionNothingMerged", { task: title }))}</p>`,
         )
+        .join("") +
+      (ended?.apart ?? [])
+        .map((apart) => `<p>${saidMark(said("cardRequiredActionMergedApart", apart))}</p>`)
         .join("") +
       requirements
         .map(

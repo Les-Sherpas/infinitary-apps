@@ -96,6 +96,8 @@
   "taskQueueWaitSince": "{wait} · depuis {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · début de l’attente non enregistré",
   "taskQueueWaitTag": "Attend un tag qui contienne {tasks}",
+  "taskQueueWaitTagApart": "Ne peut pas démarrer d’elle-même : aucun tag ne contient à lui seul un travail fusionné dans plus d’un projet ({apart} ; le reste dans {project})",
+  "taskQueueWaitTagApartIn": "{tasks} dans {project}",
   "taskRecordCrashHeldGuidance": "Son tour est peut-être ce qui a fait tomber l'app : l'app a donc cessé de l'exécuter et garde son message. Votre second choisit s'il faut l'orienter, la relancer dans une nouvelle conversation ou la déplacer vers un autre modèle.",
   "taskRecordCrashHeldNote": "Retenue au lieu de reprendre, car l'app s'est arrêtée de façon inattendue deux fois pendant son tour.",
   "taskRecordCrewRefusedNote": "Votre second a lu le rapport de cette tâche comme un refus de son compte par {provider}. Ce compte ne prend aucun nouveau travail de l’équipage, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas.",

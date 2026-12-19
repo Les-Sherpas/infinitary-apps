@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "قلت";
 "cardReplyHint" = "هل من إضافة؟";
 "cardRequiredActionCrewBrowser" = "نفّذها في متصفح الطاقم";
+"cardRequiredActionMergedApart" = "دُمجت %3$@ في %1$@ ودُمج باقي العمل في %2$@، لذا لن يتضمن وسم واحد العمل كله.";
 "cardRequiredActionNothingMerged" = "أُغلقت %1$@ دون دمج، لذا لن يتضمن أي وسم عملها.";
 "cardRequiredActionTagFound" = "يتضمن الوسم %1$@ العمل الذي انتظرته هذه الخطوة.";
 "cardRequiredActionTerminalClosed" = "لم يعمل شيء: أُغلقت الطرفية قبل أن تضغط Return.";
@@ -7607,6 +7608,8 @@
 "taskQueueWaitSince" = "%2$@ · منذ %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · لم يُسجَّل بدء الانتظار";
 "taskQueueWaitTag" = "بانتظار وسم يتضمن %1$@";
+"taskQueueWaitTagApart" = "لا يمكن أن تبدأ من تلقاء نفسها: لا يتضمن وسم واحد عملًا دُمج في أكثر من مشروع (%1$@؛ والباقي في %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ في %1$@";
 "taskRecordCrashHeldGuidance" = "قد يكون دورها هو ما أوقف التطبيق، لذا توقّف التطبيق عن تشغيله ويحتفظ برسالتها. يختار نائب القبطان الآن بين توجيهها أو إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.";
 "taskRecordCrashHeldNote" = "موقوفة ولم تُستأنف، لأن التطبيق توقّف فجأة مرتين أثناء دورها.";
 "taskRecordCrewRefusedNote" = "قرأ نائب القبطان تقرير هذه المهمة على أنه رفض من %1$@ لحسابها. لن يبدأ أي عمل جديد للطاقم على ذلك الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه.";

@@ -92,6 +92,8 @@
   "taskQueueWaitSince": "{wait} · từ {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · chưa ghi nhận thời điểm bắt đầu chờ",
   "taskQueueWaitTag": "Đang chờ một tag chứa {tasks}",
+  "taskQueueWaitTagApart": "Không thể tự khởi chạy: không tag nào chứa được công việc đã gộp ở nhiều dự án ({apart}; phần còn lại ở {project})",
+  "taskQueueWaitTagApartIn": "{tasks} ở {project}",
   "taskRecordCrashHeldGuidance": "Có thể chính lượt này đã làm ứng dụng dừng, nên ứng dụng ngừng chạy lượt đó và giữ lại tin nhắn. Thuyền phó của bạn đang chọn giữa việc định hướng, khởi động lại trong một cuộc trò chuyện mới hoặc chuyển sang mô hình khác.",
   "taskRecordCrashHeldNote": "Đang giữ lại thay vì tiếp tục, vì ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ.",
   "taskRecordCrewRefusedNote": "Thuyền phó của bạn đọc báo cáo của tác vụ này là {provider} từ chối tài khoản của nó. Tài khoản đó không nhận công việc mới của thủy thủ đoàn, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó.",

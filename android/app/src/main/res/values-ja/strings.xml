@@ -1187,6 +1187,7 @@
     <string name="cardRecordYouSaid">あなたの発言</string>
     <string name="cardReplyHint">補足があれば</string>
     <string name="cardRequiredActionCrewBrowser">乗組員のブラウザーで行う</string>
+    <string name="cardRequiredActionMergedApart">%3$s は %1$s に、残りの作業は %2$s にマージされたため、すべてを含むタグはできません。</string>
     <string name="cardRequiredActionNothingMerged">%1$s はマージされずに閉じたため、その作業を含むタグはできません。</string>
     <string name="cardRequiredActionTagFound">タグ %1$s に、このステップが待っていた作業が含まれています。</string>
     <string name="cardRequiredActionTerminalClosed">何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。</string>
@@ -8432,6 +8433,8 @@
     <string name="taskQueueWaitSince">%2$s · %1$s から</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · 待機開始時刻は記録されていません</string>
     <string name="taskQueueWaitTag">%1$s を含むタグ待ち</string>
+    <string name="taskQueueWaitTagApart">自動では開始できません。複数のプロジェクトにマージされた作業をすべて含むタグはありません（%1$s、残りは %2$s）</string>
+    <string name="taskQueueWaitTagApartIn">%2$s は %1$s</string>
     <string name="taskRecordCrashHeldGuidance">このターンがアプリを停止させた可能性があるため、アプリはターンの実行をやめ、メッセージを保持しています。一等航海士が、指示を送るか、新しい会話で再開するか、別のモデルに移すかを選んでいます。</string>
     <string name="taskRecordCrashHeldNote">このタスクのターン中にアプリが予期せず2回停止したため、続行せずに保留しています。</string>
     <string name="taskRecordCrewRefusedNote">一等航海士はこのタスクの報告を %1$s によるアカウントの拒否と読み取りました。再開するまで、そのアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。</string>

@@ -519,6 +519,7 @@
   "cardRecordYouSaid": "你說了",
   "cardReplyHint": "還有要補充的嗎？",
   "cardRequiredActionCrewBrowser": "在船員的瀏覽器中完成",
+  "cardRequiredActionMergedApart": "{task} 合併到了 {project}，其餘工作合併到了 {rest}，因此不會有一個標籤包含全部工作。",
   "cardRequiredActionNothingMerged": "{task} 未合併就已關閉，因此不會有標籤包含它的工作。",
   "cardRequiredActionTagFound": "標籤 {tag} 已包含此步驟等待的工作。",
   "cardRequiredActionTerminalClosed": "什麼都沒有執行：在你按下 Return 鍵之前終端機已關閉。",

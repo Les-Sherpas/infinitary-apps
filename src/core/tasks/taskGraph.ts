@@ -10,7 +10,8 @@ import type { MergeAuthorization, TaskRecord, TaskStatus } from "../storage/task
 import type { TaskReference, TaskReferenceKind } from "../storage/taskReferenceStore";
 import { baselineStands } from "./dependencyWaits";
 import { holdingWaits } from "./holdingWaits";
-import { gateAfterEventWait } from "./queueWait";
+import { type FirstmateGo, gateAfterEventWait } from "./queueWait";
+import { projectShares, type UntaggedWaits } from "./tagProjects";
 import { TaskService } from "./taskService";
 import { keyOrId, type TaskWriter, withShapeKey } from "./taskWriter";
 import { liveWaitCycle, waitCycleWords } from "./waitCycles";
@@ -944,6 +945,14 @@ export class TaskGraph {
     });
   }
 
+  /** Open, unheld, when-ready tag-moment work merged in more than one project: one wake each. */
+  listMergedApart() {
+    return this.writer.store.listReady().flatMap((record) => {
+      const untagged = this.untaggedWaits(record);
+      return untagged && "projects" in untagged ? [{ record, projects: untagged.projects }] : [];
+    });
+  }
+
   /**
    * A side-effect task's wait whose answer carries on in other work moves to
    * that work (docs/task-graph.md, "A side-effect task"): each wait that
@@ -1033,13 +1042,15 @@ export class TaskGraph {
   }
 
   /**
-   * Why only a start of the first mate's own begins this open work, though
-   * nothing it waits on is unfinished: a side-effect task's waits closed
-   * with nothing merged, or a wait on an answered plan whose parts have not
-   * taken it. Undefined when neither holds it.
+   * Why only the first mate begins this open work, though nothing it waits on
+   * is unfinished: a side-effect task's waits closed with nothing merged, a
+   * wait on an answered plan whose parts have not taken it, or tag-moment work
+   * merged in more than one project (`untaggedWaits`). Undefined when none holds it.
    */
-  awaitsFirstmateGo(record: TaskRecord): "nothing-merged" | "plan-parts" | undefined {
+  awaitsFirstmateGo(record: TaskRecord): FirstmateGo | undefined {
     if (this.nothingMerged(record) !== undefined) return "nothing-merged";
+    const untagged = this.untaggedWaits(record);
+    if (untagged && "projects" in untagged) return untagged;
     return this.awaitingPlanParts(record).length > 0 ? "plan-parts" : undefined;
   }
 
@@ -1214,7 +1225,7 @@ export class TaskGraph {
    * sweep then starts work, and a step only shows its card. `untaggedClears`
    * lets waits no tag will ever hold (`untaggedWaits`) stand in for the waits
    * and the tag, as a step's card shows them for the captain to decide where
-   * the ready query leaves them to the first mate (`nothingMerged`,
+   * the ready query leaves them to the first mate (`awaitsFirstmateGo`,
    * `listDeadBlocked`); the gate still holds.
    */
   waitsClear(record: TaskRecord, read: { kept?: KeptTag; untaggedClears?: boolean } = {}): boolean {
@@ -1243,17 +1254,20 @@ export class TaskGraph {
   }
 
   /**
-   * The waits no tag will ever hold, for tag-moment work whose every wait
-   * closed: each dropped one, or all of them when none merged work.
-   * Undefined for any other task, or while a wait is still live.
+   * Why no tag will ever hold tag-moment work whose every wait closed: each dropped
+   * wait, all of them when none merged, or each project's share of work merged in
+   * more than one. Undefined for any other task, or while a wait is still live.
    */
-  untaggedWaits(record: TaskRecord): TaskRecord[] | undefined {
+  untaggedWaits(record: TaskRecord): UntaggedWaits | undefined {
     if (!TaskGraph.startsAtTag(record)) return undefined;
     const waits = this.blockers(record.id);
     if (waits.some((wait) => TaskService.blockerHoldsClose(wait))) return undefined;
     const dropped = waits.filter((wait) => wait.status === "dropped");
-    if (dropped.length) return dropped;
-    return this.mergedWaits(record).length === 0 ? waits : undefined;
+    if (dropped.length) return { unmerged: dropped };
+    const merged = this.mergedWaits(record);
+    if (merged.length === 0) return { unmerged: waits };
+    const projects = projectShares(merged, record.repoId, (id) => this.tasks.repoOf(id)?.name);
+    return projects && { projects };
   }
 
   private tagHeld(

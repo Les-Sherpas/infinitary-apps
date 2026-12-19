@@ -7,6 +7,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
 import { savedStartNotice } from "./roomRetry";
+import type { ProjectShares } from "./tagProjects";
 import { type CrewFilingState, crewFilingWaitWords, waitedTaskWords } from "./taskWaits";
 
 /**
@@ -93,18 +94,22 @@ function sinceWords(since: number): string {
   return sinceFormat.format.format(since);
 }
 
+/**
+ * Why only the first mate begins open work though nothing it waits on is
+ * unfinished (`TaskGraph.awaitsFirstmateGo`): a side-effect task's waits closed
+ * with nothing merged, an answered plan's parts have not taken its wait, or its
+ * tag-moment waits merged in more than one project, each project's share.
+ */
+export type FirstmateGo = "nothing-merged" | "plan-parts" | { projects: ProjectShares };
+
 /** A start wait reads typed sources only. No scheduler decision or cached readiness. */
 export function queueWaitOf(
   record: TaskRecord,
   blockers: readonly TaskRecord[],
   links: readonly { fromId: string; toId: string; type: string; createdAt: number }[],
   parts: readonly TaskRecord[] = [],
-  /**
-   * The ready sweep leaves it for a start of the first mate's own
-   * (`TaskGraph.awaitsFirstmateGo`): a side-effect task whose every wait
-   * closed with nothing merged, or work waiting on an answered plan's parts.
-   */
-  awaitsGo: boolean | "nothing-merged" | "plan-parts" = false,
+  /** The ready sweep leaves it for a start of the first mate's own (`FirstmateGo`). */
+  awaitsGo: boolean | FirstmateGo = false,
   /**
    * The merged work a tag-moment side-effect task still waits on a tag to
    * hold (`TaskGraph.awaitingTag`).
@@ -152,8 +157,19 @@ export function queueWaitOf(
   // merged waits or parts that no tag holds yet (docs/task-graph.md, "A side-effect task").
   if (untagged.length) {
     const merged = untagged.map((task) => task.closedAt);
+    const keys = (tasks: readonly TaskRecord[]) => formatList(tasks.map((t) => t.key || t.id));
+    const [rest, ...apart] = typeof awaitsGo === "object" ? awaitsGo.projects : [];
     return dated(
-      m.taskQueueWaitTag({ tasks: formatList(untagged.map((task) => task.key || task.id)) }),
+      rest
+        ? m.taskQueueWaitTagApart({
+            apart: formatList(
+              apart.map((share) =>
+                m.taskQueueWaitTagApartIn({ tasks: keys(share.merged), project: share.project }),
+              ),
+            ),
+            project: rest.project,
+          })
+        : m.taskQueueWaitTag({ tasks: keys(untagged) }),
       merged.every((at) => at != null) ? Math.max(...(merged as number[])) : undefined,
     );
   }
