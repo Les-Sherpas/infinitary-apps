@@ -26,6 +26,24 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
     ],
   },
+  // These Settings owners sit an extra import behind the built-in panel registration.
+  {
+    owns: (path) =>
+      path === "src/renderer/src/settings/IntegrationActions.tsx" ||
+      path === "src/renderer/src/settings/IntegrationInbox.tsx" ||
+      path === "src/renderer/src/settings/IntegrationKeys.tsx" ||
+      path === "src/renderer/src/settings/IntegrationSignInAsides.tsx",
+    readers: [
+      "src/renderer/src/personal/personalPlugins.test.ts",
+      "src/renderer/src/plugins/builtin/index.test.ts",
+      "src/renderer/src/plugins/panelMounts.test.ts",
+      "src/renderer/src/settings/SettingsScreen.test.tsx",
+      "src/renderer/src/settings/placeWords.test.ts",
+      "tests/browser/record-activity-ages.test.ts",
+      "tests/browser/record-card-kinds.test.ts",
+      "tests/settings-place-coverage.test.ts",
+    ],
+  },
   // The moves to another computer split out of `TaskMoves`, which only taskMoves.ts
   // imports: the tests an edit to that code selected while it lived there.
   {

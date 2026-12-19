@@ -906,6 +906,28 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], read, root)).toEqual([]);
   });
 
+  // The Integrations settings split keeps the tab's existing readers selected for each owner.
+  it("retains the Integrations settings readers when an extracted owner changes", () => {
+    const read = directUnitReach(
+      ["src/renderer/src/settings/IntegrationsTab.tsx"],
+      unitFiles(root),
+      root,
+    ).filter((file) => file !== "tests/unit-reach.test.ts");
+    expect(read).toContain("src/renderer/src/settings/SettingsScreen.test.tsx");
+    for (const owner of [
+      "src/renderer/src/settings/IntegrationActions.tsx",
+      "src/renderer/src/settings/IntegrationInbox.tsx",
+      "src/renderer/src/settings/IntegrationKeys.tsx",
+      "src/renderer/src/settings/IntegrationSignInAsides.tsx",
+    ]) {
+      expect(directUnitReach([owner], read, root), owner).toEqual(read);
+      const { run, elsewhere } = selectLinuxReach([owner], root);
+      expect([...run, ...elsewhere.map(({ file }) => file)], owner).toEqual(
+        expect.arrayContaining(read),
+      );
+    }
+  });
+
   // docs/testing.md, "What a task branch requests": an owner split out of services.ts selects every
   // test a change to services.ts selects, though only services.ts imports it.
   it("keeps the core-boot tests selected for the owners split out of services.ts", () => {
