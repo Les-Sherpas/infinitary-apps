@@ -665,6 +665,14 @@ jobs:
       # the test's own process is not. It holds at most about 600 MiB.
       - name: Hold task programs under the crew job's memory limit
         run: pnpm exec vitest run src/core/placed/windowsCrew.integration.test.ts
+      # A task's background job stopped by its id, by its task's end and by
+      # the app's quit (docs/heavy-runs.md, "Cancelling a run"): the real job
+      # manager and load wrapper under Git Bash, whose heavy run starts two
+      # disposable sleepers, read from Windows' own process list afterwards.
+      # It writes only throwaway folders under the runner account's temporary
+      # folder and ends every program it starts.
+      - name: Stop a task's background job and its heavy run on Windows
+        run: pnpm exec vitest run src/core/jobs/jobStop.integration.test.ts
       # The stay-awake hold in a real Electron, read from Windows' own list
       # of what keeps it awake (docs/helper.md, "Staying awake while it
       # works"), which only an administrator may read, as the hosted
