@@ -1074,8 +1074,8 @@ export class TaskPlacement {
     const device = record.deviceId;
     const subject = this.waitSubject(record);
     // An Automatic task held on another computer's own sign-in is not bound
-    // to it: starting elsewhere ends that wait unsaid, so the next wait for
-    // that sign-in raises its card again.
+    // to it: starting elsewhere ends that wait unsaid, so a later start
+    // there is not said as the end of that wait.
     for (const [key, wait] of [...this.placedWaits])
       if (
         wait.on === "forge" &&
