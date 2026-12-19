@@ -5,9 +5,12 @@
       "kind": "improvement",
       "area": "tasks",
       "title": "Your task list updates faster when you have thousands of tasks",
-      "body": "Your task list no longer carries each task's goal or its change's full history. Both load when you open a task, so every update to the list sends about a quarter of the data it did. Your phone and tablet show the same rows and records as before.",
+      "body": "Your task list no longer carries each task's goal or its change's full history. Both load when you open a task, so every update to the list sends much less data. Your phone and tablet show the same rows and records as before.",
       "noPicture": "Nothing on screen changes; the list sends less data behind the same rows.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "No docs site page describes what the task list sends behind its rows, and every view shows the same as before."
     }
   ]
 }
