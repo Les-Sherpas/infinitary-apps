@@ -60,6 +60,7 @@ import {
   parseRepairAssessment,
   standingAuthorization,
 } from "./mergeAuthorization";
+import { fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
 import { earlierHistory, isCaptainAnswer, reviewHistory } from "./reviewHistory";
@@ -1065,7 +1066,17 @@ export class Reviews {
           history,
           round: this.roundsOf(builder),
         },
-        once: `review-fix:${task.id}:${sha}:${typed.revision}`,
+        once: fixOnce(
+          task.id,
+          sha,
+          typed.revision,
+          // The verdict as recorded names this handoff: a later typed review
+          // at this version reads it to refuse the same fix again (#2120).
+          this.options.tasks
+            .get(builder.id)
+            ?.delivery?.liveValidation?.reviews.findLast((entry) => entry.reviewer === task.id)
+            ?.at ?? at,
+        ),
       });
     // A finding for the captain goes back to the reviewer that read the
     // change, which puts it to them on its own card (INF-4338's direction

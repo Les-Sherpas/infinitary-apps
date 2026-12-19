@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "review-finding-sent-once",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A careful review no longer hands the same finding back again and again",
+      "body": "When a crewmate answers a careful review's finding without changing its work, the reviewer now hands that finding over as a fix only once at that version. If the reviewer still holds it, it comes to you as a question on the reviewer's card instead of going back to the crewmate. Before, the same unchanged finding could go back and forth many times.",
+      "noPicture": "No screen changes: the change limits how often a review sends the same fix back.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
