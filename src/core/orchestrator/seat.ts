@@ -347,8 +347,8 @@ export type SeatSessionInput = {
  * text and the tools seat's prompt, less the command tool's text and the
  * prompt that lists the commands (`seatCommandsNote`). `typed` is read from
  * the tools a seat served tools is built with, never the commands' own: those
- * name each other as commands and add the project reads a tools seat lacks,
- * so counting them would put the point below where a tools seat summarizes.
+ * add the project reads a tools seat lacks and leave out its `read_more`, so
+ * counting them would put the point below where a tools seat summarizes.
  */
 export function seatUnservedToolTokens(
   backend: SeatBackend,
