@@ -240,11 +240,18 @@ struct PhoneShareSheet: View {
     }
 
     private func nameEnded() {
-        guard var next = choices, (next.name ?? "") != name else { return }
-        next.name = name.isEmpty ? nil : name
+        guard let next = typedChoices(), next != choices else { return }
         choices = next
         if link != nil { dirty = true }
         Task { await build(next) }
+    }
+
+    /// The name field writes into the choices only when it loses focus, and pressing Create link or Update link takes
+    /// no focus, so both read the typed name from here.
+    private func typedChoices() -> PhoneShareChoices? {
+        guard var next = choices else { return nil }
+        next.name = name.isEmpty ? nil : name
+        return next
     }
 
     /// A card revised while the sheet was open: the computer refused to send what the author has not seen, so the page is
@@ -255,7 +262,8 @@ struct PhoneShareSheet: View {
     }
 
     private func create() {
-        guard let choices else { return }
+        guard let choices = typedChoices() else { return }
+        self.choices = choices
         busy = true; refusal = nil
         let from = createFrame
         Task {
@@ -270,7 +278,8 @@ struct PhoneShareSheet: View {
     }
 
     private func update(_ current: PhoneCardLink) {
-        guard let choices else { return }
+        guard let choices = typedChoices() else { return }
+        self.choices = choices
         busy = true; refusal = nil
         Task {
             switch await session.updateCardLink(current.id, choices: choices, look: look(seen: preview?.digest)) {
