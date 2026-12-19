@@ -175,6 +175,7 @@ const isolatedUnit = [
   "src/core/pi/customApiHomeAccounts.test.ts",
   "src/core/pi/customApiHomeChecks.test.ts",
   "src/core/pi/customApiListedReasoningOwner.test.ts",
+  "src/core/pi/customApiMixedStrictTools.test.ts",
   "src/core/pi/customApiParallelChecks.test.ts",
   "src/core/pi/customApiRefusedProfileOwner.test.ts",
   "src/core/pi/customApiThinkingReplaySession.test.ts",

@@ -400,6 +400,12 @@ export function customPiModel(input: {
     ...(sampled?.samplingParamsByThinkingLevel
       ? { samplingParamsByThinkingLevel: structuredClone(sampled.samplingParamsByThinkingLevel) }
       : {}),
+    // A profile's strict-tool flag never reaches a custom address. Pi marks
+    // only the tools that prefer strict sampling (read, edit, write) strict and
+    // every other tool non-strict, so each crew request mixes both, which some
+    // routers refuse ("Cannot use strict tool with non-strict tool in the same
+    // request"). Forced here, not in the saved snapshot, so connections saved
+    // earlier need no new Save.
     compat:
       input.protocol === "anthropic-messages"
         ? {
@@ -413,12 +419,14 @@ export function customPiModel(input: {
               supportsStore: false,
               supportsUsageInStreaming: true,
               supportsFinishReason: true,
+              supportsStrictMode: false,
               supportsOpenAIGrammarTools: false,
               sendSessionAffinityHeaders: false,
             }
           : {
               ...(input.capabilities ? compat : responsesPolicy),
               supportsMaxOutputTokens: true,
+              supportsStrictMode: false,
               supportsAdditionalTools: false,
               supportsToolSearch: false,
               supportsOpenAIGrammarTools: false,

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "custom-connection-no-strict-tools",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Custom connections no longer fail every crew turn on routers that refuse mixed strict tools",
+      "body": "A custom Chat Completions or Responses connection saved with a reasoning profile, such as an OpenRouter line picked for a model on another router, could pass its check and then fail every crew turn with \"Cannot use strict tool with non-strict tool in the same request\". Requests to a custom connection now never mark tools strict, so those turns finish. Connections you saved before are fixed too, with no new Save.",
+      "noPicture": "The fix changes what a custom connection sends to its server, not how any view looks.",
+      "noDocsSite": "No docs site page describes which tool fields a custom connection sends.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
