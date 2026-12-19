@@ -1,3 +1,5 @@
+import { inLanguage } from "./i18n/current.ts";
+import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 import type { Slot } from "./modelSlots.ts";
 
@@ -37,29 +39,23 @@ export function levelWordInSentence(slot: Slot): string {
   return `${word.charAt(0).toLocaleLowerCase()}${word.slice(1)}`;
 }
 
-/** A level's word inside an English sentence. */
-const LEVEL_NAME: Record<Slot, string> = {
-  premium: "on demand",
-  high: "hard",
-  medium: "normal",
-  low: "simple",
-};
-
+/**
+ * A level's word inside an English sentence - on demand, hard, normal,
+ * simple - read from the catalog's English label, so a renamed label renames
+ * the sentences too.
+ */
 export function levelName(slot: Slot): string {
-  return LEVEL_NAME[slot];
+  return inLanguage(SOURCE_LANGUAGE, () => levelWordInSentence(slot));
 }
 
 export function levelModels(slot: Slot): string {
-  return slot === "premium" ? "on demand models" : `models for ${LEVEL_NAME[slot]} tasks`;
+  const name = levelName(slot);
+  return slot === "premium" ? `${name} models` : `models for ${name} tasks`;
 }
 
 export function levelModel(slot: Slot): string {
-  return slot === "premium" ? "an on demand model" : `a model for ${LEVEL_NAME[slot]} tasks`;
-}
-
-/** A task at a level inside an English sentence: "a hard task", "an on demand task". */
-export function levelTask(slot: Slot): string {
-  return `${slot === "premium" ? "an" : "a"} ${LEVEL_NAME[slot]} task`;
+  const name = levelName(slot);
+  return slot === "premium" ? `an ${name} model` : `a model for ${name} tasks`;
 }
 
 /**
@@ -68,7 +64,7 @@ export function levelTask(slot: Slot): string {
  * an on demand task is one the captain asked an on demand model for.
  */
 export function levelList(slots: readonly Slot[]): string {
-  const names = BOARD_ORDER.filter((slot) => slots.includes(slot)).map((slot) => LEVEL_NAME[slot]);
+  const names = BOARD_ORDER.filter((slot) => slots.includes(slot)).map(levelName);
   return names.length === 0 ? "" : `${joined(names)} tasks`;
 }
 
@@ -83,6 +79,5 @@ function joined(words: readonly string[]): string {
  * says matches the screen.
  */
 export function levelForFirstmate(slot: Slot): string {
-  const name = LEVEL_NAME[slot];
-  return `${slot} (${name.charAt(0).toUpperCase()}${name.slice(1)})`;
+  return `${slot} (${inLanguage(SOURCE_LANGUAGE, () => levelWord(slot))})`;
 }

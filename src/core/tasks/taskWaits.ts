@@ -1,8 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
-import { levelModel, levelModels } from "@shared/levelWords";
-import { providerLabel, slotSchema } from "@shared/modelSlots";
+import { levelName } from "@shared/levelWords";
+import { providerLabel, type Slot, slotSchema } from "@shared/modelSlots";
 import type { CrewStop } from "@shared/tasks";
-import type { LevelWaitCause } from "@shared/taskHold";
 import type { TaskWait } from "@shared/taskWaits";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -36,20 +35,14 @@ export function waitedTaskWords(
 }
 
 /**
- * The models a level gate waits for, in the captain's words ("an on demand
- * model", "a model for hard tasks"), never the saved level a gate's ref
- * names; a ref no level reads keeps its own word.
+ * The level a level gate waits for, read from its ref (`bucket:high`), so
+ * its wait names the level in the captain's words, never the saved value.
+ * A bucket ref no level reads, which intake refuses, names none.
  */
-export function levelGateModel(level: string): string {
-  const slot = slotSchema.safeParse(level);
-  return slot.success ? levelModel(slot.data) : `a ${level} model`;
-}
-
-function levelWaitLabel(level: string, cause: LevelWaitCause | undefined): string {
-  if (cause === "pictures") return `${levelGateModel(level)} that reads pictures`;
-  if (cause === "empty") return levelGateModel(level);
-  const slot = slotSchema.safeParse(level);
-  return `allowance for ${slot.success ? levelModels(slot.data) : `${level} models`}`;
+export function gateLevel(ref: string | undefined): Slot | undefined {
+  if (!ref?.startsWith("bucket:")) return undefined;
+  const level = slotSchema.safeParse(ref.slice("bucket:".length));
+  return level.success ? level.data : undefined;
 }
 
 /**
@@ -143,17 +136,19 @@ export function taskWaitsOf(input: {
         ? { next: { kind: "reset" as const, at: hold.resetsAt } }
         : {}),
     });
-  else if (gate?.kind === "quota-reset")
+  else if (gate?.kind === "quota-reset") {
+    const level = gateLevel(gate.ref);
     waits.push({
       id: "allowance",
       kind: "allowance",
-      label: gate.ref?.startsWith("bucket:")
-        ? levelWaitLabel(gate.ref.slice("bucket:".length), gate.cause)
+      label: level
+        ? `${levelName(level)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " allowance"}`
         : `${gate.ref ? providerLabel(gate.ref) : "Plan"} allowance`,
       ...(record.shape?.start_wait_since?.gate !== undefined
         ? { since: record.shape.start_wait_since.gate }
         : {}),
     });
+  }
   if (
     record.backlogSince == null &&
     gate?.kind === "at-time" &&

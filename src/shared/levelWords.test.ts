@@ -51,7 +51,10 @@ describe("the level the person asks for", () => {
     const spoken = CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag));
     expect(Object.keys(onDemand).sort()).toEqual([...spoken].sort());
     for (const tag of spoken)
-      expect(inLanguage(tag, () => levelWord("premium")), tag).toBe(onDemand[tag]);
+      expect(
+        inLanguage(tag, () => levelWord("premium")),
+        tag,
+      ).toBe(onDemand[tag]);
   });
 
   it("keeps a noun's capital inside a sentence, as German's Auf Abruf does", () => {
