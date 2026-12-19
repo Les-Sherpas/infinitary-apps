@@ -672,10 +672,6 @@ export class LoadLine {
     if (this.held.length) this.reconsider();
   }
 
-  private diskShort(taskId: string): number | undefined {
-    return this.disk.short(taskId, this.now());
-  }
-
   /** Live declared command groups, including ones awaiting admission; no resource sampling. */
   taskIds(): string[] {
     return [...new Set(this.held.map((held) => held.taskId))];
@@ -698,7 +694,9 @@ export class LoadLine {
       return priority === NORMAL_PRIORITY ? {} : { priority };
     };
     const diskOf = (held: Held) => {
-      const free = this.options.overridden?.(held.taskId) ? undefined : this.diskShort(held.taskId);
+      const free = this.options.overridden?.(held.taskId)
+        ? undefined
+        : this.disk.short(held.taskId, this.now());
       return free === undefined ? {} : { diskFreeBytes: free };
     };
     return {
@@ -1319,18 +1317,12 @@ export class LoadLine {
     for (const held of order) {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
       const overridden = this.options.overridden?.(held.taskId) === true;
-      // A disk-held run keeps its place and holds back no run on another volume; it
-      // starts in this same order once its disk reads above the floor again.
-      const diskFree = overridden ? undefined : this.diskShort(held.taskId);
-      if (diskFree !== undefined) {
+      // A disk-held run keeps its place, holds back no other run and starts in this order once its disk reads more.
+      const diskFreeBytes = overridden ? undefined : this.disk.short(held.taskId, this.now());
+      if (diskFreeBytes !== undefined) {
         diskHeld.add(held.id);
         if (!this.diskHeld.has(held.id))
-          entries.push({
-            event: "blocked",
-            taskId: held.taskId,
-            hold: held.id,
-            diskFreeBytes: diskFree,
-          });
+          entries.push({ event: "blocked", taskId: held.taskId, hold: held.id, diskFreeBytes });
         continue;
       }
       const measured =
