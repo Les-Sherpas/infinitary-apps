@@ -61,12 +61,14 @@ describe("command search's list", () => {
     expect(ids(false)).toEqual([]);
   });
 
-  // INF-1690's accepted answer: no Secrets tab, and so no Open Secrets, until storage is enabled.
-  it("lists Open Secrets only where this build keeps protected storage", () => {
-    const ids = (secrets: boolean) =>
-      commandRows("open secrets", () => null, DEFAULT_BINDINGS, { secrets }).map((row) => row.id);
-    expect(ids(true)).toEqual(["settings.secrets"]);
-    expect(ids(false)).toEqual([]);
+  // INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites": Open
+  // Secrets follows the tab, which a computer without protected storage offers for its sites.
+  it("lists Open Secrets only where this window offers the Secrets tab", () => {
+    const ids = (sections: { secrets: boolean; secretsTab: boolean }) =>
+      commandRows("open secrets", () => null, DEFAULT_BINDINGS, sections).map((row) => row.id);
+    expect(ids({ secrets: true, secretsTab: true })).toEqual(["settings.secrets"]);
+    expect(ids({ secrets: false, secretsTab: true })).toEqual(["settings.secrets"]);
+    expect(ids({ secrets: false, secretsTab: false })).toEqual([]);
   });
 
   it("lists a command that acts in Devices only where this build offers Devices", () => {

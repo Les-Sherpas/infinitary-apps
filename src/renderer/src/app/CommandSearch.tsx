@@ -128,6 +128,7 @@ function SearchPanel({
         {
           devices: shell.devicesShown,
           secrets: shell.secretsShown,
+          secretsTab: shell.secretsShown || shell.secretsSitesOnly,
           calls: shell.callsShown,
           browserDisabled: shell.browserDisabled,
         },

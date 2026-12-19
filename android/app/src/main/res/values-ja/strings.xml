@@ -7380,6 +7380,7 @@
     <string name="settingsSecretsRowOfferTitle">シークレットで %1$s を開く</string>
     <string name="settingsSecretsSaving">保存中…</string>
     <string name="settingsSecretsSignedInSites">サインイン済みのサイト</string>
+    <string name="settingsSecretsSitesOnly">%1$s は保護されたシークレットを保管していないため、ここにはサインイン済みのサイトだけが表示されます。</string>
     <string name="settingsSecretsStorageLocked">ストレージはロック中</string>
     <string name="settingsSecretsStorageNoKeyring">キーリングなし</string>
     <string name="settingsSecretsStorageNoStore">保管場所なし</string>
@@ -7995,8 +7996,6 @@
     <string name="settingsWebSearchUseResult">見つかったページ、尋ねた乗組員向け</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s は現在その権限を変更できませんでした。</string>
     <string name="settingsWebsiteSignInsEmpty">まだありません。タスクのブラウザでサイトにサインインして操作を戻すと追加されます。</string>
-    <string name="settingsWebsiteSignInsHeading">Web サイトのサインイン</string>
-    <string name="settingsWebsiteSignInsLead">タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。</string>
     <string name="settingsWebsiteSignInsOn">%1$s</string>
     <string name="settingsWebsiteSignInsRemove">削除</string>
     <string name="settingsWebsiteSignInsRemoveAll">すべて削除</string>

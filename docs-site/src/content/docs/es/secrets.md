@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: Secretos
@@ -276,6 +276,7 @@ En una computadora que no puede confirmar que eres tú, **Restaurar desde una co
 
 El pie de Secretos enumera **Sitios con sesión iniciada**: los sitios en los que iniciaste sesión en el navegador de una tarea.
 Se quedan en el perfil del navegador de esa computadora, no en el almacenamiento protegido.
+En una computadora que no guarda secretos protegidos, Secretos solo contiene esta lista.
 Consulta [El navegador de la tripulación](/es/the-crews-browser/#signed-in-sites).
 
 ## Cuando tu primer oficial se muda {#when-your-first-mate-moves}

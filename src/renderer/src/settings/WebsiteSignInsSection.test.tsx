@@ -1,10 +1,12 @@
+import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
+import { SECRETS_WORDS } from "@shared/secrets";
 import { ASK_EACH_TIME_LABEL, USE_WITHOUT_ASKING_LABEL } from "@shared/taskBrowser";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { type SecretsTabPage, secretsTabOf } from "./secretsTabOf";
 import {
   savedWhen,
-  signInsInSecrets,
   WEBSITE_SIGN_INS_WORDS,
   WebsiteSignInsSectionView,
 } from "./WebsiteSignInsSection";
@@ -14,18 +16,14 @@ import {
  * design skill's components/cards/TaskBrowser): one row per site with when
  * the captain signed in, the rule for later tasks and Remove, one list per
  * computer, and nothing at all where this build keeps no task browsers. Last
- * in Secrets wherever that tab is offered, else in General.
+ * in Secrets, their one place on every window.
  */
 
 const NOW = new Date(2026, 9, 4, 15, 0).getTime();
 const markup = (text: string) => text.replace(/'/g, "&#x27;");
 const noop = () => {};
 
-function render(
-  view: Parameters<typeof WebsiteSignInsSectionView>[0]["view"],
-  removing = null,
-  inSecrets = false,
-) {
+function render(view: Parameters<typeof WebsiteSignInsSectionView>[0]["view"], removing = null) {
   return renderToStaticMarkup(
     <WebsiteSignInsSectionView
       view={view}
@@ -34,7 +32,6 @@ function render(
       error={null}
       onRemove={noop}
       onAutomatic={noop}
-      inSecrets={inSecrets}
     />,
   );
 }
@@ -53,8 +50,7 @@ describe("the signed-in sites each computer keeps, in Settings", () => {
         },
       ],
     });
-    expect(html).toContain("Website sign-ins");
-    expect(html).toContain(markup(WEBSITE_SIGN_INS_WORDS.lead));
+    expect(html).toContain(SECRETS_WORDS.signedInSites);
     expect(html).toContain('data-website-sign-in="aurora.example"');
     expect(html).toContain('data-website-sign-in="localhost:5173"');
     expect(html).toContain("signed in today");
@@ -125,30 +121,46 @@ describe("the signed-in sites each computer keeps, in Settings", () => {
   });
 
   // INF-1493's approved direction A: in Secrets the lead says the sign-ins keep their own storage.
-  it("says in Secrets, and only there, that the sign-ins are not in protected storage", () => {
-    const view = { available: true, signIns: [] };
-    const storage = markup(m.settingsWebsiteSignInsStorage());
-    expect(render(view, null, true)).toContain(storage);
-    expect(render(view, null, false)).not.toContain(storage);
+  it("says the sign-ins are not in protected storage", () => {
+    expect(render({ available: true, signIns: [] })).toContain(
+      markup(m.settingsWebsiteSignInsStorage()),
+    );
   });
 
-  // INF-1493's approved direction A, placement end: the section moves with the Secrets tab
-  // and stays in General wherever that tab is not offered.
-  it("sits in Secrets only where this window offers that tab", () => {
-    const view = {
+  // INF-15602's plan, approved by the captain: Signed-in sites sit last in Settings -> Secrets on
+  // every window, one controlling another computer included, and the pick "A Secrets tab holding
+  // only Signed-in sites" for a computer without protected storage.
+  it("gives Signed-in sites one place in Secrets on every window that keeps task browsers", () => {
+    const view = (older: boolean): ThisMac => ({
       role: "view",
-      name: "MacBook Pro",
-      address: "192.168.1.20",
+      name: "Mac mini",
+      address: "192.168.1.30",
       joinedAt: 0,
       contact: "in-reach",
       readOnly: null,
       heardAt: null,
       caughtUp: 1,
-    } as const;
-    expect(signInsInSecrets(true, { role: "home", left: null })).toBe(true);
-    expect(signInsInSecrets(true, null)).toBe(true);
-    expect(signInsInSecrets(false, { role: "home", left: null })).toBe(false);
-    expect(signInsInSecrets(true, view)).toBe(false);
+      ...(older ? { secretsNeedUpdateThere: true as const } : {}),
+    });
+    const windows: [string, ThisMac | null][] = [
+      ["home", { role: "home", left: null }],
+      ["unread", null],
+      ["controlling", view(false)],
+      ["controlling an older first mate", view(true)],
+    ];
+    // [protected storage, task browsers kept] -> the page, for each window above in order.
+    const expected: [boolean, boolean, (SecretsTabPage | null)[]][] = [
+      [true, true, ["secrets", "secrets", "secrets", "update-there"]],
+      [true, false, ["secrets", "secrets", "secrets", "update-there"]],
+      [false, true, ["sites-only", "sites-only", "sites-only", "sites-only"]],
+      [false, false, [null, null, null, null]],
+    ];
+    for (const [protectedStorage, sitesKept, pages] of expected)
+      windows.forEach(([name, thisMac], index) => {
+        const page = secretsTabOf({ protectedStorage, sitesKept, thisMac });
+        expect(page, `${name}, storage ${protectedStorage}, sites ${sitesKept}`).toBe(pages[index]);
+        if (sitesKept) expect(page, `${name}: the sites have a tab`).not.toBeNull();
+      });
   });
 
   it("says when the captain signed in to each: today, yesterday, or the day", () => {

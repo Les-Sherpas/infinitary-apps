@@ -50,6 +50,7 @@ const HOME: RefusalState = {
   thisMac: null,
   devicesShown: true,
   secretsShown: true,
+  secretsSitesOnly: false,
   secretsCrewOff: false,
   callsShown: true,
   pendingCardActions: {},
@@ -290,6 +291,14 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("settings.secrets", { ...HOME, secretsShown: false }, CLEAR)).toBe(
       "Secrets is not in this build",
     );
+  });
+
+  // INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites": without
+  // protected storage the tab still opens for the sites, while Move from another tool stays off.
+  it("opens Secrets for Signed-in sites alone where storage is missing but task browsers are kept", () => {
+    const sitesOnly = { ...HOME, secretsShown: false, secretsSitesOnly: true };
+    expect(commandRefusal("settings.secrets", sitesOnly, CLEAR)).toBeNull();
+    expect(commandRefusal("secrets.move", sitesOnly, CLEAR)).toBe("Secrets is not in this build");
   });
 
   // The captain, on the desktop call: "let's gate this to alpha builds for now".

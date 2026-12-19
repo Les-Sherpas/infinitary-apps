@@ -421,27 +421,31 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
-// INF-1690's accepted answer: "No tab at all until storage is enabled; nothing a
-// person can open and not use." The shipped composition, with no protected
-// storage, through the real Settings tabs and command search. Completion: the
-// gated Devices tab shows, and Open Integrations is listed where Open Secrets
-// would be. Prerequisites: Electron and the built renderer.
-test("a build without protected storage offers no Secrets tab or command", async () => {
+// INF-1690 kept the Secrets tab hidden until storage was enabled; INF-15602's
+// accepted answer for a computer without protected storage ("sites-tab") gives
+// it a Secrets tab holding only Signed-in sites, under one line saying it keeps
+// no protected secrets, and Open Secrets follows the tab. The shipped
+// composition, through the real Settings tabs and command search. Completion:
+// the tab shows that line and list with no protected-secrets controls, and
+// Open Secrets is listed. Prerequisites: Electron and the built renderer.
+test("a build without protected storage offers Secrets for signed-in sites alone", async () => {
   const launched = await launchApp({ withMockProvider: true });
   const { app, page } = launched;
   try {
     expect(await page.evaluate(() => window.infinitary.secrets.shown())).toEqual({ shown: false });
     await runFromSearch(app, page, "settings.open");
     const tabs = page.getByRole("tablist", { name: "Settings sections" });
-    // Devices is gated by an answer from the core too; once it shows, Secrets' has come back.
-    await expect(tabs.getByRole("tab", { name: "Devices", exact: true })).toBeVisible();
-    await expect(tabs.getByRole("tab", { name: SECRETS_WORDS.title, exact: true })).toHaveCount(0);
-    await expect(settingsSection(page, "secrets")).toHaveCount(0);
+    await tabs.getByRole("tab", { name: SECRETS_WORDS.title, exact: true }).click();
+    const section = settingsSection(page, "secrets");
+    await expect(section.locator("[data-secrets-sites-only]")).toBeVisible();
+    await expect(section.locator("[data-website-sign-ins]")).toBeVisible();
+    await expect(section.getByRole("button", { name: SECRETS_WORDS.add, exact: true })).toHaveCount(
+      0,
+    );
     const search = commandSearch(page);
     await pressWindowKey(app, "k", ["meta"]);
     await search.field.fill("open");
-    await expect(search.row("settings.integrations")).toBeVisible();
-    await expect(search.row("settings.secrets")).toHaveCount(0);
+    await expect(search.row("settings.secrets")).toBeVisible();
   } finally {
     await launched.close();
   }

@@ -7634,6 +7634,7 @@
     <string name="settingsSecretsRowOfferTitle">Open %1$s in Secrets</string>
     <string name="settingsSecretsSaving">Saving…</string>
     <string name="settingsSecretsSignedInSites">Signed-in sites</string>
+    <string name="settingsSecretsSitesOnly">%1$s keeps no protected secrets, so only signed-in sites show here.</string>
     <string name="settingsSecretsStorageLocked">Storage locked</string>
     <string name="settingsSecretsStorageNoKeyring">No keyring</string>
     <string name="settingsSecretsStorageNoStore">No secret store</string>
@@ -8262,8 +8263,6 @@
     <string name="settingsWebSearchUseResult">The pages found, for the crewmate that asked</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s could not change that permission right now.</string>
     <string name="settingsWebsiteSignInsEmpty">None yet. A site is added when you sign in to it in a task\'s browser and return control.</string>
-    <string name="settingsWebsiteSignInsHeading">Website sign-ins</string>
-    <string name="settingsWebsiteSignInsLead">Sites you signed in to in a task\'s browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.</string>
     <string name="settingsWebsiteSignInsOn">On %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Remove</string>
     <string name="settingsWebsiteSignInsRemoveAll">Remove all</string>

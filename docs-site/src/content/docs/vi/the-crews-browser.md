@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "bdf09ef89570d32c"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -173,8 +173,8 @@ Dòng dưới trang cho biết trường hợp nào, chẳng hạn “tạm th�
 Mỗi máy tính giữ các đăng nhập riêng, và không đăng nhập nào được sao chép sang máy tính khác hay vào một tệp.
 Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ, nên chúng an toàn đúng bằng mức an toàn của tài khoản đăng nhập và ổ đĩa của chính máy tính đó.
 
-Trên máy tính nơi thuyền phó của bạn sống, danh sách nằm trong Cài đặt → **Bí mật**, dưới **Trang đã đăng nhập**, với các trang của mỗi máy tính dưới tên của máy.
-Trên một máy tính điều khiển thuyền phó từ nơi khác, danh sách nằm trong Cài đặt → **Chung**, dưới **Đăng nhập trang web**.
+Trên mọi máy tính, kể cả máy điều khiển thuyền phó từ nơi khác, danh sách nằm trong Cài đặt → **Bí mật**, dưới **Trang đã đăng nhập**, với các trang của mỗi máy tính dưới tên của máy.
+Trên một máy tính không giữ bí mật được bảo vệ nào, Bí mật chỉ có danh sách này.
 Mỗi trang hiển thị thời điểm bạn đăng nhập, quy tắc **Các tác vụ sau** của nó và **Gỡ bỏ**, nút này đăng xuất trang đó trên máy tính đó ngay lập tức.
 **Gỡ bỏ tất cả** đăng xuất máy tính đó khỏi mọi trang, kể cả những đăng nhập chưa bao giờ được thêm vào danh sách.
 
