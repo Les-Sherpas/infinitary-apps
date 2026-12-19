@@ -13,7 +13,7 @@ source:
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "4a941418e4aa3f9d"
+    "3a26bddb3fab420b"
   "#allow-only-some-mcp-servers":
     "43eda37d3572713d"
   "#the-addresses-of-infinitarys-own-mcp-connections":
@@ -207,7 +207,7 @@ Hook 是一條指令，會在船員的每項操作執行之前或之後檢查這
 ```
 
 每個事件包含若干 Hook 群組，每個群組的 `matcher` 指出它在每個模型上涵蓋的操作，例如 `Bash` 代表 shell 指令，`Edit|Write` 代表編輯和新檔案。
-在 Claude 上工作的船員會以 shell 指令（例如 `infinitary-task-axi report`）呼叫 Infinitary 自己的工具，像是回報和卡片，所以 `Bash` Hook 也會看到這些呼叫；拒絕陌生指令的防護必須放行它們，否則船員無法回報。
+在 Claude 或 Antigravity 上工作的船員會以 shell 指令（例如 `infinitary-task-axi report`）呼叫 Infinitary 自己的工具，像是回報和卡片，所以 `Bash` Hook 也會看到這些呼叫；拒絕陌生指令的防護必須放行它們，否則船員無法回報。
 Infinitary 在操作之前的 `PreToolUse` 和操作之後的 `PostToolUse` 執行 `command` Hook；其他事件或類型的 Hook，設定會列為不執行。
 Hook 的回答方式和 Claude Code 中相同：在操作之前，結束代碼 2 或 `deny` 會停止操作，`ask` 會讓它等待這個人的許可；在操作之後，結束代碼 2 或 `block` 會把它的結果判為失敗。
 無法啟動的 Hook，或執行時間超過其 `timeout` 秒數（省略時為 60）的 Hook，會停止這項操作，或在操作之後把它的結果判為失敗。

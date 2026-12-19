@@ -19,11 +19,13 @@ import type { AppToolWordsMode } from "./appToolWords";
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build
  * reads the release setting. Every alpha setting is on (INF-9584 part 9,
- * `switch-on`). Release builds serve commands to Claude crewmates only: on
- * the second alpha day Claude crewmates passed every bar the evaluation rules
- * set against the tools week and Pi missed four, Antigravity ran no crewmate
- * work to judge, and the first mate stays off in release builds by the
- * captain's seat answer (INF-14533, `claude-release`; INF-9709,
+ * `switch-on`). Release builds serve commands to Claude and Antigravity
+ * crewmates: on the second alpha day Claude crewmates passed every bar the
+ * evaluation rules set against the tools week and Pi missed four (INF-14533,
+ * `claude-release`); Antigravity crewmates passed 18 of 18 runs on commands,
+ * as on tools, at 31% fewer input tokens a request, and on tools a project
+ * with many skills overflows Antigravity's tool budget (INF-15568). The first
+ * mate stays off in release builds by the captain's seat answer (INF-9709,
  * `first-mate-stays`).
  */
 
@@ -41,7 +43,7 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
   crewmate: {
     claude: { alpha: true, release: true },
     pi: { alpha: true, release: false },
-    antigravity: { alpha: true, release: false },
+    antigravity: { alpha: true, release: true },
   },
   firstmate: {
     claude: { alpha: true, release: false },
@@ -55,7 +57,7 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
  * whatever the build, for `all` runtimes or a comma-separated list of them
  * (`claude,pi`); `none` serves every runtime tools, for an evaluation's tools
  * arm and a journey's hermetic start, since a release build serves Claude
- * crewmates commands. Any other word changes nothing.
+ * and Antigravity crewmates commands. Any other word changes nothing.
  */
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 

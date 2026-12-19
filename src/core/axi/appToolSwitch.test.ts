@@ -48,14 +48,15 @@ describe("appToolCommandsOn", () => {
 
   // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
   // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
-  // turned Claude crewmates on in release builds, and only them.
-  it("serves commands on every runtime in an alpha build, and in a release build only to Claude crewmates", () => {
+  // turned Claude crewmates on in release builds, and INF-15568's answer "Start the release
+  // change" Antigravity crewmates, and only them.
+  it("serves commands on every runtime in an alpha build, and in a release build only to Claude and Antigravity crewmates", () => {
     for (const seat of ["crewmate", "firstmate"] as const)
       for (const runtime of ["claude", "pi", "antigravity"]) {
         const at = `${seat} ${runtime}`;
         expect(appToolCommandsOn(seat, runtime, { version: ALPHA, env: NO_ENV }), at).toBe(true);
         expect(appToolCommandsOn(seat, runtime, { version: RELEASE, env: NO_ENV }), at).toBe(
-          seat === "crewmate" && runtime === "claude",
+          seat === "crewmate" && runtime !== "pi",
         );
       }
   });
@@ -89,7 +90,8 @@ describe("appToolCommandsOn", () => {
 
   // Intent: INF-9584's approved plan, part 9 (`switch-on`): "turn on everything in alpha";
   // INF-14533's answer `claude-release`: Claude crewmates get commands in release builds and Pi
-  // stays alpha-only, Antigravity with it; INF-9709's seat answer `first-mate-stays`: the first
+  // stays alpha-only; INF-15568's answer: Antigravity crewmates get commands in release builds
+  // too; INF-9709's seat answer `first-mate-stays`: the first
   // mate keeps alpha on and release off. A bounded check of the shipped table over every seat,
   // runtime, build kind and environment setting below (2 x 3 x 3 x 7 = 126 cases).
   it("serves commands by the shipped table over every seat, runtime, build and setting", () => {
@@ -114,7 +116,7 @@ describe("appToolCommandsOn", () => {
               : named.includes("all") ||
                 named.includes(runtime) ||
                 alpha ||
-                (seat === "crewmate" && runtime === "claude");
+                (seat === "crewmate" && (runtime === "claude" || runtime === "antigravity"));
             const at = `${seat} ${runtime} ${version} ${JSON.stringify(setting)}`;
             expect(appToolCommandsOn(seat, runtime, { version, env }), at).toBe(expected);
             cases++;

@@ -9,14 +9,14 @@ import type { CrewmateSpec } from "./crewSession";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`), and its review, with
 // part 9 (`switch-on`): commands on in alpha builds, off in release builds,
-// and INF-14533's answer `claude-release`: on in release builds for Claude
-// crewmates; and INF-15538's approved plan, part 6 (`shell-less`): an unsafe
+// INF-14533's answer `claude-release`: on in release builds for Claude
+// crewmates, and INF-15568's answer: for Antigravity crewmates too; and INF-15538's approved plan, part 6 (`shell-less`): an unsafe
 // data reader and a crewmate with no task channel get them through a command
 // tool, following their runtime's switch. A bounded check over every case
 // below, run on the real switch and the real open, of four rules:
 // 1. With no environment setting, a crewmate is served commands only on an
-//    alpha build or on Claude; otherwise it opens with the spec it had and in
-//    tools words.
+//    alpha build, on Claude or on Antigravity; otherwise it opens with the
+//    spec it had and in tools words.
 // 2. An unsafe data reader, which has no shell, is never served commands in a
 //    shell, only through its command tool.
 // 3. Here, a crewmate is served commands in its shell where this Mac's task
@@ -93,7 +93,8 @@ it("serves commands only where every rule allows, across every bounded case", as
               named.includes("all") ||
               named.includes(runtime) ||
               version === ALPHA ||
-              runtime === "claude";
+              runtime === "claude" ||
+              runtime === "antigravity";
             const shellHolds = place.local ? place.grant : place.lists && place.commands;
             const toolHolds = place.local || place.tool;
             const expected = !settingOn
@@ -123,7 +124,7 @@ it("serves commands only where every rule allows, across every bounded case", as
               expect(opened, at).toBe(crewmate);
               expect([task.appToolWords, words], at).toEqual(["tools", "tools"]);
             }
-            if (setting === undefined && version !== ALPHA && runtime !== "claude")
+            if (setting === undefined && version !== ALPHA && runtime === "pi")
               expect(expected, at).toBeUndefined();
             if (fenced) expect(expected, at).not.toBe("shell");
           }
