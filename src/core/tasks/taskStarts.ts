@@ -542,7 +542,7 @@ export class TaskStarts {
   crewStopOf(record: TaskRecord): CrewStop | undefined {
     if (record.kind !== "work" || record.status !== "active" || record.backlogSince == null)
       return undefined;
-    const line = this.writer.events.latestStopLine(record.id);
+    const line = this.writer.latestStopLine(record.id);
     if (!line || line.at < record.backlogSince || line.data?.backlog !== "entered")
       return undefined;
     const stop = crewStopSchema.safeParse(line.data?.crewStop);
@@ -551,7 +551,7 @@ export class TaskStarts {
 
   /** When the newest line that stopped or started this task was written, if any. */
   latestStopAt(id: string): number | undefined {
-    return this.writer.events.latestStopLine(id)?.at;
+    return this.writer.latestStopLine(id)?.at;
   }
 
   /**
@@ -577,7 +577,7 @@ export class TaskStarts {
     const open = record.status === "open" && record.startPolicy === "on-request";
     const parked = record.status === "active" && record.backlogSince != null;
     if (!open && !parked) return false;
-    const line = this.writer.events.latestStopLine(record.id);
+    const line = this.writer.latestStopLine(record.id);
     if (!line) return false;
     if (parked && line.at < (record.backlogSince ?? 0)) return false;
     if (line.data?.captainStop === true) return true;

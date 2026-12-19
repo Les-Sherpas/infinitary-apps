@@ -98,15 +98,23 @@ export class TaskLinkStore {
     return byTask;
   }
 
-  /** `listFrom` of each of these tasks with one type, in one read, each list in the same order. */
-  listFromEach(fromIds: readonly string[], type: TaskLinkType): Map<string, TaskLink[]> {
+  /** `listFrom` of each of these tasks, of one type or every one, in one read, each list in the same order. */
+  listFromEach(fromIds: readonly string[], type?: TaskLinkType): Map<string, TaskLink[]> {
     const byTask = new Map<string, TaskLink[]>(fromIds.map((id) => [id, []]));
     if (fromIds.length === 0) return byTask;
-    const rows = prepared(
-      this.db,
-      // i18n-exempt: SQL, never shown to a person
-      "SELECT * FROM task_links WHERE from_id IN (SELECT value FROM json_each(?)) AND type = ? ORDER BY created_at, to_id, type",
-    ).all(JSON.stringify(fromIds), type) as Row[];
+    const rows = (
+      type
+        ? prepared(
+            this.db,
+            // i18n-exempt: SQL, never shown to a person
+            "SELECT * FROM task_links WHERE from_id IN (SELECT value FROM json_each(?)) AND type = ? ORDER BY created_at, to_id, type",
+          ).all(JSON.stringify(fromIds), type)
+        : prepared(
+            this.db,
+            // i18n-exempt: SQL, never shown to a person
+            "SELECT * FROM task_links WHERE from_id IN (SELECT value FROM json_each(?)) ORDER BY created_at, to_id, type",
+          ).all(JSON.stringify(fromIds))
+    ) as Row[];
     for (const link of rows.map(fromRow)) byTask.get(link.fromId)?.push(link);
     return byTask;
   }

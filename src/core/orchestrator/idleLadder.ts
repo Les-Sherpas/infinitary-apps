@@ -783,6 +783,10 @@ export class IdleLadder {
     // read composed the whole record again, its saved delivery facts
     // parsed anew each time (INF-3412). A write inside clears it.
     this.host.tasks.readProjection(() => {
+      // Every live task: the started ones the loop reads, and the open parts,
+      // their parents and the work waiting on them the next-move check reads.
+      const live = [...this.host.tasks.listOpen(), ...this.host.tasks.listActive()];
+      this.host.tasks.readAhead(live.map((record) => record.id));
       this.checkCutOffs();
       for (const record of this.host.tasks.listActive()) this.reconcileIdleTask(record.id, now);
       this.nextMove.reconcile(now);
