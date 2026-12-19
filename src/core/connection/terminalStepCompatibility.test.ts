@@ -151,14 +151,14 @@ describe("a push's terminal steps for each window", () => {
   });
 });
 
-/** Today's rewrite before this change, kept as the reference: parse, walk and write for each window. */
+/** The reference every grouped frame must equal: each window's frame parsed, walked and written on its own. */
 function eachWindowAlone(text: string, reads: TerminalStepReads): string {
   if (!carriesTerminalStep(text)) return text;
   const frame = JSON.parse(text);
   return JSON.stringify({ ...frame, payload: terminalStepFor(frame.payload, reads) });
 }
 
-describe("formal verification: every window reads a push as it did before terminal-once", () => {
+describe("formal verification: every window reads a push as if its frame were rewritten alone", () => {
   // Rule: for any push and any windows, each window is sent the same frame text
   // as when each window's frame was parsed, walked and written on its own.
   const payloads: [string, unknown][] = [

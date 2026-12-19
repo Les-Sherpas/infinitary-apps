@@ -119,7 +119,7 @@ const unchangedReads = new WeakMap<JournalEntry, Set<string>>();
 /**
  * One numbered push's frames with their terminal steps as each window reads
  * them. A whole board can run to tens of megabytes, so parsing and writing
- * it again for every window stalled the home: a window whose frame
+ * it again for every window would stall the home: a window whose frame
  * `cardPushFor` left as the journal wrote it is rewritten from `held`, the
  * payload object the push was recorded from, once per distinct set of
  * reads, and gets the journal's own text when that rewrite changes nothing.

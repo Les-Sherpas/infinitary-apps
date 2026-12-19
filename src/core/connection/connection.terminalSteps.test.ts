@@ -58,8 +58,10 @@ describe("a terminal step pushed to windows that read it differently", () => {
     const elsewhere = await connectClient(other, current);
     const before = await connectClient(other, older);
     const card = terminalCard([named.deviceId]);
-    const cards = (client: typeof inFront) =>
-      client.push((push) => push.channel === "inf:cards").then((push) => push.payload as Pushed[]);
+    const cards = (client: typeof inFront, after = 0) =>
+      client
+        .push((push) => push.channel === "inf:cards" && push.seq > after)
+        .then((push) => push.payload as Pushed[]);
 
     at.events.emit("inf:cards", [card]);
     const [inFrontRead, elsewhereRead, beforeRead] = await Promise.all([
@@ -82,7 +84,7 @@ describe("a terminal step pushed to windows that read it differently", () => {
     const cursors = [elsewhere.cursor(), before.cursor()] as const;
     await Promise.all([elsewhere.close(), before.close()]);
     at.events.emit("inf:cards", [card]);
-    expect(await cards(inFront)).toEqual([card]);
+    expect(await cards(inFront, inFront.cursor().seq)).toEqual([card]);
     const [elsewhereBack, beforeBack] = await Promise.all([
       connectClient(other, { ...current, cursor: cursors[0] }),
       connectClient(other, { ...older, cursor: cursors[1] }),
