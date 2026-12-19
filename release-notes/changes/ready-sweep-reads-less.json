@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "tasks",
       "title": "Fewer window pauses with many open tasks",
-      "body": "The check that starts waiting tasks runs every minute and after each task closes. On a long task record it now takes less than half the time it did, so it pauses the window far less often.",
+      "body": "The check that starts waiting tasks runs every minute and after each task closes. On a long task record most of these checks now take about a third of the time they did, so the window pauses far less often.",
       "noPicture": "The window looks the same; the change removes short pauses each minute, which a still picture cannot show.",
       "noDocsSite": "No docs site page describes how often waiting tasks are checked or how long that takes.",
       "provenance": { "origin": "change" }
