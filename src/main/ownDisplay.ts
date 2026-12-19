@@ -206,7 +206,7 @@ export async function startOwnDisplay(options: {
  * a file that is not a whole key of this user's alone, such as one cut short by
  * a crash, is replaced.
  */
-function keepDisplayKey(auth: string): void {
+export function keepDisplayKey(auth: string): void {
   if (keptKey(auth)) return;
   const part = `${auth}.${process.pid}.part`;
   writeFileSync(part, xauthority(randomBytes(KEY_BYTES)), { mode: 0o600 });
