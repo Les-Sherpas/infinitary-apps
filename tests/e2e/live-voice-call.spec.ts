@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
+import { coversEarlier } from "../../src/core/prompts/liveVoiceCall";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -17,7 +18,14 @@ import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
 import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
-import { bubbleWords, conversation, mateBubble, yourBubble } from "./lastTurn";
+import {
+  bubbleWords,
+  conversation,
+  conversationYou,
+  mateBubble,
+  olderRound,
+  yourBubble,
+} from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -27,6 +35,13 @@ import {
   CALL_REQUEST,
   callAnswer,
 } from "./scenarios/callAnswer";
+import {
+  CALL_FIRST_PART,
+  CALL_UNDO_LINE,
+  CALL_WHOLE,
+  CALL_WHOLE_REPLY,
+  callFinished,
+} from "./scenarios/callFinished";
 import { shownCard } from "./stack";
 import {
   commandSearch,
@@ -460,6 +475,123 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
   await test.step("the conversation keeps the mark on what was spoken", async () => {
     await runFromSearch(app, page, "firstmate.reply");
     await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(1);
+  });
+});
+
+/** What the voice was handed for each of its work calls, in order. */
+const workResults = (voice: VoiceStandIn) =>
+  voice.received.flatMap((message) => {
+    const item = message.item as { type?: string; call_id?: string; output?: string } | undefined;
+    return message.type === "conversation.item.create" && item?.type === "function_call_output"
+      ? [{ callId: item.call_id, output: item.output }]
+      : [];
+  });
+
+const spokenRows = (userDataDir: string) =>
+  readSavedData(userDataDir, (db) =>
+    (
+      db
+        .prepare(
+          "SELECT id, text, taken_back_at, correction_of FROM captain_asks WHERE spoken = 1 ORDER BY at, rowid",
+        )
+        .all() as {
+        id: string;
+        text: string;
+        taken_back_at: number | null;
+        correction_of: string | null;
+      }[]
+    ).map((row) => ({
+      id: row.id,
+      text: row.text,
+      takenBack: row.taken_back_at !== null,
+      replaces: row.correction_of,
+    })),
+  );
+
+/**
+ * INF-15560, from the captain's words on a call cut at a pause: "i said
+ * "show me the next important card". is there a bug?", and their choice to
+ * replace the cut-off row with the whole request. The voice sends the whole
+ * request flagged as finishing its last one while the first mate's turn
+ * still holds the first part: the first part is taken back and the whole
+ * request replaces it, so the conversation shows it Reverted beside the
+ * whole request's Edited mark, and the voice is handed one result to say.
+ */
+test("words that finish a spoken request replace its message, and the voice says one result", async () => {
+  standIn = new VoiceStandIn();
+  const voice = standIn;
+  const url = await voice.start();
+  const userDataDir = scratchDir("infinitary-call-finished-");
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
+  const db = openDatabase(userDataDir);
+  try {
+    new SettingsStore(db).setLiveVoice({
+      version: 1,
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approvals: { xai: LIVE_VOICE_APPROVAL_VERSION },
+    });
+  } finally {
+    db.close();
+  }
+  launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [callFinished],
+    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+  });
+  const { app, page, mockProvider } = launched;
+  await keepFirstmateOnStandIn(page);
+  await voiceSettled(page);
+  const row = page.locator("[data-prompt-dock] [data-call-row]");
+  const call = page.getByRole("button", { name: m.uiCallStart() });
+  await focusOn(call);
+  await pressKey(call, "Enter");
+  await expect(row).toHaveAttribute("data-call-row", "live");
+
+  const first = voice.askForWork(CALL_FIRST_PART);
+  await expect(bubbleWords(yourBubble(page))).toHaveText(CALL_FIRST_PART);
+  await expect.poll(() => mockProvider?.heldThreadAnswers(), { timeout: 45_000 }).toBe(1);
+  const whole = voice.askForWork(CALL_WHOLE, true);
+  await expect(bubbleWords(yourBubble(page))).toHaveText(CALL_WHOLE);
+  mockProvider?.releaseThreadAnswer();
+
+  await test.step("the voice is handed one result to say, which also covers the first part", async () => {
+    await expect
+      .poll(() => workResults(voice), { timeout: 45_000 })
+      .toEqual([
+        { callId: first, output: coversEarlier(CALL_WHOLE_REPLY) },
+        { callId: whole, output: CALL_WHOLE_REPLY },
+      ]);
+  });
+
+  await test.step("the first part is taken back and the whole request replaces it", async () => {
+    const rows = await spokenRows(userDataDir);
+    expect(rows.map(({ text, takenBack }) => ({ text, takenBack }))).toEqual([
+      { text: CALL_FIRST_PART, takenBack: true },
+      { text: CALL_WHOLE, takenBack: false },
+    ]);
+    expect(rows[1]?.replaces).toBe(rows[0]?.id);
+    await expect(bubbleWords(mateBubble(page))).toHaveText(CALL_WHOLE_REPLY);
+    await expect(olderRound(page)).toHaveAttribute("data-taken-back", "");
+    await expect(olderRound(page).locator("[data-last-turn-reverted]")).toHaveText(
+      m.shellLastTurnReverted(),
+    );
+    await expect(bubbleWords(mateBubble(page, "older"))).toHaveText(CALL_UNDO_LINE, {
+      timeout: 45_000,
+    });
+  });
+
+  await test.step("the conversation draws the first part Reverted and the whole request Edited", async () => {
+    await runFromSearch(app, page, "firstmate.reply");
+    await expect(conversation(page)).toBeVisible();
+    await expect(conversationYou(page)).toHaveText([CALL_FIRST_PART, CALL_WHOLE]);
+    await expect(conversationYou(page).first()).toHaveAttribute("data-taken-back", "");
+    await expect(conversation(page).locator("[data-conversation-reverted]")).toHaveCount(1);
+    const edited = conversation(page).locator("[data-conversation-edited]");
+    await expect(edited.locator("summary")).toHaveText(m.shellConversationEdited());
+    await edited.locator("summary").click();
+    await expect(edited.locator("[data-conversation-replaced]")).toHaveText(CALL_FIRST_PART);
+    await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(2);
   });
 });
 

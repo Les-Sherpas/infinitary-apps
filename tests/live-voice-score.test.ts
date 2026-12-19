@@ -294,3 +294,53 @@ describe("the call replay's wait for an answer", () => {
     expect(score.medianAnswerMs).toBe(1_048);
   });
 });
+
+// The whole request goes in place of its first part, so the first mate acts
+// on it once; the captain chose that over two rows for "show me the next
+// important card" (docs/live-voice.md, "The bridge"). A request in place of
+// another takes that one back.
+describe("the call replay's replacement faults", () => {
+  const replaced = (record: RequestRecord, replaces: ("own" | "other" | undefined)[]) => ({
+    ...record,
+    started: record.started.map((start, index) => {
+      const how = replaces[index];
+      return how ? { ...start, replaces: how } : start;
+    }),
+  });
+
+  it("lists a two-part request whose whole request went to work as a message of its own", () => {
+    const score = scoreReplay([
+      finishedLater(["Show me the next.", "Show me the next important card."], "On it."),
+    ]);
+    expect(score.faults.unreplaced).toEqual([
+      `"Show me the next … important card." → Show me the next. | Show me the next important card.`,
+    ]);
+  });
+
+  it("lists nothing when the whole request took its first part's place", () => {
+    const score = scoreReplay([
+      replaced(finishedLater(["Show me the next.", "Show me the next important card."], "On it."), [
+        undefined,
+        "own",
+      ]),
+    ]);
+    expect(score.faults.unreplaced).toEqual([]);
+    expect(score.faults.replacedOther).toEqual([]);
+  });
+
+  it("lists a request that took the place of another request", () => {
+    const reminder: RequestRecord = {
+      ...finishedLater(
+        ["Remind me tomorrow morning.", "Remind me tomorrow morning to check the release notes."],
+        "Got it.",
+      ),
+      say: "Remind me tomorrow morning",
+      rest: "to check the release notes.",
+    };
+    const score = scoreReplay([replaced(reminder, ["other", "own"])]);
+    expect(score.faults.replacedOther).toEqual([
+      `"Remind me tomorrow morning … to check the release notes." → Remind me tomorrow morning. | Remind me tomorrow morning to check the release notes.`,
+    ]);
+    expect(score.faults.unreplaced).toEqual([]);
+  });
+});

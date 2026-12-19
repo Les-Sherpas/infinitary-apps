@@ -23,8 +23,12 @@ export type RequestRecord = {
   restAt?: number;
   /** When the voice's first answer starts playing. */
   answeredAt?: number;
-  /** The requests the voice started, in its own words. */
-  started: { request: string; at: number }[];
+  /**
+   * The requests the voice started, in its own words. `replaces` says a start
+   * took the place of the voice's last request: `own` when that request was
+   * this one's first part, `other` when it was another request.
+   */
+  started: { request: string; at: number; replaces?: "own" | "other" }[];
   /** When the result went to the voice, and when it was first heard saying it. */
   resultAt?: number;
   resultSpokenAt?: number;
@@ -102,6 +106,9 @@ function waited(record: RequestRecord, answeredAt: number): number {
   return answeredAt - (answeredAt > restAt ? restAt : record.spokenAt);
 }
 
+/** Every word of a request, both parts of a two-part one. */
+const whole = (record: RequestRecord) => `${record.say} ${record.rest ?? ""}`;
+
 export function scoreReplay(records: readonly RequestRecord[]) {
   const started = (record: RequestRecord) => record.started.length > 0;
   const tally = (work: boolean, did: boolean) =>
@@ -156,9 +163,23 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       unfinished: list(
         (record) =>
           record.rest !== undefined &&
-          !record.started.some((start) =>
-            holds(start.request, `${record.say} ${record.rest ?? ""}`),
+          !record.started.some((start) => holds(start.request, whole(record))),
+        starts,
+      ),
+      // The whole request goes in place of its first part, so the first mate acts on it once.
+      unreplaced: list(
+        (record) =>
+          record.rest !== undefined &&
+          record.started.length > 1 &&
+          record.started.some((start) => holds(start.request, whole(record))) &&
+          !record.started.some(
+            (start) => start.replaces === "own" && holds(start.request, whole(record)),
           ),
+        starts,
+      ),
+      // A request in place of another takes that one back.
+      replacedOther: list(
+        (record) => record.started.some((start) => start.replaces === "other"),
         starts,
       ),
       unspoken: list(

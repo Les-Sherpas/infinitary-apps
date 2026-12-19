@@ -319,6 +319,9 @@ async function holdCall(
   const records: Spoken[] = [];
   const said = new VoiceWords(records);
   const open = new Map<string, RequestRecord>();
+  /** Every message the voice's requests opened, by the spoken request each belongs to. */
+  const asks = new Map<string, RequestRecord>();
+  const takenBack = new Set<string>();
   const listeners = new Set<(event: FmEvent) => void>();
   const speaker = new Speaker();
   const startedAt = Date.now();
@@ -349,14 +352,29 @@ async function holdCall(
     },
     recordUsage: (used) => usage.push(used.usage),
     firstMate: {
-      converse: async ({ text, onAsk }) => {
+      converse: async ({ text, onAsk, replaces }) => {
         const askId = `ask-${++turn}`;
         onAsk(askId);
         const record = meant(records, text);
-        line("  starts work:", text);
-        record?.started.push({ request: text, at: Date.now() });
-        if (record) open.set(askId, record);
+        line(replaces ? "  starts work in place of its last request:" : "  starts work:", text);
+        const own = replaces !== undefined && record !== undefined && asks.get(replaces) === record;
+        record?.started.push({
+          request: text,
+          at: Date.now(),
+          ...(replaces ? { replaces: own ? ("own" as const) : ("other" as const) } : {}),
+        });
+        if (record) {
+          open.set(askId, record);
+          asks.set(askId, record);
+        }
+        // The replaced message is taken back: the turn that reads the whole
+        // request in its place answers both, and no line answers it alone.
+        if (replaces) takenBack.add(replaces);
         await wait(record?.request.turnMs ?? TURN_MS);
+        if (takenBack.has(askId)) {
+          open.delete(askId);
+          return;
+        }
         const reply = record?.request.reply ?? "Done.";
         line("  result:", reply);
         if (record) {
