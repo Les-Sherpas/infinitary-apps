@@ -408,21 +408,24 @@ describe("the working copies a computer that runs work keeps", () => {
       "only the project's clone",
       (dataDir: string) => join(dataDir, "repos", readdirSync(join(dataDir, "repos"))[0] ?? ""),
     ],
-  ])("clones a project again once %s was deleted while it runs, and starts the next task", async (_, deleted) => {
-    const { origin, main } = await project();
-    const { dataDir, copies } = computer();
-    expect((await copies.prepare("t-before", { origin })).cloned).toBe(true);
-    rmSync(deleted(dataDir), { recursive: true, force: true });
+  ])(
+    "clones a project again once %s was deleted while it runs, and starts the next task",
+    async (_, deleted) => {
+      const { origin, main } = await project();
+      const { dataDir, copies } = computer();
+      expect((await copies.prepare("t-before", { origin })).cloned).toBe(true);
+      rmSync(deleted(dataDir), { recursive: true, force: true });
 
-    const [after, alongside] = await Promise.all([
-      copies.prepare("t-after", { origin }),
-      copies.prepare("t-alongside", { origin }),
-    ]);
-    expect([after.cloned, alongside.cloned].sort()).toEqual([false, true]);
-    expect(await git(after.dir, ["rev-parse", "HEAD"])).toBe(main);
-    expect(await git(alongside.dir, ["rev-parse", "HEAD"])).toBe(main);
-    expect(readdirSync(join(dataDir, "repos"))).toHaveLength(1);
-  });
+      const [after, alongside] = await Promise.all([
+        copies.prepare("t-after", { origin }),
+        copies.prepare("t-alongside", { origin }),
+      ]);
+      expect([after.cloned, alongside.cloned].sort()).toEqual([false, true]);
+      expect(await git(after.dir, ["rev-parse", "HEAD"])).toBe(main);
+      expect(await git(alongside.dir, ["rev-parse", "HEAD"])).toBe(main);
+      expect(readdirSync(join(dataDir, "repos"))).toHaveLength(1);
+    },
+  );
 
   // This computer's git fetches the project's SSH address over another
   // route (`url.<base>.insteadOf`, as `url.https://github.com/.insteadOf
