@@ -154,7 +154,9 @@ export function heldWake(
 /**
  * Queues the one wake asking the first mate to undo what the message
  * caused, once per message. The replacement is the newer message whose
- * `correction_of` names it.
+ * `correction_of` names it. A call's spoken request that finished the
+ * message shows in its place (docs/live-voice.md, "The bridge"), so when
+ * nothing came of the message no turn runs to say there was nothing to undo.
  */
 export function queueTakenBackWake(
   tasks: TaskService,
@@ -164,6 +166,7 @@ export function queueTakenBackWake(
   const replacement = tasks.capture.replacementOf(askId);
   const found = facts(tasks, askId, replacement?.text);
   if (!found) return null;
+  if (replacement?.spoken && found.caused.length === 0) return null;
   return inbox.enqueueCaptainOnce(FIRSTMATE_RECIPIENT, takenBackWake(found), TAKEN_BACK_REF);
 }
 

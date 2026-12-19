@@ -822,6 +822,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         lastTurnSeq: s.lastTurnSeq + 1,
         firstmateWriting: null,
       }));
+      // A call's request may finish and replace the newest message, which
+      // then no longer shows (docs/live-voice.md, "The bridge"); the
+      // receipt does not say so, and the core's read does.
+      if (event.spoken) void get().loadLastTurn();
     }
     if (event.type === "firstmate_writing")
       set({ firstmateWriting: { askId: event.askId, text: event.text } });
