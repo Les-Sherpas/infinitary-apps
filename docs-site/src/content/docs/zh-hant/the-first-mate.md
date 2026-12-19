@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "31c77a2810282e93"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,8 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 
 通話時，你出聲跟大副說話，它也會出聲回答。
 它知道你面前是哪張卡片，並會像處理打字送出的訊息一樣，照你說的去做。
+從電腦發起的通話中，你一開口它就會立刻在卡片間移動：下一張、上一張或下一張新卡片，依標題找到的卡片，捲動面前的卡片、把它放大、它的討論串和任務卡片的分頁，以及把面前的卡片放到一旁或把所有卡片拿回來。
+除了只會說話的 GPT-Live，所有即時語音模型都能這樣做。
 
 先在設定 → **智慧** → **模型** → **即時語音** 中選擇一個即時語音模型。
 這裡會列出你的登入能用到的語音：有 Grok 訂閱方案時是 Grok Voice，有你在這裡加入的 Gemini 金鑰時是 Gemini 的即時模型，有在 `https://api.openai.com/v1` 使用你的 OpenAI 金鑰的[自訂 API](/zh-hant/subscriptions-and-quota/#custom-api)時是 GPT-Live 和 GPT-Realtime，有 Amazon Bedrock 帳號時是 Nova Sonic，以及透過 OpenRouter 的 Grok Voice。

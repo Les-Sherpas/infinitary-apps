@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
+import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { setUpHere, setUpStandIns } from "@core/devices/setUpHere";
 import {
   saveAllIntoDownloads,
@@ -155,6 +156,8 @@ export function registerIpc(options: IpcOptions): void {
         if (!sender.isDestroyed()) sender.send("inf:call:live", live);
       },
       onGone: (listener) => listeners.push(listener),
+      // A window of this program is built with every change its first mate has.
+      changes: CONTRACT_CHANGES.names,
     };
     viewers.set(sender, viewer);
     return viewer;

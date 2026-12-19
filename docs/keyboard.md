@@ -823,6 +823,14 @@ When nothing had focus, focus lands by the rule in "Where focus lands": the main
 Each opening starts with an empty field and the first row chosen, also when search opens again while its last closing still fades out; only the search field over Settings' section list opens it with words, the ones typed there.
 A main-process command chosen there (a size step) is asked of the main process by its id on `inf:keyboard:run`, which runs the same handler its key runs.
 
+## Commands a call's voice runs
+
+On a call from a desktop window, the voice runs some card commands with its `press` tool, with no first mate turn (`docs/live-voice.md`, "Moving through the cards").
+`VOICE_MOVES` (`src/shared/voiceMoves.ts`) lists them by their catalog ids: the next, previous and next new card, Go to a card, scrolling the card in front, maximizing it, its thread, a task card's tabs, putting the card in front aside and bringing every card back.
+The window runs each through `runWindowCommand` with `CommandVia` `voice`, through the same refusals as its key, and says the refusal's words back to the voice.
+Three run differently from their keys: Go to a card brings forward the open card whose title holds most of the spoken words instead of opening command search, even one put aside, the scroll commands reach the stage's own scroll outside a message field, and Put every card aside or bring them back only brings cards back.
+A command added to the list runs by voice in every window that holds a call, so a command that answers a card, starts work or changes a setting stays out of it.
+
 ## Two-key shortcuts
 
 A window command may answer to two keys pressed one after the other, `⌘K S`: a `KeyBinding` whose `second` is the second chord.
