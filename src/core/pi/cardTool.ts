@@ -624,6 +624,7 @@ function crewActionParam<Effect extends TSchema>(effect: Effect) {
  */
 function requiredActionsDescription(role: EmitCardRole): string {
   const crewmate = role === "crewmate";
+  // i18n-exempt: a tool description served to the first mate and its crew
   const declaring = crewmate
     ? `, ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the captain can. ${STEP_OWN_CARD}`
     : ". Optional terminal and site fields, a step's wait and its own card: the required-actions guide. Merge never performs them; only the captain can.";
