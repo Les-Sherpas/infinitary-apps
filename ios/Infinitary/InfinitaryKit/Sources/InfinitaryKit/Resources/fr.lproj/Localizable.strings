@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "Aucune commande ne correspond";
 "settingsKeyboardNotTyping" = "Hors saisie";
 "settingsKeyboardOwn" = "C’est déjà son raccourci.";
+"settingsKeyboardPlaceMainMessage" = "Dans le message principal";
+"settingsKeyboardPlaceMessageField" = "Dans le message principal et la réponse d’une carte";
+"settingsKeyboardPlacePanel" = "%1$@ · partout dans la fenêtre";
+"settingsKeyboardPlaceWindow" = "Partout dans la fenêtre";
 "settingsKeyboardPrefix" = "Préfixe";
 "settingsKeyboardPrefixAlone" = "%1$@ est le préfixe ; appuyez sur la touche qui suit";
 "settingsKeyboardPrefixCancel" = "Annuler";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "repère des raccourcis à une lettre activé";
 "settingsKeyboardUnknownCommand" = "Absente de cette version d’Infinitary. Ses raccourcis restent enregistrés pour la version qui la contient, et n’exécutent rien ici.";
 "settingsKeyboardUnreadable" = "Vos raccourcis enregistrés n’ont pas pu être lus, donc ceux d’Infinitary sont utilisés. Modifier un raccourci les remplace.";
+"settingsKeyboardWarningClose" = "Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si Infinitary ne reconnaît pas son champ de texte.";
+"settingsKeyboardWarningOption" = "%1$@ ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.";
+"settingsKeyboardWarningOptionTypes" = "%2$@ saisit « %1$@ » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.";
 "settingsKeyboardWhereLabel" = "Où %2$@ fonctionne pour %1$@";
 "settingsLanguage" = "Langue";
 "settingsLanguageDefault" = "%1$@ (par défaut)";
