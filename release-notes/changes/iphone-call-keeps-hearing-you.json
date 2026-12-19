@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "iphone-call-keeps-hearing-you",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Calls from the iPhone and iPad app hear you",
+      "body": "A call to your first mate from the iPhone or iPad app could connect and then hear nothing you said, or show The call dropped a few seconds in. When your iPhone or iPad switched the call's sound as it started, for example to turn on its echo cancelling, the app's microphone stopped and stayed off, or the app set the sound up again and again until the call ended. The app now starts the same microphone again each time the device switches the sound, so the call keeps hearing you.",
+      "noPicture": "The fix is a microphone that keeps listening during a call, which looks the same as a working call in a still picture.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
