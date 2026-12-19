@@ -442,7 +442,8 @@ test("the Batches panel shows a held batch, its line and its last day, and point
 
     await test.step("Enter on Open in Settings opens the held batch in Settings → Projects", async () => {
       const answer = body.locator('[data-batches-stop="answer:repo-meterlab"]');
-      await pressKeyTakingFrame(answer, "Enter");
+      // The panel's frame stays, folded away behind Settings (outside request #2080).
+      await pressKey(answer, "Enter");
       const projects = settingsSection(page, "projects");
       const held = projects.locator(`[data-batch-hold="${REPO}"]`);
       await expect(held).toBeVisible();
@@ -629,7 +630,8 @@ test("a held batch that nothing moves reads stuck and leads with Try again", asy
 
     await test.step("Settings shows it stuck, in danger, with Try again and Send back unfolded", async () => {
       const answer = body.locator('[data-batches-stop="answer:repo-meterlab"]');
-      await pressKeyTakingFrame(answer, "Enter");
+      // The panel's frame stays, folded away behind Settings (outside request #2080).
+      await pressKey(answer, "Enter");
       const held = settingsSection(page, "projects").locator(`[data-batch-hold="${REPO}"]`);
       await expect(held).toBeVisible();
       await expect(held).toHaveAttribute("data-batch-hold-state", "stalled");

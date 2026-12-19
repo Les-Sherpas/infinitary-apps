@@ -31,7 +31,7 @@ import {
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { expectNoCard, shownCard } from "./stack";
-import { focusOn, pressKey, pressKeyTakingFrame } from "./windowKeys";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * INF-5326's approved plan, piece 2 (the captain: everything a person can do
@@ -87,13 +87,14 @@ async function ask(page: Page, action: keyof typeof ACTIONS, value: unknown): Pr
 
 /**
  * The panel's call to point.openSettings, from the captain's keys in its frame;
- * Settings takes the window, and the frame with it, unless the call opens nothing.
+ * Settings takes the window, unless the call opens nothing, and the frame
+ * stays, folded away behind it (outside request #2080).
  */
-async function pointAt(page: Page, section: string, item: string, opens = true): Promise<Locator> {
+async function pointAt(page: Page, section: string, item: string): Promise<Locator> {
   const body = panelBody(page, POINTER);
   await body.locator("[data-pointer-item]").fill(item);
   const button = body.locator(`[data-pointer-open="${section}"]`);
-  await (opens ? pressKeyTakingFrame(button, "Enter") : pressKey(button, "Enter"));
+  await pressKey(button, "Enter");
   return body.locator("[data-pointer-said]");
 }
 
@@ -211,7 +212,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
 
     await test.step("a panel's point.openSettings opens another Secrets page by name", async () => {
       const other = SECRETS_AREAS[0].value;
-      // Settings takes the window and the panel draws afresh after it, so the place is the signal.
+      // Settings takes the window, so the place is the signal.
       await pointAt(page, "secrets", other);
       await onlyOpen(other);
       await leaveSettings(page);
@@ -325,7 +326,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     );
 
     await test.step("a panel's point.openSettings opens a project by key, a computer by id, and a section with an unknown item as it is", async () => {
-      // Settings takes the window and the panel draws afresh after it, so the place is the signal.
+      // Settings takes the window, so the place is the signal.
       await pointAt(page, "projects", "HAR");
       await expect(projectSettings(page, repo.id)).toBeVisible();
       await leaveSettings(page);
@@ -342,7 +343,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
 
     await test.step("a section this window does not offer opens nothing, from a panel or the first mate", async () => {
       // Without protected storage this launch offers no Secrets.
-      await expect(await pointAt(page, "secrets", "history", false)).toHaveText(SECRETS_NOT_OPENED);
+      await expect(await pointAt(page, "secrets", "history")).toHaveText(SECRETS_NOT_OPENED);
       await expect(settings).toHaveCount(0);
       await ask(page, "show-settings", { section: "secrets", item: "history" });
       await expect(

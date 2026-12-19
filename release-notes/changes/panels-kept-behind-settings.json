@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "panels-kept-behind-settings",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Your panels come back as you left them after Settings",
+      "body": "Opening Settings and going back no longer reloads the panels on your rails. Each panel keeps what it showed, where you had scrolled and anything you had typed in it. Before, every panel went blank and loaded again from the start.",
+      "noPicture": "The panels look as they did before you opened Settings; the fix is that nothing reloads.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

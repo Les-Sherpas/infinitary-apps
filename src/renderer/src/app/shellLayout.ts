@@ -78,8 +78,12 @@ export function useShellLayout(): ShellLayout {
   return layout;
 }
 
-/** What folds the docked rails: a card that needs their room, or the main message. */
-export type RailFold = "card" | "prompt";
+/**
+ * What folds the docked rails: a card that needs their room, the main
+ * message, or Settings, which keeps its own centred composition while the
+ * rails' panels keep their pages behind it.
+ */
+export type RailFold = "card" | "prompt" | "settings";
 
 const folding = new Set<RailFold>();
 const foldListeners = new Set<() => void>();
@@ -97,6 +101,7 @@ export function foldRails(reason: RailFold, folds: boolean): void {
   const root = document.documentElement;
   root.toggleAttribute("data-rails-folded", folding.size > 0);
   root.toggleAttribute("data-rails-folded-for-prompt", folding.has("prompt"));
+  root.toggleAttribute("data-rails-folded-for-settings", folding.has("settings"));
   if (was !== folding.size > 0) for (const listener of [...foldListeners]) listener();
 }
 

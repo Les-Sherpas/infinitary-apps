@@ -77,7 +77,7 @@ function awayLine(mount: PanelMount): string {
       return "; the window has its rails folded away right now, for a wide card, a maximized card or the main message, so the captain does not see it until they come back, though it can still be photographed";
     case "settings":
       // i18n-exempt: served to the crew (where the window's rails are)
-      return "; the captain has Settings open, where the window draws no rails, so nothing of it is on screen to photograph until they go back";
+      return "; the captain has Settings open, which folds the window's rails away, so the captain does not see it until they go back, though it can still be photographed";
   }
 }
 
