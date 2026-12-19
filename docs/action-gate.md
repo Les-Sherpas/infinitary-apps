@@ -54,6 +54,7 @@ A Claude crewmate's session adds two entry points (`claudeActionGate`, `src/core
 The crewmate asks for bypass whenever Claude Code's policy allows it, whatever Crew actions is, since the gate now decides ([claude client](claude-client.md), "A policy that turns bypass off").
 When the policy forces the client into auto mode, the client's own reviewer decides each call under the organization's `autoReview` rules, so Infinitary's reviewer is not asked as well and two reviews never stack: the hook marks such a call `runtimeReviews`, and the gate runs it under Automatic review without a record.
 The app's own tools are the exception, since the client's allow rule runs them without its reviewer: a line the command tool carries meets the mode as on any other runtime.
+A policy that accepts only its own permission rules (`allowManagedPermissionRulesOnly`, `managedRulesOnly`) ignores that allow rule, so there the client's reviewer reviews the app's tools too, and the hook marks their calls `runtimeReviews` like any other.
 Under Ask first the gate still stops each call that has no yes.
 
 ### Pi

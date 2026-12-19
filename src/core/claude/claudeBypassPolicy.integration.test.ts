@@ -429,6 +429,48 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
     },
   );
 
+  // Review of INF-15280: a joined line is one the gate asks about. In auto mode the client's
+  // allow rule runs the app's tools unreviewed, so Infinitary's reviewer decides it; a policy
+  // that ignores that rule has the client's reviewer review it, and two reviews never stack.
+  it.runIf(process.platform === "darwin")(
+    "leaves a line to exactly one reviewer in auto mode, the client's only when the policy accepts only its own rules",
+    async () => {
+      const sandbox = { enabled: true, allowUnsandboxedCommands: false };
+      const line = `${REPORT}; infinitary-task-axi report --text 'All forty are tight.'`;
+      for (const rulesOnly of [false, true]) {
+        const { shell, reports } = await reportingShell();
+        const b = claudeSeatBox(api, undefined, {
+          ...BYPASS_OFF,
+          ...(rulesOnly ? { allowManagedPermissionRulesOnly: true } : {}),
+          sandbox,
+        } as Settings);
+        const gate = standInGate(true);
+        const run = await crewRuns(
+          b,
+          line,
+          ALLOWS,
+          undefined,
+          { mode: "auto" },
+          gate.ask,
+          shell,
+          CREW_COMMAND_TOOL,
+        );
+        expect({ rulesOnly, failed: run.failed, clientReviewed: run.reviewed > 0 }).toEqual({
+          rulesOnly,
+          failed: [],
+          clientReviewed: rulesOnly,
+        });
+        expect(gate.asked.map(({ tool, runtimeReviews }) => ({ tool, runtimeReviews }))).toEqual([
+          { tool: CREW_COMMAND_TOOL, runtimeReviews: rulesOnly ? true : undefined },
+        ]);
+        expect(reports).toEqual([
+          { text: "Counted the keel bolts." },
+          { text: "All forty are tight." },
+        ]);
+      }
+    },
+  );
+
   it.runIf(process.platform === "darwin")(
     "is not served the command tool where the policy lets a command leave the sandbox",
     async () => {

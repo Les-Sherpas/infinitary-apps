@@ -420,7 +420,7 @@ It also refuses the load wrapper's commands, which the sandbox keeps from reachi
 Each refusal says why, and the load wrapper's say to run the program in the shell without it.
 
 The action gate passes a line through the tool exactly as it would through the shell (`claudePass`, `docs/action-gate.md`).
-In auto mode the client's allow rule runs the app's tools without its own reviewer, so a line that passes nothing meets Crew actions as on any other runtime (`claudeActionGate`).
+In auto mode the client's allow rule runs the app's tools without its own reviewer, so a line that passes nothing meets Crew actions as on any other runtime (`claudeActionGate`); under a policy that ignores that rule (`allowManagedPermissionRulesOnly`), the client's reviewer reviews the line and Infinitary's reviewer is not asked as well.
 The task's record leaves the tool's calls out as it leaves out a shell's task commands, the Crewmate tab's transcript names each by its command and verb (`crewActions.ts`, `crewTranscript.ts`), and a hook sees the call as `mcp__infinitary__app_command` with the line in its `command` (`docs/hooks.md`).
 
 ## Tests

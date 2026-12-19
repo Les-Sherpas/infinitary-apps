@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "a2f53aa7bd42e7df"
+    "780717d0cc53b2b0"
 title: 조직에서 Infinitary 관리하기
 description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우저, 원격 접근, 진단, 각 사람의 사용량 보고를 Mac 프로파일, Windows 그룹 정책 또는 정책 파일로 끄고, 선원들의 브라우저가 여는 사이트와 로그인하는 계정을 제한하고, 다른 기기가 컴퓨터를 조작하기 전에 허용을 받도록 하고, 선원들이 스스로 하는 범위를 제한하고, 선원들의 각 동작 전에 자체 훅을 실행하고, 선원들이 닿는 MCP 서버, 읽는 스킬, 런북과 패널을 가져오는 곳을 제한하고, 사용량, 오류, 감사 로그를 자체 컬렉터로 보내요.
 ---
@@ -779,6 +779,7 @@ Infinitary가 모델을 실행할 때 거치는 프로그램 중 두 개는 자�
   설정 → **일반**에는 권한 우회를 끄는 Claude Code 정책이 표시되고, Claude 선원이 어떤 모드로 일하는지 알려 줘요.
   샌드박스가 어떤 명령도 밖으로 내보내지 않으면(`allowUnsandboxedCommands`가 `false`) 선원의 명령이 Infinitary에 닿지 않으므로, Claude 선원은 Infinitary 자체 명령을 Infinitary의 도구 `mcp__infinitary__app_command`로 실행하고, 다른 명령은 모두 샌드박스 안에 그대로 남아요.
   훅은 이 호출을 그 도구의 이름으로 보고, Claude의 검토자는 Infinitary 자체 도구를 Infinitary에 맡기므로 Infinitary가 다른 모델의 동작을 확인하듯 각 호출을 확인해요.
+  정책이 자체 권한 규칙만 받아들이면(`allowManagedPermissionRulesOnly`) 이 호출도 Claude의 검토자가 판단하고, Infinitary의 검토자에게는 묻지 않아요.
 - **Antigravity**는 그 사람의 Google 계정과 Google 약관 아래에서 자체 에이전트 루프를 실행해요.
   모든 동작 전에 Infinitary에 묻고, Infinitary는 다른 모든 모델과 같은 확인으로, **자동 검토**에서는 자체 검토자를 써서 각각에 답해요.
   Antigravity가 스스로 거부한 동작은 계속 거부된 채로 남아요.

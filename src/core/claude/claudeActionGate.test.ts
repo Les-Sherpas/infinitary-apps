@@ -14,7 +14,7 @@ import { claudeActionGate } from "./claudeActionGate";
 
 const signal = new AbortController().signal;
 
-function gate(mode: CrewApproval["mode"], clientMode: string) {
+function gate(mode: CrewApproval["mode"], clientMode: string, managedRulesOnly?: true) {
   const asked: GateAction[] = [];
   const ask = async (action: GateAction): Promise<GateVerdict> => {
     asked.push(action);
@@ -27,6 +27,7 @@ function gate(mode: CrewApproval["mode"], clientMode: string) {
       approval: () => ({ mode }),
       ask,
       clientMode: () => clientMode,
+      ...(managedRulesOnly ? { managedRulesOnly } : {}),
     }),
   };
 }
@@ -78,6 +79,15 @@ describe("the PreToolUse hook", () => {
     await hook(pre("mcp__infinitary__app_command", { command }) as never, "u1", { signal });
     expect(asked).toHaveLength(1);
     expect(asked[0]?.runtimeReviews).toBeUndefined();
+  });
+
+  it("leaves that line to the client's reviewer when its policy ignores the app's allow rule", async () => {
+    // Review of INF-15280: under allowManagedPermissionRulesOnly the client's reviewer
+    // reviews the app's tools too, and two reviews never stack.
+    const { hook, asked } = gate("auto", "auto", true);
+    const command = "infinitary-integrations-axi call github issues '{}' && git push origin HEAD";
+    await hook(pre("mcp__infinitary__app_command", { command }) as never, "u1", { signal });
+    expect(asked[0]).toMatchObject({ runtimeReviews: true });
   });
 });
 

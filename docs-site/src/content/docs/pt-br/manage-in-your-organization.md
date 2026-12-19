@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "a2f53aa7bd42e7df"
+    "780717d0cc53b2b0"
 title: Gerenciar o Infinitary na sua organização
 description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, limite os sites que o navegador da tripulação abre e as contas em que ele faz login, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, limite os servidores MCP que ela alcança, as habilidades que ela lê e de onde vêm os manuais e painéis dela, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
 ---
@@ -777,6 +777,7 @@ Um modelo em qualquer um deles responde a duas políticas, a desta página e a d
   Ajustes → **Geral** mostra uma política do Claude Code que desativa a opção de ignorar permissões, e diz em qual modo os tripulantes do Claude trabalham.
   Quando o sandbox dele não deixa nenhum comando sair (`allowUnsandboxedCommands` como `false`), os comandos de um tripulante não chegam ao Infinitary, então um tripulante do Claude roda os comandos próprios do Infinitary pela ferramenta `mcp__infinitary__app_command` do Infinitary, e todo outro comando continua no sandbox.
   Um hook vê essas chamadas pelo nome dessa ferramenta, e o Infinitary verifica cada uma como verifica uma ação em qualquer outro modelo, já que o revisor do Claude deixa as ferramentas próprias do Infinitary com o Infinitary.
+  Quando sua política também aceita só as próprias regras de permissão (`allowManagedPermissionRulesOnly`), o revisor do Claude decide essas chamadas também, e o revisor do Infinitary não é consultado.
 - O **Antigravity** roda o próprio loop de agente sob a conta Google da pessoa e os termos do Google.
   Ele pergunta ao Infinitary antes de cada ação, e o Infinitary responde a cada uma pela mesma verificação de todos os outros modelos, com o próprio revisor em **Revisão automática**.
   Uma ação que o Antigravity recusa por conta própria continua recusada.

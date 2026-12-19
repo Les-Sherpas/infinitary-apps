@@ -704,6 +704,7 @@ A model on either answers to two policies, this page's and its program's; a mode
   Settings → **General** names a Claude Code policy that turns permission bypass off, and says which mode Claude crewmates work in.
   When its sandbox lets no command out (`allowUnsandboxedCommands` set to `false`), a crewmate's commands cannot reach Infinitary, so a Claude crewmate runs Infinitary's own commands through Infinitary's tool `mcp__infinitary__app_command` instead, and every other command stays in the sandbox.
   A hook sees those calls under that tool's name, and Infinitary checks each one as it checks an action on any other model, since Claude's reviewer leaves Infinitary's own tools to Infinitary.
+  When your policy also accepts only its own permission rules (`allowManagedPermissionRulesOnly`), Claude's reviewer decides those calls too, and Infinitary's reviewer is not asked.
 - **Antigravity** runs its own agent loop under the person's Google account and Google's terms.
   It asks Infinitary before every action, and Infinitary answers each through the same check as every other model, with its own reviewer under **Automatic review**.
   An action Antigravity refuses on its own stays refused.

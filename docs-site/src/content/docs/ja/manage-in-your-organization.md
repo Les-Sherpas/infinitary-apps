@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "a2f53aa7bd42e7df"
+    "780717d0cc53b2b0"
 title: 組織で Infinitary を管理する
 description: 管理者向け。管理するコンピューターで、乗組員のブラウザ、リモートアクセス、診断、各自の使用量レポートを、Mac のプロファイル、Windows のグループ ポリシー、またはポリシーファイルでオフにし、乗組員のブラウザが開くサイトとサインインするアカウントを制限し、ほかのデバイスがコンピューターを操作する前に許可を求め、乗組員が自分だけで行える範囲を制限し、乗組員の各操作の前に自分のフックを実行し、乗組員が接続する MCP サーバー、読み込むスキル、ランブックとパネルの追加元を制限し、使用量、エラー、監査ログを自分のコレクターに送ります。
 ---
@@ -781,6 +781,7 @@ Infinitary がモデルを動かすプログラムのうち 2 つは、独自の
   サンドボックスがどのコマンドも外に出さない場合（`allowUnsandboxedCommands` が `false`）、乗組員のコマンドは Infinitary に届かないため、Claude の乗組員は Infinitary 自身のコマンドを Infinitary のツール `mcp__infinitary__app_command` で実行し、それ以外のコマンドはサンドボックス内にとどまります。
   フックはこれらの呼び出しをそのツールの名前で受け取ります。
   Claude のレビュー担当は Infinitary 自身のツールを Infinitary に任せるので、Infinitary は他のモデルでの操作と同じようにそれぞれを確認します。
+  ポリシーが自身の権限ルールだけを受け入れる場合（`allowManagedPermissionRulesOnly`）は、これらの呼び出しも Claude のレビュー担当が判断し、Infinitary のレビュー担当には尋ねません。
 - **Antigravity** は、その人の Google アカウントと Google の規約のもとで、独自のエージェントループを動かします。
   すべての操作の前に Infinitary に確認し、Infinitary はそれぞれに、ほかのすべてのモデルと同じチェックで、**自動レビュー** では自身のレビュー担当を使って答えます。
   Antigravity が自分で拒否した操作は、拒否されたままです。
