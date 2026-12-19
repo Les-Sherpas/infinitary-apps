@@ -10,6 +10,7 @@ import {
   cardPlaceLabel,
   cardPlaceWords,
 } from "@shared/cardPlace";
+import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
 import { inLanguage } from "@shared/i18n/current";
 import {
@@ -131,38 +132,11 @@ export function plainWords(html: string): string {
     .trim();
 }
 
-/** One question a card body asks: its control's kind, its options, and whether it has a Something else row. */
-type Question = { name: string; kind: string; options: string[]; writeIn: boolean };
-
-function questionFormsOf(html: string): Question[] {
-  const found = new Map<string, Question>();
-  for (const match of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
-    const [, tag = "", attributes = ""] = match;
-    const name = /\bname="([^"]*)"/i.exec(attributes)?.[1];
-    if (!name) continue;
-    const type = /\btype="([^"]*)"/i.exec(attributes)?.[1]?.toLowerCase();
-    if (type === "hidden" || type === "submit" || type === "button") continue;
-    const kind = tag.toLowerCase() === "input" ? (type ?? "text") : tag.toLowerCase();
-    const entry = found.get(name) ?? { name, kind, options: [], writeIn: false };
-    const value = /\bvalue="([^"]*)"/i.exec(attributes)?.[1];
-    if ((kind === "radio" || kind === "checkbox") && value !== undefined) entry.options.push(value);
-    if (/\bdata-inf-write-in\b/i.test(attributes)) entry.writeIn = true;
-    found.set(name, entry);
-  }
-  for (const match of html.matchAll(/<select\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/select>/gi)) {
-    const entry = found.get(match[1] ?? "");
-    if (!entry) continue;
-    for (const option of (match[2] ?? "").matchAll(/<option\b[^>]*\bvalue="([^"]+)"/gi))
-      entry.options.push(option[1] ?? "");
-  }
-  return [...found.values()];
-}
-
 export function questionsOf(html: string): { name: string; kind: string; options: string }[] {
-  return questionFormsOf(html).map(({ name, kind, options }) => ({
+  return questionForms(html).map(({ name, kind, options }) => ({
     name,
     kind,
-    options: options.join("|"),
+    options: options.map((option) => option.value).join("|"),
   }));
 }
 
@@ -399,7 +373,7 @@ const CARD_USAGE =
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];
   const given = Array.isArray(raw) ? raw : [];
-  const questions = questionFormsOf(open.body);
+  const questions = questionForms(open.body);
   const names = new Set([...questions.map((question) => question.name), ANYTHING_ELSE_ANSWER]);
   const answers = new Map<string, string[]>();
   for (const pair of given) {
@@ -433,8 +407,9 @@ function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
  * before anything is sent; a question with a Something else row still takes
  * words of the captain's own.
  */
-function checkboxAnswer(card: string, question: Question, values: string[]): CardAnswer {
-  const { name, options } = question;
+function checkboxAnswer(card: string, question: QuestionForm, values: string[]): CardAnswer {
+  const name = question.name;
+  const options = question.options.map((option) => option.value);
   const ticks = [...new Set(values.filter((value) => value !== ""))];
   const help = [`Boxes: ${options.join(", ")}; ${name}= leaves them unticked`];
   if (ticks.length > 0 && values.includes(""))
