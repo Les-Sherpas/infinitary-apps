@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
+import { TAKEN_BACK_REF } from "../../src/core/orchestrator/takeBack";
 import { coversEarlier } from "../../src/core/prompts/liveVoiceCall";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -21,6 +22,7 @@ import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import {
   bubbleWords,
   conversation,
+  conversationReplies,
   conversationYou,
   mateBubble,
   olderRound,
@@ -37,7 +39,6 @@ import {
 } from "./scenarios/callAnswer";
 import {
   CALL_FIRST_PART,
-  CALL_UNDO_LINE,
   CALL_WHOLE,
   CALL_WHOLE_REPLY,
   callFinished,
@@ -487,6 +488,20 @@ const workResults = (voice: VoiceStandIn) =>
       : [];
   });
 
+/** How many undo wakes were ever queued for taken-back messages (`queueTakenBackWake`). */
+const undoWakes = (userDataDir: string) =>
+  readSavedData(
+    userDataDir,
+    (db) =>
+      (
+        db
+          .prepare("SELECT COUNT(*) AS count FROM inbox_once WHERE ref = ?")
+          .get(TAKEN_BACK_REF) as {
+          count: number;
+        }
+      ).count,
+  );
+
 const spokenRows = (userDataDir: string) =>
   readSavedData(userDataDir, (db) =>
     (
@@ -510,12 +525,14 @@ const spokenRows = (userDataDir: string) =>
 
 /**
  * INF-15560, from the captain's words on a call cut at a pause: "i said
- * "show me the next important card". is there a bug?", and their choice to
- * replace the cut-off row with the whole request. The voice sends the whole
- * request flagged as finishing its last one while the first mate's turn
- * still holds the first part: the first part is taken back and the whole
- * request replaces it, so the conversation shows it Reverted beside the
- * whole request's Edited mark, and the voice is handed one result to say.
+ * "show me the next important card". is there a bug?", their choice to
+ * replace the cut-off row with the whole request, and their later choice to
+ * show only the whole request and skip the undo turn when nothing came of
+ * the first part. The voice sends the whole request flagged as finishing
+ * its last one while the first mate's turn still holds the first part: the
+ * first part is taken back and the whole request replaces it, so the strip
+ * and the conversation show the whole request alone, no turn runs to undo
+ * the first part, and the voice is handed one result to say.
  */
 test("words that finish a spoken request replace its message, and the voice says one result", async () => {
   standIn = new VoiceStandIn();
@@ -564,7 +581,7 @@ test("words that finish a spoken request replace its message, and the voice says
       ]);
   });
 
-  await test.step("the first part is taken back and the whole request replaces it", async () => {
+  await test.step("the first part is taken back, only the whole request shows, and no undo turn runs", async () => {
     const rows = await spokenRows(userDataDir);
     expect(rows.map(({ text, takenBack }) => ({ text, takenBack }))).toEqual([
       { text: CALL_FIRST_PART, takenBack: true },
@@ -572,26 +589,20 @@ test("words that finish a spoken request replace its message, and the voice says
     ]);
     expect(rows[1]?.replaces).toBe(rows[0]?.id);
     await expect(bubbleWords(mateBubble(page))).toHaveText(CALL_WHOLE_REPLY);
-    await expect(olderRound(page)).toHaveAttribute("data-taken-back", "");
-    await expect(olderRound(page).locator("[data-last-turn-reverted]")).toHaveText(
-      m.shellLastTurnReverted(),
-    );
-    await expect(bubbleWords(mateBubble(page, "older"))).toHaveText(CALL_UNDO_LINE, {
-      timeout: 45_000,
-    });
+    await expect(bubbleWords(yourBubble(page))).toHaveText(CALL_WHOLE);
+    await expect(olderRound(page)).toHaveCount(0);
+    // The turn that read both parts asked for any undo as it ended, before its line showed.
+    expect(await undoWakes(userDataDir)).toBe(0);
   });
 
-  await test.step("the conversation draws the first part Reverted and the whole request Edited", async () => {
+  await test.step("the conversation draws the whole request alone, with no Edited mark", async () => {
     await runFromSearch(app, page, "firstmate.reply");
     await expect(conversation(page)).toBeVisible();
-    await expect(conversationYou(page)).toHaveText([CALL_FIRST_PART, CALL_WHOLE]);
-    await expect(conversationYou(page).first()).toHaveAttribute("data-taken-back", "");
-    await expect(conversation(page).locator("[data-conversation-reverted]")).toHaveCount(1);
-    const edited = conversation(page).locator("[data-conversation-edited]");
-    await expect(edited.locator("summary")).toHaveText(m.shellConversationEdited());
-    await edited.locator("summary").click();
-    await expect(edited.locator("[data-conversation-replaced]")).toHaveText(CALL_FIRST_PART);
-    await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(2);
+    await expect(conversationYou(page)).toHaveText([CALL_WHOLE]);
+    await expect(conversationReplies(page)).toHaveText([CALL_WHOLE_REPLY]);
+    await expect(conversation(page).locator("[data-conversation-reverted]")).toHaveCount(0);
+    await expect(conversation(page).locator("[data-conversation-edited]")).toHaveCount(0);
+    await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(1);
   });
 });
 
