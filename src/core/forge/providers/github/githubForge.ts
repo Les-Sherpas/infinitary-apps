@@ -709,11 +709,13 @@ export class GitHubForge implements Forge {
    * by the reference its unconfirmed merge kept (`ForgeMergeUnconfirmed.mergeTask`,
    * `<N>/<id>`): its result's own words when it failed, as the merge would
    * have answered them had the result been read in time, so nothing went in.
-   * Undefined while it runs, once it merged or went into the merge queue,
-   * and for a result GitHub no longer keeps. A reference that does not name
-   * this pull request is never asked about.
+   * Undefined while it runs and once it merged or went into the merge queue.
+   * Null once GitHub no longer keeps that result: GitHub keeps one 24 hours
+   * after its most recent update and then answers 404 for its id, so the id
+   * says nothing more. A reference that does not name this pull request is
+   * never asked about.
    */
-  async mergeTaskFailed(number: number, task: string): Promise<string | undefined> {
+  async mergeTaskFailed(number: number, task: string): Promise<string | null | undefined> {
     const kept = /^(\d+)\/(.+)$/.exec(task);
     if (!kept?.[2] || Number(kept[1]) !== number) return undefined;
     let reading: AsyncMergeJson | null;
@@ -725,7 +727,7 @@ export class GitHubForge implements Forge {
         ASYNC_MERGE_API_VERSION,
       )) as AsyncMergeJson | null;
     } catch (caught) {
-      if (caught instanceof ForgeError && caught.failure === "not-found") return undefined;
+      if (caught instanceof ForgeError && caught.failure === "not-found") return null;
       throw caught;
     }
     return reading?.status === "failed"

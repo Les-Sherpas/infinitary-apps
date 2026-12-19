@@ -1174,8 +1174,10 @@ export class ChangeMerge {
     // own word on that merge says whether it failed.
     if (!mergeTask || pull.state !== "open" || pull.merged) return pull;
     const failed = await forge.mergeTaskFailed?.(prNumber, mergeTask);
-    if (failed !== undefined) return { ...pull, mergeTaskFailed: failed };
-    if (await forge.mergeTaskRefused?.(prNumber, mergeTask))
+    if (typeof failed === "string") return { ...pull, mergeTaskFailed: failed };
+    // A result the host no longer keeps says nothing more: its reference is dropped as a
+    // refused one is, so it is not asked about again.
+    if (failed === null || (await forge.mergeTaskRefused?.(prNumber, mergeTask)))
       return { ...pull, mergeTaskRefused: true };
     return pull;
   }

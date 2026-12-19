@@ -121,6 +121,28 @@ describe("a batch merge whose outcome the host did not confirm", () => {
     expect(home.host.merges).toHaveLength(1);
   });
 
+  // GitHub keeps a merge's result 24 hours after its last update and then answers 404 for its
+  // id: an id whose result GitHub no longer keeps says nothing, so the batch holds as when GitHub
+  // gave no id, never waiting on a merge GitHub no longer reports.
+  it("holds as not confirmed once GitHub no longer keeps the result of a merge it took, as with no reference", async () => {
+    const reference = "31/0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90";
+    const home = await unconfirmedBatch(reference, true);
+    const head = home.open().head;
+    home.host.failedTasks.set(reference, null);
+    await home.pass();
+    expect(mergeWait(home.open())).toBeUndefined();
+    expect(home.open().unconfirmed).toBeUndefined();
+    expect(home.open().hold).toMatchObject({
+      reason: "merge-way",
+      head,
+      detail: BATCH_WORDS.unconfirmed("GitHub"),
+      unconfirmed: true,
+    });
+    expect(home.heard.notes.at(-1)).toEqual(BATCH_WORDS.unanswered("meter", "#31", "GitHub"));
+    await home.pass();
+    expect(home.host.merges).toHaveLength(1);
+  });
+
   it("holds a merge with no reference whose pull request is still open, sends nothing again, and finishes if the host merges it after all", async () => {
     const home = await unconfirmedBatch();
     const head = home.open().head;

@@ -233,9 +233,10 @@ describe("a merge on GitHub", () => {
     expect(seen.every((request) => request.headers["x-github-api-version"] === "2026-03-10")).toBe(
       true,
     );
-    // A result GitHub no longer keeps says nothing; a read GitHub fails is no answer at all.
+    // GitHub keeps a result 24 hours after its last update and then answers 404 for its id, so
+    // the id says nothing more; a read GitHub fails is no answer at all.
     result = { status: 404, json: { message: "Not Found" } };
-    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeUndefined();
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeNull();
     result = { status: 502, json: { message: "Server Error" } };
     await expect(forge.mergeTaskFailed(23, task)).rejects.toMatchObject({ failure: "transient" });
     // A reference kept for another pull request, or none GitHub gave, is never asked about.

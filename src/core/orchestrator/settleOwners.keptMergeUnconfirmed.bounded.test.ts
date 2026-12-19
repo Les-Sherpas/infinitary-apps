@@ -11,8 +11,8 @@ import { TaskService } from "../tasks/taskService";
 import { createChangeDelivery } from "./changeDelivery";
 
 // Integration budget (docs/test-cohorts.md): 50 sequences, each on a fresh kept merge fixture,
-// fastest of three Mac runs 7.3 s on a loaded host; five times is 40 s. The 72 sequences with
-// GitHub's reference took 9.3 s on the same host; five times is 50 s.
+// fastest of three Mac runs 7.3 s on a loaded host; five times is 40 s. The 98 sequences with
+// GitHub's reference took 15.8 s at the fastest of three on a loaded Mac; five times is 80 s.
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -35,7 +35,13 @@ fakeCrewTimersEachTest();
 // With GitHub's own id for the merge it took kept (`ForgeMergeUnconfirmed.mergeTask`), its
 // result, read later, may say that merge failed. The rule then reads: such a merge is
 // never sent again at its version until GitHub says the merge it took failed, and once GitHub
-// says so while the pull request reads open at that version, it is sent again once.
+// says so while the pull request reads open at that version, it is sent again once. A result
+// GitHub no longer keeps (it keeps one 24 hours after its last update) says nothing more: the
+// reference is dropped, so a later word is never read and the wait stands.
+//
+// A bounded check rather than a spec check, though the rule is about orders of events: with one
+// approval, one host and seven events, every order up to two later runs is few enough to run on
+// the real settle code itself, which a spec of the design would only reach through replay tests.
 
 /** GitHub's words for a merge it took whose result could not be read, as its forge says them. */
 const UNREAD =
@@ -54,8 +60,12 @@ const EVENTS = [
   "a push moves the pull request to another version",
   "its merge lands",
 ] as const;
-/** With GitHub's reference kept, its result can also say the merge failed. */
-const REFERENCED_EVENTS = [...EVENTS, "GitHub says the merge it took failed"] as const;
+/** With GitHub's reference kept, its result can also say the merge failed, or be gone. */
+const REFERENCED_EVENTS = [
+  ...EVENTS,
+  "GitHub says the merge it took failed",
+  "GitHub no longer keeps the merge's result",
+] as const;
 type Event = (typeof REFERENCED_EVENTS)[number];
 
 /** Every sequence of `length` events. */
@@ -67,17 +77,22 @@ function sequences(length: number, events: readonly Event[] = EVENTS): Event[][]
 /**
  * How many times the rule allows and requires the merge at the approved version, the first send
  * included: once more only at the first run after GitHub said the merge failed whose read of the
- * pull request answers, finds it open and still at the approved version.
+ * pull request answers, finds it open and still at the approved version, unless a readable run
+ * found GitHub no longer keeping the result first, which drops the reference.
  */
 function allowedSends(events: readonly Event[]): number {
-  let failed = false;
+  let result: "running" | "failed" | "gone" = "running";
+  let kept = true;
   let landed = false;
   let moved = false;
   for (const event of events) {
-    if (event === "GitHub says the merge it took failed") failed = true;
+    if (event === "GitHub says the merge it took failed") result = "failed";
+    if (event === "GitHub no longer keeps the merge's result") result = "gone";
     if (event === "its merge lands") landed = true;
     if (event === "a push moves the pull request to another version") moved = true;
-    if (failed && !landed && event !== "GitHub cannot be read") return moved ? 1 : 2;
+    if (!kept || landed || event === "GitHub cannot be read") continue;
+    if (result === "gone") kept = false;
+    if (result === "failed") return moved ? 1 : 2;
   }
   return 1;
 }
@@ -143,6 +158,8 @@ async function sentVersions(
     if (event === "its merge lands") h.forge.merged = true;
     if (event === "GitHub says the merge it took failed")
       h.forge.failedTasks.set(REFERENCE, FAILED);
+    if (event === "GitHub no longer keeps the merge's result")
+      h.forge.failedTasks.set(REFERENCE, null);
     await supervisor.settling.kept.runMergeAuthorization(h.taskId);
     h.forge.unreadable.delete(7);
   }
@@ -185,9 +202,9 @@ describe("a kept merge GitHub took and could not confirm (bounded check, #1941)"
             `${referenced ? "a pull request named by its number" : "the task's own pull request"}, ${events.join(" / ")}: sent at ${sent.join(", ")}, where the rule allows ${allowed} at ${APPROVED}`,
           );
       }
-    expect(cases).toBe(72);
+    expect(cases).toBe(98);
     expect(outcomes).toEqual([]);
-  }, 50_000);
+  }, 80_000);
 
   it("says GitHub's words once when GitHub says the merge it took failed, then sends it again", async () => {
     for (const referenced of [false, true]) {
@@ -204,6 +221,23 @@ describe("a kept merge GitHub took and could not confirm (bounded check, #1941)"
       expect(texts.filter((text) => text.includes(FAILED))).toEqual([
         `${FAILED} The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.`,
       ]);
+    }
+  });
+
+  it("notes once that the host would not say how the merge ended when GitHub no longer keeps its result, and reads no later word", async () => {
+    for (const referenced of [false, true]) {
+      let texts: string[] = [];
+      const sent = await sentVersions(
+        referenced,
+        ["GitHub no longer keeps the merge's result", "GitHub says the merge it took failed"],
+        REFERENCE,
+        (read) => {
+          texts = read;
+        },
+      );
+      expect(sent).toEqual([APPROVED]);
+      expect(texts.filter((text) => text.startsWith("The host would not say"))).toHaveLength(1);
+      expect(texts.some((text) => text.includes(FAILED))).toBe(false);
     }
   });
 });

@@ -473,10 +473,11 @@ export class KeptMerge {
         (pull.mergeNamesNoVersion || current.attempt?.unbound || current.attempt?.unconfirmed))
     ) {
       const retries = (current.retries ?? 0) + 1;
-      // The host refused the read of the merge it took: the merge may have
-      // failed, or the task may not be this pull request's, and nothing says
-      // which. The reference is dropped, so it is asked about once, and the
-      // task says once that the pull request is merged or closed on the host.
+      // The host refused the read of the merge it took, or no longer keeps
+      // its result: the merge may have failed, or the task may not be this
+      // pull request's, and nothing says which. The reference is dropped, so
+      // it is asked about once, and the task says once that the pull request
+      // is merged or closed on the host.
       const refused = pull?.mergeTaskRefused && current.attempt?.task !== undefined;
       this.approvals.patchStanding(taskId, {
         waiting: { on: "outcome", head: candidateHead(current), at: now },

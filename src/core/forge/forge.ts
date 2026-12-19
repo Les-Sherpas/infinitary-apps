@@ -238,7 +238,8 @@ export type ForgePull = {
   /**
    * The host refused the read of the merge it took (`ForgeMergeUnconfirmed.mergeTask`)
    * in a way that may mean the merge failed or that the task is not this
-   * pull request's: it does not confirm either, so nothing is sent again.
+   * pull request's, or no longer keeps that merge's result (`Forge.mergeTaskFailed`
+   * answering null): it does not confirm either, so nothing is sent again.
    */
   mergeTaskRefused?: true;
   /**
@@ -486,10 +487,12 @@ export interface Forge {
    * The host's own word that a merge it took and had not confirmed
    * (`ForgeMergeUnconfirmed.mergeTask`) failed, in its words, as its merge
    * would have answered had the result been read in time: nothing went in.
-   * Undefined while it runs, once it merged or went into a merge queue, and
-   * for a result the host no longer keeps (GitHub's background merge).
+   * Undefined while it runs and once it merged or went into a merge queue.
+   * Null once the host no longer keeps that merge's result, such as GitHub
+   * 24 hours after its last update: the reference says nothing more, as if
+   * the host had given none.
    */
-  mergeTaskFailed?(number: number, task: string): Promise<string | undefined>;
+  mergeTaskFailed?(number: number, task: string): Promise<string | null | undefined>;
   /** The selected contributor change publishes its saved story in a comment. */
   readonly storyInComment?: boolean;
   /**
