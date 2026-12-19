@@ -1247,6 +1247,7 @@
     <string name="cardRecordYouSaid">Du hast gesagt</string>
     <string name="cardReplyHint">noch etwas hinzuzufügen?</string>
     <string name="cardRequiredActionCrewBrowser">Im Browser der Crew erledigen</string>
+    <string name="cardRequiredActionMergedApart">%3$s wurde in %1$s zusammengeführt und der Rest der Arbeit in %2$s, daher wird kein einzelnes Tag alles enthalten.</string>
     <string name="cardRequiredActionNothingMerged">%1$s wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.</string>
     <string name="cardRequiredActionTagFound">Das Tag %1$s enthält die Arbeit, auf die dieser Schritt gewartet hat.</string>
     <string name="cardRequiredActionTerminalClosed">Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.</string>
@@ -8700,6 +8701,8 @@
     <string name="taskQueueWaitSince">%2$s · seit %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · Beginn der Wartezeit nicht erfasst</string>
     <string name="taskQueueWaitTag">Wartet auf ein Tag, das %1$s enthält</string>
+    <string name="taskQueueWaitTagApart">Kann nicht von selbst starten: Kein einzelnes Tag enthält Arbeit, die in mehr als einem Projekt zusammengeführt wurde (%1$s; der Rest in %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s in %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Vielleicht hat genau dieser Zug die App zum Absturz gebracht, deshalb führt die App ihn nicht mehr aus und behält seine Nachricht. Dein erster Offizier entscheidet, ob er sie lenkt, in einem neuen Gespräch neu startet oder zu einem anderen Modell verschiebt.</string>
     <string name="taskRecordCrashHeldNote">Angehalten statt fortgesetzt, weil die App während ihres Zugs zweimal unerwartet beendet wurde.</string>
     <string name="taskRecordCrewRefusedNote">Dein erster Offizier hat den Bericht dieser Aufgabe als Ablehnung ihres Kontos durch %1$s gelesen. Dieses Konto übernimmt keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt.</string>

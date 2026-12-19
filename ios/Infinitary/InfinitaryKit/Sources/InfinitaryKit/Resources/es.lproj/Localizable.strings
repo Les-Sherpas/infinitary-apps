@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "Dijiste";
 "cardReplyHint" = "¿algo que agregar?";
 "cardRequiredActionCrewBrowser" = "Hacerlo en el navegador de la tripulación";
+"cardRequiredActionMergedApart" = "%3$@ se fusionó en %1$@ y el resto del trabajo en %2$@, así que ningún tag contendrá todo.";
 "cardRequiredActionNothingMerged" = "%1$@ se cerró sin fusionarse, así que ningún tag contendrá su trabajo.";
 "cardRequiredActionTagFound" = "El tag %1$@ contiene el trabajo que esperaba este paso.";
 "cardRequiredActionTerminalClosed" = "No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.";
@@ -7601,6 +7602,8 @@
 "taskQueueWaitSince" = "%2$@ · desde %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · inicio de la espera no registrado";
 "taskQueueWaitTag" = "Esperando un tag que contenga %1$@";
+"taskQueueWaitTagApart" = "No puede iniciarse sola: ningún tag contiene por sí solo trabajo fusionado en más de un proyecto (%1$@; el resto en %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ en %1$@";
 "taskRecordCrashHeldGuidance" = "Puede que su turno sea lo que tumbó la app, así que la app dejó de ejecutarlo y conserva su mensaje. Tu primer oficial está decidiendo si guiarla, reiniciarla en una conversación nueva o moverla a otro modelo.";
 "taskRecordCrashHeldNote" = "Retenida en lugar de continuar, porque la app se cerró de forma inesperada dos veces durante su turno.";
 "taskRecordCrewRefusedNote" = "Tu primer oficial interpretó el informe de esta tarea como un rechazo de su cuenta por parte de %1$@. Esa cuenta no recibe trabajo nuevo de la tripulación, y el que ya está en ella espera, hasta que la reanudes.";

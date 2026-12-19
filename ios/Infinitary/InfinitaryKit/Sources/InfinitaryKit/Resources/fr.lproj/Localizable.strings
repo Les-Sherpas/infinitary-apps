@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "Vous avez dit";
 "cardReplyHint" = "quelque chose à ajouter ?";
 "cardRequiredActionCrewBrowser" = "Le faire dans le navigateur de l’équipage";
+"cardRequiredActionMergedApart" = "%3$@ a été fusionnée dans %1$@ et le reste du travail dans %2$@, donc aucun tag ne contiendra tout.";
 "cardRequiredActionNothingMerged" = "%1$@ s'est fermée sans fusion, donc aucun tag ne contiendra son travail.";
 "cardRequiredActionTagFound" = "Le tag %1$@ contient le travail qu'attendait cette étape.";
 "cardRequiredActionTerminalClosed" = "Rien ne s’est exécuté : le terminal s’est fermé avant que vous appuyiez sur Retour.";
@@ -7601,6 +7602,8 @@
 "taskQueueWaitSince" = "%2$@ · depuis %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · début de l’attente non enregistré";
 "taskQueueWaitTag" = "Attend un tag qui contienne %1$@";
+"taskQueueWaitTagApart" = "Ne peut pas démarrer d’elle-même : aucun tag ne contient à lui seul un travail fusionné dans plus d’un projet (%1$@ ; le reste dans %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ dans %1$@";
 "taskRecordCrashHeldGuidance" = "Son tour est peut-être ce qui a fait tomber l'app : l'app a donc cessé de l'exécuter et garde son message. Votre second choisit s'il faut l'orienter, la relancer dans une nouvelle conversation ou la déplacer vers un autre modèle.";
 "taskRecordCrashHeldNote" = "Retenue au lieu de reprendre, car l'app s'est arrêtée de façon inattendue deux fois pendant son tour.";
 "taskRecordCrewRefusedNote" = "Votre second a lu le rapport de cette tâche comme un refus de son compte par %1$@. Ce compte ne prend aucun nouveau travail de l’équipage, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas.";

@@ -1045,7 +1045,7 @@ A `tasks/task_tagged` rule or a tag-moment side-effect task waits until one of t
 The host files no task to look for a release: it reads the tags itself, and a project that makes no tags never ends a tag wait, so the first mate tells the person a tag wait needs their releases tagged.
 A tag holds a merge once the merge commit (`mergedSha`) is in the tag's history, which git answers in the project's folder.
 A wait may give a regular expression the tag's name must match, such as `^v[0-9]` for one kind of tag; it names a kind of tag, never a predicted tag name, and one that does not compile is refused when the wait is made (`tagExpressionRefusal`, `src/shared/tagExpression.ts`).
-The answer is the earliest matching tag, by its commit's time and then by name with numbers in order, that holds every merge; a tag belongs to one project, so work merged in more than one project never reaches one.
+The answer is the earliest matching tag, by its commit's time and then by name with numbers in order, that holds every merge; a tag belongs to one project, so work merged in more than one project never reaches one (`spansProjects`, `src/core/tasks/tagProjects.ts`).
 A merge the record names no commit for is in no tag, and work that closed with nothing merged never reaches one.
 The host reads origin's tags with `git ls-remote --tags`, each annotated tag peeled to its commit, and a folder with no origin reads its own tags (`projectTags`, `src/core/workspace/projectTags.ts`).
 A listing is shared by every read made while it is being read, a task's `first_tag` among them, and dropped once read.
@@ -1061,7 +1061,7 @@ An expression runs over the tag names on a thread of its own with a one-second l
 A rule looks every five minutes (`TAG_LOOK_MINUTES`), and the host looks at the open tag-moment tasks whose waits all finished on the same cadence; only those rules' and tasks' projects are read.
 Each look of the tag-moment tasks replaces the graph's last answer (`TaskGraph.holdTagged`), which lives only in memory, so after a restart such a task waits for the first look.
 Each answer is bound to the expression and the exact merges the look read (`TaskGraph.tagInputs`), so a task whose expression or waits changed meanwhile keeps waiting for the next look.
-A tag-moment task with nothing merged, or with a wait still open or dropped, a wait added after the match included, never qualifies, the captain's Start and the first mate's `start_now` are refused on the same condition the automatic start reads (`TaskGraph.tagStartable`), and every start, a program's included, checks it on entering dispatch and again as the record stands just before a crewmate starts (`Starts.dispatchOnce`), whichever path brought it there.
+A tag-moment task with nothing merged, with work merged in more than one project, or with a wait still open or dropped, a wait added after the match included, never qualifies, the captain's Start and the first mate's `start_now` are refused on the same condition the automatic start reads (`TaskGraph.tagStartable`), and every start, a program's included, checks it on entering dispatch and again as the record stands just before a crewmate starts (`Starts.dispatchOnce`), whichever path brought it there.
 
 ## A task waiting to start
 

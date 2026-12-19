@@ -7,7 +7,8 @@
 // The rule, from the finding, that ask and those pages: neither the card nor the start goes ahead
 // while a gate holds it, other than the step's own card, or while a task it waits on is open or was
 // dropped. With a tag wait both wait until a matching tag holds exactly their merged work. The one
-// difference: when a tag wait can never be met, because a wait was dropped or none merged, the
+// difference: when a tag wait can never be met, because a wait was dropped, none merged, or they
+// merged in more than one project while a tag belongs to one (INF-15656's audit, INF-14514), the
 // step's card shows at once, while the start waits for the first mate. A step never starts.
 import { describe, expect, it } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
@@ -16,10 +17,11 @@ import type { TaskGate } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
 import { TaskGraph } from "./taskGraph";
 
-type Wait = "open" | "merged" | "done-unmerged" | "dropped";
+/** `elsewhere` merged in another project than `merged` did. */
+type Wait = "open" | "merged" | "elsewhere" | "done-unmerged" | "dropped";
 type Look = "none" | "holds" | "stale";
 type Gate = "none" | "event" | "quota";
-const WAITS: readonly Wait[] = ["open", "merged", "done-unmerged", "dropped"];
+const WAITS: readonly Wait[] = ["open", "merged", "elsewhere", "done-unmerged", "dropped"];
 const LOOKS: readonly Look[] = ["none", "holds", "stale"];
 // An outside event's wait is the gate a step takes today; a quota gate holds only work today and
 // stands for a gate a later change adds, which must hold a step's card as it holds a start.
@@ -39,21 +41,24 @@ function waitLists(): Wait[][] {
   return lists;
 }
 
+/** The projects the case's waits merged in. */
+function mergedIn(waits: readonly Wait[]): number {
+  return new Set(waits.filter((wait) => wait === "merged" || wait === "elsewhere")).size;
+}
+
 /** The rule above for the start, worked out from the case alone. */
 function startExpected({ waits, tagWait, look, gate }: Case): boolean {
   if (gate !== "none") return false;
-  if (!waits.every((wait) => wait === "merged" || wait === "done-unmerged")) return false;
+  if (waits.includes("open") || waits.includes("dropped")) return false;
   if (!tagWait) return true;
-  return waits.includes("merged") && look === "holds";
+  return mergedIn(waits) === 1 && look === "holds";
 }
 
 /** The rule above for the step's card: the start's, and a tag wait that can never be met. */
 function cardExpected(c: Case): boolean {
   if (c.gate !== "none") return false;
   const neverTagged =
-    c.tagWait &&
-    !c.waits.includes("open") &&
-    (c.waits.includes("dropped") || !c.waits.includes("merged"));
+    c.tagWait && !c.waits.includes("open") && (c.waits.includes("dropped") || mergedIn(c.waits) !== 1);
   return neverTagged || startExpected(c);
 }
 
@@ -70,8 +75,14 @@ describe("a step's card and a queued task's start read one rule (bounded check, 
             const c: Case = { waits, tagWait, look, gate };
             const waitIds = waits.map((wait, i) => {
               const id = `w${n}-${i}`;
-              seedTask(h.tasks, { id, title: id, status: "queued", startPolicy: "on-request" });
-              if (wait === "merged") {
+              seedTask(h.tasks, {
+                id,
+                title: id,
+                status: "queued",
+                startPolicy: "on-request",
+                ...(wait === "elsewhere" ? { repoId: "pad" } : {}),
+              });
+              if (wait === "merged" || wait === "elsewhere") {
                 seedDelivery(h.tasks, id, { mergedSha: "a".repeat(40) });
                 h.tasks.close(id, { status: "done", reason: "merged", actor: "host" });
               } else if (wait === "done-unmerged")
@@ -141,7 +152,7 @@ describe("a step's card and a queued task's start read one rule (bounded check, 
             // Out of the next cases' ready query, so each reads only its own work.
             h.tasks.close(work.id, { status: "dropped", reason: "cancelled", actor: "host" });
           }
-    expect(n).toBe(21 * 2 * 3 * 3);
+    expect(n).toBe(31 * 2 * 3 * 3);
     expect(misses).toEqual([]);
   });
 });

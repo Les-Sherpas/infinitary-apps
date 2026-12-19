@@ -1307,6 +1307,7 @@
     <string name="cardRecordYouSaid">Você disse</string>
     <string name="cardReplyHint">algo a acrescentar?</string>
     <string name="cardRequiredActionCrewBrowser">Fazer no navegador da tripulação</string>
+    <string name="cardRequiredActionMergedApart">%3$s foi mesclada em %1$s e o resto do trabalho em %2$s, então nenhuma tag vai conter tudo.</string>
     <string name="cardRequiredActionNothingMerged">%1$s foi fechada sem merge, então nenhuma tag vai conter o trabalho dela.</string>
     <string name="cardRequiredActionTagFound">A tag %1$s contém o trabalho que esta etapa esperava.</string>
     <string name="cardRequiredActionTerminalClosed">Nada foi executado: o terminal foi fechado antes de você pressionar Return.</string>
@@ -8974,6 +8975,8 @@
     <string name="taskQueueWaitSince">%2$s · desde %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · início da espera não registrado</string>
     <string name="taskQueueWaitTag">Aguardando uma tag que contenha %1$s</string>
+    <string name="taskQueueWaitTagApart">Não pode iniciar sozinha: nenhuma tag contém sozinha trabalho mesclado em mais de um projeto (%1$s; o resto em %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s em %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Talvez a vez dela seja o que derrubou o app, então o app parou de executá-la e guarda a mensagem. Seu imediato está escolhendo se vai orientá-la, reiniciá-la em uma conversa nova ou movê-la para outro modelo.</string>
     <string name="taskRecordCrashHeldNote">Retida em vez de continuar, porque o app parou de forma inesperada duas vezes durante a vez dela.</string>
     <string name="taskRecordCrewRefusedNote">Seu imediato leu o relatório desta tarefa como uma recusa da conta pelo %1$s. Essa conta não recebe trabalho novo da tripulação, e o que já está nela espera, até você retomá-la.</string>

@@ -92,6 +92,8 @@
   "taskQueueWaitSince": "{wait} · 自 {since} 起",
   "taskQueueWaitSinceUnrecorded": "{wait} · 未記錄等待開始時間",
   "taskQueueWaitTag": "正在等待包含 {tasks} 的標籤",
+  "taskQueueWaitTagApart": "無法自行開始：沒有一個標籤能包含合併到多個專案中的工作（{apart}；其餘在 {project}）",
+  "taskQueueWaitTagApartIn": "{tasks} 在 {project}",
   "taskRecordCrashHeldGuidance": "可能正是這個回合讓應用程式停止了，所以應用程式不再執行它，並保留它的訊息。你的大副正在選擇是給它指引、在新對話中重新開始，還是換到另一個模型。",
   "taskRecordCrashHeldNote": "已暫停而未繼續，因為應用程式在它的回合中意外停止了兩次。",
   "taskRecordCrewRefusedNote": "你的大副把這個任務的報告理解為 {provider} 拒絕了它的帳戶。在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。",

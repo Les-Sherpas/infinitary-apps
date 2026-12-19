@@ -1307,6 +1307,7 @@
     <string name="cardRecordYouSaid">Dijiste</string>
     <string name="cardReplyHint">¿algo que agregar?</string>
     <string name="cardRequiredActionCrewBrowser">Hacerlo en el navegador de la tripulación</string>
+    <string name="cardRequiredActionMergedApart">%3$s se fusionó en %1$s y el resto del trabajo en %2$s, así que ningún tag contendrá todo.</string>
     <string name="cardRequiredActionNothingMerged">%1$s se cerró sin fusionarse, así que ningún tag contendrá su trabajo.</string>
     <string name="cardRequiredActionTagFound">El tag %1$s contiene el trabajo que esperaba este paso.</string>
     <string name="cardRequiredActionTerminalClosed">No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.</string>
@@ -8974,6 +8975,8 @@
     <string name="taskQueueWaitSince">%2$s · desde %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · inicio de la espera no registrado</string>
     <string name="taskQueueWaitTag">Esperando un tag que contenga %1$s</string>
+    <string name="taskQueueWaitTagApart">No puede iniciarse sola: ningún tag contiene por sí solo trabajo fusionado en más de un proyecto (%1$s; el resto en %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s en %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Puede que su turno sea lo que tumbó la app, así que la app dejó de ejecutarlo y conserva su mensaje. Tu primer oficial está decidiendo si guiarla, reiniciarla en una conversación nueva o moverla a otro modelo.</string>
     <string name="taskRecordCrashHeldNote">Retenida en lugar de continuar, porque la app se cerró de forma inesperada dos veces durante su turno.</string>
     <string name="taskRecordCrewRefusedNote">Tu primer oficial interpretó el informe de esta tarea como un rechazo de su cuenta por parte de %1$s. Esa cuenta no recibe trabajo nuevo de la tripulación, y el que ya está en ella espera, hasta que la reanudes.</string>

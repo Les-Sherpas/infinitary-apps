@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "Bạn đã nói";
 "cardReplyHint" = "có gì muốn thêm không?";
 "cardRequiredActionCrewBrowser" = "Làm trong trình duyệt của thủy thủ đoàn";
+"cardRequiredActionMergedApart" = "%3$@ đã được gộp ở %1$@ và phần công việc còn lại ở %2$@, nên sẽ không có tag nào chứa tất cả.";
 "cardRequiredActionNothingMerged" = "%1$@ đã đóng mà không được hợp nhất, nên sẽ không có tag nào chứa công việc của nó.";
 "cardRequiredActionTagFound" = "Tag %1$@ đã chứa công việc mà bước này chờ.";
 "cardRequiredActionTerminalClosed" = "Không có gì chạy: terminal đã đóng trước khi bạn nhấn Return.";
@@ -7601,6 +7602,8 @@
 "taskQueueWaitSince" = "%2$@ · từ %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · chưa ghi nhận thời điểm bắt đầu chờ";
 "taskQueueWaitTag" = "Đang chờ một tag chứa %1$@";
+"taskQueueWaitTagApart" = "Không thể tự khởi chạy: không tag nào chứa được công việc đã gộp ở nhiều dự án (%1$@; phần còn lại ở %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ ở %1$@";
 "taskRecordCrashHeldGuidance" = "Có thể chính lượt này đã làm ứng dụng dừng, nên ứng dụng ngừng chạy lượt đó và giữ lại tin nhắn. Thuyền phó của bạn đang chọn giữa việc định hướng, khởi động lại trong một cuộc trò chuyện mới hoặc chuyển sang mô hình khác.";
 "taskRecordCrashHeldNote" = "Đang giữ lại thay vì tiếp tục, vì ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ.";
 "taskRecordCrewRefusedNote" = "Thuyền phó của bạn đọc báo cáo của tác vụ này là %1$@ từ chối tài khoản của nó. Tài khoản đó không nhận công việc mới của thủy thủ đoàn, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó.";

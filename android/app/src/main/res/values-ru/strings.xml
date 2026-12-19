@@ -1367,6 +1367,7 @@
     <string name="cardRecordYouSaid">Вы сказали</string>
     <string name="cardReplyHint">что-нибудь добавить?</string>
     <string name="cardRequiredActionCrewBrowser">Сделать в браузере экипажа</string>
+    <string name="cardRequiredActionMergedApart">Задача «%3$s» слита в %1$s, а остальная работа — в %2$s, поэтому ни один тег не будет содержать её целиком.</string>
     <string name="cardRequiredActionNothingMerged">Задача «%1$s» закрыта без слияния, поэтому её работа не войдёт ни в один тег.</string>
     <string name="cardRequiredActionTagFound">Тег %1$s содержит работу, которой ждал этот шаг.</string>
     <string name="cardRequiredActionTerminalClosed">Ничего не выполнено: терминал закрылся до того, как вы нажали Return.</string>
@@ -9248,6 +9249,8 @@
     <string name="taskQueueWaitSince">%2$s · с %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · начало ожидания не записано</string>
     <string name="taskQueueWaitTag">Ждёт тега, в который войдёт работа: %1$s</string>
+    <string name="taskQueueWaitTagApart">Не запустится сама: ни один тег не содержит работу, слитую в нескольких проектах (%1$s; остальное в %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s в %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Возможно, приложение остановилось именно из-за её хода, поэтому оно перестало его выполнять и сохранило сообщение этого хода. Ваш старпом решает, направить её, перезапустить в новом разговоре или перенести на другую модель.</string>
     <string name="taskRecordCrashHeldNote">Задержана, а не продолжена, потому что приложение дважды неожиданно остановилось во время её хода.</string>
     <string name="taskRecordCrewRefusedNote">Ваш старпом прочитал отчёт этой задачи как отказ %1$s её аккаунту. Пока вы его не возобновите, этот аккаунт не берёт новую работу команды, а уже идущая работа команды ждёт.</string>
