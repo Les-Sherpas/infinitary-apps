@@ -19,6 +19,8 @@ export const keptLoadRunSchema = z.object({
   demand: loadDemandSchema,
   peakBytes: wholeMs.optional(),
   readings: z.number().int().nonnegative(),
+  /** The app restarted while it ran (`LoadEndedRun.countedSinceRestart`). */
+  countedSinceRestart: z.literal(true).optional(),
   joined: wholeMs.optional(),
   admitted: wholeMs.optional(),
   ended: wholeMs,
@@ -44,6 +46,7 @@ export function keptLoadRunOf(run: LoadEndedRun, computer: string | null, at: nu
     demand: run.demand,
     ...(run.peakBytes === undefined ? {} : { peakBytes: run.peakBytes }),
     readings: run.readings,
+    ...(run.countedSinceRestart ? { countedSinceRestart: true } : {}),
     ...(joined !== undefined && joined >= 0 ? { joined } : {}),
     ...(admitted !== undefined && admitted >= 0 ? { admitted } : {}),
     ended,

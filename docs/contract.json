@@ -208714,6 +208714,10 @@
                     "minimum": 0,
                     "maximum": 9007199254740991
                   },
+                  "countedSinceRestart": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "endedAgoMs": {
                     "type": "integer",
                     "minimum": 0,

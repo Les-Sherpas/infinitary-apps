@@ -16,6 +16,7 @@ import {
   MOVED_PLACE_MS,
   workLoadLine,
 } from "./loadLine";
+import { type Held, tableLaunch } from "./loadRunCalls";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
 // INF-1685 accepted direction A: the plan's worked 14-core case and its busy
@@ -594,6 +595,200 @@ describe("verified processor startup coverage", () => {
     expect(
       JSON.parse(readFileSync(join(dir, "saved", "holds.json"), "utf8"))[0].launch,
     ).toBeUndefined();
+  });
+
+  // A Windows row: its birth is a FILETIME (100 ns ticks since 1601), which the
+  // table also gives as wall-clock milliseconds.
+  const win = (pid: number, parent: number, group: number, ticks: bigint): ProcessReading => ({
+    pid,
+    parent,
+    group,
+    started: `win:${ticks}`,
+    bornMs: Number(ticks / 10_000n - 11_644_473_600_000n),
+    residentBytes: 6_000_000,
+  });
+  // #1979, reproduced by INF-15191 on hosted Windows: no receipt comes there, so a
+  // run's whole declaration stayed charged for its life and blocked runs beside it.
+  // The reporter's computer: 24 processors with 15 idle, 80 percent of which is the
+  // 12 the second run declares beside a 4-processor one. The first run's caller,
+  // leader and admission time are that reproduction's saved hold.
+  it("on Windows, saves a run's launch from the table, and a later reading covers its start", async () => {
+    const rows = [
+      win(7312, 5904, 0, 134421042086151208n), // the crewmate's shell
+      win(1316, 7312, 0, 134421042126068012n), // the first run's wrapper
+      win(4160, 0, 0, 134421042127881572n), // its leader, which Windows reads no parent for
+      // The leader's claim request, still ending when the line answers it.
+      win(2212, 4160, 4160, 134421042128501030n),
+    ];
+    const clock = { now: 1_000 };
+    const wall = { now: 1_797_630_612_906 };
+    const dir = scratchDir("windows-launch-");
+    const line = new LoadLine({
+      stateFile: join(dir, "holds.json"),
+      now: () => clock.now,
+      wallClock: () => wall.now,
+      processes: async () => rows,
+      groupExists: () => true,
+      jobs: { lead: (_pid, started) => started, adopt: () => true },
+    });
+    lines.push(line);
+    const at24 = {
+      ...reading,
+      cpu: { logicalCpus: 24, idleFraction: 15 / 24 },
+      memory: { ...reading.memory, totalBytes: 64 * 1024 ** 3, availableBytes: 40 * 1024 ** 3 },
+    };
+    let sequence = 0;
+    // Each reading starts where the last one ended, as the sampler's do.
+    const sample = () => {
+      const start = clock.now;
+      clock.now += 2000;
+      wall.now += 2000;
+      line.observe({ ...at24, sequence: ++sequence }, rows, clock.now, undefined, {
+        epoch: reading.epoch,
+        start,
+        end: clock.now,
+      });
+    };
+    const saved = () =>
+      JSON.parse(readFileSync(join(dir, "holds.json"), "utf8")) as {
+        pid: number;
+        launch?: unknown;
+      }[];
+    const demand = (cpu: number) => ({ cpu, memoryBytes: 1024 ** 3 });
+    line.observe({ ...at24, sequence: ++sequence }, rows);
+    const run = await held(
+      line.forTask("heavy").claim({ pid: 4160, caller: 1316, demand: demand(4) }),
+    );
+    expect(run.state).toBe("running");
+    // The first run's program, born in its job after the line answered, with no
+    // parent once Git Bash's exec ends the process that started it.
+    rows.push(win(6620, 0, 4160, 134421042137890112n));
+    rows.push(win(8804, 7312, 0, 134421042137000000n), win(4384, 0, 0, 134421042137600000n));
+    wall.now = 1_797_630_613_810;
+    const beside = { pid: 4384, caller: 8804, demand: demand(12) };
+    expect((await line.forTask("beside").claim(beside)).state).toBe("waiting");
+    sample();
+    expect(saved().find((row) => row.pid === 4160)?.launch).toEqual({
+      pid: 6620,
+      started: "win:134421042137890112",
+    });
+    // Coverage needs an interval that begins after the line saw the program: the
+    // reading that saw it, and the next, which starts where that one ended, do not.
+    expect(line.snapshot().runs[1]?.state).toBe("waiting");
+    sample();
+    expect(line.snapshot().runs[1]?.state).toBe("waiting");
+    sample();
+    expect(line.snapshot().runs.map((run) => run.state)).toEqual(["running", "running"]);
+  });
+
+  it("on Windows, takes a run restored running's launch from a program born after its admission", async () => {
+    const dir = scratchDir("windows-restored-launch-");
+    const hold = {
+      id: "6c1f7d2e-3b4a-4f59-8e21-9d0c7a5b3e14",
+      taskId: "heavy",
+      demand: { cpu: 4, memoryBytes: 1024 ** 3 },
+      pid: 4160,
+      started: "win:134421042127881572",
+      state: "running",
+      joined: 1_797_630_612_903,
+      admitted: 1_797_630_612_906,
+    };
+    writeFileSync(join(dir, "holds.json"), JSON.stringify([hold]));
+    // The leader's claim request outlived the restart; its program came after its answer.
+    const rows = [
+      win(4160, 0, 4160, 134421042127881572n),
+      win(2212, 4160, 4160, 134421042128501030n),
+      win(6620, 0, 4160, 134421042137890112n),
+    ];
+    const clock = { now: 1_000 };
+    const line = new LoadLine({
+      stateFile: join(dir, "holds.json"),
+      now: () => clock.now,
+      wallClock: () => 1_797_630_640_000,
+      processes: async () => rows,
+      groupExists: () => true,
+      jobs: { lead: (_pid, started) => started, adopt: () => true },
+    });
+    lines.push(line);
+    clock.now = 3_000;
+    line.observe(reading, rows, 1_000, undefined, {
+      epoch: reading.epoch,
+      start: 1_000,
+      end: 3_000,
+    });
+    const [saved] = JSON.parse(readFileSync(join(dir, "holds.json"), "utf8")) as Held[];
+    expect(saved?.launch).toEqual({ pid: 6620, started: "win:134421042137890112" });
+  });
+
+  // #1979's rule, on every table of a leader in each state and two other programs
+  // of each kind: a Windows run's launch is the earliest-born living program in its
+  // own job other than its leader, born after the line last told it to start, and
+  // nothing when its leader is not that living leader. Identities are the run above.
+  it("takes a Windows launch only from a living program its job started after its start, in every small table", () => {
+    const told = 1_797_630_612_906;
+    const held: Held = {
+      id: "6c1f7d2e-3b4a-4f59-8e21-9d0c7a5b3e14",
+      taskId: "heavy",
+      demand: { cpu: 4, memoryBytes: 1024 ** 3 },
+      pid: 4160,
+      started: "win:134421042127881572",
+      state: "running",
+    };
+    const leader: ProcessReading = {
+      pid: 4160,
+      parent: 0,
+      group: 4160,
+      started: held.started,
+      bornMs: 1_797_630_612_788,
+      residentBytes: 1,
+    };
+    const leaders: Record<string, ProcessReading | undefined> = {
+      living: leader,
+      exited: { ...leader, exited: true },
+      reused: { ...leader, started: "win:134421042287862820" },
+      outsideItsJob: { ...leader, group: 0 },
+      missing: undefined,
+    };
+    const births = { none: undefined, before: told - 56, atTheAnswer: told, soon: told + 883 };
+    type Kind = { group: number; exited: boolean; birth: keyof typeof births };
+    const kinds: Kind[] = [];
+    for (const group of [4160, 4384])
+      for (const exited of [false, true])
+        for (const birth of Object.keys(births) as (keyof typeof births)[])
+          kinds.push({ group, exited, birth });
+    let cases = 0;
+    for (const [state, leaderRow] of Object.entries(leaders))
+      for (const a of kinds)
+        for (const b of kinds)
+          for (const later of [0, 1]) {
+            // Two programs born soon after differ by a millisecond, so either may be first.
+            const row = (pid: number, kind: Kind, extra: number): ProcessReading => {
+              const at = births[kind.birth];
+              const born = at !== undefined && kind.birth === "soon" ? at + extra : at;
+              return {
+                pid,
+                parent: 4160,
+                group: kind.group,
+                started: `win:${pid}`,
+                residentBytes: 1,
+                ...(kind.exited ? { exited: true } : {}),
+                ...(born === undefined ? {} : { bornMs: born }),
+              };
+            };
+            const others = [row(6620, a, later), row(6624, b, 1 - later)];
+            const rows = leaderRow ? [leaderRow, ...others] : others;
+            const counts = (kind: Kind) =>
+              kind.group === 4160 && !kind.exited && kind.birth === "soon";
+            const eligible = others.filter((_, index) => counts(index ? b : a));
+            eligible.sort((x, y) => (x.bornMs ?? 0) - (y.bornMs ?? 0));
+            const first = state === "living" ? eligible[0] : undefined;
+            const named = `${state} ${JSON.stringify([a, b, later])}`;
+            expect(tableLaunch(held, rows, told), named).toEqual(
+              first && { pid: first.pid, started: first.started },
+            );
+            cases++;
+          }
+    expect(cases).toBe(5 * 16 * 16 * 2);
   });
 });
 

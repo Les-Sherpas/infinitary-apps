@@ -147,6 +147,12 @@ export const loadEndedRunSchema = z.object({
   peakBytes: wholeSchema.optional(),
   /** How many readings measured it running; 0 when none did. */
   readings: z.number().int().nonnegative(),
+  /**
+   * The app on that computer restarted while it ran, so its peak and readings
+   * count only the readings since the restart (`load-ended-restart.md`).
+   * Absent for a run read from its start, and from an older computer.
+   */
+  countedSinceRestart: z.literal(true).optional(),
   /** Milliseconds since it left the line. */
   endedAgoMs: wholeSchema,
   /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
