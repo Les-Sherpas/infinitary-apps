@@ -13,6 +13,7 @@ import {
 import { PHONE_DOOR_FOLDER } from "@shared/phoneLink";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
 import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
+import { MOVED_AWAY_DIR } from "../homeMove/record";
 import type { HostChildSpawner } from "../host";
 import { hostPlatform } from "../platform";
 import { sha256OfFile } from "../tasks/handoverFiles";
@@ -99,6 +100,34 @@ const WORK_SECRET_PLACES = [
   "chromium",
 ];
 
+/**
+ * A place's folder name standing for every folder at that place now: each
+ * move's own folder under `moved-away/`, named as moves happen, so a move
+ * made after the first look is refused too. No file name holds a NUL, so it
+ * names no folder of its own.
+ */
+const EACH_MOVE = "\u0000move";
+
+/**
+ * Where a move, a hand-over, a join or a step-down sets an app data
+ * folder's own files aside in a move's folder, laid out as the folder they
+ * came from: the record a move sets aside (`setAsideRecord`), what an undone
+ * move found made again where it put the record back (`restoreAside`), and
+ * the record's copies a join keeps for its undo (`joinWorkHere`).
+ */
+const ASIDE_AS_APP_FOLDER = ["", "made-since", join("handed-over", "record-before")];
+
+/** The same for the work folder's, which a hand-over sets aside (`setWorkAside`, `finishHandOver`). */
+const ASIDE_AS_WORK_FOLDER = ["work"];
+
+/**
+ * Folders in a move's folder refused whole: the sign-ins a work half did
+ * not take (`takeSignInsLeftHere`), and what an undone hand-over found made
+ * again where it put something back, named by its step rather than its
+ * place (`undoHandOver`), so a sign-in among it cannot be told by place.
+ */
+const ASIDE_WHOLE = ["sign-ins-left", join("handed-over", "made-since")];
+
 /** A file by this name is a Claude client's sign-in wherever it is. */
 const SIGN_IN_FILE_NAMES = new Set([".credentials.json"]);
 
@@ -126,11 +155,12 @@ export function privateFolders(home: string): string[] {
 /**
  * The places the files command never reads on this computer: the app's own
  * sign-ins and keys, in its data folder of either flavor and in the folder
- * it runs work from, Pi's own folder, and the system's saved passwords. A
- * display key among them (`DISPLAY_KEY_FILE`) refuses the part files beside
- * it too (`isDisplayKeyPart`).
- * `userData` is the app's data folder here; `workDir`, the folder it runs
- * work from when it is not `userData/work`.
+ * it runs work from, the same set aside in each move's folder under that
+ * data folder's `moved-away/`, Pi's own folder, and the system's saved
+ * passwords. A display key among them (`DISPLAY_KEY_FILE`) refuses the part
+ * files beside it too (`isDisplayKeyPart`). `userData` is the app's data
+ * folder here; `workDir`, the folder it runs work from when it is not
+ * `userData/work`.
  */
 export function protectedPlaces(input: {
   userData: string;
@@ -141,10 +171,20 @@ export function protectedPlaces(input: {
     input.userData,
     ...APP_FOLDER_NAMES.map((name) => join(dirname(input.userData), name)),
   ]);
-  const places = [...appFolders].flatMap((folder) => [
-    ...APP_SECRET_PLACES.map((name) => join(folder, name)),
-    ...WORK_SECRET_PLACES.map((name) => join(folder, "work", name)),
-  ]);
+  const places = [...appFolders].flatMap((folder) => {
+    const move = join(folder, MOVED_AWAY_DIR, EACH_MOVE);
+    return [
+      ...APP_SECRET_PLACES.map((name) => join(folder, name)),
+      ...WORK_SECRET_PLACES.map((name) => join(folder, "work", name)),
+      ...ASIDE_AS_APP_FOLDER.flatMap((under) =>
+        APP_SECRET_PLACES.map((name) => join(move, under, name)),
+      ),
+      ...ASIDE_AS_WORK_FOLDER.flatMap((under) =>
+        WORK_SECRET_PLACES.map((name) => join(move, under, name)),
+      ),
+      ...ASIDE_WHOLE.map((under) => join(move, under)),
+    ];
+  });
   const { workDir } = input;
   if (workDir) places.push(...WORK_SECRET_PLACES.map((name) => join(workDir, name)));
   places.push(
@@ -405,13 +445,14 @@ export class FileReach {
     if (!isDisplayKeyPart(this.key(basename(path)))) return false;
     const folders = displayKeyFolders(this.options.protectedPlaces);
     this.displayKeyFoldersReal ??= this.keysOf(folders);
-    if ((await this.displayKeyFoldersReal).includes(this.key(dirname(path)))) return true;
+    const folder = this.key(dirname(path));
+    if ((await this.displayKeyFoldersReal).some((place) => isPlace(folder, place))) return true;
     return isOneOf(dirname(path), folders);
   }
 
   private within(path: string, places: readonly string[]): boolean {
     const key = this.key(path);
-    return places.some((place) => key === place || key.startsWith(`${place}${sep}`));
+    return places.some((place) => isWithin(key, place));
   }
 
   /** Places, each as named and as its links resolve (`resolvedPlace`), compared as this disk compares. */
@@ -521,7 +562,9 @@ function privateRefusal(path: string): FileRefusal {
  * it is now, so one made since is found too.
  */
 async function reachesPlace(path: string, places: readonly string[]): Promise<boolean> {
-  const found = await Promise.all(places.map((place) => stat(place).catch(() => undefined)));
+  const found = await Promise.all(
+    (await placesNow(places)).map((place) => stat(place).catch(() => undefined)),
+  );
   const ids = new Set(found.flatMap((facts) => (facts ? [identityOf(facts)] : [])));
   if (ids.size === 0) return false;
   for (let at = path; ; at = dirname(at)) {
@@ -535,7 +578,9 @@ async function reachesPlace(path: string, places: readonly string[]): Promise<bo
 async function isOneOf(path: string, places: readonly string[]): Promise<boolean> {
   const facts = await stat(path).catch(() => undefined);
   if (!facts) return false;
-  const found = await Promise.all(places.map((place) => stat(place).catch(() => undefined)));
+  const found = await Promise.all(
+    (await placesNow(places)).map((place) => stat(place).catch(() => undefined)),
+  );
   return found.some((place) => place && identityOf(place) === identityOf(facts));
 }
 
@@ -543,16 +588,52 @@ function identityOf(facts: Stats): string {
   return `${facts.dev}:${facts.ino}`;
 }
 
+/** Whether `path` is `place` or inside it, `EACH_MOVE` in `place` matching any one folder. */
+function isWithin(path: string, place: string): boolean {
+  if (!place.includes(EACH_MOVE)) return path === place || path.startsWith(`${place}${sep}`);
+  const names = path.split(sep);
+  const wanted = place.split(sep);
+  return (
+    names.length >= wanted.length &&
+    wanted.every((name, at) => (name === EACH_MOVE ? Boolean(names[at]) : name === names[at]))
+  );
+}
+
+/** Whether `path` is `place` itself, `EACH_MOVE` in `place` matching any one folder. */
+function isPlace(path: string, place: string): boolean {
+  return isWithin(path, place) && path.split(sep).length === place.split(sep).length;
+}
+
+/** The places as they are now, a place with `EACH_MOVE` named by every folder at it. */
+async function placesNow(places: readonly string[]): Promise<string[]> {
+  const listed = new Map<string, Promise<string[]>>();
+  const each = await Promise.all(
+    places.map(async (place) => {
+      const at = place.indexOf(EACH_MOVE);
+      if (at < 0) return [place];
+      const folder = dirname(place.slice(0, at + EACH_MOVE.length));
+      const rest = place.slice(at + EACH_MOVE.length);
+      let names = listed.get(folder);
+      if (!names) {
+        names = readdir(folder).catch(() => []);
+        listed.set(folder, names);
+      }
+      return (await names).map((name) => `${join(folder, name)}${rest}`);
+    }),
+  );
+  return each.flat();
+}
+
 /**
  * A place as its links resolve, through the nearest folder on it that
  * exists, so a place made after the first look still matches, under a
- * linked folder too.
+ * linked folder too; a place with `EACH_MOVE` resolves above it.
  */
 async function resolvedPlace(place: string): Promise<string> {
   const rest: string[] = [];
   let at = normalize(place);
   for (;;) {
-    const real = await realpath(at).catch(() => undefined);
+    const real = at.includes(EACH_MOVE) ? undefined : await realpath(at).catch(() => undefined);
     if (real) return join(real, ...rest);
     const up = dirname(at);
     if (up === at) return normalize(place);
