@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "freeze-recorder-quiet-heartbeat",
+      "reason": "Alpha-only freeze recorder: the main thread's heartbeat now writes its readings to memory shared with the watchdog and posts a message only when it ends a silence near the line, and the watchdog looks once per line's length instead of every 20 ms, so an alpha's background program wakes far less often at rest. Stalls are timed and described as before; nothing on screen changes."
+    }
+  ]
+}
