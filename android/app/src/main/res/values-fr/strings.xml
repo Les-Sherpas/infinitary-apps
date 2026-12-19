@@ -8679,7 +8679,9 @@
     <string name="shellPromptVoiceShort">appuyez/maintenez %1$s droite pour parler</string>
     <string name="shellPromptVoiceShortest">%1$s droite pour parler</string>
     <string name="shellReducedMotionChangeLinux">Pour modifier ce réglage, réactivez les animations dans les réglages d’accessibilité de votre bureau.</string>
-    <string name="shellReducedMotionChangeMac">Pour modifier ce réglage, ouvrez Réglages Système › Accessibilité › Affichage › Réduire les animations.</string>
+    <string name="shellReducedMotionChangeMac">Pour modifier ce réglage, ouvrez Réglages Système › Accessibilité › Mouvements › Réduire les animations.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Pour modifier ce réglage, ouvrez Réglages Système › Accessibilité › Affichage › Réduire les animations.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Pour modifier ce réglage, ouvrez Préférences Système › Accessibilité › Affichage › Réduire les animations.</string>
     <string name="shellReducedMotionCrewSubject">Les équipiers</string>
     <string name="shellReducedMotionCrewText">restent immobiles sur leur anneau. Leur couleur change toujours, mais vous ne les verrez pas arriver, faire leur rapport, terminer ou scintiller.</string>
     <string name="shellReducedMotionHeadline">Votre ordinateur est réglé pour réduire les animations, alors votre second reste immobile.</string>

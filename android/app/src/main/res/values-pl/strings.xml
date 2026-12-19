@@ -8942,7 +8942,9 @@
     <string name="shellPromptVoiceShort">naciśnij lub przytrzymaj prawy %1$s, aby mówić</string>
     <string name="shellPromptVoiceShortest">prawy %1$s – mów</string>
     <string name="shellReducedMotionChangeLinux">Aby to zmienić, włącz ponownie animacje w ustawieniach dostępności swojego pulpitu.</string>
-    <string name="shellReducedMotionChangeMac">Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ekran › Redukuj ruch.</string>
+    <string name="shellReducedMotionChangeMac">Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ruch › Redukuj ruch.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ekran › Redukuj ruch.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Aby to zmienić, otwórz Preferencje systemowe › Dostępność › Ekran › Redukuj ruch.</string>
     <string name="shellReducedMotionCrewSubject">Członkowie załogi</string>
     <string name="shellReducedMotionCrewText">stoją nieruchomo na swoim pierścieniu. Ich kolor nadal się zmienia, ale nie zobaczysz, jak przybywają, zgłaszają się, kończą ani migoczą.</string>
     <string name="shellReducedMotionHeadline">Twój komputer ma włączoną redukcję ruchu, więc twój pierwszy oficer się nie rusza.</string>

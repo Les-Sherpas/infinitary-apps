@@ -8416,7 +8416,9 @@
     <string name="shellPromptVoiceShort">press/hold right %1$s to talk</string>
     <string name="shellPromptVoiceShortest">hold right %1$s to talk</string>
     <string name="shellReducedMotionChangeLinux">To change it, turn animations back on in your desktop\'s accessibility settings.</string>
-    <string name="shellReducedMotionChangeMac">To change it, open System Settings › Accessibility › Display › Reduce motion.</string>
+    <string name="shellReducedMotionChangeMac">To change it, open System Settings › Accessibility › Motion › Reduce motion.</string>
+    <string name="shellReducedMotionChangeMacDisplay">To change it, open System Settings › Accessibility › Display › Reduce motion.</string>
+    <string name="shellReducedMotionChangeMacPreferences">To change it, open System Preferences › Accessibility › Display › Reduce motion.</string>
     <string name="shellReducedMotionCrewSubject">Crewmates</string>
     <string name="shellReducedMotionCrewText">sit still on their ring. Their color still changes, but you will not see them arrive, report in, finish or flicker.</string>
     <string name="shellReducedMotionHeadline">Your computer is set to reduce motion, so your first mate holds still.</string>

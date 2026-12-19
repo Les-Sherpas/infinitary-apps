@@ -6,7 +6,12 @@ import {
   localeFromArgv,
   textDirection,
 } from "@shared/i18n/languages";
-import { PLATFORM_ATTRIBUTE, platformFromArgv } from "@shared/platform";
+import {
+  MAC_VERSION_ATTRIBUTE,
+  macVersionFromArgv,
+  PLATFORM_ATTRIBUTE,
+  platformFromArgv,
+} from "@shared/platform";
 import { WINDOW_MATERIAL_ATTRIBUTE, windowMaterialFromArgv } from "@shared/windowMaterial";
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import { createApi } from "./api";
@@ -55,10 +60,12 @@ contextBridge.exposeInMainWorld("firstmate", frozen);
 // more at DOMContentLoaded.
 // Which desktop the window is on, the same way: its keys, window controls
 // and Settings rows follow it (src/shared/platform.ts). No mark is a Mac's.
+// A Mac's macOS major version too, for the pages Apple moves settings between.
 // The window's language and the way its text runs, the same way: the page
 // reads its language from `lang` (docs/i18n.md, "The language fact").
 const windowMaterial = windowMaterialFromArgv(process.argv);
 const platform = platformFromArgv(process.argv);
+const macVersion = macVersionFromArgv(process.argv);
 const language = languageFromArgv(process.argv);
 const computerLocale = localeFromArgv(process.argv);
 // Every language the computer prefers, for the order of the script faces
@@ -69,6 +76,8 @@ const cardOverlay = isCardOverlayArgv(process.argv);
 const markWindowMaterial = () => {
   document.documentElement?.setAttribute(WINDOW_MATERIAL_ATTRIBUTE, windowMaterial);
   if (platform) document.documentElement?.setAttribute(PLATFORM_ATTRIBUTE, platform);
+  if (macVersion !== null)
+    document.documentElement?.setAttribute(MAC_VERSION_ATTRIBUTE, String(macVersion));
   if (cardOverlay) document.documentElement?.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   document.documentElement?.setAttribute("lang", language);
   document.documentElement?.setAttribute("dir", textDirection(language));

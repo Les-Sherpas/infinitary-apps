@@ -157,6 +157,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | message box | メッセージ欄 | 欄 is the standard word for a field. |
 | middle half (Usage, Cost per task) | 中間の半分 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | モデル | Standard. |
+| Motion (macOS's Accessibility page, macOS 26 and later) | 視差効果 | macOS's own Japanese name for the page, used only in the path to Reduce motion; never モーション. |
 | mount (a FUSE file system's, on Linux) | マウント | |
 | Mute / Unmute (on a call) | ミュート / ミュートを解除 | The call controls; 「ミュート中」 while muted. |
 | Not now | 今はしない | Consent button. |
@@ -233,6 +234,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | stop | 停止 | Standard. |
 | story (a change's) | ストーリー | |
 | subscription | サブスクリプション | The name on the bill. |
+| System Preferences (macOS 12) | システム環境設定 | macOS 12's own name for what later versions call System Settings. |
 | System Settings (macOS) | システム設定 | macOS's own name. |
 | tablet | タブレット | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | タグ | Git's word, as Japanese developer tools say it; the sentence names commits or patterns, which keeps it apart from a task's tag. |

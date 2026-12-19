@@ -8679,7 +8679,9 @@
     <string name="shellPromptVoiceShort">pressione/segure o %1$s direito para falar</string>
     <string name="shellPromptVoiceShortest">%1$s direito para falar</string>
     <string name="shellReducedMotionChangeLinux">Para mudar, ative de novo as animações nos ajustes de acessibilidade do seu desktop.</string>
-    <string name="shellReducedMotionChangeMac">Para mudar, abra Ajustes do Sistema › Acessibilidade › Tela › Reduzir movimento.</string>
+    <string name="shellReducedMotionChangeMac">Para mudar, abra Ajustes do Sistema › Acessibilidade › Movimento › Reduzir movimento.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Para mudar, abra Ajustes do Sistema › Acessibilidade › Tela › Reduzir movimento.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Para mudar, abra Preferências do Sistema › Acessibilidade › Exibição › Reduzir Movimento.</string>
     <string name="shellReducedMotionCrewSubject">Os tripulantes</string>
     <string name="shellReducedMotionCrewText">ficam parados no anel. A cor deles ainda muda, mas você não os verá chegar, relatar, terminar ou piscar.</string>
     <string name="shellReducedMotionHeadline">Seu computador está configurado para reduzir o movimento, então seu imediato fica parado.</string>

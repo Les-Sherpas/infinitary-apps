@@ -8942,7 +8942,9 @@
     <string name="shellPromptVoiceShort">нажмите/удерживайте правый %1$s, чтобы говорить</string>
     <string name="shellPromptVoiceShortest">правый %1$s — говорить</string>
     <string name="shellReducedMotionChangeLinux">Чтобы изменить это, снова включите анимацию в настройках специальных возможностей вашей среды рабочего стола.</string>
-    <string name="shellReducedMotionChangeMac">Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Дисплей › Уменьшить движение.</string>
+    <string name="shellReducedMotionChangeMac">Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Движение › Уменьшить движение.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Дисплей › Уменьшить движение.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Монитор › Уменьшение движения.</string>
     <string name="shellReducedMotionCrewSubject">Члены экипажа</string>
     <string name="shellReducedMotionCrewText">неподвижно стоят на своём кольце. Их цвет по-прежнему меняется, но вы не увидите, как они появляются, отчитываются, завершают работу или мерцают.</string>
     <string name="shellReducedMotionHeadline">На вашем компьютере включено уменьшение движения, поэтому старпом неподвижен.</string>

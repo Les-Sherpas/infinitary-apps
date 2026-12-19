@@ -8153,7 +8153,9 @@
     <string name="shellPromptVoiceShort">按一下/按住右側 %1$s 說話</string>
     <string name="shellPromptVoiceShortest">按住右側 %1$s 說話</string>
     <string name="shellReducedMotionChangeLinux">若要變更，請在桌面環境的輔助使用設定中重新開啟動畫。</string>
-    <string name="shellReducedMotionChangeMac">若要變更，請開啟「系統設定」›「輔助使用」›「顯示器」›「減少動態效果」。</string>
+    <string name="shellReducedMotionChangeMac">若要變更，請開啟「系統設定」›「輔助使用」›「動態效果」›「減少動態效果」。</string>
+    <string name="shellReducedMotionChangeMacDisplay">若要變更，請開啟「系統設定」›「輔助使用」›「顯示器」›「減少動態效果」。</string>
+    <string name="shellReducedMotionChangeMacPreferences">若要變更，請開啟「系統偏好設定」›「輔助使用」›「顯示器」›「減少動態效果」。</string>
     <string name="shellReducedMotionCrewSubject">船員</string>
     <string name="shellReducedMotionCrewText">靜靜待在環上。它們的顏色仍會改變，但你不會看到它們出現、回報、完成或閃爍。</string>
     <string name="shellReducedMotionHeadline">你的電腦設定為減少動態效果，所以你的大副會保持靜止。</string>

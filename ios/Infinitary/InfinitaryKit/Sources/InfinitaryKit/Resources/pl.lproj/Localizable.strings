@@ -7361,7 +7361,9 @@
 "shellPromptVoiceShort" = "naciśnij lub przytrzymaj prawy %1$@, aby mówić";
 "shellPromptVoiceShortest" = "prawy %1$@ – mów";
 "shellReducedMotionChangeLinux" = "Aby to zmienić, włącz ponownie animacje w ustawieniach dostępności swojego pulpitu.";
-"shellReducedMotionChangeMac" = "Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ekran › Redukuj ruch.";
+"shellReducedMotionChangeMac" = "Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ruch › Redukuj ruch.";
+"shellReducedMotionChangeMacDisplay" = "Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ekran › Redukuj ruch.";
+"shellReducedMotionChangeMacPreferences" = "Aby to zmienić, otwórz Preferencje systemowe › Dostępność › Ekran › Redukuj ruch.";
 "shellReducedMotionCrewSubject" = "Członkowie załogi";
 "shellReducedMotionCrewText" = "stoją nieruchomo na swoim pierścieniu. Ich kolor nadal się zmienia, ale nie zobaczysz, jak przybywają, zgłaszają się, kończą ani migoczą.";
 "shellReducedMotionHeadline" = "Twój komputer ma włączoną redukcję ruchu, więc twój pierwszy oficer się nie rusza.";

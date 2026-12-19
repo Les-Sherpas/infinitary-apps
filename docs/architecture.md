@@ -1178,6 +1178,7 @@ A unit that needs one takes it from its composer rather than reading the host it
   Every utility process the main process forks is stopped through `stopsWithoutWaiting` (`src/main/host/stopWithoutWaiting.ts`) instead, on every desktop: SIGTERM at once and SIGKILL 2 seconds later if it is still running, from a timer, while Electron still reports its exit.
 
 The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint, as it learns the window's material (`docs/translucent-window.md`); a page with no mark reads as a Mac's.
+On a Mac it also learns the macOS major version main reads with Electron's `process.getSystemVersion()`, marked as `data-macos-version` (`thisDesktop().macVersion`), since Chromium's user agent says 10_15_7 on every macOS; the Reduced motion panel names the settings page that version keeps Reduce motion on.
 Speech follows what the computer can do, not its name: whether it has a graphics card and what its speech library lists (section 8, "Where speech runs").
 Words and installers are separate adapters added in their respective Linux pieces.
 The source lint refuses direct platform reads elsewhere in production code.

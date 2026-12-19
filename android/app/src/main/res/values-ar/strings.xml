@@ -9468,7 +9468,9 @@
     <string name="shellPromptVoiceShort">اضغط على %1$s الأيمن أو استمر بالضغط للتحدث</string>
     <string name="shellPromptVoiceShortest">تحدث بالضغط على %1$s الأيمن</string>
     <string name="shellReducedMotionChangeLinux">لتغيير ذلك، أعِد تشغيل الحركات في إعدادات تسهيلات الاستخدام لسطح المكتب.</string>
-    <string name="shellReducedMotionChangeMac">لتغيير ذلك، افتح إعدادات النظام › تسهيلات الاستخدام › شاشة العرض › تقليل الحركة.</string>
+    <string name="shellReducedMotionChangeMac">لتغيير ذلك، افتح إعدادات النظام › تسهيلات الاستخدام › الحركة › تقليل الحركة.</string>
+    <string name="shellReducedMotionChangeMacDisplay">لتغيير ذلك، افتح إعدادات النظام › تسهيلات الاستخدام › شاشة العرض › تقليل الحركة.</string>
+    <string name="shellReducedMotionChangeMacPreferences">لتغيير ذلك، افتح تفضيلات النظام › تسهيلات الاستخدام › شاشة العرض › تقليل الحركة.</string>
     <string name="shellReducedMotionCrewSubject">أفراد الطاقم</string>
     <string name="shellReducedMotionCrewText">يبقون ساكنين على حلقتهم. لا يزال لونهم يتغيّر، لكنك لن تراهم يصلون أو يرسلون تقاريرهم أو ينتهون أو يومضون.</string>
     <string name="shellReducedMotionHeadline">حاسوبك مضبوط على تقليل الحركة، لذا يبقى نائب القبطان ساكنًا.</string>

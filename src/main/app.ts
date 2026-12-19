@@ -55,12 +55,12 @@ import {
   languageOverride,
   startLanguage,
 } from "@shared/i18n/start";
-import { platformArgument } from "@shared/platform";
+import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { remoteAllowed } from "@shared/remoteAccess";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
-import { hostDesktop, hostPlatform } from "../core/platform";
+import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
 import { nameAppMenu } from "./appMenu";
 import {
@@ -220,14 +220,18 @@ let computerLanguages: readonly string[] = [];
 /** The key reminder's switch and the keys pressed, made once userData is decided (./keyReminders.ts). */
 let keyReminders: KeyReminderStore | null = null;
 
+/** The Mac's macOS major version, read once; null on another desktop or when Electron reads none. */
+const macVersion = hostPlatform() === "darwin" ? majorVersion(hostSystemVersion()) : null;
+
 /**
  * What every app page learns from its preload's argv before its first paint:
- * its desktop (src/shared/platform.ts), its language (docs/i18n.md) and the
- * computer's languages (docs/fonts.md).
+ * its desktop and a Mac's macOS version (src/shared/platform.ts), its
+ * language (docs/i18n.md) and the computer's languages (docs/fonts.md).
  */
 function pageArguments(): string[] {
   return [
     platformArgument(hostPlatform()),
+    ...(macVersion !== null ? [macVersionArgument(macVersion)] : []),
     languageArgument(defaultLanguage(systemLanguage)),
     ...(computerLocale ? [localeArgument(computerLocale)] : []),
     computerLanguagesArgument(computerLanguages),

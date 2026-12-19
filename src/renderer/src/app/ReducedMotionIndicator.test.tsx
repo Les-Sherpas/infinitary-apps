@@ -4,7 +4,9 @@ import { REDUCED_MOTION_COPY, ReducedMotionPanel } from "./ReducedMotionIndicato
 
 /**
  * The reduced motion panel names what the Mac's setting changes here, and
- * where to change it. The words are the captain-approved copy (FI3-646).
+ * where to change it. The words are the captain-approved copy (FI3-646); the
+ * place on a Mac is the page Apple's Mac User Guide names for that macOS
+ * version (#1936: macOS 26 moved Reduce motion to Accessibility › Motion).
  */
 describe("ReducedMotionPanel", () => {
   const text = renderToStaticMarkup(<ReducedMotionPanel />)
@@ -30,7 +32,31 @@ describe("ReducedMotionPanel", () => {
     }
   });
 
-  it("points to where the setting lives", () => {
-    expect(text).toContain("System Settings › Accessibility › Display › Reduce motion.");
+  it("points a Mac on macOS 26 or later to Accessibility › Motion", () => {
+    for (const macVersion of [26, 27]) {
+      expect(REDUCED_MOTION_COPY.changeOn({ mac: true, macVersion })).toBe(
+        "To change it, open System Settings › Accessibility › Motion › Reduce motion.",
+      );
+    }
+  });
+
+  it("points a Mac on macOS 13 to 15 to Accessibility › Display", () => {
+    for (const macVersion of [13, 14, 15]) {
+      expect(REDUCED_MOTION_COPY.changeOn({ mac: true, macVersion })).toBe(
+        "To change it, open System Settings › Accessibility › Display › Reduce motion.",
+      );
+    }
+  });
+
+  it("points a Mac on macOS 12 to System Preferences, as that version names it", () => {
+    expect(REDUCED_MOTION_COPY.changeOn({ mac: true, macVersion: 12 })).toBe(
+      "To change it, open System Preferences › Accessibility › Display › Reduce motion.",
+    );
+  });
+
+  it("points another desktop to its own accessibility settings", () => {
+    expect(REDUCED_MOTION_COPY.changeOn({ mac: false, macVersion: null })).toBe(
+      "To change it, turn animations back on in your desktop's accessibility settings.",
+    );
   });
 });

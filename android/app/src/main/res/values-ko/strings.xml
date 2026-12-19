@@ -8153,7 +8153,9 @@
     <string name="shellPromptVoiceShort">오른쪽 %1$s 키를 누르거나 누른 채로 말하기</string>
     <string name="shellPromptVoiceShortest">오른쪽 %1$s 키 누른 채 말하기</string>
     <string name="shellReducedMotionChangeLinux">바꾸려면 데스크톱의 접근성 설정에서 애니메이션을 다시 켜세요.</string>
-    <string name="shellReducedMotionChangeMac">바꾸려면 시스템 설정 › 손쉬운 사용 › 디스플레이 › 동작 줄이기를 여세요.</string>
+    <string name="shellReducedMotionChangeMac">바꾸려면 시스템 설정 › 손쉬운 사용 › 동작 › 동작 줄이기를 여세요.</string>
+    <string name="shellReducedMotionChangeMacDisplay">바꾸려면 시스템 설정 › 손쉬운 사용 › 디스플레이 › 동작 줄이기를 여세요.</string>
+    <string name="shellReducedMotionChangeMacPreferences">바꾸려면 시스템 환경설정 › 손쉬운 사용 › 디스플레이 › 동작 줄이기를 여세요.</string>
     <string name="shellReducedMotionCrewSubject">선원들은</string>
     <string name="shellReducedMotionCrewText">고리 위에 가만히 있어요. 색은 여전히 바뀌지만, 도착하거나 보고하거나 끝내거나 깜빡이는 모습은 보이지 않아요.</string>
     <string name="shellReducedMotionHeadline">컴퓨터가 동작 줄이기로 설정되어 있어서 일등항해사가 움직이지 않아요.</string>

@@ -7361,7 +7361,9 @@
 "shellPromptVoiceShort" = "右 %1$@ を押す/長押しして話す";
 "shellPromptVoiceShortest" = "右 %1$@ を長押しして話す";
 "shellReducedMotionChangeLinux" = "変更するには、デスクトップのアクセシビリティ設定でアニメーションをオンに戻してください。";
-"shellReducedMotionChangeMac" = "変更するには、システム設定 › アクセシビリティ › ディスプレイ › 視差効果を減らす を開いてください。";
+"shellReducedMotionChangeMac" = "変更するには、システム設定 › アクセシビリティ › 視差効果 › 視差効果を減らす を開いてください。";
+"shellReducedMotionChangeMacDisplay" = "変更するには、システム設定 › アクセシビリティ › ディスプレイ › 視差効果を減らす を開いてください。";
+"shellReducedMotionChangeMacPreferences" = "変更するには、システム環境設定 › アクセシビリティ › ディスプレイ › 視差効果を減らす を開いてください。";
 "shellReducedMotionCrewSubject" = "乗組員";
 "shellReducedMotionCrewText" = "は輪の上で静止します。色は変わりますが、到着、報告、完了、点滅は見えません。";
 "shellReducedMotionHeadline" = "コンピューターが動きを減らす設定になっているため、一等航海士は静止しています。";

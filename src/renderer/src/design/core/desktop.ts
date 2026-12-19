@@ -2,6 +2,8 @@ import { systemRunsWork } from "@shared/devices";
 import {
   type DesktopConventions,
   desktopConventions,
+  MAC_VERSION_ATTRIBUTE,
+  majorVersion,
   PLATFORM_ATTRIBUTE,
   platformProfile,
 } from "@shared/platform";
@@ -18,15 +20,19 @@ export type Desktop = DesktopConventions & {
   windows: boolean;
   /** Whether this computer may run its home's work: a phone never does. */
   runsWork: boolean;
+  /** A Mac's macOS major version (26 for macOS 26.1); null on another desktop or with no mark. */
+  macVersion: number | null;
 };
 
 export function thisDesktop(): Desktop {
-  const platform =
-    globalThis.document?.documentElement?.getAttribute(PLATFORM_ATTRIBUTE) ?? "darwin";
+  const root = globalThis.document?.documentElement;
+  const platform = root?.getAttribute(PLATFORM_ATTRIBUTE) ?? "darwin";
+  const mac = platform === "darwin";
   return {
-    mac: platform === "darwin",
+    mac,
     windows: platform === "win32",
     runsWork: systemRunsWork(platformProfile(platform).system ?? undefined),
+    macVersion: mac ? majorVersion(root?.getAttribute(MAC_VERSION_ATTRIBUTE) ?? undefined) : null,
     ...desktopConventions(platform),
   };
 }
