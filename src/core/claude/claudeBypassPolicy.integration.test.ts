@@ -30,8 +30,10 @@ import {
 } from "../../../tests/helpers/claudeSeatHarness";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";
-import { CREW_COMMAND_LINE, CREW_COMMAND_TOOL } from "../axi/crewCommandTool";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { CREW_COMMAND_LINE, CREW_COMMAND_TOOL, heldCommandTool } from "../axi/crewCommandTool";
 import { appPathsFor } from "../paths";
+import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import { buildFirstmateSystemPrompt } from "../pi/piResources";
 import { actionKey } from "../policy/actionOrder";
 import type { ActionGateAsk } from "../policy/gateCall";
@@ -174,8 +176,9 @@ type CrewRun = {
 /**
  * A crewmate's turn whose one command is `command` with `MARKER` standing
  * for a file in its working copy (or `OUTSIDE` for one beside it), called
- * through `tool`, which takes it as its `command`; whether the command ran,
- * what the client answered, and how often its reviewer was asked.
+ * through `tool`, which takes it as its `command`, among `tools` where given;
+ * whether the command ran, what the client answered, and how often its
+ * reviewer was asked.
  */
 async function crewRuns(
   b: ClaudeSeatBox,
@@ -186,6 +189,7 @@ async function crewRuns(
   actionGate?: ActionGateAsk,
   shell?: TaskShell,
   tool = "Bash",
+  tools?: BoundTool[],
 ): Promise<CrewRun> {
   let result = "";
   let reviewed = 0;
@@ -216,6 +220,7 @@ async function crewRuns(
       instructions: CREW_INSTRUCTION,
       recordDir: appPathsFor(b.home).firstmateClaudeDir,
       ...(shell ? { shell } : {}),
+      ...(tools ? { tools } : {}),
     }),
     ...(approval ? { approval: () => approval } : {}),
     ...(actionGate ? { actionGate } : {}),
@@ -467,6 +472,63 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
           { text: "Counted the keel bolts." },
           { text: "All forty are tight." },
         ]);
+      }
+    },
+  );
+
+  // INF-15680's goal: a crewmate whose computer opened no task channel holds its commands on a
+  // command tool over its own tools; under a policy whose sandbox no command leaves, that tool
+  // refuses infinitary-task-axi program as the channel's does, and runs nothing on the line.
+  it.runIf(process.platform === "darwin")(
+    "refuses a program through a channel-less crewmate's command tool, which starts one where the policy lets a command out",
+    async () => {
+      const line = `${REPORT}; infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+      const sandbox = { enabled: true, allowUnsandboxedCommands: false };
+      for (const [policy, refused] of [
+        [{ ...BYPASS_OFF, sandbox }, true],
+        [{ sandbox }, true],
+        [{ sandbox: { enabled: true } }, false],
+      ] as [Settings, boolean][]) {
+        const calls: { tool: string; params: unknown }[] = [];
+        const held = heldCommandTool(
+          {
+            tools: CREWMATE_TOOLS.filter(({ name }) =>
+              ["report", "start_program"].includes(name),
+            ).map(
+              (spec): BoundTool => ({
+                name: spec.name,
+                label: spec.name,
+                description: spec.description,
+                parameters: spec.parameters,
+                run: async (params) => {
+                  calls.push({ tool: spec.name, params });
+                  return { text: spec.name === "report" ? "Reported." : "INF-8 started." };
+                },
+              }),
+            ),
+            files: true,
+            shell: true,
+          },
+          scratchDir("infinitary-held-sandbox-"),
+        );
+        const b = claudeSeatBox(api, undefined, policy);
+        const run = await crewRuns(
+          b,
+          line,
+          ALLOWS,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          CREW_COMMAND_TOOL,
+          [held],
+        );
+        expect({
+          policy,
+          failed: run.failed,
+          refused: run.result.includes("program takes nothing here"),
+        }).toEqual({ policy, failed: [], refused });
+        expect(calls.map(({ tool }) => tool)).toEqual(refused ? [] : ["report", "start_program"]);
       }
     },
   );

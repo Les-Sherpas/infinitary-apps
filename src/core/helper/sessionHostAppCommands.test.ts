@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { placed, sessionHostHooks } from "../../../tests/helpers/sessionHostWorld";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
+import { sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { CONTRACT_CHANGES, changesWithout } from "../connection/contractChanges";
+import type { BoundTool } from "../session/tools";
 import type { SessionHostOptions } from "./sessionHost";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`): with a runtime's switch
@@ -50,6 +52,36 @@ describe("a conversation on a computer that runs work", () => {
     const bridged = at.spec.tools.filter(isBridgedAppTool);
     expect(served.filter(isBridgedAppTool).toSorted()).toEqual(bridged.toSorted());
     expect(granted.map((names) => names.toSorted())).toEqual([bridged.toSorted()]);
+  });
+
+  // Intent: INF-15680's goal: under a Claude Code policy whose sandbox lets no command out, a
+  // crewmate's command tool there, with no task channel, is refused infinitary-task-axi program
+  // as the channel's command tool refuses it, and never asks the home to start one.
+  it("refuses a program through its command tool under a sandbox policy, asking the home nothing", async () => {
+    const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
+    at.spec.appCommandTool = true;
+    at.spec.tools = [...at.spec.tools, "start_program"];
+    await at.open();
+    const opened = at.opened[0];
+    if (!opened) throw new Error("no conversation opened");
+    const line = `infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+    const answer = async (tools: readonly BoundTool[]) => {
+      const tool = tools.find((each) => each.name === "app_command");
+      if (!tool) throw new Error("no command tool");
+      try {
+        return (await tool.run({ command: line }, new AbortController().signal)).text;
+      } catch (error) {
+        return (error as Error).message;
+      }
+    };
+    const startsAsked = () =>
+      at.home.asked.filter(({ channel }) => channel === "inf:work:start-program").length;
+    expect(await answer(sandboxedCrewSpec(opened).tools)).toContain(
+      "so infinitary-task-axi program takes nothing here",
+    );
+    expect(startsAsked()).toBe(0);
+    expect(await answer(opened.tools)).toContain("inf:work:start-program done");
+    expect(startsAsked()).toBe(1);
   });
 });
 
