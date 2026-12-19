@@ -18,6 +18,7 @@ import {
   ForgeWriteError,
   isFullCommitId,
   isSignInForgeFailure,
+  type MergeAnswer,
   SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
   type WhichChange,
@@ -83,7 +84,11 @@ type MergeRequestJson = {
   /** `opened`, `closed`, `locked` (GitLab is merging it) or `merged`. */
   state: string;
   sha?: string | null;
-  diff_refs?: { head_sha?: string | null } | null;
+  /**
+   * The merge request's newest diff version: its head, and `start_sha`, the
+   * target branch's head when GitLab made that version.
+   */
+  diff_refs?: { head_sha?: string | null; start_sha?: string | null } | null;
   draft?: boolean;
   work_in_progress?: boolean;
   detailed_merge_status?: string;
@@ -494,7 +499,7 @@ export class GitLabForge implements Forge {
     change: ForgeChange,
     headSha: string,
     way: MergeWay | undefined,
-  ): Promise<{ sha?: string; mergedHead?: string }> {
+  ): Promise<MergeAnswer> {
     this.requireMaintainer();
     // The project's merges are read before every merge (`mergeWays`), never assumed.
     if (!way)
@@ -556,11 +561,20 @@ export class GitLabForge implements Forge {
       }
       answer = after;
     }
-    const sha = answer.merge_commit_sha ?? answer.squash_commit_sha;
-    const mergedHead = answer.sha;
+    const mergedHead =
+      typeof answer.sha === "string" && isFullCommitId(answer.sha) ? answer.sha : undefined;
+    // A fast-forward merge without squash writes no commit of its own, so
+    // GitLab names neither a merge nor a squash commit: the target branch
+    // went to the head itself.
+    const sha =
+      answer.merge_commit_sha ??
+      answer.squash_commit_sha ??
+      (way === "merge" ? mergedHead : undefined);
+    const from = sha !== undefined && sha === mergedHead ? fastForwardStart(answer) : undefined;
     return {
       ...(sha ? { sha } : {}),
-      ...(typeof mergedHead === "string" && isFullCommitId(mergedHead) ? { mergedHead } : {}),
+      ...(from ? { from } : {}),
+      ...(mergedHead ? { mergedHead } : {}),
     };
   }
 
@@ -990,6 +1004,24 @@ function headOf(request: MergeRequestJson, place: string): string {
     );
   }
   return head;
+}
+
+/**
+ * Where the target branch stood before a merge that moved it straight to the
+ * merge request's head, read from the diff version GitLab merged: GitLab
+ * merges only the head its newest version names, and a fast-forward needs the
+ * branch to still be an ancestor of that head, so every commit from the
+ * version's start to the head is the version's own (docs/forge.md, "GitLab
+ * merge requests"). Undefined when the answer names no such version.
+ */
+function fastForwardStart(answer: MergeRequestJson): string | undefined {
+  const start = answer.diff_refs?.start_sha;
+  return answer.diff_refs?.head_sha === answer.sha &&
+    typeof start === "string" &&
+    isFullCommitId(start) &&
+    start !== answer.sha
+    ? start
+    : undefined;
 }
 
 function unreadable(place: string, what: string): ForgeError {

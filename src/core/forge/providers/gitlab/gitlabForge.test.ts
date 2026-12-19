@@ -298,6 +298,102 @@ describe("GitLabForge", () => {
     });
   });
 
+  // A fast-forward merge without squash writes no commit, so GitLab names
+  // neither a merge nor a squash commit (as a public project that merges by
+  // fast-forward reads): the branch went to the head, and the merged diff
+  // version's start is where it stood before (docs/project-files.md).
+  describe("the commit a merge left the target branch at, and where it stood before", () => {
+    const head = "a".repeat(40);
+    const start = "5".repeat(40);
+    const commit = "c".repeat(40);
+    const NAMED = {
+      nothing: {},
+      "a merge commit": { merge_commit_sha: commit },
+      "the head as its merge commit": { merge_commit_sha: head },
+      "a squash commit": { squash_commit_sha: commit },
+      "the head as its squash commit": { squash_commit_sha: head },
+    } as const;
+    const VERSIONS = {
+      "no version": null,
+      "the merged head's version": { base_sha: start, head_sha: head, start_sha: start },
+      "another head's version": { base_sha: start, head_sha: "b".repeat(40), start_sha: start },
+      "a version with a short start": { head_sha: head, start_sha: start.slice(0, 12) },
+      "a version starting at its head": { head_sha: head, start_sha: head },
+      "a version with no start": { head_sha: head, start_sha: null },
+    } as const;
+
+    it("names the start only for a merge that left the branch at the head, from the version GitLab merged, over every answer", async () => {
+      const wrong: string[] = [];
+      let cases = 0;
+      for (const way of ["merge", "squash"] as const)
+        for (const [named, fields] of Object.entries(NAMED))
+          for (const [version, diff_refs] of Object.entries(VERSIONS)) {
+            const { forge } = forgeAnswering(() =>
+              Response.json(
+                request({
+                  state: "merged",
+                  merge_commit_sha: null,
+                  squash_commit_sha: null,
+                  ...fields,
+                  diff_refs,
+                }),
+              ),
+            );
+            const answer = await forge.putIn(
+              { number: 4, url: null, branch: "fm/task-1", headSha: head, title: "fix: the meter" },
+              head,
+              way,
+            );
+            // Where the branch went: the commit GitLab names, or with none, the
+            // head itself when the merge kept every commit (a fast-forward).
+            const left =
+              "merge_commit_sha" in fields
+                ? fields.merge_commit_sha
+                : "squash_commit_sha" in fields
+                  ? fields.squash_commit_sha
+                  : way === "merge"
+                    ? head
+                    : undefined;
+            const from =
+              left === head && version === "the merged head's version" ? start : undefined;
+            const expected = {
+              ...(left ? { sha: left } : {}),
+              ...(from ? { from } : {}),
+              mergedHead: head,
+            };
+            const shown = (value: object) => JSON.stringify(Object.entries(value).sort());
+            if (shown(answer ?? {}) !== shown(expected))
+              wrong.push(
+                `${way}, ${named}, ${version}: ${JSON.stringify(answer)}, not ${JSON.stringify(expected)}`,
+              );
+            cases++;
+          }
+      expect(wrong).toEqual([]);
+      expect(cases).toBe(2 * 5 * 6);
+    });
+
+    it("sends only the merge for it, with no read before", async () => {
+      const { forge, fetcher } = forgeAnswering(() =>
+        Response.json(
+          request({
+            state: "merged",
+            merge_commit_sha: null,
+            squash_commit_sha: null,
+            diff_refs: VERSIONS["the merged head's version"],
+          }),
+        ),
+      );
+      expect(
+        await forge.putIn(
+          { number: 4, url: null, branch: "fm/task-1", headSha: head, title: "fix: the meter" },
+          head,
+          "merge",
+        ),
+      ).toEqual({ sha: head, from: start, mergedHead: head });
+      expect(fetcher.mock.calls.map(([, init]) => init?.method)).toEqual(["PUT"]);
+    });
+  });
+
   it("reads GitLab's 401 on a merge as a permission while GitLab still answers for the key", async () => {
     let keyAccepted = true;
     const { forge, fetcher, rejected } = forgeAnswering((_method, path) => {
