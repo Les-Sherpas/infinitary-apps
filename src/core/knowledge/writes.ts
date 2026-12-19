@@ -21,6 +21,7 @@ import {
   actorId,
   assertNotReferenceReconciliation,
   assertRecorder,
+  assertRetirer,
   clean,
   expectedRevision,
   type KnowledgeActor,
@@ -110,7 +111,8 @@ export class KnowledgeWrites {
           ? `Change a standing direction with ${seatTool("app_change")} direction.`
           : "Directions are the first mate's to keep: report the captain's words or choice with needs_firstmate.",
       );
-    if (input.action !== "use") assertRecorder(actor);
+    if (input.action === "retire" || input.action === "retire_many") assertRetirer(actor);
+    else if (input.action !== "use") assertRecorder(actor);
     switch (input.action) {
       case "publish":
         return this.publish(store, actor, input);
@@ -375,7 +377,7 @@ export class KnowledgeWrites {
 
   /**
    * Retire one entry. Only the first mate on the captain's words gets here
-   * (`assertRecorder`), so the captain asked for it whoever wrote the entry.
+   * (`assertRetirer`), so the captain asked for it whoever wrote the entry.
    */
   private async retire(
     store: KnowledgeStore,
@@ -384,11 +386,6 @@ export class KnowledgeWrites {
   ): Promise<Write> {
     const entry = readable(store, input.id);
     if (entry.lifecycle === "retired") refuse(`${entry.id} is already retired.`);
-    if (actor.kind === "crewmate") {
-      refuse(
-        "Removing an entry waits for the captain. The first mate retires it on the captain's word.",
-      );
-    }
     const expected = expectedRevision(entry, input.expectedRevision);
     const reason = clean(input.reason, "reason", MAX.reason, true);
     return () => {
@@ -418,11 +415,6 @@ export class KnowledgeWrites {
     actor: KnowledgeActor,
     input: RecordInput,
   ): Promise<Write> {
-    if (actor.kind !== "firstmate" || actor.origin !== "captain-turn") {
-      refuse(
-        "Removing entries waits for the captain. The first mate retires them on the captain's word.",
-      );
-    }
     const ref = clean(input.task, "task", MAX.reason, true);
     const approval = this.handle.deps.approvals?.of(ref);
     if (!approval) {

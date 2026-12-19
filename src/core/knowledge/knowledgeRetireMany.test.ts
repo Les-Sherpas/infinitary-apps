@@ -14,6 +14,18 @@ import type { RecordInput } from "./writes";
 const CAPTAIN: KnowledgeActor = { kind: "firstmate", origin: "captain-turn", canCreate: true };
 const SCHEDULED: KnowledgeActor = { kind: "firstmate", origin: "agent", canCreate: false };
 const CREW: KnowledgeActor = { kind: "crewmate", taskId: "task-a", repoId: "repo-alpha" };
+/** The first mate woken by a crewmate's report, which carries no captain's words (#1950). */
+const REPORTED: KnowledgeActor = {
+  kind: "firstmate",
+  origin: "crewmate-report:INF-902",
+  canCreate: true,
+};
+
+// #1950: each refusal names the path that passes, instead of pointing at the other side.
+const CREW_REFUSAL =
+  "Retiring waits for the captain: a crewmate cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the first mate asks the captain on a card naming them.";
+const ASK_REFUSAL =
+  "Retiring takes the captain's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.";
 
 async function fixture() {
   const approvals = new Map<string, KnowledgeApproval>();
@@ -172,7 +184,7 @@ describe("retiring an approved list", () => {
     );
   });
 
-  it("refuses without the captain's turn, a resolved choice, or ids the card names, and changes nothing", async () => {
+  it("refuses without the captain's turn, naming what passes, or without a resolved choice or ids the card names, and changes nothing", async () => {
     const f = await fixture();
     const { article, servers, review } = f.ids;
     f.approvals.set("INF-9", f.card("INF-9", "remove", [article, servers]));
@@ -180,16 +192,11 @@ describe("retiring an approved list", () => {
     f.approvals.set("INF-11", f.card("INF-11", "remove", [article]));
     const before = f.changes();
     const refusals: [KnowledgeActor, Omit<RecordInput, "requestId">, string][] = [
-      [
-        CREW,
-        { action: "retire_many", task: "INF-9", reason: "Approved." },
-        "Removing entries waits for the captain. The first mate retires them on the captain's word.",
-      ],
-      [
-        SCHEDULED,
-        { action: "retire_many", task: "INF-9", reason: "Approved." },
-        "The first mate records a personal statement or correction only on the captain's words. An import or a reconciliation is the crewmate's write. A scheduled turn records nothing.",
-      ],
+      [CREW, { action: "retire_many", task: "INF-9", reason: "Approved." }, CREW_REFUSAL],
+      [CREW, { action: "retire", id: article, reason: "Superseded." }, CREW_REFUSAL],
+      [SCHEDULED, { action: "retire_many", task: "INF-9", reason: "Approved." }, ASK_REFUSAL],
+      [REPORTED, { action: "retire_many", task: "INF-9", reason: "Approved." }, ASK_REFUSAL],
+      [REPORTED, { action: "retire", id: article, reason: "Superseded." }, ASK_REFUSAL],
       [
         CAPTAIN,
         { action: "retire_many", task: "INF-404", reason: "Approved." },

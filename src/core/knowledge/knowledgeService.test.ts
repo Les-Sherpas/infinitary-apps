@@ -407,7 +407,7 @@ describe("KnowledgeService", () => {
       expectedRevision: 1,
       reason: "not mine",
     });
-    expect(refused.text).toContain("Removing an entry waits for the captain");
+    expect(refused.text).toContain("with needs_firstmate");
     const scheduled = await f.record(f.firstmate("agent"), {
       action: "retire",
       id: inboxId,

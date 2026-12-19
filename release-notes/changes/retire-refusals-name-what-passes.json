@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "retire-refusals-name-what-passes",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Retiring replaced findings now reaches you instead of stalling",
+      "body": "After your crew imported a source again and replaced its findings, nobody could retire the old ones: the crewmate was told the first mate retires them, and the first mate, woken by that crewmate's report, was told retiring was the crewmate's job. Now a crewmate passes the old findings' ids to your first mate, and your first mate asks you on a card naming them and retires them when you choose. Retiring still takes your word.",
+      "noPicture": "No view changes: what changes is the guidance the crew reads when a retire is refused, which leads to an ordinary card asking you.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
