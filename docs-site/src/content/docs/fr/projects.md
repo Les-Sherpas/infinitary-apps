@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "fc6a3bc1e81427a7"
+    "2bfb02b955a37ff1"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -239,6 +239,7 @@ Lors d’une proposition de fusion, le modèle compare la carte et la liste des 
 Il lit aussi le dessin du risque de la carte, si bien qu’une directive peut citer ses notes, par exemple « fusionne sans demander un changement noté faible partout » ou « demande-moi d’abord pour tout changement noté élevé en Annulation » ; une note que l’équipier a omise ne compte jamais comme faible.
 Si une directive autorise ce changement, l’application fusionne la version proposée et indique la directive suivie.
 Si vous avez demandé à décider, la carte attend votre clic.
+Quand une réparation modifie un travail que vous avez déjà approuvé, comme le correctif d’un lot bloqué reconstruit sur un travail plus récent, sa nouvelle carte de fusion est comparée à vos directives de la même façon, si bien qu’un correctif qu’elles couvrent fusionne sans votre clic.
 Si aucune directive ne tranche, le réglage du projet s’applique.
 Si vous ajoutez ou modifiez une directive pendant qu’une fusion approuvée par l’une d’elles attend encore, le modèle relit cette même version : la fusion continue si une directive l’autorise toujours, sinon elle vous attend, et la tâche indique quelle directive a changé.
 Désactivez-le, et le travail qui réussit les vérifications peut fusionner sans vous demander.

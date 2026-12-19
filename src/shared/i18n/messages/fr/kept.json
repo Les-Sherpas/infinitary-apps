@@ -1,11 +1,12 @@
 {
-  "keptChecks": "Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ; sinon la fusion s’exécute quand ses vérifications réussissent.",
-  "keptChecksFailed": "Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès qu’elles réussissent.",
+  "keptChecks": "Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.",
+  "keptChecksFailed": "Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès qu’elles réussissent.",
   "keptConflict": "Fusion impossible pour l’instant : elle ne s’accorde pas avec un travail plus récent du projet. Votre fusion est conservée et s’exécutera dès que son équipier l’aura mise à jour et que ses vérifications auront réussi.",
   "keptDraft": "Fusion impossible pour l’instant : sa demande de tirage est un brouillon. Votre fusion est conservée et s’exécutera dès qu’elle sera prête pour la revue.",
   "keptEndedApprovalApp": "L’approbation de fusion conservée de l’app",
   "keptEndedApprovalYours": "Votre approbation de fusion conservée",
   "keptEndedChanged": "{approval} a pris fin : {reason}. C’est vous qui décidez sur sa nouvelle carte de fusion.",
+  "keptEndedChangedDirections": "{approval} a pris fin : {reason}. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.",
   "keptEndedChangedSelf": "{approval} a pris fin : {reason}. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.",
   "keptEndedReasonAssessedChanged": "un autre équipier a constaté que la correction avait changé le travail approuvé",
   "keptEndedReasonAssessedFailed": "la vérification de la correction par un autre équipier n’a pas abouti",
@@ -17,7 +18,7 @@
   "keptHostRemoved": "Fusion impossible pour l’instant : {place} a retiré cette version de la file de fusion de votre projet sans la fusionner. Votre fusion est conservée. Une version corrigée par son équipier retournera dans la file.",
   "keptOpenWork": "Fusion impossible pour l’instant : {hold}. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé.",
   "keptOpenWorkChecks": "Fusion impossible pour l’instant : {hold}, et ses vérifications n’ont pas toutes réussi. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé et que ses vérifications auront réussi.",
-  "keptOpenWorkChecksFailed": "Fusion impossible pour l’instant : {hold}, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.",
+  "keptOpenWorkChecksFailed": "Fusion impossible pour l’instant : {hold}, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.",
   "keptOpenWorkParts": {
     "plural": "count",
     "one": "sa partie {keys} est encore ouverte",

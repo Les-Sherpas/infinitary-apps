@@ -1,11 +1,12 @@
 {
-  "keptChecks": "Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Crewmitglied erneut, außer die Aufgabe führt selbst zusammen; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.",
-  "keptChecksFailed": "Dein Zusammenführen wartet auf eine Korrektur: Die Überprüfungen sind fehlgeschlagen. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald sie erfolgreich sind.",
+  "keptChecks": "Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Crewmitglied erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.",
+  "keptChecksFailed": "Dein Zusammenführen wartet auf eine Korrektur: Die Überprüfungen sind fehlgeschlagen. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft dein Zusammenführen, sobald sie erfolgreich sind.",
   "keptConflict": "Noch kein Zusammenführen möglich: Es kollidiert mit neuerer Arbeit im Projekt. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald sein Crewmitglied es auf den neuesten Stand gebracht hat und die Überprüfungen erfolgreich sind.",
   "keptDraft": "Noch kein Zusammenführen möglich: Sein Pull Request ist ein Entwurf. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald er zum Review bereit ist.",
   "keptEndedApprovalApp": "Die vorgemerkte Bestätigung der App zum Zusammenführen",
   "keptEndedApprovalYours": "Deine vorgemerkte Bestätigung zum Zusammenführen",
   "keptEndedChanged": "{approval} ist beendet: {reason}. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.",
+  "keptEndedChangedDirections": "{approval} ist beendet: {reason}. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.",
   "keptEndedChangedSelf": "{approval} ist beendet: {reason}. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.",
   "keptEndedReasonAssessedChanged": "Ein anderes Crewmitglied hat festgestellt, dass die Korrektur die bestätigte Arbeit verändert hat",
   "keptEndedReasonAssessedFailed": "Die Prüfung der Korrektur durch ein anderes Crewmitglied wurde nicht fertig",
@@ -17,7 +18,7 @@
   "keptHostRemoved": "Noch kein Zusammenführen möglich: {place} hat diese Version aus der Warteschlange zum Zusammenführen deines Projekts entfernt, ohne sie zusammenzuführen. Dein Zusammenführen bleibt vorgemerkt. Eine von seinem Crewmitglied korrigierte Version kommt wieder in die Warteschlange.",
   "keptOpenWork": "Noch kein Zusammenführen möglich: {hold}. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist.",
   "keptOpenWorkChecks": "Noch kein Zusammenführen möglich: {hold}, und noch sind nicht alle Überprüfungen erfolgreich. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.",
-  "keptOpenWorkChecksFailed": "Noch kein Zusammenführen möglich: {hold}, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.",
+  "keptOpenWorkChecksFailed": "Noch kein Zusammenführen möglich: {hold}, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.",
   "keptOpenWorkParts": {
     "plural": "count",
     "one": "ihr Teil {keys} ist noch offen",

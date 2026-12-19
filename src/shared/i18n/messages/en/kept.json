@@ -1,11 +1,12 @@
 {
-  "keptChecks": "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.",
-  "keptChecksFailed": "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.",
+  "keptChecks": "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.",
+  "keptChecksFailed": "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.",
   "keptConflict": "Cannot merge yet: it conflicts with newer work in the project. Your merge is kept and runs once its crewmate has brought it up to date and its checks pass.",
   "keptDraft": "Cannot merge yet: its pull request is a draft. Your merge is kept and runs once it is ready for review.",
   "keptEndedApprovalApp": "The app's kept merge approval",
   "keptEndedApprovalYours": "Your kept merge approval",
   "keptEndedChanged": "{approval} ended: {reason}. You decide on its new merge card.",
+  "keptEndedChangedDirections": "{approval} ended: {reason}. Its new merge card asks you unless one of your standing directions covers it.",
   "keptEndedChangedSelf": "{approval} ended: {reason}. The task merges on its own, so the app approves its new merge card once its checks pass.",
   "keptEndedReasonAssessedChanged": "another crewmate found that its fix changed the approved work",
   "keptEndedReasonAssessedFailed": "another crewmate's check of its fix did not finish",
@@ -17,7 +18,7 @@
   "keptHostRemoved": "Cannot merge yet: {place} removed this version from your project's merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.",
   "keptOpenWork": "Cannot merge yet: {hold}. Your merge is kept and runs once that work closes.",
   "keptOpenWorkChecks": "Cannot merge yet: {hold}, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.",
-  "keptOpenWorkChecksFailed": "Cannot merge yet: {hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.",
+  "keptOpenWorkChecksFailed": "Cannot merge yet: {hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once that work closes and the checks pass.",
   "keptOpenWorkParts": {
     "plural": "count",
     "one": "its part {keys} is still open",

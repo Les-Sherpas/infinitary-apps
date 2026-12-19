@@ -2947,13 +2947,14 @@
     <string name="integrationsXSetupTitle">Connecter X par votre propre app</string>
     <string name="integrationsXSetupTraining">X interdit d\'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d\'IA s\'entraîne dépend de ses propres conditions.</string>
     <string name="integrationsXSetupWhichApp">App X</string>
-    <string name="keptChecks">Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ; sinon la fusion s’exécute quand ses vérifications réussissent.</string>
-    <string name="keptChecksFailed">Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès qu’elles réussissent.</string>
+    <string name="keptChecks">Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.</string>
+    <string name="keptChecksFailed">Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès qu’elles réussissent.</string>
     <string name="keptConflict">Fusion impossible pour l’instant : elle ne s’accorde pas avec un travail plus récent du projet. Votre fusion est conservée et s’exécutera dès que son équipier l’aura mise à jour et que ses vérifications auront réussi.</string>
     <string name="keptDraft">Fusion impossible pour l’instant : sa demande de tirage est un brouillon. Votre fusion est conservée et s’exécutera dès qu’elle sera prête pour la revue.</string>
     <string name="keptEndedApprovalApp">L’approbation de fusion conservée de l’app</string>
     <string name="keptEndedApprovalYours">Votre approbation de fusion conservée</string>
     <string name="keptEndedChanged">%1$s a pris fin : %2$s. C’est vous qui décidez sur sa nouvelle carte de fusion.</string>
+    <string name="keptEndedChangedDirections">%1$s a pris fin : %2$s. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.</string>
     <string name="keptEndedChangedSelf">%1$s a pris fin : %2$s. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.</string>
     <string name="keptEndedReasonAssessedChanged">un autre équipier a constaté que la correction avait changé le travail approuvé</string>
     <string name="keptEndedReasonAssessedFailed">la vérification de la correction par un autre équipier n’a pas abouti</string>
@@ -2965,7 +2966,7 @@
     <string name="keptHostRemoved">Fusion impossible pour l’instant : %1$s a retiré cette version de la file de fusion de votre projet sans la fusionner. Votre fusion est conservée. Une version corrigée par son équipier retournera dans la file.</string>
     <string name="keptOpenWork">Fusion impossible pour l’instant : %1$s. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé.</string>
     <string name="keptOpenWorkChecks">Fusion impossible pour l’instant : %1$s, et ses vérifications n’ont pas toutes réussi. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé et que ses vérifications auront réussi.</string>
-    <string name="keptOpenWorkChecksFailed">Fusion impossible pour l’instant : %1$s, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.</string>
+    <string name="keptOpenWorkChecksFailed">Fusion impossible pour l’instant : %1$s, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="one">sa partie %2$s est encore ouverte</item>
         <item quantity="many">ses parties %2$s sont encore ouvertes</item>

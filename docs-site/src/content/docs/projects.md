@@ -212,6 +212,7 @@ When a crewmate offers a merge, the decision model checks your standing directio
 It also reads the card's risk drawing, so a direction can name its ratings, such as "merge a change rated low on everything without asking" or "ask me first about any change rated high on Undo"; a rating the crewmate left out never counts as low.
 If one of your directions permits this change, the app merges the offered version and shows you which direction it followed.
 If your directions say to ask, the merge waits for your click.
+When a repair changes work you already approved, such as a held batch's fix rebuilt on newer work, its new merge card is checked against your directions the same way, so a fix they cover still merges without your click.
 When no direction decides, the project setting applies.
 When you add or change a direction while a merge one of them approved still waits, the decision model reads that same version again: the merge goes on if a direction still permits it, and otherwise waits for you, with the task saying which direction changed.
 Turn it off, and work that passes the checks may merge without asking you.

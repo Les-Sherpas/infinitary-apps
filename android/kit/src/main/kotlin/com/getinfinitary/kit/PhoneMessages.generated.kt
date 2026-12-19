@@ -2576,6 +2576,7 @@ object PhoneMessages {
     fun `keptEndedApprovalApp`(): String = PhoneWords.format("keptEndedApprovalApp", listOf())
     fun `keptEndedApprovalYours`(): String = PhoneWords.format("keptEndedApprovalYours", listOf())
     fun `keptEndedChanged`(`approval`: String, `reason`: String): String = PhoneWords.format("keptEndedChanged", listOf(`approval`, `reason`))
+    fun `keptEndedChangedDirections`(`approval`: String, `reason`: String): String = PhoneWords.format("keptEndedChangedDirections", listOf(`approval`, `reason`))
     fun `keptEndedChangedSelf`(`approval`: String, `reason`: String): String = PhoneWords.format("keptEndedChangedSelf", listOf(`approval`, `reason`))
     fun `keptEndedReasonAssessedChanged`(): String = PhoneWords.format("keptEndedReasonAssessedChanged", listOf())
     fun `keptEndedReasonAssessedFailed`(): String = PhoneWords.format("keptEndedReasonAssessedFailed", listOf())

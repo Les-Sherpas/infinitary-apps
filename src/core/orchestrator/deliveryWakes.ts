@@ -102,6 +102,12 @@ export type DeliveryFacts =
        * the new card at green (INF-9847). Absent on a wake saved before it: held.
        */
       selfMerging?: true;
+      /**
+       * The project asks before merging and the merge question decides its
+       * merges, so no hold was set and the new card is asked (INF-15301).
+       * Absent on a wake saved before it: held.
+       */
+      directionsDecide?: true;
       /** The assessment's report, already capped. */
       excerpt?: string;
     }
@@ -902,8 +908,9 @@ const ASSESSED_FINDING: Record<Extract<WakeFacts, { kind: "repair-assessed" }>["
 /**
  * The end of a kept approval its independent repair assessment brought
  * (FI3-663), in the crewmate's words: a new completion card for the change
- * as it is now, which the captain decides, or the app approves at green on
- * a task that merges on its own (INF-9847). The words name whose approval
+ * as it is now, which the captain decides, the app approves at green on
+ * a task that merges on its own (INF-9847), or the merge question decides
+ * on a project that asks before merging (INF-15301). The words name whose approval
  * ended: the captain's click, or the app's own.
  */
 function renderRepairAssessed(facts: Extract<WakeFacts, { kind: "repair-assessed" }>): string {
@@ -917,7 +924,9 @@ function renderRepairAssessed(facts: Extract<WakeFacts, { kind: "repair-assessed
   // i18n-exempt: served to the crewmate, never shown to a person
   const next = facts.selfMerging
     ? `${ended}. This task merges on its own, so the app approves your new merge card once its checks pass, unless that card asks the captain first`
-    : `${ended} and ${facts.app ? "the captain decides" : "they decide"} again`;
+    : facts.directionsDecide
+      ? `${ended}. The captain's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain`
+      : `${ended} and ${facts.app ? "the captain decides" : "they decide"} again`;
   // i18n-exempt: served to the crewmate, never shown to a person
   const changed = facts.app ? "the approved version" : "the version they approved";
   return `${REPAIR_ASSESSED_OPENING} at ${facts.head} ${ASSESSED_FINDING[facts.verdict].replace("%s", approver)}, so ${next}. Drive the checks green on the change as it is now and put up a new merge card${facts.verdict === "changed-work" ? ` that says what changed from ${changed}` : ""}; do not declare the repair again.${facts.excerpt ? `\n\nThe assessment's report:\n${facts.excerpt}` : ""}`;

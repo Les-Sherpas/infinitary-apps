@@ -55,7 +55,7 @@ The tests, test data, generated files, check lists, pinned versions and comments
   The same stop holds if a held member's approval ends while held: nothing is pushed until its held version is re-approved or you send it back (a new version waits in line for the next batch).
 - **Send back.** Only when a change at fault needs its code under test changed, when the fix needs a decision only its crewmate or the captain can make, or when the fix is not small.
   Send each such change back with `{{tool:check_change}}` `batch.sendBack`: each change's task key, and the reason its crewmate reads, saying what its change broke.
-  Each keeps the captain's approval and its own crewmate repairs it: a repair it declares unchanged goes back in line once its checks pass, and a changed one comes back to the captain on a new merge card.
+  Each keeps the captain's approval and its own crewmate repairs it: a repair it declares unchanged goes back in line once its checks pass, and a changed one goes up on a new merge card, which the captain decides unless the task merges on its own or one of the captain's standing directions covers it.
   The rest combine again, with nothing from the line, and the checks run again; a send-back that leaves no change ends the batch.
   Name every change at fault in one declaration, so the batch is combined once.
   In each reason, also name the batch's checks that were cancelled or never ran, so its crewmate proves those too before showing the change again.
