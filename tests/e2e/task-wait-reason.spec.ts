@@ -30,6 +30,7 @@ import {
   recordCard,
   rowSummary,
 } from "./rails";
+import { minimizeForLegacyView } from "./stack";
 import {
   boardConfirm,
   boardEntry,
@@ -206,6 +207,10 @@ test("a cardless wait opens its record with the reported reason, while a real ch
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1440, height: 1000 });
+    // The stage reads below read the crew's live picture, which the figures
+    // give back while a card covers them (docs/renderer.md, "When the figures
+    // can be seen"), so the real choice's card is put aside first.
+    await minimizeForLegacyView(page, "Which map should we use?");
     await expandDock(page, "now");
     const board = await page.evaluate(() => window.infinitary.tasks.board());
     const key = (id: string) => {

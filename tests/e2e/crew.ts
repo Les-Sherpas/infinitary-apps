@@ -96,6 +96,9 @@ export async function firstmateClipDrawn(page: Page, clip: string): Promise<void
 export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promise<void> {
   // The canvas mounts reading idle before its first frame starts the opening
   // greet, so a label on a character that has drawn nothing is not an idle.
+  // A character that cannot be seen, behind a card, gives back its canvas's
+  // pixels on its first step (character/motion.ts, `releaseCanvas`): a
+  // 0-wide canvas has stepped, so its label is current.
   await expect
     .poll(
       () =>
@@ -107,9 +110,8 @@ export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promis
               const blank = document.createElement("canvas");
               blank.width = canvas.width;
               blank.height = canvas.height;
-              return canvas.toDataURL() === blank.toDataURL()
-                ? "undrawn"
-                : canvas.getAttribute("aria-label");
+              const drawn = canvas.toDataURL() !== blank.toDataURL();
+              return drawn || canvas.width === 0 ? canvas.getAttribute("aria-label") : "undrawn";
             }),
           ),
       { timeout, intervals: [100] },

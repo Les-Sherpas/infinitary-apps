@@ -80,11 +80,14 @@ export async function layoutReadings(
  * Drives the opening order the first mate's character goes through at
  * launch on a stand-in canvas, and reads `waitForFirstmateIdle` of
  * `tests/e2e/crew.ts` after each step: an undrawn idle, a drawn greet, then
- * a drawn idle on a hidden canvas. Each reading waits until the helper has
- * read the step's label, so whether it resolved is read after it looked.
+ * an idle on a hidden canvas, drawn or, with `released`, given back as the
+ * character does while it cannot be seen (0 x 0). Each reading waits until
+ * the helper has read the step's label, so whether it resolved is read after
+ * it looked.
  */
 export async function firstmateIdleReadings(
   context: BrowserCommandContext,
+  released = false,
 ): Promise<IdleReading[]> {
   const { waitForFirstmateIdle } = await context.project.import<typeof import("../e2e/crew")>(
     join(context.project.config.root, "tests/e2e/crew.ts"),
@@ -126,7 +129,14 @@ export async function firstmateIdleReadings(
       canvas.getContext("2d")?.fillRect(0, 0, 10, 10);
     });
     await readAfter("First mate - greet");
-    await character.evaluate((canvas) => canvas.setAttribute("aria-label", "First mate - idle"));
+    await character.evaluate((node, released) => {
+      const canvas = node as HTMLCanvasElement;
+      if (released) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+      canvas.setAttribute("aria-label", "First mate - idle");
+    }, released);
     await idle;
     readings.push({ read: await character.getAttribute("data-read"), resolved });
     return readings;
