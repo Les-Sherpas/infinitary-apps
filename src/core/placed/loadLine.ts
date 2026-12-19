@@ -291,8 +291,11 @@ export class LoadLine {
    * admission and the line's front skip until their wrapper's next verified claim.
    */
   private readonly uncollected = new Set<string>();
-  /** Holds their task is cancelling: whichever pass sees the group end first, it keeps no place. */
-  private readonly cancelling = new Set<string>();
+  /**
+   * Holds their task is cancelling, each with whether its program still ran:
+   * whichever pass sees the group end first, it keeps no place.
+   */
+  private readonly cancelling = new Map<string, boolean>();
   /**
    * When each hold's wrapper last asked, on this host lifetime's clock. Its group was alive
    * then, so a process table whose reading began earlier proves nothing about its end: the
@@ -1557,6 +1560,7 @@ export class LoadLine {
           readings: peak.readings ?? 0,
           ...(peak.peakBytes === undefined ? {} : { peakBytes: peak.peakBytes }),
           ended: true,
+          ...(this.cancelling.get(held.id) ? { cancelled: true as const } : {}),
           ...(held.caller ? { caller: held.caller } : {}),
           until: now + ENDED_KEPT_MS,
         });

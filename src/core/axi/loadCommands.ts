@@ -183,7 +183,7 @@ export function loadAxi(
       peak: {
         usage: "peak --caller <pid>",
         description:
-          "The run wrapper's request, once its program ends, for the run's measured peak memory beside its declaration, which it prints as its last line.",
+          "The run wrapper's request, once its program ends, for the run's measured peak memory beside its declaration, which it prints as its last line. A first line `cancelled: true` tells the wrapper its task's cancel ended the run while its program ran; the wrapper does not print it.",
         flags: { "--caller": "value" },
         run: async (args, connection) => {
           const caller = Number(args.flags["--caller"]);
@@ -192,9 +192,10 @@ export function loadAxi(
               "Name the run's caller by its positive process number.",
               "VALIDATION_ERROR",
             );
-          return `${peakLine(
-            answered(await connection.call(`peak:${caller}`, "load.peak", { caller })) as LoadPeak,
-          )}\n`;
+          const peak = answered(
+            await connection.call(`peak:${caller}`, "load.peak", { caller }),
+          ) as LoadPeak;
+          return `${peak.cancelled ? "cancelled: true\n" : ""}${peakLine(peak)}\n`;
         },
       },
       // i18n-exempt: command help served to a model in English

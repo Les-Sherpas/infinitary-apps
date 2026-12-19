@@ -84,6 +84,9 @@ export type LoadCancel = {
  * What a run's wrapper prints when its program ends: the declaration beside the
  * highest summed resident memory the line's readings measured while it ran, absent
  * when no reading measured it. `ended` is false while processes of its group still run.
+ * `cancelled` says its task's cancel ended the run while its program still ran: on
+ * Windows the cancel ends that program with status 143, which Git Bash reads as 0
+ * for one of its own programs, so the wrapper learns the cancel from here.
  */
 export type LoadPeak = {
   id: string;
@@ -91,6 +94,7 @@ export type LoadPeak = {
   peakBytes?: number;
   readings: number;
   ended: boolean;
+  cancelled?: true;
 };
 
 /**
@@ -116,7 +120,8 @@ export type LoadRunHost = {
   rowsFor: (pid: number) => Promise<ProcessReading[] | null>;
   groupExists: (group: number) => boolean;
   stopGroup: () => (group: number, signal: "SIGTERM" | "SIGKILL") => void;
-  cancelling: Set<string>;
+  /** Holds their task is cancelling, each with whether its program still ran when the cancel read the table. */
+  cancelling: Map<string, boolean>;
   left: Map<string, string>;
   peaks: Map<string, { bytes: number; readings: number; reads: number[] }>;
   verified: Map<string, number>;
@@ -165,7 +170,11 @@ export class LoadRunCalls {
     if (!current) throw new Error(`The run ${hold} has already ended; nothing was stopped.`);
     const state = current.state;
     let signal: LoadCancel["signal"] = "none";
-    this.host.cancelling.add(hold);
+    // The group leader is the supervisor, or on Windows the wrapper, that waits
+    // for the program, so a living leader means the cancel ends a running program.
+    const running =
+      state === "running" && leader?.started === held.started && leader.exited !== true;
+    this.host.cancelling.set(hold, running);
     // A held claim from the ended wrapper may wake on a table read before the
     // signal and would join the line again, as a caller-ended group's would;
     // on Windows a waiting wrapper outlives the termination and reads this refusal.
@@ -224,7 +233,13 @@ export class LoadRunCalls {
         this.host.commit(this.host.held().filter((each) => each.id !== held.id));
       const current = this.host.held().find((each) => each.id === held.id);
       if (current)
-        return { id: current.id, demand: current.demand, ...this.peakOf(current), ended: false };
+        return {
+          id: current.id,
+          demand: current.demand,
+          ...this.peakOf(current),
+          ended: false,
+          ...(this.host.cancelling.get(current.id) ? { cancelled: true as const } : {}),
+        };
     }
     const now = this.host.now();
     const run = this.host
@@ -244,6 +259,7 @@ export class LoadRunCalls {
       readings: run.readings,
       ...(run.peakBytes === undefined ? {} : { peakBytes: run.peakBytes }),
       ended: true,
+      ...(run.cancelled ? { cancelled: true as const } : {}),
     };
   }
 
