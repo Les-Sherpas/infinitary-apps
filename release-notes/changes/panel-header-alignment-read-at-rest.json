@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-header-alignment-read-at-rest",
+      "reason": "Internal: the panel header alignment journey now measures a header only once no motion plays in or around it and no summary line is leaving it, so a line arriving during its read can no longer fail it; the app is unchanged."
+    }
+  ]
+}
