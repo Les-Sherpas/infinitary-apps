@@ -8,6 +8,7 @@ import { answerAppToolOp } from "./appToolCalls";
 import {
   appToolAxi,
   type BridgeToolSpec,
+  childRule,
   type JsonSchema,
   parseAppToolParams,
   ruleFlag,
@@ -86,20 +87,10 @@ const FIELD_REFERENCE =
 /** The rule of the field at `path` of `tool`: its own description, or its line in its group's. */
 function fieldRule(tool: DescribedTool | undefined, path: string): string | undefined {
   type Described = { description?: string; properties?: Record<string, Described> };
-  let group: Described | undefined;
-  let field = tool?.parameters as Described | undefined;
-  for (const key of path.split(".")) {
-    group = field;
-    field = field?.properties?.[key];
-  }
-  const label = `${path.split(".").at(-1)}: `;
-  return (
-    field?.description ??
-    group?.description
-      ?.split("\n")
-      .find((line) => line.startsWith(label))
-      ?.slice(label.length)
-  );
+  const names = path.split(".");
+  let group = tool?.parameters as Described | undefined;
+  for (const key of names.slice(0, -1)) group = group?.properties?.[key];
+  return childRule(group, names.at(-1) ?? "");
 }
 
 /**

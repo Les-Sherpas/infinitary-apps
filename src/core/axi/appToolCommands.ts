@@ -481,9 +481,29 @@ function namedFields(schema: JsonSchema): [string, JsonSchema][] {
 }
 
 /**
+ * The rule of a group's field `name`: its own description, or else its `name: rule` line in the
+ * group's description, where a group often keeps its fields' rules.
+ */
+export function childRule(
+  group: { description?: unknown; properties?: unknown } | undefined,
+  name: string,
+): string | undefined {
+  const child = isRecord(group?.properties) ? group.properties[name] : undefined;
+  if (isRecord(child) && typeof child.description === "string") return child.description;
+  const label = `${name}: `;
+  return typeof group?.description === "string"
+    ? group.description
+        .split("\n")
+        .find((line) => line.startsWith(label))
+        ?.slice(label.length)
+    : undefined;
+}
+
+/**
  * The verb's field that holds a field named `key`, and the path to it inside that field, for a key
  * written at the top of a call that belongs a level or two down, as spawn's `runs_on_ask` belongs
- * in `shape`. A key two fields hold is left unplaced, since naming one would guess.
+ * in `shape`, or written as a small object's own flag, as report's `check-back-minutes`. A key two
+ * fields hold is left unplaced, since naming one would guess.
  */
 function nestedHome(
   fields: readonly FieldDescriptor[],
@@ -491,23 +511,24 @@ function nestedHome(
 ): { field: FieldDescriptor; path: string[]; rule?: string } | undefined {
   const found: { field: FieldDescriptor; path: string[]; rule?: string }[] = [];
   const spelled = (name: string) => name === key || fieldToKebab(name) === key;
+  const place = (field: FieldDescriptor, group: JsonSchema, path: string[]) => {
+    const rule = childRule(group, path.at(-1) ?? "");
+    found.push({ field, path, ...(rule ? { rule } : {}) });
+  };
   const search = (field: FieldDescriptor, schema: JsonSchema, path: string[], depth: number) => {
     for (const [name, child] of namedFields(schema)) {
-      // A group's rules are often lines of its own description, `name: rule`, not the child's.
-      const rule =
-        typeof child.description === "string"
-          ? child.description
-          : typeof schema.description === "string"
-            ? schema.description
-                .split("\n")
-                .find((line) => line.startsWith(`${name}: `))
-                ?.slice(name.length + 2)
-            : undefined;
-      if (spelled(name)) found.push({ field, path: [...path, name], ...(rule ? { rule } : {}) });
+      if (spelled(name)) place(field, schema, [...path, name]);
       else if (depth > 1) search(field, child, [...path, name], depth - 1);
     }
   };
-  for (const field of fields) search(field, field.schema, [], 2);
+  for (const field of fields) {
+    search(field, field.schema, [], 2);
+    for (const entry of field.flat ?? []) {
+      const written = entry.flag.slice(2);
+      if (key === written || key === written.replaceAll("-", "_"))
+        place(field, field.schema, [entry.name]);
+    }
+  }
   const places = new Set(found.map(({ field, path }) => `${field.name}.${path.join(".")}`));
   return places.size === 1 ? found[0] : undefined;
 }

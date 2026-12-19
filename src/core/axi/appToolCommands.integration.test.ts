@@ -493,7 +493,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   // field the verb does not have runs nothing and says which field it did not know, or takes the
   // field's flag spelling as that field". Before, the argument check dropped the field and the call
   // ran without it.
-  it("refuses an --input key the verb lacks, naming it and any field it belongs in, and takes a flag spelling", async () => {
+  it("refuses an --input key the verb lacks, naming it and any field it belongs in, its own flag's spelling included, and takes a flag spelling", async () => {
     const dir = scratchDir("infinitary-bridge-input-keys-");
     const reportSpec = BRIDGED_SPECS.find((s) => s.name === "report");
     if (!reportSpec) throw new Error("Missing report spec");
@@ -523,6 +523,13 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
       '--input names \\"minutes\\" at its top, but report takes it inside check_back, as check_back.minutes',
     );
     expect(misplaced.stdout).toContain("It also takes its own flag, --check-back-minutes");
+    for (const key of ["check-back-minutes", "check_back_minutes"]) {
+      const asFlag = await run({ text: "Done", summary: "Done", [key]: 20 });
+      expect(asFlag.exitCode).toBe(2);
+      expect(asFlag.stdout).toContain(
+        `--input names \\"${key}\\" at its top, but report takes it inside check_back, as check_back.minutes`,
+      );
+    }
     expect(received).toEqual([]);
 
     const spelled = await run({ text: "Done", summary: "Done", "needs-firstmate": "Run the gate" });

@@ -478,6 +478,7 @@ describe("the first mate's commands", () => {
     expect(refusal).toContain(
       `Give --shape '{"runs_on_ask":…}', or that object as --input's "shape"`,
     );
+    expect(refusal).toMatch(/^shape\.runs_on_ask: Before start, for task/m);
     expect(ran).toEqual([]);
   });
 
