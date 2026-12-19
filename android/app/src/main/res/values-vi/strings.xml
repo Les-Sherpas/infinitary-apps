@@ -2755,6 +2755,14 @@
     <string name="keptGuidance">Chưa thể gộp: thủy thủ chưa cho biết các lời mới hơn của bạn có làm thay đổi công việc bạn đã phê duyệt hay không. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi thủy thủ xác nhận là không.</string>
     <string name="keptHostQueue">Đang chờ hàng chờ gộp: %1$s đã đưa phiên bản này vào hàng chờ gộp của dự án bạn. Lệnh gộp của bạn được giữ lại. %1$s sẽ gộp sau khi các kiểm tra của hàng chờ đạt.</string>
     <string name="keptHostRemoved">Chưa thể gộp: %1$s đã gỡ phiên bản này khỏi hàng chờ gộp của dự án bạn mà chưa gộp. Lệnh gộp của bạn được giữ lại. Phiên bản đã sửa từ thủy thủ sẽ được đưa lại vào hàng chờ.</string>
+    <string name="keptOpenWork">Chưa thể gộp: %1$s. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng.</string>
+    <string name="keptOpenWorkChecks">Chưa thể gộp: %1$s, và các kiểm tra chưa đạt hết. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng và các kiểm tra đạt.</string>
+    <string name="keptOpenWorkChecksFailed">Chưa thể gộp: %1$s, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="other">phần %2$s của nó vẫn đang mở</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">nó đang chờ công việc khác đóng trước</string>
+    <string name="keptOpenWorkWaits">nó đang chờ %1$s đóng trước</string>
     <string name="keptProtected">Chưa thể gộp: %1$s đang giữ lại để chờ một lượt rà soát bắt buộc hoặc quy tắc khác trên nhánh chính. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi %1$s cho phép.</string>
     <string name="keptQuestions">Chưa thể gộp: lượt rà soát vẫn đang chờ câu trả lời của bạn. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi bạn trả lời.</string>
     <string name="keptQueueOwn">Đang chờ kiểm tra lô: phiên bản này sẽ gộp cùng các thay đổi đã phê duyệt khác của bạn thành một pull request theo lô. Lệnh gộp của bạn được giữ lại. Ứng dụng sẽ gộp lô sau khi các kiểm tra đạt.</string>

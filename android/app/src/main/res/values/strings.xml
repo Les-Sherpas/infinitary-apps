@@ -2850,6 +2850,15 @@
     <string name="keptGuidance">Cannot merge yet: its crewmate has not said whether your newer words change the work you approved. Your merge is kept and runs once it says they do not.</string>
     <string name="keptHostQueue">Waiting for the merge queue: %1$s took this version into your project\'s merge queue. Your merge is kept. %1$s merges it after the queue\'s checks pass.</string>
     <string name="keptHostRemoved">Cannot merge yet: %1$s removed this version from your project\'s merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.</string>
+    <string name="keptOpenWork">Cannot merge yet: %1$s. Your merge is kept and runs once that work closes.</string>
+    <string name="keptOpenWorkChecks">Cannot merge yet: %1$s, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.</string>
+    <string name="keptOpenWorkChecksFailed">Cannot merge yet: %1$s, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">its part %2$s is still open</item>
+        <item quantity="other">its parts %2$s are still open</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">it waits on other work to close first</string>
+    <string name="keptOpenWorkWaits">it waits on %1$s to close first</string>
     <string name="keptProtected">Cannot merge yet: %1$s holds it for a required review or another rule on the main branch. Your merge is kept and runs once %1$s allows it.</string>
     <string name="keptQuestions">Cannot merge yet: the review is still waiting for your answer. Your merge is kept and runs once you answer it.</string>
     <string name="keptQueueOwn">Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.</string>

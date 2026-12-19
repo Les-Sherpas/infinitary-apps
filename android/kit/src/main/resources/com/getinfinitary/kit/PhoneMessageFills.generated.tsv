@@ -2561,6 +2561,12 @@ keptEvidence
 keptGuidance		
 keptHostQueue	place	
 keptHostRemoved	place	
+keptOpenWork	hold	
+keptOpenWorkChecks	hold	
+keptOpenWorkChecksFailed	hold	
+keptOpenWorkParts	count,keys	count
+keptOpenWorkUnnamed		
+keptOpenWorkWaits	keys	
 keptProtected	place	
 keptQuestions		
 keptQueueOwn		

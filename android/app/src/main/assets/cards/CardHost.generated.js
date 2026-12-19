@@ -93593,6 +93593,297 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cannot merge yet: ${place} removed this version from your project's merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.`;
   }
+  function keptOpenWork(input2) {
+    const hold = input2.hold;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج حاليًا: ${hold}. قرار الدمج محفوظ، ويُنفَّذ بعد أن يُغلق ذلك العمل.`;
+      case "de":
+        return `Noch kein Zusammenführen möglich: ${hold}. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist.`;
+      case "es":
+        return `Todavía no se puede fusionar: ${hold}. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre.`;
+      case "fr":
+        return `Fusion impossible pour l’instant : ${hold}. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé.`;
+      case "ja":
+        return `まだマージできません：${hold}。マージの承認はそのまま残り、その作業が終了したら実行されます。`;
+      case "ko":
+        return `아직 병합할 수 없어요: ${hold}. 병합 승인은 유지되며, 그 작업이 닫히면 병합해요.`;
+      case "pl":
+        return `Nie można jeszcze scalić: ${hold}. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta.`;
+      case "pt-BR":
+        return `Ainda não é possível mesclar: ${hold}. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado.`;
+      case "ru":
+        return `Пока нельзя слить: ${hold}. Ваше слияние сохранено и выполнится, когда эта работа будет закрыта.`;
+      case "vi":
+        return `Chưa thể gộp: ${hold}. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng.`;
+      case "zh-Hans":
+        return `暂时无法合并：${hold}。你的合并已保留，等那项工作关闭后就会执行。`;
+      case "zh-Hant":
+        return `還不能合併：${hold}。你的合併會保留，等那項工作關閉後就會執行。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé ýéţ: ${hold}. Ýöûŕ ɱéŕĝé îš ķéþţ áñð ŕûñš öñçé ţĥáţ ŵöŕķ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge yet: ‬${hold}‮. Your merge is kept and runs once that work closes.‬`;
+    }
+    return `Cannot merge yet: ${hold}. Your merge is kept and runs once that work closes.`;
+  }
+  function keptOpenWorkChecks(input2) {
+    const hold = input2.hold;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج حاليًا: ${hold}، ولم تنجح كل فحوصاته بعد. قرار الدمج محفوظ، ويُنفَّذ بعد أن يُغلق ذلك العمل وتنجح فحوصاته.`;
+      case "de":
+        return `Noch kein Zusammenführen möglich: ${hold}, und noch sind nicht alle Überprüfungen erfolgreich. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.`;
+      case "es":
+        return `Todavía no se puede fusionar: ${hold}, y no se superaron todas sus comprobaciones. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre y se superen sus comprobaciones.`;
+      case "fr":
+        return `Fusion impossible pour l’instant : ${hold}, et ses vérifications n’ont pas toutes réussi. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé et que ses vérifications auront réussi.`;
+      case "ja":
+        return `まだマージできません：${hold}。チェックもまだすべて合格していません。マージの承認はそのまま残り、その作業が終了してチェックに合格したら実行されます。`;
+      case "ko":
+        return `아직 병합할 수 없어요: ${hold}. 검사도 아직 모두 통과하지 않았어요. 병합 승인은 유지되며, 그 작업이 닫히고 검사를 통과하면 병합해요.`;
+      case "pl":
+        return `Nie można jeszcze scalić: ${hold}, a nie wszystkie kontrole są zaliczone. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.`;
+      case "pt-BR":
+        return `Ainda não é possível mesclar: ${hold}, e nem todas as verificações passaram. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado e as verificações passarem.`;
+      case "ru":
+        return `Пока нельзя слить: ${hold}, и не все проверки пройдены. Ваше слияние сохранено и выполнится, когда эта работа будет закрыта и проверки будут пройдены.`;
+      case "vi":
+        return `Chưa thể gộp: ${hold}, và các kiểm tra chưa đạt hết. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng và các kiểm tra đạt.`;
+      case "zh-Hans":
+        return `暂时无法合并：${hold}，而且检查尚未全部通过。你的合并已保留，等那项工作关闭且检查通过后就会执行。`;
+      case "zh-Hant":
+        return `還不能合併：${hold}，而且檢查還沒有全部通過。你的合併會保留，等那項工作關閉、檢查也通過後就會執行。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé ýéţ: ${hold}, áñð îţš çĥéçķš ĥáṽé ñöţ áļļ þáššéð. Ýöûŕ ɱéŕĝé îš ķéþţ áñð ŕûñš öñçé ţĥáţ ŵöŕķ çļöšéš áñð îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge yet: ‬${hold}‮, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.‬`;
+    }
+    return `Cannot merge yet: ${hold}, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.`;
+  }
+  function keptOpenWorkChecksFailed(input2) {
+    const hold = input2.hold;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج حاليًا: ${hold}، وفشلت فحوصاته. قرار الدمج محفوظ. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد أن يُغلق ذلك العمل وتنجح الفحوصات.`;
+      case "de":
+        return `Noch kein Zusammenführen möglich: ${hold}, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.`;
+      case "es":
+        return `Todavía no se puede fusionar: ${hold}, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.`;
+      case "fr":
+        return `Fusion impossible pour l’instant : ${hold}, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.`;
+      case "ja":
+        return `まだマージできません：${hold}。チェックにも失敗しました。マージの承認はそのまま残ります。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければその作業が終了してチェックに合格した時点でマージが実行されます。`;
+      case "ko":
+        return `아직 병합할 수 없어요: ${hold}. 검사도 실패했어요. 병합 승인은 유지돼요. 수정하면 새 버전에서 검사를 다시 해요. 작업 내용이 바뀌었다면, 알아서 병합하는 작업이 아닌 한 선원이 새 카드로 다시 물어보고, 그렇지 않으면 그 작업이 닫히고 검사를 통과할 때 병합해요.`;
+      case "pl":
+        return `Nie można jeszcze scalić: ${hold}, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.`;
+      case "pt-BR":
+        return `Ainda não é possível mesclar: ${hold}, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.`;
+      case "ru":
+        return `Пока нельзя слить: ${hold}, и проверки не пройдены. Ваше слияние сохранено. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, когда эта работа будет закрыта и проверки будут пройдены.`;
+      case "vi":
+        return `Chưa thể gộp: ${hold}, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.`;
+      case "zh-Hans":
+        return `暂时无法合并：${hold}，而且检查未通过。你的合并已保留。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并，否则它的船员会用一张新卡片再问你一次；如果没有改变，等那项工作关闭且检查通过后你的合并就会执行。`;
+      case "zh-Hant":
+        return `還不能合併：${hold}，而且檢查未通過。你的合併會保留。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併，否則船員會用新卡片再問你一次；如果沒有改變，等那項工作關閉、檢查也通過後就會合併。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé ýéţ: ${hold}, áñð îţš çĥéçķš ƒáîļéð. Ýöûŕ ɱéŕĝé îš ķéþţ. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥáţ ŵöŕķ çļöšéš áñð ţĥé çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge yet: ‬${hold}‮, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.‬`;
+    }
+    return `Cannot merge yet: ${hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.`;
+  }
+  function keptOpenWorkParts(input2) {
+    formatNumber(input2.count);
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أجزاؤها ${keys} ما زالت مفتوحة`;
+          case "one":
+            return `جزؤها ${keys} ما زال مفتوحًا`;
+          case "two":
+            return `جزآها ${keys} ما زالا مفتوحين`;
+          case "few":
+            return `أجزاؤها ${keys} ما زالت مفتوحة`;
+          case "many":
+            return `أجزاؤها ${keys} ما زالت مفتوحة`;
+          default:
+            return `أجزاؤها ${keys} ما زالت مفتوحة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ihr Teil ${keys} ist noch offen`;
+          default:
+            return `ihre Teile ${keys} sind noch offen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `su parte ${keys} sigue abierta`;
+          case "many":
+            return `sus partes ${keys} siguen abiertas`;
+          default:
+            return `sus partes ${keys} siguen abiertas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `sa partie ${keys} est encore ouverte`;
+          case "many":
+            return `ses parties ${keys} sont encore ouvertes`;
+          default:
+            return `ses parties ${keys} sont encore ouvertes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `パート ${keys} がまだ完了していません`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `부분 ${keys}이(가) 아직 열려 있어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jego część ${keys} jest wciąż otwarta`;
+          case "few":
+            return `jego części ${keys} są wciąż otwarte`;
+          case "many":
+            return `jego części ${keys} są wciąż otwarte`;
+          default:
+            return `jego części ${keys} są wciąż otwarte`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `a parte ${keys} dela ainda está aberta`;
+          case "many":
+            return `as partes ${keys} dela ainda estão abertas`;
+          default:
+            return `as partes ${keys} dela ainda estão abertas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `её часть ${keys} ещё открыта`;
+          case "few":
+            return `её части ${keys} ещё открыты`;
+          case "many":
+            return `её части ${keys} ещё открыты`;
+          default:
+            return `её части ${keys} ещё открыты`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `phần ${keys} của nó vẫn đang mở`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的部分 ${keys} 仍未完成`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的部分 ${keys} 還沒完成`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[îţš þáŕţ ${keys} îš šţîļļ öþéñ ~~~~~~~~]`;
+          default:
+            return `[îţš þáŕţš ${keys} áŕé šţîļļ öþéñ ~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮its part ‬${keys}‮ is still open‬`;
+          default:
+            return `‮its parts ‬${keys}‮ are still open‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `its part ${keys} is still open`;
+      default:
+        return `its parts ${keys} are still open`;
+    }
+  }
+  function keptOpenWorkUnnamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر أولًا إغلاق عمل آخر`;
+      case "de":
+        return `sie wartet zuerst auf den Abschluss anderer Arbeit`;
+      case "es":
+        return `espera primero el cierre de otro trabajo`;
+      case "fr":
+        return `elle attend d’abord la fin d’un autre travail`;
+      case "ja":
+        return `先にほかの作業の終了を待っています`;
+      case "ko":
+        return `다른 작업이 먼저 닫히기를 기다리고 있어요`;
+      case "pl":
+        return `najpierw czeka na zamknięcie innej pracy`;
+      case "pt-BR":
+        return `ela aguarda primeiro o encerramento de outro trabalho`;
+      case "ru":
+        return `она сначала ждёт закрытия другой работы`;
+      case "vi":
+        return `nó đang chờ công việc khác đóng trước`;
+      case "zh-Hans":
+        return `它要先等其他工作关闭`;
+      case "zh-Hant":
+        return `它要先等其他工作關閉`;
+      case "en-XA":
+        return `[îţ ŵáîţš öñ öţĥéŕ ŵöŕķ ţö çļöšé ƒîŕšţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it waits on other work to close first‬`;
+    }
+    return `it waits on other work to close first`;
+  }
+  function keptOpenWorkWaits(input2) {
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر أولًا إغلاق ${keys}`;
+      case "de":
+        return `sie wartet zuerst auf den Abschluss von ${keys}`;
+      case "es":
+        return `espera primero el cierre de ${keys}`;
+      case "fr":
+        return `elle attend d’abord la fin de ${keys}`;
+      case "ja":
+        return `先に ${keys} の終了を待っています`;
+      case "ko":
+        return `${keys}이(가) 먼저 닫히기를 기다리고 있어요`;
+      case "pl":
+        return `najpierw czeka na zamknięcie ${keys}`;
+      case "pt-BR":
+        return `ela aguarda primeiro o encerramento de ${keys}`;
+      case "ru":
+        return `она сначала ждёт закрытия ${keys}`;
+      case "vi":
+        return `nó đang chờ ${keys} đóng trước`;
+      case "zh-Hans":
+        return `它要先等 ${keys} 关闭`;
+      case "zh-Hant":
+        return `它要先等 ${keys} 關閉`;
+      case "en-XA":
+        return `[îţ ŵáîţš öñ ${keys} ţö çļöšé ƒîŕšţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it waits on ‬${keys}‮ to close first‬`;
+    }
+    return `it waits on ${keys} to close first`;
+  }
   function keptProtected(input2) {
     const place = input2.place;
     switch (currentLanguage()) {
@@ -257215,6 +257506,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     keptGuidance,
     keptHostQueue,
     keptHostRemoved,
+    keptOpenWork,
+    keptOpenWorkChecks,
+    keptOpenWorkChecksFailed,
+    keptOpenWorkParts,
+    keptOpenWorkUnnamed,
+    keptOpenWorkWaits,
     keptProtected,
     keptQuestions,
     keptQueueOwn,
@@ -264101,6 +264398,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keptGuidance": [],
     "keptHostQueue": ["place"],
     "keptHostRemoved": ["place"],
+    "keptOpenWork": ["hold"],
+    "keptOpenWorkChecks": ["hold"],
+    "keptOpenWorkChecksFailed": ["hold"],
+    "keptOpenWorkParts": ["count", "keys"],
+    "keptOpenWorkUnnamed": [],
+    "keptOpenWorkWaits": ["keys"],
     "keptProtected": ["place"],
     "keptQuestions": [],
     "keptQueueOwn": [],

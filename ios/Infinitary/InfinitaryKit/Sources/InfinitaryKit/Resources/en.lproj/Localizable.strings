@@ -2467,6 +2467,11 @@
 "keptGuidance" = "Cannot merge yet: its crewmate has not said whether your newer words change the work you approved. Your merge is kept and runs once it says they do not.";
 "keptHostQueue" = "Waiting for the merge queue: %1$@ took this version into your project's merge queue. Your merge is kept. %1$@ merges it after the queue's checks pass.";
 "keptHostRemoved" = "Cannot merge yet: %1$@ removed this version from your project's merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.";
+"keptOpenWork" = "Cannot merge yet: %1$@. Your merge is kept and runs once that work closes.";
+"keptOpenWorkChecks" = "Cannot merge yet: %1$@, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.";
+"keptOpenWorkChecksFailed" = "Cannot merge yet: %1$@, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.";
+"keptOpenWorkUnnamed" = "it waits on other work to close first";
+"keptOpenWorkWaits" = "it waits on %1$@ to close first";
 "keptProtected" = "Cannot merge yet: %1$@ holds it for a required review or another rule on the main branch. Your merge is kept and runs once %1$@ allows it.";
 "keptQuestions" = "Cannot merge yet: the review is still waiting for your answer. Your merge is kept and runs once you answer it.";
 "keptQueueOwn" = "Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.";

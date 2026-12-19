@@ -15,6 +15,17 @@
   "keptGuidance": "Ainda não é possível mesclar: o tripulante ainda não disse se suas palavras mais recentes mudam o trabalho que você aprovou. Sua mesclagem está guardada e acontece assim que ele disser que não mudam.",
   "keptHostQueue": "Aguardando a fila de mesclagem: o {place} colocou esta versão na fila de mesclagem do seu projeto. Sua mesclagem está guardada. O {place} vai mesclá-la depois que as verificações da fila passarem.",
   "keptHostRemoved": "Ainda não é possível mesclar: o {place} tirou esta versão da fila de mesclagem do seu projeto sem mesclá-la. Sua mesclagem está guardada. Uma versão corrigida pelo tripulante volta para a fila.",
+  "keptOpenWork": "Ainda não é possível mesclar: {hold}. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado.",
+  "keptOpenWorkChecks": "Ainda não é possível mesclar: {hold}, e nem todas as verificações passaram. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado e as verificações passarem.",
+  "keptOpenWorkChecksFailed": "Ainda não é possível mesclar: {hold}, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.",
+  "keptOpenWorkParts": {
+    "plural": "count",
+    "one": "a parte {keys} dela ainda está aberta",
+    "many": "as partes {keys} dela ainda estão abertas",
+    "other": "as partes {keys} dela ainda estão abertas"
+  },
+  "keptOpenWorkUnnamed": "ela aguarda primeiro o encerramento de outro trabalho",
+  "keptOpenWorkWaits": "ela aguarda primeiro o encerramento de {keys}",
   "keptProtected": "Ainda não é possível mesclar: o {place} a retém por uma revisão obrigatória ou outra regra do branch principal. Sua mesclagem está guardada e acontece assim que o {place} permitir.",
   "keptQuestions": "Ainda não é possível mesclar: a revisão ainda aguarda sua resposta. Sua mesclagem está guardada e acontece assim que você responder.",
   "keptQueueOwn": "Aguardando a verificação em lote: esta versão é mesclada com suas outras alterações aprovadas, como uma única solicitação de pull em lote. Sua mesclagem está guardada. O app mescla o lote depois que as verificações passarem.",

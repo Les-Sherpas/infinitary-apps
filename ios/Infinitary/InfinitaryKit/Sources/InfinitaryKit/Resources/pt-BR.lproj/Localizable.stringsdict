@@ -1713,6 +1713,24 @@
       <string>%2$@ estão ativados.</string>
     </dict>
   </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>a parte %2$@ dela ainda está aberta</string>
+      <key>many</key>
+      <string>as partes %2$@ dela ainda estão abertas</string>
+      <key>other</key>
+      <string>as partes %2$@ dela ainda estão abertas</string>
+    </dict>
+  </dict>
   <key>knowledgePanelAllDirections</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

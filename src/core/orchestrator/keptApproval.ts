@@ -78,6 +78,9 @@ function waitOf(result: SettleOutcome, undecided: boolean): MergeWait {
       return result.stop;
     default:
       if (result.refusal?.refused === "not-signed-in") return "sign-in";
+      // The task's own close rules hold it, never the project's host (#2082).
+      if (result.refusal?.refused === "waits-on" || result.refusal?.refused === "children-open")
+        return "open-work";
       if (result.notGreen) return "checks";
       return "refused";
   }

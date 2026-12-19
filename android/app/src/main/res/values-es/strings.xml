@@ -2945,6 +2945,16 @@
     <string name="keptGuidance">Todavía no se puede fusionar: su tripulante no ha dicho si tus palabras más recientes cambian el trabajo que aprobaste. Tu fusión queda pendiente y se hace cuando diga que no lo cambian.</string>
     <string name="keptHostQueue">Esperando la cola de fusión: %1$s puso esta versión en la cola de fusión de tu proyecto. Tu fusión queda pendiente. %1$s la fusionará cuando se superen las comprobaciones de la cola.</string>
     <string name="keptHostRemoved">Todavía no se puede fusionar: %1$s sacó esta versión de la cola de fusión de tu proyecto sin fusionarla. Tu fusión queda pendiente. Una versión corregida por su tripulante vuelve a la cola.</string>
+    <string name="keptOpenWork">Todavía no se puede fusionar: %1$s. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre.</string>
+    <string name="keptOpenWorkChecks">Todavía no se puede fusionar: %1$s, y no se superaron todas sus comprobaciones. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre y se superen sus comprobaciones.</string>
+    <string name="keptOpenWorkChecksFailed">Todavía no se puede fusionar: %1$s, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">su parte %2$s sigue abierta</item>
+        <item quantity="many">sus partes %2$s siguen abiertas</item>
+        <item quantity="other">sus partes %2$s siguen abiertas</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">espera primero el cierre de otro trabajo</string>
+    <string name="keptOpenWorkWaits">espera primero el cierre de %1$s</string>
     <string name="keptProtected">Todavía no se puede fusionar: %1$s lo retiene por una revisión obligatoria u otra regla de la rama principal. Tu fusión queda pendiente y se hace cuando %1$s lo permita.</string>
     <string name="keptQuestions">Todavía no se puede fusionar: la revisión aún espera tu respuesta. Tu fusión queda pendiente y se hace cuando respondas.</string>
     <string name="keptQueueOwn">Esperando la comprobación del lote: esta versión se fusiona con tus otros cambios aprobados, como una sola solicitud de incorporación de cambios por lotes. Tu fusión queda pendiente. La app fusionará el lote cuando se superen sus comprobaciones.</string>

@@ -2467,6 +2467,11 @@
 "keptGuidance" = "Chưa thể gộp: thủy thủ chưa cho biết các lời mới hơn của bạn có làm thay đổi công việc bạn đã phê duyệt hay không. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi thủy thủ xác nhận là không.";
 "keptHostQueue" = "Đang chờ hàng chờ gộp: %1$@ đã đưa phiên bản này vào hàng chờ gộp của dự án bạn. Lệnh gộp của bạn được giữ lại. %1$@ sẽ gộp sau khi các kiểm tra của hàng chờ đạt.";
 "keptHostRemoved" = "Chưa thể gộp: %1$@ đã gỡ phiên bản này khỏi hàng chờ gộp của dự án bạn mà chưa gộp. Lệnh gộp của bạn được giữ lại. Phiên bản đã sửa từ thủy thủ sẽ được đưa lại vào hàng chờ.";
+"keptOpenWork" = "Chưa thể gộp: %1$@. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng.";
+"keptOpenWorkChecks" = "Chưa thể gộp: %1$@, và các kiểm tra chưa đạt hết. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng và các kiểm tra đạt.";
+"keptOpenWorkChecksFailed" = "Chưa thể gộp: %1$@, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.";
+"keptOpenWorkUnnamed" = "nó đang chờ công việc khác đóng trước";
+"keptOpenWorkWaits" = "nó đang chờ %1$@ đóng trước";
 "keptProtected" = "Chưa thể gộp: %1$@ đang giữ lại để chờ một lượt rà soát bắt buộc hoặc quy tắc khác trên nhánh chính. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi %1$@ cho phép.";
 "keptQuestions" = "Chưa thể gộp: lượt rà soát vẫn đang chờ câu trả lời của bạn. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi bạn trả lời.";
 "keptQueueOwn" = "Đang chờ kiểm tra lô: phiên bản này sẽ gộp cùng các thay đổi đã phê duyệt khác của bạn thành một pull request theo lô. Lệnh gộp của bạn được giữ lại. Ứng dụng sẽ gộp lô sau khi các kiểm tra đạt.";

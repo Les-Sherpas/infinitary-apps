@@ -2283,6 +2283,30 @@
       <string>%2$@ مفعّلة.</string>
     </dict>
   </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أجزاؤها %2$@ ما زالت مفتوحة</string>
+      <key>one</key>
+      <string>جزؤها %2$@ ما زال مفتوحًا</string>
+      <key>two</key>
+      <string>جزآها %2$@ ما زالا مفتوحين</string>
+      <key>few</key>
+      <string>أجزاؤها %2$@ ما زالت مفتوحة</string>
+      <key>many</key>
+      <string>أجزاؤها %2$@ ما زالت مفتوحة</string>
+      <key>other</key>
+      <string>أجزاؤها %2$@ ما زالت مفتوحة</string>
+    </dict>
+  </dict>
   <key>knowledgePanelAllDirections</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -2945,6 +2945,16 @@
     <string name="keptGuidance">Ainda não é possível mesclar: o tripulante ainda não disse se suas palavras mais recentes mudam o trabalho que você aprovou. Sua mesclagem está guardada e acontece assim que ele disser que não mudam.</string>
     <string name="keptHostQueue">Aguardando a fila de mesclagem: o %1$s colocou esta versão na fila de mesclagem do seu projeto. Sua mesclagem está guardada. O %1$s vai mesclá-la depois que as verificações da fila passarem.</string>
     <string name="keptHostRemoved">Ainda não é possível mesclar: o %1$s tirou esta versão da fila de mesclagem do seu projeto sem mesclá-la. Sua mesclagem está guardada. Uma versão corrigida pelo tripulante volta para a fila.</string>
+    <string name="keptOpenWork">Ainda não é possível mesclar: %1$s. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado.</string>
+    <string name="keptOpenWorkChecks">Ainda não é possível mesclar: %1$s, e nem todas as verificações passaram. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado e as verificações passarem.</string>
+    <string name="keptOpenWorkChecksFailed">Ainda não é possível mesclar: %1$s, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">a parte %2$s dela ainda está aberta</item>
+        <item quantity="many">as partes %2$s dela ainda estão abertas</item>
+        <item quantity="other">as partes %2$s dela ainda estão abertas</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">ela aguarda primeiro o encerramento de outro trabalho</string>
+    <string name="keptOpenWorkWaits">ela aguarda primeiro o encerramento de %1$s</string>
     <string name="keptProtected">Ainda não é possível mesclar: o %1$s a retém por uma revisão obrigatória ou outra regra do branch principal. Sua mesclagem está guardada e acontece assim que o %1$s permitir.</string>
     <string name="keptQuestions">Ainda não é possível mesclar: a revisão ainda aguarda sua resposta. Sua mesclagem está guardada e acontece assim que você responder.</string>
     <string name="keptQueueOwn">Aguardando a verificação em lote: esta versão é mesclada com suas outras alterações aprovadas, como uma única solicitação de pull em lote. Sua mesclagem está guardada. O app mescla o lote depois que as verificações passarem.</string>

@@ -2567,6 +2567,12 @@ public enum PhoneMessages {
     public static func `keptGuidance`() -> String { PhoneWords.format("keptGuidance", []) }
     public static func `keptHostQueue`(`place`: String) -> String { PhoneWords.format("keptHostQueue", [`place`]) }
     public static func `keptHostRemoved`(`place`: String) -> String { PhoneWords.format("keptHostRemoved", [`place`]) }
+    public static func `keptOpenWork`(`hold`: String) -> String { PhoneWords.format("keptOpenWork", [`hold`]) }
+    public static func `keptOpenWorkChecks`(`hold`: String) -> String { PhoneWords.format("keptOpenWorkChecks", [`hold`]) }
+    public static func `keptOpenWorkChecksFailed`(`hold`: String) -> String { PhoneWords.format("keptOpenWorkChecksFailed", [`hold`]) }
+    public static func `keptOpenWorkParts`(`count`: Int, `keys`: String) -> String { PhoneWords.format("keptOpenWorkParts", [`count`, `keys`]) }
+    public static func `keptOpenWorkUnnamed`() -> String { PhoneWords.format("keptOpenWorkUnnamed", []) }
+    public static func `keptOpenWorkWaits`(`keys`: String) -> String { PhoneWords.format("keptOpenWorkWaits", [`keys`]) }
     public static func `keptProtected`(`place`: String) -> String { PhoneWords.format("keptProtected", [`place`]) }
     public static func `keptQuestions`() -> String { PhoneWords.format("keptQuestions", []) }
     public static func `keptQueueOwn`() -> String { PhoneWords.format("keptQueueOwn", []) }
@@ -10840,6 +10846,12 @@ extension PhoneWords {
         "keptGuidance": [],
         "keptHostQueue": ["place"],
         "keptHostRemoved": ["place"],
+        "keptOpenWork": ["hold"],
+        "keptOpenWorkChecks": ["hold"],
+        "keptOpenWorkChecksFailed": ["hold"],
+        "keptOpenWorkParts": ["count", "keys"],
+        "keptOpenWorkUnnamed": [],
+        "keptOpenWorkWaits": ["keys"],
         "keptProtected": ["place"],
         "keptQuestions": [],
         "keptQueueOwn": [],
@@ -16644,6 +16656,7 @@ extension PhoneWords {
         "integrationsGoogleServiceOffDetail": "count",
         "integrationsGoogleServiceWorks": "count",
         "integrationsGoogleServicesOn": "count",
+        "keptOpenWorkParts": "count",
         "knowledgePanelAllDirections": "count",
         "knowledgePanelCheckCount": "count",
         "knowledgePanelConceptCount": "count",

@@ -204,6 +204,11 @@ export type SettleServiceHost = {
    */
   step?: <T>(name: string, run: () => T) => T;
   validateLocalStory?: (taskId: string) => Promise<string>;
+  /**
+   * A live reading of a task's checks, recorded on its record as every
+   * reading is (`ChangeChecks.readForOffer`); absent, the last one recorded stands.
+   */
+  readChecks?: (taskId: string) => Promise<unknown>;
   mergePullRequest?: (
     taskId: string,
     guard?: MergeGuard,

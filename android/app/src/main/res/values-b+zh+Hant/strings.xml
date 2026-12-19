@@ -2755,6 +2755,14 @@
     <string name="keptGuidance">還不能合併：船員還沒說明你後來的話是否改變了你核准的內容。你的合併會保留，等它確認沒有改變後就會執行。</string>
     <string name="keptHostQueue">正在等待合併佇列：%1$s 已把這個版本放進你專案的合併佇列。你的合併會保留。佇列的檢查通過後，%1$s 會合併它。</string>
     <string name="keptHostRemoved">還不能合併：%1$s 沒有合併這個版本，並把它移出了你專案的合併佇列。你的合併會保留。船員修正後的版本會再次進入佇列。</string>
+    <string name="keptOpenWork">還不能合併：%1$s。你的合併會保留，等那項工作關閉後就會執行。</string>
+    <string name="keptOpenWorkChecks">還不能合併：%1$s，而且檢查還沒有全部通過。你的合併會保留，等那項工作關閉、檢查也通過後就會執行。</string>
+    <string name="keptOpenWorkChecksFailed">還不能合併：%1$s，而且檢查未通過。你的合併會保留。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併，否則船員會用新卡片再問你一次；如果沒有改變，等那項工作關閉、檢查也通過後就會合併。</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="other">它的部分 %2$s 還沒完成</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">它要先等其他工作關閉</string>
+    <string name="keptOpenWorkWaits">它要先等 %1$s 關閉</string>
     <string name="keptProtected">還不能合併：%1$s 因為主分支上的必要審查或其他規則而擋下它。你的合併會保留，等 %1$s 允許後就會執行。</string>
     <string name="keptQuestions">還不能合併：審查還在等你回答。你的合併會保留，你回答後就會執行。</string>
     <string name="keptQueueOwn">正在等待批次檢查：這個版本會和你其他已核准的變更一起合併，合成一個批次 pull request。你的合併會保留。檢查通過後，Infinitary 就會合併這個批次。</string>

@@ -261,6 +261,8 @@ export type MergeWait =
   | "outcome"
   /** Another refusal the crewmate can fix: a title, a missing version, access. */
   | "refused"
+  /** The task's close rules hold it: a task it waits on, or its own parts, is still open. */
+  | "open-work"
   /** The captain's newer guidance waits for its crewmate to declare its impact. */
   | "guidance"
   /** A batched project's batch has not passed this version yet: its batch check is waiting. The saved name stays. */

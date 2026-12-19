@@ -3040,6 +3040,17 @@
     <string name="keptGuidance">Nie można jeszcze scalić: członek załogi nie powiedział jeszcze, czy twoje nowsze słowa zmieniają zatwierdzoną przez ciebie pracę. Twoje scalenie jest zachowane i zostanie wykonane, gdy powie, że nie zmieniają.</string>
     <string name="keptHostQueue">Oczekiwanie na kolejkę scalania: serwis %1$s przyjął tę wersję do kolejki scalania twojego projektu. Twoje scalenie jest zachowane. Serwis %1$s scali ją, gdy kontrole kolejki będą zaliczone.</string>
     <string name="keptHostRemoved">Nie można jeszcze scalić: serwis %1$s usunął tę wersję z kolejki scalania twojego projektu bez scalenia. Twoje scalenie jest zachowane. Poprawiona wersja od członka załogi trafi do kolejki ponownie.</string>
+    <string name="keptOpenWork">Nie można jeszcze scalić: %1$s. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta.</string>
+    <string name="keptOpenWorkChecks">Nie można jeszcze scalić: %1$s, a nie wszystkie kontrole są zaliczone. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.</string>
+    <string name="keptOpenWorkChecksFailed">Nie można jeszcze scalić: %1$s, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">jego część %2$s jest wciąż otwarta</item>
+        <item quantity="few">jego części %2$s są wciąż otwarte</item>
+        <item quantity="many">jego części %2$s są wciąż otwarte</item>
+        <item quantity="other">jego części %2$s są wciąż otwarte</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">najpierw czeka na zamknięcie innej pracy</string>
+    <string name="keptOpenWorkWaits">najpierw czeka na zamknięcie %1$s</string>
     <string name="keptProtected">Nie można jeszcze scalić: serwis %1$s blokuje zmianę do czasu wymaganej recenzji lub z powodu innej reguły gałęzi głównej. Twoje scalenie jest zachowane i zostanie wykonane, gdy serwis %1$s na nie pozwoli.</string>
     <string name="keptQuestions">Nie można jeszcze scalić: recenzja nadal czeka na twoją odpowiedź. Twoje scalenie jest zachowane i zostanie wykonane, gdy na nią odpowiesz.</string>
     <string name="keptQueueOwn">Oczekiwanie na kontrolę pakietu: ta wersja zostanie scalona razem z innymi zatwierdzonymi przez ciebie zmianami jako jeden zbiorczy pull request. Twoje scalenie jest zachowane. Aplikacja scali pakiet, gdy jego kontrole będą zaliczone.</string>

@@ -2945,6 +2945,16 @@
     <string name="keptGuidance">Fusion impossible pour l’instant : son équipier n’a pas dit si vos derniers mots changent le travail que vous avez approuvé. Votre fusion est conservée et s’exécutera dès qu’il aura dit que non.</string>
     <string name="keptHostQueue">En attente de la file de fusion : %1$s a placé cette version dans la file de fusion de votre projet. Votre fusion est conservée. %1$s la fusionnera une fois les vérifications de la file réussies.</string>
     <string name="keptHostRemoved">Fusion impossible pour l’instant : %1$s a retiré cette version de la file de fusion de votre projet sans la fusionner. Votre fusion est conservée. Une version corrigée par son équipier retournera dans la file.</string>
+    <string name="keptOpenWork">Fusion impossible pour l’instant : %1$s. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé.</string>
+    <string name="keptOpenWorkChecks">Fusion impossible pour l’instant : %1$s, et ses vérifications n’ont pas toutes réussi. Votre fusion est conservée et s’exécutera dès que ce travail sera terminé et que ses vérifications auront réussi.</string>
+    <string name="keptOpenWorkChecksFailed">Fusion impossible pour l’instant : %1$s, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">sa partie %2$s est encore ouverte</item>
+        <item quantity="many">ses parties %2$s sont encore ouvertes</item>
+        <item quantity="other">ses parties %2$s sont encore ouvertes</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">elle attend d’abord la fin d’un autre travail</string>
+    <string name="keptOpenWorkWaits">elle attend d’abord la fin de %1$s</string>
     <string name="keptProtected">Fusion impossible pour l’instant : %1$s la retient pour une revue requise ou une autre règle de la branche principale. Votre fusion est conservée et s’exécutera dès que %1$s l’autorisera.</string>
     <string name="keptQuestions">Fusion impossible pour l’instant : la revue attend encore votre réponse. Votre fusion est conservée et s’exécutera dès que vous aurez répondu.</string>
     <string name="keptQueueOwn">En attente de la vérification groupée : cette version est fusionnée avec vos autres modifications approuvées, en une seule demande de tirage groupée. Votre fusion est conservée. L’app fusionne le lot une fois ses vérifications réussies.</string>

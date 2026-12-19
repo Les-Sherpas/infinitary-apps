@@ -1903,6 +1903,26 @@
       <string>Службы %2$@ включены.</string>
     </dict>
   </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>её часть %2$@ ещё открыта</string>
+      <key>few</key>
+      <string>её части %2$@ ещё открыты</string>
+      <key>many</key>
+      <string>её части %2$@ ещё открыты</string>
+      <key>other</key>
+      <string>её части %2$@ ещё открыты</string>
+    </dict>
+  </dict>
   <key>knowledgePanelAllDirections</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
