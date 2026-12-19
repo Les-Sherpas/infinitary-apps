@@ -23,7 +23,6 @@ import {
 } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ForgePull } from "../forge";
-import { GitLabForge } from "../forge/providers/gitlab/gitlabForge";
 import type { PrOutcome } from "../orchestrator/changeMerge";
 import { mergedReceipt } from "../orchestrator/mergeHostState";
 import { ChangeStore } from "../storage/changeStore";
@@ -264,38 +263,20 @@ it.each([
 // the merge as still merging, its answer was lost, or it was found merged)
 // names the head it left main at and the merged diff version's start on its
 // receipt, so a read-back that counts as the app's merge counts every commit
-// it landed; found merged, as this one is, it still waits. The real GitLab
-// forge reads GitLab's answer in the shape a public project that merges by
-// fast-forward gave for a merge request of 8 commits, through the real
-// settle, consumed approval and change record.
+// it landed; found merged, as this one is, it still waits. The pull carries
+// what GitLabForge.pull reads for such a merge (its own test owns that
+// reading), through the real settle, consumed approval and change record.
 it("a GitLab fast-forward merge read back merged keeps where main stood on its receipt, and waits when found", async () => {
-  const forge = new GitLabForge(
-    { kind: "gitlab", host: "gitlab.com", owner: "acme", name: "meter", dir: "/r" },
-    {
-      token: async () => "glpat-disposable-test-key",
-      apiBaseUrl: "https://gitlab.com/api/v4",
-      fetch: async () =>
-        Response.json({
-          iid: 23,
-          project_id: 7,
-          source_project_id: 7,
-          target_project_id: 7,
-          source_branch: "inf/meter",
-          target_branch: "main",
-          title: "fix: the meter",
-          web_url: "https://gitlab.com/acme/meter/-/merge_requests/23",
-          state: "merged",
-          sha: SETTLE_HEAD,
-          squash: false,
-          merge_commit_sha: null,
-          squash_commit_sha: null,
-          diff_refs: { base_sha: BEFORE_MERGE, head_sha: SETTLE_HEAD, start_sha: BEFORE_MERGE },
-        }),
-    },
-  );
-  const pull = await forge.pull(23);
   const world = settleWorld();
   seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval({ issuer: "captain" }) });
+  const pull: ForgePull = {
+    ...(world.live.pull as ForgePull),
+    state: "closed",
+    merged: true,
+    headSha: SETTLE_HEAD,
+    mergedSha: SETTLE_HEAD,
+    mergedFrom: BEFORE_MERGE,
+  };
   world.merge = async () => ({
     ok: true,
     text: "!23 is already merged on gitlab.com.",
