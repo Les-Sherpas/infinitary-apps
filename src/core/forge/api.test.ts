@@ -101,7 +101,9 @@ describe("the gateway's request policy", () => {
       path: "/repos/octo/other/pulls/1",
     });
     expect(parse("PATCH", "/repos/octo/meter/pulls/1")).toMatchObject({ own: true });
-    expect(refused("GET", "https://api.github.com/repos/octo/meter/pulls")).toContain("relative");
+    expect(refused("GET", "https://api.github.com/repos/octo/meter/pulls")).toContain(
+      "never a URL or host",
+    );
     expect(refused("GET", "/graphql")).toContain("GraphQL");
     expect(refused("POST", "/graphql", 2)).toContain("GraphQL");
   });

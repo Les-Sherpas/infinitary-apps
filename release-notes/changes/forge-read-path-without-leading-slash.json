@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "forge-read-path-without-leading-slash",
+      "reason": "Changes only what a crewmate meets when it reads or writes where a project lives: a path given without its leading slash now reads as the path with it, a URL's refusal names a path that passes, and a command's short help keeps a description's example after e.g. or i.e. A person sees no new screen, setting or wording."
+    }
+  ]
+}
