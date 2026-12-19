@@ -103,6 +103,8 @@ export type ReviewsHost = {
   reviewBuilderOf(record: TaskRecord | undefined): TaskRecord | undefined;
   /** The captain's model for a computer and level a spent allowance stopped, while it holds (`SpentStarts.held`). */
   heldModel(deviceId: string, bucket: Slot): string | undefined;
+  /** Whether the decision model's merge question is on now (`changedWorkDecider`); absent, off. */
+  mergeQuestionOn?(): boolean;
 };
 
 /**
@@ -723,6 +725,7 @@ export class Reviews {
       assessorId,
       verdict,
       this.host.now(),
+      this.host.mergeQuestionOn?.() === true,
     );
     if (decided.decided === "accepted") {
       // The accepted repair follows the part under it at its version, as a declared one does.
@@ -746,7 +749,8 @@ export class Reviews {
         head: decided.head,
         verdict,
         ...(decided.app ? { app: true as const } : {}),
-        ...(decided.holds ? {} : { selfMerging: true as const }),
+        ...(decided.decider === "self" ? { selfMerging: true as const } : {}),
+        ...(decided.decider === "directions" ? { directionsDecide: true as const } : {}),
         ...(excerpt ? { excerpt } : {}),
       },
       once: `repair-assessed:${assessorId}`,

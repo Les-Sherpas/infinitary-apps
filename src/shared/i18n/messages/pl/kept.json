@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "Zachowane zatwierdzenie scalenia przez aplikację",
   "keptEndedApprovalYours": "Twoje zachowane zatwierdzenie scalenia",
   "keptEndedChanged": "{approval} już nie obowiązuje: {reason}. Decydujesz na nowej karcie scalenia tej zmiany.",
+  "keptEndedChangedDirections": "{approval} już nie obowiązuje: {reason}. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.",
   "keptEndedChangedSelf": "{approval} już nie obowiązuje: {reason}. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.",
   "keptEndedReasonAssessedChanged": "inny członek załogi ustalił, że poprawka zmieniła zatwierdzoną pracę",
   "keptEndedReasonAssessedFailed": "sprawdzenie poprawki przez innego członka załogi nie zostało ukończone",

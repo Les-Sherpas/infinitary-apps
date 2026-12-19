@@ -2953,6 +2953,7 @@
     <string name="keptEndedApprovalApp">A aprovação de mesclagem guardada do app</string>
     <string name="keptEndedApprovalYours">Sua aprovação de mesclagem guardada</string>
     <string name="keptEndedChanged">%1$s terminou: %2$s. Você decide no novo cartão de mesclagem.</string>
+    <string name="keptEndedChangedDirections">%1$s terminou: %2$s. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.</string>
     <string name="keptEndedChangedSelf">%1$s terminou: %2$s. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.</string>
     <string name="keptEndedReasonAssessedChanged">outro tripulante concluiu que a correção mudou o trabalho aprovado</string>
     <string name="keptEndedReasonAssessedFailed">a conferência da correção por outro tripulante não terminou</string>

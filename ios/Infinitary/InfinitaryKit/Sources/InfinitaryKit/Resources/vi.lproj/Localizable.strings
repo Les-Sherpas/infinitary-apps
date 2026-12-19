@@ -2475,6 +2475,7 @@
 "keptEndedApprovalApp" = "Phê duyệt gộp được giữ lại của ứng dụng";
 "keptEndedApprovalYours" = "Phê duyệt gộp được giữ lại của bạn";
 "keptEndedChanged" = "%1$@ đã kết thúc: %2$@. Bạn quyết định trên thẻ gộp mới.";
+"keptEndedChangedDirections" = "%1$@ đã kết thúc: %2$@. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.";
 "keptEndedChangedSelf" = "%1$@ đã kết thúc: %2$@. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.";
 "keptEndedReasonAssessedChanged" = "một thủy thủ khác nhận thấy bản sửa đã thay đổi công việc đã phê duyệt";
 "keptEndedReasonAssessedFailed" = "việc kiểm tra bản sửa của một thủy thủ khác chưa hoàn tất";

@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "보관된 앱의 병합 승인",
   "keptEndedApprovalYours": "보관된 내 병합 승인",
   "keptEndedChanged": "{approval}이 끝났어요: {reason}. 새 병합 카드는 직접 결정해요.",
+  "keptEndedChangedDirections": "{approval}이 끝났어요: {reason}. 상시 지침 중 하나에 해당하지 않으면 새 병합 카드에서 직접 결정해요.",
   "keptEndedChangedSelf": "{approval}이 끝났어요: {reason}. 알아서 병합하는 작업이므로, 검사를 통과하면 앱이 새 병합 카드를 승인해요.",
   "keptEndedReasonAssessedChanged": "다른 선원이 수정으로 승인한 작업 내용이 바뀐 것을 확인했어요",
   "keptEndedReasonAssessedFailed": "다른 선원의 수정 확인이 끝나지 않았어요",

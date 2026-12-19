@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "موافقة التطبيق المحفوظة على الدمج",
   "keptEndedApprovalYours": "موافقتك المحفوظة على الدمج",
   "keptEndedChanged": "انتهت {approval}: {reason}. أنت من يقرر في بطاقة الدمج الجديدة.",
+  "keptEndedChangedDirections": "انتهت {approval}: {reason}. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.",
   "keptEndedChangedSelf": "انتهت {approval}: {reason}. المهمة تدمج تلقائيًا، لذا يوافق التطبيق على بطاقة الدمج الجديدة بعد نجاح فحوصاتها.",
   "keptEndedReasonAssessedChanged": "وجد فرد آخر من الطاقم أن الإصلاح غيّر العمل الموافَق عليه",
   "keptEndedReasonAssessedFailed": "لم يكتمل تحقق فرد آخر من الطاقم من الإصلاح",

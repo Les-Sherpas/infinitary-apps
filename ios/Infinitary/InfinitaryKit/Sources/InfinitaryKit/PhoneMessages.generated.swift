@@ -2575,6 +2575,7 @@ public enum PhoneMessages {
     public static func `keptEndedApprovalApp`() -> String { PhoneWords.format("keptEndedApprovalApp", []) }
     public static func `keptEndedApprovalYours`() -> String { PhoneWords.format("keptEndedApprovalYours", []) }
     public static func `keptEndedChanged`(`approval`: String, `reason`: String) -> String { PhoneWords.format("keptEndedChanged", [`approval`, `reason`]) }
+    public static func `keptEndedChangedDirections`(`approval`: String, `reason`: String) -> String { PhoneWords.format("keptEndedChangedDirections", [`approval`, `reason`]) }
     public static func `keptEndedChangedSelf`(`approval`: String, `reason`: String) -> String { PhoneWords.format("keptEndedChangedSelf", [`approval`, `reason`]) }
     public static func `keptEndedReasonAssessedChanged`() -> String { PhoneWords.format("keptEndedReasonAssessedChanged", []) }
     public static func `keptEndedReasonAssessedFailed`() -> String { PhoneWords.format("keptEndedReasonAssessedFailed", []) }
@@ -10873,6 +10874,7 @@ extension PhoneWords {
         "keptEndedApprovalApp": [],
         "keptEndedApprovalYours": [],
         "keptEndedChanged": ["approval", "reason"],
+        "keptEndedChangedDirections": ["approval", "reason"],
         "keptEndedChangedSelf": ["approval", "reason"],
         "keptEndedReasonAssessedChanged": [],
         "keptEndedReasonAssessedFailed": [],

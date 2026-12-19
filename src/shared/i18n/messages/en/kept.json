@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "The app's kept merge approval",
   "keptEndedApprovalYours": "Your kept merge approval",
   "keptEndedChanged": "{approval} ended: {reason}. You decide on its new merge card.",
+  "keptEndedChangedDirections": "{approval} ended: {reason}. Its new merge card asks you unless one of your standing directions covers it.",
   "keptEndedChangedSelf": "{approval} ended: {reason}. The task merges on its own, so the app approves its new merge card once its checks pass.",
   "keptEndedReasonAssessedChanged": "another crewmate found that its fix changed the approved work",
   "keptEndedReasonAssessedFailed": "another crewmate's check of its fix did not finish",

@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "Infinitary 保留的合併核准",
   "keptEndedApprovalYours": "你保留的合併核准",
   "keptEndedChanged": "{approval}已結束：{reason}。新的合併卡片由你決定。",
+  "keptEndedChangedDirections": "{approval}已結束：{reason}。除非你的某條長期指示適用，新的合併卡片會詢問你。",
   "keptEndedChangedSelf": "{approval}已結束：{reason}。這個任務會自行合併，所以新的合併卡片在檢查通過後由 Infinitary 核准。",
   "keptEndedReasonAssessedChanged": "另一位船員發現修正改變了已核准的內容",
   "keptEndedReasonAssessedFailed": "另一位船員對修正的檢查沒有完成",

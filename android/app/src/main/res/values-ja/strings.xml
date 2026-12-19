@@ -2763,6 +2763,7 @@
     <string name="keptEndedApprovalApp">保留中のアプリのマージ承認</string>
     <string name="keptEndedApprovalYours">保留中のあなたのマージ承認</string>
     <string name="keptEndedChanged">%1$sは終了しました：%2$s。新しいマージカードで判断するのはあなたです。</string>
+    <string name="keptEndedChangedDirections">%1$sは終了しました：%2$s。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。</string>
     <string name="keptEndedChangedSelf">%1$sは終了しました：%2$s。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。</string>
     <string name="keptEndedReasonAssessedChanged">別の乗組員が、修正で承認済みの作業が変わったと判断しました</string>
     <string name="keptEndedReasonAssessedFailed">別の乗組員による修正の確認が完了しませんでした</string>

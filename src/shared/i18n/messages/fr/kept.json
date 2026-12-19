@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "L’approbation de fusion conservée de l’app",
   "keptEndedApprovalYours": "Votre approbation de fusion conservée",
   "keptEndedChanged": "{approval} a pris fin : {reason}. C’est vous qui décidez sur sa nouvelle carte de fusion.",
+  "keptEndedChangedDirections": "{approval} a pris fin : {reason}. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.",
   "keptEndedChangedSelf": "{approval} a pris fin : {reason}. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.",
   "keptEndedReasonAssessedChanged": "un autre équipier a constaté que la correction avait changé le travail approuvé",
   "keptEndedReasonAssessedFailed": "la vérification de la correction par un autre équipier n’a pas abouti",

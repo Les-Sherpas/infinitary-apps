@@ -2953,6 +2953,7 @@
     <string name="keptEndedApprovalApp">L’approbation de fusion conservée de l’app</string>
     <string name="keptEndedApprovalYours">Votre approbation de fusion conservée</string>
     <string name="keptEndedChanged">%1$s a pris fin : %2$s. C’est vous qui décidez sur sa nouvelle carte de fusion.</string>
+    <string name="keptEndedChangedDirections">%1$s a pris fin : %2$s. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.</string>
     <string name="keptEndedChangedSelf">%1$s a pris fin : %2$s. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.</string>
     <string name="keptEndedReasonAssessedChanged">un autre équipier a constaté que la correction avait changé le travail approuvé</string>
     <string name="keptEndedReasonAssessedFailed">la vérification de la correction par un autre équipier n’a pas abouti</string>

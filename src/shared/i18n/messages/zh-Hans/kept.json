@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "应用保留的合并批准",
   "keptEndedApprovalYours": "你保留的合并批准",
   "keptEndedChanged": "{approval}已结束：{reason}。新的合并卡片由你决定。",
+  "keptEndedChangedDirections": "{approval}已结束：{reason}。除非你的某条长期指示适用，新的合并卡片会询问你。",
   "keptEndedChangedSelf": "{approval}已结束：{reason}。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。",
   "keptEndedReasonAssessedChanged": "另一名船员发现修复改变了已批准的工作",
   "keptEndedReasonAssessedFailed": "另一名船员对修复的核查没有完成",

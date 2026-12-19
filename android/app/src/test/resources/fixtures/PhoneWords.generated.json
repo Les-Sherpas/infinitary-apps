@@ -2633,6 +2633,7 @@
   {"said":{"m":"keptEndedApprovalApp"},"words":"The app's kept merge approval"},
   {"said":{"m":"keptEndedApprovalYours"},"words":"Your kept merge approval"},
   {"said":{"m":"keptEndedChanged","a":{"approval":"‹approval›","reason":"‹reason›"}},"words":"‹approval› ended: ‹reason›. You decide on its new merge card."},
+  {"said":{"m":"keptEndedChangedDirections","a":{"approval":"‹approval›","reason":"‹reason›"}},"words":"‹approval› ended: ‹reason›. Its new merge card asks you unless one of your standing directions covers it."},
   {"said":{"m":"keptEndedChangedSelf","a":{"approval":"‹approval›","reason":"‹reason›"}},"words":"‹approval› ended: ‹reason›. The task merges on its own, so the app approves its new merge card once its checks pass."},
   {"said":{"m":"keptEndedReasonAssessedChanged"},"words":"another crewmate found that its fix changed the approved work"},
   {"said":{"m":"keptEndedReasonAssessedFailed"},"words":"another crewmate's check of its fix did not finish"},

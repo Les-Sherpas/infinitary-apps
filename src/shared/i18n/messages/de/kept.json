@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "Die vorgemerkte Bestätigung der App zum Zusammenführen",
   "keptEndedApprovalYours": "Deine vorgemerkte Bestätigung zum Zusammenführen",
   "keptEndedChanged": "{approval} ist beendet: {reason}. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.",
+  "keptEndedChangedDirections": "{approval} ist beendet: {reason}. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.",
   "keptEndedChangedSelf": "{approval} ist beendet: {reason}. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.",
   "keptEndedReasonAssessedChanged": "Ein anderes Crewmitglied hat festgestellt, dass die Korrektur die bestätigte Arbeit verändert hat",
   "keptEndedReasonAssessedFailed": "Die Prüfung der Korrektur durch ein anderes Crewmitglied wurde nicht fertig",

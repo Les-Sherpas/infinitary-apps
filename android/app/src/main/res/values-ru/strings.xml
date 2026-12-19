@@ -3048,6 +3048,7 @@
     <string name="keptEndedApprovalApp">Сохранённое одобрение слияния от приложения</string>
     <string name="keptEndedApprovalYours">Ваше сохранённое одобрение слияния</string>
     <string name="keptEndedChanged">%1$s больше не действует: %2$s. Вы решаете на его новой карточке слияния.</string>
+    <string name="keptEndedChangedDirections">%1$s больше не действует: %2$s. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.</string>
     <string name="keptEndedChangedSelf">%1$s больше не действует: %2$s. Задача сливается сама, поэтому приложение одобрит её новую карточку слияния, как только проверки будут пройдены.</string>
     <string name="keptEndedReasonAssessedChanged">другой член экипажа установил, что исправление изменило одобренную работу</string>
     <string name="keptEndedReasonAssessedFailed">проверка исправления другим членом экипажа не завершилась</string>

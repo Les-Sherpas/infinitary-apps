@@ -2763,6 +2763,7 @@
     <string name="keptEndedApprovalApp">Phê duyệt gộp được giữ lại của ứng dụng</string>
     <string name="keptEndedApprovalYours">Phê duyệt gộp được giữ lại của bạn</string>
     <string name="keptEndedChanged">%1$s đã kết thúc: %2$s. Bạn quyết định trên thẻ gộp mới.</string>
+    <string name="keptEndedChangedDirections">%1$s đã kết thúc: %2$s. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.</string>
     <string name="keptEndedChangedSelf">%1$s đã kết thúc: %2$s. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.</string>
     <string name="keptEndedReasonAssessedChanged">một thủy thủ khác nhận thấy bản sửa đã thay đổi công việc đã phê duyệt</string>
     <string name="keptEndedReasonAssessedFailed">việc kiểm tra bản sửa của một thủy thủ khác chưa hoàn tất</string>

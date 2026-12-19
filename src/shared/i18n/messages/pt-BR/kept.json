@@ -6,6 +6,7 @@
   "keptEndedApprovalApp": "A aprovação de mesclagem guardada do app",
   "keptEndedApprovalYours": "Sua aprovação de mesclagem guardada",
   "keptEndedChanged": "{approval} terminou: {reason}. Você decide no novo cartão de mesclagem.",
+  "keptEndedChangedDirections": "{approval} terminou: {reason}. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.",
   "keptEndedChangedSelf": "{approval} terminou: {reason}. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.",
   "keptEndedReasonAssessedChanged": "outro tripulante concluiu que a correção mudou o trabalho aprovado",
   "keptEndedReasonAssessedFailed": "a conferência da correção por outro tripulante não terminou",

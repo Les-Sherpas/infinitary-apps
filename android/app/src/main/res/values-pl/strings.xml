@@ -3048,6 +3048,7 @@
     <string name="keptEndedApprovalApp">Zachowane zatwierdzenie scalenia przez aplikację</string>
     <string name="keptEndedApprovalYours">Twoje zachowane zatwierdzenie scalenia</string>
     <string name="keptEndedChanged">%1$s już nie obowiązuje: %2$s. Decydujesz na nowej karcie scalenia tej zmiany.</string>
+    <string name="keptEndedChangedDirections">%1$s już nie obowiązuje: %2$s. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.</string>
     <string name="keptEndedChangedSelf">%1$s już nie obowiązuje: %2$s. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.</string>
     <string name="keptEndedReasonAssessedChanged">inny członek załogi ustalił, że poprawka zmieniła zatwierdzoną pracę</string>
     <string name="keptEndedReasonAssessedFailed">sprawdzenie poprawki przez innego członka załogi nie zostało ukończone</string>

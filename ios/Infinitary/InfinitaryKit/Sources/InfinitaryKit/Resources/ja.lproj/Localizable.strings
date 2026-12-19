@@ -2475,6 +2475,7 @@
 "keptEndedApprovalApp" = "保留中のアプリのマージ承認";
 "keptEndedApprovalYours" = "保留中のあなたのマージ承認";
 "keptEndedChanged" = "%1$@は終了しました：%2$@。新しいマージカードで判断するのはあなたです。";
+"keptEndedChangedDirections" = "%1$@は終了しました：%2$@。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。";
 "keptEndedChangedSelf" = "%1$@は終了しました：%2$@。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。";
 "keptEndedReasonAssessedChanged" = "別の乗組員が、修正で承認済みの作業が変わったと判断しました";
 "keptEndedReasonAssessedFailed" = "別の乗組員による修正の確認が完了しませんでした";

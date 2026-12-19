@@ -3238,6 +3238,7 @@
     <string name="keptEndedApprovalApp">موافقة التطبيق المحفوظة على الدمج</string>
     <string name="keptEndedApprovalYours">موافقتك المحفوظة على الدمج</string>
     <string name="keptEndedChanged">انتهت %1$s: %2$s. أنت من يقرر في بطاقة الدمج الجديدة.</string>
+    <string name="keptEndedChangedDirections">انتهت %1$s: %2$s. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.</string>
     <string name="keptEndedChangedSelf">انتهت %1$s: %2$s. المهمة تدمج تلقائيًا، لذا يوافق التطبيق على بطاقة الدمج الجديدة بعد نجاح فحوصاتها.</string>
     <string name="keptEndedReasonAssessedChanged">وجد فرد آخر من الطاقم أن الإصلاح غيّر العمل الموافَق عليه</string>
     <string name="keptEndedReasonAssessedFailed">لم يكتمل تحقق فرد آخر من الطاقم من الإصلاح</string>

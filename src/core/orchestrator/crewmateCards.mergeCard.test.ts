@@ -26,6 +26,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { mergeAsks, readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
@@ -37,8 +38,9 @@ import {
   presentationMarkdown,
 } from "../forge";
 import { DecisionStore } from "../storage/decisionStore";
+import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
-import { coveredNextStep } from "./mergeAuthorization";
+import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
 import { heldLine } from "./settleCardFacts";
 import { renderWake } from "./wakes";
@@ -1292,6 +1294,111 @@ describe("a merge the app took under a direction when the directions change", ()
       reason:
         "direction d:d-meter-sweep was added, and read again at this version, the decision model could not tell whether a direction covers this merge",
     });
+  });
+});
+
+describe("a new merge card after a repair changed the work the captain approved (INF-15301)", () => {
+  // The captain's ask: "why do batch repairs ask for my merge now? don't i have
+  // standing direction to auto merge all batch repairs like this?" A held
+  // batch's fix whose repair changed the approved work ended the kept approval
+  // with a hold, so its new merge card skipped the merge question.
+  const tests = {
+    id: "d-meter-tests",
+    text: "In meter, a pull request that changes only tests (adds or repairs tests, never weakening, skipping or deleting one) merges on its own once all checks pass.",
+    revision: 5,
+    origin: "captain-turn" as const,
+    heard: { from: "turn" as const },
+    scope: "meter",
+  };
+  const APPROVED = "0b8e2f4a6c1d3e5f7a9b0c2d4e6f8a1b3c5d7e9f";
+  const repairedThenOffered = async (answer: string) => {
+    const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
+      const readings = readingsNone(questions);
+      if (readings) return readings;
+      const serving = nativeServing(questions, "meter-decision-model");
+      return {
+        merge: {
+          value: answer,
+          outcome: answer === "unsure" ? "abstained" : "answered",
+          version: serving.versions.merge ?? "",
+        },
+      };
+    });
+    const at = await ready("green", true, {
+      mergeDecision: (db) => ({
+        models: { allowsUse: () => true, switchMark: () => 0, decide },
+        ledger: new DecisionStore(db),
+        words: () => "Share the meter fix",
+        directions: () => [tests],
+      }),
+      copiesOf: () =>
+        ({
+          fileStats: async () => [
+            { path: "src/meter/reading.test.ts", status: "M", added: 18, deleted: 0 },
+          ],
+        }) as unknown as ComputerCopiesSide,
+    });
+    // The captain clicked Merge at APPROVED; the repair to HEAD waits on an
+    // independent assessment, which finds that it changed the approved work.
+    const assessor = seedTask(at.tasks, {
+      id: "assess-meter-repair",
+      title: "Assess the meter repair",
+      status: "running",
+      parentId: at.taskId,
+    });
+    seedDelivery(at.tasks, at.taskId, {
+      mergeAuthorization: standingApproval({
+        approvedHead: APPROVED,
+        undecided: {
+          fromHead: APPROVED,
+          toHead: HEAD,
+          newBase: "acd0b92e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c",
+          impact: "unknown",
+          changedPaths: [],
+          evidence: "Rebuilt the batch fix on the newer main.",
+          validation: "The meter test passed at the repaired version.",
+          generation: 1,
+          at: 1,
+          assessment: { taskId: assessor.id, at: 2 },
+        },
+      }),
+    });
+    await at.supervisor["reviews"].settleRepairAssessment(
+      { id: assessor.id },
+      "impact: changed-work\nThe repair also dropped one of the two test edits.",
+    );
+    const ended = at.tasks.get(at.taskId)?.delivery?.mergeAuthorization;
+    expect(ended).toMatchObject({ status: "invalidated", holds: false });
+    expect(mergeHold(at.tasks.get(at.taskId)?.delivery)).toBeUndefined();
+    const reply = await at.call({ id: "merge-meter" });
+    await tick();
+    const card = at.cards().find((entry) => entry.title === "The meter reads true");
+    return {
+      reply,
+      decide,
+      card,
+      approval: at.tasks.get(at.taskId)?.delivery?.mergeAuthorization,
+    };
+  };
+
+  it("asks the merge question on the new card, and the app approves it under the captain's direction", async () => {
+    const { reply, decide, card, approval } = await repairedThenOffered("merge:d:d-meter-tests");
+    expect(reply).toContain("Showed the merge card");
+    expect(mergeAsks(decide)).toBe(1);
+    expect(approval).toMatchObject({
+      status: "standing",
+      issuer: "direction",
+      approvedHead: HEAD,
+      direction: { id: "d-meter-tests" },
+    });
+    expect(card?.actions.some((action) => action.effect?.kind === "merge")).toBe(false);
+  });
+
+  it("leaves the new card asking the captain when the merge question cannot tell", async () => {
+    const { decide, card, approval } = await repairedThenOffered("unsure");
+    expect(mergeAsks(decide)).toBe(1);
+    expect(approval).toMatchObject({ status: "invalidated", approvedHead: APPROVED });
+    expect(card?.actions.some((action) => action.effect?.kind === "merge")).toBe(true);
   });
 });
 

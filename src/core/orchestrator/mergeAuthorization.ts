@@ -651,8 +651,8 @@ export function endedAuthorization(
 /**
  * The approval ended in a way that holds the task's merge for the captain
  * (FI3-304 section 2): he withdrew it, it was interrupted, his newer guidance
- * changed the work, or a repair changed it on a task that does not merge on
- * its own (`changedWorkHolds`). Project autonomy does not reach past that
+ * changed the work, or a repair changed it on a task the captain decides
+ * (`changedWorkDecider`). Project autonomy does not reach past that
  * hold - only a new click does.
  */
 export function mergeHold(delivery: TaskDelivery | null | undefined): string | undefined {
@@ -930,17 +930,41 @@ export function unaccountedPaths(
 }
 
 /**
- * Whether a repair that changed the approved work holds the task's merge
- * for the captain (INF-9847): only when the task does not merge on its own
- * at that moment. A task that does merges its new merge card at green
- * through the one merge gate, as it would had the crewmate put up that card
- * without declaring the repair, whoever approved the earlier version. The
- * captain's withdrawal, an interruption and his newer guidance hold anyway.
+ * Who decides a new merge card after a repair changed the approved work.
+ * `self`: the task merges on its own, so the app approves the card at green
+ * through the one merge gate (INF-9847). `directions`: the project asks
+ * before merging and the merge question decides its merges, so the card is
+ * asked and the app approves it only on an answer naming a current heard
+ * direction of the captain's (INF-15301). `captain`: anything else, which
+ * holds the merge for the captain's click. Their withdrawal, an interruption
+ * and their newer guidance hold whatever this says.
  */
-function changedWorkHolds(tasks: TaskService, taskId: string): boolean {
-  const record = tasks.get(taskId);
-  return !(record && tasks.policiesOf(record)?.autonomy.value);
+export type ChangedWorkDecider = "captain" | "self" | "directions";
+
+/**
+ * `mergeQuestion` is whether the decision model's merge use is on now. The
+ * question decides only an autonomy the project set: a task-set one skips it
+ * at the card (`CrewmateCards` `decideThenPublish`), so it holds as before.
+ */
+function changedWorkDecider(
+  tasks: TaskService,
+  taskId: string,
+  mergeQuestion: boolean,
+): ChangedWorkDecider {
+  const autonomy = tasks.policiesOf(tasks.get(taskId))?.autonomy;
+  if (!autonomy) return "captain";
+  if (autonomy.value) return "self";
+  return mergeQuestion && autonomy.source === "project" ? "directions" : "captain";
 }
+
+/** Who decides the new merge card, as the crewmate's answer says it. */
+// i18n-exempt: served to the crewmate, never shown to a person
+const CHANGED_WORK_NEXT: Record<ChangedWorkDecider, string> = {
+  captain: "the captain decides again",
+  self: "this task merges on its own, so the app approves that card once its checks pass, unless that card asks the captain first",
+  directions:
+    "the captain's standing directions are read on that card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain",
+};
 
 /** Why a repair ended the approval, by who judged it changed: its crewmate or the assessment's verdict. */
 type ChangedWorkWhy = "declared" | Exclude<NonNullable<MergeRepairAssessment["verdict"]>, "none">;
@@ -952,7 +976,7 @@ type ChangedWorkWhy = "declared" | Exclude<NonNullable<MergeRepairAssessment["ve
 function changedWorkNote(
   authorization: MergeAuthorization,
   why: ChangedWorkWhy,
-  holds: boolean,
+  decider: ChangedWorkDecider,
 ): { text: string; said: Said } {
   const approval = saidPart(
     authorization.issuer !== "captain" ? "keptEndedApprovalApp" : "keptEndedApprovalYours",
@@ -966,13 +990,20 @@ function changedWorkNote(
           ? "keptEndedReasonAssessedFailed"
           : "keptEndedReasonAssessedUnknown",
   );
-  return saidLine(said(holds ? "keptEndedChanged" : "keptEndedChangedSelf", { approval, reason }));
+  const key =
+    decider === "captain"
+      ? "keptEndedChanged"
+      : decider === "self"
+        ? "keptEndedChangedSelf"
+        : "keptEndedChangedDirections";
+  return saidLine(said(key, { approval, reason }));
 }
 
 /**
  * A repair declaration, checked as closed facts and recorded on the task
  * (FI3-304 section 3). `read` says whether check_change goes on to read
  * the checks at the new head, as a repair declaration's reading does.
+ * `mergeQuestion` is whether the merge question is on (`changedWorkDecider`).
  */
 export function declareMergeRepair(
   tasks: TaskService,
@@ -982,6 +1013,7 @@ export function declareMergeRepair(
   now: number,
   batch?: BatchRecord,
   repairAtTarget = false,
+  mergeQuestion = false,
 ): { text: string; read: boolean } {
   const task = tasks.get(taskId);
   if (!task) return { read: false, text: "Repair declaration refused: task not found." };
@@ -1109,7 +1141,8 @@ export function declareMergeRepair(
   // The work changed: the approval no longer covers it, whatever the lineage.
   if (step.impact === "changed-work") {
     const reason = "its crewmate declared that its repair changed the approved work";
-    const holds = changedWorkHolds(tasks, taskId);
+    const decider = changedWorkDecider(tasks, taskId, mergeQuestion);
+    const holds = decider === "captain";
     patch(
       {
         status: "invalidated",
@@ -1121,13 +1154,13 @@ export function declareMergeRepair(
         waiting: undefined,
         retryAt: undefined,
       },
-      changedWorkNote(authorization, "declared", holds),
+      changedWorkNote(authorization, "declared", decider),
       true,
     );
     return {
       read: true,
       // i18n-exempt: served to the crewmate, never shown to a person
-      text: `Recorded: ${approvalOwner(authorization.issuer)} kept merge approval no longer covers this change. Drive the checks green and put up a new merge card; ${holds ? "the captain decides again" : "this task merges on its own, so the app approves that card once its checks pass, unless that card asks the captain first"}.`,
+      text: `Recorded: ${approvalOwner(authorization.issuer)} kept merge approval no longer covers this change. Drive the checks green and put up a new merge card; ${CHANGED_WORK_NEXT[decider]}.`,
     };
   }
   const undecided = authorization.undecided;
@@ -1271,8 +1304,8 @@ export function assessmentEndReason(
  * the lineage - the host had checked its lineage when it was declared, and
  * the assessment judged every path either change touches - so the merge goes on
  * under every other gate; any other verdict ends the approval, holding the
- * merge for the captain only when the task does not merge on its own
- * (`changedWorkHolds`). A verdict about a repair
+ * merge for the captain only when the captain decides the new card
+ * (`changedWorkDecider`). A verdict about a repair
  * the approval no longer waits on - a newer repair, a newer approval, an
  * ended one - is stale and records nothing.
  */
@@ -1282,9 +1315,17 @@ export function decideMergeRepair(
   assessorId: string,
   verdict: NonNullable<MergeRepairAssessment["verdict"]>,
   now: number,
+  mergeQuestion = false,
 ):
   | { decided: "accepted"; head: string }
-  | { decided: "ended"; head: string; reason: string; holds: boolean; app: boolean }
+  | {
+      decided: "ended";
+      head: string;
+      reason: string;
+      holds: boolean;
+      decider: ChangedWorkDecider;
+      app: boolean;
+    }
   | { decided: "stale" } {
   standInFront(tasks, builderId, (item) => item.undecided?.assessment?.taskId === assessorId);
   const authorization = standingAuthorization(tasks.get(builderId)?.delivery);
@@ -1341,7 +1382,8 @@ export function decideMergeRepair(
   }
   const reason = assessmentEndReason(verdict);
   const assessed = { ...undecided, assessment };
-  const holds = changedWorkHolds(tasks, builderId);
+  const decider = changedWorkDecider(tasks, builderId, mergeQuestion);
+  const holds = decider === "captain";
   tasks.delivery.recordApprovedChangeReading(builderId, {
     ...history,
     mergeAuthorization: {
@@ -1356,7 +1398,7 @@ export function decideMergeRepair(
       retryAt: undefined,
     },
   });
-  const line = changedWorkNote(authorization, verdict, holds);
+  const line = changedWorkNote(authorization, verdict, decider);
   tasks.note(builderId, line.text, {
     news: true,
     feed: true,
@@ -1367,6 +1409,7 @@ export function decideMergeRepair(
     head: undecided.toHead,
     reason,
     holds,
+    decider,
     app: authorization.issuer !== "captain",
   };
 }

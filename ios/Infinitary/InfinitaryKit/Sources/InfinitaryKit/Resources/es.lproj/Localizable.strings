@@ -2475,6 +2475,7 @@
 "keptEndedApprovalApp" = "La aprobación de fusión pendiente de la app";
 "keptEndedApprovalYours" = "Tu aprobación de fusión pendiente";
 "keptEndedChanged" = "%1$@ terminó: %2$@. Tú decides en su nueva tarjeta de fusión.";
+"keptEndedChangedDirections" = "%1$@ terminó: %2$@. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.";
 "keptEndedChangedSelf" = "%1$@ terminó: %2$@. La tarea fusiona por su cuenta, así que la app aprueba su nueva tarjeta de fusión cuando se superen sus comprobaciones.";
 "keptEndedReasonAssessedChanged" = "otro tripulante concluyó que la corrección cambió el trabajo aprobado";
 "keptEndedReasonAssessedFailed" = "la comprobación de la corrección por otro tripulante no terminó";

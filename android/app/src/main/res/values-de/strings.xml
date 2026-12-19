@@ -2858,6 +2858,7 @@
     <string name="keptEndedApprovalApp">Die vorgemerkte Bestätigung der App zum Zusammenführen</string>
     <string name="keptEndedApprovalYours">Deine vorgemerkte Bestätigung zum Zusammenführen</string>
     <string name="keptEndedChanged">%1$s ist beendet: %2$s. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.</string>
+    <string name="keptEndedChangedDirections">%1$s ist beendet: %2$s. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.</string>
     <string name="keptEndedChangedSelf">%1$s ist beendet: %2$s. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.</string>
     <string name="keptEndedReasonAssessedChanged">Ein anderes Crewmitglied hat festgestellt, dass die Korrektur die bestätigte Arbeit verändert hat</string>
     <string name="keptEndedReasonAssessedFailed">Die Prüfung der Korrektur durch ein anderes Crewmitglied wurde nicht fertig</string>

@@ -2475,6 +2475,7 @@
 "keptEndedApprovalApp" = "Die vorgemerkte Bestätigung der App zum Zusammenführen";
 "keptEndedApprovalYours" = "Deine vorgemerkte Bestätigung zum Zusammenführen";
 "keptEndedChanged" = "%1$@ ist beendet: %2$@. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.";
+"keptEndedChangedDirections" = "%1$@ ist beendet: %2$@. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.";
 "keptEndedChangedSelf" = "%1$@ ist beendet: %2$@. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.";
 "keptEndedReasonAssessedChanged" = "Ein anderes Crewmitglied hat festgestellt, dass die Korrektur die bestätigte Arbeit verändert hat";
 "keptEndedReasonAssessedFailed" = "Die Prüfung der Korrektur durch ein anderes Crewmitglied wurde nicht fertig";

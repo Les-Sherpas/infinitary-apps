@@ -2475,6 +2475,7 @@
 "keptEndedApprovalApp" = "Infinitary 保留的合併核准";
 "keptEndedApprovalYours" = "你保留的合併核准";
 "keptEndedChanged" = "%1$@已結束：%2$@。新的合併卡片由你決定。";
+"keptEndedChangedDirections" = "%1$@已結束：%2$@。除非你的某條長期指示適用，新的合併卡片會詢問你。";
 "keptEndedChangedSelf" = "%1$@已結束：%2$@。這個任務會自行合併，所以新的合併卡片在檢查通過後由 Infinitary 核准。";
 "keptEndedReasonAssessedChanged" = "另一位船員發現修正改變了已核准的內容";
 "keptEndedReasonAssessedFailed" = "另一位船員對修正的檢查沒有完成";

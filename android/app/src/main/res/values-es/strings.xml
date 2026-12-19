@@ -2953,6 +2953,7 @@
     <string name="keptEndedApprovalApp">La aprobación de fusión pendiente de la app</string>
     <string name="keptEndedApprovalYours">Tu aprobación de fusión pendiente</string>
     <string name="keptEndedChanged">%1$s terminó: %2$s. Tú decides en su nueva tarjeta de fusión.</string>
+    <string name="keptEndedChangedDirections">%1$s terminó: %2$s. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.</string>
     <string name="keptEndedChangedSelf">%1$s terminó: %2$s. La tarea fusiona por su cuenta, así que la app aprueba su nueva tarjeta de fusión cuando se superen sus comprobaciones.</string>
     <string name="keptEndedReasonAssessedChanged">otro tripulante concluyó que la corrección cambió el trabajo aprobado</string>
     <string name="keptEndedReasonAssessedFailed">la comprobación de la corrección por otro tripulante no terminó</string>

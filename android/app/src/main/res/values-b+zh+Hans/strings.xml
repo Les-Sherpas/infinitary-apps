@@ -2763,6 +2763,7 @@
     <string name="keptEndedApprovalApp">应用保留的合并批准</string>
     <string name="keptEndedApprovalYours">你保留的合并批准</string>
     <string name="keptEndedChanged">%1$s已结束：%2$s。新的合并卡片由你决定。</string>
+    <string name="keptEndedChangedDirections">%1$s已结束：%2$s。除非你的某条长期指示适用，新的合并卡片会询问你。</string>
     <string name="keptEndedChangedSelf">%1$s已结束：%2$s。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。</string>
     <string name="keptEndedReasonAssessedChanged">另一名船员发现修复改变了已批准的工作</string>
     <string name="keptEndedReasonAssessedFailed">另一名船员对修复的核查没有完成</string>
