@@ -180,6 +180,21 @@ test("another computer holds the same call with its own card, and loses it with 
       await expect.poll(() => voice.closes).toBe(2);
       expect(await microphoneOpens(view)).toBe(false);
     });
+
+    // INF-15583: the connection outlives this window, so the first mate never hears it go.
+    await test.step("a reload of this window ends its call at the voice, and the next call starts", async () => {
+      await press(callButton(view));
+      await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
+      expect(voice.urls).toHaveLength(3);
+      await view.reload();
+      await expect(promptInput(view)).toBeVisible();
+      await expect.poll(() => voice.closes).toBe(3);
+      await expect.poll(() => microphoneOpens(view)).toBe(false);
+      await press(callButton(view));
+      await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
+      await expect(view.locator("[data-call-notice]")).toHaveCount(0);
+      expect(voice.urls).toHaveLength(4);
+    });
   } finally {
     // This window goes first: one that has lost its home keeps listening for it (docs/devices.md, "Finding the home again").
     await air?.close();

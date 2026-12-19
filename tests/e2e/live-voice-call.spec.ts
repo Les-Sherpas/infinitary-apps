@@ -464,6 +464,69 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
 });
 
 /**
+ * INF-15583, from docs/live-voice.md, "A call": a call "ends when ... the
+ * window goes". The window on its first mate's own computer reaches it
+ * through the local door, whose connection outlives the window, so a call
+ * stayed on at the first mate after its window reloaded or its page died:
+ * the voice's session stayed open and the next Call answered that a call was
+ * already on in another window.
+ */
+test("a call ends when its window reloads or its page is killed, and the next Call calls", async () => {
+  standIn = new VoiceStandIn();
+  const voice = standIn;
+  const url = await voice.start();
+  const userDataDir = scratchDir("infinitary-call-window-gone-");
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
+  const db = openDatabase(userDataDir);
+  try {
+    new SettingsStore(db).setLiveVoice({
+      version: 1,
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approvals: { xai: LIVE_VOICE_APPROVAL_VERSION },
+    });
+  } finally {
+    db.close();
+  }
+  launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
+  });
+  const { app, page } = launched;
+  await keepFirstmateOnStandIn(page);
+  const box = page.locator("[data-prompt-dock]");
+  const row = box.locator("[data-call-row]");
+
+  const callByKeys = async () => {
+    await voiceSettled(page);
+    const call = box.getByRole("button", { name: m.uiCallStart() });
+    await focusOn(call);
+    await pressKey(call, "Enter");
+    await expect(row).toHaveAttribute("data-call-row", "live");
+    await expect(page.locator("[data-call-notice]")).toHaveCount(0);
+  };
+
+  await test.step("a reload during a call ends it at the first mate, and Call calls again", async () => {
+    await callByKeys();
+    expect(voice.urls).toHaveLength(1);
+    expect(voice.closes).toBe(0);
+    await page.reload();
+    await expect(promptInput(page)).toBeVisible();
+    await callByKeys();
+    expect(voice.urls).toHaveLength(2);
+    await expect.poll(() => voice.closes).toBe(1);
+  });
+
+  await test.step("a page killed during a call ends it, though nothing loads the page again", async () => {
+    const window = await app.browserWindow(page);
+    // A kill, unlike a crash, is no reason for the app to load the page again (rendererRecovery.ts).
+    await window.evaluate((win) => win.webContents.forcefullyCrashRenderer());
+    await expect.poll(() => voice.closes).toBe(2);
+    expect(voice.urls).toHaveLength(2);
+  });
+});
+
+/**
  * The captain, ending the alpha gate on calls: "make a change to make it
  * available in every build". The emulated installed build reports the
  * version the launcher stamps, a stable's or an alpha's. No model is picked,

@@ -101,7 +101,10 @@ export class LocalWindow {
       this.welcome = resolve;
     });
     this.browsers = new BrowserWatches((channel, args) => this.link.invoke(channel, args));
-    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live, false));
+    this.calls = new CallsOverLink(
+      (live) => options.broadcast("inf:call:live", live, false),
+      (callId) => this.link.invoke("inf:call:end", [callId]),
+    );
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: DOOR_GRANT,
@@ -205,6 +208,11 @@ export class LocalWindow {
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
     // The window's preload reads the answer against the contract, as before.
+    if (channel === "inf:call:start")
+      return (await this.calls.start(
+        () => this.link.invoke(channel, rawArgs),
+        viewer,
+      )) as InvokeResponse<C>;
     return (await this.link.invoke(channel, rawArgs)) as InvokeResponse<C>;
   }
 

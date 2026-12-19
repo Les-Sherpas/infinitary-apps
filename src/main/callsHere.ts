@@ -1,4 +1,9 @@
-import { type CallLive, callLiveSchema } from "@shared/liveVoice";
+import {
+  type CallLive,
+  type CallStarted,
+  callLiveSchema,
+  callStartedSchema,
+} from "@shared/liveVoice";
 
 /**
  * Whether a call with the first mate is on in a window of this program
@@ -23,24 +28,74 @@ class CallsHere {
 
 export const callsHere = new CallsHere();
 
+/** A window of this program, gone once it closes, loads another page or its page dies. */
+export type CallWindow = { onGone(listener: () => void): void };
+
+/** A call a window started over the connection; `callId` is null until the first mate names it. */
+type Held = { callId: string | null; gone: boolean };
+
 /**
- * The calls one connection to the first mate carries. The first mate ends a
- * call when its connection goes, but its word of that end has no connection
- * left to come by, so the window's side ends it here: the window stops
- * listening and the microphone is no longer allowed for it.
+ * The calls one connection to the first mate carries. The first mate hears
+ * the connection as the call's listener, and the connection outlives the
+ * window that holds the call's microphone and speaker, so the first mate's
+ * own end for a listener that goes never comes when only that window goes:
+ * this side asks for it (`start`). When the connection itself goes, the
+ * first mate ends its calls, but its word of that end has no connection left
+ * to come by, so this side ends them in the window: it stops listening and
+ * the microphone is no longer allowed for it.
  */
 export class CallsOverLink {
   private readonly on = new Set<string>();
+  private readonly held = new Set<Held>();
 
-  constructor(private readonly toWindow: (live: CallLive) => void) {}
+  constructor(
+    private readonly toWindow: (live: CallLive) => void,
+    /** Asks the first mate over the connection to end this call. */
+    private readonly hangUp: (callId: string) => Promise<unknown>,
+  ) {}
+
+  /**
+   * A window's call start, asked over the connection by `ask`. Once the
+   * window goes, the first mate is asked to end the call: at once when it has
+   * its name, else as soon as it gets one.
+   */
+  async start(ask: () => Promise<unknown>, window: CallWindow | undefined): Promise<unknown> {
+    const held: Held = { callId: null, gone: false };
+    this.held.add(held);
+    window?.onGone(() => {
+      held.gone = true;
+      this.letGo(held);
+    });
+    let answer: unknown;
+    try {
+      answer = await ask();
+    } catch (error) {
+      this.held.delete(held);
+      throw error;
+    }
+    const started: CallStarted | undefined = callStartedSchema.safeParse(answer).data;
+    if (!started?.started) this.held.delete(held);
+    // A call that ended before its answer came is no longer held.
+    else if (this.held.has(held)) {
+      held.callId ??= started.callId;
+      this.letGo(held);
+    }
+    return answer;
+  }
 
   /** A push for a call, on its way to the window that started it. */
   heard(payload: unknown): void {
     const live = callLiveSchema.safeParse(payload);
     if (!live.success) return;
     if (live.data.kind === "state") {
-      if (live.data.state === "ended") this.on.delete(live.data.callId);
-      else this.on.add(live.data.callId);
+      const { callId } = live.data;
+      if (live.data.state === "ended") {
+        this.on.delete(callId);
+        for (const held of this.held) if (held.callId === callId) this.held.delete(held);
+      } else {
+        this.on.add(callId);
+        if (live.data.state === "connecting") this.named(callId);
+      }
     }
     this.say(live.data);
   }
@@ -49,8 +104,34 @@ export class CallsOverLink {
   dropped(): void {
     const ended = [...this.on];
     this.on.clear();
+    for (const held of this.held) if (held.callId !== null) this.held.delete(held);
     for (const callId of ended)
       this.say({ kind: "state", callId, state: "ended", ended: "listener-gone" });
+  }
+
+  /**
+   * A call the first mate started connecting is the call of the one start
+   * here still waiting for its answer. With two waiting, only their answers
+   * say whose it is: the first mate holds one call at a time and refuses the
+   * other.
+   */
+  private named(callId: string): void {
+    const held = [...this.held];
+    if (held.some((one) => one.callId === callId)) return;
+    const waiting = held.filter((one) => one.callId === null);
+    const [only] = waiting;
+    if (!only || waiting.length > 1) return;
+    only.callId = callId;
+    this.letGo(only);
+  }
+
+  /** Ends a gone window's call at the first mate, once it has a name. */
+  private letGo(held: Held): void {
+    if (!held.gone || held.callId === null) return;
+    this.held.delete(held);
+    // An end the connection could not carry needs no other: the first mate
+    // ends every call of a connection that closes.
+    void this.hangUp(held.callId).catch(() => {});
   }
 
   private say(live: CallLive): void {

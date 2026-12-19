@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "call-ends-with-its-window",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A call ends when you close or reload the window it is in",
+      "body": "Closing or reloading the window during a call with your first mate, or that window's page failing, left the call running without your microphone, and the next Call said a call was already on in another window. The call now ends with its window, so you can call again at once.",
+      "noPicture": "The call row and the message box look as before; only that a call no longer outlives its window changed.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

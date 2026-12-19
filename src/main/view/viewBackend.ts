@@ -569,7 +569,10 @@ export class ViewBackend {
       hearsPolicy: () => listsChange(this.link.state().homeChanges, POLICY_LOCKED_VALUES),
       hearsHomeFirst: () => listsChange(this.link.state().homeChanges, HOME_FIRST),
     });
-    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live));
+    this.calls = new CallsOverLink(
+      (live) => options.broadcast("inf:call:live", live),
+      (callId) => this.link.invoke("inf:call:end", [callId]),
+    );
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: options.record.grant,
@@ -1116,7 +1119,8 @@ export class ViewBackend {
               InvokeResponse<"inf:devices:sign-ins">
             >,
         );
-        answer = await this.link.invoke(sent.channel, sent.args);
+        const ask = () => this.link.invoke(sent.channel, sent.args);
+        answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
       }
       if (
         (signedRemovals || pairedCopy || setUp) &&

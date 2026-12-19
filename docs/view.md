@@ -778,7 +778,7 @@ A first mate too old to list the `card-drafts` change keeps none, and each windo
 
 A task's browser shows its page in any window, wherever the first mate lives: the window asks the other Mac to watch the task, and the other Mac sends its pictures over the connection to this Mac alone (`docs/task-browser.md`, "The view"; `docs/connection.md`, "Live pushes").
 `ViewBackend` watches once for every window here that shows the task, hands each picture to those windows, and asks for the room the last maximized window gave the page.
-A window that closes or loads another document stops watching, and the other Mac stops sending once the last one has.
+A window that closes, loads another document or whose page dies stops watching, and the other Mac stops sending once the last one has.
 A drop ends every watch there, so each welcome watches again, with that room.
 
 - **Taking it over.**
