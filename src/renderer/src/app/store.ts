@@ -501,6 +501,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (linkBack) {
       readOnceAgain();
       retryFailedReads();
+      // Only a whole board read seats the crew already out: the board's
+      // subscription moves crew already on the stage, and a task's change
+      // seats only its own crewmate. A window whose boot read was refused
+      // while the link was down would otherwise keep a near-empty stage
+      // until a counted catch-up.
+      void readBoard();
       set((s) => ({ linkReturns: s.linkReturns + 1 }));
     }
     if (linkBack && get().cardsReadFailed)
