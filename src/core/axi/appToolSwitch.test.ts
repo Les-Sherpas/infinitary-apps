@@ -113,10 +113,7 @@ describe("appToolCommandsOn", () => {
               .map((word) => word.trim());
             const expected = named.includes("none")
               ? false
-              : named.includes("all") ||
-                named.includes(runtime) ||
-                alpha ||
-                seat === "crewmate";
+              : named.includes("all") || named.includes(runtime) || alpha || seat === "crewmate";
             const at = `${seat} ${runtime} ${version} ${JSON.stringify(setting)}`;
             expect(appToolCommandsOn(seat, runtime, { version, env }), at).toBe(expected);
             cases++;

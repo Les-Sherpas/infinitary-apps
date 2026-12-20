@@ -170,16 +170,19 @@ describe.each<Backend>(["pi", "claude", "antigravity"])(
   },
 );
 
-describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate on a release build", (backend) => {
-  it("is served commands", async () => {
-    const { spec, granted, brief } = await opened(backend, shipped("0.1.30"));
-    expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
-    expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
-    expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
-    expect(spec.instructions.base).toContain("infinitary-task-axi report");
-    expect(brief).toContain("infinitary-change-axi open");
-  });
-});
+describe.each<Backend>(["pi", "claude", "antigravity"])(
+  "a %s crewmate on a release build",
+  (backend) => {
+    it("is served commands", async () => {
+      const { spec, granted, brief } = await opened(backend, shipped("0.1.30"));
+      expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
+      expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
+      expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
+      expect(spec.instructions.base).toContain("infinitary-task-axi report");
+      expect(brief).toContain("infinitary-change-axi open");
+    });
+  },
+);
 
 it("shrinks Antigravity's field guide and tool budget to what stays when on", async () => {
   const off = (await opened("antigravity", false)).spec.tools;
