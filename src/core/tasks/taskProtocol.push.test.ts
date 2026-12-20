@@ -681,7 +681,10 @@ describe("a board pushed from nothing", () => {
   // test's 43 cases, each on a fresh record, stay within a fifth of the unit
   // cohort's 5 s limit, the headroom its budget rule asks (docs/test-cohorts.md).
   describe("pushes the board a fresh read gives, whatever one write lands between its turns", () => {
-    const writes: [string, (f: ReturnType<typeof turnByTurn>, target: string) => void][] = [
+    const writes: [
+      string,
+      (f: ReturnType<typeof turnByTurn>, target: string, moved: Set<string>) => void,
+    ][] = [
       [
         "a task created",
         (f) =>
@@ -713,6 +716,15 @@ describe("a board pushed from nothing", () => {
         (f, target) => f.tasks.updateFields(target, { title: "Draft it again" }, "firstmate"),
       ],
       ["a task removed", (f, target) => f.tasks.archive.discardFailedSpawn(target)],
+      // The start's first pass republishes every live row, the target's facts
+      // moved; a row the build viewed before it is viewed again only if moved.
+      [
+        "a presentation pass",
+        (f, target, moved) => {
+          moved.add(target);
+          f.protocol.refreshPresentation();
+        },
+      ],
     ];
     // The fixture pushes on a timer of no delay, so the timer after it has fired it.
     const pushed = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -723,7 +735,14 @@ describe("a board pushed from nothing", () => {
           const ids = Array.from({ length: size }, (_, at) => `draft-${at}`);
           for (const target of new Set([ids[0] as string, ids.at(-1) as string])) {
             for (let after = 0; ; after += 1) {
-              const f = turnByTurn({ boardPage: 2 });
+              const moved = new Set<string>();
+              const f = turnByTurn({
+                boardPage: 2,
+                workPosture: (record) =>
+                  moved.has(record.id)
+                    ? { state: "active", reason: "turn" }
+                    : { state: "idle", reason: "captain" },
+              });
               try {
                 for (const id of ids) {
                   f.tasks.create({ id, title: `Draft ${id}`, prompt: "Draft it", repoId: "r1" });
@@ -732,7 +751,7 @@ describe("a board pushed from nothing", () => {
                 await pushed();
                 for (let turn = 0; turn < after && f.turns.length > 0; turn += 1) f.next();
                 if (f.turns.length === 0) break;
-                write(f, target);
+                write(f, target, moved);
                 while (f.turns.length > 0) f.next();
                 await pushed();
                 expect(
@@ -749,9 +768,40 @@ describe("a board pushed from nothing", () => {
         }
         // The write after each turn of each board: three turns for one or two
         // rows (one target for one row), five for three or four, seven for
-        // five; 215 cases over the five writes.
+        // five; 258 cases over the six writes.
         expect(cases).toBe(3 + 2 * 3 + 2 * 5 + 2 * 5 + 2 * 7);
       });
+  });
+
+  // INF-15928: the start's first presentation pass, with no board built to
+  // compare with, republishes every live row while the board is built; the
+  // push after the build viewed every row again, which on a long record held
+  // the main thread past the freeze line on hosted Linux.
+  it("reads each row once when the start's presentation pass lands while it is built", async () => {
+    const f = turnByTurn({ boardPage: 2 });
+    const ids = ["notes", "changes", "summary", "review", "send"];
+    for (const id of ids)
+      f.tasks.create({ id, title: `Draft the ${id}`, prompt: "Draft it", repoId: "r1" });
+    await f.settle();
+    f.next();
+    f.protocol.refreshPresentation();
+    expect(f.changes.at(-1)).toMatchObject({ republish: true });
+    expect(f.changes.at(-1)?.taskIds.toSorted()).toEqual(ids.toSorted());
+    // The push views again each row it reads again; a fresh read reads them too.
+    const getMany = vi.spyOn(f.tasks, "getMany");
+    let read: number;
+    try {
+      while (f.turns.length > 0) f.next();
+      await f.settle();
+      read = getMany.mock.calls.reduce((rows, [rowIds]) => rows + rowIds.length, 0);
+    } finally {
+      getMany.mockRestore();
+    }
+    // The three rows past the first page, and none of the five again.
+    expect(read).toBe(3);
+    expect(f.boards()).toEqual([f.fresh()]);
+    f.protocol.dispose();
+    f.db.close();
   });
 
   it("starts again when the rows vanish wholesale between the parts", async () => {

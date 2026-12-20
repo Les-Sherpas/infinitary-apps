@@ -23,7 +23,14 @@ import {
 import type { WorkPosture } from "@shared/workPosture";
 import type { TaskEvent } from "../storage/taskEventStore";
 import { oldestFirst, type TaskRecord } from "../storage/taskRecords";
-import { type BoardCache, type BoardReads, rebuild, rebuildParts, refresh } from "./boardCache";
+import {
+  type BoardCache,
+  type BoardReads,
+  type CachedView,
+  rebuild,
+  rebuildParts,
+  refresh,
+} from "./boardCache";
 import { isProvenanceOnly, taskDetailOf } from "./taskDetail";
 import { taskFeedLine } from "./taskFeed";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
@@ -647,7 +654,10 @@ export class TaskProtocol {
       this.announced.clear();
     }
     if (change.reset || change.removed.length > 0) this.rebase = true;
-    for (const id of change.taskIds) this.touched.set(id, recordOf(id));
+    for (const id of change.taskIds) {
+      if (change.republish && this.warming && !this.viewedApart(this.warming, id, facts)) continue;
+      this.touched.set(id, recordOf(id));
+    }
     for (const id of change.removed) this.touched.set(id, undefined);
     if (change.reset) {
       this.rebuildAll = true;
@@ -742,18 +752,20 @@ export class TaskProtocol {
    */
   private warm(push: boolean): Warming {
     const cards = this.options.cards.snapshot();
+    const views = new Map<string, CachedView>();
     const parts = rebuildParts(
       this.reads,
       this.now() - BOARD_RECENT_MS,
       minimizedOf(cards),
       cards,
       this.options.boardPage,
+      views,
     );
     let end = () => {};
     const ended = new Promise<void>((resolve) => {
       end = resolve;
     });
-    const warming: Warming = { parts, held: new Map(), cancel: () => {}, push, ended, end };
+    const warming: Warming = { parts, held: new Map(), views, cancel: () => {}, push, ended, end };
     this.warming = warming;
     this.rebuildAll = false;
     this.recheckFacts = false;
@@ -802,6 +814,25 @@ export class TaskProtocol {
     return warming;
   }
 
+  /**
+   * Whether a board being built from nothing already viewed this row with facts
+   * other than the presentation pass's. A republish writes no row, and a row
+   * the build has not viewed yet reads its facts as it is viewed; so the
+   * start's first pass, which republishes every live row, re-views none of the
+   * rows the build viewed alike, which on a long record held the main thread
+   * past the freeze line (INF-15928).
+   */
+  private viewedApart(
+    warming: Warming,
+    id: string,
+    facts: ReadonlyMap<string, LiveFacts> | undefined,
+  ): boolean {
+    const viewed = warming.views.get(id);
+    if (!viewed) return false;
+    const read = facts?.get(id);
+    return !read || viewed.facts !== factsKey(read);
+  }
+
   /** The parts of a board from nothing still to run, run now; its push follows. */
   private warmed(warming: Warming): BoardCache {
     warming.cancel();
@@ -844,6 +875,8 @@ type Warming = {
   parts: Generator<ReadonlyMap<string, TaskRecord>, BoardCache, void>;
   /** The records the parts so far read. */
   held: ReadonlyMap<string, TaskRecord>;
+  /** The rows the parts so far viewed, and the facts each was viewed with. */
+  views: ReadonlyMap<string, CachedView>;
   /** Calls off the turn the next part waits for. */
   cancel: () => void;
   /** Whether the board is pushed once built: a push asked for it, or was asked for meanwhile. */
