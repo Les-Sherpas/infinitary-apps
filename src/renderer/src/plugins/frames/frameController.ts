@@ -39,7 +39,6 @@ import {
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
-import { hideShownPrivate, pageShowsPrivate } from "../../app/privateOnScreen";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
@@ -248,6 +247,13 @@ export type FrameMountSpec = {
   onQuestionSend?: () => void;
   /** Display only: whether focus rests on a named question; undefined forgets it. */
   onAsking?: (asking: boolean | undefined) => void;
+  /**
+   * Whether the document draws a personal detail a press showed (docs/private-details.md); false too when the
+   * document goes. The mount checks focus before taking a true.
+   */
+  onPrivateShown?: (document: string, shown: boolean) => void;
+  /** The document's Esc hid the details a press showed there; the mount checks focus before hiding the rest. */
+  onPrivateHide?: () => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
    * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
@@ -713,7 +719,7 @@ export class FrameController {
       case "ready":
         if (message.document && this.retiredDocuments.has(message.document)) return;
         if (this.documentId !== message.document) {
-          if (this.documentId !== undefined) pageShowsPrivate(this.documentId, false);
+          if (this.documentId !== undefined) this.spec.onPrivateShown?.(this.documentId, false);
           this.retireDocument();
           this.spec.form?.onDocumentChange?.();
         }
@@ -896,12 +902,12 @@ export class FrameController {
         this.pressed += 1;
         this.spec.onPressed?.();
         return;
-      // The window's Esc hides a page's shown details too (app/privateOnScreen.ts).
       case "private-shown":
-        if (message.document === this.documentId) pageShowsPrivate(message.document, message.shown);
+        if (message.document === this.documentId)
+          this.spec.onPrivateShown?.(message.document, message.shown);
         return;
       case "private-hide":
-        if (message.document === this.documentId) hideShownPrivate();
+        if (message.document === this.documentId) this.spec.onPrivateHide?.();
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -1314,7 +1320,7 @@ export class FrameController {
     if (this.documentId !== undefined) {
       this.spec.onTyping?.(undefined);
       this.spec.onAsking?.(undefined);
-      pageShowsPrivate(this.documentId, false);
+      this.spec.onPrivateShown?.(this.documentId, false);
     }
     this.revealing?.resolve(undefined);
     this.questioning?.resolve(undefined);

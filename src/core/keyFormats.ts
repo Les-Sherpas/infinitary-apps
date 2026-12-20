@@ -1,7 +1,5 @@
 import { KEY_FORMATS } from "@shared/keyFormats";
 
-export { KEY_FORMATS };
-
 /** What a key a signed-in task browser hides reads as, in place. */
 export const KEY_HIDDEN = "[key hidden]";
 

@@ -43,11 +43,11 @@
   function currentLanguage() {
     return language;
   }
-  const listeners$1 = /* @__PURE__ */ new Set();
+  const listeners = /* @__PURE__ */ new Set();
   function setCurrentLanguage(tag) {
     if (tag === language) return;
     language = tag;
-    for (const listener of listeners$1) listener(tag);
+    for (const listener of listeners) listener(tag);
   }
   function inLanguage(tag, word) {
     const spoken = language;
@@ -307683,12 +307683,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `U+${code.toString(16).toUpperCase().padStart(4, "0")}`;
   }
   function refuseCharacters(text, allowLines, path, ctx) {
-    const found2 = firstRefusedCharacter(text, allowLines);
-    if (!found2) return;
+    const found = firstRefusedCharacter(text, allowLines);
+    if (!found) return;
     ctx.addIssue({
       code: "custom",
       path,
-      message: `character ${found2.position} (${hex(found2.code)}) is ${found2.why}; ${allowLines ? "a command may hold newlines and tabs, but no other control, invisible or direction-changing character" : "it may hold no control, invisible or direction-changing character"}, so the terminal shows exactly what runs`
+      message: `character ${found.position} (${hex(found.code)}) is ${found.why}; ${allowLines ? "a command may hold newlines and tabs, but no other control, invisible or direction-changing character" : "it may hold no control, invisible or direction-changing character"}, so the terminal shows exactly what runs`
     });
   }
   const computerId = string().min(1).max(128);
@@ -314724,1474 +314724,185 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
   }
-  var react = { exports: {} };
-  var react_production = {};
-  var hasRequiredReact_production;
-  function requireReact_production() {
-    if (hasRequiredReact_production) return react_production;
-    hasRequiredReact_production = 1;
-    var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
-    function getIteratorFn(maybeIterable) {
-      if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
-      maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
-      return "function" === typeof maybeIterable ? maybeIterable : null;
-    }
-    var ReactNoopUpdateQueue = {
-      isMounted: function() {
-        return false;
-      },
-      enqueueForceUpdate: function() {
-      },
-      enqueueReplaceState: function() {
-      },
-      enqueueSetState: function() {
-      }
-    }, assign = Object.assign, emptyObject = {};
-    function Component(props, context, updater) {
-      this.props = props;
-      this.context = context;
-      this.refs = emptyObject;
-      this.updater = updater || ReactNoopUpdateQueue;
-    }
-    Component.prototype.isReactComponent = {};
-    Component.prototype.setState = function(partialState, callback) {
-      if ("object" !== typeof partialState && "function" !== typeof partialState && null != partialState)
-        throw Error(
-          "takes an object of state variables to update or a function which returns an object of state variables."
-        );
-      this.updater.enqueueSetState(this, partialState, callback, "setState");
-    };
-    Component.prototype.forceUpdate = function(callback) {
-      this.updater.enqueueForceUpdate(this, callback, "forceUpdate");
-    };
-    function ComponentDummy() {
-    }
-    ComponentDummy.prototype = Component.prototype;
-    function PureComponent(props, context, updater) {
-      this.props = props;
-      this.context = context;
-      this.refs = emptyObject;
-      this.updater = updater || ReactNoopUpdateQueue;
-    }
-    var pureComponentPrototype = PureComponent.prototype = new ComponentDummy();
-    pureComponentPrototype.constructor = PureComponent;
-    assign(pureComponentPrototype, Component.prototype);
-    pureComponentPrototype.isPureReactComponent = true;
-    var isArrayImpl = Array.isArray;
-    function noop() {
-    }
-    var ReactSharedInternals = { H: null, A: null, T: null, S: null }, hasOwnProperty = Object.prototype.hasOwnProperty;
-    function ReactElement(type, key, props) {
-      var refProp = props.ref;
-      return {
-        $$typeof: REACT_ELEMENT_TYPE,
-        type,
-        key,
-        ref: void 0 !== refProp ? refProp : null,
-        props
-      };
-    }
-    function cloneAndReplaceKey(oldElement, newKey) {
-      return ReactElement(oldElement.type, newKey, oldElement.props);
-    }
-    function isValidElement(object2) {
-      return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
-    }
-    function escape(key) {
-      var escaperLookup = { "=": "=0", ":": "=2" };
-      return "$" + key.replace(/[=:]/g, function(match) {
-        return escaperLookup[match];
-      });
-    }
-    var userProvidedKeyEscapeRegex = /\/+/g;
-    function getElementKey(element, index) {
-      return "object" === typeof element && null !== element && null != element.key ? escape("" + element.key) : index.toString(36);
-    }
-    function resolveThenable(thenable) {
-      switch (thenable.status) {
-        case "fulfilled":
-          return thenable.value;
-        case "rejected":
-          throw thenable.reason;
-        default:
-          switch ("string" === typeof thenable.status ? thenable.then(noop, noop) : (thenable.status = "pending", thenable.then(
-            function(fulfilledValue) {
-              "pending" === thenable.status && (thenable.status = "fulfilled", thenable.value = fulfilledValue);
-            },
-            function(error2) {
-              "pending" === thenable.status && (thenable.status = "rejected", thenable.reason = error2);
-            }
-          )), thenable.status) {
-            case "fulfilled":
-              return thenable.value;
-            case "rejected":
-              throw thenable.reason;
-          }
-      }
-      throw thenable;
-    }
-    function mapIntoArray(children, array2, escapedPrefix, nameSoFar, callback) {
-      var type = typeof children;
-      if ("undefined" === type || "boolean" === type) children = null;
-      var invokeCallback = false;
-      if (null === children) invokeCallback = true;
-      else
-        switch (type) {
-          case "bigint":
-          case "string":
-          case "number":
-            invokeCallback = true;
-            break;
-          case "object":
-            switch (children.$$typeof) {
-              case REACT_ELEMENT_TYPE:
-              case REACT_PORTAL_TYPE:
-                invokeCallback = true;
-                break;
-              case REACT_LAZY_TYPE:
-                return invokeCallback = children._init, mapIntoArray(
-                  invokeCallback(children._payload),
-                  array2,
-                  escapedPrefix,
-                  nameSoFar,
-                  callback
-                );
-            }
-        }
-      if (invokeCallback)
-        return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array2, escapedPrefix, "", function(c) {
-          return c;
-        })) : null != callback && (isValidElement(callback) && (callback = cloneAndReplaceKey(
-          callback,
-          escapedPrefix + (null == callback.key || children && children.key === callback.key ? "" : ("" + callback.key).replace(
-            userProvidedKeyEscapeRegex,
-            "$&/"
-          ) + "/") + invokeCallback
-        )), array2.push(callback)), 1;
-      invokeCallback = 0;
-      var nextNamePrefix = "" === nameSoFar ? "." : nameSoFar + ":";
-      if (isArrayImpl(children))
-        for (var i = 0; i < children.length; i++)
-          nameSoFar = children[i], type = nextNamePrefix + getElementKey(nameSoFar, i), invokeCallback += mapIntoArray(
-            nameSoFar,
-            array2,
-            escapedPrefix,
-            type,
-            callback
-          );
-      else if (i = getIteratorFn(children), "function" === typeof i)
-        for (children = i.call(children), i = 0; !(nameSoFar = children.next()).done; )
-          nameSoFar = nameSoFar.value, type = nextNamePrefix + getElementKey(nameSoFar, i++), invokeCallback += mapIntoArray(
-            nameSoFar,
-            array2,
-            escapedPrefix,
-            type,
-            callback
-          );
-      else if ("object" === type) {
-        if ("function" === typeof children.then)
-          return mapIntoArray(
-            resolveThenable(children),
-            array2,
-            escapedPrefix,
-            nameSoFar,
-            callback
-          );
-        array2 = String(children);
-        throw Error(
-          "Objects are not valid as a React child (found: " + ("[object Object]" === array2 ? "object with keys {" + Object.keys(children).join(", ") + "}" : array2) + "). If you meant to render a collection of children, use an array instead."
-        );
-      }
-      return invokeCallback;
-    }
-    function mapChildren(children, func, context) {
-      if (null == children) return children;
-      var result = [], count = 0;
-      mapIntoArray(children, result, "", "", function(child) {
-        return func.call(context, child, count++);
-      });
-      return result;
-    }
-    function lazyInitializer(payload) {
-      if (-1 === payload._status) {
-        var ctor = payload._result;
-        ctor = ctor();
-        ctor.then(
-          function(moduleObject) {
-            if (0 === payload._status || -1 === payload._status)
-              payload._status = 1, payload._result = moduleObject;
-          },
-          function(error2) {
-            if (0 === payload._status || -1 === payload._status)
-              payload._status = 2, payload._result = error2;
-          }
-        );
-        -1 === payload._status && (payload._status = 0, payload._result = ctor);
-      }
-      if (1 === payload._status) return payload._result.default;
-      throw payload._result;
-    }
-    var reportGlobalError = "function" === typeof reportError ? reportError : function(error2) {
-      if ("object" === typeof window && "function" === typeof window.ErrorEvent) {
-        var event = new window.ErrorEvent("error", {
-          bubbles: true,
-          cancelable: true,
-          message: "object" === typeof error2 && null !== error2 && "string" === typeof error2.message ? String(error2.message) : String(error2),
-          error: error2
-        });
-        if (!window.dispatchEvent(event)) return;
-      } else if ("object" === typeof process && "function" === typeof process.emit) {
-        process.emit("uncaughtException", error2);
-        return;
-      }
-      console.error(error2);
-    }, Children = {
-      map: mapChildren,
-      forEach: function(children, forEachFunc, forEachContext) {
-        mapChildren(
-          children,
-          function() {
-            forEachFunc.apply(this, arguments);
-          },
-          forEachContext
-        );
-      },
-      count: function(children) {
-        var n = 0;
-        mapChildren(children, function() {
-          n++;
-        });
-        return n;
-      },
-      toArray: function(children) {
-        return mapChildren(children, function(child) {
-          return child;
-        }) || [];
-      },
-      only: function(children) {
-        if (!isValidElement(children))
-          throw Error(
-            "React.Children.only expected to receive a single React element child."
-          );
-        return children;
-      }
-    };
-    react_production.Activity = REACT_ACTIVITY_TYPE;
-    react_production.Children = Children;
-    react_production.Component = Component;
-    react_production.Fragment = REACT_FRAGMENT_TYPE;
-    react_production.Profiler = REACT_PROFILER_TYPE;
-    react_production.PureComponent = PureComponent;
-    react_production.StrictMode = REACT_STRICT_MODE_TYPE;
-    react_production.Suspense = REACT_SUSPENSE_TYPE;
-    react_production.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = ReactSharedInternals;
-    react_production.__COMPILER_RUNTIME = {
-      __proto__: null,
-      c: function(size) {
-        return ReactSharedInternals.H.useMemoCache(size);
-      }
-    };
-    react_production.cache = function(fn) {
-      return function() {
-        return fn.apply(null, arguments);
-      };
-    };
-    react_production.cacheSignal = function() {
-      return null;
-    };
-    react_production.cloneElement = function(element, config2, children) {
-      if (null === element || void 0 === element)
-        throw Error(
-          "The argument must be a React element, but you passed " + element + "."
-        );
-      var props = assign({}, element.props), key = element.key;
-      if (null != config2)
-        for (propName in void 0 !== config2.key && (key = "" + config2.key), config2)
-          !hasOwnProperty.call(config2, propName) || "key" === propName || "__self" === propName || "__source" === propName || "ref" === propName && void 0 === config2.ref || (props[propName] = config2[propName]);
-      var propName = arguments.length - 2;
-      if (1 === propName) props.children = children;
-      else if (1 < propName) {
-        for (var childArray = Array(propName), i = 0; i < propName; i++)
-          childArray[i] = arguments[i + 2];
-        props.children = childArray;
-      }
-      return ReactElement(element.type, key, props);
-    };
-    react_production.createContext = function(defaultValue) {
-      defaultValue = {
-        $$typeof: REACT_CONTEXT_TYPE,
-        _currentValue: defaultValue,
-        _currentValue2: defaultValue,
-        _threadCount: 0,
-        Provider: null,
-        Consumer: null
-      };
-      defaultValue.Provider = defaultValue;
-      defaultValue.Consumer = {
-        $$typeof: REACT_CONSUMER_TYPE,
-        _context: defaultValue
-      };
-      return defaultValue;
-    };
-    react_production.createElement = function(type, config2, children) {
-      var propName, props = {}, key = null;
-      if (null != config2)
-        for (propName in void 0 !== config2.key && (key = "" + config2.key), config2)
-          hasOwnProperty.call(config2, propName) && "key" !== propName && "__self" !== propName && "__source" !== propName && (props[propName] = config2[propName]);
-      var childrenLength = arguments.length - 2;
-      if (1 === childrenLength) props.children = children;
-      else if (1 < childrenLength) {
-        for (var childArray = Array(childrenLength), i = 0; i < childrenLength; i++)
-          childArray[i] = arguments[i + 2];
-        props.children = childArray;
-      }
-      if (type && type.defaultProps)
-        for (propName in childrenLength = type.defaultProps, childrenLength)
-          void 0 === props[propName] && (props[propName] = childrenLength[propName]);
-      return ReactElement(type, key, props);
-    };
-    react_production.createRef = function() {
-      return { current: null };
-    };
-    react_production.forwardRef = function(render) {
-      return { $$typeof: REACT_FORWARD_REF_TYPE, render };
-    };
-    react_production.isValidElement = isValidElement;
-    react_production.lazy = function(ctor) {
-      return {
-        $$typeof: REACT_LAZY_TYPE,
-        _payload: { _status: -1, _result: ctor },
-        _init: lazyInitializer
-      };
-    };
-    react_production.memo = function(type, compare) {
-      return {
-        $$typeof: REACT_MEMO_TYPE,
-        type,
-        compare: void 0 === compare ? null : compare
-      };
-    };
-    react_production.startTransition = function(scope) {
-      var prevTransition = ReactSharedInternals.T, currentTransition = {};
-      ReactSharedInternals.T = currentTransition;
-      try {
-        var returnValue = scope(), onStartTransitionFinish = ReactSharedInternals.S;
-        null !== onStartTransitionFinish && onStartTransitionFinish(currentTransition, returnValue);
-        "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && returnValue.then(noop, reportGlobalError);
-      } catch (error2) {
-        reportGlobalError(error2);
-      } finally {
-        null !== prevTransition && null !== currentTransition.types && (prevTransition.types = currentTransition.types), ReactSharedInternals.T = prevTransition;
-      }
-    };
-    react_production.unstable_useCacheRefresh = function() {
-      return ReactSharedInternals.H.useCacheRefresh();
-    };
-    react_production.use = function(usable) {
-      return ReactSharedInternals.H.use(usable);
-    };
-    react_production.useActionState = function(action, initialState, permalink) {
-      return ReactSharedInternals.H.useActionState(action, initialState, permalink);
-    };
-    react_production.useCallback = function(callback, deps) {
-      return ReactSharedInternals.H.useCallback(callback, deps);
-    };
-    react_production.useContext = function(Context) {
-      return ReactSharedInternals.H.useContext(Context);
-    };
-    react_production.useDebugValue = function() {
-    };
-    react_production.useDeferredValue = function(value, initialValue) {
-      return ReactSharedInternals.H.useDeferredValue(value, initialValue);
-    };
-    react_production.useEffect = function(create, deps) {
-      return ReactSharedInternals.H.useEffect(create, deps);
-    };
-    react_production.useEffectEvent = function(callback) {
-      return ReactSharedInternals.H.useEffectEvent(callback);
-    };
-    react_production.useId = function() {
-      return ReactSharedInternals.H.useId();
-    };
-    react_production.useImperativeHandle = function(ref, create, deps) {
-      return ReactSharedInternals.H.useImperativeHandle(ref, create, deps);
-    };
-    react_production.useInsertionEffect = function(create, deps) {
-      return ReactSharedInternals.H.useInsertionEffect(create, deps);
-    };
-    react_production.useLayoutEffect = function(create, deps) {
-      return ReactSharedInternals.H.useLayoutEffect(create, deps);
-    };
-    react_production.useMemo = function(create, deps) {
-      return ReactSharedInternals.H.useMemo(create, deps);
-    };
-    react_production.useOptimistic = function(passthrough, reducer) {
-      return ReactSharedInternals.H.useOptimistic(passthrough, reducer);
-    };
-    react_production.useReducer = function(reducer, initialArg, init) {
-      return ReactSharedInternals.H.useReducer(reducer, initialArg, init);
-    };
-    react_production.useRef = function(initialValue) {
-      return ReactSharedInternals.H.useRef(initialValue);
-    };
-    react_production.useState = function(initialState) {
-      return ReactSharedInternals.H.useState(initialState);
-    };
-    react_production.useSyncExternalStore = function(subscribe, getSnapshot, getServerSnapshot) {
-      return ReactSharedInternals.H.useSyncExternalStore(
-        subscribe,
-        getSnapshot,
-        getServerSnapshot
-      );
-    };
-    react_production.useTransition = function() {
-      return ReactSharedInternals.H.useTransition();
-    };
-    react_production.version = "19.2.8";
-    return react_production;
+  function noteFrameLink(href, what) {
+    console.info(`[infinitary] link ${href}: ${what}`);
   }
-  var react_development = { exports: {} };
-  react_development.exports;
-  var hasRequiredReact_development;
-  function requireReact_development() {
-    if (hasRequiredReact_development) return react_development.exports;
-    hasRequiredReact_development = 1;
-    (function(module, exports) {
-      "production" !== process.env.NODE_ENV && (function() {
-        function defineDeprecationWarning(methodName, info) {
-          Object.defineProperty(Component.prototype, methodName, {
-            get: function() {
-              console.warn(
-                "%s(...) is deprecated in plain JavaScript React classes. %s",
-                info[0],
-                info[1]
-              );
-            }
-          });
-        }
-        function getIteratorFn(maybeIterable) {
-          if (null === maybeIterable || "object" !== typeof maybeIterable)
-            return null;
-          maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
-          return "function" === typeof maybeIterable ? maybeIterable : null;
-        }
-        function warnNoop(publicInstance, callerName) {
-          publicInstance = (publicInstance = publicInstance.constructor) && (publicInstance.displayName || publicInstance.name) || "ReactClass";
-          var warningKey = publicInstance + "." + callerName;
-          didWarnStateUpdateForUnmountedComponent[warningKey] || (console.error(
-            "Can't call %s on a component that is not yet mounted. This is a no-op, but it might indicate a bug in your application. Instead, assign to `this.state` directly or define a `state = {};` class property with the desired state in the %s component.",
-            callerName,
-            publicInstance
-          ), didWarnStateUpdateForUnmountedComponent[warningKey] = true);
-        }
-        function Component(props, context, updater) {
-          this.props = props;
-          this.context = context;
-          this.refs = emptyObject;
-          this.updater = updater || ReactNoopUpdateQueue;
-        }
-        function ComponentDummy() {
-        }
-        function PureComponent(props, context, updater) {
-          this.props = props;
-          this.context = context;
-          this.refs = emptyObject;
-          this.updater = updater || ReactNoopUpdateQueue;
-        }
-        function noop() {
-        }
-        function testStringCoercion(value) {
-          return "" + value;
-        }
-        function checkKeyStringCoercion(value) {
-          try {
-            testStringCoercion(value);
-            var JSCompiler_inline_result = false;
-          } catch (e) {
-            JSCompiler_inline_result = true;
-          }
-          if (JSCompiler_inline_result) {
-            JSCompiler_inline_result = console;
-            var JSCompiler_temp_const = JSCompiler_inline_result.error;
-            var JSCompiler_inline_result$jscomp$0 = "function" === typeof Symbol && Symbol.toStringTag && value[Symbol.toStringTag] || value.constructor.name || "Object";
-            JSCompiler_temp_const.call(
-              JSCompiler_inline_result,
-              "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
-              JSCompiler_inline_result$jscomp$0
-            );
-            return testStringCoercion(value);
-          }
-        }
-        function getComponentNameFromType(type) {
-          if (null == type) return null;
-          if ("function" === typeof type)
-            return type.$$typeof === REACT_CLIENT_REFERENCE ? null : type.displayName || type.name || null;
-          if ("string" === typeof type) return type;
-          switch (type) {
-            case REACT_FRAGMENT_TYPE:
-              return "Fragment";
-            case REACT_PROFILER_TYPE:
-              return "Profiler";
-            case REACT_STRICT_MODE_TYPE:
-              return "StrictMode";
-            case REACT_SUSPENSE_TYPE:
-              return "Suspense";
-            case REACT_SUSPENSE_LIST_TYPE:
-              return "SuspenseList";
-            case REACT_ACTIVITY_TYPE:
-              return "Activity";
-          }
-          if ("object" === typeof type)
-            switch ("number" === typeof type.tag && console.error(
-              "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
-            ), type.$$typeof) {
-              case REACT_PORTAL_TYPE:
-                return "Portal";
-              case REACT_CONTEXT_TYPE:
-                return type.displayName || "Context";
-              case REACT_CONSUMER_TYPE:
-                return (type._context.displayName || "Context") + ".Consumer";
-              case REACT_FORWARD_REF_TYPE:
-                var innerType = type.render;
-                type = type.displayName;
-                type || (type = innerType.displayName || innerType.name || "", type = "" !== type ? "ForwardRef(" + type + ")" : "ForwardRef");
-                return type;
-              case REACT_MEMO_TYPE:
-                return innerType = type.displayName || null, null !== innerType ? innerType : getComponentNameFromType(type.type) || "Memo";
-              case REACT_LAZY_TYPE:
-                innerType = type._payload;
-                type = type._init;
-                try {
-                  return getComponentNameFromType(type(innerType));
-                } catch (x) {
-                }
-            }
-          return null;
-        }
-        function getTaskName(type) {
-          if (type === REACT_FRAGMENT_TYPE) return "<>";
-          if ("object" === typeof type && null !== type && type.$$typeof === REACT_LAZY_TYPE)
-            return "<...>";
-          try {
-            var name = getComponentNameFromType(type);
-            return name ? "<" + name + ">" : "<...>";
-          } catch (x) {
-            return "<...>";
-          }
-        }
-        function getOwner() {
-          var dispatcher = ReactSharedInternals.A;
-          return null === dispatcher ? null : dispatcher.getOwner();
-        }
-        function UnknownOwner() {
-          return Error("react-stack-top-frame");
-        }
-        function hasValidKey(config2) {
-          if (hasOwnProperty.call(config2, "key")) {
-            var getter = Object.getOwnPropertyDescriptor(config2, "key").get;
-            if (getter && getter.isReactWarning) return false;
-          }
-          return void 0 !== config2.key;
-        }
-        function defineKeyPropWarningGetter(props, displayName) {
-          function warnAboutAccessingKey() {
-            specialPropKeyWarningShown || (specialPropKeyWarningShown = true, console.error(
-              "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-              displayName
-            ));
-          }
-          warnAboutAccessingKey.isReactWarning = true;
-          Object.defineProperty(props, "key", {
-            get: warnAboutAccessingKey,
-            configurable: true
-          });
-        }
-        function elementRefGetterWithDeprecationWarning() {
-          var componentName = getComponentNameFromType(this.type);
-          didWarnAboutElementRef[componentName] || (didWarnAboutElementRef[componentName] = true, console.error(
-            "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
-          ));
-          componentName = this.props.ref;
-          return void 0 !== componentName ? componentName : null;
-        }
-        function ReactElement(type, key, props, owner, debugStack, debugTask) {
-          var refProp = props.ref;
-          type = {
-            $$typeof: REACT_ELEMENT_TYPE,
-            type,
-            key,
-            props,
-            _owner: owner
-          };
-          null !== (void 0 !== refProp ? refProp : null) ? Object.defineProperty(type, "ref", {
-            enumerable: false,
-            get: elementRefGetterWithDeprecationWarning
-          }) : Object.defineProperty(type, "ref", { enumerable: false, value: null });
-          type._store = {};
-          Object.defineProperty(type._store, "validated", {
-            configurable: false,
-            enumerable: false,
-            writable: true,
-            value: 0
-          });
-          Object.defineProperty(type, "_debugInfo", {
-            configurable: false,
-            enumerable: false,
-            writable: true,
-            value: null
-          });
-          Object.defineProperty(type, "_debugStack", {
-            configurable: false,
-            enumerable: false,
-            writable: true,
-            value: debugStack
-          });
-          Object.defineProperty(type, "_debugTask", {
-            configurable: false,
-            enumerable: false,
-            writable: true,
-            value: debugTask
-          });
-          Object.freeze && (Object.freeze(type.props), Object.freeze(type));
-          return type;
-        }
-        function cloneAndReplaceKey(oldElement, newKey) {
-          newKey = ReactElement(
-            oldElement.type,
-            newKey,
-            oldElement.props,
-            oldElement._owner,
-            oldElement._debugStack,
-            oldElement._debugTask
-          );
-          oldElement._store && (newKey._store.validated = oldElement._store.validated);
-          return newKey;
-        }
-        function validateChildKeys(node2) {
-          isValidElement(node2) ? node2._store && (node2._store.validated = 1) : "object" === typeof node2 && null !== node2 && node2.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node2._payload.status ? isValidElement(node2._payload.value) && node2._payload.value._store && (node2._payload.value._store.validated = 1) : node2._store && (node2._store.validated = 1));
-        }
-        function isValidElement(object2) {
-          return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
-        }
-        function escape(key) {
-          var escaperLookup = { "=": "=0", ":": "=2" };
-          return "$" + key.replace(/[=:]/g, function(match) {
-            return escaperLookup[match];
-          });
-        }
-        function getElementKey(element, index) {
-          return "object" === typeof element && null !== element && null != element.key ? (checkKeyStringCoercion(element.key), escape("" + element.key)) : index.toString(36);
-        }
-        function resolveThenable(thenable) {
-          switch (thenable.status) {
-            case "fulfilled":
-              return thenable.value;
-            case "rejected":
-              throw thenable.reason;
-            default:
-              switch ("string" === typeof thenable.status ? thenable.then(noop, noop) : (thenable.status = "pending", thenable.then(
-                function(fulfilledValue) {
-                  "pending" === thenable.status && (thenable.status = "fulfilled", thenable.value = fulfilledValue);
-                },
-                function(error2) {
-                  "pending" === thenable.status && (thenable.status = "rejected", thenable.reason = error2);
-                }
-              )), thenable.status) {
-                case "fulfilled":
-                  return thenable.value;
-                case "rejected":
-                  throw thenable.reason;
-              }
-          }
-          throw thenable;
-        }
-        function mapIntoArray(children, array2, escapedPrefix, nameSoFar, callback) {
-          var type = typeof children;
-          if ("undefined" === type || "boolean" === type) children = null;
-          var invokeCallback = false;
-          if (null === children) invokeCallback = true;
-          else
-            switch (type) {
-              case "bigint":
-              case "string":
-              case "number":
-                invokeCallback = true;
-                break;
-              case "object":
-                switch (children.$$typeof) {
-                  case REACT_ELEMENT_TYPE:
-                  case REACT_PORTAL_TYPE:
-                    invokeCallback = true;
-                    break;
-                  case REACT_LAZY_TYPE:
-                    return invokeCallback = children._init, mapIntoArray(
-                      invokeCallback(children._payload),
-                      array2,
-                      escapedPrefix,
-                      nameSoFar,
-                      callback
-                    );
-                }
-            }
-          if (invokeCallback) {
-            invokeCallback = children;
-            callback = callback(invokeCallback);
-            var childKey = "" === nameSoFar ? "." + getElementKey(invokeCallback, 0) : nameSoFar;
-            isArrayImpl(callback) ? (escapedPrefix = "", null != childKey && (escapedPrefix = childKey.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array2, escapedPrefix, "", function(c) {
-              return c;
-            })) : null != callback && (isValidElement(callback) && (null != callback.key && (invokeCallback && invokeCallback.key === callback.key || checkKeyStringCoercion(callback.key)), escapedPrefix = cloneAndReplaceKey(
-              callback,
-              escapedPrefix + (null == callback.key || invokeCallback && invokeCallback.key === callback.key ? "" : ("" + callback.key).replace(
-                userProvidedKeyEscapeRegex,
-                "$&/"
-              ) + "/") + childKey
-            ), "" !== nameSoFar && null != invokeCallback && isValidElement(invokeCallback) && null == invokeCallback.key && invokeCallback._store && !invokeCallback._store.validated && (escapedPrefix._store.validated = 2), callback = escapedPrefix), array2.push(callback));
-            return 1;
-          }
-          invokeCallback = 0;
-          childKey = "" === nameSoFar ? "." : nameSoFar + ":";
-          if (isArrayImpl(children))
-            for (var i = 0; i < children.length; i++)
-              nameSoFar = children[i], type = childKey + getElementKey(nameSoFar, i), invokeCallback += mapIntoArray(
-                nameSoFar,
-                array2,
-                escapedPrefix,
-                type,
-                callback
-              );
-          else if (i = getIteratorFn(children), "function" === typeof i)
-            for (i === children.entries && (didWarnAboutMaps || console.warn(
-              "Using Maps as children is not supported. Use an array of keyed ReactElements instead."
-            ), didWarnAboutMaps = true), children = i.call(children), i = 0; !(nameSoFar = children.next()).done; )
-              nameSoFar = nameSoFar.value, type = childKey + getElementKey(nameSoFar, i++), invokeCallback += mapIntoArray(
-                nameSoFar,
-                array2,
-                escapedPrefix,
-                type,
-                callback
-              );
-          else if ("object" === type) {
-            if ("function" === typeof children.then)
-              return mapIntoArray(
-                resolveThenable(children),
-                array2,
-                escapedPrefix,
-                nameSoFar,
-                callback
-              );
-            array2 = String(children);
-            throw Error(
-              "Objects are not valid as a React child (found: " + ("[object Object]" === array2 ? "object with keys {" + Object.keys(children).join(", ") + "}" : array2) + "). If you meant to render a collection of children, use an array instead."
-            );
-          }
-          return invokeCallback;
-        }
-        function mapChildren(children, func, context) {
-          if (null == children) return children;
-          var result = [], count = 0;
-          mapIntoArray(children, result, "", "", function(child) {
-            return func.call(context, child, count++);
-          });
-          return result;
-        }
-        function lazyInitializer(payload) {
-          if (-1 === payload._status) {
-            var ioInfo = payload._ioInfo;
-            null != ioInfo && (ioInfo.start = ioInfo.end = performance.now());
-            ioInfo = payload._result;
-            var thenable = ioInfo();
-            thenable.then(
-              function(moduleObject) {
-                if (0 === payload._status || -1 === payload._status) {
-                  payload._status = 1;
-                  payload._result = moduleObject;
-                  var _ioInfo = payload._ioInfo;
-                  null != _ioInfo && (_ioInfo.end = performance.now());
-                  void 0 === thenable.status && (thenable.status = "fulfilled", thenable.value = moduleObject);
-                }
-              },
-              function(error2) {
-                if (0 === payload._status || -1 === payload._status) {
-                  payload._status = 2;
-                  payload._result = error2;
-                  var _ioInfo2 = payload._ioInfo;
-                  null != _ioInfo2 && (_ioInfo2.end = performance.now());
-                  void 0 === thenable.status && (thenable.status = "rejected", thenable.reason = error2);
-                }
-              }
-            );
-            ioInfo = payload._ioInfo;
-            if (null != ioInfo) {
-              ioInfo.value = thenable;
-              var displayName = thenable.displayName;
-              "string" === typeof displayName && (ioInfo.name = displayName);
-            }
-            -1 === payload._status && (payload._status = 0, payload._result = thenable);
-          }
-          if (1 === payload._status)
-            return ioInfo = payload._result, void 0 === ioInfo && console.error(
-              "lazy: Expected the result of a dynamic import() call. Instead received: %s\n\nYour code should look like: \n  const MyComponent = lazy(() => import('./MyComponent'))\n\nDid you accidentally put curly braces around the import?",
-              ioInfo
-            ), "default" in ioInfo || console.error(
-              "lazy: Expected the result of a dynamic import() call. Instead received: %s\n\nYour code should look like: \n  const MyComponent = lazy(() => import('./MyComponent'))",
-              ioInfo
-            ), ioInfo.default;
-          throw payload._result;
-        }
-        function resolveDispatcher() {
-          var dispatcher = ReactSharedInternals.H;
-          null === dispatcher && console.error(
-            "Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:\n1. You might have mismatching versions of React and the renderer (such as React DOM)\n2. You might be breaking the Rules of Hooks\n3. You might have more than one copy of React in the same app\nSee https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem."
-          );
-          return dispatcher;
-        }
-        function releaseAsyncTransition() {
-          ReactSharedInternals.asyncTransitions--;
-        }
-        function enqueueTask(task) {
-          if (null === enqueueTaskImpl)
-            try {
-              var requireString = ("require" + Math.random()).slice(0, 7);
-              enqueueTaskImpl = (module && module[requireString]).call(
-                module,
-                "timers"
-              ).setImmediate;
-            } catch (_err) {
-              enqueueTaskImpl = function(callback) {
-                false === didWarnAboutMessageChannel && (didWarnAboutMessageChannel = true, "undefined" === typeof MessageChannel && console.error(
-                  "This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/issues if you encounter this warning."
-                ));
-                var channel = new MessageChannel();
-                channel.port1.onmessage = callback;
-                channel.port2.postMessage(void 0);
-              };
-            }
-          return enqueueTaskImpl(task);
-        }
-        function aggregateErrors(errors) {
-          return 1 < errors.length && "function" === typeof AggregateError ? new AggregateError(errors) : errors[0];
-        }
-        function popActScope(prevActQueue, prevActScopeDepth) {
-          prevActScopeDepth !== actScopeDepth - 1 && console.error(
-            "You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. "
-          );
-          actScopeDepth = prevActScopeDepth;
-        }
-        function recursivelyFlushAsyncActWork(returnValue, resolve, reject) {
-          var queue = ReactSharedInternals.actQueue;
-          if (null !== queue)
-            if (0 !== queue.length)
-              try {
-                flushActQueue(queue);
-                enqueueTask(function() {
-                  return recursivelyFlushAsyncActWork(returnValue, resolve, reject);
-                });
-                return;
-              } catch (error2) {
-                ReactSharedInternals.thrownErrors.push(error2);
-              }
-            else ReactSharedInternals.actQueue = null;
-          0 < ReactSharedInternals.thrownErrors.length ? (queue = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, reject(queue)) : resolve(returnValue);
-        }
-        function flushActQueue(queue) {
-          if (!isFlushing) {
-            isFlushing = true;
-            var i = 0;
-            try {
-              for (; i < queue.length; i++) {
-                var callback = queue[i];
-                do {
-                  ReactSharedInternals.didUsePromise = false;
-                  var continuation = callback(false);
-                  if (null !== continuation) {
-                    if (ReactSharedInternals.didUsePromise) {
-                      queue[i] = callback;
-                      queue.splice(0, i);
-                      return;
-                    }
-                    callback = continuation;
-                  } else break;
-                } while (1);
-              }
-              queue.length = 0;
-            } catch (error2) {
-              queue.splice(0, i + 1), ReactSharedInternals.thrownErrors.push(error2);
-            } finally {
-              isFlushing = false;
-            }
-          }
-        }
-        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, didWarnStateUpdateForUnmountedComponent = {}, ReactNoopUpdateQueue = {
-          isMounted: function() {
-            return false;
-          },
-          enqueueForceUpdate: function(publicInstance) {
-            warnNoop(publicInstance, "forceUpdate");
-          },
-          enqueueReplaceState: function(publicInstance) {
-            warnNoop(publicInstance, "replaceState");
-          },
-          enqueueSetState: function(publicInstance) {
-            warnNoop(publicInstance, "setState");
-          }
-        }, assign = Object.assign, emptyObject = {};
-        Object.freeze(emptyObject);
-        Component.prototype.isReactComponent = {};
-        Component.prototype.setState = function(partialState, callback) {
-          if ("object" !== typeof partialState && "function" !== typeof partialState && null != partialState)
-            throw Error(
-              "takes an object of state variables to update or a function which returns an object of state variables."
-            );
-          this.updater.enqueueSetState(this, partialState, callback, "setState");
-        };
-        Component.prototype.forceUpdate = function(callback) {
-          this.updater.enqueueForceUpdate(this, callback, "forceUpdate");
-        };
-        var deprecatedAPIs = {
-          isMounted: [
-            "isMounted",
-            "Instead, make sure to clean up subscriptions and pending requests in componentWillUnmount to prevent memory leaks."
-          ],
-          replaceState: [
-            "replaceState",
-            "Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236)."
-          ]
-        };
-        for (fnName in deprecatedAPIs)
-          deprecatedAPIs.hasOwnProperty(fnName) && defineDeprecationWarning(fnName, deprecatedAPIs[fnName]);
-        ComponentDummy.prototype = Component.prototype;
-        deprecatedAPIs = PureComponent.prototype = new ComponentDummy();
-        deprecatedAPIs.constructor = PureComponent;
-        assign(deprecatedAPIs, Component.prototype);
-        deprecatedAPIs.isPureReactComponent = true;
-        var isArrayImpl = Array.isArray, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = {
-          H: null,
-          A: null,
-          T: null,
-          S: null,
-          actQueue: null,
-          asyncTransitions: 0,
-          isBatchingLegacy: false,
-          didScheduleLegacyUpdate: false,
-          didUsePromise: false,
-          thrownErrors: [],
-          getCurrentStack: null,
-          recentlyCreatedOwnerStacks: 0
-        }, hasOwnProperty = Object.prototype.hasOwnProperty, createTask = console.createTask ? console.createTask : function() {
-          return null;
-        };
-        deprecatedAPIs = {
-          react_stack_bottom_frame: function(callStackForError) {
-            return callStackForError();
-          }
-        };
-        var specialPropKeyWarningShown, didWarnAboutOldJSXRuntime;
-        var didWarnAboutElementRef = {};
-        var unknownOwnerDebugStack = deprecatedAPIs.react_stack_bottom_frame.bind(
-          deprecatedAPIs,
-          UnknownOwner
-        )();
-        var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
-        var didWarnAboutMaps = false, userProvidedKeyEscapeRegex = /\/+/g, reportGlobalError = "function" === typeof reportError ? reportError : function(error2) {
-          if ("object" === typeof window && "function" === typeof window.ErrorEvent) {
-            var event = new window.ErrorEvent("error", {
-              bubbles: true,
-              cancelable: true,
-              message: "object" === typeof error2 && null !== error2 && "string" === typeof error2.message ? String(error2.message) : String(error2),
-              error: error2
-            });
-            if (!window.dispatchEvent(event)) return;
-          } else if ("object" === typeof process && "function" === typeof process.emit) {
-            process.emit("uncaughtException", error2);
-            return;
-          }
-          console.error(error2);
-        }, didWarnAboutMessageChannel = false, enqueueTaskImpl = null, actScopeDepth = 0, didWarnNoAwaitAct = false, isFlushing = false, queueSeveralMicrotasks = "function" === typeof queueMicrotask ? function(callback) {
-          queueMicrotask(function() {
-            return queueMicrotask(callback);
-          });
-        } : enqueueTask;
-        deprecatedAPIs = Object.freeze({
-          __proto__: null,
-          c: function(size) {
-            return resolveDispatcher().useMemoCache(size);
-          }
-        });
-        var fnName = {
-          map: mapChildren,
-          forEach: function(children, forEachFunc, forEachContext) {
-            mapChildren(
-              children,
-              function() {
-                forEachFunc.apply(this, arguments);
-              },
-              forEachContext
-            );
-          },
-          count: function(children) {
-            var n = 0;
-            mapChildren(children, function() {
-              n++;
-            });
-            return n;
-          },
-          toArray: function(children) {
-            return mapChildren(children, function(child) {
-              return child;
-            }) || [];
-          },
-          only: function(children) {
-            if (!isValidElement(children))
-              throw Error(
-                "React.Children.only expected to receive a single React element child."
-              );
-            return children;
-          }
-        };
-        exports.Activity = REACT_ACTIVITY_TYPE;
-        exports.Children = fnName;
-        exports.Component = Component;
-        exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.Profiler = REACT_PROFILER_TYPE;
-        exports.PureComponent = PureComponent;
-        exports.StrictMode = REACT_STRICT_MODE_TYPE;
-        exports.Suspense = REACT_SUSPENSE_TYPE;
-        exports.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = ReactSharedInternals;
-        exports.__COMPILER_RUNTIME = deprecatedAPIs;
-        exports.act = function(callback) {
-          var prevActQueue = ReactSharedInternals.actQueue, prevActScopeDepth = actScopeDepth;
-          actScopeDepth++;
-          var queue = ReactSharedInternals.actQueue = null !== prevActQueue ? prevActQueue : [], didAwaitActCall = false;
-          try {
-            var result = callback();
-          } catch (error2) {
-            ReactSharedInternals.thrownErrors.push(error2);
-          }
-          if (0 < ReactSharedInternals.thrownErrors.length)
-            throw popActScope(prevActQueue, prevActScopeDepth), callback = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, callback;
-          if (null !== result && "object" === typeof result && "function" === typeof result.then) {
-            var thenable = result;
-            queueSeveralMicrotasks(function() {
-              didAwaitActCall || didWarnNoAwaitAct || (didWarnNoAwaitAct = true, console.error(
-                "You called act(async () => ...) without await. This could lead to unexpected testing behaviour, interleaving multiple act calls and mixing their scopes. You should - await act(async () => ...);"
-              ));
-            });
-            return {
-              then: function(resolve, reject) {
-                didAwaitActCall = true;
-                thenable.then(
-                  function(returnValue) {
-                    popActScope(prevActQueue, prevActScopeDepth);
-                    if (0 === prevActScopeDepth) {
-                      try {
-                        flushActQueue(queue), enqueueTask(function() {
-                          return recursivelyFlushAsyncActWork(
-                            returnValue,
-                            resolve,
-                            reject
-                          );
-                        });
-                      } catch (error$0) {
-                        ReactSharedInternals.thrownErrors.push(error$0);
-                      }
-                      if (0 < ReactSharedInternals.thrownErrors.length) {
-                        var _thrownError = aggregateErrors(
-                          ReactSharedInternals.thrownErrors
-                        );
-                        ReactSharedInternals.thrownErrors.length = 0;
-                        reject(_thrownError);
-                      }
-                    } else resolve(returnValue);
-                  },
-                  function(error2) {
-                    popActScope(prevActQueue, prevActScopeDepth);
-                    0 < ReactSharedInternals.thrownErrors.length ? (error2 = aggregateErrors(
-                      ReactSharedInternals.thrownErrors
-                    ), ReactSharedInternals.thrownErrors.length = 0, reject(error2)) : reject(error2);
-                  }
-                );
-              }
-            };
-          }
-          var returnValue$jscomp$0 = result;
-          popActScope(prevActQueue, prevActScopeDepth);
-          0 === prevActScopeDepth && (flushActQueue(queue), 0 !== queue.length && queueSeveralMicrotasks(function() {
-            didAwaitActCall || didWarnNoAwaitAct || (didWarnNoAwaitAct = true, console.error(
-              "A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:\n\nawait act(() => ...)"
-            ));
-          }), ReactSharedInternals.actQueue = null);
-          if (0 < ReactSharedInternals.thrownErrors.length)
-            throw callback = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, callback;
-          return {
-            then: function(resolve, reject) {
-              didAwaitActCall = true;
-              0 === prevActScopeDepth ? (ReactSharedInternals.actQueue = queue, enqueueTask(function() {
-                return recursivelyFlushAsyncActWork(
-                  returnValue$jscomp$0,
-                  resolve,
-                  reject
-                );
-              })) : resolve(returnValue$jscomp$0);
-            }
-          };
-        };
-        exports.cache = function(fn) {
-          return function() {
-            return fn.apply(null, arguments);
-          };
-        };
-        exports.cacheSignal = function() {
-          return null;
-        };
-        exports.captureOwnerStack = function() {
-          var getCurrentStack = ReactSharedInternals.getCurrentStack;
-          return null === getCurrentStack ? null : getCurrentStack();
-        };
-        exports.cloneElement = function(element, config2, children) {
-          if (null === element || void 0 === element)
-            throw Error(
-              "The argument must be a React element, but you passed " + element + "."
-            );
-          var props = assign({}, element.props), key = element.key, owner = element._owner;
-          if (null != config2) {
-            var JSCompiler_inline_result;
-            a: {
-              if (hasOwnProperty.call(config2, "ref") && (JSCompiler_inline_result = Object.getOwnPropertyDescriptor(
-                config2,
-                "ref"
-              ).get) && JSCompiler_inline_result.isReactWarning) {
-                JSCompiler_inline_result = false;
-                break a;
-              }
-              JSCompiler_inline_result = void 0 !== config2.ref;
-            }
-            JSCompiler_inline_result && (owner = getOwner());
-            hasValidKey(config2) && (checkKeyStringCoercion(config2.key), key = "" + config2.key);
-            for (propName in config2)
-              !hasOwnProperty.call(config2, propName) || "key" === propName || "__self" === propName || "__source" === propName || "ref" === propName && void 0 === config2.ref || (props[propName] = config2[propName]);
-          }
-          var propName = arguments.length - 2;
-          if (1 === propName) props.children = children;
-          else if (1 < propName) {
-            JSCompiler_inline_result = Array(propName);
-            for (var i = 0; i < propName; i++)
-              JSCompiler_inline_result[i] = arguments[i + 2];
-            props.children = JSCompiler_inline_result;
-          }
-          props = ReactElement(
-            element.type,
-            key,
-            props,
-            owner,
-            element._debugStack,
-            element._debugTask
-          );
-          for (key = 2; key < arguments.length; key++)
-            validateChildKeys(arguments[key]);
-          return props;
-        };
-        exports.createContext = function(defaultValue) {
-          defaultValue = {
-            $$typeof: REACT_CONTEXT_TYPE,
-            _currentValue: defaultValue,
-            _currentValue2: defaultValue,
-            _threadCount: 0,
-            Provider: null,
-            Consumer: null
-          };
-          defaultValue.Provider = defaultValue;
-          defaultValue.Consumer = {
-            $$typeof: REACT_CONSUMER_TYPE,
-            _context: defaultValue
-          };
-          defaultValue._currentRenderer = null;
-          defaultValue._currentRenderer2 = null;
-          return defaultValue;
-        };
-        exports.createElement = function(type, config2, children) {
-          for (var i = 2; i < arguments.length; i++)
-            validateChildKeys(arguments[i]);
-          i = {};
-          var key = null;
-          if (null != config2)
-            for (propName in didWarnAboutOldJSXRuntime || !("__self" in config2) || "key" in config2 || (didWarnAboutOldJSXRuntime = true, console.warn(
-              "Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform"
-            )), hasValidKey(config2) && (checkKeyStringCoercion(config2.key), key = "" + config2.key), config2)
-              hasOwnProperty.call(config2, propName) && "key" !== propName && "__self" !== propName && "__source" !== propName && (i[propName] = config2[propName]);
-          var childrenLength = arguments.length - 2;
-          if (1 === childrenLength) i.children = children;
-          else if (1 < childrenLength) {
-            for (var childArray = Array(childrenLength), _i = 0; _i < childrenLength; _i++)
-              childArray[_i] = arguments[_i + 2];
-            Object.freeze && Object.freeze(childArray);
-            i.children = childArray;
-          }
-          if (type && type.defaultProps)
-            for (propName in childrenLength = type.defaultProps, childrenLength)
-              void 0 === i[propName] && (i[propName] = childrenLength[propName]);
-          key && defineKeyPropWarningGetter(
-            i,
-            "function" === typeof type ? type.displayName || type.name || "Unknown" : type
-          );
-          var propName = 1e4 > ReactSharedInternals.recentlyCreatedOwnerStacks++;
-          return ReactElement(
-            type,
-            key,
-            i,
-            getOwner(),
-            propName ? Error("react-stack-top-frame") : unknownOwnerDebugStack,
-            propName ? createTask(getTaskName(type)) : unknownOwnerDebugTask
-          );
-        };
-        exports.createRef = function() {
-          var refObject = { current: null };
-          Object.seal(refObject);
-          return refObject;
-        };
-        exports.forwardRef = function(render) {
-          null != render && render.$$typeof === REACT_MEMO_TYPE ? console.error(
-            "forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...))."
-          ) : "function" !== typeof render ? console.error(
-            "forwardRef requires a render function but was given %s.",
-            null === render ? "null" : typeof render
-          ) : 0 !== render.length && 2 !== render.length && console.error(
-            "forwardRef render functions accept exactly two parameters: props and ref. %s",
-            1 === render.length ? "Did you forget to use the ref parameter?" : "Any additional parameter will be undefined."
-          );
-          null != render && null != render.defaultProps && console.error(
-            "forwardRef render functions do not support defaultProps. Did you accidentally pass a React component?"
-          );
-          var elementType = { $$typeof: REACT_FORWARD_REF_TYPE, render }, ownName;
-          Object.defineProperty(elementType, "displayName", {
-            enumerable: false,
-            configurable: true,
-            get: function() {
-              return ownName;
-            },
-            set: function(name) {
-              ownName = name;
-              render.name || render.displayName || (Object.defineProperty(render, "name", { value: name }), render.displayName = name);
-            }
-          });
-          return elementType;
-        };
-        exports.isValidElement = isValidElement;
-        exports.lazy = function(ctor) {
-          ctor = { _status: -1, _result: ctor };
-          var lazyType = {
-            $$typeof: REACT_LAZY_TYPE,
-            _payload: ctor,
-            _init: lazyInitializer
-          }, ioInfo = {
-            name: "lazy",
-            start: -1,
-            end: -1,
-            value: null,
-            owner: null,
-            debugStack: Error("react-stack-top-frame"),
-            debugTask: console.createTask ? console.createTask("lazy()") : null
-          };
-          ctor._ioInfo = ioInfo;
-          lazyType._debugInfo = [{ awaited: ioInfo }];
-          return lazyType;
-        };
-        exports.memo = function(type, compare) {
-          null == type && console.error(
-            "memo: The first argument must be a component. Instead received: %s",
-            null === type ? "null" : typeof type
-          );
-          compare = {
-            $$typeof: REACT_MEMO_TYPE,
-            type,
-            compare: void 0 === compare ? null : compare
-          };
-          var ownName;
-          Object.defineProperty(compare, "displayName", {
-            enumerable: false,
-            configurable: true,
-            get: function() {
-              return ownName;
-            },
-            set: function(name) {
-              ownName = name;
-              type.name || type.displayName || (Object.defineProperty(type, "name", { value: name }), type.displayName = name);
-            }
-          });
-          return compare;
-        };
-        exports.startTransition = function(scope) {
-          var prevTransition = ReactSharedInternals.T, currentTransition = {};
-          currentTransition._updatedFibers = /* @__PURE__ */ new Set();
-          ReactSharedInternals.T = currentTransition;
-          try {
-            var returnValue = scope(), onStartTransitionFinish = ReactSharedInternals.S;
-            null !== onStartTransitionFinish && onStartTransitionFinish(currentTransition, returnValue);
-            "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && (ReactSharedInternals.asyncTransitions++, returnValue.then(releaseAsyncTransition, releaseAsyncTransition), returnValue.then(noop, reportGlobalError));
-          } catch (error2) {
-            reportGlobalError(error2);
-          } finally {
-            null === prevTransition && currentTransition._updatedFibers && (scope = currentTransition._updatedFibers.size, currentTransition._updatedFibers.clear(), 10 < scope && console.warn(
-              "Detected a large number of updates inside startTransition. If this is due to a subscription please re-write it to use React provided hooks. Otherwise concurrent mode guarantees are off the table."
-            )), null !== prevTransition && null !== currentTransition.types && (null !== prevTransition.types && prevTransition.types !== currentTransition.types && console.error(
-              "We expected inner Transitions to have transferred the outer types set and that you cannot add to the outer Transition while inside the inner.This is a bug in React."
-            ), prevTransition.types = currentTransition.types), ReactSharedInternals.T = prevTransition;
-          }
-        };
-        exports.unstable_useCacheRefresh = function() {
-          return resolveDispatcher().useCacheRefresh();
-        };
-        exports.use = function(usable) {
-          return resolveDispatcher().use(usable);
-        };
-        exports.useActionState = function(action, initialState, permalink) {
-          return resolveDispatcher().useActionState(
-            action,
-            initialState,
-            permalink
-          );
-        };
-        exports.useCallback = function(callback, deps) {
-          return resolveDispatcher().useCallback(callback, deps);
-        };
-        exports.useContext = function(Context) {
-          var dispatcher = resolveDispatcher();
-          Context.$$typeof === REACT_CONSUMER_TYPE && console.error(
-            "Calling useContext(Context.Consumer) is not supported and will cause bugs. Did you mean to call useContext(Context) instead?"
-          );
-          return dispatcher.useContext(Context);
-        };
-        exports.useDebugValue = function(value, formatterFn) {
-          return resolveDispatcher().useDebugValue(value, formatterFn);
-        };
-        exports.useDeferredValue = function(value, initialValue) {
-          return resolveDispatcher().useDeferredValue(value, initialValue);
-        };
-        exports.useEffect = function(create, deps) {
-          null == create && console.warn(
-            "React Hook useEffect requires an effect callback. Did you forget to pass a callback to the hook?"
-          );
-          return resolveDispatcher().useEffect(create, deps);
-        };
-        exports.useEffectEvent = function(callback) {
-          return resolveDispatcher().useEffectEvent(callback);
-        };
-        exports.useId = function() {
-          return resolveDispatcher().useId();
-        };
-        exports.useImperativeHandle = function(ref, create, deps) {
-          return resolveDispatcher().useImperativeHandle(ref, create, deps);
-        };
-        exports.useInsertionEffect = function(create, deps) {
-          null == create && console.warn(
-            "React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callback to the hook?"
-          );
-          return resolveDispatcher().useInsertionEffect(create, deps);
-        };
-        exports.useLayoutEffect = function(create, deps) {
-          null == create && console.warn(
-            "React Hook useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"
-          );
-          return resolveDispatcher().useLayoutEffect(create, deps);
-        };
-        exports.useMemo = function(create, deps) {
-          return resolveDispatcher().useMemo(create, deps);
-        };
-        exports.useOptimistic = function(passthrough, reducer) {
-          return resolveDispatcher().useOptimistic(passthrough, reducer);
-        };
-        exports.useReducer = function(reducer, initialArg, init) {
-          return resolveDispatcher().useReducer(reducer, initialArg, init);
-        };
-        exports.useRef = function(initialValue) {
-          return resolveDispatcher().useRef(initialValue);
-        };
-        exports.useState = function(initialState) {
-          return resolveDispatcher().useState(initialState);
-        };
-        exports.useSyncExternalStore = function(subscribe, getSnapshot, getServerSnapshot) {
-          return resolveDispatcher().useSyncExternalStore(
-            subscribe,
-            getSnapshot,
-            getServerSnapshot
-          );
-        };
-        exports.useTransition = function() {
-          return resolveDispatcher().useTransition();
-        };
-        exports.version = "19.2.8";
-        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
-      })();
-    })(react_development, react_development.exports);
-    return react_development.exports;
+  function noteDroppedLinkMessage(data, why) {
+    if (typeof data !== "object" || data === null || !("type" in data) || data.type !== "link")
+      return;
+    const href = "href" in data ? data.href : void 0;
+    const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
+    noteFrameLink(shown, `not opened, ${why}`);
   }
-  var hasRequiredReact;
-  function requireReact() {
-    if (hasRequiredReact) return react.exports;
-    hasRequiredReact = 1;
-    if (process.env.NODE_ENV === "production") {
-      react.exports = requireReact_production();
-    } else {
-      react.exports = requireReact_development();
-    }
-    return react.exports;
-  }
-  requireReact();
-  const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
-  const appFollowReasonSchema = _enum([
-    "package-manager",
-    "own-window",
-    "installation",
-    "unpublished",
-    "policy",
-    "home-first"
-  ]);
-  const appFollowReportSchema = strictObject({
-    version: string().min(1).max(64),
-    step: appFollowStepSchema,
-    percent: number().min(0).max(100).optional(),
-    reason: appFollowReasonSchema.optional(),
-    /** The app's own words for what stopped it, said after the home's. */
-    problem: string().min(1).max(400).optional(),
+  en().localeError;
+  const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
+  const planItemSchema = strictObject({
+    /** What the item is, in a few words. */
+    label: string().min(1),
+    /** The step's own name in a word or two, under its dot on the summary, cut there when it does not fit; the dot shows the state. */
+    short: string().min(1),
+    state: planItemStateSchema
+  });
+  array(planItemSchema).min(1);
+  const taskPlanItemSchema = planItemSchema.extend({ since: number() });
+  const taskPlanSchema = object({
+    items: array(taskPlanItemSchema),
+    at: number()
+  });
+  const crewPictureRefSchema = object({
+    ref: string(),
+    mimeType: string()
+  });
+  object({
+    text: string(),
+    /** How many characters past the cut were left out. */
+    cut: number().int().nonnegative()
+  });
+  object({
+    mimeType: string(),
+    data: string()
+  });
+  const crewResultSchema = object({
+    /** Where the result sits in the crewmate's sessions, to read its whole text. */
+    ref: string(),
+    /** How many lines the whole result held. */
+    lines: number().int().nonnegative(),
+    /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
+    preview: string(),
+    error: boolean(),
+    pictures: array(crewPictureRefSchema)
+  });
+  const crewDiffLineSchema = object({
+    kind: _enum(["context", "removed", "added", "gap"]),
+    text: string()
+  });
+  const crewDiffSchema = object({
+    added: number().int().nonnegative(),
+    removed: number().int().nonnegative(),
+    lines: array(crewDiffLineSchema),
+    /** Lines past `CREW_DIFF_LINES_MAX`, left out. */
+    more: number().int().nonnegative()
+  });
+  const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
+  const line = { id: string(), at: number() };
+  const crewLineSchema = discriminatedUnion("kind", [
+    /** The brief the crewmate ran from, folded to one line. */
+    object({ kind: literal("brief"), ...line, text: string() }),
+    /** The crewmate's own words. */
+    object({ kind: literal("said"), ...line, text: string() }),
     /**
-     * On `waiting`: the row's Update was pressed, so it waits only for the
-     * words typed there to be sent, not for nobody to use the app.
+     * A call to a tool, in two lines: the tool, its target and the line the
+     * crewmate wrote to say what it does; then its result, folded. Null
+     * while the call has not answered.
      */
-    pressed: literal(true).optional()
+    object({
+      kind: literal("tool"),
+      ...line,
+      name: string(),
+      /** The call's main argument in one line: a path in the working copy, a command, a page. */
+      target: string(),
+      /** The one line the crewmate wrote with the call, or a plain reading when it wrote none. */
+      reading: string(),
+      result: crewResultSchema.nullable(),
+      diff: crewDiffSchema.optional()
+    }),
+    /** A line the crewmate was told, and by whom; queued until its session holds it. */
+    object({
+      kind: literal("sent"),
+      ...line,
+      from: crewSenderSchema,
+      text: string(),
+      queued: boolean(),
+      /** A queued line the task closed before any turn took it: it never reached the crewmate. */
+      undelivered: literal(true).optional(),
+      /** How the captain sent it: typed here, or replied under a card. */
+      via: _enum(["crewmate-tab", "thread", "other"]).optional(),
+      /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
+      sent: sentPicturesSchema.optional(),
+      /**
+       * The text files the captain sent with it, by name and size, and their
+       * words alone (`words`), which a view draws in place of `text`; `text`
+       * then names the files after those words, never their previews.
+       */
+      ...sentLineFields
+    }),
+    /** The plan it reported with a progress note. */
+    object({
+      kind: literal("plan"),
+      ...line,
+      text: string(),
+      items: array(object({ label: string(), state: planItemStateSchema }))
+    }),
+    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
+    /** A card it put up; its id when the call named one. */
+    object({
+      kind: literal("card"),
+      ...line,
+      title: string(),
+      cardId: string().nullable()
+    }),
+    /** The pull request it opened. */
+    object({ kind: literal("change"), ...line, title: string() }),
+    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
+    object({ kind: literal("compacted"), ...line }),
+    /** A turn the model could not finish, in its error's words. */
+    object({ kind: literal("failed"), ...line, text: string() })
+  ]);
+  const crewTranscriptSchema = object({
+    taskId: string(),
+    /** Lines before the first one carried, left out past `CREW_TRANSCRIPT_LINES_MAX`. */
+    earlier: number().int().nonnegative(),
+    lines: array(crewLineSchema),
+    /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
+    revision: string()
   });
-  strictObject({ deviceId: string().min(1).max(64) });
-  const AWAKE_SAYS = ["keep", "sleep", "usual"];
-  const awakeSaySchema = _enum(AWAKE_SAYS);
-  const awakePowerSchema = _enum(["plugged", "battery"]);
-  const AWAKE_DIRECTION_MAX = 500;
-  const awakeRuleSchema = strictObject({
-    plugged: awakeSaySchema,
-    battery: awakeSaySchema,
-    /** The standing direction that decided, whole or cut to its first words. */
-    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  const crewTranscriptHeldSchema = object({
+    taskId: string(),
+    revision: string(),
+    unchanged: literal(true)
   });
-  const awakeLineSchema = strictObject({
-    keeps: boolean(),
-    power: awakePowerSchema,
-    can: boolean(),
-    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  const crewTranscriptTailSchema = object({
+    taskId: string(),
+    base: string(),
+    earlier: number().int().nonnegative(),
+    from: number().int().nonnegative(),
+    lines: array(crewLineSchema),
+    revision: string()
   });
-  strictObject({
-    power: awakePowerSchema,
-    can: boolean()
+  union([
+    crewTranscriptTailSchema,
+    crewTranscriptSchema,
+    crewTranscriptHeldSchema
+  ]);
+  const transcriptHeld = (read) => typeof read === "object" && read !== null && read.unchanged === true;
+  const transcriptTail = (read) => typeof read === "object" && read !== null && typeof read.from === "number";
+  function withTail(held, tail) {
+    const shift = tail.earlier - held.earlier;
+    if (tail.taskId !== held.taskId || tail.base !== held.revision || shift < 0 || shift + tail.from > held.lines.length)
+      return null;
+    return {
+      taskId: tail.taskId,
+      earlier: tail.earlier,
+      lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
+      revision: tail.revision
+    };
+  }
+  function transcriptAfter(held, read) {
+    if (transcriptHeld(read)) return read.revision === held.revision ? held : null;
+    if (transcriptTail(read)) return withTail(held, read);
+    return read;
+  }
+  object({
+    taskId: string(),
+    /** What it is writing now. */
+    text: string(),
+    /** When its running turn began; null while none runs. */
+    since: number().nullable()
   });
-  const AWAKE_ORDER = "inf:computer:awake";
-  ({
-    [AWAKE_ORDER]: {
-      request: tuple([awakeRuleSchema])
-    }
-  });
-  const buildIdentitySchema = object({
-    /** The commit the build was made from: a release's source index's, or a source run's. */
-    commit: string().regex(/^[a-f0-9]{40,64}$/).optional(),
-    /** True for a run from source: absent for an installed release. */
-    source: literal(true).optional()
-  });
+  union([
+    object({ ok: literal(true) }),
+    object({ ok: literal(false), text: string() })
+  ]);
   const HERE = {
     this: "this computer"
   };
@@ -316250,6 +314961,61 @@ ${FRAME_KEYBOARD_SCRIPT}
     [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
     "g"
   );
+  const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
+  const appFollowReasonSchema = _enum([
+    "package-manager",
+    "own-window",
+    "installation",
+    "unpublished",
+    "policy",
+    "home-first"
+  ]);
+  const appFollowReportSchema = strictObject({
+    version: string().min(1).max(64),
+    step: appFollowStepSchema,
+    percent: number().min(0).max(100).optional(),
+    reason: appFollowReasonSchema.optional(),
+    /** The app's own words for what stopped it, said after the home's. */
+    problem: string().min(1).max(400).optional(),
+    /**
+     * On `waiting`: the row's Update was pressed, so it waits only for the
+     * words typed there to be sent, not for nobody to use the app.
+     */
+    pressed: literal(true).optional()
+  });
+  strictObject({ deviceId: string().min(1).max(64) });
+  const AWAKE_SAYS = ["keep", "sleep", "usual"];
+  const awakeSaySchema = _enum(AWAKE_SAYS);
+  const awakePowerSchema = _enum(["plugged", "battery"]);
+  const AWAKE_DIRECTION_MAX = 500;
+  const awakeRuleSchema = strictObject({
+    plugged: awakeSaySchema,
+    battery: awakeSaySchema,
+    /** The standing direction that decided, whole or cut to its first words. */
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  const awakeLineSchema = strictObject({
+    keeps: boolean(),
+    power: awakePowerSchema,
+    can: boolean(),
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  strictObject({
+    power: awakePowerSchema,
+    can: boolean()
+  });
+  const AWAKE_ORDER = "inf:computer:awake";
+  ({
+    [AWAKE_ORDER]: {
+      request: tuple([awakeRuleSchema])
+    }
+  });
+  const buildIdentitySchema = object({
+    /** The commit the build was made from: a release's source index's, or a source run's. */
+    commit: string().regex(/^[a-f0-9]{40,64}$/).optional(),
+    /** True for a run from source: absent for an installed release. */
+    source: literal(true).optional()
+  });
   const hostLabel = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
   const HOST_NAME = new RegExp(`^(?=.{1,253}$)${hostLabel}(?:\\.${hostLabel})*$`, "i");
   const IPV6 = /^[0-9a-f:.]{2,45}$/i;
@@ -317272,233 +316038,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Whether the first mate's computer's System resource scheduler is on (`load-scheduler.md`). */
     scheduler: boolean().optional()
   });
-  const PRIVATE_HIGHLIGHT = "inf-private";
-  const found = /* @__PURE__ */ new Map();
-  const revealed = /* @__PURE__ */ new Set();
-  const pagesShowing = /* @__PURE__ */ new Set();
-  let anyShown = false;
-  const listeners = /* @__PURE__ */ new Set();
-  function told() {
-    for (const listener of listeners) listener();
-  }
-  function paint() {
-    const highlights = globalThis.CSS?.highlights;
-    if (!highlights) return;
-    const bars = new Highlight();
-    for (const [node2, details] of found) {
-      if (!node2.isConnected) {
-        found.delete(node2);
-        continue;
-      }
-      for (const detail of details) if (!revealed.has(detail.text)) bars.add(detail.range);
-    }
-    bars.priority = 2;
-    highlights.set(PRIVATE_HIGHLIGHT, bars);
-    noteShown();
-  }
-  function noteShown() {
-    const now = pagesShowing.size > 0 || shownDrawn();
-    if (now === anyShown) return;
-    anyShown = now;
-    told();
-  }
-  function pageShowsPrivate(document2, showing) {
-    if (showing) pagesShowing.add(document2);
-    else pagesShowing.delete(document2);
-    noteShown();
-  }
-  function hideShownPrivate() {
-    revealed.clear();
-    pagesShowing.clear();
-    paint();
-    told();
-  }
-  function shownDrawn() {
-    for (const [node2, details] of found)
-      if (node2.isConnected) {
-        for (const detail of details) if (revealed.has(detail.text)) return true;
-      }
-    return false;
-  }
-  function noteFrameLink(href, what) {
-    console.info(`[infinitary] link ${href}: ${what}`);
-  }
-  function noteDroppedLinkMessage(data, why) {
-    if (typeof data !== "object" || data === null || !("type" in data) || data.type !== "link")
-      return;
-    const href = "href" in data ? data.href : void 0;
-    const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
-    noteFrameLink(shown, `not opened, ${why}`);
-  }
-  en().localeError;
-  const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
-  const planItemSchema = strictObject({
-    /** What the item is, in a few words. */
-    label: string().min(1),
-    /** The step's own name in a word or two, under its dot on the summary, cut there when it does not fit; the dot shows the state. */
-    short: string().min(1),
-    state: planItemStateSchema
-  });
-  array(planItemSchema).min(1);
-  const taskPlanItemSchema = planItemSchema.extend({ since: number() });
-  const taskPlanSchema = object({
-    items: array(taskPlanItemSchema),
-    at: number()
-  });
-  const crewPictureRefSchema = object({
-    ref: string(),
-    mimeType: string()
-  });
-  object({
-    text: string(),
-    /** How many characters past the cut were left out. */
-    cut: number().int().nonnegative()
-  });
-  object({
-    mimeType: string(),
-    data: string()
-  });
-  const crewResultSchema = object({
-    /** Where the result sits in the crewmate's sessions, to read its whole text. */
-    ref: string(),
-    /** How many lines the whole result held. */
-    lines: number().int().nonnegative(),
-    /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
-    preview: string(),
-    error: boolean(),
-    pictures: array(crewPictureRefSchema)
-  });
-  const crewDiffLineSchema = object({
-    kind: _enum(["context", "removed", "added", "gap"]),
-    text: string()
-  });
-  const crewDiffSchema = object({
-    added: number().int().nonnegative(),
-    removed: number().int().nonnegative(),
-    lines: array(crewDiffLineSchema),
-    /** Lines past `CREW_DIFF_LINES_MAX`, left out. */
-    more: number().int().nonnegative()
-  });
-  const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
-  const line = { id: string(), at: number() };
-  const crewLineSchema = discriminatedUnion("kind", [
-    /** The brief the crewmate ran from, folded to one line. */
-    object({ kind: literal("brief"), ...line, text: string() }),
-    /** The crewmate's own words. */
-    object({ kind: literal("said"), ...line, text: string() }),
-    /**
-     * A call to a tool, in two lines: the tool, its target and the line the
-     * crewmate wrote to say what it does; then its result, folded. Null
-     * while the call has not answered.
-     */
-    object({
-      kind: literal("tool"),
-      ...line,
-      name: string(),
-      /** The call's main argument in one line: a path in the working copy, a command, a page. */
-      target: string(),
-      /** The one line the crewmate wrote with the call, or a plain reading when it wrote none. */
-      reading: string(),
-      result: crewResultSchema.nullable(),
-      diff: crewDiffSchema.optional()
-    }),
-    /** A line the crewmate was told, and by whom; queued until its session holds it. */
-    object({
-      kind: literal("sent"),
-      ...line,
-      from: crewSenderSchema,
-      text: string(),
-      queued: boolean(),
-      /** A queued line the task closed before any turn took it: it never reached the crewmate. */
-      undelivered: literal(true).optional(),
-      /** How the captain sent it: typed here, or replied under a card. */
-      via: _enum(["crewmate-tab", "thread", "other"]).optional(),
-      /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
-      sent: sentPicturesSchema.optional(),
-      /**
-       * The text files the captain sent with it, by name and size, and their
-       * words alone (`words`), which a view draws in place of `text`; `text`
-       * then names the files after those words, never their previews.
-       */
-      ...sentLineFields
-    }),
-    /** The plan it reported with a progress note. */
-    object({
-      kind: literal("plan"),
-      ...line,
-      text: string(),
-      items: array(object({ label: string(), state: planItemStateSchema }))
-    }),
-    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
-    /** A card it put up; its id when the call named one. */
-    object({
-      kind: literal("card"),
-      ...line,
-      title: string(),
-      cardId: string().nullable()
-    }),
-    /** The pull request it opened. */
-    object({ kind: literal("change"), ...line, title: string() }),
-    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
-    object({ kind: literal("compacted"), ...line }),
-    /** A turn the model could not finish, in its error's words. */
-    object({ kind: literal("failed"), ...line, text: string() })
-  ]);
-  const crewTranscriptSchema = object({
-    taskId: string(),
-    /** Lines before the first one carried, left out past `CREW_TRANSCRIPT_LINES_MAX`. */
-    earlier: number().int().nonnegative(),
-    lines: array(crewLineSchema),
-    /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
-    revision: string()
-  });
-  const crewTranscriptHeldSchema = object({
-    taskId: string(),
-    revision: string(),
-    unchanged: literal(true)
-  });
-  const crewTranscriptTailSchema = object({
-    taskId: string(),
-    base: string(),
-    earlier: number().int().nonnegative(),
-    from: number().int().nonnegative(),
-    lines: array(crewLineSchema),
-    revision: string()
-  });
-  union([
-    crewTranscriptTailSchema,
-    crewTranscriptSchema,
-    crewTranscriptHeldSchema
-  ]);
-  const transcriptHeld = (read) => typeof read === "object" && read !== null && read.unchanged === true;
-  const transcriptTail = (read) => typeof read === "object" && read !== null && typeof read.from === "number";
-  function withTail(held, tail) {
-    const shift = tail.earlier - held.earlier;
-    if (tail.taskId !== held.taskId || tail.base !== held.revision || shift < 0 || shift + tail.from > held.lines.length)
-      return null;
-    return {
-      taskId: tail.taskId,
-      earlier: tail.earlier,
-      lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
-      revision: tail.revision
-    };
-  }
-  function transcriptAfter(held, read) {
-    if (transcriptHeld(read)) return read.revision === held.revision ? held : null;
-    if (transcriptTail(read)) return withTail(held, read);
-    return read;
-  }
-  object({
-    taskId: string(),
-    /** What it is writing now. */
-    text: string(),
-    /** When its running turn began; null while none runs. */
-    since: number().nullable()
-  });
-  union([
-    object({ ok: literal(true) }),
-    object({ ok: literal(false), text: string() })
-  ]);
   const USE_ON_MAX = 200;
   const useOnSchema = array(string().min(1).max(128)).min(1).max(USE_ON_MAX);
   const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
@@ -327949,7 +326488,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         case "ready":
           if (message.document && this.retiredDocuments.has(message.document)) return;
           if (this.documentId !== message.document) {
-            if (this.documentId !== void 0) pageShowsPrivate(this.documentId, false);
+            if (this.documentId !== void 0) this.spec.onPrivateShown?.(this.documentId, false);
             this.retireDocument();
             this.spec.form?.onDocumentChange?.();
           }
@@ -328086,12 +326625,12 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.pressed += 1;
           this.spec.onPressed?.();
           return;
-        // The window's Esc hides a page's shown details too (app/privateOnScreen.ts).
         case "private-shown":
-          if (message.document === this.documentId) pageShowsPrivate(message.document, message.shown);
+          if (message.document === this.documentId)
+            this.spec.onPrivateShown?.(message.document, message.shown);
           return;
         case "private-hide":
-          if (message.document === this.documentId) hideShownPrivate();
+          if (message.document === this.documentId) this.spec.onPrivateHide?.();
           return;
         case "key":
           if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -328438,7 +326977,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (this.documentId !== void 0) {
         this.spec.onTyping?.(void 0);
         this.spec.onAsking?.(void 0);
-        pageShowsPrivate(this.documentId, false);
+        this.spec.onPrivateShown?.(this.documentId, false);
       }
       this.revealing?.resolve(void 0);
       this.questioning?.resolve(void 0);

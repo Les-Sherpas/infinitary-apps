@@ -376,8 +376,10 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     // Command search turns it off and on too.
     await runFromSearch(app, page, "private.toggle");
     await expect.poll(async () => (await windowBars(page)).barred).toEqual([]);
+    await expect.poll(async () => (await pageBars(page)).barred).toEqual([]);
     await runFromSearch(app, page, "private.toggle");
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
 
     // A side panel's page hides its own.
     await expandDock(page, "activity");
@@ -397,8 +399,20 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await regionShot(row, picture("after-general.png"));
     await pressKey(row.getByRole("switch"), " ");
     await expect(row.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+    // The switch shows the details in the window and the card's page, and hides them again.
+    await pressKey(row.getByRole("switch"), "Escape");
+    await showCard(page, TITLE);
+    await expect.poll(async () => (await windowBars(page)).barred).toEqual([]);
+    await expect.poll(async () => (await pageBars(page)).barred).toEqual([]);
+    await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
     await pressKey(row.getByRole("switch"), " ");
     await expect(row.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+    await pressKey(row.getByRole("switch"), "Escape");
+    await showCard(page, TITLE);
+    await expect.poll(async () => (await pageBars(page)).barred).not.toEqual([]);
+    await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+    await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
 
     // Two accounts named by their emails read as Email 1 and Email 2, and say the real words to a screen reader.
     await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
