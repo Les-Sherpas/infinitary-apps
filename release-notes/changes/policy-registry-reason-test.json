@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "policy-registry-reason-test",
+      "reason": "Test-only: the Windows registry test of the administrator policy reader now expects the reason an unreadable key carries, not policy with the key at fault or refused, as the Mac profile test already does; the app is unchanged."
+    }
+  ]
+}
