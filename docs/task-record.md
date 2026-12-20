@@ -425,6 +425,7 @@ Activity keeps the existing condensed event rows, interleaves card evidence, thr
 The displayed author distinguishes the captain, agents, the app and a card script; an unknown time says Undated.
 A historical offer opens its retained words, never the latest card body, and historical actions have no live controls.
 A card that left the stage reads how it ended, as its past card's line says it, then its author's note; the reading carries that ending's fact beside its English (`textSaid`), which the window words in its own language while agents read the typed exit (docs/i18n.md, "Saved facts").
+An entry's summary and who recorded it read in the window's language, such as a card's offer, its waiting and how it closed, while agents read the same entry in English; the reading carries the summary's fact beside the English (`summarySaid`, docs/i18n.md, "Saved facts").
 Revised briefs, conversation observations and script choices lead with plain text; where the source carries raw data, `TimelineReading.details` keeps it in a further keyboard-reachable disclosure.
 A closing question answer or operation result takes precedence over its status source's shorter text when no report already carries that outcome.
 An unavailable source is explicit; opening history grants nothing, changes no permission and repeats no effect.

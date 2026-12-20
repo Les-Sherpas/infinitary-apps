@@ -8061,6 +8061,33 @@ public enum PhoneMessages {
     public static func `terminalStepNotRun`() -> String { PhoneWords.format("terminalStepNotRun", []) }
     public static func `terminalStepPress`() -> String { PhoneWords.format("terminalStepPress", []) }
     public static func `terminalStepVersion`(`version`: String) -> String { PhoneWords.format("terminalStepVersion", [`version`]) }
+    public static func `timelineActorApp`() -> String { PhoneWords.format("timelineActorApp", []) }
+    public static func `timelineActorCaptain`() -> String { PhoneWords.format("timelineActorCaptain", []) }
+    public static func `timelineActorCardScript`() -> String { PhoneWords.format("timelineActorCardScript", []) }
+    public static func `timelineActorCrewmate`() -> String { PhoneWords.format("timelineActorCrewmate", []) }
+    public static func `timelineActorFirstmate`() -> String { PhoneWords.format("timelineActorFirstmate", []) }
+    public static func `timelineActorUnknown`() -> String { PhoneWords.format("timelineActorUnknown", []) }
+    public static func `timelineBriefRevised`() -> String { PhoneWords.format("timelineBriefRevised", []) }
+    public static func `timelineCardEffectCompleted`() -> String { PhoneWords.format("timelineCardEffectCompleted", []) }
+    public static func `timelineCardEffectFailed`() -> String { PhoneWords.format("timelineCardEffectFailed", []) }
+    public static func `timelineCardEffectQueued`() -> String { PhoneWords.format("timelineCardEffectQueued", []) }
+    public static func `timelineCardEffectRefused`() -> String { PhoneWords.format("timelineCardEffectRefused", []) }
+    public static func `timelineCardLine`(`title`: String) -> String { PhoneWords.format("timelineCardLine", [`title`]) }
+    public static func `timelineCardLineUntitled`() -> String { PhoneWords.format("timelineCardLineUntitled", []) }
+    public static func `timelineCardOffer`(`title`: String) -> String { PhoneWords.format("timelineCardOffer", [`title`]) }
+    public static func `timelineCardOnStage`(`title`: String) -> String { PhoneWords.format("timelineCardOnStage", [`title`]) }
+    public static func `timelineCardOnStageUntitled`() -> String { PhoneWords.format("timelineCardOnStageUntitled", []) }
+    public static func `timelineCardSaid`(`title`: String, `what`: String) -> String { PhoneWords.format("timelineCardSaid", [`title`, `what`]) }
+    public static func `timelineCardSaidUntitled`(`what`: String) -> String { PhoneWords.format("timelineCardSaidUntitled", [`what`]) }
+    public static func `timelineCardSeen`(`title`: String) -> String { PhoneWords.format("timelineCardSeen", [`title`]) }
+    public static func `timelineCardSeenUntitled`() -> String { PhoneWords.format("timelineCardSeenUntitled", []) }
+    public static func `timelineCardWaiting`(`title`: String) -> String { PhoneWords.format("timelineCardWaiting", [`title`]) }
+    public static func `timelineCardWaitingUntitled`() -> String { PhoneWords.format("timelineCardWaitingUntitled", []) }
+    public static func `timelineConversationDetails`() -> String { PhoneWords.format("timelineConversationDetails", []) }
+    public static func `timelineConversationMoved`() -> String { PhoneWords.format("timelineConversationMoved", []) }
+    public static func `timelineConversationRecorded`() -> String { PhoneWords.format("timelineConversationRecorded", []) }
+    public static func `timelineConversationResumed`() -> String { PhoneWords.format("timelineConversationResumed", []) }
+    public static func `timelineConversationStarted`() -> String { PhoneWords.format("timelineConversationStarted", []) }
     public static func `trayOpen`() -> String { PhoneWords.format("trayOpen", []) }
     public static func `trayQuit`() -> String { PhoneWords.format("trayQuit", []) }
     public static func `uiButtonPending`() -> String { PhoneWords.format("uiButtonPending", []) }
@@ -16462,6 +16489,33 @@ extension PhoneWords {
         "terminalStepNotRun": [],
         "terminalStepPress": [],
         "terminalStepVersion": ["version"],
+        "timelineActorApp": [],
+        "timelineActorCaptain": [],
+        "timelineActorCardScript": [],
+        "timelineActorCrewmate": [],
+        "timelineActorFirstmate": [],
+        "timelineActorUnknown": [],
+        "timelineBriefRevised": [],
+        "timelineCardEffectCompleted": [],
+        "timelineCardEffectFailed": [],
+        "timelineCardEffectQueued": [],
+        "timelineCardEffectRefused": [],
+        "timelineCardLine": ["title"],
+        "timelineCardLineUntitled": [],
+        "timelineCardOffer": ["title"],
+        "timelineCardOnStage": ["title"],
+        "timelineCardOnStageUntitled": [],
+        "timelineCardSaid": ["title", "what"],
+        "timelineCardSaidUntitled": ["what"],
+        "timelineCardSeen": ["title"],
+        "timelineCardSeenUntitled": [],
+        "timelineCardWaiting": ["title"],
+        "timelineCardWaitingUntitled": [],
+        "timelineConversationDetails": [],
+        "timelineConversationMoved": [],
+        "timelineConversationRecorded": [],
+        "timelineConversationResumed": [],
+        "timelineConversationStarted": [],
         "trayOpen": [],
         "trayQuit": [],
         "uiButtonPending": [],

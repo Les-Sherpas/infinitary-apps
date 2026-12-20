@@ -164,6 +164,17 @@ export type TimelineEntry = z.infer<typeof timelineEntrySchema>;
 /** A read-only plain reading with exact retained details, not a live card or action to run. */
 export const timelineReadingSchema = z.object({
   entry: timelineEntrySchema,
+  /**
+   * The fact the entry's summary was worded from (docs/i18n.md, "Saved
+   * facts"), such as a card's offer or how it ended, which a window words in
+   * its own language and cuts to one line as the summary is. Its English
+   * fills a card's title or label with the fact its body saved those words
+   * from, where it saved one. The entry, as agents read it, keeps the
+   * English. Absent where the summary is a record's own words, and from an
+   * older home.
+   */
+  summarySaid: saidSchema.optional(),
+  /** Who recorded it, in English; a window words it again from `entry.actor`. */
   actorLabel: z.string(),
   /** A folded Activity parent, for presentation only, never a claimed cause. */
   activityRowId: z.number().int().optional(),
