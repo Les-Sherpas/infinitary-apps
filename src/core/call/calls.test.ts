@@ -1,5 +1,6 @@
 import { type Card, cardSchema } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
+import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
 import {
   type CallLive,
@@ -13,6 +14,7 @@ import { CardDrafts } from "../orchestrator/cardDrafts";
 import {
   cardChangedResult,
   cardPressedResult,
+  coversEarlier,
   MOVE_UNANSWERED_RESULT,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
@@ -390,6 +392,98 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  // INF-15560: "show me the next important card" reached the first mate as "Show me the next.",
+  // and the captain chose to replace the cut-off row with the whole request.
+  it("sends words that finish the voice's last request as that message's replacement, and speaks one result for both", async () => {
+    const callId = await startCall();
+    const first = standIn.askForWork("Show me the next.");
+    await until(() => asked[0], "the first part reaching the first mate");
+    broadcast({ type: "user_turn", text: "Show me the next.", spoken: true, askId: "ask-1" });
+    const whole = standIn.askForWork("Show me the next important card.", true);
+
+    const turn = await until(() => asked[1], "the whole request reaching the first mate");
+    expect(turn).toMatchObject({
+      text: "Show me the next important card.",
+      spoken: true,
+      replaces: "ask-1",
+    });
+    broadcast({
+      type: "user_turn",
+      text: "Show me the next important card.",
+      spoken: true,
+      askId: "ask-2",
+    });
+    // The first part was withdrawn unread: its typed line answers no request.
+    broadcast({
+      type: "firstmate_reply",
+      text: m.shellLastTurnRevertedUnread(),
+      eligibility: "completed",
+      withdrawn: true,
+      askId: "ask-1",
+    });
+    broadcast({ type: "firstmate_reply", text: "The next card is in front.", askId: "ask-2" });
+    const outputs = () =>
+      standIn.received.flatMap((message) =>
+        message.type === "conversation.item.create" &&
+        (message.item as { type: string }).type === "function_call_output"
+          ? [message.item]
+          : [],
+      );
+    await until(() => outputs().length === 2, "both requests' results");
+    expect(outputs()).toEqual([
+      {
+        type: "function_call_output",
+        call_id: first,
+        output: coversEarlier("The next card is in front."),
+      },
+      { type: "function_call_output", call_id: whole, output: "The next card is in front." },
+    ]);
+    expect(spokenAnswers).toEqual([["ask-1", "ask-2"]]);
+    calls.end(callId);
+  });
+
+  it("replaces only a message this call's voice asked for, and only when the voice says so", async () => {
+    const earlier = await startCall();
+    standIn.askForWork("Show me the board.");
+    await until(() => asked[0], "the earlier call's request reaching the first mate");
+    calls.end(earlier);
+
+    const callId = await startCall();
+    standIn.askForWork("Show me the next important card.", true);
+    await until(() => asked[1], "the call's first request reaching the first mate");
+    standIn.askForWork("Start the release.");
+    await until(() => asked[2], "a new request reaching the first mate");
+
+    expect(asked.map((turn) => turn.replaces)).toEqual([undefined, undefined, undefined]);
+    calls.end(callId);
+  });
+
+  // INF-15560: on the call replay, Grok Voice flagged this new request as finishing the
+  // answered question before it, which would take that question back.
+  it("replaces no message the first mate already answered, though the voice says the request finishes it", async () => {
+    const callId = await startCall();
+    standIn.askForWork("Who's working on dark mode?");
+    await until(() => asked[0], "the question reaching the first mate");
+    broadcast({
+      type: "user_turn",
+      text: "Who's working on dark mode?",
+      spoken: true,
+      askId: "ask-1",
+    });
+    broadcast({
+      type: "firstmate_reply",
+      text: "Nobody yet; dark mode is still queued.",
+      askId: "ask-1",
+    });
+    await until(() => spokenAnswers[0], "the question's answer going to the voice");
+    standIn.askForWork("Move the dark mode task to the top of the list.", true);
+
+    const turn = await until(() => asked[1], "the new request reaching the first mate");
+    expect(turn.text).toBe("Move the dark mode task to the top of the list.");
+    expect(turn.replaces).toBeUndefined();
+    calls.end(callId);
+  });
+
   it("carries the captain's speech to the voice and the voice's speech to the window", async () => {
     const callId = await startCall();
     const pcm = Buffer.from([1, 0, 2, 0, 3, 0]).toString("base64");
@@ -635,6 +729,24 @@ describe("a call's moves on the card stack", () => {
     expect(await until(() => resultOf(press), "the move's result")).toBe(
       "Nothing moved: No card is put aside. Say so in a few words.",
     );
+    calls.end(callId);
+  });
+
+  // INF-15560: on a desktop call "Show me the next" can be a press, and a voice that then sends
+  // "Show me the next important card" flagged as finishing its last request must not take back
+  // the earlier, unanswered question.
+  it("replaces no earlier message with a flagged request said after a press", async () => {
+    const callId = await startMovingCall();
+    standIn.askForWork("What's waiting on me?");
+    await until(() => asked[0], "the question reaching the first mate");
+    broadcast({ type: "user_turn", text: "What's waiting on me?", spoken: true, askId: "ask-1" });
+    standIn.press("cards.next");
+    await until(() => movesHeard()[0], "the move pushed to the window");
+    standIn.askForWork("Show me the next important card.", true);
+
+    const turn = await until(() => asked[1], "the flagged request reaching the first mate");
+    expect(turn.text).toBe("Show me the next important card.");
+    expect(turn.replaces).toBeUndefined();
     calls.end(callId);
   });
 
