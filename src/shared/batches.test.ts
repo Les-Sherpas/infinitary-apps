@@ -10,7 +10,7 @@ import {
   stateFull,
   stateShort,
   toneOf,
-  waitFull,
+  waitCells,
 } from "../../resources/runbooks/batches/panel/words";
 import {
   type BatchHoldFacts,
@@ -875,7 +875,7 @@ describe("the Batches panel's waiting counts", () => {
 });
 
 // Intent: the captain's ask "usually the waiting batch should show how many fits" (INF-11973):
-// while the batch ahead is stale, each change says what it waits for in full, and the count names
+// while the batch ahead is stale, each change says what it waits for, and the count names
 // that batch's repair while it is held, or its next combine while it is not.
 describe("the line behind a stale batch", () => {
   const open: NonNullable<PanelBatchRepo["open"]> = {
@@ -924,14 +924,16 @@ describe("the line behind a stale batch", () => {
       { ...waiting, taskId: "t-2", practiceWaitsBatch: true },
     ];
     expect(practiceSummary(repo({ line }))).toEqual(["2 wait for #1142’s repair"]);
-    expect(waitFull(repo({ line }), line[0] as (typeof line)[number])).toBe(
-      "Waits for #1142’s repair before it is checked for the next batch",
-    );
+    expect(waitCells(repo({ line }), line[0] as (typeof line)[number])).toMatchObject({
+      state: "Waits for #1142’s repair",
+      joins: "Once checked",
+    });
     const combining = repo({ line, open: { ...open, hold: null } });
     expect(practiceSummary(combining)).toEqual(["2 wait for #1142 to combine again"]);
-    expect(waitFull(combining, line[0] as (typeof line)[number])).toBe(
-      "Waits for #1142 to combine again before it is checked for the next batch",
-    );
+    expect(waitCells(combining, line[0] as (typeof line)[number])).toMatchObject({
+      state: "Waits for #1142 to combine again",
+      joins: "Once checked",
+    });
   });
 
   it("counts a change as not checked yet while the batch has no number to name", () => {
@@ -947,9 +949,10 @@ describe("the line behind a stale batch", () => {
       "1 clashes",
       "on early run",
     ]);
-    expect(waitFull(repo({ line }), line[0] as (typeof line)[number])).toBe(
-      "Clashes on the early run of #1142; told to rebuild once that run becomes the batch’s version",
-    );
+    expect(waitCells(repo({ line }), line[0] as (typeof line)[number])).toMatchObject({
+      state: "Clashes on #1142’s early run",
+      joins: "Once rebuilt",
+    });
   });
 });
 
@@ -980,12 +983,16 @@ describe("why a part built on another change waits, in the details card", () => 
   };
 
   it("names the change practice skipped it for", () => {
-    expect(waitFull(repo, { ...part, practiceWaitsKey: "INF-10842" })).toBe(
-      "Waits for INF-10842 before it is checked for the next batch",
-    );
+    expect(waitCells(repo, { ...part, practiceWaitsKey: "INF-10842" })).toMatchObject({
+      state: "Waits for INF-10842",
+      joins: "Once checked",
+    });
   });
 
   it("goes right behind the change it is built on before practice reads it", () => {
-    expect(waitFull(repo, part)).toBe("Goes right behind INF-10842, which it is built on");
+    expect(waitCells(repo, part)).toMatchObject({
+      state: "Not checked yet",
+      joins: "Right behind INF-10842",
+    });
   });
 });

@@ -1463,8 +1463,8 @@ test("a waiting part whose base is out of line reads as waiting for that change"
     const details = shownPanelCardBody(page, PANEL, "details");
     await expect(
       details
-        .locator("[data-batches-details-line] li")
-        .filter({ hasText: words.batchesPanelWaitsBase({ key: base }) }),
+        .locator('[data-batches-details-line] tr[data-batches-details-state="waits-for"]')
+        .filter({ hasText: words.batchesPanelChangeWaitsFor({ key: base }) }),
     ).toHaveCount(1, { timeout: 30_000 });
     if (evidence)
       await regionShot(
@@ -1512,8 +1512,10 @@ test("a stacked change approved before the change it is stacked on fits right be
     await panelHeaderButton(page, PANEL, "open").click();
     const details = shownPanelCardBody(page, PANEL, "details");
     await expect(
-      details.locator("[data-batches-details-line] li").filter({ hasText: keys.units ?? "" }),
-    ).toContainText(words.batchesPanelWaitsFitsAfter({ key: keys.parser }), { timeout: 30_000 });
+      details
+        .locator('[data-batches-details-line] tr[data-batches-details-state="fits"]')
+        .filter({ hasText: keys.units ?? "" }),
+    ).toContainText(words.batchesPanelJoinsBehind({ key: keys.parser }), { timeout: 30_000 });
     if (evidence)
       await regionShot(
         details.locator("[data-batches-details-line]"),
@@ -1562,9 +1564,13 @@ test("a stacked change whose base task is out of line reads as waiting for that 
     }
     await panelHeaderButton(page, PANEL, "open").click();
     const details = shownPanelCardBody(page, PANEL, "details");
-    await expect(
-      details.locator("[data-batches-details-line] li").filter({ hasText: keys.units ?? "" }),
-    ).toContainText(words.batchesPanelWaitsBase({ key: dates }), { timeout: 30_000 });
+    const units = details
+      .locator('[data-batches-details-line] tr[data-batches-details-state="waits-for"]')
+      .filter({ hasText: keys.units ?? "" });
+    await expect(units).toContainText(words.batchesPanelChangeWaitsFor({ key: dates }), {
+      timeout: 30_000,
+    });
+    await expect(units).toContainText(words.batchesPanelJoinsChecked());
     if (evidence)
       await regionShot(
         details.locator("[data-batches-details-line]"),
@@ -1609,8 +1615,8 @@ test("a mouse press on Resume or Start now counts after command search closes ba
     // nothing. Every press waits for it.
     await expect(
       details
-        .locator("[data-batches-details-line] li")
-        .filter({ hasText: words.batchesPanelWaitsFits() }),
+        .locator('[data-batches-details-line] tr[data-batches-details-state="fits"]')
+        .filter({ hasText: words.batchesPanelChangeFits() }),
     ).toHaveCount(3, { timeout: 30_000 });
     // A heading in the details card: a press there focuses the card and runs nothing.
     const card = details.locator("[data-batches-details] h3").first();
