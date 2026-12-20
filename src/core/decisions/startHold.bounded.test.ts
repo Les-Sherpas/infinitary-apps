@@ -1,11 +1,14 @@
 /**
  * INF-15301's approved plan, part start-merge-setting, the captain's pick
- * "Set at start; only a named exception or risk rule holds it": a task the
- * first mate set at its start to merge by itself under one direction merges
- * on its own unless that direction no longer stands as cited, its kept risk
- * reading is missing or unsure, the change's declared ratings fall outside
- * its merge rule or inside its ask rule, or the merge question answered ask
- * naming it. An unsure, none, abstained or failed answer still merges.
+ * "Set at start; only a named exception or risk rule holds it": the merge
+ * offer's hold decision for a task the first mate set at its start to merge
+ * by itself under one direction. The offer holds when that direction no
+ * longer stands as cited, its kept risk reading is missing or unsure, the
+ * change's declared ratings fall outside its merge rule or inside its ask
+ * rule, or the merge question answered ask naming it; an unsure, none,
+ * abstained or failed answer, or an ask naming another direction, holds
+ * nothing. The gate, the batch and the dispatch read the decision through
+ * `answerAsks`, which settleOwners.startSetMerge.test.ts drives end to end.
  *
  * A bounded check: every declared rating on every dimension (3^7, and none
  * declared), every reading the reading question can keep or not keep, every

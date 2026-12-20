@@ -9,11 +9,12 @@ What changed for the first mate:
 - A new top-level parameter, `direction_item`, names the item of a numbered direction that names the task's kind; the task's policy keeps the direction, its revision and the item, and the merge lines name them.
 - `spawn_crewmate`'s `direction` description says `autonomy_ask` true takes a direction only as `update_task`'s says, with its own `direction_item`; otherwise `autonomy_ask` stays for the captain's own words for the task.
 - The two refusals that turned such an edit away now say what passes: a task that has not started and a heard direction naming its kind with autonomy on. Setting it on a started task is refused in words saying only the captain's own words for that task set it then.
+- The captain-start, queued and ready-start wakes, which tell the first mate to apply standing directions with `update_task`, now say merging is set when the merge use is off, or while it is on only from a heard direction naming the task's kind, with `direction_item`, in place of "merging only when the merge decision use is off".
 
 What changed for the crew: a task set this way is told, in its brief and on restart, which direction and item set it, to declare `asks_first` citing it when its finished change falls under an exception the direction names, and that the app also holds the card when that direction's risk rule or the merge offer says to ask.
 
-Homes: `update_task`'s `direction` and `direction_item` descriptions (the rule), `spawn_crewmate`'s `direction` and `direction_item` descriptions (pointing at it), the two refusals in `src/core/orchestrator/firstmateTaskTools.ts` and `firstmateTools.ts`, and the builder's brief for the crew's line.
-The descriptions grow by about 180 tokens of fixed context (characters / 4).
+Homes: the three start wakes (`src/core/orchestrator/startWakes.ts`, pointing at the rule), `update_task`'s `direction` and `direction_item` descriptions (the rule), `spawn_crewmate`'s `direction` and `direction_item` descriptions (pointing at it), the two refusals in `src/core/orchestrator/firstmateTaskTools.ts` and `firstmateTools.ts`, and the builder's brief for the crew's line.
+The descriptions and wakes grow by about 195 tokens of fixed context (characters / 4).
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`):
 
@@ -25,3 +26,7 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`):
    - Before: When the merge decision use is on, do not set autonomy from directions; the app applies them at the merge offer.
    - After: While the merge decision use is on, autonomy on from a direction is taken only before the task starts, and only from a direction heard from the captain that lets a kind of work merge on its own, when this task is that kind from the start, such as a fix for a broken main or a held batch, or a file split.
    - Mark: dropped ("do not set autonomy from directions"), since the captain's plan choice lets a heard direction set it before the task starts; "the app applies them at the merge offer" moved to "Leave a kind only the finished change can show, such as tests only, to the merge offer."
+3. wake captain start, queued start and ready start
+   - Before: Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id
+   - After: Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging when the merge decision use is off, or while it is on only from a heard direction naming this task's kind, with direction_item), passing direction with each direction's id
+   - Mark: kept, with "only" moved to the merge-use-on case and the heard direction naming the task's kind added, since such a direction may now set merging before the task starts.

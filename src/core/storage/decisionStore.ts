@@ -120,6 +120,17 @@ const radarReadingSchema = z.enum([
 type RadarReading = z.infer<typeof radarReadingSchema>;
 
 export type MergeReceipt = z.infer<typeof mergeReceiptSchema> & { row: number };
+
+/**
+ * Whether a merge answer leaves the merge to the person. On a task set at its
+ * start to merge by itself, only the cited direction's hold does (`startHold`),
+ * whatever the question chose; otherwise any ask answer does. The merge gate,
+ * the batch's coverage and the dispatch read it alike, so a card the app
+ * takes is never one they refuse.
+ */
+export function answerAsks(receipt: Pick<MergeReceipt, "choice" | "start">): boolean {
+  return receipt.start ? receipt.start.hold !== undefined : receipt.choice.startsWith("ask:");
+}
 export type MergeFactsDigest = NonNullable<MergeReceipt["digest"]>;
 
 const correctionFactsSchema = z.object({

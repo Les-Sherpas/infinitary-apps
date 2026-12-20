@@ -34,6 +34,12 @@ const FIXES = {
   scope: "meter",
 };
 
+const DOCS = {
+  ...FIXES,
+  id: "d-meter-docs",
+  text: "In meter, ask me before merging any change to the docs.",
+};
+
 /**
  * A start-set task's merge card, offered with the merge question answering
  * `merge` and each direction's reading answering `reading`.
@@ -56,7 +62,7 @@ async function offered(reading: string, merge: Pick<DecisionAnswer, "value" | "o
       models: { allowsUse: () => on, switchMark: () => 0, decide },
       ledger: new DecisionStore(db),
       words: () => "Repair the held batch",
-      directions: () => [FIXES],
+      directions: () => [FIXES, DOCS],
     }),
     copiesOf: () =>
       ({
@@ -93,6 +99,12 @@ describe("a task set at its start to merge by itself under a direction", () => {
     expect(card()?.body).toContain(
       "Set by your first mate at the start, from item 1 of your direction d:d-meter-fixes.",
     );
+  });
+
+  it("merges when the merge question answers ask naming another direction", async () => {
+    const { h, card } = await offered("none", { value: `ask:d:${DOCS.id}`, outcome: "answered" });
+    await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
+    expect(card()?.actions).toEqual([]);
   });
 
   it("keeps the card for the captain when the merge question answers ask naming that direction", async () => {
