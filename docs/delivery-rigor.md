@@ -436,7 +436,7 @@ The host never infers a stop from a wait on the captain and keeps no round count
    The checks still run on every version and must pass before a merge.
    A pass recorded before the reading was stored carries the same way when its reviewed commit can still be read: in this folder, or for a placed task on the computer holding it.
    A takeover carries an earlier task's pass when its committed version is the very commit that review read (INF-6536 finding 3; `carryTakenOverReview`, `takeoverCarry.ts`).
-   The earlier tasks are the work it was handed, read the way a yes carries ("What the captain already allowed" below, `sameWorkLineage`).
+   The earlier tasks are the work it was handed, read the way a yes carries to the same work ("What the captain already allowed" below, `sameWorkLineage`).
    Only the identical commit carries: a takeover one commit past the reviewed version carries nothing and needs its own review, as any new commit does.
    The carry is written once, while the takeover has no verdict of its own, at the merge card's walk or when its crewmate records proof; a later verdict of its own replaces it.
    The proof accepted with that pass carries too while the takeover has recorded no scenarios of its own: its kept files are copied into the takeover's own proof folder under its name, so every gate reads them as its own, and proof whose files cannot be read whole stays behind with the reason in the note's data.
@@ -922,7 +922,7 @@ A conversation that replaces the task's earlier one, whatever replaced it (a mov
 When nothing stands now but that brief carried a list, it reads that nothing is recorded as already allowed, so a yes taken back is never served again from the old brief.
 A review's restart adds nothing, since its current assignment carries the builder's list.
 A fold the host heard serves the current list after its fold line, since the summary can drop the list or keep one since changed; the line that a fold only may have happened serves none.
-Each new yes, one taken back, or a `replaced-by` link that brings earlier work's yeses to a task (noticed just after the change, since a change listener writes nothing) is a `task-allowed-changed` notice carrying the whole list, on the lane of every started task whose work includes the changed one, the task itself, a stronger-model retry or a takeover of it; the notice rides the next turn and starts none of its own.
+Each new yes, one taken back, or a `replaced-by` link that brings earlier work's yeses to a task (noticed just after the change, since a change listener writes nothing) is a `task-allowed-changed` notice carrying the whole list, on the lane of every started task whose work includes the changed one, the task itself, a stronger-model retry, a takeover of it or a part its approved plan filed; the notice rides the next turn and starts none of its own.
 The reviewer's brief carries the builder's list, so access or a step it covers is not a finding.
 `RIGOR_SAFETY` points at the list: a yes on it is that consent, and the crewmate judges whether an ask falls inside it.
 For a write the task would keep, the crewmate names the entry's card as `github_write`'s allowance, and the write goes once with no card (`kept-write` in "The holds"); a browser handoff and anything no entry names still ask, and the app reads none of the words.
@@ -931,11 +931,13 @@ The captain's Allow on a Secrets card that starts a crew program's run is kept i
 The captain's yes on a check's own approval card is kept in the same record, covering what the check declares it uses and the cost of one run (`checkYesCovers`), so it is served, carried and taken back like any other yes (INF-4446); its timeline row is the validation answer's.
 
 A yes carries to the same work, the captain's pick on INF-3170: the task itself, its reviewer, a stronger-model retry (`escalate_from`, or an older `escalated` row) and a takeover of its work (`replaced-by`, or a task that continues its branch with `branch_from`, the captain's "Count branch takeovers"), read through the handed-over relation (`TaskCapture.handedOver`) and any number of earlier tasks (`sameWorkLineage`).
-A follow-up a merge files is new work and asks again.
+A yes given on a plan also reaches each part that plan's approval filed, the captain's pick on INF-15656's finding 2 ("Also the parts its approved plan files"): the part reads it labeled with the plan, whose approved plan filed it, and its crewmate still judges whether an ask falls inside the yes's words, so anything more asks (`allowedLineage`).
+Only the parts the approval recorded count (the plan's filed chain): a plan saved and deferred or abandoned, a build that only names the plan as its basis, and a yes given on one part, which never reaches the plan or its other parts, carry nothing.
+A follow-up a merge or a part files is new work and asks again.
 
 A close keeps the yeses, so the work that carries the task on still reads them.
 The first mate sees each yes in its task line (`allowed`, the card and what it covers) and in the task's by-key read, with the captain's words.
-Only the captain's words take a yes back: the first mate passes the yes's card as `update_task` `take_back_yes`, on the task or on the work that carries it, and the crewmate is told to ask again.
+Only the captain's words take a yes back: the first mate passes the yes's card as `update_task` `take_back_yes`, on the task or on the work that carries it, a part of its approved plan included, and every crewmate it reached is told to ask again.
 
 A part of a task is not the same work, so the override standing on a task it is part of is not on its list (INF-1939 friction 5).
 Its brief shows the nearest such override as a labeled fact instead (`inheritedOverride`, `inheritedOverrideWords`): the captain's words about that task, naming it, never this task's own ask, passing no hold and standing in for no consent ask on the part.

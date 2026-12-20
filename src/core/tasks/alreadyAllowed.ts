@@ -23,27 +23,57 @@ type AllowedReaderTasks = Pick<TaskService, "get" | "byKey"> & {
  * list (`Reviews.reviewFacts`).
  */
 export function sameWorkLineage(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord[] {
+  return lineage(tasks, record, false);
+}
+
+/**
+ * The tasks whose yeses this one is served (`alreadyAllowed`): its
+ * `sameWorkLineage`, and the plan whose approval filed it as a part, with
+ * that plan's own lineage (INF-15656's finding 2, the captain's pick "Also
+ * the parts its approved plan files"). Only a part the approved plan's
+ * filing recorded counts (`chain.filed`), so a plan saved and deferred or
+ * abandoned, a build that only names the plan as its basis and a follow-up
+ * a part files carry nothing. A yes the captain gives on a part stays on
+ * that part: it never reaches the plan or the plan's other parts.
+ */
+export function allowedLineage(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord[] {
+  return lineage(tasks, record, true);
+}
+
+/** The approved plan whose filing recorded this task as one of its parts. */
+function filingPlan(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord | undefined {
+  const ref = record.shape?.basis;
+  const plan = ref ? (tasks.get(ref) ?? tasks.byKey(ref)) : undefined;
+  const filed = plan?.delivery?.requiredActionOffer?.chain?.filed;
+  return filed?.parts.some((part) => filed.tasks[part.id] === record.id) ? plan : undefined;
+}
+
+function lineage(tasks: AllowedReaderTasks, record: TaskRecord, planParts: boolean): TaskRecord[] {
   const seen = new Set<string>();
-  const lineage: TaskRecord[] = [];
+  const found: TaskRecord[] = [];
   const pending: TaskRecord[] = [record];
   for (let task = pending.shift(); task; task = pending.shift()) {
     if (seen.has(task.id)) continue;
     seen.add(task.id);
-    lineage.push(task);
+    found.push(task);
     const refs = [...tasks.capture.handedOver(task.id), ...tasks.graph.escalatedFrom(task.id)];
     for (const ref of refs) {
       const earlier = ref ? (tasks.get(ref) ?? tasks.byKey(ref)) : undefined;
       if (earlier && !seen.has(earlier.id)) pending.push(earlier);
     }
+    const plan = planParts ? filingPlan(tasks, task) : undefined;
+    if (plan && !seen.has(plan.id)) pending.push(plan);
   }
-  return lineage;
+  return found;
 }
 
 /**
  * What a turn on this task is served as already allowed: the captain's
  * override standing on the task itself at this version, and every yes the
- * app recorded on the task or on a task whose work it does again, oldest
- * first. The app reads none of the words.
+ * app recorded on the task, on a task whose work it does again or on the
+ * approved plan that filed it (`allowedLineage`), oldest first. The app
+ * reads none of the words; the crewmate judges whether an ask falls inside
+ * one.
  */
 export function alreadyAllowed(
   tasks: AllowedReaderTasks,
@@ -51,12 +81,20 @@ export function alreadyAllowed(
   head = record.delivery?.headSha,
 ): AlreadyAllowed {
   const override = standingOverride(record.delivery, head);
-  const allowances: ServedAllowance[] = sameWorkLineage(tasks, record)
+  const sameWork = new Set(sameWorkLineage(tasks, record).map((task) => task.id));
+  const allowances: ServedAllowance[] = allowedLineage(tasks, record)
     .flatMap((task) =>
       (task.delivery?.captainAllowances ?? []).map((entry) =>
         task.id === record.id
           ? entry
-          : { ...entry, from: { key: task.key || task.id, title: task.title } },
+          : {
+              ...entry,
+              from: {
+                key: task.key || task.id,
+                title: task.title,
+                ...(sameWork.has(task.id) ? {} : { plan: true as const }),
+              },
+            },
       ),
     )
     .sort((a, b) => a.at - b.at);

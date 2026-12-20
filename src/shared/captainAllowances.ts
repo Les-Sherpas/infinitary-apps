@@ -51,8 +51,14 @@ export function allowanceOfferOf(
   return { offer, action: allows.action, covers: allows.covers.trim(), ...(gate ? { gate } : {}) };
 }
 
-/** A recorded yes as a later reader is served it, with the task it was given on when that is another. */
-export type ServedAllowance = CaptainAllowance & { from?: { key: string; title: string } };
+/**
+ * A recorded yes as a later reader is served it, with the task it was given
+ * on when that is another: `plan` when that task is the approved plan that
+ * filed the reader's task as a part, or that plan's own earlier work.
+ */
+export type ServedAllowance = CaptainAllowance & {
+  from?: { key: string; title: string; plan?: true };
+};
 
 /** What a crewmate's turn is served as already allowed: the override standing on its own task and each recorded yes it carries. */
 export type AlreadyAllowed = {
@@ -77,7 +83,10 @@ export function alreadyAllowedOpening(reader: AllowedReader): string {
 
 /** One yes, with its card, which a check request names to take its approval from it (INF-4446). */
 function allowanceLine(entry: ServedAllowance): string {
-  const where = entry.from ? ` on ${entry.from.key} "${entry.from.title}", whose work this is` : "";
+  // i18n-exempt: served to the model, never shown.
+  const where = entry.from
+    ? ` on ${entry.from.key} "${entry.from.title}", ${entry.from.plan ? "whose approved plan filed this task" : "whose work this is"}`
+    : "";
   // i18n-exempt: served to the model, never shown.
   const gate = entry.gate
     ? ` It lets the stopped call ${entry.gate} run once${entry.gateUsed ? ", and that call already ran on it" : ""}.`
