@@ -566,7 +566,13 @@ export class Batches {
         !approval
       )
         return record;
-      const candidate = approval ? { ...change, approval: approval.id } : change;
+      // Timed inside the writer, so a batch that formed while this waited for it formed before
+      // this version joined the line, and the standing list does not call it passed over.
+      const candidate = {
+        ...change,
+        ...(approval ? { approval: approval.id } : {}),
+        admitted: this.options.now(),
+      };
       return enqueue(record, candidate);
     });
     void this.pass(repoId);

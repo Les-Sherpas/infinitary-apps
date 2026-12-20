@@ -4126,6 +4126,9 @@
                       "at": {
                         "type": "number"
                       },
+                      "admitted": {
+                        "type": "number"
+                      },
                       "number": {
                         "type": "integer",
                         "exclusiveMinimum": 0,
@@ -4298,6 +4301,9 @@
                             "type": "string"
                           },
                           "at": {
+                            "type": "number"
+                          },
+                          "admitted": {
                             "type": "number"
                           },
                           "number": {
@@ -4570,6 +4576,9 @@
                                   "at": {
                                     "type": "number"
                                   },
+                                  "admitted": {
+                                    "type": "number"
+                                  },
                                   "number": {
                                     "type": "integer",
                                     "exclusiveMinimum": 0,
@@ -4836,6 +4845,9 @@
                                 "type": "string"
                               },
                               "at": {
+                                "type": "number"
+                              },
+                              "admitted": {
                                 "type": "number"
                               },
                               "number": {
@@ -5201,6 +5213,9 @@
                           "at": {
                             "type": "number"
                           },
+                          "admitted": {
+                            "type": "number"
+                          },
                           "number": {
                             "type": "integer",
                             "exclusiveMinimum": 0,
@@ -5470,6 +5485,9 @@
                                       "type": "string"
                                     },
                                     "at": {
+                                      "type": "number"
+                                    },
+                                    "admitted": {
                                       "type": "number"
                                     },
                                     "number": {
@@ -6689,6 +6707,9 @@
                         "at": {
                           "type": "number"
                         },
+                        "admitted": {
+                          "type": "number"
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -6861,6 +6882,9 @@
                               "type": "string"
                             },
                             "at": {
+                              "type": "number"
+                            },
+                            "admitted": {
                               "type": "number"
                             },
                             "number": {
@@ -7133,6 +7157,9 @@
                                     "at": {
                                       "type": "number"
                                     },
+                                    "admitted": {
+                                      "type": "number"
+                                    },
                                     "number": {
                                       "type": "integer",
                                       "exclusiveMinimum": 0,
@@ -7399,6 +7426,9 @@
                                   "type": "string"
                                 },
                                 "at": {
+                                  "type": "number"
+                                },
+                                "admitted": {
                                   "type": "number"
                                 },
                                 "number": {
@@ -7764,6 +7794,9 @@
                             "at": {
                               "type": "number"
                             },
+                            "admitted": {
+                              "type": "number"
+                            },
                             "number": {
                               "type": "integer",
                               "exclusiveMinimum": 0,
@@ -8033,6 +8066,9 @@
                                         "type": "string"
                                       },
                                       "at": {
+                                        "type": "number"
+                                      },
+                                      "admitted": {
                                         "type": "number"
                                       },
                                       "number": {
@@ -9622,6 +9658,9 @@
                     "at": {
                       "type": "number"
                     },
+                    "admitted": {
+                      "type": "number"
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -9794,6 +9833,9 @@
                           "type": "string"
                         },
                         "at": {
+                          "type": "number"
+                        },
+                        "admitted": {
                           "type": "number"
                         },
                         "number": {
@@ -10066,6 +10108,9 @@
                                 "at": {
                                   "type": "number"
                                 },
+                                "admitted": {
+                                  "type": "number"
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -10332,6 +10377,9 @@
                               "type": "string"
                             },
                             "at": {
+                              "type": "number"
+                            },
+                            "admitted": {
                               "type": "number"
                             },
                             "number": {
@@ -10697,6 +10745,9 @@
                         "at": {
                           "type": "number"
                         },
+                        "admitted": {
+                          "type": "number"
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -10966,6 +11017,9 @@
                                     "type": "string"
                                   },
                                   "at": {
+                                    "type": "number"
+                                  },
+                                  "admitted": {
                                     "type": "number"
                                   },
                                   "number": {
@@ -12073,6 +12127,9 @@
                     "at": {
                       "type": "number"
                     },
+                    "admitted": {
+                      "type": "number"
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -12245,6 +12302,9 @@
                           "type": "string"
                         },
                         "at": {
+                          "type": "number"
+                        },
+                        "admitted": {
                           "type": "number"
                         },
                         "number": {
@@ -12517,6 +12577,9 @@
                                 "at": {
                                   "type": "number"
                                 },
+                                "admitted": {
+                                  "type": "number"
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -12783,6 +12846,9 @@
                               "type": "string"
                             },
                             "at": {
+                              "type": "number"
+                            },
+                            "admitted": {
                               "type": "number"
                             },
                             "number": {
@@ -13148,6 +13214,9 @@
                         "at": {
                           "type": "number"
                         },
+                        "admitted": {
+                          "type": "number"
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -13417,6 +13486,9 @@
                                     "type": "string"
                                   },
                                   "at": {
+                                    "type": "number"
+                                  },
+                                  "admitted": {
                                     "type": "number"
                                   },
                                   "number": {
@@ -25688,6 +25760,9 @@
                     "at": {
                       "type": "number"
                     },
+                    "admitted": {
+                      "type": "number"
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -25860,6 +25935,9 @@
                           "type": "string"
                         },
                         "at": {
+                          "type": "number"
+                        },
+                        "admitted": {
                           "type": "number"
                         },
                         "number": {
@@ -26132,6 +26210,9 @@
                                 "at": {
                                   "type": "number"
                                 },
+                                "admitted": {
+                                  "type": "number"
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -26398,6 +26479,9 @@
                               "type": "string"
                             },
                             "at": {
+                              "type": "number"
+                            },
+                            "admitted": {
                               "type": "number"
                             },
                             "number": {
@@ -26763,6 +26847,9 @@
                         "at": {
                           "type": "number"
                         },
+                        "admitted": {
+                          "type": "number"
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -27032,6 +27119,9 @@
                                     "type": "string"
                                   },
                                   "at": {
+                                    "type": "number"
+                                  },
+                                  "admitted": {
                                     "type": "number"
                                   },
                                   "number": {
