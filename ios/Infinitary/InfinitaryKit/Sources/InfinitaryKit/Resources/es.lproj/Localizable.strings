@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "Se envió %1$@ a revisión en %2$@.";
 "mergeSetByFirstMate" = "Lo configuró tu primer oficial para esta tarea.";
 "mergeSetInProject" = "Se configura en los ajustes de este proyecto.";
+"mergeStartHoldChanged" = "Tu directriz %1$@ cambió o se retiró después de empezar esta tarea, así que esta fusión te pregunta.";
+"mergeStartHoldRisk" = "Las calificaciones de riesgo de este cambio no cumplen la regla de riesgo de tu directriz %1$@, así que esta fusión te pregunta.";
+"mergeStartHoldUnread" = "El modelo de decisión no tiene una lectura de riesgo clara de tu directriz %1$@, así que esta fusión te pregunta.";
+"mergeStartSet" = "Lo configuró tu primer oficial al empezar esta tarea, según tu directriz %1$@.";
+"mergeStartSetItem" = "Lo configuró tu primer oficial al empezar esta tarea, según el punto %2$@ de tu directriz %1$@.";
 "mergeWaitsForReview" = "Esta fusión espera a que respondas a la revisión:";
 "mergedAt" = "Se fusionó a las %1$@";
 "mergedChangeNewerOn" = "Se fusionó %1$@ en %2$@, con un envío posterior a la versión aprobada";

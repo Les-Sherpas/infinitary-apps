@@ -579,6 +579,10 @@ export function updateTaskFields(
         ...mergePolicies,
         revision: (shape.policies?.revision ?? 0) + 1,
       };
+      // A direction cited at start stands only beside the autonomy edit it came
+      // with: the captain's own words, or a reset, set it without one.
+      if (mergePolicies.autonomy !== undefined && mergePolicies.autonomyDirection === undefined)
+        delete policies.autonomyDirection;
       update.shape = { ...shape, policies };
       const next = service.policiesOf({ ...record, shape: update.shape });
       if (!next) throw new TaskGraphRefusal("This task has no delivery policies.");

@@ -99589,6 +99589,177 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Set in this project's settings.`;
   }
+  function mergeStartHoldChanged(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر توجيهك ${id2} أو سُحب بعد بدء هذه المهمة، لذلك يسألك هذا الدمج.`;
+      case "de":
+        return `Deine Anweisung ${id2} wurde nach dem Start dieser Aufgabe geändert oder zurückgezogen, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `Tu directriz ${id2} cambió o se retiró después de empezar esta tarea, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Votre directive ${id2} a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `このタスクの開始後に指示 ${id2} が変更または廃止されたため、このマージはあなたに確認します。`;
+      case "ko":
+        return `이 작업이 시작된 뒤 지침 ${id2}이 바뀌거나 폐기되어 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Twoja wytyczna ${id2} zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} mudou ou foi retirada depois que esta tarefa começou, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `Ваше указание ${id2} изменилось или было отозвано после запуска этой задачи, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn đã thay đổi hoặc bị rút lại sau khi tác vụ này bắt đầu, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 在此任务开始后被修改或撤销，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 在這項任務開始後被修改或撤銷，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} çĥáñĝéð öŕ ŵáš ŕéţîŕéð áƒţéŕ ţĥîš ţášķ šţáŕţéð, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ changed or was retired after this task started, so this merge asks you.‬`;
+    }
+    return `Your direction ${id2} changed or was retired after this task started, so this merge asks you.`;
+  }
+  function mergeStartHoldRisk(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تستوفي تقييمات مخاطر هذا التغيير قاعدة المخاطر في توجيهك ${id2}، لذلك يسألك هذا الدمج.`;
+      case "de":
+        return `Die Risikobewertungen dieser Änderung erfüllen die Risikoregel deiner Anweisung ${id2} nicht, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `Las calificaciones de riesgo de este cambio no cumplen la regla de riesgo de tu directriz ${id2}, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Les notes de risque de ce changement ne respectent pas la règle de risque de votre directive ${id2} : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `この変更のリスク評価が指示 ${id2} のリスク条件を満たさないため、このマージはあなたに確認します。`;
+      case "ko":
+        return `이 변경의 위험도 등급이 지침 ${id2}의 위험도 규칙을 충족하지 않아 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej ${id2}, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `As classificações de risco desta mudança não atendem à regra de risco da sua diretriz ${id2}, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `Оценки риска этого изменения не соответствуют правилу риска в вашем указании ${id2}, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Mức đánh giá rủi ro của thay đổi này không đáp ứng quy tắc rủi ro trong chỉ dẫn ${id2} của bạn, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `此变更的风险评级不满足你的指示 ${id2} 中的风险规则，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `這項變更的風險評級不符合你的指示 ${id2} 中的風險規則，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé'š ŕîšķ ŕáţîñĝš ðö ñöţ ɱééţ ţĥé ŕîšķ ŕûļé îñ ýöûŕ ðîŕéçţîöñ ${id2}, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change's risk ratings do not meet the risk rule in your direction ‬${id2}‮, so this merge asks you.‬`;
+    }
+    return `This change's risk ratings do not meet the risk rule in your direction ${id2}, so this merge asks you.`;
+  }
+  function mergeStartHoldUnread(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك ${id2}، لذلك يسألك هذا الدمج.`;
+      case "de":
+        return `Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung ${id2}, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `El modelo de decisión no tiene una lectura de riesgo clara de tu directriz ${id2}, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Le modèle de décision n’a pas de lecture claire du risque dans votre directive ${id2} : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `判断モデルが指示 ${id2} のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。`;
+      case "ko":
+        return `결정 모델이 지침 ${id2}의 위험도 기준을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej ${id2}, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `O modelo de decisão não tem uma leitura de risco clara da sua diretriz ${id2}, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `У модели принятия решений нет ясной оценки риска в вашем указании ${id2}, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn ${id2} của bạn, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `决策模型对你的指示 ${id2} 没有明确的风险解读，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `決策模型對你的指示 ${id2} 沒有明確的風險解讀，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ ĥáš ñö çļéáŕ ŕîšķ ŕéáðîñĝ öƒ ýöûŕ ðîŕéçţîöñ ${id2}, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The decision model has no clear risk reading of your direction ‬${id2}‮, so this merge asks you.‬`;
+    }
+    return `The decision model has no clear risk reading of your direction ${id2}, so this merge asks you.`;
+  }
+  function mergeStartSet(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبطه نائب القبطان عند بدء هذه المهمة وفق توجيهك ${id2}.`;
+      case "de":
+        return `Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung ${id2}.`;
+      case "es":
+        return `Lo configuró tu primer oficial al empezar esta tarea, según tu directriz ${id2}.`;
+      case "fr":
+        return `Défini par votre second au démarrage de cette tâche, selon votre directive ${id2}.`;
+      case "ja":
+        return `このタスクの開始時に、指示 ${id2} に基づいて一等航海士が設定しました。`;
+      case "ko":
+        return `이 작업이 시작될 때 지침 ${id2}에 따라 일등항해사가 정했어요.`;
+      case "pl":
+        return `Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną ${id2}.`;
+      case "pt-BR":
+        return `Definido pelo seu imediato ao iniciar esta tarefa, conforme sua diretriz ${id2}.`;
+      case "ru":
+        return `Задано вашим старпомом при запуске этой задачи по вашему указанию ${id2}.`;
+      case "vi":
+        return `Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn ${id2} của bạn.`;
+      case "zh-Hans":
+        return `由你的大副在此任务开始时依据你的指示 ${id2} 设置。`;
+      case "zh-Hant":
+        return `由你的大副在這項任務開始時依據你的指示 ${id2} 設定。`;
+      case "en-XA":
+        return `[Šéţ ƀý ýöûŕ ƒîŕšţ ɱáţé áţ ţĥé šţáŕţ, ƒŕöɱ ýöûŕ ðîŕéçţîöñ ${id2}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set by your first mate at the start, from your direction ‬${id2}‮.‬`;
+    }
+    return `Set by your first mate at the start, from your direction ${id2}.`;
+  }
+  function mergeStartSetItem(input2) {
+    const id2 = input2.id;
+    const item = input2.item;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبطه نائب القبطان عند بدء هذه المهمة وفق البند ${item} من توجيهك ${id2}.`;
+      case "de":
+        return `Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt ${item} deiner Anweisung ${id2}.`;
+      case "es":
+        return `Lo configuró tu primer oficial al empezar esta tarea, según el punto ${item} de tu directriz ${id2}.`;
+      case "fr":
+        return `Défini par votre second au démarrage de cette tâche, selon le point ${item} de votre directive ${id2}.`;
+      case "ja":
+        return `このタスクの開始時に、指示 ${id2} の項目 ${item} に基づいて一等航海士が設定しました。`;
+      case "ko":
+        return `이 작업이 시작될 때 지침 ${id2}의 ${item}번 항목에 따라 일등항해사가 정했어요.`;
+      case "pl":
+        return `Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem ${item} twojej wytycznej ${id2}.`;
+      case "pt-BR":
+        return `Definido pelo seu imediato ao iniciar esta tarefa, conforme o item ${item} da sua diretriz ${id2}.`;
+      case "ru":
+        return `Задано вашим старпомом при запуске этой задачи по пункту ${item} вашего указания ${id2}.`;
+      case "vi":
+        return `Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục ${item} trong chỉ dẫn ${id2} của bạn.`;
+      case "zh-Hans":
+        return `由你的大副在此任务开始时依据你的指示 ${id2} 第 ${item} 项设置。`;
+      case "zh-Hant":
+        return `由你的大副在這項任務開始時依據你的指示 ${id2} 第 ${item} 項設定。`;
+      case "en-XA":
+        return `[Šéţ ƀý ýöûŕ ƒîŕšţ ɱáţé áţ ţĥé šţáŕţ, ƒŕöɱ îţéɱ ${item} öƒ ýöûŕ ðîŕéçţîöñ ${id2}. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set by your first mate at the start, from item ‬${item}‮ of your direction ‬${id2}‮.‬`;
+    }
+    return `Set by your first mate at the start, from item ${item} of your direction ${id2}.`;
+  }
   function mergeWaitsForReview() {
     switch (currentLanguage()) {
       case "ar":
@@ -264667,6 +264838,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeSentForReviewUnnamed,
     mergeSetByFirstMate,
     mergeSetInProject,
+    mergeStartHoldChanged,
+    mergeStartHoldRisk,
+    mergeStartHoldUnread,
+    mergeStartSet,
+    mergeStartSetItem,
     mergeWaitsForReview,
     mergedAt,
     mergedChangeNewerOn,
@@ -271751,6 +271927,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeSentForReviewUnnamed": ["change", "place"],
     "mergeSetByFirstMate": [],
     "mergeSetInProject": [],
+    "mergeStartHoldChanged": ["id"],
+    "mergeStartHoldRisk": ["id"],
+    "mergeStartHoldUnread": ["id"],
+    "mergeStartSet": ["id"],
+    "mergeStartSetItem": ["id", "item"],
     "mergeWaitsForReview": [],
     "mergedAt": ["at"],
     "mergedChangeNewerOn": ["change", "place"],
@@ -293004,9 +293185,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);
+  const startDirectionSchema = object({
+    id: string(),
+    revision: number().int().nonnegative(),
+    item: string().optional()
+  });
   const taskPolicyEditsSchema = object({
     delivery: repoDeliverySchema.nullable().optional(),
     autonomy: boolean().nullable().optional(),
+    /** With `autonomy` true: the direction that set it at start; absent for the captain's own words. */
+    autonomyDirection: startDirectionSchema.nullable().optional(),
     rigor: rigorSchema.nullable().optional(),
     /**
      * The task's own Decision cards (docs/fleet.md, "Decision cards"), on the
@@ -293021,7 +293209,11 @@ ${FRAME_KEYBOARD_SCRIPT}
   const sourceSchema = _enum(["task", "project"]);
   const effectiveTaskPoliciesSchema = object({
     delivery: object({ value: repoDeliverySchema, source: sourceSchema }),
-    autonomy: object({ value: boolean(), source: sourceSchema }),
+    autonomy: object({
+      value: boolean(),
+      source: sourceSchema,
+      direction: startDirectionSchema.optional()
+    }),
     rigor: object({ value: rigorSchema, source: sourceSchema, requested: rigorSchema }),
     revision: number().int().nonnegative()
   });
@@ -293126,6 +293318,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * is read by presence, never by truthiness.
      */
     autonomy_ask: boolean().optional(),
+    /**
+     * The captain's heard standing direction, with its item, that the first
+     * mate cited for `autonomy_ask` true at the start (`startDirectionSchema`);
+     * the host sets it only after checking the direction, never from the ask.
+     */
+    autonomy_direction: startDirectionSchema.optional(),
     /**
      * The captain said in words where this task runs (docs/helper.md, "A
      * task's own Runs on"): a computer that runs work by its device id, or
@@ -293423,6 +293621,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     rigor_ask: true,
     delivery_ask: true,
     autonomy_ask: true,
+    autonomy_direction: true,
     runs_on_ask: true,
     placement_requirements: true,
     internal_step: true,

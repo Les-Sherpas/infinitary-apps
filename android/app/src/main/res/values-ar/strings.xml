@@ -3767,6 +3767,11 @@
     <string name="mergeSentForReviewUnnamed">أُرسل %1$s للمراجعة على %2$s.</string>
     <string name="mergeSetByFirstMate">ضبطه نائب القبطان لهذه المهمة.</string>
     <string name="mergeSetInProject">مضبوط في إعدادات هذا المشروع.</string>
+    <string name="mergeStartHoldChanged">تغيّر توجيهك %1$s أو سُحب بعد بدء هذه المهمة، لذلك يسألك هذا الدمج.</string>
+    <string name="mergeStartHoldRisk">لا تستوفي تقييمات مخاطر هذا التغيير قاعدة المخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
+    <string name="mergeStartHoldUnread">ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
+    <string name="mergeStartSet">ضبطه نائب القبطان عند بدء هذه المهمة وفق توجيهك %1$s.</string>
+    <string name="mergeStartSetItem">ضبطه نائب القبطان عند بدء هذه المهمة وفق البند %2$s من توجيهك %1$s.</string>
     <string name="mergeWaitsForReview">ينتظر هذا الدمج إجابتك عن المراجعة:</string>
     <string name="mergedAt">دُمج في %1$s</string>
     <string name="mergedChangeNewerOn">دُمج %1$s على %2$s مع دفع أُجري بعد النسخة المعتمدة</string>

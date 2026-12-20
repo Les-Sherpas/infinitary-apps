@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "Đã gửi %1$@ đi rà soát trên %2$@.";
 "mergeSetByFirstMate" = "Do thuyền phó của bạn đặt cho tác vụ này.";
 "mergeSetInProject" = "Được đặt trong cài đặt của dự án này.";
+"mergeStartHoldChanged" = "Chỉ dẫn %1$@ của bạn đã thay đổi hoặc bị rút lại sau khi tác vụ này bắt đầu, nên lần hợp nhất này hỏi bạn.";
+"mergeStartHoldRisk" = "Mức đánh giá rủi ro của thay đổi này không đáp ứng quy tắc rủi ro trong chỉ dẫn %1$@ của bạn, nên lần hợp nhất này hỏi bạn.";
+"mergeStartHoldUnread" = "Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn %1$@ của bạn, nên lần hợp nhất này hỏi bạn.";
+"mergeStartSet" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn %1$@ của bạn.";
+"mergeStartSetItem" = "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục %2$@ trong chỉ dẫn %1$@ của bạn.";
 "mergeWaitsForReview" = "Lần gộp này đang chờ bạn trả lời lượt rà soát:";
 "mergedAt" = "Đã gộp lúc %1$@";
 "mergedChangeNewerOn" = "Đã gộp %1$@ trên %2$@, kèm một lần đẩy lên sau phiên bản đã phê duyệt";

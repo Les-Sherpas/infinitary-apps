@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "已在 %2$@ 将 %1$@ 送去审查。";
 "mergeSetByFirstMate" = "由你的大副为此任务设置。";
 "mergeSetInProject" = "在此项目的设置中设定。";
+"mergeStartHoldChanged" = "你的指示 %1$@ 在此任务开始后被修改或撤销，因此此次合并需要询问你。";
+"mergeStartHoldRisk" = "此变更的风险评级不满足你的指示 %1$@ 中的风险规则，因此此次合并需要询问你。";
+"mergeStartHoldUnread" = "决策模型对你的指示 %1$@ 没有明确的风险解读，因此此次合并需要询问你。";
+"mergeStartSet" = "由你的大副在此任务开始时依据你的指示 %1$@ 设置。";
+"mergeStartSetItem" = "由你的大副在此任务开始时依据你的指示 %1$@ 第 %2$@ 项设置。";
 "mergeWaitsForReview" = "此合并会等你回答审查的问题：";
 "mergedAt" = "已于 %1$@ 合并";
 "mergedChangeNewerOn" = "已在 %2$@ 上合并 %1$@，其中包含批准版本之后的推送";

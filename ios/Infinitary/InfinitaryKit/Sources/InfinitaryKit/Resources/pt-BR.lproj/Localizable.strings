@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "%1$@ enviada para revisão no %2$@.";
 "mergeSetByFirstMate" = "Definido pelo seu imediato para esta tarefa.";
 "mergeSetInProject" = "Definido nos ajustes deste projeto.";
+"mergeStartHoldChanged" = "Sua diretriz %1$@ mudou ou foi retirada depois que esta tarefa começou, então esta mesclagem pergunta a você.";
+"mergeStartHoldRisk" = "As classificações de risco desta mudança não atendem à regra de risco da sua diretriz %1$@, então esta mesclagem pergunta a você.";
+"mergeStartHoldUnread" = "O modelo de decisão não tem uma leitura de risco clara da sua diretriz %1$@, então esta mesclagem pergunta a você.";
+"mergeStartSet" = "Definido pelo seu imediato ao iniciar esta tarefa, conforme sua diretriz %1$@.";
+"mergeStartSetItem" = "Definido pelo seu imediato ao iniciar esta tarefa, conforme o item %2$@ da sua diretriz %1$@.";
 "mergeWaitsForReview" = "Esta mesclagem espera você responder à revisão:";
 "mergedAt" = "Mesclada às %1$@";
 "mergedChangeNewerOn" = "%1$@ mesclada no %2$@, com um envio feito depois da versão aprovada";

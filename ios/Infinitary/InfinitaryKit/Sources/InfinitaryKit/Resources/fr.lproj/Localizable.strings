@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "%1$@ envoyée en revue sur %2$@.";
 "mergeSetByFirstMate" = "Défini par votre second pour cette tâche.";
 "mergeSetInProject" = "Défini dans les réglages de ce projet.";
+"mergeStartHoldChanged" = "Votre directive %1$@ a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.";
+"mergeStartHoldRisk" = "Les notes de risque de ce changement ne respectent pas la règle de risque de votre directive %1$@ : cette fusion vous est donc demandée.";
+"mergeStartHoldUnread" = "Le modèle de décision n’a pas de lecture claire du risque dans votre directive %1$@ : cette fusion vous est donc demandée.";
+"mergeStartSet" = "Défini par votre second au démarrage de cette tâche, selon votre directive %1$@.";
+"mergeStartSetItem" = "Défini par votre second au démarrage de cette tâche, selon le point %2$@ de votre directive %1$@.";
 "mergeWaitsForReview" = "Cette fusion attend que vous répondiez à la revue :";
 "mergedAt" = "Fusionnée à %1$@";
 "mergedChangeNewerOn" = "%1$@ fusionnée sur %2$@, avec un envoi fait après la version approuvée";

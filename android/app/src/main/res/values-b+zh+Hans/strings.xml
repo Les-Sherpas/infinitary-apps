@@ -3192,6 +3192,11 @@
     <string name="mergeSentForReviewUnnamed">已在 %2$s 将 %1$s 送去审查。</string>
     <string name="mergeSetByFirstMate">由你的大副为此任务设置。</string>
     <string name="mergeSetInProject">在此项目的设置中设定。</string>
+    <string name="mergeStartHoldChanged">你的指示 %1$s 在此任务开始后被修改或撤销，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldRisk">此变更的风险评级不满足你的指示 %1$s 中的风险规则，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 没有明确的风险解读，因此此次合并需要询问你。</string>
+    <string name="mergeStartSet">由你的大副在此任务开始时依据你的指示 %1$s 设置。</string>
+    <string name="mergeStartSetItem">由你的大副在此任务开始时依据你的指示 %1$s 第 %2$s 项设置。</string>
     <string name="mergeWaitsForReview">此合并会等你回答审查的问题：</string>
     <string name="mergedAt">已于 %1$s 合并</string>
     <string name="mergedChangeNewerOn">已在 %2$s 上合并 %1$s，其中包含批准版本之后的推送</string>

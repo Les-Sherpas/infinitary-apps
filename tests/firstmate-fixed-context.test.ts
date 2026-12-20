@@ -673,7 +673,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
     rule: "the captain's Start applies his directions, then starts",
     home: { wake: "captain start" },
-    says: "Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then update_task start_now.",
+    says: "Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging when the merge decision use is off, or while it is on only from a heard direction naming this task's kind, with direction_item), passing direction with each direction's id, then update_task start_now.",
   },
   {
     rule: "the captain's Start does not pin a computer for a direction Automatic follows",

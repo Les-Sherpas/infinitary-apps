@@ -3192,6 +3192,11 @@
     <string name="mergeSentForReviewUnnamed">%2$s で %1$s をレビューに送りました。</string>
     <string name="mergeSetByFirstMate">このタスクのために一等航海士が設定しました。</string>
     <string name="mergeSetInProject">このプロジェクトの設定で決まっています。</string>
+    <string name="mergeStartHoldChanged">このタスクの開始後に指示 %1$s が変更または廃止されたため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldRisk">この変更のリスク評価が指示 %1$s のリスク条件を満たさないため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldUnread">判断モデルが指示 %1$s のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。</string>
+    <string name="mergeStartSet">このタスクの開始時に、指示 %1$s に基づいて一等航海士が設定しました。</string>
+    <string name="mergeStartSetItem">このタスクの開始時に、指示 %1$s の項目 %2$s に基づいて一等航海士が設定しました。</string>
     <string name="mergeWaitsForReview">このマージは、レビューへのあなたの回答を待っています：</string>
     <string name="mergedAt">%1$s にマージ</string>
     <string name="mergedChangeNewerOn">%2$s で %1$s をマージしました。承認後のバージョンへのプッシュも含まれています</string>
