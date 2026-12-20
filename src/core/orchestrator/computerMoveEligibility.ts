@@ -321,8 +321,10 @@ export class ComputerMoveEligibility {
     if (known) return { kind: known.kind, text: known.text };
     const branch = record.branch || defaultTaskBranch(record.id);
     const repoDir = record.repoDir || undefined;
-    // A move to this Mac reads no head: its landing replaces this Mac's branch with the
-    // arriving one (`arrivingBranchTaken`), so that branch is never read against the head.
+    // A move to this Mac from a computer in reach reads no head: its landing replaces this
+    // Mac's branch with the arriving one (`arrivingBranchTaken`), so that branch is never
+    // read against the head. A move off a computer out of reach brings no branch, so its
+    // `away.head` is read against this Mac's branch.
     const head =
       away?.head ??
       (to === RUNS_ON_THIS_MAC
