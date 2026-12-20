@@ -133,7 +133,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Knowledge (the panel) | 知識 | The panel's name. |
 | land, ship (never said) | 合併 | Never 落地 or 上線. |
 | Leave (a device) | 退出 | As in {name} 已退出. |
-| level (a model's level; also "slot") | 等級 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| level (a model's level; also "slot") | 等級 | The Models board's On demand / Hard / Normal / Simple; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | 連結 | The one-time link that adds a computer or phone. |
 | live validation | 實際驗證 | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | 即時語音 / 即時語音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
@@ -160,6 +160,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | note (a comment pointed at part of a card) | 筆記 | The queued comment, counter 則: 「送出 2 則筆記」. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | offline, disconnected (never said) | 連絡不上 | Never 離線. |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | 隨需 / 困難 / 普通 / 簡單, 難度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 僅此一次 | Gives the secret to one run. |
 | out of reach | 連絡不上 | Avoids 離線 (offline) and 斷線 (disconnected). |
 | Overruled (the Wrapped number) | 推翻建議 | |
@@ -179,7 +180,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit 驗證代理程式 | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | 連接埠 | Taiwan's word; 端口 is mainland. |
 | PR #N | PR #N | Never translated, stays in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | 頂級 / 困難 / 普通 / 簡單, 難度 | How hard the task is, never a reasoning word. |
 | preset (keyboard) | 配置 | Avoids 預設, which already means Default. |
 | priority: urgent / high / normal / low (a task's) | 緊急 / 高 / 普通 / 低 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private network | 私人網路 | A network that joins computers wherever they are. |

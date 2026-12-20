@@ -6,8 +6,8 @@ import type { Slot } from "./modelSlots";
  * What a gate holding queued work waits on, read from typed facts alone -
  * the gate and the work's own ask - never from words (`holdOf` in
  * src/core/tasks/taskDetail.ts; docs/task-record.md, "A held task says why"):
- * - `premium`: the captain asked for premium, and the work waits for a
- *   premium model with allowance rather than starting lower (P7 + R1);
+ * - `premium`: the captain asked for an on demand model, and the work waits
+ *   for one with allowance rather than starting lower (P7 + R1);
  * - `retry`: a stronger-model retry of `from` waits the same way for its
  *   own level (S4);
  *   either one carries its gate's `cause` when no allowance reset can end
@@ -66,7 +66,7 @@ export function taskHoldWords(hold: TaskHold): TaskHoldWords {
     case "premium":
       return {
         title: levelTitle("premium", hold.cause),
-        text: `You asked for premium, and ${hold.cause ? unservedLevel("premium", hold.cause) : "no premium model has allowance now. It starts by itself once one does."} ${SOONER}`,
+        text: `You asked for ${levelModel("premium")}, and ${hold.cause ? unservedLevel("premium", hold.cause) : `none of your ${levelModels("premium")} has allowance now. It starts by itself once one does.`} ${SOONER}`,
       };
     case "retry":
       return {

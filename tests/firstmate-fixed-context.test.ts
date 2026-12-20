@@ -443,7 +443,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
     rule: "premium only on the user's words or premium click",
     home: { tool: "spawn_crewmate", parameter: "shape" },
-    says: 'premium_ask: True only when the user asked for premium or the best model in words, or clicked your "Try a premium model" action. Never your own judgment.',
+    says: 'premium_ask: True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
   },
   {
     rule: "a model override only when the user named a model",

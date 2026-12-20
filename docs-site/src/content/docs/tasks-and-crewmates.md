@@ -230,7 +230,7 @@ A task that has started can switch to another model and keep going where it is.
 It keeps its key, its branch, its working copy, its record and its pull request; only the model doing the work changes.
 
 On the task's **Info** tab, press the **Model** value, or run **Switch the task's model** from command search.
-The menu lists the four Difficulty levels, Premium, Hard, Normal and Simple.
+The menu lists the four Difficulty levels, On demand, Hard, Normal and Simple.
 Each level opens a list beside it:
 
 - **Auto** names the model the app would pick at that level now; choose it to let the app pick.

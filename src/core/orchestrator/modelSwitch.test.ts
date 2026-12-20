@@ -39,7 +39,7 @@ const key = (model: { provider: string; id: string }) => `${model.provider}/${mo
 
 /**
  * What the router picks for a switch: the model a shape names, Low work's
- * pick for `level_ask: "low"`, Premium's for a premium ask, else the model the task started on.
+ * pick for `level_ask: "low"`, On demand's for a premium ask, else the model the task started on.
  */
 function movePick(shape: WorkShape) {
   if (shape.override_model_id) {
@@ -203,7 +203,7 @@ describe("a switch to another model asked mid-turn", () => {
     expect(shape?.model_switch).toBeUndefined();
   });
 
-  it("keeps Premium as a premium ask in place of a level, which a named model then clears", async () => {
+  it("keeps On demand as a premium ask in place of a level, which a named model then clears", async () => {
     const h = await busyTask();
     await h.supervisor.moves.requestMove(h.taskId, { by: "captain", level: "premium" });
     h.opened[0]?.finishPrompt();

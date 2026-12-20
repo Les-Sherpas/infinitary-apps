@@ -39,18 +39,18 @@ struct PhoneWordsTests {
         ])
     }
 
-    /// INF-7694, the captain's choice to translate a program part's Premium wait: the phone reads the wait's saved fact
-    /// in its own language, whatever language the Mac wrote its line in, and an older wait as the Mac wrote it.
+    /// INF-7694, the captain's choice to translate a program part's On demand wait: the phone reads the wait's saved
+    /// fact in its own language, whatever language the Mac wrote its line in, and an older wait as the Mac wrote it.
     @Test func wordsAPremiumWaitFromItsFact() throws {
         let premium: [String: Any] = ["m": "placePremiumModelWait", "a": ["model": "openrouter/meter-1"]]
-        let german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
+        let german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
         let waits: [[String: Any]] = [
             ["line": "\(german) · Beginn der Wartezeit nicht erfasst", "said": premium],
             ["line": "\(german) · seit 29. Nov., 10:00", "since": 1_795_975_200_000, "said": premium],
             ["line": "Waiting for a computer to start it · start of wait not recorded"],
         ]
         let decoded = try JSONDecoder().decode([PhoneTask.QueueWait].self, from: JSONSerialization.data(withJSONObject: waits))
-        let english = "Waiting: openrouter/meter-1, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started."
+        let english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
         #expect(decoded.map(\.line).first == "\(english) · start of wait not recorded")
         #expect(decoded[1].line.hasPrefix("\(english) · since "))
         #expect(decoded[1].since == 1_795_975_200_000)

@@ -77,7 +77,7 @@ export function crewHoldWays(
     ...(eligible
       ? [
           {
-            label: premiumCanServe ? "Try a premium model" : "Try a stronger model",
+            label: premiumCanServe ? "Try an on demand model" : "Try a stronger model",
             tool: "spawn_crewmate" as const,
             args: {
               shape: {

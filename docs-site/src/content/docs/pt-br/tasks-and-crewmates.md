@@ -25,7 +25,7 @@ source:
   "#which-model-reviews":
     "aafa49e9940f1417"
   "#switch-a-tasks-model":
-    "d0c2bc351801c401"
+    "da013bd4e54bb297"
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
@@ -263,7 +263,7 @@ Uma tarefa que já começou pode trocar para outro modelo e continuar de onde es
 Ela mantém a chave, a branch, a cópia de trabalho, o registro e o pull request; só muda o modelo que faz o trabalho.
 
 Na aba **Info** da tarefa, toque no valor de **Modelo**, ou execute **Trocar o modelo da tarefa** na busca de comandos.
-O menu lista os quatro níveis de Dificuldade, Premium, Difícil, Normal e Simples.
+O menu lista os quatro níveis de Dificuldade, Sob demanda, Difícil, Normal e Simples.
 Cada nível abre uma lista ao lado:
 
 - **Auto** nomeia o modelo que o app escolheria agora naquele nível; escolha-o para deixar o app escolher.

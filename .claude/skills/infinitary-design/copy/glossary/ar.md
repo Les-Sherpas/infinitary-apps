@@ -172,6 +172,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Notifications (the phone's Settings row) | الإشعارات | Under This phone. |
 | Observe | المراقبة | |
 | offline, disconnected (never said) | خارج المتناول | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | عند الطلب / صعبة / عادية / بسيطة, الصعوبة | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | هذه المرة فقط | Gives the secret to one run. |
 | out of reach | خارج المتناول | Chosen over "غير متصل", which is the "offline" the vocabulary avoids. |
 | Overruled (the Wrapped number) | خالفت التوصية | |
@@ -190,7 +191,6 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | polkit authentication agent (Linux, the desktop program that asks for the password) | وكيل مصادقة polkit | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | منفذ | "ومنفذه إن لم يكن 22". |
 | PR #N | PR #N | Kept as is, in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | ممتاز / صعبة / عادية / بسيطة, الصعوبة | How hard the task is, never a reasoning word. |
 | preset (keyboard) | الإعداد المسبق | |
 | priority: urgent / high / normal / low (a task's) | عاجلة / عالية / عادية / منخفضة | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | مشروع | Plural "مشاريع". |

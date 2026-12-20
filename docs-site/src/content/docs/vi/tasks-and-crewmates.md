@@ -25,7 +25,7 @@ source:
   "#which-model-reviews":
     "aafa49e9940f1417"
   "#switch-a-tasks-model":
-    "d0c2bc351801c401"
+    "da013bd4e54bb297"
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
@@ -263,7 +263,7 @@ Một tác vụ đã bắt đầu có thể đổi sang mô hình khác và ti�
 Nó giữ khóa, nhánh, bản làm việc, bản ghi và pull request của mình; chỉ mô hình làm việc là thay đổi.
 
 Trong thẻ mục **Thông tin** của tác vụ, nhấn giá trị **Mô hình**, hoặc chạy **Chuyển mô hình của tác vụ** từ tìm kiếm lệnh.
-Menu liệt kê bốn mức Độ khó: Cao cấp, Khó, Thường và Đơn giản.
+Menu liệt kê bốn mức Độ khó: Theo yêu cầu, Khó, Thường và Đơn giản.
 Mỗi mức mở ra một danh sách bên cạnh:
 
 - **Tự động** nêu tên mô hình mà ứng dụng sẽ chọn ở mức đó ngay bây giờ; chọn nó để ứng dụng tự chọn.
