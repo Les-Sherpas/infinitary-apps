@@ -9,9 +9,9 @@
 import { placementSnapshotSchema } from "@shared/placement";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import type { StartReturn } from "./taskStarts";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
+import type { StartReturn } from "./taskStarts";
 
 const PC = "desk-pc";
 
@@ -31,7 +31,7 @@ const outcomes: Record<string, StartReturn> = {
   behind: {
     kind: "behind",
     text: "Desk PC must be updated first",
-    said: { key: "updateStartReturned", params: { name: "Desk PC" } },
+    said: { m: "updateStartReturned", a: { name: "Desk PC" } },
   },
   held: {
     kind: "held",
