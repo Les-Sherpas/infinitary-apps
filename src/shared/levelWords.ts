@@ -1,3 +1,5 @@
+import { inLanguage } from "./i18n/current.ts";
+import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 import type { Slot } from "./modelSlots.ts";
 
@@ -7,12 +9,13 @@ const BOARD_ORDER: readonly Slot[] = ["premium", "high", "medium", "low"];
 /**
  * The one wording of a level (docs/routing.md, "A level's words"). A level
  * names how hard a task is - Hard, Normal, Simple - so it is never read as
- * the reasoning, whose words are Low, Medium and High; Premium names models,
- * since no work is sorted into it on its own. The saved values (premium,
- * high, medium, low) never change and never reach a person.
+ * the reasoning, whose words are Low, Medium and High; On demand names the
+ * level the captain asks for, since no work is sorted into it on its own. The
+ * saved values (premium, high, medium, low) never change and never reach a
+ * person.
  */
 
-/** A level's word as a label, in the language the app speaks: Premium, Hard, Normal, Simple. */
+/** A level's word as a label, in the language the app speaks: On demand, Hard, Normal, Simple. */
 export function levelWord(slot: Slot): string {
   switch (slot) {
     case "premium":
@@ -26,33 +29,42 @@ export function levelWord(slot: Slot): string {
   }
 }
 
-/** A level's word inside an English sentence. */
-const LEVEL_NAME: Record<Slot, string> = {
-  premium: "premium",
-  high: "hard",
-  medium: "normal",
-  low: "simple",
-};
+/**
+ * A level's label inside a sentence of the language the app speaks: only its
+ * first letter goes to lower case, since a later word can be a noun that
+ * keeps its capital, as German's Auf Abruf does.
+ */
+export function levelWordInSentence(slot: Slot): string {
+  const word = levelWord(slot);
+  return `${word.charAt(0).toLocaleLowerCase()}${word.slice(1)}`;
+}
 
+/**
+ * A level's word inside an English sentence - on demand, hard, normal,
+ * simple - read from the catalog's English label, so a renamed label renames
+ * the sentences too.
+ */
 export function levelName(slot: Slot): string {
-  return LEVEL_NAME[slot];
+  return inLanguage(SOURCE_LANGUAGE, () => levelWordInSentence(slot));
 }
 
 export function levelModels(slot: Slot): string {
-  return slot === "premium" ? "premium models" : `models for ${LEVEL_NAME[slot]} tasks`;
+  const name = levelName(slot);
+  return slot === "premium" ? `${name} models` : `models for ${name} tasks`;
 }
 
 export function levelModel(slot: Slot): string {
-  return slot === "premium" ? "a premium model" : `a model for ${LEVEL_NAME[slot]} tasks`;
+  const name = levelName(slot);
+  return slot === "premium" ? `an ${name} model` : `a model for ${name} tasks`;
 }
 
 /**
  * The levels in board order as one phrase about the work they take:
- * "hard tasks", "hard and normal tasks", "premium, hard and simple tasks" -
- * a premium task is one the captain asked premium for.
+ * "hard tasks", "hard and normal tasks", "on demand, hard and simple tasks" -
+ * an on demand task is one the captain asked an on demand model for.
  */
 export function levelList(slots: readonly Slot[]): string {
-  const names = BOARD_ORDER.filter((slot) => slots.includes(slot)).map((slot) => LEVEL_NAME[slot]);
+  const names = BOARD_ORDER.filter((slot) => slots.includes(slot)).map(levelName);
   return names.length === 0 ? "" : `${joined(names)} tasks`;
 }
 
@@ -63,11 +75,9 @@ function joined(words: readonly string[]): string {
 
 /**
  * A level as the first mate reads it: the value its tools take, then the
- * word the captain reads, "high (Hard)", so what it says matches the screen.
- * Premium reads the same both ways.
+ * word the captain reads, "high (Hard)" or "premium (On demand)", so what it
+ * says matches the screen.
  */
 export function levelForFirstmate(slot: Slot): string {
-  if (slot === "premium") return slot;
-  const name = LEVEL_NAME[slot];
-  return `${slot} (${name.charAt(0).toUpperCase()}${name.slice(1)})`;
+  return `${slot} (${inLanguage(SOURCE_LANGUAGE, () => levelWord(slot))})`;
 }

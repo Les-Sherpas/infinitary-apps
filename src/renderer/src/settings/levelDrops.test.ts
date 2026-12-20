@@ -39,7 +39,7 @@ describe("what a drop on the Models board does", () => {
       expect(dropPlan({ slots: [] }, "off", "premium", keepBoth)).toEqual({
         kind: "add",
         to: "premium",
-        label: "Use for premium tasks",
+        label: "Use for on demand tasks",
       });
     }
   });
@@ -78,7 +78,7 @@ describe("the words the Models board uses for a model", () => {
     expect(levelList([])).toBe("");
     expect(levelList(["low"])).toBe("simple tasks");
     expect(levelList(["medium", "high"])).toBe("hard and normal tasks");
-    expect(levelList(["low", "premium", "high"])).toBe("premium, hard and simple tasks");
+    expect(levelList(["low", "premium", "high"])).toBe("on demand, hard and simple tasks");
   });
 
   it("names the provider on a pill only where the label does not already", () => {

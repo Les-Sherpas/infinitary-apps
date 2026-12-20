@@ -4,7 +4,7 @@ import type { CardAction } from "@shared/cards";
 import { HERE } from "@shared/deviceNames";
 import { formatDateTime, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { levelName, levelWord } from "@shared/levelWords";
+import { levelName, levelWordInSentence } from "@shared/levelWords";
 import { SLOTS, type Slot } from "@shared/modelSlots";
 import { catalogEntry } from "@shared/providers";
 import { formatResetText } from "@shared/quota";
@@ -680,7 +680,7 @@ export function spentStartCard(
   const provider = providerNames(spent);
   const { where } = facts;
   const resets = spent.resetsAt === undefined ? undefined : resetWhen(spent.resetsAt, now);
-  const level = levelWord(facts.bucket).toLocaleLowerCase();
+  const level = levelWordInSentence(facts.bucket);
   const listed = tasks.length > 0;
   const models = spent.room.map((model) => model.label).join(", ");
   const choices = listed || resets !== undefined ? spent.room.slice(0, 2) : [];

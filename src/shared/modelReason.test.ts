@@ -67,7 +67,7 @@ describe("modelReasonLine", () => {
     expect(modelReasonLine(reason("R4", "medium", { basis: "FI3-419", pinned: true }))).toBe(
       "You pinned this model in Settings",
     );
-    expect(modelReasonLine(reason("R1a", "premium"))).toBe("You asked for premium");
+    expect(modelReasonLine(reason("R1a", "premium"))).toBe("You asked for an on demand model");
   });
 
   it("says so when the model or the level asked for could not serve", () => {
@@ -76,7 +76,7 @@ describe("modelReasonLine", () => {
       "None of your models for hard tasks could take it",
     );
     expect(modelReasonLine({ rule: "R1a", asked: "premium", served: "high" })).toBe(
-      "None of your premium models could take it",
+      "None of your on demand models could take it",
     );
   });
 
