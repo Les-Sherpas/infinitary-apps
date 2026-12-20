@@ -593,6 +593,7 @@ export class InboxStore {
   inspectionAt(ref: string): number | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL reads an inspection timestamp, never displayed
       "SELECT at FROM inbox_once WHERE ref = ? AND once_key = 'heartbeat-inspection'",
     ).get(ref) as { at: number } | undefined;
     return row?.at;
