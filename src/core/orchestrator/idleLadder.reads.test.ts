@@ -87,6 +87,43 @@ describe("the idle ladder's minute pass on a long record", () => {
 describe("the idle ladder's first pass after a restart", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
+  /** The statements of a restart's first pass: idle work with no clock yet beside `units` of open work. */
+  function statementsOfFirstPass(units: number): string[] {
+    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+    for (const id of ["export", "upload", "secrets"])
+      seedTask(h.tasks, {
+        id,
+        title: `Fix the ${id} retry`,
+        status: "completed",
+        sessionFile: `/tmp/${id}.jsonl`,
+      });
+    for (let n = 0; n < units; n += 1) {
+      seedTask(h.tasks, { id: `fix-${n}`, title: `Fix the export retry ${n}`, status: "queued" });
+      h.tasks.close(`fix-${n}`, { status: "done", reason: "merged", actor: "host" });
+      seedTask(h.tasks, {
+        id: `ask-${n}`,
+        title: `Read the secrets through their owner ${n}`,
+        status: "queued",
+        startPolicy: "on-request",
+        blockedBy: [`fix-${n}`],
+      });
+      seedTask(h.tasks, {
+        id: `next-${n}`,
+        title: `Announce the upload fix ${n}`,
+        status: "queued",
+        blockedBy: [`ask-${n}`],
+      });
+    }
+    return statementsRun(h.db, () => h.supervisor.watch.reconcileIdle(clock.now));
+  }
+
+  // INF-15995: the start's pass, which starts the clocks a quit left unstarted, stays as cheap as the minute pass.
+  it("runs the same statements with three times the open work while it starts idle clocks", () => {
+    const few = statementsOfFirstPass(4);
+    const many = statementsOfFirstPass(12);
+    expect(many.toSorted()).toEqual(few.toSorted());
+  });
+
   it("starts every idle clock the pass finds missing in one change to the record", () => {
     const h = clockedSetup(fakeCrewmate());
     const quiet = ["export", "upload", "secrets"];
