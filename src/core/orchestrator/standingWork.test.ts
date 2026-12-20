@@ -33,6 +33,7 @@ const T0 = Date.UTC(2026, 10, 17, 19, 11);
 
 function fixture(ladder: Partial<IdleLadderHost> = {}) {
   const db = freshDatabase();
+  const cards = new CardStore(db);
   const clock = { now: T0 };
   const tasks = new TaskService({ db, strict: true, now: () => clock.now });
   const inbox = new InboxStore(db, { now: () => clock.now });
@@ -46,7 +47,7 @@ function fixture(ladder: Partial<IdleLadderHost> = {}) {
     tasks,
     inbox,
     now: () => clock.now,
-    openCards: () => [],
+    openCards: () => cards.listOpen(),
     threadsAwaitingAuthor: () => [],
     runtime: () => undefined,
     servesTurn: () => false,
@@ -87,7 +88,7 @@ function fixture(ladder: Partial<IdleLadderHost> = {}) {
   /** The idle ladder's last rung: it raised its stall card (`raiseStallCard`) after two wakes. */
   const laddered = (id: string) =>
     tasks.turns.recordRecovery(id, { rung: 3, count: 2, at: clock.now });
-  return { db, tasks, inbox, waits, projects, at, read, parked, merge, laddered };
+  return { db, cards, tasks, inbox, waits, projects, at, read, parked, merge, laddered };
 }
 
 describe("the standing list", () => {
@@ -1253,7 +1254,7 @@ describe("the standing list", () => {
 
     it("groups the five passed-over changes with their common out-of-line approval in one heartbeat cause", () => {
       const f = dec11();
-      const cards = new CardStore(f.db);
+      const { cards } = f;
       const ending = new AskEnding({
         tasks: f.tasks,
         openCards: () => cards.listOpen(),
@@ -1261,14 +1262,36 @@ describe("the standing list", () => {
         shownAt: (card) => card.createdAt,
         seenCards: (id) => cards.seenCards(id),
       });
-      const text = heartbeatInventory(
-        { ...f, ending, repos: { list: () => f.projects } },
-        BATCH_1235 + HOUR,
-      ).text();
+      const audit = (now: number) =>
+        heartbeatInventory({ ...f, ending, repos: { list: () => f.projects } }, now);
+      const first = BATCH_1235 + HOUR;
+      const initial = audit(first);
+      const text = initial.text();
       expect(text).toContain("rows[1]");
       expect(text).toContain(`shared_blocker: ${f.front.key}`);
       for (const id of ["inf-11628", "inf-11629", "inf-11630", "inf-11632", "inf-11633"])
         expect(text).toContain(f.tasks.get(id)?.key);
+      initial.seen();
+      const due = first + IDLE_ROW_MS;
+      expect(audit(due).due).toBe(true);
+      cards.upsert({
+        id: "repair-checks",
+        taskId: f.front.id,
+        author: "crewmate",
+        priority: 1,
+        title: "Resolve the failed check",
+        meta: "",
+        body: "The cancelled check holds the shared approval.",
+        actions: [
+          { id: "rerun", label: "Run the check again", default: true },
+          { id: "wait", label: "Wait" },
+        ],
+        status: "ready",
+        createdAt: due,
+      });
+      expect(audit(due).due).toBe(false);
+      cards.resolve("repair-checks", "rerun");
+      expect(audit(due).due).toBe(true);
     });
 
     it("leaves out a kept approval resting on clean checks still running, as after an accepted repair, and one that merges alone, and lists the first once its checks fail", () => {
