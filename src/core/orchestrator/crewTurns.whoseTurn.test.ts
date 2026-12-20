@@ -42,7 +42,7 @@ import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { UsageStore } from "../storage/usageStore";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
 import { declareCheckAction, observeCheckRepair } from "./checkRepair";
-import { QUIT_SETTLE_MS } from "./crewRuntime";
+import { PURGE_SETTLE_MS, QUIT_SETTLE_MS } from "./crewRuntime";
 import { renderWake, type WakeFacts } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -1362,7 +1362,10 @@ describe("a turn cut by a close still reaches the usage ledger", () => {
     });
     await tick();
 
-    await supervisor.purgeAllTasks();
+    // The cut turn settles only after the purge's wait for its session has run out.
+    const purging = supervisor.purgeAllTasks();
+    await vi.advanceTimersByTimeAsync(PURGE_SETTLE_MS);
+    await purging;
     expect(tasks.get(taskId)).toBeUndefined();
     crewmate.settleCut(taskId, usage);
     await tick();

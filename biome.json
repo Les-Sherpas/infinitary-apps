@@ -426,6 +426,7 @@
         "!src/core/core.taskDetailEvidence.test.ts",
         "!src/core/core.repeatReads.test.ts",
         "!src/core/dispatcher.placement.test.ts",
+        "!src/core/dispatcher.purge.test.ts",
         "!src/core/core.contract.test.ts",
         "!src/core/core.intelligence.test.ts",
         "!src/core/core.projects.test.ts",

@@ -123,6 +123,15 @@ export const SUPERVISOR_STEER: SteerSource = {
  */
 export const QUIT_SETTLE_MS = 2_000;
 
+/**
+ * How long the retention purge waits for the sessions it let go of to close
+ * before it removes their tasks' folders (`removePurgedFolders`): a session
+ * closes once its client has exited and its record's last copy has landed.
+ * A slower session's folder goes once it closes, so the person's press
+ * waits no longer than this.
+ */
+export const PURGE_SETTLE_MS = 10_000;
+
 /** What placement reads of a task, or of one about to exist (docs/helper.md, "Runs on"). */
 export type PlacementRecord = {
   branch?: string;
