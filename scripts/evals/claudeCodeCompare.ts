@@ -89,6 +89,10 @@ function runGit(cwd: string, args: string[], env: NodeJS.ProcessEnv): string {
   return execFileSync("/usr/bin/git", args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" }).trim();
 }
 
+function canonicalPatchPath(path: string): boolean {
+  return !isAbsolute(path) && path.split("/").every((part) => part && part !== "." && part !== ".." && part.toLowerCase() !== ".git");
+}
+
 function grade(row: Trial, root: string, keep: string, head: string | undefined) {
   const source = caseFolders(root, row.id);
   const clean = caseFolders(root, `${row.id}-grade`);
@@ -112,14 +116,30 @@ function grade(row: Trial, root: string, keep: string, head: string | undefined)
     runGit(clean.copy, ["checkout", "-q", "--detach", "FETCH_HEAD"], env);
     const patch = readFileSync(row.task.acceptance.patch);
     if (hash(patch.toString("utf8")) !== row.patchSha) throw new Error("Acceptance patch changed");
-    const setup = spawnSync("/bin/bash", ["-c", row.task.install], { cwd: clean.copy, env, timeout: 900_000 });
-    if (setup.status !== 0) throw new Error("Acceptance install failed");
+    runGit(clean.copy, ["fetch", "-q", "--no-tags", "--update-shallow", source.copy, row.task.base], env);
+    const stats = spawnSync("/usr/bin/git", ["apply", "--numstat", "-z", "-"], { cwd: clean.copy, env, input: patch, encoding: "utf8", timeout: 60_000 });
+    if (stats.status !== 0) throw new Error("Cannot list hidden-test paths");
+    for (const item of stats.stdout.split("\0").filter(Boolean)) {
+      const path = /^([^\t]+)\t([^\t]+)\t(.+)$/s.exec(item)?.[3];
+      if (!path || !canonicalPatchPath(path)) throw new Error("Use a test-only patch with ordinary paths");
+      const atBase = spawnSync("/usr/bin/git", ["cat-file", "-e", `${row.task.base}:${path}`], { cwd: clean.copy, env, stdio: "ignore" });
+      if (atBase.status === 0) runGit(clean.copy, ["restore", "--source", row.task.base, "--staged", "--worktree", "--", `:(literal)${path}`], env);
+      else runGit(clean.copy, ["rm", "-f", "--ignore-unmatch", "--", `:(literal)${path}`], env);
+    }
+    const setup = spawnSync("/bin/bash", ["-c", row.task.install], { cwd: clean.copy, env, stdio: "ignore", timeout: 900_000 });
+    if (setup.status !== 0) {
+      if (setup.error && setup.error.code !== "ETIMEDOUT") throw new Error("Acceptance install did not start");
+      writeFileSync(join(keep, "grade.json"), artifact({ acceptance: "fail", commit, reason: "Candidate install did not complete" }));
+      return;
+    }
     const overlay = spawnSync("/usr/bin/git", ["apply", "--binary", "-"], { cwd: clean.copy, env, input: patch, timeout: 60_000 });
     if (overlay.status !== 0) throw new Error("Hidden tests did not apply cleanly");
     const [command, ...args] = row.task.acceptance.command;
     const check = spawnSync(command!, args, { cwd: clean.copy, env, encoding: "utf8", timeout: 900_000, maxBuffer: 4 * 1024 * 1024 });
-    if (check.status === null) throw new Error("Acceptance command did not finish");
-    writeFileSync(join(keep, "grade.json"), artifact({ acceptance: check.status === 0 ? "pass" : "fail", commit, status: check.status, stdout: check.stdout, stderr: check.stderr }));
+    const interrupted = check.error?.code === "ETIMEDOUT" || check.error?.code === "ENOBUFS" || check.signal !== null;
+    if (check.status === null && !interrupted) throw new Error("Acceptance command did not start");
+    writeFileSync(join(keep, "grade.json"), artifact({ acceptance: check.status === 0 ? "pass" : "fail", commit, status: check.status,
+      ...(interrupted ? { reason: "Candidate acceptance exceeded a process limit" } : {}), stdout: check.stdout, stderr: check.stderr }));
   } catch {
     writeFileSync(join(keep, "grade.json"), JSON.stringify({ acceptance: "not-run", reason: "Acceptance setup, overlay or command could not complete" }));
   } finally {
@@ -139,6 +159,7 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
       roundInput: plan.inputCeiling,
       design: hash({ scale: plan.scale, tasks: plan.cases.map((task) => ({ task, patch: hash(readFileSync(task.acceptance.patch).toString("utf8")) })) }),
       expectedPairs: plan.scale === "full" ? 36 : 6,
+      continuation: (plan.pairs?.skip ?? 0) > 0,
       cases: rows.map(({ group, seat, task, patchSha }) => ({ group, seat, digest: hash({ task, patchSha }) })),
     },
     host: async (test, dir, model, protectedDirs): Promise<WorkspaceHost> => {

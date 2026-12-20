@@ -6,10 +6,14 @@ import type { GateRequest } from "./inputGate.ts";
 import type { Sheet } from "./runner.ts";
 
 type Interval = [number, number];
-type Frame = { type: string; at: number; request: number; callId?: string };
-type Receipt = { messageId?: string; at?: string; summary?: true };
+type Frame = { type: string; at: number; request: number; callId?: string; toolName?: string };
+type Receipt = { messageId?: string; at?: string; summary?: true; tools?: string[] };
 type CaseReading = { ending: string; reason?: string; endedAtStory?: boolean; wallMs: number; frames: Frame[] };
 type GateReading = { requests: GateRequest[]; trialMs: number; totals: { overBound: number; reserved: number; closedBy?: string } };
+const interrupted = new Set([
+  "provider failure", "no observed model request", "signed_out", "no_headroom", "refused",
+  "infrastructure failure", "Claude crewmate client ended", "run budget", "missing served-model evidence",
+]);
 const bounded = new Set(["case call limit", "model call limit", "input token limit", "round input limit", "trial time limit"]);
 
 function read<T>(path: string): T | undefined {
@@ -28,13 +32,13 @@ export function unionMs(intervals: Interval[]): number {
 
 function toolsByRequest(frames: Frame[]) {
   const starts = new Map<string, Frame>();
-  const spans: { request: number; interval: Interval }[] = [];
+  const spans: { request: number; id: string; interval: Interval }[] = [];
   for (const frame of frames) {
     if (!frame.callId || !Number.isFinite(frame.at)) continue;
     if (frame.type === "tool_start") starts.set(frame.callId, frame);
     if (frame.type === "tool_end") {
       const start = starts.get(frame.callId);
-      if (start) spans.push({ request: start.request, interval: [start.at, frame.at] });
+      if (start) spans.push({ request: start.request, id: frame.callId, interval: [start.at, frame.at] });
       starts.delete(frame.callId);
     }
   }
@@ -44,14 +48,21 @@ function toolsByRequest(frames: Frame[]) {
 function phase(reading: CaseReading, gate: GateReading, receipts: Receipt[], appCalls: EvalCall[], firstmate: boolean) {
   const requests = gate.requests.filter(({ kind }) => kind === "metered");
   const requestByMessage = new Map(requests.filter(({ messageId }) => messageId).map((request) => [request.messageId, request]));
-  const starts = reading.frames.filter(({ type }) => type === "request_started");
   const knownMessages = [...new Set(receipts.flatMap(({ messageId }) => messageId ? [messageId] : []))];
-  const indexByMessage = new Map(knownMessages.map((id, i) => [id, starts[i]?.request]));
   const tools = toolsByRequest(reading.frames);
+  const idsByMessage = new Map<string, Set<string>>();
+  for (const { messageId, tools: ids } of receipts) {
+    if (!messageId || !ids?.length) continue;
+    const held = idsByMessage.get(messageId) ?? new Set<string>();
+    for (const id of ids) held.add(id);
+    idsByMessage.set(messageId, held);
+  }
   const summaries = receipts.filter((receipt) => receipt.summary).flatMap(({ at }) => at ? [Date.parse(at)] : []);
   const modelIntervals: Interval[] = [];
   const calls = requests.map((request): ComparisonCall => {
-    const index = indexByMessage.get(request.messageId ?? "");
+    const ids = idsByMessage.get(request.messageId ?? "");
+    const ownTools = tools.spans.filter(({ id }) => ids?.has(id));
+    const indexes = new Set(ownTools.map(({ request }) => request));
     const start = request.startedAt;
     const end = request.endedAt;
     if (start !== undefined && end !== undefined) modelIntervals.push([start, end]);
@@ -60,18 +71,19 @@ function phase(reading: CaseReading, gate: GateReading, receipts: Receipt[], app
       seat: firstmate ? "firstmate" : "builder",
       model: request.meter?.model ?? request.model ?? "unknown",
       startedAt: start ?? 0, endedAt: end ?? null,
-      toolMs: index === undefined || !tools.complete ? null : unionMs(tools.spans.filter((span) => span.request === index).map(({ interval }) => interval)),
+      toolMs: !tools.complete || (ids && ownTools.length < ids.size) ? null : unionMs(ownTools.map(({ interval }) => interval)),
       input: request.usage?.fresh ?? (request.settled === "upstream-error" ? 0 : null),
       cacheRead: request.usage?.cacheRead ?? (request.settled === "upstream-error" ? 0 : null),
       cacheWrite5m: request.meter?.cacheWrite5m ?? (request.usage?.cacheWrite === 0 || request.settled === "upstream-error" ? 0 : null),
       cacheWrite1h: request.meter?.cacheWrite1h ?? (request.usage?.cacheWrite === 0 || request.settled === "upstream-error" ? 0 : null),
       output: request.meter?.output ?? (request.settled === "upstream-error" ? 0 : null),
       summaries: summaries.filter((at) => start !== undefined && start <= at && at < next).length,
-      commands: index === undefined ? [] : appCalls.filter((call) => call.request === index)
+      commands: appCalls.filter((call) => call.request !== undefined && indexes.has(call.request))
         .map((call) => ({ name: call.name, refused: call.result !== "success" })),
     };
   });
-  const complete = requests.length > 0 && knownMessages.length > 0 &&
+  const complete =
+    (requests.length === 0 ? knownMessages.length === 0 : knownMessages.length > 0 || requests.every(({ settled }) => settled === "upstream-error")) &&
     knownMessages.every((id) => requestByMessage.has(id)) && gate.totals.overBound === 0 &&
     gate.totals.reserved === 0 && requests.every(({ settled }) => settled === "usage" || settled === "upstream-error");
   const toolIntervals = tools.spans.map(({ interval }) => interval);
@@ -101,19 +113,26 @@ export function readComparisonTrialFiles(folder: string) {
       let firstmateMs = 0;
       let countedInput = 0;
       let notStarted = false;
+      const commands: ComparisonCall["commands"] = [];
+      const builderCommands: ComparisonCall["commands"] = [];
       for (const seat of seats) {
         const info = read<CaseReading>(join(folder, `${seat.id}.json`));
         const gate = read<GateReading>(join(folder, seat.id, "meter.json"));
         const receipts = read<Receipt[]>(join(folder, `${seat.id}.receipts.json`)) ?? [];
+        const phaseCalls = responses[seat.id]?.calls ?? [];
+        const phaseCommands = phaseCalls.map(({ name, result }) => ({ name, refused: result !== "success" }));
+        commands.push(...phaseCommands);
+        if (seat.seat !== "firstmate") builderCommands.push(...phaseCommands);
         if (info?.reason && bounded.has(info.reason)) ending = "capped";
         else if (ending === "complete" && (info?.ending !== "normal" || (seat.seat !== "plain" && !info.endedAtStory))) ending = "unfinished";
         if (!info || !gate) {
           usageComplete = false;
-          notStarted ||= (info?.reason === "round input limit" || !info);
+          notStarted = true;
           continue;
         }
+        notStarted ||= Boolean(info.reason && (interrupted.has(info.reason) || info.reason.startsWith("input gate refusal")));
         const firstmate = seat.seat === "firstmate";
-        const reading = phase(info, gate, receipts, responses[seat.id]?.calls ?? [], firstmate);
+        const reading = phase(info, gate, receipts, phaseCalls, firstmate);
         calls.push(...reading.calls);
         usageComplete &&= reading.complete;
         countedInput += reading.counted;
@@ -126,7 +145,7 @@ export function readComparisonTrialFiles(folder: string) {
         }
       }
       if (countedInput >= COMPARE_LIMITS.inputTokens || wallMs >= COMPARE_LIMITS.caseMs) ending = "capped";
-      return { task, repeat: Number(repeat), side, ending, acceptance, usageComplete, calls, wallMs, modelMs, toolMs, firstmateMs, countedInput, notStarted: notStarted && calls.length === 0 };
+      return { task, repeat: Number(repeat), side, ending, acceptance, usageComplete, calls, wallMs, modelMs, toolMs, firstmateMs, countedInput, notStarted, commands, builderCommands };
     });
   return { trials, version: sheet.version, clientVersion: sheet.comparison.clientVersion,
     design: sheet.comparison.design, expectedPairs: sheet.comparison.expectedPairs,

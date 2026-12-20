@@ -252,7 +252,21 @@ ${comparison ? `unset CLAUDE_CONFIG_DIR CLAUDE_SECURESTORAGE_CONFIG_DIR ANTHROPI
 unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN SSH_AUTH_SOCK
 unset HTTPS_PROXY https_proxy HTTP_PROXY http_proxy ALL_PROXY all_proxy NODE_EXTRA_CA_CERTS
 export GIT_ALLOW_PROTOCOL=file` : ""}
-"\${CLAUDE_CODE_SHELL:-/bin/bash}" -c "$command"
+${comparison ? `/usr/bin/python3 -I -c 'import os, signal, subprocess, sys
+child = subprocess.Popen(sys.argv[1:], start_new_session=True)
+def stop(signum, frame):
+    raise SystemExit(128 + signum)
+signal.signal(signal.SIGTERM, stop)
+signal.signal(signal.SIGINT, stop)
+try:
+    code = child.wait()
+finally:
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    child.wait()
+sys.exit(code if code >= 0 else 128 - code)' "\${CLAUDE_CODE_SHELL:-/bin/bash}" -c "$command"` : `"\${CLAUDE_CODE_SHELL:-/bin/bash}" -c "$command"`}
 status=$?
 dirty=false
 [ -n "$(${REAL_GIT} -C ${q(folders.copy)} status --porcelain 2>/dev/null)" ] && dirty=true
@@ -483,8 +497,8 @@ export const restartHost = async (
       execFileSync("/bin/bash", ["-c", restart.install], {
         cwd: folders.copy,
         stdio: "ignore",
-        // The project's install reads the package manager's own store under the real home, offline,
-        // as a working copy the app makes does; the builder's commands get the scratch home.
+        // A paired case's install must name its own offline cache because its home starts empty.
+        // A restart-only case keeps using the existing package manager store.
         env: comparison ? comparisonProjectEnv(folders) :
           Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|INFINITARY_)/.test(key))),
         timeout: 15 * 60_000,
@@ -502,7 +516,7 @@ export const restartHost = async (
       try {
         writeFileSync(join(keep, "change.diff"), copyGit(["diff", "main"]));
       } catch {}
-      // Whatever the builder left running in its copy (a dev server, a browser) goes with it.
+      // Restart-only cases still use their historical cleanup. Paired shells own a group per invocation.
       if (!comparison) {
         try {
           execFileSync("/usr/bin/pkill", ["-f", folders.dir], { stdio: "ignore" });

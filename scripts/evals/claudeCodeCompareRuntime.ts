@@ -21,7 +21,7 @@ export function checkCompareRoles(roles: Record<string, AccountModel>) {
 }
 
 /** The filing and building seats spend the same Infinitary trial budget. */
-export function comparisonMeter(ceiling: number, options: Options) {
+export function comparisonMeter(ceiling: number, options: Options, upstream?: string) {
   let used = 0;
   let current: { group: string; gate: InputGate; wallMs: number; blocked?: string; abort: () => void } | undefined;
   let invalid = false;
@@ -45,6 +45,7 @@ export function comparisonMeter(ceiling: number, options: Options) {
           ceiling: Math.min(COMPARE_LIMITS.inputTokens, ceiling - used),
           maxRequests: COMPARE_LIMITS.requests,
           scratch,
+          ...(upstream ? { upstream, otherHosts: "refuse" } : {}),
           onRefusal: () => current?.abort(),
         });
         current = { group: row.group, gate, wallMs: 0, abort };

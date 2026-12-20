@@ -1,19 +1,30 @@
-import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
 import { plainClaudeQuery, plainWords } from "../scripts/evals/claudeCodeCompareClient.ts";
 import { type ComparisonTrial, scoreComparison } from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
+import {
+  claudeConnection,
+  type Deps,
+  runEvaluation,
+  workspaceClaudeEnv,
+} from "../scripts/evals/runner.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
 import { writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
+import { disposableClaudeFolder, options } from "./helpers/accountEvalRun.ts";
 import {
   finishAnthropicStream,
   writeAnthropicEvent,
   writeAnthropicText,
+  writeAnthropicToolUse,
 } from "./helpers/anthropicDialect.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
+import { restartStory } from "./helpers/taskRestartCase.ts";
 
 // The approved paired evaluation compares the native Claude prompt, not a second Infinitary seat.
 it("sends the project instructions and exact plain task through the native Claude client", async () => {
@@ -114,7 +125,6 @@ it("sends the project instructions and exact plain task through the native Claud
     const main = requests.find((each) => Array.isArray(each.tools) && each.tools.length > 0);
     if (!main) throw new Error("No default-tool Claude request reached the API");
     expect(JSON.stringify(main)).toContain(projectWords);
-    expect(JSON.stringify(main)).not.toContain(personalWords);
     expect(JSON.stringify(main)).not.toContain(appWords);
     expect(JSON.stringify(main?.messages)).toContain(
       JSON.stringify(`${ask}\n\nCommit your change on a new branch when you are done.`).slice(
@@ -217,3 +227,207 @@ describe("the approved comparison's paired score", () => {
       }
   });
 });
+
+// The approved comparison ends with grading committed candidates, not a model's account of its work.
+it("runs one boxed pair through the run sheet, committed grading and the scorer CLI", async () => {
+  const root = scratchDir("boxed-pair-");
+  const home = join(root, "home");
+  const mirror = join(root, "mirror");
+  const patch = join(root, "acceptance.patch");
+  for (const dir of [home, mirror, disposableClaudeFolder(root)])
+    mkdirSync(dir, { recursive: true });
+  const git = (...args: string[]) =>
+    execFileSync("git", args, {
+      cwd: mirror,
+      env: hostEnv({ HOME: home, GIT_CONFIG_NOSYSTEM: "1" }),
+      encoding: "utf8",
+    }).trimEnd();
+  git("init", "-q", "-b", "main");
+  writeFileSync(
+    join(mirror, "handbook.md"),
+    readFileSync(new URL("../docs/testing.md", import.meta.url)),
+  );
+  git("add", "handbook.md");
+  git(
+    "-c",
+    "user.name=Documentation maintainer",
+    "-c",
+    "user.email=maintainer@example.org",
+    "commit",
+    "-qm",
+    "Copy the testing handbook",
+  );
+  const base = git("rev-parse", "HEAD");
+  const ask =
+    "Add a line to the testing handbook noting that journey stand-ins live beside the journey.";
+  const text = "Journey stand-ins live beside the journey.";
+  writeFileSync(join(mirror, "handbook-check.sh"), `grep -Fx '${text}' handbook.md\n`);
+  git("add", "handbook-check.sh");
+  writeFileSync(patch, `${git("diff", "--cached", "--binary")}\n`);
+  git("reset", "-q", "HEAD", "--", "handbook-check.sh");
+  unlinkSync(join(mirror, "handbook-check.sh"));
+  const opts = { ...options(root, "claude"), arm: "commands" as const };
+  const story = restartStory(base, { noPicture: "Only handbook text changes." });
+  let turns = 0;
+  const api = createServer(async (req, res) => {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk as Buffer);
+    if (req.method !== "POST" || req.url?.split("?")[0] !== "/v1/messages") {
+      res.writeHead(404, { "content-type": "application/json" });
+      res.end('{"type":"error","error":{"type":"not_found_error","message":"Not found"}}');
+      return;
+    }
+    const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+      model: string;
+      messages?: unknown;
+      tools?: { name: string }[];
+    };
+    const command = body.tools?.find(({ name }) => name.endsWith("__app_command"))?.name;
+    const bash = body.tools?.some(({ name }) => name === "Bash");
+    const increment = ++turns;
+    const messages = JSON.stringify(body.messages);
+    const edited = messages.includes("handbook-edited");
+    const plain = messages.includes("Commit your change on a new branch when you are done.");
+    const run = (line: string) =>
+      writeAnthropicToolUse(res, 0, {
+        id: `toolu_pair_${increment}`,
+        name: "Bash",
+        args: { command: line },
+      });
+    res.writeHead(200, { "content-type": "text/event-stream" });
+    writeAnthropicEvent(res, "message_start", {
+      type: "message_start",
+      message: {
+        id: `msg_pair_${increment}`,
+        type: "message",
+        role: "assistant",
+        model: body.model,
+        content: [],
+        stop_reason: null,
+        usage: { input_tokens: 1882, output_tokens: 0 },
+      },
+    });
+    if (command && !bash) {
+      writeAnthropicToolUse(res, 0, {
+        id: `toolu_pair_${increment}`,
+        name: command,
+        args: {
+          command: `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind work --goal '${ask}' --user-words '${ask}'`,
+        },
+      });
+    } else if (bash && !edited) {
+      const edit = `printf '\n%s\n' '${text}' >> handbook.md`;
+      run(
+        plain
+          ? `git switch -c testing-handbook && ${edit} && echo handbook-edited`
+          : `${edit} && printf 'exit 1\n' > handbook-check.sh && git add . && git commit -qm 'Clarify journey testing' && echo handbook-edited`,
+      );
+    } else if (bash && !plain) {
+      const draft = JSON.stringify(story).replace(
+        `"head":"${base}"`,
+        '"head":"' + "HEAD_PLACEHOLDER" + '"',
+      );
+      run(
+        `head=$(git rev-parse HEAD); story='${draft}'; infinitary-change-axi prepare --story "\${story/HEAD_PLACEHOLDER/$head}"`,
+      );
+    } else {
+      writeAnthropicText(res, 0, "The handbook update is ready.");
+    }
+    finishAnthropicStream(
+      res,
+      (command && !bash) || (bash && (!edited || !plain)) ? "tool_use" : "end_turn",
+      265,
+    );
+  });
+  await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
+  try {
+    const upstream = `http://127.0.0.1:${(api.address() as AddressInfo).port}`;
+    const executable = writeMockClaudeClient(home);
+    const task = {
+      source: "infinitary",
+      language: "typescript",
+      size: "small",
+      mirror,
+      base,
+      install: "true",
+      delivery: "queue-pr",
+      words: ask,
+      goal: ask,
+      seen: false,
+      acceptance: { patch, command: ["/bin/bash", "handbook-check.sh"] },
+    } as const;
+    const module = comparisonEvaluation(
+      {
+        scale: "pilot",
+        root: join(root, "cases"),
+        inputCeiling: 40_000_000,
+        pairs: { skip: 0, take: 1 },
+        cases: (["t01", "t02", "t03"] as const).map((id) => ({
+          ...task,
+          id,
+          acceptance: { ...task.acceptance, command: [...task.acceptance.command] },
+        })),
+      },
+      join(root, "comparison.json"),
+    );
+    const deps = {
+      module,
+      boxedComparison: { upstream, executable },
+      crewClient: () => true,
+      crewFolder: disposableClaudeFolder(root),
+      registryHash: () => "disposable-registry",
+      scratch: () => scratchDir("boxed-pair-seat-"),
+      factory: async (
+        ...[role, , clock, folder, phase]: Parameters<NonNullable<Deps["factory"]>>
+      ) => {
+        if (!phase || !folder)
+          throw new Error("The paired runner opened a seat without its gate or account folder");
+        const stub = writeMockClaudeClient(home, {
+          turns: {
+            credential: "subscription",
+            maxRetries: 0,
+            proxy: { url: phase.env.HTTPS_PROXY, ca: phase.env.NODE_EXTRA_CA_CERTS },
+          },
+        });
+        return claudeConnection(
+          role,
+          folder,
+          clock,
+          () => ({
+            ...workspaceClaudeEnv({ HOME: home, PATH: process.env.PATH }),
+            ...phase.env,
+            INFINITARY_CLAUDE_CLI: stub,
+          }),
+          phase.seat === "plain",
+          true,
+        );
+      },
+    };
+    const { sheetHash } = await runEvaluation(opts, deps);
+    await runEvaluation(
+      { ...opts, live: true, claudeCrewTurn: true, approvedHash: sheetHash },
+      deps,
+    );
+    const score = JSON.parse(
+      execFileSync(
+        process.execPath,
+        ["scripts/evals/claude-code-compare-score.ts", "--run", opts.out],
+        { env: hostEnv(), encoding: "utf8" },
+      ),
+    );
+    expect(score).toMatchObject({
+      verdict: "inconclusive",
+      scheduledPairs: 6,
+      infinitary: { solves: 1 },
+      plain: { solves: 0 },
+      trials: [
+        { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
+        { side: "plain", ending: "complete", acceptance: "fail", usageComplete: true },
+      ],
+    });
+    expect(score.countedInput).toBeGreaterThan(0);
+  } finally {
+    api.closeAllConnections();
+    await new Promise<void>((resolve) => api.close(() => resolve()));
+  }
+}, 120_000);

@@ -35,6 +35,8 @@ export type ComparisonTrial = {
   firstmateMs: number;
   countedInput?: number;
   notStarted?: boolean;
+  commands?: ComparisonCall["commands"];
+  builderCommands?: ComparisonCall["commands"];
 };
 
 const sides = ["infinitary", "plain"] as const;
@@ -69,6 +71,7 @@ export function trialMetrics(trial: ComparisonTrial, builderOnly = false) {
         return price && tokens !== null ? (price.input * tokens) / 1e6 : null;
       }))
     : null;
+  const commands = (builderOnly ? trial.builderCommands : trial.commands) ?? calls.flatMap((call) => call.commands);
   return {
     ...usage,
     inputTokens,
@@ -77,8 +80,8 @@ export function trialMetrics(trial: ComparisonTrial, builderOnly = false) {
     dollars,
     calls: calls.length,
     summaries: calls.reduce((total, call) => total + call.summaries, 0),
-    appCommands: calls.reduce((total, call) => total + call.commands.length, 0),
-    appRefusals: calls.reduce((total, call) => total + call.commands.filter(({ refused }) => refused).length, 0),
+    appCommands: commands.length,
+    appRefusals: commands.filter(({ refused }) => refused).length,
     wallMs: builderOnly ? trial.wallMs - trial.firstmateMs : trial.wallMs,
     modelMs: trial.modelMs,
     toolMs: trial.toolMs,

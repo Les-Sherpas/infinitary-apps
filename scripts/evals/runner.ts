@@ -16,6 +16,7 @@ import { appPathsFor } from "../../src/core/paths.ts";
 import { ClaudeAuthBackend } from "../../src/core/claude/claudeAuth.ts";
 import { AccountVault } from "../../src/core/pi/accountVault.ts";
 import { claudeStoreDirOf } from "../../src/core/quota/homeQuota.ts";
+import { PROGRESS_TOOL_NAMES } from "../../src/shared/events.ts";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers.ts";
 import { ANTIGRAVITY_PROVIDER_ID } from "../../src/shared/antigravity.ts";
 import { AntigravityAuthBackend } from "../../src/core/antigravity/antigravityAuth.ts";
@@ -199,7 +200,7 @@ export type EvaluationModule = {
   providerReruns?: number;
   /** Whole-task cases: coding tools in a working copy, under these limits instead of byte reservations. */
   workspace?: WorkspaceLimits;
-  comparison?: { cases: CompareCase[]; roundInput: number; design: string; expectedPairs: number };
+  comparison?: { cases: CompareCase[]; roundInput: number; design: string; expectedPairs: number; continuation: boolean };
 };
 export const approvalEvaluation: EvaluationModule = {
   name: "approval-handoff",
@@ -226,6 +227,7 @@ export type Deps = {
     clock: Ticker,
     /** A Claude role's account folder (`claudeRoleFolders`), where its sessions open. */
     folder?: string,
+    comparison?: { seat: CompareCase["seat"]; env: MeteredPhase["env"] },
   ) => Promise<{ factory: SessionFactory; binding: SessionBinding }>;
   registryHash?: () => string;
   scratch?: () => string;
@@ -233,6 +235,7 @@ export type Deps = {
   crewClient?: () => boolean;
   /** The Claude folder that client runs in (`claudeCrewFolder`). */
   crewFolder?: string;
+  boxedComparison?: { upstream: string; executable: string };
 };
 
 function processParents(): Map<number, number> {
@@ -696,7 +699,7 @@ export async function runEvaluation(
     if (options.arm !== "commands" || comparison.cases.length !== evaluation.cases.length ||
       limits.providerReruns !== 0 || hash(limits.workspace) !== hash(COMPARE_LIMITS))
       throw new Error("The Claude comparison needs the commands arm and matched workspace limits without retries");
-    const client = await checkClaudeClient(workspaceClaudeEnv());
+    const client = await checkClaudeClient({ ...workspaceClaudeEnv(), ...(deps.boxedComparison ? { INFINITARY_CLAUDE_CLI: deps.boxedComparison.executable } : {}) });
     if (client.state !== "ready" || !client.version) throw new Error("The comparison needs a versioned Claude client");
     clientVersion = client.version;
   }
@@ -886,7 +889,7 @@ export async function runEvaluation(
   clock.start();
   const backInShell = leaveTaskShell(out);
   const meterScratch = comparison ? scratch() : undefined;
-  const meter = comparison ? comparisonMeter(comparison.roundInput, options) : undefined;
+  const meter = comparison ? comparisonMeter(comparison.roundInput, options, deps.boxedComparison?.upstream) : undefined;
   try {
     for (const [index, test] of evaluation.cases.entries()) {
       for (let attempt = 0; ; attempt++) {
@@ -1005,7 +1008,7 @@ export async function runEvaluation(
             const folder = folders[test.role];
             const caseHome = host.spec.personalRoot;
             const connect = deps.factory
-              ? await deps.factory(role, dir, clock, folder)
+              ? await deps.factory(role, dir, clock, folder, compareCase && phase ? { seat: compareCase.seat, env: phase.env } : undefined)
               : await productionFactory(
                   role,
                   userData,
@@ -1238,7 +1241,8 @@ export async function runEvaluation(
                   "request_started",
                   "tool_start",
                   "tool_end",
-                ].includes(event.type)
+                ].includes(event.type) && (!comparison || !((event.type === "tool_start" || event.type === "tool_end") &&
+                  PROGRESS_TOOL_NAMES.some((name) => event.toolName === name)))
               )
                 frames.push({ ...event, request: requestCount, ...(workspace ? { at: Date.now() } : {}) });
             });
@@ -1267,7 +1271,7 @@ export async function runEvaluation(
             if (startedTurn !== undefined) elapsedTurn = Date.now() - startedTurn;
             if (phase?.ending()) bounded = phase.ending();
             if (comparison && phase && elapsedTurn >= phase.remainingMs) bounded = "trial time limit";
-            if (requestCount === 0 && !bounded) bounded = "no observed model request";
+            if (requestCount === 0 && (!comparison || !bounded)) bounded = "no observed model request";
             if (
               !endedAtStory &&
               requestCount >= maxTurns &&
@@ -1354,9 +1358,9 @@ export async function runEvaluation(
           if (comparison && record && existsSync(record)) {
             const receipts = readFileSync(record, "utf8").split("\n").flatMap((line) => {
               try {
-                const row = JSON.parse(line) as { type?: string; subtype?: string; timestamp?: string; message?: { id?: string; model?: string } };
+                const row = JSON.parse(line) as { type?: string; subtype?: string; timestamp?: string; message?: { id?: string; model?: string; content?: { type?: string; id?: string }[] } };
                 if (row.type === "assistant" && row.message?.id && row.message.model && !row.message.model.startsWith("<"))
-                  return [{ messageId: row.message.id, at: row.timestamp }];
+                  return [{ messageId: row.message.id, at: row.timestamp, tools: row.message.content?.filter(({ type }) => type === "tool_use").map(({ id }) => id) }];
                 if (row.type === "system" && row.subtype === "compact_boundary") return [{ summary: true, at: row.timestamp }];
                 return [];
               } catch { return []; }
