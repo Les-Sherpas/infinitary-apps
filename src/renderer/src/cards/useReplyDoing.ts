@@ -1,8 +1,11 @@
 import { type Card, type CardMessage, cardAnswerer } from "@shared/cards";
+import type { FmEvent } from "@shared/events";
+import { readCatalog } from "@shared/reads";
 import { nowOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import { useEffect, useState } from "react";
-import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { firstmateReadApi } from "../plugins/reads/appExecutor";
+import { type ReadApi, ReadExecutor } from "../plugins/reads/executor";
 
 /**
  * What the crewmate is doing on the captain's reply, from its task record:
@@ -21,22 +24,109 @@ export function replyDoing(
   return now && now.at >= asked.at ? now.text : undefined;
 }
 
+/** The crewmate's own events that can move its Now line: a call, a model response, a record line. */
+const OWN_DOINGS: ReadonlySet<FmEvent["type"]> = new Set([
+  "tool_start",
+  "tool_end",
+  "turn_end",
+  "task_event",
+  "task_changed",
+]);
+
+/**
+ * `tasks.detail` as the working row reads it: re-read on its own
+ * crewmate's events alone. The catalog's entry also re-reads on every board
+ * and card push and on any task's model response, which the record needs
+ * for its Cards row and its family's spend. A long-running crewmate's whole
+ * record can be 4 MB and take 50 to 100 ms of the home's main thread to
+ * build and answer, and a busy computer pushes about once a second, so each
+ * such re-read would be a stall there for as long as the crewmate works.
+ */
+export const replyDoingReads = {
+  "tasks.detail": {
+    ...readCatalog["tasks.detail"],
+    invalidate: {
+      events: (event: FmEvent, args: { id: string }) =>
+        OWN_DOINGS.has(event.type) && "taskId" in event && event.taskId === args.id,
+    },
+  },
+};
+
+/**
+ * Claude can report a call before its transcript holds it
+ * (`RecordCopy.growing`), and the Now line reads that transcript, so a read
+ * on the call's start alone can miss the call for as long as it runs. A
+ * call still open this long after it started is read once more.
+ */
+export const CALL_LANDS_MS = 1_000;
+
+/** `api` with each call's start heard again `CALL_LANDS_MS` later, unless that call ended first. */
+export function replyDoingApi(api: ReadApi): ReadApi {
+  return {
+    ...api,
+    onEvent: (listener) => {
+      const open = new Map<string, ReturnType<typeof setTimeout>>();
+      const detach = api.onEvent((event) => {
+        listener(event);
+        if (event.type !== "tool_start" && event.type !== "tool_end") return;
+        clearTimeout(open.get(event.callId));
+        open.delete(event.callId);
+        if (event.type === "tool_end") return;
+        open.set(
+          event.callId,
+          setTimeout(() => {
+            open.delete(event.callId);
+            listener(event);
+          }, CALL_LANDS_MS),
+        );
+      });
+      return () => {
+        detach();
+        for (const timer of open.values()) clearTimeout(timer);
+      };
+    },
+  };
+}
+
+let executor: ReadExecutor | undefined;
+
+function replyDoingExecutor(): ReadExecutor {
+  executor ??= new ReadExecutor(
+    replyDoingApi(firstmateReadApi()),
+    replyDoingReads as unknown as ConstructorParameters<typeof ReadExecutor>[1],
+  );
+  return executor;
+}
+
+/**
+ * The task whose record the working row reads: a crewmate's card the
+ * captain replied under, while its crewmate works. Anywhere else
+ * `replyDoing` names nothing, so nothing is read.
+ */
+export function replyDoingTask(
+  card: Pick<Card, "author" | "taskId" | "replies" | "answeredBy">,
+  messages: readonly CardMessage[],
+  working: boolean,
+): string | undefined {
+  if (!working || cardAnswerer(card) !== "crewmate") return undefined;
+  return messages.some((message) => message.who === "captain") ? card.taskId : undefined;
+}
+
 /**
  * The working row's doing for a crewmate's card while its turn runs, read
- * live off the task record (`tasks.detail`, which re-reads on each of the
- * crewmate's calls). Nothing is read while the author is not working, or
- * on a card that is not a crewmate's.
+ * live off the task record (`replyDoingReads` through `replyDoingApi`,
+ * which re-read on each of the crewmate's calls).
  */
 export function useReplyDoing(
   card: Pick<Card, "author" | "taskId" | "replies" | "answeredBy">,
   messages: readonly CardMessage[],
   working: boolean,
 ): string | undefined {
-  const taskId = cardAnswerer(card) === "crewmate" && working ? card.taskId : undefined;
+  const taskId = replyDoingTask(card, messages, working);
   const [read, setRead] = useState<{ id: string; detail: TaskDetail }>();
   useEffect(() => {
     if (!taskId) return;
-    return appReadExecutor().subscribe(
+    return replyDoingExecutor().subscribe(
       "tasks.detail",
       { id: taskId },
       {
