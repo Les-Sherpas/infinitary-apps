@@ -285,6 +285,7 @@ function sendTo(at: Computer, look: () => Promise<void>) {
         packs: true,
         dir: scratchDir("infinitary-kept-copy-sender-"),
         crossed: () => {},
+        stopped: () => false,
       });
       for (const index of lacks) await sender.send(files[index] as CopyFile);
       await sender.finish();
