@@ -206,10 +206,26 @@ export function chromeCacheFolder(
   } else {
     return undefined;
   }
-  const inside = relative(data, profileDir);
-  if (!inside || inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside))
+  const inside = placeUnder(data, profileDir);
+  if (!inside) return undefined;
+  const outside = join(caches, inside);
+  // With the cache folder set to the app data folder, Chrome's path is the
+  // profile itself, which removing would delete with its sign-ins: never a
+  // folder that is the profile, holds it or lies inside it.
+  if (
+    placeUnder(outside, profileDir) !== undefined ||
+    placeUnder(profileDir, outside) !== undefined
+  )
     return undefined;
-  return join(caches, inside);
+  return outside;
+}
+
+/** `path`'s place under `folder`: "" for the folder itself, none for a path elsewhere. */
+function placeUnder(folder: string, path: string): string | undefined {
+  const inside = relative(folder, path);
+  return inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside)
+    ? undefined
+    : inside;
 }
 
 /**

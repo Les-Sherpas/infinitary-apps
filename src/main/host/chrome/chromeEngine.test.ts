@@ -83,7 +83,11 @@ describe("the disk cache Chrome keeps outside a profile", () => {
   it("finds none where Chrome keeps it inside the profile", () => {
     // Windows always does, and elsewhere a profile outside the app data folder does.
     expect(
-      chromeCacheFolder("C:\\Users\\sam\\AppData\\Roaming\\infinitary\\task-browser-chrome", "win32", {}),
+      chromeCacheFolder(
+        "C:\\Users\\sam\\AppData\\Roaming\\infinitary\\task-browser-chrome",
+        "win32",
+        {},
+      ),
     ).toBeUndefined();
     expect(
       chromeCacheFolder("/tmp/run/task-browser-chrome-kept", "darwin", {
@@ -91,11 +95,21 @@ describe("the disk cache Chrome keeps outside a profile", () => {
       }),
     ).toBeUndefined();
     expect(
-      chromeCacheFolder("/home/sam/.config-old/task-browser-chrome", "linux", { HOME: "/home/sam" }),
+      chromeCacheFolder("/home/sam/.config-old/task-browser-chrome", "linux", {
+        HOME: "/home/sam",
+      }),
     ).toBeUndefined();
     expect(
       chromeCacheFolder("/Users/sam/Library/Application Support", "darwin", {
         CFFIXED_USER_HOME: "/Users/sam",
+      }),
+    ).toBeUndefined();
+    // One folder for both: the cache's path is the profile's own, never removed.
+    expect(
+      chromeCacheFolder("/home/sam/.local/share/infinitary/task-browser-chrome-kept", "linux", {
+        HOME: "/home/sam",
+        XDG_CONFIG_HOME: "/home/sam/.local/share",
+        XDG_CACHE_HOME: "/home/sam/.local/share",
       }),
     ).toBeUndefined();
   });
@@ -108,9 +122,17 @@ describe("the disk cache Chrome keeps outside a profile", () => {
     const files = {
       kept: join(caches, "task-browser-chrome-kept", "Default", "Cache", "Cache_Data", "data_0"),
       code: join(caches, "task-browser-chrome-kept", "Default", "Code Cache", "js", "index"),
-      fresh: join(caches, "task-browser-profiles", "chrome-7b1d", "Default", "Cache", "Cache_Data", "index"),
+      fresh: join(
+        caches,
+        "task-browser-profiles",
+        "chrome-7b1d",
+        "Default",
+        "Cache",
+        "Cache_Data",
+        "index",
+      ),
       git: join(caches, "bundled-git", "git"),
-      other: join(caches, "crewmates", "a4c52fa1", "notes"),
+      other: join(caches, "crewmates", "5d0c2e7b", "notes"),
     };
     for (const file of Object.values(files)) {
       mkdirSync(join(file, ".."), { recursive: true });
