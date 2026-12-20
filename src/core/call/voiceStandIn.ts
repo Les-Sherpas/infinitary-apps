@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
 import { type WebSocket, WebSocketServer } from "ws";
-import { earlierResultNote } from "../prompts/liveVoiceCall";
+import { earlierResultNote, FINISHES_LAST } from "../prompts/liveVoiceCall";
 
 /**
  * A stand-in for the providers' realtime addresses (docs/live-voice.md,
@@ -91,8 +91,12 @@ export class VoiceStandIn {
     return (update?.session as { instructions?: string } | undefined)?.instructions;
   }
 
-  /** The captain asked for something aloud: the voice asks for work with these words. */
-  askForWork(request: string): string {
+  /**
+   * The captain asked for something aloud: the voice asks for work with
+   * these words, `finishesLast` when they finish its last request. A Live
+   * session marks instead, and its mark carries no flag.
+   */
+  askForWork(request: string, finishesLast = false): string {
     const callId = `call-${++this.calls}`;
     this.speak(
       this.live
@@ -102,7 +106,10 @@ export class VoiceStandIn {
             {
               type: "response.function_call_arguments.done",
               call_id: callId,
-              arguments: JSON.stringify({ request }),
+              arguments: JSON.stringify({
+                request,
+                ...(finishesLast ? { [FINISHES_LAST]: true } : {}),
+              }),
             },
             this.done(120, 8),
           ],

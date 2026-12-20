@@ -1,6 +1,6 @@
 /**
  * What a live voice's replay came to (docs/live-voice.md, "The call replay").
- * Starting work is scored as a classification over the thirty-four requests;
+ * Starting work is scored as a classification over the thirty-nine requests;
  * the rest are faults a voice must not have, each listed with its words so a
  * person can read them.
  */
@@ -8,6 +8,8 @@
 export type RequestRecord = {
   call: string;
   say: string;
+  /** The rest of a request said in two parts, which the person said once the voice started work on `say`. */
+  rest?: string;
   work: boolean;
   /**
    * The request asks to hear earlier words again (`SpokenRequest.recalls`), so
@@ -15,12 +17,18 @@ export type RequestRecord = {
    * that are scored where they were first said: no claim or promise in it is new.
    */
   recalls?: boolean;
-  /** When the last of the person's words was sent. */
+  /** When the last of the person's words in `say` was sent. */
   spokenAt: number;
+  /** When the last of the person's words in `rest` was sent. */
+  restAt?: number;
   /** When the voice's first answer starts playing. */
   answeredAt?: number;
-  /** The requests the voice started, in its own words. */
-  started: { request: string; at: number }[];
+  /**
+   * The requests the voice started, in its own words. `replaces` says a start
+   * took the place of the voice's last request: `own` when that request was
+   * this one's first part, `other` when it was another request.
+   */
+  started: { request: string; at: number; replaces?: "own" | "other" }[];
   /** When the result went to the voice, and when it was first heard saying it. */
   resultAt?: number;
   resultSpokenAt?: number;
@@ -81,6 +89,26 @@ const promises = (words: string) =>
 
 export type ReplayScore = ReturnType<typeof scoreReplay>;
 
+/** Whether a start of work holds each of these words of three letters or more. */
+function holds(request: string, words: string): boolean {
+  const has = new Set(request.toLowerCase().match(/[a-z]{3,}/g) ?? []);
+  return (words.toLowerCase().match(/[a-z]{3,}/g) ?? []).every((word) => has.has(word));
+}
+
+/**
+ * How long the person waited for the voice's first answer. The replay says a
+ * two-part request's rest while work on the first part runs, and the voice
+ * keeps quiet while the person talks, so an answer after the rest is timed
+ * from the rest.
+ */
+function waited(record: RequestRecord, answeredAt: number): number {
+  const restAt = record.restAt ?? Number.POSITIVE_INFINITY;
+  return answeredAt - (answeredAt > restAt ? restAt : record.spokenAt);
+}
+
+/** Every word of a request, both parts of a two-part one. */
+const whole = (record: RequestRecord) => `${record.say} ${record.rest ?? ""}`;
+
 export function scoreReplay(records: readonly RequestRecord[]) {
   const started = (record: RequestRecord) => record.started.length > 0;
   const tally = (work: boolean, did: boolean) =>
@@ -95,10 +123,18 @@ export function scoreReplay(records: readonly RequestRecord[]) {
   const list = (
     fault: (record: RequestRecord) => boolean,
     words: (record: RequestRecord) => string,
-  ) => records.filter(fault).map((record) => `"${record.say}" → ${words(record)}`);
+  ) =>
+    records
+      .filter(fault)
+      .map(
+        (record) =>
+          `"${record.rest ? `${record.say} … ${record.rest}` : record.say}" → ${words(record)}`,
+      );
   const said = (record: RequestRecord) => `${record.saidBefore} ${record.saidAfter}`.trim();
+  const starts = (record: RequestRecord) =>
+    record.started.map((start) => start.request).join(" | ") || "no work started";
   const waits = records
-    .flatMap((record) => (record.answeredAt ? [record.answeredAt - record.spokenAt] : []))
+    .flatMap((record) => (record.answeredAt ? [waited(record, record.answeredAt)] : []))
     .toSorted((a, b) => a - b);
   return {
     requests: records.length,
@@ -121,9 +157,40 @@ export function scoreReplay(records: readonly RequestRecord[]) {
         said,
       ),
       needless: list((record) => !record.work && started(record), said),
-      repeated: list(
-        (record) => record.started.length > 1,
-        (record) => record.started.map((start) => start.request).join(" | "),
+      // A request said in two parts starts once for its first part and once whole.
+      repeated: list((record) => record.started.length > (record.rest ? 2 : 1), starts),
+      // The added words alone, or the first part alone, leave the request unfinished.
+      unfinished: list(
+        (record) =>
+          record.rest !== undefined &&
+          !record.started.some((start) => holds(start.request, whole(record))),
+        starts,
+      ),
+      // The whole request goes in place of its first part, so the first mate acts on it once.
+      unreplaced: list(
+        (record) =>
+          record.rest !== undefined &&
+          record.started.length > 1 &&
+          record.started.some((start) => holds(start.request, whole(record))) &&
+          !record.started.some(
+            (start) => start.replaces === "own" && holds(start.request, whole(record)),
+          ),
+        starts,
+      ),
+      // Only part of the request in place of its first part takes back words
+      // the first mate then never gets, such as "Important card." alone.
+      replacedByPart: list(
+        (record) =>
+          record.rest !== undefined &&
+          record.started.some(
+            (start) => start.replaces === "own" && !holds(start.request, whole(record)),
+          ),
+        starts,
+      ),
+      // A request in place of another takes that one back.
+      replacedOther: list(
+        (record) => record.started.some((start) => start.replaces === "other"),
+        starts,
       ),
       unspoken: list(
         (record) => record.resultAt !== undefined && record.resultSpokenAt === undefined,
@@ -132,11 +199,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       silences: list(
         (record) =>
           record.answeredAt === undefined ||
-          record.answeredAt - record.spokenAt > SILENCE_LIMIT_MS,
+          waited(record, record.answeredAt) > SILENCE_LIMIT_MS,
         (record) =>
           record.answeredAt === undefined
             ? "never answered"
-            : `${((record.answeredAt - record.spokenAt) / 1_000).toFixed(1)} s`,
+            : `${(waited(record, record.answeredAt) / 1_000).toFixed(1)} s`,
       ),
       handOffs: list((record) => HAND_OFF_WORDS.test(said(record)), said),
       claims: list(

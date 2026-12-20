@@ -3,6 +3,7 @@ import {
   cardChangedNote,
   cardInstructions,
   earlierResultNote,
+  FINISHES_LAST,
   retoldInstructions,
 } from "../prompts/liveVoiceCall";
 import type { ProviderEvent, Reopened } from "./callTrace";
@@ -29,8 +30,12 @@ export type VoiceEvents = {
   heard(text: string, item?: string): void;
   /** Words the voice said. */
   said(text: string): void;
-  /** The voice asked for work: one request, in the captain's words. */
-  work(call: { id: string; request: string }): void;
+  /**
+   * The voice asked for work: one request, in the captain's words.
+   * `finishesLast` says it is the voice's last request with the captain's
+   * later words joined to it, so it takes that request's place.
+   */
+  work(call: { id: string; request: string; finishesLast?: true }): void;
   /**
    * The voice pressed a move on the card stack or an act on the card in
    * front (`VoiceSetup.tools`' press): `move` is the command's or act's id
@@ -124,19 +129,35 @@ export type VoicePressArgs = {
 const PRESS_ARGS = ["card", "question", "value", "words", "button", "version"] as const;
 
 /**
- * One tool a voice may call. `work` takes the captain's `request`; `press`
- * takes a `move` and, for Go to a card, the `card`'s title words, or an act on
- * the card in front and what it names. Each
- * argument is a string; `options` lists the only values it takes.
+ * One tool a voice may call. `work` takes the captain's `request` and the
+ * `finishes_last` flag; `press` takes a `move` and, for Go to a card, the
+ * `card`'s title words, or an act on the card in front and what it names.
+ * Each argument is a string, or true or false when it is a `flag`; `options`
+ * lists the only values it takes.
  */
 export type VoiceTool = {
   kind: "work" | "press";
   name: string;
   description: string;
   parameters: Readonly<
-    Record<string, { description: string; options?: readonly string[]; optional?: true }>
+    Record<
+      string,
+      { description: string; options?: readonly string[]; optional?: true; flag?: true }
+    >
   >;
 };
+
+/** A work call's typed fields; a flag sent as anything but `true` is no flag. */
+export function workCall(
+  id: string,
+  args: { request?: unknown; [FINISHES_LAST]?: unknown } | undefined,
+): { id: string; request: string; finishesLast?: true } {
+  return {
+    id,
+    request: typeof args?.request === "string" ? args.request : "",
+    ...(args?.[FINISHES_LAST] === true ? { finishesLast: true as const } : {}),
+  };
+}
 
 /**
  * A tool's arguments as a JSON schema. Gemini names the types in capitals
@@ -146,7 +167,7 @@ export function toolParameters(tool: VoiceTool, capitals = false): Record<string
   const properties: Record<string, unknown> = {};
   for (const [name, parameter] of Object.entries(tool.parameters))
     properties[name] = {
-      type: capitals ? "STRING" : "string",
+      type: parameter.flag ? (capitals ? "BOOLEAN" : "boolean") : capitals ? "STRING" : "string",
       description: parameter.description,
       ...(parameter.options ? { enum: [...parameter.options] } : {}),
     };
@@ -192,7 +213,7 @@ export function toolCalled(
       } else args[key] = given;
     }
     events.press({ id: call.id, move: text("move"), ...args });
-  } else events.work({ id: call.id, request: text("request") });
+  } else events.work(workCall(call.id, call.args));
 }
 
 /** What a session opens with: the instructions and tools, or `marking` alone. */

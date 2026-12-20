@@ -1,6 +1,6 @@
 /**
- * The call replay (docs/live-voice.md, "The call replay"): holds the thirty
- * spoken requests (`scripts/live-voice/calls.ts`) with real live voice models
+ * The call replay (docs/live-voice.md, "The call replay"): holds the
+ * thirty-nine spoken requests (`scripts/live-voice/calls.ts`) with real live voice models
  * and scores what each did. It runs the app's own list, test call, sessions
  * and call service; only the first mate's turn is written down in advance.
  *
@@ -10,10 +10,10 @@
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
  *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live --out <folder>
  *
- * `--test-call` holds the pick's test call alone. `--muted` mutes the caller
- * between requests, as Mute does. `--speech <folder>` keeps the spoken
- * requests between runs. `--url <ws://…>` sends every voice to a
- * stand-in instead. The folder gets one score, one transcript and one
+ * `--test-call` holds the pick's test call alone. `--only 7` holds Call 7
+ * alone, and `--only 1,7` Calls 1 and 7. `--muted` mutes the caller between
+ * requests, as Mute does. `--speech <folder>` keeps the spoken requests
+ * between runs. `--url <ws://…>` sends every voice to a stand-in instead. The folder gets one score, one transcript and one
  * protocol log for each voice, none of which holds a key.
  */
 
@@ -87,6 +87,7 @@ const { values: args } = parseArgs({
     voice: { type: "string" },
     out: { type: "string" },
     calls: { type: "string" },
+    only: { type: "string" },
     speech: { type: "string" },
     url: { type: "string" },
     "test-call": { type: "boolean" },
@@ -103,7 +104,10 @@ if (!args.out || names.length === 0 || unknown) {
 }
 const out = args.out;
 const speechFolder = args.speech ?? join(out, "speech");
-const calls = CALLS.slice(0, args.calls ? Number(args.calls) : undefined);
+const only = args.only?.split(",").map((number) => `Call ${number.trim()}`);
+const calls = CALLS.slice(0, args.calls ? Number(args.calls) : undefined).filter(
+  (call) => !only || only.includes(call.name),
+);
 
 // Read once and dropped, so nothing this starts inherits a key.
 const keys = {
@@ -315,6 +319,9 @@ async function holdCall(
   const records: Spoken[] = [];
   const said = new VoiceWords(records);
   const open = new Map<string, RequestRecord>();
+  /** Every message the voice's requests opened, by the spoken request each belongs to. */
+  const asks = new Map<string, RequestRecord>();
+  const takenBack = new Set<string>();
   const listeners = new Set<(event: FmEvent) => void>();
   const speaker = new Speaker();
   const startedAt = Date.now();
@@ -345,14 +352,29 @@ async function holdCall(
     },
     recordUsage: (used) => usage.push(used.usage),
     firstMate: {
-      converse: async ({ text, onAsk }) => {
+      converse: async ({ text, onAsk, replaces }) => {
         const askId = `ask-${++turn}`;
         onAsk(askId);
         const record = meant(records, text);
-        line("  starts work:", text);
-        record?.started.push({ request: text, at: Date.now() });
-        if (record) open.set(askId, record);
-        await wait(TURN_MS);
+        line(replaces ? "  starts work in place of its last request:" : "  starts work:", text);
+        const own = replaces !== undefined && record !== undefined && asks.get(replaces) === record;
+        record?.started.push({
+          request: text,
+          at: Date.now(),
+          ...(replaces ? { replaces: own ? ("own" as const) : ("other" as const) } : {}),
+        });
+        if (record) {
+          open.set(askId, record);
+          asks.set(askId, record);
+        }
+        // The replaced message is taken back: the turn that reads the whole
+        // request in its place answers both, and no line answers it alone.
+        if (replaces) takenBack.add(replaces);
+        await wait(record?.request.turnMs ?? TURN_MS);
+        if (takenBack.has(askId)) {
+          open.delete(askId);
+          return;
+        }
         const reply = record?.request.reply ?? "Done.";
         line("  result:", reply);
         if (record) {
@@ -414,6 +436,7 @@ async function holdCall(
         request,
         call: script.name,
         say: request.say,
+        ...(request.rest ? { rest: request.rest } : {}),
         work: request.work,
         recalls: request.recalls,
         spokenAt: 0,
@@ -425,8 +448,25 @@ async function holdCall(
       records.push(record);
       line("SAYS", request.say);
       record.spokenAt = await microphone.say(speech(request.say, speechFolder));
+      // The voice's answer to the first part of a two-part request does not answer its rest.
+      let restAt = 0;
+      if (request.rest) {
+        // The pause ends the turn; the rest comes once work on the first part
+        // started, or once the voice answered it without starting any.
+        const until = Date.now() + REQUEST_MS;
+        while (
+          !ended &&
+          Date.now() < until &&
+          record.started.length === 0 &&
+          !(record.answeredAt && Date.now() - Math.max(lastVoiceAt, speaker.playingUntil) > QUIET_MS)
+        )
+          await wait(50);
+        line("SAYS", request.rest);
+        restAt = await microphone.say(speech(request.rest, speechFolder));
+        record.restAt = restAt;
+      }
       const until = Date.now() + REQUEST_MS;
-      while (!ended && Date.now() < until && !finished(record)) {
+      while (!ended && Date.now() < until && !(finished(record) && lastVoiceAt > restAt)) {
         if (request.overlap && record.started.length > 0 && record.answeredAt) break;
         await wait(50);
       }
@@ -474,7 +514,9 @@ async function replay(name: string): Promise<void> {
 }
 
 mkdirSync(out, { recursive: true });
-for (const call of calls) for (const request of call.requests) speech(request.say, speechFolder);
+for (const call of calls)
+  for (const request of call.requests)
+    for (const words of [request.say, request.rest]) if (words) speech(words, speechFolder);
 try {
   const ran = await Promise.allSettled(names.map(replay));
   for (const [index, result] of ran.entries())
