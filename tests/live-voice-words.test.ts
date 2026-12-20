@@ -280,12 +280,12 @@ describe("the call replay's moments for an overlapped request", () => {
     expect(scoreReplay(records).faults.unspoken).toEqual([
       `"${fix}" → On it—I'm starting the fix now.`,
     ]);
-    expect(records.map(({ answeredAt, resultSpokenAt }) => ({ answeredAt, resultSpokenAt }))).toEqual(
-      [
-        { answeredAt: 31_407, resultSpokenAt: undefined },
-        { answeredAt: 35_397, resultSpokenAt: 38_997 },
-      ],
-    );
+    expect(
+      records.map(({ answeredAt, resultSpokenAt }) => ({ answeredAt, resultSpokenAt })),
+    ).toEqual([
+      { answeredAt: 31_407, resultSpokenAt: undefined },
+      { answeredAt: 35_397, resultSpokenAt: 38_997 },
+    ]);
   });
 
   it("times the next request's answer from its own acknowledgement after the earlier result", () => {
