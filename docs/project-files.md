@@ -94,6 +94,8 @@ Tags, delivery, Ask before merging, Decision cards, the cost limit, the folder, 
 `ProjectFileRules` (`src/core/projectFiles/projectFileRules.ts`) reads every registered repository's folder in its folder on the computer that runs the first mate.
 It reads git's object store at the default branch's commit (`git ls-tree`, `git cat-file`), never the checked-out files, so uncommitted edits and other branches never reach a rule.
 It reads at start, once a minute when the default branch moved, and before each run of one of a repository's rules, fetching the default branch first.
+A read that fetches nothing first lists the refs the default branch's commit is read from in one git, reads origin's `HEAD` from its file in the git folder, and keeps the last commit while both are unchanged (`ProjectFilesHeads`), since the whole read takes five to eight gits and on Linux each git start holds the main thread 10 to 20 ms.
+A default branch the checked-out branch decides is read whole each time, and so is one in a repository whose refs git keeps in a reftable unless origin's `HEAD` names a branch origin has; a change to the repository's remotes alone, with no ref moving, is read at the next read that fetches first or finds a ref moved.
 A read runs in the background and never holds up the Scheduler's tick: a due file rule waits for a read of its repository that fetched first since it came due (`SchedulerOptions.fileRuleReady`), then runs, with what it last applied when the fetch failed.
 A repository whose folder or default branch cannot be read changes nothing: its rules keep what they last applied.
 The personal workspace has no project files.
