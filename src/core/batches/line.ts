@@ -18,7 +18,7 @@ import {
 } from "@shared/batches";
 import { BATCH_WAITING_WORDS } from "../forge";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
-import { behindNoteWords, type LineBehind, lineBehind } from "./lineBehind";
+import { behindNoteWords, goesBehind, type LineBehind, lineBehind } from "./lineBehind";
 import {
   awaitedJoins,
   clearMemberRefusal,
@@ -441,8 +441,9 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
 export function withdraw(record: BatchRecord, taskId: string): BatchRecord {
   const open = record.open;
   const member = open?.members.some((entry) => entry.taskId === taskId);
-  // A member built on the withdrawn change goes back in line and waits for it.
-  const behind = open?.members.filter((entry) => entry.after === taskId) ?? [];
+  // A member built on the withdrawn change, or stacked on its branch, goes back in line: no batch
+  // carries it without that change's work.
+  const behind = open?.members.filter((entry) => goesBehind(entry, open.members) === taskId) ?? [];
   const leaving = new Set([taskId, ...behind.map((entry) => entry.taskId)]);
   const rs = record.repairSet;
   const nextRs =
@@ -643,8 +644,9 @@ export function carried(
 /**
  * The changes of `changes` whose turn has come, in order (docs/forge.md,
  * "Batches of your own"): a change built on another task's approved
- * version (`after`) comes once that task's change is carried ahead of it,
- * whatever order the approvals came in, or once that task closed; the
+ * version (`after`), or stacked on the branch of another change in
+ * `changes` (`goesBehind`), comes once that task's change is carried ahead
+ * of it, whatever order the approvals came in, or once that task closed; the
  * combine checks it builds on the version that merged, or leaves it out
  * while it carries the work of a task that closed without merging. The
  * rest wait in line, with no left-out note, since nothing is wrong with them.
@@ -671,9 +673,13 @@ function inTurn(
   // A member the line holds at the version that batch carried holds the change. One now at
   // another version has left that batch, so it only orders: the change goes behind it, and
   // ahead of it only when nothing else can go, so a loop through it never stalls the line.
-  const waits = (change: BatchChange) =>
-    (change.after !== undefined && !carriedIds.has(change.after) && !closed(change.after)) ||
-    membersToCome(change).some((member) => heads.get(member.taskId) === member.head);
+  const waits = (change: BatchChange) => {
+    const behind = goesBehind(change, changes);
+    return (
+      (behind !== undefined && !carriedIds.has(behind) && !closed(behind)) ||
+      membersToCome(change).some((member) => heads.get(member.taskId) === member.head)
+    );
+  };
   const behindMoved = (change: BatchChange) => membersToCome(change).length > 0;
   const turn: BatchChange[] = [];
   const taken = new Set<BatchChange>();
@@ -702,8 +708,9 @@ function inTurn(
 
 /**
  * Changes in `line` that each wait only on another change still in that set,
- * matched by version for a carried member and by task for `after`.
- * A member at another version is not a wait. The walk is the note's path.
+ * matched by version for a carried member and by task for the change it goes
+ * behind (`goesBehind`). A member at another version is not a wait. The walk
+ * is the note's path.
  */
 export function lineLoops(line: readonly BatchChange[]): Map<string, LineLoop> {
   const byId = new Map(line.map((change) => [change.taskId, change]));
@@ -715,8 +722,8 @@ export function lineLoops(line: readonly BatchChange[]): Map<string, LineLoop> {
       const held = byId.get(member.taskId);
       if (held && held.head === member.head) targets.push(member.taskId);
     }
-    if (change.after && change.after !== change.taskId && byId.has(change.after))
-      targets.push(change.after);
+    const behind = goesBehind(change, line);
+    if (behind && behind !== change.taskId && byId.has(behind)) targets.push(behind);
     edges.set(change.taskId, targets);
   }
   const stuck = new Set(line.map((change) => change.taskId));

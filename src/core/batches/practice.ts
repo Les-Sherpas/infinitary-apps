@@ -23,6 +23,7 @@ import {
   rebuildTold,
   toldPractice,
 } from "./line";
+import { goesBehind } from "./lineBehind";
 import { tellStackMain } from "./rebuild";
 import { trialStands } from "./repairSet";
 import { type StackDisposition, stackPracticeKey, stackStands } from "./stackPractice";
@@ -333,6 +334,9 @@ export class BatchPractice {
       );
     }
     const baseMerged = (taskId: string) => !inOpen(taskId) && merged?.(taskId) !== undefined;
+    // Where a stacked change's branch may belong to another change: the open batch and the line
+    // (INF-15989).
+    const owners = [...(open?.members ?? []), ...record.line];
     const openMembers = (open?.members ?? []).map(({ taskId, head, title }) => ({
       taskId,
       head,
@@ -364,8 +368,8 @@ export class BatchPractice {
         stackKey = currentKey();
       }
       if (!left?.clash) {
-        if (left?.behind && change.after && !baseMerged(change.after))
-          waitsBase(change, change.after);
+        const behind = left?.behind || left?.stacked ? goesBehind(change, owners) : undefined;
+        if (behind !== undefined && !baseMerged(behind)) waitsBase(change, behind);
         continue;
       }
       // A stacked change and a part built on another's version keep their own place until
@@ -375,7 +379,8 @@ export class BatchPractice {
         !left.stackFrom &&
         (change.after ? !baseMerged(change.after) : change.base && !left.stackLanded)
       ) {
-        if (change.after) waitsBase(change, change.after);
+        const behind = goesBehind(change, owners);
+        if (behind !== undefined) waitsBase(change, behind);
         continue;
       }
       // The rebuild owner alone can supply a usable target for an intervening clash.
@@ -606,8 +611,9 @@ function snapshotOf(
 
 /**
  * The waiting changes the line holds back from practice (`inTurn`, src/core/batches/line.ts), each
- * with the change it waits for: the change it is built on while that one has not closed, or else
- * a change its rebuilt version carries that is still to come at the version it carried.
+ * with the change it waits for: the change it goes behind (`goesBehind`) while that one has not
+ * closed, or else a change its rebuilt version carries that is still to come at the version it
+ * carried.
  */
 function heldInLine(
   record: BatchRecord,
@@ -621,9 +627,10 @@ function heldInLine(
   const entries: BatchPracticeSnapshot["entries"] = [];
   for (const change of coming) {
     if (practiced.has(change.taskId)) continue;
+    const behind = goesBehind(change, coming);
     const ahead =
-      change.after !== undefined && !practiced.has(change.after) && !closed(change.after)
-        ? change.after
+      behind !== undefined && !practiced.has(behind) && !closed(behind)
+        ? behind
         : change.onBatch?.members.find(
             (carried) =>
               carried.taskId !== change.taskId &&

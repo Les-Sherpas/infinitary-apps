@@ -81,6 +81,8 @@ const CHANGES = {
   axis: "fix(chart): label the time axis in local time",
 } as const;
 type Change = keyof typeof CHANGES;
+/** A pull request stacked on the parser change's branch (`launchChecking`'s `stacked`). */
+const STACKED_TITLE = "feat(parser): read the units beside each date";
 /** Each change's approved version. */
 const HEADS: Record<Change, string> = {
   parser: "1111111111111111111111111111111111111111",
@@ -1015,14 +1017,17 @@ test("each left-out row says its next step and who has it, and one that needs yo
  * app's own combine and push can form the next batch. `paused` instead has no batch open and all
  * three changes waiting with new batches paused, with Chromium's routed pointer for real presses.
  * With `part`, a fourth change waits too, built on another approved change whose task is still
- * open but out of line, as one sent back from its batch is while it is rebuilt.
+ * open but out of line, as one sent back from its batch is while it is rebuilt. With `stacked`,
+ * a fourth change waits ahead of the others: a pull request stacked on the parser change's branch.
  */
 async function launchChecking({
   paused = false,
   part = false,
+  stacked = false,
 }: {
   paused?: boolean;
   part?: boolean;
+  stacked?: boolean;
 } = {}) {
   const userDataDir = scratchDir("infinitary-batch-controls-");
   const { repoDir, branchHead } = seedRepo(userDataDir);
@@ -1060,7 +1065,11 @@ async function launchChecking({
   const tasks = new TaskService({ db, strict: true });
   const now = Date.now();
   const ids = ["parser", "export", "legend"] as const;
-  const keys = {} as Record<(typeof ids)[number], string> & { base?: string; axis?: string };
+  const keys = {} as Record<(typeof ids)[number], string> & {
+    base?: string;
+    axis?: string;
+    units?: string;
+  };
   for (const id of ids) {
     keys[id] = seedTask(tasks, {
       id: `t-${id}`,
@@ -1105,6 +1114,7 @@ async function launchChecking({
     at: now - 3 * 60 * 60_000,
   });
   const parts = [];
+  const ahead = [];
   if (part) {
     git("checkout", "--quiet", "-b", "inf/axis", "main");
     writeFileSync(join(repoDir, "axis.txt"), `${CHANGES.axis}\n`);
@@ -1164,11 +1174,64 @@ async function launchChecking({
       base: "inf/base",
     });
   }
+  if (stacked) {
+    // A pull request of its own whose base is the parser's branch, built on its commit, and
+    // approved an hour before the parser change, so it stands ahead of it in line.
+    git("checkout", "--quiet", "-b", "inf/units", "inf/parser");
+    writeFileSync(join(repoDir, "units.txt"), `${STACKED_TITLE}\n`);
+    git("add", "units.txt");
+    git("commit", "--quiet", "-m", STACKED_TITLE);
+    git("checkout", "--quiet", "main");
+    const head = branchHead("inf/units");
+    const at = now - 4 * 60 * 60_000;
+    keys.units = seedTask(tasks, {
+      id: "t-units",
+      title: STACKED_TITLE,
+      repoId: REPO,
+      repoDir,
+      branch: "inf/units",
+      status: "idle",
+      startPolicy: "on-request",
+    }).key;
+    seedDelivery(tasks, "t-units", {
+      mergeAuthorization: {
+        version: 1,
+        id: "approval-units",
+        generation: 1,
+        issuer: "captain",
+        at,
+        card: { id: "card-units", offerId: "offer-units", actionId: "merge" },
+        target: {
+          repoId: REPO,
+          host: "github.com",
+          owner: "o",
+          name: "meterlab",
+          branch: "inf/units",
+          delivery: "direct-pr",
+          method: "squash",
+        },
+        approvedHead: head,
+        lineage: [],
+        proceedWithOpen: false,
+        status: "standing",
+      },
+    });
+    // The line keeps approval order, so the earlier approval stands first.
+    ahead.push({
+      taskId: "t-units",
+      branch: "inf/units",
+      head,
+      title: STACKED_TITLE,
+      body: "",
+      at,
+      base: "inf/parser",
+    });
+  }
   new RepoRegistry(db, userDataDir).recordBatch(
     REPO,
     paused
       ? {
-          line: [...ids.map(change), ...parts],
+          line: [...ahead, ...ids.map(change), ...parts],
           formed: now - 41 * 60_000,
           paused: { at: now - 105 * 60_000 },
           receipts: [],
@@ -1386,6 +1449,54 @@ test("a waiting part whose base is out of line reads as waiting for that change"
       await regionShot(
         details.locator("[data-batches-details-line]"),
         join(evidence, "batches-details-waits-for-after.png"),
+      );
+  } finally {
+    await launched.close();
+    await github.close();
+  }
+});
+
+// The captain's ask "what is this guy that's not checked?" (INF-15989's answer): a pull request
+// stacked on another approved change's branch, approved before that change, stood ahead of it
+// in line, so practice left it out untried and the panel counted it as not checked yet. It now
+// goes right behind the change it is stacked on, practice reads it as fitting there, and its
+// details say so by that change's key.
+test("a stacked change approved before the change it is stacked on fits right behind it", async () => {
+  test.setTimeout(3 * 60_000);
+  const { launched, github, keys } = await launchChecking({ paused: true, stacked: true });
+  const { page } = launched;
+  const evidence =
+    test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
+  try {
+    const panel = batchesPanel(page);
+    await expect(panel).toBeAttached({ timeout: 30_000 });
+    if ((await panel.getAttribute("data-side-panel-collapsed")) !== null)
+      await panel.getByRole("button", { name: `Expand ${batchesManifest.title}` }).click();
+    const body = panelBody(page, PANEL);
+    await expect(body.locator("[data-batches-line]")).toContainText(
+      words.batchesPanelWaiting({ count: 4 }),
+      { timeout: 30_000 },
+    );
+    await expect(body.locator("[data-batches-line-practice]")).toHaveText(
+      words.batchesPanelPracticeFits({ count: 4 }),
+      { timeout: 30_000 },
+    );
+    if (evidence) {
+      await regionShot(panel, join(evidence, "batches-panel-stacked-after.png"));
+      await heroShot(launched.app, page, {
+        region: panel,
+        name: "stacked-change-checked-behind-its-base",
+      });
+    }
+    await panelHeaderButton(page, PANEL, "open").click();
+    const details = shownPanelCardBody(page, PANEL, "details");
+    await expect(
+      details.locator("[data-batches-details-line] li").filter({ hasText: keys.units ?? "" }),
+    ).toContainText(words.batchesPanelWaitsFitsAfter({ key: keys.parser }), { timeout: 30_000 });
+    if (evidence)
+      await regionShot(
+        details.locator("[data-batches-details-line]"),
+        join(evidence, "batches-details-stacked-after.png"),
       );
   } finally {
     await launched.close();

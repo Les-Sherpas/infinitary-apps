@@ -2,7 +2,7 @@ import type { BatchChange, BatchRecord } from "@shared/batches";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { encode } from "@toon-format/toon";
 import { receiptAt } from "../batches/line";
-import { lineBehind } from "../batches/lineBehind";
+import { goesBehind, lineBehind } from "../batches/lineBehind";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveFirstmateTask } from "../tasks/firstmateTasks";
@@ -281,14 +281,15 @@ function batchedProjects(host: StandingWorkHost): Map<string, BatchedProject> {
  * there (`mergeInLine`) kept it off the idle row. A change approved after
  * that batch formed has not met a batch yet, and a change that batch carried
  * before it came back to the line, or that a batch merged at its version
- * (`receiptAt`), is not passed over. One built on another
- * task's approved version (`after`) while that task is open waits in line
- * with no note (forge.md's "Batches of your own") until that task's change is
- * carried, so it is passed over only while that task has no change in the
- * line or the open batch and no batch merged its change (`lineBehind`): then no batch can carry it, as no
- * batch carried INF-11625's five dependents on Dec 11 (INF-12323), and its
- * row names that task (`behind`, by task id, the changes in line between
- * first).
+ * (`receiptAt`), is not passed over. One built on another task's approved
+ * version (`after`), or stacked on the branch of another change in line
+ * (`goesBehind`), while that task is open waits in line with no note
+ * (forge.md's "Batches of your own") until that task's change is carried, so
+ * it is passed over only while the walk through the line reaches a task with
+ * no change in the line or the open batch that no batch merged
+ * (`lineBehind`): then no batch can carry it, as no batch carried INF-11625's
+ * five dependents on Dec 11 (INF-12323), and its row names that task
+ * (`behind`, by task id, the changes in line between first).
  */
 function passedOverChanges(
   host: StandingWorkHost,
@@ -303,7 +304,8 @@ function passedOverChanges(
     for (const change of record.line) {
       if (change.at >= formed || carried.has(change.taskId)) continue;
       if (receiptAt(record, change.taskId, change.head)) continue;
-      if (change.after !== undefined && !closed(change.after)) {
+      const on = goesBehind(change, record.line);
+      if (on !== undefined && !closed(on)) {
         const behind = lineBehind(record, change.taskId, closed);
         if (!behind || restsOnChecks(host.tasks.get(behind.taskId)?.delivery)) continue;
         found.set(change.taskId, {
