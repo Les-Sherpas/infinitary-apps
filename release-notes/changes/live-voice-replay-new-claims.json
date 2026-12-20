@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "live-voice-replay-new-claims",
+      "reason": "Internal: the call replay, a script run by hand to measure voice models, stops listing restated results, a closing All set and phrases such as That's everything on it as claims or acknowledgements; nothing in the app changes."
+    }
+  ]
+}
