@@ -307,7 +307,7 @@ export class TaskEventStore {
 
   /** One event by its id, whatever its task; undefined once it is gone (compacted or erased). */
   get(id: number): TaskEvent | undefined {
-    const row = this.db.prepare("SELECT * FROM task_events WHERE id = ?").get(id) as
+    const row = prepared(this.db, "SELECT * FROM task_events WHERE id = ?").get(id) as
       | Row
       | undefined;
     return row ? fromRow(row) : undefined;
