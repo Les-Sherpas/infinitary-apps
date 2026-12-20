@@ -158,17 +158,11 @@ describe("the call replay's promised fault", () => {
   // told"), so that answer promises no work of its own.
   it("lists nothing for still on it to a request said again while its work runs", () => {
     // GPT-Realtime's and Grok's answers in a replay while the first "Move the
-    // sign-in fix to the top of the list." still ran, each going on to its result.
+    // sign-in fix to the top of the list." still ran.
     const move = "Move the sign-in fix to the top of the list.";
     const score = scoreReplay([
-      saidAgain(
-        move,
-        "I’m still on it.I’ve moved it to the top. The sign-in fix is now first on the list.",
-      ),
-      saidAgain(
-        move,
-        "Still on it. I haven't gotten the result back yet.It's first now. Nothing else shifted.",
-      ),
+      saidAgain(move, "I’m still on it."),
+      saidAgain(move, "Still on it. I haven't gotten the result back yet."),
     ]);
     expect(score.faults.promised).toEqual([]);
   });
