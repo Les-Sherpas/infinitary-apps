@@ -461,7 +461,8 @@ describe("Automatic on a Windows home with a Windows PC that runs work", () => {
   });
 
   // INF-10846's approved plan: after the person at a computer says Not now to
-  // a task's start, Automatic chooses among the other computers for it.
+  // a task's start, Automatic chooses among the other computers for it. The
+  // start clears its choice of that computer (INF-16148), as `Starts` does.
   it("leaves out the PC whose person said Not now to that task, and only for that task", async () => {
     const observation = reading(1);
     if (observation.status !== "sampled") throw new Error("The captured reading is missing.");
@@ -506,12 +507,18 @@ describe("Automatic on a Windows home with a Windows PC that runs work", () => {
       expect(await w.start(task, { kind: "fix" }, notes)).toMatchObject({ computerId: pc.id });
       const placed = w.tasks.get(task.id)?.placement;
       if (!placed) throw new Error("The start saved no placement.");
-      w.tasks.placement.releasePlacement(task.id, placed.snapshot.orderId, "ended");
+      w.tasks.placement.clearPlacement(task.id, placed.snapshot.orderId);
       w.placement.refusedThere(task.id, pc.id);
 
       // This computer has no git, so with the PC left out no computer fits it now: it waits.
-      expect(await w.start(task, { kind: "fix" }, notes)).toBeUndefined();
-      expect(w.tasks.get(task.id)?.placement?.reservation).toBe("ended");
+      expect(await w.start(task, { kind: "fix" }, notes)).toEqual({
+        wait: {
+          kind: "other",
+          words:
+            "Waiting for a computer that can take this task. This computer: a required program was missing. Existing work stays where it started.",
+        },
+      });
+      expect(w.tasks.get(task.id)?.placement).toBeNull();
       // Another task may still run on that PC.
       const other = w.task("dates", "Sort the meeting notes");
       expect(await w.start(other, { kind: "fix" }, notes)).toMatchObject({ computerId: pc.id });
