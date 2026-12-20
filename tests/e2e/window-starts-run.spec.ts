@@ -359,8 +359,8 @@ test("a window whose user systemd cannot be asked runs its own first mate in one
  * start), the service manager starts it again, and the window joins the new
  * one and shows its card. Data: the throwaway data folder above, its command frozen with
  * SIGSTOP (the stand-in for one stuck on its way to answering), and a
- * one-second answer wait. Completion: the service manager's record of a
- * second run, the frozen run gone, and the card with no notice.
+ * one-second answer wait for the window over it. Completion: the service
+ * manager's record of a second run, the frozen run gone, and the card with no notice.
  */
 test("Restart it ends a command that does not answer and the window joins the one started again", async () => {
   test.setTimeout(240_000);
@@ -372,9 +372,14 @@ test("Restart it ends a command that does not answer and the window joins the on
     const env = {
       ...standIn.env,
       INFINITARY_WINDOW_STARTS_RUN: "1",
-      INFINITARY_RUN_ANSWER_WAIT_MS: "1000",
     };
     const open = () => launchApp({ userDataDir, homeDir, env });
+    // Only the window over the frozen command waits one second for an answer. The first launch
+    // opens beside the run it has just started, which notes itself before it opens its door: past
+    // a wait that short the window says that run is not answering, and once it welcomes the window
+    // the window starts over, replacing the page the launch is still reading.
+    const openOverFrozen = () =>
+      launchApp({ userDataDir, homeDir, env: { ...env, INFINITARY_RUN_ANSWER_WAIT_MS: "1000" } });
 
     // Section: the window starts the command, then quits; the command is frozen.
     let opened = await open();
@@ -388,7 +393,7 @@ test("Restart it ends a command that does not answer and the window joins the on
     await freeze(userDataDir, standIn, first);
 
     // Section: the window opened again says its first mate is not answering, and Restart it restarts it.
-    opened = await open();
+    opened = await openOverFrozen();
     try {
       const { page } = opened;
       await expect(noticeOver(page)).toHaveAttribute("data-command-stopped", "stopped", {
