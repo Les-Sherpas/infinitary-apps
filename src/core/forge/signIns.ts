@@ -536,11 +536,7 @@ export class ForgeSignIns {
   }
 
   /** One host's seal, after any move or seal of it already running; renewals asked meanwhile wait for it. */
-  private sealHost(
-    host: string,
-    home: ForgeSignInValues,
-    sealed: ForgeSignInValues,
-  ): Promise<void> {
+  private sealHost(host: string, home: ForgeSignInValues, sealed: ForgeSignInValues) {
     const before = this.moving.get(host) ?? Promise.resolve();
     const seal: Promise<void> = before
       .then(() => this.runSeal(host, home, sealed))
@@ -555,11 +551,7 @@ export class ForgeSignIns {
     return seal;
   }
 
-  private async runSeal(
-    host: string,
-    home: ForgeSignInValues,
-    sealed: ForgeSignInValues,
-  ): Promise<void> {
+  private async runSeal(host: string, home: ForgeSignInValues, sealed: ForgeSignInValues) {
     // A renewal already running keeps its new value in the entry before it is read.
     await this.renewing.get(host);
     const record = this.usable(host);
@@ -1481,7 +1473,9 @@ export class ForgeSignIns {
     if (running) return running;
     const move = this.runMove(host)
       .catch((caught) => this.log(`could not move the sign-in for ${host}: ${messageOf(caught)}`))
-      .finally(() => this.moving.delete(host));
+      .finally(() => {
+        if (this.moving.get(host) === move) this.moving.delete(host);
+      });
     this.moving.set(host, move);
     return move;
   }
