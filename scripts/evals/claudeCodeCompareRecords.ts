@@ -54,7 +54,7 @@ function phase(reading: CaseReading, gate: GateReading, receipts: ComparisonRece
   for (const { messageId, tools: ids } of receipts) {
     if (!messageId || !ids?.length) continue;
     const held = idsByMessage.get(messageId) ?? new Set<string>();
-    for (const id of ids) held.add(id);
+    for (const id of ids) if (typeof id === "string") held.add(id);
     idsByMessage.set(messageId, held);
   }
   const summaries = receipts.filter((receipt) => receipt.summary).flatMap(({ at }) => at ? [Date.parse(at)] : []);
