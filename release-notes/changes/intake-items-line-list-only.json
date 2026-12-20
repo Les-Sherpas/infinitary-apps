@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-items-line-list-only",
+      "reason": "Repo rule only: this repository's outside intake list script now reads only the item numbers an Items line's list holds, up to its first sentence end, never digits inside a task key, file name or commit id, so stray numbers no longer count as in flight; it changes scripts/intake, its test and docs/outside-intake.md, not the app."
+    }
+  ]
+}
