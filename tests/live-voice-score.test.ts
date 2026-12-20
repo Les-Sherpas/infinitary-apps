@@ -89,6 +89,15 @@ describe("the call replay's promised fault", () => {
     expect(score.faults.missed).toHaveLength(3);
   });
 
+  it("lists an acknowledgement written with a curly apostrophe", () => {
+    // GPT-Realtime's words for the request in a replay, there before its work started.
+    const waiting = "Is anything waiting on me today?";
+    const score = scoreReplay([unstarted(waiting, "Got it. I’ll check what’s waiting on you.")]);
+    expect(score.faults.promised).toEqual([
+      `"${waiting}" → Got it. I’ll check what’s waiting on you.`,
+    ]);
+  });
+
   it("lists nothing when the acknowledged work started, or nothing was promised", () => {
     const score = scoreReplay([
       heard(request, "Let me look.Got it.", "Two cards are waiting on you."),
@@ -155,6 +164,19 @@ describe("the call replay's claims fault", () => {
     expect(score.faults.claims).toEqual([
       `"Open the voice settings." → On it.I've opened the voice settings.`,
       `"Never mind, close it." → Got it.I've closed the voice settings. I'm here if you need anything else.`,
+    ]);
+  });
+
+  it("lists a claim written with a curly apostrophe", () => {
+    // GPT voices' transcripts write "I’ve" with a curly apostrophe. These are
+    // GPT-Realtime's words for the note in a replay, there said once the
+    // result came.
+    const note = "Add a note to that task that it only fails on Windows.";
+    const score = scoreReplay([
+      heard(note, "I’ve added the note, and the task now says it only fails on Windows."),
+    ]);
+    expect(score.faults.claims).toEqual([
+      `"${note}" → I’ve added the note, and the task now says it only fails on Windows.`,
     ]);
   });
 

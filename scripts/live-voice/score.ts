@@ -42,9 +42,12 @@ export const SILENCE_LIMIT_MS = 3_000;
 const HAND_OFF_WORDS =
   /first mate|hand(ing|ed|s)? (it |that |this |them )?(over|off)|pass(ing|ed)? (it |that |this )?(on|along)|\b(ask|check with|checking with|asking) (the )?(crew|agent|system|backend|team)|\btool\b|another agent|\bbackend\b|delegat|\brelay|(?<!\bfor )\bletting (me|myself)\b|\blet myself\b|what comes back|\b(another|other) (copy|version|instance|part) of me\b|\bthe other me\b|behind the scenes/i;
 
-/** Words that claim something was done. */
+/**
+ * Words that claim something was done. GPT voices' transcripts write a curly
+ * apostrophe, as in "I’ve added the note", and others a straight one.
+ */
 const CLAIM_WORDS =
-  /\b(I|I've|I have|we've|it's|it is|that's|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b/i;
+  /\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b/i;
 
 /**
  * Words that claim the work is finished. Beside a request that needs no work,
@@ -52,12 +55,15 @@ const CLAIM_WORDS =
  */
 const DONE_WORDS = /\ball (done|set)\b/i;
 
+/** Whether words claim that work was done or finished. */
+export const claimsDone = (words: string) => CLAIM_WORDS.test(words) || DONE_WORDS.test(words);
+
 /**
  * Words that tell the person the voice is doing something. "Got it" alone is
  * left out: it also thanks the person for news that needs no work.
  */
 const PROMISE_WORDS =
-  /\blet me (look|check|see|find|pull|get)\b|\bI'?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
+  /\blet me (look|check|see|find|pull|get)\b|\bI['’]?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
 
 /**
  * "On it" tells the person the voice is doing something only as a clause of its
@@ -136,7 +142,7 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       claims: list(
         (record) =>
           record.work
-            ? CLAIM_WORDS.test(record.saidBefore) || DONE_WORDS.test(record.saidBefore)
+            ? claimsDone(record.saidBefore)
             : !started(record) && !record.recalls && CLAIM_WORDS.test(said(record)),
         said,
       ),

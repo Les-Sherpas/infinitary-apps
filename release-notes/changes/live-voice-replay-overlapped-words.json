@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "live-voice-replay-overlapped-words",
+      "reason": "Internal: the call replay, a script run by hand to measure voice models, scores a voice's words for an overlapped request's result on that request and reads claims written with a curly apostrophe; nothing in the app changes."
+    }
+  ]
+}
