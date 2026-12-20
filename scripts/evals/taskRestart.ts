@@ -457,11 +457,7 @@ export const restartHost = async (
       tools: [...host.spec.tools, ...ours],
       builtins: "coding" as const,
       cwd: folders.copy,
-      // The case channel puts its app launchers first on PATH, but Bash must keep the case wrapper.
-      shell: {
-        env: { CLAUDE_CODE_SHELL_PREFIX: join(folders.bin, CREW_SHELL_PROGRAM) },
-        path: [folders.bin],
-      },
+      shell: { env: {}, path: [folders.bin] },
     },
     prompt: test.context,
     promptImages: restart.pictures.map(

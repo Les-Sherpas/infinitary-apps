@@ -423,13 +423,13 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       const raw = JSON.parse(readFileSync(join(opts.out, `${id}.json`), "utf8"));
       const retained = (file: string) => {
         const path = join(opts.out, id, file);
-        return existsSync(path) ? readFileSync(path, "utf8").slice(-1600) : undefined;
+        return existsSync(path) ? readFileSync(path, "utf8") : undefined;
       };
       return {
         seat,
         ending: raw.ending,
         reason: raw.reason,
-        grade: retained("grade.json"),
+        grade: retained("grade.json")?.slice(-1600),
         shell: retained("shell.log"),
         results: raw.results?.slice(-4).map(({ name, text }: { name: string; text: string }) => ({
           name,
@@ -437,7 +437,11 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         })),
       };
     });
-    expect(score, JSON.stringify(seatResults)).toMatchObject({
+    const diagnostics = seatResults.map((result) => ({
+      ...result,
+      shell: result.shell?.slice(-1600),
+    }));
+    expect(score, JSON.stringify(diagnostics)).toMatchObject({
       verdict: "inconclusive",
       scheduledPairs: 6,
       infinitary: { solves: 1 },

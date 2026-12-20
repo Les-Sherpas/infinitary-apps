@@ -883,12 +883,14 @@ The runner refuses a host whose builder seat still does not serve its arm (`armM
 The turn of a builder in the commands arm asks for no `task_id` in its calls, since a task command answers for its own task; every other seat's turn still names the isolated records' ids for its calls.
 A fixture that tells its seat it has no shell says instead what the stand-in below runs in the seat's arm: the progress cadence, split homework, before-and-after pictures, ask-covers-steps and stall recovery briefs say the shell runs no program in the tools arm and only the task commands in the commands arm (`shellInArm`), and a fixture reworded so its old words are gone is refused rather than served unchanged.
 Before-and-after pictures, outside intake and the modules on the shared host run in either arm this way, and the careful behavior packet below takes `--arm` for its words.
-Whole-task restart and paired comparison pin their Claude coding shell to the case wrapper, which keeps the case's isolated task channel when the runner opens one.
+Whole-task restart and paired comparison give the case wrapper precedence when Claude selects its shell prefix, leaving the client's shell choice intact.
+The wrapper keeps the case's isolated task channel when the runner opens one.
 
 An evaluated builder seat whose tools the runner serves has no shell of its own, so in both arms it is served a shell stand-in (`scripts/evals/commandShell.ts`): one `bash` tool that runs only the task commands its arm serves, through the real bridge, and `mkdir` and `cat` on files of its own.
 The tools arm serves no task command, so there any other program answers as a shell without it would, and a seat that spends requests trying `git` or `npm` spends them in both arms; a seat with the client's own coding tools keeps its real shell instead.
 In the commands arm such a seat gets no stand-in either: its bridged tools move into the task commands its own shell runs (`ownShell`).
-The runner opens each of its cases a channel of the case's own (`openCaseChannel` in `scripts/evals/caseChannel.ts`), a loopback address and a key file in the case's folder, and puts the app's launchers (`resources/axi-bin`) first on that shell's search path, so a command crosses the same HTTP hop a crewmate's does and is answered through the bridge below, reading the files it names from the real disk at its own folder.
+The runner opens each of its cases a channel of the case's own (`openCaseChannel` in `scripts/evals/caseChannel.ts`), a loopback address and a key file in the case's folder, and puts the app's launchers (`resources/axi-bin`) after the workspace's own programs on the shell's search path.
+A task command crosses the same HTTP hop a crewmate's does and is answered through the bridge below, reading the files it names from the real disk at its own folder.
 Each launcher run is one call, so a line that notes progress and then shows a card records two calls, each scored as its own tool's.
 The line is split as a POSIX shell splits it, quotes and a quoted heredoc included, into plain commands joined by `;` or `&&`, which run in order as a shell runs them: one after `&&` only when the status so far is 0, the line's status the last command's, and each command's output printed in turn.
 A line break ends a command as `;` does.
