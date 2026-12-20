@@ -16,6 +16,7 @@ import {
   setAsideRecord,
   WAY_BACK_KEY,
 } from "../homeMove/record";
+import { FRESH_PROFILES_FOLDER } from "../host";
 import { STANDBY_DIR } from "../standby/keeper";
 import { openDatabase } from "../storage/db";
 import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./fileReach";
@@ -92,6 +93,16 @@ function computer() {
   writeJson(join(homeData, "Partitions", "task-browser-kept", "Cookies.json"), {});
   writeJson(join(homeData, "task-browser-chrome-kept", "Default", "Cookies.json"), {});
   writeJson(join(homeData, "task-browser-edge-kept", "Default", "Cookies.json"), {});
+  // Under the organization's policy a running browser's own installed browser profile.
+  writeJson(
+    join(
+      homeData,
+      FRESH_PROFILES_FOLDER,
+      "chrome-64e3d250-266e-4f54-967a-33915313af04",
+      "Local State",
+    ),
+    { profile: { info_cache: { Default: {} } } },
+  );
   // The work service's folder.
   writeJson(join(workDir, "home.json"), { grant: "kept until the first mate starts" });
   writeJson(join(workDir, "installed.json"), { version: 1, service: null, app: "app/1" });
