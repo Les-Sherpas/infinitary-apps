@@ -1,7 +1,7 @@
 /**
  * The heartbeat (INF-6664 piece 2; docs/automation.md, "The heartbeat"), as
  * the captain chose its cadence on the plan: a beat only when one of the two
- * reasons holds - a new row on the standing list, or the first mate's cache
+ * reasons holds - a changed or due handoff, or the first mate's cache
  * about to end after a quiet spell on a seat whose cache lasts an hour.
  * The gaps come from the plan's measured record of the first mate: quiet
  * gaps of 44.5 minutes kept the cache, the one gap of 61.8 minutes lost it,
@@ -356,6 +356,18 @@ describe("when a beat goes out", () => {
       id: "phone-time",
       title: "Show where a task's time went on the phone",
       status: "completed",
+    });
+    f.tasks.turns.recordReport(task.id, {
+      text: "The change is in line for the next batch.",
+      declared: {
+        workWait: {
+          owner: "batch maintainer",
+          end: "the next batch forms",
+          outside: true,
+          observation: "The approved change is waiting in line.",
+          cheapestWay: "Wait for the batch to form.",
+        },
+      },
     });
     f.tasks.turns.markIdle("phone-time");
     const change = {
