@@ -11,22 +11,18 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { decode } from "@toon-format/toon";
 import { inFlightFrom, readTaskAnswers } from "./in-flight.mjs";
+import { isAutomation, loginOf, WRITES } from "./outside.mjs";
 
 export const BATCH_SIZE = 20;
 
 /** GitHub's author associations that may hold write access; any other cannot write. */
 const MAY_WRITE = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
-const WRITES = new Set(["admin", "write"]);
-const AUTOMATION = new Set(["dependabot", "renovate"]);
 
 const NEVER_LABEL = "waiting on author";
 const FEEDBACK_LABEL = "from-app";
 const ACCEPTED_LABEL = "accepted";
 
 const labelsOf = (item) => (item.labels ?? []).map((label) => (typeof label === "string" ? label : label.name));
-const loginOf = (thing) => thing.user?.login ?? thing.author ?? "";
-const isAutomation = (thing) =>
-  thing.user?.type === "Bot" || /\[bot\]$/.test(loginOf(thing)) || AUTOMATION.has(loginOf(thing));
 const at = (iso) => Date.parse(iso);
 
 /** The logins whose write access decides something and that have no saved permission yet. */
