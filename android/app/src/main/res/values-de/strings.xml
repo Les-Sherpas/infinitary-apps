@@ -8890,6 +8890,7 @@
     <string name="trayOpen">Infinitary öffnen</string>
     <string name="trayQuit">Infinitary beenden</string>
     <string name="uiButtonPending">Wird ausgeführt ...</string>
+    <string name="uiCallArmed">Wartet auf deine Zustimmung</string>
     <string name="uiCallConnecting">Verbindet …</string>
     <string name="uiCallControls">Anruf mit deinem ersten Offizier</string>
     <string name="uiCallEnd">Anruf beenden</string>

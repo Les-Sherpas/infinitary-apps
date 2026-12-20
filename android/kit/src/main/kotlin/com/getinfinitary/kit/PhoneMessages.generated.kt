@@ -8064,6 +8064,7 @@ object PhoneMessages {
     fun `trayOpen`(): String = PhoneWords.format("trayOpen", listOf())
     fun `trayQuit`(): String = PhoneWords.format("trayQuit", listOf())
     fun `uiButtonPending`(): String = PhoneWords.format("uiButtonPending", listOf())
+    fun `uiCallArmed`(): String = PhoneWords.format("uiCallArmed", listOf())
     fun `uiCallConnecting`(): String = PhoneWords.format("uiCallConnecting", listOf())
     fun `uiCallControls`(): String = PhoneWords.format("uiCallControls", listOf())
     fun `uiCallEnd`(): String = PhoneWords.format("uiCallEnd", listOf())

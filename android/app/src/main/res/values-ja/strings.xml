@@ -8614,6 +8614,7 @@
     <string name="trayOpen">Infinitary を開く</string>
     <string name="trayQuit">Infinitary を終了</string>
     <string name="uiButtonPending">処理中...</string>
+    <string name="uiCallArmed">許可待ち</string>
     <string name="uiCallConnecting">接続中…</string>
     <string name="uiCallControls">一等航海士との通話</string>
     <string name="uiCallEnd">通話を終了</string>

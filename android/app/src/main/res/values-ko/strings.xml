@@ -8614,6 +8614,7 @@
     <string name="trayOpen">Infinitary 열기</string>
     <string name="trayQuit">Infinitary 종료</string>
     <string name="uiButtonPending">처리 중...</string>
+    <string name="uiCallArmed">허용 대기 중</string>
     <string name="uiCallConnecting">연결 중…</string>
     <string name="uiCallControls">일등항해사와 통화</string>
     <string name="uiCallEnd">통화 끝내기</string>

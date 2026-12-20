@@ -8614,6 +8614,7 @@
     <string name="trayOpen">Mở Infinitary</string>
     <string name="trayQuit">Thoát Infinitary</string>
     <string name="uiButtonPending">Đang xử lý…</string>
+    <string name="uiCallArmed">Đang chờ sự đồng ý của bạn</string>
     <string name="uiCallConnecting">Đang kết nối…</string>
     <string name="uiCallControls">Cuộc gọi với thuyền phó</string>
     <string name="uiCallEnd">Kết thúc cuộc gọi</string>

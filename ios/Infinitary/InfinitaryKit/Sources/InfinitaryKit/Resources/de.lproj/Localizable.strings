@@ -7783,6 +7783,7 @@
 "trayOpen" = "Infinitary öffnen";
 "trayQuit" = "Infinitary beenden";
 "uiButtonPending" = "Wird ausgeführt ...";
+"uiCallArmed" = "Wartet auf deine Zustimmung";
 "uiCallConnecting" = "Verbindet …";
 "uiCallControls" = "Anruf mit deinem ersten Offizier";
 "uiCallEnd" = "Anruf beenden";

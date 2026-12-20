@@ -2773,7 +2773,7 @@ Evidence: `tests/githubStub.test.ts` ("a saved story's title through the real Gi
 `from` is the passage exactly as the description shows it, found once above or below the story, and `to` replaces it in place; an empty `from` adds words only where nothing surrounds the story.
 With the published revision, the host sends that published region, its content hash and its receipts byte for byte and uploads nothing; with a newer revision, the newer story is published in the same write.
 A passage that is not there, because someone changed it since the crewmate read it, or that appears more than once sends nothing, and the answer quotes the words as they read now; an edit inside the story keeps the refusal above.
-On GitLab, a line of the new words that starts with a quick action escapes its slash like the author's prose, because only the captain's click merges.
+On GitLab, a line of the new words that starts with a quick action escapes its slash like the author's prose, because only the captain's click, or their spoken yes on a call, merges.
 The read after the write confirms the story by its region as before; when the words around it differ from those sent, the answer says so rather than claiming them.
 Before the first publication the app has written no description, so the words go in `projectText`, and a pull request without a saved story takes `body` instead.
 A home before `STORY_AROUND_SINCE` (10.1.0) would drop `around` and answer as if nothing was asked, so a work computer refuses the call to it and sends nothing.

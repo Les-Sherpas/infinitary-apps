@@ -8890,6 +8890,7 @@
     <string name="trayOpen">Open Infinitary</string>
     <string name="trayQuit">Quit Infinitary</string>
     <string name="uiButtonPending">Working...</string>
+    <string name="uiCallArmed">Waiting for your yes</string>
     <string name="uiCallConnecting">Connecting…</string>
     <string name="uiCallControls">Call with your first mate</string>
     <string name="uiCallEnd">End call</string>

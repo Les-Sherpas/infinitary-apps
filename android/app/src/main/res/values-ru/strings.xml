@@ -9442,6 +9442,7 @@
     <string name="trayOpen">Открыть Infinitary</string>
     <string name="trayQuit">Завершить Infinitary</string>
     <string name="uiButtonPending">Выполняется…</string>
+    <string name="uiCallArmed">Ждёт вашего согласия</string>
     <string name="uiCallConnecting">Соединение…</string>
     <string name="uiCallControls">Звонок со старпомом</string>
     <string name="uiCallEnd">Завершить звонок</string>

@@ -97,6 +97,8 @@ export const VOICE_CARD_ACT_WORDS: Readonly<Record<VoiceCardAct, string>> = {
   "card.type":
     "type words into a question's field or Something else row, or into the card's reply field",
   "card.press": "press a button on the card in front",
+  "card.confirm":
+    "press a button that needs the captain's yes, once they said yes to your read-back of it",
   "card.reply": "reply in the card's thread",
 };
 
@@ -134,11 +136,12 @@ export const PRESS_TOOL: VoiceTool = {
       optional: true,
     },
     button: {
-      description: "For card.press: the button's id, as the card note gives it.",
+      description: "For card.press and card.confirm: the button's id, as the card note gives it.",
       optional: true,
     },
     version: {
-      description: "For card.press: the card's version, as the card note gives it.",
+      description:
+        "For card.press and card.confirm: the card's version, as the card note gives it.",
       optional: true,
     },
   },
@@ -151,8 +154,9 @@ export const PRESS_INSTRUCTIONS = `Moving through the cards:
 
 Answering the card in front:
 - These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply replies in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
-- Say the button's words as you press it, such as "Pressing Ship it." When you are unsure which button, option or question the captain means, ask before you press or pick.
-- A button marked "waits for the captain's click" is never pressed by voice: say it waits for their click on the screen.
+- Say the button's words as a press runs, such as "Pressing Ship it.", for a button pressed at once or confirmed. When you are unsure which button, option or question the captain means, ask before you press or pick.
+- A button marked "needs the captain's yes" presses in two steps. card.press only gets it ready and presses nothing, so say nothing about it before that result comes. Then read it back in one sentence that names the button and the card, such as "Merge the footer fix: are you sure?", and wait. Only when the captain's own next words say yes, call press with card.confirm, the same button and version. If they say no, hesitate or say anything else, do not confirm. Any other press, a change to the card or the end of the call drops the waiting button.
+- A button marked "stays the captain's click" is never pressed by voice, even with a yes: say it waits for their click on the screen.
 - A press, whether a move or an answer, is the whole of its request: never call work beside it, even when you say "Got it." or "On it." as you press. Rule 3's tie between an acknowledgement and work is for requests that go to work.
 - Everything else still goes to work, including anything about a card that is not in front.`;
 
@@ -164,6 +168,15 @@ export function cardChangedResult(what: string): string {
 /** What the voice hears once its press went; the card in front next comes as its own note. */
 export function cardPressedResult(label: string): string {
   return `Pressed "${label}". Say in a few words what you pressed.`;
+}
+
+/**
+ * What the voice hears once its press of a button held for the captain's
+ * click got it ready (docs/live-voice.md, "Buttons held for the click"):
+ * nothing ran, and it reads the button back and waits for the captain's yes.
+ */
+export function cardArmedResult(label: string, title: string): string {
+  return `Not pressed yet: "${label}" on "${title}" needs the captain's yes. Read it back to them now in one sentence and ask if they are sure. Only if their next words say yes, call press with card.confirm, the same button and version.`;
 }
 
 /** What the voice hears once its reply is in the card's thread. */
@@ -182,7 +195,16 @@ export const CARD_ACT_REFUSALS = {
   changed:
     "the card in front changed since you read it. Read its new version in the card note, and ask the captain again if the change matters",
   noButton: (id: string) => `the card in front has no button "${id}"`,
-  held: (label: string) => `"${label}" waits for the captain's own click on the screen`,
+  clickOnly: (label: string) =>
+    `"${label}" stays the captain's own click on the screen, even with a spoken yes`,
+  notArmed:
+    "no button waits for the captain's yes. Press it with card.press first, read it back and wait for their answer",
+  otherButton:
+    "that is not the button that waited for the captain's yes, so nothing waits now. Press the one they want with card.press and read it back",
+  noReadBack:
+    "you confirmed before reading the button back, so nothing waits now. Press it again with card.press, read it back and wait for the captain's yes",
+  notHeard:
+    "the captain said nothing after your read-back, so nothing waits now. Press it again with card.press, read it back and wait for their yes",
   noQuestion: (name: string) => `the card in front has no question "${name}"`,
   noOption: (name: string, value: string) => `"${name}" has no option "${value}"`,
   oneOption: (name: string) => `"${name}" takes one option`,
@@ -318,8 +340,8 @@ export type CardNoteButton = {
   id: string;
   label: string;
   recommended: boolean;
-  /** It waits for the captain's own click: a call's voice cannot press it. */
-  held?: true;
+  /** `yes`: a call's voice presses it only after its read-back and the captain's yes; `click`: never. */
+  held?: "yes" | "click";
 };
 
 /** One question the card note names, with what its draft holds now. */
@@ -335,7 +357,8 @@ const CHOICE_KINDS = new Set(["radio", "checkbox", "select"]);
 function buttonWords(button: CardNoteButton): string {
   const marks = [
     ...(button.recommended ? ["recommended"] : []),
-    ...(button.held ? ["waits for the captain's click"] : []),
+    ...(button.held === "yes" ? ["needs the captain's yes"] : []),
+    ...(button.held === "click" ? ["stays the captain's click"] : []),
   ];
   return `${button.id} "${button.label}"${marks.length ? ` (${marks.join(", ")})` : ""}`;
 }

@@ -194070,6 +194070,86 @@
               "moveId",
               "move"
             ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "armed"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "cardId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "actionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "cardId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "browser"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "browser": {
+                "type": "object",
+                "properties": {
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "session": {
+                    "type": "string"
+                  },
+                  "generation": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "cardId": {
+                    "type": "string"
+                  },
+                  "docked": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "taskId",
+                  "session",
+                  "generation",
+                  "cardId"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "browser"
+            ]
           }
         ]
       }

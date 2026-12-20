@@ -9,6 +9,7 @@ import {
   CARD_ACT_REFUSALS,
   CARD_REPLIED_RESULT,
   cardActRefusedResult,
+  cardArmedResult,
   cardChangedResult,
   cardPressedResult,
   MOVE_UNANSWERED_RESULT,
@@ -19,9 +20,14 @@ import {
 } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
-import { cardNoteOf } from "./cardNote";
+import { cardNoteOf, cardVersionOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
-import { heldForVoice, type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
+import {
+  type VoiceCardActResult,
+  type VoiceCardHost,
+  voiceCardAct,
+  voiceHoldOf,
+} from "./voiceCardActs";
 import type { VoiceEvents, VoicePressArgs, VoiceUsage } from "./voiceSession";
 
 /**
@@ -48,6 +54,8 @@ export type CallListener = {
   onGone(listener: () => void): void;
   /** It runs the voice's moves on its card stack and answers them (`call-voice-moves`). */
   moves?: boolean;
+  /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
+  held?: boolean;
 };
 
 /** What a call asks of the first mate. */
@@ -92,6 +100,26 @@ export type CallsOptions = {
   traces?: CallTraces;
 };
 
+/**
+ * A button held for the captain's click that the voice pressed once
+ * (docs/live-voice.md, "Buttons held for the click"): the card, its version
+ * and the button, and where on the call's own order of events it was armed,
+ * its read-back was said and the captain's next words were heard. The press
+ * runs only on a confirm once both happened, in that order.
+ */
+type Arm = {
+  cardId: string;
+  version: string;
+  button: string;
+  label: string;
+  at: number;
+  readBack?: number;
+  heard?: number;
+};
+
+/** The most taken turns a call remembers, which is far more than one arm's span reaches. */
+const TAKEN_KEPT = 64;
+
 type Call = {
   id: string;
   listener: CallListener;
@@ -111,6 +139,12 @@ type Call = {
   timers: Map<string, NodeJS.Timeout>;
   ended: boolean;
   unsubscribe: () => void;
+  /** The held press waiting for the captain's yes, if any. */
+  arm?: Arm;
+  /** The call's own order of events an arm reads: each arm, read-back, heard turn and taken turn moves it on. */
+  tick: number;
+  /** The captain's turns the provider took, by its item id, at the tick each was taken. */
+  taken: Map<string, number>;
 };
 
 /**
@@ -124,6 +158,16 @@ function endOf(why: NoVoice["why"]): CallEnd {
   const gone =
     why.outcome === "unreachable" && (why.reason === "sign-in" || why.reason === "no-account");
   return gone ? "unavailable" : "failed";
+}
+
+/**
+ * Whether the call can hold a press for the captain's yes: its window lights
+ * the button, and its voice names the captain's turns, without which a late
+ * transcript of an earlier turn could pass for the yes (the captain's answer
+ * on the review of INF-15546).
+ */
+function canArm(call: Call): boolean {
+  return call.listener.held === true && call.opened?.namesTurns === true;
 }
 
 export class Calls {
@@ -149,6 +193,8 @@ export class Calls {
       timers: new Map(),
       ended: false,
       unsubscribe: () => {},
+      tick: 0,
+      taken: new Map(),
     };
     this.call = call;
     listener.onGone(() => this.end(call.id, "listener-gone"));
@@ -243,6 +289,7 @@ export class Calls {
   private finish(call: Call, reason: CallEnd): void {
     if (call.ended) return;
     call.ended = true;
+    delete call.arm;
     call.unsubscribe();
     for (const timer of call.timers.values()) clearTimeout(timer);
     call.timers.clear();
@@ -262,11 +309,16 @@ export class Calls {
   private show(call: Call, cardId: string | undefined, always = false): void {
     const acts = this.options.cardActs;
     const card = cardId ? (acts?.card(cardId) ?? this.options.card(cardId)) : undefined;
+    // A held press waits only on the card and version it was armed on.
+    const arm = call.arm;
+    if (arm && (cardId !== arm.cardId || !card || cardVersionOf(card) !== arm.version))
+      this.disarm(call);
     const note = card
       ? acts
         ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
             const action = card.actions.find((one) => one.id === actionId);
-            return Boolean(action && heldForVoice(action, acts.holds(card)));
+            const hold = action ? voiceHoldOf(action, acts.holds(card)) : undefined;
+            return hold === "yes" && !canArm(call) ? "click" : hold;
           })
         : cardNoteOf(card)
       : undefined;
@@ -293,8 +345,9 @@ export class Calls {
       cut: () => {
         if (!call.ended) call.listener.hear({ kind: "cut", callId: call.id });
       },
-      heard: (text) => {
+      heard: (text, item) => {
         call.trace.words("heard", text);
+        this.heardWords(call, text, item);
         if (!call.ended)
           call.listener.hear({
             kind: "words",
@@ -305,6 +358,8 @@ export class Calls {
       },
       said: (text) => {
         call.trace.words("said", text);
+        const arm = call.arm;
+        if (arm && arm.readBack === undefined && text.trim()) arm.readBack = ++call.tick;
         if (!call.ended)
           call.listener.hear({
             kind: "words",
@@ -325,6 +380,12 @@ export class Calls {
         });
       },
       closed: (how) => this.finish(call, how === "failed" ? "failed" : "provider-closed"),
+      taken: (item) => {
+        if (!item || call.taken.has(item)) return;
+        call.taken.set(item, ++call.tick);
+        const oldest = call.taken.keys().next().value;
+        if (call.taken.size > TAKEN_KEPT && oldest !== undefined) call.taken.delete(oldest);
+      },
       provider: (event) => call.trace.provider(event),
       scored: (score) => call.trace.score(score),
       reopened: (why, fromAudioMs) => call.trace.session(why, fromAudioMs),
@@ -385,7 +446,13 @@ export class Calls {
     // as a move would otherwise take back an earlier, unanswered request.
     delete call.lastAsk;
     const session = call.opened?.session;
-    if (call.listener.moves && isVoiceCardAct(press.move)) {
+    if (call.listener.moves && press.move === "card.confirm") {
+      this.confirm(call, press.id, press);
+      return;
+    }
+    // Any other press drops a held press that waited for the captain's yes.
+    this.disarm(call);
+    if (call.listener.moves && isVoiceCardAct(press.move) && press.move !== "card.confirm") {
       this.answer(call, press.id, press.move, press);
       return;
     }
@@ -416,16 +483,39 @@ export class Calls {
    * first mate turn. The card note goes again with what changed before the
    * voice hears the result.
    */
-  private answer(call: Call, id: string, act: VoiceCardAct, args: VoicePressArgs): void {
-    const session = call.opened?.session;
+  private answer(
+    call: Call,
+    id: string,
+    act: Exclude<VoiceCardAct, "card.confirm">,
+    args: VoicePressArgs,
+  ): void {
     const acts = this.options.cardActs;
     if (!acts) {
-      session?.sendResult(id, cardActRefusedResult(CARD_ACT_REFUSALS.noAnswering), true);
+      call.opened?.session.sendResult(
+        id,
+        cardActRefusedResult(CARD_ACT_REFUSALS.noAnswering),
+        true,
+      );
       return;
     }
     const result = asTheVoice(() => voiceCardAct(acts, call.cardId, act, args));
     if (call.ended) return;
+    if ("armed" in result) {
+      this.arm(call, id, result.armed);
+      return;
+    }
+    this.answered(call, id, result);
+  }
+
+  /** The card note again with what changed, then the act's result, which the voice says. */
+  private answered(
+    call: Call,
+    id: string,
+    result: Exclude<VoiceCardActResult, { armed: unknown }>,
+  ): void {
     this.show(call, call.cardId);
+    if ("pressed" in result && result.effect?.target === "browser" && result.effect.browser)
+      call.listener.hear({ kind: "browser", callId: call.id, browser: result.effect.browser });
     const words =
       "refused" in result
         ? cardActRefusedResult(result.refused)
@@ -435,6 +525,115 @@ export class Calls {
             ? cardPressedResult(result.pressed)
             : CARD_REPLIED_RESULT;
     call.opened?.session.sendResult(id, words, true);
+  }
+
+  /**
+   * The voice pressed a button held for the captain's click (docs/live-voice.md,
+   * "Buttons held for the click"): nothing runs yet. The call keeps the card,
+   * its version and the button, the window holding the call lights it, and
+   * the voice hears to read it back and wait for the captain's yes. A window
+   * that cannot light it, or a voice that names no turns, leaves the button
+   * to the click (`canArm`).
+   */
+  private arm(call: Call, id: string, armed: { button: string; label: string }): void {
+    const cardId = call.cardId;
+    const card = cardId ? this.options.cardActs?.card(cardId) : undefined;
+    const version = card ? cardVersionOf(card) : undefined;
+    if (!canArm(call) || !cardId || !card || version === undefined) {
+      call.opened?.session.sendResult(
+        id,
+        cardActRefusedResult(CARD_ACT_REFUSALS.clickOnly(armed.label)),
+        true,
+      );
+      return;
+    }
+    call.arm = { cardId, version, button: armed.button, label: armed.label, at: ++call.tick };
+    call.listener.hear({ kind: "armed", callId: call.id, cardId, actionId: armed.button });
+    call.opened?.session.sendResult(id, cardArmedResult(armed.label, card.title), true);
+  }
+
+  /** Drops the held press waiting for a yes, and puts out its light. */
+  private disarm(call: Call): void {
+    if (!call.arm) return;
+    delete call.arm;
+    if (!call.ended) call.listener.hear({ kind: "armed", callId: call.id, cardId: null });
+  }
+
+  /**
+   * The captain's words, as the provider heard them: the first after an armed
+   * press's read-back counts as their answer to it. A turn the provider took
+   * at or before the read-back is one said before it, whose words were only
+   * written out late, so it never counts.
+   */
+  private heardWords(call: Call, text: string, item: string | undefined): void {
+    const arm = call.arm;
+    if (!arm || arm.readBack === undefined || arm.heard !== undefined || !text.trim()) return;
+    const taken = item === undefined ? undefined : call.taken.get(item);
+    if (taken !== undefined && taken <= arm.readBack) return;
+    arm.heard = ++call.tick;
+  }
+
+  /**
+   * The voice confirmed the held press it armed (docs/live-voice.md, "Buttons
+   * held for the click"). It runs only for the same card, version and button,
+   * once the voice's read-back was said and the captain spoke after it; the
+   * voice judged that what they said was yes. A confirm uses up the arm
+   * whether or not it runs.
+   */
+  private confirm(call: Call, id: string, args: VoicePressArgs): void {
+    const arm = call.arm;
+    this.disarm(call);
+    const acts = this.options.cardActs;
+    const refusal = this.confirmRefusal(call, args, arm);
+    if (refusal || !acts || !arm) {
+      call.opened?.session.sendResult(
+        id,
+        cardActRefusedResult(refusal ?? CARD_ACT_REFUSALS.notArmed),
+        true,
+      );
+      return;
+    }
+    const result = asTheVoice(() =>
+      voiceCardAct(
+        acts,
+        arm.cardId,
+        "card.press",
+        { button: arm.button, version: arm.version },
+        true,
+      ),
+    );
+    if (call.ended) return;
+    // A confirmed press never arms again: the core path runs or refuses it.
+    this.answered(
+      call,
+      id,
+      "armed" in result ? { refused: CARD_ACT_REFUSALS.clickOnly(arm.label) } : result,
+    );
+  }
+
+  /** Why a confirm of the held press `arm` cannot run, checked in this order; none when it can. */
+  private confirmRefusal(
+    call: Call,
+    args: VoicePressArgs,
+    arm: Arm | undefined,
+  ): string | undefined {
+    const acts = this.options.cardActs;
+    if (!acts) return CARD_ACT_REFUSALS.noAnswering;
+    if (!arm) return CARD_ACT_REFUSALS.notArmed;
+    const card = acts.card(arm.cardId);
+    if (
+      call.cardId !== arm.cardId ||
+      (args.version ?? "") !== arm.version ||
+      !card ||
+      cardVersionOf(card) !== arm.version
+    )
+      return CARD_ACT_REFUSALS.changed;
+    const asked = (args.button ?? "").trim();
+    if (asked !== arm.button && asked.toLowerCase() !== arm.label.toLowerCase())
+      return CARD_ACT_REFUSALS.otherButton;
+    if (arm.readBack === undefined) return CARD_ACT_REFUSALS.noReadBack;
+    if (arm.heard === undefined) return CARD_ACT_REFUSALS.notHeard;
+    return undefined;
   }
 
   private heard(call: Call, event: FmEvent): void {
