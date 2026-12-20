@@ -295689,6 +295689,38 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     return next;
   }
+  function boardDeltaMovesRecord(delta, id2, held) {
+    if (!held || delta.removed.length > 0) return true;
+    const named = /* @__PURE__ */ new Set([id2, ...held.blockedBy, ...held.blocks]);
+    const under = /* @__PURE__ */ new Set([id2]);
+    for (const part of [...held.parts ?? [], ...held.partsUnderFinished ?? []]) {
+      named.add(part.id);
+      under.add(part.id);
+    }
+    for (const other of [
+      held.parentId,
+      held.replacedBy,
+      held.reviewOf,
+      held.waitChain?.on,
+      held.waitChain?.end,
+      held.basis?.ref
+    ])
+      if (other) named.add(other);
+    for (const row of held.activityLog) {
+      for (const line2 of [row, ...row.folded ?? []]) if (line2.from) named.add(line2.from.id);
+    }
+    return delta.upserts.some(
+      (row) => named.has(row.id) || named.has(row.key) || row.parentId !== null && under.has(row.parentId)
+    ) || [...delta.links.added, ...delta.links.removed].some(
+      (link) => link.fromId === id2 || link.toId === id2
+    );
+  }
+  function responseMovesRecord(taskId2, id2, held) {
+    if (!held || taskId2 === id2) return true;
+    const parts = held.parts ?? [];
+    const underFinished = held.partsUnderFinished ?? [];
+    return underFinished.length > 0 || parts.some((part) => part.id === taskId2 || part.status === "open" || part.status === "active");
+  }
   object({
     // The kind supplies the activity line's semantic dot color and accessible label.
     kind: _enum(["info", "ok", "warn", "danger", "you"]),
@@ -296299,14 +296331,26 @@ ${FRAME_KEYBOARD_SCRIPT}
       channel: "inf:tasks:detail",
       args: taskArgs,
       toRequest: (args, grant) => grant.panel ? [args.id, { panel: true }] : [args.id],
+      // A shown record has two readers, the record card and its body's frame.
+      shared: true,
       invalidate: {
         presentation: true,
         // A card closing or leaving changes the record's Cards row too.
-        pushes: ["inf:tasks", "inf:tasks:delta", "inf:cards"],
+        pushes: ["inf:tasks", "inf:cards"],
+        // Most board changes are other tasks'; a record re-reads on those
+        // that touch a row it names (`boardDeltaMovesRecord`).
+        pushesWhen: [
+          {
+            channel: "inf:tasks:delta",
+            moves: (delta, args, held) => boardDeltaMovesRecord(delta, args.id, held)
+          }
+        ],
         // Its own browser's fact moves on every command the crewmate runs,
         // and so does its Now line, which a card's thread shows while the
-        // crewmate works on the captain's reply (INF-990 friction 3).
-        events: (event, args) => event.type === "personalized" || event.type === "repo_configured" || event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0 || (event.type === "task_changed" || event.type === "task_event" || event.type === "task_browser" || event.type === "tool_start" || event.type === "tool_end") && event.taskId === args.id
+        // crewmate works on the captain's reply (INF-990 friction 3). Its
+        // family spend moves on a model response of a task under it, and
+        // every crewmate's model request ends a turn (`responseMovesRecord`).
+        events: (event, args, held) => event.type === "personalized" || event.type === "repo_configured" || (event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0) && responseMovesRecord(event.taskId, args.id, held) || (event.type === "task_changed" || event.type === "task_event" || event.type === "task_browser" || event.type === "tool_start" || event.type === "tool_end") && event.taskId === args.id
       },
       description: "One task in full: goal, the captain's words, graph, report, timeline, delivery."
     }),
@@ -296550,7 +296594,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       const { narrows } = entry2;
       const asksLess = narrows?.asksLess(args) ?? false;
       const whole = asksLess ? entry2.args.parse({}) : args;
-      const key = invalidate.valueFromPush || invalidate.deltaFromPush ? `${name}\0${JSON.stringify(entry2.toRequest(whole, grant))}` : void 0;
+      const key = invalidate.valueFromPush || invalidate.deltaFromPush || entry2.shared ? `${name}\0${JSON.stringify(entry2.toRequest(whole, grant))}` : void 0;
       let source = key === void 0 ? void 0 : this.shared.get(key);
       if (!source) {
         source = this.open(readName, entry2, whole, grant, () => {
@@ -296667,12 +296711,19 @@ ${FRAME_KEYBOARD_SCRIPT}
         const accepts = invalidate.events;
         detach.push(
           this.api.onEvent((event) => {
-            if (accepts(event, args)) schedule();
+            if (accepts(event, args, hasValue ? current : void 0)) schedule();
           })
         );
       }
       for (const channel of invalidate.pushes ?? []) {
         detach.push(this.api.onPush(channel, schedule));
+      }
+      for (const { channel, moves } of invalidate.pushesWhen ?? []) {
+        detach.push(
+          this.api.onPush(channel, (payload) => {
+            if (moves(payload, args, hasValue ? current : void 0)) schedule();
+          })
+        );
       }
       if (invalidate.valueFromPush) {
         detach.push(

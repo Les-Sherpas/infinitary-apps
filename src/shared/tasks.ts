@@ -1317,6 +1317,100 @@ export function applyTaskBoardDelta(board: TaskBoard, delta: TaskBoardDelta): Ta
 }
 
 /**
+ * Whether a board delta may move what the record of task `id` shows
+ * (`tasks.detail`): it adds or changes the record's own row, a row the held
+ * record names (its parts, the open work under finished parts, its parent,
+ * blockers, the tasks it blocks, its wait, its basis, its replacement, the
+ * build a review reads, and each task that wrote a line of its Activity) or
+ * a row directly under the record or one of those parts; it adds or
+ * removes one of the record's links; or it takes any row off the board. The
+ * record's own row carries what other rows decide of it (blocked, waits,
+ * its parts' counts and status, its replacement), so a change elsewhere
+ * that moves the record moves that row too. With no record held yet, every
+ * delta may.
+ *
+ * A busy computer pushes the board about once a second, almost always for
+ * other tasks, and each rebuild of a long record holds the home's main
+ * thread for tens of milliseconds. A row leaves the board rarely, and the
+ * delta names it by id alone where the record may name it by key.
+ */
+export function boardDeltaMovesRecord(
+  delta: TaskBoardDelta,
+  id: string,
+  held:
+    | Pick<
+        TaskDetail,
+        | "blockedBy"
+        | "blocks"
+        | "parts"
+        | "partsUnderFinished"
+        | "parentId"
+        | "replacedBy"
+        | "reviewOf"
+        | "waitChain"
+        | "basis"
+        | "activityLog"
+      >
+    | undefined,
+): boolean {
+  if (!held || delta.removed.length > 0) return true;
+  // A record names some rows by key (blockers, its replacement) and others by id, so a row matches by either.
+  const named = new Set<string>([id, ...held.blockedBy, ...held.blocks]);
+  const under = new Set<string>([id]);
+  for (const part of [...(held.parts ?? []), ...(held.partsUnderFinished ?? [])]) {
+    named.add(part.id);
+    under.add(part.id);
+  }
+  for (const other of [
+    held.parentId,
+    held.replacedBy,
+    held.reviewOf,
+    held.waitChain?.on,
+    held.waitChain?.end,
+    held.basis?.ref,
+  ])
+    if (other) named.add(other);
+  // A writer's line reads its title and its change's label and link.
+  for (const row of held.activityLog) {
+    for (const line of [row, ...(row.folded ?? [])]) if (line.from) named.add(line.from.id);
+  }
+  return (
+    delta.upserts.some(
+      (row) =>
+        named.has(row.id) ||
+        named.has(row.key) ||
+        (row.parentId !== null && under.has(row.parentId)),
+    ) ||
+    [...delta.links.added, ...delta.links.removed].some(
+      (link) => link.fromId === id || link.toId === id,
+    )
+  );
+}
+
+/**
+ * Whether a model response of task `taskId` - a turn's end, or a call that
+ * carries its own usage - may move what the record of task `id` shows: its
+ * family spend counts the task and every task under it (`familySpend`). A
+ * task under it answers only while it is open, so with no open work under
+ * the record held, only the record's own responses and those of the parts
+ * it lists, whose last response can land after they close, move it. With
+ * open work under it, or no record held yet, every response may.
+ */
+export function responseMovesRecord(
+  taskId: string,
+  id: string,
+  held: Pick<TaskDetail, "parts" | "partsUnderFinished"> | undefined,
+): boolean {
+  if (!held || taskId === id) return true;
+  const parts = held.parts ?? [];
+  const underFinished = held.partsUnderFinished ?? [];
+  return (
+    underFinished.length > 0 ||
+    parts.some((part) => part.id === taskId || part.status === "open" || part.status === "active")
+  );
+}
+
+/**
  * How many rows Tasks lists under Done that `board` left out (`closedLeftOut`),
  * in one project or in all: zero on a whole board.
  */
