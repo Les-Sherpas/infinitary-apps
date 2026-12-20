@@ -434,6 +434,14 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The full unit, integration and probe suites run in the full check's Linux test groups on main and across `ci.yml`'s jobs on request, not on PRs; the full e2e suite (`pnpm build && pnpm exec playwright test`) is the release verify's job (next bullet); the full unit suite is not a per-push obligation.
   The full e2e suite runs only in CI, never locally during development or release preparation.
   The adherence lint runs the design skill's `_adherence.oxlintrc.json` through ESLint FlatCompat (current oxlint cannot execute its selector rules); its raw-px/hex rules are warn-level by the skill's own design.
+- `src/core/orchestrator/taskMoves.interleavings.bounded.test.ts` drives the real task supervisor, move phases, inbox and task record in the unit cohort.
+  Its crossing cases insert one actor action while the pack or landing reply is held, for both a successful landing and a refused landing.
+  It also checks recovery from saved phases, cancellation while waiting, a review closing and a move off an unreachable computer.
+  The transport and conversations are stand-ins here; this check does not exercise real Git, the pack's contents or a restart of the remote process.
+- `src/core/placed/placedMoveSoak.test.ts` uses the paired test world in the integration cohort, since its home and helper run real Git.
+  Seed `0x15289` orders the tasks and actor actions around four crossings; two waiting moves exercise restarts, an explicit cancellation and a refused destination worktree.
+  The soak reads real Pi sessions, the authoritative task row, the worktree and its contents before retirement, and the move notices.
+  Its sampled schedule does not exhaust restarts or inspect every store a move can leave behind.
 - Standing CI rule (PR 8; CI shape revised by captain decision B, 2026-09-15, scout `fm3000-ci-release-only-s1`; split across machines by the captain's direction on FI3-1204, 2026-10-07; probes moved off every push by FI3-1756's plan, 2026-10-14): `ci.yml` runs the branch check on all pull requests, including release notes, as four Linux jobs side by side: typecheck and the lint, the tests a change reaches, every browser test, and the build with the critical-path journey, with two more for the later parts of a wide change's tests ("What a pull request runs", "The critical path").
   The captain's INF-2273 ruling removes both unit-repeat shards; every edited unit file instead gets three total local runs, including portable files, and one more in the pull request's check ("Notes", above).
   Requested runs also run the full unit and probe sweeps and both integration shards, five jobs in total; there is no unit/integration selector.

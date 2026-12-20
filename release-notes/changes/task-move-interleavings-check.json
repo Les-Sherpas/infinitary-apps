@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "task-move-interleavings-check",
+      "reason": "Internal: exercise task moves under interleaved events and document the checks without changing how the app moves tasks."
+    }
+  ]
+}
