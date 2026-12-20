@@ -8,7 +8,7 @@ import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 import type { MergeReadings } from "./mergeReadings";
 
-export const MERGE_QUESTION_VERSION = "merge8";
+export const MERGE_QUESTION_VERSION = "merge9";
 export const MERGE_DECISION_DEADLINE_MS = 20_000;
 
 export type MergeDirection = Pick<
@@ -45,7 +45,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
   const criteria: Record<string, string> = {
     none: "No applicable direction addresses this change or whether it must ask.",
     unsure:
-      "The evidence is missing, contradictory, ambiguous or insufficient to decide whether one direction covers the entire change.",
+      "A direction addresses this change, but the evidence is missing, contradictory, ambiguous or insufficient to decide whether it covers the entire change.",
   };
   for (const d of directions) {
     // i18n-exempt: the options and instructions served to the decision model
@@ -168,7 +168,7 @@ export function riskRadarFact(risk: RiskDeclaration | undefined): string {
   );
 }
 
-export const READING_QUESTION_VERSION = "reading9";
+export const READING_QUESTION_VERSION = "reading10";
 
 /**
  * The risk radar reading one direction's words name as its condition, as the
@@ -207,7 +207,7 @@ export function readingQuestion(d: Pick<MergeDirection, "id">): DecisionQuestion
     instructions: [
       `Read the words of standing direction ${id} and say which risk radar rule for merging a change they state, if any. The risk radar rates a change low, medium or high on each of seven dimensions: ${labels}.`,
       "Most standing directions name no risk rating at all, and their answer is none.",
-      "Step 1. If the words name no risk rating, level or dimension, answer none. Words that say what merges or asks by what a change touches or is name none, even when they list many kinds or exceptions.",
+      "Step 1. If the words name no risk rating, level or dimension, answer none. Words about files, kinds of change, reviews, comments or anything else name none, even when they say to merge or to ask.",
       "Step 2. If the words themselves say that some change merges on its own, may merge, or needs no approval, answer a merge option: merge-all-low when every dimension must be low, merge-no-high when no dimension may be high. Do this even when they also say what asks first, or cover only some changes.",
       "Step 3. If the words only say which changes wait, ask first or need approval, and never say that any change may merge, answer the ask option for the ratings that need asking, never a merge option.",
       "If no option states the words' rule exactly, answer unsure. A risk word with no level, such as risky, safe or looks fine, states no option's rule: answer unsure. A level named for a change's risk without a dimension rates each dimension: high risk means some dimension rated high, and low risk means every dimension rated low.",
@@ -224,7 +224,7 @@ export function readingQuestion(d: Pick<MergeDirection, "id">): DecisionQuestion
           `The words of ${id} let no change merge without asking; they require asking about a change rated high on ${RISK_WORDS[dimension].label}.`,
         ]),
       ),
-      unsure: `The words of ${id} name a reading no other option states exactly, or leave it unclear which one.`,
+      unsure: `The words of ${id} name a risk rating, level or dimension, but no other option states their rule exactly, or they leave it unclear which one.`,
     },
   };
 }
