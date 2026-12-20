@@ -32,6 +32,7 @@ const policy: Entry[] = [
 const settings: Entry[] = [{ count: 1, kind: "opens", part: "home-settings-everywhere" }];
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
 const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
+const lastingYeses: Entry[] = [{ count: 1, kind: "opens", part: "lasting-yeses" }];
 const move: Entry[] = [{ count: 1, kind: "opens", part: "move-from-any-window" }];
 
 export const LEDGER: Ledger = {
@@ -91,6 +92,7 @@ export const LEDGER: Ledger = {
   "secret:start-over": secrets,
   "secret:ask-phone": secrets,
   "secret:cancel-phone": secrets,
+  "secret:always-on": lastingYeses,
 
   "arrival:home-move": move,
   "arrival:standby-keep": move,
