@@ -608,7 +608,7 @@ export type FirstmateApi = {
   /** Settings -> Devices (docs/devices.md): the captain's own, on this Mac's window. */
   devices: {
     adminStep: (source: AdminSource) => Promise<AdminOffer | null>;
-    runAdminStep: (offer: AdminOffer, password: Uint8Array) => Promise<AdminResult>;
+    runAdminStep: (offer: AdminOffer, password: Uint8Array<ArrayBuffer>) => Promise<AdminResult>;
     /**
      * Whether this computer offers the Devices tab and device cards.
      */

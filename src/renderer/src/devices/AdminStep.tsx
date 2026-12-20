@@ -6,7 +6,7 @@ import {
 } from "@shared/adminStep";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, type ButtonProps, SecretField, type SecretFieldHandle } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
@@ -151,6 +151,7 @@ function Review({
 }) {
   const { step, address, name } = offer;
   const { command, folder, version } = step.terminal;
+  const passwordId = useId();
   const field = useRef<SecretFieldHandle>(null);
   const sending = useRef(false);
   const reason =
@@ -228,9 +229,17 @@ function Review({
         <span role="status">{reason}</span>
       ) : (
         !finish && (
-          <label style={{ display: "grid", gap: "var(--space-2)", fontSize: "var(--text-sm)" }}>
+          <label
+            htmlFor={passwordId}
+            style={{ display: "grid", gap: "var(--space-2)", fontSize: "var(--text-sm)" }}
+          >
             {m.devicesAdminPassword()}
-            <SecretField handle={field} disabled={busy} aria-label={m.devicesAdminPassword()} />
+            <SecretField
+              id={passwordId}
+              handle={field}
+              disabled={busy}
+              aria-label={m.devicesAdminPassword()}
+            />
             <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
               {m.devicesAdminPrivacy()}
             </span>

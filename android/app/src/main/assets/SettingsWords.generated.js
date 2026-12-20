@@ -26308,6 +26308,8 @@ ${events}` : prompt;
       homeResets: literal(true).optional(),
       /** Login, panel recovery and runbook files on the first mate's computer. */
       homeSettings: literal(true).optional(),
+      /** The home checks the steps this computer can run over its own SSH. */
+      adminSteps: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may

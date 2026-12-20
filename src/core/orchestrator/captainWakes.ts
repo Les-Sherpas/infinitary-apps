@@ -688,6 +688,7 @@ function renderDeviceAdd(facts: Extract<WakeFacts, { kind: "device-add" }>): str
 
 /** The SSH route returns a status, never evidence that the command was silent. */
 function renderTerminalStep(facts: Extract<WakeFacts, { kind: "terminal-step" }>): string {
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const lead = `[fm-op] the captain pressed ${facts.ssh ? "Run command over SSH" : "Run in Terminal"} on step "${facts.card.title}" (${facts.task.key}, card ${facts.card.id}) on ${facts.computer}`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const how = facts.ssh

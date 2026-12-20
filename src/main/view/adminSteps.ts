@@ -61,6 +61,7 @@ export async function runAdminStep(
 ): Promise<AdminResult> {
   let grant: Promise<AdminAnswer> | undefined;
   let exit: number | null = null;
+  let outcome: AdminResult = "unknown";
   try {
     if (
       !connection ||
@@ -84,14 +85,15 @@ export async function runAdminStep(
       },
     );
     exit = result.exit;
-    return result.result;
+    outcome = result.result;
   } finally {
     password.fill(0);
     // The SSH connection may close while the paired grant is in flight.
     const answer = await grant;
     if (connection && answer?.kind === "started") {
       const finished = await connection.ask({ kind: "finish", runId: answer.runId, exit });
-      if (finished.kind !== "finished") throw new Error("The administrator step changed.");
+      if (finished.kind !== "finished") outcome = "unknown";
     }
   }
+  return outcome;
 }
