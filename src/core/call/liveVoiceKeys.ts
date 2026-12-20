@@ -128,7 +128,18 @@ function rejectedKey(status: number, body: string): boolean {
   return status === 400 && body.includes("API_KEY_INVALID");
 }
 
-/** The live models in Google's list: those that take a bidirectional session. */
+/**
+ * Words in a live model's ID by which Google names a model made for one job
+ * other than a conversation, or one needing a field the call setup never
+ * sends. Google's list has no field that tells them apart, and on Google's
+ * own address each closes the app's test call with code 1007: transcribe and
+ * robotics models refuse its audio replies at setup, translate models accept
+ * the setup and refuse the typed card note every call sends next, and an
+ * extended-thinking model refuses a setup with no thinking level.
+ */
+const NOT_A_CALL = ["transcribe", "translate", "robotics", "extended-thinking"];
+
+/** The live models in Google's list that can hold a call: those that take a bidirectional session, less `NOT_A_CALL`'s. */
 export function geminiLiveModels(body: unknown): GeminiLiveModel[] {
   const models = (body as { models?: unknown[] } | undefined)?.models ?? [];
   return models.flatMap((entry) => {
@@ -140,6 +151,7 @@ export function geminiLiveModels(body: unknown): GeminiLiveModel[] {
     if (typeof row.name !== "string" || !Array.isArray(row.supportedGenerationMethods)) return [];
     if (!row.supportedGenerationMethods.includes("bidiGenerateContent")) return [];
     const model = row.name.replace(/^models\//, "");
+    if (NOT_A_CALL.some((word) => `-${model}-`.includes(`-${word}-`))) return [];
     return [
       {
         model,
