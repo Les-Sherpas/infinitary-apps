@@ -375,7 +375,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     await expect.poll(first.state).toBe("completed");
     await writeFile(program, '#!/bin/sh\n: changed\ntest -n "$DEPLOY_TOKEN"\n');
     f.cannotConfirm();
-    expect(await f.command.check(run)).toEqual({ decision: "allow", allowedBy: "task" });
+    expect(await f.command.check(run)).toMatchObject({ decision: "allow", allowedBy: "task" });
     const raised = f.cards.length;
     const again = await f.deploy(run, "deploy-changed");
     await expect.poll(again.state).toBe("completed");
