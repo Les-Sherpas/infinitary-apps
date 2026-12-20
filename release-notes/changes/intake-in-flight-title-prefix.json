@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-in-flight-title-prefix",
+      "reason": "Repo rule only: this repository's outside intake list script now counts a live drafts, asks, picks or send task whose title starts with its expected title, such as one with \", batch 23\" added, so its items stay in flight; it changes scripts/intake, its test and docs/outside-intake.md, not the app."
+    }
+  ]
+}

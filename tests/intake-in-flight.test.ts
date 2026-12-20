@@ -122,7 +122,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     ]);
   });
 
-  it("finds follow-ups printed as a table, and only live tasks titled exactly so (INF-13753)", () => {
+  it("finds follow-ups printed as a table, and only live tasks with an intake title (INF-13753)", () => {
     const before = inFlightFrom(answers(LISTS));
     expect(before.reads.map((read) => read.command)).toEqual([
       "infinitary-task-axi tasks --key INF-13648 --field goal",
@@ -196,6 +196,52 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     });
     expect(read.items).toEqual([655, 656, 768, 803, 804, 1488, 1539, 1553]);
     expect(read.handCheck).toEqual([]);
+  });
+
+  it("holds the items of a send task whose title adds words after its own (INF-15855)", () => {
+    // INF-15816 ran as "Send outside intake drafts, batch 23" after the first mate closed the
+    // drafts follow-up INF-15815 it took; the exact title match dropped it, so none of its 15
+    // items counted as in flight while it sent them. Its goal names INF-15815 and the
+    // "Outside intake drafts to send" title, so the drafts list matches it too.
+    const running = [
+      "shown: 1",
+      "total: 1",
+      "tasks[1]{key,status,title}:",
+      '  INF-15816,running,"Send outside intake drafts, batch 23"',
+      "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+    ].join("\n");
+    const result = inFlightFrom(
+      answers({
+        "tasks-drafts-1": running,
+        "tasks-asks-1": NONE,
+        "tasks-picks-1": NONE,
+        "tasks-send-1": running,
+        "goal-INF-15816": goal(
+          "INF-15816",
+          'Send the drafts of INF-15815 (Outside intake drafts to send: #1236, #1253, #1259, #1273, #1285, #1287, #1300, #1301, #1309, #1316, #1318, #1319, #1322, #1333, #1335; drafts in round INF-15704 report) by docs/outside-intake.md, "The send task".',
+        ),
+        "goal-INF-15815": goal(
+          "INF-15815",
+          "Items: #1236, #1253, #1259, #1273, #1285, #1287, #1300, #1301, #1309, #1316, #1318, #1319, #1322, #1333, #1335. Drafts are in round INF-15704's report (overflow/task-report-6aa15335.txt); read it whole, including its plan decision, recheck and send per docs/outside-intake.md.",
+        ),
+        "goal-INF-15704": goal(
+          "INF-15704",
+          'Run "The proposals" of the Outside intake rule 91e2cfe0 on reader INF-15702\'s digest (batch 7 of 22, list INF-15686).',
+        ),
+      }),
+    );
+    expect(result.reads).toEqual([]);
+    expect(result.tasks.map(({ key, title, from }) => ({ key, title, from }))).toEqual([
+      { key: "INF-15816", title: "Send outside intake drafts, batch 23", from: ["INF-15815"] },
+    ]);
+    // INF-15815's Items line runs on into a file name and a key, whose numbers itemsLine also
+    // reads, so this checks only that the 15 items it lists are held.
+    expect(result.items).toEqual(
+      expect.arrayContaining([
+        1236, 1253, 1259, 1273, 1285, 1287, 1300, 1301, 1309, 1316, 1318, 1319, 1322, 1333, 1335,
+      ]),
+    );
+    expect(result.handCheck).toEqual([]);
   });
 
   it("asks for a hand check of a live task whose goal and named follow-ups hold no Items line", () => {
