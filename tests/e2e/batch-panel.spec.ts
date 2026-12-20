@@ -1483,7 +1483,10 @@ test("a stacked change approved before the change it is stacked on fits right be
     );
     if (evidence) {
       await regionShot(panel, join(evidence, "batches-panel-stacked-after.png"));
-      await heroShot(launched.app, page, { region: panel, name: "stacked-change-checked-behind-its-base" });
+      await heroShot(launched.app, page, {
+        region: panel,
+        name: "stacked-change-checked-behind-its-base",
+      });
     }
     await panelHeaderButton(page, PANEL, "open").click();
     const details = shownPanelCardBody(page, PANEL, "details");

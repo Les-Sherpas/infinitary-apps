@@ -443,8 +443,7 @@ export function withdraw(record: BatchRecord, taskId: string): BatchRecord {
   const member = open?.members.some((entry) => entry.taskId === taskId);
   // A member built on the withdrawn change, or stacked on its branch, goes back in line: no batch
   // carries it without that change's work.
-  const behind =
-    open?.members.filter((entry) => goesBehind(entry, open.members) === taskId) ?? [];
+  const behind = open?.members.filter((entry) => goesBehind(entry, open.members) === taskId) ?? [];
   const leaving = new Set([taskId, ...behind.map((entry) => entry.taskId)]);
   const rs = record.repairSet;
   const nextRs =

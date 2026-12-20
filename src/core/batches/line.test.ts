@@ -784,7 +784,8 @@ describe("a change stacked on the branch of another change in line", () => {
     taskId: "INF-15353",
     branch: "inf/remove-a-purged-tasks-folder-left-by-a-session-c9d6",
     head: "0a7b73711a5ef6e02576c9ea5416d24a1a34ee65",
-    title: "fix(tasks): remove at the next start a purged task's folder a closing session wrote into",
+    title:
+      "fix(tasks): remove at the next start a purged task's folder a closing session wrote into",
     body: "- A purged task's folder a closing session wrote into goes at the next start.",
     at: ENOTEMPTY.at - 60_000,
     base: ENOTEMPTY.branch,
@@ -839,7 +840,10 @@ describe("a change stacked on the branch of another change in line", () => {
     expect(after.open?.members.map((entry) => entry.taskId)).toEqual([BETWEEN.taskId]);
     expect(after.line.map((change) => change.taskId)).toEqual([PURGED.taskId]);
     expect(carried(after).map((change) => change.taskId)).toEqual([BETWEEN.taskId]);
-    expect(standing(after, PURGED.taskId, PURGED.head)).toEqual({ state: "waiting", place: "line" });
+    expect(standing(after, PURGED.taskId, PURGED.head)).toEqual({
+      state: "waiting",
+      place: "line",
+    });
     const back = enqueue(after, { ...ENOTEMPTY, at: ENOTEMPTY.at + 2 * 60_000 });
     expect(carried(back, "line").map((change) => change.taskId)).toEqual([
       BETWEEN.taskId,

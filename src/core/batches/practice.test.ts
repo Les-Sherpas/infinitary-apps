@@ -550,7 +550,8 @@ describe("a practice combine of the changes waiting in line", () => {
     const stackedOn = (at: Host, on: BatchChange, approvedAt: number): BatchChange => ({
       ...change(at, {
         taskId: "task-purged",
-        title: "fix(tasks): remove at the next start a purged task's folder a closing session wrote into",
+        title:
+          "fix(tasks): remove at the next start a purged task's folder a closing session wrote into",
         files: { "src/startup.ts": "export const removePurged = true;\n" },
         approvedAt,
         from: on.head,
