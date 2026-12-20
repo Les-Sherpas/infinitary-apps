@@ -10,6 +10,7 @@ import { Worker } from "node:worker_threads";
 import { build } from "vite";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFreezes } from "../../../tests/helpers/freezeRecord";
+import { watchFreezeThreads } from "../../../tests/helpers/freezeThreads";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import {
@@ -1162,6 +1163,72 @@ describe("the recorder's memory reading", () => {
         vi.useRealTimers();
       }
       expect(readMemoryRecord(recordPath).at(-1)?.system?.swapTotalBytes).toBe(systemSwapTotal());
+    },
+  );
+});
+
+// INF-16197: a merge batch's Linux run failed the alpha boot test's removal of
+// the app's folder with ENOTEMPTY after the core's dispose resolved, while the
+// recorder's threads, which write there, could still run. Each case has one
+// writer underway as the stop comes; the threads decide how far it got.
+describe("stopping the recorder", () => {
+  const BUILD = {
+    computer: "disposable recorder process",
+    version: "test",
+    commit: null,
+    mutable: true,
+  };
+  const UNDERWAY = [
+    "nothing",
+    "a memory reading being taken",
+    "a minute pass being written",
+    "a stall's start being written",
+    "the tally being written",
+  ] as const;
+
+  it.each(UNDERWAY)(
+    "ends every writer before its stop resolves, with %s underway",
+    async (underway) => {
+      const dir = scratchDir("infinitary-freeze-stop-");
+      const threads = watchFreezeThreads();
+      const steps = new PassSteps();
+      const tally = new FreezeTally(join(dir, "freeze-tally.json"), BUILD.version, BUILD);
+      armWatchdog();
+      const stopping = new FreezeRecorder({
+        recordPath: join(dir, "freezes.jsonl"),
+        build: BUILD,
+        onFreeze: () => {},
+        tally,
+        steps: { source: steps, recordPath: join(dir, "minute-passes.jsonl") },
+        memory: {
+          recordPath: join(dir, "memory.jsonl"),
+          ...(underway === "a memory reading being taken"
+            ? { footprint: () => new Promise<number | null>(() => {}) }
+            : {}),
+        },
+      });
+      stopping.start();
+      if (underway === "a minute pass being written") {
+        steps.passStarted();
+        steps.run("check-watch", () => walkEveryRow(2));
+        steps.passStarted();
+      }
+      if (underway === "a stall's start being written") walkEveryRow(FREEZE_THRESHOLD_MS * 3);
+      if (underway === "the tally being written") {
+        tally.add({
+          incidentId: "fz-stop",
+          status: "completed",
+          at: new Date().toISOString(),
+          build: BUILD,
+          wallMs: 180,
+          cpuMs: 170,
+          frames: [{ name: "listFeed", file: "index.js", line: 52_310, column: 11 }],
+        });
+        tally.flush();
+      }
+      await stopping.stop();
+      expect(threads.seen()).toEqual(["tally", "watchdog"]);
+      expect(threads.running()).toEqual([]);
     },
   );
 });

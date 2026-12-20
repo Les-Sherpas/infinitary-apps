@@ -421,7 +421,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.homeAnnouncement.dispose();
       services.stopPhoneDoor();
       services.privacyWatch?.dispose();
-      services.freezeRecorder?.stop();
+      // The freeze recorder's threads write in the app folder until they end, so the quit waits for them.
+      const freezeStopped = services.freezeRecorder?.stop();
       // A clean quit is not a crash, however early it comes (Step 5).
       services.launchWatch.dispose();
       // Stop the Diagnostics retry and let an event already on the wire finish.
@@ -429,9 +430,15 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       customApiFile.close();
       // A custom connection's catalog fetch stops, so no late write puts its store back.
       const catalog = services.vault.closeCustomCatalog();
-      return Promise.all([firstmate, crew, placedCopies, records, catalog, usageSent]).then(() =>
-        services.stopGitRoute(),
-      );
+      return Promise.all([
+        firstmate,
+        crew,
+        placedCopies,
+        records,
+        catalog,
+        usageSent,
+        freezeStopped,
+      ]).then(() => services.stopGitRoute());
     },
   };
 }

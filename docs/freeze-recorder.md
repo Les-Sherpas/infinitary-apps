@@ -47,6 +47,12 @@ An immediate would not do it: it runs in the same turn as the input that finishe
 Inside the core's start, boot recovery's idle sweep waits for such a turn too, and the quota's first reading, with the gate sweep and cards it moves, waits for the turn after it, so the services started before them, that sweep and that reading are separate stalls (`afterDueTimers`, INF-15995).
 A timer alone would not do it there: a timer set less than a beat after the last heartbeat comes due before the next beat and runs first in the same turn, so each waits for that turn's immediates, which run once every due timer has, the beat included.
 
+## When the core stops
+
+The core's stop, as the app quits, stops the recorder and resolves only once each of its writers has ended: the memory reading being written, the tally's thread after its last write ("The per-version tally") and the watchdog's thread.
+So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197, which found a core's stop resolving while both threads still ran, and a check that removed the folder right after it meeting a late file).
+A memory reading still being taken is dropped, and a thread the system still holds in a file call 2 seconds after it was told to end (`WRITERS_END_WAIT_MS`) holds the quit no longer.
+
 ## The record
 
 The record is `freezes.jsonl` in the app's data folder (`AppPaths.freezeRecordPath`), written only by the watchdog.

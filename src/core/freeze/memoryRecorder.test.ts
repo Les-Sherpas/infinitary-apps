@@ -1,8 +1,21 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { MemoryRecorder, memorySplit, readMemoryRecord } from "./memoryRecorder";
+
+const io: { beforeAppend?: () => Promise<void> } = {};
+vi.mock("node:fs/promises", async () => {
+  const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+  return {
+    ...actual,
+    // Holds a real append at its I/O boundary; the write and the record stay real.
+    appendFile: async (...args: Parameters<typeof actual.appendFile>) => {
+      await io.beforeAppend?.();
+      return actual.appendFile(...args);
+    },
+  };
+});
 
 // INF-2392: the main process held 9 GB, 6.6 GB of it native and cold, and an
 // outside reading could not tell retained native objects from buffers
@@ -79,5 +92,56 @@ describe("the freeze recorder's memory reading", () => {
     expect(lines.at(-1)?.at).toBe(new Date(Date.UTC(2026, 10, 3, 12, 39)).toISOString());
     // Oldest first, with no torn lines.
     expect(readFileSync(recordPath, "utf8").trim().split("\n")).toHaveLength(lines.length);
+  });
+
+  // INF-16197: a merge batch's Linux run failed the alpha boot test's removal
+  // of the app's folder with ENOTEMPTY after the core's dispose resolved;
+  // nothing the recorder started may write there once its stop resolves.
+  it("writes nothing once stopped, dropping a reading still being taken", async () => {
+    const recordPath = join(scratchDir("infinitary-memory-stop-taking-"), "memory.jsonl");
+    let answer: (bytes: number) => void = () => {};
+    const footprint = new Promise<number>((resolve) => {
+      answer = resolve;
+    });
+    const recorder = new MemoryRecorder({ recordPath, footprint: () => footprint });
+    recorder.start();
+    await recorder.stop();
+    answer(process.memoryUsage().rss);
+    // A reading asked for now waits behind the one being taken.
+    await recorder.read();
+    expect(existsSync(recordPath)).toBe(false);
+  });
+
+  it("resolves its stop only once the reading being written is in the record", async () => {
+    const recordPath = join(scratchDir("infinitary-memory-stop-writing-"), "memory.jsonl");
+    let appending: () => void = () => {};
+    const appendBegan = new Promise<void>((resolve) => {
+      appending = resolve;
+    });
+    let release: () => void = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    io.beforeAppend = () => {
+      appending();
+      return held;
+    };
+    try {
+      const recorder = new MemoryRecorder({ recordPath });
+      recorder.start();
+      await appendBegan;
+      let stopped = false;
+      const stop = recorder.stop().then(() => {
+        stopped = true;
+      });
+      // Every promise already settled has run by the next turn, a stop that did not wait among them.
+      await new Promise((resolve) => setImmediate(resolve));
+      expect(stopped).toBe(false);
+      release();
+      await stop;
+      expect(readMemoryRecord(recordPath)).toHaveLength(1);
+    } finally {
+      io.beforeAppend = undefined;
+    }
   });
 });

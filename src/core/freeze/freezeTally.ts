@@ -299,13 +299,25 @@ export class FreezeTally {
     this.send({ flush: true });
   }
 
-  /** Writes what is left and ends the thread, waiting at most `STOP_WAIT_MS` for it. */
-  stop(): void {
-    if (this.ended || !this.worker) return;
-    this.send({ stop: true });
-    this.ended = true;
-    Atomics.wait(this.stopped, 0, 0, STOP_WAIT_MS);
-    for (const answer of this.answers.values()) answer([]);
-    this.answers.clear();
+  /**
+   * Writes what is left, waiting at most `STOP_WAIT_MS` for that write, and
+   * ends the thread: it resolves once the thread has ended, so nothing it
+   * writes lands after that. A thread still writing when the wait runs out
+   * is cut there, and the tally keeps its last whole write.
+   */
+  stop(): Promise<void> {
+    const worker = this.worker;
+    if (!worker) return Promise.resolve();
+    if (!this.ended) {
+      this.send({ stop: true });
+      this.ended = true;
+      Atomics.wait(this.stopped, 0, 0, STOP_WAIT_MS);
+      for (const answer of this.answers.values()) answer([]);
+      this.answers.clear();
+    }
+    return worker.terminate().then(
+      () => undefined,
+      () => undefined,
+    );
   }
 }
