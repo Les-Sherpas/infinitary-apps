@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "freeze-merge-step-small-reads",
+      "reason": "The freeze journey's merge step reads the merged task's state and the filed task inside the window and returns only what it checks, so the test harness no longer parses a whole task board on the app's main thread; no app behavior changes."
+    }
+  ]
+}
