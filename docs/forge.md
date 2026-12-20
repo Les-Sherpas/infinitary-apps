@@ -842,9 +842,12 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
 - **Caps.**
   A JSON request body is 256 KiB, one answer 256 KiB (never cut), a JSON call times out at 30 s, and a task may make 200 calls per app run.
   A read whose answer passes 256 KiB, after the fields it names are kept, is paged rather than refused when its answer is one list: the gateway holds the answer whole up to 100 times the cap, finds the largest page of that list that fits, and reads it again at that `per_page` (`smallerPage`, `src/core/forge/api.ts`).
-  The smaller page keeps the asked page's place: its size divides the items before it, so its `page` starts at the same item, and the host's own link names the next page at that size.
+  The smaller page keeps the asked page's place: it is the host's page at that size holding the asked page's first item, the items before that one on it are left out of the answer, and the host's own link names the next page at that size, which starts right after the last item served.
+  A size that divides the items before the asked page would need nothing left out, but an offset such as 47 has no divisor near the largest fit, so the pages after it would fall to one item a call (INF-16134).
+  A page placed by a cursor (`ForgeApi.cursorParams`: GitHub's `after`, which its issue listing's next link names beside a `page` it ignores) starts at that cursor, so only its size changes; GitLab's keyset pages and Bitbucket Data Center's `start` name no page number, so they keep their place the same way.
+  The answer's note names how many items it left out, and `smallerPage.bounded.test.ts` checks the place and the size on every host's paging.
   A read that names no `per_page` asked for the host's default page size (`ForgeApi.defaultPerPage`: 30 on GitHub, 20 on GitLab).
-  Each try is one of the task's calls, and each smaller try asks for fewer items, so the tries end.
+  Each try is one of the task's calls, and each smaller try asks for a smaller page, so the tries end.
   The answer's note names the `per_page` it was read at, and its `nextPath` goes on at that size.
   An answer no smaller page would shrink is refused with the reason: one object, a list that ignores `per_page`, a first item that alone passes the cap, a page not named by number, or an answer past the hold.
   An answer within the cap that is still longer than a crewmate's model takes whole, 50,000 characters, reaches the crewmate as a file in its task's temporary folder whose path the answer names (`docs/claude-client.md`, "Complete task reads through the tool-result cap").

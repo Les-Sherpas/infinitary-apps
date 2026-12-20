@@ -70,6 +70,13 @@ export { githubUploadOrigin };
 export const GITHUB_API_URL = "https://api.github.com";
 /** GitHub's page size for a list read that names no `per_page`. */
 const GITHUB_DEFAULT_PER_PAGE = 30;
+/**
+ * GitHub's forward cursor. Its issue listing's next link names `after` with a
+ * `page` it ignores: INF-16131's read of `page=48&per_page=1` beside an
+ * `after` answered the issue right after that cursor. `before` stays a page
+ * placed by number, since notifications take it as a time beside `page`.
+ */
+const GITHUB_CURSOR_PARAMS = ["after"] as const;
 const API_VERSION = "2022-11-28";
 /** GitHub documents its asynchronous merge, the call every merge goes through, at this version. */
 const ASYNC_MERGE_API_VERSION = "2026-03-10";
@@ -210,6 +217,7 @@ export class GitHubForge implements Forge {
     this.api = {
       place: this.place,
       defaultPerPage: GITHUB_DEFAULT_PER_PAGE,
+      cursorParams: GITHUB_CURSOR_PARAMS,
       route: (method, raw, bodyBytes) => parseApiRequest(method, raw, this.apiProject(), bodyBytes),
       nextPath: (link, from) => nextPagePath(link, this.base, this.apiProject(), from),
       call: (method, path, body) => this.apiCall(method, path, body),
