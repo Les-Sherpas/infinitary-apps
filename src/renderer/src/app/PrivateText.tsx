@@ -36,7 +36,7 @@ export function withStandIns(text: string): string {
 
 /** Redraws as hidden details show or hide. */
 export function usePrivateVersion(): number {
-  return useSyncExternalStore(subscribePrivate, privateVersion);
+  return useSyncExternalStore(subscribePrivate, privateVersion, privateVersion);
 }
 
 /**

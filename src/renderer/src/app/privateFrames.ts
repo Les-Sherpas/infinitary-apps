@@ -28,8 +28,8 @@ export function framePrivacy(): FramePrivacy {
 export function useFramePrivacy(): FramePrivacy {
   const shown = useShellStore((s) => s.privateDetailsShown);
   const language = useShellStore((s) => s.language);
-  const hidden = useSyncExternalStore(subscribePrivate, privateHiddenCount);
-  const anyShown = useSyncExternalStore(subscribePrivate, privateAnyShown);
+  const hidden = useSyncExternalStore(subscribePrivate, privateHiddenCount, privateHiddenCount);
+  const anyShown = useSyncExternalStore(subscribePrivate, privateAnyShown, privateAnyShown);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the words are read in the window's language
   return useMemo(framePrivacy, [shown, language, hidden, anyShown]);
 }

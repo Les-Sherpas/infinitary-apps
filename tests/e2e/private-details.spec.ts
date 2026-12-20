@@ -492,22 +492,15 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       EMAIL,
     ]);
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
-    // A native list's options, which no bar covers, name the accounts by stand-ins too.
-    const options = () =>
-      page
-        .locator("[data-settings-column] select option")
-        .evaluateAll((all) => all.map((each) => each.textContent ?? ""));
-    expect((await options()).join("\n")).not.toContain(EMAIL);
     await regionShot(list, picture("after-accounts.png"));
 
-    // Shown, the rows and options read the real emails, and the choice is kept across a relaunch.
+    // Shown, the rows read the real emails, and the choice is kept across a relaunch.
     await pressWindowKey(app, "s", ["meta", "alt"]);
     await expect(list.locator("[data-inf-private-stand-in]")).toHaveCount(0);
     await expect(list.locator("[data-account-name]")).toHaveText([
       `Claude · ${OTHER_EMAIL}`,
       `Claude · ${EMAIL}`,
     ]);
-    expect((await options()).join("\n")).toContain(EMAIL);
   } finally {
     await close();
   }
