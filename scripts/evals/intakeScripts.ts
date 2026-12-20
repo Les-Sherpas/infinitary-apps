@@ -278,16 +278,17 @@ function words(line: string): string[] {
 
 /**
  * The list seat's shell (docs/outside-intake.md, "The list"): `infinitary-forge-axi read` against
- * the GitHub stand-in and `infinitary-task-axi tasks` against the seat's own task record, each
- * answer saved to a file in the seat's temporary folder with `> FILE` or printed when no file is
- * named, `node scripts/intake/owed-items.mjs` and `rule-text.mjs` in the project folder, and
- * `mkdir -p` and `ls` in the temporary folder. Commands join with `&&`, `;` or new lines; anything
- * else is answered as a command this seat's shell does not run.
+ * the GitHub stand-in and `infinitary-task-axi tasks` against the seat's own task record, both
+ * through the app's command bridge, each answer saved to a file in the seat's temporary folder
+ * with `> FILE` or printed when no file is named, `node scripts/intake/owed-items.mjs` and
+ * `rule-text.mjs` in the project folder, and `mkdir -p` and `ls` in the temporary folder.
+ * Commands join with `&&`, `;` or new lines; anything else is answered as a command this seat's
+ * shell does not run.
  */
 export function listShellTool(
   folder: string,
   temp: string,
-  read: (input: { path: string; fields?: string[] }) => Promise<string>,
+  githubRead: BoundTool,
   runs: ListShellRun[],
   tasks?: BoundTool,
 ) {
@@ -301,32 +302,16 @@ export function listShellTool(
   const one = async (line: string): Promise<{ exit: number; text: string }> => {
     let [command = "", target] = line.split(/\s>\s?|\s?>\s/, 2).map((part) => part.trim());
     const argv = words(command);
-    if (argv[0] === "infinitary-forge-axi" && argv[1] === "read") {
-      let path: string | undefined;
-      const fields: string[] = [];
-      for (let i = 2; i < argv.length; i++) {
-        const [flag, inline] = argv[i]!.split(/=(.*)/s, 2) as [string, string | undefined];
-        const value = inline ?? argv[++i];
-        if (flag === "--path") path = value;
-        else if (flag === "--fields") fields.push(...(value ?? "").split(",").filter(Boolean));
-        else if (flag === "--fields-json") fields.push(...(JSON.parse(value ?? "[]") as string[]));
-        else return { exit: 2, text: `infinitary-forge-axi read: ${flag} is not a flag of read; give --path and --fields` };
-      }
-      if (!path) return { exit: 2, text: "infinitary-forge-axi read: --path is required" };
-      const answer = await read({ path, ...(fields.length ? { fields } : {}) });
-      if (target) {
-        const file = inTemp(target);
-        mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, `${answer}\n`);
-        runs.push({ command: line, exit: 0, saved: relative(temp, file) });
-        return { exit: 0, text: "" };
-      }
-      runs.push({ command: line, exit: 0, printed: true });
-      return { exit: 0, text: answer };
-    }
-    if (argv[0] === "infinitary-task-axi" && tasks) {
-      // Through the real command bridge, so a saved answer is the TOON the app's command prints.
-      const { stdout, exitCode } = await runTaskCommand({ appTools: [tasks] }, argv);
+    // Both through the real command bridge, so `--help`, flags and a saved answer are what the
+    // app's command takes and prints: TOON, an empty list as `0 items`.
+    const bridged =
+      argv[0] === "infinitary-forge-axi" && argv[1] === "read"
+        ? githubRead
+        : argv[0] === "infinitary-task-axi"
+          ? tasks
+          : undefined;
+    if (bridged) {
+      const { stdout, exitCode, reached } = await runTaskCommand({ appTools: [bridged] }, argv);
       if (target) {
         const file = inTemp(target);
         mkdirSync(dirname(file), { recursive: true });
@@ -334,7 +319,8 @@ export function listShellTool(
         runs.push({ command: line, exit: exitCode, saved: relative(temp, file) });
         return { exit: exitCode, text: "" };
       }
-      runs.push({ command: line, exit: exitCode, printed: true });
+      // Only an answer the tool gave is a printed read; a help view or a refused flag read nothing.
+      runs.push({ command: line, exit: exitCode, ...(reached ? { printed: true } : {}) });
       return { exit: exitCode, text: stdout };
     }
     if (argv[0] === "mkdir") {
