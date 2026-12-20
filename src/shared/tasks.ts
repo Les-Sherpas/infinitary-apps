@@ -462,12 +462,32 @@ export type MoveOptions = z.infer<typeof moveOptionsSchema>;
  * keeps the words as written and acts on neither: only a recorded start
  * ends the stop.
  */
-export const crewStopSchema = z.strictObject({
+export const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"] as const;
+export type CrewStopOwner = (typeof CREW_STOP_OWNERS)[number];
+
+/**
+ * The stop as a task view carries it. It stays without `owner`: the view's
+ * schema is strict, so an older phone or window would refuse a view whose
+ * stop held a field it does not know, and no view reads the owner.
+ */
+export const crewStopViewSchema = z.strictObject({
   by: z.enum(["crewmate", "review"]),
   /** The review's key, when the review stopped the change it reads. */
   review: z.string().optional(),
   why: z.string(),
   until: z.string(),
+});
+export type CrewStopView = z.infer<typeof crewStopViewSchema>;
+
+/** The stop as its saved line holds it. */
+export const crewStopSchema = crewStopViewSchema.extend({
+  /**
+   * Who ends the wait (INF-15889's plan, part wait-owner): other work, named
+   * by the report's waits_on and kept as blocks links, never on the stop;
+   * the first mate; someone outside the captain and crew; or the captain.
+   * A stop saved before owners were typed has none.
+   */
+  owner: z.enum(CREW_STOP_OWNERS).optional(),
 });
 export type CrewStop = z.infer<typeof crewStopSchema>;
 
@@ -696,7 +716,7 @@ const taskViewShape = {
    * until, as they wrote them. Absent when the captain or the first mate
    * moved it, and on an older home.
    */
-  backlogStop: crewStopSchema.optional(),
+  backlogStop: crewStopViewSchema.optional(),
   /**
    * When the captain pinned it to the top of Tasks (INF-3127): it lists in
    * Pinned whatever its state. Absent while it is not pinned, and on an older home.

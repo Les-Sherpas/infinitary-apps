@@ -23,7 +23,7 @@ import { fencedListReminder } from "@shared/outsideData";
 import { keptRecoveryWaySchema, workWaitSchema } from "@shared/recovery";
 import { deliveryFor } from "@shared/repos";
 import { type PlanItem, planCounts, planOf, readPlanItems } from "@shared/taskPlan";
-import type { CrewStop } from "@shared/tasks";
+import type { CrewStop, CrewStopOwner } from "@shared/tasks";
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
@@ -571,7 +571,7 @@ export class ReportIntake {
             responseText,
           ),
         ),
-        linked: this.linkReportedWaits(task, declaration?.waitsOn),
+        linked: this.linkReportedWaits(task, declaration?.waitsOn, declaration?.stop),
       }),
       () => {},
     );
@@ -837,7 +837,7 @@ export class ReportIntake {
       if (request?.card && !this.options.inbox.savedResponse(response.responseId))
         this.checkResponseCard(request.card);
     }
-    const stop = this.checkStop(declared);
+    const stop = this.checkStop(declared, waitsOn);
     const needs = {
       ...(stop ? { stop } : {}),
       ...(responses?.length ? { responses } : {}),
@@ -871,9 +871,12 @@ export class ReportIntake {
 
   /**
    * A report's stop (#357): why and until, both said, and never beside a
-   * finish or a wait of its own, since the stop is the task's wait.
+   * finish or a wait of its own, since the stop is the task's wait. Its
+   * owner (INF-15889's plan, part wait-owner) is one: a stop owned by other
+   * work names it in `waitsOn`, the one way a task wait is named, so its
+   * links are the record; any other owner names no task there.
    */
-  private checkStop(declared: ReportDeclaration | undefined) {
+  private checkStop(declared: ReportDeclaration | undefined, waitsOn: string[] | undefined) {
     if (!declared?.stop) return undefined;
     const why = declared.stop.why.replace(/\s+/g, " ").trim();
     const until = declared.stop.until.replace(/\s+/g, " ").trim();
@@ -885,11 +888,23 @@ export class ReportIntake {
       throw new Error(
         "Report refused: stop is your task's wait until a recorded start; pass it without finished, waiting_on_captain or check_back.",
       );
-    return { why, until };
+    const owner = declared.stop.owner;
+    if (owner === "task" && !waitsOn?.length)
+      throw new Error(
+        "Report refused: stop owner task needs the task it waits on in waits_on, which records the wait.",
+      );
+    if (owner !== undefined && owner !== "task" && waitsOn?.length)
+      throw new Error(
+        `Report refused: waits_on names work your task waits on, so the stop's owner is task, not ${owner}.`,
+      );
+    return { why, until, ...(owner ? { owner } : {}) };
   }
 
   /** Apply a report's stop at once: a review's moves the change it reads. */
-  private applyStop(task: TaskRuntime, stop: { why: string; until: string }): string {
+  private applyStop(
+    task: TaskRuntime,
+    stop: { why: string; until: string; owner?: CrewStopOwner },
+  ): string {
     const record = this.options.tasks.get(task.id);
     const isReview = record?.shape?.kind === "review";
     const builder = isReview ? this.host.reviewBuilderOf(record) : undefined;
@@ -1028,13 +1043,22 @@ export class ReportIntake {
    * task's merge until that work closes (INF-3167), and the idle ladder and
    * the report's sort read it like any other (docs/report-sort.md). A cycle
    * refuses the report with the graph's own words. Returns the receipt's
-   * line, if any link was new.
+   * line, if any link was new. A review's stop holds the change it reads,
+   * so the waits that stop names are that change's links: the next-move
+   * check reads them on the task the stop moved.
    */
-  private linkReportedWaits(task: TaskRuntime, waitsOn: string[] | undefined): string | undefined {
+  private linkReportedWaits(
+    task: TaskRuntime,
+    waitsOn: string[] | undefined,
+    stop: ReportDeclaration["stop"],
+  ): string | undefined {
     if (!waitsOn?.length) return undefined;
+    const record = this.options.tasks.get(task.id);
+    const builder =
+      stop && record?.shape?.kind === "review" ? this.host.reviewBuilderOf(record) : undefined;
     let linked: string[];
     try {
-      linked = this.options.tasks.graph.linkWaits(task.id, waitsOn, "crewmate");
+      linked = this.options.tasks.graph.linkWaits(builder?.id ?? task.id, waitsOn, "crewmate");
     } catch (caught) {
       if (caught instanceof TaskGraphRefusal) throw new Error(`Report refused: ${caught.message}`);
       throw caught;
@@ -1043,7 +1067,14 @@ export class ReportIntake {
       const record = this.options.tasks.get(id);
       return record?.key || id;
     });
-    return `${linked.length > 0 ? "Recorded" : "Already recorded"}: your task waits on ${names.join(", ")}. While that work is underway nothing nudges you, and when it closes you are steered; work nobody has started goes to the first mate.`;
+    // i18n-exempt: the report tool's receipt, served only to the crewmate
+    const waiter = builder ? `the change you read, ${builder.key || builder.id},` : "your task";
+    // i18n-exempt: the report tool's receipt, served only to the crewmate
+    const closes = stop
+      ? "nothing asks about the stop, and when it closes the first mate hears it"
+      : "nothing nudges you, and when it closes you are steered";
+    // i18n-exempt: the report tool's receipt, served only to the crewmate
+    return `${linked.length > 0 ? "Recorded" : "Already recorded"}: ${waiter} waits on ${names.join(", ")}. While that work is underway ${closes}; work nobody has started goes to the first mate.`;
   }
 
   /**

@@ -8,6 +8,7 @@ import { cardMerges, taskMovesOf } from "@shared/taskMoves";
 import {
   BOARD_RECENT_MS,
   type CrewStop,
+  type CrewStopView,
   type ProjectView,
   type StartNotice,
   type TaskPlace,
@@ -605,8 +606,10 @@ function push(map: Map<string, TaskRecord[]>, key: string, value: TaskRecord): v
   else map.set(key, [value]);
 }
 
-function backlogStopOf(stop: CrewStop | undefined): { backlogStop?: CrewStop } {
-  return stop ? { backlogStop: stop } : {};
+function backlogStopOf(stop: CrewStop | undefined): { backlogStop?: CrewStopView } {
+  if (!stop) return {};
+  const { owner: _owner, ...view } = stop;
+  return { backlogStop: view };
 }
 
 function startMarksOf(

@@ -292196,12 +292196,22 @@ ${FRAME_KEYBOARD_SCRIPT}
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);
-  const crewStopSchema = strictObject({
+  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
+  const crewStopViewSchema = strictObject({
     by: _enum(["crewmate", "review"]),
     /** The review's key, when the review stopped the change it reads. */
     review: string().optional(),
     why: string(),
     until: string()
+  });
+  crewStopViewSchema.extend({
+    /**
+     * Who ends the wait (INF-15889's plan, part wait-owner): other work, named
+     * by the report's waits_on and kept as blocks links, never on the stop;
+     * the first mate; someone outside the captain and crew; or the captain.
+     * A stop saved before owners were typed has none.
+     */
+    owner: _enum(CREW_STOP_OWNERS).optional()
   });
   const taskViewShape = {
     id: string(),
@@ -292414,7 +292424,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * until, as they wrote them. Absent when the captain or the first mate
      * moved it, and on an older home.
      */
-    backlogStop: crewStopSchema.optional(),
+    backlogStop: crewStopViewSchema.optional(),
     /**
      * When the captain pinned it to the top of Tasks (INF-3127): it lists in
      * Pinned whatever its state. Absent while it is not pinned, and on an older home.

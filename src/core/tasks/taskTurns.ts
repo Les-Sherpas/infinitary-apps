@@ -6,6 +6,7 @@ import { providerOutageFold, type TypedFailure } from "@shared/plainProblem";
 import type { DecisionRecord, InterruptEventData, SteerEventData } from "@shared/provenance";
 import type { IntelligenceBucket } from "@shared/quota";
 import { type KeptRecoveryWay, recoveryWay, type WorkWait } from "@shared/recovery";
+import type { CrewStopOwner } from "@shared/tasks";
 import type { HandoverFile } from "@shared/work";
 import { redactObserveText } from "../observe/redact";
 import type { ConversationLane } from "../orchestrator/repairLane";
@@ -96,9 +97,10 @@ export type ReportDeclaration = {
    * project's instructions, a check asking for a person or the captain's
    * words said to pause or ask, named in `why`, with what it waits until.
    * The task - for a review, the change it reads - goes to the backlog
-   * until a recorded start (`HostOps.crewStop`).
+   * until a recorded start (`HostOps.crewStop`). `owner` says who ends the
+   * wait; a task owner is named in `waitsOn`.
    */
-  stop?: { why: string; until: string };
+  stop?: { why: string; until: string; owner?: CrewStopOwner };
 };
 
 /**

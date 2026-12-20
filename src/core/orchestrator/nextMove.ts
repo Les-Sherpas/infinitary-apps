@@ -494,6 +494,7 @@ export class NextMove {
     const once = nextMoveOnce(since);
     if (!inbox.woken(record.id, once)) {
       const cleared = found.stands === "backlog" ? this.clearedWait(record.id, since) : undefined;
+      const dropped = found.stands === "backlog" ? this.droppedWaits(record.id) : [];
       const wake: TypedWake = {
         facts: {
           kind: "next-move",
@@ -504,6 +505,7 @@ export class NextMove {
           standingMs: now - since,
           ...(found.stop ? { stop: found.stop } : {}),
           ...(cleared ? { cleared } : {}),
+          ...(dropped.length ? { dropped } : {}),
         },
         once,
       };
@@ -544,6 +546,18 @@ export class NextMove {
       .blockers(taskId)
       .find((blocker) => TaskService.blockerCleared(blocker) && blocker.closedAt === since);
     return closed && named(closed);
+  }
+
+  /**
+   * Work started work in the backlog waited on that closed without its wait
+   * clearing (`TaskService.blockerCleared`): no close will end that wait,
+   * so the wake names it for a link to the work's carrier or a close.
+   */
+  private droppedWaits(taskId: string): { id: string; key: string; title: string }[] {
+    return this.host.tasks.graph
+      .blockers(taskId)
+      .filter((blocker) => TaskService.isClosed(blocker) && !TaskService.blockerCleared(blocker))
+      .map(named);
   }
 
   /**

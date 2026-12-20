@@ -430,6 +430,15 @@ An event saved before it carries none and reads as it did: review history counts
 An older build ignores the extra property and reads `action` alone, so a captain's choice declared as `closed` or `dismissed` reads there as no answer, as it always did; nothing is rewritten or deleted.
 The format revision therefore stays at 1.
 
+## A crew stop's owner
+
+A crewmate's stop may carry an optional `owner` beside its why and until: `task`, `firstmate`, `outside` or `captain` (`crewStopSchema` in `src/shared/tasks.ts`).
+It is saved inside the stop line's existing event JSON (`data.crewStop`), so no migration adds it.
+A stop saved before it carries none and reads as it did; its wake lists every move.
+An older build reads a stop holding `owner` as no stop, because its schema is strict: the task still waits in the backlog, its tile shows no stop, and the first mate's start needs no basis there; nothing is rewritten or deleted, and a build that knows the field reads the stop whole again.
+The task view leaves `owner` out of its `backlogStop`, whose schema is strict, so a phone or window built before owners still reads the board.
+The format revision therefore stays at 1.
+
 ## A message's receipt for the files it sent
 
 A message to the first mate that sent text files keeps a `receipt` in `captain_asks.delivery_facts`: the words the captain typed, shown with the files' names wherever the message's text is shown, in place of the preview the first mate read (docs/composer.md, "Files you sent").
