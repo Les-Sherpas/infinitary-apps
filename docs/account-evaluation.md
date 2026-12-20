@@ -687,6 +687,72 @@ Without `--reviews` it writes `review-packets.json`, each seen story's views bes
 It also counts, per arm, briefs recorded before the first edit, Before pictures written before the first edit or taken from the base commit, refused stories, requests and input tokens.
 `tests/task-restart-eval.test.ts` proves each arm serves its words and that the scorer tells a right finish from a wrong one; `tests/task-restart-run.test.ts` proves a working copy cannot push, a story without media is refused and the first accepted one ends the case, and that a case cut at its input cap leaves the next to run, on the boxed Claude client.
 
+### Paired Infinitary and plain Claude Code comparison
+
+`--module scripts/evals/claudeCodeCompare.ts --arm commands` compares two development runs on the same local base, with the existing run sheet, account lease, isolated host and usage artifacts.
+Fetch `origin/main` and start the round on its exact clean head.
+Continue later shards from that same commit after fetching again; it must still be in the live default branch’s history.
+Every sheet binds that source and the installed Claude client version.
+Name the same Claude account and `claude-opus-5-5` for both roles.
+Both sides use `xhigh` effort and no retries.
+The Infinitary trial runs a fresh first mate filing turn with the original words and the production prompt, then the production Default builder on the task's prepared intent brief, ending at the first accepted story.
+The plain trial refuses an account folder with user instructions or settings, and workspace ancestors with inherited Claude instructions.
+Use a dedicated evaluation account, not a personal Claude configuration.
+The plain trial serves the native `claude_code` preset without an append, project settings only and the client's default tools.
+Its only prompt suffix asks for a commit on a new branch.
+The builder's prepared intent is fixed by the case manifest so variation in the first mate's filing is counted without changing the comparison's task.
+The first mate's isolated filing must succeed; the harness does not schedule discretionary reviews or simulate a shared approval.
+
+Set `CLAUDE_COMPARE_CASES` to an absolute JSON manifest outside the repository, in the run's evidence.
+The manifest has:
+
+- `scale`: `full` (12 tasks, 3 repeats per side) or `pilot` (3 tasks, 2 repeats per side).
+- `root`: absolute disposable workspace folder outside the source, mirrors and real app profiles; use a dedicated folder.
+- `inputCeiling`: the hard maximum total input for this sheet, at most 100 million for the pilot and 700 million for the full run.
+  Show the exact sheet before approved spend; the 100 million standing allowance is for the round, not each shard.
+- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
+- Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
+  Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
+  Later sheets must use the same case list, version and client.
+  The scorer excludes interrupted pairs before checking duplicates.
+  Replacement shards can rerun those pairs; earlier spend stays in the recorded total.
+  An incomplete round cannot produce a verdict.
+
+The full list uses eight public tasks covering four languages and four Infinitary tasks, with four small, five medium and three multi-file tasks.
+Select work merged after the model's cutoff, with a runnable acceptance patch that rejects the unmodified base and passes the merged solution.
+The harness checks the mix, not the provenance or usefulness of the task's tests.
+Cases alternate which side goes first, run one at a time, and reuse the base-only restart working copy, shell pass-through and asset staging.
+The case home starts empty.
+Name an offline dependency cache in the install command when the project needs one.
+Neither working copy has a remote, normal `git push` and `gh` are refused, and only the Infinitary builder can reach its disposable task channel.
+Use reviewed local source, install commands and hidden tests.
+As with the restart evaluation, a disposable worktree and shell are not an operating-system jail for hostile code.
+The grader fetches only the committed candidate into another disposable copy.
+It restores the hidden patch's paths to their base contents, applies the bound patch, runs acceptance, and removes the copy.
+An uncommitted change cannot pass.
+A candidate's failed install, acceptance timeout or acceptance output overflow counts as a failed grade.
+An invalid hidden patch or a command that the lab cannot start leaves the grade not run.
+
+Each trial has an input gate before model dispatch.
+The first mate and builder share Infinitary's limit: 250 Messages requests, 40 million input tokens and 90 minutes of model/tool work; the plain trial has the same limits.
+The gate holds the smaller of the trial's input ceiling and the round's remaining budget, retains the counted input on early stops, and cuts a trial at its first refusal.
+Hitting a trial limit counts as unsolved even when the tests pass.
+Hitting the round’s remaining input limit interrupts the pair instead: its spend is kept, and a replacement pair can supply the result.
+The client remains on the first-party API address: substituting a gateway changes its prompt and fallback behavior.
+Model request receipts and timestamps come from the gate, tool events from the client and app calls from the isolated host.
+The receipt reader checks transcript message IDs against admitted requests; unmeasured usage stays unknown.
+It retains app command counts, refusals and observed compactions and derives elapsed model and non-overlapping tool time separately from first mate time.
+Setup, hidden tests and any unassigned process time are not model time.
+
+`node scripts/evals/claude-code-compare-score.ts --run RUN_DIR [--run OTHER_DIR]` scores the recorded trial pairs without calling a model.
+It reports task medians across repeats, ratios for tasks both sides solve, geometric means and percentile 95% intervals from 10,000 fixed-seed task-pair resamples.
+It reports pass rates and includes failed or capped spend in cost per solve.
+The weighted input, cache-read, five-minute cache-write, one-hour cache-write and output multipliers are 1, 0.05, 1.25, 2 and 5.
+API-equivalent dollars normalize the counted usage to the pinned Opus list price, not actual charges or subscription allowance.
+A ratio is worse above 1.25 with its lower bound above one, or when Infinitary solves fewer tasks.
+Missing usage or incomplete admissions cannot establish parity.
+The real account meter, time lanes and verdict are measured separately, not by the no-cost checks.
+
 ### Antigravity crewmate evaluation
 
 `scripts/evals/antigravityCrew.ts` measures how a crewmate does its everyday work on Antigravity, the subscription that runs crewmates only (docs/antigravity-client.md).
@@ -830,12 +896,15 @@ A tools seat reads every tool's description whole in its prompt, so a commands s
 The runner refuses a host whose builder seat still does not serve its arm (`armMismatch`) rather than run the tools arm twice under the commands arm's name.
 The turn of a builder in the commands arm asks for no `task_id` in its calls, since a task command answers for its own task; every other seat's turn still names the isolated records' ids for its calls.
 A fixture that tells its seat it has no shell says instead what the stand-in below runs in the seat's arm: the progress cadence, split homework, before-and-after pictures, ask-covers-steps and stall recovery briefs say the shell runs no program in the tools arm and only the task commands in the commands arm (`shellInArm`), and a fixture reworded so its old words are gone is refused rather than served unchanged.
-Before-and-after pictures, outside intake and the modules on the shared host run in either arm this way, and the careful behavior packet below takes `--arm` for its words; the whole-task restart serves the client's own coding tools, so the runner refuses it in the commands arm, and the next call (below) is how real sessions are measured instead.
+Before-and-after pictures, outside intake and the modules on the shared host run in either arm this way, and the careful behavior packet below takes `--arm` for its words.
+Whole-task restart and paired comparison give the case wrapper precedence when Claude selects its shell prefix, leaving the client's shell choice intact.
+The wrapper keeps the case's isolated task channel when the runner opens one.
 
 An evaluated builder seat whose tools the runner serves has no shell of its own, so in both arms it is served a shell stand-in (`scripts/evals/commandShell.ts`): one `bash` tool that runs only the task commands its arm serves, through the real bridge, and `mkdir` and `cat` on files of its own.
 The tools arm serves no task command, so there any other program answers as a shell without it would, and a seat that spends requests trying `git` or `npm` spends them in both arms; a seat with the client's own coding tools keeps its real shell instead.
 In the commands arm such a seat gets no stand-in either: its bridged tools move into the task commands its own shell runs (`ownShell`).
-The runner opens each of its cases a channel of the case's own (`openCaseChannel` in `scripts/evals/caseChannel.ts`), a loopback address and a key file in the case's folder, and puts the app's launchers (`resources/axi-bin`) first on that shell's search path, so a command crosses the same HTTP hop a crewmate's does and is answered through the bridge below, reading the files it names from the real disk at its own folder.
+The runner opens each of its cases a channel of the case's own (`openCaseChannel` in `scripts/evals/caseChannel.ts`), a loopback address and a key file in the case's folder, and puts the app's launchers (`resources/axi-bin`) after the workspace's own programs on the shell's search path.
+A task command crosses the same HTTP hop a crewmate's does and is answered through the bridge below, reading the files it names from the real disk at its own folder.
 Each launcher run is one call, so a line that notes progress and then shows a card records two calls, each scored as its own tool's.
 The line is split as a POSIX shell splits it, quotes and a quoted heredoc included, into plain commands joined by `;` or `&&`, which run in order as a shell runs them: one after `&&` only when the status so far is 0, the line's status the last command's, and each command's output printed in turn.
 A line break ends a command as `;` does.

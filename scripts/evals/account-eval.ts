@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { defaultUserDataDir } from "../dispatch-corpus/userData.ts";
@@ -79,6 +79,19 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
       ? (await runner.import<{ evaluation: Eval.EvaluationModule }>(resolve(values.module)))
           .evaluation
       : undefined;
+    if (values.module && !evaluation) throw new Error("The evaluation module has no configured cases");
+    if (evaluation?.comparison) {
+      const main = execFileSync("git", ["ls-remote", "origin", "refs/heads/main"], {
+        cwd: REPO_ROOT, env: hostEnv(), encoding: "utf8", timeout: 30_000,
+      }).trim().split(/\s+/)[0];
+      const continuation = evaluation.comparison.continuation;
+      const ancestor = continuation && !!main && spawnSync("git", ["merge-base", "--is-ancestor", version, main], {
+        cwd: REPO_ROOT, env: hostEnv(), stdio: "ignore", timeout: 30_000,
+      }).status === 0;
+      if (main !== version && !ancestor) throw new Error(continuation
+        ? "Fetch origin/main and check out the round's first version; it must still be in main history"
+        : "Compare from current origin/main, then regenerate the run sheet");
+    }
     const result = await module.runEvaluation(
       {
         out: resolve(values.out),

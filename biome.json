@@ -794,6 +794,7 @@
         "!tests/account-eval-accepted-plan.test.ts",
         "!tests/input-gate.test.ts",
         "!tests/input-gate-claude-client.test.ts",
+        "!tests/claude-code-compare.test.ts",
         "!tests/task-restart-run.test.ts",
         "!tests/stall-recovery-eval.test.ts",
         "!tests/radar-care-eval.test.ts",
