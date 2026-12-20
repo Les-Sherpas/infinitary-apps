@@ -184,7 +184,7 @@ A computer that cannot start the first mate in the background takes no move.
 
 A computer the first mate leaves runs its work from then on (`docs/devices.md`, "Every device follows").
 At each start, before any sign-in loads, the work mode takes the sign-ins that first mate left in the app's own data folder - its subscriptions with their account ids, its sign-ins to hosts where projects live, its kept browser profiles and signed-in sites - into its own folder, keeping its own where it already holds one, and sets the rest aside (`docs/devices.md`, "The computer it leaves").
-So the computer runs work with the sign-ins it already had, for a move made now or one an earlier version made, except a code-host sign-in the first mate kept in Secrets, which this computer cannot open and asks for again (`docs/forge.md`, "Where a sign-in is kept").
+So the computer runs work with the sign-ins it already had, for a move made now or one an earlier version made; a code-host sign-in the first mate kept in Secrets arrives sealed under this computer's own key (`docs/forge.md`, "Where a sign-in is kept").
 
 ## Leaving a home that is gone
 
