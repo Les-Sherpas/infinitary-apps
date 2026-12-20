@@ -334,11 +334,12 @@ describe("Allow for this task", () => {
     expect(await w.ran()).toEqual([""]);
   });
 
-  // Intent: the same plan's choice "native programs where they are" leaves
-  // the card's Always allow line as it was: a native program outside any
-  // project runs where it is, and its card still says "from any task".
+  // Intent: the same plan's choice "native programs where they are": a
+  // native program outside any project runs where it is, and its card still
+  // offers Always allow, whose line since INF-15946's plan, part 1, reaches
+  // any program from any task.
   it.runIf(process.platform !== "win32")(
-    "says from any task on the card of a native program outside a project",
+    "offers Always allow on the card of a native program outside a project",
     async () => {
       const f = fixture();
       await f.put("release-key");
@@ -350,7 +351,6 @@ describe("Allow for this task", () => {
       expect(asked.state).toBe("waiting");
       const body = f.cards.at(-1)?.body ?? "";
       expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
-      expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
     },
   );
 

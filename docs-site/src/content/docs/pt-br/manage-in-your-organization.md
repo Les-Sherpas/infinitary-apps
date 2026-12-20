@@ -3,7 +3,7 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "8ee3f598bb8cade7"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -91,10 +91,12 @@ Cada ajuste é um interruptor: `true` desativa a parte dele, e `false`, ou deix�
 | `disableDiagnostics` | O Diagnóstico. O Infinitary não guarda nem envia Diagnóstico do computador gerenciado nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
 | `disableCardSharing` | O compartilhamento de cartões como links. Nenhum cartão oferece **Compartilhar**, e os links abertos continuam listados nos Ajustes para copiar ou encerrar. |
 | `disableUsageConnection` | Os relatórios de uso próprios da pessoa. Nenhuma conexão de relatórios pode ser adicionada ou editada nos Ajustes, e uma já salva não envia nada, enquanto **Remover** continua disponível. Uma configuração de relatórios da empresa nos ajustes gerenciados do Claude Code não é essa conexão e continua enviando relatórios. |
+| `disableSecretsWithoutAsking` | **Sempre permitida** para segredos guardados. Ajustes → **Segredos** mostra a opção desativada, o cartão de um segredo não oferece **Sempre permitir**, e cada segredo em Sempre permitida volta a perguntar antes de cada uso. O ajuste continua salvo e volta a valer quando a política é retirada. |
 
 Cada computador lê a própria política.
 Quando uma tarefa roda em outro dos computadores da pessoa, ela segue a mais rígida das políticas dos dois computadores, então uma política no computador onde o imediato mora também vale para o trabalho que ele manda para outro lugar.
 O Diagnóstico, a conexão de relatórios de uso e os cartões compartilhados enviam só do computador onde o imediato mora, então `disableDiagnostics`, `disableUsageConnection` e `disableCardSharing` valem lá.
+Segredos também decide cada uso nesse computador, então `disableSecretsWithoutAsking` vale lá.
 
 Uma versão do Infinitary que não conhece uma chave a lista nos Ajustes e não desativa nada por ela.
 

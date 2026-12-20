@@ -657,10 +657,12 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  // Intent: the plan's choice "native programs where they are" leaves the
-  // card's Always allow line as it was there: "This exact run on <computer>".
+  // Intent: the plan's choice "native programs where they are": the card of a
+  // native program there outside a project says it runs where it is; since
+  // INF-15946's plan, part 1, its Always allow line is the one that reaches
+  // any program on any of the person's computers.
   it.runIf(process.platform !== "win32")(
-    "says on that computer on the card of a native program there outside a project",
+    "says it runs where it is, and offers Always allow, on the card of a native program there outside a project",
     BUDGET,
     async () => {
       const h = home();
@@ -673,8 +675,7 @@ describe("Allow for this task on a computer that runs work", () => {
       const asked = await there.inject(f.use("native", [tool, "--release"]));
       expect(asked.state).toBe("waiting");
       const body = h.cards.at(-1)?.body ?? "";
-      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.alwaysOn(BUILD_MAC.label));
-      expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
+      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
       expect(body).toContain(SECRET_CHECKED_WORDS.inPlaceWindows);
     },
   );

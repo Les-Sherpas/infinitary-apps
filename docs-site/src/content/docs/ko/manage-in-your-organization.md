@@ -3,7 +3,7 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "8ee3f598bb8cade7"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -91,10 +91,12 @@ description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우�
 | `disableDiagnostics` | 진단. Infinitary는 관리되는 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
 | `disableCardSharing` | 카드를 링크로 공유하기. 어떤 카드도 **공유**를 제공하지 않고, 열린 링크는 복사하거나 끝낼 수 있도록 설정에 계속 나와요. |
 | `disableUsageConnection` | 그 사람이 직접 설정하는 사용량 보고. 설정에서 보고 연결을 추가하거나 편집할 수 없고, 이미 저장된 연결은 아무것도 보내지 않지만, **제거**는 계속 제공돼요. Claude Code 관리형 설정에 있는 회사의 보고 설정은 이 연결이 아니며 계속 보고해요. |
+| `disableSecretsWithoutAsking` | 보관한 비밀 정보의 **항상 허용**. 설정 → **비밀 정보**에서 이 선택이 꺼진 상태로 보이고, 비밀 정보 카드에 **항상 허용**이 나오지 않으며, 항상 허용인 모든 비밀 정보가 사용할 때마다 다시 물어봐요. 설정은 저장된 채로 남고, 정책이 풀리면 다시 적용돼요. |
 
 각 컴퓨터는 자기 정책을 읽어요.
 작업이 그 사람의 다른 컴퓨터에서 실행되면 두 컴퓨터의 정책 중 더 엄격한 쪽을 따르므로, 일등항해사가 있는 컴퓨터의 정책은 거기서 다른 곳으로 보내는 작업에도 적용돼요.
 진단, 사용량 보고 연결, 공유한 카드는 일등항해사가 있는 컴퓨터에서만 보내므로, `disableDiagnostics`, `disableUsageConnection`, `disableCardSharing`은 그 컴퓨터에 적용돼요.
+비밀 정보도 그 컴퓨터에서 모든 사용을 결정하므로, `disableSecretsWithoutAsking`은 그 컴퓨터에 적용돼요.
 
 키를 모르는 버전의 Infinitary는 그 키를 설정에 표시하고, 그 키에 대해서는 아무것도 끄지 않아요.
 

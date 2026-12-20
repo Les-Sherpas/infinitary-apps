@@ -18,10 +18,12 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | `disableDiagnostics` | Diagnostics. Infinitary keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
 | `disableCardSharing` | Sharing cards as links. No card offers **Share**, and open links stay listed in Settings to copy or end. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
+| `disableSecretsWithoutAsking` | **Always allowed** for kept secrets. Settings → **Secrets** shows the choice off, a secret's card offers no **Always allow**, and every secret set to Always allowed asks before each use again. The setting stays saved, and applies again when the policy is lifted. |
 
 Each computer reads its own policy.
 When a task runs on another of the person's computers, it follows the strictest of the two computers' policies, so a policy on the computer where the first mate lives also holds for work it sends elsewhere.
 Diagnostics, the usage reporting connection and shared cards send only from the computer where the first mate lives, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` apply there.
+Secrets decides every use on that computer too, so `disableSecretsWithoutAsking` applies there.
 
 A version of Infinitary that does not know a key lists it in Settings and turns nothing off for it.
 

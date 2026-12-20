@@ -380,7 +380,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
     expect(f.cards).toHaveLength(raised);
   });
 
-  it("still runs a use a saved Always allow covers, with no card", async () => {
+  it("still runs a use whose secret the card set to Always allowed, with no card", async () => {
     const f = fixture();
     await f.keepDeployment();
     const run = await f.deployRun();

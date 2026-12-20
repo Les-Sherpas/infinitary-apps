@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import {
   SECRET_APPROVAL_CARD_WORDS,
   SECRET_ROWS_WORDS,
@@ -6,14 +5,8 @@ import {
   type SecretUseAnswer,
   secretRowReading,
 } from "@shared/secrets";
-import { saveDecision, withoutKept } from "./answersForUse";
-import {
-  runWords,
-  type SecretAllowsWhere,
-  type SecretAsk,
-  secretStillWaiting,
-} from "./approvalCard";
-import type { Rule } from "./authority";
+import { allowedKept, saveDecision, withoutKept } from "./answersForUse";
+import { type SecretAllowsWhere, type SecretAsk, secretStillWaiting } from "./approvalCard";
 import type { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 
@@ -102,39 +95,21 @@ export function answersForRows(context: {
       if (kind === "always") {
         const authority = owner.protected.authority();
         if (!authority) return;
-        const asks = ticked.map(({ request }) => {
-          const ask = context.ask(request);
-          const refs = (owner.protected.describe(request)?.secrets ?? []).map((one) => one.ref);
-          return { ask, refs, keys: ask.operations ?? [ask.operation] };
-        });
-        if (asks.some(({ ask }) => !ask.operation)) return;
-        // An Ask that covers one of these runs would outrank its new Allow; the person just answered it.
-        const covered = (rule: Rule) =>
-          rule.effect === "ask" &&
-          asks.some(
-            ({ refs, keys }) =>
-              refs.includes(rule.secret) &&
-              (rule.operation === undefined || keys.includes(rule.operation)),
-          );
-        // Two rows of the same run on the same secret save one Allow, not two.
-        const allows = new Map<string, Rule>();
-        for (const { ask, refs } of asks)
-          for (const secret of refs)
-            if (!allows.has(JSON.stringify([secret, ask.operation])))
-              allows.set(JSON.stringify([secret, ask.operation]), {
-                id: randomUUID(),
-                effect: "allow",
-                secret,
-                operation: ask.operation,
-                note: runWords(ask.run),
-              });
-        const rules: Rule[] = [
-          ...authority.rules.filter((rule) => !covered(rule)),
-          ...allows.values(),
-        ];
+        // Every secret a ticked row names is set to Always allowed, and their
+        // Ask rules go, as on a card of one use; no exact-run decision is saved.
+        const refs = new Set(
+          ticked.flatMap(({ request }) =>
+            (owner.protected.describe(request)?.secrets ?? []).map((one) => one.ref),
+          ),
+        );
+        const metadata = await owner.protected.metadata();
         proposal = owner.protected.proposeAuthority({
-          rules: withoutKept(rules, await owner.protected.metadata()),
+          rules: withoutKept(
+            authority.rules.filter((rule) => !(rule.effect === "ask" && refs.has(rule.secret))),
+            metadata,
+          ),
           devices: authority.devices,
+          alwaysAllowed: allowedKept([...(authority.alwaysAllowed ?? []), ...refs], metadata),
         });
         if (!proposal) return;
       }

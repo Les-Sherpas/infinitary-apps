@@ -1,4 +1,5 @@
 import type { SecretConsumer } from "@shared/secrets";
+import { namedSecrets } from "./authority";
 import { type BrokeredUse, type SecretBroker, validBrokeredUse } from "./brokers";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
@@ -248,7 +249,7 @@ export class SecretAppServices {
     const entries = await owner.protected.metadata();
     const ref = newReference(label, [
       ...entries.map((entry) => entry.ref),
-      ...(owner.protected.authority()?.rules.map((rule) => rule.secret) ?? []),
+      ...namedSecrets(owner.protected.authority()),
       ...owner.protected.history().flatMap((item) => item.secrets),
       ...this.unwritten,
     ]);

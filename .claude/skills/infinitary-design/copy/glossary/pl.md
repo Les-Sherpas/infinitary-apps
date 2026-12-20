@@ -28,13 +28,15 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Allow for this task (secrets approval button) | Zezwól dla tego zadania | Lets the same program use the secret again within one task. |
 | allowance reader | odczyt limitu | The command that reads an account's allowance; the menu item and title are „Odczyt limitu”, its tag „Odczyt”. |
 | allowance reading, as of | stan sprzed | "Stan sprzed 5 min", "dane nieaktualne"; an allowance not read is "limit nieodczytany". |
-| Always allow (secrets approval button) | Zawsze zezwalaj | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Zawsze zezwalaj | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | „Zawsze dozwolone” | Quoted mid-sentence; the status line writes it bare. |
 | Always use | Zawsze używaj | Quoted „Zawsze używaj” mid-sentence. |
 | Appearance | Wygląd | As macOS Polish names it. |
 | approval mode (`allowedApprovalModes`) | tryb zatwierdzania | One of the Crew actions modes an organization's policy allows. |
 | Approves secret uses (switch) | Zatwierdza użycia sekretów | The computer's Settings → Devices should show the same words. |
 | Ask first | Najpierw pytaj | a Crew actions mode |
 | Asks first | Najpierw pyta | |
+| Asks you (the other choice of that setting) | „Pyta ciebie” | |
 | audit log, audit event (sent to an organization's collector) | dziennik audytu, zdarzenie audytu | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Automatyczna recenzja | a Crew actions mode |
 | Automation | Automatyzacja | The Settings section; one of them is "automatyzacja", feminine. |
@@ -80,6 +82,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | crew | załoga | A ship's crew; kept apart from "zespół", a team of people. |
 | Crew actions | Działania załogi | Settings → General's setting |
 | crew labels (the words under each crewmate in the crew animation) | podpisy załogi | Kept apart from "etykieta", a tag; "Co pokazuje podpis każdego członka załogi". |
+| Crew use (a secret's label for Always allowed or Asks you) | Użycie przez załogę | |
 | crewmate | członek załogi | Masculine, plural "członkowie załogi"; "załogant" is sailing slang. |
 | custom API | własne API | A connection to a model server the person adds; "Dodaj własne API". |
 | decision / note (card kinds) | decyzja / notatka | |

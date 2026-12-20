@@ -29,6 +29,7 @@ export function startHomeSecrets({
   workDevices,
   devices,
   broadcastEvent,
+  alwaysOff,
 }: {
   host: Pick<HostCapabilities, "secrets" | "app">;
   paths: Pick<AppPaths, "userData" | "worktreesDir">;
@@ -42,6 +43,8 @@ export function startHomeSecrets({
   workDevices: HomeDevices["work"];
   devices: HomeDevices["pairing"];
   broadcastEvent: (event: FmEvent) => void;
+  /** The home's own policy turns Always allowed off (`SecretsSettingsOptions.alwaysOff`). */
+  alwaysOff: () => boolean;
 }) {
   const { secrets, secretBrings } = startSecrets({
     host: host.secrets,
@@ -51,6 +54,7 @@ export function startHomeSecrets({
     commandFolders: appCommandFolders(host.app),
     placedCopyFolder: (computer, task) => placed.copyFolder(computer, task),
     beforeUse: beforeAct,
+    alwaysOff,
     supervisor,
     tasks,
     emit,

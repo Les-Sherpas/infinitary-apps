@@ -141,13 +141,15 @@ export class SecretUsesElsewhere {
             undefined,
             this.host.revisable(owner, handed.request, context.task),
           );
-        // A run the task's allowance covers runs in place there, so the files
-        // beside its script load (docs/secrets.md, "Allow for this task").
+        // A run the task's allowance or the Always allowed setting covers runs
+        // in place there, so the files beside its script load (docs/secrets.md,
+        // "Allow for this task", "Always allowed").
         // Only a computer marked `inPlace` is covered by one, so an older
         // computer's strict schema never meets the field.
+        const described = owner.protected.describe(handed.request);
         const covered =
           context.computer.inPlace === true &&
-          owner.protected.describe(handed.request)?.allowance !== undefined;
+          (described?.allowance !== undefined || described?.evaluation.allowedBy === "setting");
         return {
           receipt: receipt(owner.requests.status(handed.request) ?? handed),
           ...(covered ? { inPlace: true as const } : {}),

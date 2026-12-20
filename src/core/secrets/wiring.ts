@@ -119,6 +119,11 @@ export function startSecrets(options: {
   /** Infinitary's own command folders here (`appCommandFolders`), which a crew use may never run. */
   commandFolders?: readonly string[];
   beforeUse: () => Promise<void>;
+  /**
+   * The home's own policy turns Always allowed off (`disableSecretsWithoutAsking`):
+   * Secrets are kept on the home, so its policy alone decides (docs/managed-policy.md).
+   */
+  alwaysOff?: () => boolean;
   supervisor: SecretsSupervisor;
   tasks: Pick<TaskService, "get" | "onChange" | "listedTasks">;
   emit: CoreEventSink;
@@ -158,6 +163,7 @@ export function startSecrets(options: {
                 ? { commandFolders: () => options.commandFolders ?? [] }
                 : {}),
               initialize,
+              standing: () => options.alwaysOff?.() !== true,
             }),
           ...(host.unlock ? { unlock: host.unlock } : {}),
           ...(host.keyringPassword ? { keyringPassword: host.keyringPassword } : {}),
@@ -168,6 +174,7 @@ export function startSecrets(options: {
         }
       : {}),
     ...(options.install ? { install: options.install } : {}),
+    ...(options.alwaysOff ? { alwaysOff: options.alwaysOff } : {}),
     raise: (card) => hostCards.raiseHostCard(card),
     openCard: (id) => supervisor.cards.get(id),
     withdraw: (id, reason) => hostCards.withdrawHostCard(id, reason),

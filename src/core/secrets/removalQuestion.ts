@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import {
   decisionWords,
   SAVED_DECISION_WORDS,
@@ -7,7 +8,10 @@ import {
 } from "@shared/secrets";
 import type { ApprovalDevice, Authority, Rule } from "./authority";
 
-type About = Extract<NonNullable<SecretsView["question"]>["about"], { kind: "rule" | "device" }>;
+type About = Extract<
+  NonNullable<SecretsView["question"]>["about"],
+  { kind: "rule" | "device" | "always" }
+>;
 export type RemovalQuestion = {
   group: string;
   about: About;
@@ -46,8 +50,25 @@ export function removeRule(rule: Rule, name: string): RemovalQuestion {
   };
 }
 
+/** Asks you again on a secret set to Always allowed (docs/secrets.md, "Always allowed"). */
+export function alwaysOff(ref: string, name: string): RemovalQuestion {
+  return {
+    group: `always-${ref}`,
+    about: { kind: "always", ref },
+    title: m.settingsSecretsAlwaysOffTitle({ name }),
+    lines: [m.settingsSecretsAlwaysOffBody(), SAVED_DECISION_WORDS.confirm],
+    confirm: m.settingsSecretsAlwaysOffAnswer(),
+    keep: m.settingsSecretsAlwaysOffKeep(),
+    saved: m.settingsSecretsAlwaysOffSaved({ name }),
+    unchanged: SAVED_DECISION_WORDS.unchanged,
+  };
+}
+
 export function withoutRemoval(authority: Authority, about: About) {
   return {
+    ...(about.kind === "always"
+      ? { alwaysAllowed: (authority.alwaysAllowed ?? []).filter((ref) => ref !== about.ref) }
+      : {}),
     rules:
       about.kind === "rule"
         ? authority.rules.filter(({ id }) => id !== about.rule)
