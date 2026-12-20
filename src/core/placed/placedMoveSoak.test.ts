@@ -113,8 +113,13 @@ it("moves two tasks back and forth without losing their current copy or conversa
   const { repo } = await adoptHere(home.repos, project.home);
   const saved = new Map<Task, { branch: string; head: string; drafted: string }>();
   const endings: { task: string; stayed?: { reason?: string } }[] = [];
+  const pendingLanes = new Set<Promise<void>>();
   const drain = async () => {
     await Promise.all([...home.supervisor.moves.operations()]);
+  };
+  const drainLanes = async () => {
+    // The move record can be idle while a separately dispatched inbox sweep still writes to it.
+    while (pendingLanes.size) await Promise.all(pendingLanes);
   };
   const record = (task: Task) => {
     const row = home.tasks.get(task);
@@ -171,7 +176,16 @@ it("moves two tasks back and forth without losing their current copy or conversa
       .poll(() => record(task).activity, { timeout: STEP_LIMIT, message: context() })
       .toBe("idle");
   };
-  const watchEndings = () => {
+  const observeHome = () => {
+    const watch = home.supervisor.watch;
+    const sweep = watch.sweepTaskLane.bind(watch);
+    vi.spyOn(watch, "sweepTaskLane").mockImplementation((...args) => {
+      const pending = sweep(...args).finally(() => {
+        pendingLanes.delete(pending);
+      });
+      pendingLanes.add(pending);
+      return pending;
+    });
     const enqueue = home.inbox.enqueueOnce.bind(home.inbox);
     vi.spyOn(home.inbox, "enqueueOnce").mockImplementation((task, wake) => {
       const inserted = enqueue(task, wake);
@@ -181,7 +195,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
       return inserted;
     });
   };
-  watchEndings();
+  observeHome();
 
   model([]);
   for (const [index, task] of shuffle(TASKS, next).entries()) {
@@ -390,9 +404,10 @@ it("moves two tasks back and forth without losing their current copy or conversa
   await drain();
   expect(record(waiting).shape?.computer_move?.phase, context()).toBe("waiting");
   trace.push(`restart home with ${waiting} waiting`);
+  await drainLanes();
   await at.restartHome(undefined, (fresh) => {
     home = fresh;
-    watchEndings();
+    observeHome();
   });
   await at.inReach();
   checkSessions();
@@ -461,5 +476,6 @@ it("moves two tasks back and forth without losing their current copy or conversa
   checkSessions();
   for (const task of TASKS) await checkCopy(task, owner(task));
   expect(ended(waiting), context()).toHaveLength(beforeCancel + 1 + Number(waiting === away));
+  await drainLanes();
   console.info(context());
 }, 135_000);
