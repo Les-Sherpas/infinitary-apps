@@ -6,6 +6,7 @@ import {
   cardInstructions,
   earlierResultNote,
   missedRequestNote,
+  openingCardNote,
   wholeResult,
 } from "../prompts/liveVoiceCall";
 import { HeardTurns, MID_REQUEST_MS } from "./heardTurns";
@@ -168,6 +169,9 @@ export async function openGptLiveVoice(input: {
   let lastWords = 0;
   let asked = false;
   let card: string | undefined = carry?.card;
+  // A session opened partway through the call has its card in its instructions,
+  // so only a call's first session hears the card it opened on.
+  let opening = !carry;
   // The session's clock moves only with the audio it is sent: without any, it
   // reads no note and never speaks.
   let lastAudioIn = 0;
@@ -306,9 +310,11 @@ export async function openGptLiveVoice(input: {
     setCard(note) {
       // Every call starts with no card, and a note saying so talks over the
       // words the session opened with.
+      const first = opening;
+      opening = false;
       if (note === card) return;
       card = note;
-      append("thinking", null, cardChangedNote(note));
+      append("thinking", null, first && note ? openingCardNote(note) : cardChangedNote(note));
     },
     sendResult(id, result, speak) {
       results.push({ id, result, speak, until: Date.now() + ANSWER_MS });

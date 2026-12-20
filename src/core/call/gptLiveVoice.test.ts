@@ -203,6 +203,38 @@ it("says a result while the captain's microphone is muted", async () => {
   expect(spoken[0]?.some((byte) => byte !== 0)).toBe(true);
 });
 
+/** The card notes a call's replay gave GPT-Live, as `cardNoteOf` writes them. */
+const DARK_MODE_CARD =
+  'Title: "Pick a dark mode look for Settings". Two looks are ready. Warm dark uses brown-grey panels and amber accents; it reads softer at night. Cool dark uses blue-grey panels and the usual blue accent; it matches the rest of the app. Buttons: Warm dark "Warm dark"; Cool dark "Cool dark".';
+const RELEASE_NOTES_CARD =
+  'Title: "Release notes for 0.9 are ready". The notes list 14 changes, led by the faster board and the new keyboard map. No buttons.';
+const cardNotes = () =>
+  standIn.received
+    .filter((message) => message.type === "session.thinking.append")
+    .map((message) => message.content);
+
+// INF-15982's finding: told as a call opened that the card in front "changed",
+// GPT-Live answered "Show me the next important card" with "Here it is" and the
+// card already in front, and started no work.
+it("tells the card a call opens on as one already in front, and a later card as a change", async () => {
+  session.setCard(DARK_MODE_CARD);
+  session.setCard(RELEASE_NOTES_CARD);
+  await vi.waitFor(() => expect(cardNotes()).toHaveLength(2), { timeout: 4_000 });
+  expect(cardNotes()).toEqual([
+    `[The card the captain had in front as the call began; nothing has been shown on this call yet, and any other card needs looking up. Do not reply to this note.] ${DARK_MODE_CARD}`,
+    `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${RELEASE_NOTES_CARD}`,
+  ]);
+});
+
+it("tells a card that comes after a call opened on none as a change", async () => {
+  session.setCard(undefined);
+  session.setCard(DARK_MODE_CARD);
+  await vi.waitFor(() => expect(cardNotes()).toHaveLength(1), { timeout: 4_000 });
+  expect(cardNotes()).toEqual([
+    `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${DARK_MODE_CARD}`,
+  ]);
+});
+
 /** A conversation as the transcript gives it: who, the words, and when they start and end. */
 function conversation(...turns: ["captain" | "voice", string, number, number][]): HeardTurns {
   const heard = new HeardTurns();

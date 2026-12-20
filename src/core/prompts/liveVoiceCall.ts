@@ -423,6 +423,19 @@ export function cardChangedNote(note: string | undefined): string {
 }
 
 /**
+ * The card in front as GPT-Live hears it when its call opens. Told as it
+ * opened that the card "changed", GPT-Live took that card for one it had just
+ * shown, answered "Show me the next important card" with "Here it is" and the
+ * card already in front, and started no work. The note says the card was
+ * already there and nothing was shown yet, as a session's first context should,
+ * and points another card at looking up: told only that it knew no other card,
+ * GPT-Live said there was no next card and still started no work.
+ */
+export function openingCardNote(note: string): string {
+  return `[The card the captain had in front as the call began; nothing has been shown on this call yet, and any other card needs looking up. Do not reply to this note.] ${note}`;
+}
+
+/**
  * The call's instructions with what was said so far, for a session that
  * opened partway through the call with nothing of it kept by the provider.
  */
