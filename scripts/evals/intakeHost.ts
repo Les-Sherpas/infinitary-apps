@@ -509,12 +509,15 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
         collaborators: turn.github.collaborators,
       });
       const stand = github;
+      const delegate = {
+        onGithubRead: (input: { path: string; method?: string; fields?: string[] }) => stand.read(input),
+      } as unknown as CrewmateToolDelegate;
       tools = [
         ...tools.filter((tool) => tool.name !== "github_read" && tool.name !== "github_write"),
         listShellTool(
           repo.path,
           join(dir, "temp"),
-          (input) => stand.read(input),
+          bindTool(GITHUB_READ_TOOL, delegate),
           shellRuns,
           host.spec.tools.find((tool) => tool.name === "tasks"),
         ),

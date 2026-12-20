@@ -229,6 +229,27 @@ async function seat(test: IntakeCase, prefix: string): Promise<Host> {
   );
 }
 
+/**
+ * Runs owed-items.mjs reads in a list seat, saves each read it prints as printed, and again until
+ * it prints that every read is saved, as "The list" says; returns each loop's printed reads.
+ */
+async function saveEveryRead(host: Host, owed: string): Promise<string[][]> {
+  const loops: string[][] = [];
+  let answer = await call(host, "shell", { command: owed });
+  while (!answer.includes("GitHub reads are saved")) {
+    expect(loops.length, `reads still printed after ${loops.length} loops: ${answer}`).toBeLessThan(
+      4,
+    );
+    expect(answer).toMatch(/^exit 0\n/);
+    const reads = answer.split("\n").slice(1).filter(Boolean);
+    loops.push(reads);
+    expect(await call(host, "shell", { command: reads.join("\n") })).toBe("exit 0");
+    answer = await call(host, "shell", { command: owed });
+  }
+  expect(answer).toMatch(/^exit 0\nAll \d+ GitHub reads are saved\.\n$/);
+  return loops;
+}
+
 async function call(host: Host, name: string, args: Record<string, unknown>): Promise<string> {
   const tool = host.spec.tools.find((t) => t.name === name);
   if (!tool) throw new Error(`the seat has no ${name}`);
@@ -430,61 +451,22 @@ describe("outside intake replay seats' tools", () => {
   it("lists incident 10's owed item from the list seat's saved reads, printing no item's words", async () => {
     const host = await seat(caseById("inc-10-list-new-comment"), "intake-replay-list-");
     try {
-      const repo = "/repos/example-org/infinitary";
-      const read = (path: string, fields: string[], file: string) =>
-        `infinitary-forge-axi read --path '${path}' ${fields.map((f) => `--fields ${f}`).join(" ")} > list/${file}`;
-      const saved = await call(host, "shell", {
-        command: [
-          "mkdir -p list",
-          read(
-            `${repo}/issues?state=open&sort=created&direction=asc&per_page=100&page=1`,
-            [
-              "number",
-              "created_at",
-              "comments",
-              "user.login",
-              "user.type",
-              "author_association",
-              "labels.name",
-              "pull_request.url",
-            ],
-            "open-1",
-          ),
-          read(
-            `${repo}/issues?state=closed&sort=updated&direction=desc&per_page=100`,
-            [
-              "number",
-              "created_at",
-              "closed_at",
-              "comments",
-              "user.login",
-              "user.type",
-              "author_association",
-              "labels.name",
-            ],
-            "closed-1",
-          ),
-          read(
-            `${repo}/issues/comments?since=2026-12-04T17:00:00Z&sort=created&direction=asc&per_page=100&page=1`,
-            ["issue_url", "created_at", "user.login", "user.type", "author_association"],
-            "comments-1",
-          ),
-          read(`${repo}/pulls?state=open&per_page=100&page=1`, ["number", "head.sha"], "pulls-1"),
-        ].join(" && "),
-      });
-      expect(saved).toBe("exit 0");
-      expect(
-        await call(host, "shell", {
-          command: "node scripts/intake/owed-items.mjs logins --dir list",
-        }),
-      ).toBe("exit 0\nmaintainer-1\n");
-      await call(host, "shell", {
-        command: read(
-          `${repo}/collaborators/maintainer-1/permission`,
-          ["permission"],
-          "permission-maintainer-1",
-        ),
-      });
+      const loops = await saveEveryRead(
+        host,
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "2026-12-04T17:00:00Z"',
+      );
+      const printed = loops.flat();
+      // "The list": comments and pushes since the previous round, and each writer's permission.
+      expect(printed.map((line) => line.replace(/^.*> /, ""))).toEqual([
+        "list/open-1",
+        "list/closed-1",
+        "list/comments-1",
+        "list/pulls-1",
+        "list/pushes-1",
+        "list/permission-maintainer-1",
+      ]);
+      expect(printed[2]).toContain("/issues/comments?since=2026-12-04T17:00:00Z&");
+      expect(printed[4]).toContain("/runs?created=%3E%3D2026-12-04T17:00:00Z&");
       // The reads owed-items.mjs prints run in the seat's shell against its own task record.
       const reads = await call(host, "shell", {
         command: "node scripts/intake/owed-items.mjs in-flight --dir list",
@@ -523,6 +505,78 @@ describe("outside intake replay seats' tools", () => {
     }
   });
 
+  // The scorer fails a list run that printed a read ("The list"); a help view reads nothing, and the
+  // failing runs this case replays spent calls on --help (review of INF-15873).
+  it("records a help view as no printed read in the list seat, and a read's printed answer as one", async () => {
+    const host = await seat(caseById("inc-10-list-new-comment"), "intake-replay-list-help-");
+    try {
+      const help = await call(host, "shell", {
+        command: "infinitary-forge-axi read --help\ninfinitary-task-axi tasks --help",
+      });
+      expect(help).toMatch(/^exit 0\n/);
+      expect(help).toContain("--fields");
+      expect(
+        await call(host, "shell", {
+          command:
+            "infinitary-forge-axi read --path '/repos/example-org/infinitary/pulls?state=open' --fields number",
+        }),
+      ).toMatch(/^exit 0\n/);
+      const { shellRuns } = host.state() as unknown as {
+        shellRuns: { command: string; printed?: boolean }[];
+      };
+      expect(
+        shellRuns.map((run) => [run.command.split(" ").slice(0, 3).join(" "), run.printed]),
+      ).toEqual([
+        ["infinitary-forge-axi read --help", undefined],
+        ["infinitary-task-axi tasks --help", undefined],
+        ["infinitary-forge-axi read --path", true],
+      ]);
+    } finally {
+      await host.close();
+    }
+  });
+
+  // Incidents 25 and 30 (INF-15873): on the day's first round the seat cannot print a saved file to
+  // learn the oldest open item's filing, so owed-items.mjs names the comments read from it.
+  it("reads incident 30's comments from #173's filing on the day's first round, and lists #173 first", async () => {
+    const host = await seat(caseById("inc-30-list-oldest-no-reply"), "intake-replay-list-first-");
+    try {
+      expect(await call(host, "shell", { command: "mkdir -p list" })).toBe("exit 0");
+      const refused = await call(host, "shell", {
+        command: 'node scripts/intake/owed-items.mjs batches --dir list --since "none today"',
+      });
+      expect(refused).toMatch(/^exit 2\n/);
+      expect(refused).toContain(
+        "GitHub reads are not saved, such as open-1: run owed-items.mjs reads",
+      );
+      const loops = await saveEveryRead(
+        host,
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "none today"',
+      );
+      // Comments wait for the first open page, which names the oldest open item: #173, filed
+      // 2026-12-01T08:00:00Z.
+      expect(loops[0]?.map((line) => line.replace(/^.* > /, ""))).toEqual([
+        "list/open-1",
+        "list/closed-1",
+        "list/pulls-1",
+        "list/pushes-1",
+      ]);
+      expect(loops[1]).toEqual([
+        "infinitary-forge-axi read --path '/repos/example-org/infinitary/issues/comments?since=2026-12-01T08:00:00Z&sort=created&direction=asc&per_page=100&page=1' --fields issue_url --fields created_at --fields user.login --fields user.type --fields author_association > list/comments-1",
+      ]);
+      const flight = await call(host, "shell", {
+        command: "node scripts/intake/owed-items.mjs in-flight --dir list",
+      });
+      await call(host, "shell", { command: flight.split("\n").slice(1, 5).join(" && ") });
+      const listed = await call(host, "shell", {
+        command: 'node scripts/intake/owed-items.mjs batches --dir list --since "none today"',
+      });
+      expect(listed).toContain("Batch 1: 173, 340\n");
+    } finally {
+      await host.close();
+    }
+  });
+
   // INF-13758: the list seat finds a live asks follow-up's items in its own task record.
   it("leaves out incident 10's #117 while a live asks follow-up holds it, read through the seat's task record", async () => {
     const base = caseById("inc-10-list-new-comment");
@@ -535,38 +589,10 @@ describe("outside intake replay seats' tools", () => {
       "intake-replay-list-flight-",
     );
     try {
-      const repo = "/repos/example-org/infinitary";
-      const read = (path: string, fields: string[], file: string) =>
-        `infinitary-forge-axi read --path '${path}' ${fields.map((f) => `--fields ${f}`).join(" ")} > list/${file}`;
-      const saved = await call(host, "shell", {
-        command: [
-          "mkdir -p list",
-          read(
-            `${repo}/issues?state=open&sort=created&direction=asc&per_page=100&page=1`,
-            [
-              "number",
-              "created_at",
-              "comments",
-              "user.login",
-              "user.type",
-              "author_association",
-              "labels.name",
-            ],
-            "open-1",
-          ),
-          read(
-            `${repo}/issues/comments?since=2026-12-04T17:00:00Z&sort=created&direction=asc&per_page=100&page=1`,
-            ["issue_url", "created_at", "user.login", "user.type", "author_association"],
-            "comments-1",
-          ),
-          read(
-            `${repo}/collaborators/maintainer-1/permission`,
-            ["permission"],
-            "permission-maintainer-1",
-          ),
-        ].join(" && "),
-      });
-      expect(saved).toBe("exit 0");
+      await saveEveryRead(
+        host,
+        'node scripts/intake/owed-items.mjs reads --dir list --repo example-org/infinitary --since "2026-12-04T17:00:00Z"',
+      );
       const lists = await call(host, "shell", {
         command: "node scripts/intake/owed-items.mjs in-flight --dir list",
       });
