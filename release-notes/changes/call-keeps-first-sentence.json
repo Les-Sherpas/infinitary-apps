@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "call-keeps-first-sentence",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Calls keep what you say right after they start",
+      "body": "A sentence you spoke in a call's first seconds could lose its first words, or break up, before the first mate heard it. The low hum a call plays to keep USB speakers awake made the microphone hold back your words as if the first mate were talking. The hum is now quieter, so your first sentence comes through whole, and USB speakers still keep the first word of each reply.",
+      "noPicture": "The change is in what the call plays, not in anything on screen.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -229,14 +229,20 @@ export const callAudioSchema = z.string().max(Math.ceil((CALL_AUDIO_IN_RATE * 2 
  * ends. Many USB speakers, sound adapters and headsets switch their
  * amplifier off in quiet stretches and take a quarter to half a second to
  * switch it on again, so the first word of each reply was lost on them.
- * The hum keeps the device on. At 30 Hz and 40 dB below full scale it sits
- * under what small speakers reproduce and under hearing at that level; on a
- * USB device that lost every word's start, it kept every word with no hum
- * heard. A hiss 80 dB down did not keep that device on.
+ * The hum keeps the device on. At 30 Hz and 60 dB below full scale it sits
+ * under what small speakers reproduce and under hearing; on a USB device
+ * that lost every word's start, it kept every word with no hum heard. A
+ * hiss 80 dB down did not keep that device on.
+ *
+ * Keep it under about 50 dB below full scale: louder, the microphone's echo
+ * canceller treats it as the voice talking during the call's first seconds
+ * and drops the person's first words. At 40 dB down it broke up a sentence
+ * spoken right after the call went live; at 60 dB down that sentence stayed
+ * whole.
  */
 export const WAKE_HUM_HZ = 30;
-/** -40 dBFS as a linear gain. */
-export const WAKE_HUM_GAIN = 0.01;
+/** -60 dBFS peak as a linear gain. */
+export const WAKE_HUM_GAIN = 0.001;
 
 /**
  * What a call says to the one window that started it, unnumbered and never
