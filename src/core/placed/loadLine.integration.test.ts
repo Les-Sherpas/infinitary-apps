@@ -925,11 +925,12 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // The captain's pick on the Dec 17 session audit: "Hold them only under 10 GiB, the pause
-  // floor you chose". A real sampler reads the real volume of a real task folder, with the
-  // development stand-in for its free space (`INFINITARY_DISK_FREE_GIB`), and the wrapper
-  // tells its crewmate it waits for disk space until a reading above the floor starts it.
-  it("holds a run while its task's disk reads under 10 GiB and starts it once the disk reads more", async () => {
+  // The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
+  // floor you chose", with one heavy run at a time on such a disk. A real sampler reads the
+  // real volume of a real task folder, with the development stand-in for its free space
+  // (`INFINITARY_DISK_FREE_GIB`): the first run starts, and the wrapper tells the second's
+  // crewmate it waits for disk space until a reading above the floor starts it.
+  it("holds a second run while its task's disk reads under 10 GiB and starts it once the disk reads more", async () => {
     const dir = scratchDir("infinitary-load-disk-");
     const work = join(dir, "work");
     const task = join(dir, "task");
@@ -975,6 +976,13 @@ describe("the declared heavy-run line through its native command", () => {
     });
     channels.push(channel);
     const program = `console.log('started');process.stdin.resume();process.stdin.on('end',()=>{})`;
+    const first = run(
+      channel.grant("A", { load: line.forTask("A") }),
+      dir,
+      [process.execPath, "-e", program],
+      { processors: "1", memoryMiB: "64" },
+    );
+    await expect.poll(first.output).toContain("started");
     const a = run(
       channel.grant("A", { load: line.forTask("A") }),
       dir,
@@ -1002,8 +1010,9 @@ describe("the declared heavy-run line through its native command", () => {
       expect(a.errors()).toContain("state: running after less than a minute in line");
     } finally {
       a.child.stdin.end();
+      first.child.stdin.end();
       channel.close();
-      await a.ended;
+      await Promise.all([a.ended, first.ended]);
     }
   });
 

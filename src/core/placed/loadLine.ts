@@ -308,8 +308,8 @@ export class LoadLine {
   private readonly asked = new Map<string, number>();
   private blocked: string | undefined;
   private readonly disk = new DiskHold();
-  /** Runs the disk held at the last pass, each journaled once per hold. */
-  private diskHeld = new Set<string>();
+  /** Runs the disk held at the last pass, by their disk's free bytes; each journaled once per hold. */
+  private diskHeld = new Map<string, number>();
   /**
    * The run first in line and when its passing window started, on this host
    * lifetime's monotonic clock: when it became first, less the window time it
@@ -694,9 +694,7 @@ export class LoadLine {
       return priority === NORMAL_PRIORITY ? {} : { priority };
     };
     const diskOf = (held: Held) => {
-      const free = this.options.overridden?.(held.taskId)
-        ? undefined
-        : this.disk.short(held.taskId, this.now());
+      const free = this.diskHeld.get(held.id);
       return free === undefined ? {} : { diskFreeBytes: free };
     };
     return {
@@ -1312,15 +1310,16 @@ export class LoadLine {
           ? { cpu: round(remaining.cpu), memoryBytes: installed }
           : { cpu: round(remaining.cpu), memoryBytes: Math.floor(remaining.memoryBytes) };
     const started = new Map<string, number>();
-    const diskHeld = new Set<string>();
+    const diskHeld = new Map<string, number>();
+    const disk = this.disk.pass(this.now(), this.held);
     // Most urgent first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
       const overridden = this.options.overridden?.(held.taskId) === true;
-      // A disk-held run keeps its place, holds back no other run and starts in this order once its disk reads more.
-      const diskFreeBytes = overridden ? undefined : this.disk.short(held.taskId, this.now());
+      // A disk-held run keeps its place, holds back no other run and starts in this order once its disk is free.
+      const diskFreeBytes = overridden ? undefined : disk.held(held.taskId);
       if (diskFreeBytes !== undefined) {
-        diskHeld.add(held.id);
+        diskHeld.set(held.id, diskFreeBytes);
         if (!this.diskHeld.has(held.id))
           entries.push({ event: "blocked", taskId: held.taskId, hold: held.id, diskFreeBytes });
         continue;
@@ -1395,6 +1394,7 @@ export class LoadLine {
       }
       holdings.set(held.taskId, (holdings.get(held.taskId) ?? 0) + held.demand.memoryBytes);
       running++;
+      disk.start(held.taskId);
       started.set(held.id, this.wallNow());
     }
     this.commit(

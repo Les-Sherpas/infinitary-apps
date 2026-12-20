@@ -245,18 +245,19 @@ The first mate steers an available crewmate when its task owns the writer and sh
 For an unowned writer or a low disk with no identified writer, it offers the disk look while Computer cleanup is on.
 The captain’s yes authorizes a read-only look on the reporting computer and affected volume, not removal.
 The warning itself neither stops a program nor deletes a file.
-Starting and placing work do not depend on disk readings; the heavy-run line holds new runs on a low disk, below.
+Starting and placing work do not depend on disk readings; the heavy-run line runs one heavy run at a time on a low disk, below.
 
-#### The line holds new runs on a low disk
+#### The line runs one heavy run at a time on a low disk
 
-While the volume holding a task's work reads under the 10 GiB floor, the floor the pause below uses (`DISK_BRAKE_FLOOR_BYTES`, the captain's pick on the Dec 17 session audit), that computer's line starts none of the task's waiting runs.
+While the volume holding a task's work reads under the 10 GiB floor, the floor the pause below uses (`DISK_BRAKE_FLOOR_BYTES`, the captain's pick on the Dec 17 session audit), that computer's line starts one heavy run at a time on that volume: a waiting run whose task works there starts only while no heavy run is going there, so a small disk that never reads more still runs its work, one run after another (the captain's answer for a disk that stays under the floor).
+Every running run counts, whichever task it belongs to, and so does each run the same pass starts (`DiskHold.pass` in `src/core/placed/lineDisk.ts`).
 The task's work is its working copy, or its task folder when it has none listed; a run of a task the reading lists nowhere yet, such as one whose folders are still being placed, reads the volume holding the work area, else the task area, else the app's own data.
 Each computer's line reads its own disks: the sampler hands every disk reading, full or disk-only, to its line (`diskObserved`, `lineDiskOf` in `src/core/placed/lineDisk.ts`), with the folders each volume holds (`placed` on the volume reader's round).
 A disk reading older than a minute (`LINE_DISK_MAX_AGE_MS`), or none, holds nothing, so a computer whose disk cannot be read starts runs as before.
-A held run keeps its place and holds back no run whose task works on another volume; once its disk reads at or above the floor, it starts in its usual order, judged for room as any run.
+A held run keeps its place and holds back no run whose task works on another volume; once the run going on its disk ends, or its disk reads at or above the floor, it starts in its usual order, judged for room as any run.
 A run already going is never stopped, paused or slowed by it, however low the disk reads.
-The captain's recorded `load-line` override passes the disk hold as it passes the line.
-A held waiting run carries its disk's free bytes (`diskFreeBytes` on the run); the task record's Run row says it waits for disk space with that free space ("What the task shows"), and the waiting wrapper prints the free space in GiB (`diskFreeGiB`) and `disk`, words saying no new heavy run starts for the task until the disk reads more, that runs going keep going, and that the first mate can offer a look for space to free (`loadDiskWords`).
+The captain's recorded `load-line` override passes the disk hold as it passes the line, and a run it starts counts as the one going on its disk.
+A held waiting run carries its disk's free bytes (`diskFreeBytes` on the run); the task record's Run row says it waits for disk space with that free space ("What the task shows"), and the waiting wrapper prints the free space in GiB (`diskFreeGiB`) and `disk`, words saying the line starts one heavy run at a time on that disk until it reads more, that runs going keep going, and that the first mate can offer a look for space to free (`loadDiskWords`).
 The free space moves with every reading, so neither the wrapper's reprint nor `loadRunsKey` counts it; the start and end of the hold count.
 The journal writes one `blocked` line with `diskFreeBytes` when a run's hold begins.
 A run still held after 30 minutes reaches the first mate through the `line-wait` wake, which tells it to say the run waits for disk space and, while Computer cleanup is enabled, lets that wait alone carry one card offering the disk look on that computer unless an offer or look for disk space there is already open.

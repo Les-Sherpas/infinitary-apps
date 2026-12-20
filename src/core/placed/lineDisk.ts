@@ -48,22 +48,26 @@ export function lineDiskOf(read: VolumeRead): LineDisk {
 }
 
 /**
- * The free bytes of the volume holding the task's work, else the work area's, else the
- * task area's, else the app's own data's; none when no volume was read.
+ * The volume holding the task's work, else the work area's, else the task area's, else
+ * the app's own data's; none when no volume was read.
  */
-export function lineDiskFree(disk: LineDisk, taskId: string): number | undefined {
+export function lineDiskVolume(
+  disk: LineDisk,
+  taskId: string,
+): LineDisk["volumes"][number] | undefined {
   return (
     disk.volumes.find((volume) => volume.tasks.includes(taskId)) ??
     disk.volumes.find((volume) => volume.work) ??
     disk.volumes.find((volume) => volume.taskArea) ??
     disk.volumes[0]
-  )?.freeBytes;
+  );
 }
 
 /**
  * The heavy-run line's newest disk reading (`LoadLine.observeDisk`): while the volume
  * holding a task's work reads under the disk floor (`DISK_BRAKE_FLOOR_BYTES`, the
- * captain's 10 GiB pause floor), none of that task's waiting runs starts.
+ * captain's 10 GiB pause floor), that volume takes one heavy run at a time, so a small
+ * disk that never reads more still runs work, one run after another.
  */
 export class DiskHold {
   private latest: { reading: LineDisk; at: number } | undefined;
@@ -72,12 +76,32 @@ export class DiskHold {
     this.latest = { reading, at };
   }
 
-  /** The free bytes of the task's disk when a fresh reading puts it under the floor. */
-  short(taskId: string, now: number): number | undefined {
+  /** The task's volume when a fresh reading puts it under the floor. */
+  private short(taskId: string, now: number): LineDisk["volumes"][number] | undefined {
     if (!this.latest) return undefined;
     const age = now - this.latest.at;
     if (age < 0 || age > LINE_DISK_MAX_AGE_MS) return undefined;
-    const free = lineDiskFree(this.latest.reading, taskId);
-    return free !== undefined && free < DISK_BRAKE_FLOOR_BYTES ? free : undefined;
+    const volume = lineDiskVolume(this.latest.reading, taskId);
+    return volume && volume.freeBytes < DISK_BRAKE_FLOOR_BYTES ? volume : undefined;
+  }
+
+  /**
+   * One admission pass over the line's runs: `held` gives the free bytes of a task's short
+   * volume while a heavy run is already going there, counting each run `start` marks in this pass.
+   */
+  pass(now: number, runs: readonly { state: string; taskId: string }[]) {
+    const busy = new Set<LineDisk["volumes"][number]>();
+    const start = (taskId: string) => {
+      const volume = this.short(taskId, now);
+      if (volume) busy.add(volume);
+    };
+    for (const run of runs) if (run.state === "running") start(run.taskId);
+    return {
+      held: (taskId: string): number | undefined => {
+        const volume = this.short(taskId, now);
+        return volume && busy.has(volume) ? volume.freeBytes : undefined;
+      },
+      start,
+    };
   }
 }

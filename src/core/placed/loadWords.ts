@@ -27,5 +27,5 @@ export function loadLargeWords(hold: string, demand: LoadDemand, large: LoadLarg
 /** What a waiting wrapper prints for a run its line holds while its disk reads under the floor. */
 export function loadDiskWords(): string {
   // i18n-exempt: a command answer served to a model in English
-  return `The disk holding this task's work has under ${DISK_BRAKE_FLOOR_BYTES / 1024 ** 3} GiB free, so this computer's line starts no new heavy run for it until the disk reads more; runs already going keep going. This run keeps its place and starts in its usual order once there is room. Free space this task made and no longer needs, such as build output or downloads in its own folders; the first mate can offer a look for space to free.`;
+  return `The disk holding this task's work has under ${DISK_BRAKE_FLOOR_BYTES / 1024 ** 3} GiB free, so this computer's line starts one heavy run at a time on that disk, never none; runs already going keep going. This run keeps its place and starts in its usual order once the run going there ends or the disk reads more. Free space this task made and no longer needs, such as build output or downloads in its own folders; the first mate can offer a look for space to free.`;
 }
