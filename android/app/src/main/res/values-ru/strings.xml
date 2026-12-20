@@ -1123,6 +1123,10 @@
     <string name="cardEndedLineCrewmateReason">Член экипажа завершил эту карточку: %1$s. Здесь вас ничего не ждёт.</string>
     <string name="cardEndedLineFirstmate">Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.</string>
     <string name="cardEndedLineFirstmateReason">Ваш старпом завершил эту карточку: %1$s. Здесь вас ничего не ждёт.</string>
+    <string name="cardEndedPutOffCloseLine">Отложено вашим ответом до закрытия %1$s. Тогда карточка вернётся.</string>
+    <string name="cardEndedPutOffEventLine">Отложено вашим ответом до события из %1$s. Тогда карточка вернётся.</string>
+    <string name="cardEndedPutOffTimeLine">Отложено вашим ответом до %1$s. Тогда карточка вернётся.</string>
+    <string name="cardEndedPutOffWordLine">Отложено вашим ответом до вашего слова. Старпом вернёт карточку, когда попросите.</string>
     <string name="cardEndedSettledLine">Решено вашим ответом: %1$s. Здесь вас ничего не ждёт.</string>
     <string name="cardFileInChange">в изменении</string>
     <string name="cardFileInFolder">сохранён в папке %1$s</string>
@@ -4079,6 +4083,7 @@
     <string name="pastEndingDuplicate">Закрыта как дубликат</string>
     <string name="pastEndingFirstmateChose">Ваш старпом выбрал: %1$s</string>
     <string name="pastEndingHostWithdrawal">Снята приложением</string>
+    <string name="pastEndingPutOffByReply">Отложено вашим ответом</string>
     <string name="pastEndingSettledByReply">Решено вашим ответом</string>
     <string name="pastEndingTaskRetired">Снята, когда задача завершилась</string>
     <string name="pastEndingUnknown">Закрыта</string>

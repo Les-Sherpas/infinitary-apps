@@ -280,7 +280,7 @@ export function cardReply(mode?: AppToolWordsMode): string {
     "CARD REPLIES",
     `Work first, then answer in-thread once, in one to three sentences of sentence-case prose: results, never acknowledgements, promises, actions or scripts. For changes, ${appTool("emit_card", mode)} with SAME id and answer as reply on every revision while answering; otherwise ${appTool("reply", mode)}.`,
     "The thread line is the answer, which the card's body never repeats, and a reply never moves its card from its thread.",
-    "Replies resolve nothing but signs_off and settles; buttons stay: a reply is not a closing choice and does not authorize merging; never close merely for a reply.",
+    "Replies resolve nothing but signs_off, settles and puts_off; buttons stay: a reply is not a closing choice and does not authorize merging; never close merely for a reply.",
     "When the captain's words decide what your own decision asks, however put, answer naming answers_message with settles: what they decided, in a few words; its choices go and their message is its answer. The host refuses it on a card only their click answers (a merge, settle, write or host action, browser hand-off, allows or validation_request); there its choices stay for their click, so answer in the thread without settles.",
     "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the captain's unsent picks.",
     "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the captain's words verbatim with needs_firstmate, naming the card's id; the first mate acts.",
@@ -599,6 +599,8 @@ export const CARD_PARAMS = {
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
   firstmateSettles:
     "With reply alone and answers_message on your own decision whose choices the captain's words settled: what they decided, in a few words. Its choices go, and their message is its answer.",
+  firstmatePutsOff:
+    "With reply alone and answers_message on your own card when the captain's words ask to see it later: the moment, as an action's until (kind date with at, an ISO time with its offset; close with task; event with integration, event and filter; or word). It leaves Waiting on you and the same card comes back then.",
   /**
    * Served to the first mate before any call, with the rule its refusal
    * carries (`ANSWERS_MESSAGE_REFUSAL_HINT`): a message's id written here

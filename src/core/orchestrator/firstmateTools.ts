@@ -710,6 +710,13 @@ export function buildFirstmateTools(
         const target = supervisor.cards.targetOf({ actor: "firstmate" }, reply.cardId);
         const cardId = target.kind === "new" ? resolveFirstmateCardId(reply.cardId) : target.id;
         const others = target.kind !== "new" && target.kind !== "own";
+        if (reply.putsOff !== undefined) {
+          const { putsOff, ...line } = reply;
+          const put = supervisor.cards.threads.putOffFromFirstmate({ ...line, cardId, putsOff });
+          if (put.mutation) noteTyped(put.mutation, others);
+          else host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
+          return put.text;
+        }
         if (reply.settles !== undefined) {
           const { settles, ...line } = reply;
           const settled = supervisor.cards.threads.settleFromFirstmate({

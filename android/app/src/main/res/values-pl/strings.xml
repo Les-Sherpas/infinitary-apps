@@ -1123,6 +1123,10 @@
     <string name="cardEndedLineCrewmateReason">Członek załogi zakończył tę kartę: %1$s. Nic w tej sprawie nie czeka na ciebie.</string>
     <string name="cardEndedLineFirstmate">Twój pierwszy oficer zakończył tę kartę. Nic w tej sprawie nie czeka na ciebie.</string>
     <string name="cardEndedLineFirstmateReason">Twój pierwszy oficer zakończył tę kartę: %1$s. Nic w tej sprawie nie czeka na ciebie.</string>
+    <string name="cardEndedPutOffCloseLine">Odroczona twoją odpowiedzią do zamknięcia %1$s. Wtedy wróci.</string>
+    <string name="cardEndedPutOffEventLine">Odroczona twoją odpowiedzią do zdarzenia ze źródła %1$s. Wtedy wróci.</string>
+    <string name="cardEndedPutOffTimeLine">Odroczona twoją odpowiedzią do %1$s. Wtedy wróci.</string>
+    <string name="cardEndedPutOffWordLine">Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.</string>
     <string name="cardEndedSettledLine">Rozstrzygnięte twoją odpowiedzią: %1$s. Nic w tej sprawie nie czeka na ciebie.</string>
     <string name="cardFileInChange">w zmianie</string>
     <string name="cardFileInFolder">zapisany w folderze %1$s</string>
@@ -4079,6 +4083,7 @@
     <string name="pastEndingDuplicate">Zamknięta jako duplikat</string>
     <string name="pastEndingFirstmateChose">Wybór twojego pierwszego oficera: %1$s</string>
     <string name="pastEndingHostWithdrawal">Zdjęta przez aplikację</string>
+    <string name="pastEndingPutOffByReply">Odroczona twoją odpowiedzią</string>
     <string name="pastEndingSettledByReply">Rozstrzygnięta twoją odpowiedzią</string>
     <string name="pastEndingTaskRetired">Zdjęta po zakończeniu zadania</string>
     <string name="pastEndingUnknown">Zamknięta</string>

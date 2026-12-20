@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "6e2d904686531417"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -27,7 +27,7 @@ source:
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
-    "7933ab3dbe226270"
+    "2a9d4b6117d1c840"
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
@@ -169,6 +169,10 @@ Quando suas palavras na conversa decidem o que um cartão de decisão pergunta, 
 As opções do cartão somem, e ele fica na sua frente marcado como "Resolvido pela sua resposta", com o que foi decidido e um único **Fechar**.
 Suas palavras ficam como a resposta do cartão, então a mesma pergunta não é feita de novo.
 
+Quando suas palavras na conversa pedem para ver um cartão de novo mais tarde, como daqui a duas horas, amanhã de manhã ou quando outro trabalho terminar, o autor pode adiar o cartão até lá.
+O cartão sai de Aguardando você, e o mesmo cartão volta sozinho nesse momento com as opções dele.
+Se você já o tinha visto, ele fica na sua frente marcado como "Adiado pela sua resposta até 16:30", ou o que o traz de volta, com um único **Fechar**.
+
 ## Apontar para uma parte de um cartão {#pointing-at-part-of-a-card}
 
 Para dizer de qual parte de um cartão as suas palavras falam, aponte para ela.
@@ -241,6 +245,7 @@ Cada motivo pelo qual você quer encerrar ou tirar um cartão da frente tem um c
 - **Resolvido em outro lugar**: escreva onde foi resolvido e pressione **Recusar**. O cartão fecha e o autor lê esse trabalho e segue a partir dele sem refazê-lo nem desfazê-lo.
 - **Não se aplica mais**: escreva o motivo e pressione **Recusar**. O cartão fecha e o autor descarta a pergunta.
 - **Ainda não**: pressione **Deixar de lado**. O cartão se esconde e o trabalho continua esperando por você.
+- **Mais tarde**: na conversa, diga quando quer ver o cartão de novo. O autor o adia, e ele volta sozinho nesse momento.
 - **Conversar sobre isso**: escreva sua mensagem e pressione **Chat**. O cartão continua aberto enquanto o autor responde, revisa ou retira.
 - **Visto e resolvido**: pressione **Fechar** em um cartão encerrado ou **Entendi** em uma nota. O cartão sai da tela e o registro não muda.
 

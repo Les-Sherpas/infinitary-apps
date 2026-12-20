@@ -1074,6 +1074,10 @@
     <string name="cardEndedLineCrewmateReason">O tripulante encerrou este cartão: %1$s. Nada nele aguarda você.</string>
     <string name="cardEndedLineFirstmate">Seu imediato encerrou este cartão. Nada nele aguarda você.</string>
     <string name="cardEndedLineFirstmateReason">Seu imediato encerrou este cartão: %1$s. Nada nele aguarda você.</string>
+    <string name="cardEndedPutOffCloseLine">Adiado pela sua resposta até %1$s ser encerrada. Ele volta nesse momento.</string>
+    <string name="cardEndedPutOffEventLine">Adiado pela sua resposta até um evento de %1$s. Ele volta nesse momento.</string>
+    <string name="cardEndedPutOffTimeLine">Adiado pela sua resposta até %1$s. Ele volta nesse momento.</string>
+    <string name="cardEndedPutOffWordLine">Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.</string>
     <string name="cardEndedSettledLine">Resolvido pela sua resposta: %1$s. Nada nele aguarda você.</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
@@ -3949,6 +3953,7 @@
     <string name="pastEndingDuplicate">Fechado como duplicado</string>
     <string name="pastEndingFirstmateChose">Seu imediato escolheu %1$s</string>
     <string name="pastEndingHostWithdrawal">Removido pelo app</string>
+    <string name="pastEndingPutOffByReply">Adiado pela sua resposta</string>
     <string name="pastEndingSettledByReply">Resolvido pela sua resposta</string>
     <string name="pastEndingTaskRetired">Removido quando a tarefa terminou</string>
     <string name="pastEndingUnknown">Fechado</string>

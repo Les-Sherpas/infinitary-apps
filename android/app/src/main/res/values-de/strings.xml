@@ -1025,6 +1025,10 @@
     <string name="cardEndedLineCrewmateReason">Sein Crewmitglied hat diese Karte beendet: %1$s. Nichts darauf wartet auf dich.</string>
     <string name="cardEndedLineFirstmate">Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.</string>
     <string name="cardEndedLineFirstmateReason">Dein erster Offizier hat diese Karte beendet: %1$s. Nichts darauf wartet auf dich.</string>
+    <string name="cardEndedPutOffCloseLine">Durch deine Antwort verschoben, bis %1$s abgeschlossen ist. Dann kommt sie wieder.</string>
+    <string name="cardEndedPutOffEventLine">Durch deine Antwort verschoben bis zu einem Ereignis von %1$s. Dann kommt sie wieder.</string>
+    <string name="cardEndedPutOffTimeLine">Durch deine Antwort verschoben bis %1$s. Dann kommt sie wieder.</string>
+    <string name="cardEndedPutOffWordLine">Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.</string>
     <string name="cardEndedSettledLine">Durch deine Antwort entschieden: %1$s. Nichts darauf wartet auf dich.</string>
     <string name="cardFileInChange">in der Änderung</string>
     <string name="cardFileInFolder">im Ordner %1$s gesichert</string>
@@ -3819,6 +3823,7 @@
     <string name="pastEndingDuplicate">Als Duplikat geschlossen</string>
     <string name="pastEndingFirstmateChose">Dein erster Offizier hat „%1$s“ gewählt</string>
     <string name="pastEndingHostWithdrawal">Von der App entfernt</string>
+    <string name="pastEndingPutOffByReply">Durch deine Antwort verschoben</string>
     <string name="pastEndingSettledByReply">Durch deine Antwort entschieden</string>
     <string name="pastEndingTaskRetired">Entfernt, als die Aufgabe endete</string>
     <string name="pastEndingUnknown">Geschlossen</string>

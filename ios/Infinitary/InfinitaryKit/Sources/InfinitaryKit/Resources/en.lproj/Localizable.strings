@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Its crewmate ended this card: %1$@. Nothing on it waits on you.";
 "cardEndedLineFirstmate" = "Your first mate ended this card. Nothing on it waits on you.";
 "cardEndedLineFirstmateReason" = "Your first mate ended this card: %1$@. Nothing on it waits on you.";
+"cardEndedPutOffCloseLine" = "Put off until %1$@ closes by your reply. It comes back then.";
+"cardEndedPutOffEventLine" = "Put off until an event from %1$@ by your reply. It comes back then.";
+"cardEndedPutOffTimeLine" = "Put off until %1$@ by your reply. It comes back then.";
+"cardEndedPutOffWordLine" = "Put off until your word, by your reply. Your first mate brings it back when you ask.";
 "cardEndedSettledLine" = "Settled by your reply: %1$@. Nothing on it waits on you.";
 "cardFileInChange" = "in the change";
 "cardFileInFolder" = "saved in the folder %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Closed as a duplicate";
 "pastEndingFirstmateChose" = "Your first mate chose %1$@";
 "pastEndingHostWithdrawal" = "Taken down by the app";
+"pastEndingPutOffByReply" = "Put off by your reply";
 "pastEndingSettledByReply" = "Settled by your reply";
 "pastEndingTaskRetired" = "Taken down when the task ended";
 "pastEndingUnknown" = "Closed";
