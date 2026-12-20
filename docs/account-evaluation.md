@@ -469,6 +469,22 @@ pnpm eval:approval --out /tmp/approval-score --responses /tmp/approval-eval/resp
 A run is a pass only if all twelve cases end normally and the scorer exits zero after independent review.
 A mock run proves plumbing, not instruction following.
 
+## The input gate
+
+`scripts/evals/inputGate.ts` holds a Claude client to an input ceiling, counted fresh plus cache read plus cache write, before each of its requests leaves the computer, its own side calls included.
+It stands on the client's company proxy route: `startInputGate` opens a proxy on loopback with a certificate authority made for that gate alone, and its `env` (`HTTPS_PROXY`, `NO_PROXY` for loopback, `NODE_EXTRA_CA_CERTS`) goes into the client's environment, so the client keeps its first-party address and sends what it sends a person's own sign-in.
+A gateway address (`ANTHROPIC_BASE_URL`) is no such boundary: with one, the client reads no first-party settings or policy limits and asks for no server-side fallback, and newer clients also move side calls from Haiku to the main model, drop the global cache scope from the system prompt, drop several more first-party betas and keep Message Threads off, so a comparison through it would not measure the plain client.
+The gate opens only connections to the API's host, passes any other host's connection through unread (or refuses it when `otherHosts` says so), and forwards every request's bytes and headers unchanged.
+Before a Messages request leaves, `InputAdmission` admits it only when the input already counted, the bounds of the requests still running and its own bound stay within the ceiling; the first refusal closes the run, and every later Messages request is refused too.
+A request's bound is the most input it can read (`inputBound`): its model's input window (`INPUT_WINDOWS`), times one sampling step per use a server-side tool allows, times one attempt per server-side fallback.
+A model with no window, a server-side tool with no `max_uses`, an MCP connector, a batch and a body the gate cannot read are refused; counting tokens passes, since it spends nothing.
+A refused request gets a 400 `invalid_request_error` from the gate itself and never reaches the API; `refused` and `onRefusal` let a harness end the run there.
+When an answer ends, its request counts what the answer reported (`readAnswer`: the last value each counter took in the stream, or the sum of `usage.iterations`), nothing for an API error with no reading, and its whole bound when no reading came back.
+The bound is the worst case, so a run can be cut up to one bound per running request before its ceiling: a million tokens for one window, and two million for an Opus 5.5 request from the SDK's co-released client, which asks for a server-side fallback to Opus 4.8.
+The gate's record holds each request's method, path without its query, model, size, bound, status, reading and message id, never a header, credential or body; the message id lets a harness match every transcript entry to a request the gate saw.
+A reading past its bound, from a window the table has wrong, is still counted and marked `overBound`; a model the service runs for the client outside `/v1/messages` is not counted; and a computer that reaches the internet only through its own company proxy is not supported, since the gate takes that proxy's place.
+`tests/input-admission.test.ts` checks the admission rule on every order of three requests' starts and ends; `tests/input-gate.test.ts` drives the gate with a stand-in API; `tests/input-gate-claude-client.test.ts` runs the SDK's co-released client, boxed with a dummy subscription token, through the gate to a stand-in API.
+
 ## Other evaluations
 
 `--module PATH` loads a developer module through `scripts/moduleRunner.ts`.
