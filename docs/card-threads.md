@@ -223,6 +223,26 @@ A reply on a card with no place, such as a dated clarification on a card the rec
 A card keeps the captain's turn unless it waits off the stack for someone else, directly or as a row of a waiting card (`keepsCaptainTurn`): a put-aside card keeps its turn without being on screen (INF-1879).
 The reads change nothing: the stack, the phone's stack and the holds themselves stay as they are.
 
+## Moving a card
+
+Every surface moves a card with the same three moves, through the two requests the window's minus and its show already send, so none has a second path (INF-15559):
+
+- Put aside: `inf:cards:minimize` with `true`, from the window's minus, a phone, the call's voice, the first mate's `card-aside` and `infinitary-axi card aside <id>`.
+- Bring back: `inf:cards:minimize` with `false`, from the window's bring-back of every card and `infinitary-axi card forward --all`, once for each card whose place is `aside`.
+- Bring forward: `inf:cards:show`, from a phone, the call's voice for a card held for its close-out, the first mate's `show-card` and `infinitary-axi card forward <id>`, which brings the card to the front of the stack, from aside too; the window's own command search and the voice's go-to on a card the window draws, a row's automation card included, bring it forward in the window, a card put aside through the minus's request.
+
+The card service owns each move (`CardService.setMinimized` and `showOpenCard`); the requests keep their answers, so phones and older windows are unchanged.
+A move naming a row of an automation card moves that card, since the views draw the row only inside it, and leaves the row's own saved card as it was.
+A card waiting off the stack keeps its wait: put aside saves a card waiting for a story note's merge or a close-out to arrive aside, and bring forward moves nothing on a card waiting for that merge or its author's answer, clearing only a saved put aside so it arrives on the stack.
+A card waiting for its author's answer arrives on the stack whatever was saved, since that answer clears a put aside (`appendMessage`).
+Bring forward on a crewmate's card held for its close-out shows it now, as the first mate's `show-card` always has (`CardRelease.shown`).
+No move changes a card's answers, thread, task or whose turn it is; `tests/card-moves.bounded.test.ts` checks every sequence of up to three moves on one card in each state, beside another card on the stack.
+
+The first mate puts a card aside only when the captain asks, an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan); the host cannot read whether the captain asked, so the line's words and the first mate's judgment hold that (`primitives/app-actions.md`, "Authority").
+It brings every card back by bringing forward each card its `show-card` read lists as `aside`.
+The first mate's move writes one Activity line; the captain's own minus and show write none.
+`infinitary-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives once its wait ends.
+
 ## A merge card behind its change
 
 The captain never reads an outdated merge card as if it were current (INF-4031).
