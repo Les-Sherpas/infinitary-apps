@@ -54,19 +54,15 @@ describe("a story's packed map", () => {
 
   it("goes to a home without the packing deflated raw, with no packing named", () => {
     const block = changeView();
-    const views = [
+    const views: { id: string; caption: string; map?: string; mapPacking?: "brotli" }[] = [
       {
         id: "screen",
         caption: "The screen",
-        before: [],
-        after: [],
       },
       {
         id: "map",
         caption: "What this change moves on the map",
         ...packStoryMap(JSON.stringify(block)),
-        before: [],
-        after: [],
       },
     ];
     const older = viewsForOlderHome(views);
