@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "share-cards-as-links",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Share a card as a link",
+      "body": "Choose Share in a card's ⋯ menu, after Find in this card, or press ⇧⌘S (Ctrl+Shift+S on Windows and Linux), to send the card as a web page anyone with the link can read, vote on and leave notes on. The Share panel shows the page first, hides private details such as paths and keys, and lets you hide words or leave out a picture. Nothing leaves until you press Create link, and the card is sealed so we cannot read it. Votes and notes show on the card, on your computer and your phones. Sharing works in alpha and stable builds from 0.8.20, free for now up to 10 open links of 30 days.",
+      "picture": {
+        "dark": "share-cards-as-links-dark.webp",
+        "light": "share-cards-as-links-light.webp",
+        "alt": "A card's Share panel: the page people will see, the private details found and hidden, and the Create link button"
+      },
+      "docsSite": [
+        "share-a-card",
+        "what-leaves-your-computer",
+        "settings",
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -269,6 +271,12 @@ Klicke oder tippe auf **Kopieren**, oder erreiche es mit Tab und drücke Enter, 
 Die Schaltfläche zeigt kurz **Kopiert**.
 Nichts wird gesendet: Du fügst den Text dort ein, wo du ihn brauchst.
 **Kopieren** funktioniert genauso auf deinem Computer, in einem Fenster auf einem anderen Computer, auf deinem iPhone, iPad und Android-Telefon und auf einer früheren Karte.
+
+## Eine Karte teilen {#sharing-a-card}
+
+Wähle **Teilen …** im Menü **⋯** der Karte oder drück ⇧⌘S (Ctrl+Shift+S unter Linux und Windows), um die Karte als Webseite zu senden, die jeder mit dem Link lesen, auf der er abstimmen und Notizen hinterlassen kann.
+Eine geteilte Karte zeigt direkt vor ihrem Menü **⋯**, wie viele Stimmen und Notizen hereinkamen.
+Siehe [Eine Karte als Link teilen](/de/share-a-card/).
 
 ## Karten zum Zusammenführen {#merge-cards}
 
