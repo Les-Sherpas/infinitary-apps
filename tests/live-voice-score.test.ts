@@ -333,10 +333,10 @@ describe("the call replay's replacement faults", () => {
   // of the first part they would hide it and leave the first mate "Important card." alone.
   it("lists a two-part request whose added words alone took its first part's place", () => {
     const score = scoreReplay([
-      replaced(finishedLater(["Show me the next.", "Important card."], "Taking that as important."), [
-        undefined,
-        "own",
-      ]),
+      replaced(
+        finishedLater(["Show me the next.", "Important card."], "Taking that as important."),
+        [undefined, "own"],
+      ),
     ]);
     expect(score.faults.replacedByPart).toEqual([
       `"Show me the next … important card." → Show me the next. | Important card.`,
