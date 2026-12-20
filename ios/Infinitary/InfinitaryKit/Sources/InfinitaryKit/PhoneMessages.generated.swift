@@ -6446,6 +6446,9 @@ public enum PhoneMessages {
     public static func `settingsPolicyDiagnosticsOff`() -> String { PhoneWords.format("settingsPolicyDiagnosticsOff", []) }
     public static func `settingsPolicyFrom`(`sources`: String) -> String { PhoneWords.format("settingsPolicyFrom", [`sources`]) }
     public static func `settingsPolicyHeading`() -> String { PhoneWords.format("settingsPolicyHeading", []) }
+    public static func `settingsPolicyHeld`() -> String { PhoneWords.format("settingsPolicyHeld", []) }
+    public static func `settingsPolicyHeldDescription`(`when`: String) -> String { PhoneWords.format("settingsPolicyHeldDescription", [`when`]) }
+    public static func `settingsPolicyHeldSince`(`when`: String) -> String { PhoneWords.format("settingsPolicyHeldSince", [`when`]) }
     public static func `settingsPolicyHooks`() -> String { PhoneWords.format("settingsPolicyHooks", []) }
     public static func `settingsPolicyHooksRun`() -> String { PhoneWords.format("settingsPolicyHooksRun", []) }
     public static func `settingsPolicyInstallSources`() -> String { PhoneWords.format("settingsPolicyInstallSources", []) }
@@ -14846,6 +14849,9 @@ extension PhoneWords {
         "settingsPolicyDiagnosticsOff": [],
         "settingsPolicyFrom": ["sources"],
         "settingsPolicyHeading": [],
+        "settingsPolicyHeld": [],
+        "settingsPolicyHeldDescription": ["when"],
+        "settingsPolicyHeldSince": ["when"],
         "settingsPolicyHooks": [],
         "settingsPolicyHooksRun": [],
         "settingsPolicyInstallSources": [],

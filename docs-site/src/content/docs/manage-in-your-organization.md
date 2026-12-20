@@ -438,6 +438,7 @@ Settings → **General** shows **Set by your organization**, only on a computer 
 Nothing there can be changed in the app.
 A place that cannot be read, and keys or values this version does not know, each get a row of their own.
 The row of a place that cannot be read also says why, such as no answer within 10 seconds or a key whose value has the wrong type, and since when.
+When a profile or registry key gives no answer within 10 seconds after it was read once, its last reading still applies for up to 60 seconds, and a row says since when it has not answered and until when that reading applies; after that it counts as a place that cannot be read.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Settings, General, with Set by your organization between Reset Infinitary and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Settings, General, with Set by your organization between Reset Infinitary and Sharing: Task browsers and Connections from other devices both read Off, from the configuration profile." width="984" height="492" />

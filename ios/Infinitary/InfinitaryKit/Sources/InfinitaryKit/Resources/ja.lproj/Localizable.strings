@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "オフ。Infinitary はこのコンピューターからも、ペアリングした電話からも診断を送りません。";
 "settingsPolicyFrom" = "%1$@ から";
 "settingsPolicyHeading" = "組織による設定";
+"settingsPolicyHeld" = "応答しないポリシー";
+"settingsPolicyHeldDescription" = "最後に読み取った内容が %1$@ まで適用されます。その後は、コンピューターが応答するまで、読み取れなかったポリシーとして扱います。";
+"settingsPolicyHeldSince" = "%1$@ から応答がありません。";
 "settingsPolicyHooks" = "組織のフック";
 "settingsPolicyHooksRun" = "乗組員の呼び出しの前後に、自分のフックより先に実行されます。設定の「一般」にそれぞれが表示されます。 Claude では、Claude Code 自身の管理設定にも含まれるフックは、代わりに Claude Code のルールで実行されます。";
 "settingsPolicyInstallSources" = "ランブックとパネルの入手元";

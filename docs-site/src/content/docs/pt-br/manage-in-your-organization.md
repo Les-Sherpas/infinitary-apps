@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -511,6 +511,7 @@ Ajustes → **Geral** mostra **Definido pela sua organização**, só em um comp
 Nada ali pode ser alterado no app.
 Um lugar que não pode ser lido, e chaves ou valores que esta versão não conhece, ganham cada um uma linha própria.
 A linha de um lugar que não pode ser lido também diz por quê, como nenhuma resposta em 10 segundos ou uma chave cujo valor é do tipo errado, e desde quando.
+Quando um perfil ou uma chave do registro já lido uma vez não responde em 10 segundos, a última leitura dele ainda vale por até 60 segundos, e uma linha diz desde quando ele não responde e até quando essa leitura vale; depois disso, ele conta como um lugar que não pode ser lido.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Infinitary e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Ajustes, Geral, com Definido pela sua organização entre Redefinir o Infinitary e Compartilhamento: Navegadores das tarefas e Conexões de outros dispositivos mostram Desativado, vindos do perfil de configuração." width="984" height="492" />

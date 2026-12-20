@@ -6440,6 +6440,9 @@ settingsPolicyDiagnostics
 settingsPolicyDiagnosticsOff		
 settingsPolicyFrom	sources	
 settingsPolicyHeading		
+settingsPolicyHeld		
+settingsPolicyHeldDescription	when	
+settingsPolicyHeldSince	when	
 settingsPolicyHooks		
 settingsPolicyHooksRun		
 settingsPolicyInstallSources		

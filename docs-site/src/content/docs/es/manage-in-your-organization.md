@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -511,6 +511,7 @@ Configuración → **General** muestra **Establecido por tu organización**, sol
 Nada ahí se puede cambiar en la app.
 Un lugar que no se puede leer, y las claves o valores que esta versión no conoce, tienen cada uno una fila propia.
 La fila de un lugar que no se puede leer también dice por qué, como no recibir respuesta en 10 segundos o una clave cuyo valor es del tipo equivocado, y desde cuándo.
+Cuando un perfil o una clave del registro que ya se leyó una vez no responde en 10 segundos, su última lectura sigue aplicándose hasta 60 segundos, y una fila dice desde cuándo no responde y hasta cuándo se aplica esa lectura; después cuenta como un lugar que no se puede leer.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Configuración, General, con Establecido por tu organización entre Restablecer Infinitary y Compartir: Navegadores de tareas y Conexiones desde otros dispositivos indican Desactivado, desde el perfil de configuración." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Configuración, General, con Establecido por tu organización entre Restablecer Infinitary y Compartir: Navegadores de tareas y Conexiones desde otros dispositivos indican Desactivado, desde el perfil de configuración." width="984" height="492" />

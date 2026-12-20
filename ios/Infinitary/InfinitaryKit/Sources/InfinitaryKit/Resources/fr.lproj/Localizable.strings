@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "Désactivés. Infinitary n’envoie aucun diagnostic depuis cet ordinateur ni depuis les téléphones associés.";
 "settingsPolicyFrom" = "Depuis %1$@";
 "settingsPolicyHeading" = "Défini par votre organisation";
+"settingsPolicyHeld" = "Stratégie sans réponse";
+"settingsPolicyHeldDescription" = "Sa dernière lecture s’applique jusqu’à %1$@. Ensuite, Infinitary la traite comme une stratégie illisible jusqu’à ce que l’ordinateur réponde.";
+"settingsPolicyHeldSince" = "Sans réponse depuis %1$@.";
 "settingsPolicyHooks" = "Hooks de l’organisation";
 "settingsPolicyHooksRun" = "Ils s’exécutent avant ou après chaque appel d’un équipier, avant vos propres hooks. Réglages, Général les liste un par un. Sur Claude, un hook que les réglages gérés de Claude Code contiennent aussi s’exécute plutôt selon les règles de Claude Code.";
 "settingsPolicyInstallSources" = "Provenance des procédures et des panneaux";

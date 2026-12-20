@@ -7654,6 +7654,9 @@
     <string name="settingsPolicyDiagnosticsOff">Отключена. Infinitary не отправляет диагностику с этого компьютера и связанных с ним телефонов.</string>
     <string name="settingsPolicyFrom">Источник: %1$s</string>
     <string name="settingsPolicyHeading">Задано вашей организацией</string>
+    <string name="settingsPolicyHeld">Политика не отвечает</string>
+    <string name="settingsPolicyHeldDescription">Последнее прочитанное значение действует до %1$s. После этого Infinitary считает политику непрочитанной, пока компьютер не ответит.</string>
+    <string name="settingsPolicyHeldSince">Нет ответа с %1$s.</string>
     <string name="settingsPolicyHooks">Хуки организации</string>
     <string name="settingsPolicyHooksRun">Они запускаются до или после каждого вызова члена экипажа, раньше ваших собственных хуков. Каждый указан в разделе «Настройки», «Общие». На Claude хук, который есть и в управляемых настройках самого Claude Code, запускается по правилам Claude Code.</string>
     <string name="settingsPolicyInstallSources">Откуда берутся руководства и панели</string>

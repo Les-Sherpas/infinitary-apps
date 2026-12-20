@@ -114,8 +114,21 @@ A profile `plutil` opens but cannot convert is `not-policy`.
 The owner stamps each unreadable source with when it turned unreadable (`unreadableSince`), kept across reads while it stays unreadable; the stamp lives in memory, so it restarts with the app.
 An older computer's source carries none of these, and an older side reads a newer one's as before (`src/shared/contract-changes/policy-read-reason.md`).
 
+### When a read gets no answer
+
+A registry key or a Mac profile whose read gets no answer (`no-answer`) keeps the reading its last answered read gave, for 60 seconds from the end of the first read that got none (`POLICY_HOLD_MS`, `ManagedPolicyOwner`, `src/core/policy/managedPolicy.ts`; outside issue #2124).
+A last reading of no source counts too: a hive or profile that held no policy holds none, so a computer nobody manages stays unmanaged through a short spell.
+A held source applies that reading's values and says since when its reads have gone unanswered (`notAnsweringSince`) and until when the reading applies (`heldUntil`); a place that held no source shows nothing.
+At 60 seconds a timer makes the source unreadable at once, without waiting for a read; a later read with no answer keeps it unreadable.
+Any answer ends the hold: a reading applies at once, and a refusal or a value that is not a policy makes the source unreadable at that read.
+The reading is held in memory only, never on disk, so the first read after the app starts that gets no answer makes the source unreadable, as does a read with no answer at a source that was already unreadable.
+Policy files, and every source on Linux, are read with no time limit, so they never go unanswered and never hold.
+The hold lives in the owner, not in `readRegistryKey`, which an installed browser's own policy read shares.
+An older side reads a held source as a read source with the same values (`src/shared/contract-changes/policy-read-hold.md`).
+`src/core/policy/policyReadHold.bounded.test.ts` checks the rule on the real owner and reader with a stand-in clock, `reg` and Windows PowerShell, over every run of up to four reads, each an answer, no answer, a refusal or a value that is not a policy.
+
 Each computer keeps `logs/policy-changes.jsonl` in its data folder, newest 1,000 lines, never sent (`src/core/policy/policyChangeRecord.ts`, `docs/sharing.md`, "What the app reads and never sends").
-It gets one line each time a source's state or reason changes, and one for each source the first read of a run finds: when, the source's location and kind, from and to (`start`, `absent`, `read` or `unreadable`), the reason, and each program the read started, with its outcome and milliseconds.
+It gets one line each time a source's state or reason changes, and one for each source the first read of a run finds: when, the source's location and kind, from and to (`start`, `absent`, `read`, `held` or `unreadable`), the reason, and each program the read started, with its outcome and milliseconds.
 It holds no policy value.
 Only the owner that keeps the data folder's policy address copies writes it, so each data folder has one writer, on the home and on every computer that runs work; an owner that only loads them, such as an update command's, writes nothing.
 
@@ -139,6 +152,7 @@ Each key comes to the strictest value of every source, by its kind (`strictestOf
 So adding a source never loosens any key, and no order of sources can turn back on, allow again, unblock, choose a looser value or unlock what another source set.
 
 A source is unreadable when it is present but could not be read whole: a file that is not JSON or not an object, a known key whose value is not of its kind (a registry value other than the forms above), a list past its caps or holding an item that is not a string, named lists that are not an object of lists, a profile `plutil` cannot convert, a file or folder the app may not open, or a registry key neither `reg` nor PowerShell may read.
+A registry key or profile whose read gets no answer keeps its last reading for up to 60 seconds first ("When a read gets no answer").
 An unreadable source turns every switch on, empties every allow list, adds an empty match list, locks the update channel at Stable and is named in Settings, so the administrator sees which source to fix.
 A source that is not there is not a source; a computer with no source at all is unmanaged.
 
@@ -456,6 +470,7 @@ While `disableBrowser` is on too, the Built-in browser engine row says the crew 
 The A yes on this computer row says a yes is required, and while a yes stands, a Yeses given on this computer row lists each with when it ends, beside End every yes.
 An unreadable source, a source with unknown keys, a source with unknown list items and a source with unknown choices each get a row naming the source.
 The Policy that could not be read row also says why - no answer within 10 seconds, a refusal, or not a policy the app can read, naming the key at fault - and since when, for a source whose computer says so.
+While a source's reads get no answer and its last reading still applies, a Policy not answering row names the source, says its computer gave no answer within 10 seconds, since when, and until when the last reading applies.
 Where the organization's managed Claude Code settings name a collector the app can send to, the section shows on that computer too, with a row naming its host as where usage and error reports go (`usage.reporting`'s `managed`; `docs/usage-report.md`, "Errors, the heartbeat and kept batches").
 Each policy address gets a row naming the address, the serial of the last copy accepted and when it last answered, marked Applied or Unreadable, and while it is unreadable, why.
 The rows have no switch; nothing a person does in the app changes them.

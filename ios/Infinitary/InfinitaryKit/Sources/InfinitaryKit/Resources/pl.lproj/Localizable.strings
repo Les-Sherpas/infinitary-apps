@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "Wyłączone. Infinitary nie wysyła żadnych danych diagnostycznych z tego komputera ani ze sparowanych z nim telefonów.";
 "settingsPolicyFrom" = "Źródło: %1$@";
 "settingsPolicyHeading" = "Ustawione przez twoją organizację";
+"settingsPolicyHeld" = "Zasady nie odpowiadają";
+"settingsPolicyHeldDescription" = "Ostatni odczyt obowiązuje do %1$@. Potem Infinitary traktuje je jak zasady, których nie udało się odczytać, dopóki komputer nie odpowie.";
+"settingsPolicyHeldSince" = "Brak odpowiedzi od %1$@.";
 "settingsPolicyHooks" = "Hooki organizacji";
 "settingsPolicyHooksRun" = "Uruchamiają się przed każdym wywołaniem członka załogi lub po nim, przed twoimi własnymi hookami. Każdy z nich jest wymieniony w sekcji Ustawienia → Ogólne. W przypadku Claude hook, który znajduje się też w ustawieniach zarządzanych Claude Code, działa według reguł Claude Code.";
 "settingsPolicyInstallSources" = "Skąd pochodzą procedury i panele";

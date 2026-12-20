@@ -190021,6 +190021,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Set by your organization`;
   }
+  function settingsPolicyHeld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سياسة لا تستجيب`;
+      case "de":
+        return `Richtlinie antwortet nicht`;
+      case "es":
+        return `Directiva que no responde`;
+      case "fr":
+        return `Stratégie sans réponse`;
+      case "ja":
+        return `応答しないポリシー`;
+      case "ko":
+        return `응답하지 않는 정책`;
+      case "pl":
+        return `Zasady nie odpowiadają`;
+      case "pt-BR":
+        return `Política sem resposta`;
+      case "ru":
+        return `Политика не отвечает`;
+      case "vi":
+        return `Chính sách không phản hồi`;
+      case "zh-Hans":
+        return `没有回应的策略`;
+      case "zh-Hant":
+        return `沒有回應的原則`;
+      case "en-XA":
+        return `[Þöļîçý ñöţ áñšŵéŕîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Policy not answering‬`;
+    }
+    return `Policy not answering`;
+  }
+  function settingsPolicyHeldDescription(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى آخر قراءة لها سارية حتى ${when}. بعد ذلك يعاملها Infinitary كسياسة تعذّرت قراءتها حتى يستجيب الكمبيوتر.`;
+      case "de":
+        return `Ihr zuletzt gelesener Stand gilt bis ${when}. Danach behandelt Infinitary sie als Richtlinie, die nicht gelesen werden konnte, bis der Computer antwortet.`;
+      case "es":
+        return `Su última lectura se aplica hasta ${when}. Después, Infinitary la trata como una directiva que no se pudo leer hasta que el equipo responda.`;
+      case "fr":
+        return `Sa dernière lecture s’applique jusqu’à ${when}. Ensuite, Infinitary la traite comme une stratégie illisible jusqu’à ce que l’ordinateur réponde.`;
+      case "ja":
+        return `最後に読み取った内容が ${when} まで適用されます。その後は、コンピューターが応答するまで、読み取れなかったポリシーとして扱います。`;
+      case "ko":
+        return `마지막으로 읽은 내용이 ${when}까지 적용돼요. 그 뒤에는 컴퓨터가 응답할 때까지 읽지 못한 정책으로 다뤄요.`;
+      case "pl":
+        return `Ostatni odczyt obowiązuje do ${when}. Potem Infinitary traktuje je jak zasady, których nie udało się odczytać, dopóki komputer nie odpowie.`;
+      case "pt-BR":
+        return `A última leitura dela vale até ${when}. Depois disso, o Infinitary a trata como uma política que não pôde ser lida até o computador responder.`;
+      case "ru":
+        return `Последнее прочитанное значение действует до ${when}. После этого Infinitary считает политику непрочитанной, пока компьютер не ответит.`;
+      case "vi":
+        return `Lần đọc gần nhất của nó vẫn áp dụng đến ${when}. Sau đó, Infinitary coi nó là chính sách không đọc được cho đến khi máy tính trả lời.`;
+      case "zh-Hans":
+        return `上次读取的内容适用到 ${when}。之后，在电脑回应之前，Infinitary 会把它当作无法读取的策略。`;
+      case "zh-Hant":
+        return `上次讀取的內容適用到 ${when}。之後，在電腦回應之前，Infinitary 會把它當作無法讀取的原則。`;
+      case "en-XA":
+        return `[Îţš ļášţ ŕéáðîñĝ áþþļîéš ûñţîļ ${when}. Åƒţéŕ ţĥáţ, Îñƒîñîţáŕý ţŕéáţš îţ áš á þöļîçý ţĥáţ çöûļð ñöţ ƀé ŕéáð ûñţîļ ţĥé çöɱþûţéŕ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its last reading applies until ‬${when}‮. After that, Infinitary treats it as a policy that could not be read until the computer answers.‬`;
+    }
+    return `Its last reading applies until ${when}. After that, Infinitary treats it as a policy that could not be read until the computer answers.`;
+  }
+  function settingsPolicyHeldSince(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا استجابة منذ ${when}.`;
+      case "de":
+        return `Keine Antwort seit ${when}.`;
+      case "es":
+        return `Sin respuesta desde ${when}.`;
+      case "fr":
+        return `Sans réponse depuis ${when}.`;
+      case "ja":
+        return `${when} から応答がありません。`;
+      case "ko":
+        return `${when}부터 응답이 없어요.`;
+      case "pl":
+        return `Brak odpowiedzi od ${when}.`;
+      case "pt-BR":
+        return `Sem resposta desde ${when}.`;
+      case "ru":
+        return `Нет ответа с ${when}.`;
+      case "vi":
+        return `Không phản hồi từ ${when}.`;
+      case "zh-Hans":
+        return `自 ${when} 起没有回应。`;
+      case "zh-Hant":
+        return `自 ${when} 起沒有回應。`;
+      case "en-XA":
+        return `[Ñöţ áñšŵéŕîñĝ šîñçé ${when}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not answering since ‬${when}‮.‬`;
+    }
+    return `Not answering since ${when}.`;
+  }
   function settingsPolicyHooks() {
     switch (currentLanguage()) {
       case "ar":
@@ -264218,6 +264319,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyDiagnosticsOff,
     settingsPolicyFrom,
     settingsPolicyHeading,
+    settingsPolicyHeld,
+    settingsPolicyHeldDescription,
+    settingsPolicyHeldSince,
     settingsPolicyHooks,
     settingsPolicyHooksRun,
     settingsPolicyInstallSources,
@@ -271225,6 +271329,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyDiagnosticsOff": [],
     "settingsPolicyFrom": ["sources"],
     "settingsPolicyHeading": [],
+    "settingsPolicyHeld": [],
+    "settingsPolicyHeldDescription": ["when"],
+    "settingsPolicyHeldSince": ["when"],
     "settingsPolicyHooks": [],
     "settingsPolicyHooksRun": [],
     "settingsPolicyInstallSources": [],

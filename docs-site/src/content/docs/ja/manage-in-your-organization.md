@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -514,6 +514,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 そこにあるものはアプリでは変更できません。
 読み取れない場所や、このバージョンが知らないキーや値は、それぞれ専用の行に表示されます。
 読み取れない場所の行には、10 秒以内に応答がなかった、キーの値の型が違うなどの理由と、いつからかも表示されます。
+一度読み取れたプロファイルやレジストリキーが 10 秒以内に応答しないときは、最後に読み取った内容が最大 60 秒まで適用され、いつから応答がないか、その内容がいつまで適用されるかを示す行が表示されます。その後は読み取れない場所として扱われます。
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="設定の一般で、Infinitary をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="設定の一般で、Infinitary をリセットと共有の間に組織による設定がある画面。タスクのブラウザーとほかのデバイスからの接続はどちらもオフで、出どころは構成プロファイルです。" width="984" height="492" />

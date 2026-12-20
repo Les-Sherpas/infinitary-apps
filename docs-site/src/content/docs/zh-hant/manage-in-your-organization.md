@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -511,6 +511,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 這裡的任何內容都無法在 App 中更改。
 無法讀取的位置，以及這個版本不認識的鍵或值，都會各自佔一列。
 無法讀取的位置所在的列還會說明原因，例如 10 秒內沒有回應，或某個鍵的值類型不對，以及從何時開始。
+已讀取過一次的描述檔或登錄機碼若在 10 秒內沒有回應，它上次讀取的內容最多還會適用 60 秒，並有一列說明從何時起沒有回應、該內容適用到何時；之後它算作無法讀取的位置。
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="設定的「一般」，「由你的組織設定」位於「重設 Infinitary」和「分享」之間：「任務瀏覽器」和「來自其他裝置的連線」都顯示「關閉」，來自設定描述檔。" width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="設定的「一般」，「由你的組織設定」位於「重設 Infinitary」和「分享」之間：「任務瀏覽器」和「來自其他裝置的連線」都顯示「關閉」，來自設定描述檔。" width="984" height="492" />

@@ -6928,6 +6928,9 @@
     <string name="settingsPolicyDiagnosticsOff">已關閉。Infinitary 不會從這台電腦或與它配對的手機傳送診斷。</string>
     <string name="settingsPolicyFrom">來自%1$s</string>
     <string name="settingsPolicyHeading">由你的組織設定</string>
+    <string name="settingsPolicyHeld">沒有回應的原則</string>
+    <string name="settingsPolicyHeldDescription">上次讀取的內容適用到 %1$s。之後，在電腦回應之前，Infinitary 會把它當作無法讀取的原則。</string>
+    <string name="settingsPolicyHeldSince">自 %1$s 起沒有回應。</string>
     <string name="settingsPolicyHooks">組織的 Hook</string>
     <string name="settingsPolicyHooksRun">它們在每次船員呼叫之前或之後執行，先於你自己的 Hook。設定的「一般」中逐一列出。在 Claude 上，Claude Code 自己的受管設定中也有的 Hook 改為依 Claude Code 的規則執行。</string>
     <string name="settingsPolicyInstallSources">作業手冊和面板的來源</string>

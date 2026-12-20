@@ -7170,6 +7170,9 @@
     <string name="settingsPolicyDiagnosticsOff">Off. Infinitary sends no Diagnostics from this computer or the phones paired with it.</string>
     <string name="settingsPolicyFrom">From %1$s</string>
     <string name="settingsPolicyHeading">Set by your organization</string>
+    <string name="settingsPolicyHeld">Policy not answering</string>
+    <string name="settingsPolicyHeldDescription">Its last reading applies until %1$s. After that, Infinitary treats it as a policy that could not be read until the computer answers.</string>
+    <string name="settingsPolicyHeldSince">Not answering since %1$s.</string>
     <string name="settingsPolicyHooks">Organization hooks</string>
     <string name="settingsPolicyHooksRun">They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code\'s own managed settings also hold runs under Claude Code\'s rules instead.</string>
     <string name="settingsPolicyInstallSources">Where runbooks and panels come from</string>

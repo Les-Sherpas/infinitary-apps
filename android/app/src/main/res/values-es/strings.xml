@@ -7412,6 +7412,9 @@
     <string name="settingsPolicyDiagnosticsOff">Desactivados. Infinitary no envía diagnósticos desde esta computadora ni desde los teléfonos vinculados a ella.</string>
     <string name="settingsPolicyFrom">Desde %1$s</string>
     <string name="settingsPolicyHeading">Establecido por tu organización</string>
+    <string name="settingsPolicyHeld">Directiva que no responde</string>
+    <string name="settingsPolicyHeldDescription">Su última lectura se aplica hasta %1$s. Después, Infinitary la trata como una directiva que no se pudo leer hasta que el equipo responda.</string>
+    <string name="settingsPolicyHeldSince">Sin respuesta desde %1$s.</string>
     <string name="settingsPolicyHooks">Hooks de la organización</string>
     <string name="settingsPolicyHooksRun">Se ejecutan antes o después de cada llamada de un tripulante, antes que tus propios hooks. Ajustes, General enumera cada uno. En Claude, uno que también tienen los ajustes administrados de Claude Code se ejecuta en cambio según las reglas de Claude Code.</string>
     <string name="settingsPolicyInstallSources">De dónde vienen los manuales y paneles</string>

@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -513,6 +513,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 그곳의 어떤 것도 앱에서 바꿀 수 없어요.
 읽을 수 없는 위치, 그리고 이 버전이 모르는 키나 값은 각각 자기 줄을 따로 가져요.
 읽을 수 없는 위치의 줄에는 10초 안에 응답이 없었거나 키의 값 형식이 잘못됐다는 식의 이유와 언제부터인지도 나와요.
+한 번 읽은 프로필이나 레지스트리 키가 10초 안에 응답하지 않으면, 마지막으로 읽은 내용이 최대 60초까지 적용되고, 언제부터 응답이 없는지와 그 내용이 언제까지 적용되는지를 알려 주는 줄이 나와요. 그 뒤에는 읽을 수 없는 위치로 다뤄요.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="설정의 일반에서 Infinitary 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="설정의 일반에서 Infinitary 재설정과 공유 사이에 조직에서 설정함이 있는 화면. 작업 브라우저와 다른 기기에서의 연결이 모두 꺼짐이고, 구성 프로파일에서 설정됐어요." width="984" height="492" />

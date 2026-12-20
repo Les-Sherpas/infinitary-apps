@@ -7654,6 +7654,9 @@
     <string name="settingsPolicyDiagnosticsOff">Wyłączone. Infinitary nie wysyła żadnych danych diagnostycznych z tego komputera ani ze sparowanych z nim telefonów.</string>
     <string name="settingsPolicyFrom">Źródło: %1$s</string>
     <string name="settingsPolicyHeading">Ustawione przez twoją organizację</string>
+    <string name="settingsPolicyHeld">Zasady nie odpowiadają</string>
+    <string name="settingsPolicyHeldDescription">Ostatni odczyt obowiązuje do %1$s. Potem Infinitary traktuje je jak zasady, których nie udało się odczytać, dopóki komputer nie odpowie.</string>
+    <string name="settingsPolicyHeldSince">Brak odpowiedzi od %1$s.</string>
     <string name="settingsPolicyHooks">Hooki organizacji</string>
     <string name="settingsPolicyHooksRun">Uruchamiają się przed każdym wywołaniem członka załogi lub po nim, przed twoimi własnymi hookami. Każdy z nich jest wymieniony w sekcji Ustawienia → Ogólne. W przypadku Claude hook, który znajduje się też w ustawieniach zarządzanych Claude Code, działa według reguł Claude Code.</string>
     <string name="settingsPolicyInstallSources">Skąd pochodzą procedury i panele</string>

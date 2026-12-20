@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -511,6 +511,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 这里的任何内容都无法在应用中更改。
 无法读取的位置，以及这个版本不认识的键或值，都会各自占一行。
 无法读取的位置所在的行还会说明原因，例如 10 秒内没有回应，或某个键的值类型不对，以及从何时开始。
+已读取过一次的描述文件或注册表项若在 10 秒内没有回应，它上次读取的内容最多还会适用 60 秒，并有一行说明从何时起没有回应、该内容适用到何时；之后它算作无法读取的位置。
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="设置的“通用”，“由你的组织设置”位于“重置 Infinitary”和“共享”之间：“任务浏览器”和“来自其他设备的连接”都显示“关闭”，来自配置描述文件。" width="984" height="492" />

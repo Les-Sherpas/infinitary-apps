@@ -8138,6 +8138,9 @@
     <string name="settingsPolicyDiagnosticsOff">متوقف. لا يرسل Infinitary أي تشخيص من هذا الحاسوب أو من الهواتف المقترنة به.</string>
     <string name="settingsPolicyFrom">من %1$s</string>
     <string name="settingsPolicyHeading">مضبوط من مؤسستك</string>
+    <string name="settingsPolicyHeld">سياسة لا تستجيب</string>
+    <string name="settingsPolicyHeldDescription">تبقى آخر قراءة لها سارية حتى %1$s. بعد ذلك يعاملها Infinitary كسياسة تعذّرت قراءتها حتى يستجيب الكمبيوتر.</string>
+    <string name="settingsPolicyHeldSince">لا استجابة منذ %1$s.</string>
     <string name="settingsPolicyHooks">خطافات المؤسسة</string>
     <string name="settingsPolicyHooksRun">تعمل قبل كل استدعاء من أفراد الطاقم أو بعده، قبل خطافاتك الخاصة. تسرد الإعدادات، عام كل واحد منها. على Claude، يعمل الخطاف الذي تحمله أيضًا إعدادات Claude Code المُدارة وفق قواعد Claude Code بدلًا من ذلك.</string>
     <string name="settingsPolicyInstallSources">مصدر أدلة التشغيل واللوحات</string>

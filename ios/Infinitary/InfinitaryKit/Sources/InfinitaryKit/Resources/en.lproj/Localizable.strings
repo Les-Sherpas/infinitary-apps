@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "Off. Infinitary sends no Diagnostics from this computer or the phones paired with it.";
 "settingsPolicyFrom" = "From %1$@";
 "settingsPolicyHeading" = "Set by your organization";
+"settingsPolicyHeld" = "Policy not answering";
+"settingsPolicyHeldDescription" = "Its last reading applies until %1$@. After that, Infinitary treats it as a policy that could not be read until the computer answers.";
+"settingsPolicyHeldSince" = "Not answering since %1$@.";
 "settingsPolicyHooks" = "Organization hooks";
 "settingsPolicyHooksRun" = "They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.";
 "settingsPolicyInstallSources" = "Where runbooks and panels come from";

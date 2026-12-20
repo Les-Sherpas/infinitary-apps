@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "0b5335b5ec2b7cf1"
+    "bcfe0124791f5e50"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -511,6 +511,7 @@ Einstellungen → **Allgemein** zeigt **Von deiner Organisation festgelegt**, nu
 Dort lässt sich in der App nichts ändern.
 Ein Ort, der nicht gelesen werden kann, und Schlüssel oder Werte, die diese Version nicht kennt, bekommen jeweils eine eigene Zeile.
 Die Zeile eines Orts, der nicht gelesen werden kann, sagt auch, warum, etwa keine Antwort innerhalb von 10 Sekunden oder ein Schlüssel mit einem Wert des falschen Typs, und seit wann.
+Antwortet ein Profil oder Registrierungsschlüssel, der schon einmal gelesen wurde, nicht innerhalb von 10 Sekunden, gilt sein zuletzt gelesener Stand noch bis zu 60 Sekunden, und eine Zeile sagt, seit wann er nicht antwortet und bis wann dieser Stand gilt; danach zählt er als Ort, der nicht gelesen werden kann.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Die Einstellungen auf „Allgemein“, mit „Von deiner Organisation festgelegt“ zwischen „Infinitary zurücksetzen“ und „Teilen“: „Aufgabenbrowser“ und „Verbindungen von anderen Geräten“ stehen beide auf „Aus“, aus dem Konfigurationsprofil." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Die Einstellungen auf „Allgemein“, mit „Von deiner Organisation festgelegt“ zwischen „Infinitary zurücksetzen“ und „Teilen“: „Aufgabenbrowser“ und „Verbindungen von anderen Geräten“ stehen beide auf „Aus“, aus dem Konfigurationsprofil." width="984" height="492" />

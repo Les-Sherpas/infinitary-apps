@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "꺼짐. Infinitary는 이 컴퓨터와 연결된 휴대폰에서 진단을 보내지 않아요.";
 "settingsPolicyFrom" = "%1$@에서";
 "settingsPolicyHeading" = "조직에서 설정함";
+"settingsPolicyHeld" = "응답하지 않는 정책";
+"settingsPolicyHeldDescription" = "마지막으로 읽은 내용이 %1$@까지 적용돼요. 그 뒤에는 컴퓨터가 응답할 때까지 읽지 못한 정책으로 다뤄요.";
+"settingsPolicyHeldSince" = "%1$@부터 응답이 없어요.";
 "settingsPolicyHooks" = "조직 훅";
 "settingsPolicyHooksRun" = "선원의 각 호출 전이나 후에, 내 훅보다 먼저 실행돼요. 설정의 일반에서 하나씩 볼 수 있어요. Claude에서는 Claude Code 자체의 관리 설정에도 있는 훅이 대신 Claude Code의 규칙대로 실행돼요.";
 "settingsPolicyInstallSources" = "런북과 패널을 가져오는 곳";

@@ -6199,6 +6199,9 @@
 "settingsPolicyDiagnosticsOff" = "Desativado. O Infinitary não envia diagnóstico deste computador nem dos telefones pareados a ele.";
 "settingsPolicyFrom" = "De %1$@";
 "settingsPolicyHeading" = "Definido pela sua organização";
+"settingsPolicyHeld" = "Política sem resposta";
+"settingsPolicyHeldDescription" = "A última leitura dela vale até %1$@. Depois disso, o Infinitary a trata como uma política que não pôde ser lida até o computador responder.";
+"settingsPolicyHeldSince" = "Sem resposta desde %1$@.";
 "settingsPolicyHooks" = "Hooks da organização";
 "settingsPolicyHooksRun" = "Eles são executados antes ou depois de cada chamada de um tripulante, antes dos seus próprios hooks. Ajustes, Geral lista cada um. No Claude, um que as configurações gerenciadas do próprio Claude Code também têm é executado pelas regras do Claude Code.";
 "settingsPolicyInstallSources" = "De onde vêm manuais e painéis";
