@@ -565,6 +565,26 @@ describe("a change of effort asked mid-turn", () => {
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
   });
 
+  it("names the level the open began at when two asks land during one open", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    const release = holdNextOpen(h);
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(2));
+    askEffort(h.supervisor, h, "medium");
+    askEffort(h.supervisor, h, "high");
+    release();
+    await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));
+    await tick();
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toMatchObject({ running: "low" });
+    await nextTurn(h, () => h.supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+    h.opened.at(-1)?.finishPrompt();
+    await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(3));
+    await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));
+    expect(servedNow(h)).toBe("high");
+    expect(effortLines(h).at(-1)).toBe("your first mate changed its reasoning from Low to High");
+  });
+
   // The approved plan: "an ask for the level it already runs at, after the model's cap, changes nothing".
   it("changes nothing when asked for Max on a model whose highest level is Extra high", async () => {
     const h = await busyTask({
@@ -893,6 +913,8 @@ function* effortSequences(length: number): Generator<EffortEvent[]> {
 describe(`a change of effort across every order of up to ${EFFORT_BOUND} events (bounded check)`, () => {
   for (let length = 1; length <= EFFORT_BOUND; length += 1)
     for (const order of effortSequences(length)) it(order.join(" "), () => playEffort(order));
+  // Past the bound: a change kept through one open, asked over during the next, then kept.
+  it("effort opening opening keep", () => playEffort(["effort", "opening", "opening", "keep"]));
 });
 
 /** One order on a fresh task, checked against the rule after every event. */

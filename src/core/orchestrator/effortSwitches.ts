@@ -105,19 +105,21 @@ export class EffortSwitches {
     const record = this.deps.options.tasks.get(taskId);
     if (record?.kind !== "work" || record.status !== "active") return undefined;
     const runtime = this.deps.host.runtime(taskId);
-    // A reopen opening the conversation now holds no runtime; the ask still
-    // waits, since the open began at the effort named before it.
+    // A reopen opening the conversation now holds no session yet; the ask
+    // still waits, since the open began at the effort named before it.
     const opening = !runtime?.session && this.deps.otherMove(taskId);
     if (!runtime && !opening) return undefined;
     const handle = this.handle(record);
     const saved = record.shape?.effort_switch;
     // A change saved before the open began is the one that open serves.
     const waiting = opening && !saved?.opening ? undefined : saved;
+    // An ask earlier in the same open already saved the level the open began at.
     const running = opening
-      ? this.target({
+      ? (waiting?.running ??
+        this.target({
           ...record,
           shape: { ...record.shape, override_reasoning: before },
-        } as TaskRecord)
+        } as TaskRecord))
       : (this.running(runtime) ?? waiting?.running);
     const wanted = this.wanted(record);
     if ((runtime?.session || opening) && wanted !== undefined && running === wanted) {
@@ -171,7 +173,13 @@ export class EffortSwitches {
     const waiting = record?.shape?.effort_switch;
     if (!record || !waiting) return;
     const served = runtime.session?.reasoning();
-    if (!served || served.level !== this.wanted(record)) return;
+    if (!served || served.level !== this.wanted(record)) {
+      // The open has ended: the next open serves this change, so it is no
+      // longer one asked during an open.
+      if (waiting.opening)
+        this.deps.options.tasks.placement.setEffortSwitch(taskId, unmarked(waiting));
+      return;
+    }
     this.deps.options.tasks.placement.setEffortSwitch(taskId, null, {
       actor: waiting.by,
       ...changedLine(waiting.by, waiting.running, served.level),
@@ -349,7 +357,7 @@ export class EffortSwitches {
       const newer = now?.shape?.effort_switch;
       const kept =
         now && newer && newer.at !== waiting.at && opened?.level !== this.wanted(now)
-          ? newer
+          ? unmarked(newer)
           : null;
       options.tasks.placement.setEffortSwitch(taskId, kept, {
         actor: waiting.by,
@@ -381,6 +389,12 @@ export class EffortSwitches {
       host.broadcastCrewCounts();
     }
   }
+}
+
+/** A change asked during an open, once that open has ended. */
+function unmarked(change: EffortSwitch): EffortSwitch {
+  const { opening: _ended, ...rest } = change;
+  return rest;
 }
 
 /** An effort's word inside an English sentence. */
