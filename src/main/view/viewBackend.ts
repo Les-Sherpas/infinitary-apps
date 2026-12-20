@@ -113,6 +113,7 @@ import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
+const HOME_SETTINGS = contractChange("home-settings");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -849,6 +850,7 @@ export class ViewBackend {
         ? { homeUpdateChecks: true as const }
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
+      ...(listsChange(state.homeChanges, HOME_SETTINGS) ? { homeSettings: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
       ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),

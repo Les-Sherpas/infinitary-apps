@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "a13a3db7be571d91"
+    "acfc0f8b5d81ea1e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -27,7 +27,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "b4262d55b97ef36c"
+    "5a33c6740f8ffcfa"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -112,7 +112,7 @@ Deine eigenen Designs und Musikstile sind die Ausnahme: Jeder Computer zeigt die
 Wenn du deinen ersten Offizier von einem Computer aus bittest, eine dieser Einstellungen zu ändern, liest und ändert er sie auf diesem Computer, sofern du keinen anderen nennst.
 Die anderen Bereiche der Einstellungen werden auf dem Computer gelesen und geändert, auf dem dein erster Offizier lebt.
 Ein Panel, das Einstellungen ändert, etwa **Bündel**, funktioniert dort auch: Die Einstellungen deines ersten Offiziers ändern sich auf dem Computer, auf dem er lebt, und das Aussehen des Computers, den du gerade nutzt, ändert sich auf ihm.
-Einstellungen, die nur der Computer hat, auf dem dein erster Offizier lebt, etwa der Start bei der Anmeldung, fehlen dort.
+Unter Einstellungen → **Allgemein** kannst du **Bei Anmeldung starten** ändern oder **Deine Panels** nach einem Absturz wieder einschalten, auch wenn dort kein Fenster offen ist.
 
 Um aufzuhören, öffne auf diesem Computer die Einstellungen → **Geräte** und drück **Verlassen**.
 Um einen Computer vom Computer deines ersten Offiziers abzutrennen, öffne sein Menü, die drei Punkte in seiner Zeile, und wähl **Entfernen**.
@@ -259,7 +259,7 @@ Antwortet der neue Computer dort, versuchen deine Geräte diese Adresse nach dem
 Auf einem Mac, auf dem macOS Infinitary dein lokales Netzwerk nicht nutzen lässt, sagt die Liste das und nennt, wo du es erlaubst: Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk.
 Deine anderen verbundenen Computer, Fenster und Telefone wählen sie ebenfalls an, jedes über sein eigenes integriertes Tailscale, wenn es an ist, und die Liste nennt die, die ihn erreicht haben; eines, das es nicht konnte, steht als Warnung mit jeder Adresse da, die es versucht hat, und **Jetzt umziehen** geht trotzdem, da du deinen ersten Offizier nach dem Umzug vielleicht auf anderem Weg erreichst.
 Die Liste bietet auch **Den ersten Offizier bei der Anmeldung auf Mac mini starten** an, mit dem Namen dieses Computers, und das ist an, solange du das Häkchen nicht entfernst.
-Wenn dein erster Offizier ankommt, steht unter Aktivität, ob er dort bei der Anmeldung startet; ändern kannst du das später mit **Bei Anmeldung starten** unter Einstellungen → **Allgemein** auf diesem Computer.
+Wenn dein erster Offizier ankommt, steht unter Aktivität, ob er dort bei der Anmeldung startet; ändern kannst du das später mit **Bei Anmeldung starten** unter Einstellungen → **Allgemein** in jedem Fenster, in dem du deinen ersten Offizier steuerst.
 Sobald er dort läuft, kann dieser Computer deinen ersten Offizier steuern und ausführen.
 Der Computer, den er verlassen hat, übernimmt weiter Arbeit und lässt **Kann deinen ersten Offizier steuern** und **Kann deinen ersten Offizier ausführen** eingeschaltet, außer du hast einen davon ausgeschaltet, um den Umzug zu starten.
 Er behält die Abos und anderen Anmeldungen, die dein erster Offizier dort hatte, und übernimmt so Arbeit, ohne dass du dich erneut anmelden musst.

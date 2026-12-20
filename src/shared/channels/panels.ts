@@ -172,7 +172,7 @@ export const panelChannels = {
   "inf:plugins:off-panels": {
     effect: "read",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([]),
     response: z.array(offPanelSchema),
   },

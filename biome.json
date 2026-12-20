@@ -428,6 +428,7 @@
         "!src/core/dispatcher.placement.test.ts",
         "!src/core/dispatcher.purge.test.ts",
         "!src/core/core.contract.test.ts",
+        "!src/core/core.homeSettings.test.ts",
         "!src/core/core.intelligence.test.ts",
         "!src/core/core.projects.test.ts",
         "!src/core/core.savedWork.test.ts",

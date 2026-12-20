@@ -215,7 +215,8 @@ What is left to a command's own first mate is its window's absence:
   Every page such a first mate would open in a browser goes to each computer that controls it as the push `inf:app:open-page` (`startCore`'s `startedByCommand`, `src/core/index.ts`), since nobody sits at its computer; `docs/view.md`, "Pages it would open", says what the view does with it.
   Google's sign-in page goes as `inf:app:sign-in-page` instead, so that computer can pass the browser's return back (`docs/view.md`, "A sign-in that returns to the first mate's computer").
 - **General.**
-  General leaves out that computer's Start at login, Dock, dictation and panels switch, which are set at its own window ("The window opened beside it" below), as on any view.
+  General changes the command's Start at login and the first mate's panels switch, including after safe mode, without a window there; Dock and dictation stay off that view.
+  Runbooks lists and reads files in the controlling window without asking the command to open a folder on its desktop.
 - **First launch.**
   Its first launch shows the subscription chips under the line `gateRunLine` makes: "Connect one for your first mate on Mac mini.
   It signs in from here."
@@ -261,7 +262,7 @@ It starts no command for a data folder named with Chromium's `--user-data-dir` s
 A development run, `pnpm dev` and every journey among them, starts one only with `INFINITARY_WINDOW_STARTS_RUN=1`, so it keeps the window's own first mate and runs the code it was started from; a journey that sets it also names a stand-in service manager.
 An installed app reads neither, and never starts one for an isolated data folder.
 
-**Start at login** starts the command, not the window: while the window stands beside a command it can start, the switch moves the Mac agent's file into `~/Library/LaunchAgents`, which launchd reads at every login, and back, gives the Linux service the link its user's login reads, or turns the Windows task's sign-in trigger on and off (`setRunAgentAtLogin`).
+**Start at login** starts the command, not the window: from any controlling window, the switch moves the Mac agent's file into `~/Library/LaunchAgents`, which launchd reads at every login, and back, gives the Linux service the link its user's login reads, or turns the Windows task's sign-in trigger on and off (`setRunAgentAtLogin`).
 On a Mac the file in `~/Library/LaunchAgents` is the agent `start-at-boot` writes too, so the switch reads it as on, and turning the switch off moves that agent into the data folder, as the Linux service is one for both.
 A first mate that moved to this computer comes with the switch as the captain chose on the Ready list, on unless they cleared it (docs/devices.md, "The stop").
 A login item the window had before moves to the command the first time the window starts beside it, and the window's own is turned off.
@@ -307,9 +308,11 @@ The first mate stores each setting once and tells the window, the window applies
   The window keeps a copy in its profile's `look` folder, which it draws with before the first mate answers and while the command is down.
   A view on another computer keeps its own look and keys, as before.
 - **Show in Dock and Start at login** (dock=split).
-  Show in Dock is the first mate's setting: the window applies it to its own program at each welcome and whenever the first mate says it changed (`inf:presence:dock`), and the command's own Dock call does nothing.
-  Start at login is the system's setting for what starts at login, so the window reads and changes it - the command's agent or service where the window can start the command, otherwise its own login item: the first mate asks the window (`inf:own-window:ask`, answered with `inf:own-window:answer`; `OwnWindow`, `src/core/ownWindow.ts`), whether Settings here asked or the first mate did on the captain's words.
-  With no window open the first mate answers what the data folder last remembered (`start-at-login.json`) and refuses a change in plain words (`OWN_WINDOW_WORDS`, `src/shared/ownWindow.ts`).
+  Show in Dock belongs to the window on this computer: it applies the saved value at each welcome and whenever the first mate says it changed (`inf:presence:dock`), and the command's own Dock call does nothing.
+  Start at login reads the same agent, service link or sign-in trigger a move sets, even when no window is open beside the command (`HostPresence.commandLogin`, `runAgentAtLogin`, `setRunAgentAtLogin`).
+  A view asks just for login, not the local window's combined login and Dock setting, and shows the system's answer after a write.
+  It names automatic login on a Mac and linger for a Linux account because the switch alone cannot start the first mate before sign-in there.
+  Only a command without an eligible starter falls back to the local window's own native login item (`inf:own-window:ask`), with `start-at-login.json` a last reading rather than authority to change that item without the window.
 - **Notifications** (notifications=window).
   The window posts the first mate's card-worthy moments to this computer's Notification Center, as a view on another computer posts them (`ViewNotices`, `src/main/view/viewNotices.ts`; `docs/view.md`, "Notifications").
   The command's program never posts, so nothing posts here while no window is open.
@@ -320,7 +323,7 @@ The first mate stores each setting once and tells the window, the window applies
   The window tells the first mate when it comes to the front, which refreshes a stale reading of the plan's allowance (`inf:own-window:focused`), and when dictation's first-use microphone step is done (`inf:voice:primed`).
   It also says when it comes to the front and when it leaves it (`inf:window:front`), and whether someone is at this computer (`inf:window:someone-here`), at each change and again at each welcome: the first mate's program has no window of its own, so this is how its phone sender knows the captain is here and holds a card's push until they leave (`docs/phone-push.md`, "When the computer sends").
   The first mate forgets both when the window's connection drops, and tells the window when the captain acted on a phone (`inf:window:captain-on-phone`).
-  A runbook's folder opens here: the window asks the first mate which folder (`inf:runbooks:folder`) and opens it itself.
+  On the first mate's own computer a runbook's folder opens here: the window asks the first mate which folder (`inf:runbooks:folder`) and opens it itself.
   The first mate makes a built-in's read-only copy in its own program's temporary folder (`HostCapabilities.temporaryDir`).
 - **Who may ask.**
   The window says it is open on its own connection (`inf:own-window:here`) at each welcome, and the first mate forgets it when that connection drops.

@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "a13a3db7be571d91"
+    "acfc0f8b5d81ea1e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -27,7 +27,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "b4262d55b97ef36c"
+    "5a33c6740f8ffcfa"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -112,7 +112,7 @@ Vos propres thèmes et styles de musique font exception : chaque ordinateur affi
 Quand vous demandez à votre second de modifier un de ces réglages depuis un ordinateur, il le lit et le modifie sur cet ordinateur sauf si vous en nommez un autre.
 Les autres sections des Réglages se lisent et se changent sur l’ordinateur où vit votre second.
 Un panneau qui change des réglages, comme **Lots**, fonctionne aussi là-bas : les réglages de votre second changent sur l’ordinateur où il vit, et l’apparence de l’ordinateur que vous utilisez change sur celui-ci.
-Les réglages que seul l’ordinateur où vit votre second possède, comme l’ouverture à la connexion, n’y figurent pas.
+Dans Réglages → **Général**, vous pouvez changer **Ouvrir à la connexion** ou réactiver **Vos panneaux** après un plantage, même sans fenêtre ouverte sur cet ordinateur.
 
 Pour arrêter, ouvrez Réglages → **Appareils** sur cet ordinateur et appuyez sur **Quitter**.
 Pour couper un ordinateur de l’ordinateur où vit votre second, ouvrez son menu, les trois points sur sa ligne, et choisissez **Retirer**.
@@ -259,7 +259,7 @@ Si le nouvel ordinateur répond à cette adresse, vos appareils l’essaient en 
 Sur un Mac où macOS n’a pas laissé Infinitary utiliser votre réseau local, la liste le dit et nomme où l’autoriser : Réglages Système › Confidentialité et sécurité › Réseau local.
 Vos autres ordinateurs, fenêtres et téléphones connectés l’appellent aussi, chacun par son propre Tailscale intégré lorsqu’il est activé, et la liste nomme ceux qui l’ont joint ; un appareil qui n’a pas pu apparaît en avertissement avec chaque adresse essayée, et **Déplacer maintenant** reste possible, car vous joindrez peut-être votre second autrement après le déplacement.
 La liste propose aussi **Démarrer le second à la connexion sur Mac mini**, avec le nom de cet ordinateur, et c’est activé sauf si vous décochez la case.
-À l’arrivée de votre second, Activité indique s’il y démarre à la connexion ; vous pouvez changer cela plus tard avec **Ouvrir à la connexion** dans Réglages → **Général** sur cet ordinateur.
+À l’arrivée de votre second, Activité indique s’il y démarre à la connexion ; vous pouvez changer cela plus tard avec **Ouvrir à la connexion** dans Réglages → **Général** dans toute fenêtre qui contrôle votre second.
 Une fois qu’il y tourne, cet ordinateur peut contrôler et faire tourner votre second.
 L’ordinateur qu’il a quitté continue à prendre du travail, et garde **Peut contrôler votre second** et **Peut faire tourner votre second** activés, sauf si vous avez désactivé l’un d’eux pour lancer le déplacement.
 Il garde les abonnements et les autres connexions que votre second y avait, et prend donc du travail sans vous demander de vous reconnecter.

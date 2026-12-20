@@ -91,7 +91,9 @@ export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): Ac
   return ACTION_NAMES.filter(
     (name) =>
       (ACTIONS[name].change === channel ||
-        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel))) &&
+        // A second setter (login without Dock) compares the same value as the primary setter.
+        ((ACTIONS[name].alwaysTrail || ACTIONS[name].current) &&
+          ACTIONS[name].channels?.includes(channel))) &&
       (actor.kind === "firstmate" || !FIRST_MATE_TRAILS.has(name)),
   );
 }

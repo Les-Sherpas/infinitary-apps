@@ -990,7 +990,10 @@ const actionLines = {
       return base;
     },
   },
-  "start-at-login": presence("startAtLogin", "start at login"),
+  "start-at-login": {
+    ...presence("startAtLogin", "start at login"),
+    channels: ["inf:home-login:set"],
+  },
   "show-in-dock": presence("showInDock", "show in dock"),
   "release-page": {
     ...owned(

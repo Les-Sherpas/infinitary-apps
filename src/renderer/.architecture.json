@@ -424,7 +424,7 @@
     {
       "from": "settings",
       "to": "shared",
-      "why": "reads settings shapes and words"
+      "why": "reads settings shapes and words and recognizes pictures in runbooks"
     },
     {
       "from": "voice",
@@ -489,7 +489,7 @@
     {
       "from": "settings",
       "to": "preload",
-      "why": "reads and saves settings, devices and sign-ins"
+      "why": "reads and saves settings, devices and sign-ins, and browses runbook files"
     },
     {
       "from": "settings",

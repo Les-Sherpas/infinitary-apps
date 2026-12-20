@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "0b527c3fb40bd1dd"
+    "ef468c456f3982f6"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -60,7 +60,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
 ## Geral {#general}
 
-- **Abrir ao fazer login** abre o Infinitary quando você faz login no seu computador.
+- **Abrir ao fazer login** inicia seu imediato quando você faz login no computador onde ele mora.
 - **Mostrar no Dock**, no Mac, esconde o ícone do Dock quando está desligado, e a janela continua.
 - **Avisar quando meu imediato precisar de mim** manda um aviso discreto para decisões e relatórios enquanto a janela está em segundo plano.
   Vale só para seus computadores: celulares e tablets seguem os próprios ajustes de notificação.

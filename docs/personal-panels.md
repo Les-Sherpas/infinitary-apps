@@ -323,6 +323,8 @@ It rides one new read (`personal.mounts` over the existing `inf:plugins:personal
 Development and alpha builds only, like the rest of Observe.
 
 The switch uses one core channel (`inf:settings:panels:set`); the off list reads its separate inventory (`inf:plugins:off-panels`).
+Both reach a paired controlling window as the captain, even when the first mate started by command and safe mode left the active panel list empty.
+The captain can remove a panel through `inf:plugins:remove` before turning the others back on; the `panels-switch` action remains the captain's alone.
 The words "extension" and "plugin" still reach no user surface: the control is "Your panels".
 
 **The evidence.**

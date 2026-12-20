@@ -309,8 +309,9 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   });
   // What the system starts at login, remembered in the folder for an app
   // that later moves it in (storage/startAtLoginRecord.ts).
-  // A first mate a command started hears it from its window, when one opens.
-  if (!ownWindow) recordStartAtLogin(services.paths.userData, host.presence.getStartAtLogin());
+  if (host.presence.commandLogin)
+    recordStartAtLogin(services.paths.userData, host.presence.commandLogin.get());
+  else if (!ownWindow) recordStartAtLogin(services.paths.userData, host.presence.getStartAtLogin());
   services.projectSetups.bindDispatch(dispatch);
   services.projectChanges.bindDispatch(dispatch);
   // Each project's address is read against git in the background, so a

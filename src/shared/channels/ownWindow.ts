@@ -92,6 +92,24 @@ export const ownWindowChannels = {
     request: z.tuple([savedKeymapSchema]),
     response: okSchema,
   },
+  "inf:runbooks:files": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([runbookFolderRequestSchema]),
+    response: z.array(z.string()),
+  },
+  "inf:runbooks:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      runbookFolderRequestSchema,
+      z.string().min(1),
+      z.number().int().nonnegative(),
+    ]),
+    response: z.strictObject({ data: z.string(), size: z.number().int().nonnegative() }),
+  },
   /**
    * A runbook's folder on the first mate's computer, made ready for the
    * window there to open: its path means nothing on another computer.

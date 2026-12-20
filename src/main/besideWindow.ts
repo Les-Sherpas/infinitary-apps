@@ -823,7 +823,7 @@ export class BesideWindow {
           get: () => presence.getStartAtLogin(),
           set: (enabled: boolean) => presence.setStartAtLogin(enabled),
         };
-        if (ask.set !== undefined) login.set(ask.set);
+        if (ask.set !== undefined) await login.set(ask.set);
         answer = { kind: "start-at-login", enabled: login.get() };
       } else if (ask.kind === "update")
         answer = { kind: "update", status: await this.ownUpdate(ask) };
