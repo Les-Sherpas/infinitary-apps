@@ -102,7 +102,11 @@ export type PlacedHost = {
    * is open.
    */
   adopt(taskId: string): Promise<void>;
-  /** These tasks' computer is in reach and caught up: their lanes go on, and a waiting start may start. */
+  /**
+   * These tasks' computer is in reach and caught up: their lanes go on, a
+   * waiting start may start, and a move to or off it that waited goes on.
+   * The list is empty when only such a move waited.
+   */
   caughtUp(taskIds: readonly string[]): void;
   /**
    * The task's conversation opened here, or its reopen there at a turn's

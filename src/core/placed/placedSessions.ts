@@ -1077,7 +1077,14 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         text: `${this.nameOf(deviceId)} is back. Its work on ${this.projectsOf(deviceId)} caught up.`,
       });
     }
-    if (ready.length > 0) this.host?.caughtUp(ready);
+    // A move to or off this computer that its pause held while it was not in
+    // reach (`pauseBlockers`) goes on now, not at the next shared tick: the
+    // sweep `caughtUp` asks drives it.
+    const moving = this.options.tasks.listWithComputerMove().some((record) => {
+      const move = record.shape?.computer_move;
+      return move?.phase === "waiting" && (move.to === deviceId || move.from === deviceId);
+    });
+    if (ready.length > 0 || moving) this.host?.caughtUp(ready);
     this.options.reachMoved?.();
   }
 

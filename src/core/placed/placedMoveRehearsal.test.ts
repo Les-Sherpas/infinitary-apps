@@ -45,7 +45,10 @@ afterEach(() => vi.unstubAllEnvs());
  * placedMoveLeftoverBranch.test.ts, so a move lands in that same clone: git
  * on both sides reads its address as the bare repository on disk.
  */
-async function startedHere(options: Parameters<typeof world>[1] = {}) {
+async function startedHere(
+  options: Parameters<typeof world>[1] = {},
+  { other = true }: { other?: boolean } = {},
+) {
   const project = await gitProject();
   const address = "https://github.com/examples/website.git";
   const config = join(scratchDir("moving-rehearsal-config-"), "gitconfig");
@@ -73,13 +76,16 @@ async function startedHere(options: Parameters<typeof world>[1] = {}) {
   writeFileSync(join(here, "footer.html"), "<footer>blue</footer>\n");
   const tip = await commit(here, "feat: a blue footer");
   writeFileSync(join(here, "notes.txt"), "still thinking\n");
-  await at.start("t-other", "Fix the header.", repo.id);
-  await expect.poll(() => home.tasks.get("t-other")?.activity).toBe("idle");
-  const clone = await git(at.folders("t-other").work, [
-    "rev-parse",
-    "--path-format=absolute",
-    "--git-common-dir",
-  ]);
+  let clone = "";
+  if (other) {
+    await at.start("t-other", "Fix the header.", repo.id);
+    await expect.poll(() => home.tasks.get("t-other")?.activity).toBe("idle");
+    clone = await git(at.folders("t-other").work, [
+      "rev-parse",
+      "--path-format=absolute",
+      "--git-common-dir",
+    ]);
+  }
   const ask = () => home.supervisor.moves.requestComputerMove("t-moving", at.deviceId, "captain");
   /** The task, its working copy here and its conversation, as they were before the ask. */
   const untouched = async () => {
@@ -142,6 +148,34 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     );
     await untouched();
     expect(existsSync(clone)).toBe(false);
+  });
+
+  it("moves once that computer is back when its pause held the move while it was out of reach", async () => {
+    // The bug this fixes: the rehearsal's answer can come back after that computer
+    // reconnects, so the safe pause finds it not in reach and holds the move; once it is
+    // back and caught up the move goes on, not at the shared tick a minute later.
+    // No task of its own runs there, so nothing of its own is released when it is back.
+    const { at, home, tip } = await startedHere({}, { other: false });
+    await home.drop();
+    await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
+    // As the ask leaves it, once its rehearsal passed.
+    home.tasks.placement.setComputerMove("t-moving", {
+      from: RUNS_ON_THIS_MAC,
+      to: at.deviceId,
+      by: "captain",
+      at: Date.now(),
+      phase: "waiting",
+    });
+    await home.supervisor.moves.driveComputerMoves();
+    expect(home.tasks.get("t-moving")?.shape?.computer_move?.phase).toBe("waiting");
+    expect(home.supervisor.sessions.conversationHeld("t-moving")).toBe(true);
+
+    await home.listen();
+    await expect
+      .poll(() => home.tasks.get("t-moving")?.shape?.computer_move, { timeout: 15_000 })
+      .toBeUndefined();
+    expect(home.tasks.get("t-moving")?.deviceId).toBe(at.deviceId);
+    expect(await git(at.folders("t-moving").work, ["rev-parse", "HEAD"])).toBe(tip);
   });
 
   it("moves to a computer on a build without the rehearsal as before, which checks at the landing", async () => {
