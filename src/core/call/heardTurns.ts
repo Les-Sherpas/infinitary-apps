@@ -13,8 +13,16 @@ type Turn = { who: Speaker; text: string; start: number; end: number; taken: boo
 /** Words of one speaker closer than this are one turn, even with the other's words between them. */
 const SAME_TURN_MS = 1_000;
 
-/** The captain stops no longer than this in the middle of one request. */
+/** A pause this long ends what the captain was saying, unless the voice invited them to go on. */
 export const MID_REQUEST_MS = 2_000;
+
+/**
+ * GPT-Live starts a reply to words it takes as finished within this long of
+ * their end: in recorded call replays, 95% of its turns after the captain's
+ * words started within 800 ms. A short sound it makes later in the captain's
+ * pause, such as "Mm.", replies to nothing; it invites them to go on.
+ */
+const REPLY_MS = 1_000;
 
 /** A voice turn this short, such as "mm-hmm" or "got it", never splits what the captain was saying. */
 const LISTENING_WORDS = 3;
@@ -55,24 +63,29 @@ export class HeardTurns {
 
   /**
    * The turns a request is made of, oldest first: back from the moment, past
-   * what the voice said since, and on through a listening sound the captain
+   * what the voice said since, and on through a short voice turn the captain
    * spoke on after or a question they were answering, to the last thing the
-   * voice told them.
+   * voice told them. A short turn the voice began as the captain stopped
+   * replies to them once they pause past `MID_REQUEST_MS`, as "Sure." replies
+   * to "Hang on a second."; one it began later in their pause, as "Mm.",
+   * invites them to go on, as a question does, whatever the pause.
    */
   private request(offset: number): Turn[] {
     const found: Turn[] = [];
-    let sound = false;
+    // The earliest short voice turn since the captain's words found last.
+    let sound: Turn | undefined;
     for (const turn of this.turns.toReversed()) {
       if (turn.start > offset) continue;
       if (turn.who === "captain") {
         if (turn.taken) break;
         const next = found[0];
-        if (next && sound && next.start - turn.end > MID_REQUEST_MS) break;
-        sound = false;
+        const replied = sound !== undefined && sound.start - turn.end < REPLY_MS;
+        if (next && replied && next.start - turn.end > MID_REQUEST_MS) break;
+        sound = undefined;
         if (turn.text.trim()) found.unshift(turn);
       } else if (found.length > 0 && !asks(turn.text)) {
         if (turn.text.trim().split(/\s+/).length > LISTENING_WORDS) break;
-        sound = true;
+        sound = turn;
       }
     }
     return found;
