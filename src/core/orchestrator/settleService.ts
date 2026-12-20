@@ -10,7 +10,7 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest } from "@shared/repos";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { ForgePull } from "../forge";
-import { currentChange } from "../storage/changeProjection";
+import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
@@ -552,6 +552,12 @@ export class SettleService {
       const other = await this.otherOpenChange(current, pull.number);
       const closes = this.closeDeclaredBy(current, pull);
       if (other !== undefined || !closes || this.closeWaits(current, "merge-pr")) {
+        // The app's own merge of this version already woke the crewmate
+        // once with what keeps the task open (#2127). Read again here, it
+        // is no merge made outside the app, and this wake would ask for a
+        // merge card that decides nothing.
+        if (appMergedAt(current, this.host.tasks.changesFor(taskId), pull.number, pull.headSha))
+          return true;
         const once = `external-merge:${pull.number}:${pull.headSha}`;
         if (!this.host.inbox.woken(taskId, once)) {
           // A merge card the card calls would refuse (INF-3799): the wake

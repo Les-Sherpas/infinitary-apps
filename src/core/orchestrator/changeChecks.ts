@@ -38,7 +38,7 @@ import {
 } from "../forge";
 import { unstepped } from "../freeze/passSteps";
 import { noteStep } from "../session/requestLimit";
-import { currentChange, MERGE_RESET } from "../storage/changeProjection";
+import { appMergedAt, currentChange, MERGE_RESET } from "../storage/changeProjection";
 import type { CiWatch, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import {
@@ -575,17 +575,25 @@ export class ChangeChecks {
         if (pull?.merged) {
           this.record(record.id, "merged");
           this.options.tasks.delivery.recordChangeEvidence(record.id, { headSha: pull.headSha });
+          const latest = this.options.tasks.get(record.id);
           return {
             text: contributesUpstream(record.delivery?.contribution)
               ? `The maintainers merged ${numberLabel(forge, pull.number)}. Update the contribution note without a merge action and report the confirmed outcome; continue any remaining work.`
-              : mergedWords(
-                  forge,
-                  pull,
-                  audience,
-                  closingApprovalOn(this.options.tasks.get(record.id)?.delivery, pull.number)
-                    ?.issuer,
-                  mergedStoryOf(this.options.tasks, record.id, forge, branch, pull),
-                ),
+              : latest &&
+                  appMergedAt(
+                    latest,
+                    this.options.tasks.changesFor(record.id),
+                    pull.number,
+                    pull.headSha,
+                  )
+                ? appMergedWords(forge, pull, audience)
+                : mergedWords(
+                    forge,
+                    pull,
+                    audience,
+                    closingApprovalOn(latest?.delivery, pull.number)?.issuer,
+                    mergedStoryOf(this.options.tasks, record.id, forge, branch, pull),
+                  ),
             recorded: true,
             merged: { pull, forge },
           };
@@ -1270,6 +1278,9 @@ function watchWords(
       ];
 }
 
+const MERGED_FOR_FIRSTMATE =
+  "Nothing is left to merge. Read the task's remaining work before closing it; a merged PR alone does not mean its work is complete.";
+
 /**
  * A reading that found the task's pull request merged outside the app, in
  * its reader's words (INF-3799). `closes`: the captain's kept approval
@@ -1286,7 +1297,7 @@ function mergedWords(
 ): string {
   const next =
     audience !== "crewmate"
-      ? "Nothing is left to merge. Read the task's remaining work before closing it; a merged PR alone does not mean its work is complete."
+      ? MERGED_FOR_FIRSTMATE
       : closes
         ? `Nothing is left to merge, and ${approvalOwner(closes)} kept merge approval already says this merge closes the task: put up no merge card. Finish any remaining work; once your turn ends with nothing else open on the task, the app closes it as merged.`
         : story && "refused" in story
@@ -1297,5 +1308,23 @@ function mergedWords(
     `${numberLabel(forge, pull.number)} was merged ${placeWords(forge)} outside the app${pull.mergedSha ? ` as ${pull.mergedSha}` : ""}.`,
     `head: ${pull.headSha}`,
     next,
+  ].join("\n");
+}
+
+/**
+ * A reading that found the task's pull request merged by the app itself at
+ * the version it read (outside issue #2127). That merge already woke the
+ * crewmate once, so the answer asks for no merge card, only the finished
+ * report that lets the first mate close the task.
+ */
+function appMergedWords(forge: Forge, pull: ForgePull, audience: Audience): string {
+  // i18n-exempt: the check_change answer served to the crewmate and the first mate
+  return [
+    "overall: merged",
+    `${numberLabel(forge, pull.number)} was merged ${placeWords(forge)} by the app${pull.mergedSha ? ` as ${pull.mergedSha}` : ""}.`,
+    `head: ${pull.headSha}`,
+    audience !== "crewmate"
+      ? MERGED_FOR_FIRSTMATE
+      : `Nothing is left to merge, and the app already merged this version: put up no merge card for it. Continue any remaining work; when all of it is done, ${appTool("report")} finished, and the first mate closes the task.`,
   ].join("\n");
 }

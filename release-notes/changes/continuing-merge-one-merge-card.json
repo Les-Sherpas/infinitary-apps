@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "continuing-merge-one-merge-card",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A merge that keeps its task open no longer brings a second merge card",
+      "body": "When you merge a change whose card says the task continues after the merge, its crewmate now finishes the rest of the work and reports it, with no second merge card for the pull request you already merged. Before, the app took its own merge for one made outside the app and asked the crewmate for another merge card, which merged nothing when clicked.",
+      "noPicture": "No view changes: an extra merge card no longer goes up after a merge that keeps the task open.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

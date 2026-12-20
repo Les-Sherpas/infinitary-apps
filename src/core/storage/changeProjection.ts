@@ -928,6 +928,31 @@ export function otherChangeRepoId(record: TaskRecord, number: number): string | 
   return review?.repoId && review.repoId !== record.repoId ? review.repoId : undefined;
 }
 
+/**
+ * Whether the app itself merged pull request `number` at version `head`
+ * (outside issue #2127): the task's change for that number, in the project
+ * the task reads it in, has a receipt that says it merged at that head,
+ * approved. A merge made where the project lives, or one that put in a push
+ * made after the approval, is not the app's; nor is a receipt an app older
+ * than `approved` wrote, which reads as a merge made outside the app.
+ */
+export function appMergedAt(
+  record: TaskRecord,
+  changes: readonly ChangeRecord[],
+  number: number,
+  head: string,
+): boolean {
+  const repoId = otherChangeRepoId(record, number) ?? record.repoId;
+  return changes.some(
+    (change) =>
+      change.handle?.number === number &&
+      change.repoId === repoId &&
+      change.receipt?.outcome === "merged" &&
+      change.receipt.approved === true &&
+      change.receipt.head === head,
+  );
+}
+
 function otherBranchOf(delivery: TaskDelivery, number: number): string {
   const review = reviewsOf(delivery)
     .filter((entry) => entry.number === number)
