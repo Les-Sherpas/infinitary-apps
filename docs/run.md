@@ -368,13 +368,26 @@ While the first mate is out of reach the window reads the command's own records 
   Before the stopped notice for a run its agent owes a start - a crash, an update's or a restart's exit 75, or a start that never welcomed the window - a window on a Mac asks launchd once, until a run welcomes it again, to start that run directly (`kickRunAgent`); a run that comes is waited for as any start, and where launchd ran nothing the notice says macOS never ran the first mate.
 - **A command that runs and does not answer** (INF-4622).
   A command that is alive but never opens its door, or welcomes the window and never answers its first asks, would otherwise leave the window waiting with no end and no word why; after an update a person saw no window at all, back when the window drew only after its first answers.
-  The run records the step it is on and when it began in `run.json`, starting at launch. Each `StartTimings` mark logs the **completed** step and moves the note to the **next** step, including settings and projects inside `startHomeRunbooks`.
-  The last core mark leaves the local connection opening. Only publishing the local door after binding the listener marks it open, not the total in the log.
-  After its initial wait to join, the window checks the same run once a second. While startup advances the notice names the step and shows time on it and in all. Quit remains available. It offers recovery after 30 seconds on one step or three minutes of startup, whichever comes first.
-  Once the door opened, a window still unable to join after its own thirty-second wait suggests checking local connections in security software. This is not a diagnosis of a firewall.
-  An older run without progress keeps the thirty-second wait past the initial wait to join. A welcome without answers still gets thirty seconds for its first asks (`BesideWindow.firstAnswers`).
-  Copy details copies the version, system, chip architecture, step, elapsed times and restart count in this window, plus the last 50 lines of `run.log` where available (at most the last 256 KiB). Check for private details before sharing. Report this problem opens a public GitHub problem form with the facts alone, no log; nothing posts until the person submits it.
-  After Restart it, if the replacement stalls on the same step, the notice says so and makes Start it here primary instead. An answer clears the restart history.
+  The run records the step it is on and when it began in `run.json`, starting at launch.
+  Each `StartTimings` mark logs the **completed** step and moves the note to the **next** step, including settings and projects inside `startHomeRunbooks`.
+  The last core mark leaves the local connection opening.
+  Only publishing the local door after binding the listener marks it open, not the total in the log.
+  After its initial wait to join, the window checks the same run once a second.
+  While startup advances the notice names the step and shows time on it and in all.
+  Quit remains available.
+  It offers recovery after 30 seconds on one step or three minutes of startup, whichever comes first.
+  After the door opens, the window waits quietly for up to thirty seconds to connect or reconnect.
+  Only a refused dial (`ECONNREFUSED`) at that run’s own door brings advice to check security software.
+  A listener that accepts the connection without answering gets the ordinary not-answering notice, without startup times.
+  This is not a diagnosis of a firewall.
+  An older run without progress keeps the thirty-second wait past the initial wait to join.
+  A welcome without answers still gets thirty seconds for its first asks (`BesideWindow.firstAnswers`).
+  Every not-answering notice offers Copy details and Report this problem, even without a recorded step.
+  Copy details copies the version, system, chip architecture, step if known, elapsed times and restart count in this window, plus the last 50 lines of `run.log` where available (at most the last 256 KiB).
+  Check for private details before sharing.
+  Report this problem opens a public GitHub problem form with the facts alone, no log; nothing posts until the person submits it.
+  After Restart it, if the replacement stalls on the same step, the notice says so and makes Start it here primary instead.
+  An answer clears the restart history.
   The wait for a welcome's answers belongs to the connection it came on, so the notice still comes when the command's records could not be read at the welcome and come back during the wait.
   The notice is about the run behind that connection, as its local door named it, so its buttons never end a run that took the folder since.
   A door from an earlier version names no run, so its notice names none: it offers no Restart it, and its Start it here stops nothing, so the app starting again finds the folder held and joins whichever run holds it again; its words say so, that Start it here connects to it again (`retries`).

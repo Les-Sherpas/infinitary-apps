@@ -319,8 +319,9 @@ test("a slow start shows the current step until the window connects", async () =
   const provider = await startMockProvider();
   try {
     const userDataDir = seededDataDir(provider);
-    const first = join(userDataDir, "before-core");
-    const last = join(userDataDir, "before-door");
+    const controls = scratchDir("infinitary-start-holds-");
+    const first = join(controls, "before-core");
+    const last = join(controls, "before-door");
     // e2e-fixture: input -- the built run holds both sides of core startup until released
     writeFileSync(first, "");
     // e2e-fixture: input -- keep the last step visible for a window reading
@@ -381,7 +382,14 @@ test("a window opened beside a command that does not answer draws under a notice
     try {
       const { page } = opened;
       await expectNotice(page, { state: "stopped", ending: "not-answering" });
-      await expect(noticeOver(page)).toContainText(m.commandNoticeUnreachable());
+      await expect(noticeOver(page)).not.toContainText(m.commandNoticeUnreachable());
+      await expect(noticeOver(page)).not.toContainText(m.commandNoticeStepConnected());
+      await expect(
+        noticeOver(page).getByRole("button", { name: m.commandNoticeCopy() }),
+      ).toBeVisible();
+      await expect(
+        noticeOver(page).getByRole("button", { name: m.commandNoticeReport() }),
+      ).toBeVisible();
       ran.child.kill("SIGCONT");
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);

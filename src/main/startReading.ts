@@ -28,7 +28,7 @@ export function startReading(
           : "moving";
   return {
     step: progress.step,
-    elapsed: Math.floor(elapsed / 1000),
+    elapsed: Math.floor((progress.step === "connected" ? Math.max(0, unanswered) : elapsed) / 1000),
     onStep: Math.floor(stepMs / 1000),
     phase,
     restarts,

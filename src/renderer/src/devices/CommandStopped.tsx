@@ -33,6 +33,7 @@ export function CommandStopped({
 }) {
   const restarts = notice.ending === "not-answering" && notice.byWindow === true;
   const start = notice.start;
+  const diagnostics = notice.ending === "not-answering";
   const [result, setResult] = useState<string>();
   const details = async (action: "copy" | "report") => {
     const ok = await window.infinitary.app.startDetails(action).catch(() => false);
@@ -139,7 +140,7 @@ export function CommandStopped({
           )}
           {COMMAND_NOTICE_WORDS.line(notice)}
         </p>
-        {start && (
+        {diagnostics && (
           <div
             style={{
               color: "var(--fg-3)",
@@ -161,7 +162,7 @@ export function CommandStopped({
           <Button variant="ghost" size="sm" onClick={onQuit}>
             {COMMAND_NOTICE_WORDS.quit}
           </Button>
-          {start && (
+          {diagnostics && (
             <>
               <Button variant="ghost" size="sm" onClick={() => void details("copy")}>
                 {m.commandNoticeCopy()}

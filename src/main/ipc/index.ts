@@ -396,12 +396,13 @@ export function registerIpc(options: IpcOptions): void {
   // The notice over a window whose command stopped (docs/run.md, "When the command stops").
   handleInvoke("inf:app:start-here", rendererSource, () => shell.startHere());
   handleInvoke("inf:app:start-details", rendererSource, async (_event, action) => {
-    const here = shell.thisMac();
-    if (here.role !== "home" || !here.command?.start) return false;
+    const details = shell.commandDetails();
+    if (!details) return false;
     const system = hostPlatform();
+    // i18n-exempt: OS identifiers in the technical report for maintainers
     const platform = system === "darwin" ? "macOS" : system === "win32" ? "Windows" : "Linux";
     const { facts, url } = startDetails(
-      here.command.start,
+      details,
       host.app.version,
       `${platform} ${hostSystemVersion() ?? ""}`,
       process.arch,

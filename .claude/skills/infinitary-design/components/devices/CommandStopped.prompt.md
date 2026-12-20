@@ -29,10 +29,17 @@ Quit closes this window's program and is always there, so the person is never he
 While the window waits for a stop or restart, Quit is the only button.
 
 **A slow start.**
-While the run reports progress, the title says the first mate is still starting. Above the advice show the step number and name, then the time on the step and the total in `--font-mono` at `--text-xs`. Update them in place without taking focus.
-Until one step lasts 30 seconds or the start lasts three minutes, offer no recovery. If the local connection opened but the window cannot reach it, suggest checking security software.
-If Restart it leads to another stall on the same step, say so. Put Start it here last and primary, with Restart it ghost before it.
-For a recorded step, follow Quit with Copy details and Report this problem, both ghost. Above them explain that the copied log can contain private details and the public GitHub draft omits it. Wrap buttons at the panel edge and scroll the panel when space runs out.
+While the run reports progress, the title says the first mate is still starting.
+Above the advice show the step number and name, then the time on the step and the total in `--font-mono` at `--text-xs`.
+Update them in place without taking focus.
+Until one step lasts 30 seconds or the start lasts three minutes, offer no recovery.
+Only when the local connection refuses a dial after startup, suggest checking security software.
+A silent listener gets the ordinary notice without startup lines; a brief reconnection shows nothing.
+If Restart it leads to another stall on the same step, say so.
+Put Start it here last and primary, with Restart it ghost before it.
+During startup and on every not-answering notice, follow Quit with Copy details and Report this problem, both ghost.
+Above them explain that the copied log can contain private details and the public GitHub draft omits it.
+Wrap buttons at the panel edge and scroll the panel when space runs out.
 
 **The keys.**
 Focus starts on Quit, the notice's first button, as the consent dialog starts on its first: Enter alone never starts a first mate here.

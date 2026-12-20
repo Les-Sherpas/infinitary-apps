@@ -1,6 +1,7 @@
+import type { HomeLink } from "@core/devices/homeLink";
 import { START_STEPS } from "@shared/startStep";
 import { expect, it } from "vitest";
-import { besideShell } from "../../tests/helpers/besideShell";
+import { besideShell, commandRun, JOINED, silentRun } from "../../tests/helpers/besideShell";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { stopEachTest } from "../../tests/helpers/shellStandIns";
 import { ownedRunOf } from "./runCommand";
@@ -109,4 +110,44 @@ it("checks the live step before restarting and recognizes the same stall in a di
         start: { phase: "stalled", restarts: 1, repeat: true },
       },
     });
+});
+
+// A short interruption after a welcome must not interrupt work or restart the window.
+it("keeps a connected run quiet while the same first mate reconnects", async () => {
+  const links: HomeLink[] = [];
+  const command = commandRun();
+  await command.open().settled();
+  const at = besideShell(command.doorDir, {
+    links,
+    records: {
+      running: true,
+      lastStop: null,
+      run: { ...JOINED, progress: { step: "connected", since: JOINED.startedAt } },
+    },
+  });
+  await at.start();
+  await command.stop();
+  await expect.poll(() => links[0]?.state().contact).toMatch(/^(lost|closed)$/);
+  expect(at.shell.thisMac()).not.toHaveProperty("command");
+  await command.open().settled();
+  await expect.poll(() => command.there.here, { timeout: 5000 }).toBe(2);
+  expect(at.restartWindows).not.toHaveBeenCalled();
+});
+
+// Support details must work even for a welcome from a version without startup progress.
+it("offers a report without inventing a step after a silent welcome", async () => {
+  const command = silentRun();
+  await command.open().settled();
+  const at = besideShell(command.doorDir, { readyMs: 2000, answerWaitMs: 200 });
+  await at.start();
+  await expect
+    .poll(() => at.shell.thisMac())
+    .toMatchObject({ command: { state: "stopped", ending: "not-answering" } });
+  const details = at.shell.commandDetails();
+  expect(details).toMatchObject({ phase: "not-answering", restarts: 0 });
+  if (!details) throw new Error("Missing silent run diagnostics");
+  const { facts, url } = startDetails(details, "0.8.19", "macOS 15", "arm64");
+  expect(facts).toContain("without a reply");
+  expect(facts).not.toContain("undefined");
+  expect(new URL(url).searchParams.get("what-happened")).toBe(facts);
 });

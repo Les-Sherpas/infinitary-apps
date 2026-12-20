@@ -75,11 +75,9 @@ const SHARED_OWN_LIST = contractChange("shared-own-list");
 const BESIDE_RUN_READ_MS = 1_000;
 
 /**
- * How long a command that runs gets to answer the window before the window
- * says it does not (INF-4622): its door never opened, or it welcomed the
- * window and never answered its first asks. Counted after the window's own
- * wait to join, so a first start that updates a large saved-data file has
- * time; the notice goes the moment the command answers.
+ * A recorded startup step gets this long from its own start. Otherwise the
+ * wait counts silence since trying to join or reconnect, or since a welcome
+ * whose first asks remain unanswered.
  */
 const ANSWER_WAIT_MS = 30_000;
 
@@ -436,6 +434,20 @@ export class BesideWindow {
   /** The notice over the window while its command is starting, silent or stopped. */
   notice(): CommandNotice | null {
     return this.shown;
+  }
+
+  commandDetails() {
+    if (this.shown?.ending !== "not-answering") return null;
+    if (this.shown.start) return this.shown.start;
+    const now = this.options.now();
+    const run = this.options.beside.status().run;
+    const step = sameRun(run, this.unansweredRun) ? run?.progress?.step : undefined;
+    return {
+      phase: "not-answering" as const,
+      step,
+      restarts: this.restarts,
+      elapsed: Math.max(0, Math.floor((now - (this.unansweredSince ?? now)) / 1000)),
+    };
   }
 
   dictationEnabled(): boolean {
@@ -1004,7 +1016,10 @@ export class BesideWindow {
     const run = status.run;
     const now = this.options.now();
     const start =
-      run && sameRun(run, this.unansweredRun) && !this.window.connection()
+      run &&
+      sameRun(run, this.unansweredRun) &&
+      !this.window.connection() &&
+      (run.progress?.step !== "connected" || sameRun(run, this.window.refusedRun()))
         ? startReading(
             run,
             now,
@@ -1410,7 +1425,8 @@ export class BesideWindow {
       const showRun =
         status.running === true &&
         since !== null &&
-        ((!open && status.run?.progress) || now() - since >= this.answerWaitMs()) &&
+        ((!open && status.run?.progress && status.run.progress.step !== "connected") ||
+          now() - since >= this.answerWaitMs()) &&
         (!open || (sameRun(this.unansweredRun, open.run) && sameRun(open.run, joinedRun(status))));
       if (showRun) this.restarting = false;
       this.show(
