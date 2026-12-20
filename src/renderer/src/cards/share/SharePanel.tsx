@@ -654,6 +654,9 @@ function PreviewFrame({
       srcDoc={srcdoc}
       style={{
         width: "100%",
+        // The hairline counts inside the full width, or the frame is 2px wider than the panel, which then scrolls
+        // sideways.
+        boxSizing: "border-box",
         height: height ?? "min(50dvh, calc(6 * var(--space-9)))",
         maxHeight: "min(50dvh, calc(6 * var(--space-9)))",
         // The panel scrolls as a whole; a column that shrank the frame would cut the page it shows.

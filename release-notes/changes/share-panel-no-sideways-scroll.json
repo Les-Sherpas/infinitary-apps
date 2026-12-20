@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "share-panel-no-sideways-scroll",
+      "kind": "fix",
+      "area": "cards",
+      "title": "The Share panel no longer scrolls sideways",
+      "body": "The page preview in a card's Share panel was a little wider than the panel, so the panel showed a sideways scroll bar under its buttons wherever scroll bars always show. The preview now fits, and the bar is gone.",
+      "noPicture": "Nothing new appears: the change is a scroll bar that no longer shows, and the panel otherwise looks the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
