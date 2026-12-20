@@ -194,7 +194,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         ...(c.members.size > STANDING_ROW_CAP ? { work_total: c.members.size } : {}),
         ...(c.asks.size > STANDING_ROW_CAP ? { open_ask_total: c.asks.size } : {}),
         ...(c.dependants.size > STANDING_ROW_CAP ? { blocks_total: c.dependants.size } : {}),
-        blocks: [...c.dependants].slice(0, STANDING_ROW_CAP),
+        blocks: [...c.dependants].sort().slice(0, STANDING_ROW_CAP),
         ...(last !== undefined ? { previous_inspection: new Date(last).toISOString() } : {}),
       },
     }));
