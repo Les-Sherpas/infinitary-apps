@@ -8,7 +8,7 @@ import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 import type { MergeReadings } from "./mergeReadings";
 
-export const MERGE_QUESTION_VERSION = "merge3";
+export const MERGE_QUESTION_VERSION = "merge4";
 export const MERGE_DECISION_DEADLINE_MS = 20_000;
 
 export type MergeDirection = Pick<
