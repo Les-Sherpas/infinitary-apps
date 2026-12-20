@@ -93845,68 +93845,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function keptChecks() {
     switch (currentLanguage()) {
       case "ar":
-        return `قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك فرد الطاقم مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.`;
+        return `قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك فرد الطاقم مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.`;
       case "de":
-        return `Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Crewmitglied erneut, außer die Aufgabe führt selbst zusammen; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.`;
+        return `Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Crewmitglied erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.`;
       case "es":
-        return `Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta; si no, la fusión se hace cuando se superen sus comprobaciones.`;
+        return `Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.`;
       case "fr":
-        return `Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ; sinon la fusion s’exécute quand ses vérifications réussissent.`;
+        return `Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.`;
       case "ja":
-        return `マージは待機中です：チェックがまだすべて合格していません。承認はそのまま残ります。修正で作業が変わる場合は、タスクが自動でマージするのでなければ担当の乗組員が改めて確認し、そうでなければチェックに合格した時点でマージが実行されます。`;
+        return `マージは待機中です：チェックがまだすべて合格していません。承認はそのまま残ります。修正で作業が変わる場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が改めて確認し、そうでなければチェックに合格した時点でマージが実行されます。`;
       case "ko":
-        return `병합이 기다려요: 검사가 아직 모두 통과하지 않았어요. 승인은 유지돼요. 수정으로 작업 내용이 바뀌면, 알아서 병합하는 작업이 아닌 한 선원이 다시 물어보고, 그렇지 않으면 검사를 통과할 때 병합해요.`;
+        return `병합이 기다려요: 검사가 아직 모두 통과하지 않았어요. 승인은 유지돼요. 수정으로 작업 내용이 바뀌면, 알아서 병합하는 작업이거나 상시 지침에 해당하지 않는 한 선원이 다시 물어보고, 그렇지 않으면 검사를 통과할 때 병합해요.`;
       case "pl":
-        return `Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, członek załogi zapyta cię ponownie, chyba że zadanie scala samodzielnie; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.`;
+        return `Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, członek załogi zapyta cię ponownie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.`;
       case "pt-BR":
-        return `Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria; caso contrário, a mesclagem acontece quando as verificações passarem.`;
+        return `Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, a mesclagem acontece quando as verificações passarem.`;
       case "ru":
-        return `Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, член экипажа спросит вас снова, если только задача не сливается сама; иначе слияние выполнится, когда проверки будут пройдены.`;
+        return `Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, член экипажа спросит вас снова, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе слияние выполнится, когда проверки будут пройдены.`;
       case "vi":
-        return `Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, thủy thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.`;
+        return `Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, thủy thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.`;
       case "zh-Hans":
-        return `你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并，否则它的船员会再问你一次；如果没有改变，检查通过后就会合并。`;
+        return `你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会再问你一次；如果没有改变，检查通过后就会合并。`;
       case "zh-Hant":
-        return `你的合併正在等待：檢查還沒有全部通過。你的核准會保留。如果修正改變了內容，除非任務會自行合併，否則船員會再問你一次；如果沒有改變，檢查通過後就會合併。`;
+        return `你的合併正在等待：檢查還沒有全部通過。你的核准會保留。如果修正改變了內容，除非任務會自行合併或你的某條長期指示適用，否則船員會再問你一次；如果沒有改變，檢查通過後就會合併。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéŕĝé ŵáîţš: ţĥé çĥéçķš ĥáṽé ñöţ áļļ þáššéð. Ýöûŕ áþþŕöṽáļ îš ķéþţ. Îƒ á ƒîẋ çĥáñĝéš ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ţĥé ɱéŕĝé ŕûñš ŵĥéñ îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéŕĝé ŵáîţš: ţĥé çĥéçķš ĥáṽé ñöţ áļļ þáššéð. Ýöûŕ áþþŕöṽáļ îš ķéþţ. Îƒ á ƒîẋ çĥáñĝéš ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ öŕ öñé öƒ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çöṽéŕš îţ; öţĥéŕŵîšé ţĥé ɱéŕĝé ŕûñš ŵĥéñ îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.‬`;
+        return `‮Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.‬`;
     }
-    return `Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.`;
+    return `Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.`;
   }
   function keptChecksFailed() {
     switch (currentLanguage()) {
       case "ar":
-        return `قرار الدمج ينتظر إصلاحًا: فشلت فحوصاته. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد نجاحها.`;
+        return `قرار الدمج ينتظر إصلاحًا: فشلت فحوصاته. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج بعد نجاحها.`;
       case "de":
-        return `Dein Zusammenführen wartet auf eine Korrektur: Die Überprüfungen sind fehlgeschlagen. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald sie erfolgreich sind.`;
+        return `Dein Zusammenführen wartet auf eine Korrektur: Die Überprüfungen sind fehlgeschlagen. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft dein Zusammenführen, sobald sie erfolgreich sind.`;
       case "es":
-        return `Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando se superen.`;
+        return `Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando se superen.`;
       case "fr":
-        return `Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès qu’elles réussissent.`;
+        return `Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès qu’elles réussissent.`;
       case "ja":
-        return `マージは修正待ちです：チェックに失敗しました。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければチェックに合格した時点でマージが実行されます。`;
+        return `マージは修正待ちです：チェックに失敗しました。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければチェックに合格した時点でマージが実行されます。`;
       case "ko":
-        return `병합이 수정을 기다려요: 검사가 실패했어요. 수정하면 새 버전에서 검사를 다시 해요. 작업 내용이 바뀌었다면, 알아서 병합하는 작업이 아닌 한 선원이 새 카드로 다시 물어보고, 그렇지 않으면 검사를 통과할 때 병합해요.`;
+        return `병합이 수정을 기다려요: 검사가 실패했어요. 수정하면 새 버전에서 검사를 다시 해요. 작업 내용이 바뀌었다면, 알아서 병합하는 작업이거나 상시 지침에 해당하지 않는 한 선원이 새 카드로 다시 물어보고, 그렇지 않으면 검사를 통과할 때 병합해요.`;
       case "pl":
-        return `Twoje scalenie czeka na poprawkę: kontrole niezaliczone. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy tylko będą zaliczone.`;
+        return `Twoje scalenie czeka na poprawkę: kontrole niezaliczone. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie twoje scalenie zostanie wykonane, gdy tylko będą zaliczone.`;
       case "pt-BR":
-        return `Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que elas passarem.`;
+        return `Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que elas passarem.`;
       case "ru":
-        return `Ваше слияние ждёт исправления: проверки не пройдены. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, как только они будут пройдены.`;
+        return `Ваше слияние ждёт исправления: проверки не пройдены. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе ваше слияние выполнится, как только они будут пройдены.`;
       case "vi":
-        return `Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy ngay khi các kiểm tra đạt.`;
+        return `Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp của bạn sẽ chạy ngay khi các kiểm tra đạt.`;
       case "zh-Hans":
-        return `你的合并在等待修复：检查未通过。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并，否则它的船员会用一张新卡片再问你一次；如果没有改变，检查通过后你的合并就会执行。`;
+        return `你的合并在等待修复：检查未通过。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会用一张新卡片再问你一次；如果没有改变，检查通过后你的合并就会执行。`;
       case "zh-Hant":
-        return `你的合併正在等待修正：檢查未通過。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併，否則船員會用新卡片再問你一次；如果沒有改變，檢查通過後就會合併。`;
+        return `你的合併正在等待修正：檢查未通過。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併或你的某條長期指示適用，否則船員會用新卡片再問你一次；如果沒有改變，檢查通過後就會合併。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéŕĝé ŵáîţš ƒöŕ á ƒîẋ: îţš çĥéçķš ƒáîļéð. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥéý þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéŕĝé ŵáîţš ƒöŕ á ƒîẋ: îţš çĥéçķš ƒáîļéð. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ öŕ öñé öƒ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çöṽéŕš îţ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥéý þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.‬`;
+        return `‮Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.‬`;
     }
-    return `Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.`;
+    return `Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.`;
   }
   function keptConflict() {
     switch (currentLanguage()) {
@@ -94074,6 +94074,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${approval}‮ ended: ‬${reason}‮. You decide on its new merge card.‬`;
     }
     return `${approval} ended: ${reason}. You decide on its new merge card.`;
+  }
+  function keptEndedChangedDirections(input2) {
+    const approval = input2.approval;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت ${approval}: ${reason}. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.`;
+      case "de":
+        return `${approval} ist beendet: ${reason}. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.`;
+      case "es":
+        return `${approval} terminó: ${reason}. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.`;
+      case "fr":
+        return `${approval} a pris fin : ${reason}. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.`;
+      case "ja":
+        return `${approval}は終了しました：${reason}。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。`;
+      case "ko":
+        return `${approval}이 끝났어요: ${reason}. 상시 지침 중 하나에 해당하지 않으면 새 병합 카드에서 직접 결정해요.`;
+      case "pl":
+        return `${approval} już nie obowiązuje: ${reason}. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.`;
+      case "pt-BR":
+        return `${approval} terminou: ${reason}. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.`;
+      case "ru":
+        return `${approval} больше не действует: ${reason}. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.`;
+      case "vi":
+        return `${approval} đã kết thúc: ${reason}. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.`;
+      case "zh-Hans":
+        return `${approval}已结束：${reason}。除非你的某条长期指示适用，新的合并卡片会询问你。`;
+      case "zh-Hant":
+        return `${approval}已結束：${reason}。除非你的某條長期指示適用，新的合併卡片會詢問你。`;
+      case "en-XA":
+        return `[${approval} éñðéð: ${reason}. Îţš ñéŵ ɱéŕĝé çáŕð ášķš ýöû ûñļéšš öñé öƒ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çöṽéŕš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${approval}‮ ended: ‬${reason}‮. Its new merge card asks you unless one of your standing directions covers it.‬`;
+    }
+    return `${approval} ended: ${reason}. Its new merge card asks you unless one of your standing directions covers it.`;
   }
   function keptEndedChangedSelf(input2) {
     const approval = input2.approval;
@@ -94448,35 +94483,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const hold = input2.hold;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر الدمج حاليًا: ${hold}، وفشلت فحوصاته. قرار الدمج محفوظ. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد أن يُغلق ذلك العمل وتنجح الفحوصات.`;
+        return `تعذّر الدمج حاليًا: ${hold}، وفشلت فحوصاته. قرار الدمج محفوظ. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج بعد أن يُغلق ذلك العمل وتنجح الفحوصات.`;
       case "de":
-        return `Noch kein Zusammenführen möglich: ${hold}, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.`;
+        return `Noch kein Zusammenführen möglich: ${hold}, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.`;
       case "es":
-        return `Todavía no se puede fusionar: ${hold}, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.`;
+        return `Todavía no se puede fusionar: ${hold}, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.`;
       case "fr":
-        return `Fusion impossible pour l’instant : ${hold}, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.`;
+        return `Fusion impossible pour l’instant : ${hold}, et ses vérifications ont échoué. Votre fusion est conservée. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon votre fusion s’exécute dès que ce travail est terminé et que les vérifications réussissent.`;
       case "ja":
-        return `まだマージできません：${hold}。チェックにも失敗しました。マージの承認はそのまま残ります。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければその作業が終了してチェックに合格した時点でマージが実行されます。`;
+        return `まだマージできません：${hold}。チェックにも失敗しました。マージの承認はそのまま残ります。修正で新しいバージョンができ、チェックもやり直します：作業が変わった場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当の乗組員が新しいカードで改めて確認し、変わらなければその作業が終了してチェックに合格した時点でマージが実行されます。`;
       case "ko":
-        return `아직 병합할 수 없어요: ${hold}. 검사도 실패했어요. 병합 승인은 유지돼요. 수정하면 새 버전에서 검사를 다시 해요. 작업 내용이 바뀌었다면, 알아서 병합하는 작업이 아닌 한 선원이 새 카드로 다시 물어보고, 그렇지 않으면 그 작업이 닫히고 검사를 통과할 때 병합해요.`;
+        return `아직 병합할 수 없어요: ${hold}. 검사도 실패했어요. 병합 승인은 유지돼요. 수정하면 새 버전에서 검사를 다시 해요. 작업 내용이 바뀌었다면, 알아서 병합하는 작업이거나 상시 지침에 해당하지 않는 한 선원이 새 카드로 다시 물어보고, 그렇지 않으면 그 작업이 닫히고 검사를 통과할 때 병합해요.`;
       case "pl":
-        return `Nie można jeszcze scalić: ${hold}, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.`;
+        return `Nie można jeszcze scalić: ${hold}, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.`;
       case "pt-BR":
-        return `Ainda não é possível mesclar: ${hold}, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.`;
+        return `Ainda não é possível mesclar: ${hold}, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.`;
       case "ru":
-        return `Пока нельзя слить: ${hold}, и проверки не пройдены. Ваше слияние сохранено. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, когда эта работа будет закрыта и проверки будут пройдены.`;
+        return `Пока нельзя слить: ${hold}, и проверки не пройдены. Ваше слияние сохранено. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе ваше слияние выполнится, когда эта работа будет закрыта и проверки будут пройдены.`;
       case "vi":
-        return `Chưa thể gộp: ${hold}, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.`;
+        return `Chưa thể gộp: ${hold}, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.`;
       case "zh-Hans":
-        return `暂时无法合并：${hold}，而且检查未通过。你的合并已保留。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并，否则它的船员会用一张新卡片再问你一次；如果没有改变，等那项工作关闭且检查通过后你的合并就会执行。`;
+        return `暂时无法合并：${hold}，而且检查未通过。你的合并已保留。修复会带来一个新版本和新的检查：如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的船员会用一张新卡片再问你一次；如果没有改变，等那项工作关闭且检查通过后你的合并就会执行。`;
       case "zh-Hant":
-        return `還不能合併：${hold}，而且檢查未通過。你的合併會保留。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併，否則船員會用新卡片再問你一次；如果沒有改變，等那項工作關閉、檢查也通過後就會合併。`;
+        return `還不能合併：${hold}，而且檢查未通過。你的合併會保留。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併或你的某條長期指示適用，否則船員會用新卡片再問你一次；如果沒有改變，等那項工作關閉、檢查也通過後就會合併。`;
       case "en-XA":
-        return `[Çáññöţ ɱéŕĝé ýéţ: ${hold}, áñð îţš çĥéçķš ƒáîļéð. Ýöûŕ ɱéŕĝé îš ķéþţ. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥáţ ŵöŕķ çļöšéš áñð ţĥé çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çáññöţ ɱéŕĝé ýéţ: ${hold}, áñð îţš çĥéçķš ƒáîļéð. Ýöûŕ ɱéŕĝé îš ķéþţ. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ öŕ öñé öƒ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çöṽéŕš îţ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥáţ ŵöŕķ çļöšéš áñð ţĥé çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Cannot merge yet: ‬${hold}‮, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.‬`;
+        return `‮Cannot merge yet: ‬${hold}‮, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once that work closes and the checks pass.‬`;
     }
-    return `Cannot merge yet: ${hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.`;
+    return `Cannot merge yet: ${hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once that work closes and the checks pass.`;
   }
   function keptOpenWorkParts(input2) {
     formatNumber(input2.count);
@@ -260907,6 +260942,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     keptEndedApprovalApp,
     keptEndedApprovalYours,
     keptEndedChanged,
+    keptEndedChangedDirections,
     keptEndedChangedSelf,
     keptEndedReasonAssessedChanged,
     keptEndedReasonAssessedFailed,
@@ -267892,6 +267928,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keptEndedApprovalApp": [],
     "keptEndedApprovalYours": [],
     "keptEndedChanged": ["approval", "reason"],
+    "keptEndedChangedDirections": ["approval", "reason"],
     "keptEndedChangedSelf": ["approval", "reason"],
     "keptEndedReasonAssessedChanged": [],
     "keptEndedReasonAssessedFailed": [],

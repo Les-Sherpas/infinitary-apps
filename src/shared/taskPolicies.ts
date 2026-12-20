@@ -52,6 +52,18 @@ export const effectiveTaskPoliciesSchema = z.object({
 });
 export type EffectiveTaskPolicies = z.infer<typeof effectiveTaskPoliciesSchema>;
 
+/**
+ * Whether the decision model's merge question decides a task's merges: the
+ * merge use is on and the task's autonomy comes from its project's setting.
+ * One reading for the merge card, the question's facts and a changed repair's end.
+ */
+export function mergeQuestionDecides(
+  policies: Pick<EffectiveTaskPolicies, "autonomy"> | null | undefined,
+  mergeUseOn: boolean,
+): boolean {
+  return mergeUseOn && policies?.autonomy.source === "project";
+}
+
 /** The one reading for tools, views, briefs and guards. Dispatch stamps are history. */
 export function effectiveTaskPolicies(
   record: PolicyRecord,

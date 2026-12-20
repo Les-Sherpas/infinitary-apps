@@ -2852,13 +2852,14 @@
     <string name="integrationsXSetupTitle">Connect X through an app of your own</string>
     <string name="integrationsXSetupTraining">X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider\'s own terms.</string>
     <string name="integrationsXSetupWhichApp">X app</string>
-    <string name="keptChecks">Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.</string>
-    <string name="keptChecksFailed">Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.</string>
+    <string name="keptChecks">Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.</string>
+    <string name="keptChecksFailed">Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.</string>
     <string name="keptConflict">Cannot merge yet: it conflicts with newer work in the project. Your merge is kept and runs once its crewmate has brought it up to date and its checks pass.</string>
     <string name="keptDraft">Cannot merge yet: its pull request is a draft. Your merge is kept and runs once it is ready for review.</string>
     <string name="keptEndedApprovalApp">The app\'s kept merge approval</string>
     <string name="keptEndedApprovalYours">Your kept merge approval</string>
     <string name="keptEndedChanged">%1$s ended: %2$s. You decide on its new merge card.</string>
+    <string name="keptEndedChangedDirections">%1$s ended: %2$s. Its new merge card asks you unless one of your standing directions covers it.</string>
     <string name="keptEndedChangedSelf">%1$s ended: %2$s. The task merges on its own, so the app approves its new merge card once its checks pass.</string>
     <string name="keptEndedReasonAssessedChanged">another crewmate found that its fix changed the approved work</string>
     <string name="keptEndedReasonAssessedFailed">another crewmate\'s check of its fix did not finish</string>
@@ -2870,7 +2871,7 @@
     <string name="keptHostRemoved">Cannot merge yet: %1$s removed this version from your project\'s merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.</string>
     <string name="keptOpenWork">Cannot merge yet: %1$s. Your merge is kept and runs once that work closes.</string>
     <string name="keptOpenWorkChecks">Cannot merge yet: %1$s, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.</string>
-    <string name="keptOpenWorkChecksFailed">Cannot merge yet: %1$s, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.</string>
+    <string name="keptOpenWorkChecksFailed">Cannot merge yet: %1$s, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once that work closes and the checks pass.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="one">its part %2$s is still open</item>
         <item quantity="other">its parts %2$s are still open</item>

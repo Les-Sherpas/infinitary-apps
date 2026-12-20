@@ -2469,13 +2469,14 @@
 "integrationsXSetupTitle" = "Połącz X przez własną aplikację";
 "integrationsXSetupTraining" = "X zabrania trenowania modelu bazowego na swoich postach. Na czym trenuje Twój dostawca AI, decydują jego własne warunki.";
 "integrationsXSetupWhichApp" = "Aplikacja X";
-"keptChecks" = "Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, członek załogi zapyta cię ponownie, chyba że zadanie scala samodzielnie; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.";
-"keptChecksFailed" = "Twoje scalenie czeka na poprawkę: kontrole niezaliczone. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy tylko będą zaliczone.";
+"keptChecks" = "Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, członek załogi zapyta cię ponownie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.";
+"keptChecksFailed" = "Twoje scalenie czeka na poprawkę: kontrole niezaliczone. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie twoje scalenie zostanie wykonane, gdy tylko będą zaliczone.";
 "keptConflict" = "Nie można jeszcze scalić: zmiana rozmija się z nowszą pracą w projekcie. Twoje scalenie jest zachowane i zostanie wykonane, gdy członek załogi zaktualizuje zmianę, a kontrole będą zaliczone.";
 "keptDraft" = "Nie można jeszcze scalić: pull request tej zmiany jest wersją roboczą. Twoje scalenie jest zachowane i zostanie wykonane, gdy pull request będzie gotowy do recenzji.";
 "keptEndedApprovalApp" = "Zachowane zatwierdzenie scalenia przez aplikację";
 "keptEndedApprovalYours" = "Twoje zachowane zatwierdzenie scalenia";
 "keptEndedChanged" = "%1$@ już nie obowiązuje: %2$@. Decydujesz na nowej karcie scalenia tej zmiany.";
+"keptEndedChangedDirections" = "%1$@ już nie obowiązuje: %2$@. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.";
 "keptEndedChangedSelf" = "%1$@ już nie obowiązuje: %2$@. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.";
 "keptEndedReasonAssessedChanged" = "inny członek załogi ustalił, że poprawka zmieniła zatwierdzoną pracę";
 "keptEndedReasonAssessedFailed" = "sprawdzenie poprawki przez innego członka załogi nie zostało ukończone";
@@ -2487,7 +2488,7 @@
 "keptHostRemoved" = "Nie można jeszcze scalić: serwis %1$@ usunął tę wersję z kolejki scalania twojego projektu bez scalenia. Twoje scalenie jest zachowane. Poprawiona wersja od członka załogi trafi do kolejki ponownie.";
 "keptOpenWork" = "Nie można jeszcze scalić: %1$@. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta.";
 "keptOpenWorkChecks" = "Nie można jeszcze scalić: %1$@, a nie wszystkie kontrole są zaliczone. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.";
-"keptOpenWorkChecksFailed" = "Nie można jeszcze scalić: %1$@, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.";
+"keptOpenWorkChecksFailed" = "Nie można jeszcze scalić: %1$@, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.";
 "keptOpenWorkUnnamed" = "najpierw czeka na zamknięcie innej pracy";
 "keptOpenWorkWaits" = "najpierw czeka na zamknięcie %1$@";
 "keptProtected" = "Nie można jeszcze scalić: serwis %1$@ blokuje zmianę do czasu wymaganej recenzji lub z powodu innej reguły gałęzi głównej. Twoje scalenie jest zachowane i zostanie wykonane, gdy serwis %1$@ na nie pozwoli.";

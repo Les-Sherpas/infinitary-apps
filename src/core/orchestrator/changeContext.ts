@@ -76,6 +76,13 @@ export type ChangeDeliveryOptions = {
    * Read late, since the kept approval is built after the owners that use it.
    */
   guidanceChangedWork?: (taskId: string) => void;
+  /**
+   * Whether the decision model's merge question is on now, which decides who
+   * takes a new merge card after a repair changed the approved work
+   * (`changedWorkDecider`). Read late, since the crew is built after the owners
+   * that use it; absent, it reads as off.
+   */
+  mergeQuestionOn?: () => boolean;
   /** The forge for a task's repository (`createForgeResolver` in `src/core/forge/`). */
   forgeFor: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
   now?: () => number;

@@ -41,6 +41,19 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the app approved, so the app's kept merge approval ended. This task merges on its own, so the app approves your new merge card once its checks pass, unless that card asks the captain first. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the approved version; do not declare the repair again.",
     },
     {
+      name: "changed work on a project the merge question decides (INF-15301)",
+      wake: {
+        facts: {
+          kind: "repair-assessed",
+          head: "4be7c1d90a2f",
+          verdict: "changed-work",
+          directionsDecide: true,
+        },
+      },
+      words:
+        "An independent assessment of your repair at 4be7c1d90a2f found that your repair changed the work the captain approved, so the captain's kept merge approval ended. The captain's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain. Drive the checks green on the change as it is now and put up a new merge card that says what changed from the version they approved; do not declare the repair again.",
+    },
+    {
       name: "unknown",
       wake: { facts: { kind: "repair-assessed", head: "4be7c1d90a2f", verdict: "unknown" } },
       words:

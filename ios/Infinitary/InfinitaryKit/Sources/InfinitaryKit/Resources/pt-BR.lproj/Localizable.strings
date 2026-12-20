@@ -2469,13 +2469,14 @@
 "integrationsXSetupTitle" = "Conectar o X por um app seu";
 "integrationsXSetupTraining" = "O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.";
 "integrationsXSetupWhichApp" = "App do X";
-"keptChecks" = "Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria; caso contrário, a mesclagem acontece quando as verificações passarem.";
-"keptChecksFailed" = "Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que elas passarem.";
+"keptChecks" = "Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, a mesclagem acontece quando as verificações passarem.";
+"keptChecksFailed" = "Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que elas passarem.";
 "keptConflict" = "Ainda não é possível mesclar: há trabalho mais recente no projeto que não combina com ela. Sua mesclagem está guardada e acontece assim que o tripulante a atualizar e as verificações passarem.";
 "keptDraft" = "Ainda não é possível mesclar: a solicitação de pull é um rascunho. Sua mesclagem está guardada e acontece assim que ela estiver pronta para revisão.";
 "keptEndedApprovalApp" = "A aprovação de mesclagem guardada do app";
 "keptEndedApprovalYours" = "Sua aprovação de mesclagem guardada";
 "keptEndedChanged" = "%1$@ terminou: %2$@. Você decide no novo cartão de mesclagem.";
+"keptEndedChangedDirections" = "%1$@ terminou: %2$@. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.";
 "keptEndedChangedSelf" = "%1$@ terminou: %2$@. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.";
 "keptEndedReasonAssessedChanged" = "outro tripulante concluiu que a correção mudou o trabalho aprovado";
 "keptEndedReasonAssessedFailed" = "a conferência da correção por outro tripulante não terminou";
@@ -2487,7 +2488,7 @@
 "keptHostRemoved" = "Ainda não é possível mesclar: o %1$@ tirou esta versão da fila de mesclagem do seu projeto sem mesclá-la. Sua mesclagem está guardada. Uma versão corrigida pelo tripulante volta para a fila.";
 "keptOpenWork" = "Ainda não é possível mesclar: %1$@. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado.";
 "keptOpenWorkChecks" = "Ainda não é possível mesclar: %1$@, e nem todas as verificações passaram. Sua mesclagem está guardada e acontece assim que esse trabalho for encerrado e as verificações passarem.";
-"keptOpenWorkChecksFailed" = "Ainda não é possível mesclar: %1$@, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.";
+"keptOpenWorkChecksFailed" = "Ainda não é possível mesclar: %1$@, e as verificações falharam. Sua mesclagem está guardada. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, sua mesclagem acontece assim que esse trabalho for encerrado e as verificações passarem.";
 "keptOpenWorkUnnamed" = "ela aguarda primeiro o encerramento de outro trabalho";
 "keptOpenWorkWaits" = "ela aguarda primeiro o encerramento de %1$@";
 "keptProtected" = "Ainda não é possível mesclar: o %1$@ a retém por uma revisão obrigatória ou outra regra do branch principal. Sua mesclagem está guardada e acontece assim que o %1$@ permitir.";

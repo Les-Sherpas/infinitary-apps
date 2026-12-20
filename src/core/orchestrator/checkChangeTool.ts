@@ -461,6 +461,7 @@ export class CheckChangeTool {
         this.context.now(),
         target ? this.options.repos.get(target.repoId)?.batch : undefined,
         atTarget && sameCareful,
+        this.options.mergeQuestionOn?.() === true,
       );
       if (!declaration.read) return [declared, declaration.text].filter(Boolean).join("\n");
       declared = [declared, declaration.text].filter(Boolean).join("\n");

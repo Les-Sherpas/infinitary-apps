@@ -25,6 +25,7 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
+import { mergeQuestionDecides } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,
   MERGE_NOT_NOW_WORDS,
@@ -1184,12 +1185,12 @@ export class CrewmateCards {
       if (
         !current ||
         !declaredMerge ||
-        !owner?.enabled() ||
+        !owner ||
+        !mergeQuestionDecides(this.options.tasks.policiesOf(current), owner.enabled()) ||
         declaredMerge.asksFirst ||
         (!declaredMerge.review && mergeHandoff(current.delivery)) ||
         mergeHold(current.delivery) ||
-        (declaredMerge.review && this.mergeReviewOf(task.id, declaredMerge.review)?.skips) ||
-        this.options.tasks.policiesOf(current)?.autonomy.source !== "project"
+        (declaredMerge.review && this.mergeReviewOf(task.id, declaredMerge.review)?.skips)
       )
         return publish(checked, risk);
       return owner
