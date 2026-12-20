@@ -1633,7 +1633,7 @@ Task Details show the chosen computer and a brief reason, or a waiting task's wa
 A computer refused for an inherited system or chip reads what it runs and what the task was held to, such as "Mac mini: Intel, while this task was held to Apple silicon, inherited from this computer."
 Settings, Devices names each computer's chip on its row, from what it said at pairing (`chipWords`, `src/shared/deviceNames.ts`).
 `TaskDetail.placement` carries the bounded snapshot.
-`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention, until a Not now clears the commitment (above).
+`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention, until a Not now or a start that prepared nothing clears the commitment (above, "Automatic starts").
 Live resource refreshes still write no task, database or panel-store history.
 No live migration, automatic sign-ins, enforcement, GPU admission or continuous history is introduced.
 

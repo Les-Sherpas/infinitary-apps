@@ -528,15 +528,6 @@ describe("Automatic on a Windows home with a Windows PC that runs work", () => {
   });
 });
 
-/**
- * INF-9381: alpha 126's Windows check waited three minutes for a task to
- * start on a fresh Windows 11 PC, told each minute that the PC had no spare
- * processing capacity. Its logged readings (windows.yml run 47522811338)
- * show why: with no task active and no screen reading, each start read a
- * quarter-second window, which read no idle processor while Automatic's own
- * probes ran in it, and nearly none in a burst as the task was created, while
- * the two-second reading after each read a third or more idle.
- */
 // INF-16076's approved plan, part failed-start-frees-place: a start refused
 // before it prepared anything no longer binds the next start to that PC.
 describe("Automatic after a start that failed on the PC it chose", () => {
@@ -664,6 +655,15 @@ describe("Automatic after a start that failed on the PC it chose", () => {
   });
 });
 
+/**
+ * INF-9381: alpha 126's Windows check waited three minutes for a task to
+ * start on a fresh Windows 11 PC, told each minute that the PC had no spare
+ * processing capacity. Its logged readings (windows.yml run 47522811338)
+ * show why: with no task active and no screen reading, each start read a
+ * quarter-second window, which read no idle processor while Automatic's own
+ * probes ran in it, and nearly none in a burst as the task was created, while
+ * the two-second reading after each read a third or more idle.
+ */
 describe("Automatic's reading of a fresh Windows 11 PC", () => {
   beforeEach(() => {
     vi.useFakeTimers({ now: new Date("2026-12-05T13:54:27Z") });
