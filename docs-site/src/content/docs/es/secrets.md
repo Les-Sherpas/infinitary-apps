@@ -126,11 +126,11 @@ La tarjeta dice exactamente qué lo recibiría:
 Luego elige:
 
 - **Solo esta vez** da el secreto solo a esta ejecución.
-- **Permitir para esta tarea** lo da a esta ejecución, y deja que el mismo programa, como python3, vuelva a usar el mismo secreto en esa tarea con cualquier argumento o script.
+- **Permitir para esta tarea** lo da a esta ejecución, y deja que cualquier programa de esa tarea vuelva a usar los mismos secretos hasta que la tarea se cierre, con cualquier argumento o script.
   Dura hasta que la tarea se cierra, Infinitary se reinicia, reemplazas el secreto o pulsas **Terminar acceso** en la fila del secreto en Configuración → Secretos.
   Solo se ofrece para la tarea de un tripulante, y nunca para un secreto configurado para preguntar cada vez.
-  También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de un mismo script en una tarea te pregunte una sola vez.
-  Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de ese programa desde esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
+  También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de una tarea te pregunte una sola vez.
+  Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
 - **Permitir siempre** lo da a esta ejecución y pone cada secreto de la tarjeta en [Siempre permitida](#always-allowed): cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración.
   Solo se ofrece en Infinitary en la computadora donde vive tu primer oficial.
 - **Ahora no** lo rechaza, y la próxima ejecución vuelve a preguntar.

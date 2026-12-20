@@ -126,11 +126,11 @@ Die Karte sagt genau, was es erhalten würde:
 Wähl dann:
 
 - **Nur dieses Mal** gibt das Geheimnis nur diesem Lauf.
-- **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt dasselbe Programm, etwa python3, dasselbe Geheimnis für diese Aufgabe erneut nutzen, mit beliebigen Argumenten oder Skripten.
+- **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt jedes Programm in dieser Aufgabe dieselben Geheimnisse erneut nutzen, bis die Aufgabe endet, mit beliebigen Argumenten oder Skripten.
   Das gilt, bis die Aufgabe geschlossen wird, Infinitary neu startet, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
   Es wird nur für die Aufgabe eines Crewmitglieds angeboten und nie für ein Geheimnis, das jedes Mal fragen soll.
-  Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen eines Skripts in einer Aufgabe dich nur einmal fragt.
-  Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieses Programms aus dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
+  Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen einer Aufgabe dich nur einmal fragt.
+  Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
 - **Immer erlauben** gibt es diesem Lauf und setzt jedes Geheimnis auf der Karte auf [Immer erlaubt](#always-allowed): jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest.
   Es wird nur in Infinitary auf dem Computer angeboten, auf dem dein erster Offizier lebt.
 - **Nicht jetzt** lehnt ab, und der nächste Lauf fragt erneut.

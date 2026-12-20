@@ -1,5 +1,5 @@
 import { realpathSync } from "node:fs";
-import { chmod, copyFile, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import {
@@ -24,11 +24,13 @@ import { SecretsSettings } from "./settings";
 // Intent: INF-10598's approved plan, part 1, for the outside request #532
 // (asked again and again for the same secret while one task runs, on a Mac
 // and a Linux computer that run work): Allow for this task covers a task's
-// later runs of the same program with the same secrets on the computer that
-// runs work it was pressed for, with no card, passing every saved rule first
-// and running in place so the files beside a script load; another program,
-// secret, task or computer, a closed task and a restarted home each ask; and
-// a computer without the contract change keeps today's card. The home's
+// later runs with the same secrets on the computer that runs work it was
+// pressed for, with no card, passing every saved rule first and running in
+// place so the files beside a script load; another secret, task or computer,
+// a closed task and a restarted home each ask; and a computer without the
+// contract change keeps today's card. Since INF-15946's approved plan, part 2,
+// which the captain asked for, any program in the task is covered, not only
+// the program that first ran. The home's
 // Secrets and the work computer's command are the real owners, joined by the
 // work requests they would send; custody and the home's confirmation are
 // stand-ins, and each program is a real /bin/sh run.
@@ -241,7 +243,7 @@ async function allowForTask(
 
 describe("Allow for this task on a computer that runs work", () => {
   it(
-    "covers that task's later runs of the program there with no card, in place, and names the computer",
+    "covers that task's later runs of any program there with no card, in place, and names the computer",
     BUDGET,
     async () => {
       const h = home();
@@ -254,13 +256,15 @@ describe("Allow for this task on a computer that runs work", () => {
       const card = h.cards.at(-1);
       expect(card?.actions.map((action) => action.label)).toContain(SECRETS_WORDS.task);
       // The line beside the button says the yes covers that computer only.
-      expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.taskOn(SH, false, BUILD_MAC.label));
+      expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.taskOn(false, BUILD_MAC.label));
       await h.click(SECRETS_WORDS.task);
       expect(h.confirms()).toBe(1);
       await h.settled(asked.request);
 
       const cards = h.cards.length;
-      const again = await there.inject(f.use("again", ["/bin/sh", "check.sh", "--other"]));
+      // Another program than the card's: /bin/bash, not the program behind /bin/sh.
+      expect(basename(realpathSync("/bin/bash"))).not.toBe(SH);
+      const again = await there.inject(f.use("again", ["/bin/bash", "check.sh", "--other"]));
       await h.settled(again.request);
       expect(h.cards).toHaveLength(cards);
       expect(h.confirms()).toBe(1);
@@ -333,12 +337,16 @@ describe("Allow for this task on a computer that runs work", () => {
       await allowForTask(h, there, f);
       expect(await there.check({ cwd, argv, env })).toMatchObject({ decision: "allow" });
       const other = f.use("env", ["/usr/bin/env", "true"]);
-      expect(await there.check({ cwd, argv: other.argv, env })).toMatchObject({ decision: "ask" });
+      expect(await there.check({ cwd, argv: other.argv, env })).toMatchObject({
+        decision: "allow",
+      });
+      const elsewhere = workComputer(h, BUILD_MAC, OTHER_TASK);
+      expect(await elsewhere.check({ cwd, argv, env })).toMatchObject({ decision: "ask" });
     },
   );
 
   it(
-    "asks again for another program, secret, task or computer, and for a run here",
+    "asks again for another secret, task or computer, and for a run here, but not for another program",
     BUDGET,
     async () => {
       const h = home();
@@ -350,7 +358,9 @@ describe("Allow for this task on a computer that runs work", () => {
 
       const waits = async (command: SecretUsesThere, use: ReturnType<typeof f.use>) =>
         expect((await command.inject(use)).state).toBe("waiting");
-      await waits(there, f.use("program", ["/usr/bin/env", "true"]));
+      const program = await there.inject(f.use("program", ["/usr/bin/env", "true"]));
+      await h.settled(program.request);
+      expect(await h.state(program.request)).toBe("completed");
       await waits(there, f.use("secret", ["/bin/sh", "upload.sh"], "other-key"));
       await waits(workComputer(h, BUILD_MAC, OTHER_TASK), f.use("task", ["/bin/sh", "upload.sh"]));
       await waits(workComputer(h, LINUX_BOX), f.use("computer", ["/bin/sh", "upload.sh"]));
@@ -454,13 +464,14 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  it("asks again when the program at the same path there has other content", BUDGET, async () => {
+  it("covers the program at the same path there with other content too, as it binds no program", BUDGET, async () => {
     const h = home();
     await h.settings.put(secret("deploy-key", "Deploy key"));
     const f = await folder();
-    // A binary the task's own folder holds, so it is the program that runs.
+    // A program the task's own folder holds, so it is the program that runs; a script, since a
+    // copied system binary loses its signature and macOS kills it.
     const program = join(f.cwd, "tool");
-    await copyFile(realpathSync("/usr/bin/true"), program);
+    await writeFile(program, "#!/bin/sh\nexit 0\n");
     await chmod(program, 0o755);
     const there = workComputer(h, BUILD_MAC);
     const asked = await there.inject(f.use("first", [program]));
@@ -469,10 +480,12 @@ describe("Allow for this task on a computer that runs work", () => {
     expect(
       await there.check({ cwd: f.cwd, argv: [program], env: { KEY: "deploy-key" } }),
     ).toMatchObject({ decision: "allow" });
-    await rm(program);
-    await copyFile(realpathSync("/usr/bin/false"), program);
-    await chmod(program, 0o755);
-    expect((await there.inject(f.use("other-content", [program]))).state).toBe("waiting");
+    await writeFile(program, "#!/bin/sh\n: other content\nexit 0\n");
+    const cards = h.cards.length;
+    const other = await there.inject(f.use("other-content", [program]));
+    await h.settled(other.request);
+    expect(h.cards).toHaveLength(cards);
+    expect(h.confirms()).toBe(1);
   });
 
   it(

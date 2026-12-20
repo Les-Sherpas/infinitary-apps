@@ -647,7 +647,7 @@ export class SecretsSettings {
       reads: owner.protected.readPermissions(),
       allowances: owner.protected.taskAllowances().map((kept) => ({
         id: kept.id,
-        program: secretProgramName(kept.program.path),
+        program: secretProgramName(kept.program),
         secrets: kept.secrets.map((secret) => secret.ref),
         task: this.options.taskTitle?.(kept.task) ?? kept.task,
         ...(kept.computer ? { computer: kept.computer.label } : {}),

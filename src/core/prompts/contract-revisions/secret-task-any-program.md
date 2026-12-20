@@ -1,0 +1,16 @@
+# A task's allowance is the yes for its keys' own use inside that task
+
+The captain asked that Allow for this task cover anything within the task, not only the program that first ran (`docs/secrets.md`, "Allow for this task").
+A task's allowance now binds the task, the computer and each secret's exact record, and no program.
+The crew's validation rule (`RIGOR_SAFETY`) now says what that allowance covers: when Secrets' check answers that this task's allowance covers the run, that allowance is the same yes as the Always allowed setting's, for those keys' own use and spending, inside this task, so the crewmate raises no card for that, while a send, deploy, publication, real data or anything others can see keeps its own consent.
+Its homes: the rule in `RIGOR_SAFETY`; Secrets' check answer names the allowance and the same limit (`allowedBy: "task"`, `SECRETS_CHECK_WORDS.allowedByTask`). A crewmate on a computer that runs work hears a plain allow, as before, and asks the check's yes on its own card.
+The first mate's fixed context is unchanged: every line is served to crewmates only.
+
+The altered served sentences, from `node scripts/served-sentences.ts`:
+
+Crewmate, removed or altered sentences: 1, in `RIGOR_SAFETY`, kept with its meaning widened by the new clause.
+
+- Before: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
+- After: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, and when it answers that this task's allowance covers the run, that allowance is the same yes inside this task, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
+
+First mate, removed or altered sentences: 0.

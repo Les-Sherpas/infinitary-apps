@@ -126,11 +126,11 @@ O cartão diz exatamente o que o receberia:
 Depois escolha:
 
 - **Só desta vez** dá o segredo só para esta execução.
-- **Permitir nesta tarefa** dá o segredo para esta execução e deixa o mesmo programa, como o python3, usar o mesmo segredo de novo nessa tarefa, com quaisquer argumentos ou script.
+- **Permitir nesta tarefa** dá o segredo para esta execução e deixa qualquer programa dessa tarefa usar os mesmos segredos de novo até a tarefa fechar, com quaisquer argumentos ou script.
   Isso vale até a tarefa fechar, o Infinitary reiniciar, você substituir o segredo ou clicar em **Encerrar acesso** na linha do segredo em Ajustes → Segredos.
   Só aparece para a tarefa de um tripulante, e nunca para um segredo configurado para perguntar toda vez.
-  Você também pode escolhê-lo em um celular, Mac ou PC com Windows que aprova usos de segredos, para que uma série de execuções de um mesmo script numa tarefa pergunte a você uma vez só.
-  Quando o programa roda em outro computador que executa trabalho, vale só para as execuções desse programa a partir dessa tarefa nesse computador, e a linha ao lado do botão diz o nome do computador.
+  Você também pode escolhê-lo em um celular, Mac ou PC com Windows que aprova usos de segredos, para que uma série de execuções de uma tarefa pergunte a você uma vez só.
+  Quando o programa roda em outro computador que executa trabalho, vale só para as execuções dessa tarefa nesse computador, e a linha ao lado do botão diz o nome do computador.
 - **Sempre permitir** dá o segredo para esta execução e coloca cada segredo do cartão em [Sempre permitida](#always-allowed): qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes.
   Só aparece no Infinitary do computador onde seu imediato mora.
 - **Agora não** recusa, e a próxima execução pergunta de novo.

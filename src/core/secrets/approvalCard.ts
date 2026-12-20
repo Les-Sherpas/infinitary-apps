@@ -6,7 +6,6 @@ import {
   SECRET_ROWS_WORDS,
   SECRETS_WORDS,
   type SecretsView,
-  secretProgramName,
   secretRowField,
 } from "@shared/secrets";
 import { escapeCardText } from "../orchestrator/cardText";
@@ -36,12 +35,8 @@ type ProgramRun = {
   computer?: string;
 };
 
-/**
- * Who asks and what runs, beside the use: the task's own title when a task
- * asked. `runner` is the program a task allowance would name: a script's
- * interpreter, or the program itself.
- */
-export type SecretAsk = { task: string | null; run: SecretRun; runner?: string };
+/** Who asks and what runs, beside the use: the task's own title when a task asked. */
+export type SecretAsk = { task: string | null; run: SecretRun };
 
 /** The use's own secrets as prepared, then every other saved one, so the card names each as Settings does (`secretNames.secretName`). */
 /**
@@ -315,7 +310,6 @@ export function secretApprovalBody(
     // Each check reads as words; a path inside one wraps anywhere.
     ...use.facts.map((fact) => row(fact.name, text(fact.value))),
   ].join("");
-  const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = offersLasting(confirms);
   const offersAlways = lasting && !use.shortReadEligible && always;
   const choices = [
@@ -323,7 +317,7 @@ export function secretApprovalBody(
     forTask && run.kind === "program"
       ? choice(
           SECRETS_WORDS.task,
-          run.computer ? words.taskOn(runner, many, run.computer) : words.task(runner, many),
+          run.computer ? words.taskOn(many, run.computer) : words.task(many),
           "task",
         )
       : "",
@@ -400,7 +394,6 @@ export function secretAskOf(
       task,
       operation: script.operation,
       operations: script.operations,
-      runner: (script.facts.interpreter ?? script.facts.executable).path,
       run: {
         kind: "program",
         program: script.facts.executable.path,

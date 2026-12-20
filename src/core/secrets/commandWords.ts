@@ -85,6 +85,14 @@ export const SECRETS_CHECK_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   allowedBySetting:
     "This run passed every check, and the captain set every secret it names to Always allowed: inject runs it without a card, where it is. That setting is the captain's yes to using these keys and spending on them; a send, deploy, publish, real data or anything others can see still needs its own consent.",
+  /**
+   * Instead of `decision.allow` when the asking task's allowance covers the
+   * run (docs/secrets.md, "Allow for this task"): the same yes as the
+   * setting's, inside this task.
+   */
+  // i18n-exempt: served to the asking agent, which reads English
+  allowedByTask:
+    "This run passed every check, and the captain pressed Allow for this task for every secret it names: inject runs it without a card, where it is. That allowance is the captain's yes to using these keys and spending on them inside this task; a send, deploy, publish, real data or anything others can see still needs its own consent.",
   /** Beside an inject that answered unavailable because no allow can be carried out here. */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so this run cannot be allowed. ${REPORT_IT}`,
@@ -151,7 +159,7 @@ export const SECRETS_COPY_WORDS = {
     "Only the search path, home folder, user name, language, time zone, temporary folder, terminal and the app's git folder reach the run, with Windows' own folders on a Windows PC; your shell's other variables never do.",
   // i18n-exempt: served to the asking agent, which reads English
   firstInPlace:
-    "If the captain presses Allow for this task on its card, this run and the task's later runs of this program start where they are, beside their files.",
+    "If the captain presses Allow for this task on its card, this run and the task's later runs with these secrets, of any program, start where they are, beside their files.",
 } as const;
 
 export function checkWords(check: UseCheck): string {
@@ -159,7 +167,9 @@ export function checkWords(check: UseCheck): string {
   const words =
     check.allowedBy === "setting"
       ? SECRETS_CHECK_WORDS.allowedBySetting
-      : SECRETS_CHECK_WORDS.decision[check.decision];
+      : check.allowedBy === "task"
+        ? SECRETS_CHECK_WORDS.allowedByTask
+        : SECRETS_CHECK_WORDS.decision[check.decision];
   if (check.decision === "never") return words;
   return [
     words,

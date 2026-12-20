@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Секрет";
 "secretsApprovalSecrets" = "Секреты";
 "secretsApprovalSends" = "Куда отправляет";
-"secretsApprovalTaskMany" = "Программа %1$@ с этими секретами, выполняющая любой скрипт";
-"secretsApprovalTaskManyOn" = "Программа %2$@ на компьютере %1$@ с этими секретами, выполняющая любой скрипт";
-"secretsApprovalTaskOne" = "Программа %1$@ с этим секретом, выполняющая любой скрипт";
-"secretsApprovalTaskOneOn" = "Программа %2$@ на компьютере %1$@ с этим секретом, выполняющая любой скрипт";
+"secretsApprovalTaskMany" = "Любая программа в этой задаче с этими секретами, пока задача не закроется";
+"secretsApprovalTaskManyOn" = "Любая программа в этой задаче на компьютере %1$@ с этими секретами, пока задача не закроется";
+"secretsApprovalTaskOne" = "Любая программа в этой задаче с этим секретом, пока задача не закроется";
+"secretsApprovalTaskOneOn" = "Любая программа в этой задаче на компьютере %1$@ с этим секретом, пока задача не закроется";
 "secretsApprovalTitleApp" = "Передать %1$@ приложению Infinitary?";
 "secretsApprovalTitleProgram" = "Передать %2$@ программе %1$@?";
 "secretsApprovalTitleProgramOne" = "Передать %1$@ программе %2$@?";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Разрешено вашей настройкой";
 "settingsSecretsAllowedForItsTask" = "Разрешено для своей задачи";
 "settingsSecretsAllowedForItsTaskOn" = "Разрешено для своей задачи на компьютере %1$@";
-"settingsSecretsAllowedForTaskRow" = "%1$@ может использовать его для задачи «%2$@»";
-"settingsSecretsAllowedForTaskRowOn" = "%2$@ на компьютере %1$@ может использовать его для задачи «%3$@»";
+"settingsSecretsAllowedForTaskRow" = "Любая программа задачи «%2$@» может использовать: %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "Любая программа задачи «%3$@» на компьютере %1$@ может использовать: %2$@";
 "settingsSecretsAlwaysConfirm" = "Задать секрету %1$@ «Всегда разрешено», чтобы любая программа, которую запускает экипаж, могла использовать его, не спрашивая вас.";
 "settingsSecretsAlwaysLabel" = "Использование экипажем";
 "settingsSecretsAlwaysNote" = "Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.";

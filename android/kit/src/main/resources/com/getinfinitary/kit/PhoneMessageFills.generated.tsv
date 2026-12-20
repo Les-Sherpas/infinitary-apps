@@ -4930,10 +4930,10 @@ secretsApprovalRuns
 secretsApprovalSecret		
 secretsApprovalSecrets		
 secretsApprovalSends		
-secretsApprovalTaskMany	program	
-secretsApprovalTaskManyOn	computer,program	
-secretsApprovalTaskOne	program	
-secretsApprovalTaskOneOn	computer,program	
+secretsApprovalTaskMany		
+secretsApprovalTaskManyOn	computer	
+secretsApprovalTaskOne		
+secretsApprovalTaskOneOn	computer	
 secretsApprovalTitleApp	secrets	
 secretsApprovalTitleProgram	program,secrets	
 secretsApprovalTitleProgramOne	name,program	
@@ -7089,8 +7089,8 @@ settingsSecretsAddedWithProgram
 settingsSecretsAllowedBySetting		
 settingsSecretsAllowedForItsTask		
 settingsSecretsAllowedForItsTaskOn	computer	
-settingsSecretsAllowedForTaskRow	program,task	
-settingsSecretsAllowedForTaskRowOn	computer,program,task	
+settingsSecretsAllowedForTaskRow	secrets,task	
+settingsSecretsAllowedForTaskRowOn	computer,secrets,task	
 settingsSecretsAlwaysConfirm	name	
 settingsSecretsAlwaysLabel		
 settingsSecretsAlwaysNote		
