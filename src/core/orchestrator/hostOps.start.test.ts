@@ -20,12 +20,14 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { firstmateCard } from "../../../tests/helpers/firstmateHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskGate } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { seedProject } from "../workspace/seedProject";
 import { CLOSE_AS_DONE_PRESS } from "./doneClose";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
 
@@ -570,27 +572,39 @@ describe("the task graph (R1)", () => {
     // approval"), so the ready-start wake's start_now starts it too, rather than refusing it
     // and leaving the turn's end to start it without the captain's standing directions.
     it("starts a part waiting only on its prerequisite's approval on the ready-start wake's start_now", async () => {
-      const { supervisor, tasks, inbox, workspace } = setup(fakeCrewmate());
+      const { supervisor, tasks, inbox, workspace, db } = setup(fakeCrewmate());
       supervisor.setFirstmateHooks({
         notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
         firstmateCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
-      const batched = { kind: "implement", delivery_ask: "queue-pr" } as const;
-      // The earlier part finished; the captain approved its merge, which waits for the batch.
+      seedProject(db, {
+        id: "meter",
+        name: "Meter",
+        path: scratchDir("inf-approval-start-"),
+        origin: "https://github.com/o/meter.git",
+        delivery: "queue-pr",
+      });
+      // The earlier part finished on its pushed branch; the captain approved its merge, which
+      // waits in the batch line.
+      const branch = "inf/fix-reading-a1b2";
+      const head = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
       seedTask(tasks, {
         id: "reading",
         title: "Fix the negative reading",
         status: "completed",
+        repoId: "meter",
         worktreeDir: "/work/reading",
-        branch: "inf/fix-reading-a1b2",
-        shape: batched,
+        branch,
       });
-      const head = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
+      const { prNumber: _none, ...target } = standingApproval().target;
       seedDelivery(tasks, "reading", {
+        mode: "queue-pr",
+        headSha: head,
         mergeAuthorization: standingApproval({
-          target: { ...standingApproval().target, branch: "inf/fix-reading-a1b2" },
+          target: { ...target, repoId: "meter", branch, delivery: "queue-pr" },
           approvedHead: head,
+          waiting: { on: "queue", head, at: 1 },
         }),
       });
       seedTask(tasks, {
@@ -598,8 +612,8 @@ describe("the task graph (R1)", () => {
         title: "Export the readings",
         status: "queued",
         startPolicy: "when-ready",
+        repoId: "meter",
         blockedBy: ["reading"],
-        shape: batched,
       });
       // The stand-in workspace holds the approved version, as a project that fetched it does.
       const approvedBaseAt = vi.fn(async (_repo: string, sha: string, ref: string) => ({
@@ -617,14 +631,16 @@ describe("the task graph (R1)", () => {
       expect(await supervisor.starts.startQueuedNow("export")).toContain("is starting.");
       await tick();
       expect(tasks.get("export")?.status).toBe("active");
-      expect(approvedBaseAt).toHaveBeenCalledWith(expect.any(String), head, "inf/fix-reading-a1b2");
-      expect(tasks.get("export")?.shape?.built_on).toMatchObject({
-        branch: "inf/fix-reading-a1b2",
+      expect(approvedBaseAt).toHaveBeenCalledWith(expect.any(String), head, branch);
+      expect(tasks.get("export")?.shape?.built_on).toEqual({
+        task: tasks.get("reading")?.key,
+        branch,
         head,
       });
       expect(tasks.starts.hadGo("export")).toBe(true);
       const notes = tasks.timeline("export").map((event) => event.text);
       expect(notes.some((text) => text.startsWith(AS_IS))).toBe(false);
+      expect(tasks.get("reading")?.delivery?.mergeAuthorization?.status).toBe("standing");
     });
 
     it("leaves a ready start queued when the first mate's turn ends with its card asking", async () => {
