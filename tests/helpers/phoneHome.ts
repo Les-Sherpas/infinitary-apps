@@ -58,7 +58,6 @@ import { fillMapPart, MAP_DATA } from "./architectureMap";
 import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budgets";
 import { claimedPort } from "./claimedPort";
 import { disposableCustody } from "./disposableCustody";
-import { standInDnsSd } from "./dnsSdStandIn";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
 import { BEFORE_CALLS, startPhoneCall } from "./phoneCall";
@@ -71,6 +70,7 @@ import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
+import { setPhoneHomeEnv } from "./phoneHomeEnv";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
 import type {
   PhoneCaretOutcome,
@@ -170,13 +170,7 @@ export async function startPhoneHome(
   const homeName = options.name ?? (options.launch ? LAUNCH_HOME_NAME : "Test Mac mini");
   // The move-reach part opens the connection again at another port (`reach-another-start`).
   let port = await claimedPort();
-  process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
-  process.env.INFINITARY_DNS_SD = standInDnsSd([]);
-  // Every runtime's crewmates are served the app's tools, not commands, as a journey's hermetic start serves them
-  // (`hermeticEnv`, tests/e2e/launch.ts): the core runs at release version 0.1.0, where every crewmate is served
-  // commands (docs/axi-commands.md, "The switch"), and the stand-in model's crewmates call emit_card and report as tools.
-  const commandsSetting = process.env.INFINITARY_APP_TOOL_COMMANDS;
-  process.env.INFINITARY_APP_TOOL_COMMANDS = "none";
+  setPhoneHomeEnv(port);
   const provider = await startMockProvider({ scenarios: [phoneRunCardCrew] });
   const googleStandIn = await startPhoneGoogle();
   // INF-4794: the home's phone sender posts to a stand-in relay, which pushes to the part's simulator.
@@ -3287,8 +3281,6 @@ export async function startPhoneHome(
       google.close();
       if (options.settings) delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
       await core.dispose();
-      if (commandsSetting === undefined) delete process.env.INFINITARY_APP_TOOL_COMMANDS;
-      else process.env.INFINITARY_APP_TOOL_COMMANDS = commandsSetting;
       await provider.close();
       await googleStandIn.close();
       await pushRelay.close();
