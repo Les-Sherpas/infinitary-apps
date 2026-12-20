@@ -33,6 +33,10 @@ type Incident = {
 /** A day: an automatic restart older than this when first seen is history, not news. */
 const AUTO_NOTE_WINDOW_MS = 86_400_000;
 
+function restartLine(reading: FseventsdReading): string {
+  return `/usr/bin/sudo ${fseventsdRestartCommand(reading)}`;
+}
+
 function footprint(bytes: number): string {
   const options = { maximumFractionDigits: 1 };
   return bytes >= 1024 ** 3
@@ -213,8 +217,7 @@ export class FseventsdCards {
     }
   }
 
-  /** Refuse before the card closes if its button cannot show the prompt where it was pressed. */
-  check(id: string | undefined, automatic = false): void {
+  private current(id: string | undefined, automatic = false): Incident {
     const incident = this.lookup(id);
     if (
       this.options.watched?.() === false ||
@@ -225,6 +228,12 @@ export class FseventsdCards {
       (automatic && !offersAutomatic(incident))
     )
       throw new Error(m.fseventsdReadingChanged());
+    return incident;
+  }
+
+  /** Refuse before the card closes if its button cannot show the prompt where it was pressed. */
+  check(id: string | undefined, automatic = false): void {
+    const incident = this.current(id, automatic);
     if (!this.options.inFrontOf(incident.computerId))
       throw new Error(
         automatic
@@ -237,6 +246,37 @@ export class FseventsdCards {
     const incident = this.lookup(id);
     if (!incident) return;
     this.check(id, automatic);
+    this.begin(incident, automatic);
+    const state = await this.options
+      .restart(incident.computerId, incident.before, automatic)
+      .catch((): FseventsdRestartResult => "unknown");
+    this.ended(incident, state);
+  }
+
+  /** SSH runs only the one-time restart, never the separate automatic-restart opt-in. */
+  remote(id: string) {
+    const incident = this.current(id);
+    if (incident.computerId !== null || this.options.chosen(id) === "later") return undefined;
+    return {
+      command: restartLine(incident.before),
+      start: () => {
+        this.begin(incident, false);
+        return (exit: number | null) =>
+          this.ended(
+            incident,
+            exit === 0
+              ? { status: "requested", footprintBytes: incident.before.footprintBytes }
+              : exit === 2
+                ? "changed"
+                : exit === null
+                  ? "unknown"
+                  : "failed",
+          );
+      },
+    };
+  }
+
+  private begin(incident: Incident, automatic: boolean): void {
     incident.automatic = automatic;
     // Persist before opening a prompt: a disconnect or relaunch cannot replay consent.
     this.options.keepPending?.(incident.computerId, incident.id);
@@ -244,9 +284,9 @@ export class FseventsdCards {
     incident.deadline = this.now() + 3 * 60_000;
     incident.restartFootprint = undefined;
     this.offer(incident);
-    const state = await this.options
-      .restart(incident.computerId, incident.before, automatic)
-      .catch((): FseventsdRestartResult => "unknown");
+  }
+
+  private ended(incident: Incident, state: FseventsdRestartResult): void {
     if (this.incidents.get(incident.computerId) !== incident) return;
     const noSignal = state === "cancelled" || state === "changed" || state === "failed";
     if (incident.state !== "asking" && !(incident.state === "unknown" && noSignal)) return;
@@ -298,7 +338,7 @@ export class FseventsdCards {
     const pending = state === "asking" || state === "requested";
     const terminal =
       available && !pending
-        ? `<details><summary>${text(m.fseventsdTerminalTitle())}</summary><p>${text(m.fseventsdTerminal({ computer: name }))}</p><p style="overflow-wrap:anywhere"><code>/usr/bin/sudo ${text(fseventsdRestartCommand(before))}</code></p></details>`
+        ? `<details><summary>${text(m.fseventsdTerminalTitle())}</summary><p>${text(m.fseventsdTerminal({ computer: name }))}</p><p style="overflow-wrap:anywhere"><code>${text(restartLine(before))}</code></p></details>`
         : "";
     const limit = footprint(FSEVENTSD_AUTO_RESTART_BYTES);
     const offersAuto = available && !pending && offersAutomatic(incident);

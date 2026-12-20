@@ -1361,6 +1361,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...signInActions,
     ...accounts,
     ...resetHandlers(services, host),
+    "inf:admin-step:home": (request) => services.adminSteps.ask(request),
 
     // The sign-ins where projects live (git integration PR 1.2): the
     // service pushes the whole view as `inf:forges` after every change.

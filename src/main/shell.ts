@@ -27,6 +27,7 @@ import { runsWorkHere, ShellJoins } from "./shellJoin";
 import { SwitchablePreferences } from "./shellLooks";
 import type { BesideMode, HomeMode, ShellOptions, ViewMode } from "./shellOptions";
 import { ShellTailscale } from "./shellTailscale";
+import type { AdminConnection } from "./view/adminSteps";
 import { VIEW_PUSHES, ViewBackend } from "./view/viewBackend";
 import { settingsNowWithLook, WINDOW_LOOK } from "./view/windowLook";
 import { sizeCommands } from "./windowSize";
@@ -478,6 +479,21 @@ export class Shell {
         : mode.core.dispatch(channel, rawArgs, { kind: "captain" }, viewer);
     if (mode.kind === "beside") return mode.beside.dispatch(channel, rawArgs, viewer);
     return mode.view.dispatch(channel, rawArgs, viewer);
+  }
+
+  adminConnection(): AdminConnection | null {
+    const shown = this.shownView();
+    if (!shown || this.switching || this.remoteOff()) return null;
+    const { view } = shown;
+    const signal = this.options.policy?.remoteAccessSignal(["computer-windows"]);
+    return {
+      current: () =>
+        !this.switching && !this.remoteOff() && this.shownView()?.view === view
+          ? this.thisMac()
+          : null,
+      ask: (request) => view.dispatch("inf:admin-step:home", [request]),
+      ...(signal ? { signal } : {}),
+    };
   }
 
   join(text: string): Promise<JoinOutcome> {

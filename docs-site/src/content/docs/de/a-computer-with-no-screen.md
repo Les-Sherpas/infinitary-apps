@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,7 +19,7 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
@@ -91,7 +91,9 @@ Damit es nach dem Abmelden weiterläuft und bei jedem Start des Computers starte
 sudo loginctl enable-linger <your account>
 ```
 
-Führ diese Zeile aus, wenn sie erscheint.
+Nach dem Verbinden findest du diesen Befehl auch unter **Einstellungen → Geräte**, falls der Computer noch die Erlaubnis braucht, vor der Anmeldung zu starten.
+Wähle **Über SSH ausführen**, um ihn mit deinem eigenen SSH-Schlüssel in deinem Fenster auszuführen.
+
 Ob Infinitary läuft, prüfst du mit `infinitary status`.
 
 Wenn Infinitary sagt, dass es Xvfb braucht, installier Xvfb mit der Software deines Systems und führ den Befehl dann erneut aus.
@@ -160,7 +162,9 @@ Du meldest dich dort erneut bei deinen Abos an, und [Geheimnisse](/de/secrets/) 
 Installier das neue Paket genauso wie in Schritt 1.
 Infinitary dort bemerkt die neue Version, stoppt und startet von selbst mit ihr neu.
 
-Um ein Ubuntu- oder Fedora-Paket von deinem anderen Computer aus ohne Passwort zu aktualisieren, führ dies einmal dort aus:
+Um Updates eines Ubuntu- oder Fedora-Pakets ohne Passwort zu erlauben, wähle **Über SSH ausführen** neben dem Befehl in der Updatezeile für den Computer deines ersten Offiziers.
+Prüfe Konto, Adresse und Befehl, gib das Administratorpasswort ein und wähle **Befehl ausführen**.
+Du kannst auch einmal diesen Befehl auf dem betreffenden Computer ausführen:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

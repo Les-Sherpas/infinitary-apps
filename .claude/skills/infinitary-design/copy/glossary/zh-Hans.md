@@ -20,6 +20,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | address (a server's) | 地址 | |
 | address (of a computer) | 地址 | The address used with SSH; also a browser page's address. |
 | administrative template (Windows) | 管理模板 | Microsoft's own Simplified Chinese name, as Group Policy's “管理模板” node shows it. |
+| administrator password | 管理员密码 | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | 智能体插件 | Only the plugins turned on in the person's coding agent; a panel stays 面板. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI 智能体 | The same 智能体 as agent plugins. |
 | Allow for this task (secrets approval button) | 在此任务中允许 | Lets any program in one task use the secret until the task closes. |
@@ -226,6 +227,8 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | revision (of a record) | 修订 | 修订 {revision}. |
 | rigor levels: Quick, Default, Careful | 快速、默认、谨慎 | A record cell reads 快速把关, and a settings line reads 把关：谨慎. |
 | rule set (the host's own) | 规则集 | GitHub's Chinese docs. |
+| Run command | 运行命令 | The final press in an administrator step names what will run. |
+| Run over SSH | 通过 SSH 运行 | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | 操作手册 | |
 | runner (a CI's machine that runs checks) | 运行器 | GitHub's Simplified Chinese docs. |
 | Runs on | 运行于 | |

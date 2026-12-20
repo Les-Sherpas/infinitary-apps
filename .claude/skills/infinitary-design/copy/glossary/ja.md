@@ -19,6 +19,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | account | アカウント | Standard. |
 | address (of a computer) | アドレス | A computer's SSH address, and a browser page's address. |
 | administrative template (Windows) | 管理用テンプレート | Windows's own Japanese name in the Group Policy editor. |
+| administrator password | 管理者パスワード | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | エージェントプラグイン | Only the plugins turned on in the person's coding agent; a panel stays パネル. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI エージェント | Plain loanword, with a half-width space after AI. |
 | Allow for this task (secrets approval button) | このタスクで許可 | Lets any program in one task use the secret until the task closes. |
@@ -226,6 +227,8 @@ A number placeholder sits directly against its counter with no space (「{count}
 | revision (of a record) | 改訂 | 「改訂 {revision}」. |
 | rigor (the level) | 慎重さ | 「慎重さ：{care}」 replaces "{care} rigor". |
 | rule set (the host's own) | ルールセット | GitHub Japanese docs. |
+| Run command | コマンドを実行 | The final press in an administrator step names what will run. |
+| Run over SSH | SSH で実行 | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | ランブック | Settings section name. |
 | runner (a CI's machine that runs checks) | ランナー | GitHub Japanese docs. |
 | Runs on | 実行先 | Record label. |

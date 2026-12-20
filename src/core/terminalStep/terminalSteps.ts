@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
+import type { AdminSource } from "@shared/adminStep";
 import * as m from "@shared/i18n/messages.generated";
 import type { CaptainAction } from "@shared/requiredActions";
 import {
+  TERMINAL_HOME_ID,
   type TerminalStepPress,
   type TerminalStepResult,
   type TerminalStepRun,
@@ -117,6 +119,48 @@ export class TerminalSteps {
       };
     this.chosen.set(press.task, here);
     return undefined;
+  }
+
+  /** A remote run shares the local run's exclusion, durable receipt and completion writer. */
+  remote(source: Extract<AdminSource, { kind: "terminal" }>) {
+    const { task, generation, card } = source;
+    const action = this.host.task(task)?.action;
+    const terminal = action?.requirements.find((entry) => entry.action.terminal)?.action.terminal;
+    if (
+      !action ||
+      action.cardId !== card ||
+      action.generation !== generation ||
+      action.presentedGeneration !== generation ||
+      !terminal?.on.includes(TERMINAL_HOME_ID) ||
+      action.opened ||
+      this.chosen.has(task) ||
+      this.running.has(task) ||
+      !this.host.ready(task)
+    )
+      return undefined;
+    return {
+      terminal,
+      start: (runId: string) => {
+        this.running.set(task, TERMINAL_HOME_ID);
+        this.host.opened(task, { runId, computer: TERMINAL_HOME_ID });
+        return (exit: number | null) => {
+          this.running.delete(task);
+          const current = this.host.task(task)?.action;
+          if (current?.opened?.runId !== runId) return;
+          if (current.generation !== generation || current.cardId !== card) {
+            this.host.opened(task, undefined);
+            return;
+          }
+          this.heard(
+            task,
+            action,
+            { runId, generation },
+            TERMINAL_HOME_ID,
+            exit === null ? { status: "unknown" } : { status: "ran", exit, output: "" },
+          );
+        };
+      },
+    };
   }
 
   /** Opens the checked press and hears how it ended. */

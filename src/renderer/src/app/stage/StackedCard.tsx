@@ -16,6 +16,7 @@ import {
   splitMergeClosesLine,
 } from "@shared/cards";
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
+import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
 import { CARD_CHOICE_COMMANDS } from "@shared/keyboard";
@@ -77,6 +78,7 @@ import { Button, ResponseCard } from "../../design";
 import { RiskChart, riskBodyInset, riskChartBox } from "../../design/cards/RiskChart";
 import { RISK_CHART_GAP } from "../../design/cards/riskRadar";
 import { focusWithRing } from "../../design/focus";
+import { AdminStep, terminalSource } from "../../devices/AdminStep";
 import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
 import type { CardKindContribution } from "../../plugins/contributions";
@@ -416,6 +418,8 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (!discard && discardOffer !== null) askDiscard(null);
   }, [discard, discardOffer]);
+  const admin = active && !bare && isView(thisMac) && thisMac.adminSteps;
+  const terminal = admin && terminalSource(card);
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
   const lift = useFooterLift(bodyElement, reply !== undefined && !choicesIn && !bare && !discard);
   // Every live note's one button sits where a decision's default does, on ⌘1
@@ -496,6 +500,12 @@ export function StackedCard({
       data-card-footer-group={group.key}
       style={{ ...FOOTER_GROUP_ROW, display: choicesIn ? "contents" : "flex" }}
     >
+      {group.key === "choices" && terminal && (
+        <AdminStep
+          source={terminal}
+          button={{ variant: "primary", disabled: !!pending || filesFirst || !!offWords }}
+        />
+      )}
       {withChat(index === all.length - 1, [
         ...group.actions.map((action) => {
           const at = choiceIndex.get(action.id);
@@ -506,7 +516,7 @@ export function StackedCard({
             card.awaiting === "answer";
           const actionOff = answering ? m.shellCardMateAnswering() : offWords;
           const lit = armed === action.id;
-          return (
+          const choice = (
             <Button
               key={action.id}
               data-voice-armed={lit ? "" : undefined}
@@ -574,6 +584,24 @@ export function StackedCard({
               <LinkButtonVotes cardId={card.id} actionId={action.id} />
             </Button>
           );
+          if (
+            admin &&
+            card.id.startsWith("file-events:home:") &&
+            action.effect?.kind === "host" &&
+            action.effect.op === FSEVENTSD_RESTART_OP
+          )
+            return (
+              <AdminStep
+                key={action.id}
+                source={{ kind: "restart", card: card.id }}
+                button={{
+                  ...choice.props,
+                  note: actionOff || lit || filesFirst ? choice.props.note : undefined,
+                }}
+                fallback={choice}
+              />
+            );
+          return choice;
         }),
         ...(noteDone
           ? [

@@ -18,6 +18,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | account | حساب | |
 | action (an integration action) | إجراء | Plural "إجراءات". |
 | administrative template (Windows) | قالب إداري | Windows' own Arabic word; the Group Policy editor's folder is «القوالب الإدارية». |
+| administrator password | كلمة مرور المسؤول | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | إضافات الوكلاء | Only the plugins turned on in the person's coding agent; a panel stays "لوحة". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | وكيل مدعوم بالذكاء الاصطناعي | "وكلاء الذكاء الاصطناعي" for AI agents in general. |
 | Allow (secrets approval button) | «سماح» |  |
@@ -238,6 +239,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | revision (of a knowledge entry) | التعديل | "التعديل {revision}"; "المراجعة" is the review and "نسخة" a version. |
 | rigor | العناية | Written as "العناية: {care}" so the rigor label needs no agreement. |
 | rule set (the host's own) | مجموعة القواعد | |
+| Run command | تشغيل الأمر | The final press in an administrator step names what will run. |
+| Run over SSH | تشغيل عبر SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | أدلة التشغيل | |
 | runner (a CI's machine that runs checks) | مشغّل | Plural "مشغّلات". |
 | save point (never said) | إيداع | |
