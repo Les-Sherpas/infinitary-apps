@@ -18,7 +18,7 @@ import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
 import { appTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
-import { alreadyAllowed, inheritedOverride, sameWorkLineage } from "../tasks/alreadyAllowed";
+import { allowedLineage, alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { TaskRuntime } from "./crewRuntime";
@@ -503,7 +503,8 @@ export class CaptainOverrides {
    * a yes was recorded from their click, `takenBack` on their words, or the
    * task now carries on earlier work (a `replaced-by` link). Every crewmate
    * holding work whose lineage includes the task - the task itself, a
-   * stronger-model retry or a takeover of it - is served its whole list on
+   * stronger-model retry or a takeover of it, or a part its approved plan
+   * filed (`allowedLineage`) - is served its whole list on
    * its durable lane, as the override's notice is: it starts no turn, and a
    * running turn hears it now. A task not yet started reads it in its
    * brief, and a reviewer in every review turn's brief. A link that brings
@@ -512,7 +513,7 @@ export class CaptainOverrides {
   allowedNoticed(taskId: string, takenBack?: CaptainAllowance): void {
     const tasks = this.options.tasks;
     for (const record of tasks.listActive()) {
-      if (!sameWorkLineage(tasks, record).some((task) => task.id === taskId)) continue;
+      if (!allowedLineage(tasks, record).some((task) => task.id === taskId)) continue;
       const allowed = alreadyAllowed(tasks, record);
       if (!takenBack && allowed.allowances.length === 0) continue;
       const newest = allowed.allowances.at(-1)?.at ?? 0;
@@ -535,14 +536,15 @@ export class CaptainOverrides {
   /**
    * update_task take_back_yes (INF-3170 piece 2): the captain's words,
    * heard by the first mate, take back the yes they gave on that card - on
-   * the task itself or on a task whose work it does again, where the yes is
-   * kept.
+   * the task itself, on a task whose work it does again or on the approved
+   * plan that filed it, where the yes is kept, so it stops serving every
+   * part that plan filed.
    */
   withdrawAllowance(taskId: string, card: string): { ok: boolean; text: string } {
     const record = this.options.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
     const handle = `${record.key || record.id} "${record.title}"`;
-    const holder = sameWorkLineage(this.options.tasks, record).find((task) =>
+    const holder = allowedLineage(this.options.tasks, record).find((task) =>
       task.delivery?.captainAllowances?.some((entry) => entry.card === card.trim()),
     );
     const taken = holder

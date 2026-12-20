@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "plan-yes-reaches-its-parts",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A yes you give on a plan reaches the parts it builds",
+      "body": "When you allow something on a plan's card, such as a copy of your data for a check, each part that plan's approval starts now reads that yes and no longer asks you again for the same thing. Each part still asks for anything beyond what you allowed. A plan you save for later or abandon passes nothing on, and taking the yes back makes every part ask again.",
+      "noPicture": "No screen changes: fewer cards ask you for what you already allowed.",
+      "noDocsSite": "The docs site does not describe which work a yes reaches, so no page goes stale.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
