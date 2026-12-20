@@ -15,6 +15,7 @@ import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
 import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import { ARRIVING_FILES, HOME_ARRIVING_DIR, MOVED_AWAY_DIR } from "../homeMove/record";
 import type { HostChildSpawner } from "../host";
+import { KEPT_PROFILE_FOLDERS } from "../keptProfiles";
 import { hostPlatform } from "../platform";
 import { STANDBY_DIR, STANDBY_LAID_OUT, STANDBY_UNPLACED } from "../standby/keeper";
 import { sha256OfFile } from "../tasks/handoverFiles";
@@ -62,7 +63,9 @@ const QUIET_COPY_MS = 10 * 60 * 1000;
 
 /**
  * The folders and files inside an app data folder that hold its sign-ins and
- * keys; a run with no window keeps its display's key there on Linux.
+ * keys; a run with no window keeps its display's key there on Linux. The
+ * kept browser profiles hold the captain's website sign-ins, and a
+ * hand-over moves the work folder's there (`handOverWebSignIns`).
  */
 const APP_SECRET_PLACES = [
   "auth",
@@ -78,6 +81,7 @@ const APP_SECRET_PLACES = [
   "joined",
   "decisions",
   DISPLAY_KEY_FILE,
+  ...KEPT_PROFILE_FOLDERS,
 ];
 
 /**
@@ -170,13 +174,14 @@ export function privateFolders(home: string): string[] {
 
 /**
  * The places the files command never reads on this computer: the app's own
- * sign-ins and keys, in its data folder of either flavor and in the folder
- * it runs work from, the same set aside in each move's folder under that
- * data folder's `moved-away/` and in each move's record waiting in a work
- * folder, Pi's own folder, and the system's saved passwords. A display key
- * among them (`DISPLAY_KEY_FILE`) refuses the part files beside it too
- * (`isDisplayKeyPart`). `userData` is the app's data folder here; `workDir`,
- * the folder it runs work from when it is not `userData/work`.
+ * sign-ins and keys, its kept browser profiles among them, in its data
+ * folder of either flavor and in the folder it runs work from, the same
+ * set aside in each move's folder under that data folder's `moved-away/`
+ * and in each move's record waiting in a work folder, Pi's own folder, and
+ * the system's saved passwords. A display key among them
+ * (`DISPLAY_KEY_FILE`) refuses the part files beside it too
+ * (`isDisplayKeyPart`). `userData` is the app's data folder here;
+ * `workDir`, the folder it runs work from when it is not `userData/work`.
  */
 export function protectedPlaces(input: {
   userData: string;
