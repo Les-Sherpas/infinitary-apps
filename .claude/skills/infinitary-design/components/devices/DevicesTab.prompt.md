@@ -396,7 +396,9 @@ A move that fails or is cancelled heads the panel "The move to Mac mini stopped"
 When Mac mini is out of reach for three minutes after the first mate stopped for the last copy, the panel's line says this computer still waits for it, and a secondary "Start my first mate here again" stands under it.
 It never starts anything by itself: it turns the actions into a confirmation in `--warn`, "If Mac mini comes back, it may run your first mate too.
 Your devices stay with this computer and refuse Mac mini.", over a primary "Start it here", and a ghost "Keep waiting" that is focused, so Enter never starts it.
-Start it here starts the first mate on this computer again with its record as it was, and the panel's line says so.
+In a controlling window, the offer and confirmation name the computer the first mate left: "Start my first mate on Studio again" and "Start it on Studio".
+The warning names Studio instead of saying this computer, and Keep waiting still has focus.
+Confirming starts the first mate on the original computer again with its record as it was, and the panel's line says so.
 When the Secrets are kept here and do not go along, the panel says so on a `--fg-2` line under the rows until the move ends ("Your Secrets could not be sealed for Mac mini, so they stay on this computer."), and the moved end's words say they stayed; when they went, the last line says they went along, sealed so only Mac mini can open them.
 On the new home, values its keychain was locked or busy to take wait under one card, "Your Secrets wait for this computer's keychain", whose Try again takes them once it is unlocked.
 Nothing moves the first mate by itself; only this click does.

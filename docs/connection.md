@@ -300,7 +300,7 @@ A home without the change reads no `held` field and answers whole; the phone nam
 ### Holding for a move
 
 While the first mate moves to another computer (`docs/devices.md`, "Moving the first mate"), `hold(why)` holds the connection: a change a view asks is refused with `why`, and a request a computer that runs work asks is left unanswered, so it is asked again of the new home.
-One change passes the hold: `inf:home-move:start-here` (`HOME_MOVE_START_HERE`), the captain's Start my first mate here again, which a window beside a command asks over the local door (`docs/devices.md`, "A destination that never answers").
+One change passes the hold: `inf:home-move:start-here` (`HOME_MOVE_START_HERE`), the captain's confirmation to start the first mate again on the old home, from a controlling window or one beside a command (`docs/devices.md`, "A destination that never answers").
 The hold lasts until the process ends: a move that did not finish starts the first mate here again by starting the app again, whose connection holds nothing.
 `moved(payload)` then sends every welcomed client, the local door's included, the live frame `inf:home:moved`, and resolves once each was sent or a short wait passed; the connection ends with the old home's process.
 The welcome carries `homeNumber` from `devices/home-number.json`.

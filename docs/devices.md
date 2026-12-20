@@ -1173,9 +1173,10 @@ The mark goes aside with the record once the old home starts again as a Mac of t
 ### A destination that never answers
 
 A destination that stays out of reach may never come back, and the old home would wait for it forever.
-Once it has been out of reach for `START_HERE_OFFER_MS` since the old home stopped, the move panel in Settings -> Devices offers Start my first mate here again (design skill `components/devices/DevicesTab`, "Moving your first mate").
-It starts nothing by itself: the captain confirms, warned that the other computer may run the first mate too if it comes back.
-The confirmation reaches the old home through the move's hold, which refuses every other change, so a window beside a command can ask it over the local door (`docs/connection.md`, "Holding for a move").
+Once it has been out of reach for `START_HERE_OFFER_MS` since the old home stopped, the move panel in the old home's Settings -> Devices offers Start my first mate here again (design skill `components/devices/DevicesTab`, "Moving your first mate").
+In a controlling window the offer names the old home instead: Start my first mate on Studio again, followed by Start it on Studio.
+It starts nothing by itself: Keep waiting has focus, and the captain must confirm after the warning that the destination may run the first mate too if it comes back.
+The confirmation reaches the old home through the move's hold, which refuses every other change, from a controlling window as well as one beside a command (`docs/connection.md`, "Holding for a move").
 The old home refuses it while the destination is back in reach or an order to it is on its way, since the destination may then be starting the first mate itself.
 When the destination comes back the wait starts over, and a step without the offer takes the button away until it has been out of reach that long again.
 `OutgoingHomeMove.startHere` then drops the mark and the window it added for itself, takes a home number one above the one the move gave (`DevicePairing.raiseHomeNumber`) and starts the first mate here with the record as it was.
@@ -2237,11 +2238,13 @@ The tab after Usage, built to the agreed design in the design skill's `component
   Stopped, its mono line says since when it is out of reach, the reason's two lines stand under its summary in `--warn`, and a secondary Try again stands before the rest.
   A ghost Change address stands on every such row and opens one question in place: "Where to reach Mac mini", its address in a mono field, Change it and Cancel; while it looks, the row reads "Reaching sam@studio.local with your SSH key…", with no state or Remove.
   Add it at its address while it is out of reach finds it again on the same row: "Checking sam@mini.local…", "Reaching sam@mini.local with your SSH key…", then "Telling Mac mini where this computer is now…".
-- **What it can do**: under a device's facts, the micro label "What it can do" over its switches, each a row with its name, one line and the switch: "Can control your first mate" with "Infinitary open there shows your first mate and its cards.", "Can take work" with "New tasks can start there.", and, in the first mate's own window, on a computer that could run the first mate, "Can run your first mate" with "It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach." and "Runs your first mate" with "Turn on to move your first mate here.
+- **What it can do**: under a device's facts, the micro label "What it can do" over its switches, each a row with its name, one line and the switch: "Can control your first mate" with "Infinitary open there shows your first mate and its cards.", "Can take work" with "New tasks can start there.", and, on a computer that could run the first mate, "Can run your first mate" with "It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach." and "Runs your first mate" with "Turn on to move your first mate here.
   Only one computer runs it."
   (`DeviceAbilities`, `src/renderer/src/settings/DeviceAbilities.tsx`).
   On the home's row they read "It holds your first mate's record." and "Your first mate runs here.
   Only one computer runs it.", with Can take work fixed on.
+  A controlling window whose pairing supports `move-from-a-view` shows the same two run switches, naming the computer instead of saying here: "Turn on to move your first mate to Mac mini." or "Your first mate runs on Studio."
+  A window on an older pairing shows only the first two switches.
   Under Can run stand where the copy stands and a secondary Ready to take over, which opens its list (above, "Where each copy stands"); the ⋯ menu holds only Rename, Change address and Remove.
   Turning Runs on opens the move's Ready list under the row, with "Once your first mate runs there, Mac mini can control and run it." and what this computer keeps (above, "Moving the first mate").
   On the home's row, turning Runs, Can run or Can control off asks "Your first mate runs here.

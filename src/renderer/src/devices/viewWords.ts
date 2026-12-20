@@ -84,7 +84,7 @@ export function changesOffWords(mac: ViewMac): string {
   return m.shellCardSearchWaitForComputer({ mac: mac.name });
 }
 
-/** What this app says of an act only the first mate's own computer's Settings has. */
+/** Where to choose when a pairing cannot show this Settings control in the viewing window. */
 export function fromHomeWords(mac: ViewMac): string {
   return m.viewFromHomeOnly({ mac: mac.name });
 }
