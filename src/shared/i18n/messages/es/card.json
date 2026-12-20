@@ -686,6 +686,18 @@
     "many": "{count} de días",
     "other": "{count} días"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} día, después de tu primera semana",
+    "many": "{count} de días, después de tu primera semana",
+    "other": "{count} días, después de tu primera semana"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} día, desde el {date}",
+    "many": "{count} de días, desde el {date}",
+    "other": "{count} días, desde el {date}"
+  },
   "cardShareDays": "Duración del enlace",
   "cardShareDetailCount": {
     "plural": "count",

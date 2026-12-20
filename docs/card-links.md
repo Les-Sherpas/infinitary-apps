@@ -136,6 +136,7 @@ The panel shows, top to bottom:
 5. The name people see, optional and never checked.
 6. What is never sent: the thread, earlier versions, the task, project and model, the author's answer, attached files, which the page names only, and recordings and sounds, whose still picture the page shows.
 7. How long the link lasts, and the free links in use; in the first week, the smaller allowance and when it grows.
+   The Link lasts list keeps the lengths past the first week's allowance, unavailable and naming the day the week ends, or saying they open after the first week before the first link has started it (`ShareDaysSelect`).
 
 Each choice builds the preview again; none sends.
 The preview carries the card's version it was built from, and each press sends it back: a card revised while the panel was open is refused as changed, sending nothing, and the panel draws the page again.

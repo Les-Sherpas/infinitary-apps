@@ -1138,6 +1138,8 @@ object PhoneMessages {
     fun `cardShareCopyLink`(): String = PhoneWords.format("cardShareCopyLink", listOf())
     fun `cardShareCreate`(): String = PhoneWords.format("cardShareCreate", listOf())
     fun `cardShareDayCount`(`count`: Int): String = PhoneWords.format("cardShareDayCount", listOf(`count`), count = `count`)
+    fun `cardShareDayCountAfterFirstWeek`(`count`: Int): String = PhoneWords.format("cardShareDayCountAfterFirstWeek", listOf(`count`), count = `count`)
+    fun `cardShareDayCountFrom`(`count`: Int, `date`: String): String = PhoneWords.format("cardShareDayCountFrom", listOf(`count`, `date`), count = `count`)
     fun `cardShareDays`(): String = PhoneWords.format("cardShareDays", listOf())
     fun `cardShareDetailCount`(`count`: Int): String = PhoneWords.format("cardShareDetailCount", listOf(`count`), count = `count`)
     fun `cardShareDetailShow`(`text`: String): String = PhoneWords.format("cardShareDetailShow", listOf(`text`))
