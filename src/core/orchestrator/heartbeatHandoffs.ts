@@ -92,6 +92,20 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
       for (const waiter of tasks.graph.liveWaiters(task.id)) c.dependants.add(keyOrId(waiter));
       return c;
     };
+    const decisions = new Map<string, boolean>();
+    const asked = (taskId: string) => {
+      if (!decisions.has(taskId))
+        decisions.set(taskId, host.waits.witnesses(taskId, now).decisionCardOpen);
+      return decisions.get(taskId);
+    };
+    const paused = (causeId: string, taskId: string, changed: boolean, blockerId?: string) => {
+      const last = host.inbox.inspectionAt(causeId);
+      return (
+        last !== undefined &&
+        (changed || now - last >= IDLE_ROW_MS) &&
+        (asked(taskId) || (blockerId !== undefined && asked(blockerId)))
+      );
+    };
     for (const row of inventory.rows) {
       const task = tasks.get(row.taskId)!;
       const wait =
@@ -110,7 +124,9 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
           : row.kind === "passed-over" && row.place === "line"
             ? row.behind
             : undefined;
-      const c = cause(blocker?.taskId ?? task.id, task, row.since);
+      const root = blocker?.taskId ?? task.id;
+      if (paused(root, task.id, row.new, blocker?.taskId)) continue;
+      const c = cause(root, task, row.since);
       if (blocker) c.sharedBlocker = blocker.key;
       if (
         row.kind === "parked-part" &&
@@ -158,6 +174,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
       const closed = tasks.graph.latestBlockerClose(id);
       if ((closed ?? -Infinity) < task.updatedAt && now - task.updatedAt < IDLE_ROW_MS) continue;
       const common = blockers.length === 1 ? `start-after:${blockers[0]!.id}` : id;
+      if (paused(common, task.id, false)) continue;
       const c = cause(common, task, task.updatedAt);
       if (blockers.length === 1) c.sharedBlocker = keyOrId(blockers[0]!);
       c.signals.add("previous start did not begin; no remaining blocking task");

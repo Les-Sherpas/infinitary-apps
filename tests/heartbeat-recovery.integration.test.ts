@@ -33,6 +33,28 @@ it("groups the failed pair under its working ask and revisits it after two hours
       );
     expect(read(CUT_CLOCK + IDLE_ROW_MS - 1).due).toBe(false);
     expect(read(CUT_CLOCK + IDLE_ROW_MS).due).toBe(true);
+    for (const task of [a, b])
+      host.supervisor.cards.put({
+        id: `placement-${task.id}`,
+        taskId: task.id,
+        author: "crewmate",
+        status: "ready",
+        priority: 0,
+        title: "Repair placement",
+        body: "<p>Choose where to run the approved repair.</p>",
+        meta: "",
+        actions: [
+          { id: "wait", label: "Wait for the approved base", default: true },
+          { id: "change", label: "Choose another computer" },
+        ],
+        createdAt: CUT_CLOCK,
+      });
+    expect(read(CUT_CLOCK + IDLE_ROW_MS).due).toBe(false);
+    for (const card of host.supervisor.cards
+      .snapshot()
+      .filter((c) => c.id.startsWith("placement-")))
+      host.supervisor.cards.resolve(card, "change", "change");
+    expect(read(CUT_CLOCK + IDLE_ROW_MS).due).toBe(true);
     host.tasks.capture.markAnswered("request", null);
     expect(read(CUT_CLOCK + IDLE_ROW_MS).text()).not.toContain("open_asks[1]: request");
   } finally {
