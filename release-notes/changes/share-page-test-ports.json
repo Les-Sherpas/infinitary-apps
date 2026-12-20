@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-page-test-ports",
+      "reason": "Test tooling only: the shared page's browser tests serve the page, its frame and their collector on ports the system picks for each run, so two working copies can run them at once; the app and the published page are unchanged."
+    }
+  ]
+}

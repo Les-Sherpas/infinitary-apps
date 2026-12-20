@@ -5,13 +5,14 @@ import { SHARE_TEST } from "./server";
 const words = catalog("en");
 
 // The shared-card live probe (INF-14511) exercises the confirmation boundary from inside a drawn card.
-for (const [kind, href] of [
-  ["loopback hostname", `${SHARE_TEST.collector}/office-hours`],
-  ["loopback IP", `http://127.0.0.1:${SHARE_TEST.collectorPort}/office-hours`],
-  ["plain HTTP", "http://example.com/office-hours"],
-  ["mailto", "mailto:events@example.com"],
+for (const [kind, link] of [
+  ["loopback hostname", () => `${SHARE_TEST.collector}/office-hours`],
+  ["loopback IP", () => `http://127.0.0.1:${SHARE_TEST.collectorPort}/office-hours`],
+  ["plain HTTP", () => "http://example.com/office-hours"],
+  ["mailto", () => "mailto:events@example.com"],
 ] as const) {
   test(`refuses a ${kind} link without opening a window`, async ({ context, page }) => {
+    const href = link();
     if (kind === "plain HTTP") await context.route(href, (route) => route.abort());
     const shared = await share({
       ...envelope(1),

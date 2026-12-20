@@ -7,25 +7,76 @@ import {
   type Server,
   type ServerResponse,
 } from "node:http";
-import { connect } from "node:net";
+import { type AddressInfo, connect } from "node:net";
 import { extname, join, normalize } from "node:path";
 import { ShareStandIn, STAND_IN_TURNSTILE_SCRIPT } from "./standIn";
+
+/** The ports one run's servers listen on, each picked by the system as the servers start. */
+export type SharePorts = { page: number; frame: number; collector: number; turn: number };
+
+/** The variable the setup hands this run's ports to the test processes in. */
+export const SHARE_PORTS_VARIABLE = "SHARE_TEST_PORTS";
 
 /**
  * The addresses the page's browser tests serve it from (docs/card-links.md, "Testing the page"): the page at one
  * address, the card's frame at a second, and a collector at a third that records anything a card manages to send.
- * The page's bundle is built for exactly these, so they are fixed.
  */
-export const SHARE_TEST = {
-  pagePort: 7311,
-  framePort: 7312,
-  collectorPort: 7313,
-  turnPort: 3478,
-  page: "http://localhost:7311",
-  frame: "http://127.0.0.1:7312",
-  collector: "http://localhost:7313",
-  turnstileScript: "http://127.0.0.1:7312/turnstile-stand-in.js",
-} as const;
+export function shareAddresses(ports: SharePorts) {
+  const frame = `http://127.0.0.1:${ports.frame}`;
+  return {
+    pagePort: ports.page,
+    framePort: ports.frame,
+    collectorPort: ports.collector,
+    turnPort: ports.turn,
+    page: `http://localhost:${ports.page}`,
+    frame,
+    collector: `http://localhost:${ports.collector}`,
+    turnstileScript: `${frame}/turnstile-stand-in.js`,
+  };
+}
+
+export type ShareAddresses = ReturnType<typeof shareAddresses>;
+
+function published(): ShareAddresses {
+  const ports = process.env[SHARE_PORTS_VARIABLE];
+  if (!ports)
+    throw new Error(
+      `${SHARE_PORTS_VARIABLE} is unset: the shared page tests know their addresses only once tests/share-page/setup.ts has started the servers`,
+    );
+  return shareAddresses(JSON.parse(ports) as SharePorts);
+}
+
+/**
+ * This run's addresses. Each server listens on a port the system picks, so two working copies can run the suite at
+ * once; the setup builds the page's bundle for these addresses and hands their ports to the test processes.
+ * `playwright test --list` loads the specs without running the setup, so a spec reads these only inside its tests.
+ */
+export const SHARE_TEST: ShareAddresses = {
+  get pagePort() {
+    return published().pagePort;
+  },
+  get framePort() {
+    return published().framePort;
+  },
+  get collectorPort() {
+    return published().collectorPort;
+  },
+  get turnPort() {
+    return published().turnPort;
+  },
+  get page() {
+    return published().page;
+  },
+  get frame() {
+    return published().frame;
+  },
+  get collector() {
+    return published().collector;
+  },
+  get turnstileScript() {
+    return published().turnstileScript;
+  },
+};
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -56,13 +107,8 @@ function headersFor(rules: string, path: string): Record<string, string> {
   return headers;
 }
 
-function serveFile(
-  bundle: string,
-  path: string,
-  response: ServerResponse,
-  rules: string,
-  as = path,
-): void {
+/** The setup builds the bundle after the servers start, so each file and its `_headers` rules are read per request. */
+function serveFile(bundle: string, path: string, response: ServerResponse, as = path): void {
   const file = normalize(join(bundle, path));
   if (!file.startsWith(bundle) || !existsSync(file)) {
     response.writeHead(404);
@@ -71,7 +117,7 @@ function serveFile(
   }
   response.writeHead(200, {
     "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
-    ...headersFor(rules, as),
+    ...headersFor(readFileSync(join(bundle, "_headers"), "utf8"), as),
   });
   response.end(readFileSync(file));
 }
@@ -99,19 +145,19 @@ export type Hit = { kind: "http" | "udp" | "tcp"; what: string };
 export type ShareServers = {
   standIn: ShareStandIn;
   hits: Hit[];
+  ports: SharePorts;
   close(): Promise<void>;
 };
 
 /**
- * Serves the built page, its frame and the collector. `service` is the share service's address when the tests run
- * against the service itself; without it the stand-in answers.
+ * Serves the page built into `bundle`, its frame and the collector, each on a port the system picks. `service` is the
+ * share service's address when the tests run against the service itself; without it the stand-in answers.
  */
 export async function startShareServers(bundle: string, service?: string): Promise<ShareServers> {
-  const rules = readFileSync(join(bundle, "_headers"), "utf8");
   const standIn = new ShareStandIn();
   const hits: Hit[] = [];
   const page = createServer((request, response) => {
-    const path = new URL(request.url ?? "/", SHARE_TEST.page).pathname;
+    const path = new URL(request.url ?? "/", "http://localhost").pathname;
     if (path.startsWith("/v1/")) {
       if (service) proxy(service, request, response);
       else standIn.handle(request, response);
@@ -136,8 +182,8 @@ export async function startShareServers(bundle: string, service?: string): Promi
       response.end(JSON.stringify(standIn.reports));
       return;
     }
-    if (path.startsWith("/c/")) return serveFile(bundle, "index.html", response, rules, path);
-    serveFile(bundle, path, response, rules);
+    if (path.startsWith("/c/")) return serveFile(bundle, "index.html", response, path);
+    serveFile(bundle, path, response);
   });
   page.on("upgrade", (request, socket, head) => {
     if (!service) {
@@ -162,9 +208,9 @@ export async function startShareServers(bundle: string, service?: string): Promi
     socket.on("error", () => upstream.destroy());
   });
   const frame = createServer((request, response) => {
-    const path = new URL(request.url ?? "/", SHARE_TEST.frame).pathname;
-    if (path === "/frame.html") return serveFile(bundle, "frame.html", response, rules, path);
-    if (path === "/check.html") return serveFile(bundle, "check.html", response, rules, path);
+    const path = new URL(request.url ?? "/", "http://localhost").pathname;
+    if (path === "/frame.html") return serveFile(bundle, "frame.html", response, path);
+    if (path === "/check.html") return serveFile(bundle, "check.html", response, path);
     if (path === "/turnstile-stand-in.js") {
       response.writeHead(200, { "Content-Type": TYPES[".js"] ?? "" });
       response.end(STAND_IN_TURNSTILE_SCRIPT);
@@ -188,15 +234,21 @@ export async function startShareServers(bundle: string, service?: string): Promi
   });
   const turn: Socket = createSocket("udp4");
   turn.on("message", (message) => hits.push({ kind: "udp", what: `udp ${message.length} bytes` }));
-  await Promise.all([
-    listen(page, SHARE_TEST.pagePort, "localhost"),
-    listen(frame, SHARE_TEST.framePort, "127.0.0.1"),
-    listen(collector, SHARE_TEST.collectorPort, "localhost"),
-    new Promise<void>((resolve) => turn.bind(SHARE_TEST.turnPort, "127.0.0.1", resolve)),
+  const [pagePort, framePort, collectorPort] = await Promise.all([
+    listen(page, "localhost"),
+    listen(frame, "127.0.0.1"),
+    listen(collector, "localhost"),
+    new Promise<void>((resolve) => turn.bind(0, "127.0.0.1", resolve)),
   ]);
   return {
     standIn,
     hits,
+    ports: {
+      page: pagePort,
+      frame: framePort,
+      collector: collectorPort,
+      turn: turn.address().port,
+    },
     async close() {
       turn.close();
       await Promise.all(
@@ -212,9 +264,9 @@ export async function startShareServers(bundle: string, service?: string): Promi
   };
 }
 
-function listen(server: Server, port: number, host: string): Promise<void> {
+function listen(server: Server, host: string): Promise<number> {
   return new Promise((resolve, reject) => {
     server.once("error", reject);
-    server.listen(port, host, resolve);
+    server.listen(0, host, () => resolve((server.address() as AddressInfo).port));
   });
 }
