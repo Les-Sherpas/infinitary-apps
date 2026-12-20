@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "placed-copies-received-ref-test",
+      "reason": "Test-only: the test of a replacement's starting work crossing to a computer that runs work now waits for the app to remove the temporary ref its branch arrived under before it collects garbage, so a slow machine no longer keeps main's commit alive through that ref; the app is unchanged."
+    }
+  ]
+}
