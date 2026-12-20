@@ -342,6 +342,7 @@ That version is stored with an unknown repair when it is declared, and the repai
 
 The gate is one hold, read by every reader of "is this task moving, and whose turn is it" (the primitives review's P2, captain-approved 2026-09-26).
 It holds an **active** row as it holds an open one: `flagsOf` and the board's view both report `held` whenever `gate` is set, and the board's `needsYou` counts a `captain` gate whose ref is a durable open card.
+A `quota-reset` gate on an active row still reads held, but nothing ends it there, since the sweep reads an allowance reset only on open rows: the next-move check gives it no owner, and it holds no merge the captain did not click (`docs/delivery-rigor.md`, "The holds").
 `waitingCardId` is separate: only an eligible shown ready decision, not the gate itself (`docs/task-record.md`, "Ready waiting is a presentation projection").
 On an active work row the `captain` gate is written in one place, `IdleLadder.syncCaptainGate` (`src/core/orchestrator/idleLadder.ts`), from a card with actions up about it (on it, or its reviewer's question card about it, INF-5004; the one the gate already names while it stays up, else the newest), or a wait on the captain its crewmate declared.
 Every card placement and departure, cap and answer runs it; a change on an idle record restarts its idle clock (`docs/report-sort.md`).

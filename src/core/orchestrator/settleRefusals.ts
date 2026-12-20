@@ -321,6 +321,33 @@ export function mergeGate(
 }
 
 /**
+ * The words the task's own gate holds a merge the captain did not click with
+ * (`SettleService.decisionsHold`), or undefined when it holds none. `passed`
+ * names the cards whose wait is on the merge itself, such as the story note of
+ * work that merges on its own (INF-2761), so a captain gate on one holds
+ * nothing.
+ */
+export function gateHoldWords(
+  record: Pick<TaskRecord, "gate" | "status" | "delivery">,
+  passed: ReadonlySet<string>,
+): string | undefined {
+  const gate = record.gate;
+  if (!gate) return undefined;
+  if (gate.kind === "captain")
+    return gate.ref && passed.has(gate.ref) ? undefined : "the task is parked on the captain";
+  // Only open work's start sweep ends an allowance gate (`IdleLadder.sweepGates`):
+  // on started work nothing ends it, so it holds nothing there, as the
+  // next-move check reads it. Holding on it would leave a merge that merges
+  // on its own waiting for the captain's words about no decision.
+  if (gate.kind === "quota-reset")
+    return record.status === "open" ? "the task is waiting for your plan's allowance" : undefined;
+  // A report's check-back schedules another look, not a decision.
+  const back = record.delivery?.checkBack;
+  if (back !== undefined && gate.until === back.until) return undefined;
+  return "the task is waiting for its scheduled continuation";
+}
+
+/**
  * The open merge card for the task's current change (INF-2490, INF-2746):
  * the card that names its review, when another branch's pull request is
  * current, else the card for the task's own change.

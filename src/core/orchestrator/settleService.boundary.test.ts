@@ -136,8 +136,10 @@ describe("the last look before a merge goes out", () => {
   });
 });
 
-// Intent: the approved reminder fix keeps all five real waits at the last
-// look, and records an unattended refusal once while backing off its retry.
+// Intent: the approved reminder fix keeps the real waits at the last look,
+// and records an unattended refusal once while backing off its retry. An
+// allowance gate on started work is no wait there: nothing ends it, since
+// only open work's start sweep reads an allowance reset.
 describe("an app-approved merge with a reported check-back", () => {
   function reminderWorld() {
     const world = settleWorld();
@@ -159,6 +161,17 @@ describe("an app-approved merge with a reported check-back", () => {
     expect(sent).toEqual([HEAD]);
     expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
     expect(world.tasks.get(TASK)?.delivery?.mergeAuthorization?.status).toBe("consumed");
+  });
+
+  it("sends the merge despite an allowance gate on its started task", async () => {
+    const world = reminderWorld();
+    const sent = lastLook(world, () =>
+      world.tasks.placement.setGate(TASK, { kind: "quota-reset", ref: "bucket:high" }),
+    );
+    await world.kept.runMergeAuthorization(TASK);
+    expect(sent).toEqual([HEAD]);
+    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+    expect(world.wakes).toEqual([]);
   });
 
   it("does not turn an ended approval into a waiting approval", async () => {
@@ -207,15 +220,6 @@ describe("an app-approved merge with a reported check-back", () => {
           until: 1_200_000,
         }),
       "scheduled continuation",
-    ],
-    [
-      "allowance wait",
-      (world) =>
-        world.tasks.placement.setGate(TASK, {
-          kind: "quota-reset",
-          ref: "bucket:high",
-        }),
-      "waiting for your plan's allowance",
     ],
     [
       "captain gate",
