@@ -25,7 +25,7 @@ import {
   keptNote,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { appMergeFacts } from "./mergeHostState";
+import { appMergeFacts, handedToQueueReceipt } from "./mergeHostState";
 import type { MergeIssuer } from "./mergeIssuerWords";
 import { asksAbout, openReviewQuestions } from "./reviewCard";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
@@ -438,6 +438,13 @@ export class SettleService {
         : undefined,
     );
     if (!result.ok) {
+      // Nothing reads the host's merge queue for a merge with no kept
+      // approval: the version it took is kept, so the queue's later merge
+      // of it reads as the app's own (`handedToQueueReceipt`).
+      if (!guard && result.stop === "host-queue" && result.queued)
+        this.host.tasks.delivery.recordChangeEvidence(taskId, {
+          handedToQueue: { ...result.queued, at: this.host.now() },
+        });
       // The project's host needs the app's sign-in (git integration PR
       // 1.2): a typed refusal whose ways are the sign-in and keeping the
       // project on this Mac - the Firstmate carries them on one card.
@@ -466,7 +473,9 @@ export class SettleService {
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ci: "merged",
         ...(head ? { headSha: head } : {}),
-        ...appMergeFacts(result.receipt),
+        ...appMergeFacts(
+          handedToQueueReceipt(this.host.tasks.get(taskId)?.delivery, merged, result.receipt),
+        ),
         ciAt: this.host.now(),
         ciWatch: undefined,
       });
@@ -835,6 +844,12 @@ export class SettleService {
     data?: Record<string, unknown>,
   ): Promise<SettleOutcome> {
     const taskId = record.id;
+    const delivery = this.host.tasks.get(taskId)?.delivery ?? record.delivery;
+    const handedReceipt = handedToQueueReceipt(
+      delivery,
+      currentChange(delivery, record.branch).number,
+      result.receipt,
+    );
     await this.closing.closeTask(
       taskId,
       {
@@ -853,7 +868,7 @@ export class SettleService {
               },
             }
           : {}),
-        delivery: { landedMode: "pr", ...appMergeFacts(result.receipt) },
+        delivery: { landedMode: "pr", ...appMergeFacts(handedReceipt) },
       },
       { recordBeforeStop: actor === "host" },
     );

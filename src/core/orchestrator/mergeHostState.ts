@@ -22,6 +22,9 @@ export function hostQueued(forge: Forge, change: ForgeChange): PrOutcome {
     text: `Cannot merge yet - ${HOST_QUEUE_WAITING_WORDS}: ${place} took ${forge.label(change)} into the branch's merge queue at ${change.headSha}. It is queued, not merged: ${place} merges it once the queue's own checks pass, or removes it.`,
     plain: HOST_QUEUE_WAITING_WORDS,
     stop: "host-queue",
+    ...(change.number !== undefined
+      ? { queued: { number: change.number, head: change.headSha } }
+      : {}),
   };
 }
 
@@ -253,4 +256,29 @@ export function readinessStop(
     plain,
     stop,
   };
+}
+
+/**
+ * The receipt of a merge of pull request `number` as project files read it,
+ * where a merge the app sent with no kept approval handed a version to the
+ * host's own merge queue (`TaskDelivery.handedToQueue`): a merge found made
+ * at that version is the queue's merge of what the app sent, so it loses
+ * `already` and counts as any merge the app sent does. One found at another
+ * version or pull request stays found already made, and so does one after a
+ * kept approval of the task read that the host took that version out of the
+ * queue since it was handed over, as the kept approval's own merge would.
+ */
+export function handedToQueueReceipt(
+  delivery: Pick<TaskDelivery, "handedToQueue" | "mergeAuthorization"> | null | undefined,
+  number: number | undefined,
+  receipt: PrOutcome["receipt"],
+): PrOutcome["receipt"] {
+  const handed = delivery?.handedToQueue;
+  if (!receipt?.already || !handed || handed.number !== number || handed.head !== receipt.head)
+    return receipt;
+  const kept = delivery?.mergeAuthorization?.handed;
+  if (kept?.head === handed.head && kept.removed !== undefined && kept.removed >= handed.at)
+    return receipt;
+  const { already: _already, ...own } = receipt;
+  return own;
 }

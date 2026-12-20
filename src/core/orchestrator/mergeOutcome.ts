@@ -58,6 +58,12 @@ export type PrOutcome = {
    * a later read asks the host how it ended.
    */
   mergeTask?: string;
+  /**
+   * The pull request and version the host's own merge queue took, beside
+   * `stop: "host-queue"`: what a merge with no kept approval keeps on its
+   * task (`TaskDelivery.handedToQueue`).
+   */
+  queued?: { number: number; head: string };
 };
 
 /**

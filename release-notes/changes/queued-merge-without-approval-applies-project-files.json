@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "queued-merge-without-approval-applies-project-files",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge the first mate hands to your host's merge queue takes effect without Apply",
+      "body": "A change to a project's .infinitary folder merged from a first mate's merge card, or by the first mate on its own, now takes effect at once when the host's merge queue merges the version handed over. Before, it waited for you to choose Apply, as a merge someone else made on the host does.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; such a merge now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change Infinitary merged takes effect once it is on the default branch; this fix makes that hold when the host's merge queue makes a merge the first mate sent.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

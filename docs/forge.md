@@ -1499,8 +1499,9 @@ Closed without a merge, the approval ends as for any closed pull request.
 Out of the queue and still open, GitHub removed it: the approval waits on `host-removed`, Activity says so once, and the task is sent one `kept-merge-stopped` row, which goes to its open conversation or, with none open, opens a repair conversation at Normal, to read why on the pull request's page; the first mate hears once that it was sent and steers nothing ("A repair of an approved change").
 The host reads no reason for a removal; GitHub's API names none.
 A merge that keeps no approval is one attempt here too: a first mate's merge card, its `settle_task`, or an offer with no known version (`approvableOffer`).
-Its answer says GitHub took the pull request into the queue, Activity reads "Cannot merge: waiting for the merge queue", the first mate hears the whole answer, and nothing reads the queue for it.
-GitHub's merge is then read as any merge made outside the app is (`SettleService.reconcileExternalMerge`).
+Its answer says GitHub took the pull request into the queue, Activity reads "Cannot merge: waiting for the merge queue", the first mate hears the whole answer, and nothing reads the queue for it; the task keeps the pull request and version GitHub took, and when (`TaskDelivery.handedToQueue`).
+GitHub's merge is then read as any merge made outside the app is (`SettleService.reconcileExternalMerge`), but whichever read closes the task counts a merge of that pull request at that version as the app's own, so a change to the project's `.infinitary` folder takes effect without Apply (`handedToQueueReceipt`; `docs/project-files.md`, "Which text runs").
+A merge at another version counts as found already made, and so does one after a kept approval of the task read that GitHub took that version out of the queue since.
 
 Nothing sends a removed version again on its own.
 It goes to the queue again in three ways.
