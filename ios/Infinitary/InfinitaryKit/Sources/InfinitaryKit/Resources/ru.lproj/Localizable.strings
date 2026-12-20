@@ -2310,6 +2310,12 @@
 "integrationsConnectOfferNotNow" = "Не сейчас";
 "integrationsConnectOfferOpen" = "Откройте Интеграции, чтобы войти в %1$@.";
 "integrationsConnectOfferTitle" = "Подключить %1$@";
+"integrationsForgeSignInKeyLabel" = "Вход в %2$@: %1$@";
+"integrationsForgeSignInReadOperation" = "Прочитать ваш вход в %1$@ в память Infinitary для его собственных запросов и git";
+"integrationsForgeSignInRenewOperation" = "Обновить ваш вход в %1$@, чтобы ваши проекты там продолжали работать";
+"integrationsForgeSignInUseLabel" = "Вход в %1$@";
+"integrationsForgeSignInUseReason" = "Infinitary использует ваш вход в %1$@ для ваших проектов там.";
+"integrationsForgeSignInUseResult" = "Токен, который хранится только в памяти Infinitary";
 "integrationsForgeSignedIn" = "Вход в %1$@ выполнен.";
 "integrationsGoogleAccountGone" = "Этот аккаунт Google больше не подключён.";
 "integrationsGoogleAccountTaken" = "%1$@ уже подключён. На странице Google выберите аккаунт, который хотите добавить.";

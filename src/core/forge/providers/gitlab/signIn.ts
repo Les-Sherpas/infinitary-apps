@@ -33,9 +33,14 @@ export function createGitLabServer(options: {
           ...(options.fetch ? { fetch: options.fetch } : {}),
         });
         try {
-          const user = await client.get<{ username?: unknown } | null>("/user");
+          const user = await client.get<{ username?: unknown; id?: unknown } | null>("/user");
           return typeof user?.username === "string" && user.username
-            ? { state: "ok", login: user.username, status: 200 }
+            ? {
+                state: "ok",
+                login: user.username,
+                status: 200,
+                ...(typeof user.id === "number" ? { user: String(user.id) } : {}),
+              }
             : { state: "unavailable", reason: "unreadable answer", status: 200 };
         } catch (caught) {
           if (caught instanceof ForgeError) {

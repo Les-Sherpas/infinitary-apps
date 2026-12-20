@@ -754,6 +754,11 @@
     },
     {
       "from": "forge",
+      "to": "secrets",
+      "why": "keeps each sign-in's lasting value as a hidden entry, spent through its broker"
+    },
+    {
+      "from": "forge",
       "to": "workspace",
       "why": "runs git and checks commit names"
     },

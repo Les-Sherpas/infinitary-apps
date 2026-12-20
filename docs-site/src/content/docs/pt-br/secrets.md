@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Quando esse comando precisa de uma chave que o Segredos guarda, você confirma d
 
 ## Chaves das suas integrações {#keys-for-your-integrations}
 
-Quando você faz login no Google ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Infinitary guarda essas chaves em Segredos.
+Quando você faz login no Google, GitHub, GitLab, Bitbucket ou em um servidor MCP, ou adiciona um servidor MCP com chaves, em Ajustes → **Integrações**, o Infinitary guarda essas chaves em Segredos.
 Ele também guarda a chave secreta do cliente do Google que você configura lá.
 Segredos as lista com **Gerenciar em Integrações** no lugar de Substituir e Esquecer.
 A chave de um servidor também oferece **Copiar valor**; a entrada de um login, não.

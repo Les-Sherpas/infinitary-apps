@@ -2310,6 +2310,12 @@
 "integrationsConnectOfferNotNow" = "Nie teraz";
 "integrationsConnectOfferOpen" = "Otwórz Integracje, aby zalogować się do %1$@.";
 "integrationsConnectOfferTitle" = "Połącz %1$@";
+"integrationsForgeSignInKeyLabel" = "Logowanie do %2$@: %1$@";
+"integrationsForgeSignInReadOperation" = "Wczytać twoje logowanie do %1$@ do pamięci Infinitary na potrzeby jego własnych żądań i gita";
+"integrationsForgeSignInRenewOperation" = "Odnowić twoje logowanie do %1$@, aby twoje projekty tam dalej działały";
+"integrationsForgeSignInUseLabel" = "Logowanie do %1$@";
+"integrationsForgeSignInUseReason" = "Infinitary używa twojego logowania do %1$@ dla twoich projektów tam.";
+"integrationsForgeSignInUseResult" = "Token przechowywany tylko w pamięci Infinitary";
 "integrationsForgeSignedIn" = "Zalogowano do %1$@.";
 "integrationsGoogleAccountGone" = "To konto Google nie jest już połączone.";
 "integrationsGoogleAccountTaken" = "%1$@ jest już połączone. Na stronie Google wybierz konto, które chcesz dodać.";

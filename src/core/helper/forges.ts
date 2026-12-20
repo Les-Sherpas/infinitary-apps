@@ -26,6 +26,7 @@ import {
   githubCliFor,
 } from "../forge";
 import type { GitSignInSource } from "../forge/gitEndpoint/openGitRoute";
+import type { ForgeSignInValues } from "../forge/signInValues";
 
 /**
  * A computer that runs work's own sign-in where projects live (docs/forge.md,
@@ -60,6 +61,8 @@ export type ComputerForgesOptions = {
   cli?: GitHubCli;
   /** A sign-in made or gone, or a change of its health or of who the host says it is. */
   onChange: () => void;
+  /** Where its sign-ins' tokens are kept, when not in their own files (`sealedSignInValues`). */
+  values?: ForgeSignInValues;
   /** Starts the clock; tests read the health themselves. */
   clock?: boolean;
   log?: (line: string) => void;
@@ -216,6 +219,7 @@ export function startComputerForges(options: ComputerForgesOptions): HeldForges 
     },
     log,
     ...(options.now ? { now: options.now } : {}),
+    ...(options.values ? { values: options.values } : {}),
   });
   told = toldOf(view());
   const nameOf = (host: string) => signIns.nameOf(host) ?? host;

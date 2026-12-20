@@ -175,7 +175,7 @@ When that command needs a key Secrets keeps, you confirm it the same way, and In
 
 ## Keys for your integrations
 
-When you sign in to Google or to an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Infinitary keeps those keys in Secrets.
+When you sign in to Google, GitHub, GitLab, Bitbucket or an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Infinitary keeps those keys in Secrets.
 It keeps the secret of the Google client you set up there too.
 Secrets lists them with **Manage in Integrations** in place of Replace and Forget.
 A server's key also offers **Copy value**; a sign-in's entry does not.

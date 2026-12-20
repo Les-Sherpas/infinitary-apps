@@ -2586,6 +2586,12 @@
     <string name="integrationsConnectOfferNotNow">Để sau</string>
     <string name="integrationsConnectOfferOpen">Mở Tích hợp để đăng nhập vào %1$s.</string>
     <string name="integrationsConnectOfferTitle">Kết nối %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">Đăng nhập %2$s: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Đọc đăng nhập %1$s của bạn vào bộ nhớ của Infinitary cho các yêu cầu và git của chính nó</string>
+    <string name="integrationsForgeSignInRenewOperation">Gia hạn đăng nhập %1$s của bạn để các dự án của bạn ở đó tiếp tục hoạt động</string>
+    <string name="integrationsForgeSignInUseLabel">Đăng nhập %1$s</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary dùng đăng nhập %1$s của bạn cho các dự án của bạn ở đó.</string>
+    <string name="integrationsForgeSignInUseResult">Một token chỉ được giữ trong bộ nhớ của Infinitary</string>
     <string name="integrationsForgeSignedIn">Đã đăng nhập vào %1$s.</string>
     <string name="integrationsGoogleAccountGone">Tài khoản Google đó không còn được kết nối.</string>
     <string name="integrationsGoogleAccountTaken">%1$s đã được kết nối. Trên trang của Google, hãy chọn tài khoản bạn muốn thêm.</string>

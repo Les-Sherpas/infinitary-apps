@@ -181,7 +181,7 @@ A computer that cannot start the first mate in the background takes no move.
 
 A computer the first mate leaves runs its work from then on (`docs/devices.md`, "Every device follows").
 At each start, before any sign-in loads, the work mode takes the sign-ins that first mate left in the app's own data folder - its subscriptions with their account ids, its sign-ins to hosts where projects live, its kept browser profiles and signed-in sites - into its own folder, keeping its own where it already holds one, and sets the rest aside (`docs/devices.md`, "The computer it leaves").
-So the computer runs work with the sign-ins it already had, for a move made now or one an earlier version made.
+So the computer runs work with the sign-ins it already had, for a move made now or one an earlier version made, except a code-host sign-in the first mate kept in Secrets, which this computer cannot open and asks for again (`docs/forge.md`, "Where a sign-in is kept").
 
 ## Leaving a home that is gone
 
@@ -1818,6 +1818,12 @@ The sign-ins a first mate kept on this same computer before it moved away become
   Claude’s `mayAsk` is false here because nobody may sit at this screen (below, "Claude's allowance, never asking").
   The same build supplies the Antigravity backend, allowance reader, and background model-offer check; the work computer publishes their results alongside its own account rows.
   They are loaded with the first order about sign-ins, the first conversation, or at start when either store already holds a sign-in, so a computer that signs in to nothing never loads them, and a short-lived GitHub sign-in keeps renewing with nobody asking.
+- **Where its code-host sign-ins are kept.**
+  Each sign-in's token, or its refresh token where it renews, is sealed with AES-256-GCM under one random key this computer's own native store keeps - the Keychain, the Secret Service or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot (`sealedSignInValues`, `src/core/forge/signInValues.ts`) - and the seal sits in the sign-in's file in place of the token, so no plain file holds it.
+  A file an earlier version wrote is sealed at the next start and a sign-in that renews renews once right after; a short-lived access token lives only in memory.
+  A computer with no native store, and a run on an isolated data folder, keep the token in the file as before.
+  On Linux and Windows a program running as the same user that reads the key from the store and the sealed files can still reach a sign-in, as for every Secrets value (`docs/secrets.md`, "Threat model and the accepted boundary"); only a shell fenced off from the store would close that, and crew shells are not fenced today.
+  A sign-in the first mate kept in Secrets on this computer before it moved away cannot be opened here, so it reads as needing a sign-in again (`docs/forge.md`, "Where a sign-in is kept").
 - **The flow runs here, and is drawn at the home.**
   The home asks the orders in `src/shared/signIns.ts`: `inf:sign-ins:list`, `start`, `answer`, `cancel` and `remove`, and for GitHub `forge` and `forge-out`, from `computer-forge-servers` `forge-key` and `forge-browser`, and from `CUSTOM_API_SIGN_INS_SINCE` the `custom-*` orders (`SignInHost`, `src/core/helper/signIns.ts`).
   A custom API connection is typed at the home and kept here: this computer reads the address, fetches the model list, checks each model and saves, so a localhost address is this computer.

@@ -9,8 +9,11 @@ import { dirname } from "node:path";
  * which stops an older valid record from being put back. Values never live here.
  * `post-quantum` is the standby lock's alone: its ML-KEM half, kept beside
  * the lock in `root` (docs/devices.md, "The post-quantum half").
+ * `forge-sign-ins` is the standby lock's store's too: the key a computer that
+ * runs work seals its own sign-ins where projects live with
+ * (`src/core/forge/signInValues.ts`, docs/helper.md, "Its own sign-ins").
  */
-export type CustodySlot = "root" | "authority-head" | "post-quantum";
+export type CustodySlot = "root" | "authority-head" | "post-quantum" | "forge-sign-ins";
 
 export type CustodyRead =
   | { kind: "value"; bytes: Buffer }

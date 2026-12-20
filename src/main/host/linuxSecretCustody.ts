@@ -148,6 +148,7 @@ const LABEL: Record<CustodySlot, string> = {
   root: "Infinitary Secrets root key",
   "authority-head": "Infinitary Secrets rules check",
   "post-quantum": "Infinitary Standby Secrets post-quantum lock",
+  "forge-sign-ins": "Infinitary sign-ins where projects live",
 };
 const SLOTS: readonly CustodySlot[] = ["root", "authority-head"];
 

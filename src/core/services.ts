@@ -36,6 +36,7 @@ import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
+import { sealedSignInValues, secretsSignInValues } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
@@ -1052,6 +1053,17 @@ export async function createServices(
   // an earlier version kept in its own file move into Secrets now.
   void moveIntegrationKeys();
   void moveDecisionKeys();
+  // Each sign-in where projects live keeps its token in Secrets from now on,
+  // and one an earlier version kept in its own file moves in now; with no
+  // native store there is no Secrets, and each file keeps its own token
+  // (docs/forge.md, "Where a sign-in is kept").
+  if (host.secrets) {
+    const lock = host.secrets.standbyLock;
+    forgeSignIns.keepValuesIn(
+      secretsSignInValues(integrationKeys, lock ? sealedSignInValues(lock) : undefined),
+    );
+    void forgeSignIns.move();
+  }
   taskFacts.workPosture = (record) => supervisor.postures.workPosture(record);
   taskFacts.waitFacts = (record) => supervisor.postures.workWaitFacts(record);
   const presentation = startHomeWorkPresentation({

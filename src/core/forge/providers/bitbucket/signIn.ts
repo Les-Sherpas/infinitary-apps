@@ -140,12 +140,18 @@ async function cloudWhoAmI(
       username?: unknown;
       nickname?: unknown;
       display_name?: unknown;
+      uuid?: unknown;
     } | null>("/user");
     const login = [user?.username, user?.nickname, user?.display_name].find(
       (entry): entry is string => typeof entry === "string" && entry.length > 0,
     );
     return login
-      ? { state: "ok", login, status: 200 }
+      ? {
+          state: "ok",
+          login,
+          status: 200,
+          ...(typeof user?.uuid === "string" && user.uuid ? { user: user.uuid } : {}),
+        }
       : { state: "unavailable", reason: "unreadable answer", status: 200 };
   } catch (caught) {
     if (caught instanceof ForgeError) {

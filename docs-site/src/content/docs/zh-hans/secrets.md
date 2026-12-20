@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Infinitary 会自己运行命令或读取文件，并且只保存你勾选的内
 
 ## 集成的密钥 {#keys-for-your-integrations}
 
-当你在设置 → **集成**中登录 Google 或某个 MCP 服务器，或添加带密钥的 MCP 服务器时，Infinitary 会把这些密钥保存在机密中。
+当你在设置 → **集成**中登录 Google、GitHub、GitLab、Bitbucket 或某个 MCP 服务器，或添加带密钥的 MCP 服务器时，Infinitary 会把这些密钥保存在机密中。
 它也会保存你在那里设置的 Google 客户端的密钥。
 机密列出它们时，用**在集成中管理**代替替换和忘记。
 服务器的密钥还提供**复制值**；登录对应的条目则不提供。

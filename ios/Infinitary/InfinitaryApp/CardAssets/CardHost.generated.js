@@ -87816,6 +87816,210 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connect ${name}`;
   }
+  function integrationsForgeSignInKeyLabel(input2) {
+    const account = input2.account;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيل الدخول إلى ${name}: ${account}`;
+      case "de":
+        return `${name}-Anmeldung: ${account}`;
+      case "es":
+        return `Inicio de sesión de ${name}: ${account}`;
+      case "fr":
+        return `Connexion ${name} : ${account}`;
+      case "ja":
+        return `${name} のサインイン: ${account}`;
+      case "ko":
+        return `${name} 로그인: ${account}`;
+      case "pl":
+        return `Logowanie do ${name}: ${account}`;
+      case "pt-BR":
+        return `Login no ${name}: ${account}`;
+      case "ru":
+        return `Вход в ${name}: ${account}`;
+      case "vi":
+        return `Đăng nhập ${name}: ${account}`;
+      case "zh-Hans":
+        return `${name} 登录：${account}`;
+      case "zh-Hant":
+        return `${name} 登入：${account}`;
+      case "en-XA":
+        return `[${name} šîĝñ-îñ: ${account} ~~~~]`;
+      case "ar-XB":
+        return `${name}‮ sign-in: ‬${account}`;
+    }
+    return `${name} sign-in: ${account}`;
+  }
+  function integrationsForgeSignInReadOperation(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة تسجيل دخولك إلى ${name} في ذاكرة Infinitary لطلباته الخاصة وgit`;
+      case "de":
+        return `Deine ${name}-Anmeldung für Infinitarys eigene Anfragen und Git in seinen Speicher lesen`;
+      case "es":
+        return `Leer tu inicio de sesión de ${name} en la memoria de Infinitary para sus propias solicitudes y git`;
+      case "fr":
+        return `Lire votre connexion ${name} dans la mémoire d’Infinitary pour ses propres requêtes et git`;
+      case "ja":
+        return `Infinitary 自身のリクエストと git のために ${name} のサインインを Infinitary のメモリに読み込む`;
+      case "ko":
+        return `Infinitary 자체 요청과 git을 위해 ${name} 로그인을 Infinitary 메모리로 읽기`;
+      case "pl":
+        return `Wczytać twoje logowanie do ${name} do pamięci Infinitary na potrzeby jego własnych żądań i gita`;
+      case "pt-BR":
+        return `Ler seu login no ${name} na memória do Infinitary para as próprias solicitações e o git`;
+      case "ru":
+        return `Прочитать ваш вход в ${name} в память Infinitary для его собственных запросов и git`;
+      case "vi":
+        return `Đọc đăng nhập ${name} của bạn vào bộ nhớ của Infinitary cho các yêu cầu và git của chính nó`;
+      case "zh-Hans":
+        return `将你的 ${name} 登录读入 Infinitary 的内存，用于它自己的请求和 git`;
+      case "zh-Hant":
+        return `將你的 ${name} 登入讀入 Infinitary 的記憶體，用於它自己的請求和 git`;
+      case "en-XA":
+        return `[Ŕéáð ýöûŕ ${name} šîĝñ-îñ îñţö Îñƒîñîţáŕý'š ɱéɱöŕý ƒöŕ îţš öŵñ ŕéǫûéšţš áñð ĝîţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read your ‬${name}‮ sign-in into Infinitary's memory for its own requests and git‬`;
+    }
+    return `Read your ${name} sign-in into Infinitary's memory for its own requests and git`;
+  }
+  function integrationsForgeSignInRenewOperation(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجديد تسجيل دخولك إلى ${name} لتستمر مشاريعك هناك في العمل`;
+      case "de":
+        return `Deine ${name}-Anmeldung erneuern, damit deine Projekte dort weiter funktionieren`;
+      case "es":
+        return `Renovar tu inicio de sesión de ${name} para que tus proyectos allí sigan funcionando`;
+      case "fr":
+        return `Renouveler votre connexion ${name} pour que vos projets y continuent de fonctionner`;
+      case "ja":
+        return `${name} のプロジェクトが動き続けるように ${name} のサインインを更新する`;
+      case "ko":
+        return `${name}의 프로젝트가 계속 작동하도록 ${name} 로그인 갱신`;
+      case "pl":
+        return `Odnowić twoje logowanie do ${name}, aby twoje projekty tam dalej działały`;
+      case "pt-BR":
+        return `Renovar seu login no ${name} para que seus projetos lá continuem funcionando`;
+      case "ru":
+        return `Обновить ваш вход в ${name}, чтобы ваши проекты там продолжали работать`;
+      case "vi":
+        return `Gia hạn đăng nhập ${name} của bạn để các dự án của bạn ở đó tiếp tục hoạt động`;
+      case "zh-Hans":
+        return `续期你的 ${name} 登录，让你在那里的项目继续工作`;
+      case "zh-Hant":
+        return `續期你的 ${name} 登入，讓你在那裡的專案繼續運作`;
+      case "en-XA":
+        return `[Ŕéñéŵ ýöûŕ ${name} šîĝñ-îñ šö ýöûŕ þŕöĵéçţš ţĥéŕé ķééþ ŵöŕķîñĝ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Renew your ‬${name}‮ sign-in so your projects there keep working‬`;
+    }
+    return `Renew your ${name} sign-in so your projects there keep working`;
+  }
+  function integrationsForgeSignInUseLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيل الدخول إلى ${name}`;
+      case "de":
+        return `${name}-Anmeldung`;
+      case "es":
+        return `Inicio de sesión de ${name}`;
+      case "fr":
+        return `Connexion ${name}`;
+      case "ja":
+        return `${name} のサインイン`;
+      case "ko":
+        return `${name} 로그인`;
+      case "pl":
+        return `Logowanie do ${name}`;
+      case "pt-BR":
+        return `Login no ${name}`;
+      case "ru":
+        return `Вход в ${name}`;
+      case "vi":
+        return `Đăng nhập ${name}`;
+      case "zh-Hans":
+        return `${name} 登录`;
+      case "zh-Hant":
+        return `${name} 登入`;
+      case "en-XA":
+        return `[${name} šîĝñ-îñ ~~~]`;
+      case "ar-XB":
+        return `${name}‮ sign-in‬`;
+    }
+    return `${name} sign-in`;
+  }
+  function integrationsForgeSignInUseReason(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم Infinitary تسجيل دخولك إلى ${name} لمشاريعك هناك.`;
+      case "de":
+        return `Infinitary nutzt deine ${name}-Anmeldung für deine Projekte dort.`;
+      case "es":
+        return `Infinitary usa tu inicio de sesión de ${name} para tus proyectos allí.`;
+      case "fr":
+        return `Infinitary utilise votre connexion ${name} pour vos projets là-bas.`;
+      case "ja":
+        return `Infinitary は ${name} のプロジェクトのために ${name} のサインインを使います。`;
+      case "ko":
+        return `Infinitary는 ${name}의 프로젝트를 위해 ${name} 로그인을 사용해요.`;
+      case "pl":
+        return `Infinitary używa twojego logowania do ${name} dla twoich projektów tam.`;
+      case "pt-BR":
+        return `O Infinitary usa seu login no ${name} para seus projetos lá.`;
+      case "ru":
+        return `Infinitary использует ваш вход в ${name} для ваших проектов там.`;
+      case "vi":
+        return `Infinitary dùng đăng nhập ${name} của bạn cho các dự án của bạn ở đó.`;
+      case "zh-Hans":
+        return `Infinitary 为你在 ${name} 上的项目使用你的 ${name} 登录。`;
+      case "zh-Hant":
+        return `Infinitary 為你在 ${name} 上的專案使用你的 ${name} 登入。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ûšéš ýöûŕ ${name} šîĝñ-îñ ƒöŕ ýöûŕ þŕöĵéçţš ţĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary uses your ‬${name}‮ sign-in for your projects there.‬`;
+    }
+    return `Infinitary uses your ${name} sign-in for your projects there.`;
+  }
+  function integrationsForgeSignInUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز يبقى في ذاكرة Infinitary فقط`;
+      case "de":
+        return `Ein Token, das nur in Infinitarys Speicher bleibt`;
+      case "es":
+        return `Un token que solo se guarda en la memoria de Infinitary`;
+      case "fr":
+        return `Un jeton gardé uniquement dans la mémoire d’Infinitary`;
+      case "ja":
+        return `Infinitary のメモリにだけ置かれるトークン`;
+      case "ko":
+        return `Infinitary 메모리에만 보관되는 토큰`;
+      case "pl":
+        return `Token przechowywany tylko w pamięci Infinitary`;
+      case "pt-BR":
+        return `Um token guardado só na memória do Infinitary`;
+      case "ru":
+        return `Токен, который хранится только в памяти Infinitary`;
+      case "vi":
+        return `Một token chỉ được giữ trong bộ nhớ của Infinitary`;
+      case "zh-Hans":
+        return `只保存在 Infinitary 内存中的令牌`;
+      case "zh-Hant":
+        return `只保存在 Infinitary 記憶體中的權杖`;
+      case "en-XA":
+        return `[Å ţöķéñ ķéþţ öñļý îñ Îñƒîñîţáŕý'š ɱéɱöŕý ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A token kept only in Infinitary's memory‬`;
+    }
+    return `A token kept only in Infinitary's memory`;
+  }
   function integrationsForgeSignedIn(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -260588,6 +260792,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsConnectOfferNotNow,
     integrationsConnectOfferOpen,
     integrationsConnectOfferTitle,
+    integrationsForgeSignInKeyLabel,
+    integrationsForgeSignInReadOperation,
+    integrationsForgeSignInRenewOperation,
+    integrationsForgeSignInUseLabel,
+    integrationsForgeSignInUseReason,
+    integrationsForgeSignInUseResult,
     integrationsForgeSignedIn,
     integrationsGoogleAccountGone,
     integrationsGoogleAccountTaken,
@@ -267576,6 +267786,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsConnectOfferNotNow": [],
     "integrationsConnectOfferOpen": ["name"],
     "integrationsConnectOfferTitle": ["name"],
+    "integrationsForgeSignInKeyLabel": ["account", "name"],
+    "integrationsForgeSignInReadOperation": ["name"],
+    "integrationsForgeSignInRenewOperation": ["name"],
+    "integrationsForgeSignInUseLabel": ["name"],
+    "integrationsForgeSignInUseReason": ["name"],
+    "integrationsForgeSignInUseResult": [],
     "integrationsForgeSignedIn": ["name"],
     "integrationsGoogleAccountGone": [],
     "integrationsGoogleAccountTaken": ["account"],
