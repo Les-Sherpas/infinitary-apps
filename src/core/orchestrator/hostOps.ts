@@ -61,6 +61,7 @@ function startWaitRefusal(
   handle: string,
   blockers: TaskRecord[],
   audience: "tool" | "captain",
+  backlog = false,
 ): string {
   const named = blockers.map(
     (blocker) =>
@@ -70,6 +71,10 @@ function startWaitRefusal(
   if (audience !== "tool") return waits;
   const plural = (list: TaskRecord[]) => (list.length === 1 ? "" : "s");
   const dead = blockers.filter((blocker) => blocker.status === "dropped");
+  if (dead.length === 0 && backlog) {
+    // i18n-exempt: served to the first mate's start tools, never shown to a person
+    return `${waits} It waits in the backlog, so nothing starts it by itself: when that work closes done you are told, and ${seatTool("update_task")} start_now with reason naming that close starts it. When only part of that work gives what it needs, split that part into its own task; remove a wait with ${seatTool("link_tasks")} remove only when it names the wrong task. Dropping a blocker never clears its wait.`;
+  }
   if (dead.length === 0) {
     return `${waits} It starts when that work closes, or on batched pull requests when the work it builds on is approved to merge, unless its needs_merge names that work. When only part of that work gives what it needs, split that part into its own task or fold this task into it; remove a wait with ${seatTool("link_tasks")} remove only when it names the wrong task. Dropping a blocker never clears its wait. ${seatWords(softHoldWords("start-waits", "firstmate"))}`;
   }
@@ -875,6 +880,20 @@ export class HostOps {
    * makes before its first await. `handle` names the task as the one the
    * answer goes to reads it.
    */
+  /**
+   * Why the first mate's start of started work in the backlog is refused:
+   * an uncleared wait holds it, as it holds open work's start (INF-15889,
+   * part backlog-waits). The captain's own Start is never refused here.
+   */
+  backlogStartRefusal(record: TaskRecord, handle: string): string | undefined {
+    const blockers = this.core.options.tasks.graph
+      .blockers(record.id)
+      .filter((blocker) => !TaskService.blockerCleared(blocker));
+    return blockers.length > 0
+      ? startWaitRefusal(record, handle, blockers, "tool", true)
+      : undefined;
+  }
+
   startRefusal(
     record: TaskRecord,
     audience: "tool" | "captain",

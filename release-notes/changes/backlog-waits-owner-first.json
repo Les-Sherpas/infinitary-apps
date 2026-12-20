@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "backlog-waits-owner-first",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A paused task waiting on other work no longer asks you to start it",
+      "body": "A started task back in the backlog no longer brings a card saying it is standing still while it waits on other work, a timed hold, a running job or your first mate. A task your first mate does itself never gets that card. When the work it waited on finishes, your first mate is told what finished and starts it, and its record says why.",
+      "noPicture": "This stops a card from appearing when it should not; no view changes.",
+      "noDocsSite": "The docs site does not describe the standing-still card, so no page needs to change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
