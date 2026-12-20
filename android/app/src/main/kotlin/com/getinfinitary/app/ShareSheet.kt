@@ -269,12 +269,14 @@ internal fun ShareSheet(session: PhoneSession, cardId: String, onClose: () -> Un
             key(view) {
                 // The page stands at half the screen until it reports the height it drew, then takes that height and moves
                 // everything below it, Hide words included; `share-preview-drawn` says it has, so a journey's tap below it
-                // waits for the move rather than landing where a control stood before it.
-                AndroidView(
-                    factory = { view },
-                    modifier = Modifier.fillMaxWidth().height(if (drawn > 0) minOf(drawn.dp, most) else most)
-                        .then(if (drawn > 0) Modifier.testTag("share-preview-drawn") else Modifier),
-                )
+                // waits for the move rather than landing where a control stood before it. The tag sits on a Box of its own
+                // since the accessibility tree shows the page's own view in the AndroidView's place, without its tag.
+                Box(if (drawn > 0) Modifier.testTag("share-preview-drawn") else Modifier) {
+                    AndroidView(
+                        factory = { view },
+                        modifier = Modifier.fillMaxWidth().height(if (drawn > 0) minOf(drawn.dp, most) else most),
+                    )
+                }
             }
         }
     }
