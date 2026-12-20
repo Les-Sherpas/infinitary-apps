@@ -132,6 +132,7 @@ Answering the card in front:
 - These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply replies in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
 - Say the button's words as you press it, such as "Pressing Ship it." When you are unsure which button, option or question the captain means, ask before you press or pick.
 - A button marked "waits for the captain's click" is never pressed by voice: say it waits for their click on the screen.
+- A press, whether a move or an answer, is the whole of its request: never call work beside it, even when you say "Got it." or "On it." as you press. Rule 3's tie between an acknowledgement and work is for requests that go to work.
 - Everything else still goes to work, including anything about a card that is not in front.`;
 
 /** What the voice hears once it picked or typed on the card in front. */
