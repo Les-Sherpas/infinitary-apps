@@ -1,5 +1,7 @@
 package com.getinfinitary.app.journeys
 
+import android.os.Build
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -126,20 +128,51 @@ class CardsShareJourney : CardBodyJourney() {
     private fun links() = home("share-card-links", method = "GET")
 
     /**
-     * Types `word` into the Share sheet's Hide words and sends it with Enter, then waits for it among the hidden words.
-     * The field's own Done keeps the keyboard up, where it would take a tap meant for the sheet's buttons, so Back closes it.
+     * Types `word` into the Share sheet's Hide words and sends it with Enter, then waits for it among the hidden words and
+     * puts the keyboard down.
      */
     private fun hideWord(word: String) {
+        // A sheet just opened or made again holds its preview at half the screen until the page reports the height it
+        // drew; the preview then shrinks and lifts Hide words, so a tap on its way as it moves lands where the field was,
+        // and Enter goes to the sheet itself, which leaves the word in the field.
+        if (!CardNodes.waitUntil(WAIT_MS) { CardNodes.read(instrumentation).any { it.id == "share-preview-drawn" } }) {
+            fail("The Share sheet's preview never reported the height it drew\n${dump()}")
+        }
         val field = inSheet("share-sheet", By.res("share-hide-field"), "Hide words")
         field.click()
+        if (!CardNodes.waitUntil(WAIT_MS) { hideField()?.isFocused == true }) {
+            fail("The tap on Hide words left it without the focus, where Enter would not reach it\n${dump()}")
+        }
         field.text = word
         device.pressEnter()
         inSheet("share-sheet", By.res("share-hidden-word").hasDescendant(By.text(word)), "$word among the hidden words")
-        if (device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")) {
-            device.pressBack()
-            device.waitForIdle()
+        // The field's own Done keeps the keyboard up, where it would take a tap meant for the sheet's buttons. Back reaches
+        // the keyboard only once the keyboard's back handler is in the sheet's window, which can come seconds after the
+        // keyboard shows on a sheet made again, and until then the sheet's own Back closes the sheet. Taking the focus off
+        // the field puts the keyboard down without Back, as a keyboard-down button's clearing of the focus does.
+        hideField()?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS)
+        if (!CardNodes.waitUntil(WAIT_MS) { hideField()?.isFocused != true && CardNodes.keyboard(instrumentation) == null }) {
+            fail("The keyboard stayed up once Hide words gave up the focus\n${dump()}")
         }
         requireVisible(By.res("share-sheet"), "the Share sheet once the keyboard closed")
+    }
+
+    /**
+     * Hide words' node as the sheet's window holds it now, read past the accessibility cache, or null while no window
+     * holds it. Its own focused state is read, since the system's input-focus search asks Compose for a focused node it
+     * had not yet noted while the field held the focus and the keyboard was up. Compose clears a focused node's focus
+     * when this node is asked to (`ACTION_CLEAR_FOCUS`).
+     */
+    private fun hideField(): AccessibilityNodeInfo? {
+        val automation = instrumentation.uiAutomation
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automation.clearCache()
+        fun find(node: AccessibilityNodeInfo?, depth: Int): AccessibilityNodeInfo? {
+            if (node == null || depth > MOST_DEPTH) return null
+            if (node.viewIdResourceName == "share-hide-field") return node
+            for (index in 0 until node.childCount) find(node.getChild(index), depth + 1)?.let { return it }
+            return null
+        }
+        return automation.windows.firstNotNullOfOrNull { find(it.root, 0) }
     }
 
     /** A node of an open sheet, scrolled to as a person scrolls down its content. */
@@ -174,6 +207,8 @@ class CardsShareJourney : CardBodyJourney() {
         const val COUNT = "1 vote · 1 note"
         /** The same for one vote and no notes. */
         const val COUNT_REMOVED = "1 vote · 0 notes"
+        /** How deep the search for Hide words goes, as deep as `CardNodes` reads a window. */
+        const val MOST_DEPTH = 120
         /** The direction isolates a typed name sits in on screen. */
         val ISOLATES = Regex("[⁨⁩]")
     }
