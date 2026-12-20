@@ -6975,6 +6975,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Phiên bản Infinitary này không cho phép hay chặn gì vì chúng.</string>
     <string name="settingsPolicyUnreadable">Chính sách không đọc được</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary không đọc được nó, nên mọi cài đặt khác ở trên vẫn tắt, không máy chủ MCP nào khởi động, thủy thủ đoàn chỉ làm việc ở chế độ “Hỏi trước”, và bản cập nhật vẫn chỉ ở các bản ổn định, cho đến khi đọc được.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">Máy tính không trả lời trong 10 giây khi Infinitary hỏi đến nó.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">Đây không phải là chính sách Infinitary đọc được.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">Giá trị %1$s của nó không phải là giá trị Infinitary đọc được.</string>
+    <string name="settingsPolicyUnreadableRefused">Máy tính đã từ chối cho Infinitary đọc nó.</string>
+    <string name="settingsPolicyUnreadableSince">Không đọc được từ %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Kênh cập nhật</string>
     <string name="settingsPolicyUpdateChannelAlpha">Máy tính này cũng cập nhật lên các bản phát hành sớm.</string>
     <string name="settingsPolicyUpdateChannelStable">Máy tính này chỉ cập nhật lên các bản ổn định, và chờ bản tiếp theo thay vì quay về phiên bản cũ hơn.</string>

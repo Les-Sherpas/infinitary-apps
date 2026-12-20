@@ -160,9 +160,15 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
             values: {},
             unknownKeys: [],
             unknownValues: [],
+            problem: "not-policy",
+            problemKey: "disableBrowser",
+            unreadableSince: expect.any(String),
           },
         ]);
-      await expect(settingRow(page, "policy-unreadable")).toBeVisible();
+      // INF-15837's plan, part policy-read-reason (#2124): the row says why.
+      await expect(settingRow(page, "policy-unreadable")).toContainText(
+        m.settingsPolicyUnreadableNotPolicyKey({ key: "disableBrowser" }),
+      );
       for (const key of ["disableBrowser", "disableRemoteAccess", "disableBuiltInBrowserEngine"])
         await expect(
           settingRow(page, `policy-${key}`).locator("[data-policy-value]"),

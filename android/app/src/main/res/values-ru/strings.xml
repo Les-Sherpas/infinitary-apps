@@ -7695,6 +7695,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Эта версия Infinitary ничего не разрешает и не блокирует из-за них.</string>
     <string name="settingsPolicyUnreadable">Не удалось прочитать политику</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary не удалось прочитать политику. Пока она недоступна, все остальные настройки выше отключены, ни один MCP-сервер не запускается, экипаж работает только в режиме «Сначала спрашивать», а обновления остаются на стабильных версиях.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">Компьютер не ответил за 10 секунд, когда Infinitary запросил политику.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">Это не политика, которую Infinitary может прочитать.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">Её значение %1$s Infinitary прочитать не может.</string>
+    <string name="settingsPolicyUnreadableRefused">Компьютер не позволил Infinitary прочитать политику.</string>
+    <string name="settingsPolicyUnreadableSince">Не читается с %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Канал обновлений</string>
     <string name="settingsPolicyUpdateChannelAlpha">Этот компьютер обновляется и до ранних версий.</string>
     <string name="settingsPolicyUpdateChannelStable">Этот компьютер обновляется только до стабильных версий и ждёт следующую, а не возвращается к более старой.</string>

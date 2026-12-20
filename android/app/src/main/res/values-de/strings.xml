@@ -7215,6 +7215,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Diese Version von Infinitary erlaubt und sperrt dafür nichts.</string>
     <string name="settingsPolicyUnreadable">Richtlinie, die nicht gelesen werden konnte</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary konnte sie nicht lesen. Deshalb bleibt jede andere Einstellung oben aus, kein MCP-Server startet, die Crew arbeitet nur unter „Vorher fragen“ und Updates bleiben bei stabilen Versionen, bis es sie lesen kann.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">Der Computer hat nicht innerhalb von 10 Sekunden geantwortet, als Infinitary sie abfragte.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">Sie ist keine Richtlinie, die Infinitary lesen kann.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">Ihr Wert %1$s ist keiner, den Infinitary lesen kann.</string>
+    <string name="settingsPolicyUnreadableRefused">Der Computer hat Infinitary das Lesen verweigert.</string>
+    <string name="settingsPolicyUnreadableSince">Nicht lesbar seit %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Update-Kanal</string>
     <string name="settingsPolicyUpdateChannelAlpha">Dieser Computer aktualisiert auch auf frühe Versionen.</string>
     <string name="settingsPolicyUpdateChannelStable">Dieser Computer aktualisiert nur auf stabile Versionen und wartet auf die nächste, statt zu einer älteren Version zurückzukehren.</string>

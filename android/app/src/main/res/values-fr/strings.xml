@@ -7455,6 +7455,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Cette version d’Infinitary n’autorise et ne bloque rien pour elles.</string>
     <string name="settingsPolicyUnreadable">Stratégie illisible</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary n’a pas pu la lire : chaque autre réglage ci-dessus reste désactivé, aucun serveur MCP ne démarre, l’équipage ne travaille qu’en « Demander d’abord » et les mises à jour restent sur les versions stables, jusqu’à ce qu’il y parvienne.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">L’ordinateur n’a pas répondu en 10 secondes quand Infinitary l’a demandée.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">Ce n’est pas une stratégie qu’Infinitary sait lire.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">Sa valeur %1$s n’est pas une valeur qu’Infinitary sait lire.</string>
+    <string name="settingsPolicyUnreadableRefused">L’ordinateur a refusé qu’Infinitary la lise.</string>
+    <string name="settingsPolicyUnreadableSince">Illisible depuis %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Canal de mise à jour</string>
     <string name="settingsPolicyUpdateChannelAlpha">Cet ordinateur se met aussi à jour vers les versions précoces.</string>
     <string name="settingsPolicyUpdateChannelStable">Cet ordinateur ne se met à jour que vers des versions stables, et attend la suivante plutôt que de revenir à une version plus ancienne.</string>
