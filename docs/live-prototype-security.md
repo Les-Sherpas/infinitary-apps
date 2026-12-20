@@ -550,7 +550,7 @@ The bridge's private fragment (`FRAME_PRIVATE_SCRIPT`, `docs/private-details.md`
 It takes a trusted or authored click on a bar, Enter on a control holding one, and Esc while a shown detail is drawn, in capture listeners, and each only shows or hides the page's own bars.
 A page's own script can see the highlight and remove it, and so can draw its own words in the open; it learns nothing it did not already show.
 The window's `theme` message carries `private`: whether to hide, the label words, the count of the window's Esc hiding and whether a shown detail is drawn anywhere, never a detail's words.
-The bridge's `private-shown` says whether the page draws a shown detail and `private-hide` that its Esc hid them; both carry only a boolean and the document id.
+The bridge's `private-shown` says whether the page draws a shown detail and `private-hide` that Esc was pressed in it; both carry only a boolean and the document id.
 An authored script can post either: the window takes `private-shown` true and `private-hide` only while that frame holds the window's focus, as it takes `key`, so a card elsewhere cannot keep the window's Esc hiding instead of closing the topmost thing, and a page that holds focus can at most make one Esc hide details rather than close something.
 A false is always taken, and only ever lets Esc through.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.

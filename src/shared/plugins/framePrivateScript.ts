@@ -235,14 +235,15 @@ export const FRAME_PRIVATE_SCRIPT = `
   window.addEventListener("keydown", function (event) {
     if (!privacy.on || event.isComposing) return;
     if (event.key === "Escape") {
-      // Esc is taken only while a shown detail is still drawn; words that left the page are forgotten and Esc goes on.
+      // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
+      // a shown detail is still drawn, and otherwise goes on.
       var showing = privacy.showing || privacy.elsewhere;
       privacy.revealed.clear();
+      privatePaint();
+      post({ type: "private-hide" });
       if (!showing) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      privatePaint();
-      post({ type: "private-hide" });
       return;
     }
     if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

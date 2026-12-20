@@ -336,6 +336,28 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await body.press("Escape");
     await expect.poll(() => escapesHeard(body)).toBe(1);
 
+    // A shown detail a page draws again while the window holds focus, whose word the window does not take then, is
+    // still hidden by the window's Esc (docs/private-details.md, "Showing a detail": every Esc hides every shown detail).
+    await clickWordsIn(printer, PRINTER);
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([PRINTER]);
+    await entry.locator("[data-card-title]").click();
+    await body.evaluate(async (element) => {
+      const line = element.ownerDocument.getElementById("printer")?.parentElement;
+      const parent = line?.parentElement;
+      if (!line || !parent) throw new Error("no printer line");
+      const next = line.nextSibling;
+      const frame = () => new Promise((done) => requestAnimationFrame(() => done(undefined)));
+      line.remove();
+      await frame();
+      await frame();
+      parent.insertBefore(line, next);
+      await frame();
+      await frame();
+    });
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([PRINTER]);
+    await page.keyboard.press("Escape");
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+
     // A bar paints over a figure's words too.
     const figure = cardBody(page, TITLE).locator("figure svg");
     await regionShot(figure, picture("after-svg-hidden.png"));

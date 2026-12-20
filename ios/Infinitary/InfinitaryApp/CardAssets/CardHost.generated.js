@@ -310194,14 +310194,15 @@ ${FRAME_TAG_SCRIPT}
   window.addEventListener("keydown", function (event) {
     if (!privacy.on || event.isComposing) return;
     if (event.key === "Escape") {
-      // Esc is taken only while a shown detail is still drawn; words that left the page are forgotten and Esc goes on.
+      // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
+      // a shown detail is still drawn, and otherwise goes on.
       var showing = privacy.showing || privacy.elsewhere;
       privacy.revealed.clear();
+      privatePaint();
+      post({ type: "private-hide" });
       if (!showing) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      privatePaint();
-      post({ type: "private-hide" });
       return;
     }
     if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -311906,7 +311907,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-J7ZRBa16tm3zdy93xRbSYfLkSqRFRUOTC4RWYjkmvEI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-S92apZ6gTamnh1xliy0OVrp7ZWBj8h+cOSmu6uCCfeo=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

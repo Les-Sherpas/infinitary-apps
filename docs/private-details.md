@@ -37,8 +37,9 @@ Click to show it."
 A click shows those words everywhere the window draws them, and does nothing else.
 The keyboard's focus on a control holding a hidden detail says what it holds, and Enter shows it before the control acts.
 The control is the focused element, or the row a list lights while it keeps the focus itself (`aria-activedescendant`); with nothing focused, Enter shows nothing.
-Esc, while a shown detail is still drawn in the window or any of its pages, hides every detail shown again, in the window and in every page, and does nothing else; once every shown detail has left the screen, Esc forgets them and goes on to close the topmost thing (`docs/keyboard.md`).
-A page tells the window whether it draws a shown detail (`private-shown`) and that its own Esc hid them (`private-hide`); the window's `FramePrivacy.hidden` count moves when its Esc hides them, and each page hides its own as it moves, and `FramePrivacy.shown` tells each page whether a shown detail is drawn anywhere, so its Esc hides them too.
+Every Esc hides every detail shown again, in the window and in every page.
+While a shown detail is still drawn in the window or any of its pages, Esc does nothing else; once every shown detail has left the screen, Esc also goes on to close the topmost thing (`docs/keyboard.md`).
+A page tells the window whether it draws a shown detail (`private-shown`) and that Esc was pressed in it (`private-hide`); the window's `FramePrivacy.hidden` count moves on every Esc, and each page hides its own as it moves, and `FramePrivacy.shown` tells each page whether a shown detail is drawn anywhere, so its Esc is taken too.
 Turning the switch on again hides every shown detail too.
 
 A field holding a detail, such as the message box with an email typed in, draws dots until it has the focus.

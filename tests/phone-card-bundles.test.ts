@@ -3,9 +3,8 @@ import { describe, expect, it } from "vitest";
 
 /**
  * The phone apps' card and panel hosts are bundled for a web view whose page defines no Node globals, so a bundle
- * that reads `process.env` stops with a ReferenceError before its host starts and no card or panel opens (review of
- * the hide-on-screen change, which bundled the window's React into the panel host by mistake). The bundles are the
- * files `scripts/generate-phone-cards.ts` writes.
+ * that reads `process.env` stops with a ReferenceError before its host starts and no card or panel opens. The bundles
+ * are the files `scripts/generate-phone-cards.ts` writes.
  */
 const BUNDLES = [
   "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
