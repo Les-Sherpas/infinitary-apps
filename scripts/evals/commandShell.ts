@@ -262,13 +262,17 @@ async function runCommand(
 
 /**
  * One bridged task command, run as the stand-in runs it, for a seat whose own shell also runs
- * other programs (the intake list seat's, scripts/evals/intakeScripts.ts): what it printed and
- * its exit code. That seat's shell keeps its own files on disk, so the command reads none of the
- * stand-in's: its file store starts empty and names no file.
+ * other programs (the intake list seat's, scripts/evals/intakeScripts.ts): what it printed, its
+ * exit code, and whether it reached its tool, which a help view or a refused flag does not. That
+ * seat's shell keeps its own files on disk, so the command reads none of the stand-in's: its file
+ * store starts empty and names no file.
  */
-export async function runTaskCommand(grant: ShellGrant, words: string[]): Promise<{ stdout: string; exitCode: number }> {
+export async function runTaskCommand(
+  grant: ShellGrant,
+  words: string[],
+): Promise<{ stdout: string; exitCode: number; reached: boolean }> {
   const ran = await runCommand(grant, new ShellFiles(), { words });
-  return { stdout: ran.stdout, exitCode: ran.shell.exitCode };
+  return { stdout: ran.stdout, exitCode: ran.shell.exitCode, reached: ran.reached !== undefined };
 }
 
 /** The name a seat's own shell's task commands are recorded under (`ownShell`). */
