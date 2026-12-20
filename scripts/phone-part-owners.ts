@@ -317,6 +317,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/NearbyComputers.swift",
     "ios/Infinitary/InfinitaryApp/NearbyMacs.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/JoinLink.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/JoinText.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIdentity.swift",
   ] },
   // INF-4207 piece 9: Take over on Settings' Your computer page, the link to a computer that keeps a copy and the test

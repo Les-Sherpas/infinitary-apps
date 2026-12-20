@@ -3590,13 +3590,16 @@ phoneJoinNearbyScan
 phoneJoinNearbyScanLabel	computer	
 phoneJoinNeedsComputer		
 phoneJoinNoCamera		
+phoneJoinPasteAppLink		
 phoneJoinPasteField		
 phoneJoinPasteHelp		
 phoneJoinPasteLine		
 phoneJoinPasteTitle		
 phoneJoinRemovedLine		
 phoneJoinRemovedTitle		
+phoneJoinScanAppCode		
 phoneJoinScanLine		
+phoneJoinScanOtherCode		
 phoneJoinScanTitle		
 phoneJoinUnavailable		
 phoneJoinUnconfirmed		
