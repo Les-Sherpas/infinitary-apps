@@ -1138,6 +1138,8 @@ public enum PhoneMessages {
     public static func `cardShareCopyLink`() -> String { PhoneWords.format("cardShareCopyLink", []) }
     public static func `cardShareCreate`() -> String { PhoneWords.format("cardShareCreate", []) }
     public static func `cardShareDayCount`(`count`: Int) -> String { PhoneWords.format("cardShareDayCount", [`count`]) }
+    public static func `cardShareDayCountAfterFirstWeek`(`count`: Int) -> String { PhoneWords.format("cardShareDayCountAfterFirstWeek", [`count`]) }
+    public static func `cardShareDayCountFrom`(`count`: Int, `date`: String) -> String { PhoneWords.format("cardShareDayCountFrom", [`count`, `date`]) }
     public static func `cardShareDays`() -> String { PhoneWords.format("cardShareDays", []) }
     public static func `cardShareDetailCount`(`count`: Int) -> String { PhoneWords.format("cardShareDetailCount", [`count`]) }
     public static func `cardShareDetailShow`(`text`: String) -> String { PhoneWords.format("cardShareDetailShow", [`text`]) }
@@ -9528,6 +9530,8 @@ extension PhoneWords {
         "cardShareCopyLink": [],
         "cardShareCreate": [],
         "cardShareDayCount": ["count"],
+        "cardShareDayCountAfterFirstWeek": ["count"],
+        "cardShareDayCountFrom": ["count", "date"],
         "cardShareDays": [],
         "cardShareDetailCount": ["count"],
         "cardShareDetailShow": ["text"],
@@ -16851,6 +16855,8 @@ extension PhoneWords {
         "cardRunWaiting": "count",
         "cardSavedResetsNow": "count",
         "cardShareDayCount": "count",
+        "cardShareDayCountAfterFirstWeek": "count",
+        "cardShareDayCountFrom": "count",
         "cardShareDetailCount": "count",
         "cardSkipStripExempt": "count",
         "cardThreadJumpNew": "count",

@@ -43217,6 +43217,249 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} days`;
     }
   }
+  function cardShareDayCountAfterFirstWeek(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} يوم، بعد أسبوعك الأول`;
+          case "one":
+            return `${count} يوم، بعد أسبوعك الأول`;
+          case "two":
+            return `${count} يومان، بعد أسبوعك الأول`;
+          case "few":
+            return `${count} أيام، بعد أسبوعك الأول`;
+          case "many":
+            return `${count} يومًا، بعد أسبوعك الأول`;
+          default:
+            return `${count} يوم، بعد أسبوعك الأول`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Tag, nach deiner ersten Woche`;
+          default:
+            return `${count} Tage, nach deiner ersten Woche`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} día, después de tu primera semana`;
+          case "many":
+            return `${count} de días, después de tu primera semana`;
+          default:
+            return `${count} días, después de tu primera semana`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jour, après votre première semaine`;
+          case "many":
+            return `${count} jours, après votre première semaine`;
+          default:
+            return `${count} jours, après votre première semaine`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}日（最初の1週間の後）`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}일 (첫 주 이후)`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dzień, po pierwszym tygodniu`;
+          case "few":
+            return `${count} dni, po pierwszym tygodniu`;
+          case "many":
+            return `${count} dni, po pierwszym tygodniu`;
+          default:
+            return `${count} dnia, po pierwszym tygodniu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dia, depois da sua primeira semana`;
+          case "many":
+            return `${count} dias, depois da sua primeira semana`;
+          default:
+            return `${count} dias, depois da sua primeira semana`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} день, после первой недели`;
+          case "few":
+            return `${count} дня, после первой недели`;
+          case "many":
+            return `${count} дней, после первой недели`;
+          default:
+            return `${count} дня, после первой недели`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} ngày, sau tuần đầu tiên`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天（第一周后）`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天（第一週後）`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðáý, áƒţéŕ ýöûŕ ƒîŕšţ ŵééķ ~~~~~~~~~]`;
+          default:
+            return `[${count} ðáýš, áƒţéŕ ýöûŕ ƒîŕšţ ŵééķ ~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ day, after your first week‬`;
+          default:
+            return `${count}‮ days, after your first week‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} day, after your first week`;
+      default:
+        return `${count} days, after your first week`;
+    }
+  }
+  function cardShareDayCountFrom(input2) {
+    const count = formatNumber(input2.count);
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} يوم، اعتبارًا من ${date2}`;
+          case "one":
+            return `${count} يوم، اعتبارًا من ${date2}`;
+          case "two":
+            return `${count} يومان، اعتبارًا من ${date2}`;
+          case "few":
+            return `${count} أيام، اعتبارًا من ${date2}`;
+          case "many":
+            return `${count} يومًا، اعتبارًا من ${date2}`;
+          default:
+            return `${count} يوم، اعتبارًا من ${date2}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Tag, ab dem ${date2}`;
+          default:
+            return `${count} Tage, ab dem ${date2}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} día, desde el ${date2}`;
+          case "many":
+            return `${count} de días, desde el ${date2}`;
+          default:
+            return `${count} días, desde el ${date2}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jour, à partir du ${date2}`;
+          case "many":
+            return `${count} jours, à partir du ${date2}`;
+          default:
+            return `${count} jours, à partir du ${date2}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}日（${date2} から）`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}일 (${date2}부터)`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dzień, od ${date2}`;
+          case "few":
+            return `${count} dni, od ${date2}`;
+          case "many":
+            return `${count} dni, od ${date2}`;
+          default:
+            return `${count} dnia, od ${date2}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dia, a partir de ${date2}`;
+          case "many":
+            return `${count} dias, a partir de ${date2}`;
+          default:
+            return `${count} dias, a partir de ${date2}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} день, с ${date2}`;
+          case "few":
+            return `${count} дня, с ${date2}`;
+          case "many":
+            return `${count} дней, с ${date2}`;
+          default:
+            return `${count} дня, с ${date2}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} ngày, từ ${date2}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天（${date2} 起）`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天（${date2} 起）`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðáý, ƒŕöɱ ${date2} ~~~~]`;
+          default:
+            return `[${count} ðáýš, ƒŕöɱ ${date2} ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ day, from ‬${date2}`;
+          default:
+            return `${count}‮ days, from ‬${date2}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} day, from ${date2}`;
+      default:
+        return `${count} days, from ${date2}`;
+    }
+  }
   function cardShareDays() {
     switch (currentLanguage()) {
       case "ar":
@@ -259725,6 +259968,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardShareCopyLink,
     cardShareCreate,
     cardShareDayCount,
+    cardShareDayCountAfterFirstWeek,
+    cardShareDayCountFrom,
     cardShareDays,
     cardShareDetailCount,
     cardShareDetailShow,
@@ -266725,6 +266970,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardShareCopyLink": [],
     "cardShareCreate": [],
     "cardShareDayCount": ["count"],
+    "cardShareDayCountAfterFirstWeek": ["count"],
+    "cardShareDayCountFrom": ["count", "date"],
     "cardShareDays": [],
     "cardShareDetailCount": ["count"],
     "cardShareDetailShow": ["text"],

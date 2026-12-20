@@ -612,6 +612,14 @@
     "plural": "count",
     "other": "{count} 天"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count} 天（第一週後）"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count} 天（{date} 起）"
+  },
   "cardShareDays": "連結有效期",
   "cardShareDetailCount": {
     "plural": "count",

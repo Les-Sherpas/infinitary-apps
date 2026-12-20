@@ -612,6 +612,14 @@
     "plural": "count",
     "other": "{count} ngày"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count} ngày, sau tuần đầu tiên"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count} ngày, từ {date}"
+  },
   "cardShareDays": "Thời hạn liên kết",
   "cardShareDetailCount": {
     "plural": "count",

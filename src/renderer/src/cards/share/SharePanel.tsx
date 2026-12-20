@@ -25,10 +25,8 @@ import { useModalKeys } from "../../design/core/modalKeys";
 import { cardStylesheet } from "../prototypeSrcdoc";
 import { useCardLinks } from "./cardLinksView";
 import { sharePreviewPage } from "./previewPage";
+import { ShareDaysSelect } from "./ShareDaysSelect";
 import { useSharePanel } from "./sharePanelStore";
-
-/** The lengths a link may last, in days, as the panel offers them; the allowance caps the list. */
-const DAY_CHOICES = [1, 3, 7, 14, 30] as const;
 
 const KIND_WORDS: Record<PrivateDetailKind, () => string> = {
   path: m.cardShareKindPath,
@@ -65,15 +63,6 @@ const HEADING: React.CSSProperties = {
   color: "var(--fg-1)",
 };
 
-const SELECT: React.CSSProperties = {
-  fontSize: "var(--text-sm)",
-  color: "var(--fg-1)",
-  background: "var(--bg-2)",
-  border: "1px solid var(--line-1)",
-  borderRadius: "var(--radius-m)",
-  padding: "var(--space-1) var(--space-2)",
-};
-
 function look(seen?: string): ShareLook {
   return { style: cardStylesheet(), language: currentLanguage(), ...(seen ? { seen } : {}) };
 }
@@ -95,6 +84,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
   const root = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const nameId = useId();
+  const daysId = useId();
   const [preview, setPreview] = useState<SharePreview | null>(null);
   const liveAllowance = useCardLinks()?.allowance;
   const [choices, setChoices] = useState<ShareChoices | null>(null);
@@ -230,7 +220,6 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
 
   // The live view follows every create, end and expiry from any window; the preview's copy is as it was when built.
   const allowance = liveAllowance ?? preview?.allowance;
-  const dayChoices = DAY_CHOICES.filter((days) => days <= (allowance?.days ?? 0));
 
   return createPortal(
     <div
@@ -462,21 +451,18 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
               ) : null}
               {preview.recordings ? <p style={QUIET}>{m.cardShareStaysRecordings()}</p> : null}
             </section>
-            {link ? null : (
-              <label style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+            {link || !allowance ? null : (
+              <label
+                htmlFor={daysId}
+                style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}
+              >
                 <span style={HEADING}>{m.cardShareDays()}</span>
-                <select
-                  value={Math.min(choices.days, allowance?.days ?? CARD_LINK_ALLOWANCE.days)}
-                  data-share-days=""
-                  onChange={(event) => change({ days: Number(event.target.value) })}
-                  style={SELECT}
-                >
-                  {dayChoices.map((days) => (
-                    <option key={days} value={days}>
-                      {m.cardShareDayCount({ count: days })}
-                    </option>
-                  ))}
-                </select>
+                <ShareDaysSelect
+                  id={daysId}
+                  allowance={allowance}
+                  days={choices.days}
+                  onChange={(days) => change({ days })}
+                />
               </label>
             )}
             {allowance ? (

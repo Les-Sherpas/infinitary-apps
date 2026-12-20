@@ -1272,6 +1272,12 @@
     <plurals name="cardShareDayCount">
         <item quantity="other">%1$s일</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="other">%1$s일 (첫 주 이후)</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="other">%1$s일 (%2$s부터)</item>
+    </plurals>
     <string name="cardShareDays">링크 유지 기간</string>
     <plurals name="cardShareDetailCount">
         <item quantity="other">%1$s번</item>
