@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { attachmentWords } from "@shared/attachments";
 import { replyWithSettings } from "@shared/cardAnswerLines";
 import { type CardNote, noteTexts } from "@shared/cardNotes";
+import { needsOwnSettings } from "@shared/cardShellClicks";
 import {
   anythingElseOf,
   CARD_ANSWERS_MAX_BYTES,
@@ -46,7 +47,7 @@ import { CARD_DRAFTS_CHANGE } from "../connection/cardCompatibility";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
-import { SECRETS_FROM_A_VIEW } from "../secrets/fromAWindow";
+import { MOVE_FROM_A_VIEW, SECRETS_FROM_A_VIEW } from "../secrets/fromAWindow";
 import { checklistApprovesNothing, StaleValidationDecisionError } from "../tasks/liveValidation";
 import { TaskService } from "../tasks/taskService";
 import { answerTaskChoice } from "./answerTaskResponse";
@@ -562,14 +563,13 @@ export class CardActions {
     // Bring into Secrets goes with its ticked rows on `inf:secrets:bring`, never as a choice.
     if (chosen.effect?.kind === "host" && chosen.effect.op === "secrets-bring")
       throw new Error(SECRET_BRING_CARD_WORDS.fine);
-    // An act Settings shows only on the first mate's own computer (docs/view.md): a paired
-    // window's click, an older one's included, leaves the card up for the captain there.
-    // Secrets opens in a window that has its page (`secrets-from-a-view.md`).
+    // A window too old to show the offered control must not consume its card.
     if (
-      chosen.effect?.kind === "open" &&
-      chosen.effect.fromHome &&
       askedFromAView() &&
-      !(chosen.effect.section === "secrets" && askingViewLists(SECRETS_FROM_A_VIEW))
+      needsOwnSettings(chosen.effect, {
+        move: askingViewLists(MOVE_FROM_A_VIEW),
+        secrets: askingViewLists(SECRETS_FROM_A_VIEW),
+      })
     )
       throw new Error(m.viewFromHomeOnlyThere());
     if (chosen.effect?.kind === "host")

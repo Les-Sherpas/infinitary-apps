@@ -174,7 +174,7 @@ export type RecoveryRestore =
 /** What a move asks of the owner on the old home (docs/devices.md, "Secrets in a move"). */
 export type MoveOwner = Pick<
   ProtectedSecrets,
-  "canConfirm" | "confirmMove" | "sealForMove" | "endMove"
+  "canConfirm" | "approvers" | "confirmMove" | "sealForMove" | "endMove"
 >;
 /** A start-over's outcome; `unneeded` when storage does not read lost or tampered. */
 export type SecretsStartOver =
@@ -1537,8 +1537,9 @@ export class ProtectedSecrets implements SecretsBackend {
     move: string,
     lock: { device: string; key: string; pq?: string },
     reason: string,
+    remote?: Parameters<RecoverySealing["confirmMove"]>[3],
   ): Promise<"confirmed" | "refused" | "unavailable"> {
-    return this.sealing.confirmMove(move, lock, reason);
+    return this.sealing.confirmMove(move, lock, reason, remote);
   }
 
   endMove(move: string): void {

@@ -36,15 +36,12 @@ export type { ShellOptions } from "./shellOptions";
 
 /**
  * The pushes about a first mate's own work - the ones a view shows from the
- * first mate it controls, an open card's draft, and its standby copies and
- * home move, which Settings -> Devices takes from any push - kept out of a
+ * first mate it controls and an open card's draft - kept out of a
  * window showing another first mate.
  */
 const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   ...VIEW_PUSHES,
   "inf:cards:draft",
-  "inf:standby:views",
-  "inf:home-move:progress",
 ]);
 
 /**

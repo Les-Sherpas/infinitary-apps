@@ -5422,6 +5422,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesAbilityFixedSameComputer`() -> String { PhoneWords.format("settingsDevicesAbilityFixedSameComputer", []) }
     public static func `settingsDevicesAbilityFixedSettling`() -> String { PhoneWords.format("settingsDevicesAbilityFixedSettling", []) }
     public static func `settingsDevicesAbilityKeepOn`() -> String { PhoneWords.format("settingsDevicesAbilityKeepOn", []) }
+    public static func `settingsDevicesAbilityMoveTo`(`device`: String) -> String { PhoneWords.format("settingsDevicesAbilityMoveTo", [`device`]) }
     public static func `settingsDevicesAbilityRun`() -> String { PhoneWords.format("settingsDevicesAbilityRun", []) }
     public static func `settingsDevicesAbilityRunHereLine`() -> String { PhoneWords.format("settingsDevicesAbilityRunHereLine", []) }
     public static func `settingsDevicesAbilityRunLine`() -> String { PhoneWords.format("settingsDevicesAbilityRunLine", []) }
@@ -5430,6 +5431,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesAbilityRunsHereLine`() -> String { PhoneWords.format("settingsDevicesAbilityRunsHereLine", []) }
     public static func `settingsDevicesAbilityRunsLine`() -> String { PhoneWords.format("settingsDevicesAbilityRunsLine", []) }
     public static func `settingsDevicesAbilityRunsNamed`(`device`: String) -> String { PhoneWords.format("settingsDevicesAbilityRunsNamed", [`device`]) }
+    public static func `settingsDevicesAbilityRunsOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesAbilityRunsOn", [`device`]) }
     public static func `settingsDevicesAbilityTurnOff`() -> String { PhoneWords.format("settingsDevicesAbilityTurnOff", []) }
     public static func `settingsDevicesAbilityUnreadable`() -> String { PhoneWords.format("settingsDevicesAbilityUnreadable", []) }
     public static func `settingsDevicesAbilityWork`() -> String { PhoneWords.format("settingsDevicesAbilityWork", []) }
@@ -5564,6 +5566,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesMoveCancel`() -> String { PhoneWords.format("settingsDevicesMoveCancel", []) }
     public static func `settingsDevicesMoveChecking`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveChecking", [`device`]) }
     public static func `settingsDevicesMoveCouldNot`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveCouldNot", [`device`]) }
+    public static func `settingsDevicesMoveFrom`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveFrom", [`device`]) }
     public static func `settingsDevicesMoveHereNamed`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveHereNamed", [`device`]) }
     public static func `settingsDevicesMoveKeepWaiting`() -> String { PhoneWords.format("settingsDevicesMoveKeepWaiting", []) }
     public static func `settingsDevicesMoveLeavesBoth`() -> String { PhoneWords.format("settingsDevicesMoveLeavesBoth", []) }
@@ -5579,16 +5582,23 @@ public enum PhoneMessages {
     public static func `settingsDevicesMoveSay`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSay", [`device`]) }
     public static func `settingsDevicesMoveSecretsGoApprovers`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoApprovers", [`device`]) }
     public static func `settingsDevicesMoveSecretsGoApproversHere`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoApproversHere", [`device`]) }
+    public static func `settingsDevicesMoveSecretsGoApproversHereView`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoApproversHereView", [`device`]) }
+    public static func `settingsDevicesMoveSecretsGoApproversView`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoApproversView", [`device`]) }
     public static func `settingsDevicesMoveSecretsGoOwn`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoOwn", [`device`]) }
+    public static func `settingsDevicesMoveSecretsGoOwnView`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsGoOwnView", [`device`]) }
+    public static func `settingsDevicesMoveSecretsNoApprover`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsNoApprover", [`device`]) }
+    public static func `settingsDevicesMoveSecretsNotSigned`() -> String { PhoneWords.format("settingsDevicesMoveSecretsNotSigned", []) }
     public static func `settingsDevicesMoveSecretsRefused`() -> String { PhoneWords.format("settingsDevicesMoveSecretsRefused", []) }
     public static func `settingsDevicesMoveSecretsStayClosed`() -> String { PhoneWords.format("settingsDevicesMoveSecretsStayClosed", []) }
     public static func `settingsDevicesMoveSecretsStayNoConfirm`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsStayNoConfirm", [`device`]) }
     public static func `settingsDevicesMoveSecretsStayNoLock`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsStayNoLock", [`device`]) }
     public static func `settingsDevicesMoveSecretsStayOlder`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSecretsStayOlder", [`device`]) }
+    public static func `settingsDevicesMoveStartAgainOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveStartAgainOn", [`device`]) }
     public static func `settingsDevicesMoveStartAtLogin`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveStartAtLogin", [`device`]) }
     public static func `settingsDevicesMoveStartHere`() -> String { PhoneWords.format("settingsDevicesMoveStartHere", []) }
     public static func `settingsDevicesMoveStartHereConfirm`() -> String { PhoneWords.format("settingsDevicesMoveStartHereConfirm", []) }
     public static func `settingsDevicesMoveStartHereSure`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveStartHereSure", [`device`]) }
+    public static func `settingsDevicesMoveStartOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveStartOn", [`device`]) }
     public static func `settingsDevicesMoveStartedSecretsStay`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveStartedSecretsStay", [`device`]) }
     public static func `settingsDevicesMoveSwitchesOn`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveSwitchesOn", [`device`]) }
     public static func `settingsDevicesMoveTo`(`device`: String) -> String { PhoneWords.format("settingsDevicesMoveTo", [`device`]) }
@@ -6108,6 +6118,7 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsTitle`() -> String { PhoneWords.format("settingsIntegrationsTitle", []) }
     public static func `settingsIntegrationsUnreachable`() -> String { PhoneWords.format("settingsIntegrationsUnreachable", []) }
     public static func `settingsIntegrationsUseOnUnread`() -> String { PhoneWords.format("settingsIntegrationsUseOnUnread", []) }
+    public static func `settingsKeepHomeBoth`(`home`: String, `other`: String) -> String { PhoneWords.format("settingsKeepHomeBoth", [`home`, `other`]) }
     public static func `settingsKeepHomeFailed`() -> String { PhoneWords.format("settingsKeepHomeFailed", []) }
     public static func `settingsKeepHomeHere`() -> String { PhoneWords.format("settingsKeepHomeHere", []) }
     public static func `settingsKeepHomeLabel`() -> String { PhoneWords.format("settingsKeepHomeLabel", []) }
@@ -13937,6 +13948,7 @@ extension PhoneWords {
         "settingsDevicesAbilityFixedSameComputer": [],
         "settingsDevicesAbilityFixedSettling": [],
         "settingsDevicesAbilityKeepOn": [],
+        "settingsDevicesAbilityMoveTo": ["device"],
         "settingsDevicesAbilityRun": [],
         "settingsDevicesAbilityRunHereLine": [],
         "settingsDevicesAbilityRunLine": [],
@@ -13945,6 +13957,7 @@ extension PhoneWords {
         "settingsDevicesAbilityRunsHereLine": [],
         "settingsDevicesAbilityRunsLine": [],
         "settingsDevicesAbilityRunsNamed": ["device"],
+        "settingsDevicesAbilityRunsOn": ["device"],
         "settingsDevicesAbilityTurnOff": [],
         "settingsDevicesAbilityUnreadable": [],
         "settingsDevicesAbilityWork": [],
@@ -14079,6 +14092,7 @@ extension PhoneWords {
         "settingsDevicesMoveCancel": [],
         "settingsDevicesMoveChecking": ["device"],
         "settingsDevicesMoveCouldNot": ["device"],
+        "settingsDevicesMoveFrom": ["device"],
         "settingsDevicesMoveHereNamed": ["device"],
         "settingsDevicesMoveKeepWaiting": [],
         "settingsDevicesMoveLeavesBoth": [],
@@ -14094,16 +14108,23 @@ extension PhoneWords {
         "settingsDevicesMoveSay": ["device"],
         "settingsDevicesMoveSecretsGoApprovers": ["device"],
         "settingsDevicesMoveSecretsGoApproversHere": ["device"],
+        "settingsDevicesMoveSecretsGoApproversHereView": ["device"],
+        "settingsDevicesMoveSecretsGoApproversView": ["device"],
         "settingsDevicesMoveSecretsGoOwn": ["device"],
+        "settingsDevicesMoveSecretsGoOwnView": ["device"],
+        "settingsDevicesMoveSecretsNoApprover": ["device"],
+        "settingsDevicesMoveSecretsNotSigned": [],
         "settingsDevicesMoveSecretsRefused": [],
         "settingsDevicesMoveSecretsStayClosed": [],
         "settingsDevicesMoveSecretsStayNoConfirm": ["device"],
         "settingsDevicesMoveSecretsStayNoLock": ["device"],
         "settingsDevicesMoveSecretsStayOlder": ["device"],
+        "settingsDevicesMoveStartAgainOn": ["device"],
         "settingsDevicesMoveStartAtLogin": ["device"],
         "settingsDevicesMoveStartHere": [],
         "settingsDevicesMoveStartHereConfirm": [],
         "settingsDevicesMoveStartHereSure": ["device"],
+        "settingsDevicesMoveStartOn": ["device"],
         "settingsDevicesMoveStartedSecretsStay": ["device"],
         "settingsDevicesMoveSwitchesOn": ["device"],
         "settingsDevicesMoveTo": ["device"],
@@ -14623,6 +14644,7 @@ extension PhoneWords {
         "settingsIntegrationsTitle": [],
         "settingsIntegrationsUnreachable": [],
         "settingsIntegrationsUseOnUnread": [],
+        "settingsKeepHomeBoth": ["home", "other"],
         "settingsKeepHomeFailed": [],
         "settingsKeepHomeHere": [],
         "settingsKeepHomeLabel": [],

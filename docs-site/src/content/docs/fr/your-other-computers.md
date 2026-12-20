@@ -151,7 +151,7 @@ Désactivez-le, et les tâches déjà là-bas s'y terminent, aucune nouvelle tâ
 Désactiver un interrupteur demande d'abord, et désactiver le dernier de **Peut contrôler votre second**, **Peut prendre du travail** et **Peut faire tourner votre second** (plus bas) demande plutôt de retirer l'ordinateur.
 Un interrupteur qu'un ordinateur ne peut pas utiliser reste désactivé et dit pourquoi : un téléphone ne fait que contrôler, par exemple.
 
-Sur l’ordinateur où vit votre second, un ordinateur qui exécute le travail a deux interrupteurs de plus :
+Dans toute fenêtre qui contrôle votre second, un ordinateur qui exécute le travail a deux interrupteurs de plus :
 
 - **Peut faire tourner votre second** : il garde une copie à jour de votre second, pour pouvoir [prendre le relais](#take-over).
 - **Fait tourner votre second** : votre second tourne là-bas.
@@ -249,6 +249,8 @@ Chaque copie ajoute une ligne à l’Activité de la tâche, qui nomme le fichie
 
 ## Déplacer votre second {#move-your-first-mate}
 
+Vous pouvez déplacer votre second, garder une copie ou choisir entre deux seconds sans ouvrir de fenêtre sur l’ordinateur où vit votre second.
+Vous pouvez le déplacer sur l’ordinateur que vous utilisez si celui-ci exécute le travail. Votre fenêtre suit votre second après le déplacement.
 Activez **Fait tourner votre second** sur la ligne d’un ordinateur qui exécute le travail pour y déplacer votre second.
 Une liste montre d’abord tout ce qui fait obstacle, et seul **Déplacer maintenant** lance le déplacement.
 La liste vérifie aussi que vos autres appareils pourraient joindre votre second là-bas : cet ordinateur écoute un instant à chaque adresse qu’il leur donnerait, et l’ordinateur où vit votre second l’y appelle.
@@ -263,7 +265,7 @@ La liste propose aussi **Démarrer le second à la connexion sur Mac mini**, ave
 Une fois qu’il y tourne, cet ordinateur peut contrôler et faire tourner votre second.
 L’ordinateur qu’il a quitté continue à prendre du travail, et garde **Peut contrôler votre second** et **Peut faire tourner votre second** activés, sauf si vous avez désactivé l’un d’eux pour lancer le déplacement.
 Il garde les abonnements et les autres connexions que votre second y avait, et prend donc du travail sans vous demander de vous reconnecter.
-Vos [Secrets](/fr/secrets/#when-your-first-mate-moves) partent avec lui une fois que vous confirmez sur l’ordinateur qu’il quitte, et vous vous reconnectez là-bas seulement aux abonnements qui lui manquent.
+Pour emporter vos [Secrets](/fr/secrets/#when-your-first-mate-moves), confirmez sur l’ordinateur que quitte votre second ou sur le Mac ou PC Windows d’approbation que vous utilisez. Sur le nouvel ordinateur, connectez-vous seulement aux abonnements qui lui manquent.
 Ce que cet ordinateur exécutait déjà pour vous revient à votre second : ses abonnements, ses autres connexions et ses tâches, si bien qu’il reste un seul ordinateur dans votre liste.
 Si votre second s’y est installé avec une version antérieure, il fait de même au premier démarrage après une mise à jour, et Activité le dit une fois ; s’il n’y arrive pas, la ligne de cet ordinateur dans Réglages → **Appareils** le dit, son travail continue comme avant, et votre second réessaie après sa prochaine mise à jour.
 Quand un ordinateur manque de l’espace disque dont le déplacement a besoin, **Chercher de l’espace à libérer** sous cette ligne demande à votre second d’y regarder ; sa carte liste ce qui peut partir, et rien n’est supprimé sans votre choix.
@@ -273,7 +275,7 @@ Quand un ordinateur manque de l’espace disque dont le déplacement a besoin, *
 Un ordinateur qui exécute le travail peut garder une copie à jour de la fiche de votre second.
 Si l’ordinateur où vit votre second est alors perdu, ou longtemps hors de portée, cet ordinateur peut [prendre le relais](#take-over).
 
-1. Sur l’ordinateur où vit votre second, ouvrez Réglages → **Appareils** et choisissez l’autre ordinateur.
+1. Dans une fenêtre qui contrôle votre second, ouvrez Réglages → **Appareils** et choisissez l’ordinateur qui gardera la copie.
 2. Activez **Peut faire tourner votre second** sur sa ligne.
 
 Il prend une copie complète, puis chaque changement qu’enregistre votre second.
@@ -327,6 +329,7 @@ Sous **Relayé**, ses Réglages → **Appareils** listent ce qu’il a enregistr
 Il garde cette fiche de côté, et rien ne l’ouvre de nouveau.
 
 Si deux ordinateurs disent tous deux faire tourner votre second, Réglages → **Appareils** demande sous **Deux seconds** : **Garder celui-ci**, ou garder l’autre.
+Dans une autre fenêtre, chaque bouton indique le nom de l’ordinateur que vous garderez.
 Les fusions, les envois et les utilisations de secret attendent votre choix, et celui que vous ne gardez pas cesse de faire tourner votre second et garde une copie de l’autre.
 
 ## Comment les ordinateurs se trouvent {#how-computers-find-each-other}

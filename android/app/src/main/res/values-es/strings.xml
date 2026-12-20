@@ -6272,6 +6272,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">Es un segundo Infinitary en la computadora del primer oficial, que ya acepta el trabajo.</string>
     <string name="settingsDevicesAbilityFixedSettling">Espera a que termine de actualizarse o a que se vuelva a alcanzar.</string>
     <string name="settingsDevicesAbilityKeepOn">Mantener activado</string>
+    <string name="settingsDevicesAbilityMoveTo">Actívalo para mudar tu primer oficial a %1$s. Solo una computadora lo ejecuta.</string>
     <string name="settingsDevicesAbilityRun">Puede ejecutar a tu primer oficial</string>
     <string name="settingsDevicesAbilityRunHereLine">Tiene el registro de tu primer oficial.</string>
     <string name="settingsDevicesAbilityRunLine">Guarda una copia en vivo de tu primer oficial, así que puede tomar el relevo si la computadora que lo ejecuta está fuera de alcance.</string>
@@ -6280,6 +6281,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">Tu primer oficial se ejecuta aquí. Solo una computadora lo ejecuta.</string>
     <string name="settingsDevicesAbilityRunsLine">Actívalo para mudar tu primer oficial aquí. Solo una computadora lo ejecuta.</string>
     <string name="settingsDevicesAbilityRunsNamed">%1$s ejecuta a tu primer oficial</string>
+    <string name="settingsDevicesAbilityRunsOn">Tu primer oficial se ejecuta en %1$s. Solo una computadora lo ejecuta.</string>
     <string name="settingsDevicesAbilityTurnOff">Desactivar</string>
     <string name="settingsDevicesAbilityUnreadable">Ahora no se puede leer qué puede hacer cada computadora, así que no cambió nada.</string>
     <string name="settingsDevicesAbilityWork">Puede aceptar trabajo</string>
@@ -6422,6 +6424,7 @@
     <string name="settingsDevicesMoveCancel">Cancelar la mudanza</string>
     <string name="settingsDevicesMoveChecking">Comprobando %1$s…</string>
     <string name="settingsDevicesMoveCouldNot">No se pudo comprobar %1$s. Vuelve a intentarlo en un momento.</string>
+    <string name="settingsDevicesMoveFrom">Tu primer oficial se ejecuta en %1$s. ¿A qué computadora mudarlo primero?</string>
     <string name="settingsDevicesMoveHereNamed">Mudar tu primer oficial a %1$s</string>
     <string name="settingsDevicesMoveKeepWaiting">Seguir esperando</string>
     <string name="settingsDevicesMoveLeavesBoth">Esta computadora mantiene activados Puede controlar y Puede ejecutar a tu primer oficial, y sigue aceptando trabajo.</string>
@@ -6437,16 +6440,23 @@
     <string name="settingsDevicesMoveSay">Tu primer oficial sigue trabajando mientras su registro pasa, se pausa para la última copia y luego funciona en %1$s, y tus otros dispositivos lo siguen por sí solos.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes en esta computadora al pulsar Mudar ahora. Tus dispositivos que aprueban también se mudan. Las decisiones guardadas empiezan vacías allí.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes en esta computadora al pulsar Mudar ahora. Tus dispositivos que aprueban se mudan, y esta computadora pasa a ser uno de ellos. Las decisiones guardadas empiezan vacías allí.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban se mudan, y esta computadora pasa a ser uno de ellos. Las decisiones guardadas empiezan vacías allí.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban también se mudan. Las decisiones guardadas empiezan vacías allí.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes en esta computadora al pulsar Mudar ahora. %1$s tiene Secretos propios, así que tu primer oficial allí te pregunta cuáles usar.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">Tus Secretos se mudan también, sellados con el propio candado de %1$s, cuando confirmes aquí al pulsar Mudar ahora. %1$s tiene Secretos propios, así que tu primer oficial allí te pregunta cuáles usar.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">Esta ventana no puede aprobar la transferencia. Tus Secretos se quedan en esta computadora. Vuelve a agregarlos en %1$s después de la mudanza.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">No se confirmó la transferencia de Secretos. Tu primer oficial se queda en esta computadora. Pulsa Mudar ahora para volver a intentarlo.</string>
     <string name="settingsDevicesMoveSecretsRefused">No confirmaste en esta computadora, así que tu primer oficial se queda aquí. Pulsa Mudar ahora para intentarlo de nuevo.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">Tus Secretos se quedan en esta computadora porque no están abiertos aquí. Abre Secretos en esta computadora antes de pulsar Mudar ahora y se irán con él.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Tus Secretos se quedan en esta computadora porque no tiene forma de confirmar que eres tú. Vuelve a añadirlos en %1$s después de la mudanza.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Tus Secretos se quedan en esta computadora: %1$s no tiene un llavero donde guardarlos. Vuelve a añadirlos en %1$s después de la mudanza.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Tus Secretos se quedan en esta computadora: %1$s tiene un Infinitary más antiguo que no puede recibirlos. Actualízalo allí antes de la mudanza, o vuelve a añadirlos en %1$s después.</string>
+    <string name="settingsDevicesMoveStartAgainOn">Volver a iniciar mi primer oficial en %1$s</string>
     <string name="settingsDevicesMoveStartAtLogin">Iniciar el primer oficial al iniciar sesión en %1$s</string>
     <string name="settingsDevicesMoveStartHere">Volver a iniciar mi primer oficial aquí</string>
     <string name="settingsDevicesMoveStartHereConfirm">Iniciarlo aquí</string>
     <string name="settingsDevicesMoveStartHereSure">Si %1$s vuelve, puede que también ejecute tu primer oficial. Tus dispositivos se quedan con esta computadora y rechazan %1$s.</string>
+    <string name="settingsDevicesMoveStartOn">Iniciarlo en %1$s</string>
     <string name="settingsDevicesMoveStartedSecretsStay">Mudando tu primer oficial a %1$s. Tus Secretos no se pudieron sellar para %1$s, así que se quedan en esta computadora.</string>
     <string name="settingsDevicesMoveSwitchesOn">Una vez que tu primer oficial se ejecute allí, %1$s puede controlarlo y ejecutarlo.</string>
     <string name="settingsDevicesMoveTo">Mudar a %1$s</string>
@@ -7054,6 +7064,7 @@
     <string name="settingsIntegrationsTitle">Integraciones</string>
     <string name="settingsIntegrationsUnreachable">no se pudo contactar</string>
     <string name="settingsIntegrationsUseOnUnread">No se pudo leer. Elige de nuevo</string>
+    <string name="settingsKeepHomeBoth">Tanto %1$s como %2$s dicen que ejecutan a tu primer oficial con el mismo número.</string>
     <string name="settingsKeepHomeFailed">Tu primer oficial no pudo conservar ninguno. Inténtalo de nuevo.</string>
     <string name="settingsKeepHomeHere">Conservar este</string>
     <string name="settingsKeepHomeLabel">Dos primeros oficiales</string>

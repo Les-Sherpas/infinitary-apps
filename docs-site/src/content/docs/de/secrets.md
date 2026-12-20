@@ -303,9 +303,10 @@ Siehe [Der Browser der Crew](/de/the-crews-browser/#signed-in-sites).
 
 ## Wenn dein erster Offizier umzieht {#when-your-first-mate-moves}
 
-Wenn dein erster Offizier auf einen anderen Computer umzieht, kommen deine Geheimnisse mit.
-Drücke **Jetzt umziehen** und bestätige einmal auf dem Computer, den er verlässt: auf einem Mac mit Touch ID oder deinem Passwort, unter Linux mit deinem Passwort und unter Windows mit Windows Hello oder deinem Windows-Passwort.
-Sie gehen versiegelt hinüber, sodass nur der neue Computer sie öffnen kann, und dort wird nichts gefragt.
+Prüfe vor dem Umzug, ob deine Geheimnisse mitkommen. Wenn du **Jetzt umziehen** drückst, bestätige einmal auf dem Computer, den du gerade benutzt.
+Das kann der bisherige Computer sein oder ein Mac oder Windows-PC, der die Nutzung von Geheimnissen freigeben darf. Nutze auf dem Mac Touch ID oder dein Passwort, unter Windows Windows Hello und auf dem bisherigen Linux-Computer dein Passwort.
+Auch in einem anderen Fenster ohne Freigaberecht kannst du deinen ersten Offizier umziehen. Deine Geheimnisse bleiben zurück, außer der neue Computer hält sie bereits mit seiner Kopie.
+Nach deiner Bestätigung werden die Geheimnisse versiegelt übertragen, sodass nur der neue Computer sie öffnen kann.
 Ist der Schlüsselbund dieses Computers gesperrt, wenn dein erster Offizier dort startet, bittet dich eine Karte dort, ihn zu entsperren und **Erneut versuchen** zu drücken.
 Deine freigebenden Geräte ziehen mit, und ein Mac, den dein erster Offizier verlässt, wird eines davon.
 Gespeicherte Entscheidungen beginnen auf dem neuen Computer leer, und jedes Geheimnis fragt wieder, bis du es dort auf Immer erlaubt setzt.

@@ -6059,6 +6059,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">Es ist ein zweites Infinitary auf dem Computer des ersten Offiziers, der die Arbeit schon übernimmt.</string>
     <string name="settingsDevicesAbilityFixedSettling">Warte, bis seine Aktualisierung fertig ist oder er wieder erreicht wird.</string>
     <string name="settingsDevicesAbilityKeepOn">Eingeschaltet lassen</string>
+    <string name="settingsDevicesAbilityMoveTo">Schalte ein, um deinen ersten Offizier auf %1$s umzuziehen. Nur ein Computer führt ihn aus.</string>
     <string name="settingsDevicesAbilityRun">Kann deinen ersten Offizier ausführen</string>
     <string name="settingsDevicesAbilityRunHereLine">Er hält das Protokoll deines ersten Offiziers.</string>
     <string name="settingsDevicesAbilityRunLine">Er hält eine stets aktuelle Kopie deines ersten Offiziers und kann so übernehmen, wenn der Computer, der ihn ausführt, außer Reichweite ist.</string>
@@ -6067,6 +6068,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">Dein erster Offizier läuft hier. Nur ein Computer führt ihn aus.</string>
     <string name="settingsDevicesAbilityRunsLine">Schalte ein, um deinen ersten Offizier hierher umzuziehen. Nur ein Computer führt ihn aus.</string>
     <string name="settingsDevicesAbilityRunsNamed">%1$s führt deinen ersten Offizier aus</string>
+    <string name="settingsDevicesAbilityRunsOn">Dein erster Offizier läuft auf %1$s. Nur ein Computer führt ihn aus.</string>
     <string name="settingsDevicesAbilityTurnOff">Ausschalten</string>
     <string name="settingsDevicesAbilityUnreadable">Was jeder Computer darf, kann gerade nicht gelesen werden, daher hat sich nichts geändert.</string>
     <string name="settingsDevicesAbilityWork">Kann Arbeit übernehmen</string>
@@ -6207,6 +6209,7 @@
     <string name="settingsDevicesMoveCancel">Umzug abbrechen</string>
     <string name="settingsDevicesMoveChecking">%1$s wird geprüft…</string>
     <string name="settingsDevicesMoveCouldNot">%1$s konnte nicht geprüft werden. Versuch es gleich noch einmal.</string>
+    <string name="settingsDevicesMoveFrom">Dein erster Offizier läuft auf %1$s. Auf welchen Computer soll er zuerst umziehen?</string>
     <string name="settingsDevicesMoveHereNamed">Deinen ersten Offizier auf %1$s umziehen</string>
     <string name="settingsDevicesMoveKeepWaiting">Weiter warten</string>
     <string name="settingsDevicesMoveLeavesBoth">Dieser Computer lässt „Kann steuern“ und „Kann deinen ersten Offizier ausführen“ eingeschaltet und übernimmt weiter Arbeit.</string>
@@ -6222,16 +6225,23 @@
     <string name="settingsDevicesMoveSay">Dein erster Offizier arbeitet weiter, während sein Protokoll hinübergeht, pausiert für die letzte Kopie und läuft dann auf %1$s; deine anderen Geräte folgen von selbst.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du auf diesem Computer bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen auch mit. Gespeicherte Entscheidungen beginnen dort leer.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du auf diesem Computer bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen mit, und dieser Computer wird eines davon. Gespeicherte Entscheidungen beginnen dort leer.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du hier bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen mit, und dieser Computer wird eines davon. Gespeicherte Entscheidungen beginnen dort leer.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du hier bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen auch mit. Gespeicherte Entscheidungen beginnen dort leer.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du auf diesem Computer bei „Jetzt umziehen“ bestätigst. %1$s hat eigene Geheimnisse, also fragt dein erster Offizier dort, welche er verwenden soll.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von %1$s, sobald du hier bei „Jetzt umziehen“ bestätigst. %1$s hat eigene Geheimnisse, also fragt dein erster Offizier dort, welche er verwenden soll.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">Dieses Fenster kann die Übertragung nicht freigeben. Deine Geheimnisse bleiben auf diesem Computer. Füge sie nach dem Umzug auf %1$s erneut hinzu.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">Die Übertragung der Geheimnisse wurde nicht bestätigt. Dein erster Offizier bleibt auf diesem Computer. Drücke „Jetzt umziehen“, um es erneut zu versuchen.</string>
     <string name="settingsDevicesMoveSecretsRefused">Du hast auf diesem Computer nicht bestätigt, also bleibt dein erster Offizier hier. Wähle „Jetzt umziehen“, um es noch einmal zu versuchen.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">Deine Geheimnisse bleiben auf diesem Computer, weil sie hier nicht geöffnet sind. Öffne Geheimnisse auf diesem Computer, bevor du „Jetzt umziehen“ wählst, dann ziehen sie mit.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Deine Geheimnisse bleiben auf diesem Computer, weil er dich nicht bestätigen kann. Füge sie nach dem Umzug auf %1$s erneut hinzu.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Deine Geheimnisse bleiben auf diesem Computer: %1$s hat keinen Schlüsselbund, der sie aufbewahren kann. Füge sie nach dem Umzug auf %1$s erneut hinzu.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Deine Geheimnisse bleiben auf diesem Computer: Auf %1$s läuft ein älteres Infinitary, das sie nicht übernehmen kann. Aktualisiere es dort vor dem Umzug oder füge sie danach auf %1$s erneut hinzu.</string>
+    <string name="settingsDevicesMoveStartAgainOn">Meinen ersten Offizier wieder auf %1$s starten</string>
     <string name="settingsDevicesMoveStartAtLogin">Den ersten Offizier bei der Anmeldung auf %1$s starten</string>
     <string name="settingsDevicesMoveStartHere">Meinen ersten Offizier wieder hier starten</string>
     <string name="settingsDevicesMoveStartHereConfirm">Hier starten</string>
     <string name="settingsDevicesMoveStartHereSure">Wenn %1$s zurückkommt, führt es deinen ersten Offizier vielleicht auch aus. Deine Geräte bleiben bei diesem Computer und lehnen %1$s ab.</string>
+    <string name="settingsDevicesMoveStartOn">Auf %1$s starten</string>
     <string name="settingsDevicesMoveStartedSecretsStay">Dein erster Offizier zieht auf %1$s um. Deine Geheimnisse ließen sich nicht für %1$s versiegeln und bleiben auf diesem Computer.</string>
     <string name="settingsDevicesMoveSwitchesOn">Sobald dein erster Offizier dort läuft, kann %1$s ihn steuern und ausführen.</string>
     <string name="settingsDevicesMoveTo">Auf %1$s umziehen</string>
@@ -6817,6 +6827,7 @@
     <string name="settingsIntegrationsTitle">Integrationen</string>
     <string name="settingsIntegrationsUnreachable">nicht erreichbar</string>
     <string name="settingsIntegrationsUseOnUnread">Konnte nicht gelesen werden. Neu wählen</string>
+    <string name="settingsKeepHomeBoth">%1$s und %2$s melden beide, dass dein erster Offizier dort mit derselben Nummer läuft.</string>
     <string name="settingsKeepHomeFailed">Dein erster Offizier konnte keinen behalten. Versuche es noch einmal.</string>
     <string name="settingsKeepHomeHere">Diesen behalten</string>
     <string name="settingsKeepHomeLabel">Zwei erste Offiziere</string>

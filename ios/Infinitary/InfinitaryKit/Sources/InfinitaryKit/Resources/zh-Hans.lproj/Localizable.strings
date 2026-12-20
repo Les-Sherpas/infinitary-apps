@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "这是大副所在电脑上的第二个 Infinitary，那台电脑已经在接工作。";
 "settingsDevicesAbilityFixedSettling" = "请等它更新完成或重新联系上。";
 "settingsDevicesAbilityKeepOn" = "保持开启";
+"settingsDevicesAbilityMoveTo" = "打开即可把你的大副搬到 %1$@。只有一台电脑运行它。";
 "settingsDevicesAbilityRun" = "可以运行你的大副";
 "settingsDevicesAbilityRunHereLine" = "它保存着你的大副的记录。";
 "settingsDevicesAbilityRunLine" = "它保留你的大副的实时副本，所以在运行大副的电脑无法联系时可以接手。";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "你的大副在这里运行。只有一台电脑运行它。";
 "settingsDevicesAbilityRunsLine" = "打开即可把你的大副搬到这里。只有一台电脑运行它。";
 "settingsDevicesAbilityRunsNamed" = "%1$@ 运行你的大副";
+"settingsDevicesAbilityRunsOn" = "你的大副在 %1$@ 上运行。只有一台电脑运行它。";
 "settingsDevicesAbilityTurnOff" = "关闭";
 "settingsDevicesAbilityUnreadable" = "暂时无法读取每台电脑可以做什么，所以没有任何更改。";
 "settingsDevicesAbilityWork" = "可以接工作";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "取消搬移";
 "settingsDevicesMoveChecking" = "正在检查 %1$@…";
 "settingsDevicesMoveCouldNot" = "无法检查 %1$@。请稍后再试。";
+"settingsDevicesMoveFrom" = "你的大副在 %1$@ 上运行。要先把它搬到哪台电脑？";
 "settingsDevicesMoveHereNamed" = "把你的大副搬到 %1$@";
 "settingsDevicesMoveKeepWaiting" = "继续等待";
 "settingsDevicesMoveLeavesBoth" = "这台电脑会让“可以控制”和“可以运行你的大副”保持打开，并继续接工作。";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "你的大副在记录传过去时继续工作，在最后一次复制时暂停，然后在 %1$@ 上运行，你的其他设备会自动跟上。";
 "settingsDevicesMoveSecretsGoApprovers" = "你在这台电脑上点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。你的批准设备也会一起搬过去。已保存的决定在那里从空开始。";
 "settingsDevicesMoveSecretsGoApproversHere" = "你在这台电脑上点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。你的批准设备也会一起搬过去，这台电脑也会成为其中之一。已保存的决定在那里从空开始。";
+"settingsDevicesMoveSecretsGoApproversHereView" = "你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。你的批准设备也会一起搬过去，这台电脑也会成为其中之一。已保存的决定在那里从空开始。";
+"settingsDevicesMoveSecretsGoApproversView" = "你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。你的批准设备也会一起搬过去。已保存的决定在那里从空开始。";
 "settingsDevicesMoveSecretsGoOwn" = "你在这台电脑上点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。%1$@ 有它自己的机密，所以那里的大副会问你用哪一套。";
+"settingsDevicesMoveSecretsGoOwnView" = "你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 %1$@ 自己的锁密封。%1$@ 有它自己的机密，所以那里的大副会问你用哪一套。";
+"settingsDevicesMoveSecretsNoApprover" = "这个窗口无法批准转移。你的机密留在这台电脑上。搬移后，请在 %1$@ 上重新添加。";
+"settingsDevicesMoveSecretsNotSigned" = "未确认转移机密。你的大副留在这台电脑上。点“立即搬移”重试。";
 "settingsDevicesMoveSecretsRefused" = "你没有在这台电脑上确认，所以你的大副留在这里。按“立即搬移”可以再试一次。";
 "settingsDevicesMoveSecretsStayClosed" = "你的机密会留在这台电脑上，因为它们在这里没有打开。在按“立即搬移”之前先在这台电脑上打开机密，它们就会一起过去。";
 "settingsDevicesMoveSecretsStayNoConfirm" = "你的机密会留在这台电脑上，因为它无法确认你的身份。请在搬移后在 %1$@ 上重新添加。";
 "settingsDevicesMoveSecretsStayNoLock" = "你的机密会留在这台电脑上：%1$@ 没有可保存它们的钥匙串。请在搬移后在 %1$@ 上重新添加。";
 "settingsDevicesMoveSecretsStayOlder" = "你的机密会留在这台电脑上：%1$@ 运行的 Infinitary 版本较旧，无法接收它们。请在搬移前在那里更新，或在搬移后在 %1$@ 上重新添加。";
+"settingsDevicesMoveStartAgainOn" = "在 %1$@ 上重新启动我的大副";
 "settingsDevicesMoveStartAtLogin" = "登录 %1$@ 时启动大副";
 "settingsDevicesMoveStartHere" = "在这里重新启动我的大副";
 "settingsDevicesMoveStartHereConfirm" = "在这里启动";
 "settingsDevicesMoveStartHereSure" = "如果 %1$@ 回来，它也可能运行你的大副。你的设备会留在这台电脑上并拒绝 %1$@。";
+"settingsDevicesMoveStartOn" = "在 %1$@ 上启动";
 "settingsDevicesMoveStartedSecretsStay" = "正在把你的大副搬到 %1$@。你的机密无法为 %1$@ 密封，所以会留在这台电脑上。";
 "settingsDevicesMoveSwitchesOn" = "你的大副在那里运行后，%1$@ 可以控制并运行它。";
 "settingsDevicesMoveTo" = "搬到 %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "集成";
 "settingsIntegrationsUnreachable" = "无法连接到它";
 "settingsIntegrationsUseOnUnread" = "无法读取。请重新选择";
+"settingsKeepHomeBoth" = "%1$@ 和 %2$@ 都说自己在运行你的大副，编号相同。";
 "settingsKeepHomeFailed" = "大副没能保留其中一个。请再试一次。";
 "settingsKeepHomeHere" = "保留这个";
 "settingsKeepHomeLabel" = "两个大副";

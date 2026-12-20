@@ -303,9 +303,10 @@ Consulta [El navegador de la tripulación](/es/the-crews-browser/#signed-in-site
 
 ## Cuando tu primer oficial se muda {#when-your-first-mate-moves}
 
-Cuando tu primer oficial se muda a otra computadora, tus secretos se van con él.
-Pulsa **Mudar ahora** y confirma una vez en la computadora que deja: en una Mac con Touch ID o tu contraseña, en Linux con tu contraseña, y en Windows con Windows Hello o tu contraseña de Windows.
-Pasan sellados para que solo la nueva computadora pueda abrirlos, y ahí no se pregunta nada.
+Antes de la mudanza, revisa si tus Secretos se van con él. Al pulsar **Mudar ahora**, confirma una vez en la computadora que usas.
+Puede ser la computadora que deja tu primer oficial o una Mac o PC con Windows configurada para aprobar el uso de secretos. Usa Touch ID o tu contraseña en Mac, Windows Hello en Windows o tu contraseña en la computadora con Linux que deja tu primer oficial.
+También puedes mudar a tu primer oficial desde otra ventana sin permiso para aprobar. Tus Secretos se quedan donde están, salvo que la nueva computadora ya los guarde con su copia.
+Cuando confirmas, los secretos pasan sellados para que solo la nueva computadora pueda abrirlos.
 Si el llavero de esa computadora está bloqueado cuando tu primer oficial arranca ahí, una tarjeta ahí te pide desbloquearlo y pulsar **Volver a intentar**.
 Tus dispositivos que aprueban se mudan también, y una Mac que deja tu primer oficial pasa a ser uno de ellos.
 Las decisiones guardadas empiezan vacías en la nueva computadora, y cada secreto vuelve a preguntar hasta que lo pongas ahí en Siempre permitida.

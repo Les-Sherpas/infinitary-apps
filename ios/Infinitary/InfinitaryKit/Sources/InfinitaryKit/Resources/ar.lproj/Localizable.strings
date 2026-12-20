@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "إنه Infinitary ثانٍ على حاسوب نائب القبطان، الذي يأخذ العمل أصلًا.";
 "settingsDevicesAbilityFixedSettling" = "انتظر حتى ينتهي تحديثه أو يُوصَل إليه من جديد.";
 "settingsDevicesAbilityKeepOn" = "إبقاؤه مفعّلًا";
+"settingsDevicesAbilityMoveTo" = "فعّله لنقل نائب القبطان إلى %1$@. حاسوب واحد فقط يشغّله.";
 "settingsDevicesAbilityRun" = "يمكنه تشغيل نائب القبطان";
 "settingsDevicesAbilityRunHereLine" = "يحمل سجل نائب القبطان.";
 "settingsDevicesAbilityRunLine" = "يحتفظ بنسخة حية من نائب القبطان، لذا يمكنه التولي إذا كان الحاسوب الذي يشغّله خارج المتناول.";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "يعمل نائب القبطان هنا. حاسوب واحد فقط يشغّله.";
 "settingsDevicesAbilityRunsLine" = "فعّله لنقل نائب القبطان إلى هنا. حاسوب واحد فقط يشغّله.";
 "settingsDevicesAbilityRunsNamed" = "يشغّل %1$@ نائب القبطان";
+"settingsDevicesAbilityRunsOn" = "يعمل نائب القبطان على %1$@. حاسوب واحد فقط يشغّله.";
 "settingsDevicesAbilityTurnOff" = "إيقاف";
 "settingsDevicesAbilityUnreadable" = "لا يمكن قراءة ما يُسمح لكل حاسوب بفعله الآن، لذا لم يتغير شيء.";
 "settingsDevicesAbilityWork" = "يمكنه أخذ العمل";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "إلغاء النقل";
 "settingsDevicesMoveChecking" = "جارٍ فحص %1$@…";
 "settingsDevicesMoveCouldNot" = "تعذّر فحص %1$@. حاول مجددًا بعد لحظة.";
+"settingsDevicesMoveFrom" = "يعمل نائب القبطان على %1$@. إلى أي حاسوب تنقله أولًا؟";
 "settingsDevicesMoveHereNamed" = "نقل نائب القبطان إلى %1$@";
 "settingsDevicesMoveKeepWaiting" = "واصل الانتظار";
 "settingsDevicesMoveLeavesBoth" = "يُبقي هذا الحاسوب «يمكنه التحكم» و«يمكنه تشغيل نائب القبطان» مفعّلين، ويواصل أخذ العمل.";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "يواصل نائب القبطان العمل ريثما ينتقل سجله، ويتوقف مؤقتًا من أجل النسخة الأخيرة، ثم يعمل على %1$@، وتتبعه أجهزتك الأخرى من تلقاء نفسها.";
 "settingsDevicesMoveSecretsGoApprovers" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». تنتقل الأجهزة التي توافق أيضًا. تبدأ القرارات المحفوظة فارغة هناك.";
 "settingsDevicesMoveSecretsGoApproversHere" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». تنتقل الأجهزة التي توافق، ويصبح هذا الحاسوب واحدًا منها. تبدأ القرارات المحفوظة فارغة هناك.";
+"settingsDevicesMoveSecretsGoApproversHereView" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق، ويصبح هذا الحاسوب واحدًا منها. تبدأ القرارات المحفوظة فارغة هناك.";
+"settingsDevicesMoveSecretsGoApproversView" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق أيضًا. تبدأ القرارات المحفوظة فارغة هناك.";
 "settingsDevicesMoveSecretsGoOwn" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». لدى %1$@ أسرار خاصة به، لذا يسألك نائب القبطان هناك أيها يستخدم.";
+"settingsDevicesMoveSecretsGoOwnView" = "تنتقل أسرارك أيضًا، مختومة بقفل %1$@ الخاص، بعد أن تؤكد هنا عند «النقل الآن». لدى %1$@ أسرار خاصة به، لذا يسألك نائب القبطان هناك أيها يستخدم.";
+"settingsDevicesMoveSecretsNoApprover" = "لا يمكن لهذه النافذة الموافقة على النقل. تبقى أسرارك على هذا الحاسوب. أضفها مجددًا على %1$@ بعد النقل.";
+"settingsDevicesMoveSecretsNotSigned" = "لم يتأكّد نقل الأسرار. يبقى نائب القبطان على هذا الحاسوب. اضغط «النقل الآن» للمحاولة مجددًا.";
 "settingsDevicesMoveSecretsRefused" = "لم تؤكد على هذا الحاسوب، لذا يبقى نائب القبطان هنا. اضغط «النقل الآن» لتحاول مجددًا.";
 "settingsDevicesMoveSecretsStayClosed" = "تبقى أسرارك على هذا الحاسوب لأنها غير مفتوحة هنا. افتح الأسرار على هذا الحاسوب قبل أن تضغط «النقل الآن»، فتنتقل معه.";
 "settingsDevicesMoveSecretsStayNoConfirm" = "تبقى أسرارك على هذا الحاسوب لأنه لا يملك طريقة لتأكيد هويتك. أضفها من جديد على %1$@ بعد النقل.";
 "settingsDevicesMoveSecretsStayNoLock" = "تبقى أسرارك على هذا الحاسوب: لا توجد على %1$@ سلسلة مفاتيح تحفظها. أضفها من جديد على %1$@ بعد النقل.";
 "settingsDevicesMoveSecretsStayOlder" = "تبقى أسرارك على هذا الحاسوب: يعمل على %1$@ إصدار أقدم من Infinitary لا يستطيع استلامها. حدّثه هناك قبل النقل، أو أضفها من جديد على %1$@ بعده.";
+"settingsDevicesMoveStartAgainOn" = "شغّل نائب القبطان على %1$@ مجددًا";
 "settingsDevicesMoveStartAtLogin" = "بدء نائب القبطان عند تسجيل الدخول إلى %1$@";
 "settingsDevicesMoveStartHere" = "شغّل نائب القبطان هنا مجددًا";
 "settingsDevicesMoveStartHereConfirm" = "شغّله هنا";
 "settingsDevicesMoveStartHereSure" = "إذا عاد %1$@ فقد يشغّل نائب القبطان أيضًا. تبقى أجهزتك مع هذا الحاسوب وترفض %1$@.";
+"settingsDevicesMoveStartOn" = "شغّله على %1$@";
 "settingsDevicesMoveStartedSecretsStay" = "جارٍ نقل نائب القبطان إلى %1$@. تعذّر ختم أسرارك من أجل %1$@، لذا تبقى على هذا الحاسوب.";
 "settingsDevicesMoveSwitchesOn" = "بمجرد أن يعمل نائب القبطان هناك، يمكن لـ %1$@ التحكم فيه وتشغيله.";
 "settingsDevicesMoveTo" = "النقل إلى %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "التكاملات";
 "settingsIntegrationsUnreachable" = "تعذّر الوصول إليه";
 "settingsIntegrationsUseOnUnread" = "تعذّرت قراءته. اختر مجددًا";
+"settingsKeepHomeBoth" = "يقول كل من %1$@ و%2$@ إنه يشغّل نائب القبطان بالرقم نفسه.";
 "settingsKeepHomeFailed" = "تعذّر على نائب القبطان الإبقاء على أحدهما. حاول مرة أخرى.";
 "settingsKeepHomeHere" = "الإبقاء على هذا";
 "settingsKeepHomeLabel" = "نائبا قبطان";

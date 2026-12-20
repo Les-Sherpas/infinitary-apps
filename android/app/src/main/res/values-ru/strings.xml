@@ -6485,6 +6485,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">Это второй Infinitary на компьютере старпома, который уже берёт задачи.</string>
     <string name="settingsDevicesAbilityFixedSettling">Подождите, пока компьютер закончит обновление или снова станет доступен.</string>
     <string name="settingsDevicesAbilityKeepOn">Оставить включённым</string>
+    <string name="settingsDevicesAbilityMoveTo">Включите, чтобы перенести старпома на %1$s. Запускать его может только один компьютер.</string>
     <string name="settingsDevicesAbilityRun">Может запускать вашего старпома</string>
     <string name="settingsDevicesAbilityRunHereLine">Здесь хранится журнал вашего старпома.</string>
     <string name="settingsDevicesAbilityRunLine">Он хранит актуальную копию вашего старпома, поэтому может принять роль, если компьютер, на котором тот работает, вне досягаемости.</string>
@@ -6493,6 +6494,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">Ваш старпом работает здесь. Запускать его может только один компьютер.</string>
     <string name="settingsDevicesAbilityRunsLine">Включите, чтобы перенести старпома сюда. Запускать его может только один компьютер.</string>
     <string name="settingsDevicesAbilityRunsNamed">Компьютер %1$s запускает вашего старпома</string>
+    <string name="settingsDevicesAbilityRunsOn">Ваш старпом работает на %1$s. Запускать его может только один компьютер.</string>
     <string name="settingsDevicesAbilityTurnOff">Выключить</string>
     <string name="settingsDevicesAbilityUnreadable">Сейчас не удаётся прочитать, что может каждый компьютер, поэтому ничего не изменилось.</string>
     <string name="settingsDevicesAbilityWork">Может брать задачи</string>
@@ -6637,6 +6639,7 @@
     <string name="settingsDevicesMoveCancel">Отменить переезд</string>
     <string name="settingsDevicesMoveChecking">Проверка компьютера %1$s…</string>
     <string name="settingsDevicesMoveCouldNot">Не удалось проверить компьютер %1$s. Попробуйте ещё раз чуть позже.</string>
+    <string name="settingsDevicesMoveFrom">Ваш старпом работает на %1$s. На какой компьютер сначала его перенести?</string>
     <string name="settingsDevicesMoveHereNamed">Перенести старпома на компьютер %1$s</string>
     <string name="settingsDevicesMoveKeepWaiting">Подождать ещё</string>
     <string name="settingsDevicesMoveLeavesBoth">Этот компьютер оставит включёнными «Может управлять вашим старпомом» и «Может запускать вашего старпома» и продолжит брать задачи.</string>
@@ -6652,16 +6655,23 @@
     <string name="settingsDevicesMoveSay">Старпом продолжает работать, пока переходит его журнал, приостанавливается для последней копии, затем работает на компьютере %1$s, а ваши другие устройства последуют сами.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это на этом компьютере кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут. Сохранённых решений там поначалу не будет.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это на этом компьютере кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут, и этот компьютер станет одним из них. Сохранённых решений там поначалу не будет.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это здесь кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут, и этот компьютер станет одним из них. Сохранённых решений там поначалу не будет.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это здесь кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут. Сохранённых решений там поначалу не будет.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это на этом компьютере кнопкой «Перенести сейчас». На компьютере %1$s есть свои Секреты, поэтому старпом там спросит, какие использовать.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера %1$s, когда вы подтвердите это здесь кнопкой «Перенести сейчас». На компьютере %1$s есть свои Секреты, поэтому старпом там спросит, какие использовать.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">В этом окне нельзя одобрить перенос. Ваши Секреты останутся на этом компьютере. После переноса добавьте их заново на компьютере %1$s.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">Перенос Секретов не подтверждён. Ваш старпом остаётся на этом компьютере. Нажмите «Перенести сейчас», чтобы повторить попытку.</string>
     <string name="settingsDevicesMoveSecretsRefused">Вы не подтвердили перенос на этом компьютере, поэтому старпом остаётся здесь. Нажмите «Перенести сейчас», чтобы попробовать снова.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">Ваши Секреты останутся на этом компьютере, потому что здесь они не открыты. Откройте Секреты на этом компьютере, прежде чем нажать «Перенести сейчас», и они переедут вместе со старпомом.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Ваши Секреты останутся на этом компьютере, потому что ему нечем подтвердить, что это вы. После переезда добавьте их снова на компьютере %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Ваши Секреты останутся на этом компьютере: на компьютере %1$s нет связки ключей, где их можно хранить. После переезда добавьте их снова на компьютере %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Ваши Секреты останутся на этом компьютере: на компьютере %1$s старая версия Infinitary, которая не может их принять. Обновите там Infinitary до переезда или потом добавьте Секреты снова на компьютере %1$s.</string>
+    <string name="settingsDevicesMoveStartAgainOn">Снова запустить старпома на %1$s</string>
     <string name="settingsDevicesMoveStartAtLogin">Запускать старпома при входе в систему на компьютере %1$s</string>
     <string name="settingsDevicesMoveStartHere">Снова запустить старпома здесь</string>
     <string name="settingsDevicesMoveStartHereConfirm">Запустить здесь</string>
     <string name="settingsDevicesMoveStartHereSure">Если компьютер %1$s вернётся, ваш старпом может заработать и на нём. Ваши устройства останутся с этим компьютером и откажут компьютеру %1$s.</string>
+    <string name="settingsDevicesMoveStartOn">Запустить на %1$s</string>
     <string name="settingsDevicesMoveStartedSecretsStay">Старпом переезжает на компьютер %1$s. Ваши Секреты не удалось запечатать для компьютера %1$s, поэтому они остаются на этом компьютере.</string>
     <string name="settingsDevicesMoveSwitchesOn">Когда ваш старпом заработает там, компьютер %1$s сможет управлять им и запускать его.</string>
     <string name="settingsDevicesMoveTo">Перенести на %1$s</string>
@@ -7291,6 +7301,7 @@
     <string name="settingsIntegrationsTitle">Интеграции</string>
     <string name="settingsIntegrationsUnreachable">не удалось связаться</string>
     <string name="settingsIntegrationsUseOnUnread">Не удалось прочитать. Выберите снова</string>
+    <string name="settingsKeepHomeBoth">И %1$s, и %2$s сообщают, что у них работает ваш старпом с одним и тем же номером.</string>
     <string name="settingsKeepHomeFailed">Ваш старпом не смог выполнить выбор. Попробуйте снова.</string>
     <string name="settingsKeepHomeHere">Оставить этот</string>
     <string name="settingsKeepHomeLabel">Два старпома</string>

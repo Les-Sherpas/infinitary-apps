@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "C’est un deuxième Infinitary sur l’ordinateur du second, qui prend déjà le travail.";
 "settingsDevicesAbilityFixedSettling" = "Attendez qu’il ait fini sa mise à jour ou qu’il soit de nouveau joint.";
 "settingsDevicesAbilityKeepOn" = "Laisser activé";
+"settingsDevicesAbilityMoveTo" = "Activez pour déplacer votre second sur %1$@. Un seul ordinateur le fait tourner.";
 "settingsDevicesAbilityRun" = "Peut faire tourner votre second";
 "settingsDevicesAbilityRunHereLine" = "Il détient la fiche de votre second.";
 "settingsDevicesAbilityRunLine" = "Il garde une copie en direct de votre second, il peut donc prendre le relais si l’ordinateur qui le fait tourner est hors de portée.";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "Votre second tourne ici. Un seul ordinateur le fait tourner.";
 "settingsDevicesAbilityRunsLine" = "Activez pour déplacer votre second ici. Un seul ordinateur le fait tourner.";
 "settingsDevicesAbilityRunsNamed" = "%1$@ fait tourner votre second";
+"settingsDevicesAbilityRunsOn" = "Votre second tourne sur %1$@. Un seul ordinateur le fait tourner.";
 "settingsDevicesAbilityTurnOff" = "Désactiver";
 "settingsDevicesAbilityUnreadable" = "Ce que chaque ordinateur peut faire ne peut pas être lu pour l’instant, donc rien n’a changé.";
 "settingsDevicesAbilityWork" = "Peut prendre du travail";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "Annuler le déplacement";
 "settingsDevicesMoveChecking" = "Vérification de %1$@…";
 "settingsDevicesMoveCouldNot" = "Impossible de vérifier %1$@. Réessayez dans un instant.";
+"settingsDevicesMoveFrom" = "Votre second tourne sur %1$@. Vers quel ordinateur le déplacer d’abord ?";
 "settingsDevicesMoveHereNamed" = "Déplacer votre second vers %1$@";
 "settingsDevicesMoveKeepWaiting" = "Continuer d’attendre";
 "settingsDevicesMoveLeavesBoth" = "Cet ordinateur garde Peut contrôler et Peut faire tourner votre second activés, et continue de prendre du travail.";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "Votre second continue de travailler pendant que sa fiche passe, se met en pause pour la dernière copie, puis tourne sur %1$@, et vos autres appareils suivent d’eux-mêmes.";
 "settingsDevicesMoveSecretsGoApprovers" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez sur cet ordinateur avec Déplacer maintenant. Vos appareils d’approbation suivent aussi. Les choix enregistrés repartent de zéro là-bas.";
 "settingsDevicesMoveSecretsGoApproversHere" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez sur cet ordinateur avec Déplacer maintenant. Vos appareils d’approbation suivent, et cet ordinateur en devient un. Les choix enregistrés repartent de zéro là-bas.";
+"settingsDevicesMoveSecretsGoApproversHereView" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez ici avec Déplacer maintenant. Vos appareils d’approbation suivent, et cet ordinateur en devient un. Les choix enregistrés repartent de zéro là-bas.";
+"settingsDevicesMoveSecretsGoApproversView" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez ici avec Déplacer maintenant. Vos appareils d’approbation suivent aussi. Les choix enregistrés repartent de zéro là-bas.";
 "settingsDevicesMoveSecretsGoOwn" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez sur cet ordinateur avec Déplacer maintenant. %1$@ a ses propres Secrets, donc votre second vous demande là-bas lesquels utiliser.";
+"settingsDevicesMoveSecretsGoOwnView" = "Vos Secrets suivent, scellés avec le verrou propre à %1$@, une fois que vous confirmez ici avec Déplacer maintenant. %1$@ a ses propres Secrets, donc votre second vous demande là-bas lesquels utiliser.";
+"settingsDevicesMoveSecretsNoApprover" = "Cette fenêtre ne peut pas approuver le transfert. Vos Secrets restent sur cet ordinateur. Ajoutez-les à nouveau sur %1$@ après le déplacement.";
+"settingsDevicesMoveSecretsNotSigned" = "Vous n’avez pas confirmé le transfert des Secrets. Votre second reste sur cet ordinateur. Appuyez sur Déplacer maintenant pour réessayer.";
 "settingsDevicesMoveSecretsRefused" = "Vous n’avez pas confirmé sur cet ordinateur, donc votre second reste ici. Appuyez sur Déplacer maintenant pour réessayer.";
 "settingsDevicesMoveSecretsStayClosed" = "Vos Secrets restent sur cet ordinateur, car ils ne sont pas ouverts ici. Ouvrez Secrets sur cet ordinateur avant d’appuyer sur Déplacer maintenant, et ils suivront.";
 "settingsDevicesMoveSecretsStayNoConfirm" = "Vos Secrets restent sur cet ordinateur, car il n’a aucun moyen de vous confirmer. Ajoutez-les à nouveau sur %1$@ après le déplacement.";
 "settingsDevicesMoveSecretsStayNoLock" = "Vos Secrets restent sur cet ordinateur : %1$@ n’a pas de trousseau pour les garder. Ajoutez-les à nouveau sur %1$@ après le déplacement.";
 "settingsDevicesMoveSecretsStayOlder" = "Vos Secrets restent sur cet ordinateur : %1$@ exécute une version plus ancienne d’Infinitary qui ne peut pas les recevoir. Mettez-la à jour là-bas avant le déplacement, ou ajoutez-les à nouveau sur %1$@ ensuite.";
+"settingsDevicesMoveStartAgainOn" = "Relancer mon second sur %1$@";
 "settingsDevicesMoveStartAtLogin" = "Démarrer le second à la connexion sur %1$@";
 "settingsDevicesMoveStartHere" = "Relancer mon second ici";
 "settingsDevicesMoveStartHereConfirm" = "Le lancer ici";
 "settingsDevicesMoveStartHereSure" = "Si %1$@ revient, il pourrait aussi faire tourner votre second. Vos appareils restent avec cet ordinateur et refusent %1$@.";
+"settingsDevicesMoveStartOn" = "Le lancer sur %1$@";
 "settingsDevicesMoveStartedSecretsStay" = "Déplacement de votre second vers %1$@. Vos Secrets n’ont pas pu être scellés pour %1$@, ils restent donc sur cet ordinateur.";
 "settingsDevicesMoveSwitchesOn" = "Dès que votre second tourne là-bas, %1$@ peut le contrôler et le faire tourner.";
 "settingsDevicesMoveTo" = "Déplacer vers %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "Intégrations";
 "settingsIntegrationsUnreachable" = "injoignable";
 "settingsIntegrationsUseOnUnread" = "Lecture impossible. Choisissez à nouveau";
+"settingsKeepHomeBoth" = "%1$@ et %2$@ indiquent tous deux qu’ils font tourner votre second avec le même numéro.";
 "settingsKeepHomeFailed" = "Votre second n’a pas pu en garder un. Réessayez.";
 "settingsKeepHomeHere" = "Garder celui-ci";
 "settingsKeepHomeLabel" = "Deux seconds";

@@ -151,7 +151,7 @@ Schaltest du ihn aus, enden die Aufgaben, die schon dort laufen, dort, keine neu
 Bevor ein Schalter ausgeht, wirst du gefragt, und schaltest du den letzten von **Kann deinen ersten Offizier steuern**, **Kann Arbeit übernehmen** und **Kann deinen ersten Offizier ausführen** (unten) aus, wirst du stattdessen gefragt, ob du den Computer entfernen willst.
 Ein Schalter, den ein Computer nicht nutzen kann, bleibt aus und sagt, warum: Ein Telefon steuert zum Beispiel nur.
 
-Auf dem Computer, auf dem dein erster Offizier lebt, hat ein Computer, der Arbeit ausführt, zwei weitere Schalter:
+In jedem Fenster, das deinen ersten Offizier steuert, hat ein Computer, der Arbeit ausführt, zwei weitere Schalter:
 
 - **Kann deinen ersten Offizier ausführen**: Er behält eine aktuelle Kopie deines ersten Offiziers, damit er [übernehmen](#take-over) kann.
 - **Führt deinen ersten Offizier aus**: Dein erster Offizier läuft dort.
@@ -249,6 +249,8 @@ Jede Kopie fügt der Aktivität der Aufgabe eine Zeile hinzu, die die Datei und 
 
 ## Deinen ersten Offizier umziehen {#move-your-first-mate}
 
+Du kannst deinen ersten Offizier umziehen, eine Kopie behalten oder zwischen zwei ersten Offizieren wählen, ohne auf dem Computer, auf dem dein erster Offizier lebt, ein Fenster zu öffnen.
+Auch der Computer, den du gerade benutzt, kommt als Ziel infrage, wenn er Arbeit ausführt. Dein Fenster folgt deinem ersten Offizier nach dem Umzug.
 Schalte in der Zeile eines Computers, der Arbeit ausführt, **Führt deinen ersten Offizier aus** ein, um deinen ersten Offizier dorthin umzuziehen.
 Eine Liste zeigt zuerst, was im Weg steht, und erst **Jetzt umziehen** startet den Umzug.
 Die Liste prüft auch, ob deine anderen Geräte deinen ersten Offizier dort erreichen würden: Dieser Computer lauscht kurz unter jeder Adresse, die er ihnen geben würde, und der Computer, auf dem dein erster Offizier lebt, wählt sie an.
@@ -263,7 +265,7 @@ Wenn dein erster Offizier ankommt, steht unter Aktivität, ob er dort bei der An
 Sobald er dort läuft, kann dieser Computer deinen ersten Offizier steuern und ausführen.
 Der Computer, den er verlassen hat, übernimmt weiter Arbeit und lässt **Kann deinen ersten Offizier steuern** und **Kann deinen ersten Offizier ausführen** eingeschaltet, außer du hast einen davon ausgeschaltet, um den Umzug zu starten.
 Er behält die Abos und anderen Anmeldungen, die dein erster Offizier dort hatte, und übernimmt so Arbeit, ohne dass du dich erneut anmelden musst.
-Deine [Geheimnisse](/de/secrets/#when-your-first-mate-moves) kommen mit, sobald du auf dem Computer bestätigst, den er verlässt, und du meldest dich dort nur bei den Abos erneut an, die ihm fehlen.
+Damit deine [Geheimnisse](/de/secrets/#when-your-first-mate-moves) mitkommen, bestätige auf dem bisherigen Computer oder auf dem freigebenden Mac oder Windows-PC, den du gerade benutzt. Melde dich auf dem neuen Computer nur bei den Abos an, die ihm fehlen.
 Was dieser Computer schon für dich ausgeführt hat, gehört dann deinem ersten Offizier: seine Abos, seine anderen Anmeldungen und seine Aufgaben, sodass er ein Computer in deiner Liste bleibt.
 Ist dein erster Offizier mit einer früheren Version dorthin umgezogen, tut er dasselbe beim ersten Start nach einem Update, und Aktivität sagt es einmal; gelingt es nicht, sagt es die Zeile dieses Computers unter Einstellungen → **Geräte**, seine Arbeit läuft weiter wie bisher, und dein erster Offizier versucht es nach seinem nächsten Update erneut.
 Fehlt einem Computer der Speicherplatz, den der Umzug braucht, bittet **Platz zum Freigeben suchen** unter dieser Zeile deinen ersten Offizier, dort nachzusehen; seine Karte listet, was weg kann, und nichts wird gelöscht, solange du es nicht auswählst.
@@ -273,7 +275,7 @@ Fehlt einem Computer der Speicherplatz, den der Umzug braucht, bittet **Platz zu
 Ein Computer, der Arbeit ausführt, kann eine aktuelle Kopie des Protokolls deines ersten Offiziers behalten.
 Wenn der Computer, auf dem dein erster Offizier lebt, dann verloren geht oder lange außer Reichweite ist, kann dieser Computer [übernehmen](#take-over).
 
-1. Öffne auf dem Computer, auf dem dein erster Offizier lebt, die Einstellungen → **Geräte** und wähl den anderen Computer.
+1. Öffne in einem beliebigen Fenster, das deinen ersten Offizier steuert, die Einstellungen → **Geräte** und wähle den Computer für die Kopie aus.
 2. Schalte in seiner Zeile **Kann deinen ersten Offizier ausführen** ein.
 
 Er legt eine vollständige Kopie an, dann jede Änderung, die dein erster Offizier speichert.
@@ -327,6 +329,7 @@ Unter **Abgegeben** listen seine Einstellungen → **Geräte** auf, was er nach 
 Er legt dieses Protokoll beiseite, und nichts öffnet es je wieder.
 
 Wenn zwei Computer beide sagen, dass sie deinen ersten Offizier ausführen, fragt dich Einstellungen → **Geräte** unter **Zwei erste Offiziere**: **Diesen behalten** oder den anderen behalten.
+In einem anderen Fenster nennt jede Taste den Computer, den du damit behältst.
 Zusammenführungen, Pushes und Nutzungen eines Geheimnisses warten, bis du wählst, und der, den du nicht behältst, führt deinen ersten Offizier nicht mehr aus und behält eine Kopie des anderen.
 
 ## Wie Computer einander finden {#how-computers-find-each-other}

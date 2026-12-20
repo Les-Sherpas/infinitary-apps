@@ -303,9 +303,10 @@ Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#signed-in-sites).
 
 ## Quand votre second déménage {#when-your-first-mate-moves}
 
-Quand votre second déménage sur un autre ordinateur, vos secrets partent avec lui.
-Appuyez sur **Déplacer maintenant** et confirmez une fois sur l’ordinateur qu’il quitte : sur un Mac avec Touch ID ou votre mot de passe, sous Linux avec votre mot de passe, et sous Windows avec Windows Hello ou votre mot de passe Windows.
-Ils passent scellés pour que seul le nouvel ordinateur puisse les ouvrir, et rien n’est demandé là-bas.
+Avant le déplacement, vérifiez si vos Secrets suivent. Lorsque vous appuyez sur **Déplacer maintenant**, confirmez une fois sur l’ordinateur que vous utilisez.
+Il peut s’agir de l’ordinateur que quitte votre second ou d’un Mac ou PC Windows configuré pour approuver l’utilisation des secrets. Utilisez Touch ID ou votre mot de passe sur Mac, Windows Hello sur Windows ou votre mot de passe sur l’ordinateur Linux que quitte votre second.
+Même depuis une autre fenêtre sans droit d’approbation, vous pouvez déplacer votre second. Vos Secrets restent sur place, sauf si le nouvel ordinateur les conserve déjà avec sa copie.
+Après confirmation, vos secrets passent scellés pour que seul le nouvel ordinateur puisse les ouvrir.
 Si le trousseau de cet ordinateur est verrouillé quand votre second y démarre, une carte là-bas vous demande de le déverrouiller et d’appuyer sur **Réessayer**.
 Vos appareils qui approuvent suivent aussi, et un Mac que votre second quitte en devient un.
 Les décisions enregistrées repartent de zéro sur le nouvel ordinateur, et chaque secret demande de nouveau jusqu’à ce que vous le régliez sur Toujours autorisée là-bas.

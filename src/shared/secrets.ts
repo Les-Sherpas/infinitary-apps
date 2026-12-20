@@ -438,7 +438,7 @@ const copyRow = {
   version: z.number().int().positive(),
   revision: z.string().regex(/^[0-9a-f]{64}$/),
 };
-const remoteProofSchema = z.strictObject({
+export const remoteProofSchema = z.strictObject({
   kind: z.literal("remote"),
   device: z.string().min(1).max(64),
   generation: z.number().int().positive(),

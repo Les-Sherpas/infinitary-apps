@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "É um segundo Infinitary no computador do imediato, que já aceita o trabalho.";
 "settingsDevicesAbilityFixedSettling" = "Espere até ele terminar de atualizar ou ser alcançado de novo.";
 "settingsDevicesAbilityKeepOn" = "Manter ativado";
+"settingsDevicesAbilityMoveTo" = "Ative para mudar seu imediato para %1$@. Só um computador o executa.";
 "settingsDevicesAbilityRun" = "Pode executar seu imediato";
 "settingsDevicesAbilityRunHereLine" = "Ele guarda o registro do seu imediato.";
 "settingsDevicesAbilityRunLine" = "Ele mantém uma cópia ao vivo do seu imediato, então pode assumir se o computador que o executa estiver fora de alcance.";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "Seu imediato roda aqui. Só um computador o executa.";
 "settingsDevicesAbilityRunsLine" = "Ative para mudar seu imediato para cá. Só um computador o executa.";
 "settingsDevicesAbilityRunsNamed" = "%1$@ executa seu imediato";
+"settingsDevicesAbilityRunsOn" = "Seu imediato roda em %1$@. Só um computador o executa.";
 "settingsDevicesAbilityTurnOff" = "Desativar";
 "settingsDevicesAbilityUnreadable" = "Não é possível ler agora o que cada computador pode fazer, então nada mudou.";
 "settingsDevicesAbilityWork" = "Pode aceitar trabalho";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "Cancelar a mudança";
 "settingsDevicesMoveChecking" = "Verificando %1$@…";
 "settingsDevicesMoveCouldNot" = "Não foi possível verificar %1$@. Tente de novo em instantes.";
+"settingsDevicesMoveFrom" = "Seu imediato roda em %1$@. Para qual computador mudá-lo primeiro?";
 "settingsDevicesMoveHereNamed" = "Mudar seu imediato para %1$@";
 "settingsDevicesMoveKeepWaiting" = "Continuar esperando";
 "settingsDevicesMoveLeavesBoth" = "Este computador mantém Pode controlar e Pode executar seu imediato ativados e continua aceitando trabalho.";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "Seu imediato continua trabalhando enquanto o registro passa, pausa para a última cópia e então roda em %1$@, e seus outros dispositivos acompanham sozinhos.";
 "settingsDevicesMoveSecretsGoApprovers" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar neste computador em Mudar agora. Seus dispositivos que aprovam também vão junto. Escolhas salvas começam vazias lá.";
 "settingsDevicesMoveSecretsGoApproversHere" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar neste computador em Mudar agora. Seus dispositivos que aprovam vão junto, e este computador passa a ser um deles. Escolhas salvas começam vazias lá.";
+"settingsDevicesMoveSecretsGoApproversHereView" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar aqui em Mudar agora. Seus dispositivos que aprovam vão junto, e este computador passa a ser um deles. Escolhas salvas começam vazias lá.";
+"settingsDevicesMoveSecretsGoApproversView" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar aqui em Mudar agora. Seus dispositivos que aprovam também vão junto. Escolhas salvas começam vazias lá.";
 "settingsDevicesMoveSecretsGoOwn" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar neste computador em Mudar agora. %1$@ tem Segredos próprios, então seu imediato lá pergunta quais usar.";
+"settingsDevicesMoveSecretsGoOwnView" = "Seus Segredos vão junto, selados com o próprio cadeado de %1$@, assim que você confirmar aqui em Mudar agora. %1$@ tem Segredos próprios, então seu imediato lá pergunta quais usar.";
+"settingsDevicesMoveSecretsNoApprover" = "Esta janela não pode aprovar a transferência. Seus Segredos ficam neste computador. Adicione-os de novo em %1$@ após a mudança.";
+"settingsDevicesMoveSecretsNotSigned" = "A transferência de Segredos não foi confirmada. Seu imediato fica neste computador. Pressione Mudar agora para tentar de novo.";
 "settingsDevicesMoveSecretsRefused" = "Você não confirmou neste computador, então seu imediato fica aqui. Pressione Mudar agora para tentar de novo.";
 "settingsDevicesMoveSecretsStayClosed" = "Seus Segredos ficam neste computador porque não estão abertos aqui. Abra Segredos neste computador antes de tocar em Mudar agora, e eles vão junto.";
 "settingsDevicesMoveSecretsStayNoConfirm" = "Seus Segredos ficam neste computador porque ele não tem como confirmar que é você. Adicione-os de novo em %1$@ depois da mudança.";
 "settingsDevicesMoveSecretsStayNoLock" = "Seus Segredos ficam neste computador: %1$@ não tem um chaveiro para guardá-los. Adicione-os de novo em %1$@ depois da mudança.";
 "settingsDevicesMoveSecretsStayOlder" = "Seus Segredos ficam neste computador: %1$@ roda um Infinitary mais antigo que não consegue recebê-los. Atualize-o lá antes da mudança, ou adicione-os de novo em %1$@ depois.";
+"settingsDevicesMoveStartAgainOn" = "Iniciar meu imediato de novo em %1$@";
 "settingsDevicesMoveStartAtLogin" = "Iniciar o imediato ao fazer login em %1$@";
 "settingsDevicesMoveStartHere" = "Iniciar meu imediato aqui de novo";
 "settingsDevicesMoveStartHereConfirm" = "Iniciar aqui";
 "settingsDevicesMoveStartHereSure" = "Se %1$@ voltar, ele também pode executar seu imediato. Seus dispositivos ficam com este computador e recusam %1$@.";
+"settingsDevicesMoveStartOn" = "Iniciar em %1$@";
 "settingsDevicesMoveStartedSecretsStay" = "Mudando seu imediato para %1$@. Não foi possível selar seus Segredos para %1$@, então eles ficam neste computador.";
 "settingsDevicesMoveSwitchesOn" = "Assim que seu imediato rodar lá, %1$@ pode controlá-lo e executá-lo.";
 "settingsDevicesMoveTo" = "Mudar para %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "Integrações";
 "settingsIntegrationsUnreachable" = "não foi possível contatar";
 "settingsIntegrationsUseOnUnread" = "Não foi possível ler. Escolha de novo";
+"settingsKeepHomeBoth" = "Tanto %1$@ quanto %2$@ dizem que executam seu imediato com o mesmo número.";
 "settingsKeepHomeFailed" = "Seu imediato não conseguiu manter um. Tente de novo.";
 "settingsKeepHomeHere" = "Manter este";
 "settingsKeepHomeLabel" = "Dois imediatos";

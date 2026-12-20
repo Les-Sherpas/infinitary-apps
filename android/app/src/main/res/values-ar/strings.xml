@@ -6911,6 +6911,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">إنه Infinitary ثانٍ على حاسوب نائب القبطان، الذي يأخذ العمل أصلًا.</string>
     <string name="settingsDevicesAbilityFixedSettling">انتظر حتى ينتهي تحديثه أو يُوصَل إليه من جديد.</string>
     <string name="settingsDevicesAbilityKeepOn">إبقاؤه مفعّلًا</string>
+    <string name="settingsDevicesAbilityMoveTo">فعّله لنقل نائب القبطان إلى %1$s. حاسوب واحد فقط يشغّله.</string>
     <string name="settingsDevicesAbilityRun">يمكنه تشغيل نائب القبطان</string>
     <string name="settingsDevicesAbilityRunHereLine">يحمل سجل نائب القبطان.</string>
     <string name="settingsDevicesAbilityRunLine">يحتفظ بنسخة حية من نائب القبطان، لذا يمكنه التولي إذا كان الحاسوب الذي يشغّله خارج المتناول.</string>
@@ -6919,6 +6920,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">يعمل نائب القبطان هنا. حاسوب واحد فقط يشغّله.</string>
     <string name="settingsDevicesAbilityRunsLine">فعّله لنقل نائب القبطان إلى هنا. حاسوب واحد فقط يشغّله.</string>
     <string name="settingsDevicesAbilityRunsNamed">يشغّل %1$s نائب القبطان</string>
+    <string name="settingsDevicesAbilityRunsOn">يعمل نائب القبطان على %1$s. حاسوب واحد فقط يشغّله.</string>
     <string name="settingsDevicesAbilityTurnOff">إيقاف</string>
     <string name="settingsDevicesAbilityUnreadable">لا يمكن قراءة ما يُسمح لكل حاسوب بفعله الآن، لذا لم يتغير شيء.</string>
     <string name="settingsDevicesAbilityWork">يمكنه أخذ العمل</string>
@@ -7067,6 +7069,7 @@
     <string name="settingsDevicesMoveCancel">إلغاء النقل</string>
     <string name="settingsDevicesMoveChecking">جارٍ فحص %1$s…</string>
     <string name="settingsDevicesMoveCouldNot">تعذّر فحص %1$s. حاول مجددًا بعد لحظة.</string>
+    <string name="settingsDevicesMoveFrom">يعمل نائب القبطان على %1$s. إلى أي حاسوب تنقله أولًا؟</string>
     <string name="settingsDevicesMoveHereNamed">نقل نائب القبطان إلى %1$s</string>
     <string name="settingsDevicesMoveKeepWaiting">واصل الانتظار</string>
     <string name="settingsDevicesMoveLeavesBoth">يُبقي هذا الحاسوب «يمكنه التحكم» و«يمكنه تشغيل نائب القبطان» مفعّلين، ويواصل أخذ العمل.</string>
@@ -7082,16 +7085,23 @@
     <string name="settingsDevicesMoveSay">يواصل نائب القبطان العمل ريثما ينتقل سجله، ويتوقف مؤقتًا من أجل النسخة الأخيرة، ثم يعمل على %1$s، وتتبعه أجهزتك الأخرى من تلقاء نفسها.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». تنتقل الأجهزة التي توافق أيضًا. تبدأ القرارات المحفوظة فارغة هناك.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». تنتقل الأجهزة التي توافق، ويصبح هذا الحاسوب واحدًا منها. تبدأ القرارات المحفوظة فارغة هناك.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق، ويصبح هذا الحاسوب واحدًا منها. تبدأ القرارات المحفوظة فارغة هناك.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق أيضًا. تبدأ القرارات المحفوظة فارغة هناك.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد على هذا الحاسوب عند «النقل الآن». لدى %1$s أسرار خاصة به، لذا يسألك نائب القبطان هناك أيها يستخدم.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">تنتقل أسرارك أيضًا، مختومة بقفل %1$s الخاص، بعد أن تؤكد هنا عند «النقل الآن». لدى %1$s أسرار خاصة به، لذا يسألك نائب القبطان هناك أيها يستخدم.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">لا يمكن لهذه النافذة الموافقة على النقل. تبقى أسرارك على هذا الحاسوب. أضفها مجددًا على %1$s بعد النقل.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">لم يتأكّد نقل الأسرار. يبقى نائب القبطان على هذا الحاسوب. اضغط «النقل الآن» للمحاولة مجددًا.</string>
     <string name="settingsDevicesMoveSecretsRefused">لم تؤكد على هذا الحاسوب، لذا يبقى نائب القبطان هنا. اضغط «النقل الآن» لتحاول مجددًا.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">تبقى أسرارك على هذا الحاسوب لأنها غير مفتوحة هنا. افتح الأسرار على هذا الحاسوب قبل أن تضغط «النقل الآن»، فتنتقل معه.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">تبقى أسرارك على هذا الحاسوب لأنه لا يملك طريقة لتأكيد هويتك. أضفها من جديد على %1$s بعد النقل.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">تبقى أسرارك على هذا الحاسوب: لا توجد على %1$s سلسلة مفاتيح تحفظها. أضفها من جديد على %1$s بعد النقل.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">تبقى أسرارك على هذا الحاسوب: يعمل على %1$s إصدار أقدم من Infinitary لا يستطيع استلامها. حدّثه هناك قبل النقل، أو أضفها من جديد على %1$s بعده.</string>
+    <string name="settingsDevicesMoveStartAgainOn">شغّل نائب القبطان على %1$s مجددًا</string>
     <string name="settingsDevicesMoveStartAtLogin">بدء نائب القبطان عند تسجيل الدخول إلى %1$s</string>
     <string name="settingsDevicesMoveStartHere">شغّل نائب القبطان هنا مجددًا</string>
     <string name="settingsDevicesMoveStartHereConfirm">شغّله هنا</string>
     <string name="settingsDevicesMoveStartHereSure">إذا عاد %1$s فقد يشغّل نائب القبطان أيضًا. تبقى أجهزتك مع هذا الحاسوب وترفض %1$s.</string>
+    <string name="settingsDevicesMoveStartOn">شغّله على %1$s</string>
     <string name="settingsDevicesMoveStartedSecretsStay">جارٍ نقل نائب القبطان إلى %1$s. تعذّر ختم أسرارك من أجل %1$s، لذا تبقى على هذا الحاسوب.</string>
     <string name="settingsDevicesMoveSwitchesOn">بمجرد أن يعمل نائب القبطان هناك، يمكن لـ %1$s التحكم فيه وتشغيله.</string>
     <string name="settingsDevicesMoveTo">النقل إلى %1$s</string>
@@ -7765,6 +7775,7 @@
     <string name="settingsIntegrationsTitle">التكاملات</string>
     <string name="settingsIntegrationsUnreachable">تعذّر الوصول إليه</string>
     <string name="settingsIntegrationsUseOnUnread">تعذّرت قراءته. اختر مجددًا</string>
+    <string name="settingsKeepHomeBoth">يقول كل من %1$s و%2$s إنه يشغّل نائب القبطان بالرقم نفسه.</string>
     <string name="settingsKeepHomeFailed">تعذّر على نائب القبطان الإبقاء على أحدهما. حاول مرة أخرى.</string>
     <string name="settingsKeepHomeHere">الإبقاء على هذا</string>
     <string name="settingsKeepHomeLabel">نائبا قبطان</string>

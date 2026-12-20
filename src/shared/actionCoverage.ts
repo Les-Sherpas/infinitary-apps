@@ -753,6 +753,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     `Which first mate the window on this ${COMPUTER.one} shows; the first mate's tools do not reach that window`,
   ],
+  "inf:devices:confirm-move": [
+    "credential",
+    "The approving computer signs for one move of Secrets only after its own fresh confirmation",
+  ],
   "inf:devices:reach-at": [
     "window",
     `The window of a ${COMPUTER.one} out of reach of its first mate dials another address from there; the first mate's tools do not reach that window`,

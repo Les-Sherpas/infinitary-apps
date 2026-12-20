@@ -5846,6 +5846,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">Đây là Infinitary thứ hai trên máy tính của thuyền phó, máy đó đã nhận công việc.</string>
     <string name="settingsDevicesAbilityFixedSettling">Hãy chờ đến khi máy này cập nhật xong hoặc kết nối lại được.</string>
     <string name="settingsDevicesAbilityKeepOn">Giữ bật</string>
+    <string name="settingsDevicesAbilityMoveTo">Bật để chuyển thuyền phó của bạn sang %1$s. Chỉ một máy tính chạy thuyền phó.</string>
     <string name="settingsDevicesAbilityRun">Có thể chạy thuyền phó của bạn</string>
     <string name="settingsDevicesAbilityRunHereLine">Máy này giữ hồ sơ của thuyền phó.</string>
     <string name="settingsDevicesAbilityRunLine">Máy này giữ một bản sao cập nhật liên tục của thuyền phó, nên có thể tiếp quản nếu máy tính đang chạy thuyền phó ở ngoài tầm với.</string>
@@ -5854,6 +5855,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">Thuyền phó của bạn chạy ở đây. Chỉ một máy tính chạy thuyền phó.</string>
     <string name="settingsDevicesAbilityRunsLine">Bật để chuyển thuyền phó của bạn sang đây. Chỉ một máy tính chạy thuyền phó.</string>
     <string name="settingsDevicesAbilityRunsNamed">%1$s chạy thuyền phó của bạn</string>
+    <string name="settingsDevicesAbilityRunsOn">Thuyền phó của bạn chạy trên %1$s. Chỉ một máy tính chạy thuyền phó.</string>
     <string name="settingsDevicesAbilityTurnOff">Tắt</string>
     <string name="settingsDevicesAbilityUnreadable">Hiện không đọc được mỗi máy tính được làm gì, nên không có gì thay đổi.</string>
     <string name="settingsDevicesAbilityWork">Có thể nhận công việc</string>
@@ -5992,6 +5994,7 @@
     <string name="settingsDevicesMoveCancel">Hủy chuyển</string>
     <string name="settingsDevicesMoveChecking">Đang kiểm tra %1$s…</string>
     <string name="settingsDevicesMoveCouldNot">Không thể kiểm tra %1$s. Hãy thử lại sau giây lát.</string>
+    <string name="settingsDevicesMoveFrom">Thuyền phó của bạn chạy trên %1$s. Chuyển thuyền phó sang máy tính nào trước?</string>
     <string name="settingsDevicesMoveHereNamed">Chuyển thuyền phó của bạn sang %1$s</string>
     <string name="settingsDevicesMoveKeepWaiting">Tiếp tục chờ</string>
     <string name="settingsDevicesMoveLeavesBoth">Máy tính này vẫn bật Có thể điều khiển và Có thể chạy thuyền phó của bạn, và tiếp tục nhận công việc.</string>
@@ -6007,16 +6010,23 @@
     <string name="settingsDevicesMoveSay">Thuyền phó vẫn làm việc trong khi hồ sơ được chuyển, tạm dừng để làm bản sao cuối, rồi chạy trên %1$s, và các thiết bị khác của bạn tự đi theo.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo, và máy tính này trở thành một trong số đó. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo, và máy tính này trở thành một trong số đó. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. %1$s có sẵn Bí mật riêng, nên thuyền phó ở đó sẽ hỏi nên dùng bộ nào.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$s, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. %1$s có sẵn Bí mật riêng, nên thuyền phó ở đó sẽ hỏi nên dùng bộ nào.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">Cửa sổ này không thể duyệt việc chuyển. Bí mật của bạn ở lại trên máy tính này. Hãy thêm lại trên %1$s sau khi chuyển.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">Việc chuyển Bí mật chưa được xác nhận. Thuyền phó của bạn ở lại trên máy tính này. Nhấn Chuyển ngay để thử lại.</string>
     <string name="settingsDevicesMoveSecretsRefused">Bạn chưa xác nhận trên máy tính này nên thuyền phó vẫn ở lại đây. Nhấn Chuyển ngay để thử lại.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">Bí mật của bạn sẽ ở lại máy tính này vì chúng hiện chưa được mở ở đây. Hãy mở Bí mật trên máy tính này trước khi nhấn Chuyển ngay để chúng chuyển theo.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Bí mật của bạn sẽ ở lại máy tính này vì máy không có cách xác nhận bạn. Hãy thêm lại chúng trên %1$s sau khi chuyển.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Bí mật của bạn sẽ ở lại máy tính này: %1$s không có chuỗi khóa để lưu chúng. Hãy thêm lại chúng trên %1$s sau khi chuyển.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Bí mật của bạn sẽ ở lại máy tính này: %1$s đang chạy phiên bản Infinitary cũ hơn nên không nhận được chúng. Hãy cập nhật ở đó trước khi chuyển, hoặc thêm lại chúng trên %1$s sau.</string>
+    <string name="settingsDevicesMoveStartAgainOn">Khởi chạy lại thuyền phó của tôi trên %1$s</string>
     <string name="settingsDevicesMoveStartAtLogin">Khởi chạy thuyền phó khi đăng nhập vào %1$s</string>
     <string name="settingsDevicesMoveStartHere">Khởi chạy lại thuyền phó của tôi ở đây</string>
     <string name="settingsDevicesMoveStartHereConfirm">Khởi chạy ở đây</string>
     <string name="settingsDevicesMoveStartHereSure">Nếu %1$s hoạt động lại, nó cũng có thể chạy thuyền phó của bạn. Các thiết bị của bạn sẽ ở lại với máy tính này và từ chối %1$s.</string>
+    <string name="settingsDevicesMoveStartOn">Khởi chạy trên %1$s</string>
     <string name="settingsDevicesMoveStartedSecretsStay">Đang chuyển thuyền phó của bạn sang %1$s. Bí mật của bạn không thể niêm phong cho %1$s, nên sẽ ở lại máy tính này.</string>
     <string name="settingsDevicesMoveSwitchesOn">Khi thuyền phó của bạn chạy ở đó, %1$s có thể điều khiển và chạy thuyền phó.</string>
     <string name="settingsDevicesMoveTo">Chuyển sang %1$s</string>
@@ -6580,6 +6590,7 @@
     <string name="settingsIntegrationsTitle">Tích hợp</string>
     <string name="settingsIntegrationsUnreachable">không thể liên lạc</string>
     <string name="settingsIntegrationsUseOnUnread">Không đọc được. Hãy chọn lại</string>
+    <string name="settingsKeepHomeBoth">Cả %1$s và %2$s đều báo đang chạy thuyền phó của bạn với cùng một số.</string>
     <string name="settingsKeepHomeFailed">Thuyền phó không thể giữ lại một bản. Hãy thử lại.</string>
     <string name="settingsKeepHomeHere">Giữ bản này</string>
     <string name="settingsKeepHomeLabel">Hai thuyền phó</string>

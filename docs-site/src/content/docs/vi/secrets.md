@@ -303,9 +303,10 @@ Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#signed-in-
 
 ## Khi thuyền phó của bạn chuyển đi {#when-your-first-mate-moves}
 
-Khi thuyền phó của bạn chuyển sang một máy tính khác, các bí mật của bạn đi cùng.
-Nhấn **Chuyển ngay** và xác nhận một lần trên máy tính nó rời đi: trên Mac bằng Touch ID hoặc mật khẩu của bạn, trên Linux bằng mật khẩu của bạn, và trên Windows bằng Windows Hello hoặc mật khẩu Windows của bạn.
-Chúng được chuyển đi ở dạng niêm phong để chỉ máy tính mới mở được, và ở đó không có gì được hỏi.
+Trước khi chuyển, hãy kiểm tra xem Bí mật có đi cùng không. Khi nhấn **Chuyển ngay**, hãy xác nhận một lần trên máy tính bạn đang dùng.
+Đó có thể là máy tính cũ hoặc máy Mac hay PC Windows đã thiết lập để duyệt việc dùng bí mật. Dùng Touch ID hoặc mật khẩu trên máy Mac, Windows Hello trên Windows hoặc mật khẩu trên máy tính Linux cũ.
+Bạn vẫn có thể chuyển thuyền phó từ một cửa sổ khác không có quyền duyệt. Bí mật sẽ ở lại, trừ khi máy tính mới đã giữ chúng cùng bản sao.
+Khi bạn xác nhận, các bí mật được chuyển đi ở dạng niêm phong để chỉ máy tính mới mở được.
 Nếu chuỗi khóa của máy tính đó đang khóa khi thuyền phó của bạn khởi động ở đó, một thẻ ở đó sẽ yêu cầu bạn mở khóa và nhấn **Thử lại**.
 Các thiết bị duyệt của bạn cũng đi cùng, và máy Mac mà thuyền phó rời đi sẽ trở thành một trong số đó.
 Các lựa chọn đã lưu bắt đầu trống trên máy tính mới, và mọi bí mật lại hỏi cho đến khi bạn đặt nó thành Luôn cho phép ở đó.

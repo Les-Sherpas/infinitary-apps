@@ -6485,6 +6485,7 @@
     <string name="settingsDevicesAbilityFixedSameComputer">To drugie Infinitary na komputerze pierwszego oficera, który już przyjmuje pracę.</string>
     <string name="settingsDevicesAbilityFixedSettling">Poczekaj, aż skończy się jego aktualizacja albo ponowne łączenie z nim.</string>
     <string name="settingsDevicesAbilityKeepOn">Zostaw włączone</string>
+    <string name="settingsDevicesAbilityMoveTo">Włącz, aby przenieść twojego pierwszego oficera na komputer %1$s. Działa tylko na jednym komputerze.</string>
     <string name="settingsDevicesAbilityRun">Może uruchamiać twojego pierwszego oficera</string>
     <string name="settingsDevicesAbilityRunHereLine">Przechowuje dziennik twojego pierwszego oficera.</string>
     <string name="settingsDevicesAbilityRunLine">Przechowuje aktualną kopię twojego pierwszego oficera, więc może przejąć pracę, gdy komputer, na którym on działa, jest poza zasięgiem.</string>
@@ -6493,6 +6494,7 @@
     <string name="settingsDevicesAbilityRunsHereLine">Twój pierwszy oficer działa tutaj. Działa tylko na jednym komputerze.</string>
     <string name="settingsDevicesAbilityRunsLine">Włącz, aby przenieść tu twojego pierwszego oficera. Działa tylko na jednym komputerze.</string>
     <string name="settingsDevicesAbilityRunsNamed">Urządzenie %1$s uruchamia twojego pierwszego oficera</string>
+    <string name="settingsDevicesAbilityRunsOn">Twój pierwszy oficer działa na komputerze %1$s. Działa tylko na jednym komputerze.</string>
     <string name="settingsDevicesAbilityTurnOff">Wyłącz</string>
     <string name="settingsDevicesAbilityUnreadable">Nie można teraz odczytać, co wolno każdemu komputerowi, więc nic się nie zmieniło.</string>
     <string name="settingsDevicesAbilityWork">Może przyjmować pracę</string>
@@ -6637,6 +6639,7 @@
     <string name="settingsDevicesMoveCancel">Anuluj przeniesienie</string>
     <string name="settingsDevicesMoveChecking">Sprawdzanie komputera %1$s…</string>
     <string name="settingsDevicesMoveCouldNot">Nie udało się sprawdzić komputera %1$s. Spróbuj ponownie za chwilę.</string>
+    <string name="settingsDevicesMoveFrom">Twój pierwszy oficer działa na komputerze %1$s. Na który komputer najpierw go przenieść?</string>
     <string name="settingsDevicesMoveHereNamed">Przenieś swojego pierwszego oficera na komputer %1$s</string>
     <string name="settingsDevicesMoveKeepWaiting">Czekaj dalej</string>
     <string name="settingsDevicesMoveLeavesBoth">Na tym komputerze pozostają włączone „Może sterować twoim pierwszym oficerem” i „Może uruchamiać twojego pierwszego oficera”, a on sam nadal przyjmuje pracę.</string>
@@ -6652,16 +6655,23 @@
     <string name="settingsDevicesMoveSay">Twój pierwszy oficer pracuje dalej, gdy jego dziennik jest przenoszony, robi pauzę na ostatnią kopię, a potem zacznie działać na komputerze %1$s. Twoje pozostałe urządzenia podążą za nim same.</string>
     <string name="settingsDevicesMoveSecretsGoApprovers">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to na tym komputerze po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające. Zapisane wybory zaczną tam od zera.</string>
     <string name="settingsDevicesMoveSecretsGoApproversHere">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to na tym komputerze po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające, a ten komputer stanie się jednym z nich. Zapisane wybory zaczną tam od zera.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversHereView">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające, a ten komputer stanie się jednym z nich. Zapisane wybory zaczną tam od zera.</string>
+    <string name="settingsDevicesMoveSecretsGoApproversView">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające. Zapisane wybory zaczną tam od zera.</string>
     <string name="settingsDevicesMoveSecretsGoOwn">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to na tym komputerze po kliknięciu „Przenieś teraz”. Komputer %1$s ma też własne Sekrety, więc twój pierwszy oficer będzie tam pytać, których użyć.</string>
+    <string name="settingsDevicesMoveSecretsGoOwnView">Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera %1$s, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Komputer %1$s ma też własne Sekrety, więc twój pierwszy oficer będzie tam pytać, których użyć.</string>
+    <string name="settingsDevicesMoveSecretsNoApprover">W tym oknie nie można zatwierdzić przeniesienia. Twoje Sekrety zostają na tym komputerze. Po przeniesieniu dodaj je ponownie na komputerze %1$s.</string>
+    <string name="settingsDevicesMoveSecretsNotSigned">Nie potwierdzono przeniesienia Sekretów. Twój pierwszy oficer zostaje na tym komputerze. Kliknij „Przenieś teraz”, aby spróbować ponownie.</string>
     <string name="settingsDevicesMoveSecretsRefused">Nie potwierdzono na tym komputerze, więc twój pierwszy oficer zostaje tutaj. Kliknij „Przenieś teraz”, aby spróbować ponownie.</string>
     <string name="settingsDevicesMoveSecretsStayClosed">Twoje Sekrety zostają na tym komputerze, bo nie są tu otwarte. Otwórz Sekrety na tym komputerze, zanim klikniesz „Przenieś teraz”, a przeniosą się razem z nim.</string>
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Twoje Sekrety zostają na tym komputerze, bo nie ma on jak potwierdzić, że to ty. Po przeniesieniu dodaj je ponownie na komputerze %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Twoje Sekrety zostają na tym komputerze: komputer %1$s nie ma pęku kluczy, który mógłby je przechować. Po przeniesieniu dodaj je ponownie na komputerze %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Twoje Sekrety zostają na tym komputerze: na komputerze %1$s działa starsza wersja Infinitary, która nie może ich przyjąć. Zaktualizuj ją tam przed przeniesieniem albo dodaj Sekrety ponownie na komputerze %1$s po przeniesieniu.</string>
+    <string name="settingsDevicesMoveStartAgainOn">Uruchom mojego pierwszego oficera ponownie na komputerze %1$s</string>
     <string name="settingsDevicesMoveStartAtLogin">Uruchamiaj pierwszego oficera przy logowaniu na komputerze %1$s</string>
     <string name="settingsDevicesMoveStartHere">Uruchom mojego pierwszego oficera znów tutaj</string>
     <string name="settingsDevicesMoveStartHereConfirm">Uruchom tutaj</string>
     <string name="settingsDevicesMoveStartHereSure">Jeśli komputer %1$s wróci, on też może uruchomić twojego pierwszego oficera. Twoje urządzenia zostaną przy tym komputerze i odmówią komputerowi %1$s.</string>
+    <string name="settingsDevicesMoveStartOn">Uruchom na komputerze %1$s</string>
     <string name="settingsDevicesMoveStartedSecretsStay">Trwa przenoszenie twojego pierwszego oficera na komputer %1$s. Twoich Sekretów nie udało się zapieczętować dla komputera %1$s, więc zostają na tym komputerze.</string>
     <string name="settingsDevicesMoveSwitchesOn">Gdy twój pierwszy oficer zacznie tam działać, komputer %1$s będzie mógł nim sterować i go uruchamiać.</string>
     <string name="settingsDevicesMoveTo">Przenieś na komputer %1$s</string>
@@ -7291,6 +7301,7 @@
     <string name="settingsIntegrationsTitle">Integracje</string>
     <string name="settingsIntegrationsUnreachable">poza zasięgiem</string>
     <string name="settingsIntegrationsUseOnUnread">Nie udało się odczytać. Wybierz ponownie</string>
+    <string name="settingsKeepHomeBoth">Komputery %1$s i %2$s zgłaszają, że działa na nich twój pierwszy oficer z tym samym numerem.</string>
     <string name="settingsKeepHomeFailed">Twojemu pierwszemu oficerowi nie udało się zostawić jednego z nich. Spróbuj ponownie.</string>
     <string name="settingsKeepHomeHere">Zostaw ten</string>
     <string name="settingsKeepHomeLabel">Dwóch pierwszych oficerów</string>

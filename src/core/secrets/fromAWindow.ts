@@ -19,6 +19,8 @@ import type { ContractChangeName } from "../connection/contractChanges";
  */
 export const SIGNED_SECRET_REMOVALS = "signed-secret-removals" as ContractChangeName;
 
+export const MOVE_FROM_A_VIEW = "move-from-a-view" as ContractChangeName;
+
 export const PAIRED_SECRET_COPY = "paired-secret-copy" as ContractChangeName;
 
 export const SECRETS_FROM_A_VIEW = "secrets-from-a-view" as ContractChangeName;

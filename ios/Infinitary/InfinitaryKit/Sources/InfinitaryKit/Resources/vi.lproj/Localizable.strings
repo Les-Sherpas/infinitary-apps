@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "Đây là Infinitary thứ hai trên máy tính của thuyền phó, máy đó đã nhận công việc.";
 "settingsDevicesAbilityFixedSettling" = "Hãy chờ đến khi máy này cập nhật xong hoặc kết nối lại được.";
 "settingsDevicesAbilityKeepOn" = "Giữ bật";
+"settingsDevicesAbilityMoveTo" = "Bật để chuyển thuyền phó của bạn sang %1$@. Chỉ một máy tính chạy thuyền phó.";
 "settingsDevicesAbilityRun" = "Có thể chạy thuyền phó của bạn";
 "settingsDevicesAbilityRunHereLine" = "Máy này giữ hồ sơ của thuyền phó.";
 "settingsDevicesAbilityRunLine" = "Máy này giữ một bản sao cập nhật liên tục của thuyền phó, nên có thể tiếp quản nếu máy tính đang chạy thuyền phó ở ngoài tầm với.";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "Thuyền phó của bạn chạy ở đây. Chỉ một máy tính chạy thuyền phó.";
 "settingsDevicesAbilityRunsLine" = "Bật để chuyển thuyền phó của bạn sang đây. Chỉ một máy tính chạy thuyền phó.";
 "settingsDevicesAbilityRunsNamed" = "%1$@ chạy thuyền phó của bạn";
+"settingsDevicesAbilityRunsOn" = "Thuyền phó của bạn chạy trên %1$@. Chỉ một máy tính chạy thuyền phó.";
 "settingsDevicesAbilityTurnOff" = "Tắt";
 "settingsDevicesAbilityUnreadable" = "Hiện không đọc được mỗi máy tính được làm gì, nên không có gì thay đổi.";
 "settingsDevicesAbilityWork" = "Có thể nhận công việc";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "Hủy chuyển";
 "settingsDevicesMoveChecking" = "Đang kiểm tra %1$@…";
 "settingsDevicesMoveCouldNot" = "Không thể kiểm tra %1$@. Hãy thử lại sau giây lát.";
+"settingsDevicesMoveFrom" = "Thuyền phó của bạn chạy trên %1$@. Chuyển thuyền phó sang máy tính nào trước?";
 "settingsDevicesMoveHereNamed" = "Chuyển thuyền phó của bạn sang %1$@";
 "settingsDevicesMoveKeepWaiting" = "Tiếp tục chờ";
 "settingsDevicesMoveLeavesBoth" = "Máy tính này vẫn bật Có thể điều khiển và Có thể chạy thuyền phó của bạn, và tiếp tục nhận công việc.";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "Thuyền phó vẫn làm việc trong khi hồ sơ được chuyển, tạm dừng để làm bản sao cuối, rồi chạy trên %1$@, và các thiết bị khác của bạn tự đi theo.";
 "settingsDevicesMoveSecretsGoApprovers" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.";
 "settingsDevicesMoveSecretsGoApproversHere" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo, và máy tính này trở thành một trong số đó. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.";
+"settingsDevicesMoveSecretsGoApproversHereView" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo, và máy tính này trở thành một trong số đó. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.";
+"settingsDevicesMoveSecretsGoApproversView" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.";
 "settingsDevicesMoveSecretsGoOwn" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận trên máy tính này ở bước Chuyển ngay. %1$@ có sẵn Bí mật riêng, nên thuyền phó ở đó sẽ hỏi nên dùng bộ nào.";
+"settingsDevicesMoveSecretsGoOwnView" = "Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của %1$@, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. %1$@ có sẵn Bí mật riêng, nên thuyền phó ở đó sẽ hỏi nên dùng bộ nào.";
+"settingsDevicesMoveSecretsNoApprover" = "Cửa sổ này không thể duyệt việc chuyển. Bí mật của bạn ở lại trên máy tính này. Hãy thêm lại trên %1$@ sau khi chuyển.";
+"settingsDevicesMoveSecretsNotSigned" = "Việc chuyển Bí mật chưa được xác nhận. Thuyền phó của bạn ở lại trên máy tính này. Nhấn Chuyển ngay để thử lại.";
 "settingsDevicesMoveSecretsRefused" = "Bạn chưa xác nhận trên máy tính này nên thuyền phó vẫn ở lại đây. Nhấn Chuyển ngay để thử lại.";
 "settingsDevicesMoveSecretsStayClosed" = "Bí mật của bạn sẽ ở lại máy tính này vì chúng hiện chưa được mở ở đây. Hãy mở Bí mật trên máy tính này trước khi nhấn Chuyển ngay để chúng chuyển theo.";
 "settingsDevicesMoveSecretsStayNoConfirm" = "Bí mật của bạn sẽ ở lại máy tính này vì máy không có cách xác nhận bạn. Hãy thêm lại chúng trên %1$@ sau khi chuyển.";
 "settingsDevicesMoveSecretsStayNoLock" = "Bí mật của bạn sẽ ở lại máy tính này: %1$@ không có chuỗi khóa để lưu chúng. Hãy thêm lại chúng trên %1$@ sau khi chuyển.";
 "settingsDevicesMoveSecretsStayOlder" = "Bí mật của bạn sẽ ở lại máy tính này: %1$@ đang chạy phiên bản Infinitary cũ hơn nên không nhận được chúng. Hãy cập nhật ở đó trước khi chuyển, hoặc thêm lại chúng trên %1$@ sau.";
+"settingsDevicesMoveStartAgainOn" = "Khởi chạy lại thuyền phó của tôi trên %1$@";
 "settingsDevicesMoveStartAtLogin" = "Khởi chạy thuyền phó khi đăng nhập vào %1$@";
 "settingsDevicesMoveStartHere" = "Khởi chạy lại thuyền phó của tôi ở đây";
 "settingsDevicesMoveStartHereConfirm" = "Khởi chạy ở đây";
 "settingsDevicesMoveStartHereSure" = "Nếu %1$@ hoạt động lại, nó cũng có thể chạy thuyền phó của bạn. Các thiết bị của bạn sẽ ở lại với máy tính này và từ chối %1$@.";
+"settingsDevicesMoveStartOn" = "Khởi chạy trên %1$@";
 "settingsDevicesMoveStartedSecretsStay" = "Đang chuyển thuyền phó của bạn sang %1$@. Bí mật của bạn không thể niêm phong cho %1$@, nên sẽ ở lại máy tính này.";
 "settingsDevicesMoveSwitchesOn" = "Khi thuyền phó của bạn chạy ở đó, %1$@ có thể điều khiển và chạy thuyền phó.";
 "settingsDevicesMoveTo" = "Chuyển sang %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "Tích hợp";
 "settingsIntegrationsUnreachable" = "không thể liên lạc";
 "settingsIntegrationsUseOnUnread" = "Không đọc được. Hãy chọn lại";
+"settingsKeepHomeBoth" = "Cả %1$@ và %2$@ đều báo đang chạy thuyền phó của bạn với cùng một số.";
 "settingsKeepHomeFailed" = "Thuyền phó không thể giữ lại một bản. Hãy thử lại.";
 "settingsKeepHomeHere" = "Giữ bản này";
 "settingsKeepHomeLabel" = "Hai thuyền phó";

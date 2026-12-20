@@ -5204,6 +5204,7 @@
 "settingsDevicesAbilityFixedSameComputer" = "Es un segundo Infinitary en la computadora del primer oficial, que ya acepta el trabajo.";
 "settingsDevicesAbilityFixedSettling" = "Espera a que termine de actualizarse o a que se vuelva a alcanzar.";
 "settingsDevicesAbilityKeepOn" = "Mantener activado";
+"settingsDevicesAbilityMoveTo" = "Actívalo para mudar tu primer oficial a %1$@. Solo una computadora lo ejecuta.";
 "settingsDevicesAbilityRun" = "Puede ejecutar a tu primer oficial";
 "settingsDevicesAbilityRunHereLine" = "Tiene el registro de tu primer oficial.";
 "settingsDevicesAbilityRunLine" = "Guarda una copia en vivo de tu primer oficial, así que puede tomar el relevo si la computadora que lo ejecuta está fuera de alcance.";
@@ -5212,6 +5213,7 @@
 "settingsDevicesAbilityRunsHereLine" = "Tu primer oficial se ejecuta aquí. Solo una computadora lo ejecuta.";
 "settingsDevicesAbilityRunsLine" = "Actívalo para mudar tu primer oficial aquí. Solo una computadora lo ejecuta.";
 "settingsDevicesAbilityRunsNamed" = "%1$@ ejecuta a tu primer oficial";
+"settingsDevicesAbilityRunsOn" = "Tu primer oficial se ejecuta en %1$@. Solo una computadora lo ejecuta.";
 "settingsDevicesAbilityTurnOff" = "Desactivar";
 "settingsDevicesAbilityUnreadable" = "Ahora no se puede leer qué puede hacer cada computadora, así que no cambió nada.";
 "settingsDevicesAbilityWork" = "Puede aceptar trabajo";
@@ -5344,6 +5346,7 @@
 "settingsDevicesMoveCancel" = "Cancelar la mudanza";
 "settingsDevicesMoveChecking" = "Comprobando %1$@…";
 "settingsDevicesMoveCouldNot" = "No se pudo comprobar %1$@. Vuelve a intentarlo en un momento.";
+"settingsDevicesMoveFrom" = "Tu primer oficial se ejecuta en %1$@. ¿A qué computadora mudarlo primero?";
 "settingsDevicesMoveHereNamed" = "Mudar tu primer oficial a %1$@";
 "settingsDevicesMoveKeepWaiting" = "Seguir esperando";
 "settingsDevicesMoveLeavesBoth" = "Esta computadora mantiene activados Puede controlar y Puede ejecutar a tu primer oficial, y sigue aceptando trabajo.";
@@ -5359,16 +5362,23 @@
 "settingsDevicesMoveSay" = "Tu primer oficial sigue trabajando mientras su registro pasa, se pausa para la última copia y luego funciona en %1$@, y tus otros dispositivos lo siguen por sí solos.";
 "settingsDevicesMoveSecretsGoApprovers" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes en esta computadora al pulsar Mudar ahora. Tus dispositivos que aprueban también se mudan. Las decisiones guardadas empiezan vacías allí.";
 "settingsDevicesMoveSecretsGoApproversHere" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes en esta computadora al pulsar Mudar ahora. Tus dispositivos que aprueban se mudan, y esta computadora pasa a ser uno de ellos. Las decisiones guardadas empiezan vacías allí.";
+"settingsDevicesMoveSecretsGoApproversHereView" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban se mudan, y esta computadora pasa a ser uno de ellos. Las decisiones guardadas empiezan vacías allí.";
+"settingsDevicesMoveSecretsGoApproversView" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban también se mudan. Las decisiones guardadas empiezan vacías allí.";
 "settingsDevicesMoveSecretsGoOwn" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes en esta computadora al pulsar Mudar ahora. %1$@ tiene Secretos propios, así que tu primer oficial allí te pregunta cuáles usar.";
+"settingsDevicesMoveSecretsGoOwnView" = "Tus Secretos se mudan también, sellados con el propio candado de %1$@, cuando confirmes aquí al pulsar Mudar ahora. %1$@ tiene Secretos propios, así que tu primer oficial allí te pregunta cuáles usar.";
+"settingsDevicesMoveSecretsNoApprover" = "Esta ventana no puede aprobar la transferencia. Tus Secretos se quedan en esta computadora. Vuelve a agregarlos en %1$@ después de la mudanza.";
+"settingsDevicesMoveSecretsNotSigned" = "No se confirmó la transferencia de Secretos. Tu primer oficial se queda en esta computadora. Pulsa Mudar ahora para volver a intentarlo.";
 "settingsDevicesMoveSecretsRefused" = "No confirmaste en esta computadora, así que tu primer oficial se queda aquí. Pulsa Mudar ahora para intentarlo de nuevo.";
 "settingsDevicesMoveSecretsStayClosed" = "Tus Secretos se quedan en esta computadora porque no están abiertos aquí. Abre Secretos en esta computadora antes de pulsar Mudar ahora y se irán con él.";
 "settingsDevicesMoveSecretsStayNoConfirm" = "Tus Secretos se quedan en esta computadora porque no tiene forma de confirmar que eres tú. Vuelve a añadirlos en %1$@ después de la mudanza.";
 "settingsDevicesMoveSecretsStayNoLock" = "Tus Secretos se quedan en esta computadora: %1$@ no tiene un llavero donde guardarlos. Vuelve a añadirlos en %1$@ después de la mudanza.";
 "settingsDevicesMoveSecretsStayOlder" = "Tus Secretos se quedan en esta computadora: %1$@ tiene un Infinitary más antiguo que no puede recibirlos. Actualízalo allí antes de la mudanza, o vuelve a añadirlos en %1$@ después.";
+"settingsDevicesMoveStartAgainOn" = "Volver a iniciar mi primer oficial en %1$@";
 "settingsDevicesMoveStartAtLogin" = "Iniciar el primer oficial al iniciar sesión en %1$@";
 "settingsDevicesMoveStartHere" = "Volver a iniciar mi primer oficial aquí";
 "settingsDevicesMoveStartHereConfirm" = "Iniciarlo aquí";
 "settingsDevicesMoveStartHereSure" = "Si %1$@ vuelve, puede que también ejecute tu primer oficial. Tus dispositivos se quedan con esta computadora y rechazan %1$@.";
+"settingsDevicesMoveStartOn" = "Iniciarlo en %1$@";
 "settingsDevicesMoveStartedSecretsStay" = "Mudando tu primer oficial a %1$@. Tus Secretos no se pudieron sellar para %1$@, así que se quedan en esta computadora.";
 "settingsDevicesMoveSwitchesOn" = "Una vez que tu primer oficial se ejecute allí, %1$@ puede controlarlo y ejecutarlo.";
 "settingsDevicesMoveTo" = "Mudar a %1$@";
@@ -5866,6 +5876,7 @@
 "settingsIntegrationsTitle" = "Integraciones";
 "settingsIntegrationsUnreachable" = "no se pudo contactar";
 "settingsIntegrationsUseOnUnread" = "No se pudo leer. Elige de nuevo";
+"settingsKeepHomeBoth" = "Tanto %1$@ como %2$@ dicen que ejecutan a tu primer oficial con el mismo número.";
 "settingsKeepHomeFailed" = "Tu primer oficial no pudo conservar ninguno. Inténtalo de nuevo.";
 "settingsKeepHomeHere" = "Conservar este";
 "settingsKeepHomeLabel" = "Dos primeros oficiales";

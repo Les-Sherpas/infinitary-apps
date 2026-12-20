@@ -1,4 +1,6 @@
 import { createPrivateKey, randomUUID, sign } from "node:crypto";
+import { moveDecision } from "@core/secrets/moveApproval";
+import type { MoveChallenge } from "@shared/homeMove";
 import * as m from "@shared/i18n/messages.generated";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import type { SecretBringAnswer, SecretBringInput } from "@shared/secretBring";
@@ -707,6 +709,36 @@ export class MacApprover {
         },
       },
     };
+  }
+
+  private move: { destination: string; asked: boolean } | undefined;
+
+  /** A live ask on its own must never raise a prompt. Only a foreground Move now arms one answer. */
+  async startingMove<T>(destination: string, send: () => Promise<T>): Promise<T> {
+    if (this.move) throw new Error(m.settingsDevicesMoveSecretsNotSigned());
+    this.move = { destination, asked: false };
+    try {
+      return await send();
+    } finally {
+      this.move = undefined;
+    }
+  }
+
+  async confirmMove(challenge: MoveChallenge, paired: string) {
+    const move = this.move;
+    if (!move || move.asked || move.destination !== challenge.to || Date.now() >= challenge.expires)
+      return null;
+    move.asked = true;
+    const held = await this.key(false).catch(() => undefined);
+    if (!held || held.device !== challenge.device || this.move !== move) return null;
+    const signature = await this.sign(
+      held,
+      moveDecision(challenge, paired),
+      m.secretsMoveReasonApprovers({ device: challenge.name }),
+    );
+    if (!signature || this.move !== move) return null;
+    const { device, generation, nonce } = challenge;
+    return { kind: "remote" as const, device, generation, nonce, signature };
   }
 
   async canSignRemoval(view: SecretsView, paired: string): Promise<boolean> {

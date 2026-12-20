@@ -1,7 +1,13 @@
 import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { deviceLabel, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
+import {
+  approvesSecretUses,
+  deviceLabel,
+  deviceRunsWork,
+  isControllingComputer,
+  wordedDeviceLabel,
+} from "@shared/devices";
 import {
   HOME_DIAL_ORDER,
   HOME_MOVE_ADDED_ADDRESS_CHANGE,
@@ -21,6 +27,7 @@ import { catalogEntry } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { CLEANUP_LOOK_OFFER } from "@shared/runbooks";
 import { STANDBY_SECRETS_HYBRID_CHANGE } from "@shared/standby";
+import { askingView, askingViewLists } from "../askedFromAView";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { DeviceOutOfReachError } from "../connection/connection";
 import type { CoreServices } from "../coreServices";
@@ -34,6 +41,7 @@ import { hostEnv } from "../hostEnv";
 import { forgeHostIntegrationIds } from "../integrations/providers/forgeHosts";
 import { type McpRuns, parseRuns } from "../integrations/providers/mcp/runs";
 import { hostPlatform } from "../platform";
+import { MOVE_FROM_A_VIEW } from "../secrets/fromAWindow";
 import { sealedFor } from "../standby/sealedSecrets";
 import { readStandIns } from "../standIns";
 import type { ViewWindows } from "../viewWindows";
@@ -353,6 +361,35 @@ export function outgoingHomeMove(
       (deviceId) =>
         services.workDevices.version(deviceId)?.changes?.includes(STANDBY_SECRETS_HYBRID_CHANGE) ??
         false,
+      () => {
+        const paired = askingView();
+        if (!paired || !viewWindows || !askingViewLists(MOVE_FROM_A_VIEW)) return undefined;
+        const controller = services.computers.list().find((device) => device.id === paired);
+        if (!controller) return undefined;
+        return {
+          paired,
+          active: () =>
+            services.workDevices.viewSupports(paired, MOVE_FROM_A_VIEW) &&
+            services.devices
+              .list()
+              .some(
+                (device) =>
+                  device.id === paired &&
+                  isControllingComputer(device) &&
+                  approvesSecretUses(device),
+              ),
+          ask: async (challenge) =>
+            (
+              await viewWindows.ask(
+                { deviceId: paired, name: deviceLabel(controller) },
+                "inf:devices:confirm-move",
+                [challenge],
+                undefined,
+                { change: MOVE_FROM_A_VIEW },
+              )
+            ).result,
+        };
+      },
     ),
     integrationsSignedIn: () =>
       services.integrations

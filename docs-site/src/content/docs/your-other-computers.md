@@ -110,7 +110,7 @@ Turn it off, and the tasks already there finish there, no new task starts there,
 Turning a switch off asks first, and turning off the last of **Can control your first mate**, **Can take work** and **Can run your first mate** (below) asks to remove the computer instead.
 A switch a computer cannot use stays off and says why: a phone only controls, for one.
 
-On the computer where your first mate lives, a computer that runs work has two more switches:
+In any window that controls your first mate, a computer that runs work has two more switches:
 
 - **Can run your first mate**: it keeps a live copy of your first mate, so it can [take over](#take-over).
 - **Runs your first mate**: your first mate runs there.
@@ -208,6 +208,8 @@ Each copy adds one line to the task's Activity, naming the file and the computer
 
 ## Move your first mate
 
+You can move your first mate, keep a copy or choose between two first mates without opening a window on the computer where your first mate lives.
+You can move it to the computer you’re using if it runs work. Your window follows your first mate after the move.
 Turn on **Runs your first mate** on the row of a computer that runs work to move your first mate there.
 A list first shows anything that stands in the way, and only **Move now** starts the move.
 The list also checks that your other devices could reach your first mate there: that computer listens a moment at each address it would give them, and the computer where your first mate lives dials there.
@@ -222,7 +224,7 @@ When your first mate arrives, Activity says whether it starts at sign-in there; 
 Once it runs there, that computer can control and run your first mate.
 The computer it left keeps taking work, and keeps **Can control your first mate** and **Can run your first mate** on, unless you turned one of them off to start the move.
 It keeps the subscriptions and other sign-ins your first mate had there, so it takes work without asking you to sign in again.
-Your [Secrets](/secrets/#when-your-first-mate-moves) go along once you confirm on the computer it leaves, and you sign in again there only to the subscriptions it lacks.
+To bring your [Secrets](/secrets/#when-your-first-mate-moves), confirm on the computer your first mate leaves or on the approving Mac or Windows PC you’re using. On the new computer, sign in only to the subscriptions it lacks.
 What that computer already ran for you becomes your first mate's own: its subscriptions, its other sign-ins and its tasks, so it stays one computer in your list.
 If your first mate moved there on an earlier version, it does the same the first time it starts after an update, and Activity says so once; if it cannot, that computer's row in Settings → **Devices** says so, its work keeps running as before, and your first mate tries again after its next update.
 When the list says a computer lacks the disk space the move needs, **Look for space to free** under that line asks your first mate to look there; its card lists what can go, and nothing is deleted unless you pick it.
@@ -232,7 +234,7 @@ When the list says a computer lacks the disk space the move needs, **Look for sp
 A computer that runs work can keep a live copy of your first mate's record.
 If the computer where your first mate lives is then lost, or out of reach for long, that computer can [take over](#take-over).
 
-1. On the computer where your first mate lives, open Settings → **Devices** and pick the other computer.
+1. In any window that controls your first mate, open Settings → **Devices** and choose the computer that will keep the copy.
 2. Turn on **Can run your first mate** on its row.
 
 It takes one full copy, then each change your first mate saves.
@@ -286,6 +288,7 @@ Under **Stepped down**, its Settings → **Devices** lists what it saved after t
 It keeps that record set aside, and nothing opens it again.
 
 If two computers both say they run your first mate, Settings → **Devices** asks under **Two first mates**: **Keep this one**, or keep the other.
+In another window, both buttons name the computer you would keep.
 Merges, pushes and uses of a secret wait until you choose, and the one you do not keep stops running your first mate and keeps a copy of the other.
 
 ## How computers find each other
