@@ -680,13 +680,17 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.retireMoved(machine, taskId);
   }
 
-  forgetExecution(taskId: string): void {
+  forgetExecution(taskId: string): () => void {
     const placed = this.placed.get(taskId);
     if (placed && heldSession(placed))
       throw new Error("The task's conversation there is still held here.");
-    this.placed.delete(taskId);
-    const dir = crewmatePlacedDir(this.options.paths, taskId);
-    if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
+    return () => {
+      // Out of memory first: a rename that fails leaves the place on disk, read
+      // back as maybe an earlier conversation's (`earlierPlace`).
+      this.placed.delete(taskId);
+      const dir = crewmatePlacedDir(this.options.paths, taskId);
+      if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
+    };
   }
 
   workStatus(taskId: string): Promise<{ dirty: boolean; unlandedCommits: number } | null> {

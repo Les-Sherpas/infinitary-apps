@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "failed-move-commit-keeps-event-place",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A task whose move fails at its last step carries on where it was",
+      "body": "A task's move to another computer can fail at its very last step, when Infinitary writes down where the task runs now, such as on a disk that is full. The task stays where it was, as before, but Infinitary no longer stops hearing from its crewmate there: what the crewmate does next arrives as usual, so the task no longer looks stuck.",
+      "noPicture": "No view changes: the crewmate's next steps show on the timeline as they always do.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

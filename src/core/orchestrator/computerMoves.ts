@@ -684,8 +684,11 @@ export class ComputerMoves {
       }
       // Its conversation starts over wherever it lands: a place kept here of
       // an earlier one is set aside on a move off this Mac too, such as one
-      // a home move's hand-over left (INF-14979).
-      machines?.forgetExecution?.(taskId);
+      // a home move's hand-over left (INF-14979). Asked before the commit, so
+      // a conversation still held here refuses it; set aside only after it,
+      // so a commit that throws leaves the computer the task stays on read on
+      // from its next event (INF-15993).
+      const forget = machines?.forgetExecution?.(taskId);
       const who = whoAsked(move.by);
       const fromName = this.computerName(move.from);
       this.options.tasks.placement.commitComputerMove(taskId, {
@@ -721,9 +724,12 @@ export class ComputerMoves {
             }),
         ...(away ? { awayCopy: { from: move.from, head: out.head, at: this.host.now() } } : {}),
       });
+      // Before the set-aside: one that throws ends a committed move, never an unfinished one.
       committed = true;
       // A computer that runs work binds its own account there again.
       this.options.tasks.placement.setAccountId(taskId, accountId ?? null);
+      // Nothing was awaited since it was asked, so no event was taken meanwhile.
+      forget?.();
       this.host.broadcastCrewCounts();
       await rm(pack, { force: true });
       // Still held: nothing on its lane starts a turn before it reopened there.
