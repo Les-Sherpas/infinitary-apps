@@ -88,10 +88,15 @@ async function reviewedBuilder(builder = fakeCrewmate()) {
     );
   const fixes = () => handoffs(builder, "Auto-fix findings");
   let inTurn = false;
+  // Each later verdict at this version finds something new: a review that keeps F1 as a fix at
+  // the version it was sent is refused (#2120), and a new finding still goes to the builder.
+  let verdicts = 0;
   const verdict = async (text: string, stop?: typeof STOP) => {
     const delivered = fixes().length;
+    const finding = verdicts === 0 ? F1 : { ...F1, id: `F1.${verdicts}` };
+    verdicts += 1;
     await specs[1]?.onReport?.(text, undefined, {
-      validation: typedReview(tasks, reviewId, { code: "findings", findings: [F1] }),
+      validation: typedReview(tasks, reviewId, { code: "findings", findings: [finding] }),
       ...(stop ? { stop } : {}),
     });
     await reportTurn(reviewer, reviewId, text);
