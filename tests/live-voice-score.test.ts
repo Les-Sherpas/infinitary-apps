@@ -56,3 +56,40 @@ describe("the call replay's hand-off fault", () => {
     expect(score.faults.handOffs).toEqual([]);
   });
 });
+
+/** One spoken request the voice started no work for, with what it said. */
+function unstarted(say: string, said: string, work = true): RequestRecord {
+  return { ...heard(say, said), work, started: [] };
+}
+
+// Outside report #2138: a call heard the request and the voice answered, yet
+// no request reached the first mate. Gemini 2.5 native-audio voices said only
+// "On it." or "Let me look." and called no work, so the replay lists every
+// request the voice told the person it was on without starting it.
+describe("the call replay's promised fault", () => {
+  const request = "Can you show me what's waiting on me today?";
+
+  it("lists an acknowledgement with no work started", () => {
+    // What Gemini 2.5 native-audio voices said in the live check of #2138.
+    const score = scoreReplay([
+      unstarted(request, "On it."),
+      unstarted(request, "Let me look."),
+      unstarted(request, "Got it, let me look."),
+    ]);
+    expect(score.faults.promised).toEqual([
+      `"${request}" → On it.`,
+      `"${request}" → Let me look.`,
+      `"${request}" → Got it, let me look.`,
+    ]);
+    expect(score.faults.missed).toHaveLength(3);
+  });
+
+  it("lists nothing when the acknowledged work started, or nothing was promised", () => {
+    const score = scoreReplay([
+      heard(request, "Let me look.Got it.", "Two cards are waiting on you."),
+      unstarted("The Windows runner is back online.", "Got it, thanks for telling me.", false),
+      unstarted("Can you hear me?", "Yes, I can hear you clearly.", false),
+    ]);
+    expect(score.faults.promised).toEqual([]);
+  });
+});

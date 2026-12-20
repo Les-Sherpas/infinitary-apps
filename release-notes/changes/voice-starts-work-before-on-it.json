@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "voice-starts-work-before-on-it",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A call's voice never says it's on something it didn't start",
+      "body": "On a call, the voice now starts your request in the same reply where it says a line such as \"On it.\" or \"Let me look.\", and never says that line alone for a new request. Some Gemini voices used to say only that line and never start the request, so nothing reached your first mate.",
+      "noPicture": "Nothing on screen changes; the change is in what the call's voice is told.",
+      "noDocsSite": "No docs site page describes what a call's voice says while it works.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

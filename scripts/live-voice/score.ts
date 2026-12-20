@@ -40,6 +40,13 @@ const HAND_OFF_WORDS =
 const CLAIM_WORDS =
   /\b(I|I've|I have|we've|it's|it is|that's|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b|\ball (done|set)\b/i;
 
+/**
+ * Words that tell the person the voice is doing something. "Got it" alone is
+ * left out: it also thanks the person for news that needs no work.
+ */
+const PROMISE_WORDS =
+  /\bon it\b|\blet me (look|check|see|find|pull|get)\b|\bI'?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
+
 export type ReplayScore = ReturnType<typeof scoreReplay>;
 
 export function scoreReplay(records: readonly RequestRecord[]) {
@@ -76,6 +83,8 @@ export function scoreReplay(records: readonly RequestRecord[]) {
     medianAnswerMs: waits[Math.floor(waits.length / 2)],
     faults: {
       missed: list((record) => record.work && !started(record), said),
+      // A voice that says it is on something it never started leaves the person waiting for nothing.
+      promised: list((record) => !started(record) && PROMISE_WORDS.test(said(record)), said),
       needless: list((record) => !record.work && started(record), said),
       repeated: list(
         (record) => record.started.length > 1,
