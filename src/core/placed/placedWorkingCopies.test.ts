@@ -499,6 +499,13 @@ describe("a task that runs on a computer that runs work", () => {
     await expect
       .poll(() => git(project.home, ["rev-parse", branchHere]).catch(() => ""))
       .toBe(main);
+    // The branch is set from a temporary ref the bundle was fetched into,
+    // which still holds main's commits until the landing removes it after.
+    await expect
+      .poll(() => git(project.home, ["for-each-ref", "refs/infinitary/received/"]), {
+        timeout: 15_000,
+      })
+      .toBe("");
     await git(project.home, ["update-ref", "-d", branchHere]);
     await git(project.home, ["reflog", "expire", "--expire=now", "--all"]);
     await git(project.home, ["gc", "--quiet", "--prune=now"]);
