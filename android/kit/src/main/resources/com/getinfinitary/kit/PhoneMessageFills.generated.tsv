@@ -458,6 +458,17 @@ batchesControlStopUnconfirmed	label
 batchesControlStopUnread	label	
 batchesPanelAfter	number	
 batchesPanelBatchTitle	count,number	count
+batchesPanelChangeClashesTrial	number	
+batchesPanelChangeFits		
+batchesPanelChangeFix		
+batchesPanelChangeRebuilding		
+batchesPanelChangeRebuildingAhead	key	
+batchesPanelChangeUnchecked		
+batchesPanelChangeWaitsBatchCombine	number	
+batchesPanelChangeWaitsBatchRepair	number	
+batchesPanelChangeWaitsFor	key	
+batchesPanelChangeWaitsRepair		
+batchesPanelChangeWaitsRepairAhead	key	
 batchesPanelChecking	duration	
 batchesPanelCheckingFix	key	
 batchesPanelCheckingFixFor	duration	
@@ -466,11 +477,16 @@ batchesPanelChecksUnread
 batchesPanelClosed		
 batchesPanelClosedNumber	number	
 batchesPanelColumnBatch		
+batchesPanelColumnChange		
 batchesPanelColumnChanges		
 batchesPanelColumnEnded		
 batchesPanelColumnFormed		
 batchesPanelColumnHeld		
+batchesPanelColumnJoins		
+batchesPanelColumnNext		
+batchesPanelColumnState		
 batchesPanelColumnTook		
+batchesPanelColumnWhy		
 batchesPanelCombining		
 batchesPanelCountFailed	count	
 batchesPanelCountPassed	count	
@@ -490,6 +506,13 @@ batchesPanelHoldRules	time
 batchesPanelHoldUnconfirmed	time	
 batchesPanelHours	hours,minutes	
 batchesPanelInQueue		
+batchesPanelJoinsAfterBatch	number	
+batchesPanelJoinsBehind	key	
+batchesPanelJoinsChecked		
+batchesPanelJoinsHeld		
+batchesPanelJoinsNext		
+batchesPanelJoinsPaused		
+batchesPanelJoinsRebuilt		
 batchesPanelLastDay		
 batchesPanelLeftOut		
 batchesPanelLeftOutAhead	key,reason	
@@ -572,24 +595,7 @@ batchesPanelTryAgainEffect
 batchesPanelWaiting	count	count
 batchesPanelWaitingCount	count	count
 batchesPanelWaitingHeading		
-batchesPanelWaitsAfter	key	
-batchesPanelWaitsBase	key	
-batchesPanelWaitsBatch	number	
-batchesPanelWaitsBatchCombine	number	
-batchesPanelWaitsBatchRepair	number	
-batchesPanelWaitsClashesTrial	number	
-batchesPanelWaitsFits		
-batchesPanelWaitsFitsAfter	key	
-batchesPanelWaitsFix		
 batchesPanelWaitsForWords	duration,key	
-batchesPanelWaitsGap	time	
-batchesPanelWaitsNow		
-batchesPanelWaitsPaused		
-batchesPanelWaitsPracticed	practice,reason	
-batchesPanelWaitsRebuilding		
-batchesPanelWaitsRebuildingAhead	key	
-batchesPanelWaitsRepair		
-batchesPanelWaitsRepairAhead	key	
 batchesPanelWhoApprove	key	
 batchesPanelWhoCard	key	
 batchesPanelWhoFixFailed	key	

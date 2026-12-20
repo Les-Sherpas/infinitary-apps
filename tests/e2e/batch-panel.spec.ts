@@ -1463,8 +1463,8 @@ test("a waiting part whose base is out of line reads as waiting for that change"
     const details = shownPanelCardBody(page, PANEL, "details");
     await expect(
       details
-        .locator("[data-batches-details-line] li")
-        .filter({ hasText: words.batchesPanelWaitsBase({ key: base }) }),
+        .locator('[data-batches-details-line] tr[data-batches-details-state="waits-for"]')
+        .filter({ hasText: words.batchesPanelChangeWaitsFor({ key: base }) }),
     ).toHaveCount(1, { timeout: 30_000 });
     if (evidence)
       await regionShot(
@@ -1609,8 +1609,8 @@ test("a mouse press on Resume or Start now counts after command search closes ba
     // nothing. Every press waits for it.
     await expect(
       details
-        .locator("[data-batches-details-line] li")
-        .filter({ hasText: words.batchesPanelWaitsFits() }),
+        .locator('[data-batches-details-line] tr[data-batches-details-state="fits"]')
+        .filter({ hasText: words.batchesPanelChangeFits() }),
     ).toHaveCount(3, { timeout: 30_000 });
     // A heading in the details card: a press there focuses the card and runs nothing.
     const card = details.locator("[data-batches-details] h3").first();
