@@ -409,7 +409,8 @@ export function registerIpc(options: IpcOptions): void {
     );
     if (action === "report") await host.openExternal(url);
     else {
-      const tail = await runLogTail(host.app.userDataDir);
+      // Beside a run, Electron's userData is the window's separate browser profile.
+      const tail = await runLogTail(dataDir);
       clipboard.writeText(tail ? `${facts}\n\nrun.log\n${tail}` : facts);
     }
     return true;
