@@ -50,6 +50,7 @@
   "crewmateMoveCancelConfirmed": "{computer} a confirmé l'annulation, donc elle reste là-bas",
   "crewmateMoveCancelled": "Son déplacement vers {to} a été annulé ; elle reste sur {from}",
   "crewmateMoveNoAnswer": "{computer} n’a pas répondu s’il peut prendre la tâche ({error}). Redemande quand il répond.",
+  "crewmateMoveNoAnswerWaiting": "{computer} n’a pas répondu s’il peut prendre la tâche ({error}). Le déplacement attend et redemande.",
   "crewmateMoveNotStarted": "Son déplacement vers {to} n’a pas commencé : {reason} Elle reste sur {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "La branche {branch} est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.",
   "crewmateMoveRefusedBranchHoldsMore": "La branche {branch} là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.",

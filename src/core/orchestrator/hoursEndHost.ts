@@ -34,13 +34,16 @@ export function hoursEndOf(
     kept: (record) => kept(record.id, record.deviceId ?? null),
     safePause: (taskId) => crew.moves.eligibility.pauseBlockers(taskId).length === 0,
     // Its rehearsal there, so a computer that would refuse the landing is never asked to take it,
-    // and a refused move is asked again only once that computer's answer changed.
+    // and a refused move is asked again only once that computer's answer changed. Read from what
+    // this Mac last heard of its accounts, as each sweep reads it; the ask and the pause read fresh.
     takes: async (record, computerId) =>
       !(await crew.moves.eligibility
         .landingRefusal(
           record,
           computerId ?? RUNS_ON_THIS_MAC,
           crew.moves.eligibility.computerOf(record),
+          undefined,
+          false,
         )
         .catch(() => ({ kind: "reach" as const, text: "" }))),
     move: (record, to, direction) =>

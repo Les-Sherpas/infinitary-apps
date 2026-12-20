@@ -1659,6 +1659,7 @@
   {"said":{"m":"crewmateMoveCancelConfirmed","a":{"computer":"‹computer›"}},"words":"‹computer› confirmed the cancel, so it stays there"},
   {"said":{"m":"crewmateMoveCancelled","a":{"from":"‹from›","to":"‹to›"}},"words":"Its move to ‹to› was cancelled; it stays on ‹from›"},
   {"said":{"m":"crewmateMoveNoAnswer","a":{"computer":"‹computer›","error":"‹error›"}},"words":"‹computer› did not answer whether it can take the task (‹error›). Ask again once it answers."},
+  {"said":{"m":"crewmateMoveNoAnswerWaiting","a":{"computer":"‹computer›","error":"‹error›"}},"words":"‹computer› did not answer whether it can take the task (‹error›). The move waits and asks again."},
   {"said":{"m":"crewmateMoveNotStarted","a":{"from":"‹from›","reason":"‹reason›","to":"‹to›"}},"words":"Its move to ‹to› did not start: ‹reason› It stays on ‹from›."},
   {"said":{"m":"crewmateMoveRefusedBranchCheckedOut","a":{"branch":"‹branch›"}},"words":"The branch ‹branch› is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out."},
   {"said":{"m":"crewmateMoveRefusedBranchHoldsMore","a":{"branch":"‹branch›"}},"words":"The branch ‹branch› where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has."},

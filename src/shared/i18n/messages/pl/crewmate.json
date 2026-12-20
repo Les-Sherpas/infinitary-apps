@@ -53,6 +53,7 @@
   "crewmateMoveCancelConfirmed": "Komputer {computer} potwierdził anulowanie, więc zostaje tam",
   "crewmateMoveCancelled": "Jego przeniesienie na komputer {to} zostało anulowane; zostaje na komputerze {from}",
   "crewmateMoveNoAnswer": "Komputer {computer} nie odpowiedział, czy może przyjąć zadanie ({error}). Poproś ponownie, gdy odpowie.",
+  "crewmateMoveNoAnswerWaiting": "Komputer {computer} nie odpowiedział, czy może przyjąć zadanie ({error}). Przeniesienie czeka i zapyta ponownie.",
   "crewmateMoveNotStarted": "Jego przeniesienie na komputer {to} się nie zaczęło: {reason} Zostaje na komputerze {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "Gałąź {branch} jest pobrana w innej kopii roboczej tam, dokąd przenosi się to zadanie, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy żadna kopia robocza tam jej nie pobierze.",
   "crewmateMoveRefusedBranchHoldsMore": "Gałąź {branch} tam, dokąd przenosi się to zadanie, zawiera commity, których to zadanie nie ma, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie lub będzie zawierać tylko commity zadania.",

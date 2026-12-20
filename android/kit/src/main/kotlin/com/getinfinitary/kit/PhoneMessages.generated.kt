@@ -1649,6 +1649,7 @@ object PhoneMessages {
     fun `crewmateMoveCancelConfirmed`(`computer`: String): String = PhoneWords.format("crewmateMoveCancelConfirmed", listOf(`computer`))
     fun `crewmateMoveCancelled`(`from`: String, `to`: String): String = PhoneWords.format("crewmateMoveCancelled", listOf(`from`, `to`))
     fun `crewmateMoveNoAnswer`(`computer`: String, `error`: String): String = PhoneWords.format("crewmateMoveNoAnswer", listOf(`computer`, `error`))
+    fun `crewmateMoveNoAnswerWaiting`(`computer`: String, `error`: String): String = PhoneWords.format("crewmateMoveNoAnswerWaiting", listOf(`computer`, `error`))
     fun `crewmateMoveNotStarted`(`from`: String, `reason`: String, `to`: String): String = PhoneWords.format("crewmateMoveNotStarted", listOf(`from`, `reason`, `to`))
     fun `crewmateMoveRefusedBranchCheckedOut`(`branch`: String): String = PhoneWords.format("crewmateMoveRefusedBranchCheckedOut", listOf(`branch`))
     fun `crewmateMoveRefusedBranchHoldsMore`(`branch`: String): String = PhoneWords.format("crewmateMoveRefusedBranchHoldsMore", listOf(`branch`))

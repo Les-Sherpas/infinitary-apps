@@ -44,6 +44,7 @@
   "crewmateMoveCancelConfirmed": "{computer} 已确认取消，因此它留在那里",
   "crewmateMoveCancelled": "它到 {to} 的移动已取消；它留在 {from}",
   "crewmateMoveNoAnswer": "{computer} 没有回答能否接收这个任务（{error}）。等它回答后再请求一次。",
+  "crewmateMoveNoAnswerWaiting": "{computer} 没有回答能否接收这个任务（{error}）。移动会等待并再次询问。",
   "crewmateMoveNotStarted": "它到 {to} 的移动没有开始：{reason} 它留在 {from}。",
   "crewmateMoveRefusedBranchCheckedOut": "分支 {branch} 在这个任务要移到的地方已被另一个工作副本检出，所以移动保持原样。等那里没有工作副本检出它后，任务就会移过去。",
   "crewmateMoveRefusedBranchHoldsMore": "这个任务要移到的地方的分支 {branch} 含有这个任务没有的提交，所以移动保持原样。等这个分支不在了，或只含任务已有的提交后，任务就会移过去。",

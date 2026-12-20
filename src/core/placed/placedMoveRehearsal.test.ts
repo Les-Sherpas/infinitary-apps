@@ -1,5 +1,6 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { HERE } from "@shared/deviceNames";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -178,7 +179,9 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     );
 
     expect(asked.ok).toBe(false);
-    expect(asked.text).toContain(branch);
+    expect(asked.text).toContain(
+      `The branch ${branch} is taken in this project on ${HERE.this}, so the move left it as it was. The task moves there once that branch is gone or is this task's.`,
+    );
     expect(home.tasks.get("t-other")?.shape?.computer_move).toBeUndefined();
     expect(home.tasks.get("t-other")?.deviceId).toBe(at.deviceId);
     expect(await git(there, ["rev-parse", "HEAD"])).toBe(theirTip);
@@ -187,5 +190,65 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     expect(await git(clone, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`])).toBe(
       theirTip,
     );
+  });
+
+  it("refuses when that computer's clone of the project came from another address, and moves nothing", async () => {
+    const { clone, ask, untouched } = await startedHere();
+    const elsewhere = "https://github.com/someone-else/website.git";
+    await git(clone, ["remote", "set-url", "origin", elsewhere]);
+
+    const asked = await ask();
+
+    expect(asked.ok).toBe(false);
+    expect(asked.text).toContain(
+      "The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.",
+    );
+    await untouched();
+    expect(await git(clone, ["config", "--get", "remote.origin.url"])).toBe(elsewhere);
+  });
+
+  /** A task started on that computer, asked to move to this Mac, as it was before the ask. */
+  const movingHome = async (options: Parameters<typeof world>[1] = {}) => {
+    const { at, home } = await startedHere(options);
+    const there = at.folders("t-other").work;
+    const tip = await git(there, ["rev-parse", "HEAD"]);
+    const ask = () =>
+      home.supervisor.moves.requestComputerMove("t-other", RUNS_ON_THIS_MAC, "captain");
+    const untouched = async () => {
+      expect(home.tasks.get("t-other")?.shape?.computer_move).toBeUndefined();
+      expect(home.tasks.get("t-other")?.deviceId).toBe(at.deviceId);
+      expect(await git(there, ["rev-parse", "HEAD"])).toBe(tip);
+    };
+    return { home, ask, untouched };
+  };
+
+  it("refuses a move home when this Mac has too little disk space for the work, and moves nothing", async () => {
+    let free = Number.MAX_SAFE_INTEGER;
+    const { ask, untouched } = await movingHome({ homeCrew: { freeBytes: () => free } });
+    free = 0;
+
+    const asked = await ask();
+
+    expect(asked.ok).toBe(false);
+    expect(asked.text).toContain(
+      "The computer it moves to has 0 KB free where the task's working copy goes",
+    );
+    await untouched();
+  });
+
+  it("refuses a move home when this Mac no longer has the project's repository, and moves nothing", async () => {
+    const { home, ask, untouched } = await movingHome();
+    const repoDir = home.tasks.get("t-other")?.repoDir ?? "";
+    const aside = `${repoDir}-aside`;
+    renameSync(repoDir, aside);
+
+    const asked = await ask();
+
+    renameSync(aside, repoDir);
+    expect(asked.ok).toBe(false);
+    expect(asked.text).toContain(
+      `${HERE.This} has no repository for this task's work, so it could not move.`,
+    );
+    await untouched();
   });
 });

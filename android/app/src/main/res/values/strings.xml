@@ -1884,6 +1884,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s confirmed the cancel, so it stays there</string>
     <string name="crewmateMoveCancelled">Its move to %2$s was cancelled; it stays on %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s did not answer whether it can take the task (%2$s). Ask again once it answers.</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s did not answer whether it can take the task (%2$s). The move waits and asks again.</string>
     <string name="crewmateMoveNotStarted">Its move to %3$s did not start: %2$s It stays on %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">The branch %1$s is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">The branch %1$s where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.</string>

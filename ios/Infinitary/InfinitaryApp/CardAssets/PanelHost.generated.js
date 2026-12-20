@@ -61431,6 +61431,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} did not answer whether it can take the task (${error2}). Ask again once it answers.`;
   }
+  function crewmateMoveNoAnswerWaiting(input2) {
+    const computer = input2.computer;
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${computer} عمّا إذا كان يستطيع استلام المهمة (${error2}). ينتظر النقل ويسأل مرة أخرى.`;
+      case "de":
+        return `${computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann (${error2}). Der Umzug wartet und fragt erneut.`;
+      case "es":
+        return `${computer} no respondió si puede recibir la tarea (${error2}). La mudanza espera y vuelve a preguntar.`;
+      case "fr":
+        return `${computer} n’a pas répondu s’il peut prendre la tâche (${error2}). Le déplacement attend et redemande.`;
+      case "ja":
+        return `${computer} はタスクを受け取れるかどうか応答しませんでした（${error2}）。移動は待機して、もう一度確認します。`;
+      case "ko":
+        return `${computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요(${error2}). 이동은 기다렸다가 다시 확인해요.`;
+      case "pl":
+        return `Komputer ${computer} nie odpowiedział, czy może przyjąć zadanie (${error2}). Przeniesienie czeka i zapyta ponownie.`;
+      case "pt-BR":
+        return `${computer} não respondeu se pode receber a tarefa (${error2}). A mudança espera e pergunta de novo.`;
+      case "ru":
+        return `Компьютер ${computer} не ответил, может ли он принять задачу (${error2}). Перенос ждёт и спросит снова.`;
+      case "vi":
+        return `${computer} chưa trả lời liệu có nhận được tác vụ không (${error2}). Việc chuyển sẽ chờ và hỏi lại.`;
+      case "zh-Hans":
+        return `${computer} 没有回答能否接收这个任务（${error2}）。移动会等待并再次询问。`;
+      case "zh-Hant":
+        return `${computer} 沒有回答能否接收這個任務（${error2}）。移動會等待並再次詢問。`;
+      case "en-XA":
+        return `[${computer} ðîð ñöţ áñšŵéŕ ŵĥéţĥéŕ îţ çáñ ţáķé ţĥé ţášķ (${error2}). Ţĥé ɱöṽé ŵáîţš áñð ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ did not answer whether it can take the task (‬${error2}‮). The move waits and asks again.‬`;
+    }
+    return `${computer} did not answer whether it can take the task (${error2}). The move waits and asks again.`;
+  }
   function crewmateMoveNotStarted(input2) {
     const from = input2.from;
     const reason = input2.reason;
@@ -264271,6 +264306,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveCancelConfirmed,
     crewmateMoveCancelled,
     crewmateMoveNoAnswer,
+    crewmateMoveNoAnswerWaiting,
     crewmateMoveNotStarted,
     crewmateMoveRefusedBranchCheckedOut,
     crewmateMoveRefusedBranchHoldsMore,
@@ -271375,6 +271411,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveCancelConfirmed": ["computer"],
     "crewmateMoveCancelled": ["from", "to"],
     "crewmateMoveNoAnswer": ["computer", "error"],
+    "crewmateMoveNoAnswerWaiting": ["computer", "error"],
     "crewmateMoveNotStarted": ["from", "reason", "to"],
     "crewmateMoveRefusedBranchCheckedOut": ["branch"],
     "crewmateMoveRefusedBranchHoldsMore": ["branch"],

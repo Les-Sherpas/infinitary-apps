@@ -44,6 +44,7 @@
   "crewmateMoveCancelConfirmed": "{computer} đã xác nhận hủy, nên tác vụ ở lại đó",
   "crewmateMoveCancelled": "Việc chuyển sang {to} đã bị hủy; tác vụ ở lại trên {from}",
   "crewmateMoveNoAnswer": "{computer} chưa trả lời liệu có nhận được tác vụ không ({error}). Hãy yêu cầu lại khi máy trả lời.",
+  "crewmateMoveNoAnswerWaiting": "{computer} chưa trả lời liệu có nhận được tác vụ không ({error}). Việc chuyển sẽ chờ và hỏi lại.",
   "crewmateMoveNotStarted": "Việc chuyển sang {to} chưa bắt đầu: {reason} Tác vụ ở lại trên {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "Nhánh {branch} đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.",
   "crewmateMoveRefusedBranchHoldsMore": "Nhánh {branch} ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.",

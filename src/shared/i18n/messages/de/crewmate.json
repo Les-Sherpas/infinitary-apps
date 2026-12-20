@@ -47,6 +47,7 @@
   "crewmateMoveCancelConfirmed": "{computer} hat den Abbruch bestätigt, deshalb bleibt sie dort",
   "crewmateMoveCancelled": "Ihr Umzug auf {to} wurde abgebrochen; sie bleibt auf {from}",
   "crewmateMoveNoAnswer": "{computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann ({error}). Frag erneut, sobald es antwortet.",
+  "crewmateMoveNoAnswerWaiting": "{computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann ({error}). Der Umzug wartet und fragt erneut.",
   "crewmateMoveNotStarted": "Ihr Umzug auf {to} hat nicht begonnen: {reason} Sie bleibt auf {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "Der Branch {branch} ist dort, wohin diese Aufgabe umzieht, in einer anderen Arbeitskopie ausgecheckt, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald keine Arbeitskopie dort ihn mehr ausgecheckt hat.",
   "crewmateMoveRefusedBranchHoldsMore": "Der Branch {branch} dort, wohin diese Aufgabe umzieht, enthält Commits, die diese Aufgabe nicht hat, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder nur Commits enthält, die die Aufgabe hat.",

@@ -1565,6 +1565,7 @@
 "crewmateMoveCancelConfirmed" = "%1$@ hat den Abbruch bestätigt, deshalb bleibt sie dort";
 "crewmateMoveCancelled" = "Ihr Umzug auf %2$@ wurde abgebrochen; sie bleibt auf %1$@";
 "crewmateMoveNoAnswer" = "%1$@ hat nicht beantwortet, ob es die Aufgabe übernehmen kann (%2$@). Frag erneut, sobald es antwortet.";
+"crewmateMoveNoAnswerWaiting" = "%1$@ hat nicht beantwortet, ob es die Aufgabe übernehmen kann (%2$@). Der Umzug wartet und fragt erneut.";
 "crewmateMoveNotStarted" = "Ihr Umzug auf %3$@ hat nicht begonnen: %2$@ Sie bleibt auf %1$@.";
 "crewmateMoveRefusedBranchCheckedOut" = "Der Branch %1$@ ist dort, wohin diese Aufgabe umzieht, in einer anderen Arbeitskopie ausgecheckt, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald keine Arbeitskopie dort ihn mehr ausgecheckt hat.";
 "crewmateMoveRefusedBranchHoldsMore" = "Der Branch %1$@ dort, wohin diese Aufgabe umzieht, enthält Commits, die diese Aufgabe nicht hat, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder nur Commits enthält, die die Aufgabe hat.";

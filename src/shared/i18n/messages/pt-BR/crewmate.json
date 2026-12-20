@@ -50,6 +50,7 @@
   "crewmateMoveCancelConfirmed": "{computer} confirmou o cancelamento, então ela fica lá",
   "crewmateMoveCancelled": "A mudança para {to} foi cancelada; ela fica em {from}",
   "crewmateMoveNoAnswer": "{computer} não respondeu se pode receber a tarefa ({error}). Peça de novo quando responder.",
+  "crewmateMoveNoAnswerWaiting": "{computer} não respondeu se pode receber a tarefa ({error}). A mudança espera e pergunta de novo.",
   "crewmateMoveNotStarted": "A mudança para {to} não começou: {reason} Ela fica em {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "O branch {branch} está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.",
   "crewmateMoveRefusedBranchHoldsMore": "O branch {branch} para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.",

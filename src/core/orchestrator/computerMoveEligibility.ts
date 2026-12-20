@@ -15,7 +15,6 @@ import { spentWhereServed } from "../routing/spentAllowance";
 import type { TaskRecord } from "../storage/taskRecords";
 import { reviewOpen } from "../tasks/movingOffLine";
 import { TaskService } from "../tasks/taskService";
-import { resolveCommit } from "../workspace/changeReading";
 import {
   arrivingBranchTaken,
   diskFreeBytes,
@@ -27,6 +26,7 @@ import {
   workNeedBytes,
 } from "../workspace/landingRehearsal";
 import { defaultTaskBranch } from "../workspace/taskBranches";
+import { checkedOutHead } from "./checkedOutHead";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { readsBuilder } from "./reviewCopy";
@@ -41,8 +41,8 @@ export const ANSWER_BOUND = 15 * 60 * 1000;
 
 /**
  * A move to another computer holds its task's lane from the moment its work
- * starts crossing (`crossing`, set once the move's look decides it goes,
- * before the crossing's first wait) until it has moved, its new
+ * starts its rehearsal at the safe pause (`crossing`, set once the move's
+ * look finds nothing it waits for, before the rehearsal's read) until it has moved, its new
  * conversation opened there and its dependencies installed (`restartFrom`,
  * `preparing`, `reopenMovedTask`). A move still waiting for a safe pause
  * holds nothing: what it waits for, such as the task's own review, may
@@ -256,7 +256,12 @@ export class ComputerMoveEligibility {
       };
     const model = this.modelOfTask(record);
     if (model) {
-      const pool = await machines.served(to, fresh, record.id).catch(() => undefined);
+      // A fresh read that gets no answer is no answer, never no account:
+      // the move it is for waits for one (docs/helper.md, "A move's rehearsal").
+      const pool = await machines.served(to, fresh, record.id).catch((caught: unknown) => {
+        if (fresh) throw caught;
+        return undefined;
+      });
       // An account a spent allowance holds binds no model there
       // (`AccountSelector.crewAccount`), so a model an account there lists
       // is read for a spent allowance, as routing reads it there, before
@@ -298,7 +303,7 @@ export class ComputerMoveEligibility {
    * A move's rehearsal (docs/helper.md, "A move's rehearsal"): the checks
    * the landing runs on `to`, run before the computer the task leaves lets
    * anything go and changing nothing on either computer. What this Mac
-   * holds of `to` is read again (`destinationRefusal`, `fresh`); then `to`
+   * holds of `to` is read again unless `fresh` is false (`destinationRefusal`); then `to`
    * answers what making the task's working copy there would refuse - one
    * order to a computer that runs work, or the same reading of this Mac's
    * own disk and repository (`WorkspaceService.rehearseMovingWorktree`).
@@ -310,16 +315,13 @@ export class ComputerMoveEligibility {
     to: string,
     from: string,
     away?: { head: string },
+    fresh = true,
   ): Promise<LandingRefusal | undefined> {
-    const known = await this.destinationRefusal(record, to, true);
+    const known = await this.destinationRefusal(record, to, fresh);
     if (known) return { kind: known.kind, text: known.text };
     const branch = record.branch || defaultTaskBranch(record.id);
     const repoDir = record.repoDir || undefined;
-    const head =
-      away?.head ??
-      (from === RUNS_ON_THIS_MAC && record.worktreeDir
-        ? ((await resolveCommit(record.worktreeDir, "HEAD")) ?? undefined)
-        : undefined);
+    const head = away?.head ?? (await checkedOutHead(this.options, record).catch(() => undefined));
     const needBytes = await workNeedBytes(repoDir);
     if (to !== RUNS_ON_THIS_MAC) {
       const asked = this.options.machines?.rehearseMoveIn?.(to, record.id, {

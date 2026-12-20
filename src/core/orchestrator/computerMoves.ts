@@ -586,7 +586,7 @@ export class ComputerMoves {
     } catch (caught) {
       this.computerMoving.delete(taskId);
       const problem = englishOf(
-        said("crewmateMoveNoAnswer", {
+        said("crewmateMoveNoAnswerWaiting", {
           computer: this.computerName(move.to),
           error: errorText(caught),
         }),

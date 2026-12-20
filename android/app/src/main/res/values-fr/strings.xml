@@ -1963,6 +1963,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s a confirmé l\'annulation, donc elle reste là-bas</string>
     <string name="crewmateMoveCancelled">Son déplacement vers %2$s a été annulé ; elle reste sur %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Redemande quand il répond.</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Le déplacement attend et redemande.</string>
     <string name="crewmateMoveNotStarted">Son déplacement vers %3$s n’a pas commencé : %2$s Elle reste sur %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">La branche %1$s est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">La branche %1$s là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.</string>

@@ -59,6 +59,7 @@
   "crewmateMoveCancelConfirmed": "أكد {computer} الإلغاء، لذلك تبقى هناك",
   "crewmateMoveCancelled": "أُلغي نقلها إلى {to}؛ وتبقى على {from}",
   "crewmateMoveNoAnswer": "لم يُجب {computer} عمّا إذا كان يستطيع استلام المهمة ({error}). اطلب مرة أخرى عندما يُجيب.",
+  "crewmateMoveNoAnswerWaiting": "لم يُجب {computer} عمّا إذا كان يستطيع استلام المهمة ({error}). ينتظر النقل ويسأل مرة أخرى.",
   "crewmateMoveNotStarted": "لم يبدأ نقلها إلى {to}: {reason} وتبقى على {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "الفرع {branch} مسحوب في نسخة عمل أخرى حيث تنتقل هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين لا تسحبه أي نسخة عمل هناك.",
   "crewmateMoveRefusedBranchHoldsMore": "الفرع {branch} حيث تنتقل هذه المهمة يحوي إيداعات ليست لدى هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو لا يحوي إلا إيداعات لدى المهمة.",

@@ -1963,6 +1963,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s confirmou o cancelamento, então ela fica lá</string>
     <string name="crewmateMoveCancelled">A mudança para %2$s foi cancelada; ela fica em %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s não respondeu se pode receber a tarefa (%2$s). Peça de novo quando responder.</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s não respondeu se pode receber a tarefa (%2$s). A mudança espera e pergunta de novo.</string>
     <string name="crewmateMoveNotStarted">A mudança para %3$s não começou: %2$s Ela fica em %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">O branch %1$s está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">O branch %1$s para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.</string>

@@ -1565,6 +1565,7 @@
 "crewmateMoveCancelConfirmed" = "%1$@ confirmou o cancelamento, então ela fica lá";
 "crewmateMoveCancelled" = "A mudança para %2$@ foi cancelada; ela fica em %1$@";
 "crewmateMoveNoAnswer" = "%1$@ não respondeu se pode receber a tarefa (%2$@). Peça de novo quando responder.";
+"crewmateMoveNoAnswerWaiting" = "%1$@ não respondeu se pode receber a tarefa (%2$@). A mudança espera e pergunta de novo.";
 "crewmateMoveNotStarted" = "A mudança para %3$@ não começou: %2$@ Ela fica em %1$@.";
 "crewmateMoveRefusedBranchCheckedOut" = "O branch %1$@ está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.";
 "crewmateMoveRefusedBranchHoldsMore" = "O branch %1$@ para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.";

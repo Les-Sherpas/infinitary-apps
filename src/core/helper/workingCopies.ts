@@ -998,8 +998,8 @@ export class WorkingCopies {
    * computer the task leaves lets anything go, changing nothing - no clone,
    * repository, branch, folder or file is made or moved. A repository it
    * would clone must answer where the project lives; one it would make
-   * empty refuses nothing. A working copy of the task already here is the
-   * one `moveIn` takes, checked when its work arrives.
+   * empty refuses nothing. A folder of the task already here passes only as
+   * a working copy at `head`, the one `moveIn` unpacks into.
    */
   rehearseMoveIn(
     request: WorkOrderRequest<"inf:working-copy:move-check">[0],
@@ -1040,7 +1040,13 @@ export class WorkingCopies {
         const local = join(this.reposDir, `local-${project.local}`);
         repoDir = existsSync(local) ? local : undefined;
       }
-      if (this.has(task)) return { outcome: "takes" as const };
+      if (this.has(task)) {
+        // `moveIn` unpacks only into a working copy at the moved commit.
+        const at = await git(this.dir(task), ["rev-parse", "HEAD"]).catch(() => undefined);
+        return at && (!head || at === head)
+          ? { outcome: "takes" as const }
+          : refusedThere("path", englishOf(said("crewmateMoveRefusedFolder")));
+      }
       const read = await this.workspace.rehearseMovingWorktree(
         checked(task),
         repoDir,

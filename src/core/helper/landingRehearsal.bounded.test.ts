@@ -50,14 +50,14 @@ type Case = {
 /**
  * The answer each state calls for, worked out from the rule's words in
  * docs/helper.md ("A move's rehearsal"), never from the code: no room
- * refuses first; a folder of the task already there is the one the landing
- * takes; a branch of another task's, or one checked out elsewhere, refuses;
+ * refuses first; a folder of the task already there is taken only as a
+ * working copy at the moved commit, so a plain folder refuses; a branch of another task's, or one checked out elsewhere, refuses;
  * one holding a commit the moved work lacks refuses where the moved commit
  * is there, and is left for the home to read where it is not.
  */
 function expected(each: Case): string {
   if (each.space === "short") return "refused:space";
-  if (each.folder === "plain") return "takes";
+  if (each.folder === "plain") return "refused:path";
   if (each.branch === "none") return "takes";
   if (each.branch === "other-task" || each.branch === "checked-out") return "refused:branch";
   if (each.head === "not-here") return "unread";

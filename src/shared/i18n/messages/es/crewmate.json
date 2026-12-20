@@ -50,6 +50,7 @@
   "crewmateMoveCancelConfirmed": "{computer} confirmó la cancelación, así que se queda allí",
   "crewmateMoveCancelled": "Su mudanza a {to} se canceló; se queda en {from}",
   "crewmateMoveNoAnswer": "{computer} no respondió si puede recibir la tarea ({error}). Vuelve a pedirlo cuando responda.",
+  "crewmateMoveNoAnswerWaiting": "{computer} no respondió si puede recibir la tarea ({error}). La mudanza espera y vuelve a preguntar.",
   "crewmateMoveNotStarted": "Su mudanza a {to} no empezó: {reason} Se queda en {from}.",
   "crewmateMoveRefusedBranchCheckedOut": "La rama {branch} está activa en otra copia de trabajo donde se muda esta tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando ninguna copia de trabajo allí la tenga activa.",
   "crewmateMoveRefusedBranchHoldsMore": "La rama {branch} donde se muda esta tarea tiene confirmaciones que esta tarea no tiene, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o solo tenga confirmaciones que la tarea tiene.",

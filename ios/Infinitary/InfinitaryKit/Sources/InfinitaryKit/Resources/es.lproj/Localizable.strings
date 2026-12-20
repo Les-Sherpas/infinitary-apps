@@ -1565,6 +1565,7 @@
 "crewmateMoveCancelConfirmed" = "%1$@ confirmó la cancelación, así que se queda allí";
 "crewmateMoveCancelled" = "Su mudanza a %2$@ se canceló; se queda en %1$@";
 "crewmateMoveNoAnswer" = "%1$@ no respondió si puede recibir la tarea (%2$@). Vuelve a pedirlo cuando responda.";
+"crewmateMoveNoAnswerWaiting" = "%1$@ no respondió si puede recibir la tarea (%2$@). La mudanza espera y vuelve a preguntar.";
 "crewmateMoveNotStarted" = "Su mudanza a %3$@ no empezó: %2$@ Se queda en %1$@.";
 "crewmateMoveRefusedBranchCheckedOut" = "La rama %1$@ está activa en otra copia de trabajo donde se muda esta tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando ninguna copia de trabajo allí la tenga activa.";
 "crewmateMoveRefusedBranchHoldsMore" = "La rama %1$@ donde se muda esta tarea tiene confirmaciones que esta tarea no tiene, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o solo tenga confirmaciones que la tarea tiene.";

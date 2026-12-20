@@ -265,6 +265,7 @@ export function startHome(
     | "policyOf"
     | "workingBranch"
     | "crewApproval"
+    | "homeCrew"
     | "personal"
     | "build"
     | "pictures"
@@ -308,6 +309,7 @@ export function startHome(
     ...(extra.policyOf ? { policyOf: extra.policyOf } : {}),
     ...(extra.workingBranch ? { workingBranch: extra.workingBranch } : {}),
     ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
+    ...(extra.homeCrew ? { homeCrew: extra.homeCrew } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
     ...(extra.pictures ? { pictures: true } : {}),
@@ -431,6 +433,8 @@ export async function world(
     changes?: readonly string[];
     /** The free disk space the computer reads where its work goes; its own disk's unless named. */
     freeBytes?: (dir: string) => number;
+    /** The home crew's disk space and account choice where they stand in for this Mac's own. */
+    homeCrew?: Parameters<typeof startPlacedHome>[0]["homeCrew"];
     tools?: readonly CrewmateTool[];
     /** How long the computer waits after its save for its home to update it; `UPDATE_RETURN_MS` unless named. */
     updateReturnMs?: number;

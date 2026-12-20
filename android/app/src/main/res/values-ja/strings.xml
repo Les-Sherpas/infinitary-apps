@@ -1805,6 +1805,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s が取り消しを確認したため、そちらに残ります</string>
     <string name="crewmateMoveCancelled">%2$s への移動は取り消されました。%1$s に残ります</string>
     <string name="crewmateMoveNoAnswer">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。応答したらもう一度依頼してください。</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。移動は待機して、もう一度確認します。</string>
     <string name="crewmateMoveNotStarted">%3$s への移動は始まりませんでした: %2$s %1$s に残ります。</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">ブランチ %1$s は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">移動先のブランチ %1$s にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。</string>

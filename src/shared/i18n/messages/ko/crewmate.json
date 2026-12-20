@@ -44,6 +44,7 @@
   "crewmateMoveCancelConfirmed": "{computer}이(가) 취소를 확인해서 그곳에 남아요",
   "crewmateMoveCancelled": "{to}(으)로의 이동이 취소됐어요. {from}에 남아요",
   "crewmateMoveNoAnswer": "{computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요({error}). 응답하면 다시 요청하세요.",
+  "crewmateMoveNoAnswerWaiting": "{computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요({error}). 이동은 기다렸다가 다시 확인해요.",
   "crewmateMoveNotStarted": "{to}(으)로의 이동이 시작되지 않았어요: {reason} {from}에 남아요.",
   "crewmateMoveRefusedBranchCheckedOut": "{branch} 분기가 이 작업이 옮겨 갈 곳의 다른 작업 사본에 체크아웃되어 있어서 이동은 그대로 두었어요. 그곳의 어떤 작업 사본도 체크아웃하지 않으면 작업이 그곳으로 옮겨 가요.",
   "crewmateMoveRefusedBranchHoldsMore": "이 작업이 옮겨 갈 곳의 {branch} 분기에 이 작업에 없는 커밋이 있어서 이동은 그대로 두었어요. 그 분기가 없어지거나 작업에 있는 커밋만 담으면 작업이 그곳으로 옮겨 가요.",

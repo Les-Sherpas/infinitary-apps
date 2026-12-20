@@ -1805,6 +1805,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s 已確認取消，因此它留在那裡</string>
     <string name="crewmateMoveCancelled">它到 %2$s 的移動已取消；它留在 %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s 沒有回答能否接收這個任務（%2$s）。等它回答後再請求一次。</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s 沒有回答能否接收這個任務（%2$s）。移動會等待並再次詢問。</string>
     <string name="crewmateMoveNotStarted">它到 %3$s 的移動沒有開始：%2$s 它留在 %1$s。</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">分支 %1$s 在這個任務要移到的地方已被另一個工作副本簽出，所以移動保持原樣。等那裡沒有工作副本簽出它後，任務就會移過去。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">這個任務要移到的地方的分支 %1$s 含有這個任務沒有的提交，所以移動保持原樣。等這個分支不在了，或只含任務已有的提交後，任務就會移過去。</string>

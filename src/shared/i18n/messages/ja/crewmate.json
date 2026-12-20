@@ -44,6 +44,7 @@
   "crewmateMoveCancelConfirmed": "{computer} が取り消しを確認したため、そちらに残ります",
   "crewmateMoveCancelled": "{to} への移動は取り消されました。{from} に残ります",
   "crewmateMoveNoAnswer": "{computer} はタスクを受け取れるかどうか応答しませんでした（{error}）。応答したらもう一度依頼してください。",
+  "crewmateMoveNoAnswerWaiting": "{computer} はタスクを受け取れるかどうか応答しませんでした（{error}）。移動は待機して、もう一度確認します。",
   "crewmateMoveNotStarted": "{to} への移動は始まりませんでした: {reason} {from} に残ります。",
   "crewmateMoveRefusedBranchCheckedOut": "ブランチ {branch} は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。",
   "crewmateMoveRefusedBranchHoldsMore": "移動先のブランチ {branch} にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。",

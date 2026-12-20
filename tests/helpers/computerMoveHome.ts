@@ -97,9 +97,10 @@ export function computerMoveHome() {
       accounts?: CrewSupervisorOptions["accounts"];
       /**
        * What the computer a move goes to answers of its rehearsal now
-       * (`CrewMachines.rehearseMoveIn`); absent, it is on a build without one.
+       * (`CrewMachines.rehearseMoveIn`), an error when it does not answer;
+       * absent, it is on a build without one.
        */
-      rehearsal?: { current: LandingCheck };
+      rehearsal?: { current: LandingCheck | Error };
     } = {},
   ) {
     const crewmate = fakeCrewmate();
@@ -209,7 +210,13 @@ export function computerMoveHome() {
       moveOut,
       retireMoved,
       ...(options.rehearsal
-        ? { rehearseMoveIn: async () => options.rehearsal?.current ?? {} }
+        ? {
+            rehearseMoveIn: async () => {
+              const answer = options.rehearsal?.current ?? {};
+              if (answer instanceof Error) throw answer;
+              return answer;
+            },
+          }
         : {}),
       // What this Mac holds of the task's branch (the real read is
       // placedWorkingCopies.test.ts's): the commit its repository names.

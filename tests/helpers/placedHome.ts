@@ -221,6 +221,13 @@ export function startPlacedHome(options: {
     elsewhere?: (taskId: string) => SecretUsesElsewhere;
   };
   runbooks?: Runbooks;
+  /** The home crew's disk space and account choice where they stand in for this Mac's own. */
+  homeCrew?: Partial<
+    Pick<
+      import("../../src/core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions,
+      "freeBytes" | "accounts"
+    >
+  >;
   /** A project's working branch, where its new work starts (docs/forge.md, "The working branch"); absent, none. */
   workingBranch?: import("../../src/core/placed/placedCopies").PlacedCopiesOptions["workingBranch"];
   /** The administrator's policy each task's crew reads for its computer; absent, none. */
@@ -576,6 +583,7 @@ export function startPlacedHome(options: {
     ...(options.secrets ? { secrets: options.secrets } : {}),
     ...(options.runbooks ? { runbooks: options.runbooks } : {}),
     ...(options.crewApproval ? { crewApproval: options.crewApproval } : {}),
+    ...options.homeCrew,
     ...(options.pictures
       ? {
           images: new HomeImages({

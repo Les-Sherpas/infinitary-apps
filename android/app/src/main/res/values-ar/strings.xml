@@ -2200,6 +2200,7 @@
     <string name="crewmateMoveCancelConfirmed">أكد %1$s الإلغاء، لذلك تبقى هناك</string>
     <string name="crewmateMoveCancelled">أُلغي نقلها إلى %2$s؛ وتبقى على %1$s</string>
     <string name="crewmateMoveNoAnswer">لم يُجب %1$s عمّا إذا كان يستطيع استلام المهمة (%2$s). اطلب مرة أخرى عندما يُجيب.</string>
+    <string name="crewmateMoveNoAnswerWaiting">لم يُجب %1$s عمّا إذا كان يستطيع استلام المهمة (%2$s). ينتظر النقل ويسأل مرة أخرى.</string>
     <string name="crewmateMoveNotStarted">لم يبدأ نقلها إلى %3$s: %2$s وتبقى على %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">الفرع %1$s مسحوب في نسخة عمل أخرى حيث تنتقل هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين لا تسحبه أي نسخة عمل هناك.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">الفرع %1$s حيث تنتقل هذه المهمة يحوي إيداعات ليست لدى هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو لا يحوي إلا إيداعات لدى المهمة.</string>

@@ -1565,6 +1565,7 @@
 "crewmateMoveCancelConfirmed" = "%1$@ đã xác nhận hủy, nên tác vụ ở lại đó";
 "crewmateMoveCancelled" = "Việc chuyển sang %2$@ đã bị hủy; tác vụ ở lại trên %1$@";
 "crewmateMoveNoAnswer" = "%1$@ chưa trả lời liệu có nhận được tác vụ không (%2$@). Hãy yêu cầu lại khi máy trả lời.";
+"crewmateMoveNoAnswerWaiting" = "%1$@ chưa trả lời liệu có nhận được tác vụ không (%2$@). Việc chuyển sẽ chờ và hỏi lại.";
 "crewmateMoveNotStarted" = "Việc chuyển sang %3$@ chưa bắt đầu: %2$@ Tác vụ ở lại trên %1$@.";
 "crewmateMoveRefusedBranchCheckedOut" = "Nhánh %1$@ đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.";
 "crewmateMoveRefusedBranchHoldsMore" = "Nhánh %1$@ ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.";

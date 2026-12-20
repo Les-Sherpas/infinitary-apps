@@ -1963,6 +1963,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s confirmó la cancelación, así que se queda allí</string>
     <string name="crewmateMoveCancelled">Su mudanza a %2$s se canceló; se queda en %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s no respondió si puede recibir la tarea (%2$s). Vuelve a pedirlo cuando responda.</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s no respondió si puede recibir la tarea (%2$s). La mudanza espera y vuelve a preguntar.</string>
     <string name="crewmateMoveNotStarted">Su mudanza a %3$s no empezó: %2$s Se queda en %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">La rama %1$s está activa en otra copia de trabajo donde se muda esta tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando ninguna copia de trabajo allí la tenga activa.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">La rama %1$s donde se muda esta tarea tiene confirmaciones que esta tarea no tiene, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o solo tenga confirmaciones que la tarea tiene.</string>

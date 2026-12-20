@@ -1805,6 +1805,7 @@
     <string name="crewmateMoveCancelConfirmed">%1$s đã xác nhận hủy, nên tác vụ ở lại đó</string>
     <string name="crewmateMoveCancelled">Việc chuyển sang %2$s đã bị hủy; tác vụ ở lại trên %1$s</string>
     <string name="crewmateMoveNoAnswer">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Hãy yêu cầu lại khi máy trả lời.</string>
+    <string name="crewmateMoveNoAnswerWaiting">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Việc chuyển sẽ chờ và hỏi lại.</string>
     <string name="crewmateMoveNotStarted">Việc chuyển sang %3$s chưa bắt đầu: %2$s Tác vụ ở lại trên %1$s.</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">Nhánh %1$s đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">Nhánh %1$s ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.</string>
