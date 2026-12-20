@@ -11745,7 +11745,7 @@
           },
           {
             "type": "string",
-            "pattern": "^[0-9a-f]{40}$"
+            "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
           }
         ],
         "items": false,
@@ -142984,7 +142984,7 @@
           },
           {
             "type": "string",
-            "pattern": "^[0-9a-f]{40}$"
+            "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
           }
         ],
         "items": false,
