@@ -11,7 +11,6 @@ import { parseArgs } from "node:util";
 import { loginsToRead, owedItems } from "../owed-items.mjs";
 import { gitHubReader } from "./github.mjs";
 
-export const WORKFLOW_FILE = "intake-shadow.yml";
 /** At most 25 batches read at once, the plan's bound; one run starts no more than it can run at once. */
 export const BATCHES_PER_RUN = 25;
 /** 60 batches of 20 is 1,200 item reads a day, about eight times an ordinary day's 150 looks. */
@@ -40,12 +39,39 @@ export function capBatches(batches, { ledger, now }) {
 }
 
 /**
- * `since` for owed-items: when the newest successful run started, or null on the day's first run,
- * which reads every open item's comments as the local day's first round does.
+ * `since` for owed-items, from `cursor`, the cursor the newest successful run kept: its window
+ * start on the same Pacific day, or null on the day's first run, which reads every open item's
+ * comments as the local day's first round does.
  */
-export function sinceFrom(previousStart, now) {
-  if (!previousStart) return null;
-  return dayOf(Date.parse(previousStart)) === dayOf(now) ? previousStart : null;
+export function sinceFrom(cursor, now) {
+  return cursor?.day === dayOf(now) ? (cursor.since ?? null) : null;
+}
+
+/**
+ * The listing without the items an earlier successful run of the same Pacific day already read at
+ * the same outside act: the shadow posts nothing, so an unanswered item would otherwise be read
+ * again every half hour until the local round replies. An item with no act time is kept.
+ */
+export function dropAlreadyRead(listing, cursor, { now, batchSize = 20 }) {
+  const read = cursor?.day === dayOf(now) ? (cursor.read ?? {}) : {};
+  const keep = listing.batches.flat().filter((n) => !listing.acts?.[n] || read[n] !== listing.acts[n]);
+  const batches = [];
+  for (let i = 0; i < keep.length; i += batchSize) batches.push(keep.slice(i, i + batchSize));
+  return { ...listing, batches, alreadyRead: listing.batches.flat().length - keep.length };
+}
+
+/**
+ * The cursor this run keeps if every job of it succeeds; the workflow's last job saves it only
+ * then. Its window moves to this run's start only when the list read the metadata and left no
+ * batch waiting, so a manual start or a capped run leaves the next run the same window. `read`
+ * adds the act times of the items this run starts.
+ */
+export function nextCursor(cursor, { now, listedMetadata, waiting, started, acts }) {
+  const day = dayOf(now);
+  const same = cursor?.day === day ? cursor : null;
+  const read = { ...(same?.read ?? {}) };
+  for (const n of started) if (acts?.[n]) read[n] = acts[n];
+  return { day, since: listedMetadata && waiting === 0 ? new Date(now).toISOString() : (same?.since ?? null), read };
 }
 
 /** Reads "The list"'s metadata through `gh`, a `gitHubReader`, into what `owedItems` takes. */
@@ -72,12 +98,6 @@ export async function readListMetadata(gh, { since, now }) {
   return saved;
 }
 
-/** The newest successful run of this workflow's start time, or null. */
-export async function previousRunStart(gh) {
-  const runs = await gh.read(`/{repo}/actions/workflows/${WORKFLOW_FILE}/runs?status=success&per_page=1`);
-  return runs.workflow_runs?.[0]?.run_started_at ?? runs.workflow_runs?.[0]?.created_at ?? null;
-}
-
 /** Item numbers a manual start names, in their order, at most one batch each 20. */
 export function manualBatches(items, batchSize) {
   const numbers = [...new Set(String(items).split(/[\s,#]+/).filter(Boolean).map(Number))];
@@ -92,34 +112,39 @@ async function main() {
     options: {
       out: { type: "string" },
       ledger: { type: "string" },
+      cursor: { type: "string" },
       items: { type: "string", default: "" },
     },
   });
   if (!values.out) {
-    console.error("Usage: list.mjs --out DIR [--ledger FILE] [--items 12,34]");
+    console.error("Usage: list.mjs --out DIR [--ledger FILE] [--cursor FILE] [--items 12,34]");
     process.exit(2);
   }
   const now = Date.now();
   const gh = gitHubReader({ repository: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN });
+  const readJson = (file) => (file && existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
+  const cursor = readJson(values.cursor);
+  const manual = Boolean(values.items.trim());
   let listing;
-  if (values.items.trim()) {
+  if (manual) {
     const batches = manualBatches(values.items, 20);
-    listing = { since: "manual", listed: batches.flat().length, noReply: null, batches, skipped: null };
+    listing = { since: "manual", listed: batches.flat().length, noReply: null, batches, skipped: null, acts: {}, alreadyRead: 0 };
   } else {
-    const since = sinceFrom(await previousRunStart(gh), now);
-    listing = owedItems({ ...(await readListMetadata(gh, { since, now })), since });
+    const since = sinceFrom(cursor, now);
+    listing = dropAlreadyRead(owedItems({ ...(await readListMetadata(gh, { since, now })), since }), cursor, { now });
   }
-  const ledger = values.ledger && existsSync(values.ledger) ? JSON.parse(readFileSync(values.ledger, "utf8")) : null;
-  const capped = capBatches(listing.batches, { ledger, now });
+  const capped = capBatches(listing.batches, { ledger: readJson(values.ledger), now });
   mkdirSync(values.out, { recursive: true });
   const result = { ...listing, batches: capped.start, waiting: capped.waiting, usedToday: capped.usedToday, reads: gh.calls };
   writeFileSync(join(values.out, "list.json"), `${JSON.stringify(result, null, 2)}\n`);
   writeFileSync(join(values.out, "ledger.json"), `${JSON.stringify(capped.ledger)}\n`);
+  const next = nextCursor(cursor, { now, listedMetadata: !manual, waiting: capped.waiting, started: capped.start.flat(), acts: listing.acts });
+  writeFileSync(join(values.out, "cursor.json"), `${JSON.stringify(next)}\n`);
   const matrix = capped.start.map((batch, i) => ({ index: i + 1, items: batch.join(",") }));
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `batches=${JSON.stringify(matrix)}\n`);
   const s = listing.skipped;
   console.log(
-    `Listed ${listing.listed} since ${listing.since ?? "none today"}; starting ${capped.start.length} batches, ${capped.waiting} waiting for a later run (${capped.usedToday} started earlier today of ${BATCHES_PER_DAY}); ${gh.calls} reads.`,
+    `Listed ${listing.listed} since ${listing.since ?? "none today"}, ${listing.alreadyRead} already read at the same act today; starting ${capped.start.length} batches, ${capped.waiting} waiting for a later run (${capped.usedToday} started earlier today of ${BATCHES_PER_DAY}); ${gh.calls} reads.`,
   );
   if (s) console.log(`Not listed: ${s.waitingOnAuthor} waiting on author, ${s.canWrite} by accounts that can write, ${s.automation} by automation, ${s.unchanged} unchanged.`);
   capped.start.forEach((batch, i) => console.log(`Batch ${i + 1}: ${batch.join(", ")}`));

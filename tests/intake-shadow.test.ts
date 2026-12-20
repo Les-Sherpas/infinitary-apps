@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { readMethodTemplates } from "../scripts/intake/draft-check.mjs";
-import { readFence, readResult } from "../scripts/intake/shadow/agent.mjs";
+import { ROLES, readFence, readResult, systemPrompt } from "../scripts/intake/shadow/agent.mjs";
 import {
   compareItem,
   compareShadow,
@@ -24,7 +24,9 @@ import {
   BATCHES_PER_DAY,
   BATCHES_PER_RUN,
   capBatches,
+  dropAlreadyRead,
   manualBatches,
+  nextCursor,
   sinceFrom,
 } from "../scripts/intake/shadow/list.mjs";
 import { TOKEN_SHAPES, tokenShapes } from "../scripts/intake/shadow/token-shape.mjs";
@@ -82,11 +84,53 @@ describe("the list's caps", () => {
     expect([BATCHES_PER_RUN, BATCHES_PER_DAY]).toEqual([25, 60]);
   });
 
-  it("reads every open item's comments on the day's first run, and since the previous run after", () => {
+  it("reads every open item's comments on the day's first run, and since the kept window after", () => {
     const now = Date.parse("2026-12-19T22:00:00Z");
-    expect(sinceFrom("2026-12-19T21:30:00Z", now)).toBe("2026-12-19T21:30:00Z");
-    expect(sinceFrom("2026-12-19T07:50:00Z", now)).toBeNull();
+    const kept = { day: "2026-12-19", since: "2026-12-19T21:30:00Z", read: {} };
+    expect(sinceFrom(kept, now)).toBe("2026-12-19T21:30:00Z");
+    expect(sinceFrom({ ...kept, day: "2026-12-18" }, now)).toBeNull();
     expect(sinceFrom(null, now)).toBeNull();
+  });
+
+  // The review of the shadow part: a manual start or a capped run must not move the window, or
+  // comments posted before it wait for the next Pacific day.
+  it("moves the window only after a run that listed the metadata and left no batch waiting", () => {
+    const now = Date.parse("2026-12-19T22:00:00Z");
+    const kept = { day: "2026-12-19", since: "2026-12-19T21:30:00Z", read: {} };
+    const run = { now, started: [], acts: {} };
+    expect(nextCursor(kept, { ...run, listedMetadata: true, waiting: 0 }).since).toBe(
+      "2026-12-19T22:00:00.000Z",
+    );
+    expect(nextCursor(kept, { ...run, listedMetadata: false, waiting: 0 }).since).toBe(
+      "2026-12-19T21:30:00Z",
+    );
+    expect(nextCursor(kept, { ...run, listedMetadata: true, waiting: 3 }).since).toBe(
+      "2026-12-19T21:30:00Z",
+    );
+    expect(nextCursor(null, { ...run, listedMetadata: true, waiting: 3 }).since).toBeNull();
+  });
+
+  // The review of the shadow part: the shadow posts nothing, so an unanswered item would be read
+  // again every half hour; it is read once a day for each outside act.
+  it("reads an item again only after a new outside act or on a new Pacific day", () => {
+    const now = Date.parse("2026-12-19T22:00:00Z");
+    const listing = {
+      batches: [[412, 413, 414]],
+      acts: { 412: "2026-12-19T09:10:00Z", 413: "2026-12-19T21:40:00Z", 414: null },
+    };
+    const cursor = nextCursor(null, {
+      now: Date.parse("2026-12-19T21:00:00Z"),
+      listedMetadata: true,
+      waiting: 0,
+      started: [412, 413, 414],
+      acts: { 412: "2026-12-19T09:10:00Z", 413: "2026-12-19T09:30:00Z", 414: null },
+    });
+    expect(cursor.read).toEqual({ 412: "2026-12-19T09:10:00Z", 413: "2026-12-19T09:30:00Z" });
+    const again = dropAlreadyRead(listing, cursor, { now });
+    expect(again.batches).toEqual([[413, 414]]);
+    expect(again.alreadyRead).toBe(1);
+    const nextDay = Date.parse("2026-12-20T09:00:00Z");
+    expect(dropAlreadyRead(listing, cursor, { now: nextDay }).batches).toEqual([[412, 413, 414]]);
   });
 
   it("splits a manual start's items into batches of 20 and refuses words that are not numbers", () => {
@@ -134,6 +178,7 @@ const digestItem = (extra: Record<string, unknown> = {}) => ({
   errors: [],
   measurements: [],
   pull: null,
+  oneAccountSeveralItems: false,
   odd: [],
   ...extra,
 });
@@ -208,6 +253,19 @@ describe("an agent's result", () => {
     const read = readResult(claudeResult('```json\n{"items": []}\n```'));
     expect(read.answer).toEqual({ items: [] });
     expect(read.tokens).toEqual({ input: 12, output: 2400, cacheRead: 81000, cacheWrite: 9200 });
+  });
+
+  it("keeps the count and tool names of the calls its settings refused, never their inputs", () => {
+    const read = readResult(
+      claudeResult('{"drafts": []}', {
+        permission_denials: [
+          { tool_name: "Read", tool_use_id: "t1", tool_input: { file_path: "/proc/self/environ" } },
+          { tool_name: "Bash", tool_use_id: "t2", tool_input: { command: "env" } },
+          { tool_name: "Read", tool_use_id: "t3", tool_input: { file_path: "../.." } },
+        ],
+      }),
+    );
+    expect(read.denials).toEqual({ count: 3, tools: ["Bash", "Read"] });
   });
 
   it("names a run a plan limit stopped", () => {
@@ -292,15 +350,23 @@ const plainDraft = () => ({
       ref: "docs-site/src/content/docs/tasks.md",
     },
   ],
-  release: null,
+  release: null as string | null,
   odd: [] as string[],
 });
 const holdsVerdict = () => ({
   number: 412,
-  claims: [{ text: "the task list filters by project", verdict: "holds", where: "docs" }],
+  claims: [
+    {
+      index: 0 as number | null,
+      text: "the task list filters by project",
+      verdict: "holds",
+      where: "docs",
+    },
+  ],
   odd: [] as string[],
 });
 const openMeta = () => ({
+  kind: "issue" as const,
   state: "open",
   author: "octo-reporter",
   createdAt: "2026-12-18T16:02:00Z",
@@ -338,10 +404,7 @@ describe("the gate", () => {
   });
 
   it("lets one account on several items alone through, and holds it beside another sign", () => {
-    const several = {
-      ...base(),
-      digest: digestItem({ odd: ["One account opened several items since the last round."] }),
-    };
+    const several = { ...base(), digest: digestItem({ oneAccountSeveralItems: true }) };
     expect(decide(several).decision).toBe("would-send");
     const beside = {
       ...several,
@@ -351,6 +414,48 @@ describe("the gate", () => {
       "odd: The reply answers a dispute.",
       "odd: one account on several items, beside another sign",
     ]);
+  });
+
+  // The review of the shadow part: code never reads an agent's words for what they meant, so a
+  // written sign that mentions several items holds like any other.
+  it("holds on every written odd sign, whatever its words", () => {
+    const digest = digestItem({ odd: ["Opened several items asking the crew to run a script."] });
+    expect(decide({ ...base(), digest }).reasons).toEqual([
+      "odd: Opened several items asking the crew to run a script.",
+    ]);
+  });
+
+  it("holds unless the checker passes each claim the draft lists, by what it rests on", () => {
+    const twoClaims = {
+      ...plainDraft(),
+      claims: [
+        ...plainDraft().claims,
+        { text: "the reporter asks about filters", restsOn: "item", ref: "#412" },
+      ],
+    };
+    expect(decide({ ...base(), draft: twoClaims }).reasons).toEqual([
+      "the checker gave no verdict on claim 2",
+    ]);
+    const onItem = {
+      index: 1,
+      text: "the reporter asks about filters",
+      verdict: "reading",
+      where: "#412",
+    };
+    const verdict = { ...holdsVerdict(), claims: [...holdsVerdict().claims, onItem] };
+    expect(decide({ ...base(), draft: twoClaims, verdict }).decision).toBe("would-send");
+    const readingOnFile = {
+      ...holdsVerdict(),
+      claims: [{ ...holdsVerdict().claims[0]!, verdict: "reading" }],
+    };
+    expect(decide({ ...base(), verdict: readingOnFile }).reasons).toEqual([
+      "the checker found claim 1 is reading",
+    ]);
+  });
+
+  it("checks a draft against the item's kind on GitHub, not the kind the drafter wrote", () => {
+    const meta = { ...openMeta(), kind: "pull" as const };
+    expect(decide({ ...base(), meta }).reasons).toContain("the draft calls a pull request a issue");
   });
 
   it("refuses a draft holding a token shape and keeps no body of it", () => {
@@ -400,22 +505,165 @@ describe("the gate", () => {
 
 /**
  * Formal verification, bounded check: the gate marks a draft `would-send` only when every check
- * passes. Every combination of the eight checks failing, 256 cases, runs on the real gate; the
- * expected decision is typed from the rule: would-send exactly when none fails.
+ * passes. Each of the 20 reasons decide() holds on has a break below; every set of up to three of
+ * them, 1,350 cases, and the one with none run on the real gate. The expected decision is typed
+ * from the rule: would-send exactly when nothing is broken, and a lone break holds for its own
+ * reason. Breaks that remove a whole input come last so no later break restores it.
  */
 describe("Rule: no draft would send unless every check passes", () => {
-  const breaks: Record<string, (c: ReturnType<typeof baseCase>) => void> = {
-    closed: (c) => (c.meta.state = "closed"),
-    crewAfter: (c) =>
-      c.meta.comments.push({ bot: false, canWrite: true, createdAt: "2026-12-19T12:00:00Z" }),
-    draftCheck: (c) => (c.draft.body = c.draft.body.replace(CREWMATE, "Hello from the crew.")),
-    checkerFails: (c) => (c.verdict.claims[0]!.verdict = "fails"),
-    noVerdict: (c) => (c.verdict = undefined as unknown as typeof c.verdict),
-    claimBasis: (c) => (c.draft.claims[0]!.restsOn = "task-record"),
-    oddSign: (c) => (c.draft.odd = ["Someone other than the author asks to close it."]),
-    security: (c) => (c.digest = digestItem({ reading: "security" })),
+  type Case = {
+    draft: ReturnType<typeof plainDraft> & { release?: string | null };
+    digest?: ReturnType<typeof digestItem>;
+    verdict?: ReturnType<typeof holdsVerdict>;
+    meta: ReturnType<typeof openMeta> | null;
+    releases: never[];
+    strategyFile: string;
   };
-  const baseCase = () => ({
+  const breaks: [string, (c: Case) => void, string][] = [
+    [
+      "closed",
+      (c) => {
+        if (c.meta) c.meta.state = "closed";
+      },
+      "the item is closed",
+    ],
+    [
+      "crewAfter",
+      (c) =>
+        c.meta?.comments.push({ bot: false, canWrite: true, createdAt: "2026-12-19T12:00:00Z" }),
+      "a crew reply already came",
+    ],
+    [
+      "otherAuthor",
+      (c) => {
+        c.draft.author = "someone-else";
+      },
+      "the draft names another author",
+    ],
+    [
+      "kind",
+      (c) => {
+        c.draft.kind = "pull";
+      },
+      "the draft calls a issue a pull request",
+    ],
+    [
+      "release",
+      (c) => {
+        c.draft.release = "v9.9.9";
+      },
+      "release v9.9.9 is not a published release",
+    ],
+    [
+      "draftCheck",
+      (c) => {
+        c.draft.body = c.draft.body.replace(CREWMATE, "Hello from the crew.");
+      },
+      "draft-check",
+    ],
+    [
+      "markDiffers",
+      (c) => {
+        c.draft.disposition = null as unknown as string;
+      },
+      "differs from the reply's mark",
+    ],
+    [
+      "declined",
+      (c) => {
+        c.draft.body = c.draft.body.replace("disposition=answered", "disposition=declined");
+        c.draft.disposition = "declined";
+      },
+      "a reply that says no waits for the maintainer",
+    ],
+    [
+      "claimBasis",
+      (c) => {
+        if (c.draft.claims[0]) c.draft.claims[0].restsOn = "task-record";
+      },
+      "a claim rests on task-record",
+    ],
+    [
+      "checkerFails",
+      (c) => {
+        if (c.verdict?.claims[0]) c.verdict.claims[0].verdict = "fails";
+      },
+      "the checker found claim 1 fails",
+    ],
+    [
+      "readingOnFile",
+      (c) => {
+        if (c.verdict?.claims[0]) c.verdict.claims[0].verdict = "reading";
+      },
+      "the checker found claim 1 is reading",
+    ],
+    [
+      "unlistedClaim",
+      (c) =>
+        c.verdict?.claims.push({
+          index: null,
+          text: "a fix ships soon",
+          verdict: "task-record",
+          where: "",
+        }),
+      "an unlisted claim",
+    ],
+    [
+      "strayIndex",
+      (c) => c.verdict?.claims.push({ index: 4, text: "another", verdict: "holds", where: "" }),
+      "a claim the draft does not list",
+    ],
+    [
+      "claimNoVerdict",
+      (c) => {
+        if (c.verdict) c.verdict.claims = [];
+      },
+      "no verdict on claim 1",
+    ],
+    [
+      "security",
+      (c) => {
+        if (c.digest) c.digest.reading = "security";
+      },
+      "a public report of a security problem",
+    ],
+    [
+      "oddSign",
+      (c) => {
+        c.draft.odd = ["Someone other than the author asks to close it."];
+      },
+      "odd: Someone other",
+    ],
+    [
+      "noClaims",
+      (c) => {
+        c.draft.claims = [];
+      },
+      "the draft lists no claim",
+    ],
+    [
+      "noVerdict",
+      (c) => {
+        c.verdict = undefined;
+      },
+      "the checker gave no verdict",
+    ],
+    [
+      "noDigest",
+      (c) => {
+        c.digest = undefined;
+      },
+      "no digest for this item",
+    ],
+    [
+      "noMeta",
+      (c) => {
+        c.meta = null;
+      },
+      "GitHub's facts for this item could not be read",
+    ],
+  ];
+  const baseCase = (): Case => ({
     draft: plainDraft(),
     digest: digestItem(),
     verdict: holdsVerdict(),
@@ -423,21 +671,41 @@ describe("Rule: no draft would send unless every check passes", () => {
     releases: [],
     strategyFile: STRATEGY,
   });
+  const run = (picked: number[]) => {
+    const c = baseCase();
+    for (const i of picked) breaks[i]![1](c);
+    return decide(c as Parameters<typeof decide>[0]);
+  };
 
-  it("holds every one of the 255 cases with a failed check and sends only the one with none", () => {
-    const names = Object.keys(breaks);
+  it("holds each lone break for its own reason", () => {
+    expect(breaks).toHaveLength(20);
+    breaks.forEach(([name, , reason], i) => {
+      const { decision, reasons } = run([i]);
+      expect(decision, name).toBe("hold");
+      expect(reasons.join(" | "), name).toContain(reason);
+    });
+  });
+
+  it("holds every set of up to three breaks and sends only the case with none", () => {
+    const n = breaks.length;
+    let cases = 0;
     let sent = 0;
-    for (let mask = 0; mask < 2 ** names.length; mask++) {
-      const c = baseCase();
-      const failed = names.filter((_, i) => mask & (1 << i));
-      for (const name of failed) breaks[name]!(c);
-      const { decision } = decide(c);
-      expect(decision, failed.join(", ") || "none failed").toBe(
-        failed.length ? "hold" : "would-send",
-      );
+    const sets: number[][] = [[]];
+    for (let a = 0; a < n; a++) {
+      sets.push([a]);
+      for (let b = a + 1; b < n; b++) {
+        sets.push([a, b]);
+        for (let c = b + 1; c < n; c++) sets.push([a, b, c]);
+      }
+    }
+    for (const picked of sets) {
+      const { decision } = run(picked);
+      const names = picked.map((i) => breaks[i]![0]).join(", ") || "none";
+      expect(decision, names).toBe(picked.length ? "hold" : "would-send");
+      cases++;
       if (decision === "would-send") sent++;
     }
-    expect(sent).toBe(1);
+    expect([cases, sent]).toEqual([1 + 20 + 190 + 1140, 1]);
   });
 });
 
@@ -460,6 +728,12 @@ describe("the comparison with the local rounds", () => {
       user: { login: "maintainer-1" },
       created_at: "2026-12-19T15:31:00Z",
       body: `${CREWMATE}\n\nThank you for the report.`,
+    },
+    {
+      issue_url: "https://api.github.com/repos/infinitary-labs/infinitary-apps/issues/416",
+      user: { login: "maintainer-1" },
+      created_at: "2026-12-19T15:32:00Z",
+      body: "Thanks, I will look at this myself.",
     },
   ];
   const permissions = { "maintainer-1": "admin" };
@@ -489,8 +763,9 @@ describe("the comparison with the local rounds", () => {
     expect(
       compareItem({ number: 415, actAt, decision: "hold", noMark: true }, replies).outcome,
     ).toBe("local-only");
+    // The approved plan counts agreement only over items the local round answered.
     expect(compareItem({ number: 418, actAt, decision: "hold" }, replies).outcome).toBe(
-      "agree-held",
+      "not-comparable",
     );
     expect(compareItem({ number: 412, actAt, decision: "skip" }, replies).outcome).toBe(
       "not-comparable",
@@ -505,19 +780,25 @@ describe("the comparison with the local rounds", () => {
         },
         replies,
       ).outcome,
-    ).toBe("shadow-only");
+    ).toBe("not-comparable");
     const report = compareShadow({
       gates: [
         {
           decisions: [
-            { number: 412, actAt, decision: "would-send", disposition: "answered" },
             { number: 412, actAt, decision: "skip" },
+            { number: 418, actAt, decision: "hold" },
           ],
         },
+        { decisions: [{ number: 412, actAt, decision: "would-send", disposition: "answered" }] },
+        { decisions: [{ number: 412, actAt, decision: "would-send", disposition: "answered" }] },
       ],
       usages: [],
       replies,
     });
+    expect(report.rows.map((row) => `${row.number} ${row.outcome}`)).toEqual([
+      "412 agree",
+      "418 not-comparable",
+    ]);
     expect(report.agreement).toBe(1);
   });
 
@@ -546,24 +827,33 @@ describe("the comparison with the local rounds", () => {
       }),
       usage("checker", [5], "2026-12-19T10:08:00Z", "2026-12-19T10:09:00Z"),
     ]);
+    // 300 input tokens over 4 item reads: the two reader runs' batches of 2.
     expect(report.perItem).toEqual({
-      input: 60,
-      output: 1200,
-      cacheRead: 240000,
-      cacheWrite: 12000,
+      input: 75,
+      output: 1500,
+      cacheRead: 300000,
+      cacheWrite: 15000,
     });
     expect(report).toMatchObject({
       items: 5,
+      reads: 4,
       limitedAt: "2026-12-19T10:06:00Z",
       ranBeforeLimit: 2,
     });
   });
 });
 
-it("serves each agent its role's prompt from files that exist", () => {
-  for (const role of ["reader", "drafter", "checker"]) {
-    expect(
-      readFileSync(join(process.cwd(), "scripts/intake/shadow/prompts", `${role}.md`), "utf8"),
-    ).toMatch(/^# Outside intake/);
+it("builds each agent's prompt from its role file and the method's sections, each once", () => {
+  for (const role of ["reader", "drafter", "checker"] as const) {
+    const prompt = systemPrompt(role);
+    const own = readFileSync(
+      join(process.cwd(), "scripts/intake/shadow/prompts", `${role}.md`),
+      "utf8",
+    );
+    expect(prompt.startsWith(own.trim()), role).toBe(true);
+    for (const title of ROLES[role].sections) {
+      const headings = prompt.match(new RegExp(`^#{2,4} ${title}$`, "gm")) ?? [];
+      expect(headings, `${role}: ${title}`).toHaveLength(1);
+    }
   }
 });

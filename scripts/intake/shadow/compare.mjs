@@ -41,29 +41,54 @@ export function localReplies(comments, permissions, crewmateLine = readMethodTem
   return replies.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
 }
 
-/** One item's comparison: the shadow's decision beside the local reply to the same act. */
+/**
+ * One item's comparison: the shadow's decision beside the local reply to the same act. Only an
+ * act the local round answered is comparable ("A compare script reports, for items the local round
+ * answered, how often the two agree"); a held item the local round answered too is `local-only`.
+ */
 export function compareItem(decision, replies) {
   const local = replies.find((reply) => reply.number === decision.number && decision.actAt && Date.parse(reply.createdAt) > Date.parse(decision.actAt));
   const shadowDisposition = decision.noMark ? "none" : (decision.disposition ?? null);
+  const row = { number: decision.number, actAt: decision.actAt ?? null };
   if (decision.decision === "skip" || decision.decision === "unread" || decision.decision === "refused") {
-    return { number: decision.number, outcome: "not-comparable", shadow: decision.decision, local: local?.disposition ?? null };
+    return { ...row, outcome: "not-comparable", shadow: decision.decision, local: local?.disposition ?? null };
   }
-  if (decision.decision === "would-send") {
-    if (!local) return { number: decision.number, outcome: "shadow-only", shadow: shadowDisposition, local: null };
-    return { number: decision.number, outcome: local.disposition === shadowDisposition ? "agree" : "differ", shadow: shadowDisposition, local: local.disposition };
-  }
-  return { number: decision.number, outcome: local ? "local-only" : "agree-held", shadow: "hold", local: local?.disposition ?? null };
+  const shadow = decision.decision === "would-send" ? shadowDisposition : "hold";
+  if (!local) return { ...row, outcome: "not-comparable", shadow, local: null };
+  if (decision.decision !== "would-send") return { ...row, outcome: "local-only", shadow, local: local.disposition };
+  return { ...row, outcome: local.disposition === shadowDisposition ? "agree" : "differ", shadow, local: local.disposition };
 }
 
-/** Input, output and cached tokens per item over every usage record, and the plan limit's reach. */
+/**
+ * One decision for each item and outside act: a later run that read the same act again adds no
+ * row. A decided read wins over an unread or skipped one of the same act.
+ */
+export function oneDecisionPerAct(decisions) {
+  const undecided = new Set(["unread", "skip"]);
+  const kept = new Map();
+  for (const decision of decisions) {
+    const key = `${decision.number}@${decision.actAt ?? ""}`;
+    const before = kept.get(key);
+    if (!before || (undecided.has(before.decision) && !undecided.has(decision.decision))) kept.set(key, decision);
+  }
+  return [...kept.values()];
+}
+
+/**
+ * Input, output and cached tokens per item read over every usage record, and the plan limit's
+ * reach. An item read again in a later run is a second read that spent allowance, so the divisor
+ * is item reads (each reader run's batch), and `items` counts distinct items beside it.
+ */
 export function usageReport(usages) {
   const items = new Set();
+  let reads = 0;
   const total = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   for (const usage of usages) {
     for (const n of usage.batch ?? []) items.add(n);
+    if (usage.role === "reader") reads += (usage.batch ?? []).length;
     for (const key of Object.keys(total)) total[key] += usage.tokens?.[key] ?? 0;
   }
-  const perItem = Object.fromEntries(Object.entries(total).map(([key, value]) => [key, items.size ? Math.round(value / items.size) : 0]));
+  const perItem = Object.fromEntries(Object.entries(total).map(([key, value]) => [key, reads ? Math.round(value / reads) : 0]));
   const limited = usages.filter((u) => u.limited).sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt))[0] ?? null;
   // An item ran when its checker, the last agent of its batch, finished after starting before the
   // first stop; a checker started later shows the plan's window opened again, not how far it went.
@@ -73,18 +98,18 @@ export function usageReport(usages) {
     if (limited && Date.parse(usage.startedAt) > Date.parse(limited.startedAt)) continue;
     for (const n of usage.batch ?? []) ran.add(n);
   }
-  return { items: items.size, total, perItem, limitedAt: limited?.startedAt ?? null, ranBeforeLimit: ran.size };
+  return { items: items.size, reads, total, perItem, limitedAt: limited?.startedAt ?? null, ranBeforeLimit: ran.size };
 }
 
-/** The whole report: agreement over the items both sides could answer, per-item rows and usage. */
+/** The whole report: agreement over the acts the local round answered, per-act rows and usage. */
 export function compareShadow({ gates, usages, replies }) {
-  const rows = gates.flatMap((gate) => gate.decisions).map((decision) => compareItem(decision, replies));
+  const rows = oneDecisionPerAct(gates.flatMap((gate) => gate.decisions)).map((decision) => compareItem(decision, replies));
   const count = (outcome) => rows.filter((row) => row.outcome === outcome).length;
   const comparable = rows.length - count("not-comparable");
-  const agreed = count("agree") + count("agree-held");
+  const agreed = count("agree");
   return {
     rows,
-    counts: Object.fromEntries(["agree", "agree-held", "differ", "shadow-only", "local-only", "not-comparable"].map((o) => [o, count(o)])),
+    counts: Object.fromEntries(["agree", "differ", "local-only", "not-comparable"].map((o) => [o, count(o)])),
     agreement: comparable ? agreed / comparable : null,
     usage: usageReport(usages),
   };
@@ -104,9 +129,9 @@ function main() {
   }
   const c = report.counts;
   const share = report.agreement === null ? "none comparable" : `${Math.round(report.agreement * 100)}%`;
-  console.log(`Agreement with the local rounds: ${share} (${c.agree} same reply, ${c["agree-held"]} both held, ${c.differ} different disposition, ${c["shadow-only"]} only the shadow would send, ${c["local-only"]} only the local round sent, ${c["not-comparable"]} not comparable).`);
+  console.log(`Agreement with the local rounds, over the acts they answered: ${share} (${c.agree} same reply, ${c.differ} different disposition, ${c["local-only"]} held by the shadow but answered locally, ${c["not-comparable"]} not comparable).`);
   const u = report.usage;
-  console.log(`Tokens per item over ${u.items} items: ${u.perItem.input} input, ${u.perItem.cacheRead} cached read, ${u.perItem.cacheWrite} cache write, ${u.perItem.output} output.`);
+  console.log(`Tokens per item read over ${u.reads} reads of ${u.items} items: ${u.perItem.input} input, ${u.perItem.cacheRead} cached read, ${u.perItem.cacheWrite} cache write, ${u.perItem.output} output.`);
   console.log(u.limitedAt ? `A plan limit stopped runs at ${u.limitedAt}; ${u.ranBeforeLimit} items ran before it.` : `No plan limit stopped a run; ${u.ranBeforeLimit} items ran.`);
   for (const row of report.rows) console.log(`#${row.number}: ${row.outcome} (shadow ${row.shadow ?? "-"}, local ${row.local ?? "-"})`);
 }

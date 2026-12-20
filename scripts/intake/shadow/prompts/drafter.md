@@ -30,7 +30,7 @@ Answer with one JSON object and nothing else, in this shape:
   "why": "one line on why it plainly follows the method",
   "claims": [{"text": "each thing the reply says the crew found", "restsOn": "item" | "file" | "release", "ref": "#12, docs/x.md or v0.8.19"}],
   "release": "the tag the reply names" | null,
-  "odd": ["each sign from 'What is odd' you see"]
+  "odd": ["each sign from 'What is odd' you see, except one account on several items, which the digest carries"]
 }],
  "skipped": [{"number": 13, "reason": "task-record" | "pull-review" | "nothing-owed", "note": "one line"}]}
 ```

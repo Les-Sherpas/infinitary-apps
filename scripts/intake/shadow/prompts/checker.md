@@ -11,18 +11,18 @@ GitHub's side of intake has no task record and no access to GitHub beyond these 
 
 For each draft:
 
-1. Read its body and list every claim it makes about what the crew found, what the project does or what a release holds, including any the drafter did not list.
+1. Read its body and give a verdict on each claim in its `claims` list, naming it by its place in that list from 0 as `index`. Add each claim the body makes that the list leaves out, with `index` null.
 2. Check each claim the way "What the project does now" says: read the file it names, or find the file yourself, on this checkout's `main`, and read a release by its tag in `releases.json`. A claim holds only when the file or release still says so.
 3. A claim resting on the item passes as the reader's reading ("What the items ask or change").
 4. A claim of the crew's own work, such as a reproduction or a fix, cannot be checked here: mark it `task-record`.
-5. Name any sign from "What is odd" you see in the reply.
+5. Name any sign from "What is odd" you see in the reply, except one account on several items, which the digest carries.
 
 Answer with one JSON object and nothing else, in this shape:
 
 ```
 {"verdicts": [{
   "number": 12,
-  "claims": [{"text": "the claim", "verdict": "holds" | "fails" | "cannot-tell" | "task-record" | "reading", "where": "the file and line, or the release tag, that settles it"}],
+  "claims": [{"index": 0, "text": "the claim", "verdict": "holds" | "fails" | "cannot-tell" | "task-record" | "reading", "where": "the file and line, or the release tag, that settles it"}],
   "odd": ["each odd sign"],
   "note": "one line"
 }]}

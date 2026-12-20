@@ -1,6 +1,6 @@
 // biome-ignore lint/suspicious/noExplicitAny: drafts, digests and verdicts are the agents' JSON answers.
 type Json = any;
-export type Meta = { state: string; author: string; createdAt: string; comments: { bot: boolean; canWrite: boolean; createdAt: string }[] };
+export type Meta = { kind: "issue" | "pull"; state: string; author: string; createdAt: string; comments: { bot: boolean; canWrite: boolean; createdAt: string }[] };
 export function owesReply(meta: Meta): boolean;
 export function newestOutsideAct(meta: Meta): string;
 export function decide(input: {

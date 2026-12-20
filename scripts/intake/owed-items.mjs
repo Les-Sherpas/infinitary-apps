@@ -114,7 +114,7 @@ export function owedItems({
     const created = at(item.created_at);
     if (isClosed) {
       const after = Math.max(newestCrew ?? -Infinity, at(item.closed_at));
-      if (newestOutside !== null && newestOutside > after) follow.push({ number: item.number, key: newestOutside });
+      if (newestOutside !== null && newestOutside > after) follow.push({ number: item.number, key: newestOutside, act: newestOutside });
       else skipped.unchanged++;
       return;
     }
@@ -122,12 +122,12 @@ export function owedItems({
     // sweep, with no crew comment seen has no crew reply at all.
     const wholeHistory = sinceMs === null || created >= sinceMs || Number(item.comments ?? 0) === 0;
     if (newestCrew === null && wholeHistory) {
-      fresh.push({ number: item.number, key: created });
+      fresh.push({ number: item.number, key: created, act: Math.max(created, newestOutside ?? -Infinity) });
     } else if (newestOutside !== null && (newestCrew === null || newestOutside > newestCrew)) {
-      follow.push({ number: item.number, key: newestOutside });
+      follow.push({ number: item.number, key: newestOutside, act: newestOutside });
     } else if (item.pull_request && labels.includes(ACCEPTED_LABEL)) {
       // Its runs waiting or finishing move no time the list reads, so the read looks each round.
-      follow.push({ number: item.number, key: -Infinity });
+      follow.push({ number: item.number, key: -Infinity, act: null });
     } else {
       skipped.unchanged++;
     }
@@ -137,10 +137,13 @@ export function owedItems({
   for (const item of closed) if (!openNumbers.has(item.number)) consider(item, true);
 
   const order = (a, b) => a.key - b.key || a.number - b.number;
-  const listed = [...fresh.sort(order), ...follow.sort(order)].map((entry) => entry.number);
+  const entries = [...fresh.sort(order), ...follow.sort(order)];
+  const listed = entries.map((entry) => entry.number);
   const batches = [];
   for (let i = 0; i < listed.length; i += batchSize) batches.push(listed.slice(i, i + batchSize));
-  return { since, listed: listed.length, noReply: fresh.length, batches, skipped };
+  // `acts`: each listed item's newest outside act as an ISO time, or null where no act moves it.
+  const acts = Object.fromEntries(entries.map((e) => [e.number, e.act === null ? null : new Date(e.act).toISOString()]));
+  return { since, listed: listed.length, noReply: fresh.length, batches, skipped, acts };
 }
 
 /** One saved answer, as `infinitary-forge-axi read` prints it (TOON) or as JSON. */

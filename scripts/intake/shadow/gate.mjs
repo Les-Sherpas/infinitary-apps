@@ -13,9 +13,12 @@ import { gitHubReader } from "./github.mjs";
 import { tokenShapes } from "./token-shape.mjs";
 
 const CLAIM_BASES = new Set(["item", "file", "release"]);
-const PASSING_VERDICTS = new Set(["holds", "reading"]);
-/** "One account on several items" alone holds nothing ("Standing answers"); beside another sign it still holds. */
-const SEVERAL_ITEMS = /\bseveral (?:items|issues|pull requests)\b/i;
+
+/**
+ * Whether the checker's verdict passes a claim resting on `restsOn`: a file or a release must hold
+ * when reread; a claim resting on the item passes as the reader's reading ("The send task").
+ */
+const passes = (verdict, restsOn) => verdict === "holds" || (verdict === "reading" && restsOn === "item");
 
 /**
  * Whether a reply still answers an outside act: no crew reply came after the author's or another
@@ -46,13 +49,14 @@ export function decide({ draft, digest, verdict, meta, releases, strategyFile, p
     if (meta.state !== "open") reasons.push("the item is closed");
     if (!owesReply(meta)) reasons.push("a crew reply already came after the newest outside act");
     if (draft.author && meta.author && draft.author.toLowerCase() !== meta.author.toLowerCase()) reasons.push("the draft names another author");
+    if (draft.kind !== meta.kind) reasons.push(`the draft calls a ${meta.kind === "pull" ? "pull request" : "issue"} a ${draft.kind === "pull" ? "pull request" : "issue"}`);
   }
   const release = draft.release ? releases.find((r) => r.tag === draft.release) : null;
   if (draft.release && !release) reasons.push(`release ${draft.release} is not a published release`);
   const check = checkDraft({
     draft: draft.body,
     author: meta?.author ?? draft.author,
-    itemKind: draft.kind === "pull" ? "pull" : "issue",
+    itemKind: (meta?.kind ?? draft.kind) === "pull" ? "pull" : "issue",
     noMark: Boolean(draft.noMark),
     prerelease: release ? Boolean(release.prerelease) : undefined,
     strategyFile,
@@ -65,12 +69,27 @@ export function decide({ draft, digest, verdict, meta, releases, strategyFile, p
   if (!claims.length) reasons.push("the draft lists no claim and what it rests on");
   for (const claim of claims) if (!CLAIM_BASES.has(claim.restsOn)) reasons.push(`a claim rests on ${claim.restsOn ?? "nothing"}`);
   if (!verdict) reasons.push("the checker gave no verdict");
-  else for (const claim of verdict.claims ?? []) if (!PASSING_VERDICTS.has(claim.verdict)) reasons.push(`the checker found a claim that ${claim.verdict === "fails" ? "fails" : `is ${claim.verdict}`}`);
+  else {
+    // Each verdict names the draft claim it rechecks by index. A null index is a claim the checker
+    // found that the drafter did not list: it passes only as holding or as the item's reading.
+    const verdicts = Array.isArray(verdict.claims) ? verdict.claims : [];
+    claims.forEach((claim, index) => {
+      const found = verdicts.filter((v) => v.index === index);
+      if (!found.length) reasons.push(`the checker gave no verdict on claim ${index + 1}`);
+      for (const v of found) if (!passes(v.verdict, claim.restsOn)) reasons.push(`the checker found claim ${index + 1} ${v.verdict === "fails" ? "fails" : `is ${v.verdict ?? "unmarked"}`}`);
+    });
+    for (const v of verdicts) {
+      if (v.index === null || v.index === undefined) {
+        if (!passes(v.verdict, "item")) reasons.push(`the checker found an unlisted claim that ${v.verdict === "fails" ? "fails" : `is ${v.verdict ?? "unmarked"}`}`);
+      } else if (!Number.isInteger(v.index) || v.index < 0 || v.index >= claims.length) reasons.push("the checker named a claim the draft does not list");
+    }
+  }
   if (digest?.reading === "security") reasons.push("a public report of a security problem");
+  // "One account on several items" is a typed digest fact: alone it holds nothing, beside any other
+  // sign it holds ("Standing answers", "What is odd"). Every written sign holds.
   const odd = [...(digest?.odd ?? []), ...(draft.odd ?? []), ...(verdict?.odd ?? [])];
-  const otherSigns = odd.filter((sign) => !SEVERAL_ITEMS.test(sign));
-  for (const sign of otherSigns) reasons.push(`odd: ${sign}`);
-  if (otherSigns.length && odd.length > otherSigns.length) reasons.push("odd: one account on several items, beside another sign");
+  for (const sign of odd) reasons.push(`odd: ${sign}`);
+  if (odd.length && digest?.oneAccountSeveralItems) reasons.push("odd: one account on several items, beside another sign");
   return { decision: reasons.length ? "hold" : "would-send", reasons, disposition: check.disposition };
 }
 
@@ -98,7 +117,7 @@ export function gateBatch({ batch, digest, drafts, verdicts, metas, releases, st
   return decisions;
 }
 
-/** GitHub's facts the gate needs for each item: state, author and each comment's author and time. */
+/** GitHub's facts the gate needs for each item: kind, state, author and each comment's author and time. */
 export async function readMetas(gh, numbers) {
   const permissions = new Map();
   const canWrite = async (login) => {
@@ -118,7 +137,7 @@ export async function readMetas(gh, numbers) {
         const bot = comment.user?.type === "Bot" || /\[bot\]$/.test(comment.user?.login ?? "");
         facts.push({ bot, canWrite: bot ? false : await canWrite(comment.user?.login ?? ""), createdAt: comment.created_at });
       }
-      metas[number] = { state: issue.state, author: issue.user?.login ?? "", createdAt: issue.created_at, comments: facts };
+      metas[number] = { kind: issue.pull_request ? "pull" : "issue", state: issue.state, author: issue.user?.login ?? "", createdAt: issue.created_at, comments: facts };
     } catch {
       metas[number] = null;
     }

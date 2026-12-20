@@ -21,5 +21,6 @@ export type AgentResult = {
   tokens?: { input: number; output: number; cacheRead: number; cacheWrite: number };
   turns?: number | null;
   costUsd?: number | null;
+  denials?: { count: number; tools: string[] };
 };
 export function readResult(stdout: string): AgentResult;

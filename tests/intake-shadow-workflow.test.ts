@@ -7,9 +7,9 @@
  * the agents hold no shell, web or write tool.
  */
 
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join, normalize } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   claudeArgs,
@@ -109,6 +109,39 @@ describe("the intake shadow's workflow", () => {
       }
     }
     expect(JSON.stringify(workflow).split(TOKEN)).toHaveLength(AGENT_JOBS.length + 1);
+  });
+
+  // The review of the shadow part: the gate's sparse checkout once left out a file its scripts
+  // import, which only a run on GitHub would have shown.
+  it("checks out every file each sparse job's scripts import", () => {
+    const importsOf = (file: string): string[] =>
+      [...readFileSync(file, "utf8").matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map(
+        (m) => normalize(join(dirname(file), m[1]!)),
+      );
+    for (const [id, job] of jobs) {
+      const checkout = job.steps.find((step) => step.uses?.startsWith("actions/checkout@"));
+      const sparse = String(checkout?.with?.["sparse-checkout"] ?? "")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+      if (!sparse.length) continue;
+      const covered = (file: string) =>
+        sparse.some((entry) => file === entry || file.startsWith(`${entry}/`));
+      const scripts = job.steps.flatMap((step) =>
+        [...(step.run ?? "").matchAll(/\bnode (scripts\/\S+\.mjs)/g)].map((m) => m[1]!),
+      );
+      expect(scripts.length, id).toBeGreaterThan(0);
+      const seen = new Set<string>();
+      const queue = [...scripts];
+      while (queue.length) {
+        const file = queue.pop()!;
+        if (seen.has(file)) continue;
+        seen.add(file);
+        expect(existsSync(file), `${id}: ${file}`).toBe(true);
+        expect(covered(file), `${id} imports ${file} outside its sparse checkout`).toBe(true);
+        queue.push(...importsOf(file));
+      }
+    }
   });
 
   it("reads at most 25 batches at once, and runs one list at a time", () => {

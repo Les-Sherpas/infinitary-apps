@@ -95,6 +95,7 @@ function checkItem(item, batch) {
       kind: oneOf(m?.kind, `${field}.kind`, ["measured", "estimated"]),
     })),
     pull: kind === "pull" ? checkPull(item.pull ?? null) : null,
+    oneAccountSeveralItems: bool(item.oneAccountSeveralItems ?? false, "oneAccountSeveralItems"),
     odd: list(item.odd ?? [], "odd", (o, field) => text(o, field, 400)),
   };
 }

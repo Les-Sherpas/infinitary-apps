@@ -50,9 +50,15 @@ export const AGENT_TIMEOUT_MS = 20 * 60_000;
 export function methodSections(markdown, titles) {
   const lines = markdown.split("\n");
   const out = [];
+  const found = [];
+  // A named section inside one already carried, such as "What is odd" under "The send task", is
+  // found there and not carried twice.
+  let carriedUntil = 0;
   for (let i = 0; i < lines.length; i++) {
     const heading = lines[i].match(/^(#{2,4}) (.+)$/);
     if (!heading || !titles.includes(heading[2].trim())) continue;
+    found.push(heading[2].trim());
+    if (i < carriedUntil) continue;
     const level = heading[1].length;
     let end = i + 1;
     while (end < lines.length) {
@@ -61,8 +67,8 @@ export function methodSections(markdown, titles) {
       end++;
     }
     out.push(lines.slice(i, end).join("\n").trim());
+    carriedUntil = end;
   }
-  const found = out.map((section) => section.split("\n", 1)[0].replace(/^#+ /, ""));
   const missing = titles.filter((title) => !found.includes(title));
   if (missing.length) throw new Error(`docs/outside-intake.md has no section ${missing.join(", ")}`);
   return out.join("\n\n");
@@ -179,7 +185,11 @@ export function readResult(stdout) {
     cacheRead: usage.cache_read_input_tokens ?? 0,
     cacheWrite: usage.cache_creation_input_tokens ?? 0,
   };
-  const facts = { tokens, turns: result.num_turns ?? null, costUsd: result.total_cost_usd ?? null };
+  // Only the count and tool names of refused calls are kept: their inputs can name what a steered
+  // agent tried to read.
+  const refusedCalls = Array.isArray(result.permission_denials) ? result.permission_denials : [];
+  const denials = { count: refusedCalls.length, tools: [...new Set(refusedCalls.map((d) => String(d?.tool_name ?? "")))].sort() };
+  const facts = { tokens, turns: result.num_turns ?? null, costUsd: result.total_cost_usd ?? null, denials };
   if (result.is_error) {
     const said = String(result.result ?? result.subtype ?? "");
     return { ...facts, limited: LIMITED.test(said), error: LIMITED.test(said) ? "a plan limit stopped the run" : "Claude Code ended with an error" };
@@ -260,6 +270,7 @@ async function main() {
     tokens: read.tokens ?? null,
     turns: read.turns ?? null,
     costUsd: read.costUsd ?? null,
+    denials: read.denials ?? null,
     limited: Boolean(read.limited),
     refused: read.refused ?? null,
     error: read.error ?? null,
