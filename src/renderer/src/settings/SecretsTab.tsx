@@ -943,8 +943,7 @@ function OwnSecret({
       {always ? (
         <SecretQuestion question={always} answering={busy} onAnswer={asking.answer} first />
       ) : (
-        !question &&
-        view.alwaysAllowed !== undefined && <CrewUse entry={entry} asking={asking} />
+        !question && view.alwaysAllowed !== undefined && <CrewUse entry={entry} asking={asking} />
       )}
       {question ? (
         <SecretQuestion question={question} answering={busy} onAnswer={asking.answer} />

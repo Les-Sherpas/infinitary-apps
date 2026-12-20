@@ -162365,6 +162365,10 @@
                       "firstInPlace": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "allowedBy": {
+                        "type": "string",
+                        "const": "setting"
                       }
                     },
                     "required": [
@@ -162492,6 +162496,10 @@
               "inPlace": {
                 "type": "boolean",
                 "const": true
+              },
+              "allowedBy": {
+                "type": "string",
+                "const": "setting"
               }
             },
             "required": [

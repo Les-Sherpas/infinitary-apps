@@ -745,9 +745,10 @@ describe("A secret set to Always allowed, used on a computer that runs work", ()
       const f = await folder();
       const run = f.use("check", ["/bin/sh", "check.sh", "--always"]);
 
-      expect(
-        await there.check({ cwd: run.cwd, argv: [...run.argv], env: run.env }),
-      ).toMatchObject({ decision: "allow", allowedBy: "setting" });
+      expect(await there.check({ cwd: run.cwd, argv: [...run.argv], env: run.env })).toMatchObject({
+        decision: "allow",
+        allowedBy: "setting",
+      });
       const cards = h.cards.length;
       const answer = await there.inject(run);
       expect(answer).toMatchObject({ allowedBy: "setting" });

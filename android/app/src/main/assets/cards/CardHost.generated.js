@@ -127245,35 +127245,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsApprovalAlways() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضبط كل سر هنا على «مسموح دائمًا»: أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات`;
+        return `أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات`;
       case "de":
-        return `Setzt jedes Geheimnis hier auf „Immer erlaubt“: jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest`;
+        return `Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest`;
       case "es":
-        return `Pone cada secreto de aquí en «Siempre permitida»: cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración`;
+        return `Cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración`;
       case "fr":
-        return `Règle chaque secret ici sur « Toujours autorisée » : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages`;
+        return `N’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages`;
       case "ja":
-        return `ここにあるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで`;
+        return `どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで`;
       case "ko":
-        return `여기 있는 모든 비밀 정보를 “항상 허용”으로 설정해요. 어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지`;
+        return `어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지`;
       case "pl":
-        return `Ustawia każdy sekret tutaj na „Zawsze dozwolone”: dowolny program, dowolne zadanie, dowolny z twoich komputerów, do czasu wyłączenia w Ustawieniach`;
+        return `Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach`;
       case "pt-BR":
-        return `Coloca cada segredo daqui em “Sempre permitida”: qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes`;
+        return `Qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes`;
       case "ru":
-        return `Задаёт каждому секрету здесь «Всегда разрешено»: любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках`;
+        return `Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках`;
       case "vi":
-        return `Đặt mọi bí mật ở đây thành “Luôn cho phép”: mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi tắt trong Cài đặt`;
+        return `Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt`;
       case "zh-Hans":
-        return `将这里的每个机密设为“始终允许”：任何程序、任何任务、你的任何电脑，直到在设置中关闭`;
+        return `任何程序、任何任务、你的任何电脑，直到你在设置中关闭`;
       case "zh-Hant":
-        return `將這裡的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉`;
+        return `任何程式、任何任務、你的任何電腦，直到你在設定中關閉`;
       case "en-XA":
-        return `[Šéţš éṽéŕý šéçŕéţ ĥéŕé ţö Åļŵáýš áļļöŵéð: áñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ šŵîţçĥéð öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ ýöû šŵîţçĥ îţ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sets every secret here to Always allowed: any program, any task, any of your computers, until switched off in Settings‬`;
+        return `‮Any program, any task, any of your computers, until you switch it off in Settings‬`;
     }
-    return `Sets every secret here to Always allowed: any program, any task, any of your computers, until switched off in Settings`;
+    return `Any program, any task, any of your computers, until you switch it off in Settings`;
+  }
+  function secretsApprovalAlwaysCap() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.`;
+      case "de":
+        return `„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.`;
+      case "es":
+        return `«Permitir siempre» conviene a una clave con límite de gasto.`;
+      case "fr":
+        return `« Toujours autoriser » convient à une clé avec un plafond de dépenses.`;
+      case "ja":
+        return `「常に許可」は支出上限のあるキーに向いています。`;
+      case "ko":
+        return `“항상 허용”은 지출 한도가 있는 키에 알맞아요.`;
+      case "pl":
+        return `„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.`;
+      case "pt-BR":
+        return `“Sempre permitir” combina com uma chave com limite de gastos.`;
+      case "ru":
+        return `«Разрешать всегда» подходит для ключа с лимитом расходов.`;
+      case "vi":
+        return `“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.`;
+      case "zh-Hans":
+        return `“始终允许”适合设有支出上限的密钥。`;
+      case "zh-Hant":
+        return `「一律允許」適合設有支出上限的金鑰。`;
+      case "en-XA":
+        return `[Åļŵáýš áļļöŵ šûîţš á ķéý ŵîţĥ á šþéñðîñĝ çáþ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Always allow suits a key with a spending cap.‬`;
+    }
+    return `Always allow suits a key with a spending cap.`;
   }
   function secretsApprovalAskedApp() {
     switch (currentLanguage()) {
@@ -132321,11 +132354,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `將已勾選執行所列的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉`;
       case "en-XA":
-        return `[Šéţš éṽéŕý šéçŕéţ ţĥé ţîçķéð ŕûñš ñáɱé ţö Åļŵáýš áļļöŵéð: áñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ šŵîţçĥéð öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéţš éṽéŕý šéçŕéţ ţĥé ţîçķéð ŕûñš ñáɱé ţö Åļŵáýš áļļöŵéð: áñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ ýöû šŵîţçĥ îţ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until switched off in Settings‬`;
+        return `‮Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings‬`;
     }
-    return `Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until switched off in Settings`;
+    return `Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings`;
   }
   function secretsRowsAskedBy(input2) {
     const task = input2.task;
@@ -204296,35 +204329,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsAlwaysNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `يتيح «مسموح دائمًا» لأي برنامج يشغّله الطاقم، في أي مهمة وعلى أي حاسوب من حواسيبك، استخدامه دون بطاقة. ضع له حدًا للإنفاق لدى مزوّده.`;
+        return `يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.`;
       case "de":
-        return `„Immer erlaubt“ lässt jedes Programm, das die Crew ausführt, es in jeder Aufgabe auf jedem deiner Computer ohne Karte nutzen. Leg bei seinem Anbieter ein Ausgabenlimit dafür fest.`;
+        return `Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.`;
       case "es":
-        return `«Siempre permitida» deja que cualquier programa que ejecute la tripulación, en cualquier tarea y en cualquiera de tus computadoras, lo use sin tarjeta. Ponle un límite de gasto con su proveedor.`;
+        return `Cualquier programa que ejecute tu tripulación puede usar esta clave, en cualquiera de tus computadoras, sin tarjeta. Lo que la recibe puede guardarla o enviarla. Elige esto solo para una clave con límite de gasto en su proveedor.`;
       case "fr":
-        return `« Toujours autorisée » permet à n’importe quel programme exécuté par l’équipage, dans n’importe quelle tâche et sur n’importe lequel de vos ordinateurs, de l’utiliser sans carte. Fixez-lui un plafond de dépenses auprès de son fournisseur.`;
+        return `N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.`;
       case "ja":
-        return `「常に許可」にすると、乗組員が実行するどのプログラムも、どのタスクでも、どのコンピューターでも、カードなしで使えます。プロバイダー側で利用上限を設定しておいてください。`;
+        return `乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。`;
       case "ko":
-        return `“항상 허용”으로 두면 선원들이 실행하는 어떤 프로그램이든, 어느 작업에서든 내 어느 컴퓨터에서든 카드 없이 사용할 수 있어요. 제공자에서 지출 한도를 걸어 두세요.`;
+        return `선원들이 실행하는 어떤 프로그램이든 내 어느 컴퓨터에서든 카드 없이 이 키를 사용할 수 있어요. 받는 쪽은 그것을 보관하거나 보낼 수 있어요. 제공업체에서 지출 한도를 걸어 둔 키에만 선택하세요.`;
       case "pl":
-        return `„Zawsze dozwolone” pozwala każdemu programowi uruchamianemu przez załogę, w dowolnym zadaniu na dowolnym z twoich komputerów, używać go bez karty. Ustaw dla niego limit wydatków u jego dostawcy.`;
+        return `Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.`;
       case "pt-BR":
-        return `“Sempre permitida” deixa qualquer programa que a tripulação executa, em qualquer tarefa e em qualquer um dos seus computadores, usá-lo sem cartão. Defina um limite de gastos para ele no provedor.`;
+        return `Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.`;
       case "ru":
-        return `«Всегда разрешено» позволяет любой программе, которую запускает экипаж, в любой задаче на любом из ваших компьютеров использовать его без карточки. Задайте для него лимит расходов у его провайдера.`;
+        return `Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.`;
       case "vi":
-        return `“Luôn cho phép” cho phép mọi chương trình mà thủy thủ đoàn chạy, trong mọi tác vụ trên mọi máy tính của bạn, dùng nó mà không cần thẻ. Hãy đặt hạn mức chi tiêu cho nó tại nhà cung cấp.`;
+        return `Mọi chương trình thủy thủ đoàn của bạn chạy đều có thể dùng khóa này, trên mọi máy tính của bạn, mà không cần thẻ. Bên nhận nó có thể giữ lại hoặc gửi đi. Chỉ chọn điều này cho khóa có hạn mức chi tiêu tại nhà cung cấp.`;
       case "zh-Hans":
-        return `“始终允许”让船员运行的任何程序，在任何任务、你的任何电脑上，都能不经卡片使用它。请在其服务商处为它设置支出上限。`;
+        return `船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。`;
       case "zh-Hant":
-        return `「一律允許」讓船員執行的任何程式，在任何任務、你的任何電腦上，都能不經卡片使用它。請在其供應商處為它設定支出上限。`;
+        return `船員執行的任何程式都能在你的任何電腦上不經卡片使用這把金鑰。接收它的一方可以保留或傳送它。只為在供應商處設有支出上限的金鑰選擇此項。`;
       case "en-XA":
-        return `[Åļŵáýš áļļöŵéð ļéţš áñý þŕöĝŕáɱ ţĥé çŕéŵ ŕûñš, îñ áñý ţášķ öñ áñý öƒ ýöûŕ çöɱþûţéŕš, ûšé îţ ŵîţĥ ñö çáŕð. Ķééþ á šþéñðîñĝ çáþ öñ îţ ŵîţĥ îţš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ ýöûŕ çŕéŵ ŕûñš çáñ ûšé ţĥîš ķéý, öñ áñý öƒ ýöûŕ çöɱþûţéŕš, ŵîţĥ ñö çáŕð. Ŵĥáţ ŕéçéîṽéš îţ çáñ ķééþ öŕ šéñð îţ. Çĥööšé ţĥîš öñļý ƒöŕ á ķéý ŵîţĥ á šþéñðîñĝ çáþ áţ îţš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Always allowed lets any program the crew runs, in any task on any of your computers, use it with no card. Keep a spending cap on it with its provider.‬`;
+        return `‮Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.‬`;
     }
-    return `Always allowed lets any program the crew runs, in any task on any of your computers, use it with no card. Keep a spending cap on it with its provider.`;
+    return `Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.`;
   }
   function settingsSecretsAlwaysOffAnswer() {
     switch (currentLanguage()) {
@@ -262048,6 +262081,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAllowTask,
     secretsApprovalAllowed,
     secretsApprovalAlways,
+    secretsApprovalAlwaysCap,
     secretsApprovalAskedApp,
     secretsApprovalCannotConfirm,
     secretsApprovalCannotConfirmNoPassword,
@@ -269048,6 +269082,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAllowTask": [],
     "secretsApprovalAllowed": [],
     "secretsApprovalAlways": [],
+    "secretsApprovalAlwaysCap": [],
     "secretsApprovalAskedApp": [],
     "secretsApprovalCannotConfirm": [],
     "secretsApprovalCannotConfirmNoPassword": [],
