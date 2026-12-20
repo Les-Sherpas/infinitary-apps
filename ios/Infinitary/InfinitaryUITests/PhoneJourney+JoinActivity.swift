@@ -91,6 +91,21 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(app.buttons["close-record"])
         tab("Activity")
+        // Outside request #1316: the discarded change's Activity key opens a record that offers recovery.
+        let discarded = try await home("discarded-chart")
+        let discardedKey = try XCTUnwrap(discarded["key"] as? String)
+        let chart = app.buttons.matching(identifier: "activity-key").matching(NSPredicate(format: "label == %@", discardedKey)).firstMatch
+        XCTAssertTrue(chart.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(chart)
+        picture("discarded-activity")
+        tapOnPhone(chart)
+        XCTAssertTrue(app.staticTexts["task-record-closed"].waitForPresence(timeout: 10), app.debugDescription)
+        let again = app.buttons["start-again"]
+        XCTAssertTrue(again.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(again)
+        picture("discarded-record")
+        tapOnPhone(app.buttons["close-record"])
+        tab("Activity")
         // INF-1062, the captain: Activity runs to the foot with nothing over it, so after scrolling to its end
         // the last row is whole in the window and pressable; the message box belongs to Home.
         XCTAssertFalse(app.textFields["message-box"].exists, "Activity has no message box over it")

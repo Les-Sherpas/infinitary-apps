@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "discard-start-again",
+      "reason": "Exercise the discarded task record in phone checks and pictures without changing the app."
+    }
+  ]
+}

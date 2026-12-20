@@ -2191,6 +2191,25 @@ export async function startPhoneHome(
           };
           break;
         }
+        case "POST discarded-chart": {
+          const discarded = seedTask(core.services.tasks, {
+            id: "discarded-chart",
+            title: "Chart the outer harbour",
+            status: "idle",
+            intent: {
+              goal: "Chart the outer harbour before the storm.",
+              userWords: "chart the outer harbour before the storm",
+            },
+          });
+          core.services.tasks.close(discarded.id, {
+            status: "dropped",
+            reason: "discarded",
+            actor: "captain",
+          });
+          core.services.tasks.placement.markWorkspaceRemoved(discarded.id);
+          result = { key: discarded.key };
+          break;
+        }
         // INF-944 item 4: an Activity list longer than the screen, so scrolling it makes the tabs recede.
         case "POST long-activity": {
           for (let line = 1; line <= 30; line++)
