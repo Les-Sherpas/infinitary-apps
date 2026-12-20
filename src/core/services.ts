@@ -9,7 +9,7 @@ import type { ComputerSignIns } from "@shared/signIns";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
-import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
+import { afterDueTimers, recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
@@ -1569,20 +1569,24 @@ export async function createServices(
     supervisor,
     eventSeam,
   });
-  if (!options.paused) {
-    quota.start();
-    // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").
-    notifier.start();
-  }
+  // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").
+  if (!options.paused) notifier.start();
   const updateChecker = startHomeUpdateChecker({
     host,
     supervisor,
     policy,
   });
   // Boot recovery's idle sweep runs on a turn of its own, after the rest of
-  // the start above: the services return, and the window opens, once it has
-  // run, and the start's presentation pass waits from then.
+  // the start above, and the quota's first reading on the turn after it: the
+  // gate sweep and cards a reading moves made the first of those stretches
+  // too long on a slow processor (INF-15995). The services return, and the
+  // window opens, once both have run, and the start's held presentation pass
+  // and board push wait from then.
   await recovered;
+  if (!options.paused) {
+    await afterDueTimers();
+    quota.start();
+  }
   presentation.startEnded();
   startTimings.mark("firstmate-wiring");
   startTimings.finish();

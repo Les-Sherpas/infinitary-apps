@@ -12,6 +12,19 @@ import type { JobEnds, Told } from "./session/conversationRules";
 import { FIRSTMATE_RECIPIENT, type InboxStore, SUPERVISION_RECIPIENT } from "./storage/inboxStore";
 
 /**
+ * Settles on a turn of its own once the timers due now have run, the freeze
+ * recorder's beat among them, so the start's work after it is a stretch of
+ * the main thread apart from the work before it (`docs/freeze-recorder.md`,
+ * "At startup"). A timer alone would not do it: one set less than a beat
+ * after the last heartbeat comes due before the beat and runs first in the
+ * same turn, so this waits for that turn's immediates, which run once every
+ * due timer has.
+ */
+export function afterDueTimers(): Promise<void> {
+  return new Promise((resolve) => setTimeout(() => setImmediate(resolve), 0));
+}
+
+/**
  * Where the first mate's own job end goes. One the last quit or crash
  * stranded is status, not a decision: one feed line, never a wake (WI-13).
  * Any other wakes the agent with the `[fm-op]` wording its prompt names for
@@ -119,14 +132,10 @@ export async function recoverAtBoot(options: {
       FIRSTMATE_RECIPIENT,
     );
   }
-  // After the timers that are due: the start runs as one stretch of the
-  // main thread, and with this sweep in it that stretch comes near the
-  // freeze line on a slow processor and a record the captain's size
-  // (INF-15995). The freeze recorder's beat is a timer, but a timer set here
-  // can come due before the beat and run first in the same turn, so the
-  // sweep waits for that turn's immediates, which run once every due timer
-  // has.
-  await new Promise<void>((resolve) => setTimeout(() => setImmediate(resolve), 0));
+  // On a turn of its own: with this sweep in it, the start's one stretch of
+  // the main thread came near the freeze line on a slow processor and a
+  // record the captain's size (INF-15995).
+  await afterDueTimers();
   // The idle reconciler's boot sweep (docs/report-sort.md): a record the
   // ladder should already have acted on while the app was closed acts now,
   // from its saved clock and rung - once, never a storm, and its wakes
