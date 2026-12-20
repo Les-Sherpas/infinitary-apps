@@ -16,6 +16,7 @@ import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import { ARRIVING_FILES, HOME_ARRIVING_DIR, MOVED_AWAY_DIR } from "../homeMove/record";
 import type { HostChildSpawner } from "../host";
 import { hostPlatform } from "../platform";
+import { STANDBY_DIR, STANDBY_LAID_OUT, STANDBY_UNPLACED } from "../standby/keeper";
 import { sha256OfFile } from "../tasks/handoverFiles";
 import {
   changedRefusal,
@@ -80,6 +81,20 @@ const APP_SECRET_PLACES = [
 ];
 
 /**
+ * The same in the copy of the first mate's record a computer that runs work
+ * keeps in its work folder (`STANDBY_DIR`): the app data folder's places in
+ * each folder laid out as that data folder, and whole what holds the
+ * record's files away from their places, where a key cannot be told by its
+ * place.
+ */
+const KEPT_COPY_PLACES = [
+  ...STANDBY_LAID_OUT.flatMap((copy) =>
+    APP_SECRET_PLACES.map((name) => join(STANDBY_DIR, copy, name)),
+  ),
+  ...STANDBY_UNPLACED.map((name) => join(STANDBY_DIR, name)),
+];
+
+/**
  * The same inside the folder a computer that runs work keeps (docs/helper.md,
  * "Where it keeps its data"). Its signed-in sites are its own and those it
  * takes from a first mate that left; what an undone take found made again at
@@ -98,6 +113,7 @@ const WORK_SECRET_PLACES = [
   "task-channel",
   DISPLAY_KEY_FILE,
   "chromium",
+  ...KEPT_COPY_PLACES,
 ];
 
 /**
@@ -579,9 +595,8 @@ function privateRefusal(path: string): FileRefusal {
  * it is now, so one made since is found too.
  */
 async function reachesPlace(path: string, places: readonly string[]): Promise<boolean> {
-  const found = await Promise.all(
-    (await placesNow(places)).map((place) => stat(place).catch(() => undefined)),
-  );
+  const looked = new Map<string, Promise<Stats | undefined>>();
+  const found = await Promise.all((await placesNow(places)).map((place) => factsOf(place, looked)));
   const ids = new Set(found.flatMap((facts) => (facts ? [identityOf(facts)] : [])));
   if (ids.size === 0) return false;
   for (let at = path; ; at = dirname(at)) {
@@ -639,6 +654,28 @@ async function placesNow(places: readonly string[]): Promise<string[]> {
     }),
   );
   return each.flat();
+}
+
+/**
+ * A place's facts as it is now, or undefined when it is not there, each
+ * path asked once in `looked`. A place whose folder is not a folder there
+ * is not asked: a path reaches nothing its folder does not, and most places
+ * sit in folders a computer never had, such as the app's older data
+ * folders, so each such folder is asked once rather than every place in it.
+ */
+function factsOf(
+  place: string,
+  looked: Map<string, Promise<Stats | undefined>>,
+): Promise<Stats | undefined> {
+  let facts = looked.get(place);
+  if (!facts) {
+    const up = dirname(place);
+    const folderThere =
+      up === place ? Promise.resolve(true) : factsOf(up, looked).then((at) => !!at?.isDirectory());
+    facts = folderThere.then((there) => (there ? stat(place).catch(() => undefined) : undefined));
+    looked.set(place, facts);
+  }
+  return facts;
 }
 
 /**
