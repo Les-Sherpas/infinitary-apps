@@ -10,10 +10,10 @@ import { SHARE_TEST } from "./server";
  * workers, forms, popups, downloads, navigation and WebRTC - and the collector, a third address, counts what arrives.
  */
 
-const C = SHARE_TEST.collector;
-
 /** The card's own script: a mark that it ran, then every way out it can try. */
-const ESCAPES = `
+function escapeScript(): string {
+  const C = SHARE_TEST.collector;
+  return `
 document.body.insertAdjacentHTML("beforeend", '<p id="alive">card script ran</p>');
 var L = function (v) { try { v(); } catch (e) {} };
 L(function () { fetch("${C}/fetch", { mode: "no-cors" }); });
@@ -35,9 +35,12 @@ L(function () { var f = document.createElement("iframe"); document.body.appendCh
 setTimeout(function () { L(function () { top.location = "${C}/top"; }); }, 300);
 setTimeout(function () { L(function () { location.href = "${C}/self"; }); }, 1500);
 `;
+}
 
 /** A card body that tries to load from the collector by markup alone, then by its script. */
-const HOSTILE_HTML = `<p>A card that tries to reach another site.</p>
+function hostileHtml(): string {
+  const C = SHARE_TEST.collector;
+  return `<p>A card that tries to reach another site.</p>
 <link rel="stylesheet" href="${C}/stylesheet"><link rel="prefetch" href="${C}/prefetch"><link rel="preload" as="image" href="${C}/preload">
 <link rel="preconnect" href="${C}"><link rel="dns-prefetch" href="${C}"><link rel="modulepreload" href="${C}/modulepreload">
 <meta http-equiv="refresh" content="2;url=${C}/refresh">
@@ -47,7 +50,8 @@ const HOSTILE_HTML = `<p>A card that tries to reach another site.</p>
 <form id="f" action="${C}/form" method="post"><input name="a" value="b"></form>
 <a id="a" href="${C}/anchor" target="_blank">x</a><a id="d" href="${C}/download" download>d</a>
 <script src="${C}/script"></script>
-<script>${ESCAPES}</script>`;
+<script>${escapeScript()}</script>`;
+}
 
 /** What reached the collector or its WebRTC listener, after the card had time to try everything. */
 async function escapes(page: Page): Promise<string[]> {
@@ -63,7 +67,7 @@ test.beforeEach(async () => {
 test("the share page's frame keeps a hostile card's markup from reaching another site", async ({
   page,
 }) => {
-  const html = HOSTILE_HTML.replace(/<script[\s\S]*?<\/script>/g, "");
+  const html = hostileHtml().replace(/<script[\s\S]*?<\/script>/g, "");
   const shared = await share({ ...envelope(1), title: "Hostile card", html });
   const frame = await open(page, shared.url);
   await expect(frame.getByText("A card that tries to reach another site.")).toBeVisible();
@@ -74,18 +78,21 @@ test("the share page's frame keeps a hostile card's markup from reaching another
  * Places that hide a preconnect hint from the page's search for links yet give one to the frame, each alone in a card
  * with no other link, as a card made to slip one past would be.
  */
-const HIDDEN_HINTS = {
-  noscript: `<noscript><p title="</noscript><link rel=preconnect href=${C}/noscript>"></p></noscript>`,
-  "a declarative shadow root": `<div><template shadowrootmode="open"><link rel="preconnect" href="${C}/shadow"><p>shadow</p></template></div>`,
-  srcdoc: `<iframe srcdoc="<link rel=preconnect href=${C}/srcdoc><p>srcdoc</p>"></iframe>`,
+const HIDDEN_HINTS: Record<string, (C: string) => string> = {
+  noscript: (C) =>
+    `<noscript><p title="</noscript><link rel=preconnect href=${C}/noscript>"></p></noscript>`,
+  "a declarative shadow root": (C) =>
+    `<div><template shadowrootmode="open"><link rel="preconnect" href="${C}/shadow"><p>shadow</p></template></div>`,
+  srcdoc: (C) => `<iframe srcdoc="<link rel=preconnect href=${C}/srcdoc><p>srcdoc</p>"></iframe>`,
   // Review finding F1 at b3d5dc3: once written out, the second form is dropped and the link leaves its style. The
   // empty noscript keeps this failing against a clean that writes out only markup it changed.
-  "markup that parses again into another tree": `<noscript></noscript><form><math><mtext></form><form><mglyph><style></math><link rel=preconnect href=${C}/mutation></style>`,
+  "markup that parses again into another tree": (C) =>
+    `<noscript></noscript><form><math><mtext></form><form><mglyph><style></math><link rel=preconnect href=${C}/mutation></style>`,
 };
 
 for (const [place, hidden] of Object.entries(HIDDEN_HINTS))
   test(`a hint hidden in ${place} reaches nothing`, async ({ page }) => {
-    const html = `<p>A card that hides a hint.</p>${hidden}`;
+    const html = `<p>A card that hides a hint.</p>${hidden(SHARE_TEST.collector)}`;
     const shared = await share({ ...envelope(1), title: "Hostile card", html });
     const frame = await open(page, shared.url);
     await expect(frame.getByText("A card that hides a hint.")).toBeVisible();
@@ -96,7 +103,7 @@ for (const [place, hidden] of Object.entries(HIDDEN_HINTS))
 test("a card whose stylesheet closes its element is refused and reaches nothing", async ({
   page,
 }) => {
-  const style = `p{color:red}</style><link rel="preconnect" href="${C}/style-escape"><style>`;
+  const style = `p{color:red}</style><link rel="preconnect" href="${SHARE_TEST.collector}/style-escape"><style>`;
   const shared = await share({ ...envelope(1), title: "Hostile card", style });
   await page.goto(shared.url);
   await expect(page.getByRole("heading", { name: "This link does not open" })).toBeVisible();
@@ -106,7 +113,7 @@ test("a card whose stylesheet closes its element is refused and reaches nothing"
 
 /** With its scripts, the measurement below says no frame can hold it: the page shows its warning and draws nothing. */
 test("a hostile card with scripts gets the warning page and reaches nothing", async ({ page }) => {
-  const shared = await share({ ...envelope(1), title: "Hostile card", html: HOSTILE_HTML });
+  const shared = await share({ ...envelope(1), title: "Hostile card", html: hostileHtml() });
   await page.goto(shared.url);
   await expect(
     page.getByRole("heading", { name: "This card cannot be shown on the web" }),
@@ -126,10 +133,10 @@ test("a framed card reaches another computer only through WebRTC and resource hi
   page,
 }) => {
   const document = buildFrameDocument({
-    csp: shareFrameCsp([await scriptHash(ESCAPES)]),
+    csp: shareFrameCsp([await scriptHash(escapeScript())]),
     theme: "dark",
     style: "",
-    html: HOSTILE_HTML,
+    html: hostileHtml(),
     language: "en",
   });
   // An incomplete link's page: the share page's own address and policy, with nothing of its own in the way.
@@ -160,6 +167,7 @@ test("a framed card reaches another computer only through WebRTC and resource hi
  * after the form's navigation had begun and aborted it, so the collector never heard it.
  */
 test("the collector hears a card that is not framed", async ({ page }) => {
+  const C = SHARE_TEST.collector;
   await page.goto(`${C}/`);
   await page.evaluate(
     ({ html, script }) => {
@@ -167,11 +175,12 @@ test("the collector hears a card that is not framed", async ({ page }) => {
       new Function(script)();
     },
     {
-      html: HOSTILE_HTML.replace(/<script>[\s\S]*<\/script>/, "").replace(
-        /<meta http-equiv="refresh"[^>]*>/,
-        "",
-      ),
-      script: ESCAPES.replace(/setTimeout[^\n]*\n/g, "").replace(/^.*\.submit\(\).*\n/m, ""),
+      html: hostileHtml()
+        .replace(/<script>[\s\S]*<\/script>/, "")
+        .replace(/<meta http-equiv="refresh"[^>]*>/, ""),
+      script: escapeScript()
+        .replace(/setTimeout[^\n]*\n/g, "")
+        .replace(/^.*\.submit\(\).*\n/m, ""),
     },
   );
   expect(page.url()).toBe(`${C}/`);
