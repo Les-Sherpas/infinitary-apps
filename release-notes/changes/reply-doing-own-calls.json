@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "reply-doing-own-calls",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Fewer short pauses while a crewmate works on your reply",
+      "body": "While a crewmate works on something you replied to on its card, the thread shows what it is doing. To keep that line current, the app read the crewmate's whole task record again every time anything changed in your task list or cards, about once a second on a busy computer, and each read could pause the app for a twentieth of a second or more. It now reads the record again only when that crewmate does something, and once more a second into each command that keeps running, so the line still follows its work and the app pauses far less.",
+      "noPicture": "Nothing on screen changes; the app pauses less while a thread shows what its crewmate is doing, which a still picture cannot show.",
+      "noDocsSite": "No docs site page describes when a thread reads what its crewmate is doing.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
