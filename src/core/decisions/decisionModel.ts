@@ -511,6 +511,7 @@ export class AdaptedDecisionModel implements DecisionModel {
       signal,
       ...(named ? { named } : {}),
       ...(question.reasoned ? { reasoned: true } : {}),
+      ...(question.promptCache ? { promptCache: question.promptCache } : {}),
     });
     const usage = burnedBy(turn);
     if ("failed" in turn)
