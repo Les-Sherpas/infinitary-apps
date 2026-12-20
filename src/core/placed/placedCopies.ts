@@ -40,6 +40,7 @@ import { ARTIFACTS_FOLDER, artifactPath, OLDER_ARTIFACTS_FOLDER } from "../works
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import { git } from "../workspace/git";
+import { arrivingBranchTaken, type LandingCheck } from "../workspace/landingRehearsal";
 import { landingBranch } from "../workspace/localLand";
 import {
   defaultTaskBranch,
@@ -58,6 +59,7 @@ import {
   sourceRefFor,
   type WorktreeAcquisition,
 } from "../workspace/workspaceService";
+import { type MoveCheckInput, rehearseMoveIn } from "./placedRehearsal";
 import { sendSourceFile } from "./sourceFiles";
 import { FOLLOWS_PROJECT_ADDRESS, type WorkDevices } from "./workDevices";
 
@@ -1244,6 +1246,46 @@ export class PlacedCopies {
   }
 
   /**
+   * Where a moving task's project comes from on `deviceId`: its prepared
+   * publication remote, else the origin it was cloned from where a forge
+   * holds it; none for a project kept here only, whose commits cross in a
+   * bundle. Throws when that computer is too old to push through a fork.
+   */
+  private async movingOrigin(deviceId: string, taskId: string, repoId: string | null) {
+    const prepared = preparedPublicationRemote(this.options.tasks.get(taskId));
+    const origin =
+      prepared?.origin ??
+      (repoId
+        ? await this.originOf(repoId).then(
+            (found) => (forgeOf(found.origin).host ? found.origin : undefined),
+            () => undefined,
+          )
+        : undefined);
+    if (prepared?.pushOrigin && !this.options.devices.takesCurrentWork(deviceId))
+      throw new PreparationFailed(
+        `${this.options.deviceName(deviceId)} must be updated before it can push contributions through your fork.`,
+      );
+    return { prepared, origin };
+  }
+
+  /** A move's rehearsal on `deviceId` (`rehearseMoveIn`, placedRehearsal.ts). */
+  async rehearseMoveIn(
+    deviceId: string,
+    taskId: string,
+    input: MoveCheckInput,
+  ): Promise<LandingCheck> {
+    return rehearseMoveIn(
+      {
+        homeRepo: this.options.homeRepo,
+        movingOrigin: (repoId) => this.movingOrigin(deviceId, taskId, repoId),
+        check: (args) => this.ask(deviceId, "inf:working-copy:move-check", [args]),
+      },
+      taskId,
+      input,
+    );
+  }
+
+  /**
    * Makes the working copy of a task that moves to that computer from the
    * work packed here: a task with no project sends this Mac's workspace
    * first, as its start does; the branch's commits that computer lacks
@@ -1264,19 +1306,7 @@ export class PlacedCopies {
       // no origin that computer can clone: its commits all cross in the
       // bundle, and its repository there starts on this one's branch at the
       // commit the task's branch left it at.
-      const prepared = preparedPublicationRemote(this.options.tasks.get(taskId));
-      const origin =
-        prepared?.origin ??
-        (input.repoId
-          ? await this.originOf(input.repoId).then(
-              (found) => (forgeOf(found.origin).host ? found.origin : undefined),
-              () => undefined,
-            )
-          : undefined);
-      if (prepared?.pushOrigin && !this.options.devices.takesCurrentWork(deviceId))
-        throw new PreparationFailed(
-          `${this.options.deviceName(deviceId)} must be updated before it can push contributions through your fork.`,
-        );
+      const { prepared, origin } = await this.movingOrigin(deviceId, taskId, input.repoId);
       const seed = input.repoId ? undefined : await this.seed(deviceId, taskId);
       const base = {
         task: taskId,
@@ -1475,16 +1505,7 @@ export class PlacedCopies {
         if (record?.branch !== own)
           throw new Error("The arriving branch is not the task’s assigned branch.");
         const old = await commitOf(repoDir, to);
-        const owner = await taskOfBranch(repoDir, own);
-        // A rebuild can return to a formerly owned branch. Its pushed tip is not
-        // evidence of what the home received; only the receipt for this repository is.
-        const former = record.delivery?.formerBranches?.findLast(
-          (entry) => entry.branch === own,
-        )?.homeCopy;
-        const received =
-          record.shape?.home_copy?.sha ??
-          (former?.repoId === record.repoId ? former.sha : undefined);
-        if ((owner && owner !== taskId) || (old && !owner && old !== received))
+        if (await arrivingBranchTaken(repoDir, record, own))
           throw new Error(`The branch ${own} is taken in this project; nothing was replaced.`);
         if (old !== sha) {
           const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);

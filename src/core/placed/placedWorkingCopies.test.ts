@@ -6,6 +6,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -1082,6 +1083,79 @@ describe("a task that runs on a computer that runs work", () => {
     expect(await git(moved, ["rev-parse", "HEAD"])).toBe(tip);
     expect(existsSync(join(moved, "notes.txt"))).toBe(false);
     expect(await git(project.home, ["show", `${kept?.ref}:notes.txt`])).toBe("still thinking");
+  });
+
+  it("moves a task back to the computer it left out of reach when only the branch of the copy it left is there", async () => {
+    // Review of INF-15977 (F24): the move removes the copy it left there
+    // before it lands, branch included, so its rehearsal there refuses
+    // nothing of that copy even once a removal cut short took its folder.
+    const project = await gitProject();
+    const at = await world(() => project.forge(Buffer.from("")), {
+      runsHere: true,
+      signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
+      served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
+    });
+    const home = at.home();
+    const { repo } = await adoptHere(home.repos, project.home);
+    model([{ text: "Started on the footer." }]);
+    await at.start("t-gone", "Make the footer blue.", repo.id);
+    await expect.poll(() => home.tasks.get("t-gone")?.activity).toBe("idle");
+    const settled = async () => {
+      await expect
+        .poll(() => home.tasks.get("t-gone")?.shape?.computer_move, { timeout: 15_000 })
+        .toBeUndefined();
+    };
+    // Home and back in reach: the project's origin is a folder of this Mac, so
+    // a move there lands in the repository that began empty there
+    // (`local-<repo>`), the one the move back reads, not the clone it started in.
+    for (const to of [RUNS_ON_THIS_MAC, at.deviceId]) {
+      expect(
+        await home.supervisor.moves.requestComputerMove("t-gone", to, "captain"),
+      ).toMatchObject({ ok: true });
+      await settled();
+    }
+    const there = at.folders("t-gone").work;
+    const clone = await git(there, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+    expect(clone).toBe(realpathSync(join(at.dataDir, "repos", `local-${repo.id}`)));
+    writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
+    const tip = await commit(there, "feat: a blue footer");
+    await home.placed.bringBranchHome("t-gone");
+    // A commit only that computer holds, which the task's moved work lacks.
+    writeFileSync(join(there, "header.html"), "<header></header>\n");
+    const onlyThere = await commit(there, "feat: a header only there");
+
+    await home.drop();
+    await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
+    expect(
+      await home.supervisor.moves.requestComputerMove(
+        "t-gone",
+        RUNS_ON_THIS_MAC,
+        "captain",
+        [],
+        true,
+      ),
+    ).toMatchObject({ ok: true });
+    await settled();
+    await home.listen();
+    await expect
+      .poll(() => home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept, { timeout: 15_000 })
+      .toBeDefined();
+    const kept = home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept;
+    const branch = home.tasks.get("t-gone")?.branch ?? "";
+    // The folder went and its branch stayed, as an interrupted removal leaves it.
+    rmSync(there, { recursive: true, force: true });
+    await git(clone, ["worktree", "prune"]);
+    expect(existsSync(there)).toBe(false);
+    expect(await git(clone, ["rev-parse", "--verify", `refs/heads/${branch}`])).toBe(onlyThere);
+
+    expect(
+      await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "captain"),
+    ).toMatchObject({ ok: true });
+    await settled();
+    expect(home.tasks.get("t-gone")?.deviceId).toBe(at.deviceId);
+    expect(await git(at.folders("t-gone").work, ["rev-parse", "HEAD"])).toBe(tip);
+    expect(home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept?.removed).toBeDefined();
+    expect(await git(project.home, ["show", `${kept?.ref}:header.html`])).toBe("<header></header>");
   });
 
   it("says when this Mac brought a task's branch here even when asked while the bring is landing it", async () => {

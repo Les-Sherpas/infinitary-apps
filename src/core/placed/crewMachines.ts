@@ -10,8 +10,10 @@ import type { SaveThere } from "../orchestrator/crewUpdates";
 import type { ServedPool } from "../routing/computerPool";
 import type { PersonalVersion } from "../session/personalSet";
 import type { ModelSession, SessionFactories } from "../session/session";
+import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import type { PlacedCopy } from "./placedCopies";
+import type { MoveCheckInput } from "./placedRehearsal";
 
 /**
  * What the crew and the home's other parts read of the computers that run
@@ -100,7 +102,11 @@ export type PlacedHost = {
    * is open.
    */
   adopt(taskId: string): Promise<void>;
-  /** These tasks' computer is in reach and caught up: their lanes go on, and a waiting start may start. */
+  /**
+   * These tasks' computer is in reach and caught up: their lanes go on, a
+   * waiting start may start, and a move to or off it that waited goes on.
+   * The list is empty when only such a move waited.
+   */
   caughtUp(taskIds: readonly string[]): void;
   /**
    * The task's conversation opened here, or its reopen there at a turn's
@@ -460,6 +466,16 @@ export type CrewMachines = {
     attempt: string,
     input: { repoId: string | null; head: string; branch: string; pack: string },
   ): Promise<PlacedCopy>;
+  /**
+   * A move's rehearsal there (`PlacedCopies.rehearseMoveIn`): what making
+   * the task's working copy there would refuse, changing nothing. Undefined
+   * for a computer on a build that cannot answer it.
+   */
+  rehearseMoveIn?(
+    machine: string,
+    taskId: string,
+    input: MoveCheckInput,
+  ): Promise<LandingCheck> | undefined;
   /** Removes the copy a move off that computer left there while it was out of reach (`PlacedCopies.removeAwayCopy`). */
   removeAwayCopy?(machine: string, taskId: string): Promise<void>;
   /** Removes a working copy a move left there (`PlacedCopies.retireMoved`). */

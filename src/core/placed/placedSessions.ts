@@ -41,6 +41,7 @@ import type {
 import type { TaskRecord, TaskRetentionFields } from "../storage/taskRecords";
 import { type KeptJobs, keptJobsAt } from "../tasks/keptJobs";
 import { TaskService } from "../tasks/taskService";
+import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import {
   type AnsweredWait,
@@ -57,6 +58,7 @@ import { PlacedCopies, type PlacedCopiesOptions, type PlacedCopy } from "./place
 import { PlacedLedger } from "./placedLedger";
 import { PlacedOpens } from "./placedOpens";
 import { deleteOutside, type OutsideReach } from "./placedOutside";
+import type { MoveCheckInput } from "./placedRehearsal";
 import { PlacedRequests } from "./placedRequests";
 import { type PlacedSession, working } from "./placedSession";
 import {
@@ -120,6 +122,8 @@ const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
 /** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
+/** A move's rehearsal there (`landing-rehearsal.md`). */
+const LANDING_REHEARSAL = contractChange("landing-rehearsal");
 
 /** How long a computer with work is out of reach before the feed says so. */
 const OUT_OF_REACH_LINE_MS = 60_000;
@@ -672,6 +676,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.moveIn(machine, taskId, attempt, input);
   }
 
+  rehearseMoveIn(
+    machine: string,
+    taskId: string,
+    input: MoveCheckInput,
+  ): Promise<LandingCheck> | undefined {
+    // A computer on a build without it is moved to as before, finding out at landing.
+    if (!this.listsChange(machine, LANDING_REHEARSAL)) return undefined;
+    return this.copies.rehearseMoveIn(machine, taskId, input);
+  }
+
   removeAwayCopy(machine: string, taskId: string): Promise<void> {
     return this.copies.removeAwayCopy(machine, taskId, this.folders(machine, taskId)?.work);
   }
@@ -1063,7 +1077,14 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         text: `${this.nameOf(deviceId)} is back. Its work on ${this.projectsOf(deviceId)} caught up.`,
       });
     }
-    if (ready.length > 0) this.host?.caughtUp(ready);
+    // A move to or off this computer that its pause held while it was not in
+    // reach (`pauseBlockers`) goes on now, not at the next shared tick: the
+    // sweep `caughtUp` asks drives it.
+    const moving = this.options.tasks.listWithComputerMove().some((record) => {
+      const move = record.shape?.computer_move;
+      return move?.phase === "waiting" && (move.to === deviceId || move.from === deviceId);
+    });
+    if (ready.length > 0 || moving) this.host?.caughtUp(ready);
     this.options.reachMoved?.();
   }
 

@@ -44,6 +44,14 @@ const sourceFileSchema = z.object({
 });
 
 /**
+ * What a move's rehearsal there refuses (`inf:working-copy:move-check`):
+ * the folder its working copy goes in, its branch, its project's
+ * repository, the disk space its work needs, or an earlier conversation of
+ * the task there that is closed and not removed yet.
+ */
+export const LANDING_REFUSED_THERE = ["path", "branch", "repository", "space", "closed"] as const;
+
+/**
  * The working-copy orders a home asks a computer that runs work, spread
  * into `workOrders` (`work.ts`).
  */
@@ -481,6 +489,54 @@ export const workingCopyOrders = {
     response: z.discriminatedUnion("outcome", [
       z.object({ outcome: z.literal("need"), have: z.array(commitSchema).max(64) }),
       z.object({ outcome: z.literal("ready"), dir: z.string(), branch: z.string() }),
+    ]),
+  },
+  /**
+   * A move's rehearsal (docs/helper.md, "A move's rehearsal"): the checks
+   * `inf:working-copy:move-in` runs to make the task's working copy here,
+   * run before the computer it leaves lets anything go, changing nothing.
+   * `takes` when none refuses; `refused` with its kind and words saying what
+   * lets the move pass; `unread` with the tip of a branch of the task's
+   * name here while `head` is not here or not named, for the home to read
+   * against the commits it holds.
+   */
+  "inf:working-copy:move-check": {
+    effect: "read",
+    request: z.tuple([
+      z.object({
+        task: placedTaskIdSchema,
+        /** As `inf:working-copy:move-in` names it; a project the home keeps by its id alone. */
+        project: z
+          .union([
+            z.object({
+              origin: z.string().min(1).max(4096),
+              pushOrigin: z.string().min(1).max(4096).optional(),
+            }),
+            z.object({ local: z.string().min(1).max(64) }),
+          ])
+          .optional(),
+        /** The commit the task's work leaves at, when the home knows it before packing. */
+        head: commitSchema.optional(),
+        branch: taskBranchSchema,
+        /** The disk space the task's work needs where its working copy goes, in bytes. */
+        needBytes: z.number().int().nonnegative(),
+        /**
+         * The copy this task left here when it moved off this computer out of
+         * reach is removed before the landing (`inf:working-copy:retire`, then
+         * `inf:session:remove`): its closed conversation, folder and branch are
+         * not read.
+         */
+        leftGoes: z.literal(true).optional(),
+      }),
+    ]),
+    response: z.discriminatedUnion("outcome", [
+      z.object({ outcome: z.literal("takes") }),
+      z.object({
+        outcome: z.literal("refused"),
+        kind: z.enum(LANDING_REFUSED_THERE),
+        text: z.string().min(1).max(2000),
+      }),
+      z.object({ outcome: z.literal("unread"), branch: taskBranchSchema, tip: commitSchema }),
     ]),
   },
 } as const;

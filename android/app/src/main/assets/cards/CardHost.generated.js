@@ -61142,6 +61142,485 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its move to ${to} was cancelled; it stays on ${from}`;
   }
+  function crewmateMoveNoAnswer(input2) {
+    const computer = input2.computer;
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${computer} عمّا إذا كان يستطيع استلام المهمة (${error2}). اطلب مرة أخرى عندما يُجيب.`;
+      case "de":
+        return `${computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann (${error2}). Frag erneut, sobald es antwortet.`;
+      case "es":
+        return `${computer} no respondió si puede recibir la tarea (${error2}). Vuelve a pedirlo cuando responda.`;
+      case "fr":
+        return `${computer} n’a pas répondu s’il peut prendre la tâche (${error2}). Redemande quand il répond.`;
+      case "ja":
+        return `${computer} はタスクを受け取れるかどうか応答しませんでした（${error2}）。応答したらもう一度依頼してください。`;
+      case "ko":
+        return `${computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요(${error2}). 응답하면 다시 요청하세요.`;
+      case "pl":
+        return `Komputer ${computer} nie odpowiedział, czy może przyjąć zadanie (${error2}). Poproś ponownie, gdy odpowie.`;
+      case "pt-BR":
+        return `${computer} não respondeu se pode receber a tarefa (${error2}). Peça de novo quando responder.`;
+      case "ru":
+        return `Компьютер ${computer} не ответил, может ли он принять задачу (${error2}). Попросите снова, когда он ответит.`;
+      case "vi":
+        return `${computer} chưa trả lời liệu có nhận được tác vụ không (${error2}). Hãy yêu cầu lại khi máy trả lời.`;
+      case "zh-Hans":
+        return `${computer} 没有回答能否接收这个任务（${error2}）。等它回答后再请求一次。`;
+      case "zh-Hant":
+        return `${computer} 沒有回答能否接收這個任務（${error2}）。等它回答後再請求一次。`;
+      case "en-XA":
+        return `[${computer} ðîð ñöţ áñšŵéŕ ŵĥéţĥéŕ îţ çáñ ţáķé ţĥé ţášķ (${error2}). Åšķ áĝáîñ öñçé îţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ did not answer whether it can take the task (‬${error2}‮). Ask again once it answers.‬`;
+    }
+    return `${computer} did not answer whether it can take the task (${error2}). Ask again once it answers.`;
+  }
+  function crewmateMoveNoAnswerWaiting(input2) {
+    const computer = input2.computer;
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${computer} عمّا إذا كان يستطيع استلام المهمة (${error2}). ينتظر النقل ويسأل مرة أخرى.`;
+      case "de":
+        return `${computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann (${error2}). Der Umzug wartet und fragt erneut.`;
+      case "es":
+        return `${computer} no respondió si puede recibir la tarea (${error2}). La mudanza espera y vuelve a preguntar.`;
+      case "fr":
+        return `${computer} n’a pas répondu s’il peut prendre la tâche (${error2}). Le déplacement attend et redemande.`;
+      case "ja":
+        return `${computer} はタスクを受け取れるかどうか応答しませんでした（${error2}）。移動は待機して、もう一度確認します。`;
+      case "ko":
+        return `${computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요(${error2}). 이동은 기다렸다가 다시 확인해요.`;
+      case "pl":
+        return `Komputer ${computer} nie odpowiedział, czy może przyjąć zadanie (${error2}). Przeniesienie czeka i zapyta ponownie.`;
+      case "pt-BR":
+        return `${computer} não respondeu se pode receber a tarefa (${error2}). A mudança espera e pergunta de novo.`;
+      case "ru":
+        return `Компьютер ${computer} не ответил, может ли он принять задачу (${error2}). Перенос ждёт и спросит снова.`;
+      case "vi":
+        return `${computer} chưa trả lời liệu có nhận được tác vụ không (${error2}). Việc chuyển sẽ chờ và hỏi lại.`;
+      case "zh-Hans":
+        return `${computer} 没有回答能否接收这个任务（${error2}）。移动会等待并再次询问。`;
+      case "zh-Hant":
+        return `${computer} 沒有回答能否接收這個任務（${error2}）。移動會等待並再次詢問。`;
+      case "en-XA":
+        return `[${computer} ðîð ñöţ áñšŵéŕ ŵĥéţĥéŕ îţ çáñ ţáķé ţĥé ţášķ (${error2}). Ţĥé ɱöṽé ŵáîţš áñð ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ did not answer whether it can take the task (‬${error2}‮). The move waits and asks again.‬`;
+    }
+    return `${computer} did not answer whether it can take the task (${error2}). The move waits and asks again.`;
+  }
+  function crewmateMoveNotStarted(input2) {
+    const from = input2.from;
+    const reason = input2.reason;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ نقلها إلى ${to}: ${reason} وتبقى على ${from}.`;
+      case "de":
+        return `Ihr Umzug auf ${to} hat nicht begonnen: ${reason} Sie bleibt auf ${from}.`;
+      case "es":
+        return `Su mudanza a ${to} no empezó: ${reason} Se queda en ${from}.`;
+      case "fr":
+        return `Son déplacement vers ${to} n’a pas commencé : ${reason} Elle reste sur ${from}.`;
+      case "ja":
+        return `${to} への移動は始まりませんでした: ${reason} ${from} に残ります。`;
+      case "ko":
+        return `${to}(으)로의 이동이 시작되지 않았어요: ${reason} ${from}에 남아요.`;
+      case "pl":
+        return `Jego przeniesienie na komputer ${to} się nie zaczęło: ${reason} Zostaje na komputerze ${from}.`;
+      case "pt-BR":
+        return `A mudança para ${to} não começou: ${reason} Ela fica em ${from}.`;
+      case "ru":
+        return `Перенос задачи на компьютер ${to} не начался: ${reason} Она остаётся на компьютере ${from}.`;
+      case "vi":
+        return `Việc chuyển sang ${to} chưa bắt đầu: ${reason} Tác vụ ở lại trên ${from}.`;
+      case "zh-Hans":
+        return `它到 ${to} 的移动没有开始：${reason} 它留在 ${from}。`;
+      case "zh-Hant":
+        return `它到 ${to} 的移動沒有開始：${reason} 它留在 ${from}。`;
+      case "en-XA":
+        return `[Îţš ɱöṽé ţö ${to} ðîð ñöţ šţáŕţ: ${reason} Îţ šţáýš öñ ${from}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its move to ‬${to}‮ did not start: ‬${reason}‮ It stays on ‬${from}‮.‬`;
+    }
+    return `Its move to ${to} did not start: ${reason} It stays on ${from}.`;
+  }
+  function crewmateMoveRefusedBranchCheckedOut(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} مسحوب في نسخة عمل أخرى حيث تنتقل هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين لا تسحبه أي نسخة عمل هناك.`;
+      case "de":
+        return `Der Branch ${branch} ist dort, wohin diese Aufgabe umzieht, in einer anderen Arbeitskopie ausgecheckt, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald keine Arbeitskopie dort ihn mehr ausgecheckt hat.`;
+      case "es":
+        return `La rama ${branch} está activa en otra copia de trabajo donde se muda esta tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando ninguna copia de trabajo allí la tenga activa.`;
+      case "fr":
+        return `La branche ${branch} est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.`;
+      case "ja":
+        return `ブランチ ${branch} は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${branch} 분기가 이 작업이 옮겨 갈 곳의 다른 작업 사본에 체크아웃되어 있어서 이동은 그대로 두었어요. 그곳의 어떤 작업 사본도 체크아웃하지 않으면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} jest pobrana w innej kopii roboczej tam, dokąd przenosi się to zadanie, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy żadna kopia robocza tam jej nie pobierze.`;
+      case "pt-BR":
+        return `O branch ${branch} está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.`;
+      case "ru":
+        return `Ветка ${branch} уже выбрана в другой рабочей копии там, куда переносится задача, поэтому перенос оставил её как есть. Задача перенесётся туда, когда ни одна рабочая копия там её не выберет.`;
+      case "vi":
+        return `Nhánh ${branch} đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.`;
+      case "zh-Hans":
+        return `分支 ${branch} 在这个任务要移到的地方已被另一个工作副本检出，所以移动保持原样。等那里没有工作副本检出它后，任务就会移过去。`;
+      case "zh-Hant":
+        return `分支 ${branch} 在這個任務要移到的地方已被另一個工作副本簽出，所以移動保持原樣。等那裡沒有工作副本簽出它後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} îš çĥéçķéð öûţ îñ áñöţĥéŕ ŵöŕķîñĝ çöþý ŵĥéŕé ţĥîš ţášķ ɱöṽéš, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ñö ŵöŕķîñĝ çöþý ţĥéŕé ĥáš îţ çĥéçķéð öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.‬`;
+    }
+    return `The branch ${branch} is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.`;
+  }
+  function crewmateMoveRefusedBranchHoldsMore(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} حيث تنتقل هذه المهمة يحوي إيداعات ليست لدى هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو لا يحوي إلا إيداعات لدى المهمة.`;
+      case "de":
+        return `Der Branch ${branch} dort, wohin diese Aufgabe umzieht, enthält Commits, die diese Aufgabe nicht hat, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder nur Commits enthält, die die Aufgabe hat.`;
+      case "es":
+        return `La rama ${branch} donde se muda esta tarea tiene confirmaciones que esta tarea no tiene, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o solo tenga confirmaciones que la tarea tiene.`;
+      case "fr":
+        return `La branche ${branch} là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.`;
+      case "ja":
+        return `移動先のブランチ ${branch} にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업이 옮겨 갈 곳의 ${branch} 분기에 이 작업에 없는 커밋이 있어서 이동은 그대로 두었어요. 그 분기가 없어지거나 작업에 있는 커밋만 담으면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} tam, dokąd przenosi się to zadanie, zawiera commity, których to zadanie nie ma, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie lub będzie zawierać tylko commity zadania.`;
+      case "pt-BR":
+        return `O branch ${branch} para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.`;
+      case "ru":
+        return `В ветке ${branch} там, куда переносится задача, есть коммиты, которых у задачи нет, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет или в ней останутся только коммиты задачи.`;
+      case "vi":
+        return `Nhánh ${branch} ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.`;
+      case "zh-Hans":
+        return `这个任务要移到的地方的分支 ${branch} 含有这个任务没有的提交，所以移动保持原样。等这个分支不在了，或只含任务已有的提交后，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務要移到的地方的分支 ${branch} 含有這個任務沒有的提交，所以移動保持原樣。等這個分支不在了，或只含任務已有的提交後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} ŵĥéŕé ţĥîš ţášķ ɱöṽéš ĥöļðš çöɱɱîţš ţĥîš ţášķ ðöéš ñöţ ĥáṽé, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé öŕ ĥöļðš öñļý çöɱɱîţš ţĥé ţášķ ĥáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.‬`;
+    }
+    return `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.`;
+  }
+  function crewmateMoveRefusedBranchOtherTask(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} حيث تنتقل هذه المهمة يخص مهمة أخرى، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع.`;
+      case "de":
+        return `Der Branch ${branch} dort, wohin diese Aufgabe umzieht, gehört zu einer anderen Aufgabe, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist.`;
+      case "es":
+        return `La rama ${branch} donde se muda esta tarea pertenece a otra tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista.`;
+      case "fr":
+        return `La branche ${branch} là où cette tâche se déplace appartient à une autre tâche, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu.`;
+      case "ja":
+        return `移動先のブランチ ${branch} は別のタスクのものなので、移動はそのままにしました。そのブランチがなくなったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업이 옮겨 갈 곳의 ${branch} 분기는 다른 작업의 것이어서 이동은 그대로 두었어요. 그 분기가 없어지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} tam, dokąd przenosi się to zadanie, należy do innego zadania, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie.`;
+      case "pt-BR":
+        return `O branch ${branch} para onde esta tarefa vai pertence a outra tarefa, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir.`;
+      case "ru":
+        return `Ветка ${branch} там, куда переносится задача, принадлежит другой задаче, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет.`;
+      case "vi":
+        return `Nhánh ${branch} ở nơi tác vụ chuyển đến thuộc về một tác vụ khác, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn.`;
+      case "zh-Hans":
+        return `这个任务要移到的地方的分支 ${branch} 属于另一个任务，所以移动保持原样。等这个分支不在了，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務要移到的地方的分支 ${branch} 屬於另一個任務，所以移動保持原樣。等這個分支不在了，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} ŵĥéŕé ţĥîš ţášķ ɱöṽéš ƀéļöñĝš ţö áñöţĥéŕ ţášķ, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.‬`;
+    }
+    return `The branch ${branch} where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.`;
+  }
+  function crewmateMoveRefusedBranchTaken(input2) {
+    const branch = input2.branch;
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} مستخدم في هذا المشروع على ${computer}، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو يصبح لهذه المهمة.`;
+      case "de":
+        return `Der Branch ${branch} ist in diesem Projekt auf ${computer} vergeben, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder dieser Aufgabe gehört.`;
+      case "es":
+        return `La rama ${branch} está ocupada en este proyecto en ${computer}, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o sea de esta tarea.`;
+      case "fr":
+        return `La branche ${branch} est prise dans ce projet sur ${computer}, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou appartient à cette tâche.`;
+      case "ja":
+        return `ブランチ ${branch} は ${computer} のこのプロジェクトで使われているため、移動はそのままにしました。そのブランチがなくなるか、このタスクのものになったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${branch} 분기는 ${computer}의 이 프로젝트에서 이미 쓰이고 있어서 이동은 그대로 두었어요. 그 분기가 없어지거나 이 작업의 것이 되면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} jest zajęta w tym projekcie na komputerze ${computer}, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie lub będzie należeć do tego zadania.`;
+      case "pt-BR":
+        return `O branch ${branch} está em uso neste projeto em ${computer}, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou for desta tarefa.`;
+      case "ru":
+        return `Ветка ${branch} занята в этом проекте на компьютере ${computer}, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет или она станет веткой этой задачи.`;
+      case "vi":
+        return `Nhánh ${branch} đã được dùng trong dự án này trên ${computer}, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc thuộc về tác vụ này.`;
+      case "zh-Hans":
+        return `分支 ${branch} 在 ${computer} 上的这个项目里已被占用，所以移动保持原样。等这个分支不在了或属于这个任务后，任务就会移过去。`;
+      case "zh-Hant":
+        return `分支 ${branch} 在 ${computer} 上的這個專案裡已被占用，所以移動保持原樣。等這個分支不在了或屬於這個任務後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} îš ţáķéñ îñ ţĥîš þŕöĵéçţ öñ ${computer}, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé öŕ îš ţĥîš ţášķ'š. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ is taken in this project on ‬${computer}‮, so the move left it as it was. The task moves there once that branch is gone or is this task's.‬`;
+    }
+    return `The branch ${branch} is taken in this project on ${computer}, so the move left it as it was. The task moves there once that branch is gone or is this task's.`;
+  }
+  function crewmateMoveRefusedClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت المحادثة السابقة لهذه المهمة حيث تنتقل ولم تُحذف بعد، لذلك لا تستلم عملًا منقولًا. تنتقل المهمة إلى هناك حين تُحذف تلك المحادثة.`;
+      case "de":
+        return `Die frühere Unterhaltung dieser Aufgabe dort, wohin sie umzieht, wurde geschlossen und ist noch nicht entfernt, deshalb nimmt sie keine umgezogene Arbeit an. Die Aufgabe zieht dorthin um, sobald diese Unterhaltung entfernt ist.`;
+      case "es":
+        return `La conversación anterior de esta tarea donde se muda se cerró y aún no se ha eliminado, así que no recibe trabajo mudado. La tarea se muda allí cuando esa conversación se elimine.`;
+      case "fr":
+        return `L’ancienne conversation de cette tâche là où elle se déplace a été fermée et n’est pas encore supprimée, donc elle ne prend aucun travail déplacé. La tâche s’y déplace dès que cette conversation est supprimée.`;
+      case "ja":
+        return `移動先にあるこのタスクの以前の会話は閉じられていて、まだ削除されていないため、移動した作業を受け取りません。その会話が削除されたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 곳에 있는 이 작업의 이전 대화가 닫혔지만 아직 지워지지 않아서 옮겨 온 작업을 받지 않아요. 그 대화가 지워지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Wcześniejsza rozmowa tego zadania tam, dokąd się przenosi, została zamknięta i nie jest jeszcze usunięta, więc nie przyjmuje przeniesionej pracy. Zadanie przeniesie się tam, gdy ta rozmowa zostanie usunięta.`;
+      case "pt-BR":
+        return `A conversa anterior desta tarefa no destino foi encerrada e ainda não foi removida, então não recebe trabalho movido. A tarefa vai para lá quando essa conversa for removida.`;
+      case "ru":
+        return `Прежний разговор этой задачи там, куда она переносится, закрыт и ещё не удалён, поэтому он не принимает перенесённую работу. Задача перенесётся туда, когда этот разговор будет удалён.`;
+      case "vi":
+        return `Cuộc trò chuyện trước đây của tác vụ ở nơi nó chuyển đến đã đóng và chưa được xóa, nên không nhận công việc chuyển đến. Tác vụ chuyển đến đó khi cuộc trò chuyện đó được xóa.`;
+      case "zh-Hans":
+        return `这个任务在要移到的地方的上一个对话已关闭但尚未移除，所以不接收移来的工作。等那个对话移除后，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務在要移到的地方的上一個對話已關閉但尚未移除，所以不接收移來的工作。等那個對話移除後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥîš ţášķ'š éáŕļîéŕ çöñṽéŕšáţîöñ ŵĥéŕé îţ ɱöṽéš ŵáš çļöšéð áñð îš ñöţ ŕéɱöṽéð ýéţ, šö îţ ţáķéš ñö ɱöṽéð ŵöŕķ. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çöñṽéŕšáţîöñ îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This task's earlier conversation where it moves was closed and is not removed yet, so it takes no moved work. The task moves there once that conversation is removed.‬`;
+    }
+    return `This task's earlier conversation where it moves was closed and is not removed yet, so it takes no moved work. The task moves there once that conversation is removed.`;
+  }
+  function crewmateMoveRefusedFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد الذي تذهب إليه نسخة عمل هذه المهمة يحوي عملًا آخر، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا المجلد.`;
+      case "de":
+        return `Der Ordner, in den die Arbeitskopie dieser Aufgabe kommt, enthält andere Arbeit, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Ordner weg ist.`;
+      case "es":
+        return `La carpeta donde va la copia de trabajo de esta tarea tiene otro trabajo, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa carpeta ya no exista.`;
+      case "fr":
+        return `Le dossier où va la copie de travail de cette tâche contient un autre travail, donc le déplacement l’a laissé tel quel. La tâche s’y déplace dès que ce dossier a disparu.`;
+      case "ja":
+        return `このタスクの作業コピーを置くフォルダーに別の作業があるため、移動はそのままにしました。そのフォルダーがなくなったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업의 작업 사본이 들어갈 폴더에 다른 작업이 있어서 이동은 그대로 두었어요. 그 폴더가 없어지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Folder, do którego trafia kopia robocza tego zadania, zawiera inną pracę, więc przeniesienie zostawiło go bez zmian. Zadanie przeniesie się tam, gdy tego folderu nie będzie.`;
+      case "pt-BR":
+        return `A pasta onde fica a cópia de trabalho desta tarefa tem outro trabalho, então a mudança a deixou como estava. A tarefa vai para lá quando essa pasta sumir.`;
+      case "ru":
+        return `В папке, куда идёт рабочая копия задачи, лежит другая работа, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой папки не будет.`;
+      case "vi":
+        return `Thư mục chứa bản sao làm việc của tác vụ này có công việc khác, nên việc chuyển để nguyên thư mục đó. Tác vụ chuyển đến đó khi thư mục đó không còn.`;
+      case "zh-Hans":
+        return `这个任务的工作副本要放的文件夹里有其他工作，所以移动保持原样。等这个文件夹不在了，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務的工作副本要放的資料夾裡有其他工作，所以移動保持原樣。等這個資料夾不在了，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ ŵĥéŕé ţĥîš ţášķ'š ŵöŕķîñĝ çöþý ĝöéš ĥöļðš öţĥéŕ ŵöŕķ, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƒöļðéŕ îš ĝöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder where this task's working copy goes holds other work, so the move left it as it was. The task moves there once that folder is gone.‬`;
+    }
+    return `The folder where this task's working copy goes holds other work, so the move left it as it was. The task moves there once that folder is gone.`;
+  }
+  function crewmateMoveRefusedNoAccount(input2) {
+    const computer = input2.computer;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد على ${computer} حساب مسجّل الدخول يقدّم ${model} وبقيت له حصة. تنتقل المهمة إلى هناك حين يتوفر حساب كهذا.`;
+      case "de":
+        return `${computer} hat kein angemeldetes Konto, das ${model} mit verbleibendem Kontingent bereitstellt. Die Aufgabe zieht dorthin um, sobald eines das tut.`;
+      case "es":
+        return `${computer} no tiene ninguna cuenta con sesión iniciada que ofrezca ${model} con asignación disponible. La tarea se muda allí cuando alguna la tenga.`;
+      case "fr":
+        return `${computer} n’a aucun compte connecté qui fournit ${model} avec de l’allocation restante. La tâche s’y déplace dès qu’un compte le fait.`;
+      case "ja":
+        return `${computer} には、利用枠が残っていて ${model} を提供するサインイン済みのアカウントがありません。そのようなアカウントができたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${computer}에는 사용 한도가 남아 있고 ${model}을(를) 제공하는 로그인된 계정이 없어요. 그런 계정이 생기면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer ${computer} nie ma zalogowanego konta, które udostępnia model ${model} z pozostałym limitem. Zadanie przeniesie się tam, gdy jakieś konto to zapewni.`;
+      case "pt-BR":
+        return `${computer} não tem nenhuma conta conectada que ofereça ${model} com franquia restante. A tarefa vai para lá quando alguma tiver.`;
+      case "ru":
+        return `На компьютере ${computer} нет вошедшей учётной записи, которая даёт ${model} и у которой остался лимит. Задача перенесётся туда, когда такая появится.`;
+      case "vi":
+        return `${computer} không có tài khoản đã đăng nhập nào cung cấp ${model} mà còn hạn mức. Tác vụ chuyển đến đó khi có một tài khoản như vậy.`;
+      case "zh-Hans":
+        return `${computer} 上没有已登录、提供 ${model} 且还有额度的账户。等有这样的账户后，任务就会移过去。`;
+      case "zh-Hant":
+        return `${computer} 上沒有已登入、提供 ${model} 且還有額度的帳號。等有這樣的帳號後，任務就會移過去。`;
+      case "en-XA":
+        return `[${computer} ĥáš ñö šîĝñéð-îñ áççöûñţ ţĥáţ šéŕṽéš ${model} ŵîţĥ áļļöŵáñçé ļéƒţ. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé öñé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ has no signed-in account that serves ‬${model}‮ with allowance left. The task moves there once one does.‬`;
+    }
+    return `${computer} has no signed-in account that serves ${model} with allowance left. The task moves there once one does.`;
+  }
+  function crewmateMoveRefusedNoRepository(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد على ${computer} مستودع لعمل هذه المهمة، لذلك تعذّر نقلها.`;
+      case "de":
+        return `${computer} hat kein Repository für die Arbeit dieser Aufgabe, deshalb konnte sie nicht umziehen.`;
+      case "es":
+        return `${computer} no tiene ningún repositorio para el trabajo de esta tarea, así que no pudo mudarse.`;
+      case "fr":
+        return `${computer} n’a aucun dépôt pour le travail de cette tâche, donc elle n’a pas pu se déplacer.`;
+      case "ja":
+        return `${computer} にはこのタスクの作業用のリポジトリがないため、移動できませんでした。`;
+      case "ko":
+        return `${computer}에는 이 작업을 위한 저장소가 없어서 옮길 수 없었어요.`;
+      case "pl":
+        return `Komputer ${computer} nie ma repozytorium dla pracy tego zadania, więc nie mogło się przenieść.`;
+      case "pt-BR":
+        return `${computer} não tem repositório para o trabalho desta tarefa, então ela não pôde mudar.`;
+      case "ru":
+        return `На компьютере ${computer} нет репозитория для работы этой задачи, поэтому её не удалось перенести.`;
+      case "vi":
+        return `${computer} không có kho lưu trữ cho công việc của tác vụ này, nên không thể chuyển.`;
+      case "zh-Hans":
+        return `${computer} 上没有这个任务工作所用的仓库，所以无法移动。`;
+      case "zh-Hant":
+        return `${computer} 上沒有這個任務工作所用的存放庫，所以無法移動。`;
+      case "en-XA":
+        return `[${computer} ĥáš ñö ŕéþöšîţöŕý ƒöŕ ţĥîš ţášķ'š ŵöŕķ, šö îţ çöûļð ñöţ ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ has no repository for this task's work, so it could not move.‬`;
+    }
+    return `${computer} has no repository for this task's work, so it could not move.`;
+  }
+  function crewmateMoveRefusedOtherOrigin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ الحاسوب الذي تنتقل إليه باستنساخ للمشروع من عنوان آخر. تنتقل المهمة إلى هناك حين يُحذف هذا الاستنساخ.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, hat einen Klon des Projekts von einer anderen Adresse. Die Aufgabe zieht dorthin um, sobald dieser Klon entfernt ist.`;
+      case "es":
+        return `El ordenador al que se muda tiene un clon del proyecto desde otra dirección. La tarea se muda allí cuando ese clon se elimine.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace garde un clone du projet venant d’une autre adresse. La tâche s’y déplace dès que ce clone est supprimé.`;
+      case "ja":
+        return `移動先のコンピューターには、別のアドレスから取得したプロジェクトのクローンがあります。そのクローンが削除されたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터에 다른 주소에서 가져온 프로젝트 복제본이 있어요. 그 복제본이 지워지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, ma klon projektu z innego adresu. Zadanie przeniesie się tam, gdy ten klon zostanie usunięty.`;
+      case "pt-BR":
+        return `O computador de destino tem um clone do projeto vindo de outro endereço. A tarefa vai para lá quando esse clone for removido.`;
+      case "ru":
+        return `На компьютере, куда переносится задача, есть клон проекта с другого адреса. Задача перенесётся туда, когда этот клон будет удалён.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến giữ một bản clone của dự án từ địa chỉ khác. Tác vụ chuyển đến đó khi bản clone đó được xóa.`;
+      case "zh-Hans":
+        return `要移到的电脑保存着一个来自其他地址的项目克隆。等那个克隆移除后，任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦保存著一個來自其他位址的專案複製。等那個複製移除後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö ķééþš á çļöñé öƒ ţĥé þŕöĵéçţ ƒŕöɱ áñöţĥéŕ áððŕéšš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çļöñé îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.‬`;
+    }
+    return `The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.`;
+  }
+  function crewmateMoveRefusedSpace(input2) {
+    const free = input2.free;
+    const need = input2.need;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدى الحاسوب الذي تنتقل إليه ${free} فارغة حيث تذهب نسخة عمل المهمة، ويحتاج عمل المهمة إلى نحو ${need}. تنتقل المهمة إلى هناك حين تتوفر هذه المساحة.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, hat ${free} frei, wo die Arbeitskopie der Aufgabe hinkommt, und die Arbeit der Aufgabe braucht etwa ${need}. Die Aufgabe zieht dorthin um, sobald so viel frei ist.`;
+      case "es":
+        return `El ordenador al que se muda tiene ${free} libres donde va la copia de trabajo de la tarea, y el trabajo de la tarea necesita unos ${need}. La tarea se muda allí cuando haya ese espacio libre.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace a ${free} libres là où va la copie de travail de la tâche, et le travail de la tâche demande environ ${need}. La tâche s’y déplace dès que cet espace est libre.`;
+      case "ja":
+        return `移動先のコンピューターでは、タスクの作業コピーを置く場所の空きが ${free} で、タスクの作業には約 ${need} 必要です。それだけ空いたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터에는 작업 사본이 들어갈 곳에 ${free}가 비어 있고, 작업에는 약 ${need}가 필요해요. 그만큼 비면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, ma ${free} wolnego miejsca tam, gdzie trafia kopia robocza zadania, a praca zadania potrzebuje około ${need}. Zadanie przeniesie się tam, gdy tyle miejsca będzie wolne.`;
+      case "pt-BR":
+        return `O computador de destino tem ${free} livres onde fica a cópia de trabalho da tarefa, e o trabalho da tarefa precisa de cerca de ${need}. A tarefa vai para lá quando houver esse espaço livre.`;
+      case "ru":
+        return `На компьютере, куда переносится задача, свободно ${free} там, где будет рабочая копия, а работе задачи нужно около ${need}. Задача перенесётся туда, когда столько освободится.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến còn trống ${free} ở nơi đặt bản sao làm việc, và công việc của tác vụ cần khoảng ${need}. Tác vụ chuyển đến đó khi trống được chừng ấy.`;
+      case "zh-Hans":
+        return `要移到的电脑在放任务工作副本的地方还有 ${free} 可用空间，而任务的工作大约需要 ${need}。等空出这么多空间后，任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦在放任務工作副本的地方還有 ${free} 可用空間，而任務的工作大約需要 ${need}。等空出這麼多空間後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö ĥáš ${free} ƒŕéé ŵĥéŕé ţĥé ţášķ'š ŵöŕķîñĝ çöþý ĝöéš, áñð ţĥé ţášķ'š ŵöŕķ ñééðš áƀöûţ ${need}. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ɱûçĥ îš ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to has ‬${free}‮ free where the task's working copy goes, and the task's work needs about ‬${need}‮. The task moves there once that much is free.‬`;
+    }
+    return `The computer it moves to has ${free} free where the task's working copy goes, and the task's work needs about ${need}. The task moves there once that much is free.`;
+  }
+  function crewmateMoveRefusedUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على الحاسوب الذي تنتقل إليه الوصول إلى المشروع حيث يوجد، لذلك تعذّر عليه إنشاء نسخة عمل المهمة. تنتقل المهمة إلى هناك حين يستطيع ذلك الحاسوب جلب المشروع، كأن يسجّل الدخول حيث يوجد المشروع.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, konnte das Projekt dort, wo es liegt, nicht erreichen und deshalb die Arbeitskopie der Aufgabe nicht anlegen. Die Aufgabe zieht dorthin um, sobald dieser Computer das Projekt abrufen kann, etwa sobald er dort angemeldet ist, wo das Projekt liegt.`;
+      case "es":
+        return `El ordenador al que se muda no pudo llegar al proyecto donde está alojado, así que no pudo crear la copia de trabajo de la tarea. La tarea se muda allí cuando ese ordenador pueda obtener el proyecto, por ejemplo cuando haya iniciado sesión donde está alojado.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace n’a pas pu joindre le projet là où il est hébergé, donc il n’a pas pu créer la copie de travail de la tâche. La tâche s’y déplace dès que cet ordinateur peut récupérer le projet, par exemple une fois connecté là où le projet est hébergé.`;
+      case "ja":
+        return `移動先のコンピューターはプロジェクトの置き場所に接続できなかったため、タスクの作業コピーを作れませんでした。そのコンピューターがプロジェクトを取得できるようになったら（たとえばプロジェクトの置き場所にサインインしたら）、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터가 프로젝트가 있는 곳에 연결하지 못해서 작업 사본을 만들 수 없었어요. 그 컴퓨터가 프로젝트를 가져올 수 있게 되면(예를 들어 프로젝트가 있는 곳에 로그인하면) 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, nie mógł połączyć się z miejscem, w którym jest projekt, więc nie mógł utworzyć kopii roboczej zadania. Zadanie przeniesie się tam, gdy ten komputer będzie mógł pobrać projekt, na przykład gdy zaloguje się tam, gdzie jest projekt.`;
+      case "pt-BR":
+        return `O computador de destino não conseguiu alcançar o projeto onde ele fica, então não conseguiu criar a cópia de trabalho da tarefa. A tarefa vai para lá quando esse computador conseguir buscar o projeto, por exemplo depois de entrar na conta onde o projeto fica.`;
+      case "ru":
+        return `Компьютер, куда переносится задача, не смог связаться с местом, где лежит проект, поэтому не смог создать рабочую копию задачи. Задача перенесётся туда, когда этот компьютер сможет получить проект, например после входа туда, где лежит проект.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến không kết nối được tới nơi lưu dự án, nên không thể tạo bản sao làm việc của tác vụ. Tác vụ chuyển đến đó khi máy tính đó lấy được dự án, chẳng hạn khi đã đăng nhập ở nơi lưu dự án.`;
+      case "zh-Hans":
+        return `要移到的电脑无法连到项目所在的地方，所以无法创建任务的工作副本。等那台电脑能获取项目后（例如在项目所在的地方登录后），任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦無法連到專案所在的地方，所以無法建立任務的工作副本。等那台電腦能取得專案後（例如在專案所在的地方登入後），任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö çöûļð ñöţ ŕéáçĥ ţĥé þŕöĵéçţ ŵĥéŕé îţ ļîṽéš, šö îţ çöûļð ñöţ ɱáķé ţĥé ţášķ'š ŵöŕķîñĝ çöþý. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çöɱþûţéŕ çáñ ƒéţçĥ ţĥé þŕöĵéçţ, šûçĥ áš öñçé îţ îš šîĝñéð îñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to could not reach the project where it lives, so it could not make the task's working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.‬`;
+    }
+    return `The computer it moves to could not reach the project where it lives, so it could not make the task's working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.`;
+  }
   function crewmateMoveReviewAsksFirstmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -263572,6 +264051,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveCancelAsked,
     crewmateMoveCancelConfirmed,
     crewmateMoveCancelled,
+    crewmateMoveNoAnswer,
+    crewmateMoveNoAnswerWaiting,
+    crewmateMoveNotStarted,
+    crewmateMoveRefusedBranchCheckedOut,
+    crewmateMoveRefusedBranchHoldsMore,
+    crewmateMoveRefusedBranchOtherTask,
+    crewmateMoveRefusedBranchTaken,
+    crewmateMoveRefusedClosed,
+    crewmateMoveRefusedFolder,
+    crewmateMoveRefusedNoAccount,
+    crewmateMoveRefusedNoRepository,
+    crewmateMoveRefusedOtherOrigin,
+    crewmateMoveRefusedSpace,
+    crewmateMoveRefusedUnreachable,
     crewmateMoveReviewAsksFirstmate,
     crewmateMoveReviewReadsValidation,
     crewmateMoveSourceConfirms,
@@ -270663,6 +271156,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveCancelAsked": ["from", "to"],
     "crewmateMoveCancelConfirmed": ["computer"],
     "crewmateMoveCancelled": ["from", "to"],
+    "crewmateMoveNoAnswer": ["computer", "error"],
+    "crewmateMoveNoAnswerWaiting": ["computer", "error"],
+    "crewmateMoveNotStarted": ["from", "reason", "to"],
+    "crewmateMoveRefusedBranchCheckedOut": ["branch"],
+    "crewmateMoveRefusedBranchHoldsMore": ["branch"],
+    "crewmateMoveRefusedBranchOtherTask": ["branch"],
+    "crewmateMoveRefusedBranchTaken": ["branch", "computer"],
+    "crewmateMoveRefusedClosed": [],
+    "crewmateMoveRefusedFolder": [],
+    "crewmateMoveRefusedNoAccount": ["computer", "model"],
+    "crewmateMoveRefusedNoRepository": ["computer"],
+    "crewmateMoveRefusedOtherOrigin": [],
+    "crewmateMoveRefusedSpace": ["free", "need"],
+    "crewmateMoveRefusedUnreachable": [],
     "crewmateMoveReviewAsksFirstmate": [],
     "crewmateMoveReviewReadsValidation": [],
     "crewmateMoveSourceConfirms": ["computer"],

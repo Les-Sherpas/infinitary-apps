@@ -13,6 +13,14 @@ export const NO_PROMPT = { GIT_TERMINAL_PROMPT: "0" } as const;
 export type Cloned = { empty: boolean };
 
 /**
+ * Whether `origin` answers this computer's git now, read the way a clone
+ * first reads it and changing nothing: throws as that read would.
+ */
+export async function originAnswers(origin: string, cwd: string, timeoutMs: number): Promise<void> {
+  await git(cwd, ["ls-remote", "--symref", "--", origin, "HEAD"], { timeoutMs, env: NO_PROMPT });
+}
+
+/**
  * The one clone of a project from where it lives, on every computer
  * (docs/helper.md, "Its working copies"): a repository made at `dir` that
  * knows `origin`, its default branch read as origin declares it and

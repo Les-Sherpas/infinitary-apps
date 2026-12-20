@@ -9,8 +9,10 @@ import {
   readSync,
 } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
-import { isAbsolute, join, relative } from "node:path";
+import { dirname, isAbsolute, join, relative } from "node:path";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
+import { englishOf, said } from "@shared/i18n/said";
+import { cutText } from "@shared/textCut";
 import {
   PLACED_COPY_CHUNK_BYTES,
   placedTaskIdSchema,
@@ -20,6 +22,7 @@ import {
   worktreesDirOf,
 } from "@shared/work";
 import type { BundledRef, ReadableRef } from "@shared/workCopies";
+import type { LANDING_REFUSED_THERE } from "@shared/workCopyOrders";
 import { z } from "zod";
 import { checkKeptFile, refuseUnkeptWork } from "../computers/copies";
 import { writePiece } from "../files/pieces";
@@ -29,7 +32,7 @@ import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
 import { changeFileStats } from "../workspace/changeFileStats";
-import { cloneProject, objectFormatOf } from "../workspace/clone";
+import { cloneProject, objectFormatOf, originAnswers } from "../workspace/clone";
 import { copyKeeper } from "../workspace/copyKeeper";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 import {
@@ -39,6 +42,7 @@ import {
   renamedFrom,
   unpushedPast,
 } from "../workspace/git";
+import { diskFreeBytes, spaceWords } from "../workspace/landingRehearsal";
 import { clearOtherFormat } from "../workspace/objectFormat";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
@@ -54,6 +58,30 @@ import {
   type WorkspaceService,
   type WorkspaceServiceOptions,
 } from "../workspace/workspaceService";
+
+/** A clone's folder name here, by the origin it was cloned from. */
+function cloneKey(origin: string): string {
+  return createHash("sha256").update(origin).digest("hex").slice(0, 16);
+}
+
+/** A rehearsal's refusal, in words cut to what its answer carries. */
+function refusedThere(
+  kind: (typeof LANDING_REFUSED_THERE)[number],
+  text: string,
+): WorkOrderResponse<"inf:working-copy:move-check"> {
+  return { outcome: "refused", kind, text: cutText(text, 2000) };
+}
+
+function errorWords(caught: unknown): string {
+  return caught instanceof Error ? caught.message : String(caught);
+}
+
+/** `dir`, or its nearest folder that exists, whose disk a working copy there goes on. */
+function existingParent(dir: string): string {
+  let at = dir;
+  while (!existsSync(at) && dirname(at) !== at) at = dirname(at);
+  return at;
+}
 
 function checkPushOrigin(project: { origin: string; pushOrigin?: string } | undefined): void {
   if (project?.pushOrigin) {
@@ -112,6 +140,8 @@ export type WorkingCopiesOptions = Pick<WorkspaceServiceOptions, "pnpm" | "pool"
    * kind, so a refused clone there reads as that host's sign-in being needed.
    */
   knownHosts?: () => readonly KnownForgeHost[];
+  /** The free disk space where working copies go, in bytes; the disk's own reading unless named. */
+  freeBytes?: (dir: string) => number;
 };
 
 const branchNoteSchema = z.object({
@@ -134,6 +164,7 @@ export class WorkingCopies {
   private readonly artifactsDir: string;
   private readonly workspace: WorkspaceService;
   private readonly fetchTimeoutMs: number;
+  private readonly freeBytes: (dir: string) => number;
   /** One clone of a project at a time. */
   private readonly cloning = new Map<string, Promise<{ dir: string; cloned: boolean }>>();
   /** One change to a task's working copy at a time, in order. */
@@ -163,6 +194,7 @@ export class WorkingCopies {
     this.bundlesDir = join(dataDir, "bundles");
     this.artifactsDir = join(dataDir, "artifacts");
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS;
+    this.freeBytes = options.freeBytes ?? diskFreeBytes;
     this.workspace = copyKeeper(
       {
         worktreesDir: this.worktreesDir,
@@ -481,7 +513,7 @@ export class WorkingCopies {
    * so starts racing past the same deletion share one new clone.
    */
   private cloneOf(origin: string): Promise<{ dir: string; cloned: boolean }> {
-    const key = createHash("sha256").update(origin).digest("hex").slice(0, 16);
+    const key = cloneKey(origin);
     const known = this.cloning.get(key);
     if (known)
       return known.then(({ dir }) => {
@@ -957,6 +989,77 @@ export class WorkingCopies {
       if (files.bundle) await rm(files.bundle, { force: true });
       await rm(pack, { force: true });
       return { outcome: "ready" as const, dir, branch };
+    });
+  }
+
+  /**
+   * A move's rehearsal (`inf:working-copy:move-check`, docs/helper.md, "A
+   * move's rehearsal"): what `moveIn` would refuse here, read before the
+   * computer the task leaves lets anything go, changing nothing - no clone,
+   * repository, branch, folder or file is made or moved. A repository it
+   * would clone must answer where the project lives; one it would make
+   * empty refuses nothing. A folder of the task already here passes only as
+   * a working copy at `head`, the one `moveIn` unpacks into, unless `leftGoes`:
+   * the copy the task left here, folder or branch alone, is removed before `moveIn`.
+   */
+  rehearseMoveIn(
+    request: WorkOrderRequest<"inf:working-copy:move-check">[0],
+  ): Promise<WorkOrderResponse<"inf:working-copy:move-check">> {
+    const { task, project, head, branch, needBytes, leftGoes } = request;
+    return this.serial(task, async () => {
+      const remote = project && "origin" in project && project.pushOrigin ? project : undefined;
+      try {
+        checkPushOrigin(remote);
+      } catch (caught) {
+        return refusedThere("repository", errorWords(caught));
+      }
+      const space = existingParent(this.worktreesDir);
+      const free = this.freeBytes(space);
+      if (free < needBytes) return refusedThere("space", spaceWords(free, needBytes));
+      let repoDir: string | undefined;
+      if (!project) {
+        repoDir = existsSync(join(this.defaultWorkspaceDir, ".git"))
+          ? this.defaultWorkspaceDir
+          : undefined;
+      } else if ("origin" in project) {
+        const clone = join(this.reposDir, cloneKey(project.origin));
+        if (existsSync(clone)) {
+          const url = await git(clone, ["config", "--get-all", "remote.origin.url"]).catch(
+            () => "",
+          );
+          if (url !== project.origin)
+            return refusedThere("repository", englishOf(said("crewmateMoveRefusedOtherOrigin")));
+          repoDir = clone;
+        } else {
+          try {
+            await originAnswers(project.origin, space, this.fetchTimeoutMs);
+          } catch {
+            return refusedThere("repository", englishOf(said("crewmateMoveRefusedUnreachable")));
+          }
+        }
+      } else {
+        const local = join(this.reposDir, `local-${project.local}`);
+        repoDir = existsSync(local) ? local : undefined;
+      }
+      // The copy it left goes with its folder and branch (`retire`) before `moveIn`.
+      if (leftGoes && (this.has(task) || (await this.leftoverOf(task))))
+        return { outcome: "takes" as const };
+      if (this.has(task)) {
+        // `moveIn` unpacks only into a working copy at the moved commit.
+        const at = await git(this.dir(task), ["rev-parse", "HEAD"]).catch(() => undefined);
+        return at && (!head || at === head)
+          ? { outcome: "takes" as const }
+          : refusedThere("path", englishOf(said("crewmateMoveRefusedFolder")));
+      }
+      const read = await this.workspace.rehearseMovingWorktree(
+        checked(task),
+        repoDir,
+        head,
+        branch,
+      );
+      if (read.refused) return refusedThere(read.refused.kind, read.refused.text);
+      if (read.unread) return { outcome: "unread" as const, ...read.unread };
+      return { outcome: "takes" as const };
     });
   }
 
