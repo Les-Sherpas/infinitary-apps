@@ -5,6 +5,7 @@ import {
   homeMoveGapSchema,
   homeMoveManifestSchema,
   LOCK_HALF_KEY_CHARS,
+  MOVED_PROJECT_REMOTES,
   recordPathSchema,
   signInsMissingSchema,
 } from "./homeMove";
@@ -216,7 +217,7 @@ export const standbyHomeSchema = z.object({
         path: z.string().min(1).max(4096),
         remotes: z
           .array(z.object({ name: z.string().min(1).max(200), url: z.string().min(1).max(4096) }))
-          .max(32),
+          .max(MOVED_PROJECT_REMOTES),
       }),
     )
     .max(512),
