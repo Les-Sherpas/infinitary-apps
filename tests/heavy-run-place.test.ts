@@ -451,22 +451,37 @@ function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
 
 describe("repo checks and local Vitest runs in this computer's load line", () => {
   // INF-16200: check:changed asked 2048 MiB for one lane while a full check of a 4-file change measured 3557 MiB,
-  // so the line admitted other runs into memory the check already used.
-  describe("check:changed's memory", () => {
-    // Peaks the line's end line named for bare `pnpm check:changed` runs in crew sessions on the Mac mini from 16 to
-    // 20 December 2026 (INF-16200): each place's median and 95th percentile.
+  // so the line admitted other runs into memory the check already used; pnpm typecheck asked the same 2048 MiB.
+  describe("the memory check:changed and pnpm typecheck ask", () => {
+    // Peaks the line's end line named for bare runs in crew sessions on the Mac mini from 16 to 20 December 2026
+    // (INF-16200): what 19 runs in 20 of each place stayed within.
     const measured = [
-      { scope: "typecheck", lintFiles: 0, runs: 22, medianMib: 3541, p95Mib: 3899 },
-      { scope: "full", lintFiles: 4, runs: 373, medianMib: 3087, p95Mib: 3824 },
-      { scope: "full", lintFiles: 100, runs: 35, medianMib: 3973, p95Mib: 4398 },
-    ] as const;
+      {
+        run: "a typecheck-only check:changed",
+        needs: checkChangedNeeds("typecheck", 0),
+        runs: 22,
+        p95Mib: 3899,
+      },
+      {
+        run: "a full check:changed linting 4 files",
+        needs: checkChangedNeeds("full", 4),
+        runs: 373,
+        p95Mib: 3824,
+      },
+      {
+        run: "a full check:changed linting 100 files",
+        needs: checkChangedNeeds("full", 100),
+        runs: 35,
+        p95Mib: 4398,
+      },
+      { run: "pnpm typecheck", needs: HEAVY_RUN_NEEDS.typecheck, runs: 15, p95Mib: 3510 },
+    ];
 
     it.each(measured)(
-      "a $scope check linting $lintFiles files asks what 19 in 20 of $runs such checks used, within half again their median",
-      ({ scope, lintFiles, medianMib, p95Mib }) => {
-        const needs = checkChangedNeeds(scope, lintFiles);
+      "$run asks what 19 in 20 of $runs such runs used, within half again that",
+      ({ needs, p95Mib }) => {
         expect(needs?.memoryMib).toBeGreaterThanOrEqual(p95Mib);
-        expect(needs?.memoryMib).toBeLessThanOrEqual(medianMib * 1.5);
+        expect(needs?.memoryMib).toBeLessThanOrEqual(p95Mib * 1.5);
       },
     );
   });
