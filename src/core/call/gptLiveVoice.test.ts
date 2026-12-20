@@ -175,8 +175,7 @@ it("starts work on words the captain adds while the voice finishes what it was s
   await vi.waitFor(() => expect(heardFrom).toContain(" notes"), { timeout: 4_000 });
   session.sendResult(work[0]?.id ?? "", "Your reminder is set for tomorrow morning.", true);
   await vi.waitFor(
-    () =>
-      expect(requests()).toEqual(["Remind me tomorrow morning", "to check the release notes"]),
+    () => expect(requests()).toEqual(["Remind me tomorrow morning", "to check the release notes"]),
     { timeout: 6_000 },
   );
 }, 15_000);
@@ -285,9 +284,12 @@ it("counts a sentence the voice began over the captain's words as its answer to 
 // GPT-Live was cut off at "Got it, putting it" by the captain saying a
 // request again, and answered "On it." with no mark, a replay's own pieces.
 it("begins a sentence at a capital letter after one the captain cut off", () => {
-  const heard = conversation(
-    ["captain", " Important card, move the sign-in fix to the top of the list", 6_400, 9_200],
-  );
+  const heard = conversation([
+    "captain",
+    " Important card, move the sign-in fix to the top of the list",
+    6_400,
+    9_200,
+  ]);
   heard.take(9_200);
   for (const [who, text, start, end] of [
     ["voice", " Got", 9_400, 9_600],
