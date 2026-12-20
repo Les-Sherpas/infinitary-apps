@@ -90,6 +90,9 @@ export {
   ForgeMergeUnconfirmed,
   ForgeMovedError,
   ForgeWriteError,
+  HOST_WAIT_FIRST_MS,
+  HOST_WAIT_LONGEST_MS,
+  hostWaitAfter,
   isFullCommitId,
   isRedCheckState,
   isSignInForgeFailure,
@@ -131,6 +134,7 @@ export {
 export type { RemoteHost } from "./projects";
 export { remoteProjectsText } from "./projects";
 export { conditionalGets } from "./providers/github/conditionalGets";
+export { githubLimitOf } from "./providers/github/failures";
 export { githubApiBaseUrl } from "./providers/github/githubForge";
 export { gitlabReleaseFileCalls } from "./providers/gitlab/api";
 export { GITLAB_PRIVATE_MEDIA_REFUSAL } from "./providers/gitlab/attachments";

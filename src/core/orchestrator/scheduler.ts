@@ -11,6 +11,7 @@ import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import type { DecisionRecord } from "@shared/provenance";
 import { cutText } from "@shared/textCut";
 import { seatWords } from "../axi/appToolWords";
+import { allowanceResetOf, hostWaitAfter } from "../forge";
 import type { InboxRow } from "../storage/inboxStore";
 import type {
   CarriedNotes,
@@ -274,6 +275,18 @@ type FailedLooks = {
 };
 
 type PendingLook = { done: Promise<void>; cancel: AbortController };
+
+/**
+ * A connection its host told to wait (docs/automation.md, "When the host
+ * says to wait"): no look through it before `until`; `wait` is how long
+ * the last refusal made it wait, which the next one after it doubles.
+ */
+type Hold = { until: number; wait: number };
+
+/** One connection an integration's id stands for: a host's limit holds the sign-in, whatever the event. */
+function holdKey(found: Pick<ListenedEvent, "integration" | "connection">): string {
+  return `${found.integration}\u0000${found.connection}`;
+}
 const PROMPT_EXCERPT = 80;
 const PREVIEW_COUNT = 3;
 
@@ -349,6 +362,8 @@ export class Scheduler {
   private readonly again = new Set<string>();
   /** Each event rule's failed looks in a row, cleared by a look that answers. */
   private readonly failedLooks = new Map<string, FailedLooks>();
+  /** Each connection its host told to wait, by `holdKey`, until a look after the wait answers. */
+  private readonly holds = new Map<string, Hold>();
 
   constructor(private readonly options: SchedulerOptions) {
     const now = options.now;
@@ -597,6 +612,11 @@ export class Scheduler {
       this.failedLooks.delete(record.id);
       return;
     }
+    // No look goes through a connection before the time its host named, a
+    // look asked for at once included: GitHub warns that reading on while
+    // limited may get an app banned.
+    const held = this.holds.get(holdKey(listened));
+    if (held && this.now() < held.until) return;
     const sharing = listened.shared
       ? ((listeners ?? this.listenersByEvent(reading)).get(listenerKey(record.spec)) ?? 1)
       : 1;
@@ -605,7 +625,7 @@ export class Scheduler {
     if (!now && last !== undefined && this.ticks - last < found.every) return;
     this.looked.set(record.id, this.ticks);
     const cancel = new AbortController();
-    const done = this.look(record, found, cancel.signal, reading)
+    const done = this.look(record, found, cancel.signal, reading, held)
       .catch((error: unknown) =>
         console.warn(
           `[automation] ${record.id} could not look at ${found.name}: ${error instanceof Error ? error.message : String(error)}`,
@@ -667,6 +687,24 @@ export class Scheduler {
       this.options.events?.find(record.spec.integration, record.spec.event)?.atOnce
     )
       this.listen(record, true);
+  }
+
+  /**
+   * The host refused a look for its rate limit (`ForgeAllowanceSpent`):
+   * every rule looking through that connection waits until the time it
+   * named, or until a wait from now that starts at a minute and doubles
+   * each time a look sent after a wait is refused again (`hostWaitAfter`),
+   * even when another look sent with it answered first and ended the hold.
+   * A look sent before the kept hold began, such as another rule's in the
+   * same tick, tells nothing new, so it doubles nothing.
+   */
+  private holdAfter(found: ListenedEvent, started: Hold | undefined, error: unknown): void {
+    const resetAt = allowanceResetOf(error);
+    if (resetAt === undefined) return;
+    const key = holdKey(found);
+    const kept = this.holds.get(key);
+    const wait = kept !== undefined && kept !== started ? kept.wait : hostWaitAfter(started?.wait);
+    this.holds.set(key, { wait, until: Math.max(kept?.until ?? 0, resetAt, this.now() + wait) });
   }
 
   /**
@@ -764,6 +802,8 @@ export class Scheduler {
     found: ListenedEvent,
     signal: AbortSignal,
     reading?: EventReading,
+    /** The connection's hold when this look was sent, which has ended. */
+    started?: Hold,
   ): Promise<void> {
     const events = this.options.events;
     if (!events || record.spec.kind !== "event") return;
@@ -789,9 +829,13 @@ export class Scheduler {
         record.task ? undefined : (record.projectId ?? null),
       );
     } catch (error: unknown) {
+      this.holdAfter(found, started, error);
       if (unchanged()) this.lookFailed(record, found, error);
       return;
     }
+    // The host answered a look sent after its wait: the connection's hold
+    // ends. A hold another look set while this one was out stands.
+    if (this.holds.get(holdKey(found)) === started) this.holds.delete(holdKey(found));
     let current = unchanged();
     if (!current) return;
     this.failedLooks.delete(record.id);
