@@ -189,10 +189,10 @@ describe("the input gate", () => {
     expect(result.status).toBe(200);
     expect(result.body.toString("utf8")).toBe(answer.body);
     expect(api.seen).toHaveLength(1);
-    expect(api.seen[0].url).toBe("/v1/messages?beta=true");
-    expect(api.seen[0].body.equals(body)).toBe(true);
+    expect(api.seen[0]?.url).toBe("/v1/messages?beta=true");
+    expect(api.seen[0]?.body.equals(body)).toBe(true);
     for (const [name, value] of Object.entries(headers))
-      expect(api.seen[0].headers[name]).toBe(value);
+      expect(api.seen[0]?.headers[name]).toBe(value);
     expect(gate.requests()).toEqual([
       {
         n: 1,

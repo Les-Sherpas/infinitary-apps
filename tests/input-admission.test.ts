@@ -38,6 +38,12 @@ function product<T>(choices: readonly T[], length: number): T[][] {
   return product(choices, length - 1).flatMap((rest) => choices.map((choice) => [...rest, choice]));
 }
 
+function at<T>(items: readonly T[], index: number): T {
+  const item = items[index];
+  if (item === undefined) throw new Error(`no item at ${index}`);
+  return item;
+}
+
 /** A reading of `total` tokens spread over all three counters, so each one has to be counted. */
 function usageOf(total: number): InputUsage {
   const fresh = Math.floor(total / 3);
@@ -67,7 +73,7 @@ describe("the input gate's admission", () => {
           let refusedEarlier = false;
           const where = () => `order ${JSON.stringify(order)}, bounds ${sizes}, ends ${ends}`;
           for (const event of order) {
-            const bound = sizes[event.request];
+            const bound = at(sizes, event.request);
             if (event.step === "start") {
               const fits =
                 counted + [...running.values()].reduce((a, b) => a + b, 0) + bound <= ceiling;
@@ -87,7 +93,7 @@ describe("the input gate's admission", () => {
             } else {
               const id = ids.get(event.request);
               if (id === undefined) continue;
-              const outcome = ends[event.request];
+              const outcome = at(ends, event.request);
               const settlement: Settlement =
                 outcome === "full"
                   ? { kind: "usage", usage: usageOf(bound) }

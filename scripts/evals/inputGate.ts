@@ -79,7 +79,13 @@ export type GateRequest = {
 
 export type InputGate = {
   /** The environment a client needs to go through the gate; it replaces any proxy the person set. */
-  env: Readonly<Record<string, string>>;
+  env: Readonly<{
+    HTTPS_PROXY: string;
+    https_proxy: string;
+    NO_PROXY: string;
+    no_proxy: string;
+    NODE_EXTRA_CA_CERTS: string;
+  }>;
   totals(): AdmissionTotals;
   requests(): readonly GateRequest[];
   /** Hosts other than the API a client connected to through the gate, and whether each was refused. */
@@ -358,8 +364,9 @@ function isErrorBody(answer: Buffer, headers: IncomingHttpHeaders): boolean {
 
 function splitTarget(target: string): [string, number] | [undefined, undefined] {
   const match = /^\[?([^\]]+?)\]?:(\d+)$/.exec(target);
-  if (!match) return [undefined, undefined];
-  return [match[1], Number(match[2])];
+  const [, host, port] = match ?? [];
+  if (host === undefined || port === undefined) return [undefined, undefined];
+  return [host, Number(port)];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
