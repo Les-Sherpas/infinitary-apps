@@ -293,6 +293,8 @@ describe("the release order between the phone and the desktop app", () => {
           resolve: { result: "success", outputs: { mode } },
           lane: { result: "success" },
           bundle: { result: "success" },
+          launch: { result: "success" },
+          upload: { result: "success" },
           internal: { result: "success" },
         },
       });

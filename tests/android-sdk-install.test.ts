@@ -106,3 +106,22 @@ it("installs the emulator action's packages before the action runs, whenever it 
     `system-images;android-${level};${action?.with?.target};${action?.with?.arch}`,
   );
 });
+
+it("installs the same packages before the release launch check's emulator starts", () => {
+  const { jobs } = loadYamlFile(".github/workflows/android-release-launch.yml") as {
+    jobs: { launch: { steps: Step[] } };
+  };
+  const steps = jobs.launch.steps;
+  const install = steps.findIndex((step) => step.run === "node scripts/android-sdk-install.ts");
+  const emulator = steps.findIndex((step) => step.id === "emulator");
+  const action = steps[emulator];
+
+  expect(install).toBeGreaterThan(-1);
+  expect(install).toBeLessThan(emulator);
+  expect(steps[install]?.if).toBe(action?.if);
+  expect(action?.uses).toBe(EMULATOR_ACTION);
+  const level = action?.with?.["api-level"];
+  expect(EMULATOR_PACKAGES).toContain(
+    `system-images;android-${level};${action?.with?.target};${action?.with?.arch}`,
+  );
+});
