@@ -191,6 +191,7 @@ export class ComputerMoveEligibility {
       !record.branch &&
       !record.sessionFile
     )
+      // i18n-exempt: a refusal served to the first mate; the window offers no Move for a task that has not started
       return () =>
         `${handle()} has not started, so it starts where its Runs on says; change that with ${seatTool("update_task")} runs_on.`;
     if (record.kind !== "work" || record.status !== "active" || TaskService.isClosed(record))

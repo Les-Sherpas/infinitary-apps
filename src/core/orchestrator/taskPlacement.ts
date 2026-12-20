@@ -575,7 +575,8 @@ export class TaskPlacement {
         : `on ${HERE.this}`;
       return record.status !== "open" || this.started(record)
         ? `${handle} has started, so it finishes where it started, ${where}.`
-        : `${handle} keeps the computer its last start chose, so it starts ${where}.`;
+        : // i18n-exempt: part of runsOnRefusal, served only to the first mate's update_task
+          `${handle} keeps the computer its last start chose, so it starts ${where}.`;
     }
     return ask === null ? undefined : this.placeRefusal(handle, record, ask);
   }
