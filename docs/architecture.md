@@ -350,6 +350,8 @@ Each task branch carries the git setting `branch.<name>.infinitaryTask=<task id>
 Marking and unmarking take their turn in the repository's queue for its shared git files (`withWorktreeFiles` in `src/core/workspace/git.ts`), since git refuses a second writer of `.git/config` at once instead of waiting, and several tasks arriving at one computer together mark their branches together.
 It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept, and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached, pristine checkout of that repository; anything else is retired, never reused.
+A slot keeps its commit on a ref of that checkout's own, `refs/worktree/infinitary/handed-over`, from its move to the task's path until the task's branch switch, so a quit between the two leaves a copy whose switch loses nothing.
+A start that finds a copy at its task's path not on the task's branch switches it as it would a slot when it is detached, holds nothing but dependency trees, has no git operation waiting to be finished and sits on a commit a ref holds; any other copy there is refused and left as it was (`copyToTakeBack` in `src/core/workspace/worktreePool.ts`).
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
 
 ### A task's branch
