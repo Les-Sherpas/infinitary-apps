@@ -400,15 +400,18 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
   // nothing, and its ask-user record then returns nothing until the captain
   // answers. Bounded: every sequence of up to three events over a report
   // call, a needs_firstmate report, closing words and the reviewer's
-  // verdict with a new finding or the same one (only while it reads a
-  // returned answer), each from a fresh review at an unchanged version.
+  // verdict with a new finding or every finding sent so far (only while it
+  // reads a returned answer), and of four over a call and both verdicts,
+  // each from a fresh review at an unchanged version.
   const EVENTS: Event[] = ["call", "ask", "closing", "newFinding", "sameFinding"];
-  const sequences = (length: number): Event[][] =>
+  // Four events over a report call and both verdicts reach the same finding
+  // after a new one, so a refusal that reads only the last verdict fails.
+  const FOUR: Event[] = ["call", "newFinding", "sameFinding"];
+  const sequences = (length: number, events = EVENTS): Event[][] =>
     length === 0
       ? [[]]
-      : sequences(length - 1).flatMap((rest) => EVENTS.map((event) => [...rest, event]));
-  const cases = [1, 2, 3]
-    .flatMap((length) => sequences(length))
+      : sequences(length - 1, events).flatMap((rest) => events.map((event) => [...rest, event]));
+  const cases = [...[1, 2, 3].flatMap((length) => sequences(length)), ...sequences(4, FOUR)]
     // A verdict needs the reviewer reading a returned answer: the first
     // report after each verdict is the one returned, and none is once the
     // same finding went to the captain.
