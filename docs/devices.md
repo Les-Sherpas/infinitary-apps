@@ -1254,6 +1254,7 @@ It takes them only while no first mate lives in the main data folder or is arriv
 A computer an earlier version moved the first mate away from is taken the same way, at its work run's first start on a version with this.
 No sign-in's contents are read: only the account list's rows, which hold none, and the work log names only counts.
 Every change on disk is noted first in the work folder's `taking-sign-ins.json` (`HandOverJournal`): a failure takes all of it back at once, and a run that ended part way takes it back at its next start before it tries again, so the work half starts with all of them or with its own.
+What that next start finds made again where it puts a sign-in back goes to the work folder's `sign-ins-made-since/`, and the files command refuses it, as it refuses the work half's signed-in sites (`docs/files.md`, "What is refused").
 
 ### Work a move left beside the first mate
 

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "work-site-sign-ins-refused",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Crewmates can no longer copy the list of sites you signed in to on another computer",
+      "body": "Each computer that runs work for you keeps a list of the websites you signed in to in the crew's browser there, including those it keeps when your first mate moves away from it. A crewmate copying files from that computer could copy that list, and any sign-ins it set aside when a restart interrupted keeping them. Crewmates are now refused both, as they are on your first mate's computer.",
+      "noPicture": "No screen changes: a crewmate is refused these files when it asks to copy them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
