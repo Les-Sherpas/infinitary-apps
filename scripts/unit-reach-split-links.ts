@@ -98,6 +98,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/directionsUntilTask.test.ts",
       "src/core/orchestrator/externalMerge.test.ts",
       "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.crewStopMoves.test.ts",
       "src/core/orchestrator/firstmateAgent.mergeFrom.test.ts",
       "src/core/orchestrator/firstmateAgent.turns.test.ts",
       "src/core/orchestrator/firstmateGapCard.test.ts",
