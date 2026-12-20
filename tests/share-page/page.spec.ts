@@ -141,6 +141,32 @@ test("pointing at a part starts a note on it", async ({ page }) => {
   await expect(page.locator(".rail .note .at")).toContainText("In Safari's engine");
 });
 
+/**
+ * INF-15957, a fault found while making the note box a reply field: a part's quote is one line above the field, and a
+ * long one ran the field and Post off the page's right edge.
+ */
+test("a long part's quote keeps the note box in the notes column", async ({ page }) => {
+  const shared = await share(envelope(1));
+  const frame = await open(page, shared.url);
+  const rail = await notes(page);
+  await rail.getByRole("button", { name: "Point at" }).click();
+  await frame.getByText("In Safari's engine, WebKit", { exact: false }).click();
+  await expect(rail.locator(".anchor")).toContainText("In Safari's engine, WebKit");
+  const right = async (part: Locator) => {
+    const box = await part.boundingBox();
+    if (!box) throw new Error("A part of the notes column is not drawn");
+    return box.x + box.width;
+  };
+  const column = await right(rail);
+  expect(await right(rail.getByRole("textbox", { name: "Your note" }))).toBeLessThanOrEqual(column);
+  expect(await right(rail.getByRole("button", { name: "Post" }))).toBeLessThanOrEqual(column);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ),
+  ).toBe(0);
+});
+
 test("a picture's place takes a note", async ({ page }) => {
   const shared = await share(envelope(1));
   const frame = await open(page, shared.url);
@@ -514,6 +540,119 @@ test("after the author decides, notes and replies still post", async ({ page }) 
   await box.fill("Same here.");
   await page.getByRole("button", { name: "Post" }).click();
   await expect(rail.locator(".note.reply")).toContainText("Same here.");
+});
+
+/**
+ * INF-15957, the captain's ask: the note box "should be made similar to how a card reply works there for
+ * familiarity". As the app's reply field, it is one line at rest and grows a line at a time to five, then scrolls;
+ * Enter posts and Shift+Enter adds a line; Post lights once there are words, and the caret stays in the field.
+ */
+test("the note box works as a card's reply field does", async ({ page }) => {
+  const shared = await share(envelope(1));
+  await open(page, shared.url);
+  const rail = await notes(page);
+  const field = rail.getByRole("textbox", { name: "Your note" });
+  const post = rail.getByRole("button", { name: "Post" });
+  const height = () => field.evaluate((box) => box.getBoundingClientRect().height);
+  // Post with nothing typed puts the caret in the field and posts nothing.
+  await expect(post).not.toHaveAttribute("data-lit");
+  await post.click();
+  await expect(field).toBeFocused();
+  const rest = await height();
+  await field.pressSequentially("Which iPhones?");
+  await expect(post).toHaveAttribute("data-lit");
+  expect(await height()).toBe(rest);
+  await page.keyboard.press("Shift+Enter");
+  await field.pressSequentially("And iPads?");
+  const two = await height();
+  expect(two).toBeGreaterThan(rest);
+  for (const line of ["Three", "Four", "Five"]) {
+    await page.keyboard.press("Shift+Enter");
+    await field.pressSequentially(line);
+  }
+  const five = await height();
+  expect(five).toBeGreaterThan(two);
+  for (const line of ["Six", "Seven"]) {
+    await page.keyboard.press("Shift+Enter");
+    await field.pressSequentially(line);
+  }
+  expect(await height()).toBe(five);
+  expect(await field.evaluate((box) => box.scrollHeight > box.clientHeight)).toBe(true);
+  await picture(page, "note-box-lines");
+  await page.keyboard.press("Enter");
+  const note = rail.locator(".note").first();
+  // textContent, not toHaveText, which would read each line break as a space.
+  await expect(note.locator(".words")).toHaveJSProperty(
+    "textContent",
+    "Which iPhones?\nAnd iPads?\nThree\nFour\nFive\nSix\nSeven",
+  );
+  await expect(field).toHaveValue("");
+  await expect(field).toBeFocused();
+  await expect(post).not.toHaveAttribute("data-lit");
+  expect(await height()).toBe(rest);
+});
+
+/**
+ * INF-15957: Enter posts, so an Enter pressed again before the service takes the note must not post it twice. The
+ * service's echo of the note is held until the second press, so the words are still in the box when it lands.
+ */
+test("a second Enter before the service takes a note posts it once", async ({ page }) => {
+  let sent = 0;
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.routeWebSocket(/\/v1\/links\/.*\/live/, (socket) => {
+    const service = socket.connectToServer();
+    socket.onMessage((message) => {
+      if (JSON.parse(String(message)).t === "note") sent++;
+      service.send(message);
+    });
+    service.onMessage((message) => {
+      if (JSON.parse(String(message)).t === "note") void held.then(() => socket.send(message));
+      else socket.send(message);
+    });
+  });
+  const shared = await share(envelope(1));
+  await open(page, shared.url);
+  const rail = await notes(page);
+  const field = rail.getByRole("textbox", { name: "Your note" });
+  await field.fill("Once is enough.");
+  await field.press("Enter");
+  await expect.poll(() => sent).toBe(1);
+  await field.press("Enter");
+  release();
+  await expect(rail.locator(".note")).toHaveCount(1);
+  await expect(field).toHaveValue("");
+  expect(sent).toBe(1);
+});
+
+/**
+ * INF-15957: on a touch screen the box answers as the phone apps' reply field does, since an on-screen keyboard has
+ * no Shift+Return: Return adds a line, Post sends, and Post shows no ⏎. Firefox emulates no touch screen.
+ */
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true });
+  test("Return adds a line and Post posts", async ({ page, browserName }) => {
+    test.skip(browserName === "firefox", "Firefox has no mobile emulation");
+    const shared = await share(envelope(1));
+    await open(page, shared.url);
+    const rail = await notes(page);
+    const field = rail.getByRole("textbox", { name: "Your note" });
+    await field.pressSequentially("Which iPhones?");
+    await page.keyboard.press("Enter");
+    await field.pressSequentially("And iPads?");
+    await expect(field).toHaveValue("Which iPhones?\nAnd iPads?");
+    await expect(rail.locator(".note")).toHaveCount(0);
+    const post = rail.getByRole("button", { name: "Post" });
+    // ⏎ beside Post says Return posts, which it does not here.
+    await expect(post.locator(".key")).toBeHidden();
+    await post.tap();
+    await expect(rail.locator(".note .words")).toHaveJSProperty(
+      "textContent",
+      "Which iPhones?\nAnd iPads?",
+    );
+  });
 });
 
 /** Finding F12 and AGENTS.md's "Every feature works from the keyboard": a picture's place is marked with keys alone. */

@@ -79,6 +79,13 @@ A person may delete their own notes.
 After the author updates the card, a note whose part changed moves under "On an earlier version".
 A note's words, and every name, are drawn as text, never as markup.
 
+The note box works as a card's reply field does in the app (`src/share-page/noteBox.ts`): one pill a line tall at rest, growing a line at a time to five lines, then scrolling.
+On a computer Enter posts and Shift or Option with Enter adds a line, from the app's own Enter table (`src/shared/enterKeys.ts`, `docs/composer.md` "Keys"); on a touch screen Return adds a line, as in the phone apps, and Post or Cmd+Return posts.
+Under the field, the optional name sits at the left and Post at the right, drawn as the app's Chat with its speech bubble and ⏎ (left off on a touch screen), lit once there are words.
+A part's quote above the field stays one line and keeps the box in the notes column.
+Post with nothing typed puts the caret in the field, and the caret stays there through a post.
+An Enter pressed again while a note is on its way posts nothing more.
+
 ## The bot check, limits and Report
 
 Before a browser's first vote or note, and before a report, Cloudflare Turnstile checks that a person is there (`src/share-page/turnstile.ts`); its script loads only then, so a page that is only read loads nothing from anyone else.

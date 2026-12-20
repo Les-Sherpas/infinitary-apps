@@ -348,34 +348,139 @@ button.link:hover {
   font-weight: var(--weight-medium);
 }
 
+/* The note box is the app's reply field (the design skill's components/cards/CardThread.prompt.md): a pill one line
+   tall at rest that grows a line at a time, then a row under it with the name at the left and Post at the right,
+   drawn as the app's Chat. */
 .composer {
+  --note-text: var(--text-sm);
+  --note-height: var(--reply-height);
   display: grid;
-  gap: var(--space-2);
-}
-
-.composer textarea,
-.composer input {
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
-  background: var(--bg-1);
-  font-size: var(--text-md);
+  /* A column of the rail's width: an auto column takes the width of a long part's quote, kept to one line above the
+     field, and runs the box off the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
 }
 
 .composer textarea {
-  resize: vertical;
-  min-height: 72px;
+  display: block;
+  width: 100%;
+  min-height: var(--note-height);
+  margin: 0;
+  padding: calc((var(--note-height) - 2px - var(--note-text) * var(--leading-body)) / 2)
+    var(--space-3);
+  border: 1px solid var(--line-1);
+  border-radius: calc(var(--note-height) / 2);
+  background: var(--surface-input);
+  font-size: var(--note-text);
+  line-height: var(--leading-body);
+  resize: none;
+  overflow-y: hidden;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.composer textarea::placeholder {
+  color: var(--fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.composer textarea:focus,
+.composer textarea:focus-visible {
+  border-color: var(--line-2);
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .composer-row {
   display: flex;
   gap: var(--space-2);
+  align-items: center;
 }
 
-.composer-row input {
+/* The name a note goes out under: quiet at the row's start, a field once pointed at or focused. */
+.composer .name {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  color: var(--fg-3);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.composer .name svg {
+  flex: none;
+}
+
+.composer .name:hover {
+  border-color: var(--line-1);
+}
+
+.composer .name:focus-within {
+  border-color: var(--line-2);
+  box-shadow: var(--focus-ring);
+}
+
+.composer .name input {
   flex: 1;
   min-width: 0;
+  min-height: 30px;
+  padding: 0 var(--space-2) 0 0;
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  font-size: var(--note-text);
+  text-overflow: ellipsis;
+}
+
+.composer .name input::placeholder {
+  color: var(--fg-3);
+}
+
+.composer .name input:focus-visible {
+  outline: none;
+}
+
+/* Post as the app's ghost Chat button: its speech bubble, its label, and ⏎ in the label's color at 60%. */
+button.chat {
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 7px 0 11px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--fg-2);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+button.chat:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+
+button.chat[data-lit] {
+  background: var(--accent-dim);
+  color: var(--fg-1);
+}
+
+button.chat .key {
+  margin-inline-start: -2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, currentColor 60%, transparent);
 }
 
 .anchor {
@@ -646,7 +751,18 @@ dialog.viewer {
   button,
   button.link,
   .reason,
-  .composer input {
+  .composer .name input {
     min-height: 44px;
+  }
+
+  /* Safari on an iPhone zooms the page into a field whose words are under 16 px as it takes the focus. */
+  .composer {
+    --note-text: var(--text-md);
+    --note-height: 44px;
+  }
+
+  /* Return adds a line on a touch screen (noteBox.ts), so ⏎ beside Post would promise what it does not do. */
+  button.chat .key {
+    display: none;
   }
 }

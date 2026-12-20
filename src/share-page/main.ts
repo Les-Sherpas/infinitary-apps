@@ -1,3 +1,4 @@
+import { isInsideOpenFence } from "@shared/enterKeys";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { formatNumber, formatTime } from "@shared/i18n/format";
 import { resolveLanguage, textDirection } from "@shared/i18n/languages";
@@ -27,6 +28,7 @@ import {
 import { CardFrame } from "./cardFrame";
 import { linkVerdict } from "./links";
 import { typedName } from "./names";
+import { noteEnter, noteFieldHeight } from "./noteBox";
 import { type NoteThread, noteThreads, type OpenNote, openNote } from "./notes";
 import {
   type CardGone,
@@ -95,6 +97,29 @@ function button(
   return made;
 }
 
+/** A line icon in the app's style (Lucide's shapes on a 24-unit grid), drawn for the eye alone. */
+function icon(size: number, ...shapes: [string, Record<string, string>][]): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [name, value] of Object.entries({
+    width: String(size),
+    height: String(size),
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": "1.5",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": "true",
+  }))
+    svg.setAttribute(name, value);
+  for (const [tag, attributes] of shapes) {
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name, value] of Object.entries(attributes)) shape.setAttribute(name, value);
+    svg.append(shape);
+  }
+  return svg;
+}
+
 /** Stands where a name goes while a catalog sentence is split around it; no catalog sentence holds it. */
 const NAME_SLOT = "\uFFFC";
 
@@ -125,6 +150,7 @@ function speak(): void {
 }
 
 const light = matchMedia("(prefers-color-scheme: light)");
+const touch = matchMedia("(pointer: coarse)");
 const theme = (): FrameTheme => (light.matches ? "light" : "dark");
 
 /** A whole-page state in place of the card: why it cannot be shown, and what, if anything, to do. */
@@ -216,7 +242,7 @@ class SharedPage {
   private composer = el("form", { class: "composer" });
   private anchor = el("div", { class: "anchor", hidden: true });
   private text = el("textarea", {
-    rows: "3",
+    rows: "1",
     maxlength: String(SHARED_NOTE_MAX),
     "aria-label": m.shareNoteLabel(),
     placeholder: m.shareNotePlaceholder(),
@@ -228,6 +254,14 @@ class SharedPage {
     "aria-label": m.shareNameLabel(),
     placeholder: m.shareNamePlaceholder(),
   });
+  /** Post, drawn as the app's Chat under a card's reply field: its speech bubble, and ⏎, which posts from the field. */
+  private postButton = el(
+    "button",
+    { type: "submit", class: "chat" },
+    icon(14, ["path", { d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" }]),
+    m.sharePost(),
+    el("span", { class: "key", "aria-hidden": "true" }, "⏎"),
+  );
   private offer = el(
     "button",
     { type: "button", class: "offer", hidden: true },
@@ -241,8 +275,11 @@ class SharedPage {
   );
   private viewing: { pictures: FramePicture[]; index: number } | undefined;
   private hearing: Promise<void> = Promise.resolve();
-  /** The sealed note this browser sent and the service has not yet sent back; its words stay until it does. */
-  private posting: string | undefined;
+  /**
+   * The note this browser is sending, from the press until the service sends it back or refuses it; `sealed` once it
+   * is sealed. Its words stay in the box until the service takes it.
+   */
+  private posting: { sealed?: string } | undefined;
   private parsed: { html: string; document: Document } | undefined;
 
   constructor(
@@ -290,20 +327,55 @@ class SharedPage {
       el(
         "div",
         { class: "composer-row" },
-        this.name,
-        el("button", { type: "submit", class: "primary" }, m.sharePost()),
+        el(
+          "label",
+          { class: "name" },
+          icon(
+            14,
+            ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" }],
+            ["circle", { cx: "12", cy: "7", r: "4" }],
+          ),
+          this.name,
+        ),
+        this.postButton,
       ),
     );
     this.composer.addEventListener("submit", (event) => {
       event.preventDefault();
+      // The caret goes back to the note's words, as a post by Enter leaves it there.
+      this.text.focus();
       void this.post();
     });
     this.text.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault();
-        void this.post();
-      }
+      if (event.key !== "Enter") return;
+      // Every Enter is decided here, never by the browser's default, so a line is only added on purpose
+      // (docs/composer.md, "Keys"); keyCode 229 marks a keydown an input method is still working on.
+      event.preventDefault();
+      const action = noteEnter(
+        {
+          shift: event.shiftKey,
+          alt: event.altKey,
+          meta: event.metaKey,
+          ctrl: event.ctrlKey,
+          composing: event.isComposing || event.keyCode === 229,
+          inFence: isInsideOpenFence(this.text.value, this.text.selectionStart),
+          repeat: event.repeat,
+        },
+        touch.matches,
+      );
+      if (action === "newline") this.typeLine();
+      else if (action === "send") void this.post();
     });
+    this.text.addEventListener("input", () => this.drawField());
+    // The field's lines depend on its width, which changes as the sheet opens or the window turns.
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      const now = entry?.contentRect.width ?? 0;
+      if (now !== width) {
+        width = now;
+        this.drawField();
+      }
+    }).observe(this.text);
     this.name.addEventListener("change", () => keepViewerName(this.name.value));
     this.offer.addEventListener("click", () => this.frame?.annotateSelection());
     this.tab.addEventListener("click", () => this.openSheet(!this.sheetOpen));
@@ -416,7 +488,12 @@ class SharedPage {
         break;
       }
       case "note": {
-        if (message.note.mine && message.note.sealed === this.posting) this.posted();
+        if (
+          message.note.mine &&
+          this.posting?.sealed &&
+          message.note.sealed === this.posting.sealed
+        )
+          this.posted();
         const note = await openNote(this.keys, message.note);
         if (!note) break;
         this.notes.set(note.id, note);
@@ -464,7 +541,7 @@ class SharedPage {
   }
 
   private refused(error: string): void {
-    this.posting = undefined;
+    this.stopPosting();
     if (error === "verify-failed" || error === "not-configured") {
       this.verifying = false;
       this.waiting = [];
@@ -504,6 +581,7 @@ class SharedPage {
       lost: m.shareLiveLost(),
     };
     this.live = undefined;
+    this.stopPosting();
     this.showBanner(
       words[end],
       end === "day" || end === "refused" ? undefined : [m.shareReconnect(), () => this.reconnect()],
@@ -601,6 +679,7 @@ class SharedPage {
   /** Sends what needs a person: before this browser's first vote or note, it passes the bot check once. */
   private send(message: LiveSend): void {
     if (!this.live) {
+      this.stopPosting();
       this.say(m.shareLiveLost());
       return;
     }
@@ -620,7 +699,7 @@ class SharedPage {
       if (!("token" in check)) {
         this.verifying = false;
         this.waiting = [];
-        this.posting = undefined;
+        this.stopPosting();
         if (check.failed) this.say(m.shareVerifyFailed());
         this.drawVotes();
         return;
@@ -826,6 +905,11 @@ class SharedPage {
   private async post(): Promise<void> {
     const text = this.text.value.trim();
     if (!text) return this.text.focus();
+    // Enter posts, so a second press before the service takes the first note would post it twice.
+    if (this.posting) return;
+    const posting: { sealed?: string } = {};
+    this.posting = posting;
+    this.drawField();
     keepViewerName(this.name.value);
     const name = viewerName();
     const note: SharedNote = {
@@ -836,7 +920,9 @@ class SharedPage {
       version: this.version,
     };
     const sealed = await sealJson(this.keys.note, note);
-    this.posting = sealed;
+    // A refusal or a cancelled check while it was sealing ended this press.
+    if (this.posting !== posting) return;
+    posting.sealed = sealed;
     this.send({ t: "note", sealed, ...(this.draft.parent ? { parent: this.draft.parent } : {}) });
   }
 
@@ -847,6 +933,48 @@ class SharedPage {
     this.draft = {};
     this.frame?.annotate({ mode: false, queued: [], clear: true });
     this.drawNotes();
+    this.drawField();
+  }
+
+  /** The note on its way will not arrive: its words stay in the box, and Post can send them again. */
+  private stopPosting(): void {
+    this.posting = undefined;
+    this.drawField();
+  }
+
+  /** A line at the caret, as typing one would, in the browser's own undo where it keeps one. */
+  private typeLine(): void {
+    if (document.execCommand?.("insertText", false, "\n")) return;
+    this.text.setRangeText("\n", this.text.selectionStart, this.text.selectionEnd, "end");
+    this.drawField();
+  }
+
+  /**
+   * The field as the app's reply field draws it: as tall as its words up to five lines, then scrolling; and Post lit
+   * while there are words to post and no note on its way.
+   */
+  private drawField(): void {
+    const field = this.text;
+    const style = getComputedStyle(field);
+    const line = Number.parseFloat(style.lineHeight);
+    if (Number.isFinite(line) && line > 0 && field.clientWidth > 0) {
+      // Setting the height to auto moves the caret in some engines; it is put back, or a line typed mid-note would
+      // land at its end.
+      const { selectionStart, selectionEnd } = field;
+      field.style.height = "auto";
+      const { height, scrolls } = noteFieldHeight({
+        line,
+        padding: Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom),
+        border:
+          Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.borderBottomWidth),
+        scrollHeight: field.scrollHeight,
+        empty: field.value === "",
+      });
+      field.style.height = `${height}px`;
+      field.style.overflowY = scrolls ? "auto" : "hidden";
+      if (document.activeElement === field) field.setSelectionRange(selectionStart, selectionEnd);
+    }
+    this.postButton.toggleAttribute("data-lit", field.value.trim() !== "" && !this.posting);
   }
 
   private point(on: boolean): void {
