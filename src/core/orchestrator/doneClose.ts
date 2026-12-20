@@ -6,7 +6,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { repairUnanswered } from "../batches/line";
 import type { ForgePull } from "../forge/forge";
-import { otherChangeRepoId } from "../storage/changeProjection";
+import { openedByTask, otherChangeNumbers, otherChangeRepoId } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
 import { type SettleRefusal, TaskGraphRefusal } from "../tasks/taskGraph";
@@ -23,6 +23,7 @@ import { changeName, mergedInLine } from "./settleWords";
 import { type TaskClose, type TaskClosing, workspaceOf } from "./taskClose";
 import { dropWaiting, waitingGuidance } from "./waitingGuidance";
 import { waitingWords } from "./waitingWords";
+import { taskContributesUpstream } from "./workShape";
 
 /** What a done close is asked to record (`settle_task` mode done). */
 export type DoneCloseInput = {
@@ -110,6 +111,23 @@ function carriedOnWay(cardId: string | undefined, carrier: TaskRecord | undefine
     `Work the captain's reply under ${cardId ? `its card ${cardId}` : "its crewmate's card"} asks for, started with ${seatTool("spawn_crewmate")} from_card ${cardId ?? "naming that card"}, carries it on: closing this task with why carried_on and carried_by naming that task passes this hold with no override.`,
     ...(carrier ? [`${carrier.key || carrier.id} was not started that way.`] : []),
   ].join(" ");
+}
+
+/**
+ * The refusal for the task's own pull request still open, with the ways out
+ * the first mate can take. A merge card with buttons already holds the close
+ * as an open decision, so none is up when this hold reads it unless an
+ * override passed that one, and a contribution's pull request has none: its
+ * original project's maintainers merge it.
+ */
+function ownOpenWords(record: TaskRecord, number: number, upstream: boolean): string {
+  const name = changeName(record, number);
+  // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
+  const carried = "When another task carries its work, close this one with why carried_on.";
+  // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
+  return upstream
+    ? `its own pull request ${name} to the original project is still open, and that project's maintainers merge it: leave this task open while its crewmate follows their answer. ${carried}`
+    : `its own pull request ${name} is still open. Its merge card merges it: steer its crewmate with ${seatTool("steer_crewmate")} to show it. ${carried}`;
 }
 
 function count(n: number, one: string): string {
@@ -557,18 +575,34 @@ export class DoneClose {
   }
 
   /**
-   * The task's own pull requests: the one its record names, and each change
-   * it keeps that has not merged. The open batch's pull request in its
-   * project is the batch's, whichever task read it: a close sends nothing
-   * to it, and only the batch's recorded repair waits on its hold
-   * (`unansweredBatch`).
+   * The task's own pull requests: each one it opened that has not merged -
+   * its own branch's, which its record names while it is the current change
+   * and its own change keeps after, and one its `open_change` opened on
+   * another branch (`openedByTask`) or in another project the app manages,
+   * where nothing else opens one (INF-2510). A pull request it only reviewed
+   * or checked is someone else's, even while it is the current change. The
+   * open batch's pull request in its project is the batch's, whichever task
+   * read it: a close sends nothing to it, and only the batch's recorded
+   * repair waits on its hold (`unansweredBatch`).
    */
   private ownPullNumbers(record: TaskRecord): Set<number> {
     const numbers = new Set<number>();
-    if (record.delivery?.prNumber !== undefined) numbers.add(record.delivery.prNumber);
-    for (const change of this.host.tasks.changesFor(record.id))
-      if (change.handle?.number !== undefined && change.receipt?.outcome !== "merged")
-        numbers.add(change.handle.number);
+    const others = new Set(otherChangeNumbers(record));
+    const opened = (number: number, repoId: string | null): boolean =>
+      repoId !== record.repoId || openedByTask(record, number, repoId);
+    const current = record.delivery?.prNumber;
+    if (
+      current !== undefined &&
+      (!others.has(current) || opened(current, otherChangeRepoId(record, current) ?? record.repoId))
+    )
+      numbers.add(current);
+    const own = this.host.tasks.changeFor(record.id);
+    for (const change of this.host.tasks.changesFor(record.id)) {
+      const number = change.handle?.number;
+      if (number === undefined || change.receipt?.outcome === "merged") continue;
+      if ((change.id === own?.id && !others.has(number)) || opened(number, change.repoId))
+        numbers.add(number);
+    }
     const batch = this.batchOf(record)?.open?.number;
     if (batch !== undefined && otherChangeRepoId(record, batch) === undefined)
       numbers.delete(batch);
@@ -675,7 +709,14 @@ export class DoneClose {
       return "the pull request or commit it names does not read merged on the main branch.";
     const open = read.ownOpen[0];
     if (open !== undefined && why !== "carried_on")
-      return `its own pull request ${changeName(record, open)} is still open; merge it from its merge card, or close it where the project lives.`;
+      return ownOpenWords(
+        record,
+        open,
+        taskContributesUpstream(
+          record,
+          record.repoId ? this.host.repos.get(record.repoId) : undefined,
+        ),
+      );
     const batch = why === "carried_on" ? undefined : this.unansweredBatch(record);
     if (batch)
       // i18n-exempt: served to the first mate as the close's refusal, never shown to a person

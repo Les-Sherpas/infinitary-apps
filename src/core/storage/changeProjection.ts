@@ -749,6 +749,25 @@ export function otherChangeNumbers(record: TaskRecord): number[] {
 }
 
 /**
+ * Whether the task's own `open_change` opened pull request `number` in the
+ * project `repoId`, or answered the one already open for the branch it
+ * named: a review the slot keeps of it says so (`MergeReview.opened`). A pull
+ * request the task only reviewed or checked was opened by someone else.
+ */
+export function openedByTask(
+  record: TaskRecord,
+  number: number,
+  repoId: string | null = record.repoId,
+): boolean {
+  return (record.delivery ? reviewsOf(record.delivery) : []).some(
+    (review) =>
+      review.opened === true &&
+      review.number === number &&
+      (review.repoId ?? record.repoId) === repoId,
+  );
+}
+
+/**
  * The slot's facts about one other pull request the task names (INF-2490):
  * each fact that names that number, by the same stamps `ownFacts` reads -
  * its reviews, the approval that targets it, the offers and the override

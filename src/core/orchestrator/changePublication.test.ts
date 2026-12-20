@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type BatchChange, type BatchRecord, EMPTY_BATCH_RECORD } from "@shared/batches";
 import type { ChangePresentation } from "@shared/changePresentation";
+import { MERGE_REVIEW_CAP } from "@shared/mergeReview";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { describe, expect, it, vi } from "vitest";
 import { BATCH_BASE, BatchHostForge, METER_DESTINATION } from "../../../tests/helpers/batchHost";
@@ -23,6 +24,7 @@ import {
   ForgeWriteError,
   GITLAB_PRIVATE_MEDIA_REFUSAL,
 } from "../forge";
+import { openedByTask } from "../storage/changeProjection";
 import type { MergeAuthorization } from "../storage/taskRecords";
 import { readChangeReading } from "../workspace/changeReading";
 import { git } from "../workspace/git";
@@ -457,6 +459,66 @@ describe("ChangePublication", () => {
       "facts: ",
     );
     expect(tasks.get("ab12cd34")?.delivery?.checkTarget).toBeUndefined();
+  });
+
+  // Intent: the weekly reach audit's finding that a task's close is held only
+  // by a pull request the task opened, never one it only reviewed or checked.
+  // The slot keeps the newest MERGE_REVIEW_CAP reviews, so the one open_change
+  // left would be gone after that many later reviews of the same pull request.
+  it("keeps a pull request open_change opened on another branch the task's own through every later review of it, and one it only reviewed is not", async () => {
+    const forge = new FakeForge();
+    forge.change = null;
+    const { tasks, repos, service } = setup({ forge });
+    await insertDirectPrTask(tasks, repos);
+    const task = () => {
+      const record = tasks.get("ab12cd34");
+      if (!record?.repoId) throw new Error("The seeded task has no project");
+      return { ...record, repoId: record.repoId };
+    };
+    repos.configure(task().repoId, { origin: "https://github.com/x/y.git" });
+    const release = "release-please--branches--main";
+    const contributed = "contributor-fix";
+    forge.opened = {
+      number: 57,
+      url: "https://github.com/x/y/pull/57",
+      headSha: "beef0057",
+      title: "chore(main): release 0.1.8",
+    };
+    Object.assign(forge, {
+      pull: async (number: number) => ({
+        number,
+        state: "open",
+        merged: false,
+        headSha: number === 57 ? "beef0057" : "beef0058",
+        base: "main",
+        branch: number === 57 ? release : contributed,
+        headRepo: "x/y",
+        title: number === 57 ? "chore(main): release 0.1.8" : "fix: keep the last row",
+        readiness: "clean",
+      }),
+    });
+    expect(
+      await service.publication.open("ab12cd34", {
+        title: "chore(main): release 0.1.8",
+        body: "The release the captain asked to open.",
+        branch: release,
+      }),
+    ).toContain("Opened pull request #57");
+    for (let read = 0; read < MERGE_REVIEW_CAP; read += 1)
+      expect(await service.checkTool.checkForCrew("ab12cd34", { pull: 57 })).toContain(
+        "Merge review mr",
+      );
+    const reviewed = task();
+    expect(reviewed.delivery?.mergeReviews).toHaveLength(MERGE_REVIEW_CAP);
+    expect(openedByTask(reviewed, 57)).toBe(true);
+
+    expect(await service.checkTool.checkForCrew("ab12cd34", { pull: 58 })).toContain(
+      "Merge review mr",
+    );
+    const other = task();
+    expect(other.delivery?.checkTarget).toMatchObject({ number: 58, branch: contributed });
+    expect(openedByTask(other, 58)).toBe(false);
+    expect(openedByTask(other, 57)).toBe(true);
   });
 
   // INF-2510, the captain's INF-1868 answer 2: a change may open in any
