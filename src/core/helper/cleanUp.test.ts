@@ -1,7 +1,9 @@
+import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import {
   chmodSync,
   existsSync,
+  linkSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -19,6 +21,7 @@ import { accessLists, windowsZip, zipTar } from "../../../tests/helpers/windowsZ
 import { MADE_LOGIN_FILE } from "../claude/claudeAuth";
 import { createKeyIdentity } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
+import { DISPLAY_KEY_BYTES, xauthority } from "../displayKey";
 import { HOME_ARRIVING_DIR } from "../homeMove/arriving";
 import { STANDBY_DIR } from "../standby/keeper";
 import { git } from "../workspace/git";
@@ -238,6 +241,26 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
     expect(existsSync(at.app)).toBe(false);
     expect(existsSync(service?.file ?? "")).toBe(false);
     expect(at.asked).toEqual([["bootout", `gui/502/${service?.label}`]]);
+  });
+
+  // INF-15854: on Linux the work folder keeps the key to its display, and a start that ended
+  // before removing the part file it wrote beside the key leaves one there: after linking, the
+  // very key under a second name; before, a key no display read.
+  it("takes the display's key and every part file a start left beside it", async () => {
+    const at = await computer();
+    const key = join(at.dataDir, "display.auth");
+    writeFileSync(key, xauthority(randomBytes(DISPLAY_KEY_BYTES)), { mode: 0o600 });
+    linkSync(key, join(at.dataDir, "display.auth.4242.part"));
+    writeFileSync(
+      join(at.dataDir, "display.auth.4251.part"),
+      xauthority(randomBytes(DISPLAY_KEY_BYTES)),
+      { mode: 0o600 },
+    );
+
+    expect(await cleanUp({ dataDir: at.dataDir, background: at.background })).toEqual({
+      kept: [],
+    });
+    expect(readdirSync(at.dataDir).sort()).toEqual(["notes.txt"]);
   });
 
   it("removes the route between the home's SSH connection's writes, so a renewal under way never writes it back", async () => {

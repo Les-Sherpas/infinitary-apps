@@ -2,10 +2,9 @@ import { readdirSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import type { Spelling } from "@shared/codeNames";
 import { type BuildFlavor, olderUserDataFolders, userDataFolderOf } from "@shared/userDataFolders";
-import { isWordState } from "@shared/wordProfiles";
 import { isProfileRetired, RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
 import { MOVE_RECORD, readMoveRecord } from "./record";
-import { LEFT_BEHIND } from "./tree";
+import { leftBehind } from "./tree";
 
 /**
  * Whether the one-time move is due (./move.ts), read cheaply and
@@ -73,9 +72,7 @@ export function holdsSavedWork(dir: string): boolean {
   } catch {
     return false;
   }
-  return names.some(
-    (name) => !NOT_SAVED_WORK.has(name) && !LEFT_BEHIND.has(name) && !isWordState(name),
-  );
+  return names.some((name) => !NOT_SAVED_WORK.has(name) && !leftBehind([name]));
 }
 
 /**

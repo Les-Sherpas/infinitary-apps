@@ -12,6 +12,7 @@ import {
 } from "@shared/files";
 import { PHONE_DOOR_FOLDER } from "@shared/phoneLink";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
+import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import type { HostChildSpawner } from "../host";
 import { hostPlatform } from "../platform";
 import { sha256OfFile } from "../tasks/handoverFiles";
@@ -57,7 +58,10 @@ export { FileRefusal } from "./setAside";
  */
 const QUIET_COPY_MS = 10 * 60 * 1000;
 
-/** The folders and files inside an app data folder that hold its sign-ins and keys. */
+/**
+ * The folders and files inside an app data folder that hold its sign-ins and
+ * keys; a run with no window keeps its display's key there on Linux.
+ */
 const APP_SECRET_PLACES = [
   "auth",
   "accounts",
@@ -71,6 +75,7 @@ const APP_SECRET_PLACES = [
   "pi-agent",
   "joined",
   "decisions",
+  DISPLAY_KEY_FILE,
 ];
 
 /** The same inside the folder a computer that runs work keeps (docs/helper.md, "Where it keeps its data"). */
@@ -82,7 +87,7 @@ const WORK_SECRET_PLACES = [
   "forges",
   "pi-agent",
   "task-channel",
-  "display.auth",
+  DISPLAY_KEY_FILE,
   "chromium",
 ];
 
@@ -113,7 +118,9 @@ export function privateFolders(home: string): string[] {
 /**
  * The places the files command never reads on this computer: the app's own
  * sign-ins and keys, in its data folder of either flavor and in the folder
- * it runs work from, Pi's own folder, and the system's saved passwords.
+ * it runs work from, Pi's own folder, and the system's saved passwords. A
+ * display key among them (`DISPLAY_KEY_FILE`) refuses the part files beside
+ * it too (`isDisplayKeyPart`).
  * `userData` is the app's data folder here; `workDir`, the folder it runs
  * work from when it is not `userData/work`.
  */
@@ -172,6 +179,7 @@ export class FileReach {
   private readonly now: () => number;
   private readonly caseInsensitive: boolean;
   private protectedReal: Promise<string[]> | undefined;
+  private displayKeyFoldersReal: Promise<string[]> | undefined;
   private privateReal: Promise<string[]> | undefined;
   private emptied: Promise<void> | undefined;
 
@@ -378,13 +386,19 @@ export class FileReach {
 
   /**
    * Whether a path is one of the app's sign-ins or keys, or inside one: by
-   * its name, by place, and by device and inode (`reachesPlace`).
+   * its name, by place, and by device and inode (`reachesPlace`), or a part
+   * file beside a display key, its folder matched the same ways.
    */
   private async isProtected(path: string): Promise<boolean> {
     if (SIGN_IN_FILE_NAMES.has(basename(path))) return true;
     this.protectedReal ??= this.keysOf(this.options.protectedPlaces);
     if (this.within(path, await this.protectedReal)) return true;
-    return reachesPlace(path, this.options.protectedPlaces);
+    if (await reachesPlace(path, this.options.protectedPlaces)) return true;
+    if (!isDisplayKeyPart(this.key(basename(path)))) return false;
+    const folders = displayKeyFolders(this.options.protectedPlaces);
+    this.displayKeyFoldersReal ??= this.keysOf(folders);
+    if ((await this.displayKeyFoldersReal).includes(this.key(dirname(path)))) return true;
+    return isOneOf(dirname(path), folders);
   }
 
   private within(path: string, places: readonly string[]): boolean {
@@ -463,10 +477,20 @@ export function setAsideThrough(
  * Whether an existing file is one of the app's sign-ins or keys, or inside
  * one of these places (`protectedPlaces`): by its name, and by device and
  * inode for it and every folder above it, so a link or another name for one
- * is caught too. A card's files are held to it before they are copied.
+ * is caught too, or a part file in the folder of a display key among them.
+ * A card's files are held to it before they are copied.
  */
 export async function isProtectedFile(path: string, places: readonly string[]): Promise<boolean> {
-  return SIGN_IN_FILE_NAMES.has(basename(path)) || (await reachesPlace(path, places));
+  return (
+    SIGN_IN_FILE_NAMES.has(basename(path)) ||
+    (await reachesPlace(path, places)) ||
+    (isDisplayKeyPart(basename(path)) && (await isOneOf(dirname(path), displayKeyFolders(places))))
+  );
+}
+
+/** The folders of the display keys among these places, where a start leaves its part files. */
+function displayKeyFolders(places: readonly string[]): string[] {
+  return places.filter((place) => basename(place) === DISPLAY_KEY_FILE).map(dirname);
 }
 
 function protectedRefusal(path: string): FileRefusal {
@@ -497,6 +521,14 @@ async function reachesPlace(path: string, places: readonly string[]): Promise<bo
     if (facts && ids.has(identityOf(facts))) return true;
     if (dirname(at) === at) return false;
   }
+}
+
+/** Whether a path is one of these places itself by device and inode, as each is now. */
+async function isOneOf(path: string, places: readonly string[]): Promise<boolean> {
+  const facts = await stat(path).catch(() => undefined);
+  if (!facts) return false;
+  const found = await Promise.all(places.map((place) => stat(place).catch(() => undefined)));
+  return found.some((place) => place && identityOf(place) === identityOf(facts));
 }
 
 function identityOf(facts: Stats): string {

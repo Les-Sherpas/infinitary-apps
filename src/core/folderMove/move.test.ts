@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import {
   chmodSync,
   copyFileSync,
@@ -22,6 +23,7 @@ import { describe, expect, it, vi } from "vitest";
 import { bundleForElectron } from "../../../tests/helpers/electronBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
+import { DISPLAY_KEY_BYTES, xauthority } from "../displayKey";
 import { lockFolder, processAlive } from "../helper/lock";
 import { openDatabase } from "../storage/db";
 import { acquireMoveLock, moveLockHeld, moveLockPathFor } from "../storage/moveLock";
@@ -31,7 +33,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { copyTree } from "./copy";
-import { dueMove, type FolderMove, stagedFolderFor, stagedFolders } from "./due";
+import { dueMove, type FolderMove, holdsSavedWork, stagedFolderFor, stagedFolders } from "./due";
 import { type MoveDeps, type MoveItem, runMove, stageMove } from "./move";
 import { readMoveRecord, writeMoveRecord } from "./record";
 
@@ -298,6 +300,51 @@ describe("the one-time move of a data folder", () => {
     expect(readMoveRecord(to)).toMatchObject({ state: "done", from, to });
     expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toBeNull();
     expect(await runMove(world.move, world.deps)).toEqual({ kind: "nothing" });
+  });
+
+  // INF-15854: on Linux the app data folder of a run with no window and its work folder each keep
+  // the key to a display of the app's own, which its next start makes again, and a start that
+  // ended before removing its part file leaves the key under that name too. The move leaves both
+  // behind as the app's own keys (docs/saved-data-compatibility.md, "The one-time move"), and
+  // neither is saved work; a file of those names deeper in, or a name no start writes, is the
+  // person's and comes over.
+  const displayNames = [
+    { name: "display.auth", key: true },
+    { name: "display.auth.4242.part", key: true },
+    { name: "display.auth.1.part", key: true },
+    { name: "display.auth.part", key: false },
+    { name: "display.auth.4242.part.old", key: false },
+  ];
+  const writeKey = (file: string) =>
+    writeFileSync(file, xauthority(randomBytes(DISPLAY_KEY_BYTES)), { mode: 0o600 });
+
+  it("leaves every display key and part file beside one behind, and brings those names over from deeper in", async () => {
+    const world = olderFolder();
+    const folders = [
+      { at: "", keys: true },
+      { at: "work", keys: true },
+      { at: join("crewmates", "one"), keys: false },
+    ];
+    for (const { at } of folders)
+      for (const { name } of displayNames) writeKey(join(world.from, at, name));
+    // The app's own folder holds only a run's display key from before the move: no work to ask about.
+    mkdirSync(world.to);
+    writeKey(join(world.to, "display.auth"));
+    writeKey(join(world.to, "display.auth.77.part"));
+
+    expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "moved" });
+    for (const { at, keys } of folders)
+      for (const { name, key } of displayNames)
+        expect(existsSync(join(world.to, at, name)), join(at, name)).toBe(!(keys && key));
+    expect(existsSync(join(world.to, "display.auth.77.part"))).toBe(false);
+  });
+
+  it("counts no display key or part file beside one as saved work", () => {
+    for (const { name, key } of displayNames) {
+      const dir = scratchDir("fm-folder-move-display-");
+      writeKey(join(dir, name));
+      expect(holdsSavedWork(dir), name).toBe(!key);
+    }
   });
 
   // Each Claude account keeps its sessions in a folder of its own beside the

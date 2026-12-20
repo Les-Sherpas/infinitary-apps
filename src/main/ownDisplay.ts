@@ -13,10 +13,13 @@ import {
 } from "node:fs";
 import { createServer, type Socket } from "node:net";
 import { join } from "node:path";
+import { DISPLAY_KEY_BYTES, DISPLAY_KEY_FILE, displayKeyPart, xauthority } from "@core/displayKey";
 import { setWorkDisplay } from "@core/helper/workDisplay";
 import { hostEnv } from "@core/hostEnv";
 import { findOnPath } from "@core/userBin";
 import * as m from "@shared/i18n/messages.generated";
+
+export { xauthority };
 
 /**
  * A display of the work mode's own on Linux (docs/helper.md, "No screen
@@ -46,11 +49,6 @@ const XVFB_SAID_KEPT = 16_384;
 
 /** The longest line of Xvfb's a person reads. */
 const XVFB_SAID_LINE = 300;
-
-const AUTH_FILE = "display.auth";
-
-/** The length of an MIT-MAGIC-COOKIE-1, in bytes. */
-const KEY_BYTES = 16;
 
 /** Where Xvfb makes its socket file, a path built into it. */
 const X_SOCKET_DIR = "/tmp/.X11-unix";
@@ -103,7 +101,7 @@ export async function startOwnDisplay(options: {
   const xvfb = options.xvfb ?? findOnPath("Xvfb", hostEnv());
   if (!xvfb) return { kind: "no-xvfb" };
   mkdirSync(options.dataDir, { recursive: true, mode: 0o700 });
-  const auth = join(options.dataDir, AUTH_FILE);
+  const auth = join(options.dataDir, DISPLAY_KEY_FILE);
   keepDisplayKey(auth);
   const claimed = await claimFreeDisplay();
   if (!claimed) return { kind: "no-free-display" };
@@ -210,8 +208,8 @@ export async function startOwnDisplay(options: {
  */
 export function keepDisplayKey(auth: string): void {
   if (keptKey(auth)) return;
-  const part = `${auth}.${process.pid}.part`;
-  writeFileSync(part, xauthority(randomBytes(KEY_BYTES)), { mode: 0o600 });
+  const part = displayKeyPart(auth, process.pid);
+  writeFileSync(part, xauthority(randomBytes(DISPLAY_KEY_BYTES)), { mode: 0o600 });
   try {
     linkSync(part, auth);
   } catch {
@@ -230,10 +228,12 @@ function keptKey(auth: string): boolean {
     if (!file.isFile() || file.uid !== process.getuid?.() || (file.mode & 0o077) !== 0)
       return false;
     const entry = readFileSync(auth);
-    const blank = xauthority(Buffer.alloc(KEY_BYTES));
+    const blank = xauthority(Buffer.alloc(DISPLAY_KEY_BYTES));
     return (
       entry.length === blank.length &&
-      entry.subarray(0, blank.length - KEY_BYTES).equals(blank.subarray(0, -KEY_BYTES))
+      entry
+        .subarray(0, blank.length - DISPLAY_KEY_BYTES)
+        .equals(blank.subarray(0, -DISPLAY_KEY_BYTES))
     );
   } catch {
     return false;
@@ -375,26 +375,4 @@ function socketFileFits(dir: string): boolean {
   } catch (error) {
     return (error as NodeJS.ErrnoException).code === "ENOENT";
   }
-}
-
-/**
- * One X authority entry that matches any display on this computer
- * (FamilyWild, no address, no display number), holding a fresh
- * MIT-MAGIC-COOKIE-1: the format Xvfb's `-auth` and every X client read.
- */
-export function xauthority(cookie: Buffer): Buffer {
-  const field = (value: Buffer) => {
-    const length = Buffer.alloc(2);
-    length.writeUInt16BE(value.length);
-    return Buffer.concat([length, value]);
-  };
-  const family = Buffer.alloc(2);
-  family.writeUInt16BE(0xffff);
-  return Buffer.concat([
-    family,
-    field(Buffer.alloc(0)),
-    field(Buffer.alloc(0)),
-    field(Buffer.from("MIT-MAGIC-COOKIE-1")),
-    field(cookie),
-  ]);
 }
