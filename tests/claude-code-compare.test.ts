@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -419,11 +419,18 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       ),
     );
     const seatResults = ["firstmate", "infinitary", "plain"].map((seat) => {
-      const raw = JSON.parse(readFileSync(join(opts.out, `t01-1-${seat}.json`), "utf8"));
+      const id = `t01-1-${seat}`;
+      const raw = JSON.parse(readFileSync(join(opts.out, `${id}.json`), "utf8"));
+      const retained = (file: string) => {
+        const path = join(opts.out, id, file);
+        return existsSync(path) ? readFileSync(path, "utf8").slice(-1600) : undefined;
+      };
       return {
         seat,
         ending: raw.ending,
         reason: raw.reason,
+        grade: retained("grade.json"),
+        shell: retained("shell.log"),
         results: raw.results?.slice(-4).map(({ name, text }: { name: string; text: string }) => ({
           name,
           text: text.slice(0, 400),
