@@ -1219,6 +1219,8 @@ It runs inside the arrive, after the record is placed and before the first mate 
 6. Runs on choices naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
 7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, what the running service still uses until it ends, its display's key on Linux among them, which the files command refuses there and would read under `moved-away/` (`docs/files.md`, "What is refused"), and a takeover's ask, answer and copy.
 
+Step 7 also keeps, on Linux, any part file a start of the work's display left beside its key (`display.auth.<process>.part`, `isDisplayKeyPart`), since it may hold that very key: the files command refuses it there and could copy it under `moved-away/`.
+
 Every change on disk is noted before it is made, as one more line of the move's step log, `hand-over-undo.jsonl` in the move's folder (`HandOverJournal` and `HandOverStepLog`, `src/core/homeMove/handOverJournal.ts`), so a failure before the first mate starts takes all of it back, even after a restart, and the service loads its own work again.
 A hand-over of thousands of tasks notes over a hundred thousand steps, so no step rewrites the ones before it, and `arriving.json` only says that a hand-over began.
 The undo adds a line marking each step once it is back, so an undo the app ended part way, or one that finished before `arriving.json` said so, run again takes back only what is left: taking a step back twice could remove a working copy the first undo put back, such as one packed and unpacked anew.
