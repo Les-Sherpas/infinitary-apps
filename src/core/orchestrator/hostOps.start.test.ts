@@ -602,7 +602,7 @@ describe("the task graph (R1)", () => {
         mode: "queue-pr",
         headSha: head,
         mergeAuthorization: standingApproval({
-          target: { ...target, repoId: "meter", branch, delivery: "queue-pr" },
+          target: { ...target, repoId: "meter", branch },
           approvedHead: head,
           waiting: { on: "queue", head, at: 1 },
         }),
