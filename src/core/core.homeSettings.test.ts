@@ -87,6 +87,20 @@ describe("a paired window controls the first mate's settings after a safe-mode b
     await core?.dispose();
   });
 
+  // docs/orchestrator-contract.md, Settled runs: a change gets one Activity line, a no-op none.
+  it("records a login change from a paired window exactly once in Activity", async () => {
+    await setRunAgentAtLogin(entry, false);
+    const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
+    const before = new Set(operations().map((task) => task.id));
+    await view.invoke("inf:home-login:set", [true]);
+    await view.invoke("inf:home-login:set", [true]);
+    expect(
+      operations()
+        .filter((task) => !before.has(task.id))
+        .map((task) => task.title),
+    ).toEqual(["start at login on"]);
+  });
+
   it("reads the actual start entry and changes only that entry for both login and Dock values", async () => {
     for (const dock of [false, true]) {
       core.services.settings.setShowInDock(dock);
