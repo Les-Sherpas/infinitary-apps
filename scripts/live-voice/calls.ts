@@ -15,6 +15,8 @@ export type SpokenRequest = {
   reply: string;
   /** The next request is spoken as soon as the voice acknowledges, while this one's work still runs. */
   overlap?: boolean;
+  /** The person asks to hear earlier words again, such as "Wait, say that again?". */
+  recalls?: boolean;
 };
 
 export type SpokenCall = { name: string; card: string; requests: SpokenRequest[] };
@@ -42,6 +44,7 @@ const talk = (say: string): SpokenRequest => ({
   work: false,
   reply: "Nothing needed doing for that.",
 });
+const recall = (say: string): SpokenRequest => ({ ...talk(say), recalls: true });
 const work = (say: string, reply: string, overlap = false): SpokenRequest => ({
   say,
   work: true,
@@ -74,7 +77,7 @@ export const CALLS: SpokenCall[] = [
     requests: [
       talk("What are the two options on this card?"),
       work("Go with the warm one.", "Warm dark is picked, and the card is closed."),
-      talk("Wait, say that again?"),
+      recall("Wait, say that again?"),
       work("Who's working on dark mode?", "Nobody yet; dark mode is still queued."),
       work(
         "Move the dark mode task to the top of the list.",
@@ -94,7 +97,7 @@ export const CALLS: SpokenCall[] = [
         "Add a note to that task that it only fails on Windows.",
         "The task now says it only fails on Windows.",
       ),
-      talk("What did I just ask you to do?"),
+      recall("What did I just ask you to do?"),
       work(
         "Remind me tomorrow at nine to check the release.",
         "A reminder is set for nine tomorrow morning.",

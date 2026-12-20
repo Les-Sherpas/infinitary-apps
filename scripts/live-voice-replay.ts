@@ -417,6 +417,7 @@ async function holdCall(
         call: script.name,
         say: request.say,
         work: request.work,
+        recalls: request.recalls,
         spokenAt: 0,
         started: [],
         heard: "",
