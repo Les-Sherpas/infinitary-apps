@@ -81456,6 +81456,30 @@
                 ]
               }
             ]
+          },
+          "tried": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xai",
+                  "gemini",
+                  "bedrock",
+                  "openai",
+                  "openrouter"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "source",
+              "model"
+            ]
           }
         },
         "required": [
@@ -81697,6 +81721,30 @@
                 ]
               }
             ]
+          },
+          "tried": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xai",
+                  "gemini",
+                  "bedrock",
+                  "openai",
+                  "openrouter"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "source",
+              "model"
+            ]
           }
         },
         "required": [
@@ -81897,6 +81945,30 @@
                 ]
               }
             ]
+          },
+          "tried": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xai",
+                  "gemini",
+                  "bedrock",
+                  "openai",
+                  "openrouter"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "source",
+              "model"
+            ]
           }
         },
         "required": [
@@ -82088,6 +82160,30 @@
                   "reason"
                 ]
               }
+            ]
+          },
+          "tried": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xai",
+                  "gemini",
+                  "bedrock",
+                  "openai",
+                  "openrouter"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "source",
+              "model"
             ]
           }
         },
