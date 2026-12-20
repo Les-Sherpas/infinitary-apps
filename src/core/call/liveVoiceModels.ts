@@ -601,6 +601,7 @@ export class LiveVoiceModels {
   ): Promise<LiveVoiceCheck | "silent"> {
     let spoke = false;
     let worked = false;
+    let refused = false;
     let settle: () => void = () => {};
     const done = new Promise<void>((resolve) => {
       settle = resolve;
@@ -629,7 +630,10 @@ export class LiveVoiceModels {
             usage,
           });
       },
-      closed: () => settle(),
+      closed: (how) => {
+        refused = how === "provider-refused";
+        settle();
+      },
     };
     try {
       opened = await this.openOn(pick, { ...CALL_SETUP, typed: TEST_CALL_WORDS }, events);
@@ -655,6 +659,8 @@ export class LiveVoiceModels {
     clearTimeout(quiet);
     session.close();
     if (spoke && worked) return { outcome: "passed" };
+    // Unlike any other close, a refusal of what the call sent is about the model, so it marks it.
+    if (refused) return { outcome: "refused" };
     if (silent) return "silent";
     // A call that ended with neither speech nor work says nothing about the
     // model, so it marks nothing.
