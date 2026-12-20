@@ -3195,6 +3195,7 @@
     <string name="mergeHeldOther">這張卡片出現後，另一個 pull request 成了這個任務目前的變更。卡片顯示它之後，合併按鈕會回來。</string>
     <string name="mergeHeldPushed">這張卡片出現後，又推送了一個較新的版本。卡片顯示新版本後，合併按鈕會回來。</string>
     <string name="mergeHeldUnpushed">這個任務的分支有尚未推送的較新提交。船員推送它們並重新顯示這張卡片後，合併按鈕會回來。</string>
+    <string name="mergeLocalConflict">無法合併：與 %1$s 中較新的工作有衝突（%2$s）。船員正在更新這項變更。</string>
     <string name="mergeReadingAllLow">指示僅在每項風險都為低時合併變更。</string>
     <string name="mergeReadingAskAnyHigh">根據指示，任何風險為高的變更由你決定。</string>
     <string name="mergeReadingAskHigh">根據指示，%1$s 為高的變更由你決定。</string>

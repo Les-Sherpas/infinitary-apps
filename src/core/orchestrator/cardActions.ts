@@ -121,6 +121,11 @@ function throughFact(): { through?: MarkedThrough } {
  * redraws the card at once.
  */
 function mergeBehindRefusal(behind: MergeBehind | undefined): string {
+  if (behind?.conflict)
+    return m.mergeLocalConflict({
+      branch: behind.conflict.into,
+      files: behind.conflict.files.join(", "),
+    });
   if (behind?.why === "earlier") return m.mergeRefusedEarlier();
   if (behind?.why === "unpushed") return m.mergeRefusedUnpushed();
   if (behind?.why === "committed") return m.mergeRefusedCommitted();

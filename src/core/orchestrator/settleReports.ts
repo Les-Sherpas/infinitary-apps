@@ -86,6 +86,15 @@ export class SettleReports {
       }
       return;
     }
+    if (result.localConflict) {
+      this.settleLine(
+        taskId,
+        said("mergeLocalConflict", {
+          branch: result.localConflict.into,
+          files: result.localConflict.files.join(", "),
+        }),
+      );
+    }
     this.host.tasks.note(taskId, result.text, {
       news: true,
       data: { refused: mode, ...(result.problem ? { problem: result.problem } : {}) },
@@ -128,6 +137,7 @@ export class SettleReports {
     // says what it means, the raw text is kept on the task's timeline one
     // click deeper, and the wake carries it verbatim for the Firstmate.
     this.recordRefusal(taskId, mode, result);
+    if (result.localConflict) return;
     // The click's line on the task's record gives way to its outcome
     // (`SETTLE_FOLD`, INF-1845). A merge that closed the task already has
     // its line: the close's own ("Merged #709 on GitHub"), and so has a

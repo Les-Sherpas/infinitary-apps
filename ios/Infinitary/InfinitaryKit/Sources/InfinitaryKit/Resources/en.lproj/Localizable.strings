@@ -2847,6 +2847,7 @@
 "mergeHeldOther" = "Another pull request became this task's current change after this card went up. Merge returns when this card shows it.";
 "mergeHeldPushed" = "A newer version was pushed after this card went up. Merge returns when this card shows the newer version.";
 "mergeHeldUnpushed" = "This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.";
+"mergeLocalConflict" = "Cannot merge: conflict with newer work in %1$@ (%2$@). The crewmate is bringing the change up to date.";
 "mergeReadingAllLow" = "A direction merges a change only when every risk is rated low.";
 "mergeReadingAskAnyHigh" = "A direction leaves a change with any risk rated high to you.";
 "mergeReadingAskHigh" = "A direction leaves a change rated high on %1$@ to you.";

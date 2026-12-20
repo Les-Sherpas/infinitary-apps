@@ -1262,7 +1262,16 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     await git(task.repoDir, ["commit", "-m", "chore: main readme"]);
     const headBefore = await git(task.repoDir, ["rev-parse", "HEAD"]);
 
-    await expect(workspace.landTaskWork(task)).rejects.toThrow(/conflict/);
+    // #1316: the checked-out landing branch must name the same paths as a merge beside it.
+    await expect(workspace.landTaskWork(task)).rejects.toMatchObject({
+      message: expect.stringContaining("conflict"),
+      clash: {
+        into: "main",
+        target: headBefore,
+        head: await git(task.cwd, ["rev-parse", "HEAD"]),
+        files: ["README.md"],
+      },
+    });
     expect(await git(task.repoDir, ["rev-parse", "HEAD"])).toBe(headBefore);
     expect(await git(task.repoDir, ["status", "--porcelain"])).toBe("");
   });
@@ -1441,9 +1450,15 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
       await workspace.landTaskWork(other);
       const main = await git(task.repoDir, ["rev-parse", "main"]);
 
-      await expect(workspace.landTaskWork(task)).rejects.toThrow(
-        /^Merging fm\/task-away3333 into main hit a conflict; resolve it manually\. CONFLICT in README\.md$/,
-      );
+      await expect(workspace.landTaskWork(task)).rejects.toMatchObject({
+        message: expect.stringContaining('Local merge conflict with main in ["README.md"]'),
+        clash: {
+          into: "main",
+          target: main,
+          head: await git(task.cwd, ["rev-parse", "HEAD"]),
+          files: ["README.md"],
+        },
+      });
       expect(await git(task.repoDir, ["rev-parse", "main"])).toBe(main);
       await folderUnchanged(task.repoDir, chapter);
     });

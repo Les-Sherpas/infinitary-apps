@@ -3540,6 +3540,7 @@
     <string name="mergeHeldOther">Po pojawieniu się tej karty bieżącą zmianą tego zadania stał się inny pull request. Przycisk scalenia wróci, gdy ta karta go pokaże.</string>
     <string name="mergeHeldPushed">Po pojawieniu się tej karty wypchnięto nowszą wersję. Przycisk scalenia wróci, gdy ta karta pokaże nowszą wersję.</string>
     <string name="mergeHeldUnpushed">Gałąź tego zadania ma nowsze commity, których nie wypchnięto. Przycisk scalenia wróci, gdy członek załogi je wypchnie i pokaże tę kartę ponownie.</string>
+    <string name="mergeLocalConflict">Nie można scalić: konflikt z nowszą pracą w %1$s (%2$s). Członek załogi aktualizuje zmianę.</string>
     <string name="mergeReadingAllLow">Wytyczna scala zmianę tylko wtedy, gdy każde ryzyko jest niskie.</string>
     <string name="mergeReadingAskAnyHigh">Wytyczna zostawia tobie zmianę z jakimkolwiek wysokim ryzykiem.</string>
     <string name="mergeReadingAskHigh">Wytyczna zostawia tobie zmianę ocenioną wysoko w kategorii %1$s.</string>

@@ -24,6 +24,7 @@ import { decidedCardWidth } from "../pi/cardWidth";
 import type { WritingModel } from "../session/session";
 import type { EmittedCardInput } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
+import { LocalMergeConflict } from "../workspace/localLand";
 import { answeredQuestionRefusal } from "./answeredQuestion";
 import { withRevisionWriter } from "./cardEvidence";
 import { FIRSTMATE_CARD_PREFIX } from "./cardIds";
@@ -345,15 +346,20 @@ export class CardEmits {
     // story once it is published (INF-2490, lifting INF-1364): the host binds
     // the card to it (`CrewSupervisor.addFirstmateCard`). Before then the
     // click gate could not pass, so the card is refused before it is written.
+    const ownMerge = input.actions.some((action) => {
+      const merge = mergeEffectOf(action);
+      return merge !== undefined && !merge.review;
+    });
+    const ready = readyPresentation(task?.delivery?.presentation);
+    const clash = task?.delivery?.localConflict;
     if (
-      context.author === "firstmate" &&
-      task?.delivery?.presentation &&
-      !readyPresentation(task.delivery.presentation) &&
-      input.actions.some((action) => {
-        const merge = mergeEffectOf(action);
-        return merge !== undefined && !merge.review;
-      })
-    ) {
+      ownMerge &&
+      clash &&
+      task?.delivery?.mode === "local-only" &&
+      (!ready || ready.head === clash.head)
+    )
+      throw new LocalMergeConflict(clash);
+    if (context.author === "firstmate" && task?.delivery?.presentation && !ready && ownMerge) {
       throw new Error(
         `Task ${task.id}'s saved change story is not published at its newest revision, so a merge button cannot carry it yet. Steer the crewmate to publish its story, or to emit its own merge card. The card is unchanged.`,
       );

@@ -2797,6 +2797,7 @@
   {"said":{"m":"mergeHeldOther"},"words":"Another pull request became this task's current change after this card went up. Merge returns when this card shows it."},
   {"said":{"m":"mergeHeldPushed"},"words":"A newer version was pushed after this card went up. Merge returns when this card shows the newer version."},
   {"said":{"m":"mergeHeldUnpushed"},"words":"This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again."},
+  {"said":{"m":"mergeLocalConflict","a":{"branch":"‹branch›","files":"‹files›"}},"words":"Cannot merge: conflict with newer work in ‹branch› (‹files›). The crewmate is bringing the change up to date."},
   {"said":{"m":"mergeReadingAllLow"},"words":"A direction merges a change only when every risk is rated low."},
   {"said":{"m":"mergeReadingAskAnyHigh"},"words":"A direction leaves a change with any risk rated high to you."},
   {"said":{"m":"mergeReadingAskHigh","a":{"dimension":"‹dimension›"}},"words":"A direction leaves a change rated high on ‹dimension› to you."},

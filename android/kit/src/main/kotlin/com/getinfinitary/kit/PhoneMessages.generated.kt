@@ -2967,6 +2967,7 @@ object PhoneMessages {
     fun `mergeHeldOther`(): String = PhoneWords.format("mergeHeldOther", listOf())
     fun `mergeHeldPushed`(): String = PhoneWords.format("mergeHeldPushed", listOf())
     fun `mergeHeldUnpushed`(): String = PhoneWords.format("mergeHeldUnpushed", listOf())
+    fun `mergeLocalConflict`(`branch`: String, `files`: String): String = PhoneWords.format("mergeLocalConflict", listOf(`branch`, `files`))
     fun `mergeReadingAllLow`(): String = PhoneWords.format("mergeReadingAllLow", listOf())
     fun `mergeReadingAskAnyHigh`(): String = PhoneWords.format("mergeReadingAskAnyHigh", listOf())
     fun `mergeReadingAskHigh`(`dimension`: String): String = PhoneWords.format("mergeReadingAskHigh", listOf(`dimension`))

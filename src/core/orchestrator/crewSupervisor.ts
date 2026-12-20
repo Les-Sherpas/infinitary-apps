@@ -572,6 +572,35 @@ export class CrewSupervisor {
         : {}),
       ...(options.validateLocalStory ? { validateLocalStory: options.validateLocalStory } : {}),
       ...(options.mergeReview ? { mergeReview: options.mergeReview } : {}),
+      localRepair: (taskId, clash, actor) => {
+        const record = options.tasks.get(taskId);
+        if (!record || TaskService.isClosed(record)) return;
+        const delivery = record.delivery;
+        const offers =
+          delivery?.completionOffers?.filter(
+            (o) => !o.retired && o.headSha === clash.head && o.prNumber === undefined,
+          ) ?? [];
+        // A press already resolved its card. An automatic merge replaced its
+        // offer with a buttonless note, so match that note by card id.
+        const clicked = actor === "captain" ? delivery?.mergeClick?.cardId : undefined;
+        const cardId =
+          clicked ?? offers.at(-1)?.cardId ?? this.cards.openMergeAction(taskId)?.cardId ?? taskId;
+        options.tasks.delivery.recordChangeEvidence(taskId, { localConflict: clash });
+        for (const card of this.cards.values()) {
+          if (card.taskId !== taskId) continue;
+          const offer = delivery?.completionOffers?.find(
+            (o) => o.cardId === card.id && o.offerId === card.offerId,
+          );
+          if (offer && offer.headSha !== clash.head) continue;
+          if (card.id === cardId || offers.some((o) => o.cardId === card.id))
+            this.cards.takeDown(card.id, "local-conflict");
+        }
+        this.mergeFellBehind(
+          cardId,
+          { why: "conflict", shown: clash.head, conflict: clash },
+          record,
+        );
+      },
       keptStopped: (taskId, wake) => {
         const still = this.options.tasks.get(taskId);
         if (!still || TaskService.isClosed(still)) return;
@@ -1299,21 +1328,32 @@ export class CrewSupervisor {
    * since its words are its own. A newer story at the same version is only
    * redrawn: the click it keeps needs no one woken.
    */
-  private mergeFellBehind(cardId: string, behind: MergeBehind): void {
+  private mergeFellBehind(cardId: string, behind: MergeBehind, resolved?: TaskRecord): void {
     const card = this.cards.get(cardId);
-    const record = card?.taskId ? this.options.tasks.get(card.taskId) : undefined;
-    if (!card || !record || TaskService.isClosed(record)) return;
-    const crewmate = !card.id.startsWith(FIRSTMATE_CARD_PREFIX);
+    const record = resolved ?? (card?.taskId ? this.options.tasks.get(card.taskId) : undefined);
+    if (!record || TaskService.isClosed(record)) return;
+    const crewmate = !cardId.startsWith(FIRSTMATE_CARD_PREFIX);
     const tell = () => {
       if (behind.why === "story") return;
-      const wake = mergeCardBehindWake(card, record, behind, crewmate ? "crewmate" : "firstmate");
+      const wake = mergeCardBehindWake(
+        { id: cardId },
+        record,
+        behind,
+        crewmate ? "crewmate" : "firstmate",
+      );
       // A task that merged or closed meanwhile takes no wake: its card goes with it.
       if (crewmate)
         void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);
       else this.hooks.notifyOp(wake, "agent", record.id);
     };
     const runtime = crewmate ? this.tasks.get(record.id) : undefined;
-    if (!runtime || !this.crewmateCards.redrawBehind(runtime, card, behind, tell)) tell();
+    if (
+      !card ||
+      behind.conflict ||
+      !runtime ||
+      !this.crewmateCards.redrawBehind(runtime, card, behind, tell)
+    )
+      tell();
   }
 
   /** Called after the atomic record edit; never dispatches or restarts work. */

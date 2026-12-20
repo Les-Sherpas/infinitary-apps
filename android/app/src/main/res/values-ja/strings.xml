@@ -3195,6 +3195,7 @@
     <string name="mergeHeldOther">このカードの表示後に、別のプルリクエストがこのタスクの現在の変更になりました。カードがそれを表示すると、マージが戻ります。</string>
     <string name="mergeHeldPushed">このカードの表示後に新しいバージョンがプッシュされました。カードが新しいバージョンを表示すると、マージが戻ります。</string>
     <string name="mergeHeldUnpushed">このタスクのブランチに、プッシュされていない新しいコミットがあります。乗組員がそれをプッシュしてこのカードをもう一度表示すると、マージが戻ります。</string>
+    <string name="mergeLocalConflict">マージできません。%1$s の新しい作業と競合しています（%2$s）。担当の乗組員が変更を最新の状態に更新しています。</string>
     <string name="mergeReadingAllLow">指示は、すべてのリスクが低のときだけ変更をマージします。</string>
     <string name="mergeReadingAskAnyHigh">指示により、高のリスクがある変更はあなたが判断します。</string>
     <string name="mergeReadingAskHigh">指示により、%1$s が高の変更はあなたが判断します。</string>

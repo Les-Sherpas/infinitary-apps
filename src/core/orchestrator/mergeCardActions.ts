@@ -81,6 +81,9 @@ export class MergeCardActions {
     const offered = delivery?.completionOffers?.find(
       (offer) => offer.cardId === card.id && offer.offerId === card.offerId,
     );
+    const clash = delivery?.localConflict;
+    if (clash && this.mergeModeFor(associated.id) === "land" && offered?.headSha === clash.head)
+      return { why: "conflict", shown: clash.head, conflict: clash };
     // A card with no offer of its own shows no version to fall behind.
     if (!offered) return undefined;
     if (offered.retired) return { why: "other", shown: offered.headSha };
