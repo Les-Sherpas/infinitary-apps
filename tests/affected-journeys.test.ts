@@ -1210,7 +1210,7 @@ describe("complete journey selection", () => {
 
   // The supervisor split keeps its host-card journey coverage, including the batch-only case.
   it("keeps the supervisor's host-card journeys for edits to the placed session owner alone", () => {
-    const changed = ["src/core/orchestrator/placedCrewSessions.ts"];
+    const changed = ["src/core/orchestrator/crewSessionPlacement.ts"];
     const reached = select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead });
     const branch = requested(reached);
     expect([...branch.keys()]).toEqual(

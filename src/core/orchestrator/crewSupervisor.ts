@@ -43,6 +43,7 @@ import { CrewFacts, serveabilityOf } from "./crewFacts";
 import { CrewmateCards } from "./crewmateCards";
 import { PURGE_SETTLE_MS, QUIT_SETTLE_MS, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
 import { crewSignInCardId } from "./crewServing";
+import { CrewSessionPlacement } from "./crewSessionPlacement";
 import { CrewSessions } from "./crewSessions";
 import { CrewSteer } from "./crewSteer";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
@@ -65,7 +66,6 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
-import { PlacedCrewSessions } from "./placedCrewSessions";
 import {
   checkPlanDeclaration,
   type PlanStartHost,
@@ -118,7 +118,7 @@ import { deliverableOf } from "./workShape";
  * It is the crew's composition root: it builds the owners that do the work
  * and the `CrewCore` they share, and keeps only the first mate's card
  * writes, the review facts and the policy changes. It delegates its placed
- * entry points to `PlacedCrewSessions`.
+ * entry points to `CrewSessionPlacement`.
  */
 export class CrewSupervisor {
   private readonly tasks = new Map<string, TaskRuntime>();
@@ -157,7 +157,7 @@ export class CrewSupervisor {
   readonly costLimits: CostLimits;
   /** The crew a restart or an update cut, watched until each carries on or stops. */
   private readonly restarts: RestartWatch;
-  private readonly placedSessions: PlacedCrewSessions;
+  private readonly placedSessions: CrewSessionPlacement;
   /** A crewmate's own cards: its emit_card, the completion card the host finishes, and its refusals. */
   readonly crewmateCards: CrewmateCards;
   /** Integration calls held for the captain: their approval cards and what came of them. */
@@ -381,7 +381,7 @@ export class CrewSupervisor {
     this.facts = facts;
     this.toolHooks = toolHooks;
     this.restarts = new RestartWatch(options, { now: this.now });
-    this.placedSessions = new PlacedCrewSessions(core, (taskId, held) =>
+    this.placedSessions = new CrewSessionPlacement(core, (taskId, held) =>
       this.placedLetGo(taskId, held),
     );
     this.costLimits = new CostLimits(options, {

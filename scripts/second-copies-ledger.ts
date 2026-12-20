@@ -99,7 +99,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewSupervisor.ts": [
       stands("owns", "a turn the home's own quit stopped is resumed at the home; a computer that runs a task resumes its own", 1),
     ],
-    "src/core/orchestrator/placedCrewSessions.ts": [
+    "src/core/orchestrator/crewSessionPlacement.ts": [
       stands("one record", "a task on another computer is adopted from the home's record of it, which keeps where it runs", 1),
     ],
     "src/core/orchestrator/crewToolHooks.ts": [

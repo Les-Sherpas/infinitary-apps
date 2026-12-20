@@ -23,7 +23,7 @@ type PlacedSessionCore = Pick<
   | "disposed"
 >;
 
-export class PlacedCrewSessions {
+export class CrewSessionPlacement {
   constructor(
     private readonly core: PlacedSessionCore,
     private readonly letGoAfterTurn: (taskId: string, held: TaskRuntime) => void,

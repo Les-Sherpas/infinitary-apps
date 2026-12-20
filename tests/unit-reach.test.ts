@@ -482,7 +482,7 @@ describe("local direct unit reach", () => {
     // The supervisor split keeps the restart recovery test, which drives it through the placed home.
     [
       "src/core/orchestrator/crewSupervisor.ts",
-      "src/core/orchestrator/placedCrewSessions.ts",
+      "src/core/orchestrator/crewSessionPlacement.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
     // It pins the tests a change selects, which the split owners' rows help decide.

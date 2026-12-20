@@ -928,7 +928,7 @@ infinitary.slice                          CPUWeight=20
 A home may open a crewmate's conversation here, while the crewmate's reports, cards and record stay at the home (`SessionHost`, `src/core/helper/sessionHost.ts`).
 No new kind of message carries it: both directions ride the connection's own `invoke` and `result` (`docs/connection.md`), with the shapes in `src/shared/work.ts`.
 A home opens one for a task whose record names this computer (`task_execution.device_id`, below), which a project's Runs on sets (below, "Runs on").
-The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `PlacedCrewSessions`, which uses its existing crew registry.
+The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `CrewSessionPlacement`, which uses its existing crew registry.
 
 - **What runs here.**
   The real Pi, Claude, or Antigravity conversation, with the crewmate's file tools and shell in the task's own working copy here (below, "Its working copies"), and this Mac's own sign-ins: Claude on this macOS user's own client and each account's own folder, or the token command set up for Claude Code here (`docs/claude-client.md`, "Access a company set up"), Pi with an agent folder of its own, or Antigravity on this computer’s installed program and Google sign-in when both peers list `antigravity-on-computers` (`startConversations`, `src/core/helper/conversations.ts`).

@@ -261,7 +261,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // Only CrewSupervisor imports this placed-session owner; its former readers
   // still run when the owner changes by itself.
   {
-    owns: (path) => path === "src/core/orchestrator/placedCrewSessions.ts",
+    owns: (path) => path === "src/core/orchestrator/crewSessionPlacement.ts",
     readers: [
       "src/core/accounts/homeClaudeCards.test.ts",
       "src/core/bootRecovery.test.ts",
