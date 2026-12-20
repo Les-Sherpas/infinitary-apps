@@ -307,12 +307,12 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         usage: { input_tokens: 1882, output_tokens: 0 },
       },
     });
-    if (command && !bash) {
+    if (command && !bash && !messages.includes("infinitary-task-axi create")) {
       writeAnthropicToolUse(res, 0, {
         id: `toolu_pair_${increment}`,
         name: command,
         args: {
-          command: `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind work --goal '${ask}' --user-words '${ask}'`,
+          command: `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind implement --goal '${ask}' --user-words '${ask}'`,
         },
       });
     } else if (bash && !edited) {
@@ -335,7 +335,10 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     }
     finishAnthropicStream(
       res,
-      (command && !bash) || (bash && (!edited || !plain)) ? "tool_use" : "end_turn",
+      (command && !bash && !messages.includes("infinitary-task-axi create")) ||
+        (bash && (!edited || !plain))
+        ? "tool_use"
+        : "end_turn",
       265,
     );
   });
@@ -415,7 +418,21 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         { env: hostEnv(), encoding: "utf8" },
       ),
     );
-    expect(score).toMatchObject({
+    const seatResults = ["firstmate", "infinitary", "plain"].map((seat) => {
+      const raw = JSON.parse(readFileSync(join(opts.out, `t01-1-${seat}.json`), "utf8"));
+      return {
+        seat,
+        ending: raw.ending,
+        reason: raw.reason,
+        results: raw.results
+          ?.slice(-4)
+          .map(({ name, text }: { name: string; text: string }) => ({
+            name,
+            text: text.slice(0, 400),
+          })),
+      };
+    });
+    expect(score, JSON.stringify(seatResults)).toMatchObject({
       verdict: "inconclusive",
       scheduledPairs: 6,
       infinitary: { solves: 1 },
