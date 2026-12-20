@@ -35,6 +35,7 @@ import { createKeyIdentity } from "../devices/identity";
 import { PACK_BYTES, packBytes, sha256Of } from "../homeMove/packs";
 import { listRecord } from "../homeMove/record";
 import { openDatabase } from "../storage/db";
+import { keptJobsAt } from "../tasks/keptJobs";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { readStandbyState, STANDBY_COPY, STANDBY_DIR, StandbyKeeper } from "./keeper";
@@ -308,6 +309,47 @@ describe("keeping a copy on other computers", () => {
     expect(one.asks.filter((ask) => ask === STANDBY_FULL_ORDER)).toHaveLength(1);
     // The copy is the work folder's own: nothing lands where a first mate would open it.
     expect(existsSync(join(one.workDir, "firstmate.db"))).toBe(false);
+  });
+
+  // The record of kept jobs names the jobs the home runs itself as its own, which a computer
+  // taking over from its copy does not run, so only a move carries it
+  // (docs/leftover-programs.md, "A first mate's move").
+  it("leaves the record of kept jobs out of every copy, in its full copy and as it changes", async () => {
+    const at = home();
+    const jobs = keptJobsAt(join(at.userData, "crewmates"));
+    const job = { check: "true", remove: "true", account: "someone" };
+    jobs.record(
+      [
+        {
+          ...job,
+          id: "s1",
+          label: "nightly photo backup",
+          folder: join(at.userData, "kept", "t1-s1"),
+        },
+      ],
+      { computer: null, task: "t1", key: "INF-1" },
+    );
+    const one = computer("one");
+    const { s, state } = stream(at, [one]);
+    s.start();
+    s.name("one", true);
+    await until(() => state("one")?.state === "in-sync", "in sync");
+    expect(existsSync(join(copyOf(one), "crewmates", "t1", "transcript.jsonl"))).toBe(true);
+    expect(existsSync(join(copyOf(one), "kept", "jobs.json"))).toBe(false);
+
+    jobs.record(
+      [{ ...job, id: "s1", label: "weekly sync", folder: join(at.userData, "kept", "t2-s1") }],
+      { computer: null, task: "t2", key: "INF-2" },
+    );
+    writeFileSync(join(at.userData, "crewmates", "t1", "card.html"), "<p>after the keep</p>");
+    await s.rescan();
+    s.flush();
+    await until(
+      () => existsSync(join(copyOf(one), "crewmates", "t1", "card.html")),
+      "the card in the copy",
+    );
+    await until(() => state("one")?.state === "in-sync", "in sync again");
+    expect(existsSync(join(copyOf(one), "kept", "jobs.json"))).toBe(false);
   });
 
   it("a copy's hello that says where it would answer tells the home's devices once, and again only when it changes", async () => {

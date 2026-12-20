@@ -873,7 +873,6 @@ export class StandbyStream {
       const sidecar = DATABASE_SIDECARS.find((suffix) => path.endsWith(suffix));
       const bare = sidecar ? path.slice(0, -sidecar.length) : path;
       if (!RECORD_ROOTS.some((root) => bare === root || bare.startsWith(`${root}/`))) return null;
-      if (MOVE_ONLY_ROOTS.includes(bare)) return null;
       const parts = path.split("/");
       if (
         parts[0] === "crewmates" &&

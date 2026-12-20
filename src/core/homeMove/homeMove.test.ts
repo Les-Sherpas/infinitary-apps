@@ -613,6 +613,27 @@ describe("moving the first mate to a computer that runs work", () => {
       expect(jobs.list()).toEqual(before);
       expect(readKeptJobs(keptJobsFile(join(old.userData, "crewmates")))).toEqual(before);
     });
+
+    it("still takes its entry back and starts the first mate here again when the list of kept jobs cannot be written", async () => {
+      const { old, jobs } = keeping();
+      const to = destination(async () => {
+        throw new Error("The disk there is full.");
+      });
+      const removed: string[] = [];
+      const { outgoing, progress, handOvers } = move(old, to, {
+        keptJobs: {
+          leave: (deviceId) => jobs.leave(deviceId),
+          stay: () => {
+            throw new Error("EACCES: permission denied, open 'kept/jobs.json.next'");
+          },
+        },
+        removeMovedHome: (deviceId) => removed.push(deviceId),
+      });
+      await outgoing.start("mini");
+      expect(await finished(progress)).toMatchObject({ stage: "failed" });
+      expect(removed).toEqual(["old-home"]);
+      expect(handOvers).toEqual([null]);
+    });
   });
 
   it("undoes an arrive a restart cut short, where the first mate does not start, when the old home asks again, and then lets it go", async () => {

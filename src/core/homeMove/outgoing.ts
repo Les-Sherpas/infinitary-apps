@@ -1191,7 +1191,15 @@ export class OutgoingHomeMove {
 
   /** A move that did not finish: the entry `addMovedHome` made goes, and the kept jobs named under it are this computer's again. */
   private takeBackMovedHome(deviceId: string): void {
-    this.host.keptJobs?.stay(deviceId);
+    // A list that cannot be written must not stop the rest of the undo,
+    // which starts the first mate here again.
+    try {
+      this.host.keptJobs?.stay(deviceId);
+    } catch (caught) {
+      console.warn(
+        `[home-move] the kept jobs stay named under the entry this move made: ${String(caught)}`,
+      );
+    }
     this.host.removeMovedHome(deviceId);
   }
 

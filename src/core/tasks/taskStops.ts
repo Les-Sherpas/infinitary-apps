@@ -43,6 +43,21 @@ export function keptRoot(tasksDir: string): string {
   return join(dirname(tasksDir), "kept");
 }
 
+/**
+ * Both kept roots of the data folder a computer's task folders sit in: its
+ * first mate's (`<data>/kept`, beside `crewmates`) and its work's
+ * (`<data>/work/kept`, beside `work/tasks`). After a first mate's move one
+ * computer's jobs from both are listed under one entry, by their kept
+ * folder's name (`keptJobId`; docs/leftover-programs.md, "A first mate's
+ * move"), so a new kept folder takes a name free in both.
+ */
+export function keptRootsBeside(tasksDir: string): [own: string, other: string] {
+  const data = dirname(tasksDir);
+  const other =
+    basename(data) === "work" ? join(dirname(data), "kept") : join(data, "work", "kept");
+  return [keptRoot(tasksDir), other];
+}
+
 /** The answer the task command gets: the stops now, or why one was refused. */
 export type TaskStopsAnswer = {
   stops?: TaskStop[];
@@ -271,12 +286,12 @@ export function taskStopsCommand(
       // back on a computer it left counts its ids from 1 again there, while a
       // job it kept on leaving still has its folder: a new job takes the
       // next id whose folder is free, never another job's.
-      const keptAt = (n: number) =>
-        join(keptRoot(dirname(taskFolder)), `${basename(taskFolder)}-s${n}`);
+      const roots = keptRootsBeside(dirname(taskFolder));
+      const name = (n: number) => `${basename(taskFolder)}-s${n}`;
       let next = file.next;
-      while (existsSync(keptAt(next))) next += 1;
+      while (roots.some((root) => existsSync(join(root, name(next))))) next += 1;
       const id = `s${next}`;
-      const folder = keptAt(next);
+      const folder = join(roots[0], name(next));
       mkdirSync(folder, { recursive: true, mode: 0o700 });
       const keep: TaskKeep = {
         id,
