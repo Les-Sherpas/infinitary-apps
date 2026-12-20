@@ -13,6 +13,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
+import { framePrivacy, useFramePrivacy } from "../../app/privateFrames";
 import { railsFolded } from "../../app/shellLayout";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
@@ -283,6 +284,8 @@ export function useFrameController(
       },
       port,
     );
+    // Born with the window's choice on personal details, so its first theme carries it.
+    controller.setPrivacy(framePrivacy());
     controllerRef.current = controller;
     const listener = (event: MessageEvent) => {
       if (event.source !== frameRef.current?.contentWindow) return;
@@ -339,6 +342,12 @@ export function useFrameController(
   useEffect(() => {
     controllerRef.current?.setTheme(theme, themeFrameStyle(theme));
   }, [theme, colorsDrawn]);
+
+  // Whether the page hides personal details, as the window does (docs/private-details.md).
+  const privacy = useFramePrivacy();
+  useEffect(() => {
+    controllerRef.current?.setPrivacy(privacy);
+  }, [privacy]);
 
   useEffect(() => {
     controllerRef.current?.setState(spec.state);

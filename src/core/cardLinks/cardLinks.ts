@@ -14,6 +14,7 @@ import {
   type SharePreviewResult,
 } from "@shared/cardLinks";
 import type { Card } from "@shared/cards";
+import { PrivateDetailFinder } from "@shared/privateDetails";
 import {
   base64url,
   fromBase64url,
@@ -27,7 +28,7 @@ import type { UpdateChannel } from "@shared/updateChannel";
 import { type CardFileReader, cardCopy, cardDigest } from "./cardCopy";
 import type { CardLinkRow, CardLinkStore } from "./cardLinkStore";
 import { shareFingerprint } from "./fingerprint";
-import { hideIn, PrivateDetailFinder } from "./privateDetails";
+import { hideIn } from "./privateDetails";
 import type { ShareServiceClient } from "./shareService";
 
 /**

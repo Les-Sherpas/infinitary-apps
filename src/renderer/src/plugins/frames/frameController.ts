@@ -27,6 +27,7 @@ import {
   type FrameError,
   type FrameLog,
   type FramePicture,
+  type FramePrivacy,
   type FrameQuestioned,
   type FrameRequest,
   type FrameSound,
@@ -472,6 +473,8 @@ export type FrameRevealed = {
 export class FrameController {
   private spec: FrameMountSpec;
   private theme: FrameTheme;
+  /** The window's choice on personal details, sent with every theme; none until a host gives one. */
+  private privacy: FramePrivacy | undefined;
   /** The color theme's rule last given, sent with every theme; none until a host gives one. */
   private colors: string | undefined;
   private ready = false;
@@ -578,12 +581,19 @@ export class FrameController {
     if (this.ready) this.port.post(this.themeMessage());
   }
 
+  /** Whether the page hides personal details, sent with the theme as part of the window's look. */
+  setPrivacy(privacy: FramePrivacy): void {
+    this.privacy = privacy;
+    if (this.ready) this.port.post(this.themeMessage());
+  }
+
   private themeMessage(): HostMessage {
     return {
       fm: V,
       type: "theme",
       theme: this.theme,
       ...(this.colors === undefined ? {} : { colors: this.colors }),
+      ...(this.privacy === undefined ? {} : { private: this.privacy }),
     };
   }
 

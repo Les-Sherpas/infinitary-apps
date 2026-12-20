@@ -58583,6 +58583,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, label`;
   }
+  function commandPrivateToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار البيانات الشخصية أو إخفاؤها`;
+      case "de":
+        return `Persönliche Angaben zeigen oder verbergen`;
+      case "es":
+        return `Mostrar u ocultar datos personales`;
+      case "fr":
+        return `Afficher ou masquer les données personnelles`;
+      case "ja":
+        return `個人情報を表示または非表示`;
+      case "ko":
+        return `개인 정보 표시 또는 숨기기`;
+      case "pl":
+        return `Pokaż lub ukryj dane osobowe`;
+      case "pt-BR":
+        return `Mostrar ou ocultar dados pessoais`;
+      case "ru":
+        return `Показать или скрыть личные данные`;
+      case "vi":
+        return `Hiện hoặc ẩn thông tin cá nhân`;
+      case "zh-Hans":
+        return `显示或隐藏个人信息`;
+      case "zh-Hant":
+        return `顯示或隱藏個人資料`;
+      case "en-XA":
+        return `[Šĥöŵ öŕ ĥîðé þéŕšöñáļ ðéţáîļš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show or hide personal details‬`;
+    }
+    return `Show or hide personal details`;
+  }
+  function commandPrivateToggleWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخصوصية, بريد إلكتروني, عنوان, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء`;
+      case "de":
+        return `Datenschutz, E-Mail, Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen`;
+      case "es":
+        return `privacidad, correo, dirección, clave, compartir pantalla, streaming, grabación, ocultar`;
+      case "fr":
+        return `confidentialité, e-mail, adresse, clé, partage d’écran, streaming, enregistrement, masquer`;
+      case "ja":
+        return `プライバシー, メール, アドレス, キー, 画面共有, 配信, 録画, 隠す`;
+      case "ko":
+        return `개인정보, 이메일, 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기`;
+      case "pl":
+        return `prywatność, e-mail, adres, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj`;
+      case "pt-BR":
+        return `privacidade, e-mail, endereço, chave, compartilhar tela, transmissão, gravação, ocultar`;
+      case "ru":
+        return `конфиденциальность, почта, адрес, ключ, демонстрация экрана, трансляция, запись, скрыть`;
+      case "vi":
+        return `quyền riêng tư, email, địa chỉ, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn`;
+      case "zh-Hans":
+        return `隐私, 邮箱, 电子邮件, 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏`;
+      case "zh-Hant":
+        return `隱私, 電子郵件, 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏`;
+      case "en-XA":
+        return `[þŕîṽáçý, éɱáîļ, áððŕéšš, ķéý, šçŕééñ šĥáŕîñĝ, šţŕéáɱîñĝ, ŕéçöŕðîñĝ, ĥîðé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮privacy, email, address, key, screen sharing, streaming, recording, hide‬`;
+    }
+    return `privacy, email, address, key, screen sharing, streaming, recording, hide`;
+  }
   function commandProjectFocusClear() {
     switch (currentLanguage()) {
       case "ar":
@@ -118709,6 +118775,309 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This task‬`;
     }
     return `This task`;
+  }
+  function privateDetailsFocusAddress(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان شبكة مخفي. اضغط ${key} لإظهاره.`;
+      case "de":
+        return `Verborgene Netzwerkadresse. Drück ${key}, um sie zu zeigen.`;
+      case "es":
+        return `Dirección de red oculta. Pulsa ${key} para mostrarla.`;
+      case "fr":
+        return `Adresse réseau masquée. Appuie sur ${key} pour l’afficher.`;
+      case "ja":
+        return `非表示のネットワークアドレス。${key} で表示します。`;
+      case "ko":
+        return `숨겨진 네트워크 주소입니다. ${key} 키를 눌러 표시하세요.`;
+      case "pl":
+        return `Ukryty adres sieciowy. Naciśnij ${key}, aby go pokazać.`;
+      case "pt-BR":
+        return `Endereço de rede oculto. Pressione ${key} para mostrá-lo.`;
+      case "ru":
+        return `Скрытый сетевой адрес. Нажмите ${key}, чтобы показать его.`;
+      case "vi":
+        return `Địa chỉ mạng đã ẩn. Nhấn ${key} để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的网络地址。按 ${key} 显示。`;
+      case "zh-Hant":
+        return `已隱藏的網路位址。按 ${key} 顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ ñéţŵöŕķ áððŕéšš. Þŕéšš ${key} ţö šĥöŵ îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden network address. Press ‬${key}‮ to show it.‬`;
+    }
+    return `Hidden network address. Press ${key} to show it.`;
+  }
+  function privateDetailsFocusEmail(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان بريد إلكتروني مخفي. اضغط ${key} لإظهاره.`;
+      case "de":
+        return `Verborgene E-Mail-Adresse. Drück ${key}, um sie zu zeigen.`;
+      case "es":
+        return `Correo oculto. Pulsa ${key} para mostrarlo.`;
+      case "fr":
+        return `Adresse e-mail masquée. Appuie sur ${key} pour l’afficher.`;
+      case "ja":
+        return `非表示のメールアドレス。${key} で表示します。`;
+      case "ko":
+        return `숨겨진 이메일 주소입니다. ${key} 키를 눌러 표시하세요.`;
+      case "pl":
+        return `Ukryty adres e-mail. Naciśnij ${key}, aby go pokazać.`;
+      case "pt-BR":
+        return `E-mail oculto. Pressione ${key} para mostrá-lo.`;
+      case "ru":
+        return `Скрытый адрес почты. Нажмите ${key}, чтобы показать его.`;
+      case "vi":
+        return `Email đã ẩn. Nhấn ${key} để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的电子邮件地址。按 ${key} 显示。`;
+      case "zh-Hant":
+        return `已隱藏的電子郵件地址。按 ${key} 顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ éɱáîļ áððŕéšš. Þŕéšš ${key} ţö šĥöŵ îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden email address. Press ‬${key}‮ to show it.‬`;
+    }
+    return `Hidden email address. Press ${key} to show it.`;
+  }
+  function privateDetailsFocusKey(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح مخفي. اضغط ${key} لإظهاره.`;
+      case "de":
+        return `Verborgener Schlüssel. Drück ${key}, um ihn zu zeigen.`;
+      case "es":
+        return `Clave oculta. Pulsa ${key} para mostrarla.`;
+      case "fr":
+        return `Clé masquée. Appuie sur ${key} pour l’afficher.`;
+      case "ja":
+        return `非表示のキー。${key} で表示します。`;
+      case "ko":
+        return `숨겨진 키입니다. ${key} 키를 눌러 표시하세요.`;
+      case "pl":
+        return `Ukryty klucz. Naciśnij ${key}, aby go pokazać.`;
+      case "pt-BR":
+        return `Chave oculta. Pressione ${key} para mostrá-la.`;
+      case "ru":
+        return `Скрытый ключ. Нажмите ${key}, чтобы показать его.`;
+      case "vi":
+        return `Khóa đã ẩn. Nhấn ${key} để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的密钥。按 ${key} 显示。`;
+      case "zh-Hant":
+        return `已隱藏的金鑰。按 ${key} 顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ ķéý. Þŕéšš ${key} ţö šĥöŵ îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden key. Press ‬${key}‮ to show it.‬`;
+    }
+    return `Hidden key. Press ${key} to show it.`;
+  }
+  function privateDetailsPointAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان شبكة مخفي. انقر لإظهاره.`;
+      case "de":
+        return `Verborgene Netzwerkadresse. Klick, um sie zu zeigen.`;
+      case "es":
+        return `Dirección de red oculta. Haz clic para mostrarla.`;
+      case "fr":
+        return `Adresse réseau masquée. Clique pour l’afficher.`;
+      case "ja":
+        return `非表示のネットワークアドレス。クリックで表示します。`;
+      case "ko":
+        return `숨겨진 네트워크 주소입니다. 클릭해서 표시하세요.`;
+      case "pl":
+        return `Ukryty adres sieciowy. Kliknij, aby go pokazać.`;
+      case "pt-BR":
+        return `Endereço de rede oculto. Clique para mostrá-lo.`;
+      case "ru":
+        return `Скрытый сетевой адрес. Нажмите, чтобы показать его.`;
+      case "vi":
+        return `Địa chỉ mạng đã ẩn. Bấm để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的网络地址。点按即可显示。`;
+      case "zh-Hant":
+        return `已隱藏的網路位址。按一下即可顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ ñéţŵöŕķ áððŕéšš. Çļîçķ ţö šĥöŵ îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden network address. Click to show it.‬`;
+    }
+    return `Hidden network address. Click to show it.`;
+  }
+  function privateDetailsPointEmail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان بريد إلكتروني مخفي. انقر لإظهاره.`;
+      case "de":
+        return `Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.`;
+      case "es":
+        return `Correo oculto. Haz clic para mostrarlo.`;
+      case "fr":
+        return `Adresse e-mail masquée. Clique pour l’afficher.`;
+      case "ja":
+        return `非表示のメールアドレス。クリックで表示します。`;
+      case "ko":
+        return `숨겨진 이메일 주소입니다. 클릭해서 표시하세요.`;
+      case "pl":
+        return `Ukryty adres e-mail. Kliknij, aby go pokazać.`;
+      case "pt-BR":
+        return `E-mail oculto. Clique para mostrá-lo.`;
+      case "ru":
+        return `Скрытый адрес почты. Нажмите, чтобы показать его.`;
+      case "vi":
+        return `Email đã ẩn. Bấm để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的电子邮件地址。点按即可显示。`;
+      case "zh-Hant":
+        return `已隱藏的電子郵件地址。按一下即可顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ éɱáîļ áððŕéšš. Çļîçķ ţö šĥöŵ îţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden email address. Click to show it.‬`;
+    }
+    return `Hidden email address. Click to show it.`;
+  }
+  function privateDetailsPointKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح مخفي. انقر لإظهاره.`;
+      case "de":
+        return `Verborgener Schlüssel. Klick, um ihn zu zeigen.`;
+      case "es":
+        return `Clave oculta. Haz clic para mostrarla.`;
+      case "fr":
+        return `Clé masquée. Clique pour l’afficher.`;
+      case "ja":
+        return `非表示のキー。クリックで表示します。`;
+      case "ko":
+        return `숨겨진 키입니다. 클릭해서 표시하세요.`;
+      case "pl":
+        return `Ukryty klucz. Kliknij, aby go pokazać.`;
+      case "pt-BR":
+        return `Chave oculta. Clique para mostrá-la.`;
+      case "ru":
+        return `Скрытый ключ. Нажмите, чтобы показать его.`;
+      case "vi":
+        return `Khóa đã ẩn. Bấm để hiện.`;
+      case "zh-Hans":
+        return `已隐藏的密钥。点按即可显示。`;
+      case "zh-Hant":
+        return `已隱藏的金鑰。按一下即可顯示。`;
+      case "en-XA":
+        return `[Ĥîððéñ ķéý. Çļîçķ ţö šĥöŵ îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden key. Click to show it.‬`;
+    }
+    return `Hidden key. Click to show it.`;
+  }
+  function privateDetailsStandInAddress(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `العنوان ${number2}`;
+      case "de":
+        return `Adresse ${number2}`;
+      case "es":
+        return `Dirección ${number2}`;
+      case "fr":
+        return `Adresse ${number2}`;
+      case "ja":
+        return `アドレス ${number2}`;
+      case "ko":
+        return `주소 ${number2}`;
+      case "pl":
+        return `Adres ${number2}`;
+      case "pt-BR":
+        return `Endereço ${number2}`;
+      case "ru":
+        return `Адрес ${number2}`;
+      case "vi":
+        return `Địa chỉ ${number2}`;
+      case "zh-Hans":
+        return `地址 ${number2}`;
+      case "zh-Hant":
+        return `位址 ${number2}`;
+      case "en-XA":
+        return `[Åððŕéšš ${number2} ~~~]`;
+      case "ar-XB":
+        return `‮Address ‬${number2}`;
+    }
+    return `Address ${number2}`;
+  }
+  function privateDetailsStandInEmail(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البريد ${number2}`;
+      case "de":
+        return `E-Mail ${number2}`;
+      case "es":
+        return `Correo ${number2}`;
+      case "fr":
+        return `E-mail ${number2}`;
+      case "ja":
+        return `メール ${number2}`;
+      case "ko":
+        return `이메일 ${number2}`;
+      case "pl":
+        return `E-mail ${number2}`;
+      case "pt-BR":
+        return `E-mail ${number2}`;
+      case "ru":
+        return `Почта ${number2}`;
+      case "vi":
+        return `Email ${number2}`;
+      case "zh-Hans":
+        return `邮箱 ${number2}`;
+      case "zh-Hant":
+        return `電子郵件 ${number2}`;
+      case "en-XA":
+        return `[Éɱáîļ ${number2} ~~]`;
+      case "ar-XB":
+        return `‮Email ‬${number2}`;
+    }
+    return `Email ${number2}`;
+  }
+  function privateDetailsStandInKey(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفتاح ${number2}`;
+      case "de":
+        return `Schlüssel ${number2}`;
+      case "es":
+        return `Clave ${number2}`;
+      case "fr":
+        return `Clé ${number2}`;
+      case "ja":
+        return `キー ${number2}`;
+      case "ko":
+        return `키 ${number2}`;
+      case "pl":
+        return `Klucz ${number2}`;
+      case "pt-BR":
+        return `Chave ${number2}`;
+      case "ru":
+        return `Ключ ${number2}`;
+      case "vi":
+        return `Khóa ${number2}`;
+      case "zh-Hans":
+        return `密钥 ${number2}`;
+      case "zh-Hant":
+        return `金鑰 ${number2}`;
+      case "en-XA":
+        return `[Ķéý ${number2} ~~]`;
+      case "ar-XB":
+        return `‮Key ‬${number2}`;
+    }
+    return `Key ${number2}`;
   }
   function projectFilesAfter() {
     switch (currentLanguage()) {
@@ -186187,6 +186556,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.`;
   }
+  function settingsGeneralPrivateDetails() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار البيانات الشخصية`;
+      case "de":
+        return `Persönliche Angaben zeigen`;
+      case "es":
+        return `Mostrar datos personales`;
+      case "fr":
+        return `Afficher les données personnelles`;
+      case "ja":
+        return `個人情報を表示`;
+      case "ko":
+        return `개인 정보 표시`;
+      case "pl":
+        return `Pokazuj dane osobowe`;
+      case "pt-BR":
+        return `Mostrar dados pessoais`;
+      case "ru":
+        return `Показывать личные данные`;
+      case "vi":
+        return `Hiện thông tin cá nhân`;
+      case "zh-Hans":
+        return `显示个人信息`;
+      case "zh-Hant":
+        return `顯示個人資料`;
+      case "en-XA":
+        return `[Šĥöŵ þéŕšöñáļ ðéţáîļš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show personal details‬`;
+    }
+    return `Show personal details`;
+  }
+  function settingsGeneralPrivateDetailsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند الإيقاف، تظهر عناوين البريد الإلكتروني وعناوين الشبكة والمفاتيح كأشرطة رمادية، لتتمكن من مشاركة شاشتك أو تسجيلها. انقر على شريط لإظهاره. الصور لا تتغير.`;
+      case "de":
+        return `Wenn aus, erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, damit du deinen Bildschirm teilen oder aufnehmen kannst. Klick auf einen Balken, um ihn zu zeigen. Bilder bleiben unverändert.`;
+      case "es":
+        return `Si está desactivado, los correos, las direcciones de red y las claves se ven como barras grises, para que puedas compartir o grabar tu pantalla. Haz clic en una barra para mostrarla. Las imágenes no cambian.`;
+      case "fr":
+        return `Désactivé, les adresses e-mail, les adresses réseau et les clés s’affichent en barres grises, pour que tu puisses partager ou enregistrer ton écran. Clique sur une barre pour l’afficher. Les images ne changent pas.`;
+      case "ja":
+        return `オフのとき、メールアドレス、ネットワークアドレス、キーは灰色のバーで表示されるので、画面を共有したり録画したりできます。バーをクリックすると表示されます。画像は変わりません。`;
+      case "ko":
+        return `끄면 이메일, 네트워크 주소, 키가 회색 막대로 보이므로 화면을 공유하거나 녹화할 수 있습니다. 막대를 클릭하면 표시됩니다. 이미지는 바뀌지 않습니다.`;
+      case "pl":
+        return `Po wyłączeniu adresy e-mail, adresy sieciowe i klucze są widoczne jako szare paski, więc możesz udostępniać lub nagrywać ekran. Kliknij pasek, aby go pokazać. Obrazy się nie zmieniają.`;
+      case "pt-BR":
+        return `Desligado, e-mails, endereços de rede e chaves aparecem como barras cinza, para que você possa compartilhar ou gravar a tela. Clique em uma barra para mostrá-la. As imagens não mudam.`;
+      case "ru":
+        return `Когда выключено, адреса почты, сетевые адреса и ключи видны как серые полосы, и экран можно показывать или записывать. Нажмите на полосу, чтобы показать её. Изображения не меняются.`;
+      case "vi":
+        return `Khi tắt, email, địa chỉ mạng và khóa hiện thành thanh xám, để bạn có thể chia sẻ hoặc ghi lại màn hình. Bấm vào một thanh để hiện nó. Hình ảnh không thay đổi.`;
+      case "zh-Hans":
+        return `关闭时，电子邮件地址、网络地址和密钥显示为灰色条，方便你共享或录制屏幕。点按灰色条即可显示。图片不会改变。`;
+      case "zh-Hant":
+        return `關閉時，電子郵件地址、網路位址和金鑰會顯示為灰色條，方便你分享或錄製螢幕。按一下灰色條即可顯示。圖片不會改變。`;
+      case "en-XA":
+        return `[Ŵĥéñ öƒƒ, éɱáîļš, ñéţŵöŕķ áððŕéššéš áñð ķéýš šĥöŵ áš ĝŕáý ƀáŕš, šö ýöû çáñ šĥáŕé öŕ ŕéçöŕð ýöûŕ šçŕééñ. Çļîçķ á ƀáŕ ţö šĥöŵ îţ. Þîçţûŕéš áŕé ñöţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When off, emails, network addresses and keys show as gray bars, so you can share or record your screen. Click a bar to show it. Pictures are not changed.‬`;
+    }
+    return `When off, emails, network addresses and keys show as gray bars, so you can share or record your screen. Click a bar to show it. Pictures are not changed.`;
+  }
   function settingsGeneralPurge() {
     switch (currentLanguage()) {
       case "ar":
@@ -209484,6 +209919,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮notifications, alerts, banners‬`;
     }
     return `notifications, alerts, banners`;
+  }
+  function settingsPlaceWordsPrivateDetails() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء`;
+      case "de":
+        return `Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen`;
+      case "es":
+        return `privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar`;
+      case "fr":
+        return `confidentialité, e-mail, adresse IP, clé, partage d’écran, streaming, enregistrement, masquer`;
+      case "ja":
+        return `プライバシー, メール, IP アドレス, キー, 画面共有, 配信, 録画, 隠す`;
+      case "ko":
+        return `개인정보, 이메일, IP 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기`;
+      case "pl":
+        return `prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj`;
+      case "pt-BR":
+        return `privacidade, e-mail, endereço IP, chave, compartilhar tela, transmissão, gravação, ocultar`;
+      case "ru":
+        return `конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть`;
+      case "vi":
+        return `quyền riêng tư, email, địa chỉ IP, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn`;
+      case "zh-Hans":
+        return `隐私, 邮箱, 电子邮件, IP 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏`;
+      case "zh-Hant":
+        return `隱私, 電子郵件, IP 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏`;
+      case "en-XA":
+        return `[þŕîṽáçý, éɱáîļ, ÎÞ áððŕéšš, ķéý, šçŕééñ šĥáŕîñĝ, šţŕéáɱîñĝ, ŕéçöŕðîñĝ, ĥîðé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮privacy, email, IP address, key, screen sharing, streaming, recording, hide‬`;
+    }
+    return `privacy, email, IP address, key, screen sharing, streaming, recording, hide`;
   }
   function settingsPlaceWordsPurge() {
     switch (currentLanguage()) {
@@ -290802,6 +291270,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowGroupWords,
     commandPanelNowTagFilter,
     commandPanelNowTagFilterWords,
+    commandPrivateToggle,
+    commandPrivateToggleWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
     commandProjectFocusOpen,
@@ -292417,6 +292887,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     policySourceParent,
     policySourceProject,
     policySourceTask,
+    privateDetailsFocusAddress,
+    privateDetailsFocusEmail,
+    privateDetailsFocusKey,
+    privateDetailsPointAddress,
+    privateDetailsPointEmail,
+    privateDetailsPointKey,
+    privateDetailsStandInAddress,
+    privateDetailsStandInEmail,
+    privateDetailsStandInKey,
     projectFilesAfter,
     projectFilesApply,
     projectFilesApplyFailed,
@@ -294138,6 +294617,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralModelStranded,
     settingsGeneralNotify,
     settingsGeneralNotifyDescription,
+    settingsGeneralPrivateDetails,
+    settingsGeneralPrivateDetailsDescription,
     settingsGeneralPurge,
     settingsGeneralPurgeButton,
     settingsGeneralPurgeConfirm,
@@ -294749,6 +295230,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsInbox,
     settingsPlaceWordsKeyboardPreset,
     settingsPlaceWordsNotifications,
+    settingsPlaceWordsPrivateDetails,
     settingsPlaceWordsPurge,
     settingsPlaceWordsReset,
     settingsPlaceWordsSize,
@@ -298167,6 +298649,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowGroupWords": [],
     "commandPanelNowTagFilter": [],
     "commandPanelNowTagFilterWords": [],
+    "commandPrivateToggle": [],
+    "commandPrivateToggleWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
     "commandProjectFocusOpen": [],
@@ -299782,6 +300266,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "policySourceParent": [],
     "policySourceProject": [],
     "policySourceTask": [],
+    "privateDetailsFocusAddress": ["key"],
+    "privateDetailsFocusEmail": ["key"],
+    "privateDetailsFocusKey": ["key"],
+    "privateDetailsPointAddress": [],
+    "privateDetailsPointEmail": [],
+    "privateDetailsPointKey": [],
+    "privateDetailsStandInAddress": ["number"],
+    "privateDetailsStandInEmail": ["number"],
+    "privateDetailsStandInKey": ["number"],
     "projectFilesAfter": [],
     "projectFilesApply": [],
     "projectFilesApplyFailed": [],
@@ -301503,6 +301996,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralModelStranded": ["model"],
     "settingsGeneralNotify": [],
     "settingsGeneralNotifyDescription": [],
+    "settingsGeneralPrivateDetails": [],
+    "settingsGeneralPrivateDetailsDescription": [],
     "settingsGeneralPurge": [],
     "settingsGeneralPurgeButton": [],
     "settingsGeneralPurgeConfirm": [],
@@ -302114,6 +302609,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsInbox": [],
     "settingsPlaceWordsKeyboardPreset": [],
     "settingsPlaceWordsNotifications": [],
+    "settingsPlaceWordsPrivateDetails": [],
     "settingsPlaceWordsPurge": [],
     "settingsPlaceWordsReset": [],
     "settingsPlaceWordsSize": [],
@@ -306785,6 +307281,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   ];
   const FRAME_DRAFT_MAX = 500;
   const FRAME_COPY_TEXT_MAX = 1048576;
+  const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
   const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
   const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
   const PICTURE_STRIP_SHOWN = 6;
@@ -309435,6 +309932,269 @@ ${FRAME_TAG_SCRIPT}
   }, true);
   window.addEventListener("keydown", function () { press.acted = false; }, true);
 `;
+  const KEY_FORMATS = {
+    anthropic: /\bsk-ant-[A-Za-z0-9_-]+/g,
+    openai: /\bsk-[A-Za-z0-9_-]{10,}/g,
+    xai: /\bxai-[A-Za-z0-9_-]+/g,
+    // GitHub's sign-in shapes: the app's own OAuth sign-in (gho_), a user's
+    // app sign-in (ghu_), a server's (ghs_), a refresh (ghr_), a personal one.
+    github: /\bgh[opusr]_[A-Za-z0-9]+/g,
+    githubPat: /\bgithub_pat_[A-Za-z0-9_]+/g,
+    gitlab: /\bglpat-[A-Za-z0-9_-]+/g,
+    // An Atlassian API token, Bitbucket's sign-in.
+    atlassian: /\bATATT[A-Za-z0-9_=-]+/g,
+    privateKey: /-----BEGIN [A-Z ]+PRIVATE KEY-----[\s\S]*?-----END [A-Z ]+PRIVATE KEY-----/g,
+    awsKeyId: /\bAKIA[0-9A-Z]{16}\b/g,
+    slack: /\bxox[abprs]-[A-Za-z0-9-]+/g,
+    // Google's OAuth client secret, which a person may bring to the Google
+    // integration (docs/secrets.md).
+    googleClientSecret: /\bGOCSPX-[A-Za-z0-9_-]+/g,
+    // A Google API key is always AIza and 35 more characters; the exact length
+    // keeps a word that only starts with AIza readable.
+    googleApiKey: /\bAIza[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])/g
+  };
+  const LETTER = String.raw`\p{L}\p{N}`;
+  const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)`;
+  const V6_BEFORE = String.raw`(?<![\p{L}\p{N}_:])`;
+  const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
+  const NUMBERED_ADDRESSES = [
+    new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
+    new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu"),
+    new RegExp(
+      `${V6_BEFORE}[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?${V6_AFTER}`,
+      "gu"
+    )
+  ];
+  const LOCAL_SUFFIX = String.raw`\.(?:local|lan|internal|home\.arpa)(?![${LETTER}-]|\.[${LETTER}])`;
+  const SCREEN_EMAIL = new RegExp(
+    String.raw`[${LETTER}._%+-]+@(?![${LETTER}.-]*${LOCAL_SUFFIX})[${LETTER}.-]+\.\p{L}{2,}`,
+    "gu"
+  );
+  const ON_SCREEN_PATTERNS = [
+    ...Object.values(KEY_FORMATS).map((pattern) => ({ kind: "key", pattern })),
+    { kind: "email", pattern: SCREEN_EMAIL },
+    ...NUMBERED_ADDRESSES.map((pattern) => ({ kind: "address", pattern }))
+  ];
+  const ON_SCREEN_HINT = /@|\d\.\d|[0-9A-Fa-f]:[0-9A-Fa-f:]|sk-|xai-|gh[opusr]_|github_pat_|glpat-|ATATT|-----BEGIN|AKIA|xox[abprs]-|GOCSPX-|AIza/;
+  const PATTERNS = JSON.stringify(
+    ON_SCREEN_PATTERNS.map(({ kind, pattern }) => [kind, pattern.source, pattern.flags])
+  );
+  const FRAME_PRIVATE_SCRIPT = `
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) { return { kind: each[0], pattern: new RegExp(each[1], each[2]) }; });
+  var PRIVATE_HINT = new RegExp(${JSON.stringify(ON_SCREEN_HINT.source)});
+  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
+  var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
+  function privateDetails(text) {
+    if (!PRIVATE_HINT.test(text)) return [];
+    var all = [];
+    PRIVATE_PATTERNS.forEach(function (each, rank) {
+      each.pattern.lastIndex = 0;
+      var match;
+      while ((match = each.pattern.exec(text))) {
+        if (!match[0]) { each.pattern.lastIndex++; continue; }
+        all.push({ kind: each.kind, start: match.index, end: match.index + match[0].length, text: match[0], rank: rank });
+      }
+    });
+    all.sort(function (a, b) { return a.rank - b.rank || (b.end - b.start) - (a.end - a.start); });
+    var kept = [];
+    all.forEach(function (found) {
+      if (!kept.some(function (other) { return found.start < other.end && other.start < found.end; })) kept.push(found);
+    });
+    return kept.sort(function (a, b) { return a.start - b.start; });
+  }
+  function privateReadNode(node, checked) {
+    var parent = node.parentElement;
+    if (!parent || (!checked && parent.closest(PRIVATE_SKIP))) { privacy.found.delete(node); return; }
+    var details = privateDetails(node.data);
+    if (!details.length) { privacy.found.delete(node); return; }
+    privacy.found.set(node, details.map(function (detail) {
+      var range = document.createRange();
+      range.setStart(node, detail.start);
+      range.setEnd(node, detail.end);
+      detail.node = node;
+      detail.range = range;
+      return detail;
+    }));
+  }
+  function privateMarkField(field) {
+    var dotted = privacy.on && field !== document.activeElement && privateDetails(field.value || "").length > 0;
+    if (field.hasAttribute("data-inf-private-field") !== dotted) field.toggleAttribute("data-inf-private-field", dotted);
+  }
+  function privateMarkFields(root) {
+    if (!root.querySelectorAll) return;
+    if (root.matches && root.matches(PRIVATE_FIELDS)) privateMarkField(root);
+    root.querySelectorAll(PRIVATE_FIELDS).forEach(privateMarkField);
+  }
+  function privateReadTree(root) {
+    if (root.nodeType === 3) { privateReadNode(root, false); return; }
+    if (root.nodeType !== 1 || !root.isConnected) return;
+    if (root.closest(PRIVATE_SKIP)) { privateMarkFields(root); return; }
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        return node.nodeType === 1 ? (node.matches(PRIVATE_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP) : NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var node;
+    while ((node = walk.nextNode())) privateReadNode(node, true);
+    privateMarkFields(root);
+  }
+  function privatePaint() {
+    if (!globalThis.CSS || !CSS.highlights) return;
+    if (!privacy.on) { CSS.highlights.delete("inf-private"); return; }
+    var bars = new Highlight();
+    privacy.found.forEach(function (details, node) {
+      if (!node.isConnected) { privacy.found.delete(node); return; }
+      details.forEach(function (detail) { if (!privacy.revealed.has(detail.text)) bars.add(detail.range); });
+    });
+    // Above Find's own highlights, whose current match would otherwise draw the words in its color.
+    bars.priority = 2;
+    CSS.highlights.set("inf-private", bars);
+  }
+  function privateChanged(records) {
+    if (!privacy.on) return;
+    var touched = false;
+    records.forEach(function (record) {
+      if (record.type === "characterData") { if (record.target.nodeType === 3) privateReadNode(record.target, false); touched = true; }
+      else if (record.type === "attributes") privateMarkFields(record.target);
+      else {
+        record.addedNodes.forEach(privateReadTree);
+        if (record.addedNodes.length || record.removedNodes.length) touched = true;
+      }
+    });
+    if (touched) privatePaint();
+  }
+  function privateAt(x, y) {
+    if (!privacy.on || !privacy.found.size) return null;
+    var node = null, offset = 0;
+    var position = document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y) : null;
+    if (position) { node = position.offsetNode; offset = position.offset; }
+    else if (document.caretRangeFromPoint) { var caret = document.caretRangeFromPoint(x, y); if (caret) { node = caret.startContainer; offset = caret.startOffset; } }
+    var details = node && privacy.found.get(node);
+    if (!details) return null;
+    for (var i = 0; i < details.length; i++) {
+      var detail = details[i];
+      if (privacy.revealed.has(detail.text) || offset < detail.start || offset > detail.end) continue;
+      var boxes = detail.range.getClientRects();
+      for (var j = 0; j < boxes.length; j++) {
+        var box = boxes[j];
+        if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return { detail: detail, box: box };
+      }
+    }
+    return null;
+  }
+  function privateLabel(words, box) {
+    if (!privacy.label || !privacy.label.isConnected) {
+      var label = document.createElement("div");
+      label.setAttribute("data-inf-private-label", "");
+      label.setAttribute("aria-hidden", "true");
+      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;max-width:360px;white-space:normal";
+      (document.body || document.documentElement).appendChild(label);
+      privacy.label = label;
+    }
+    privacy.label.textContent = words;
+    privacy.label.hidden = false;
+    var height = privacy.label.offsetHeight, width = privacy.label.offsetWidth;
+    var top = box.top - height - 6;
+    if (top < 8) top = box.bottom + 6;
+    var left = Math.max(8, Math.min(box.left + box.width / 2 - width / 2, innerWidth - width - 8));
+    privacy.label.style.top = top + "px";
+    privacy.label.style.left = left + "px";
+  }
+  function privateUnlabel() { if (privacy.label) privacy.label.hidden = true; }
+  function privatePoint(hit) {
+    var detail = hit ? hit.detail : null;
+    if (detail === privacy.pointing) return;
+    privacy.pointing = detail;
+    document.documentElement.toggleAttribute("data-inf-private-pointing", !!detail);
+    if (!detail || !privacy.words) { privateUnlabel(); return; }
+    privateLabel(privacy.words.point[detail.kind], hit.box);
+  }
+  function privateReveal(words) {
+    words.forEach(function (each) { privacy.revealed.add(each); });
+    privatePoint(null);
+    privatePaint();
+  }
+  function privateInside(element) {
+    var inside = [];
+    privacy.found.forEach(function (details, node) {
+      if (node.isConnected && element.contains(node)) details.forEach(function (detail) { if (!privacy.revealed.has(detail.text)) inside.push(detail); });
+    });
+    return inside;
+  }
+  function privateSet(state) {
+    if (!state || typeof state !== "object") return;
+    if (state.words && state.words.point && state.words.focus) privacy.words = state.words;
+    var on = state.hide !== false;
+    if (on === privacy.on) return;
+    privacy.on = on;
+    privacy.revealed.clear();
+    privacy.found.clear();
+    if (on) privateReadTree(document.documentElement);
+    privatePoint(null);
+    privatePaint();
+    privateMarkFields(document.documentElement);
+  }
+  new MutationObserver(privateChanged).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["value"] });
+  if (privacy.on) privateReadTree(document.documentElement);
+  privatePaint();
+  document.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse") return;
+    privacy.x = event.clientX; privacy.y = event.clientY;
+    if (privacy.queued || (!privacy.pointing && !privacy.found.size)) return;
+    privacy.queued = true;
+    requestAnimationFrame(function () { privacy.queued = false; privatePoint(privateAt(privacy.x, privacy.y)); });
+  }, { passive: true });
+  document.addEventListener("pointerdown", privateUnlabel, true);
+  window.addEventListener("click", function (event) {
+    var hit = privateAt(event.clientX, event.clientY);
+    if (!hit) return;
+    // The press shows the words and does nothing else.
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    privateReveal([hit.detail.text]);
+  }, true);
+  window.addEventListener("keydown", function (event) {
+    if (!privacy.on || event.isComposing) return;
+    if (event.key === "Escape" && privacy.revealed.size) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      privacy.revealed.clear();
+      privatePaint();
+      return;
+    }
+    if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var active = document.activeElement;
+    if (!active || active === document.body || active.matches(PRIVATE_SKIP)) return;
+    var inside = privateInside(active);
+    if (!inside.length) return;
+    // Enter shows the words a control holds before it acts, as a click on them does.
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    privateUnlabel();
+    privateReveal(inside.map(function (detail) { return detail.text; }));
+  }, true);
+  document.addEventListener("focusin", function (event) {
+    var target = event.target;
+    if (!target || target.nodeType !== 1) return;
+    if (target.matches(PRIVATE_FIELDS)) { privateMarkField(target); return; }
+    if (!target.matches(":focus-visible") || !privacy.words) return;
+    var inside = privateInside(target);
+    if (inside.length) privateLabel(privacy.words.focus[inside[0].kind], target.getBoundingClientRect());
+  }, true);
+  document.addEventListener("focusout", function (event) {
+    var target = event.target;
+    privateUnlabel();
+    if (target && target.nodeType === 1 && target.matches(PRIVATE_FIELDS)) queueMicrotask(function () { privateMarkField(target); });
+  }, true);
+  document.addEventListener("input", function (event) {
+    var target = event.target;
+    if (target && target.nodeType === 1 && target.matches(PRIVATE_FIELDS)) privateMarkField(target);
+  }, true);
+  var privateStyle = document.createElement("style");
+  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
+  document.head.appendChild(privateStyle);
+`;
   const FRAME_SOUND_SCRIPT = `  // A clip's length as the strip's clock shows it, m:ss, and in words.
   var soundClock = function (ms) {
     var whole = Math.max(1, Math.round(ms / 1000));
@@ -310313,6 +311073,7 @@ ${FRAME_TAG_SCRIPT}
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
+  ${FRAME_PRIVATE_SCRIPT}
   var nextId = 1;
   var pending = {};
   var subscriptions = {};
@@ -310764,6 +311525,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (document.head && sheet.parentNode !== document.head) document.head.appendChild(sheet);
       }
       themeListeners.slice().forEach(function (listener) { listener(theme); });
+      // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
+      privateSet(data.private);
     }
   });
   var fm = {
@@ -311100,7 +311863,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-xolwudy0YCEsCSUsIWEGW6uXN+Wnp3Vc8xZNdEFf5gc=";
+  const FRAME_BRIDGE_SHA256 = "sha256-f7JrCQE6hNwvzLtVY/NpKJt8E9fdjRYAIy0vNNNSTEM=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -312962,6 +313725,22 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandAmbientStyleWords());
       }
     },
+    // Shows or hides emails, network addresses and keys on screen
+    // (docs/private-details.md), like Settings → General's switch. ⌥⌘S, S for
+    // show.
+    "private.toggle": {
+      get label() {
+        return commandPrivateToggle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "s", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandPrivateToggleWords());
+      }
+    },
     // Settings → Appearance's Group crew animation, one command for each of its
     // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
     "crew-grouping.computer": {
@@ -314338,7 +315117,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const theme = escapeAttribute(parts.theme);
     return [
       "<!doctype html>",
-      `<html ${languageAttributes(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}>`,
+      `<html ${languageAttributes(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
       "<head>",
       `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(parts.csp)}">`,
       '<meta charset="utf-8">',

@@ -600,6 +600,7 @@ const REFUSALS: Readonly<
   "automation.pause-all": () => null,
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
+  "private.toggle": () => null,
   "ambient.style": () => null,
   "crew-grouping.computer": () => null,
   "crew-grouping.project": () => null,

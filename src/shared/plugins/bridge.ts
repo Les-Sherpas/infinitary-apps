@@ -13,6 +13,7 @@ import type { MoveKey } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
 import { KNOWLEDGE_ID_EXACT } from "../knowledge";
 import { FRAME_LINK_HREF_MAX } from "../linkify";
+import type { OnScreenKind } from "../privateDetails";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { mediatedFetchRequestSchema } from "./fetch";
 import type { ReadTransfer } from "./readTransfer";
@@ -166,6 +167,18 @@ export const FRAME_DRAFT_MAX = 500;
  * far past any card body, which the host caps well below it.
  */
 export const FRAME_COPY_TEXT_MAX = 1_048_576;
+/**
+ * The window's choice on personal details as a page hears it (`FRAME_PRIVATE_SCRIPT`, docs/private-details.md):
+ * whether to hide them, and what pointing at a bar or focusing a control holding one says, by kind.
+ */
+export type FramePrivacy = {
+  hide: boolean;
+  words: { point: Record<OnScreenKind, string>; focus: Record<OnScreenKind, string> };
+};
+
+/** The attribute a document born hiding personal details carries (`FrameDocumentParts.private`, `FRAME_PRIVATE_SCRIPT`). */
+export const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
+
 /**
  * Where a frame's document carries the words of the Copy button the bridge
  * draws on a block of text to take out (./frameCopyScript.ts), in its own
@@ -780,7 +793,14 @@ export type HostMessage =
    * Dark or Light, and with it the rule that lays the window's color theme over the document's color sheet
    * (docs/themes.md): the theme's tokens, or the base's own. A host that sends no rule leaves the sheet as it is.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "theme"; theme: "dark" | "light"; colors?: string }
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "theme";
+      theme: "dark" | "light";
+      colors?: string;
+      /** Whether the page hides personal details, and the words its bars say (`FRAME_PRIVATE_SCRIPT`). */
+      private?: FramePrivacy;
+    }
   /** The card is shown: a held page releases its scripts and animations. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "activate" }
   /**

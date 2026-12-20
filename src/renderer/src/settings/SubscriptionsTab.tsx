@@ -25,6 +25,7 @@ import {
 import { codeRanOut, orderedAccounts, type SignInView } from "../accounts/signInFlow";
 import { choicesForUseOn, savingUseOn, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useCommandKeys } from "../app/keyHints";
+import { usePrivateVersion, withStandIns } from "../app/PrivateText";
 import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
 import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
@@ -178,6 +179,7 @@ export function FirstmateAccountSelect({
   onChoose: (accountId: string) => void;
 }) {
   const current = choices.some((choice) => choice.id === chosen) ? (chosen as string) : "";
+  usePrivateVersion();
   return (
     <select
       aria-label={m.settingsSubscriptionsFirstmateAccountLabel()}
@@ -195,7 +197,9 @@ export function FirstmateAccountSelect({
       ) : null}
       {choices.map((choice) => (
         <option key={choice.id} value={choice.id} disabled={choice.unavailable !== undefined}>
-          {choice.unavailable ? `${choice.label} · ${choice.unavailable}` : choice.label}
+          {withStandIns(
+            choice.unavailable ? `${choice.label} · ${choice.unavailable}` : choice.label,
+          )}
         </option>
       ))}
     </select>
