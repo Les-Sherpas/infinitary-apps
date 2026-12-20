@@ -89,7 +89,7 @@ What the close does with a keep follows its close reason (`keepsAtClose`, `src/s
   The home records the job under that computer as any kept job, marked as kept until the task's close (`untilClose`), so Kept running lists it from the move on.
   The task's close then decides it as it decides the keeps the task holds then (`LeftoverPrograms.decideKept`): a keeping close leaves it running, a task carried on by another hands it to that task, wherever that task runs, and any other close runs its remove where it runs, as Kept running's Remove does, the timeline saying how it went.
   A remove that did not finish, or a computer out of reach, keeps the job listed with how it went, and one that could not start keeps neither the task's other jobs nor the decision from going.
-  A close order answered after the task closed, as when the task closes while that computer runs its stops, is decided at once by the close the task has then, and the next start decides the jobs of a closed task that a quit left undecided.
+  A close order answered after the task closed, as when the task closes while that computer runs its stops, is decided at once by the close the task has then, even while that close still decides the jobs it read before, and the next start decides the jobs of a closed task that a quit left undecided.
   A move's close order keeps one id for every try of that move (`computer_move.at`), so a try after an answer that never arrived is answered as the first was, with the jobs it kept.
   Back on that computer, the task counts its keeps from 1 again, and a new keep takes the next id whose kept folder is free, never the folder of the job it left running.
 

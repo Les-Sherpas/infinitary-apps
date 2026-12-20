@@ -32,8 +32,9 @@ import type { WorkDevices } from "./workDevices";
  * `LeftoverPrograms`, `KeptRunning` and `KeptJobs` over a real task record.
  * Rule 2 also holds whatever order the events come in, which review INF-16058
  * found it did not: a task that closes while that computer answers the close
- * order, a job the captain removed while the close removes the others, and a
- * quit before the close decided them.
+ * order, another computer's answer while the close removes the jobs it read,
+ * a job the captain removed while the close removes the others, and a quit
+ * before the close decided them.
  * The computer's side is its answer: what its close sweep does with the
  * order's `keeps` (the two-computer world in placedMoveKeeps.test.ts runs it).
  */
@@ -50,6 +51,8 @@ const KEEPING: TaskClosedReason[] = [
 const REASONS: TaskClosedReason[] = [...KEEPING, "cancelled", "discarded", "failed", "superseded"];
 const CLOSED = ["done", "dropped"] as const;
 const COMPUTER = "mini";
+/** A second computer that runs work, which the task moved to and then off. */
+const STUDIO = "studio";
 const TASK = "t-backup";
 const NEXT = "t-next";
 
@@ -63,15 +66,25 @@ const KEEP: Omit<TaskKeep, "cwd" | "at"> = {
   account: "builder",
 };
 
+/** The keep the crewmate recorded on the second computer after the task moved there. */
+const STUDIO_KEEP: typeof KEEP = {
+  id: "s1",
+  label: "the photo sync",
+  check: "launchctl print gui/501/com.example.photo-sync",
+  remove: "launchctl bootout gui/501/com.example.photo-sync",
+  folder: "/Users/builder/Library/Application Support/infinitary/work/kept/t-backup-s1",
+  account: "builder",
+};
+
 /** What that computer's close sweep answers for the order's `keeps`. */
-function sweptThere(keeps: unknown): LeftoversReport {
+function sweptThere(keeps: unknown, keep: typeof KEEP): LeftoversReport {
   return keeps === "keep"
-    ? { stops: [], programs: [], holders: "checked", kept: [KEEP] }
+    ? { stops: [], programs: [], holders: "checked", kept: [keep] }
     : {
         stops: [],
         programs: [],
         holders: "checked",
-        removed: [{ label: KEEP.label, outcome: "ran" }],
+        removed: [{ label: keep.label, outcome: "ran" }],
       };
 }
 
@@ -80,7 +93,7 @@ function sweptThere(keeps: unknown): LeftoversReport {
  * close order's answer goes back, `removing` before a kept job's remove's.
  */
 type There = {
-  closing?: () => Promise<void> | void;
+  closing?: (device: string) => Promise<void> | void;
   removing?: (order: Record<string, unknown>) => Promise<void> | void;
 };
 
@@ -91,13 +104,16 @@ function world(there: There = {}) {
   const keptJobs = new KeptJobs(file, () => 1_000);
   const orders: { channel: string; order: Record<string, unknown> }[] = [];
   const devices = {
-    ask: async (_device: string, channel: string, args: unknown) => {
+    ask: async (device: string, channel: string, args: unknown) => {
       const [order] = args as [Record<string, unknown>];
       orders.push({ channel, order });
       // A computer that runs work answers the close with its sweep, and a kept job's remove as run.
       if (channel === "inf:session:close") {
-        await there.closing?.();
-        return { ok: true, leftovers: sweptThere(order.keeps) };
+        await there.closing?.(device);
+        return {
+          ok: true,
+          leftovers: sweptThere(order.keeps, device === STUDIO ? STUDIO_KEEP : KEEP),
+        };
       }
       await there.removing?.(order);
       return { outcome: "ran" };
@@ -330,7 +346,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
 
         if (KEEPING.includes(reason)) {
           await expect
-            .poll(() => keptJobs.list(), name)
+            .poll(() => keptJobs.list(), { message: name })
             .toEqual([
               {
                 computer: COMPUTER,
@@ -346,9 +362,70 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
             ]);
           expect(removes(), name).toEqual([]);
         } else {
-          await expect.poll(() => keptJobs.list(), name).toEqual([]);
+          await expect.poll(() => keptJobs.list(), { message: name }).toEqual([]);
           expect(removes(), name).toEqual([
             { action: "remove", label: KEEP.label, command: KEEP.remove, folder: KEEP.folder },
+          ]);
+        }
+        ran += 1;
+      }
+    expect(ran).toBe(20);
+  });
+
+  it("rule 2, another computer answered while the close decided the jobs it read: that job is decided too, for every status and reason", async () => {
+    let ran = 0;
+    for (const status of CLOSED)
+      for (const reason of REASONS) {
+        const name = `${status} ${reason}`;
+        let answer = () => {};
+        const answered = new Promise<void>((resolve) => {
+          answer = resolve;
+        });
+        let studio: Promise<unknown> = Promise.resolve();
+        const { tasks, keptJobs, closes, leftovers, removes } = world({
+          closing: (device) => (device === STUDIO ? answered : undefined),
+          // That computer's answer comes back while the close removes the job on the first.
+          removing: async (order) => {
+            if (order.label !== KEEP.label) return;
+            answer();
+            await studio;
+          },
+        });
+        started(tasks, TASK, "active");
+        await closes.closeThere(COMPUTER, TASK, `move-close:${TASK}:1`);
+        // The task moved off the second computer too, and is closed before that computer answers.
+        studio = closes.closeThere(STUDIO, TASK, `move-close:${TASK}:2`);
+        tasks.close(TASK, { status, reason, actor: "host" });
+        await leftovers.begin(TASK);
+        answer();
+        await studio;
+
+        const listed = (keep: typeof KEEP, computer: string) => ({
+          computer,
+          account: keep.account,
+          label: keep.label,
+          check: keep.check,
+          remove: keep.remove,
+          folder: keep.folder,
+          task: TASK,
+          key: tasks.get(TASK)?.key,
+          at: 1_000,
+        });
+        if (KEEPING.includes(reason)) {
+          await expect
+            .poll(() => keptJobs.list(), { message: name })
+            .toEqual([listed(KEEP, COMPUTER), listed(STUDIO_KEEP, STUDIO)]);
+          expect(removes(), name).toEqual([]);
+        } else {
+          await expect.poll(() => keptJobs.list(), { message: name }).toEqual([]);
+          expect(removes(), name).toEqual([
+            { action: "remove", label: KEEP.label, command: KEEP.remove, folder: KEEP.folder },
+            {
+              action: "remove",
+              label: STUDIO_KEEP.label,
+              command: STUDIO_KEEP.remove,
+              folder: STUDIO_KEEP.folder,
+            },
           ]);
         }
         ran += 1;
@@ -388,11 +465,7 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
     await leftovers.begin(TASK);
 
     expect(keptJobs.list()).toEqual([]);
-    expect(removes().map((order) => order.label)).toEqual([
-      first.label,
-      second.label,
-      third.label,
-    ]);
+    expect(removes().map((order) => order.label)).toEqual([first.label, second.label, third.label]);
     expect(
       tasks
         .timeline(TASK)
