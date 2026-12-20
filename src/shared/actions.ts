@@ -231,14 +231,20 @@ const actionLines = {
     change: "inf:repos:setup",
     current: "inf:repos:list",
     value: projectSetupProposalSchema,
-    line: "Propose a project at any time - on the captain's message, a crewmate's report, or your own judgment: app_change checks it, changes nothing, and puts up the captain's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). clone and init go in the projects folder; adopt links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the captain chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the captain's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
+    line: "Propose a project at any time - on the captain's message, a crewmate's report, or your own judgment: app_change checks it, changes nothing, and puts up the captain's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). For a folder on a computer that runs work, also pass computer (its name or id), with path as that computer reads it: the home copies the folder into the projects folder with every branch, tag and uncommitted change, never its ignored files, and the folder there stays as it is. clone and init go in the projects folder; adopt on the home links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the captain chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the captain's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
     toRequest: (v, _c, expandHome) => {
       if (v.kind === "batch") {
         throw new Error("Batch project-setup runs only through the captain's setup card.");
       }
       const { delivery, autonomy, rigor, runsOn, work, ...spec } = v;
       return [
-        { ...spec, ...(spec.kind === "adopt" ? { path: expandHome(spec.path as string) } : {}) },
+        {
+          ...spec,
+          // A path on another computer is read from that computer's home folder, there.
+          ...(spec.kind === "adopt" && spec.computer === undefined
+            ? { path: expandHome(spec.path as string) }
+            : {}),
+        },
       ];
     },
     readValue: (c) => ({ projects: c as RepoView[] }),

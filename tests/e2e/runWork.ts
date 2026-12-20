@@ -33,7 +33,7 @@ import { writeWorkServiceManager } from "./workFixtures";
  * Terminal, the commands a person types there, and what each test leaves
  * running, which `endRunWork` stops after each test.
  * `run-work.spec.ts`, `run-work-command.spec.ts`, `run-work-update.spec.ts`,
- * `run-work-ssh.spec.ts` and `run-work-tasks.spec.ts` import this file.
+ * `run-work-ssh.spec.ts`, `run-work-tasks.spec.ts` and `run-work-folder.spec.ts` import this file.
  */
 
 export const ME = { name: userInfo().username, uid: process.getuid?.() ?? 0 };

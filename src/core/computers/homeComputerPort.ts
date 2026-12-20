@@ -16,7 +16,9 @@ import type { HomeRouting } from "../routing/homeRouting";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { WorkspaceService } from "../workspace/workspaceService";
+import type { FileReach } from "../files/fileReach";
 import { computerPortOf, homeCopiesOf } from "./computers";
+import { homeFolders } from "./folders";
 
 /**
  * The home's computer port over this computer and paired computers that run
@@ -42,6 +44,7 @@ export function startHomeComputerPort({
   homeDevices,
   placedCopies,
   saidPolicies,
+  ownFiles,
 }: {
   own: Pick<OwnAccounts, "vault" | "served" | "antigravity" | "allowance">;
   auth: PiAuthService;
@@ -61,6 +64,8 @@ export function startHomeComputerPort({
   homeDevices: Pick<HomeDevices, "signIns" | "reachOf" | "work">;
   placedCopies: PlacedSessions["copies"];
   saidPolicies: SaidPolicies;
+  /** The home's own files reach, which reads and bundles its folders. */
+  ownFiles: () => FileReach;
 }) {
   const { vault, served, antigravity } = own;
   const { quota } = homeQuota;
@@ -81,6 +86,7 @@ export function startHomeComputerPort({
       firstRun,
       now,
       copies: homeCopiesOf(tasks, workspace),
+      folders: homeFolders(ownFiles),
       policy,
       antigravityMoved: () => antigravity.moved(),
     },
@@ -90,6 +96,7 @@ export function startHomeComputerPort({
       versions: homeDevices.work,
       copies: placedCopies,
       policies: saidPolicies,
+      orders: homeDevices.work,
     },
   );
   return { providerViews, computerPort };

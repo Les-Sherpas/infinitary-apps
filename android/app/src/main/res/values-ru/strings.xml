@@ -5346,6 +5346,7 @@
     <string name="projectsSetupDeliveryDirectPr">Пул-реквесты</string>
     <string name="projectsSetupDeliveryLocalOnly">Локальное слияние</string>
     <string name="projectsSetupDeliveryQueuePr">Пакетные пул-реквесты</string>
+    <string name="projectsSetupFolderElsewhere">При добавлении папка с %1$s копируется в вашу папку проектов: каждая ветка и каждый тег, а также файлы, изменённые после последнего коммита. Файлы, которые git игнорирует, например .env, остаются там. Папка на %1$s остаётся как есть, и в неё не попадает ничего из работы экипажа.</string>
     <string name="projectsSetupLeftFolder">Его папка всё ещё лежит в вашей папке проектов, поэтому при добавлении будет подключена эта папка, а не клонирована вторая копия.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">В его файлах есть %1$s панель. Она появится выключенной; включить её можно в Настройках, в разделе «Панели».</item>
@@ -6139,6 +6140,7 @@
     <string name="settingsAddProjectAdd">Добавить</string>
     <string name="settingsAddProjectAddFolder">Добавить папку</string>
     <string name="settingsAddProjectAdded">Проект %1$s добавлен.</string>
+    <string name="settingsAddProjectAddedCopy">%2$s добавлен: его папка с %1$s скопирована в вашу папку проектов, а папка там остаётся как есть.</string>
     <string name="settingsAddProjectAddedGit">Проект %1$s добавлен. В этой папке создан репозиторий git с пустым первым коммитом.</string>
     <string name="settingsAddProjectAddedLeftFolder">Проект %1$s добавлен. Его папка ещё лежала в вашей папке проектов, поэтому она подключена, а не клонирована заново.</string>
     <string name="settingsAddProjectAddedMark">добавлен</string>
@@ -6148,6 +6150,7 @@
     <string name="settingsAddProjectClose">Закрыть</string>
     <string name="settingsAddProjectFind">Найти репозиторий</string>
     <string name="settingsAddProjectFirstmate">Перенести настройку kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">При добавлении папка копируется в вашу папку проектов со всеми ветками, тегами и изменениями, ещё не попавшими в коммит. Файлы, которые git игнорирует, остаются на %1$s, а папка там остаётся как есть.</string>
     <string name="settingsAddProjectFolderHere">Папка на этом компьютере</string>
     <string name="settingsAddProjectFolderOn">Папка на компьютере %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Путь к папке на компьютере %1$s</string>

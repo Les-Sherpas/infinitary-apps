@@ -4821,6 +4821,7 @@
     <string name="projectsSetupDeliveryDirectPr">プルリクエスト</string>
     <string name="projectsSetupDeliveryLocalOnly">ローカルマージ</string>
     <string name="projectsSetupDeliveryQueuePr">一括プルリクエスト</string>
+    <string name="projectsSetupFolderElsewhere">追加すると、%1$s のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。%1$s のフォルダはそのまま残り、乗組員の作業は一切入りません。</string>
     <string name="projectsSetupLeftFolder">フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">このファイルからパネルが%1$s件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</item>
@@ -5509,6 +5510,7 @@
     <string name="settingsAddProjectAdd">追加</string>
     <string name="settingsAddProjectAddFolder">フォルダを追加</string>
     <string name="settingsAddProjectAdded">%1$s を追加しました。</string>
+    <string name="settingsAddProjectAddedCopy">%2$s を追加しました。%1$s のフォルダはプロジェクトのフォルダにコピーされ、そちらのフォルダはそのまま残ります。</string>
     <string name="settingsAddProjectAddedGit">%1$s を追加しました。このフォルダで git を開始し、空の最初のコミットを作成しました。</string>
     <string name="settingsAddProjectAddedLeftFolder">%1$s を追加しました。フォルダがプロジェクトのフォルダに残っていたので、もう一度クローンせずにそのフォルダをリンクしました。</string>
     <string name="settingsAddProjectAddedMark">追加済み</string>
@@ -5518,6 +5520,7 @@
     <string name="settingsAddProjectClose">閉じる</string>
     <string name="settingsAddProjectFind">リポジトリを検索</string>
     <string name="settingsAddProjectFirstmate">kunchenguid/firstmate の環境を移行</string>
+    <string name="settingsAddProjectFolderCopied">追加すると、すべてのブランチとタグ、まだコミットしていない変更ごとフォルダをプロジェクトのフォルダにコピーします。git が無視するファイルは %1$s に残り、そちらのフォルダはそのまま残ります。</string>
     <string name="settingsAddProjectFolderHere">このコンピューターのフォルダ</string>
     <string name="settingsAddProjectFolderOn">%1$s のフォルダ</string>
     <string name="settingsAddProjectFolderPathOn">%1$s 上のフォルダのパス</string>

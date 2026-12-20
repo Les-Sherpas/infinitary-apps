@@ -5171,6 +5171,7 @@
     <string name="projectsSetupDeliveryDirectPr">Solicitudes de incorporación de cambios</string>
     <string name="projectsSetupDeliveryLocalOnly">Fusión local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitudes de incorporación de cambios por lotes</string>
+    <string name="projectsSetupFolderElsewhere">Al agregarlo se copia la carpeta de %1$s a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en %1$s se queda como está y no recibe nada del trabajo de la tripulación.</string>
     <string name="projectsSetupLeftFolder">Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Sus archivos traen %1$s panel, que llega desactivado; actívalo en Configuración, Paneles.</item>
@@ -5929,6 +5930,7 @@
     <string name="settingsAddProjectAdd">Agregar</string>
     <string name="settingsAddProjectAddFolder">Agregar carpeta</string>
     <string name="settingsAddProjectAdded">Se agregó %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Se agregó %2$s: su carpeta en %1$s se copió a tu carpeta de proyectos, y la carpeta de allí se queda como está.</string>
     <string name="settingsAddProjectAddedGit">Se agregó %1$s. Se inició git en esta carpeta con una primera confirmación vacía.</string>
     <string name="settingsAddProjectAddedLeftFolder">Se agregó %1$s. Su carpeta seguía en tu carpeta de proyectos, así que se vinculó esa carpeta en lugar de clonar el proyecto otra vez.</string>
     <string name="settingsAddProjectAddedMark">agregado</string>
@@ -5938,6 +5940,7 @@
     <string name="settingsAddProjectClose">Cerrar</string>
     <string name="settingsAddProjectFind">Buscar un repositorio</string>
     <string name="settingsAddProjectFirstmate">Migrar una configuración de kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">Al agregarlo se copia la carpeta a tu carpeta de proyectos con cada rama, cada tag y cada cambio aún sin confirmar. Los archivos que git ignora se quedan en %1$s, y la carpeta de allí se queda como está.</string>
     <string name="settingsAddProjectFolderHere">Carpeta en esta computadora</string>
     <string name="settingsAddProjectFolderOn">Carpeta en %1$s</string>
     <string name="settingsAddProjectFolderPathOn">La ruta de la carpeta en %1$s</string>

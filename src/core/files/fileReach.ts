@@ -8,6 +8,8 @@ import {
   type FileOrderChannel,
   type FileOrderResponse,
   type FileSnapshot,
+  type FolderBundle,
+  type FolderFacts,
   fileOrders,
 } from "@shared/files";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
@@ -15,6 +17,8 @@ import type { HostChildSpawner } from "../host";
 import { readableAppPath, readableWorkPath } from "../paths";
 import { hostPlatform } from "../platform";
 import { sha256OfFile } from "../tasks/handoverFiles";
+import { locateProject } from "../workspace/projectLocator";
+import { bundleFolder, lookFolder } from "./folderBundle";
 import {
   changedRefusal,
   FileRefusal,
@@ -173,6 +177,18 @@ export class FileReach {
         await this.release(id);
         return { ok: true } as FileOrderResponse<C>;
       }
+      case "inf:files:folder": {
+        const [{ path }] = fileOrders["inf:files:folder"].request.parse(args);
+        return (await this.folder(path)) as FileOrderResponse<C>;
+      }
+      case "inf:files:bundle": {
+        const [{ path }] = fileOrders["inf:files:bundle"].request.parse(args);
+        return (await this.bundle(path)) as FileOrderResponse<C>;
+      }
+      case "inf:files:find": {
+        const [{ name }] = fileOrders["inf:files:find"].request.parse(args);
+        return { folders: await this.find(name) } as FileOrderResponse<C>;
+      }
       default:
         throw new Error(`${channel} is not a request this computer answers.`);
     }
@@ -242,6 +258,80 @@ export class FileReach {
     const sha256 = await sha256OfFile(staged);
     this.copies.set(id, { file: staged, size, touched: this.now() });
     return { id, path: file, size, sha256, ...(database ? { database: true } : {}) };
+  }
+
+  /**
+   * A folder this computer holds, read for adding it as a project from here
+   * (docs/fleet.md, "A folder on another computer"): checked as a listing is,
+   * then read with git's read-only commands.
+   */
+  async folder(path: string): Promise<FolderFacts> {
+    const { real } = await this.checkedFolder(path);
+    return await lookFolder(real).catch((error: unknown) => {
+      throw new FileRefusal(reasonOf(error));
+    });
+  }
+
+  /**
+   * Bundles a folder this computer holds as a copy set aside, read and let
+   * go as a file's is (`folderBundle.ts`): nothing is written into the
+   * folder, and the git folder the bundle is made in is the app's own.
+   */
+  async bundle(path: string): Promise<FolderBundle> {
+    const { real, checked } = await this.checkedFolder(path);
+    await this.sweep();
+    const id = randomUUID();
+    const staging = await this.staging();
+    const staged = join(staging, id);
+    let made: Awaited<ReturnType<typeof bundleFolder>>;
+    try {
+      made = await bundleFolder(real, join(staging, `${id}.work`), staged, async (inside) => {
+        if (await this.bundlesProtected(real, inside)) throw holdsProtectedRefusal(path);
+      });
+      await stillChecked(path, real, checked);
+    } catch (error) {
+      await rm(staged, { force: true });
+      if (error instanceof FileRefusal) throw error;
+      throw new FileRefusal(`${path} could not be bundled: ${reasonOf(error)}.`);
+    }
+    const { bundled, ...rest } = made;
+    if (!bundled) return rest;
+    const size = (await stat(staged)).size;
+    const sha256 = await sha256OfFile(staged);
+    this.copies.set(id, { file: staged, size, touched: this.now() });
+    return { ...rest, copy: { id, size, sha256 } };
+  }
+
+  /** The folders this computer holds named like `name`, as locate_project finds them, none of the app's own. */
+  async find(name: string): Promise<string[]> {
+    const found = locateProject(name, { managed: [], home: this.options.home });
+    const folders: string[] = [];
+    for (const one of found) if (!(await this.isProtected(one.path))) folders.push(one.path);
+    return folders.slice(0, 16);
+  }
+
+  /**
+   * A folder checked as a listing is, and refused when one of the app's own
+   * sign-ins or keys is inside it, since its bundle would carry them.
+   */
+  private async checkedFolder(path: string): Promise<{ real: string; checked: Stats }> {
+    const resolved = await this.resolve(path);
+    if (!resolved.checked.isDirectory())
+      throw new FileRefusal(`${path} is a file, not a folder: name the project's folder.`);
+    this.protectedReal ??= this.keysOf(this.options.protectedPlaces);
+    const folder = this.key(resolved.real);
+    if ((await this.protectedReal).some((place) => isWithin(place, folder)))
+      throw holdsProtectedRefusal(path);
+    return resolved;
+  }
+
+  /** Whether a path inside a folder being bundled, relative to it, is one of the app's sign-ins or keys. */
+  private async bundlesProtected(folder: string, inside: readonly string[]): Promise<boolean> {
+    for (const relative of inside) {
+      const full = join(folder, relative);
+      if (SIGN_IN_FILE_NAMES.has(basename(full)) || (await this.isProtected(full))) return true;
+    }
+    return false;
   }
 
   private setAside(order: SetAsideOrder): Promise<SetAsideAnswer> {
@@ -470,6 +560,12 @@ function protectedRefusal(path: string): FileRefusal {
 
 export function protectedFileMessage(path: string): string {
   return `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`;
+}
+
+function holdsProtectedRefusal(path: string): FileRefusal {
+  return new FileRefusal(
+    `${path} holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.`,
+  );
 }
 
 function privateRefusal(path: string): FileRefusal {

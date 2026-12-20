@@ -4293,6 +4293,7 @@
 "projectsSetupDeliveryDirectPr" = "Solicitudes de incorporación de cambios";
 "projectsSetupDeliveryLocalOnly" = "Fusión local";
 "projectsSetupDeliveryQueuePr" = "Solicitudes de incorporación de cambios por lotes";
+"projectsSetupFolderElsewhere" = "Al agregarlo se copia la carpeta de %1$@ a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en %1$@ se queda como está y no recibe nada del trabajo de la tripulación.";
 "projectsSetupLeftFolder" = "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.";
 "projectsSetupWorkLead" = "«Empezar» añade %1$@ a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";
 "projectsSetupWorkLeadInto" = "«Empezar» añade el repositorio %2$@ a %3$@ (clave %1$@) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";
@@ -4876,6 +4877,7 @@
 "settingsAddProjectAdd" = "Agregar";
 "settingsAddProjectAddFolder" = "Agregar carpeta";
 "settingsAddProjectAdded" = "Se agregó %1$@.";
+"settingsAddProjectAddedCopy" = "Se agregó %2$@: su carpeta en %1$@ se copió a tu carpeta de proyectos, y la carpeta de allí se queda como está.";
 "settingsAddProjectAddedGit" = "Se agregó %1$@. Se inició git en esta carpeta con una primera confirmación vacía.";
 "settingsAddProjectAddedLeftFolder" = "Se agregó %1$@. Su carpeta seguía en tu carpeta de proyectos, así que se vinculó esa carpeta en lugar de clonar el proyecto otra vez.";
 "settingsAddProjectAddedMark" = "agregado";
@@ -4885,6 +4887,7 @@
 "settingsAddProjectClose" = "Cerrar";
 "settingsAddProjectFind" = "Buscar un repositorio";
 "settingsAddProjectFirstmate" = "Migrar una configuración de kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "Al agregarlo se copia la carpeta a tu carpeta de proyectos con cada rama, cada tag y cada cambio aún sin confirmar. Los archivos que git ignora se quedan en %1$@, y la carpeta de allí se queda como está.";
 "settingsAddProjectFolderHere" = "Carpeta en esta computadora";
 "settingsAddProjectFolderOn" = "Carpeta en %1$@";
 "settingsAddProjectFolderPathOn" = "La ruta de la carpeta en %1$@";

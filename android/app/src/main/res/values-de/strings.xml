@@ -4996,6 +4996,7 @@
     <string name="projectsSetupDeliveryDirectPr">Pull Requests</string>
     <string name="projectsSetupDeliveryLocalOnly">Lokal zusammengeführt</string>
     <string name="projectsSetupDeliveryQueuePr">Gebündelte Pull Requests</string>
+    <string name="projectsSetupFolderElsewhere">Beim Hinzufügen wird der Ordner von %1$s in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf %1$s bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.</string>
     <string name="projectsSetupLeftFolder">Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Seine Dateien bringen %1$s Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</item>
@@ -5719,6 +5720,7 @@
     <string name="settingsAddProjectAdd">Hinzufügen</string>
     <string name="settingsAddProjectAddFolder">Ordner hinzufügen</string>
     <string name="settingsAddProjectAdded">%1$s hinzugefügt.</string>
+    <string name="settingsAddProjectAddedCopy">%2$s hinzugefügt: Sein Ordner auf %1$s ist in deinen Projektordner kopiert, und der Ordner dort bleibt, wie er ist.</string>
     <string name="settingsAddProjectAddedGit">%1$s hinzugefügt. Git in diesem Ordner gestartet, mit einem leeren ersten Commit.</string>
     <string name="settingsAddProjectAddedLeftFolder">%1$s hinzugefügt. Sein Ordner lag noch in deinem Projektordner, also wurde dieser Ordner verknüpft, statt das Projekt neu zu klonen.</string>
     <string name="settingsAddProjectAddedMark">hinzugefügt</string>
@@ -5728,6 +5730,7 @@
     <string name="settingsAddProjectClose">Schließen</string>
     <string name="settingsAddProjectFind">Projekt suchen</string>
     <string name="settingsAddProjectFirstmate">Ein kunchenguid/firstmate-Setup übernehmen</string>
+    <string name="settingsAddProjectFolderCopied">Beim Hinzufügen wird der Ordner mit jedem Branch, jedem Tag und jeder noch nicht committeten Änderung in deinen Projektordner kopiert. Dateien, die git ignoriert, bleiben auf %1$s, und der Ordner dort bleibt, wie er ist.</string>
     <string name="settingsAddProjectFolderHere">Ordner auf diesem Computer</string>
     <string name="settingsAddProjectFolderOn">Ordner auf %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Der Pfad des Ordners auf %1$s</string>

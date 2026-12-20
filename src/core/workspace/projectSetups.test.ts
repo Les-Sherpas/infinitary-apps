@@ -103,6 +103,115 @@ describe("a proposed folder", () => {
 });
 
 /**
+ * INF-15297's approved plan, part folder-elsewhere: a folder on a computer
+ * that runs work, proposed by that computer's name. The card names the
+ * computer and says the folder there stays as it is, and a folder that is
+ * not there is refused with the folders of a similar name on each computer.
+ */
+describe("a proposed folder on another computer", () => {
+  const MINI = { id: "mini-1", kind: "work" as const, name: "Mac mini", pairedAt: 1 };
+  const FOUND = "/Users/sam/code/bakery";
+  const proposer = (home: string) => {
+    const checked: RepoSetupSpec[] = [];
+    const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
+    const asked: string[] = [];
+    const setups = new ProjectSetups({
+      repos: {
+        check: async (spec) => {
+          checked.push(spec);
+          return {
+            name: "bakery",
+            origin: "https://github.com/bakery/site.git",
+            host: "github" as RepoHost,
+            startsGit: false,
+            ...(spec.kind === "adopt" && spec.computer
+              ? { from: { computer: "Mac mini", folder: FOUND, git: true } }
+              : {}),
+          };
+        },
+        batchesOffered: () => false,
+        list: () => [],
+      },
+      devices: () => [MINI],
+      raiseCard: (card) => cards.push(card),
+      tell: () => undefined,
+      broadcast: () => undefined,
+      home,
+    });
+    setups.bindFolders({
+      at: (id) => ({
+        id,
+        name: "Mac mini",
+        folders: {
+          find: async (name) => {
+            asked.push(name);
+            return name === "bakery" ? [FOUND] : [];
+          },
+        } as never,
+      }),
+      reachable: () => [{ id: MINI.id, name: MINI.name }],
+      homeName: () => "Studio",
+    });
+    return { setups, checked, cards, asked };
+  };
+
+  it("names the computer by id in the setup, keeps the path as that computer reads it, and offers no clone", async () => {
+    const { setups, checked, cards } = proposer(scratchDir("infinitary-setup-home-"));
+    await setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "mac mini" });
+
+    expect(checked).toEqual([{ kind: "adopt", path: "~/code/bakery", computer: MINI.id }]);
+    const [card] = cards;
+    const effect = card?.actions?.[0]?.effect;
+    const offer = JSON.parse(effect?.kind === "host" ? (effect.arg ?? "") : "");
+    expect(offer.setup).toEqual({ kind: "adopt", path: "~/code/bakery", computer: MINI.id });
+    expect(offer.clone).toBeUndefined();
+    const body = card?.body ?? "";
+    expect(body).toContain(FOUND);
+    expect(body).toContain("Copied into your projects folder");
+    expect(body).toContain(
+      "The folder on Mac mini stays as it is and gets none of the crew's work.",
+    );
+    // A catalog sentence, so every window and phone words it in its own language.
+    inLanguage("de", () => {
+      expect(wordSaidMarks(body)).toContain(
+        "Der Ordner auf Mac mini bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.",
+      );
+    });
+  });
+
+  it("reads a computer naming the home as a folder on the home", async () => {
+    const home = scratchDir("infinitary-setup-home-");
+    mkdirSync(join(home, "bakery"));
+    const { setups, checked } = proposer(home);
+    await setups.propose({ kind: "adopt", path: "~/bakery", computer: "Studio" });
+    expect(checked).toEqual([{ kind: "adopt", path: join(home, "bakery") }]);
+  });
+
+  it("refuses a folder not on the home with the folders of a similar name on each computer and the call that brings one", async () => {
+    const home = scratchDir("infinitary-setup-home-");
+    const { setups, checked, asked } = proposer(home);
+    const refusal = await setups.propose({ kind: "adopt", path: "~/code/bakery" }).then(
+      () => "",
+      (error: Error) => error.message,
+    );
+    expect(asked).toEqual(["bakery"]);
+    expect(refusal).toContain(`No folder exists at ${join(home, "code", "bakery")}.`);
+    expect(refusal).toContain(`- On Mac mini: ${FOUND}`);
+    expect(refusal).toContain(
+      "Propose one of those with project-setup adopt, its path and its computer by name",
+    );
+    expect(checked).toEqual([]);
+  });
+
+  it("refuses a computer no computer that runs work is named", async () => {
+    const { setups } = proposer(scratchDir("infinitary-setup-home-"));
+    await expect(
+      setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "Laptop" }),
+    ).rejects.toThrow("No computer that runs work has that deviceId.");
+  });
+});
+
+/**
  * INF-14675's approved plan, part 1: the setup card for a folder whose own
  * `.infinitary/runbooks/` brings runbooks says how many, and that they arrive
  * off; a folder bringing none, or one git cannot read, gets no such line.

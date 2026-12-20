@@ -4293,6 +4293,7 @@
 "projectsSetupDeliveryDirectPr" = "Pull requests";
 "projectsSetupDeliveryLocalOnly" = "Local merge";
 "projectsSetupDeliveryQueuePr" = "Batched pull requests";
+"projectsSetupFolderElsewhere" = "Adding it copies the folder from %1$@ into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on %1$@ stays as it is and gets none of the crew's work.";
 "projectsSetupLeftFolder" = "Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.";
 "projectsSetupWorkLead" = "Start adds %1$@ to your projects, and a crewmate begins the work. Nothing changes until you click Start.";
 "projectsSetupWorkLeadInto" = "Start adds the repository %2$@ to %3$@ (key %1$@), and a crewmate begins the work. Nothing changes until you click Start.";
@@ -4876,6 +4877,7 @@
 "settingsAddProjectAdd" = "Add";
 "settingsAddProjectAddFolder" = "Add folder";
 "settingsAddProjectAdded" = "Added %1$@.";
+"settingsAddProjectAddedCopy" = "Added %2$@: its folder on %1$@ is copied into your projects folder, and the folder there stays as it is.";
 "settingsAddProjectAddedGit" = "Added %1$@. Started git in this folder with an empty first commit.";
 "settingsAddProjectAddedLeftFolder" = "Added %1$@. Its folder was still in your projects folder, so that folder is linked instead of cloned again.";
 "settingsAddProjectAddedMark" = "added";
@@ -4885,6 +4887,7 @@
 "settingsAddProjectClose" = "Close";
 "settingsAddProjectFind" = "Find a repo";
 "settingsAddProjectFirstmate" = "Migrate a kunchenguid/firstmate setup";
+"settingsAddProjectFolderCopied" = "Adding it copies the folder into your projects folder with every branch, tag and change not yet committed. Files git ignores stay on %1$@, and the folder there stays as it is.";
 "settingsAddProjectFolderHere" = "Folder on this computer";
 "settingsAddProjectFolderOn" = "Folder on %1$@";
 "settingsAddProjectFolderPathOn" = "The folder's path on %1$@";

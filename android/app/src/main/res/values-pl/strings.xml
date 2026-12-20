@@ -5346,6 +5346,7 @@
     <string name="projectsSetupDeliveryDirectPr">Pull requesty</string>
     <string name="projectsSetupDeliveryLocalOnly">Scalenie lokalne</string>
     <string name="projectsSetupDeliveryQueuePr">Zbiorcze pull requesty</string>
+    <string name="projectsSetupFolderElsewhere">Dodanie go kopiuje folder z %1$s do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na %1$s zostaje taki, jaki jest, i nie trafia do niego nic z pracy załogi.</string>
     <string name="projectsSetupLeftFolder">Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Jego pliki zawierają %1$s panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</item>
@@ -6139,6 +6140,7 @@
     <string name="settingsAddProjectAdd">Dodaj</string>
     <string name="settingsAddProjectAddFolder">Dodaj folder</string>
     <string name="settingsAddProjectAdded">Dodano projekt %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Dodano %2$s: jego folder z %1$s jest skopiowany do twojego folderu projektów, a folder tam zostaje taki, jaki jest.</string>
     <string name="settingsAddProjectAddedGit">Dodano projekt %1$s. W tym folderze uruchomiono git z pustym pierwszym commitem.</string>
     <string name="settingsAddProjectAddedLeftFolder">Dodano projekt %1$s. Jego folder nadal był w twoim folderze projektów, więc został podłączony zamiast ponownego klonowania.</string>
     <string name="settingsAddProjectAddedMark">dodano</string>
@@ -6148,6 +6150,7 @@
     <string name="settingsAddProjectClose">Zamknij</string>
     <string name="settingsAddProjectFind">Znajdź repozytorium</string>
     <string name="settingsAddProjectFirstmate">Przenieś konfigurację kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">Dodanie go kopiuje folder do twojego folderu projektów z każdą gałęzią, każdym tagiem i każdą zmianą, która nie ma jeszcze commita. Pliki, które git pomija, zostają na %1$s, a folder tam zostaje taki, jaki jest.</string>
     <string name="settingsAddProjectFolderHere">Folder na tym komputerze</string>
     <string name="settingsAddProjectFolderOn">Folder na komputerze %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Ścieżka folderu na komputerze %1$s</string>

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "project-from-a-folder-on-another-computer",
+      "kind": "feature",
+      "area": "projects",
+      "title": "Add a project from a folder on another of your computers",
+      "body": "A folder that is only on a computer that runs work, with no remote, can now become a project. In Settings → Projects, Add project shows Folder on and the computer's name for each such computer: type the folder's path there, and Infinitary copies it into your projects folder with every branch, tag and change not yet committed. Files git ignores, such as .env, stay behind, and the folder on that computer stays as it is. Your first mate can add one the same way, and when a folder it was asked for is not on its own computer, it now names matching folders on your other computers.",
+      "picture": {
+        "dark": "project-from-a-folder-on-another-computer-dark.webp",
+        "light": "project-from-a-folder-on-another-computer-light.webp",
+        "alt": "Settings, Projects: the Add project row with a Folder on Mac mini button open, a field for the folder's path on Mac mini and a line saying the folder is copied into your projects folder"
+      },
+      "docsSite": ["projects"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

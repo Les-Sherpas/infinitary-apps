@@ -4293,6 +4293,7 @@
 "projectsSetupDeliveryDirectPr" = "プルリクエスト";
 "projectsSetupDeliveryLocalOnly" = "ローカルマージ";
 "projectsSetupDeliveryQueuePr" = "一括プルリクエスト";
+"projectsSetupFolderElsewhere" = "追加すると、%1$@ のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。%1$@ のフォルダはそのまま残り、乗組員の作業は一切入りません。";
 "projectsSetupLeftFolder" = "フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。";
 "projectsSetupWorkLead" = "「開始」をクリックすると %1$@ がプロジェクトに追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。";
 "projectsSetupWorkLeadInto" = "「開始」をクリックするとリポジトリ %2$@ が %3$@（キー %1$@）に追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。";
@@ -4876,6 +4877,7 @@
 "settingsAddProjectAdd" = "追加";
 "settingsAddProjectAddFolder" = "フォルダを追加";
 "settingsAddProjectAdded" = "%1$@ を追加しました。";
+"settingsAddProjectAddedCopy" = "%2$@ を追加しました。%1$@ のフォルダはプロジェクトのフォルダにコピーされ、そちらのフォルダはそのまま残ります。";
 "settingsAddProjectAddedGit" = "%1$@ を追加しました。このフォルダで git を開始し、空の最初のコミットを作成しました。";
 "settingsAddProjectAddedLeftFolder" = "%1$@ を追加しました。フォルダがプロジェクトのフォルダに残っていたので、もう一度クローンせずにそのフォルダをリンクしました。";
 "settingsAddProjectAddedMark" = "追加済み";
@@ -4885,6 +4887,7 @@
 "settingsAddProjectClose" = "閉じる";
 "settingsAddProjectFind" = "リポジトリを検索";
 "settingsAddProjectFirstmate" = "kunchenguid/firstmate の環境を移行";
+"settingsAddProjectFolderCopied" = "追加すると、すべてのブランチとタグ、まだコミットしていない変更ごとフォルダをプロジェクトのフォルダにコピーします。git が無視するファイルは %1$@ に残り、そちらのフォルダはそのまま残ります。";
 "settingsAddProjectFolderHere" = "このコンピューターのフォルダ";
 "settingsAddProjectFolderOn" = "%1$@ のフォルダ";
 "settingsAddProjectFolderPathOn" = "%1$@ 上のフォルダのパス";

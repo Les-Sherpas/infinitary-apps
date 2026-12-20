@@ -143,6 +143,7 @@
   "projectsSetupDeliveryDirectPr": "طلبات السحب",
   "projectsSetupDeliveryLocalOnly": "دمج محلي",
   "projectsSetupDeliveryQueuePr": "طلبات سحب مجمّعة",
+  "projectsSetupFolderElsewhere": "تنسخ إضافتُه المجلد من {computer} إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على {computer} كما هو ولا يصله شيء من عمل الطاقم.",
   "projectsSetupLeftFolder": "مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.",
   "projectsSetupPanels": {
     "plural": "count",

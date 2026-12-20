@@ -119,6 +119,7 @@
   "projectsSetupDeliveryDirectPr": "Пул-реквесты",
   "projectsSetupDeliveryLocalOnly": "Локальное слияние",
   "projectsSetupDeliveryQueuePr": "Пакетные пул-реквесты",
+  "projectsSetupFolderElsewhere": "При добавлении папка с {computer} копируется в вашу папку проектов: каждая ветка и каждый тег, а также файлы, изменённые после последнего коммита. Файлы, которые git игнорирует, например .env, остаются там. Папка на {computer} остаётся как есть, и в неё не попадает ничего из работы экипажа.",
   "projectsSetupLeftFolder": "Его папка всё ещё лежит в вашей папке проектов, поэтому при добавлении будет подключена эта папка, а не клонирована вторая копия.",
   "projectsSetupPanels": {
     "plural": "count",

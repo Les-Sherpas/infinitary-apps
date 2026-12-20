@@ -124,6 +124,16 @@ export class FileRouter {
 
   constructor(private readonly options: FileRouterOptions) {}
 
+  /** The computers that run work, named as the files command names them. */
+  computers(): readonly FileComputer[] {
+    return this.options.computers();
+  }
+
+  /** The home's own files reach, which the computer port reads the home's folders through. */
+  get own(): FileReach {
+    return this.options.here;
+  }
+
   forTask(taskId: string): TaskFiles {
     return {
       computers: async () => ({ data: { computers: this.rows(taskId) } }),

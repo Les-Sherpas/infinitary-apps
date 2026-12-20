@@ -4821,6 +4821,7 @@
     <string name="projectsSetupDeliveryDirectPr">Pull request</string>
     <string name="projectsSetupDeliveryLocalOnly">Gộp cục bộ</string>
     <string name="projectsSetupDeliveryQueuePr">Pull request theo lô</string>
+    <string name="projectsSetupFolderElsewhere">Khi thêm, thư mục trên %1$s được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên %1$s vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.</string>
     <string name="projectsSetupLeftFolder">Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">Các tệp của nó có %1$s bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</item>
@@ -5509,6 +5510,7 @@
     <string name="settingsAddProjectAdd">Thêm</string>
     <string name="settingsAddProjectAddFolder">Thêm thư mục</string>
     <string name="settingsAddProjectAdded">Đã thêm %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Đã thêm %2$s: thư mục trên %1$s đã được sao chép vào thư mục dự án của bạn, còn thư mục ở đó vẫn giữ nguyên.</string>
     <string name="settingsAddProjectAddedGit">Đã thêm %1$s. Đã khởi tạo git trong thư mục này với một commit đầu tiên trống.</string>
     <string name="settingsAddProjectAddedLeftFolder">Đã thêm %1$s. Thư mục của dự án vẫn còn trong thư mục dự án của bạn nên đã được liên kết thay vì clone lại.</string>
     <string name="settingsAddProjectAddedMark">đã thêm</string>
@@ -5518,6 +5520,7 @@
     <string name="settingsAddProjectClose">Đóng</string>
     <string name="settingsAddProjectFind">Tìm dự án</string>
     <string name="settingsAddProjectFirstmate">Chuyển thiết lập kunchenguid/firstmate sang đây</string>
+    <string name="settingsAddProjectFolderCopied">Khi thêm, thư mục được sao chép vào thư mục dự án của bạn cùng mọi nhánh, tag và thay đổi chưa commit. Các tệp git bỏ qua vẫn ở trên %1$s, còn thư mục ở đó vẫn giữ nguyên.</string>
     <string name="settingsAddProjectFolderHere">Thư mục trên máy tính này</string>
     <string name="settingsAddProjectFolderOn">Thư mục trên %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Đường dẫn thư mục trên %1$s</string>

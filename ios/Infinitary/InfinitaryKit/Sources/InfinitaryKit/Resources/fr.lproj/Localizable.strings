@@ -4293,6 +4293,7 @@
 "projectsSetupDeliveryDirectPr" = "Demandes de tirage";
 "projectsSetupDeliveryLocalOnly" = "Fusion locale";
 "projectsSetupDeliveryQueuePr" = "Demandes de tirage groupées";
+"projectsSetupFolderElsewhere" = "L’ajouter copie le dossier de %1$@ dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur %1$@ reste tel quel et ne reçoit rien du travail de l’équipage.";
 "projectsSetupLeftFolder" = "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.";
 "projectsSetupWorkLead" = "« Démarrer » ajoute %1$@ à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";
 "projectsSetupWorkLeadInto" = "« Démarrer » ajoute le dépôt %2$@ à %3$@ (clé %1$@) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";
@@ -4876,6 +4877,7 @@
 "settingsAddProjectAdd" = "Ajouter";
 "settingsAddProjectAddFolder" = "Ajouter le dossier";
 "settingsAddProjectAdded" = "%1$@ ajouté.";
+"settingsAddProjectAddedCopy" = "%2$@ ajouté : son dossier sur %1$@ est copié dans votre dossier de projets, et le dossier là-bas reste tel quel.";
 "settingsAddProjectAddedGit" = "%1$@ ajouté. Git initialisé dans ce dossier avec un premier commit vide.";
 "settingsAddProjectAddedLeftFolder" = "%1$@ ajouté. Son dossier était encore dans votre dossier de projets, donc ce dossier est lié au lieu de cloner à nouveau le projet.";
 "settingsAddProjectAddedMark" = "ajouté";
@@ -4885,6 +4887,7 @@
 "settingsAddProjectClose" = "Fermer";
 "settingsAddProjectFind" = "Trouver un dépôt";
 "settingsAddProjectFirstmate" = "Migrer une configuration kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "L’ajouter copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée. Les fichiers que git ignore restent sur %1$@, et le dossier là-bas reste tel quel.";
 "settingsAddProjectFolderHere" = "Dossier sur cet ordinateur";
 "settingsAddProjectFolderOn" = "Dossier sur %1$@";
 "settingsAddProjectFolderPathOn" = "Le chemin du dossier sur %1$@";

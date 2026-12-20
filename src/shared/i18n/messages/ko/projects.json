@@ -83,6 +83,7 @@
   "projectsSetupDeliveryDirectPr": "끌어오기 요청",
   "projectsSetupDeliveryLocalOnly": "로컬 병합",
   "projectsSetupDeliveryQueuePr": "일괄 끌어오기 요청",
+  "projectsSetupFolderElsewhere": "추가하면 {computer}의 폴더를 프로젝트 폴더로 복사해요. 모든 분기와 태그, 그리고 마지막 커밋 이후 바뀐 파일이 함께 와요. .env처럼 git이 무시하는 파일은 그곳에 남아요. {computer}의 폴더는 그대로 남고 선원들의 작업은 전혀 들어가지 않아요.",
   "projectsSetupLeftFolder": "폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.",
   "projectsSetupPanels": {
     "plural": "count",

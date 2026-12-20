@@ -40,6 +40,30 @@ A Choose folder action is an open effect with target `projects` and `folder: tru
 In a window on the first mate's own computer its click opens the system's folder picker and adds the folder picked as Settings -> Projects does (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and only then sends the click, so the first mate hears it once the project is on the list.
 Cancel keeps the card up and sends nothing, and a refusal shows on the card.
 A view, or a window from before the flag, opens Settings -> Projects instead, as an open effect with target `projects` always did.
+When the path is not there but a computer that runs work, in reach and on a version that adds folders from it, has folders named like its last part, the refusal also lists each of those folders under its computer's name and says to propose one with `adopt`, its path and its computer ("A folder on another computer", below).
+
+## A folder on another computer
+
+A folder on a computer that runs work can be added as a project without a remote: the home copies it into its projects folder, and the folder there stays as it is.
+The first mate proposes it with `adopt`, its `path` as that computer reads it (absolute, or `~` for that computer's home folder) and its `computer`, the computer's name or id; a batch item takes the same `computer` (`src/shared/projectSetup.ts`).
+`computer` naming the first mate's own computer (`home`, its name, or the computer the first mate is on) is an ordinary `adopt` that links the folder in place.
+Another name is matched among the computers that run work as Runs on matches one (`resolveWorkComputer`), and a name that matches none or several is refused in its words.
+The setup card's facts name the folder, the computer, the folder's origin when it has one, and "Copied into your projects folder" for how it lands; its catalog sentence says what travels and that the folder there stays as it is and gets none of the crew's work (`projectsSetupFolderElsewhere`), worded in every window's and phone's own language.
+A copy offers no fresh clone, and the folder's runbooks and panels are not read from that computer.
+
+Settings' Add project shows Folder on <computer> for each computer that runs work, once the first mate's computer lists the `folder-bundle` contract change: a path typed there is checked on that computer, and its reason shows when it cannot be used.
+A window on that computer itself shows its own folder picker in that pill's place, since the folder it picks is that computer's.
+
+`RepoRegistry.setup` (`bringOver`, `src/core/workspace/repoRegistry.ts`) asks that computer through the computer port (`ComputerFoldersSide`, `src/core/computers/folders.ts`):
+
+1. `look` reads the folder with git's read-only commands: its name, whether it is a git repository's top, its branch and its remotes, each address with any sign-in taken out. A folder with the origin of a project already on the list is answered as that project.
+2. `bundle` makes a git bundle there of every branch and tag and, as one commit on `refs/infinitary/folder-worktree`, the files git does not ignore that differ from the checkout: edited, staged, untracked and deleted ones. The bundle is made in a git folder of the app's own outside the folder, so nothing is written into it, its `.git` included (`bundleFolder`, `src/core/files/folderBundle.ts`). A folder without git becomes one commit on `main`, its `.gitignore` files followed. Ignored files, such as `.env`, stay there.
+3. The home reads the bundle piece by piece, as it reads a file (`docs/files.md`, "A folder added as a project"), checks its sha256 and lets it go there.
+4. `landFolder` makes the new folder in the projects folder with `git init`, a `fetch --update-head-ok` of `refs/heads/*` and `refs/tags/*` from the bundle and a checkout of the folder's branch, never `git clone`, which would keep the bundle as its origin. The changed files are laid on as uncommitted changes, and the folder's remotes are added, so a folder with a remote keeps it.
+5. The copy is then added as `adopt` adds a folder: under the projects folder's name for it, with Local merge when it has no origin.
+
+A computer out of reach, on a version without `folder-bundle`, or that refuses the folder answers in words that say what passes: add it once that computer is back in reach, update Infinitary there, or the reason the folder cannot be used, such as a folder that holds the app's own sign-ins or keys.
+A step that fails removes the new folder.
 
 ## Adding a repository to a project
 

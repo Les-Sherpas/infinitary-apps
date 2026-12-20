@@ -8,6 +8,7 @@ import type { WorkDevices } from "../placed/workDevices";
 import type { SaidPolicies } from "../policy/computerPolicies";
 import { readerlessOf } from "../quota/readerless";
 import type { AccountChange, Computer, SignInsNow } from "./computers";
+import { deviceFolders } from "./folders";
 
 export type DeviceComputerOptions = {
   signIns: DeviceSignIns;
@@ -19,6 +20,8 @@ export type DeviceComputerOptions = {
   copies: Pick<PlacedCopies, "copiesOn">;
   /** What each computer last said of its administrator's policy. */
   policies: Pick<SaidPolicies, "of">;
+  /** Sends it one order over the link: its folders' file orders. */
+  orders: Pick<WorkDevices, "ask">;
   now: () => number;
 };
 
@@ -129,6 +132,7 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
     },
     policy: () => options.policies.of(deviceId),
     copies: options.copies.copiesOn(deviceId),
+    folders: deviceFolders((channel, args) => options.orders.ask(deviceId, channel, args)),
   };
 }
 

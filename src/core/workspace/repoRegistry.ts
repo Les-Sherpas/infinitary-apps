@@ -5,12 +5,15 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readlinkSync,
   realpathSync,
+  rmSync,
   statSync,
   symlinkSync,
   unlinkSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { type BatchRecord, batchRecordSchema, normalizeBatchRecord } from "@shared/batches";
 import {
@@ -18,6 +21,7 @@ import {
   contributionOriginMatches,
   contributionRouteSchema,
 } from "@shared/contributions";
+import type { FolderFacts } from "@shared/files";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
 import { changeRequestHost } from "@shared/forgeKinds";
 import * as m from "@shared/i18n/messages.generated";
@@ -58,6 +62,8 @@ import {
 } from "@shared/repos";
 import { workingBranchSchema } from "@shared/workingBranch";
 import { seatTool } from "../axi/appToolWords";
+import { type FolderComputer, type FolderComputers, fetchBundle } from "../computers/folders";
+import { landFolder } from "../files/folderBundle";
 import { PERSONAL_WORKSPACE_NAME } from "../paths";
 import { folderLinkType } from "../platform";
 import { CostLimitStore } from "../storage/costLimitStore";
@@ -164,6 +170,7 @@ export class RepoRegistry {
   private readonly projects: ProjectStore;
   private readonly costLimits: CostLimitStore;
   private readonly accounts: RepoAccounts;
+  private folderComputers: FolderComputers | undefined;
   /** Who hears a project's Runs on change (`onRunsOn`). */
   private readonly runsOnListeners = new Set<(repo: RepoView) => void>();
   private readonly addressListeners = new Set<(former: RepoView, origin: string | null) => void>();
@@ -525,7 +532,109 @@ export class RepoRegistry {
     if (spec.kind === "clone")
       return this.clone(spec.origin, spec.name, { ...into, account: spec.forgeAccount });
     if (spec.kind === "init") return this.init(spec.name, into);
+    if (spec.computer !== undefined)
+      return this.bringOver(spec.computer, spec.path, spec.name, into);
     return this.adopt(spec.path, spec.name, into);
+  }
+
+  /**
+   * Reads the computers that runs work a folder may be added from, set once
+   * the computer port is up; until then, an adopt naming a computer is refused.
+   */
+  bindFolders(computers: FolderComputers): void {
+    this.folderComputers = computers;
+  }
+
+  private folderComputer(id: string): FolderComputer {
+    if (!this.folderComputers)
+      throw new Error("Folders on other computers cannot be added yet; try again in a moment.");
+    return this.folderComputers(id);
+  }
+
+  /** The project already on the list with this origin, if any. */
+  private sameOrigin(origin: string | null): RepoView | undefined {
+    if (!origin) return undefined;
+    const row = this.db
+      .prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE origin = ? AND kind = 'project'`)
+      .get(origin) as Row | undefined;
+    return row ? fromRow(row) : undefined;
+  }
+
+  /**
+   * Adds a folder on a computer that runs work as a project (docs/fleet.md,
+   * "A folder on another computer"): that computer bundles it, and the home
+   * makes the copy in the projects folder from the bundle (`landFolder`),
+   * then adds the copy as adopt adds a folder. A folder with an origin
+   * another project already has is answered as that project. Nothing is
+   * written on that computer beyond the bundle set aside in the app's own
+   * folder, which goes once read.
+   */
+  private async bringOver(
+    computerId: string,
+    pathRaw: string,
+    name: string | undefined,
+    into: Into,
+  ): Promise<RepoSetupResult> {
+    const source = this.folderComputer(computerId);
+    const facts = await source.folders.look(pathRaw.trim());
+    const origin = originOf(facts);
+    const existing = this.sameOrigin(origin);
+    if (existing) return { repo: existing, created: false };
+    const place = this.placeOf(into);
+    const parent = this.newProjectParent();
+    const repoName = this.uniqueName(name ?? facts.name, parent);
+    const target = join(parent, repoName);
+    const made = await source.folders.bundle(facts.folder);
+    const landing = mkdtempSync(join(this.options.appDataDir ?? tmpdir(), "folder-bundle-"));
+    try {
+      const file = join(landing, "folder.bundle");
+      if (made.copy) {
+        const { copy } = made;
+        await fetchBundle(source.folders, copy, file, source.name).finally(() =>
+          source.folders.release(copy.id).catch(() => undefined),
+        );
+      }
+      await landFolder(target, made, made.copy ? file : undefined);
+    } finally {
+      rmSync(landing, { recursive: true, force: true });
+    }
+    this.linkFromFleetRoot(parent, repoName);
+    const createdInitialCommit = await this.ensureInitialCommit(target);
+    const repo = await this.insertReading({
+      name: repoName,
+      path: target,
+      setupKind: "adopt",
+      origin,
+      delivery: origin ? "direct-pr" : "local-only",
+      ...place,
+    });
+    return {
+      repo,
+      created: true,
+      copiedFrom: { computer: source.name, folder: made.facts.folder },
+      ...(createdInitialCommit ? { createdInitialCommit } : {}),
+    };
+  }
+
+  /** What `bringOver` would do, read without bundling anything. */
+  private async checkThere(
+    computerId: string,
+    spec: Extract<RepoSetupSpec, { kind: "adopt" }>,
+    lives: (origin: string | null) => Promise<RepoHost>,
+  ): Promise<RepoSetupCheck> {
+    const source = this.folderComputer(computerId);
+    const facts = await source.folders.look(spec.path.trim());
+    const origin = originOf(facts);
+    const existing = this.sameOrigin(origin);
+    if (existing) return { existing };
+    return {
+      name: this.uniqueName(spec.name ?? facts.name, this.newProjectParent()),
+      origin,
+      host: await lives(origin),
+      startsGit: false,
+      from: { computer: source.name, folder: facts.folder, git: facts.git },
+      ...this.chosenPlace(spec),
+    };
   }
 
   /**
@@ -583,6 +692,7 @@ export class RepoRegistry {
       }
       return { name, origin: null, host: null, startsGit: false, ...this.chosenPlace(spec) };
     }
+    if (spec.computer !== undefined) return this.checkThere(spec.computer, spec, lives);
     const abs = resolve(spec.path.trim());
     let isDirectory = false;
     try {
@@ -1609,6 +1719,11 @@ function sameProject(a: string, b: string, known: readonly KnownForgeHost[]): bo
   return changeRequestHost(one.kind)?.foldsNames
     ? path.toLowerCase() === otherPath.toLowerCase()
     : path === otherPath;
+}
+
+/** The origin a folder on another computer keeps: its remote named origin, its address without a sign-in. */
+function originOf(facts: FolderFacts): string | null {
+  return facts.remotes.find((remote) => remote.name === "origin")?.url ?? null;
 }
 
 function realPath(path: string): string {

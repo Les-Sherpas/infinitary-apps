@@ -4293,6 +4293,7 @@
 "projectsSetupDeliveryDirectPr" = "Pull requesty";
 "projectsSetupDeliveryLocalOnly" = "Scalenie lokalne";
 "projectsSetupDeliveryQueuePr" = "Zbiorcze pull requesty";
+"projectsSetupFolderElsewhere" = "Dodanie go kopiuje folder z %1$@ do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na %1$@ zostaje taki, jaki jest, i nie trafia do niego nic z pracy załogi.";
 "projectsSetupLeftFolder" = "Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.";
 "projectsSetupWorkLead" = "„Uruchom” doda %1$@ do twoich projektów, a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.";
 "projectsSetupWorkLeadInto" = "„Uruchom” doda repozytorium %2$@ do projektu %3$@ (prefiks %1$@), a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.";
@@ -4876,6 +4877,7 @@
 "settingsAddProjectAdd" = "Dodaj";
 "settingsAddProjectAddFolder" = "Dodaj folder";
 "settingsAddProjectAdded" = "Dodano projekt %1$@.";
+"settingsAddProjectAddedCopy" = "Dodano %2$@: jego folder z %1$@ jest skopiowany do twojego folderu projektów, a folder tam zostaje taki, jaki jest.";
 "settingsAddProjectAddedGit" = "Dodano projekt %1$@. W tym folderze uruchomiono git z pustym pierwszym commitem.";
 "settingsAddProjectAddedLeftFolder" = "Dodano projekt %1$@. Jego folder nadal był w twoim folderze projektów, więc został podłączony zamiast ponownego klonowania.";
 "settingsAddProjectAddedMark" = "dodano";
@@ -4885,6 +4887,7 @@
 "settingsAddProjectClose" = "Zamknij";
 "settingsAddProjectFind" = "Znajdź repozytorium";
 "settingsAddProjectFirstmate" = "Przenieś konfigurację kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "Dodanie go kopiuje folder do twojego folderu projektów z każdą gałęzią, każdym tagiem i każdą zmianą, która nie ma jeszcze commita. Pliki, które git pomija, zostają na %1$@, a folder tam zostaje taki, jaki jest.";
 "settingsAddProjectFolderHere" = "Folder na tym komputerze";
 "settingsAddProjectFolderOn" = "Folder na komputerze %1$@";
 "settingsAddProjectFolderPathOn" = "Ścieżka folderu na komputerze %1$@";
