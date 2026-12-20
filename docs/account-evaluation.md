@@ -39,6 +39,8 @@ Approval permits this one run, never a merge.
 A consumed output folder refuses another run, including another dry run; use a fresh folder and obtain fresh approval instead.
 Output folders within either real app profile are refused, so use a scratch location even if your working copy happens to live under the release profile.
 
+Use `--case ID` with a module and a fresh output directory to measure exactly one named case without touching any previous results.
+
 After a provider stop, use `--resume-provider-failures PRIOR_DIR` with the same module and a fresh output directory to prepare a sheet for every case whose prior trial ended in provider failure.
 Keep the option on the live command; the new sheet and its hash govern this round.
 The earlier responses stay in their original directory.
