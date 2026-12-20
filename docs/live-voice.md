@@ -251,6 +251,8 @@ The window or phone names the card in front at the start and whenever it changes
 The note holds at most 1,200 characters, and only the card's words give way: the title, every button and every question always go whole, and a longer card's words end at the last whole sentence, heading or list item that fits, or at a word end when not even the first one fits, followed by a line saying the card goes on past there (`cutAtSentenceOrWord`, `src/shared/textCut.ts`).
 When the card in front is revised or its draft changes, the voice gets its note again (`Calls.cardsChanged`); a card that changed nothing the note says is not told twice.
 Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
+Every voice hears the card a call opens on in the same words, as the one the captain already had in front, with nothing shown on the call yet and any other card to be looked up, and each later card as a change (`openingCard`, `cardInstructions` and `silentCardNote`, `liveVoiceCall.ts`); a session opened partway through the call has its card in its instructions as the card in front now.
+A card told as a change as the call opens reads to GPT-Live as one it has just shown, so it answers a request for the next card with that card and starts no work.
 
 ### The bridge
 

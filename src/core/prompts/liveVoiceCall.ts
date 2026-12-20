@@ -408,18 +408,51 @@ export function cardNoteText(card: {
   return `Title: "${card.title}".${card.version ? ` Version: ${card.version}.` : ""} ${words}${buttons}${questions}${reply}`;
 }
 
+/**
+ * How every voice hears the card a call opens on, in its instructions or as a
+ * note. Told as a call opened that the card "changed", GPT-Live took that card
+ * for one it had just shown, answered "Show me the next important card" with
+ * "Here it is" and the card already in front, and started no work. These words
+ * say the card was already there and nothing was shown yet, as a session's
+ * first context should, and point another card at looking up: told only that
+ * it knew no other card, GPT-Live said there was no next card and still
+ * started no work.
+ */
+const OPENING_CARD =
+  "The card the captain had in front as the call began; nothing has been shown on this call yet, and any other card needs looking up";
+
+/**
+ * Says, for each card a session is given, whether it is the card its call
+ * opened on, which only the first card of a call's first session is. A session
+ * opened partway through the call has its card in its instructions already.
+ */
+export function openingCard(carried: boolean): () => boolean {
+  let first = !carried;
+  return () => {
+    const opening = first;
+    first = false;
+    return opening;
+  };
+}
+
 /** The call's instructions with the card in front after them, which replaces any earlier one. */
-export function cardInstructions(instructions: string, note: string | undefined): string {
-  return note
-    ? `${instructions}\n\nThe card in front of the captain right now (it replaces any earlier one):\n${note}`
-    : `${instructions}\n\nNo card is in front of the captain right now.`;
+export function cardInstructions(
+  instructions: string,
+  note: string | undefined,
+  opening = false,
+): string {
+  if (!note) return `${instructions}\n\nNo card is in front of the captain right now.`;
+  return opening
+    ? `${instructions}\n\n${OPENING_CARD}:\n${note}`
+    : `${instructions}\n\nThe card in front of the captain right now (it replaces any earlier one):\n${note}`;
 }
 
 /** The card in front as a silent note in the conversation, for a voice that reads one without answering. */
-export function cardChangedNote(note: string | undefined): string {
-  return note
-    ? `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}`
-    : "[No card is in front of the captain now. Do not reply to this note.]";
+export function silentCardNote(note: string | undefined, opening = false): string {
+  if (!note) return "[No card is in front of the captain now. Do not reply to this note.]";
+  return opening
+    ? `[${OPENING_CARD}. Do not reply to this note.] ${note}`
+    : `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}`;
 }
 
 /**
