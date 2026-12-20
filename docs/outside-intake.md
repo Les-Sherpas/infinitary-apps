@@ -136,8 +136,8 @@ Not now, an unanswered offer, or rewording a waiting reply after `skip`, `welcom
 
 The first step of each round is an ordinary read-only crewmate with a shell titled "Outside intake list" (`internal_step` true, "The rule").
 It decides which items the round owes a look from GitHub's metadata alone, numbers, times, logins, author associations, labels and comment counts, and never reads an item's words.
-It reads GitHub only through `infinitary-forge-axi read` in its shell, each read naming its `fields` and saved straight to a file in its temporary folder (`> FILE`), and never prints a saved file; `scripts/intake/owed-items.mjs` reads the files and prints only item numbers and counts.
-It saves these, each read writing its page's path itself on this project's own `/repos` path, by its page number:
+It reads GitHub only through `infinitary-forge-axi read` in its shell, each read naming its `fields` and saved straight to a file in its temporary folder (`> FILE`), and never prints a saved file; `scripts/intake/owed-items.mjs` reads the files and prints only item numbers, counts and the reads still to save.
+`node scripts/intake/owed-items.mjs reads --dir DIR --repo OWNER/REPO --since "PREVIOUS ROUND STARTED"`, with the repository the project lives in on GitHub, prints each of these reads still to save as one whole command that saves it to its file, by its page number; the list step runs each command as printed and runs `reads` again until it prints that every GitHub read is saved:
 
 | File | Read | Fields |
 | --- | --- | --- |
@@ -145,18 +145,19 @@ It saves these, each read writing its page's path itself on this project's own `
 | `closed-1` | `/repos/{owner}/{repo}/issues?state=closed&sort=updated&direction=desc&per_page=100` | the same and `closed_at` |
 | `comments-N` | `/repos/{owner}/{repo}/issues/comments?since=SINCE&sort=created&direction=asc&per_page=100&page=N`, until a page holds fewer than 100 | `issue_url`, `created_at`, `user.login`, `user.type`, `author_association` |
 | `pulls-N` | `/repos/{owner}/{repo}/pulls?state=open&per_page=100&page=N`, until a page holds fewer than 100 | `number`, `head.sha` |
-| `pushes-N` | `/repos/{owner}/{repo}/actions/workflows/check-file-flag.yml/runs?created=>=SINCE&per_page=100&page=N`, until a page holds fewer than 100 | `workflow_runs.head_sha`, `workflow_runs.created_at` |
-| `permission-LOGIN` | `/repos/{owner}/{repo}/collaborators/{login}/permission` for each login `owed-items.mjs logins` prints | `permission` |
+| `pushes-N` | `/repos/{owner}/{repo}/actions/workflows/check-file-flag.yml/runs?created=%3E%3DSINCE&per_page=100&page=N`, until a page holds fewer than 100 | `workflow_runs.head_sha`, `workflow_runs.created_at` |
+| `permission-LOGIN` | `/repos/{owner}/{repo}/collaborators/{login}/permission` for each login whose author association could hold write access, once every item and comment page is saved | `permission` |
 
-SINCE is the brief's "Previous round started:" time; on "none today", the day's first round, it is the oldest open item's `created_at` for comments, so that round sees every open item's comments, and a day before the round for pushes.
+SINCE is the brief's "Previous round started:" time; on "none today", the day's first round, it is the oldest open item's `created_at` for comments, so that round sees every open item's comments, and the hour a day before the round for pushes.
+`reads` works SINCE out from the saved open pages, so the list step never needs a saved file's contents to write a read, and it names a read whose saved answer GitHub refused, or that holds no list, again.
 `check-file-flag.yml` runs once on each push to a pull request, so its runs date each version.
-`owed-items.mjs logins --dir DIR` names each login whose author association could hold write access and whose permission is not yet saved, and `batches` refuses while any is missing, so whether an account can write is always GitHub's collaborator permission ("What a round lists").
+`batches` refuses while any of these reads is missing, so every round decides from every page, and whether an account can write is always GitHub's collaborator permission ("What a round lists").
 
 It then saves the task record's answers that name the items already in flight, which this round leaves alone.
 They are the live tasks whose title starts with "Outside intake drafts to send" or "Outside intake asks", the drafts and asks follow-ups, whose goal's first line, `Items:`, gives their numbers, and those whose title starts with "Outside intake picks" or "Send outside intake drafts", such as "Send outside intake drafts, batch 23", whose goal names by key the follow-ups it took; those follow-ups' `Items:` lines stay in flight while that task is live, though the follow-ups closed.
 `node scripts/intake/owed-items.mjs in-flight --dir DIR` prints each `infinitary-task-axi tasks` read still to save, with its file: each title's list with `--status live`, since an idle task is live but not `open`, the next pages a list names, and each of those tasks' goals.
 The list step saves each read straight to its file, as it saves GitHub's, and runs `in-flight` again until it prints how many items are in flight; a live task it names as holding no `Items:` line the list step reads itself, and passes the item numbers that goal names with `--in-flight`.
-It runs `node scripts/intake/owed-items.mjs batches --dir DIR --since "PREVIOUS ROUND STARTED"`, with `--in-flight NUMBERS` for any it read by hand, which refuses while a task record read is missing, leaves out the items in flight, applies "What a round lists" and prints the owed items in batches of at most 20, items with no crew reply first, oldest filed first, then the rest, with how many it left out and why.
+It runs `node scripts/intake/owed-items.mjs batches --dir DIR --since "PREVIOUS ROUND STARTED"`, with `--in-flight NUMBERS` for any it read by hand, which refuses while a GitHub or task record read is missing, leaves out the items in flight, applies "What a round lists" and prints the owed items in batches of at most 20, items with no crew reply first, oldest filed first, then the rest, with how many it left out and why.
 It also runs `node scripts/intake/rule-text.mjs --check --saved "SAVED RULE"` with the brief's "Saved rule:" line, and when it answers a mismatch its report says that the saved rule differs from main's.
 Its report gives the batches by their numbers alone, each on one line, the counts the script printed and the reads it used; a refusing script or a failed read is named in its report, and it reports no batch rather than a guess.
 
