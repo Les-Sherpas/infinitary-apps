@@ -1,3 +1,4 @@
+import { existsSync, realpathSync } from "node:fs";
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
 import { defaultBranchName, isAncestor } from "./changeReading";
 import { git, withWorktreeFiles } from "./git";
@@ -129,12 +130,17 @@ function taskBranchRequest(
       : undefined;
 }
 
-/** A retry reuses the marked branch; only the task's own legacy name may predate a mark. */
+/**
+ * A retry reuses the marked branch; only the task's own legacy name may
+ * predate a mark, and an unmarked branch in the task's own working copy
+ * `copy` that this start would name stands for one (`branchLeftUnmarked`).
+ */
 export async function branchForWorktree(
   repoDir: string,
   taskId: string,
   named: string | TaskBranchStem | MovingTaskBranch | undefined,
   targets: (string | null | undefined)[],
+  copy?: string,
 ) {
   const owned = await markedTaskBranch(repoDir, taskId);
   if (owned) return { branch: owned, mayExist: true };
@@ -148,7 +154,49 @@ export async function branchForWorktree(
   // fetch here leaves one, is that same branch; a branch of its name here is
   // weighed where the working copy is made (`takeLeftoverBranch`).
   if ("moving" in request) return { branch: request.moving, mayExist: true };
+  const left = copy ? await branchLeftUnmarked(repoDir, taskId, request, copy) : undefined;
+  if (left) return { branch: left, mayExist: true };
   return { branch: await unusedTaskBranch({ taskId, repoDir, ...request }), mayExist: false };
+}
+
+/**
+ * The branch checked out in the task's own working copy `copy`, a checkout
+ * of `repoDir`'s repository, when no other task's mark or saved name claims
+ * it and `request` names it - its written name, or one its stem gives this
+ * task: a start marks the task's branch only after git made it in the copy,
+ * so a quit between the two leaves it so. Undefined for any other copy or
+ * branch.
+ */
+async function branchLeftUnmarked(
+  repoDir: string,
+  taskId: string,
+  request: TaskBranchStem,
+  copy: string,
+): Promise<string | undefined> {
+  if (!existsSync(copy)) return undefined;
+  try {
+    const [top, common, head] = (
+      await git(copy, [
+        "rev-parse",
+        "--path-format=absolute",
+        "--show-toplevel",
+        "--git-common-dir",
+        "--symbolic-full-name",
+        "HEAD",
+      ])
+    ).split("\n");
+    const own = await git(repoDir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+    // `git -C` walks up to an enclosing repository, so only the root of a checkout of this one counts.
+    if (!top || !common || realpathSync(top) !== realpathSync(copy)) return undefined;
+    if (realpathSync(common) !== realpathSync(own) || !head?.startsWith("refs/heads/"))
+      return undefined;
+    const branch = head.slice("refs/heads/".length);
+    const names = "name" in request ? [request.name] : generatedNames(request.stem, taskId);
+    if (!names.includes(branch) || request.savedByAnother(branch)) return undefined;
+    return (await taskOfBranch(repoDir, branch)) === null ? branch : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -241,13 +289,18 @@ async function unusedTaskBranch(
       throw new Error(`The branch ${input.name} is taken. Give this task another branch name.`);
     return input.name;
   }
-  for (let length = CODE_START; length <= Math.max(CODE_START, taskId.length); length++) {
-    const name = `${input.stem}-${taskId.slice(0, length)}`;
-    if (available(name)) return name;
-  }
+  for (const name of generatedNames(input.stem, taskId)) if (available(name)) return name;
   throw new Error(
     `Every branch name from ${input.stem} for this task is taken in this project. Give this task another branch name.`,
   );
+}
+
+/** Every name a stem gives a task, in the order a start tries them: its code one character longer each time. */
+function generatedNames(stem: string, taskId: string): string[] {
+  const names: string[] = [];
+  for (let length = CODE_START; length <= Math.max(CODE_START, taskId.length); length++)
+    names.push(`${stem}-${taskId.slice(0, length)}`);
+  return names;
 }
 
 /**

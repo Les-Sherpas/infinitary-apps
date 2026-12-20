@@ -723,8 +723,10 @@ export class WorkspaceService {
    * checks out an existing branch without `-b`, so a leftover from a failed
    * or overlapping start never fails with "branch already exists"; a copy a
    * quit left at the task's own path before its branch switch is switched
-   * now when the switch loses nothing (`copyToTakeBack`), and any other copy
-   * there not on the task's branch is refused. `startAt`
+   * now when the switch loses nothing (`copyToTakeBack`), one a quit left
+   * there on its new branch before the branch's mark is reused on it
+   * (`branchForWorktree`), and any other copy there not on the task's
+   * branch is refused. `startAt`
    * can name a seeded dispatch base (`SEEDED_REF`) for projectless work,
    * or an exact review commit. An existing review copy moves only from its
    * previous assigned base, never over other commits or edits, in the folder
@@ -743,10 +745,14 @@ export class WorkspaceService {
     const at = startAt && "headSha" in startAt ? startAt : undefined;
     const repo = repoDir ?? (await this.ensureDefaultRepo());
     const cwd = at?.copy || join(this.paths.worktreesDir, taskId);
-    const { branch, mayExist } = await branchForWorktree(repo, taskId, named, [
-      fromBranch,
-      this.options.workingBranch?.(repo, taskId),
-    ]);
+    const own = resolve(cwd) === resolve(this.paths.worktreesDir, taskId);
+    const { branch, mayExist } = await branchForWorktree(
+      repo,
+      taskId,
+      named,
+      [fromBranch, this.options.workingBranch?.(repo, taskId)],
+      own ? cwd : undefined,
+    );
     await mkdir(this.paths.worktreesDir, { recursive: true });
     await git(repo, ["worktree", "prune"]);
     if (at && (await resolveCommit(repo, at.headSha)) !== at.headSha)
@@ -765,13 +771,14 @@ export class WorkspaceService {
         }
       }
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
+      // A quit between a warm copy's switch and the drop below leaves the pool's ref there.
+      if (own) await dropHandoverMark(cwd);
       await markTaskBranch(repo, branch, taskId);
       return { taskId, cwd, branch, repoDir: repo };
     }
     let leftover: WorktreeAcquisition["source"] | null = null;
     if (existsSync(cwd)) {
-      if (resolve(cwd) === resolve(this.paths.worktreesDir, taskId))
-        leftover = await copyToTakeBack(cwd, repo);
+      if (own) leftover = await copyToTakeBack(cwd, repo);
       if (!leftover && (at || (await isGitRepo(cwd)))) {
         throw new Error(`Worktree path ${cwd} exists but is not on ${branch}; refuse to reuse it.`);
       }

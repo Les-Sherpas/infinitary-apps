@@ -351,6 +351,7 @@ Marking and unmarking take their turn in the repository's queue for its shared g
 It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept, and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached, pristine checkout of that repository; anything else is retired, never reused.
 A slot keeps its commit on a ref of that checkout's own, `refs/worktree/infinitary/handed-over`, from its move to the task's path until the task's branch switch, so a quit between the two leaves a copy whose switch loses nothing.
+A start that reuses a copy already on the task's branch drops that ref as well, since a quit can also come between the switch and the ref's drop.
 A start that finds a copy at its task's path not on the task's branch switches it as it would a slot when it is detached, holds nothing but dependency trees, has no git operation waiting to be finished and sits on a commit a ref holds; any other copy there is refused and left as it was (`copyToTakeBack` in `src/core/workspace/worktreePool.ts`).
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
 
@@ -362,6 +363,8 @@ The first mate reads the destination's instructions through the plan or a crewma
 A task with no written name starts with `inf/` and a slug of its title: Latin letters, accents dropped, and digits, lowercased and joined by hyphens, at most 48 characters cut at a hyphen, and the task's key when the title has none.
 Only for an unnamed task the app adds a hyphen and a code from the task's id, its first four characters, and one more for as long as that name is taken: by a branch or a remote-tracking branch of the repository, or as the saved branch of another task of the same project, closed ones included.
 A branch the repository already marks as the task's, left by a start that did not finish or whose answer was lost, is the name chosen then, whatever name a later attempt sends.
+A start marks the branch only after git made it in the task's working copy, so a quit between the two leaves it unmarked there.
+A later start takes such a branch as the task's and marks it only when it is checked out in the task's own working copy of the same project, no other task's mark or saved name claims it, and it is the name that start would choose; any other branch is left as it was (`branchForWorktree`).
 The filing tool refuses invalid Git names and the names reserved for batches (`infinitary-batch` and `infinitary-batch/…`) or legacy tasks (`fm/task-…`).
 At start, the allocator refuses a written name that is already taken, conflicts with an existing ref, or names the branch work goes into.
 It explains the refusal instead of rewriting the name.
