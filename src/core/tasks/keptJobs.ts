@@ -129,16 +129,21 @@ export class KeptJobs {
   }
 
   /**
-   * The task's close decided its jobs `untilClose` kept: they stay as any
-   * kept job does, or, handed `to` the task that carries its work on, wait
-   * for that task's close instead.
+   * A task's close decided these jobs `untilClose` kept, matched by computer
+   * and kept folder: they stay as any kept job does, or, handed `to` the
+   * task that carries its work on, wait for that task's close instead. Only
+   * these: a job a close order's answer recorded while that decision ran
+   * waits for the next decision (`LeftoverPrograms.decideKept`).
    */
-  settle(task: string, to?: { task: string; key: string }): void {
+  settle(decided: readonly KeptJob[], to?: { task: string; key: string }): void {
     const jobs = this.list();
-    if (!jobs.some((job) => job.task === task && job.untilClose)) return;
+    const read = (job: KeptJob) =>
+      job.untilClose === true &&
+      decided.some((one) => one.computer === job.computer && one.folder === job.folder);
+    if (!jobs.some(read)) return;
     this.write(
       jobs.map((job) => {
-        if (job.task !== task || !job.untilClose) return job;
+        if (!read(job)) return job;
         if (to) return { ...job, task: to.task, key: to.key };
         const { untilClose: _decided, ...kept } = job;
         return kept;

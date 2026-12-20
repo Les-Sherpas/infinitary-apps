@@ -546,7 +546,7 @@ export class LeftoverPrograms {
     const jobs = this.keptJobs.untilClose(record.id);
     if (jobs.length === 0) return;
     if (carrier) {
-      this.keptJobs.settle(record.id, { task: carrier.id, key: carrier.key || carrier.id });
+      this.keptJobs.settle(jobs, { task: carrier.id, key: carrier.key || carrier.id });
       return;
     }
     const remove = this.options.removeKept;
@@ -570,7 +570,7 @@ export class LeftoverPrograms {
         // One that stays listed is news: it may still run on that computer.
         if (said) this.options.tasks.note(record.id, said, { news: !removed });
       }
-    this.keptJobs.settle(record.id);
+    this.keptJobs.settle(jobs);
   }
 }
 
