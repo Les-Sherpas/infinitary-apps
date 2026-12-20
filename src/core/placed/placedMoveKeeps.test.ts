@@ -42,8 +42,10 @@ const TASK = "t-keeps";
  * A task started on Mac mini whose crewmate registered a stop for its dev
  * server and kept a nightly backup there, as `infinitary-stops-axi add` and
  * `keep` record them in its folder, then moved home by the captain.
+ * `losing` loses that computer's first answer to the move's close on the
+ * way, as a dropped link does, once the computer has run it.
  */
-async function movedHome() {
+async function movedHome({ losing = false } = {}) {
   const project = await gitProject();
   const at = await world(() => project.forge(Buffer.from("")), {
     runsHere: true,
@@ -74,19 +76,38 @@ async function movedHome() {
   if (!job) throw new Error(`The keep was refused: ${kept.text}`);
   writeFileSync(join(job.folder, "backup.log"), "backed up 112 files\n");
 
+  const ask = home.devices.ask.bind(home.devices);
+  const asked = vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) => {
+    const answer = await ask(device, channel, args);
+    if (losing && channel === "inf:session:close") {
+      losing = false;
+      throw new Error("The link to Mac mini dropped before its answer arrived.");
+    }
+    return answer;
+  });
+  const closes = () =>
+    asked.mock.calls
+      .filter(([, channel]) => channel === "inf:session:close")
+      .map(([, , request]) => (request as [{ orderId: string }])[0].orderId);
+
   const before = api.requests.length;
   expect(
     await home.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain"),
   ).toMatchObject({ ok: true });
+  return { at, home, server, entry, check, remove, job, before, closes };
+}
+
+/** The move's old copy is gone from Mac mini, and the move is over. */
+async function retired(home: Awaited<ReturnType<typeof movedHome>>["home"]) {
   await expect
     .poll(() => home.tasks.get(TASK)?.shape?.computer_move, { timeout: 20_000 })
     .toBeUndefined();
-  return { at, home, server, entry, check, remove, job, before };
 }
 
 describe("a started task moving off a computer that runs work", () => {
   it("keeps the job the captain asked to keep running there, lists it, and tells the crewmate what its stop did", async () => {
     const { at, home, server, entry, check, remove, job, before } = await movedHome();
+    await retired(home);
 
     // The stop ran there; the job's remove did not, and its kept folder stays.
     expect(existsSync(server)).toBe(false);
@@ -132,6 +153,7 @@ describe("a started task moving off a computer that runs work", () => {
 
   it("removes that job there when the task is discarded", async () => {
     const { home, entry, job } = await movedHome();
+    await retired(home);
 
     const dropped = await home.supervisor.settling.drops.drop(TASK, {
       actor: "captain",
@@ -147,5 +169,38 @@ describe("a started task moving off a computer that runs work", () => {
         .filter((event) => event.text.includes("kept job"))
         .map((event) => event.text),
     ).toEqual(['Removed the kept job "the nightly backup" on Mac mini.']);
+  });
+  // Review INF-16058: the move's next try sent a new close order, which that
+  // computer answered with nothing since its conversation was already closed,
+  // and the task's folder there went with the job's keep in it.
+  it("keeps and lists the job when that computer's answer to the move's close never arrived", async () => {
+    const { at, home, entry, job, closes } = await movedHome({ losing: true });
+    await expect
+      .poll(() => home.tasks.get(TASK)?.shape?.computer_move?.problem, { timeout: 20_000 })
+      .toContain("dropped before its answer arrived");
+    await home.supervisor.moves.driveComputerMoves();
+    await retired(home);
+
+    const [first, again] = closes();
+    expect(again).toBe(first);
+    expect(existsSync(entry)).toBe(true);
+    expect(existsSync(join(job.folder, "backup.log"))).toBe(true);
+    expect(home.placed.keptJobs.list()).toEqual([
+      expect.objectContaining({
+        computer: at.deviceId,
+        label: "the nightly backup",
+        folder: job.folder,
+        task: TASK,
+        untilClose: true,
+      }),
+    ]);
+    expect(
+      home.tasks
+        .timeline(TASK)
+        .filter((event) => event.text.includes("at close:"))
+        .map((event) => event.text),
+    ).toEqual([
+      'Leftovers at close: job "the nightly backup" keeps running; stop "the dev server" ran.',
+    ]);
   });
 });

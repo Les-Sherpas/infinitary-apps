@@ -948,7 +948,7 @@ export class ComputerMoves {
             { keepBranch: move.from !== RUNS_ON_THIS_MAC },
           );
       } else {
-        await this.options.machines?.retireMoved?.(move.to, taskId);
+        await this.options.machines?.retireMoved?.(move.to, taskId, move.at);
       }
       if (this.sameMove(taskId, move)) this.options.tasks.placement.setComputerMove(taskId, null);
     } catch (caught) {
@@ -999,7 +999,7 @@ export class ComputerMoves {
       } else {
         if (!this.options.machines?.retireMoved)
           throw new Error(`${this.computerName(move.from)} cannot remove it`);
-        await this.options.machines.retireMoved(move.from, taskId);
+        await this.options.machines.retireMoved(move.from, taskId, move.at);
       }
       if (this.sameMove(taskId, move))
         this.options.tasks.placement.setComputerMove(taskId, null, {

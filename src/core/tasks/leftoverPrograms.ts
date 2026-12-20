@@ -376,6 +376,8 @@ export function noteLeftovers(
  */
 export class LeftoverPrograms {
   private readonly sweeps = new Map<string, Promise<void>>();
+  /** The task's last decision on the jobs it left running elsewhere (`decideKept`), which the next waits for. */
+  private readonly deciding = new Map<string, Promise<void>>();
   /** The home's record of the jobs closes kept running, which piece 2 lists (`KeptJobs`). */
   readonly keptJobs: KeptJobs;
 
@@ -484,12 +486,48 @@ export class LeftoverPrograms {
         `could not record the kept jobs of ${taskId}: ${caught instanceof Error ? caught.message : String(caught)}`,
       );
     }
-    await this.closeKeptElsewhere(record, carrier).catch((caught: unknown) =>
-      this.options.log?.(
-        // i18n-exempt: a log line, never shown to a person
-        `could not close the jobs ${taskId} kept on computers it left: ${caught instanceof Error ? caught.message : String(caught)}`,
-      ),
+    await this.decideKept(taskId);
+  }
+
+  /**
+   * Decides the jobs a closed task left running on computers it moved off
+   * while still open (`KeptJobs.untilClose`), one decision at a time per
+   * task. Its close sweep asks, and so does a close order there answered
+   * after the task closed (`PlacedCloses.closeThere`), whose jobs that sweep
+   * could not see yet.
+   */
+  decideKept(taskId: string): Promise<void> {
+    const next = (this.deciding.get(taskId) ?? Promise.resolve())
+      .then(async () => {
+        const record = this.options.tasks.get(taskId);
+        if (!record || !closed(record)) return;
+        await this.closeKeptElsewhere(record, openSuccessor(this.options.tasks, record));
+      })
+      .catch((caught: unknown) =>
+        this.options.log?.(
+          // i18n-exempt: a log line, never shown to a person
+          `could not close the jobs ${taskId} kept on computers it left: ${caught instanceof Error ? caught.message : String(caught)}`,
+        ),
+      );
+    this.deciding.set(taskId, next);
+    void next.finally(() => {
+      if (this.deciding.get(taskId) === next) this.deciding.delete(taskId);
+    });
+    return next;
+  }
+
+  /**
+   * At start: the closed tasks whose jobs a quit left undecided, since
+   * nothing resumes a close sweep the quit cut short.
+   */
+  decideLeftKept(): Promise<void> {
+    const tasks = new Set(
+      this.keptJobs
+        .list()
+        .filter((job) => job.untilClose)
+        .map((job) => job.task),
     );
+    return Promise.all([...tasks].map((task) => this.decideKept(task))).then(() => undefined);
   }
 
   /**
@@ -515,9 +553,20 @@ export class LeftoverPrograms {
     if (remove && keepsAtClose(record.closedReason) === "remove")
       for (const job of jobs) {
         let said: string | undefined;
-        const { removed } = await remove(job, (text) => {
+        // One that throws, such as a job the captain removed meanwhile, keeps
+        // neither the rest nor the settle from going.
+        const removed = await remove(job, (text) => {
           said = text;
-        });
+        }).then(
+          (done) => done.removed,
+          (caught: unknown) => {
+            this.options.log?.(
+              // i18n-exempt: a log line, never shown to a person
+              `could not remove the kept job "${job.label}" of ${record.id}: ${caught instanceof Error ? caught.message : String(caught)}`,
+            );
+            return false;
+          },
+        );
         // One that stays listed is news: it may still run on that computer.
         if (said) this.options.tasks.note(record.id, said, { news: !removed });
       }

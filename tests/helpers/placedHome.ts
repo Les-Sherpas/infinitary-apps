@@ -739,6 +739,7 @@ export function startPlacedHome(options: {
     awayCopyKept: (taskId) => supervisor.moves.tellAwayCopies(taskId),
     leftComputer: (taskId, deviceId, report, order) =>
       supervisor.moves.tellLeftComputer(taskId, deviceId, report, order),
+    ...(leftovers ? { decideKept: (taskId: string) => leftovers.decideKept(taskId) } : {}),
     workHome: () => supervisor.placedWorkHome(),
     letGoUpdate: (deviceId) =>
       supervisor.updates.letGoReturned(deviceId, saveThereFor(devices, deviceId)),

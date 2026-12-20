@@ -870,6 +870,9 @@ export async function createServices(
     tasks,
     (job, say) => keptRunning.remove(keptJobId(job), { say }),
   );
+  // Jobs a closed task left running on a computer it moved off, which a
+  // quit kept its close from deciding, are decided once now.
+  void leftoverPrograms.decideLeftKept();
   const leftBehind = leftoverPrograms.leftBehind(() => loadLine.snapshot().runs);
   // Where the captain's input comes from, for a crewmate's card that needs
   // them at a named computer (docs/devices.md, "Where the captain is").
@@ -1146,7 +1149,7 @@ export async function createServices(
   // The quiet-crewmate watchdog (P4): a stalled turn surfaces instead of
   // spinning forever; escalation only, never an automatic interrupt.
   supervisor.watch.startWatchdog(ticker, restClock.every);
-  servePlacedToCrew({ placed, supervisor, workDevices, ticker });
+  servePlacedToCrew({ placed, supervisor, workDevices, ticker, leftovers: leftoverPrograms });
   // Your devices, Remove and Update, and each computer's setup and update
   // cards (docs/devices.md), now that the supervisor holds the stack.
   // Staying awake while the crew works (docs/helper.md, "Staying awake while it works").
