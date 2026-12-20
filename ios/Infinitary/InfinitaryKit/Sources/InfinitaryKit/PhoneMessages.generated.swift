@@ -8048,6 +8048,7 @@ public enum PhoneMessages {
     public static func `trayOpen`() -> String { PhoneWords.format("trayOpen", []) }
     public static func `trayQuit`() -> String { PhoneWords.format("trayQuit", []) }
     public static func `uiButtonPending`() -> String { PhoneWords.format("uiButtonPending", []) }
+    public static func `uiCallArmed`() -> String { PhoneWords.format("uiCallArmed", []) }
     public static func `uiCallConnecting`() -> String { PhoneWords.format("uiCallConnecting", []) }
     public static func `uiCallControls`() -> String { PhoneWords.format("uiCallControls", []) }
     public static func `uiCallEnd`() -> String { PhoneWords.format("uiCallEnd", []) }
@@ -16431,6 +16432,7 @@ extension PhoneWords {
         "trayOpen": [],
         "trayQuit": [],
         "uiButtonPending": [],
+        "uiCallArmed": [],
         "uiCallConnecting": [],
         "uiCallControls": [],
         "uiCallEnd": [],

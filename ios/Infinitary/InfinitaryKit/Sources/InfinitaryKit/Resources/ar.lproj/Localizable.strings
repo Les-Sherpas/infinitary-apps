@@ -7769,6 +7769,7 @@
 "trayOpen" = "فتح Infinitary";
 "trayQuit" = "إنهاء Infinitary";
 "uiButtonPending" = "جارٍ العمل...";
+"uiCallArmed" = "بانتظار موافقتك";
 "uiCallConnecting" = "جارٍ الاتصال…";
 "uiCallControls" = "مكالمة مع نائب القبطان";
 "uiCallEnd" = "إنهاء المكالمة";

@@ -1158,6 +1158,23 @@ export function requestWriteEffectOf(
 }
 
 /**
+ * The task's browser view to open, as the card's attachment named it, with
+ * the card it came from (docs/task-browser.md, "Asking for help").
+ */
+export const shellBrowserSchema = z.object({
+  taskId: z.string(),
+  session: z.string(),
+  generation: z.number().int().positive(),
+  cardId: z.string(),
+  /**
+   * The card stays up unanswered, docked beside the page, so what the
+   * press carried from its field goes back there (`choice-attachments`).
+   */
+  docked: z.literal(true).optional(),
+});
+export type ShellBrowser = z.infer<typeof shellBrowserSchema>;
+
+/**
  * What the shell does after a click, when the core asks it to: open
  * Settings, on a section, and - for the host's restore-account op - with
  * the account whose sign-in the Subscriptions tab re-runs on arrival, or -
@@ -1168,24 +1185,8 @@ export function requestWriteEffectOf(
 export const shellEffectSchema = z.object({
   kind: z.literal("open"),
   target: z.enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),
-  /**
-   * `browser`: the task's browser view to open, as the card's attachment
-   * named it, with the card it came from (docs/task-browser.md, "Asking
-   * for help").
-   */
-  browser: z
-    .object({
-      taskId: z.string(),
-      session: z.string(),
-      generation: z.number().int().positive(),
-      cardId: z.string(),
-      /**
-       * The card stays up unanswered, docked beside the page, so what the
-       * press carried from its field goes back there (`choice-attachments`).
-       */
-      docked: z.literal(true).optional(),
-    })
-    .optional(),
+  /** `browser`: the task's browser view to open. */
+  browser: shellBrowserSchema.optional(),
   restoreAccountId: z.string().optional(),
   /**
    * Settings -> Intelligence uses one saved Codex reset of this account on
