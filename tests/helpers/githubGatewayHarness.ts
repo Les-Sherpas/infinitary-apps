@@ -469,7 +469,7 @@ export async function fixture(
       res.end(JSON.stringify(value));
     };
     // GitHub's paging: per_page (30 when unnamed) and page, and a next link by repository id.
-    const paged = (items: unknown[], wrap: (page: unknown[]) => unknown, nextPath: string) => {
+    const paged = <T>(items: T[], wrap: (page: T[]) => unknown, nextPath: string) => {
       const perPage = Number(url.searchParams.get("per_page") ?? 30);
       const page = Number(url.searchParams.get("page") ?? 1);
       const next = new URLSearchParams(url.searchParams);

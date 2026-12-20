@@ -505,6 +505,7 @@ export class GithubGatewayService {
         : `${most} characters an unsafe data reader's answer carries whole`;
     for (;;) {
       const asked = new URLSearchParams(route.path.split("?")[1]).get(pageParam);
+      // i18n-exempt: served to the crewmate as a tool answer
       const paged =
         served === undefined
           ? []
