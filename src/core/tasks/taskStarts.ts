@@ -692,10 +692,15 @@ export class TaskStarts {
 
   /** Whether a go for the task's first start is on its timeline (`recordGo`). */
   hadGo(id: string): boolean {
+    return this.goAt(id) !== undefined;
+  }
+
+  /** When the go for the task's first start was written (`recordGo`), if one was. */
+  goAt(id: string): number | undefined {
     const events = this.writer.events;
     return (
-      events.latestAtForRef(id, "note", START_GO_REF) !== undefined ||
-      events.latestAtForRef(id, "status", START_GO_REF) !== undefined
+      events.latestAtForRef(id, "note", START_GO_REF) ??
+      events.latestAtForRef(id, "status", START_GO_REF)
     );
   }
 

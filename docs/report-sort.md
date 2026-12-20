@@ -508,9 +508,12 @@ Such a part is begun work when, at its own level or at any level of its live par
 - started work waits on that level through a `blocks` link, or through a put-off of the captain's until that level closes (`docs/card-authoring.md`, "Not until"), directly or through open work that is begun itself; or
 - it started itself and went back to the backlog.
 
+A part whose first start already had a go (`TaskStarts.hadGo`: the captain's Start or queue, the first mate's start, or the start as is) is begun before any walk, whatever its parents' state (INF-16076, part failed-start-nets).
+A start that failed and put it back on request is then read like any begun part: held while it waits on live work, and once that wait closes it stands, so the first mate hears and the captain's card follows as below, even when the plan that filed it has closed.
+
 Work the captain stopped is never the reason: a started part or a waiter they parked, or one under a parent they stopped, makes nothing begun.
 
-Ideas filed for later stay exempt: on-request work on its own, or under a task that delivers an answer, is not begun, whatever started above that task - the walk up through live parents ends at a task that delivers an answer, as it ends at a closed parent.
+Ideas filed for later stay exempt: on-request work on its own, or under a task that delivers an answer, is not begun, whatever started above that task - the walk up through live parents ends at a task that delivers an answer, as it ends at a closed parent - unless its own start already had a go.
 A crewmate's filing is read anyway until the first mate judges it ("A crew filing nobody judged", below).
 
 Begun work is always in one of three states, and a part in none of them stands still:
