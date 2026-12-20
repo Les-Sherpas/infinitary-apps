@@ -14,11 +14,13 @@ import type { DecisionRecord } from "@shared/provenance";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { CardStore } from "../storage/cardStore";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { AskEnding } from "./askEnding";
 import { HEARTBEAT_LINE, heartbeatBeat, heartbeatDue, heartbeatFacts } from "./heartbeat";
 import { IdleLadder, type IdleLadderHost } from "./idleLadder";
 import { BROUGHT_RULE_REFUSAL, Scheduler } from "./scheduler";
@@ -87,6 +89,14 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
   const inbox = new InboxStore(db, { now });
   const schedules = new ScheduleStore(db);
   const usage = new UsageStore(db);
+  const cards = new CardStore(db);
+  const ending = new AskEnding({
+    tasks,
+    openCards: () => cards.listOpen(),
+    storedCard: (id) => cards.get(id),
+    shownAt: (card) => card.createdAt,
+    seenCards: (id) => cards.seenCards(id),
+  });
   const notes: string[] = [];
   /** The projects the standing list reads batch lines from. */
   const projects: { id: string; name: string; batch?: BatchRecord }[] = [];
@@ -102,6 +112,7 @@ function fixture(seat: string = CLAUDE_PROVIDER_ID) {
       heartbeatBeat(
         {
           schedules,
+          ending,
           usage,
           tasks,
           inbox,
@@ -360,7 +371,8 @@ describe("when a beat goes out", () => {
     // In line, before any batch formed after it: no beat.
     expect(f.run(first - MINUTE)).toEqual([]);
     batch.formed = first;
-    expect(f.run(first + 3 * 60 * MINUTE - MINUTE)).toEqual([first]);
+    // The handled beat recorded only Found, not a move on this passed-over change.
+    expect(f.run(first + 3 * 60 * MINUTE - MINUTE)).toEqual([first, first + 2 * 60 * MINUTE]);
     const next = first + 3 * 60 * MINUTE;
     batch.formed = next;
     expect(f.run(next)).toEqual([next]);

@@ -542,7 +542,7 @@ function savedPlan(tasks: TaskService, record: TaskRecord): boolean {
   return plan?.status === "done" && plan.shape?.deliverable === "answer";
 }
 
-export function standingWork(host: StandingWorkHost, now: number): StandingWork {
+export function standingInventory(host: StandingWorkHost, now: number): StandingWork {
   const { tasks } = host;
   const found: Unmarked[] = [];
   const filedForLater = { under3Days: 0, days3To14: 0, over14Days: 0 };
@@ -594,8 +594,13 @@ export function standingWork(host: StandingWorkHost, now: number): StandingWork 
   marked.sort(
     (a, b) => Number(b.new) - Number(a.new) || a.since - b.since || a.key.localeCompare(b.key),
   );
-  const rows = marked.slice(0, STANDING_ROW_CAP);
-  return { rows, more: marked.length - rows.length, filedForLater, savedPlans };
+  return { rows: marked, more: 0, filedForLater, savedPlans };
+}
+
+export function standingWork(host: StandingWorkHost, now: number): StandingWork {
+  const list = standingInventory(host, now);
+  const rows = list.rows.slice(0, STANDING_ROW_CAP);
+  return { ...list, rows, more: list.rows.length - rows.length };
 }
 
 /**
@@ -603,7 +608,25 @@ export function standingWork(host: StandingWorkHost, now: number): StandingWork 
  * context serves it and each wait's reason between reader-data marks, with
  * the one reminder after them.
  */
-export function standingWorkText(tasks: TaskService, list: StandingWork, now: number): string {
+export type StandingAudit = {
+  openAsks: number;
+  groups: {
+    row?: StandingRow;
+    evidence: {
+      open_asks: string[];
+      work: string[];
+      blocks: string[];
+      signals: string[];
+      previous_inspection?: string;
+    };
+  }[];
+};
+export function standingWorkText(
+  tasks: TaskService,
+  list: StandingWork,
+  now: number,
+  audit?: StandingAudit,
+): string {
   const iso = (at: number) => new Date(at).toISOString();
   const title = (task: { taskId: string; title: string }) =>
     servedTaskTitle({ id: task.taskId, title: task.title }, tasks.graph, "line");
@@ -676,7 +699,7 @@ export function standingWorkText(tasks: TaskService, list: StandingWork, now: nu
         };
     }
   };
-  const rows = list.rows.map((row) => ({
+  const detail = (row: StandingRow) => ({
     kind: row.kind,
     task: row.key,
     title: title(row),
@@ -684,10 +707,16 @@ export function standingWorkText(tasks: TaskService, list: StandingWork, now: nu
     waited: formatDurationShort(now - row.since),
     new: row.new,
     ...fields(row),
-  }));
+  });
+  const rows = audit
+    ? audit.groups.map((g) => ({ ...g.evidence, ...(g.row ? detail(g.row) : {}) }))
+    : list.rows.map(detail);
   const standing_work = {
     // i18n-exempt: sent to the first mate in English; a heartbeat's History shows it as sent
-    note: `Waiting work: parked parts, waits nothing ends, holds over a day, waits on unstarted work, work idle over ${IDLE_ROW_MS / 3_600_000} hours that nothing runs or watches, approved changes a newer batch formed without (in its line, or out of it with the kept merge's stop and the red checks in the host's own reading), and tasks assigned to you that you have not closed, rows marked new first, then oldest first. A row is new when it joins the list and again at 1, 3 and 7 days, then every 7 days. Reading it grants no permission.`,
+    ...(audit ? { open_ask_count: audit.openAsks } : {}),
+    note: audit
+      ? "Due handoffs grouped by cause. Open requests locate work but grant no authority. A previous inspection is not a receipt."
+      : `Waiting work: parked parts, waits nothing ends, holds over a day, waits on unstarted work, work idle over ${IDLE_ROW_MS / 3_600_000} hours that nothing runs or watches, approved changes a newer batch formed without (in its line, or out of it with the kept merge's stop and the red checks in the host's own reading), and tasks assigned to you that you have not closed, rows marked new first, then oldest first. A row is new when it joins the list and again at 1, 3 and 7 days, then every 7 days. Reading it grants no permission.`,
     rows,
     ...(list.more > 0 ? { more: list.more } : {}),
     filed_for_later: {
