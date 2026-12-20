@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-client-saved-path-doc",
+      "reason": "Repo rule: docs/claude-client.md now says a Claude Code client in a folder only Windows' saved Path names is found while the app runs, as docs/windows.md does; developer documentation only, no app code changed."
+    }
+  ]
+}
