@@ -203,11 +203,11 @@ try {
   for (const change of [callVoiceMovesChange, callVoiceHeldPressesChange])
     if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   const voiceMoves = await runner.import<typeof import("../src/shared/voiceMoves.ts")>(join(REPO_ROOT, "src/shared/voiceMoves.ts"));
-  // The voice's English refusals: a word for each, and a function's sample words for its one argument.
+  // The voice's English refusals: a word for each, and a function's sample words for its one argument. A refusal
+  // that also names whose turn holds the card is the window's alone; a phone answers such a card with waitsOnItsAuthor.
   const sampleWords = "{words}";
-  const moveRefusals = Object.entries({ ...voiceMoves.VOICE_MOVE_REFUSALS, ...voiceMoves.PHONE_VOICE_MOVE_REFUSALS }).map(
-    ([name, words]) => ({ name, words: typeof words === "string" ? words : words(sampleWords), takes: typeof words !== "string" }),
-  );
+  const moveRefusals = Object.entries({ ...voiceMoves.VOICE_MOVE_REFUSALS, ...voiceMoves.PHONE_VOICE_MOVE_REFUSALS })
+    .flatMap(([name, words]) => (typeof words === "string" ? [{ name, words, takes: false }] : words.length === 1 ? [{ name, words: (words as (one: string) => string)(sampleWords), takes: true }] : []));
   const swiftRefusals = `\n/// What the phone answers a call's voice when a move moves nothing, served to the voice and so in English (src/shared/voiceMoves.ts).\npublic enum PhoneVoiceMoveRefusal {\n${moveRefusals.map(({ name, words, takes }) =>
     takes
       ? `    public static func ${name}(_ words: String) -> String { ${JSON.stringify(words).replace(sampleWords, "\\(words)")} }`

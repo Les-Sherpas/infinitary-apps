@@ -251,6 +251,8 @@ object PhoneVoiceMoveRefusal {
     const val sayWhichCard = "Say which card to show"
     fun noTitleMatches(words: String): String = "No card's title matches \"${words}\""
     fun waitsOnItsAuthor(words: String): String = "\"${words}\" is off the stack, waiting on its author; it comes back once its author answers"
+    fun waitsForItsMerge(words: String): String = "\"${words}\" is off the stack, waiting for its change to merge; it comes back once the change merges"
+    fun notBroughtForward(words: String): String = "\"${words}\" could not be brought forward"
     const val noCard = "No card is in front"
     const val noOtherCard = "No other card is on the stack"
     const val noNewCard = "No card is new"

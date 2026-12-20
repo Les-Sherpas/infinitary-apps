@@ -225,6 +225,8 @@ public enum PhoneVoiceMoveRefusal {
     public static let sayWhichCard = "Say which card to show"
     public static func noTitleMatches(_ words: String) -> String { "No card's title matches \"\(words)\"" }
     public static func waitsOnItsAuthor(_ words: String) -> String { "\"\(words)\" is off the stack, waiting on its author; it comes back once its author answers" }
+    public static func waitsForItsMerge(_ words: String) -> String { "\"\(words)\" is off the stack, waiting for its change to merge; it comes back once the change merges" }
+    public static func notBroughtForward(_ words: String) -> String { "\"\(words)\" could not be brought forward" }
     public static let noCard = "No card is in front"
     public static let noOtherCard = "No other card is on the stack"
     public static let noNewCard = "No card is new"
