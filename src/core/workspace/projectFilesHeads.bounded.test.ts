@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { WorkspaceService } from "./workspaceService";
@@ -16,14 +16,16 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * INF-15981 a look lists those refs in one git, reads origin's `HEAD` from
  * its file, and answers its last head while both are unchanged.
  *
- * The bound: nine start states, one for each way the head is decided with
+ * The bound: ten start states, one for each way the head is decided with
  * an origin and without one, and from each, every one-step move of a branch
  * ref (main, master, develop and the checked-out feature branch, here and at
  * origin), of origin's `HEAD` and of the checked-out branch. Each move is
- * looked at from a look that read the start once and from one that read it
- * twice, since a branch only origin's `HEAD` names is listed from the second
- * read on. The expected commit is worked out from the state this file wrote,
- * by the rule `dispatchBase` and `defaultBranchName` document.
+ * looked at from a look that read the start once and, where the start's
+ * branch is neither main nor master, from one that read it twice, since such
+ * a branch is listed only from the second read on; a start on main or master
+ * keeps the same after either. The expected commit is worked out from the
+ * state this file wrote, by the rule `dispatchBase` and `defaultBranchName`
+ * document.
  */
 
 const BRANCHES = [
@@ -72,6 +74,15 @@ const STARTS: [string, State][] = [
         "origin/develop": "A",
         "heads/feature": "A",
       },
+    },
+  ],
+  [
+    "origin names develop, which only this folder has",
+    {
+      origin: true,
+      originHead: "develop",
+      head: "feature",
+      refs: { "heads/main": "A", "origin/main": "A", "heads/develop": "B", "heads/feature": "D" },
     },
   ],
   [
@@ -170,17 +181,21 @@ function moves(start: State): State[] {
   return moved;
 }
 
-/**
- * The branch is origin's declared default, else main or master where either
- * is, else the checked-out one. With an origin the head is origin's commit
- * unless the local one is strictly ahead of it; without, the local one; with
- * neither, the checked-out commit.
- */
-function expectedHead(state: State): Commit {
+/** origin's declared default, else main or master where either is, else the checked-out one. */
+function branchOf(state: State): string {
   const known = (name: string) =>
     state.refs[`heads/${name}` as Branch] !== undefined ||
     state.refs[`origin/${name}` as Branch] !== undefined;
-  const name = state.originHead ?? ["main", "master"].find(known) ?? state.head;
+  return state.originHead ?? ["main", "master"].find(known) ?? state.head;
+}
+
+/**
+ * On that branch, with an origin the head is origin's commit unless the local
+ * one is strictly ahead of it; without, the local one; with neither, the
+ * checked-out commit.
+ */
+function expectedHead(state: State): Commit {
+  const name = branchOf(state);
   const local = state.refs[`heads/${name}` as Branch];
   const remote = state.origin ? state.refs[`origin/${name}` as Branch] : undefined;
   const localAhead = local !== undefined && remote === "A" && local !== "A";
@@ -202,47 +217,56 @@ function moveText(from: State, to: State): string {
   return said.join(", ");
 }
 
-const run = (dir: string, args: string[], input?: string) =>
-  execFileSync(
-    "git",
-    ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
-    {
-      encoding: "utf8",
-      ...(input === undefined ? {} : { input }),
-    },
-  ).trim();
+/** Runs git without holding the worker, so the other start states' looks go on meanwhile. */
+function run(dir: string, args: string[], input?: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = execFile(
+      "git",
+      ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+      { encoding: "utf8" },
+      (error, stdout) => (error ? reject(error) : resolve(stdout.trim())),
+    );
+    child.stdin?.end(input ?? "");
+  });
+}
 
 /** A folder whose commits A, B and D no branch holds yet, checked out on feature with no origin. */
-function folder(): { dir: string; sha: Record<Commit, string> } {
+async function folder(): Promise<{ dir: string; sha: Record<Commit, string> }> {
   const dir = scratchDir("infinitary-project-heads-");
-  run(dir, ["init", "--quiet", "--initial-branch=feature"]);
-  const tree = run(dir, ["mktree"], "");
-  const a = run(dir, ["commit-tree", tree, "-m", "A"]);
-  const b = run(dir, ["commit-tree", tree, "-p", a, "-m", "B"]);
-  const d = run(dir, ["commit-tree", tree, "-p", a, "-m", "D"]);
+  await run(dir, ["init", "--quiet", "--initial-branch=feature"]);
+  const tree = await run(dir, ["mktree"], "");
+  const a = await run(dir, ["commit-tree", tree, "-m", "A"]);
+  const b = await run(dir, ["commit-tree", tree, "-p", a, "-m", "B"]);
+  const d = await run(dir, ["commit-tree", tree, "-p", a, "-m", "D"]);
   return { dir, sha: { A: a, B: b, D: d } };
 }
 
 const BARE: State = { origin: false, head: "feature", refs: {} };
 
 /** Moves the folder from `from` to `to`, writing only what differs. */
-function write(dir: string, sha: Record<Commit, string>, from: State, to: State): void {
+async function write(
+  dir: string,
+  sha: Record<Commit, string>,
+  from: State,
+  to: State,
+): Promise<void> {
   const lines = BRANCHES.flatMap((branch) => {
     const value = to.refs[branch];
     if (value === from.refs[branch]) return [];
     return [value ? `update ${refOf(branch)} ${sha[value]}` : `delete ${refOf(branch)}`];
   });
-  if (lines.length > 0) run(dir, ["update-ref", "--no-deref", "--stdin"], `${lines.join("\n")}\n`);
+  if (lines.length > 0)
+    await run(dir, ["update-ref", "--no-deref", "--stdin"], `${lines.join("\n")}\n`);
   if (to.originHead !== from.originHead)
-    run(
+    await run(
       dir,
       to.originHead
         ? ["symbolic-ref", "refs/remotes/origin/HEAD", `refs/remotes/origin/${to.originHead}`]
         : ["update-ref", "--no-deref", "-d", "refs/remotes/origin/HEAD"],
     );
-  if (to.head !== from.head) run(dir, ["symbolic-ref", "HEAD", `refs/heads/${to.head}`]);
+  if (to.head !== from.head) await run(dir, ["symbolic-ref", "HEAD", `refs/heads/${to.head}`]);
   if (to.origin !== from.origin)
-    run(
+    await run(
       dir,
       to.origin
         ? ["config", "remote.origin.url", "https://example.com/project.git"]
@@ -250,7 +274,7 @@ function write(dir: string, sha: Record<Commit, string>, from: State, to: State)
     );
 }
 
-describe("a project-files look over every one-step move", { timeout: 120_000 }, () => {
+describe("a project-files look over every one-step move", { timeout: 55_000 }, () => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
@@ -261,10 +285,11 @@ describe("a project-files look over every one-step move", { timeout: 120_000 }, 
     vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
     const wrong: string[] = [];
     let looked = 0;
-    for (const [label, start] of STARTS) {
-      const { dir, sha } = folder();
+    // Each start state has its own folder, so they run side by side.
+    const lookFrom = async ([label, start]: [string, State]) => {
+      const { dir, sha } = await folder();
       const named = new Map(Object.entries(sha).map(([commit, id]) => [id, commit]));
-      write(dir, sha, BARE, start);
+      await write(dir, sha, BARE, start);
       const check = async (service: WorkspaceService, state: State, when: string) => {
         looked += 1;
         const answered = await service.projectFilesHead(dir, false);
@@ -274,19 +299,20 @@ describe("a project-files look over every one-step move", { timeout: 120_000 }, 
             `${label}, ${when}: answered ${named.get(answered) ?? answered}, a full read gives ${expected}`,
           );
       };
-      for (const reads of [1, 2]) {
+      for (const reads of ["main", "master"].includes(branchOf(start)) ? [1] : [1, 2]) {
         for (const moved of moves(start)) {
           const service = new WorkspaceService({} as never, { pool: false });
           for (let read = 1; read <= reads; read++)
             await check(service, start, `read ${read} of the start`);
-          write(dir, sha, start, moved);
+          await write(dir, sha, start, moved);
           await check(service, moved, `${reads} read(s), then ${moveText(start, moved)}`);
-          write(dir, sha, moved, start);
+          await write(dir, sha, moved, start);
           await check(service, start, `${reads} read(s), then ${moveText(start, moved)} and back`);
         }
       }
-    }
-    expect(wrong).toEqual([]);
+    };
+    await Promise.all(STARTS.map(lookFrom));
+    expect(wrong.sort()).toEqual([]);
     expect(looked).toBeGreaterThan(0);
   });
 });
