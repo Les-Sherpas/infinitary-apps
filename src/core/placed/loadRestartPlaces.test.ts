@@ -48,7 +48,7 @@ afterEach(() => {
 });
 
 /** R runs, A waits behind it, and the app restarts: A's wrapper ends with the quit. */
-async function restarted(closed?: (taskId: string) => boolean) {
+async function restarted(closed?: (taskId: string) => boolean, readAtOpen = true) {
   const folder = scratchDir("restart-place-");
   const clock = { now: 0, wall: Date.parse("2026-12-19T15:00:00-08:00") };
   const groups = new Map<number, ProcessReading[]>([
@@ -56,7 +56,7 @@ async function restarted(closed?: (taskId: string) => boolean) {
     [4403, leader(4403)],
   ]);
   const rows = () => [...groups.values()].flat();
-  const open = () => {
+  const open = (read = true) => {
     const line = new LoadLine({
       stateFile: join(folder, "holds.json"),
       now: () => clock.now,
@@ -66,7 +66,7 @@ async function restarted(closed?: (taskId: string) => boolean) {
       ...(closed ? { closed } : {}),
     });
     lines.push(line);
-    line.observe(busy, rows(), clock.now);
+    if (read) line.observe(busy, rows(), clock.now);
     return line;
   };
   let line: LoadLine | undefined;
@@ -85,7 +85,7 @@ async function restarted(closed?: (taskId: string) => boolean) {
   before.dispose();
   groups.delete(4403);
   pass(10_000);
-  line = open();
+  line = open(readAtOpen);
   const current = () => {
     if (!line) throw new Error("The line opened above");
     return line;
@@ -123,6 +123,17 @@ it("keeps a first-in-line run's spent passing window when it takes its place bac
     reason: "line",
     ahead: 1,
   });
+});
+
+it("hands its place back to a claim that comes before the app's first reading", async () => {
+  // The hold A's ended wrapper left is restored waiting; no pass has ended it yet.
+  const f = await restarted(undefined, false);
+  expect(await f.claim("A", 4405, a)).toMatchObject({
+    state: "waiting",
+    ahead: 0,
+    ageMs: f.clock.wall - f.joined,
+  });
+  expect(f.saved()).toEqual([]);
 });
 
 it("survives further restarts and goes a day after the app last opened", async () => {
