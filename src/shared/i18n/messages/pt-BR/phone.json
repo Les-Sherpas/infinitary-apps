@@ -273,6 +273,7 @@
   "phoneJoinScanTitle": "Ler o código",
   "phoneJoinUnavailable": "Seu computador está fora de alcance. Verifique se o Infinitary está aberto e se os dois dispositivos estão na mesma rede.",
   "phoneJoinUnconfirmed": "Não foi possível confirmar a alteração. Verifique seu computador antes de enviá-la de novo.",
+  "phoneJoinUnfinished": "Este celular não conseguiu terminar de se conectar. Tente de novo com um novo link em Dispositivos no seu computador.",
   "phoneJoinWelcomeLine": "Seu imediato mora no seu Mac. Conecte-se a ele para ler aqui seus cartões e a Atividade.",
   "phoneJoinWelcomeTitle": "Bem-vindo a bordo do Infinitary",
   "phoneJoinWrongComputer": "Este não é o computador indicado pelo seu link. Nada foi enviado.",

@@ -4262,6 +4262,7 @@
     <string name="phoneJoinScanTitle">Сканировать код</string>
     <string name="phoneJoinUnavailable">Ваш компьютер вне досягаемости. Убедитесь, что приложение Infinitary открыто и оба устройства в одной сети.</string>
     <string name="phoneJoinUnconfirmed">Не удалось подтвердить изменение. Проверьте компьютер, прежде чем отправлять снова.</string>
+    <string name="phoneJoinUnfinished">Этому телефону не удалось завершить подключение. Попробуйте снова с новой ссылкой из раздела «Устройства» на вашем компьютере.</string>
     <string name="phoneJoinWelcomeLine">Ваш старпом живёт на вашем Mac. Подключитесь к нему, чтобы читать здесь карточки и Активность.</string>
     <string name="phoneJoinWelcomeTitle">Добро пожаловать на борт Infinitary</string>
     <string name="phoneJoinWrongComputer">Это не тот компьютер, который указан в ссылке. Ничего не отправлено.</string>

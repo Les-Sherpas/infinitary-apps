@@ -26,6 +26,18 @@ public enum PhoneError: LocalizedError, Sendable {
     }
 }
 
+/// The words a failed join shows. Every network failure on the way to the computer already arrives as a `PhoneError`
+/// (`PinnedTransport` turns them into `.unavailable`), so anything else failed inside this phone, such as saving the
+/// kept list, and its system text would mean nothing to the person. A fresh link recovers a join the computer took but
+/// this phone did not keep (the computer's 409 `paired`). A cancelled join has no words. The Android kit's
+/// `PhoneJoinFailure` gives the same words.
+public enum PhoneJoinFailure {
+    public static func words(_ error: Error) -> String? {
+        if error is CancellationError { return nil }
+        return (error as? PhoneError)?.errorDescription ?? PhoneMessages.phoneJoinUnfinished()
+    }
+}
+
 public struct JoinLink: Equatable, Sendable {
     public let addresses: [String]
     public let pin: String
