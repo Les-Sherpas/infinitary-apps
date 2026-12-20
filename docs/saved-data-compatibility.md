@@ -757,6 +757,9 @@ A record export carries the task's delivery facts as before and no change row, a
 Since INF-15132 a merged pull request keeps a change of its own once the task's branch names its next one; no migration makes it for a task whose own change already followed its next pull request, because the earlier receipt was written over and nothing saved tells it apart.
 Such a change keeps its receipt as saved: the next pull request reads merged at the earlier commit on the Info tab until it merges itself, the earlier one has no line of its own, and the commit still counts for project files; a close reads the delivery facts, which no longer take the earlier approval as the next pull request's merge.
 An older build reads the profile and lists the kept change among the task's others in id order.
+A saved review marks a pull request the task's `open_change` opened (`MergeReview.opened`, optional); one saved before then has none and is read as a review of someone else's pull request.
+So a pull request an older release's `open_change` opened on another branch of the task's project no longer holds that task's close as done, while one opened on its own branch or in another project still does; nothing rewrites the saved reviews, and the next `open_change` of that branch marks it again.
+An older build reads the field as an unknown key and keeps reading the review as before.
 
 ## The review's edge
 

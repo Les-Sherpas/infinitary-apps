@@ -1422,7 +1422,8 @@ export class ChangePublication {
 
   /**
    * A change open_change opened from an existing branch (INF-2184) becomes
-   * the task's current change, selected the way a named pull request is.
+   * the task's current change, selected the way a named pull request is,
+   * by a review that says the task opened it (`MergeReview.opened`).
    * A host with no pull requests keeps no selection: its branch is read by
    * name. One opened in another managed project names that project
    * (INF-2510).
@@ -1452,7 +1453,7 @@ export class ChangePublication {
         { host: origin.host, owner: origin.owner, name: origin.name },
         { ...change, number: change.number, base },
         this.context.now(),
-        elsewhere ? { repoId: elsewhere.id } : {},
+        { opened: true, ...(elsewhere ? { repoId: elsewhere.id } : {}) },
       ),
     );
   }
