@@ -1399,7 +1399,10 @@ export class CrewSupervisor {
   }
 
   /** The work a task waits on and what holds it, as the idle ladder reads them, for the Heartbeat's standing list. */
-  get waits(): Pick<IdleLadder, "unstartedWaits" | "underwayWaits" | "witnesses"> {
+  get waits(): Pick<
+    IdleLadder,
+    "unstartedWaits" | "underwayWaits" | "witnesses" | "declaredOutside"
+  > {
     return this.ladder;
   }
 
