@@ -1144,7 +1144,7 @@ import Observation
                         PhoneContract.integrationUseOn,
                         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
                         PhoneContract.homeMoveReachPhone,
-                        PhoneContract.liveVoiceSources]]
+                        PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
@@ -1691,6 +1691,9 @@ extension ReadOnlySession: PhoneCallLink {
     }
     public func showOnCall(_ callID: String, card: String?) async throws {
         _ = try await request(.callCard, args: [callID, card ?? NSNull()], as: PhoneJSON.self)
+    }
+    public func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws {
+        _ = try await request(.callMoved, args: [callID, moveID, moved.payload], as: PhoneJSON.self)
     }
     public func endCall(_ callID: String) async throws { _ = try await request(.callEnd, args: [callID], as: PhoneJSON.self) }
 }

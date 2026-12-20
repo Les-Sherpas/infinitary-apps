@@ -22,6 +22,8 @@ import Testing
         }
         func sendSpeech(_ callID: String, _ pcm: Data) async throws { spoke.append(pcm) }
         func showOnCall(_ callID: String, card: String?) async throws { cards.append(card) }
+        var moved: [String: PhoneVoiceMoved] = [:]
+        func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws { self.moved[moveID] = moved }
         func endCall(_ callID: String) async throws { ended.append(callID) }
     }
 
@@ -170,6 +172,91 @@ import Testing
             try await Task.sleep(for: .milliseconds(1))
         }
         #expect(computer.phoneReads.contains(PhoneContract.liveVoiceSources))
+        // INF-15533's plan, part voice-phone-calls: the home sends this phone's call the voice's moves and lights.
+        #expect(computer.phoneReads.contains(PhoneContract.callVoiceMoves))
+        #expect(computer.phoneReads.contains(PhoneContract.callVoiceHeldPresses))
+    }
+
+    // INF-15533's plan, part voice-phone-calls: the phone holding the call runs the voice's moves on its own cards and
+    // answers each, in the order the voice made them.
+    @Test func runsTheVoicesMovesInOrderAndAnswersEach() async {
+        let bench = Bench()
+        await bench.connect(card: "card-footer")
+        var ran: [String] = []
+        bench.call.mover = { move in
+            ran.append(move.move)
+            return move.move == "cards.go-to" ? .ran(card: "card-release", from: "aside") : .refused(PhoneVoiceMoveRefusal.noOtherCard)
+        }
+        bench.push(.move(PhoneVoiceMove(id: "move-1", move: "cards.go-to", card: "release day")))
+        bench.push(.move(PhoneVoiceMove(id: "move-2", move: "cards.next")))
+        await bench.settle()
+        #expect(ran == ["cards.go-to", "cards.next"])
+        #expect(bench.home.moved == ["move-1": .ran(card: "card-release", from: "aside"),
+                                     "move-2": .refused("No other card is on the stack")])
+    }
+
+    @Test func answersNothingForAMoveOnACallThatEndedWhileItRan() async {
+        let bench = Bench()
+        await bench.connect()
+        var running: CheckedContinuation<Void, Never>?
+        bench.call.mover = { _ in await withCheckedContinuation { running = $0 }; return .ran(card: nil) }
+        bench.push(.move(PhoneVoiceMove(id: "move-1", move: "cards.next")))
+        await bench.settle()
+        bench.call.hangUp()
+        running?.resume()
+        await bench.settle()
+        #expect(bench.home.moved.isEmpty)
+        // A move named for a call that is not this phone's runs nothing.
+        await bench.connect()
+        var moves = 0
+        bench.call.mover = { _ in moves += 1; return .ran(card: nil) }
+        bench.call.heard("another-call", .move(PhoneVoiceMove(id: "move-2", move: "cards.next")))
+        await bench.settle()
+        #expect(moves == 0)
+        #expect(bench.home.moved.isEmpty)
+    }
+
+    @Test func aMoveWithNoHomeDrawnSaysNoCardIsInFront() async {
+        let bench = Bench()
+        await bench.connect()
+        bench.push(.move(PhoneVoiceMove(id: "move-1", move: "cards.next")))
+        await bench.settle()
+        #expect(bench.home.moved == ["move-1": .refused("No card is in front")])
+    }
+
+    // INF-15533's plan: the button held for the captain's click is lit while the voice waits for their yes.
+    @Test func lightsTheArmedButtonUntilTheHomePutsItOutOrTheCallEnds() async {
+        let bench = Bench()
+        await bench.connect(card: "card-footer")
+        bench.push(.armed(PhoneCallArmed(card: "card-footer", action: "monday")))
+        #expect(bench.call.armed == PhoneCallArmed(card: "card-footer", action: "monday"))
+        bench.push(.armed(nil))
+        #expect(bench.call.armed == nil)
+        bench.push(.armed(PhoneCallArmed(card: "card-footer", action: "merge")))
+        bench.call.hangUp()
+        #expect(bench.call.armed == nil)
+    }
+
+    // The home reads `inf:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
+    @Test func answersAMoveInTheShapeTheHomeReads() throws {
+        func json(_ moved: PhoneVoiceMoved) throws -> NSDictionary {
+            try JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: moved.payload)) as! NSDictionary
+        }
+        #expect(try json(.ran(card: "card-release", from: "aside")) == ["ran": true, "cardId": "card-release", "from": "aside"])
+        #expect(try json(.ran(card: nil)) == ["ran": true, "cardId": NSNull()])
+        #expect(try json(.refused(PhoneVoiceMoveRefusal.noNewCard)) == ["ran": false, "refusal": "No card is new"])
+    }
+
+    // Go to a card matches as the window does: the title holding most of the spoken words, each a word's start.
+    @Test func goesToTheCardWhoseTitleHoldsMostOfTheSpokenWords() {
+        let cards = [(id: "card-footer", title: "Merge the footer fix?"), (id: "card-release", title: "Pick the release day"),
+                     (id: "card-day", title: "Plan the day")]
+        #expect(PhoneVoiceMoves.goTo("the release day", among: cards) == "card-release")
+        #expect(PhoneVoiceMoves.goTo("footer", among: cards) == "card-footer")
+        #expect(PhoneVoiceMoves.goTo("Rel", among: cards) == "card-release")
+        // A tie goes to the first card in the list.
+        #expect(PhoneVoiceMoves.goTo("day", among: cards) == "card-release")
+        #expect(PhoneVoiceMoves.goTo("budget", among: cards) == nil)
     }
 
     static func silent(_ pcm: Data) -> Bool { pcm.allSatisfy { $0 == 0 } }
@@ -338,6 +425,12 @@ import Testing
         #expect(try read(#"{"callId":"c","kind":"words","who":"captain","text":"Hi"}"#) == .heard("Hi"))
         #expect(try read(#"{"callId":"c","kind":"words","who":"first-mate","text":"Aye"}"#) == .said("Aye"))
         #expect(try read(#"{"callId":"c","kind":"working","open":2}"#) == .working(2))
+        #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"release"}"#)
+            == .move(PhoneVoiceMove(id: "m", move: "cards.go-to", card: "release")))
+        #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.next"}"#) == .move(PhoneVoiceMove(id: "m", move: "cards.next")))
+        #expect(try read(#"{"callId":"c","kind":"armed","cardId":"card-footer","actionId":"merge"}"#)
+            == .armed(PhoneCallArmed(card: "card-footer", action: "merge")))
+        #expect(try read(#"{"callId":"c","kind":"armed","cardId":null}"#) == .armed(nil))
         #expect(try read(#"{"callId":"c","kind":"later"}"#) == nil)
         #expect(try read(#"{"callId":"c","kind":"state","state":"later"}"#) == nil)
     }
