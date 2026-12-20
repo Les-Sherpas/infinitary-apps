@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { TaskGate, TaskRecord } from "../storage/taskRecords";
-import { gateHoldWords } from "./settleRefusals";
+import type { TaskGate } from "../storage/taskRecords";
+import { gateHoldWords } from "./settleService";
 
 /**
  * The rule (INF-16161's follow-up): a gate on the task holds a merge the
@@ -101,13 +101,13 @@ function expectedWords({ status, shape }: Case): string | undefined {
   }
 }
 
-function recordOf({ status, shape }: Case): Pick<TaskRecord, "gate" | "status" | "delivery"> {
+function recordOf({ status, shape }: Case): Parameters<typeof gateHoldWords>[0] {
   return {
     status,
     gate: shape.gate,
     delivery:
       shape.checkBack === undefined
-        ? {}
+        ? null
         : {
             checkBack: {
               at: shape.checkBack - 3_600_000,
