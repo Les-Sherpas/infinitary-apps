@@ -13,6 +13,7 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { placedEventRecordSchema } from "@shared/work";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
+import { isDisplayKeyPart } from "../displayKey";
 import { readInstalled, writeInstalled } from "../helper/background";
 import { STANDBY_DIR } from "../standby/keeper";
 import { STANDBYS_FILE, standbysSchema } from "../standby/named";
@@ -303,8 +304,9 @@ function forgetDevice(homeData: string, deviceId: string): void {
 /**
  * What else the work folder holds goes aside under `moved-away/<move>/work/`,
  * deleting nothing: what the running service and the first mate's start
- * still need stays (`KEPT_IN_WORK`), and so does each clone a working copy
- * still belongs to.
+ * still need stays (`KEPT_IN_WORK`), so does any part file a display's start
+ * left beside its key (`isDisplayKeyPart`), and so does each clone a working
+ * copy still belongs to.
  */
 function setWorkAside(
   workDir: string,
@@ -327,6 +329,11 @@ function setWorkAside(
   }
   for (const name of readdirSync(workDir)) {
     if (KEPT_IN_WORK.has(name)) continue;
+    // A part file holds a whole key, the live one when its start linked it
+    // into place and ended before removing it. The files command refuses one
+    // by its name only beside a display key, so under `moved-away/` it could
+    // copy it (docs/files.md, "What is refused").
+    if (isDisplayKeyPart(name)) continue;
     const kept = keepUnder.get(name);
     if (!kept) {
       journal.rename(join(workDir, name), join(to, name));
