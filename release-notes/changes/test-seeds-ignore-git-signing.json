@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "test-seeds-ignore-git-signing",
+      "reason": "Only the project's test runners change: their seed commits and tags no longer follow the developer's global git signing. The app's own git already turned signing off, and the packaged app holds no tests."
+    }
+  ]
+}

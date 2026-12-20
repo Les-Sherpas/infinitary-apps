@@ -10,6 +10,7 @@ import {
 } from "../../scripts/heavy-run-place";
 import { closeChromiumTemp, openChromiumTemp } from "./browserChromiumTemp";
 import { standInDnsSd } from "./dnsSdStandIn";
+import { holdRunnerGitSettings } from "./runnerGitSettings";
 import { leaveRunnerSession } from "./runnerSession";
 import { closeRunTempRoot, leakReport, openRunTempRoot } from "./runTempRoot";
 
@@ -27,10 +28,12 @@ const BROWSER_ENTRIES = [/^playwright_chromiumdev_profile-/, /^playwright-artifa
  * Every unit and integration test runs with TMPDIR pointed at one private
  * root (tests/helpers/runTempRoot.ts); the run fails if anything is still
  * in it at the end. None of them sees the session that started the run
- * (tests/helpers/runnerSession.ts).
+ * (tests/helpers/runnerSession.ts), and their git none of the person's
+ * signing (tests/helpers/runnerGitSettings.ts).
  */
 export default async function setup(project: TestProject): Promise<() => Promise<void>> {
   leaveRunnerSession();
+  holdRunnerGitSettings();
   // Every project inherits this global setup; the first one to run owns the
   // root and the rest share it.
   if (process.env[OWNED]) return async () => undefined;
