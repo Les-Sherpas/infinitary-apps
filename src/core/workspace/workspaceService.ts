@@ -77,6 +77,7 @@ import {
   WorktreePool,
   type WorktreePoolOptions,
 } from "./worktreePool";
+import { WorktreeSeeds, type WorktreeSeedsOptions } from "./worktreeSeeds";
 
 const execFileAsync = promisify(execFile);
 
@@ -151,7 +152,8 @@ export type DependencyInstall =
 export type WorkspacePaths = Pick<
   AppPaths,
   "worktreesDir" | "worktreeTrashDir" | "worktreePoolDir" | "defaultWorkspaceDir"
->;
+> &
+  Partial<Pick<AppPaths, "worktreeSeedsDir">>;
 
 export type WorkspaceServiceOptions = {
   /** The pnpm executable; tests point it at a stub. */
@@ -164,6 +166,7 @@ export type WorkspaceServiceOptions = {
   deleteTree?: (dir: string) => Promise<void>;
   /** The warm worktree pool's limits; false turns pooling off (every tree is new and deleted). */
   pool?: WorktreePoolOptions | false;
+  seeds?: WorktreeSeedsOptions;
   /** Bound on the dispatch-time fetch of the branch work starts from. */
   fetchTimeoutMs?: number;
   /**
@@ -310,6 +313,7 @@ export class WorkspaceService {
   private readonly deletions = new Set<Promise<void>>();
   /** Warm trees between tasks; null when pooling is off. */
   private readonly pool: WorktreePool | null;
+  private readonly seeds: WorktreeSeeds | null;
   private readonly managedCheckout: ManagedCheckout;
   /** One fetch from `origin` at a time per repository (`fetchDefaultBranch`). */
   private readonly fetchQueues = new Map<string, Promise<unknown>>();
@@ -329,6 +333,9 @@ export class WorkspaceService {
       options.pool === false
         ? null
         : new WorktreePool(paths.worktreePoolDir, (dir) => this.discardDir(dir), options.pool);
+    this.seeds = paths.worktreeSeedsDir
+      ? new WorktreeSeeds(paths.worktreeSeedsDir, (dir) => this.discardDir(dir), options.seeds)
+      : null;
   }
 
   /**
@@ -857,8 +864,20 @@ export class WorkspaceService {
           await git(repo, ["worktree", "prune"]);
         }
       }
+      // A cloned copy is still a new one, as computers that run work report it (`workCopyOrders.ts`).
+      let cloned = false;
+      if (!switched && base.sha && (await this.seeds?.addDetached(repo, cwd, base.sha))) {
+        try {
+          await git(cwd, ["checkout", "--quiet", ...checkout]);
+          cloned = true;
+        } catch (caught) {
+          console.warn(`[workspace] a cloned tree could not take ${branch}:`, caught);
+          await this.discardDir(cwd);
+          await git(repo, ["worktree", "prune"]);
+        }
+      }
       if (switched) await dropHandoverMark(cwd);
-      else await git(repo, ["worktree", "add", ...add]);
+      else if (!cloned) await git(repo, ["worktree", "add", ...add]);
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
       await markTaskBranch(repo, branch, taskId);
       return {
@@ -1514,10 +1533,12 @@ export class WorkspaceService {
 
   /**
    * Boot: finish the pool returns a quit interrupted, and retire idle trees
-   * past the pool's budget or age. Runs in the background; never throws.
+   * and kept checkouts past their budget or age. Runs in the background;
+   * never throws.
    */
   sweepPool(): void {
     if (this.pool) void this.pool.sweep().catch(() => {});
+    if (this.seeds) void this.seeds.sweep().catch(() => {});
   }
 
   /** Resolves once every pool return started so far has finished: a reset waits on it before undoing a project's links, and tests do. */

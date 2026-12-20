@@ -354,6 +354,7 @@ A slot keeps its commit on a ref of that checkout's own, `refs/worktree/infinita
 A start that reuses a copy already on the task's branch drops that ref as well, since a quit can also come between the switch and the ref's drop.
 A start that finds a copy at its task's path not on the task's branch switches it as it would a slot when it is detached, holds nothing but dependency trees, has no git operation waiting to be finished and sits on a commit a ref holds; any other copy there is refused and left as it was (`copyToTakeBack` in `src/core/workspace/worktreePool.ts`).
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
+A tree the pool cannot give is **cloned where the disk clones** (APFS on a Mac; `src/core/workspace/worktreeSeeds.ts`, issue #276) from one clean detached checkout per repository kept in `userData/worktree-seeds/<repo key>`, so its tracked files share blocks with that checkout until either side changes one; a clone git does not read clean falls back to `git worktree add`.
 
 ### A task's branch
 

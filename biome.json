@@ -760,6 +760,7 @@
         "!tests/catalog-merges.test.ts",
         "!tests/docs-site-languages-merges.test.ts",
         "!src/core/workspace/worktreePool.test.ts",
+        "!src/core/workspace/worktreeSeeds.integration.test.ts",
         "!src/core/workspace/takeBackCopy.bounded.test.ts",
         "!src/core/workspace/unmarkedBranch.bounded.test.ts",
         "!src/core/workspace/workMove.test.ts",

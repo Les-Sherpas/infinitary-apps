@@ -379,7 +379,7 @@ function isKeptDependencyTree(line: string): boolean {
 }
 
 /** The repository's shared git directory, resolved: one pool per repository. */
-async function commonDir(dir: string): Promise<string> {
+export async function commonDir(dir: string): Promise<string> {
   const common = await git(dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
   return realpathSync(common);
 }
@@ -390,7 +390,7 @@ async function commonDir(dir: string): Promise<string> {
  * `git -C` walks up to any enclosing repository, and resetting THAT one
  * would destroy someone else's work. One git process answers both.
  */
-async function ownCheckout(dir: string): Promise<string> {
+export async function ownCheckout(dir: string): Promise<string> {
   const [top, common] = (
     await git(dir, ["rev-parse", "--path-format=absolute", "--show-toplevel", "--git-common-dir"])
   ).split("\n");
@@ -407,11 +407,11 @@ async function assertCheckoutOf(dir: string, common: string): Promise<void> {
 }
 
 /** Where git commands about the whole repository run: its main checkout, or the bare directory. */
-function repoOf(common: string): string {
+export function repoOf(common: string): string {
   return basename(common) === ".git" ? dirname(common) : common;
 }
 
-function repoKey(common: string): string {
+export function repoKey(common: string): string {
   return createHash("sha256").update(resolve(common)).digest("hex").slice(0, 16);
 }
 

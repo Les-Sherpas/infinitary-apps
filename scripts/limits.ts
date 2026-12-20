@@ -1063,6 +1063,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/workspace/worktreePool.ts": {
     MAX_IDLE_AGE_MS: physical("the idle slot is retired; the next task builds a fresh copy"),
   },
+  "src/core/workspace/worktreeSeeds.ts": {
+    MAX_IDLE_AGE_MS: physical(
+      "the kept checkout is retired; the next new copy of that project checks it out again",
+    ),
+  },
   "src/main/frames/fileViews.ts": {
     MAX_VIEWS: physical(
       "the oldest open view is forgotten; the window shows one viewer at a time, and View opens a file again",

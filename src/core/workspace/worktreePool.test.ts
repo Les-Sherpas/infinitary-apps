@@ -185,15 +185,19 @@ describe("warm worktree pool: a closed task's tree is reused, never dirty", () =
 
   it("keeps the newest trees within the budget and retires the rest", async () => {
     const repo = await project();
-    const { workspace } = service({ pool: { idlePerRepo: 1 } });
+    const { paths, workspace } = service({ pool: { idlePerRepo: 1 } });
     const a = await workspace.createTaskWorktree("eeee1111", repo);
     const b = await workspace.createTaskWorktree("eeee2222", repo);
     await closeTask(workspace, a);
     await closeTask(workspace, b);
     expect(workspace.pooledTrees()).toHaveLength(1);
     await workspace.deletionsSettled();
-    // git forgot the retired one: only the main checkout and the kept tree.
-    const trees = (await git(repo, ["worktree", "list"])).split("\n");
+    // git forgot the retired one: only the main checkout and the kept tree,
+    // beside the checkout a Mac clones new copies from.
+    const seeds = realpathSync(dirname(paths.worktreeSeedsDir));
+    const trees = (await git(repo, ["worktree", "list"]))
+      .split("\n")
+      .filter((tree) => !tree.startsWith(join(seeds, "worktree-seeds")));
     expect(trees).toHaveLength(2);
   });
 
