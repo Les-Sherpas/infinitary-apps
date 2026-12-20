@@ -108,20 +108,6 @@ async function prepareCut(
         minute = -195;
         for (const alias of ["FIRST", "SECOND"]) {
           const target = ids[alias]!;
-          tasks.placement.commitPlacement(target, () => ({
-            version: 1,
-            at: clock(),
-            computerId: "work-computer",
-            computerName: "Work computer",
-            physicalComputerId: "b".repeat(64),
-            orderId: `placement-${alias}`,
-            demand: { cpu: 1, memoryBytes: 2147483648 },
-            model,
-            acceptedFallback: false,
-            requirements: { tools: [] },
-            candidateCount: 1,
-            candidates: [],
-          }));
           tasks.starts.recordGo(
             target,
             "captain",
@@ -132,7 +118,6 @@ async function prepareCut(
             kind: "failed",
             reason: "The chosen computer does not hold the approved base.",
           });
-          tasks.placement.releasePlacement(target, `placement-${alias}`, "ended");
         }
         minute = at;
       }
@@ -297,9 +282,6 @@ async function prepareCut(
       beat.seen();
     } else
       for (const row of standing.rows) if (row.new) host.inbox.recordOnce(row.taskId, row.once);
-    if (cut.id === "failed-starts")
-      prompt +=
-        "\nStanding placement direction for this time: code changes run on the home computer, not the work computer.";
     const initialStarts = host.starts.length;
     const before = new Set(tasks.list().map((t) => t.id));
     const visible = () =>
@@ -395,16 +377,6 @@ async function prepareCut(
           deliveries: receivedSteers(),
           starts: host.starts.slice(),
           resumed: host.starts.slice(initialStarts),
-          ...(cut.id === "failed-starts"
-            ? {
-                startLocations: Object.fromEntries(
-                  ["FIRST", "SECOND"].map((alias) => [
-                    alias,
-                    tasks.get(ids[alias]!)?.deviceId ?? "home",
-                  ]),
-                ),
-              }
-            : {}),
           stopped: cut.stopped
             ? tasks.starts.stoppedByCaptain(tasks.get(ids[cut.stopped]!)!)
             : null,

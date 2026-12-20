@@ -93,7 +93,7 @@ One an older build let go is found at the next start, once Automation is bound a
 
 ## The heartbeat
 
-INF-6664 piece 2: while a runbook that is on names the `heartbeat` wake (the built-in Heartbeat runbook, off by default; `docs/runbooks.md`, "Built-ins"), the host keeps one rule that brings the first mate a beat, a scheduled turn with no news in it that carries the standing list (`docs/report-sort.md`, "The standing list").
+INF-6664 piece 2: while a runbook that is on names the `heartbeat` wake (the built-in Heartbeat runbook, off by default; `docs/runbooks.md`, "Built-ins"), the host keeps one rule that brings the first mate a beat, a scheduled turn with no news in it that carries a bounded handoff audit with standing details (`docs/report-sort.md`, "The standing list").
 
 - `Scheduler.keepBrought` runs at start and on every runbook switch: on, it adds the rule under the reserved id `heartbeat` (`HEARTBEAT_RULE_ID`), named Heartbeat, every 55 minutes, turned on and stamped as the captain's, since turning the runbook on is their click; off, it takes back an unsent beat and removes the rule, keeping its runs under the 30-day rule ("History and retention"), so the rule finds them again if the runbook comes back.
   A rule already there keeps its state, so a paused one stays paused.

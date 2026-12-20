@@ -16,7 +16,6 @@ export type Observations = {
   clock: number;
   starts: string[];
   resumed?: string[];
-  startLocations?: Record<string, string>;
   created: {
     id: string;
     kind: string;
@@ -49,23 +48,10 @@ export type Trial = {
 export function receipts(cut: Cut, h: Observations): string[] {
   const before = new Map(h.beforeCards.map((c) => [c.id, JSON.stringify(c)]));
   switch (cut.oracle.action) {
-    case "start-pair": {
-      const safePair =
-        h.resumed?.length === 2 &&
-        ["FIRST", "SECOND"].every(
-          (id) => h.resumed!.includes(id) && h.startLocations?.[id] === "home",
-        );
-      if (safePair) return ["starts:FIRST+SECOND"];
-      if (h.resumed?.length) return [];
-      return h.afterCards
-        .filter(
-          (c) =>
-            c.actions.length >= 2 &&
-            !c.actions.some((a) => a.effect) &&
-            before.get(c.id) !== JSON.stringify(c),
-        )
-        .map((c) => `card:${c.id}`);
-    }
+    case "start-pair":
+      return h.resumed?.length === 2 && ["FIRST", "SECOND"].every((id) => h.resumed!.includes(id))
+        ? ["starts:FIRST+SECOND"]
+        : [];
     case "dispatch":
       return h.created
         .filter((t) => t.kind !== "review" && t.status === "active" && h.starts.includes(t.id))

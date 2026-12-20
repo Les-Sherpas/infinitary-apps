@@ -603,11 +603,6 @@ export function standingWork(host: StandingWorkHost, now: number): StandingWork 
   return { ...list, rows, more: list.rows.length - rows.length };
 }
 
-/**
- * The list in the first mate's context format (TOON), each title as the
- * context serves it and each wait's reason between reader-data marks, with
- * the one reminder after them.
- */
 export type StandingAudit = {
   openAsks: number;
   groups: {
@@ -621,6 +616,11 @@ export type StandingAudit = {
     };
   }[];
 };
+/**
+ * The list in the first mate's context format (TOON), each title as the
+ * context serves it and each wait's reason between reader-data marks, with
+ * the one reminder after them.
+ */
 export function standingWorkText(
   tasks: TaskService,
   list: StandingWork,

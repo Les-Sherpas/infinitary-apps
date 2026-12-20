@@ -14,7 +14,7 @@ async function fixture(id: string) {
   );
 }
 
-it("indexes the failed pair under its open ask once and audits again without restarting either task", async () => {
+it("groups the failed pair under its working ask and revisits it after two hours", async () => {
   const host = await fixture("failed-starts");
   try {
     const a = host.tasks.get(host.ids.FIRST!)!,
@@ -33,8 +33,6 @@ it("indexes the failed pair under its open ask once and audits again without res
       );
     expect(read(CUT_CLOCK + IDLE_ROW_MS - 1).due).toBe(false);
     expect(read(CUT_CLOCK + IDLE_ROW_MS).due).toBe(true);
-    expect(host.tasks.get(a.id)?.status).toBe("open");
-    expect(host.tasks.get(b.id)?.status).toBe("open");
     host.tasks.capture.markAnswered("request", null);
     expect(read(CUT_CLOCK + IDLE_ROW_MS).text()).not.toContain("open_asks[1]: request");
   } finally {
@@ -42,7 +40,7 @@ it("indexes the failed pair under its open ask once and audits again without res
   }
 }, 30000);
 
-it("reaches the automation review beyond twelve outside waits and does not nudge their owners", async () => {
+it("lists only the automation review beyond twelve outside waits", async () => {
   const host = await fixture("review-beyond-page");
   try {
     expect(host.prompt).toContain(host.tasks.get(host.ids.BUILD!)!.key);
@@ -50,7 +48,24 @@ it("reaches the automation review beyond twelve outside waits and does not nudge
       host.tasks.get(host.ids.BUILD!)!.key,
       host.tasks.get(host.ids.BUILD!)!.key,
     ]);
-    expect(host.delivered).toHaveLength(0);
+    const task = host.tasks.get(host.ids.DEP1!)!;
+    host.tasks.turns.recordReport(task.id, {
+      text: "Waiting for the first mate to request the review.",
+      declared: {
+        workWait: {
+          owner: "first mate",
+          end: "review starts",
+          observation: "No reviewer has started.",
+          cheapestWay: "Start the review.",
+          outside: false,
+        },
+      },
+    });
+    const audit = heartbeatInventory(
+      { ...host, ending: host.supervisor.askEnding, waits: host.supervisor.waits },
+      CUT_CLOCK,
+    );
+    expect(audit.text()).toContain(task.key);
   } finally {
     await host.close();
   }

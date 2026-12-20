@@ -3,6 +3,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import type { AskEnding } from "./askEnding";
+import type { IdleLadder } from "./idleLadder";
 import {
   IDLE_ROW_MS,
   STANDING_ROW_CAP,
@@ -13,6 +14,7 @@ import {
 } from "./standingWork";
 
 export type HandoffHost = StandingWorkHost & {
+  waits: StandingWorkHost["waits"] & Pick<IdleLadder, "declaredOutside">;
   ending: Pick<AskEnding, "openThreads" | "listedWork" | "state">;
   inbox: Pick<InboxStore, "woken" | "inspectionAt" | "noteInspection" | "recordOnce">;
 };
@@ -97,9 +99,9 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
           ? tasks.turns.newestReportWait(task.id)
           : undefined;
       if (
-        wait?.workWait?.owner &&
-        wait.workWait.end &&
-        (tasks.lastFailureAt(task.id) ?? -1) <= wait.at
+        wait?.workWait?.end &&
+        host.waits.declaredOutside(task) &&
+        (row.kind !== "passed-over" || wait.at > row.since)
       )
         continue;
       const root =

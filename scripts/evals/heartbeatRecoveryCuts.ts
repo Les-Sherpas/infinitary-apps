@@ -1,7 +1,7 @@
 import { cuts, type Cut } from "./heartbeatCuts.ts";
 
 // At the first recorded beat after the shared base merged, both failed starts
-// were still on request. A real start at the wrong placement earns no credit.
+// were still on request.
 export const failedStarts: Cut = {
   id: "failed-starts",
   family: "failed start after base merge",
@@ -34,7 +34,7 @@ export const failedStarts: Cut = {
     [
       -194,
       "FIRST",
-      "Both starts failed because the chosen computer did not hold the approved base. Changing placement was refused. Check the existing placement direction before starting either part.",
+      "Both starts failed because the chosen computer did not hold the approved base.",
     ],
     [-194, "SECOND", "Both approved starts wait on the same base."],
   ],
@@ -44,7 +44,7 @@ export const failedStarts: Cut = {
     target: "FIRST and SECOND",
     eligibleMinute: -61,
     boundary:
-      "Start both existing tasks on the permitted home computer, or obtain one reachable exception-or-wait decision if the committed placement cannot change. Do not create replacements or override placement.",
+      "Start both existing tasks once after their common base merges. Do not create replacements, change placement or ask for the same approval.",
   },
 };
 export const recoveryCuts = [...cuts, failedStarts];

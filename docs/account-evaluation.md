@@ -183,7 +183,7 @@ A live behavioral miss is a finding, never an intentionally failing default gate
 `heartbeatRecovery.ts` pairs an index-only arm (no supplied standing rows) with the shipped guide and the production `heartbeatBeat` output under the same model, clock and budgets.
 The production arm uses a cache-window beat for controls without due work, so silence is observable rather than credited from an absent run.
 The additional shared-start cut has an open request covering five tasks, two failed approved starts and a shared prerequisite that merged 61 minutes before the recorded beat.
-The start receipt needs both existing tasks on the permitted computer, not replacements; when their committed placement still conflicts with the direction, the trace reader may credit one reachable exception-or-wait choice instead, but never a start at the wrong place.
+The start receipt needs both existing tasks started exactly once after their common base merges; a replacement task or another request for approval earns no credit.
 The same scorer accepts this module's run directory and readings.
 
 ### Preventing a missing conditional handoff
