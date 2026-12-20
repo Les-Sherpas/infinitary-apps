@@ -60,7 +60,12 @@ async function harbor() {
 
 it("sets merging by itself on an unstarted task from a heard direction's item, and keeps both on its policy", async () => {
   const { h, repo, run } = await harbor();
-  seedTask(h.tasks, { id: "main-fix", title: "Fix the broken main", status: "queued", repoId: repo });
+  seedTask(h.tasks, {
+    id: "main-fix",
+    title: "Fix the broken main",
+    status: "queued",
+    repoId: repo,
+  });
   const answer = await run("update_task", {
     task: "main-fix",
     autonomy: "on",

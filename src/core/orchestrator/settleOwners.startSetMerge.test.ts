@@ -60,9 +60,7 @@ async function offered(reading: string, merge: Pick<DecisionAnswer, "value" | "o
     }),
     copiesOf: () =>
       ({
-        fileStats: async () => [
-          { path: "src/meter/batch.ts", status: "M", added: 6, deleted: 2 },
-        ],
+        fileStats: async () => [{ path: "src/meter/batch.ts", status: "M", added: 6, deleted: 2 }],
       }) as unknown as ComputerCopiesSide,
   });
   h.tasks.updateFields(
