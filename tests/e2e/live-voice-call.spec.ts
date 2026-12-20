@@ -253,9 +253,9 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
   });
   const group = await openIntelligence(launched);
   await openModels(launched, group);
-  await expect(choiceOf(group, "GPT-Live 1.1", "OpenAI")).toBeVisible();
+  await expect(choiceOf(group, "GPT-Live 1.2", "OpenAI")).toBeVisible();
   await expect(choiceOf(group, "GPT-Realtime-2.1", "OpenAI")).toBeVisible();
-  await pick(launched, group, "GPT-Live 1.1", "OpenAI");
+  await pick(launched, group, "GPT-Live 1.2", "OpenAI");
   await expect
     .poll(() => savedPick(userDataDir))
     .toEqual({ source: "openai", model: GPT_LIVE_MODEL });

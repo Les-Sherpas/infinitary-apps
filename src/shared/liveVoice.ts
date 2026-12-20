@@ -42,10 +42,12 @@ export const NOVA_VOICE_MODELS = [
   { model: "amazon.nova-2-5-sonic", name: "Nova 2.5 Sonic" },
   { model: "amazon.nova-2-sonic-v1:0", name: "Nova 2 Sonic" },
 ] as const;
-export const GPT_LIVE_MODEL = "gpt-live-1.1";
+export const GPT_LIVE_MODEL = "gpt-live-1.2";
+/** The GPT-Live an earlier build offered; a pick saved on it reads as `GPT_LIVE_MODEL`. */
+export const EARLIER_GPT_LIVE_MODEL = "gpt-live-1.1";
 // i18n-exempt: products' own names
 export const OPENAI_VOICE_MODELS = [
-  { model: GPT_LIVE_MODEL, name: "GPT-Live 1.1" },
+  { model: GPT_LIVE_MODEL, name: "GPT-Live 1.2" },
   { model: "gpt-realtime-2.1", name: "GPT-Realtime-2.1" },
 ] as const;
 export const OPENROUTER_GROK_VOICE_MODEL = "x-ai/grok-voice";
