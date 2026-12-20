@@ -88,6 +88,8 @@ Reviews and repair assessments follow their builder, a program's parts follow th
 ## A start that found no room
 
 A start that could not begin goes back on request with Could not start and its reason (`StartReturn` `failed`, `TaskStarts.returnStart`), and its wait line says that reason in place of the go it waits for (`queueWaitOf`), on its row in every group and in the first mate's task reads.
+A wait it still has, such as a task it waits on, follows the reason ("Also: Waiting for ...") and never stands in for it, since that wait closing starts nothing; the line is dated from the failure.
+The first mate's crew status and the tools' refusals call such a task could not start rather than queued (`describeStatus`, `failedStartOf`).
 When the reason is a typed want of room where the task runs - a computer holding no sign-in that can take the work (`NoModel`), or a spent allowance (`SpentStart`) - its notice keeps that room: the computer, the reset the allowance named, and the room the app last tried (`StartRoom`, `src/core/tasks/roomRetry.ts`), and its wait line says it starts again by itself once a subscription there has room.
 Every allowance reading for that computer - this Mac's quota refresh, or a computer that runs work sending its sign-ins - weighs those tasks before a spent allowance's group (`RoomRetries`, `CrewStarts.allowanceRead`): where a start would now route there (`TaskPlacement.ladderChoice`), the task is queued on the go it already had, one line says it starts again by itself, and the ready sweep starts it (`TaskStarts.retryForRoom`).
 The rule is `roomRetryDue`, weighed inside the write against the record as it stands:
