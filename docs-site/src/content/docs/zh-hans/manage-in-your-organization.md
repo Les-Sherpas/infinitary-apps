@@ -13,7 +13,7 @@ source:
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "3a26bddb3fab420b"
+    "74aa58461781c436"
   "#allow-only-some-mcp-servers":
     "43eda37d3572713d"
   "#the-addresses-of-infinitarys-own-mcp-connections":
@@ -207,7 +207,7 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 ```
 
 每个事件包含若干钩子组，每组的 `matcher` 指明它在每个模型上涵盖的操作，例如 `Bash` 表示 shell 命令，`Edit|Write` 表示编辑和新文件。
-在 Claude 或 Antigravity 上工作的船员会以 shell 命令（例如 `infinitary-task-axi report`）调用 Infinitary 自己的工具，比如汇报和卡片，所以 `Bash` 钩子也会看到这些调用；拒绝陌生命令的守卫必须放行它们，否则船员无法汇报。
+每位船员都会以 shell 命令（例如 `infinitary-task-axi report`）调用 Infinitary 自己的工具，比如汇报和卡片，所以 `Bash` 钩子也会看到这些调用；拒绝陌生命令的守卫必须放行它们，否则船员无法汇报。
 Infinitary 在操作之前的 `PreToolUse` 和操作之后的 `PostToolUse` 运行 `command` 钩子；其他事件或类型的钩子，设置会列为不运行。
 钩子的回答方式与 Claude Code 中相同：在操作之前，退出代码 2 或 `deny` 会停止操作，`ask` 会让它等待这个人的许可；在操作之后，退出代码 2 或 `block` 会把它的结果判为失败。
 无法启动的钩子，或运行时间超过其 `timeout` 秒数（省略时为 60）的钩子，会停止这项操作，或在操作之后把它的结果判为失败。

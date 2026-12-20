@@ -13,7 +13,7 @@ source:
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "3a26bddb3fab420b"
+    "74aa58461781c436"
   "#allow-only-some-mcp-servers":
     "43eda37d3572713d"
   "#the-addresses-of-infinitarys-own-mcp-connections":
@@ -207,7 +207,7 @@ Eles rodam antes dos hooks próprios de cada pessoa, em cada ação que cobrem, 
 ```
 
 Cada evento guarda grupos de hooks, e o `matcher` de cada grupo nomeia as ações que ele cobre em todo modelo, como `Bash` para comandos de shell ou `Edit|Write` para edições e arquivos novos.
-Um tripulante no Claude ou no Antigravity chama as ferramentas do próprio Infinitary, como seus relatórios e cartões, como comandos de shell como `infinitary-task-axi report`, então um hook de `Bash` também vê essas chamadas; um guarda que recusa comandos que não conhece precisa deixá-las passar, ou a tripulação não consegue relatar.
+Todo tripulante chama as ferramentas do próprio Infinitary, como seus relatórios e cartões, como comandos de shell como `infinitary-task-axi report`, então um hook de `Bash` também vê essas chamadas; um guarda que recusa comandos que não conhece precisa deixá-las passar, ou a tripulação não consegue relatar.
 O Infinitary executa hooks `command` em `PreToolUse`, antes de uma ação, e em `PostToolUse`, depois dela; Ajustes lista um hook de qualquer outro evento ou tipo como não executado.
 Um hook responde como no Claude Code: antes de uma ação, o código de saída 2 ou `deny` a para, e `ask` a segura até o sim da pessoa; depois de uma ação, o código de saída 2 ou `block` faz o resultado dela falhar.
 Um hook que não consegue iniciar, ou que passa do seu `timeout` em segundos (60 quando omitido), para a ação, ou faz o resultado dela falhar depois.
