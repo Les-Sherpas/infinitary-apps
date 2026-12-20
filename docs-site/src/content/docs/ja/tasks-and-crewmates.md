@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: タスクと乗組員
 description: タスクとは何か、バックログから完了までどう進むか、どこで経過を追えるか、作業中の乗組員にどう伝えるかを説明します。
 ---

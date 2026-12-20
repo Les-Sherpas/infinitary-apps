@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: المهام وأفراد الطاقم
 description: ما المهمة، وكيف تنتقل من المهام المؤجلة إلى الاكتمال، وأين تتابعها، وكيف ترشد فرد الطاقم الذي يؤديها.
 ---

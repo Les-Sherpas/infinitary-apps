@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: 작업과 선원
 description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진행되는지, 어디서 지켜보는지, 그리고 작업을 하는 선원에게 지시하는 방법이에요.
 ---

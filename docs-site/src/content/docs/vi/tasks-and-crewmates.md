@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: Tác vụ và thủy thủ
 description: Tác vụ là gì, cách nó đi từ kho chờ đến xong, theo dõi nó ở đâu, và cách điều hướng thủy thủ đang làm nó.
 ---

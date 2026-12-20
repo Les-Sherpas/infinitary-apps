@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: 任務與船員
 description: 任務是什麼、它如何從待辦清單走到完成、在哪裡追蹤它，以及如何引導處理它的船員。
 ---

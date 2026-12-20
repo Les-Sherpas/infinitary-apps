@@ -467,7 +467,8 @@ The replacement's brief reads its predecessors beside discovered-from origins, c
 The crewmate starts a fresh conversation, but a replacement for a change with saved work starts at the saved commit in the same repository, including edits the previous crewmate never committed.
 The old task’s Start again note distinguishes it from a task linked only because another carries its work.
 The home starts the new branch at that commit (`WorkspaceService.baseAt`); a computer that runs work takes the same guarded first step as `branch_from` above, with the saved commit carried to its private ref.
-A save still on a work computer waits to come home first. Without a save the ordinary starting point applies.
+A save still on a work computer waits to come home first.
+Without a save the ordinary starting point applies.
 Activity names Start again on the record after Discard, and the record explains recovery while it offers that action.
 The basis remains a specification, never a substitute for saved-work provenance.
 

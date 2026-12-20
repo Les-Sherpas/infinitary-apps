@@ -628,8 +628,7 @@ export function restartWork(tasks: TaskService, record: TaskRecord) {
   const task = tasks.graph.startedAgainFrom(record);
   if (!task || task.repoId !== record.repoId || deliverableOf(task) !== "change") return undefined;
   const ref = keptRefOf(tasks, task.id);
-  if (ref) return { task, ref };
-  if (task.workspaceState === "present" && task.deviceId) return { task, ref: undefined };
+  if (ref || sourceComingHome(tasks, task.id, record.repoId, record.id)) return { task, ref };
   return undefined;
 }
 
