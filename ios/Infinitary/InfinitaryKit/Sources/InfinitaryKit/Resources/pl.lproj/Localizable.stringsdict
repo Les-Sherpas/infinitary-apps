@@ -1363,6 +1363,46 @@
       <string>%1$ld dnia</string>
     </dict>
   </dict>
+  <key>cardShareDayCountAfterFirstWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dzień, po pierwszym tygodniu</string>
+      <key>few</key>
+      <string>%1$ld dni, po pierwszym tygodniu</string>
+      <key>many</key>
+      <string>%1$ld dni, po pierwszym tygodniu</string>
+      <key>other</key>
+      <string>%1$ld dnia, po pierwszym tygodniu</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountFrom</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dzień, od %2$@</string>
+      <key>few</key>
+      <string>%1$ld dni, od %2$@</string>
+      <key>many</key>
+      <string>%1$ld dni, od %2$@</string>
+      <key>other</key>
+      <string>%1$ld dnia, od %2$@</string>
+    </dict>
+  </dict>
   <key>cardShareDetailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

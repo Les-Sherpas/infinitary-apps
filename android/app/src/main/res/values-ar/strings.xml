@@ -1612,6 +1612,22 @@
         <item quantity="many">%1$s يومًا</item>
         <item quantity="other">%1$s يوم</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="zero">%1$s يوم، بعد أسبوعك الأول</item>
+        <item quantity="one">%1$s يوم، بعد أسبوعك الأول</item>
+        <item quantity="two">%1$s يومان، بعد أسبوعك الأول</item>
+        <item quantity="few">%1$s أيام، بعد أسبوعك الأول</item>
+        <item quantity="many">%1$s يومًا، بعد أسبوعك الأول</item>
+        <item quantity="other">%1$s يوم، بعد أسبوعك الأول</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="zero">%1$s يوم، اعتبارًا من %2$s</item>
+        <item quantity="one">%1$s يوم، اعتبارًا من %2$s</item>
+        <item quantity="two">%1$s يومان، اعتبارًا من %2$s</item>
+        <item quantity="few">%1$s أيام، اعتبارًا من %2$s</item>
+        <item quantity="many">%1$s يومًا، اعتبارًا من %2$s</item>
+        <item quantity="other">%1$s يوم، اعتبارًا من %2$s</item>
+    </plurals>
     <string name="cardShareDays">مدة الرابط</string>
     <plurals name="cardShareDetailCount">
         <item quantity="zero">%1$s مرة</item>

@@ -797,6 +797,24 @@
     "many": "{count} يومًا",
     "other": "{count} يوم"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "zero": "{count} يوم، بعد أسبوعك الأول",
+    "one": "{count} يوم، بعد أسبوعك الأول",
+    "two": "{count} يومان، بعد أسبوعك الأول",
+    "few": "{count} أيام، بعد أسبوعك الأول",
+    "many": "{count} يومًا، بعد أسبوعك الأول",
+    "other": "{count} يوم، بعد أسبوعك الأول"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "zero": "{count} يوم، اعتبارًا من {date}",
+    "one": "{count} يوم، اعتبارًا من {date}",
+    "two": "{count} يومان، اعتبارًا من {date}",
+    "few": "{count} أيام، اعتبارًا من {date}",
+    "many": "{count} يومًا، اعتبارًا من {date}",
+    "other": "{count} يوم، اعتبارًا من {date}"
+  },
   "cardShareDays": "مدة الرابط",
   "cardShareDetailCount": {
     "plural": "count",
