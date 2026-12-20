@@ -128,8 +128,8 @@ describe("a started task moving to a computer that holds a copy of its branch", 
     expect(await taskOfBranch(clone, branch)).toBe("t-moving");
   });
 
-  it("refuses a branch of the task's name there that holds a commit the task lacks, and leaves it and the task as they were", async () => {
-    const { home, here, branch, pushed, tip, fetching, clone, move, unfinished } =
+  it("refuses a branch of the task's name there that holds a commit the task lacks before anything moves, and leaves it and the task as they were", async () => {
+    const { at, home, here, branch, pushed, tip, fetching, clone, unfinished } =
       await pushedTaskHere();
     // The task's own branch left there with no folder, as a removal cut short leaves one,
     // holding a commit made there that never reached this computer.
@@ -140,13 +140,19 @@ describe("a started task moving to a computer that holds a copy of its branch", 
     await git(fetching, ["switch", "--quiet", own]);
     await git(clone, ["config", `branch.${branch}.infinitaryTask`, "t-moving"]);
 
-    await move();
+    // The move's rehearsal there (docs/helper.md, "A move's rehearsal") refuses it when asked.
+    const asked = await home.supervisor.moves.requestComputerMove(
+      "t-moving",
+      at.deviceId,
+      "captain",
+    );
 
-    expect(unfinished()).toEqual([
-      expect.stringContaining(
-        `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was.`,
-      ),
-    ]);
+    expect(asked).toMatchObject({ ok: false });
+    expect(asked.text).toContain(
+      `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was.`,
+    );
+    expect(home.tasks.get("t-moving")?.shape?.computer_move).toBeUndefined();
+    expect(unfinished()).toEqual([]);
     expect(home.tasks.get("t-moving")?.deviceId ?? null).toBeNull();
     expect(home.tasks.get("t-moving")?.worktreeDir).toBe(here);
     expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);

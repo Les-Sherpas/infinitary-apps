@@ -10,6 +10,7 @@ import type { SaveThere } from "../orchestrator/crewUpdates";
 import type { ServedPool } from "../routing/computerPool";
 import type { PersonalVersion } from "../session/personalSet";
 import type { ModelSession, SessionFactories } from "../session/session";
+import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import type { PlacedCopy } from "./placedCopies";
 
@@ -460,6 +461,16 @@ export type CrewMachines = {
     attempt: string,
     input: { repoId: string | null; head: string; branch: string; pack: string },
   ): Promise<PlacedCopy>;
+  /**
+   * A move's rehearsal there (`PlacedCopies.rehearseMoveIn`): what making
+   * the task's working copy there would refuse, changing nothing. Undefined
+   * for a computer on a build that cannot answer it.
+   */
+  rehearseMoveIn?(
+    machine: string,
+    taskId: string,
+    input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+  ): Promise<LandingCheck> | undefined;
   /** Removes the copy a move off that computer left there while it was out of reach (`PlacedCopies.removeAwayCopy`). */
   removeAwayCopy?(machine: string, taskId: string): Promise<void>;
   /** Removes a working copy a move left there (`PlacedCopies.retireMoved`). */

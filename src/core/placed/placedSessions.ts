@@ -41,6 +41,7 @@ import type {
 import type { TaskRecord, TaskRetentionFields } from "../storage/taskRecords";
 import { type KeptJobs, keptJobsAt } from "../tasks/keptJobs";
 import { TaskService } from "../tasks/taskService";
+import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import {
   type AnsweredWait,
@@ -120,6 +121,8 @@ const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
 /** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
+/** A move's rehearsal there (`landing-rehearsal.md`). */
+const LANDING_REHEARSAL = contractChange("landing-rehearsal");
 
 /** How long a computer with work is out of reach before the feed says so. */
 const OUT_OF_REACH_LINE_MS = 60_000;
@@ -670,6 +673,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     input: { repoId: string | null; head: string; branch: string; pack: string },
   ): Promise<PlacedCopy> {
     return this.copies.moveIn(machine, taskId, attempt, input);
+  }
+
+  rehearseMoveIn(
+    machine: string,
+    taskId: string,
+    input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+  ): Promise<LandingCheck> | undefined {
+    // A computer on a build without it is moved to as before, finding out at landing.
+    if (!this.listsChange(machine, LANDING_REHEARSAL)) return undefined;
+    return this.copies.rehearseMoveIn(machine, taskId, input);
   }
 
   removeAwayCopy(machine: string, taskId: string): Promise<void> {

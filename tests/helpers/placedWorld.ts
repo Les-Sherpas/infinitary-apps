@@ -429,6 +429,8 @@ export async function world(
     protocolVersion?: string;
     /** The contract changes the computer's hello lists; this build's own unless a test stands in an older one. */
     changes?: readonly string[];
+    /** The free disk space the computer reads where its work goes; its own disk's unless named. */
+    freeBytes?: (dir: string) => number;
     tools?: readonly CrewmateTool[];
     /** How long the computer waits after its save for its home to update it; `UPDATE_RETURN_MS` unless named. */
     updateReturnMs?: number;
@@ -601,7 +603,10 @@ export async function world(
       cleanUp: () => cleanUp({ dataDir, background: null }),
       conversations: async ({ dataDir: dir, tasks, ask, tell, homeChanges, homeVersion }) => {
         runTasks = tasks;
-        const copies = new WorkingCopies(dir, { pool: false });
+        const copies = new WorkingCopies(dir, {
+          pool: false,
+          ...(options.freeBytes ? { freeBytes: options.freeBytes } : {}),
+        });
         if (options.refuseClone) {
           // GitHub refuses the clone for want of this computer's own sign-in,
           // as its git would say it (`forgeAuthRequired`).
