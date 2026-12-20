@@ -160,7 +160,7 @@
   "settingsAutomationInsertTimeZone": "المنطقة الزمنية",
   "settingsAutomationKeptCheck": "تحقّق",
   "settingsAutomationKeptCheckUnfinished": "لم يكتمل الفحص · {time}",
-  "settingsAutomationKeptDescription": "مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.",
+  "settingsAutomationKeptDescription": "مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها أو نقلها إلى حاسوب آخر. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.",
   "settingsAutomationKeptForget": "نسيان (قد يبقى قيد التشغيل على {computer})",
   "settingsAutomationKeptFrom": "{computer} · {account} · أعدّتها {key}",
   "settingsAutomationKeptList": "مهام مجدولة مستمرة في العمل",

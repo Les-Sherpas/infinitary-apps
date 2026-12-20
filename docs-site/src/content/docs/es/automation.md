@@ -163,7 +163,7 @@ Son consejos, nunca instrucciones.
 
 ## Sigue en marcha {#kept-running}
 
-Debajo de la lista, **Sigue en marcha** muestra los trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cerró.
+Debajo de la lista, **Sigue en marcha** muestra los trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cerró o pasó a otra computadora.
 **Comprobar** mira si un trabajo sigue en marcha, y **Quitar** lo retira.
 
 ## El panel Automatización {#the-automation-panel}

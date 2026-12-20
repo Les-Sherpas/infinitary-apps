@@ -154,7 +154,7 @@
   "settingsAutomationInsertTimeZone": "Zona horaria",
   "settingsAutomationKeptCheck": "Comprobar",
   "settingsAutomationKeptCheckUnfinished": "La comprobación no terminó · {time}",
-  "settingsAutomationKeptDescription": "Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de cerrarse su tarea. Se ejecutan en su computadora aunque Infinitary esté cerrado.",
+  "settingsAutomationKeptDescription": "Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cierre o pase a otra computadora. Se ejecutan en su computadora aunque Infinitary esté cerrado.",
   "settingsAutomationKeptForget": "Olvidar (puede seguir ejecutándose en {computer})",
   "settingsAutomationKeptFrom": "{computer} · {account} · configurado por {key}",
   "settingsAutomationKeptList": "Trabajos que siguen en marcha",
