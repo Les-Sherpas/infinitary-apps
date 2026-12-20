@@ -10,6 +10,7 @@ import type { AppDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { TaskProtocol } from "../../src/core/tasks/taskProtocol";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { TaskTimeline } from "../../src/core/tasks/taskTimeline";
 import type { TaskChange } from "../../src/core/tasks/taskWriter";
 import { seedProject } from "../../src/core/workspace/seedProject";
 import { freshDatabase as openInMemoryDatabase } from "./database";
@@ -71,6 +72,8 @@ export function taskProtocolFixture(
     nextTurn?: (run: () => void) => () => void;
     /** How many rows a board pushed from nothing reads or views on one turn. */
     boardPage?: number;
+    /** Whether a record's read carries its timeline, as the home's does (`TaskTimeline.history`). */
+    timeline?: boolean;
   } = {},
 ): TaskProtocolFixture {
   const db = openInMemoryDatabase();
@@ -120,6 +123,7 @@ export function taskProtocolFixture(
     ...(options.boardPage ? { boardPage: options.boardPage } : {}),
     ...(options.modelLabel ? { modelLabel: options.modelLabel } : {}),
     ...(options.actions ? { actions: options.actions } : {}),
+    ...(options.timeline ? { timeline: new TaskTimeline({ tasks }) } : {}),
   };
   const protocol = new TaskProtocol({
     ...protocolOptions,
