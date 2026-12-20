@@ -280,6 +280,9 @@ export class IdleLadder {
 
   private readonly accountHolds: AccountHolds;
 
+  /** The idle clocks the pass under way starts, written together as it ends (`reconcileIdle`). */
+  private clocksToStart: string[] | undefined;
+
   constructor(private readonly host: IdleLadderHost) {
     this.nextMove = new NextMove(host, STALL_WAKE_MS, (taskId, now) =>
       this.jobInBound(taskId, now),
@@ -790,7 +793,27 @@ export class IdleLadder {
       const live = [...this.host.tasks.listOpen(), ...this.host.tasks.listActive()];
       this.host.tasks.readAhead(live.map((record) => record.id));
       this.checkCutOffs();
-      for (const record of this.host.tasks.listActive()) this.reconcileIdleTask(record.id, now);
+      // A clock this pass starts is its task's last act in the pass, and no
+      // other task's reconcile reads it, so the pass writes them in one
+      // commit: one each, at the start after a quit cut every turn short,
+      // ran every task-change listener the app wires once per started task.
+      const clocks: string[] = [];
+      this.clocksToStart = clocks;
+      try {
+        for (const record of this.host.tasks.listActive()) this.reconcileIdleTask(record.id, now);
+      } finally {
+        this.clocksToStart = undefined;
+        // A turn that began later in the pass ended the stretch a clock would
+        // start. Read before the first write, which clears the projection.
+        const idle = clocks.filter(
+          (id) =>
+            this.host.tasks.get(id)?.idleSince == null && this.host.runtime(id)?.turn.busy !== true,
+        );
+        if (idle.length > 0)
+          this.host.tasks.together(() => {
+            for (const id of idle) this.host.tasks.turns.markIdle(id, { at: now });
+          });
+      }
       this.nextMove.reconcile(now);
     });
   }
@@ -1102,7 +1125,8 @@ export class IdleLadder {
     if (idleSince == null) {
       // Idle with no clock: a record from before the clock, or one a quit
       // interrupted mid-turn. Its clock starts here.
-      this.host.tasks.turns.markIdle(record.id, { at: now });
+      if (this.clocksToStart) this.clocksToStart.push(record.id);
+      else this.host.tasks.turns.markIdle(record.id, { at: now });
       return;
     }
     const rung = record.recoveryRung ?? 0;
