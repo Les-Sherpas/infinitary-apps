@@ -8,7 +8,7 @@ import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 import type { MergeReadings } from "./mergeReadings";
 
-export const MERGE_QUESTION_VERSION = "merge10";
+export const MERGE_QUESTION_VERSION = "merge8";
 export const MERGE_DECISION_DEADLINE_MS = 20_000;
 
 export type MergeDirection = Pick<
@@ -71,7 +71,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
       // i18n-exempt: an instruction served to the decision model
       "A changed test file may carry tests: how many tests the change added, removed and newly skipped in that file, counted from both versions of it, never the assistant's account. They are facts: a removed or skipped count above zero means the change deletes or skips tests there, even when the card does not say so. A test renamed or moved counts as removed where it was and added where it is now.",
       // i18n-exempt: an instruction served to the decision model
-      "A change of one kind may also carry the files its project asks of every change, such as a release note or changelog entry, docs it makes stale, such as the paths a split moves, and the translated words for text it adds. These do not change its kind unless a direction names them. A direction for one kind of change covers a change only when every other changed file is of that kind; a single file of another kind puts the change outside it.",
+      "A change of one kind may also carry the files its project asks of every change, such as a release note or changelog entry, docs it makes stale, such as the paths a split moves, and the translated words for text it adds. These do not change its kind unless a direction names them; any other file does.",
       "Use only the conditions the direction actually sets. The file list can establish names, the set of files, and additions or deletions; it cannot establish the contents of an edit. An empty task instruction or review does not cancel a standing direction that requires neither. If the person reserved this kind of change for their own decision, choose its ask option, not a merge option or abstention.",
       // i18n-exempt: an instruction served to the decision model
       "A direction may name a risk radar rating, such as a change rated high on Sensitivity or low on every dimension. Its risk_condition states that rating, already compared with the ratings declared for this version: risk_condition_met says whether this change meets it. Use risk_condition_met and never compare ratings yourself; judge only the direction's other conditions. A direction limited to some changes, such as fixes from one automation, neither permits nor requires asking about a change outside them, whatever its ratings. risk_radar lists the declared ratings, never the card's words.",
