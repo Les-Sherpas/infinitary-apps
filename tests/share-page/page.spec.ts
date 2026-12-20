@@ -550,7 +550,7 @@ test("the note box works as a card's reply field does", async ({ page }) => {
   const shown = card(page);
   const field = shown.getByRole("textbox", { name: "Your note" });
   const post = shown.getByRole("button", { name: "Post" });
-  const height = () => field.evaluate((box) => box.getBoundingClientRect().height);
+  const height = () => fieldHeight(field);
   // Post with nothing typed puts the caret in the field and posts nothing.
   await expect(post).not.toHaveAttribute("data-lit");
   await post.click();
@@ -679,7 +679,7 @@ test.describe("on a touch screen", () => {
     landFonts();
     await opened;
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const height = () => field.evaluate((box) => box.getBoundingClientRect().height);
+    const height = () => fieldHeight(field);
     const resting = await height();
     await field.fill("Seen.");
     const oneLine = await height();
@@ -690,6 +690,14 @@ test.describe("on a touch screen", () => {
     expect(await height()).toBe(resting);
   });
 });
+
+/**
+ * The note box's laid-out height, read from its own box rather than its rectangle on screen: Firefox's rectangle reads
+ * a few millionths of a pixel apart once the box moves, as it does when a phone's card turns to its notes on a post.
+ */
+async function fieldHeight(field: Locator): Promise<number> {
+  return field.evaluate((box) => Number.parseFloat(getComputedStyle(box).height));
+}
 
 /** Where a part of the page is drawn; a part that is not drawn fails the test. */
 async function drawnBox(
