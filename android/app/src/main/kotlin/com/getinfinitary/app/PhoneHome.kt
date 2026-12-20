@@ -14,6 +14,7 @@ import com.getinfinitary.kit.PhoneError
 import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneGlanceLink
 import com.getinfinitary.kit.PhoneGoogle
+import com.getinfinitary.kit.PhoneJoinFailure
 import com.getinfinitary.kit.PhoneKeptMacs
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneOnScreen
@@ -543,10 +544,8 @@ class PhoneHome(
                 open(mac)
             } catch (error: CancellationException) {
                 throw error
-            } catch (error: PhoneError) {
-                _problem.value = error.message
             } catch (error: Exception) {
-                _problem.value = PhoneMessages.`phoneJoinUnavailable`()
+                _problem.value = PhoneJoinFailure.words(error)
             } finally {
                 _joining.value = false
             }

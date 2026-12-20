@@ -268,6 +268,7 @@
   "phoneJoinScanTitle": "Code scannen",
   "phoneJoinUnavailable": "Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.",
   "phoneJoinUnconfirmed": "Die Änderung konnte nicht bestätigt werden. Sieh auf deinem Computer nach, bevor du sie erneut sendest.",
+  "phoneJoinUnfinished": "Dieses Telefon konnte die Verbindung nicht abschließen. Versuche es erneut mit einem neuen Link unter „Geräte“ auf deinem Computer.",
   "phoneJoinWelcomeLine": "Dein erster Offizier lebt auf deinem Mac. Verbinde dich mit ihm, um deine Karten und Aktivität hier zu lesen.",
   "phoneJoinWelcomeTitle": "Willkommen an Bord von Infinitary",
   "phoneJoinWrongComputer": "Das ist nicht der Computer, den dein Link nennt. Es wurde nichts gesendet.",

@@ -3467,6 +3467,7 @@
 "phoneJoinScanTitle" = "Quét mã";
 "phoneJoinUnavailable" = "Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.";
 "phoneJoinUnconfirmed" = "Không thể xác nhận thay đổi. Hãy kiểm tra trên máy tính trước khi gửi lại.";
+"phoneJoinUnfinished" = "Điện thoại này không thể hoàn tất việc tham gia. Hãy thử lại bằng liên kết mới từ mục Thiết bị trên máy tính của bạn.";
 "phoneJoinWelcomeLine" = "Thuyền phó của bạn ở trên máy Mac. Hãy tham gia để xem các thẻ và Hoạt động của bạn tại đây.";
 "phoneJoinWelcomeTitle" = "Chào mừng đến với Infinitary";
 "phoneJoinWrongComputer" = "Đây không phải máy tính được nêu trong liên kết của bạn. Không có gì được gửi.";

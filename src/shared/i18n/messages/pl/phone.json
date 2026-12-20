@@ -278,6 +278,7 @@
   "phoneJoinScanTitle": "Zeskanuj kod",
   "phoneJoinUnavailable": "Twój komputer jest poza zasięgiem. Sprawdź, czy Infinitary jest otwarte i czy oba urządzenia są w tej samej sieci.",
   "phoneJoinUnconfirmed": "Nie udało się potwierdzić zmiany. Sprawdź swój komputer, zanim wyślesz ją ponownie.",
+  "phoneJoinUnfinished": "Ten telefon nie mógł dokończyć łączenia. Spróbuj ponownie z nowym linkiem z Urządzeń na swoim komputerze.",
   "phoneJoinWelcomeLine": "Twój pierwszy oficer mieszka na twoim Macu. Połącz się z nim, aby czytać tu swoje karty i Aktywność.",
   "phoneJoinWelcomeTitle": "Witaj na pokładzie Infinitary",
   "phoneJoinWrongComputer": "To nie jest komputer, który wskazuje twój link. Niczego nie wysłano.",
