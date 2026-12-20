@@ -455,7 +455,9 @@ describe("the gate", () => {
 
   it("checks a draft against the item's kind on GitHub, not the kind the drafter wrote", () => {
     const meta = { ...openMeta(), kind: "pull" as const };
-    expect(decide({ ...base(), meta }).reasons).toContain("the draft calls a pull request an issue");
+    expect(decide({ ...base(), meta }).reasons).toContain(
+      "the draft calls a pull request an issue",
+    );
   });
 
   it("refuses a draft holding a token shape and keeps no body of it", () => {
@@ -848,6 +850,12 @@ describe("the comparison with the local rounds", () => {
       ranBeforeLimit: 2,
     });
   });
+});
+
+// The live batch's drafts wrote the line in asterisks, and draft-check held every one of them.
+it("gives the drafter the crewmate line exactly as draft-check requires it", () => {
+  const { crewmateLine } = readMethodTemplates();
+  expect(systemPrompt("drafter").split("\n")).toContain(crewmateLine);
 });
 
 it("builds each agent's prompt from its role file and the method's sections, each once", () => {

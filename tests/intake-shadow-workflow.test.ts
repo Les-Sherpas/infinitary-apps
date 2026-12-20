@@ -157,8 +157,12 @@ describe("the intake shadow's workflow", () => {
   // A cursor is renewed only by a whole successful run and kept 2 days, so after 2 days of failed
   // runs the newest one has expired, and downloading it would fail every later list.
   it("takes the ledger and cursor only from artifacts that have not expired", () => {
-    const find = workflow.jobs.list!.steps.find((step) => step.run?.includes("intake-shadow-ledger"));
-    const lookups = find!.run!.split("\n").filter((line) => line.includes("actions/artifacts?name="));
+    const find = workflow.jobs.list!.steps.find((step) =>
+      step.run?.includes("intake-shadow-ledger"),
+    );
+    const lookups = find!
+      .run!.split("\n")
+      .filter((line) => line.includes("actions/artifacts?name="));
     expect(lookups.map((line) => /name=([\w-]+)/.exec(line)![1])).toEqual([
       "intake-shadow-ledger",
       "intake-shadow-cursor",
