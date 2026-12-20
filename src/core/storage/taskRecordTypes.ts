@@ -747,6 +747,14 @@ export type TaskDelivery = {
    * captain's (docs/project-files.md, "Which text runs").
    */
   mergedByApp?: true;
+  /**
+   * The pull request and version a merge the app sent with no kept approval
+   * handed to the host's own merge queue, and when: nothing reads the queue
+   * for it, so a merge found made there at that version is the app's own
+   * (`handedToQueueReceipt`, docs/project-files.md, "Which text runs").
+   * A kept approval keeps its own (`MergeAuthorization.handed`).
+   */
+  handedToQueue?: { number: number; head: string; at: number };
   /** Receipt of a merge this app sent under a direction. Evidence only; never read by the merge gate. */
   mergedByDirection?: DirectionApproval;
   /**

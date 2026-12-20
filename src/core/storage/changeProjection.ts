@@ -556,14 +556,17 @@ function consentAt(
 
 /**
  * The merge facts a task's delivery keeps for its current change. They are
- * whole-task fields that `receiptOf` reads as that change merged, so every
- * write that moves the task to its next change clears them with its checks:
- * a merge that kept its task open never reads as the next change's.
+ * whole-task fields that `receiptOf` reads as that change merged, or for
+ * `handedToQueue` that its merge's close reads, so every write that moves
+ * the task to its next change, or its change to a new version, clears them
+ * with its checks: a merge that kept its task open never reads as the next
+ * change's.
  */
 export const MERGE_RESET = {
   mergedSha: undefined,
   landedFrom: undefined,
   mergedByApp: undefined,
+  handedToQueue: undefined,
 } satisfies Partial<TaskDelivery>;
 
 /**
