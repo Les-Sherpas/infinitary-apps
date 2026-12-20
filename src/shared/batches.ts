@@ -1175,7 +1175,10 @@ export const batchesViewSchema = z.object({
       line: z.array(
         batchTaskSchema.extend({
           at: z.number(),
-          /** The task whose approved change it waits on, by key. */
+          /**
+           * The task whose change it goes right behind, by key: the one it is built on (`after`),
+           * or the one whose branch it is stacked on in the open batch or the line.
+           */
           afterKey: z.string().nullable(),
           /** Declared the held batch's fix. */
           fix: z.boolean(),

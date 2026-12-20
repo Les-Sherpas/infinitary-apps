@@ -173,6 +173,12 @@ export type Combined = {
     alone?: true;
     /** It does not build on the approved version of the change it is built on (`after`). */
     behind?: true;
+    /**
+     * A stacked pull request (`base` without `after`) whose stacked branch the
+     * batch so far does not hold: practice reads it as waiting for the change
+     * whose branch that is (`goesBehind`, src/core/batches/lineBehind.ts).
+     */
+    stacked?: true;
   }[];
   /**
    * The changes built on another change's approved version (`after`) whose
@@ -362,7 +368,7 @@ export async function combine(input: CombineInput): Promise<Combined> {
     if (!change.after && change.base) {
       stackedOn = await carries(input.repoDir, head, change.base, fetch);
       if (!stackedOn) {
-        leftOut.push({ change, reason: LEFT_OUT_WORDS.stacked(change.base) });
+        leftOut.push({ change, reason: LEFT_OUT_WORDS.stacked(change.base), stacked: true });
         continue;
       }
       // Read against the default branch, not the batch: a stacked branch carried only by a

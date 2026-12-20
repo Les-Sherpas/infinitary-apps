@@ -908,6 +908,34 @@ describe("the standing list", () => {
       expect(f.read().rows[0]).not.toHaveProperty("behind");
     });
 
+    // INF-15989: the line holds a pull request stacked on the branch of a change in line behind
+    // that change, as it holds a part behind its base, so it is passed over no sooner.
+    it("leaves out a pull request stacked on the branch of open work whose change is in line", () => {
+      const f = resting();
+      seedTask(f.tasks, { id: "base-work", title: "The work it builds on", status: "running" });
+      rest(f, "stacked-pr", "stacked-pr");
+      f.projects.push({
+        id: "infinitary",
+        name: "infinitary",
+        batch: {
+          line: [
+            inLine("stacked-pr", APPROVED_AT, { base: "inf/base-work" }),
+            inLine("base-work", BATCH_1172 + 60_000),
+            inLine("phone-time", BATCH_1172 + 60_000),
+          ],
+          receipts: [],
+          leftOut: [],
+          formed: BATCH_1172,
+        },
+      });
+      f.at(BATCH_1172 - T0 + 2 * HOUR);
+      expect(f.read().rows).toEqual([]);
+      f.merge("base-work");
+      expect(f.read().rows).toMatchObject([
+        { kind: "passed-over", taskId: "stacked-pr", place: "line" },
+      ]);
+    });
+
     it("renders the row with its project and when it joined the line", () => {
       const f = resting();
       f.projects.push({
