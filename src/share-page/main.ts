@@ -297,6 +297,8 @@ class SharedPage {
   private offer = el("div", { class: "offer", hidden: true }, this.copyButton, this.annotateButton);
   private copied: ReturnType<typeof setTimeout> | undefined;
   private placeholderBox = el("div", { class: "note-measure", "aria-hidden": "true" });
+  /** The field's draw waiting for the page's type to land, so a draw made while it loads is redone once. */
+  private fontWait: Promise<void> | undefined;
   /** The selected words Copy and Annotate are offered for, while the offer shows. */
   private pending: FrameAnnotationTarget | undefined;
   /** Point at, the first button in the card's head as in the app, its outline pointer arrow. */
@@ -433,9 +435,6 @@ class SharedPage {
         this.drawField();
       }
     }).observe(this.text);
-    // The placeholder's lines are measured in the page's own type, which loads after the first draw. The font set's
-    // ready promise is no use here: it resolves before the page asks for its type, while loadingdone fires as it lands.
-    document.fonts.addEventListener("loadingdone", () => this.drawField());
     this.name.addEventListener("change", () => keepViewerName(this.name.value));
     // A press on the offer leaves the focus, and so the selection, in the card's frame.
     this.offer.addEventListener("mousedown", (event) => event.preventDefault());
@@ -1132,6 +1131,14 @@ class SharedPage {
       field.style.height = `${height}px`;
       field.style.overflowY = scrolls ? "auto" : "hidden";
       if (document.activeElement === field) field.setSelectionRange(selectionStart, selectionEnd);
+      // The words' lines are measured in the page's own type, which can land after the first draw and wraps the
+      // placeholder on a phone. WebKit fires no loadingdone for a stylesheet's fonts, so a draw made while they load is
+      // redone once the font set is ready.
+      if (document.fonts.status === "loading" && !this.fontWait)
+        this.fontWait = document.fonts.ready.then(() => {
+          this.fontWait = undefined;
+          this.drawField();
+        });
     }
     this.postButton.toggleAttribute("data-lit", field.value.trim() !== "" && !this.posting);
   }

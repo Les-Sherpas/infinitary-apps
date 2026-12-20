@@ -654,13 +654,31 @@ test.describe("on a touch screen", () => {
   /**
    * INF-15957, a fault found while moving the note box into the card: on a phone the pill cut its placeholder, which
    * says everyone with the link sees a note, mid-word. An empty box is as tall as its placeholder's words, which a
-   * phone's larger touch type lays out on two lines at 390 px once the page's own font has loaded.
+   * phone's larger touch type lays out on two lines at 390 px once the page's own font has loaded. Here the font
+   * lands after the box is drawn, as on a slow network, and WebKit announces no loadingdone for it.
    */
   test("an empty note box shows its whole placeholder", async ({ page, browserName }) => {
     test.skip(browserName === "firefox", "Firefox has no mobile emulation");
+    let landFonts!: () => void;
+    const fontsHeld = new Promise<void>((resolve) => {
+      landFonts = resolve;
+    });
+    await page.route(/\/assets\/[^/]+\.woff2$/, async (route) => {
+      await fontsHeld;
+      await route.continue();
+    });
     await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, (await share(envelope(1))).url);
+    // WebKit holds the page's load, which opening waits for, until its fonts land.
+    const opened = open(page, (await share(envelope(1))).url);
     const field = card(page).getByRole("textbox", { name: "Your note" });
+    await expect(field).toBeVisible();
+    // A whole frame after the box is laid out, its first draw, in the fallback type, is done.
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    );
+    landFonts();
+    await opened;
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const height = () => field.evaluate((box) => box.getBoundingClientRect().height);
     const resting = await height();
     await field.fill("Seen.");
