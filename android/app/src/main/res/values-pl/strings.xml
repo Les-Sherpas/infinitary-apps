@@ -4262,6 +4262,7 @@
     <string name="phoneJoinScanTitle">Zeskanuj kod</string>
     <string name="phoneJoinUnavailable">Twój komputer jest poza zasięgiem. Sprawdź, czy Infinitary jest otwarte i czy oba urządzenia są w tej samej sieci.</string>
     <string name="phoneJoinUnconfirmed">Nie udało się potwierdzić zmiany. Sprawdź swój komputer, zanim wyślesz ją ponownie.</string>
+    <string name="phoneJoinUnfinished">Ten telefon nie mógł dokończyć łączenia. Spróbuj ponownie z nowym linkiem z Urządzeń na swoim komputerze.</string>
     <string name="phoneJoinWelcomeLine">Twój pierwszy oficer mieszka na twoim Macu. Połącz się z nim, aby czytać tu swoje karty i Aktywność.</string>
     <string name="phoneJoinWelcomeTitle">Witaj na pokładzie Infinitary</string>
     <string name="phoneJoinWrongComputer">To nie jest komputer, który wskazuje twój link. Niczego nie wysłano.</string>

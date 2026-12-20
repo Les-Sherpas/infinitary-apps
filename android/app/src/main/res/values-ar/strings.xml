@@ -4526,6 +4526,7 @@
     <string name="phoneJoinScanTitle">مسح الرمز</string>
     <string name="phoneJoinUnavailable">حاسوبك خارج المتناول. تحقق من أن Infinitary مفتوح وأن الجهازين على الشبكة نفسها.</string>
     <string name="phoneJoinUnconfirmed">تعذّر تأكيد التغيير. تحقق من حاسوبك قبل إرساله مجددًا.</string>
+    <string name="phoneJoinUnfinished">تعذّر على هذا الهاتف إكمال الانضمام. حاول مجددًا برابط جديد من «الأجهزة» على حاسوبك.</string>
     <string name="phoneJoinWelcomeLine">يقيم نائب القبطان على حاسوب Mac الخاص بك. انضم إليه لتقرأ بطاقاتك ونشاطك هنا.</string>
     <string name="phoneJoinWelcomeTitle">مرحبًا بك على متن Infinitary</string>
     <string name="phoneJoinWrongComputer">ليس هذا هو الحاسوب الذي يذكره رابطك. لم يُرسَل شيء.</string>

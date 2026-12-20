@@ -3604,6 +3604,7 @@ object PhoneMessages {
     fun `phoneJoinScanTitle`(): String = PhoneWords.format("phoneJoinScanTitle", listOf())
     fun `phoneJoinUnavailable`(): String = PhoneWords.format("phoneJoinUnavailable", listOf())
     fun `phoneJoinUnconfirmed`(): String = PhoneWords.format("phoneJoinUnconfirmed", listOf())
+    fun `phoneJoinUnfinished`(): String = PhoneWords.format("phoneJoinUnfinished", listOf())
     fun `phoneJoinWelcomeLine`(): String = PhoneWords.format("phoneJoinWelcomeLine", listOf())
     fun `phoneJoinWelcomeTitle`(): String = PhoneWords.format("phoneJoinWelcomeTitle", listOf())
     fun `phoneJoinWrongComputer`(): String = PhoneWords.format("phoneJoinWrongComputer", listOf())

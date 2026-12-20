@@ -3467,6 +3467,7 @@
 "phoneJoinScanTitle" = "Scanner le code";
 "phoneJoinUnavailable" = "Votre ordinateur est hors de portée. Vérifiez qu’Infinitary est ouvert et que les deux appareils partagent un réseau.";
 "phoneJoinUnconfirmed" = "Impossible de confirmer la modification. Vérifiez votre ordinateur avant de l’envoyer de nouveau.";
+"phoneJoinUnfinished" = "Ce téléphone n’a pas pu terminer de rejoindre votre ordinateur. Réessayez avec un nouveau lien depuis Appareils sur votre ordinateur.";
 "phoneJoinWelcomeLine" = "Votre second vit sur votre Mac. Rejoignez-le pour lire ici vos cartes et votre Activité.";
 "phoneJoinWelcomeTitle" = "Bienvenue à bord d’Infinitary";
 "phoneJoinWrongComputer" = "Ce n’est pas l’ordinateur que nomme votre lien. Rien n’a été envoyé.";

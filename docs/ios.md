@@ -48,6 +48,8 @@ A join sends the invitation's kind and `system: "ios"`; the Mac returns HTTP 201
 Before spending the invitation, a pinned, non-mutating `GET /connection` must return 426 from a reachable candidate.
 Private IPv4 candidates in `100.64.0.0/10` come first, followed by local names and addresses; an unavailable preflight, including a timeout, may try the next candidate.
 A wrong pin ends the attempt without sending the invitation, and once a candidate answers preflight the pairing POST never moves to another candidate.
+A join that fails says why in the words `PhoneJoinFailure` gives, the same on Android: each `PhoneError` keeps its own words, so no route answering reads as the computer out of reach, and any other failure, which happened inside the phone, such as saving the kept list, reads the catalog's `phoneJoinUnfinished`, which says the phone could not finish joining and to try again with a new link from Devices on the computer; a cancelled join shows nothing.
+A fresh link recovers a join the computer took but the phone did not keep, because the computer answers a phone it already joined with `409 paired` and the phone asks once more with `again`.
 A timeout or missing reply never repeats a pairing request: the Mac may already have spent its code.
 An explicit `paired` refusal leaves a fresh invitation unspent, so that one confirmed invitation may use `again` once to recover the same phone identity.
 A wrong pin never sends the invitation to that address or replaces the saved pin.

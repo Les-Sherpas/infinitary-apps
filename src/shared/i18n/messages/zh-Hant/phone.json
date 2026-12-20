@@ -263,6 +263,7 @@
   "phoneJoinScanTitle": "掃描條碼",
   "phoneJoinUnavailable": "你的電腦連絡不上。請確認 Infinitary 已開啟，而且兩台裝置在同一個網路上。",
   "phoneJoinUnconfirmed": "無法確認這項變更。再次傳送之前，請先查看你的電腦。",
+  "phoneJoinUnfinished": "這支手機無法完成加入。請用電腦「裝置」中的新連結再試一次。",
   "phoneJoinWelcomeLine": "你的大副住在你的 Mac 上。加入它，就能在這裡讀取你的卡片和動態。",
   "phoneJoinWelcomeTitle": "歡迎登上 Infinitary",
   "phoneJoinWrongComputer": "這不是你的連結所指的電腦。沒有送出任何東西。",
