@@ -31,7 +31,7 @@ class CardAlertAskTest : PhoneScreenFixture() {
             .config[SemanticsProperties.Text].joinToString("") { it.text }
     }
 
-    private fun picture(name: String) = captureScreenRoboImage(File("build/outputs/roborazzi", "$name.png").path)
+    private fun dialogPicture(name: String) = captureScreenRoboImage(File("build/outputs/roborazzi", "$name.png").path)
 
     @Test fun theAskSaysOnlyThisPhoneCanReadTheNotifications() {
         val line = ask(dark = false)
@@ -39,12 +39,12 @@ class CardAlertAskTest : PhoneScreenFixture() {
         assertTrue(line, "end-to-end encrypted, so only this phone can read them" in line)
         assertTrue(line, "Infinitary Labs and Google can tell a notification arrived, but never what it says" in line)
         assertFalse(line, PHONE_NAME in line)
-        picture("push-ask-light")
+        dialogPicture("push-ask-light")
     }
 
     @Test @Config(qualifiers = "+night") fun theAskInDark() {
         ask(dark = true)
-        picture("push-ask-dark")
+        dialogPicture("push-ask-dark")
     }
 
     private companion object {
