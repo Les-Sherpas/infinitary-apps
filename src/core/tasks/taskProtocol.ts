@@ -23,7 +23,14 @@ import {
 import type { WorkPosture } from "@shared/workPosture";
 import type { TaskEvent } from "../storage/taskEventStore";
 import { oldestFirst, type TaskRecord } from "../storage/taskRecords";
-import { type BoardCache, type BoardReads, rebuild, rebuildParts, refresh } from "./boardCache";
+import {
+  type BoardCache,
+  type BoardReads,
+  type CachedView,
+  rebuild,
+  rebuildParts,
+  refresh,
+} from "./boardCache";
 import { isProvenanceOnly, taskDetailOf } from "./taskDetail";
 import { taskFeedLine } from "./taskFeed";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
@@ -99,6 +106,9 @@ export const BOARD_PUSH_COALESCE_MS = 40;
 
 /** Most closed tasks a typed search returns. */
 const SEARCH_LIMIT = 50;
+
+/** Most boards from nothing a read waits for, page by page, before it finishes one at once (`boardRead`). */
+const BOARD_READ_BUILDS = 3;
 
 export function taskChangeTriggers(change: TaskChange): string[] {
   if (change.republish) return ["presentation-republish"];
@@ -336,8 +346,7 @@ export class TaskProtocol {
   dispose(): void {
     this.disposed = true;
     this.detach();
-    this.warming?.cancel();
-    this.warming = undefined;
+    this.stopWarming();
     if (this.pushTimer) {
       clearTimeout(this.pushTimer);
       this.pushTimer = undefined;
@@ -363,6 +372,39 @@ export class TaskProtocol {
         if (this.pendingFacts === pending) this.pendingFacts = undefined;
       }
     });
+  }
+
+  /**
+   * The board a window, a phone or a command reads (`inf:tasks:board`).
+   * With no board built, as at the app's start or after rows vanished
+   * wholesale, it builds one a page per turn as a push does (`warm`) and
+   * answers once the last part is in. `board` finishes those parts at
+   * once, and at the start of a long record that one read held the main
+   * thread 340 ms on hosted Linux (INF-15928).
+   */
+  async boardRead(read?: TaskBoardRead): Promise<TaskBoard> {
+    // A purge calls a build off and a failed part ends it, and either can
+    // happen again; after a few builds the read finishes one at once.
+    let waited = false;
+    for (let builds = 0; builds < BOARD_READ_BUILDS && this.unbuilt(); builds += 1) {
+      await (this.warming ?? this.warm(false)).ended;
+      waited = true;
+    }
+    // The last part's turn also brings in the rows written meanwhile and
+    // pushes the board; the answer, sent whole, takes a turn of its own.
+    if (waited) await new Promise<void>((resolve) => this.nextTurn(resolve));
+    return this.board(read);
+  }
+
+  private unbuilt(): boolean {
+    return !this.disposed && (this.warming !== undefined || !this.cache || this.rebuildAll);
+  }
+
+  private stopWarming(): void {
+    const warming = this.warming;
+    this.warming = undefined;
+    warming?.cancel();
+    warming?.end();
   }
 
   private buildBoard(): TaskBoard {
@@ -612,12 +654,14 @@ export class TaskProtocol {
       this.announced.clear();
     }
     if (change.reset || change.removed.length > 0) this.rebase = true;
-    for (const id of change.taskIds) this.touched.set(id, recordOf(id));
+    for (const id of change.taskIds) {
+      if (change.republish && this.warming && !this.viewedApart(this.warming, id, facts)) continue;
+      this.touched.set(id, recordOf(id));
+    }
     for (const id of change.removed) this.touched.set(id, undefined);
     if (change.reset) {
       this.rebuildAll = true;
-      this.warming?.cancel();
-      this.warming = undefined;
+      this.stopWarming();
     }
     if (presentationForPass(change)) this.recheckMoves = true;
     else if (change.presentation) this.recheckFacts = true;
@@ -670,9 +714,12 @@ export class TaskProtocol {
 
   private push(): void {
     // A board from nothing pushes when its last part is in.
-    if (this.warming) return;
+    if (this.warming) {
+      this.warming.push = true;
+      return;
+    }
     if (!this.cache || this.rebuildAll) {
-      this.warm();
+      this.warm(true);
       return;
     }
     this.options.beforePush?.();
@@ -700,18 +747,25 @@ export class TaskProtocol {
    * read and viewed a page per part (`BOARD_PAGE_ROWS`). What is written
    * meanwhile is touched as ever, so the pushed board brings those rows up
    * to date as any later read does, and a read that cannot wait finishes
-   * the parts at once (`warmed`).
+   * the parts at once (`warmed`). A build a read started (`boardRead`)
+   * pushes only once a push was asked for meanwhile.
    */
-  private warm(): void {
+  private warm(push: boolean): Warming {
     const cards = this.options.cards.snapshot();
+    const views = new Map<string, CachedView>();
     const parts = rebuildParts(
       this.reads,
       this.now() - BOARD_RECENT_MS,
       minimizedOf(cards),
       cards,
       this.options.boardPage,
+      views,
     );
-    const warming: Warming = { parts, held: new Map(), cancel: () => {} };
+    let end = () => {};
+    const ended = new Promise<void>((resolve) => {
+      end = resolve;
+    });
+    const warming: Warming = { parts, held: new Map(), views, cancel: () => {}, push, ended, end };
     this.warming = warming;
     this.rebuildAll = false;
     this.recheckFacts = false;
@@ -733,6 +787,7 @@ export class TaskProtocol {
       } catch (error) {
         this.warming = undefined;
         this.rebuildAll = true;
+        warming.end();
         throw error;
       }
       if (!part.done) {
@@ -742,6 +797,8 @@ export class TaskProtocol {
       }
       this.warming = undefined;
       this.cache = part.value;
+      warming.end();
+      if (!warming.push) return;
       if (this.pushTimer) {
         clearTimeout(this.pushTimer);
         this.pushTimer = undefined;
@@ -754,14 +811,35 @@ export class TaskProtocol {
       this.push();
     };
     warming.cancel = this.nextTurn(step);
+    return warming;
+  }
+
+  /**
+   * Whether a board being built from nothing already viewed this row with facts
+   * other than the presentation pass's. A republish writes no row, and a row
+   * the build has not viewed yet reads its facts as it is viewed; so the
+   * start's first pass, which republishes every live row, re-views none of the
+   * rows the build viewed alike, which on a long record held the main thread
+   * past the freeze line (INF-15928).
+   */
+  private viewedApart(
+    warming: Warming,
+    id: string,
+    facts: ReadonlyMap<string, LiveFacts> | undefined,
+  ): boolean {
+    const viewed = warming.views.get(id);
+    if (!viewed) return false;
+    const read = facts?.get(id);
+    return !read || viewed.facts !== factsKey(read);
   }
 
   /** The parts of a board from nothing still to run, run now; its push follows. */
   private warmed(warming: Warming): BoardCache {
     warming.cancel();
     this.warming = undefined;
+    warming.end();
     this.rebuildAll = true;
-    this.schedulePush(["warm"]);
+    if (warming.push) this.schedulePush(["warm"]);
     return this.options.tasks.readProjection(() => {
       for (;;) {
         const part = warming.parts.next();
@@ -797,8 +875,15 @@ type Warming = {
   parts: Generator<ReadonlyMap<string, TaskRecord>, BoardCache, void>;
   /** The records the parts so far read. */
   held: ReadonlyMap<string, TaskRecord>;
+  /** The rows the parts so far viewed, and the facts each was viewed with. */
+  views: ReadonlyMap<string, CachedView>;
   /** Calls off the turn the next part waits for. */
   cancel: () => void;
+  /** Whether the board is pushed once built: a push asked for it, or was asked for meanwhile. */
+  push: boolean;
+  /** Settles once this build stops, built, finished at once, failed or called off (`boardRead`). */
+  ended: Promise<void>;
+  end: () => void;
 };
 
 /**

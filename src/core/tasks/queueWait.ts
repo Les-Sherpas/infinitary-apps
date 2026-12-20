@@ -87,8 +87,19 @@ const SINCE_FORMAT = {
   minute: "2-digit",
 } as const;
 let sinceFormat: { place: string; format: Intl.DateTimeFormat } | undefined;
+let resolvedPlace: { locale: string; timeZone: string } | undefined;
 function sinceWords(since: number): string {
-  const { locale, timeZone } = Intl.DateTimeFormat().resolvedOptions();
+  if (!resolvedPlace) {
+    // Resolving the zone builds a formatter too, about 40 microseconds, and
+    // a board build reads every unstarted row in one synchronous stretch,
+    // in which the zone cannot move; so once per stretch.
+    const { locale, timeZone } = Intl.DateTimeFormat().resolvedOptions();
+    resolvedPlace = { locale, timeZone };
+    queueMicrotask(() => {
+      resolvedPlace = undefined;
+    });
+  }
+  const { locale, timeZone } = resolvedPlace;
   const place = `${regionalLocale() ?? locale} ${timeZone}`;
   if (sinceFormat?.place !== place) sinceFormat = { place, format: dateTimeFormat(SINCE_FORMAT) };
   return sinceFormat.format.format(since);
