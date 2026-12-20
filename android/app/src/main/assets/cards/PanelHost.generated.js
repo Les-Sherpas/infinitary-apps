@@ -313999,9 +313999,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       visualEnd(false, true);
       if (typeof data.html === "string") refreshMarkup(data.html);
     } else if (data.type === "theme") {
+      // The message also carries the window's privacy, which moves on every Esc; the look and inf.onTheme change only
+      // when the theme or the color sheet does (docs/card-authoring.md).
+      var changed = data.theme !== theme;
       theme = data.theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      if (document.body) document.body.setAttribute("data-theme", theme);
+      if (document.documentElement.getAttribute("data-theme") !== theme) document.documentElement.setAttribute("data-theme", theme);
+      if (document.body && document.body.getAttribute("data-theme") !== theme) document.body.setAttribute("data-theme", theme);
       // The window's color theme (docs/themes.md): one sheet, last in the head, over the birth rule.
       if (typeof data.colors === "string") {
         var sheet = document.getElementById("inf-color-theme");
@@ -314009,10 +314012,13 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
           sheet = document.createElement("style");
           sheet.id = "inf-color-theme";
         }
-        if (sheet.textContent !== data.colors) sheet.textContent = data.colors;
+        if (sheet.textContent !== data.colors) {
+          sheet.textContent = data.colors;
+          changed = true;
+        }
         if (document.head && sheet.parentNode !== document.head) document.head.appendChild(sheet);
       }
-      themeListeners.slice().forEach(function (listener) { listener(theme); });
+      if (changed) themeListeners.slice().forEach(function (listener) { listener(theme); });
       // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
       privateSet(data.private);
     }
@@ -314351,7 +314357,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-S92apZ6gTamnh1xliy0OVrp7ZWBj8h+cOSmu6uCCfeo=";
+  const FRAME_BRIDGE_SHA256 = "sha256-eSqoMktF/fgPaCnXb8RjgJW+z03CaCJRVNdtuxjrZy4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

@@ -358,6 +358,34 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await page.keyboard.press("Escape");
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
 
+    // Showing and hiding details leaves a card's theme listeners alone, since the theme did not change
+    // (docs/card-authoring.md: inf.onTheme fires when it changes).
+    await body.evaluate((element) => {
+      const page = element.ownerDocument.defaultView as Window & {
+        inf: { onTheme: (listener: () => void) => void };
+        themeHeard?: number;
+      };
+      page.themeHeard = 0;
+      page.inf.onTheme(() => {
+        page.themeHeard = (page.themeHeard ?? 0) + 1;
+      });
+    });
+    await page.mouse.click(email.x, email.y);
+    await expect(cardBody(page, TITLE).locator("html")).toHaveAttribute(
+      "data-inf-private-shown",
+      "",
+    );
+    await page.keyboard.press("Escape");
+    await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
+      "data-inf-private-shown",
+    );
+    expect(
+      await body.evaluate(
+        (element) =>
+          (element.ownerDocument.defaultView as Window & { themeHeard?: number }).themeHeard,
+      ),
+    ).toBe(0);
+
     // A bar paints over a figure's words too.
     const figure = cardBody(page, TITLE).locator("figure svg");
     await regionShot(figure, picture("after-svg-hidden.png"));
