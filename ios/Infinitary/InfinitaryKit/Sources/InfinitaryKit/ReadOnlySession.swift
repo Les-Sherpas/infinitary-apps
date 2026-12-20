@@ -16,7 +16,7 @@ import Observation
     public private(set) var cards: [PhoneCard] = [] { didSet { settleHome() } }
     public private(set) var activity: [ActivityLine] = []
     public private(set) var threads: [String: PhoneJSON] = [:]
-    public private(set) var pastCards: [PhoneCard] = [] { didSet { homeReadings.settleCardTasks(board: board, cards: cards + pastCards) } }
+    public internal(set) var pastCards: [PhoneCard] = [] { didSet { homeReadings.settleCardTasks(board: board, cards: cards + pastCards) } }
     public var showCardID: String?
     @ObservationIgnored private var threadRevisions: [String: Int] = [:]
     public private(set) var board: PhoneBoard? {
@@ -122,8 +122,12 @@ import Observation
     /// The computer's welcome named the change that takes a phone's usage events.
     @ObservationIgnored private var homeTakesUsage = false
     /// Offers the stage has drawn while the person could see it, kept for this computer's session only.
-    private var seenCards = Set<String>()
+    var seenCards = Set<String>()
     public private(set) var sharedCardSeen = false
+    struct OwedSighting: Hashable { let card: String; let lifecycle: String; let update: String }
+    /// Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399): without them
+    /// a card the person read stayed new on the phone.
+    @ObservationIgnored var owedSightings: Set<OwedSighting> = []
     /// INF-3296's phone piece: the home takes typed notes on a card's reply and keeps them on its thread, so a card
     /// offers Point at and Annotate; a home without them sends its notes as plain Pointed at lines.
     public private(set) var cardNotes = false
@@ -308,9 +312,9 @@ import Observation
     /// Each time a connection's welcome turns In reach, where the phone hands its computer what it holds.
     @ObservationIgnored public var onReached: (() -> Void)?
     /// A card a notification's tap opened before this connection read the computer's cards, shown once it is in reach.
-    @ObservationIgnored private var openOnReach: String?
+    @ObservationIgnored var openOnReach: String?
     /// Counts the cards a notification's tap opened, so the workspace turns to Home for each.
-    public private(set) var pushOpens = 0
+    public internal(set) var pushOpens = 0
     /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
     /// INF-3830 piece 2: the computer serves its panels to a phone (`panels-on-the-phone`), said in its welcome or folded
@@ -378,11 +382,11 @@ import Observation
     @ObservationIgnored private var leaveContinuation: CheckedContinuation<Void, Error>?
     @ObservationIgnored private var waitingSince: [Int: Date] = [:]
     @ObservationIgnored private var leaveStarted: Date?
-    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private(set) var generation = 0
     @ObservationIgnored private var calls: [Int: (Bool, CheckedContinuation<Data, Error>)] = [:]
-    @ObservationIgnored private var notified: [String: Bool] = [:]
-    @ObservationIgnored private var awaited = Set<String>()
-    @ObservationIgnored private var primed = false
+    @ObservationIgnored var notified: [String: Bool] = [:]
+    @ObservationIgnored var awaited = Set<String>()
+    @ObservationIgnored var primed = false
     @ObservationIgnored private var missed = false
     /// How many times contact became in-reach, and the card reads waiting for the next time.
     @ObservationIgnored private var reaches = 0
@@ -618,25 +622,6 @@ import Observation
         if revision == threadRevisions[id, default: 0] { syncedThreads[id] = thread; saw(.thread(card: id, thread)) }
     }
 
-    /// INF-4794: a card push's tap opens that card on Home, as the in-app pill's tap does: from the stack, or from Past
-    /// once it left the stage. Before the cards are read it waits for In reach.
-    public func openCard(_ id: String) {
-        switch Self.pushOpening(id, contact: contact, stack: cards.map(\.id)) {
-        case .onReach: openOnReach = id
-        case .stack: pushOpens += 1; showCardID = id
-        case .past: pushOpens += 1; Task { try? await self.readPast(id); self.showCardID = id }
-        }
-    }
-
-    /// Where a card push's tap finds its card: after In reach, since the cards are not read before; on the stack;
-    /// or in Past once it left the stage.
-    public enum PushOpening: Equatable { case onReach, stack, past }
-
-    nonisolated public static func pushOpening(_ id: String, contact: String, stack: [String]) -> PushOpening {
-        guard contact == "in-reach" else { return .onReach }
-        return stack.contains(id) ? .stack : .past
-    }
-
     /// INF-6366: the strip's rounds, newest first.
     public var stripRounds: [PhoneConversationRound] {
         PhoneConversation.strip(turn: lastTurn, page: stripPage, readAt: stripReadAt)
@@ -684,13 +669,6 @@ import Observation
         if conversationFocus != stripFocus { readStrip() }
     }
 
-    public func readPast(_ id: String) async throws {
-        let result = try await ask(.past, [.string(id)])
-        guard result != .null else { return }
-        let card = try PhoneCard(result, home: mac.name)
-        pastCards.removeAll { $0.id == id }; pastCards.insert(card, at: 0)
-    }
-
     private func failCall(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         guard let (changes, continuation) = calls.removeValue(forKey: id) else { return }
@@ -712,80 +690,6 @@ import Observation
         ledger.clear(); owedSightings = []; restorers = [:]; changeNotice = nil; takenBack = [:]; refold()
         notified = [:]; awaited = []; primed = false; workRevision += 1
         wakeReachWaiters()
-    }
-
-    /// Updated homes own every current-update mark; the set is only the older-home fallback.
-    public func hasSeen(_ card: PhoneCard) -> Bool {
-        sharedCardSeen ? card.currentUpdateSeen : seenCards.contains(card.offerID ?? card.id)
-    }
-
-    /// Called only after the current pane drew in an active, visible, connected scene.
-    public func markSeen(_ card: PhoneCard) {
-        guard contact == "in-reach", let current = cards.first(where: { $0.id == card.id }),
-              current.lifecycleID == card.lifecycleID, current.offerID == card.offerID,
-              current.currentUpdateID == card.currentUpdateID else { return }
-        if !sharedCardSeen { seenCards.insert(card.offerID ?? card.id) }
-        if notice?.cardID == card.id { notice = nil }
-        let currentGeneration = generation
-        Task {
-            guard currentGeneration == generation, contact == "in-reach",
-                  let newest = cards.first(where: { $0.id == card.id }),
-                  newest.lifecycleID == card.lifecycleID, newest.currentUpdateID == card.currentUpdateID else { return }
-            if sharedCardSeen {
-                guard let lifecycle = card.lifecycleID, let update = card.currentUpdateID else { return }
-                await sendSighting(OwedSighting(card: card.id, lifecycle: lifecycle, update: update))
-            } else if let offer = card.offerID {
-                _ = try? await ask(.seen, [.string(card.id), .string(offer)])
-            }
-        }
-    }
-
-    private struct OwedSighting: Hashable { let card: String; let lifecycle: String; let update: String }
-    /// Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399): without them
-    /// a card the person read stayed new on the phone.
-    @ObservationIgnored private var owedSightings: Set<OwedSighting> = []
-
-    /// INF-4541: the sighting reads at once, so N new walks on before the home's mark comes back; one the home did not
-    /// take leaves the card new and is owed until the computer is back in reach.
-    private func sendSighting(_ sighting: OwedSighting) async {
-        let newest = cards.first { $0.id == sighting.card }
-        let seen = newest?.currentUpdateSeen == true
-            ? nil : ledger.add(.seen(card: sighting.card, lifecycle: sighting.lifecycle, update: sighting.update))
-        if seen != nil { refold() }
-        do {
-            _ = try await ask(.seenUpdate, [.string(sighting.card), .string(sighting.lifecycle), .string(sighting.update)])
-            owedSightings.remove(sighting)
-            if let seen { accept(seen) }
-        } catch {
-            owedSightings.insert(sighting)
-            if let seen, ledger.drop(seen) != nil { refold() }
-        }
-    }
-
-    /// A sighting owed for an update the card no longer shows, or one the computer has marked since, is let go.
-    private func sendOwedSightings() {
-        let owed = owedSightings
-        owedSightings = []
-        for sighting in owed {
-            guard let card = cards.first(where: { $0.id == sighting.card }), card.lifecycleID == sighting.lifecycle,
-                  card.currentUpdateID == sighting.update, !card.currentUpdateSeen else { continue }
-            Task { await sendSighting(sighting) }
-        }
-    }
-
-    private func observeCards(_ snapshot: [PhoneCard]) {
-        let live = snapshot.filter { $0.awaiting == nil || $0.sentBackAt != nil }
-        let news = live.filter { !$0.minimized && primed && (notified[$0.id] == nil || (notified[$0.id] == true && $0.awaiting == nil)) }
-        // A card that waited on its author after the captain's reply returns as a reply: one the stage
-        // kept while it waited, or one that left the stage and was awaiting the answer.
-        let reply = news.last.map { notified[$0.id] == true || awaited.contains($0.id) } ?? false
-        notified = Dictionary(uniqueKeysWithValues: live.map { ($0.id, $0.awaiting != nil) })
-        awaited = Set(snapshot.filter { $0.awaiting == "answer" || ($0.awaiting != nil && awaited.contains($0.id)) }.map(\.id))
-        primed = true
-        // The computer's Notifications switch covers only computers; this notice follows the phone alone.
-        guard let newest = news.last, contact == "in-reach" else { return }
-        if (sharedCardSeen || !reply) && hasSeen(newest) { return }
-        notice = PhoneNotice(cardID: newest.id, title: newest.title, reply: reply)
     }
 
     /// A task record's own read, which also settles the intents it speaks about; the record draws `shown(_:)` of it.

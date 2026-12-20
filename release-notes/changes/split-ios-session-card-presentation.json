@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-ios-session-card-presentation",
+      "reason": "Moves iOS card presentation methods into their own session extension without changing what the phone shows or does."
+    }
+  ]
+}
