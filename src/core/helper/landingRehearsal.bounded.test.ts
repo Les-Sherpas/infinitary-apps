@@ -15,7 +15,7 @@ import { WorkingCopies } from "./workingCopies";
 // each state calls for. Every case of the bound below runs on the real code with real git.
 
 // Integration budget (docs/test-cohorts.md, "Budgets"): one template of real git
-// repositories copied for each of 56 cases.
+// repositories copied for each of 112 cases.
 vi.setConfig({ testTimeout: 120_000 });
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -36,7 +36,8 @@ const BRANCHES = [
   "other-task",
   "checked-out",
 ] as const;
-const FOLDERS = ["none", "plain"] as const;
+/** What is at the task's working-copy path there: nothing, a plain folder, or a working copy at the moved commit or another. */
+const FOLDERS = ["none", "plain", "copy-at-moved", "copy-elsewhere"] as const;
 const HEADS = ["here", "not-here"] as const;
 const SPACE = ["enough", "short"] as const;
 
@@ -51,13 +52,15 @@ type Case = {
  * The answer each state calls for, worked out from the rule's words in
  * docs/helper.md ("A move's rehearsal"), never from the code: no room
  * refuses first; a folder of the task already there is taken only as a
- * working copy at the moved commit, so a plain folder refuses; a branch of another task's, or one checked out elsewhere, refuses;
+ * working copy at the moved commit, so a plain folder or a working copy at
+ * another commit refuses; a branch of another task's, or one checked out elsewhere, refuses;
  * one holding a commit the moved work lacks refuses where the moved commit
  * is there, and is left for the home to read where it is not.
  */
 function expected(each: Case): string {
   if (each.space === "short") return "refused:space";
-  if (each.folder === "plain") return "refused:path";
+  if (each.folder === "plain" || each.folder === "copy-elsewhere") return "refused:path";
+  if (each.folder === "copy-at-moved") return each.head === "here" ? "takes" : "refused:path";
   if (each.branch === "none") return "takes";
   if (each.branch === "other-task" || each.branch === "checked-out") return "refused:branch";
   if (each.head === "not-here") return "unread";
@@ -111,6 +114,15 @@ async function computerIn(each: Case): Promise<string> {
     mkdirSync(join(dir, "worktrees", TASK), { recursive: true });
     writeFileSync(join(dir, "worktrees", TASK, "notes.txt"), "left here\n");
   }
+  if (each.folder.startsWith("copy"))
+    await git(repo, [
+      "worktree",
+      "add",
+      "--quiet",
+      "--detach",
+      join(dir, "worktrees", TASK),
+      each.folder === "copy-at-moved" ? head : base,
+    ]);
   return dir;
 }
 
@@ -138,7 +150,7 @@ const cases: Case[] = BRANCHES.flatMap((branch) =>
 );
 
 describe("a move's rehearsal on the computer it moves to", () => {
-  it("changes nothing there in any of the 56 states, and answers what each calls for", async () => {
+  it(`changes nothing there in any of the ${cases.length} states, and answers what each calls for`, async () => {
     const seen: string[] = [];
     for (const each of cases) {
       const dir = await computerIn(each);
@@ -161,6 +173,6 @@ describe("a move's rehearsal on the computer it moves to", () => {
         expect(answer.tip).toBe(each.branch.endsWith("extra") ? extra : base);
       expect(snapshot(dir), JSON.stringify(each)).toEqual(before);
     }
-    expect(seen).toHaveLength(56);
+    expect(seen).toHaveLength(BRANCHES.length * FOLDERS.length * HEADS.length * SPACE.length);
   });
 });

@@ -251,4 +251,36 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     );
     await untouched();
   });
+
+  // Intent: the review of this rehearsal (F15): a move home reads only what its landing
+  // reads, and the landing replaces this Mac's own branch of the task with the arriving one.
+  it("moves home when this Mac's branch of the task is at a commit its crewmate reset past there", async () => {
+    const { at, home } = await startedHere();
+    const branch = home.tasks.get("t-other")?.branch ?? "";
+    const there = at.folders("t-other").work;
+    const repoDir = home.tasks.get("t-other")?.repoDir ?? "";
+    writeFileSync(join(there, "header.html"), "<header>draft</header>\n");
+    const brought = await commit(there, "wip: a header draft");
+    // That commit came home on the task's branch here; then the crewmate reset past it there.
+    await git(repoDir, ["fetch", "--quiet", there, `${brought}:refs/heads/${branch}`]);
+    await git(repoDir, ["config", `branch.${branch}.infinitaryTask`, "t-other"]);
+    await git(there, ["reset", "--quiet", "--hard", "HEAD~1"]);
+    writeFileSync(join(there, "header.html"), "<header>fixed</header>\n");
+    const head = await commit(there, "fix: the header");
+    await git(repoDir, ["fetch", "--quiet", there, `${head}:refs/infinitary/seen-head`]);
+
+    const asked = await home.supervisor.moves.requestComputerMove(
+      "t-other",
+      RUNS_ON_THIS_MAC,
+      "captain",
+    );
+
+    expect(asked).toMatchObject({ ok: true });
+    await expect
+      .poll(() => home.tasks.get("t-other")?.shape?.computer_move, { timeout: 15_000 })
+      .toBeUndefined();
+    expect(home.tasks.get("t-other")?.deviceId ?? null).toBeNull();
+    const cwd = home.tasks.get("t-other")?.worktreeDir ?? "";
+    expect(await git(cwd, ["rev-parse", "HEAD"])).toBe(head);
+  });
 });

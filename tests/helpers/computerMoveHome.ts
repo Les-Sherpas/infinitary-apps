@@ -101,6 +101,8 @@ export function computerMoveHome() {
        * absent, it is on a build without one.
        */
       rehearsal?: { current: LandingCheck | Error };
+      /** An error the computer's fresh read of what it serves fails with now; absent, it answers. */
+      servedFresh?: { fails?: Error };
     } = {},
   ) {
     const crewmate = fakeCrewmate();
@@ -199,7 +201,10 @@ export function computerMoveHome() {
         sessions: join(thereOf(id), "sessions"),
       }),
       factories: () => ({ pi: factory, claude: { ...factory, backend: "claude" as const } }),
-      served: async () => ({ accounts: { has: () => true }, modelAccounts: { has: () => true } }),
+      served: async (_id: string, fresh?: boolean) => {
+        if (fresh && options.servedFresh?.fails) throw options.servedFresh.fails;
+        return { accounts: { has: () => true }, modelAccounts: { has: () => true } };
+      },
       servingAccount: () => undefined,
       accountOf: () => undefined,
       signInsOf: async () => null,

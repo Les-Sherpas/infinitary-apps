@@ -167,4 +167,30 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
     expect(h.moveIn).toHaveBeenCalledTimes(1);
     await h.supervisor.disposeAll();
   });
+
+  it("keeps the move waiting at the pause when that computer does not answer what it serves, never refusing it for want of an account", async () => {
+    const servedFresh: { fails?: Error } = {};
+    const h = await startedHere({ rehearsal: { current: {} }, servedFresh });
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate")).ok).toBe(
+      true,
+    );
+    servedFresh.fails = silent();
+
+    h.crewmate.finishPrompt();
+    await vi.waitFor(
+      () =>
+        expect(h.tasks.get(h.taskId)?.shape?.computer_move).toMatchObject({
+          phase: "waiting",
+          problem:
+            "Kun's Mac mini did not answer whether it can take the task (Kun's Mac mini did not answer within 30 seconds). The move waits and asks again.",
+        }),
+      REAL_GIT_WAIT,
+    );
+    expect(h.moveIn).not.toHaveBeenCalled();
+    expect(h.tasks.get(h.taskId)).toMatchObject({ deviceId: null, worktreeDir: h.cwd });
+    expect(h.opWakes.filter(({ wake }) => wake.facts.kind === "computer-move-unfinished")).toEqual(
+      [],
+    );
+    await h.supervisor.disposeAll();
+  });
 });

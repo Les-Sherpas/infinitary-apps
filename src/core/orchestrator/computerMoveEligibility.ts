@@ -321,7 +321,13 @@ export class ComputerMoveEligibility {
     if (known) return { kind: known.kind, text: known.text };
     const branch = record.branch || defaultTaskBranch(record.id);
     const repoDir = record.repoDir || undefined;
-    const head = away?.head ?? (await checkedOutHead(this.options, record).catch(() => undefined));
+    // A move to this Mac reads no head: its landing replaces this Mac's branch with the
+    // arriving one (`arrivingBranchTaken`), so that branch is never read against the head.
+    const head =
+      away?.head ??
+      (to === RUNS_ON_THIS_MAC
+        ? undefined
+        : await checkedOutHead(this.options, record).catch(() => undefined));
     const needBytes = await workNeedBytes(repoDir);
     if (to !== RUNS_ON_THIS_MAC) {
       const asked = this.options.machines?.rehearseMoveIn?.(to, record.id, {
