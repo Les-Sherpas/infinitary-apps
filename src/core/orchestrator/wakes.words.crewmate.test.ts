@@ -349,7 +349,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         },
       },
       words:
-        'Your task no longer runs on Mac mini, and the app closed its conversation there: stop "the preview server" failed (exit 1); node (48211) is still running. What did not stop stays on Mac mini for a cleanup look the captain chooses; leave it alone. Keep working without restarting; this notice changes nothing else.',
+        'Your task no longer runs on Mac mini, and the app closed its conversation there: stop "the preview server" failed (exit 1); node (48211) is still running. What did not stop may still run on Mac mini, and no cleanup look there will find it, since the task\'s folder there goes: name it in your report so the captain can stop it. Keep working without restarting; this notice changes nothing else.',
     },
     {
       name: "two kept jobs and nothing else",

@@ -30,6 +30,10 @@ import type { WorkDevices } from "./workDevices";
  * A bounded check: every task status and close reason the record holds, with
  * no successor, an open one and a closed one, on the real `PlacedCloses`,
  * `LeftoverPrograms`, `KeptRunning` and `KeptJobs` over a real task record.
+ * Rule 2 also holds whatever order the events come in, which review INF-16058
+ * found it did not: a task that closes while that computer answers the close
+ * order, a job the captain removed while the close removes the others, and a
+ * quit before the close decided them.
  * The computer's side is its answer: what its close sweep does with the
  * order's `keeps` (the two-computer world in placedMoveKeeps.test.ts runs it).
  */
@@ -71,33 +75,58 @@ function sweptThere(keeps: unknown): LeftoversReport {
       };
 }
 
-function world() {
+/**
+ * What happens on that computer while it answers: `closing` runs before its
+ * close order's answer goes back, `removing` before a kept job's remove's.
+ */
+type There = {
+  closing?: () => Promise<void> | void;
+  removing?: (order: Record<string, unknown>) => Promise<void> | void;
+};
+
+function world(there: There = {}) {
   const tasks = new TaskService({ db: freshDatabase() });
   const dir = scratchDir("infinitary-closes-keeps-");
-  const keptJobs = new KeptJobs(join(dir, "kept", "jobs.json"), () => 1_000);
+  const file = join(dir, "kept", "jobs.json");
+  const keptJobs = new KeptJobs(file, () => 1_000);
   const orders: { channel: string; order: Record<string, unknown> }[] = [];
   const devices = {
     ask: async (_device: string, channel: string, args: unknown) => {
       const [order] = args as [Record<string, unknown>];
       orders.push({ channel, order });
       // A computer that runs work answers the close with its sweep, and a kept job's remove as run.
-      return channel === "inf:session:close"
-        ? { ok: true, leftovers: sweptThere(order.keeps) }
-        : { outcome: "ran" };
+      if (channel === "inf:session:close") {
+        await there.closing?.();
+        return { ok: true, leftovers: sweptThere(order.keeps) };
+      }
+      await there.removing?.(order);
+      return { outcome: "ran" };
     },
     inReach: () => true,
     takesCurrentWork: () => true,
     version: () => ({ changes: ["kept-job-orders"] }),
   } as unknown as WorkDevices;
   const told: string[] = [];
+  const crewmatesDir = join(dir, "crewmates");
+  const { keptRunning, leftovers } = home(tasks, keptJobs, devices, crewmatesDir);
   const closes = new PlacedCloses({
     tasks,
     devices,
     keptJobs,
     listsStops: () => true,
     leftComputer: (task) => told.push(task),
+    decideKept: (task) => leftovers.decideKept(task),
     log: () => {},
   });
+  const removes = () =>
+    orders.filter((entry) => entry.channel === "inf:computer:kept-job").map((entry) => entry.order);
+  /** The home started again over the same record, as after a quit. */
+  const restarted = () => home(tasks, new KeptJobs(file, () => 1_000), devices, crewmatesDir);
+  return { tasks, keptJobs, orders, told, closes, keptRunning, leftovers, removes, restarted };
+}
+
+/** The home's side of a close: Kept running and the close sweep that removes a job through it. */
+function home(tasks: TaskService, keptJobs: KeptJobs, devices: WorkDevices, crewmatesDir: string) {
   const keptRunning = new KeptRunning({
     jobs: keptJobs,
     work: devices,
@@ -106,14 +135,12 @@ function world() {
     now: () => 2_000,
   });
   const leftovers = new LeftoverPrograms({
-    crewmatesDir: join(dir, "crewmates"),
+    crewmatesDir,
     keptJobs,
     removeKept: (job, say) => keptRunning.remove(keptJobId(job), { say }),
     tasks,
   });
-  const removes = () =>
-    orders.filter((entry) => entry.channel === "inf:computer:kept-job").map((entry) => entry.order);
-  return { tasks, keptJobs, orders, told, closes, leftovers, removes };
+  return { keptJobs, keptRunning, leftovers };
 }
 
 /** A started task placed on that computer, in the state `status` names. */
@@ -278,6 +305,136 @@ describe("the jobs the captain asked to keep, at a close on a computer that runs
         } else {
           expect(keptJobs.list(), name).toEqual([]);
           expect(removes(), name).toHaveLength(1);
+        }
+        ran += 1;
+      }
+    expect(ran).toBe(20);
+  });
+  it("rule 2, closed while that computer answered: the close the task has then decides the job, for every status and reason", async () => {
+    let ran = 0;
+    for (const status of CLOSED)
+      for (const reason of REASONS) {
+        const name = `${status} ${reason}`;
+        let closing = async () => {};
+        const { tasks, keptJobs, closes, leftovers, removes } = world({
+          closing: () => closing(),
+        });
+        started(tasks, TASK, "active");
+        // The task closes while that computer runs its stops, and the home's
+        // close sweep runs before the answer comes back.
+        closing = async () => {
+          tasks.close(TASK, { status, reason, actor: "host" });
+          await leftovers.begin(TASK);
+        };
+        await closes.closeThere(COMPUTER, TASK, `move-close:${TASK}:1`);
+
+        if (KEEPING.includes(reason)) {
+          await expect
+            .poll(() => keptJobs.list(), name)
+            .toEqual([
+              {
+                computer: COMPUTER,
+                account: KEEP.account,
+                label: KEEP.label,
+                check: KEEP.check,
+                remove: KEEP.remove,
+                folder: KEEP.folder,
+                task: TASK,
+                key: tasks.get(TASK)?.key,
+                at: 1_000,
+              },
+            ]);
+          expect(removes(), name).toEqual([]);
+        } else {
+          await expect.poll(() => keptJobs.list(), name).toEqual([]);
+          expect(removes(), name).toEqual([
+            { action: "remove", label: KEEP.label, command: KEEP.remove, folder: KEEP.folder },
+          ]);
+        }
+        ran += 1;
+      }
+    expect(ran).toBe(20);
+  });
+
+  it("rule 2, a job the captain removed meanwhile: the close still removes the task's other jobs", async () => {
+    const jobs = ["the nightly backup", "the photo sync", "the log rotation"].map(
+      (label, index) => ({
+        ...KEEP,
+        id: `s${index + 2}`,
+        label,
+        folder: `/Users/builder/Library/Application Support/infinitary/work/kept/t-backup-s${index + 2}`,
+      }),
+    );
+    const [first, second, third] = jobs;
+    if (!first || !second || !third) throw new Error("three jobs");
+    let removing = async (_order: Record<string, unknown>) => {};
+    const { tasks, keptJobs, keptRunning, leftovers, removes } = world({
+      removing: (order) => removing(order),
+    });
+    started(tasks, TASK, "active");
+    keptJobs.record(jobs, {
+      computer: COMPUTER,
+      task: TASK,
+      key: tasks.get(TASK)?.key ?? TASK,
+      untilClose: true,
+    });
+    // While the first job's remove runs there, the captain removes the second from Kept running.
+    removing = async (order) => {
+      if (order.label !== first.label) return;
+      const id = keptRunning.list().jobs.find((job) => job.label === second.label)?.id;
+      if (id) await keptRunning.remove(id);
+    };
+    tasks.close(TASK, { status: "dropped", reason: "discarded", actor: "host" });
+    await leftovers.begin(TASK);
+
+    expect(keptJobs.list()).toEqual([]);
+    expect(removes().map((order) => order.label)).toEqual([
+      first.label,
+      second.label,
+      third.label,
+    ]);
+    expect(
+      tasks
+        .timeline(TASK)
+        .filter((event) => event.text.includes("kept job"))
+        .map((event) => event.text),
+    ).toEqual([
+      'Removed the kept job "the nightly backup" on Mac mini.',
+      'Removed the kept job "the log rotation" on Mac mini.',
+    ]);
+  });
+
+  it("rule 2, after a quit: the next start decides the jobs a closed task left undecided, for every status and reason", async () => {
+    let ran = 0;
+    for (const status of CLOSED)
+      for (const reason of REASONS) {
+        const name = `${status} ${reason}`;
+        const { tasks, removes, restarted } = await leftWhileOpen();
+        // The task closed, and the app quit before its close sweep decided the job.
+        tasks.close(TASK, { status, reason, actor: "host" });
+        const after = restarted();
+        await after.leftovers.decideLeftKept();
+
+        if (KEEPING.includes(reason)) {
+          expect(after.keptJobs.list(), name).toEqual([
+            {
+              computer: COMPUTER,
+              account: KEEP.account,
+              label: KEEP.label,
+              check: KEEP.check,
+              remove: KEEP.remove,
+              folder: KEEP.folder,
+              task: TASK,
+              key: tasks.get(TASK)?.key,
+              at: 1_000,
+            },
+          ]);
+          expect(removes(), name).toEqual([]);
+        } else {
+          expect(after.keptJobs.list(), name).toEqual([]);
+          expect(removes(), name).toEqual([
+            { action: "remove", label: KEEP.label, command: KEEP.remove, folder: KEEP.folder },
+          ]);
         }
         ran += 1;
       }

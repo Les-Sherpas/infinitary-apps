@@ -278,6 +278,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       listsStops: (deviceId) => this.listsStops(deviceId),
       leftComputer: (task, deviceId, report, order) =>
         this.host?.leftComputer?.(task, deviceId, report, order),
+      decideKept: (task) => this.host?.decideKept?.(task),
       log: this.log,
     });
     this.copies = new PlacedCopies({
@@ -692,8 +693,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.removeAwayCopy(machine, taskId, this.folders(machine, taskId)?.work);
   }
 
-  retireMoved(machine: string, taskId: string): Promise<void> {
-    return this.copies.retireMoved(machine, taskId);
+  retireMoved(machine: string, taskId: string, stay: number): Promise<void> {
+    return this.copies.retireMoved(machine, taskId, stay);
   }
 
   forgetExecution(taskId: string): () => void {

@@ -1170,7 +1170,7 @@ function leftComputerWords(
       : []),
     ...(stayed
       ? [
-          `What did not stop stays on ${computer} for a cleanup look the captain chooses; leave it alone.`,
+          `What did not stop may still run on ${computer}, and no cleanup look there will find it, since the task's folder there goes: name it in your report so the captain can stop it.`,
         ]
       : []),
     ...(kept.length > 0

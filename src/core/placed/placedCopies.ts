@@ -1377,12 +1377,17 @@ export class PlacedCopies {
    * A task branch there with no folder beside it stays for the leftover
    * rule (`retireLeftover`). Throws while that computer is out of reach or
    * a step fails.
+   *
+   * `stay` names the move, the same on each try of it: that computer
+   * answers a close order asked again as it answered it first, so a try
+   * after an answer that never arrived still hears what its close ran and
+   * kept there, which no later close can tell once its stops have run.
    */
-  retireMoved(deviceId: string, taskId: string): Promise<void> {
+  retireMoved(deviceId: string, taskId: string, stay: number): Promise<void> {
     return this.serial(taskId, async () => {
       if (!this.options.devices.inReach(deviceId))
         throw new Error(`${this.options.deviceName(deviceId)} is out of reach.`);
-      await this.options.closeThere(deviceId, taskId, `move-close:${taskId}:${this.options.now()}`);
+      await this.options.closeThere(deviceId, taskId, `move-close:${taskId}:${stay}`);
       const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
       // A branch with no folder may hold work that never moved, such as a
       // leftover a move refused to replace (`takeLeftoverBranch`): the

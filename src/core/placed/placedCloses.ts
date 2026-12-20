@@ -31,6 +31,12 @@ export type PlacedClosesOptions = {
    * close order, which the crewmate hears once.
    */
   leftComputer?: (task: string, deviceId: string, report: LeftoversReport, order: string) => void;
+  /**
+   * Decides the jobs a closed task left running on computers it moved off
+   * (`LeftoverPrograms.decideKept`): for jobs whose close order there was
+   * answered after the task closed, which its close sweep could not see.
+   */
+  decideKept?: (task: string) => unknown;
   log: (line: string) => void;
 };
 
@@ -144,15 +150,23 @@ export class PlacedCloses {
       if (!already) noteLeftovers(this.options.tasks, task, report, deviceId);
     }
     // Its kept jobs run there now, recorded here by that computer (`KeptJobs`, once per job).
+    // The record is read again: the task may have closed while that computer
+    // swept, and an order asked again is answered as it was asked first, so
+    // only a keeping close it has now leaves them kept for good. The rest
+    // wait for the task's own close, which decides them now if it came.
     const kept = report?.kept ?? [];
+    const now = this.options.tasks.get(task);
+    const closedNow = now !== undefined && TaskService.isClosed(now);
+    const untilClose = !(closedNow && keepsAtClose(now.closedReason) === "keep");
     if (kept.length > 0)
       try {
         this.options.keptJobs.record(kept, {
           computer: deviceId,
           task,
-          key: this.options.tasks.get(task)?.key ?? task,
-          ...(open ? { untilClose: true as const } : {}),
+          key: now?.key ?? task,
+          ...(untilClose ? { untilClose: true as const } : {}),
         });
+        if (untilClose && closedNow) void this.options.decideKept?.(task);
       } catch (caught) {
         // The close's line already names each kept job; the order's answer still goes back.
         this.options.log(

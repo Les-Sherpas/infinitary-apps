@@ -659,14 +659,16 @@ describe("a closed task's files on a computer that runs work", () => {
           : answer;
       });
 
-    await home.placed.retireMoved(at.deviceId, "t-moved");
+    // The move it retires, as its record's `computer_move.at` names it on each try.
+    const moveAt = 1_797_600_000_000;
+    await home.placed.retireMoved(at.deviceId, "t-moved", moveAt);
     const closes = asked.mock.calls
       .filter(([, channel]) => channel === "inf:session:close")
       .map(([, , request]) => (request as unknown[])[0]);
     // The task is still open, so the close keeps its kept jobs running there (INF-15290).
     expect(closes).toEqual([
       {
-        orderId: expect.stringMatching(/^move-close:t-moved:/),
+        orderId: `move-close:t-moved:${moveAt}`,
         task: "t-moved",
         startedAt,
         keeps: "keep",
