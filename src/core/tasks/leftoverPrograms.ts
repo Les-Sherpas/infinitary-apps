@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
   keepsAtClose,
@@ -112,6 +112,29 @@ export function runStop(stop: TaskStop, fallbackCwd: string, timeMs: number): Pr
   });
 }
 
+/**
+ * Runs one kept job's command in its kept folder. A close's remove and Kept
+ * running's Check and Remove all run through it, so a command written with
+ * a relative path does the same at each. A folder that is gone is made
+ * again, readable only by the user, so the command never runs in the folder
+ * that holds every other job's; one that cannot be made runs nothing and
+ * counts as failed, so a close goes on to its other leftovers.
+ */
+export function runKeptCommand(
+  label: string,
+  command: string,
+  folder: string,
+  timeMs: number,
+): Promise<StopOutcome> {
+  try {
+    mkdirSync(folder, { recursive: true, mode: 0o700 });
+  } catch {
+    return Promise.resolve({ label, outcome: "failed" });
+  }
+  const stop: TaskStop = { id: "s1", label, command, cwd: folder, at: 0 };
+  return runStop(stop, dirname(folder), timeMs);
+}
+
 export function leftBehindHere(
   options: Omit<LeftBehindOptions, "runStop"> & { stopTimeMs?: number },
 ): LeftBehindHere {
@@ -146,17 +169,20 @@ export async function sweepLeftovers(input: LeftoverSweep): Promise<LeftoversRep
     const keeps = takeKeeps(input.taskFolder);
     // A merged or answered close leaves the job running, its folder kept.
     if (input.keeps === "keep") kept = keeps.map(({ cwd: _cwd, at: _at, ...job }) => job).reverse();
-    // Any other close removes it, once, as a stop runs, after the stops.
+    // Any other close removes it, once, after the stops, in its kept folder as
+    // Kept running's Remove does, never in the shell's folder the keep was
+    // recorded in, usually the working copy. A remove kept unfinished keeps
+    // that folder, so a cleanup look's rerun runs it there too.
     else
       for (const keep of keeps) {
         const stop: TaskStop = {
           id: keep.id,
           label: keep.label,
           command: keep.remove,
-          ...(keep.cwd ? { cwd: keep.cwd } : {}),
+          cwd: keep.folder,
           at: keep.at,
         };
-        const outcome = await runStop(stop, input.taskFolder, timeMs);
+        const outcome = await runKeptCommand(keep.label, keep.remove, keep.folder, timeMs);
         // A job removed cleanly takes its kept folder; a failed remove keeps both for a later look.
         // A folder the job left read-only is made writable once; one still not gone stays, never stopping the close.
         if (outcome.outcome === "ran") removeAll(keep.folder);

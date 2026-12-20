@@ -23,7 +23,7 @@ Every record close goes through `TaskClosing.closeAndPurge`, which begins the sw
 The working copy's retirement and the temporary folder's removal (`TaskTempFiles`) wait for the sweep, so nothing that holds a folder is moved away under it.
 
 1. Each registered stop runs once, newest first, in its own process group with the host's environment, for at most a minute; the file is emptied first, so a close asked again runs none, and a stop that failed or did not finish is kept (see "What a close leaves").
-   The task's keeps follow the stops: a merged or answered close leaves each job running, and any other close runs each keep's remove once, as a stop runs (see "A job the captain asked to keep").
+   The task's keeps follow the stops: a merged or answered close leaves each job running, and any other close runs each keep's remove once, in the job's kept folder (see "A job the captain asked to keep").
 2. The app lists the programs that hold a file open under the working copy or the temporary folder, or work in one of them: through `lsof` on a Mac, `/proc` on Linux, and on Windows each program's working folder and program file as the system lists them (`src/core/placed/folderHolders.ts`).
    Only the names under those folders are kept from what the system lists.
    A reading cut short at its time limit counts as unreadable, never as a list with no holders.
@@ -73,14 +73,16 @@ The app never reads the job's own files; the keep carries what the crewmate decl
 A keep is saved in the same `stops.json`, under `keeps`, with its label, its check and remove commands, the folder the shell was in, the account the shell runs as, when it was recorded, and its kept folder; keeps and stops share one count of ids (`src/core/tasks/taskStops.ts`).
 Recording one answers a kept folder for the job's files, `kept/<task>-<id>` beside the task folders (`<userData>/kept` here, `kept` in the work folder of a computer that runs work), made readable only by the user.
 It is outside the task's working copy and temporary folder, so no close removes it, and a removal of a computer that runs work leaves it, as it leaves the person's other files.
+The job's remove runs in that kept folder at a close, as its check and remove do under Kept running (`runKeptCommand`, `src/core/tasks/leftoverPrograms.ts`), never in the folder the shell was in, which is usually the working copy: a command written with a relative path does the same from each, here and on a computer that runs work.
+A kept folder that is gone is made again before the command runs, so it never runs among other jobs' folders; one that cannot be made runs nothing and counts as a remove that failed.
 
 What the close does with a keep follows its close reason (`keepsAtClose`, `src/shared/leftoverPrograms.ts`):
 
 - A close by a merge, a release, an answer or the captain's word (`landed`, `merged`, `released`, `answered`, `settled`, `finished`) leaves the job running and its kept folder in place.
   The keep leaves the task's file, and the home records the job in `kept/jobs.json` beside its task folders (`KeptJobs`, `src/core/tasks/keptJobs.ts`, its one writer, which reads the file once and answers from memory after that), naming the computer (null for this one), the account, the label, its check and remove, its kept folder, the task and when; retention never removes it.
   The close's one line names each kept job ("job "<label>" keeps running"), and its report carries the jobs (`kept`).
-- A discard, cancel or failure, or a superseded task with no open successor, runs each keep's remove once, newest first, after the stops and before the programs holding the task's folders are ended, as a stop runs (the captain's answer on INF-4381).
-  A remove that ran cleanly takes the kept folder with it; one that failed or did not finish keeps the folder and is kept in `leftovers.json` as a failed stop is, where a cleanup look can run it again.
+- A discard, cancel or failure, or a superseded task with no open successor, runs each keep's remove once, newest first, in its kept folder, after the stops and before the programs holding the task's folders are ended (the captain's answer on INF-4381).
+  A remove that ran cleanly takes the kept folder with it; one that failed or did not finish keeps the folder and is kept in `leftovers.json` as a failed stop is, naming that folder, where a cleanup look can run it again.
   The line names each remove and how it went, and the report carries them (`removed`).
 - A task carried on by another hands its keeps on with its stops (below).
 
@@ -95,8 +97,7 @@ A job's id is its kept folder's own name, `<task>-<id>`, and for a job on a comp
 Check runs the job's check where it runs and notes on its record whether it exited 0 (running), exited otherwise (not running), ran past the stops' minute, or could not reach that computer.
 Remove asks once, as its button turns into Remove for good, then runs the job's remove there through the catalog's `kept-job-remove`, which the first mate can also run when the captain asks.
 A remove that ran cleanly takes the kept folder and drops the job from `kept/jobs.json`; one that failed, did not finish, or could not reach the computer keeps the job listed with how it went.
-Here the command runs as a close runs a stop, in the kept folder; on a computer that runs work the home sends `inf:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder.
-On either computer a kept folder that is gone is made again before the command runs, so it never runs among other jobs' folders.
+Here the command runs in the kept folder, as a close runs the job's remove; on a computer that runs work the home sends `inf:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder.
 A computer out of reach, or one without that change, runs nothing, and the job stays.
 Beside a remove that did not finish, Forget takes the job off the list without running anything (`inf:automation:kept-forget`, through `KeptJobs.forget`); its words say the job may still run on that computer, whose kept folder stays.
 Forget stays the captain's click: asked to forget one, the first mate's `kept-job-forget` offers a card whose Open Automation opens Settings → Automation on that job (`item` `kept:<id>`), and it is refused for a job whose remove did not fail.
