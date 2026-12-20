@@ -36,6 +36,14 @@ export const API_CALLS_PER_TASK = 200;
 /** The kinds whose REST API the crew reaches through the app's sign-in: every change-request kind. */
 export type RawApiKind = ChangeRequestKind;
 
+/** A retry-after header given as an HTTP date, as an ISO time; undefined for seconds or nothing. */
+export function retryAtOf(header: string | null): { retryAt?: string } {
+  const said = header?.trim() ?? "";
+  if (said === "" || /^\d+$/.test(said)) return {};
+  const at = Date.parse(said);
+  return Number.isFinite(at) ? { retryAt: new Date(at).toISOString() } : {};
+}
+
 export function rawApiKind(kind: string | null | undefined): RawApiKind | undefined {
   return changeRequestKind(kind);
 }
@@ -116,6 +124,10 @@ export type ForgeApiResponse = {
   /** `limit` is the window's size, where the host says it. */
   rateLimit: { remaining: number; resetAt: string | null; limit?: number } | null;
   retryAfterSeconds: number | null;
+  /** The time a retry-after given as an HTTP date named, where the host gave a date instead of seconds. */
+  retryAt?: string | null;
+  /** The host says under a fifth of its calls are left (Bitbucket Cloud's `X-RateLimit-NearLimit`, sent under 20%). */
+  nearLimit?: boolean;
   /** How long the host asks a client to wait before reading again (GitHub's `x-poll-interval`). */
   pollIntervalSeconds?: number | null;
   /** The raw `Link` header, for the next page. */

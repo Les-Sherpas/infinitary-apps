@@ -6192,6 +6192,9 @@
     <string name="settingsAutomationVersion">versão %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">Avisar a cada mudança</string>
     <string name="settingsAutomationWatchBurstWait">Esperar 15 minutos</string>
+    <string name="settingsAutomationWatchPreviewEmpty">A resposta não tem linhas agora.</string>
+    <string name="settingsAutomationWatchPreviewLines">Linhas da resposta agora: %1$s de %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Ler uma vez</string>
     <string name="settingsAutomationWatchTellAny">Algo mudar</string>
     <string name="settingsAutomationWatchTellNew">Surgirem linhas novas</string>
     <string name="settingsAutomationWed">Qua</string>

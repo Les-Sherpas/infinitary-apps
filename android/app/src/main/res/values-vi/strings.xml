@@ -5766,6 +5766,9 @@
     <string name="settingsAutomationVersion">phiên bản %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">Báo mọi thay đổi</string>
     <string name="settingsAutomationWatchBurstWait">Chờ 15 phút</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Câu trả lời hiện không có dòng nào.</string>
+    <string name="settingsAutomationWatchPreviewLines">Các dòng của câu trả lời hiện tại: %1$s trên %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Đọc một lần</string>
     <string name="settingsAutomationWatchTellAny">Có bất kỳ thay đổi nào</string>
     <string name="settingsAutomationWatchTellNew">Có dòng mới</string>
     <string name="settingsAutomationWed">Th 4</string>

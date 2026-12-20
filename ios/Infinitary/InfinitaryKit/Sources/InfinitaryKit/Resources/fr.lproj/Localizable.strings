@@ -5124,6 +5124,9 @@
 "settingsAutomationVersion" = "version %1$@";
 "settingsAutomationWatchBurstEvery" = "Prévenir à chaque changement";
 "settingsAutomationWatchBurstWait" = "Attendre 15 minutes";
+"settingsAutomationWatchPreviewEmpty" = "Sa réponse n’a aucune ligne pour l’instant.";
+"settingsAutomationWatchPreviewLines" = "Lignes de sa réponse maintenant : %1$@ sur %2$@";
+"settingsAutomationWatchReadOnce" = "Lire une fois";
 "settingsAutomationWatchTellAny" = "Quelque chose change";
 "settingsAutomationWatchTellNew" = "De nouvelles lignes apparaissent";
 "settingsAutomationWed" = "Mer";

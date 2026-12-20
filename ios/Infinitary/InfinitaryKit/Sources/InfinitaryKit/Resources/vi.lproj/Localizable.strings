@@ -5124,6 +5124,9 @@
 "settingsAutomationVersion" = "phiên bản %1$@";
 "settingsAutomationWatchBurstEvery" = "Báo mọi thay đổi";
 "settingsAutomationWatchBurstWait" = "Chờ 15 phút";
+"settingsAutomationWatchPreviewEmpty" = "Câu trả lời hiện không có dòng nào.";
+"settingsAutomationWatchPreviewLines" = "Các dòng của câu trả lời hiện tại: %1$@ trên %2$@";
+"settingsAutomationWatchReadOnce" = "Đọc một lần";
 "settingsAutomationWatchTellAny" = "Có bất kỳ thay đổi nào";
 "settingsAutomationWatchTellNew" = "Có dòng mới";
 "settingsAutomationWed" = "Th 4";

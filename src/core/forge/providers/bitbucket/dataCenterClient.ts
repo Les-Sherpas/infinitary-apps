@@ -7,6 +7,7 @@ import {
   type ForgeApiResponse,
   fetchWithin,
   gatewayAnswerBytes,
+  retryAtOf,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
 import { checkBeforeSend } from "./client";
@@ -215,6 +216,7 @@ export class DataCenterClient {
       requestId: response.headers.get("x-arequestid"),
       rateLimit: null,
       retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
+      ...retryAtOf(response.headers.get("retry-after")),
       link: response.ok ? dataCenterNextLink(this.options.serverUrl, path, text) : null,
       body: text,
     });

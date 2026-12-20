@@ -28,6 +28,8 @@ type SignInLooks = {
   until: number;
   /** Waits in a row the host asked for; an answered look clears them. */
   waits: number;
+  /** When the wait now kept was set. */
+  waitSetAt: number;
   /** Until this time each watch looks once in `WATCH_SLOW_MS`. */
   slowUntil: number;
   /** Looks going now. */
@@ -54,7 +56,7 @@ export class WatchGate {
   private of(signIn: string): SignInLooks {
     let state = this.signIns.get(signIn);
     if (!state) {
-      state = { until: 0, waits: 0, slowUntil: 0, going: 0, owed: new Map() };
+      state = { until: 0, waits: 0, waitSetAt: 0, slowUntil: 0, going: 0, owed: new Map() };
       this.signIns.set(signIn, state);
     }
     return state;
@@ -91,13 +93,22 @@ export class WatchGate {
   }
 
   /**
-   * The host asked the app to wait: until the time it named, and never
-   * less than a minute doubled for each wait in a row before this one.
+   * The host asked the app to wait, answering the look `rule` started: until
+   * the time it named, and never less than a minute doubled for each wait
+   * in a row before this one. Looks that were already going when the kept
+   * wait was set meet the same limit; they keep the time the host named
+   * but count no new wait, so several looks limited together double once.
    */
-  waited(signIn: string, until: number | null, now: number): void {
+  waited(signIn: string, rule: string, until: number | null, now: number): void {
     const state = this.of(signIn);
+    const startedAt = this.lastLook.get(rule) ?? now;
+    if (state.waits > 0 && startedAt <= state.waitSetAt) {
+      state.until = Math.max(state.until, until ?? 0);
+      return;
+    }
     const floor = now + Math.min(HOST_WAIT_MAX_MS, HOST_WAIT_MIN_MS * 2 ** state.waits);
     state.waits += 1;
+    state.waitSetAt = now;
     state.until = Math.max(state.until, floor, until ?? 0);
   }
 
@@ -107,7 +118,7 @@ export class WatchGate {
     state.waits = 0;
     if (reading?.waitUntil !== undefined) state.until = Math.max(state.until, reading.waitUntil);
     const { remaining, limit } = reading ?? {};
-    if (remaining !== undefined && limit !== undefined && remaining * 5 < limit)
+    if (reading?.low || (remaining !== undefined && limit !== undefined && remaining * 5 < limit))
       state.slowUntil = Math.max(state.slowUntil, reading?.resetAt ?? now + WINDOW_MS);
   }
 

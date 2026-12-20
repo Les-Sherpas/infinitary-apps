@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -415,6 +415,7 @@ Infinitary는 변경이 도착했는지 알 수 없으면 절대 다시 보내�
 - Gmail: **메시지가 도착함**.
 - Calendar: **캘린더 일정이 바뀜**.
 - 이를 제공하는 MCP 서버: **리소스가 바뀜**.
+- GitHub, GitLab, Bitbucket, Google, MCP 서버의 읽기 전용 도구: 지정한 읽기(GitHub 경로 등)의 **응답이 바뀔 때**.
 - X: 누구에게서든 또는 지정한 X 핸들에게서의 **누군가 나를 멘션함**.
 - Slack: 링크로 지정한 스레드의 **누군가 스레드에 답글을 남김**, ID나 링크로 지정한 대화의 **대화에 메시지가 게시됨**, 어디서든 또는 한 대화에서의 **누군가 나를 멘션함**. 나에게 온 다이렉트 메시지도 멘션으로 셉니다.
 

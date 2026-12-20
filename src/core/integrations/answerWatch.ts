@@ -42,6 +42,9 @@ export function isGoneItem(id: string): boolean {
   return id.endsWith(".gone");
 }
 
+/** How many lines Settings' Preview of a watch shows. */
+export const WATCH_PREVIEW_LINES = 10;
+
 /** The most characters of one added line a run carries. */
 const LINE_MAX = 500;
 
@@ -83,11 +86,13 @@ export type WatchedRead = { action: string; input: unknown };
  * `remaining` and `limit` are the sign-in's calls left in its window and
  * the window's size; `resetAt` when the window starts again; `waitUntil` a
  * time it asked the app to wait for before reading again (GitHub's
- * `x-poll-interval`).
+ * `x-poll-interval`); `low` that the host itself says under a fifth of the
+ * calls are left, where it names no count (Bitbucket Cloud's NearLimit).
  */
 export type HostReading = {
   remaining?: number;
   limit?: number;
+  low?: true;
   resetAt?: number;
   waitUntil?: number;
 };
@@ -224,6 +229,9 @@ type WatchCursor = { v: 1; n: number; a: string; h: string[] };
 function cursorText(cursor: WatchCursor): string {
   return JSON.stringify(cursor);
 }
+
+/** The place of an answer with no lines: a look from it hands back every line as added (Settings' Preview). */
+export const NO_ANSWER_CURSOR = cursorText({ v: 1, n: 0, a: hashOf(""), h: [] });
 
 function readCursor(text: string): WatchCursor | undefined {
   try {

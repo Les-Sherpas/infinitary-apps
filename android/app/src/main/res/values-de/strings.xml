@@ -5979,6 +5979,9 @@
     <string name="settingsAutomationVersion">Version %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">Jede Änderung melden</string>
     <string name="settingsAutomationWatchBurstWait">15 Minuten warten</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Die Antwort hat gerade keine Zeilen.</string>
+    <string name="settingsAutomationWatchPreviewLines">Zeilen der Antwort jetzt: %1$s von %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Einmal lesen</string>
     <string name="settingsAutomationWatchTellAny">Sich etwas ändert</string>
     <string name="settingsAutomationWatchTellNew">Neue Zeilen erscheinen</string>
     <string name="settingsAutomationWed">Mi</string>

@@ -8,6 +8,7 @@ import {
   fetchWithin,
   gatewayAnswerBytes,
   type ReleaseUpload,
+  retryAtOf,
 } from "../../api";
 import { ForgeError, type ForgeFailure, ForgeWriteError, isSignInForgeFailure } from "../../forge";
 import { RELEASE_UPLOAD_TIMEOUT_MS } from "../../releaseFile";
@@ -348,6 +349,7 @@ export class GitLabClient {
               ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
       retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
+      ...retryAtOf(response.headers.get("retry-after")),
       link: response.headers.get("link"),
       body,
     });

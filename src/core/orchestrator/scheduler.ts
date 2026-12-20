@@ -746,7 +746,7 @@ export class Scheduler {
       this.holds.refused(found, started, error);
       // A host's limit holds every watch on its sign-in, whatever became of this rule.
       if (found.watch && error instanceof HostWait)
-        this.gate.waited(found.watch.signIn, error.until, this.now());
+        this.gate.waited(found.watch.signIn, record.id, error.until, this.now());
       if (unchanged()) this.lookFailed(record, found, error);
       return;
     }
@@ -1186,9 +1186,12 @@ export class Scheduler {
         : rescheduled || state !== record.state
           ? computeNextFire(spec, now)
           : record.nextFire;
-    // The captain's save of a turned-on watch is their yes to its read as it stands.
+    // The captain's save of a turned-on watch is their yes to its read as it
+    // stands: Settings sends the rule's spec with every save and its review
+    // shows the read. A change without the spec, such as a From now on tick
+    // on a card or a reconnect, never showed the read and gives no yes.
     const read =
-      state === "enabled"
+      state === "enabled" && (changes.spec !== undefined || options.enable === true)
         ? watchSave(this.listening({ spec, connection })?.watch, spec, "captain")
         : {};
     if (read.refused) throw new Error(read.refused);

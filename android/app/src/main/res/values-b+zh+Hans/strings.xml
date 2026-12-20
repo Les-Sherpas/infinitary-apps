@@ -5766,6 +5766,9 @@
     <string name="settingsAutomationVersion">版本 %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">每次变化都告知</string>
     <string name="settingsAutomationWatchBurstWait">等待 15 分钟</string>
+    <string name="settingsAutomationWatchPreviewEmpty">当前回答没有任何行。</string>
+    <string name="settingsAutomationWatchPreviewLines">当前回答的行：%2$s 行中的 %1$s 行</string>
+    <string name="settingsAutomationWatchReadOnce">读取一次</string>
     <string name="settingsAutomationWatchTellAny">有任何变化</string>
     <string name="settingsAutomationWatchTellNew">出现新行</string>
     <string name="settingsAutomationWed">周三</string>

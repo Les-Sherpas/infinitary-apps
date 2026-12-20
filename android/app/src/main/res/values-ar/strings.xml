@@ -6831,6 +6831,9 @@
     <string name="settingsAutomationVersion">النسخة %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">أبلغ عن كل تغيير</string>
     <string name="settingsAutomationWatchBurstWait">انتظر 15 دقيقة</string>
+    <string name="settingsAutomationWatchPreviewEmpty">لا تحتوي إجابتها على أسطر الآن.</string>
+    <string name="settingsAutomationWatchPreviewLines">أسطر إجابتها الآن: %1$s من %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">اقرأها مرة واحدة</string>
     <string name="settingsAutomationWatchTellAny">يتغيّر أي شيء</string>
     <string name="settingsAutomationWatchTellNew">تظهر أسطر جديدة</string>
     <string name="settingsAutomationWed">أربعاء</string>

@@ -13,6 +13,7 @@ import {
   IntegrationSettingsStore,
   IntegrationsService,
 } from "../../../integrations";
+import { forgeWatchAnswer } from "../../../integrations/providers/forgeWatch";
 import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { GITHUB_READ_TOOL, GITHUB_WRITE_TOOL } from "../../../pi/forgeTools";
 import { bindTool } from "../../../session/tools";
@@ -89,6 +90,15 @@ async function fixture(options: { watchRun?: (taskId: string, runId: number) => 
         values: Array.from({ length: pagelen }, (_, index) => pullRequest(page * 100 + index)),
         next: `${base}/2.0${OWN}/pullrequests?${next}`,
       });
+    } else if (path === "/repositories/acme/site/refs/branches") {
+      // Under a fifth of the hour's calls left, Bitbucket Cloud says NearLimit and names no count left.
+      res.writeHead(200, {
+        "Content-Type": "application/json",
+        "X-RateLimit-Limit": "1000",
+        "X-RateLimit-Resource": "api-repository",
+        "X-RateLimit-NearLimit": "true",
+      });
+      res.end(JSON.stringify({ values: [{ name: "main" }] }));
     } else if (path === "/repositories/acme/site/issues" || path === "/user") {
       json({ values: [{ id: 5 }] });
     } else if (path === `${OWN}/pullrequests/1/comments` && req.method === "POST") {
@@ -184,6 +194,12 @@ describe("the gateway on a Bitbucket Cloud repository, through crewmate tools", 
     expect(
       JSON.parse((await read.run({ path: "/repositories/acme/site/issues" })).text),
     ).toMatchObject({ status: 200 });
+  });
+
+  it("tells a watch when Bitbucket says it is near its limit (outside request #422)", async () => {
+    const { service } = await fixture();
+    const rendered = await service.readForLook({ path: "/repositories/acme/site/refs/branches" });
+    expect(forgeWatchAnswer(rendered, "Bitbucket", 1234).reading).toEqual({ low: true });
   });
 
   it("refuses a page size Bitbucket's paging does not name, before anything is sent", async () => {

@@ -5124,6 +5124,9 @@
 "settingsAutomationVersion" = "版本 %1$@";
 "settingsAutomationWatchBurstEvery" = "每次變化都告知";
 "settingsAutomationWatchBurstWait" = "等待 15 分鐘";
+"settingsAutomationWatchPreviewEmpty" = "目前回答沒有任何行。";
+"settingsAutomationWatchPreviewLines" = "目前回答的行：%2$@ 行中的 %1$@ 行";
+"settingsAutomationWatchReadOnce" = "讀取一次";
 "settingsAutomationWatchTellAny" = "有任何變化";
 "settingsAutomationWatchTellNew" = "出現新行";
 "settingsAutomationWed" = "週三";

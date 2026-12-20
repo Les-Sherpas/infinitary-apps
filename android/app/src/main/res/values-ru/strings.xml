@@ -6405,6 +6405,9 @@
     <string name="settingsAutomationVersion">версия %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">Сообщать о каждом изменении</string>
     <string name="settingsAutomationWatchBurstWait">Ждать 15 минут</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Сейчас в ответе нет строк.</string>
+    <string name="settingsAutomationWatchPreviewLines">Строки ответа сейчас: %1$s из %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Прочитать один раз</string>
     <string name="settingsAutomationWatchTellAny">Что-то меняется</string>
     <string name="settingsAutomationWatchTellNew">Появляются новые строки</string>
     <string name="settingsAutomationWed">Ср</string>

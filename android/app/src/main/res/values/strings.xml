@@ -5979,6 +5979,9 @@
     <string name="settingsAutomationVersion">version %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">Tell every change</string>
     <string name="settingsAutomationWatchBurstWait">Wait 15 minutes</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Its answer has no lines now.</string>
+    <string name="settingsAutomationWatchPreviewLines">Lines of its answer now: %1$s of %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Read it once</string>
     <string name="settingsAutomationWatchTellAny">Anything changes</string>
     <string name="settingsAutomationWatchTellNew">New lines appear</string>
     <string name="settingsAutomationWed">Wed</string>

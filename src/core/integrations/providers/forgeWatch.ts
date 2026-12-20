@@ -52,6 +52,8 @@ type Envelope = {
   status?: unknown;
   rateLimit?: { remaining?: unknown; resetAt?: unknown; limit?: unknown } | null;
   retryAfterSeconds?: unknown;
+  retryAt?: unknown;
+  nearLimit?: unknown;
   pollIntervalSeconds?: unknown;
   body?: unknown;
 };
@@ -83,18 +85,25 @@ export function forgeWatchAnswer(
   const reset =
     typeof answer.rateLimit?.resetAt === "string" ? Date.parse(answer.rateLimit.resetAt) : NaN;
   const resetAt = Number.isFinite(reset) ? reset : undefined;
-  const retryAfter = positive(answer.retryAfterSeconds);
+  const retryAt = typeof answer.retryAt === "string" ? Date.parse(answer.retryAt) : NaN;
+  // A retry-after is seconds or an HTTP date; either is the time the host named.
+  const retryUntil =
+    positive(answer.retryAfterSeconds) !== undefined
+      ? now + (positive(answer.retryAfterSeconds) as number) * 1000
+      : Number.isFinite(retryAt)
+        ? retryAt
+        : undefined;
   if (status === 429 || status === 403) {
     const said =
       answer.body && typeof answer.body === "object" && "message" in answer.body
         ? String((answer.body as { message?: unknown }).message ?? "")
         : "";
     const limited =
-      status === 429 || remaining === 0 || retryAfter !== undefined || /rate limit/i.test(said);
+      status === 429 || remaining === 0 || retryUntil !== undefined || /rate limit/i.test(said);
     if (limited) {
       const until =
-        retryAfter !== undefined
-          ? now + retryAfter * 1000
+        retryUntil !== undefined
+          ? retryUntil
           : remaining === 0 && resetAt !== undefined
             ? resetAt
             : null;
@@ -114,6 +123,7 @@ export function forgeWatchAnswer(
     reading: {
       ...(remaining !== undefined ? { remaining } : {}),
       ...(limit !== undefined ? { limit } : {}),
+      ...(answer.nearLimit === true ? { low: true as const } : {}),
       ...(resetAt !== undefined ? { resetAt } : {}),
       ...(poll !== undefined ? { waitUntil: now + poll * 1000 } : {}),
     },

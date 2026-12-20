@@ -10,6 +10,7 @@ import {
   fetchWithin,
   gatewayAnswerBytes,
   type ReleaseUpload,
+  retryAtOf,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
 import { RELEASE_UPLOAD_TIMEOUT_MS } from "../../releaseFile";
@@ -347,6 +348,10 @@ export class BitbucketClient {
               ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
       retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
+      ...retryAtOf(response.headers.get("retry-after")),
+      ...(response.headers.get("x-ratelimit-nearlimit")?.trim().toLowerCase() === "true"
+        ? { nearLimit: true }
+        : {}),
       link: response.ok ? nextLinkOf(text) : null,
       body: text,
     });

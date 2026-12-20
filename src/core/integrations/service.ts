@@ -24,7 +24,7 @@ import {
   SIGN_IN_WAIT_MS,
 } from "@shared/integrations";
 import { type McpPolicy, NO_MCP_POLICY } from "@shared/mcpPolicy";
-import { type Fence, fenced, fencedAnswer } from "@shared/outsideData";
+import { type Fence, fencedAnswer } from "@shared/outsideData";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import type { WriteAskOutcome } from "@shared/writeAsk";
 import { zodRefusal } from "@shared/zodRefusal";
@@ -41,7 +41,7 @@ import {
 } from "../yeses/integrationYeses";
 import { coverReviewed, MODE_WORDS, modeKeepOf, type OutsideCaller } from "../yeses/outsideYeses";
 import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
-import { ANSWER_CHANGED, isGoneItem, WATCH_FENCE } from "./answerWatch";
+import { ANSWER_CHANGED } from "./answerWatch";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -80,7 +80,6 @@ import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./k
 import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
-import { FIRSTMATE_READER } from "./outsideReads";
 import { answerOtherAccount, keepClientFile, otherAccountOf, signInRow } from "./ownAccounts";
 import { PanelGrants } from "./panelGrants";
 import { panelReach } from "./panelReach";
@@ -93,7 +92,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
-import { freshFence, keptLabelOf } from "./rowFence";
+import { fenceLook, freshFence, keptLabelOf } from "./rowFence";
 import { grantRule, pressGroup } from "./rulePresses";
 import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
@@ -1471,6 +1470,8 @@ Do not repeat this call; read ${name} to check what happened first.`
      */
     project: string | null = null,
     rows?: Row[],
+    /** Unfenced, for words that reach no model: Settings' Preview of a watch. */
+    raw = false,
   ): Promise<IntegrationLook> {
     const row = this.byId(id, rows);
     const view = this.viewOf(row);
@@ -1498,24 +1499,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     const consent = event === ANSWER_CHANGED && this.watchConsent(row, event, filter);
     if (typeof consent === "object") throw new IntegrationRefusal(consent.off);
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
-    // A watch's lines are whatever anyone who writes there wrote, fenced from every kind.
-    const watchFence = event === ANSWER_CHANGED ? WATCH_FENCE : undefined;
-    const label = row.connection.fence ?? row.binding.fence ?? watchFence;
-    if (!label) return look;
-    const noted = keptLabelOf(row) !== undefined;
-    // A rule's events reach the first mate; a panel's, that panel; a hold's
-    // rule's, its task. A rule's run also keeps a copy in Automation's
-    // history, which the first mate's pass cleans, so that is noted too.
-    if (reader.kind === "task" && look.items.length > 0 && noted)
-      this.options.reads?.note(FIRSTMATE_READER, (this.options.now ?? Date.now)());
-    return {
-      ...look,
-      items: look.items.map((item) =>
-        isGoneItem(item.id)
-          ? item
-          : { ...item, summary: fenced(item.summary, this.fence(label, reader, noted)) },
-      ),
-    };
+    return raw ? look : fenceLook(this.options, row, event, look, reader);
   }
 
   /** A fresh fence for words anyone can write (`freshFence`). */

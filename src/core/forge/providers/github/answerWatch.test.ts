@@ -9,6 +9,8 @@ import {
   IntegrationSettingsStore,
   IntegrationsService,
 } from "../../../integrations";
+import type { CoreServices } from "../../../coreServices";
+import { automationHandlers } from "../../../dispatcher/automationHandlers";
 import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
@@ -363,6 +365,57 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
     expect(h.reads.slice(4)).toEqual([limited + 3 * MINUTE, limited + 3 * MINUTE]);
   });
 
+  it("looks no sooner than a retry-after given as a date", async () => {
+    const h = await setup();
+    h.rule();
+    await h.tick();
+    const limited = h.at() + MINUTE;
+    h.github.answer = {
+      status: 403,
+      body: SECONDARY_LIMIT,
+      headers: { "retry-after": new Date(limited + 3 * MINUTE).toUTCString() },
+    };
+    await h.tick();
+    const reads = h.reads.length;
+    h.github.answer = { status: 200, body: BEFORE };
+    await h.tick(2);
+    expect(h.reads).toHaveLength(reads);
+    await h.tick();
+    expect(h.reads.slice(reads)).toEqual([limited + 3 * MINUTE]);
+  });
+
+  it("looks no sooner than the x-poll-interval GitHub asks for", async () => {
+    const h = await setup();
+    h.github.answer = { status: 200, body: BEFORE, headers: { "x-poll-interval": "300" } };
+    h.rule();
+    h.rule({ fields: "number" });
+    await h.tick();
+    const asked = h.at();
+    expect(h.reads).toEqual([asked, asked]);
+    await h.tick(4);
+    expect(h.reads).toHaveLength(2);
+    await h.tick();
+    expect(h.reads.slice(2)).toEqual([asked + 5 * MINUTE, asked + 5 * MINUTE]);
+  });
+
+  it("doubles its wait once when several watches meet the same limit together", async () => {
+    const h = await setup();
+    for (const fields of ["number", "title", "state", "created_at", "html_url"]) h.rule({ fields });
+    await h.tick();
+    h.github.answer = { status: 429, body: { message: "Too Many Requests" } };
+    await h.tick();
+    const limited = h.at();
+    expect(h.reads.filter((at) => at === limited)).toHaveLength(5);
+    // Limited again on the look a minute later, all five wait two minutes, not 2^5.
+    await h.tick();
+    expect(h.reads.filter((at) => at === limited + MINUTE)).toHaveLength(5);
+    h.github.answer = { status: 200, body: BEFORE };
+    await h.tick(2);
+    expect(h.reads.filter((at) => at > limited + MINUTE)).toEqual(
+      Array.from({ length: 5 }, () => limited + 3 * MINUTE),
+    );
+  });
+
   it("waits until the reset of a spent allowance", async () => {
     const h = await setup();
     h.rule();
@@ -448,6 +501,39 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
   });
 });
 
+describe("Preview of a watch in Settings", () => {
+  const preview = (h: Awaited<ReturnType<typeof setup>>, fields: string) =>
+    automationHandlers({ integrations: h.integrations } as unknown as CoreServices, () => {})[
+      "inf:automation:watch-preview"
+    ]({
+      kind: "event",
+      integration: "GitHub",
+      event: "answer_changed",
+      filter: { path: `${PATH}${QUERY}`, fields },
+    });
+
+  it("makes the read once and shows its first lines, unfenced", async () => {
+    const h = await setup();
+    expect(await preview(h, "number,title")).toEqual({
+      lines: [
+        '{"number":12012,"title":"Add my first fork contribution"}',
+        '{"number":12011,"title":"Add personal README for contribution practice"}',
+        '{"number":12005,"title":"Added fork practice file"}',
+      ],
+      total: 3,
+    });
+    expect(h.reads).toHaveLength(1);
+    expect(h.store.list()).toEqual([]);
+  });
+
+  it("refuses a read that is off, and reads nothing", async () => {
+    const h = await setup();
+    h.integrations.configure("github", { actions: { read: false } });
+    await expect(preview(h, "number")).rejects.toThrow(/action read is off/);
+    expect(h.reads).toHaveLength(0);
+  });
+});
+
 describe("a watch reads only what the person allows", () => {
   it("is a draft when the first mate saves a read that asks, and looks once the captain turns it on", async () => {
     const h = await setup();
@@ -471,7 +557,11 @@ describe("a watch reads only what the person allows", () => {
     h.integrations.setRule("github", "read", false);
     await h.tick(3);
     expect(h.reads).toHaveLength(1);
-    h.scheduler.update(saved.id, {}, {});
+    // A From now on tick on a card saves the rule without showing its read.
+    h.scheduler.update(saved.id, { standingStarts: { "offer-1": "start" } }, {});
+    await h.tick(3);
+    expect(h.reads).toHaveLength(1);
+    h.scheduler.update(saved.id, { spec: saved.spec }, {});
     await h.tick();
     expect(h.reads).toHaveLength(2);
   });

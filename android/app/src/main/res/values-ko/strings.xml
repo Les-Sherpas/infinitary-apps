@@ -5766,6 +5766,9 @@
     <string name="settingsAutomationVersion">버전 %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">바뀔 때마다 알리기</string>
     <string name="settingsAutomationWatchBurstWait">15분 기다리기</string>
+    <string name="settingsAutomationWatchPreviewEmpty">지금은 응답에 줄이 없습니다.</string>
+    <string name="settingsAutomationWatchPreviewLines">지금 응답의 줄: %2$s줄 중 %1$s줄</string>
+    <string name="settingsAutomationWatchReadOnce">한 번 읽기</string>
     <string name="settingsAutomationWatchTellAny">무엇이든 바뀔 때</string>
     <string name="settingsAutomationWatchTellNew">새 줄이 생길 때</string>
     <string name="settingsAutomationWed">수</string>

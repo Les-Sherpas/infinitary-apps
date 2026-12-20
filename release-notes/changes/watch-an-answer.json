@@ -11,7 +11,7 @@
         "light": "watch-an-answer-light.webp",
         "alt": "Settings, Automation's When with Its answer changes picked, its Read, Input, Tell when and After a run fields under it"
       },
-      "docsSite": ["automation"],
+      "docsSite": ["automation", "integrations"],
       "provenance": { "origin": "change" }
     }
   ],

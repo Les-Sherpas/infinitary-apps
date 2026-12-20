@@ -5336,6 +5336,9 @@ settingsAutomationUseOnWhen
 settingsAutomationVersion	version	
 settingsAutomationWatchBurstEvery		
 settingsAutomationWatchBurstWait		
+settingsAutomationWatchPreviewEmpty		
+settingsAutomationWatchPreviewLines	shown,total	
+settingsAutomationWatchReadOnce		
 settingsAutomationWatchTellAny		
 settingsAutomationWatchTellNew		
 settingsAutomationWed		

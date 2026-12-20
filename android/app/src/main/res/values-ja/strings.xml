@@ -5766,6 +5766,9 @@
     <string name="settingsAutomationVersion">バージョン %1$s</string>
     <string name="settingsAutomationWatchBurstEvery">変わるたびに知らせる</string>
     <string name="settingsAutomationWatchBurstWait">15 分待つ</string>
+    <string name="settingsAutomationWatchPreviewEmpty">現在、応答に行はありません。</string>
+    <string name="settingsAutomationWatchPreviewLines">現在の応答の行：%2$s 行中 %1$s 行</string>
+    <string name="settingsAutomationWatchReadOnce">一度読む</string>
     <string name="settingsAutomationWatchTellAny">何かが変わったとき</string>
     <string name="settingsAutomationWatchTellNew">新しい行が増えたとき</string>
     <string name="settingsAutomationWed">水</string>
