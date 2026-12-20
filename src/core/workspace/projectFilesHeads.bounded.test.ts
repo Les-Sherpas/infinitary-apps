@@ -13,10 +13,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * files": a repository's files are read at its default branch's commit): a
  * project-files look that fetches nothing answers the commit a full read of
  * the default branch gives, whatever one ref moved since its last look. Since
- * INF-15981 a look lists those refs in one git and answers its last head
- * while the listing is unchanged.
+ * INF-15981 a look lists those refs in one git, reads origin's `HEAD` from
+ * its file, and answers its last head while both are unchanged.
  *
- * The bound: eight start states, one for each way the head is decided with
+ * The bound: nine start states, one for each way the head is decided with
  * an origin and without one, and from each, every one-step move of a branch
  * ref (main, master, develop and the checked-out feature branch, here and at
  * origin), of origin's `HEAD` and of the checked-out branch. Each move is
@@ -97,6 +97,21 @@ const STARTS: [string, State][] = [
         "heads/master": "D",
         "origin/master": "B",
         "heads/develop": "A",
+        "heads/feature": "A",
+      },
+    },
+  ],
+  [
+    "origin names master, which origin lacks",
+    {
+      origin: true,
+      originHead: "master",
+      head: "feature",
+      refs: {
+        "heads/main": "B",
+        "origin/main": "A",
+        "heads/master": "A",
+        "heads/develop": "D",
         "heads/feature": "A",
       },
     },
