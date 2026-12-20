@@ -18,7 +18,11 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
-import { internalUploadAsked, noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import {
+  environmentWriteApproved,
+  internalUploadAsked,
+  noSurfaceProof,
+} from "../../../tests/helpers/liveValidation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
@@ -262,7 +266,7 @@ describe("Careful work committed with no review open", () => {
   // carried from an earlier version covered it, and the internal upload asked
   // there waited for a review that nothing asked the first mate to start.
   const effectStatus = (head: string) =>
-    `waiting for its Careful review: exact effect play-internal-020 asked at ${head.slice(0, 7)}, which only a review at that version clears, and no review open`;
+    `waiting for its Careful review: exact effect play-internal-020 waiting at ${head.slice(0, 7)}, which only a review at that version clears, and no review open`;
   it.each([
     ["with commits of its own the pass carried to", true],
     ["with no commits of its own, at the version its validation names", false],
@@ -281,7 +285,7 @@ describe("Careful work committed with no review open", () => {
     await b.report();
     expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
     expect(b.wake()).toContain(
-      `whose exact effect play-internal-020 asked at ${HEAD.slice(0, 7)} waits for a review at that version to clear it`,
+      `whose exact effect play-internal-020 waits at ${HEAD.slice(0, 7)} for a review at that version to clear it`,
     );
     expect(b.wake()).toContain(START_NOW);
     expect(b.review()).toBe(effectStatus(HEAD));
@@ -306,6 +310,32 @@ describe("Careful work committed with no review open", () => {
     await b.report();
     expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
     expect(b.review()).toBeUndefined();
+  });
+
+  // INF-16179: an approved write's yes carries to later versions, and it starts at one only once a
+  // review of that version clears the code. The pass carried to the new commit records no review
+  // there, and the review that cleared the write read it before that commit, so only the commit's
+  // time tells the wait is new.
+  it("wakes the first mate for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
+    const b = await builder();
+    b.commit();
+    seedDelivery(b.h.tasks, b.taskId, {
+      reviewVerdict: "pass",
+      reviewSha: NEWER,
+      reviewCarrySha: HEAD,
+      reviewedAt: Date.now() - HOUR,
+      validationHead: HEAD,
+      liveValidation: environmentWriteApproved(NEWER, Date.now() - 2 * HOUR),
+    });
+    await b.report();
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.wake()).toContain(
+      `whose exact effect effect-env-create-1 waits at ${HEAD.slice(0, 7)} for a review at that version to clear it`,
+    );
+    expect(b.wake()).toContain(START_NOW);
+    expect(b.review()).toBe(
+      `waiting for its Careful review: exact effect effect-env-create-1 waiting at ${HEAD.slice(0, 7)}, which only a review at that version clears, and no review open`,
+    );
   });
 
   // INF-11936: a builder that committed early and reported "tests still

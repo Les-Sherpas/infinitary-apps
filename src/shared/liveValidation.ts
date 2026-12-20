@@ -335,6 +335,12 @@ export const validationPermissionSchema = z.object({
     .optional(),
   answer: z.object({ at: z.number(), action: z.string(), label: z.string() }).optional(),
   outcome: words.optional(),
+  /**
+   * INF-16179: the version a validation write started at when it is not the
+   * one it was asked at, since its yes carries to later versions; the one
+   * run of a check it started is observed there.
+   */
+  startHead: head.optional(),
   /** Source of the approval, once granted: a kept card, standing override, or a direction the task's crew is served. */
   yes: z.string().min(1).max(200).optional(),
   /** The named source as of the request, never rebound to later words under the same id. */

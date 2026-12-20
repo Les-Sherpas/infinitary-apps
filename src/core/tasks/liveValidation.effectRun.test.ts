@@ -5,6 +5,8 @@
  * the upload's card as that approval. The exact-action approval covers the
  * one run it started, so the run that observed it records under it.
  */
+
+import { createHash } from "node:crypto";
 import type {
   KeptValidationInput,
   LiveValidation,
@@ -303,5 +305,37 @@ describe("INF-15072: an approved exact action's one run records under that appro
     );
     const state = observed(ran, "build-13", { [upload.id]: "pass" }, head, []);
     expect(state.runs.at(-1)?.checkApprovals).toEqual(["upload"]);
+  });
+});
+
+/**
+ * INF-16179: a write the forge gateway sends as its exact call keeps the
+ * captain's yes at later versions, so its one run is the one at the version
+ * it started at, not the version it was asked at.
+ */
+describe("INF-16179: an exact write's one run is at the version it started at", () => {
+  it("records the run at the later version the write started at, and refuses it at the version it was asked at", () => {
+    const dispatch = effect("dispatch", upload.id, {
+      forgeWrite: {
+        host: "github.com",
+        method: "POST",
+        path: "/repos/octo/meter/actions/workflows/android-release.yml/dispatches",
+        bodyDigest: createHash("sha256").update('{"ref":"main"}').digest("hex"),
+      },
+    });
+    const yes = clicked(cleared(recordValidation(planned([upload]), dispatch, ctx())), "dispatch");
+    const ran = moved(
+      moved(cleared(yes, later), "dispatch", "started", { head: later }),
+      "dispatch",
+      "succeeded",
+      { head: later },
+    );
+    expect(ran.permissions[0]).toMatchObject({ state: "succeeded", startHead: later });
+    expect(observed(ran, "build-14", { [upload.id]: "pass" }, later).runs.at(-1)).toMatchObject({
+      checkApprovals: ["dispatch"],
+    });
+    expect(() => observed(ran, "asked-version", { [upload.id]: "pass" })).toThrow(
+      "needs your approval",
+    );
   });
 });
