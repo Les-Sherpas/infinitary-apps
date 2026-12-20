@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -219,6 +219,8 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
 - **把所有卡片放到一旁或拿回來**：⌥⇧⌘M（Linux 和 Windows 上是 Ctrl+Alt+Shift+M）。
 
 要把卡片拿回來，在「任務」裡點它的任務。
+你的大副只在你要求時才把卡片放到一旁，也可以把一張或全部卡片拿回來。
+顯示在某個自動化卡片裡的卡片會隨那張卡片一起移動。
 
 ## 放大卡片 {#maximizing-a-card}
 

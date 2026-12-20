@@ -174,6 +174,8 @@ On a decision, the work waiting on that decision stays held until you answer or 
 - **Put every card aside or bring them back**: ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows).
 
 To bring a card back, click its task in Tasks.
+Your first mate puts a card aside only when you ask it to, and can bring one card or every card back.
+A card shown inside an automation's card moves with that card.
 
 ## Maximizing a card
 

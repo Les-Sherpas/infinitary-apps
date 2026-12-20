@@ -31,7 +31,7 @@ source:
   "#what-an-integration-can-tell":
     "bd61cabcca4cb06f"
   "#the-infinitary-command":
-    "0f126f1f528ab85f"
+    "74fcf724a8802167"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -433,6 +433,7 @@ Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez 
 Avec une seule commande, ils peuvent lire vos cartes et vos tâches et agir dessus, et parler à votre second en votre nom.
 Un équipier ne la reçoit jamais.
 Chaque carte qu’elle liste dit où elle se trouve : devant vous, dans la carte d’une automatisation, mise de côté, en attente, ou terminée et encore affichée jusqu’à ce que vous la fermiez, pour qu’un programme sache quelles cartes vous voyez.
+Elle peut aussi mettre une carte de côté, en amener une au premier plan ou ramener toutes les cartes, comme le fait votre propre moins.
 
 Elle est désactivée jusqu’à ce que vous l’activiez.
 Une fois activée, le cadre affiche la ligne à exécuter, avec **Copier**, et **La lier** propose un nom plus court quand c’est possible.

@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -219,6 +219,8 @@ Esc يعود إلى العمود الذي جئت منه؛ ومع عمودين، 
 - **وضع كل البطاقات جانبًا أو إعادتها**: <bdi dir="ltr">⌥⇧⌘M</bdi> (<bdi dir="ltr">Ctrl+Alt+Shift+M</bdi> على Linux وWindows).
 
 لإعادة بطاقة، انقر مهمتها في «المهام».
+لا يضع نائب القبطان بطاقة جانبًا إلا عندما تطلب منه ذلك، ويمكنه إعادة بطاقة واحدة أو كل البطاقات.
+البطاقة الظاهرة داخل بطاقة أتمتة تتحرك مع تلك البطاقة.
 
 ## تكبير بطاقة {#maximizing-a-card}
 
