@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "windows-saved-path-programs",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "On Windows, Infinitary finds Claude Code and Antigravity you install while it is open",
+      "body": "When an installer adds its folder to your Windows search path while Infinitary is open, Settings → Intelligence now finds Claude Code or Antigravity there within about ten seconds, and your crewmates can run anything else installed that way. Before, you had to quit Infinitary from its icon in the notification area and open it again.",
+      "noPicture": "Claude and Antigravity look the same in Settings as before; on such a Windows computer they are enabled instead of saying to install them first.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

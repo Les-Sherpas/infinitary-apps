@@ -65,6 +65,9 @@ const isolatedUnit = [
   // Reads as Windows by mocking ../platform, which a shared worker may
   // already hold through another file's import.
   "src/core/claude/claudeCli.windowsHome.test.ts",
+  // Runs as Windows with its saved Path stood in for by mocking ./platform and
+  // ./windowsSavedPath, which a shared worker may already hold through hostEnv.
+  "src/core/hostEnv.windowsSavedPath.test.ts",
   // Counts the resolver's walks by mocking ../claude/claudeTranscript, which a
   // shared worker may already hold through the resolver's other importers.
   "src/core/observe/transcriptSource.test.ts",
