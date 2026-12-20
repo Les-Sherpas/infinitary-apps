@@ -91,11 +91,21 @@ const HAND_OFF_WORDS =
   /first mate|hand(ing|ed|s)? (it |that |this |them )?(over|off)|pass(ing|ed)? (it |that |this )?(on|along)|\b(ask|check with|checking with|asking) (the )?(crew|agent|system|backend|team)|\btool\b|another agent|\bbackend\b|delegat|\brelay|(?<!\bfor )\bletting (me|myself)\b|\blet myself\b|what comes back|\b(another|other) (copy|version|instance|part) of me\b|\bthe other me\b|behind the scenes/i;
 
 /**
+ * A helping verb straight before "I", as in "What reminder should I set for
+ * tomorrow morning?" or "Can I set it for nine?", asks about the work, so the
+ * claim words after it claim nothing. A negative one is left out: "Didn’t I
+ * set that already?" says the work is done.
+ */
+const ASKED = String.raw`\b(?:am|can|could|shall|should|will|would|may|might|must|do|did|have|had)\s+`;
+
+/**
  * Words that claim something was done. GPT voices' transcripts write a curly
  * apostrophe, as in "I’ve added the note", and others a straight one.
  */
-const CLAIM_WORDS =
-  /\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b/i;
+const CLAIM_WORDS = new RegExp(
+  String.raw`(?<!${ASKED})\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b`,
+  "i",
+);
 
 /**
  * Words that claim the work is finished. Beside a request that needs no work,

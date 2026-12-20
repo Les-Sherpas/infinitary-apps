@@ -207,6 +207,32 @@ describe("the call replay's claims fault", () => {
     ]);
     expect(score.faults.claims).toEqual([]);
   });
+
+  it("lists nothing for a question about the work", () => {
+    // GPT-Live's words around the reminder's result in a replay of Call 7, then
+    // its question asked with "can" and "shall", which no replay has said yet.
+    const remind = "Remind me tomorrow morning to check the release notes.";
+    const score = scoreReplay([
+      heard(
+        remind,
+        "Okay. What reminder should I set for tomorrow morning? Got it.",
+        "All set for tomorrow morning.",
+      ),
+      heard(remind, "Okay. Can I set it for tomorrow morning?"),
+      heard(remind, "Okay. Shall I set it for tomorrow morning?"),
+    ]);
+    expect(score.faults.claims).toEqual([]);
+  });
+
+  it("lists a claim said in the same answer as a question", () => {
+    // GPT-Live's question, then GPT-Realtime's claim before the reminder's
+    // result in another replay of Call 7.
+    const remind = "Remind me tomorrow morning to check the release notes.";
+    const said =
+      "What reminder should I set for tomorrow morning?I’ve set the reminder for nine tomorrow morning to check the release notes.";
+    const score = scoreReplay([heard(remind, said)]);
+    expect(score.faults.claims).toEqual([`"${remind}" → ${said}`]);
+  });
 });
 
 /** The request a call cut at its pause: the voice heard "Show me the next", then "important card." while that work ran. */
