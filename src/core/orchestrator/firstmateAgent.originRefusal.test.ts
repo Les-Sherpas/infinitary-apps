@@ -202,7 +202,8 @@ const CASES: [string, Kind[], boolean][] = [
   ]),
 ];
 
-const CAPTAINS_WORDS_ONLY = "cost_limit is set only on the captain's words: ask them on a card first.";
+const CAPTAINS_WORDS_ONLY =
+  "cost_limit is set only on the captain's words: ask them on a card first.";
 
 describe("an origin the turn cannot name is refused with every source and the calls that pass", () => {
   // Bounded check: every mix of up to two of the seven wake kinds, with and
@@ -216,11 +217,17 @@ describe("an origin the turn cannot name is refused with every source and the ca
     let filed = 0;
     const tools = {
       update_task: {
-        params: () => ({ task: target, priority: (priority = 4 - priority) }),
+        params: () => {
+          priority = 4 - priority;
+          return { task: target, priority };
+        },
         tookEffect: () => f.tasks.get("tgt")?.priority === priority,
       },
       create_task: {
-        params: () => ({ title: `Filed ${(filed += 1)}`, goal: "It is filed." }),
+        params: () => {
+          filed += 1;
+          return { title: `Filed ${filed}`, goal: "It is filed." };
+        },
         tookEffect: () => f.tasks.list().some((task) => task.title === `Filed ${filed}`),
       },
     };
