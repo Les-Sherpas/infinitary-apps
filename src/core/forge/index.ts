@@ -94,6 +94,7 @@ export {
   isRedCheckState,
   isSignInForgeFailure,
   isTransientForgeFailure,
+  type OpenRefusalFacts,
   type TeamQueueLeftovers,
   type WhichChange,
   whichIs,

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "open-pull-request-limit-named",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate names GitHub's open pull request limit instead of asking for another push",
+      "body": "When GitHub refuses to open a crewmate's pull request, Infinitary now reads what GitHub holds first. If your account cannot write to the repository and already has open pull requests there, the crewmate learns how many, that the repository may limit them, and the ways out: close or merge one, make one a draft where drafts do not count, or ask a maintainer to exempt you. It is asked to push only when GitHub does not have the branch. Before, every refusal asked for a push, even for a branch already pushed.",
+      "noPicture": "This changes what a crewmate is told after GitHub refuses a pull request, not how any view looks.",
+      "noDocsSite": "No docs site page covers what a crewmate is told when GitHub refuses to open a pull request.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

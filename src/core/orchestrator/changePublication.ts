@@ -45,6 +45,7 @@ import {
 import type { StartingCommit } from "./changePresentations";
 import type { DraftReadiness } from "./draftReadiness";
 import { mergedAheadWords, mergedStory } from "./mergedStory";
+import { asSentence, openLimitWords, refusedOpenWords } from "./openRefusalWords";
 import { publicationRepo } from "./publicationRepo";
 import { carryPassedReview, sameFilesOf, taskChangeReader } from "./reviewCarry";
 
@@ -1293,15 +1294,19 @@ export class ChangePublication {
     // INF-497: nothing was sent, or what the host shows; the words carry the current text.
     if (caught instanceof PresentationAroundError) return message;
     const place = forge.place ?? "the project's host";
+    const facts = caught instanceof ForgeWriteError ? caught.facts : undefined;
+    // Ahead of the 403 words: a sign-in held at a limit needs no write access to contribute.
+    const limited = openLimitWords(place, message, facts);
+    if (limited) return limited;
     if (caught instanceof ForgeError && caught.failure === "permission") {
       this.options.onNote?.(
         `${place} did not allow the change on ${repo?.name ?? record.title} - ask its owner for write access.`,
         record.id,
       );
-      return `${place} did not allow opening the change: ${message}. Report this as a blocker: the captain needs write access to the project there.`;
+      return `${place} did not allow opening the change: ${asSentence(message)} Report this as a blocker: the captain needs write access to the project there.`;
     }
     if (caught instanceof ForgeError && caught.failure === "refused") {
-      return `${place} refused to open the change: ${message}. Push your branch first (git push) if you have not, then call ${appTool("open_change")} again.`;
+      return refusedOpenWords(place, message, facts);
     }
     return `Could not open the pull request: ${message}`;
   }

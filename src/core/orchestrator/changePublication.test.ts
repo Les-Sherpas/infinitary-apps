@@ -1012,7 +1012,8 @@ describe("the change delivery and the sign-in where the project lives", () => {
       presentation: 1,
     });
     expect(text).toBe(
-      `GitLab did not allow opening the change: ${refused.message}. Report this as a blocker: the captain needs write access to the project there.`,
+      // One period after a message that already ends in one (#1989).
+      "GitLab did not allow opening the change: GitLab refused the evidence upload (403). No merge request was opened; there is no fallback. Report this as a blocker: the captain needs write access to the project there.",
     );
     expect(onNote).toHaveBeenCalledTimes(1);
     expect(String(onNote.mock.calls[0]?.[0])).toContain("ask its owner for write access");
