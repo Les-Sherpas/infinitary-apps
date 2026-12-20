@@ -34,6 +34,14 @@ description: Các sự cố thường gặp trong Infinitary, những chữ ứn
 
 Mỗi sự cố dưới đây bắt đầu bằng những chữ Infinitary hiển thị cho bạn.
 
+## Infinitary không phản hồi
+
+Hãy chờ nếu các bước vẫn thay đổi. Sau 30 giây ở một bước hoặc tổng cộng 3 phút, hãy thử khởi động lại. Nếu không được, hãy thử khởi động tại đây.
+Đã khởi động xong nhưng cửa sổ này không thể kết nối. Hãy kiểm tra xem phần mềm bảo mật có cho phép Infinitary kết nối cục bộ không.
+
+Sao chép chi tiết lấy tối đa 50 dòng từ run.log. Báo cáo vấn đề này mở bản nháp để bạn xem lại và gửi bằng tài khoản GitHub.
+Kiểm tra thông tin riêng tư trong nhật ký đã sao chép trước khi chia sẻ. Bản nháp báo cáo công khai trên GitHub không chứa nhật ký.
+
 ## Một gói đăng ký cần bạn đăng nhập lại {#a-subscription-needs-you-to-sign-in-again}
 
 Bạn có thể thấy một thẻ có tiêu đề “Thuyền phó của bạn cần bạn đăng nhập lại”, hoặc một gói đăng ký trong Cài đặt → **Trí tuệ** hiển thị “đăng nhập lại”.

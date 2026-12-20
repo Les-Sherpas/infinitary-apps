@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { HOST_CARD_PRIORITY } from "../../src/core/orchestrator/hostCards";
@@ -16,6 +16,7 @@ import {
 } from "../../src/main/runCommand";
 import { LocalWindow } from "../../src/main/view/localWindow";
 import { COMMAND_NOTICE_WORDS, type CommandNotice } from "../../src/shared/commandNotice";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -312,6 +313,48 @@ test("a start entry that does not start the command again in its time ends in St
   }
 });
 
+/** First setup: a start moving between steps gets time to finish, not a force stop. */
+test("a slow start shows the current step until the window connects", async () => {
+  test.setTimeout(120_000);
+  const provider = await startMockProvider();
+  try {
+    const userDataDir = seededDataDir(provider);
+    const first = join(userDataDir, "before-core");
+    const last = join(userDataDir, "before-door");
+    // e2e-fixture: input -- the built run holds both sides of core startup until released
+    writeFileSync(first, "");
+    // e2e-fixture: input -- keep the last step visible for a window reading
+    writeFileSync(last, "");
+    const ran = run(
+      await runEnv(userDataDir, {
+        INFINITARY_RUN_START_HOLD: first,
+        INFINITARY_RUN_STARTED_HOLD: last,
+      }),
+    );
+    await expect.poll(() => existsSync(`${first}.reached`), { timeout: 30_000 }).toBe(true);
+    const opened = await launchApp({ userDataDir });
+    try {
+      const over = noticeOver(opened.page);
+      await expect(over).toContainText(m.commandNoticeStepLaunch(), { timeout: 30_000 });
+      rmSync(first);
+      await expect(over).toContainText(m.commandNoticeStepDoor(), { timeout: 30_000 });
+      await expect(over).toHaveAttribute("data-command-stopped", "waiting");
+      await expect(over.getByRole("button", { name: COMMAND_NOTICE_WORDS.startHere })).toHaveCount(
+        0,
+      );
+      await expect(over.getByRole("button", { name: m.commandNoticeCopy() })).toBeVisible();
+      rmSync(last);
+      await ran.started();
+      await expect(over).toHaveCount(0, { timeout: 60_000 });
+      await showCard(opened.page, RUN_CARD_TITLE);
+    } finally {
+      await opened.close();
+    }
+  } finally {
+    await provider.close();
+  }
+});
+
 /**
  * INF-4622: after an update from an old version, a person's window never
  * opened beside a command that ran and did not answer. Promised result: a
@@ -338,6 +381,7 @@ test("a window opened beside a command that does not answer draws under a notice
     try {
       const { page } = opened;
       await expectNotice(page, { state: "stopped", ending: "not-answering" });
+      await expect(noticeOver(page)).toContainText(m.commandNoticeUnreachable());
       ran.child.kill("SIGCONT");
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
       await showCard(page, RUN_CARD_TITLE);

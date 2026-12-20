@@ -165,10 +165,11 @@ export async function createServices(
     computerLanguage?: string;
     paused?: boolean;
     accepted?: () => void;
+    progress?: (step: import("@shared/startStep").StartStep) => void;
     policy?: ManagedPolicyOwner;
   } = {},
 ): Promise<CoreServices> {
-  const startTimings = new StartTimings();
+  const startTimings = new StartTimings(undefined, undefined, options.progress);
   const paths = appPathsFor(host.app.userDataDir);
   // Refuse before account warming, shell probes, counters or any service writes.
   assertSavedDataCompatible(paths.userData);

@@ -310,6 +310,7 @@ export type FirstmateApi = {
      * not answer (`ThisMac.command`, ending `not-answering`): the command
      * is ended by force and started again. False where nothing offers it.
      */
+    startDetails: (action: "copy" | "report") => Promise<boolean>;
     restartCommand: () => Promise<boolean>;
     /**
      * Stop, beside Infinitary started by a command (`ThisMac.byCommand`):

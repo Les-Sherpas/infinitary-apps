@@ -111,6 +111,12 @@ export const shellChannels = {
     request: z.tuple([]),
     response: z.boolean(),
   },
+  "inf:app:start-details": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.enum(["copy", "report"])]),
+    response: z.boolean(),
+  },
   // Restart it, on that notice over a command that runs and does not answer
   // (docs/run.md, "A command that runs and does not answer"): the command
   // this window started is ended by force and started again; false where

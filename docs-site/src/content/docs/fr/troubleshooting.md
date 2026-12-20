@@ -34,6 +34,14 @@ description: Les problèmes courants dans Infinitary, les mots que l’app affic
 
 Chaque problème ci-dessous commence par les mots qu’Infinitary vous affiche.
 
+## Infinitary ne répond pas
+
+Attendez tant que les étapes avancent. Après 30 secondes à la même étape ou 3 minutes au total, essayez de redémarrer. En cas d’échec, lancez votre second ici.
+Le démarrage est terminé, mais cette fenêtre ne peut pas se connecter. Vérifiez si votre logiciel de sécurité autorise les connexions locales d’Infinitary.
+
+Copier les détails inclut jusqu’à 50 lignes de run.log. Signaler ce problème ouvre un brouillon à relire et à envoyer avec un compte GitHub.
+Vérifiez les données privées du journal copié avant de le partager. Le brouillon public sur GitHub ne contient pas le journal.
+
 ## Un abonnement vous demande de vous reconnecter {#a-subscription-needs-you-to-sign-in-again}
 
 Vous pouvez voir une carte intitulée « Votre second a besoin que vous vous reconnectiez », ou un abonnement dans Réglages → **Intelligence** qui indique « se reconnecter ».

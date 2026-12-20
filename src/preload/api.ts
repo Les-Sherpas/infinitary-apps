@@ -155,6 +155,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           : invoke("inf:app:choose-file", startAt),
       savePicture: (name, png) => invoke("inf:app:save-picture", name, png),
       startHere: () => invoke("inf:app:start-here"),
+      startDetails: (action) => invoke("inf:app:start-details", action),
       restartCommand: () => invoke("inf:app:restart-command"),
       stopCommand: () => invoke("inf:app:stop-command"),
       quit: () => invoke("inf:app:quit"),

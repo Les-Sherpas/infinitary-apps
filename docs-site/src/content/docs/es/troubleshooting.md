@@ -34,6 +34,14 @@ description: Problemas comunes en Infinitary, las palabras que muestra la app pa
 
 Cada problema de abajo empieza con las palabras que te muestra Infinitary.
 
+## Infinitary no responde
+
+Espera mientras el paso siga cambiando. Tras 30 segundos en un paso o 3 minutos en total, puedes intentar reiniciar. Si no funciona, prueba a iniciarlo aquí.
+El inicio terminó, pero esta ventana no puede conectarse. Comprueba si el software de seguridad permite conexiones locales a Infinitary.
+
+Copiar detalles incluye hasta 50 líneas de run.log. Informar de este problema abre un borrador para que lo revises y lo envíes con una cuenta de GitHub.
+Revisa los registros copiados antes de compartir datos privados. El borrador público de GitHub no incluye el registro.
+
 ## Una suscripción necesita que vuelvas a iniciar sesión {#a-subscription-needs-you-to-sign-in-again}
 
 Puede que veas una tarjeta titulada «Tu primer oficial necesita que vuelvas a iniciar sesión», o una suscripción en Configuración → **Inteligencia** que dice «vuelve a iniciar sesión».

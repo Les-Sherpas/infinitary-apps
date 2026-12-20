@@ -34,6 +34,14 @@ description: Häufige Probleme in Infinitary, die Worte, die die App für jedes 
 
 Jedes Problem unten beginnt mit den Worten, die Infinitary dir zeigt.
 
+## Infinitary antwortet nicht
+
+Warte, solange der Schritt wechselt. Nach 30 Sekunden beim selben Schritt oder insgesamt 3 Minuten kannst du einen Neustart versuchen. Hilft das nicht, wähle „Hier starten“.
+Der Start ist abgeschlossen, aber dieses Fenster kann keine Verbindung herstellen. Prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.
+
+„Details kopieren“ enthält bis zu 50 Zeilen aus run.log. „Problem melden“ öffnet einen Entwurf, den du mit einem GitHub-Konto prüfen und absenden kannst.
+Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.
+
 ## Ein Abo braucht deine erneute Anmeldung {#a-subscription-needs-you-to-sign-in-again}
 
 Vielleicht siehst du eine Karte mit dem Titel „Dein erster Offizier braucht deine erneute Anmeldung“ oder ein Abo in Einstellungen → **Intelligenz**, das „erneut anmelden“ sagt.

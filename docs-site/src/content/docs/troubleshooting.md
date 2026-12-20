@@ -5,6 +5,14 @@ description: Common problems in Infinitary, the words the app shows for each, an
 
 Each problem below starts with the words Infinitary shows you.
 
+## Infinitary is not answering
+
+Wait while the step changes. After 30 seconds on one step or 3 minutes in all, you can try restarting. If that fails, try Start it here.
+Startup finished, but this window can’t connect. Check whether security software allows Infinitary to connect on this computer.
+
+Copy details includes up to 50 lines of run.log. Report this problem opens a draft for you to review and submit with a GitHub account.
+Check copied logs for private information before sharing. The public GitHub draft leaves out the log.
+
 ## A subscription needs you to sign in again
 
 You may see a card titled "Your first mate needs you to sign in again", or a subscription in Settings → **Intelligence** that reads "sign in again".

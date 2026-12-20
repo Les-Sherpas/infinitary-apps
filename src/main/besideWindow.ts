@@ -42,6 +42,7 @@ import type { CommandStarter } from "./commandStarter";
 import { launchMarks } from "./launchMarks";
 import { type OwnedRun, sameRun } from "./runCommand";
 import type { RunStatus } from "./runStatus";
+import { startReading } from "./startReading";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
 import { answerOwnApp, OWN_APP } from "./view/ownApp";
 import { ViewLook } from "./view/viewLook";
@@ -212,6 +213,9 @@ export class BesideWindow {
    * Restart it and Start it here, acts on this run alone.
    */
   private unansweredRun: OwnedRun | null = null;
+  private restarts = 0;
+  private lastStall: { run: OwnedRun; step: NonNullable<CommandNotice["start"]>["step"] } | null =
+    null;
   private shown: CommandNotice | null = null;
   /** The notice asked for last, which `shown` stands in for while Restart it's starter has not answered. */
   private wanted: CommandNotice | null = null;
@@ -429,7 +433,7 @@ export class BesideWindow {
     return this.window.dispatch(channel, rawArgs, viewer);
   }
 
-  /** The notice over the window, while no command runs. */
+  /** The notice over the window while its command is starting, silent or stopped. */
   notice(): CommandNotice | null {
     return this.shown;
   }
@@ -487,6 +491,29 @@ export class BesideWindow {
     void this.window.dispatch("inf:window:someone-here", [someoneHere]).catch(() => {});
   }
 
+  /** A step can advance between the last poll and a press that would end the run. */
+  private stillStalled(): boolean {
+    const shown = this.shown?.start;
+    if (!shown) return true;
+    const current = this.options.beside.status();
+    if (
+      !current.run ||
+      !sameRun(this.unansweredRun, current.run) ||
+      current.run.progress?.step !== shown.step ||
+      this.window.inReach()
+    )
+      return false;
+    const now = this.options.now();
+    const reading = startReading(
+      current.run,
+      now,
+      this.answerWaitMs(),
+      now - (this.unansweredSince ?? now),
+      this.restarts,
+    );
+    return reading?.phase === shown.phase;
+  }
+
   /**
    * Start it here: this window starts again as the computer's own first
    * mate. Only once the notice offers it, and never while a command runs
@@ -498,6 +525,7 @@ export class BesideWindow {
     // A command that runs and does not answer is stopped first, never run beside, and nothing else
     // - a second press, Restart it or a join - is sent while it is being stopped.
     if (this.shown.ending === "not-answering") {
+      if (!this.stillStalled()) return false;
       const byWindow = this.shown.byWindow === true;
       this.recovering = true;
       this.recoveringByWindow = byWindow;
@@ -537,6 +565,7 @@ export class BesideWindow {
     if (
       this.shown?.ending !== "not-answering" ||
       this.shown.byWindow !== true ||
+      !this.stillStalled() ||
       !starter ||
       this.restart?.settled === false ||
       this.recovering
@@ -547,6 +576,11 @@ export class BesideWindow {
     // start. Its starter ends that one alone, and a welcome from it, reconnecting, is not the one
     // started again.
     const outgoing = this.unansweredRun;
+    this.restarts++;
+    this.lastStall =
+      outgoing && this.shown.start?.phase === "stalled"
+        ? { run: outgoing, step: this.shown.start.step }
+        : null;
     const restart = {
       from: outgoing,
       startedBefore: this.startedAt,
@@ -574,6 +608,7 @@ export class BesideWindow {
       // its notice, its buttons away, through every reading of the records.
       restart.settled = true;
       restart.refused = outcome !== "restarted";
+      if (restart.refused) this.lastStall = null;
       if (this.closed || this.restart !== restart) return;
       if (this.relaunchAfterRecovery()) return;
       const status = this.options.beside.status();
@@ -965,10 +1000,32 @@ export class BesideWindow {
     // Records that cannot be read say nothing of whose run it is, an owned run whose reading of
     // force stops is not running yet cannot be ended so, and one whose reading or helper stopped
     // since no longer can: they are read again while the notice stands.
-    if (starter && this.unansweredRun !== null) this.ownerLater();
+    if (starter && this.unansweredRun !== null && this.window.inReach()) this.ownerLater();
+    const run = status.run;
+    const now = this.options.now();
+    const start =
+      run && sameRun(run, this.unansweredRun) && !this.window.connection()
+        ? startReading(
+            run,
+            now,
+            this.answerWaitMs(),
+            now - (this.unansweredSince ?? now),
+            this.restarts,
+          )
+        : undefined;
+    if (start && (start.phase === "moving" || start.phase === "connecting"))
+      return { state: "waiting", ending: "not-answering", start };
+    if (
+      start?.phase === "stalled" &&
+      own &&
+      this.lastStall?.step === start.step &&
+      !sameRun(this.lastStall.run, run)
+    )
+      start.repeat = true;
     return {
       state: "stopped",
       ending: "not-answering",
+      ...(start ? { start } : {}),
       ...(own ? { byWindow: true as const } : {}),
       // Naming no run, its Start it here stops nothing: the app starting again joins whichever does.
       ...(this.unansweredRun === null ? { retries: true as const } : {}),
@@ -1145,6 +1202,8 @@ export class BesideWindow {
       if (!answered || this.reading !== reading) return answered;
       // A later drop of this same command is counted anew, and one that answered is read no more.
       this.reading = null;
+      this.restarts = 0;
+      this.lastStall = null;
       this.unansweredSince = null;
       if (this.window.inReach() && !this.moved) this.stopReading();
       // A first mate that answered after its notice went up, or after Restart it was pressed over
@@ -1266,6 +1325,7 @@ export class BesideWindow {
   /** The first mate is out of reach: read whether its command still runs, until it is back. */
   private away(): void {
     if (this.closed || this.timer) return;
+    this.stopOwnerLater();
     this.read();
     this.timer = setInterval(() => this.read(), BESIDE_RUN_READ_MS);
     this.timer.unref?.();
@@ -1347,14 +1407,14 @@ export class BesideWindow {
         if (!open) this.countUnanswered(status);
       } else this.unansweredSince = null;
       const since = this.unansweredSince;
-      const silent =
+      const showRun =
         status.running === true &&
         since !== null &&
-        now() - since >= this.answerWaitMs() &&
+        ((!open && status.run?.progress) || now() - since >= this.answerWaitMs()) &&
         (!open || (sameRun(this.unansweredRun, open.run) && sameRun(open.run, joinedRun(status))));
-      if (silent) this.restarting = false;
+      if (showRun) this.restarting = false;
       this.show(
-        silent ? this.notAnswering(status) : this.restarting ? this.restartingNotice() : null,
+        showRun ? this.notAnswering(status) : this.restarting ? this.restartingNotice() : null,
       );
       return;
     }
@@ -1438,6 +1498,7 @@ export class BesideWindow {
     this.wanted = shown;
     const was = this.shown;
     if (
+      JSON.stringify(was?.start) === JSON.stringify(notice?.start) &&
       was?.state === notice?.state &&
       was?.ending === notice?.ending &&
       was?.byWindow === notice?.byWindow &&
