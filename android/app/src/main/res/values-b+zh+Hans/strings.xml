@@ -2394,6 +2394,8 @@
     <string name="feedProgramPartsStopped">已完成 %1$s/%4$s 个部分 · %2$s 个已停止 · %3$s</string>
     <string name="feedProjectCloned">%2$s项目 %1$s · 已克隆</string>
     <string name="feedProjectCreated">%2$s项目 %1$s · 已创建</string>
+    <string name="feedProjectFolderBack">项目的文件夹已恢复：位于 %1$s 分支，没有未提交的改动。</string>
+    <string name="feedProjectFolderUpToDate">项目的文件夹已是最新：位于 %1$s 分支，没有未提交的改动。</string>
     <string name="feedProjectLinked">%2$s项目 %1$s · 已关联</string>
     <string name="feedProjectRemoved">%2$s项目 %1$s · 已移除</string>
     <string name="feedProjectRepositoryAdded">%3$s项目 %2$s · 已添加 %1$s</string>

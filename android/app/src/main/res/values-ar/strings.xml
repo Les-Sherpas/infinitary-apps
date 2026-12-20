@@ -2839,6 +2839,8 @@
     <string name="feedProgramPartsStopped">اكتمل %1$s/%4$s من الأجزاء · توقف %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sالمشروع %1$s · استُنسخ</string>
     <string name="feedProjectCreated">%2$sالمشروع %1$s · أُنشئ</string>
+    <string name="feedProjectFolderBack">عاد مجلد المشروع: على الفرع %1$s، بلا تعديلات غير مودَعة.</string>
+    <string name="feedProjectFolderUpToDate">مجلد المشروع محدَّث: على الفرع %1$s، بلا تعديلات غير مودَعة.</string>
     <string name="feedProjectLinked">%2$sالمشروع %1$s · رُبط</string>
     <string name="feedProjectRemoved">%2$sالمشروع %1$s · أُزيل</string>
     <string name="feedProjectRepositoryAdded">%3$sالمشروع %2$s · أُضيف %1$s</string>

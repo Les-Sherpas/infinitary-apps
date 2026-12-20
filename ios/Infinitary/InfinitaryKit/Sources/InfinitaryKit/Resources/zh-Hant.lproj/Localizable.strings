@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "已完成 %1$@/%4$@ 個部分 · %2$@ 個已停止 · %3$@";
 "feedProjectCloned" = "%2$@專案 %1$@ · 已複製";
 "feedProjectCreated" = "%2$@專案 %1$@ · 已建立";
+"feedProjectFolderBack" = "專案的資料夾已恢復：位於 %1$@ 分支，沒有未提交的變更。";
+"feedProjectFolderUpToDate" = "專案的資料夾已是最新：位於 %1$@ 分支，沒有未提交的變更。";
 "feedProjectLinked" = "%2$@專案 %1$@ · 已連結";
 "feedProjectRemoved" = "%2$@專案 %1$@ · 已移除";
 "feedProjectRepositoryAdded" = "%3$@專案 %2$@ · 已加入 %1$@";

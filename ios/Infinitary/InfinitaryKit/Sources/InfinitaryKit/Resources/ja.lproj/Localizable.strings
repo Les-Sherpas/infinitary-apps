@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@ パート完了 · %2$@件停止 · %3$@";
 "feedProjectCloned" = "%2$@プロジェクト %1$@ · クローン済み";
 "feedProjectCreated" = "%2$@プロジェクト %1$@ · 作成済み";
+"feedProjectFolderBack" = "プロジェクトのフォルダが戻りました。%1$@ にあり、未コミットの変更はありません。";
+"feedProjectFolderUpToDate" = "プロジェクトのフォルダは最新です。%1$@ にあり、未コミットの変更はありません。";
 "feedProjectLinked" = "%2$@プロジェクト %1$@ · リンク済み";
 "feedProjectRemoved" = "%2$@プロジェクト %1$@ · 削除済み";
 "feedProjectRepositoryAdded" = "%3$@プロジェクト %2$@ · %1$@ を追加";

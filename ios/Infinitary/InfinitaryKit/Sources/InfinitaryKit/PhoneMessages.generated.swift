@@ -2218,6 +2218,8 @@ public enum PhoneMessages {
     public static func `feedProgramPartsStopped`(`done`: String, `stopped`: String, `title`: String, `total`: String) -> String { PhoneWords.format("feedProgramPartsStopped", [`done`, `stopped`, `title`, `total`]) }
     public static func `feedProjectCloned`(`name`: String, `who`: String) -> String { PhoneWords.format("feedProjectCloned", [`name`, `who`]) }
     public static func `feedProjectCreated`(`name`: String, `who`: String) -> String { PhoneWords.format("feedProjectCreated", [`name`, `who`]) }
+    public static func `feedProjectFolderBack`(`branch`: String) -> String { PhoneWords.format("feedProjectFolderBack", [`branch`]) }
+    public static func `feedProjectFolderUpToDate`(`branch`: String) -> String { PhoneWords.format("feedProjectFolderUpToDate", [`branch`]) }
     public static func `feedProjectLinked`(`name`: String, `who`: String) -> String { PhoneWords.format("feedProjectLinked", [`name`, `who`]) }
     public static func `feedProjectRemoved`(`name`: String, `who`: String) -> String { PhoneWords.format("feedProjectRemoved", [`name`, `who`]) }
     public static func `feedProjectRepositoryAdded`(`name`: String, `project`: String, `who`: String) -> String { PhoneWords.format("feedProjectRepositoryAdded", [`name`, `project`, `who`]) }
@@ -10693,6 +10695,8 @@ extension PhoneWords {
         "feedProgramPartsStopped": ["done", "stopped", "title", "total"],
         "feedProjectCloned": ["name", "who"],
         "feedProjectCreated": ["name", "who"],
+        "feedProjectFolderBack": ["branch"],
+        "feedProjectFolderUpToDate": ["branch"],
         "feedProjectLinked": ["name", "who"],
         "feedProjectRemoved": ["name", "who"],
         "feedProjectRepositoryAdded": ["name", "project", "who"],

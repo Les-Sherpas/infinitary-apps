@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@ parties terminées · %2$@ arrêtées · %3$@";
 "feedProjectCloned" = "%2$@Projet %1$@ · cloné";
 "feedProjectCreated" = "%2$@Projet %1$@ · créé";
+"feedProjectFolderBack" = "Le dossier du projet est de retour : sur %1$@, sans modifications non validées.";
+"feedProjectFolderUpToDate" = "Le dossier du projet est à jour : sur %1$@, sans modifications non validées.";
 "feedProjectLinked" = "%2$@Projet %1$@ · lié";
 "feedProjectRemoved" = "%2$@Projet %1$@ · retiré";
 "feedProjectRepositoryAdded" = "%3$@Projet %2$@ · %1$@ ajouté";

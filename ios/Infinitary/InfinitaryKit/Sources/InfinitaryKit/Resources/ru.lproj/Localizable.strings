@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "Готово частей: %1$@/%4$@ · остановлено: %2$@ · %3$@";
 "feedProjectCloned" = "%2$@Проект %1$@ · клонирован";
 "feedProjectCreated" = "%2$@Проект %1$@ · создан";
+"feedProjectFolderBack" = "Папка проекта вернулась: на ветке %1$@, без незафиксированных правок.";
+"feedProjectFolderUpToDate" = "Папка проекта актуальна: на ветке %1$@, без незафиксированных правок.";
 "feedProjectLinked" = "%2$@Проект %1$@ · подключён";
 "feedProjectRemoved" = "%2$@Проект %1$@ · удалён";
 "feedProjectRepositoryAdded" = "%3$@Проект %2$@ · добавлен репозиторий %1$@";

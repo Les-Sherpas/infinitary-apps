@@ -2661,6 +2661,8 @@
     <string name="feedProgramPartsStopped">Готово частей: %1$s/%4$s · остановлено: %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sПроект %1$s · клонирован</string>
     <string name="feedProjectCreated">%2$sПроект %1$s · создан</string>
+    <string name="feedProjectFolderBack">Папка проекта вернулась: на ветке %1$s, без незафиксированных правок.</string>
+    <string name="feedProjectFolderUpToDate">Папка проекта актуальна: на ветке %1$s, без незафиксированных правок.</string>
     <string name="feedProjectLinked">%2$sПроект %1$s · подключён</string>
     <string name="feedProjectRemoved">%2$sПроект %1$s · удалён</string>
     <string name="feedProjectRepositoryAdded">%3$sПроект %2$s · добавлен репозиторий %1$s</string>

@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "اكتمل %1$@/%4$@ من الأجزاء · توقف %2$@ · %3$@";
 "feedProjectCloned" = "%2$@المشروع %1$@ · استُنسخ";
 "feedProjectCreated" = "%2$@المشروع %1$@ · أُنشئ";
+"feedProjectFolderBack" = "عاد مجلد المشروع: على الفرع %1$@، بلا تعديلات غير مودَعة.";
+"feedProjectFolderUpToDate" = "مجلد المشروع محدَّث: على الفرع %1$@، بلا تعديلات غير مودَعة.";
 "feedProjectLinked" = "%2$@المشروع %1$@ · رُبط";
 "feedProjectRemoved" = "%2$@المشروع %1$@ · أُزيل";
 "feedProjectRepositoryAdded" = "%3$@المشروع %2$@ · أُضيف %1$@";
