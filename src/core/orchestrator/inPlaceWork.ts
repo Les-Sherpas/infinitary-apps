@@ -117,8 +117,7 @@ export class InPlaceWork {
       repair = this.fileRepairFor(
         repo,
         { cause: "missing", noticed, ...(by?.key ? { after: by.key } : {}) },
-        // i18n-exempt: served to the repair's crewmate
-        `The folder ${repo.path} is now missing: bring it back instead. Find out why it is missing, and ${repo.origin ? "clone it again into the same path only if it was deleted; otherwise ask the captain on a card" : "ask the captain on a card what to do: this project is kept only on this computer, so there is nothing to clone it from"}.`,
+        `The folder ${repo.path} is now missing: bring it back instead. Find out why it is missing, and clone it again into the same path only if it was deleted and the project has an address where it lives; otherwise ask the captain on a card.`,
       );
     } catch (caught) {
       console.warn("[crew] the folder repair could not be filed:", caught);
