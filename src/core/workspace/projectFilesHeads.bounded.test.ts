@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { spawn } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { WorkspaceService } from "./workspaceService";
@@ -217,16 +217,27 @@ function moveText(from: State, to: State): string {
   return said.join(", ");
 }
 
-/** Runs git without holding the worker, so the other start states' looks go on meanwhile. */
+/**
+ * Runs git without holding the worker, so the other start states' looks go on meanwhile.
+ * Only a git given input gets a stdin pipe: on Linux, ending a pipe after a git that never read it
+ * exited throws EPIPE outside any test.
+ */
 function run(dir: string, args: string[], input?: string): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = execFile(
+    const child = spawn(
       "git",
       ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
-      { encoding: "utf8" },
-      (error, stdout) => (error ? reject(error) : resolve(stdout.trim())),
+      { stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"] },
     );
-    child.stdin?.end(input ?? "");
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk: string) => (stdout += chunk));
+    child.stderr.setEncoding("utf8").on("data", (chunk: string) => (stderr += chunk));
+    child.on("error", reject);
+    child.on("close", (code) =>
+      code === 0 ? resolve(stdout.trim()) : reject(new Error(`git ${args[0]} exited ${code}: ${stderr}`)),
+    );
+    child.stdin?.end(input);
   });
 }
 
