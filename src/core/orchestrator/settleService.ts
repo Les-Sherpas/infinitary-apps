@@ -59,6 +59,7 @@ import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
  * back on request is not queued: nothing starts it until someone does.
  */
 export function describeStatus(record: TaskRecord): string {
+  // i18n-exempt: served to the first mate's tools and model, never shown to a person
   if (record.status === "open") return failedStartOf(record) ? "could not start" : "queued";
   if (record.status === "active") return record.activity ?? "active";
   return record.closedReason ?? record.status;
