@@ -16,7 +16,9 @@ import { emptyService, service } from "../../../tests/helpers/workspaceServices"
 import { captureLoginPath, resetLoginPathForTests } from "../hostEnv";
 import { writeLoginShellStub } from "../loginShellStub";
 import { appPathsFor } from "../paths";
+import * as gitCommands from "./git";
 import { git } from "./git";
+import { checkLocalMergeTree, LocalMergeConflict } from "./localLand";
 import { branchNameRefusal, nameTaskBranch, taskBranchStem } from "./taskBranches";
 import { keptRefFor, WorkspaceService } from "./workspaceService";
 
@@ -1157,6 +1159,39 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
     expect(outcome.outcome).toBe("kept");
     expect(await workspace.branchHead(repo, task.branch)).not.toBeNull();
   });
+});
+
+// #1316: an older system Git cannot read an advisory merge tree. Its usage
+// error must not prevent an offer, but a real conflict must still stop one.
+it("skips a fast-forward read and tolerates only unsupported merge-tree usage", async () => {
+  const { workspace } = await service();
+  const { repoDir, cwd } = await workspace.createTaskWorktree("meter129");
+  const base = await git(repoDir, ["rev-parse", "main"]);
+  for (const [dir, words] of [
+    [cwd, "Task meter"],
+    [repoDir, "Main meter"],
+  ] as const) {
+    writeFileSync(join(dir, "README.md"), words);
+    await git(dir, ["commit", "-am", words]);
+  }
+  const head = await git(cwd, ["rev-parse", "HEAD"]);
+  const target = await git(repoDir, ["rev-parse", "main"]);
+  const run = git;
+  const commands = vi.spyOn(gitCommands, "git").mockImplementation((dir, args, options) =>
+    // An unknown option gets exit 129 through the real Git process adapter.
+    run(dir, args[0] === "merge-tree" ? [...args, "--unsupported-option"] : args, options),
+  );
+  try {
+    await checkLocalMergeTree(repoDir, "main", base, head);
+    expect(commands.mock.calls.some(([, args]) => args[0] === "merge-tree")).toBe(false);
+    await expect(checkLocalMergeTree(repoDir, "main", target, head)).resolves.toBeUndefined();
+    expect(commands.mock.calls.some(([, args]) => args[0] === "merge-tree")).toBe(true);
+  } finally {
+    commands.mockRestore();
+  }
+  await expect(checkLocalMergeTree(repoDir, "main", target, head)).rejects.toBeInstanceOf(
+    LocalMergeConflict,
+  );
 });
 
 // INF-14971: each land names the commits it brought onto the default
