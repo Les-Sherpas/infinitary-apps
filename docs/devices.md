@@ -1238,6 +1238,7 @@ A hand-over by a version before `carryNamed` left those objects in the clone it 
 So once after each hand-over, at the first mate's next start and in the background, the first mate looks at every copy in `work/worktrees/` and brings what its index and history log name and its project lacks from the clones in `moved-away/<move>/work/repos/` and those still in `work/repos/` (`repairHandedOver`, `src/core/homeMove/handOverRepair.ts`).
 It writes nothing in a copy or its index, and notes the look in `moved-away/<move>/copies-checked.json`; one that could not read a copy or a clone it needed is taken again at the next start.
 Nothing in the app clears `moved-away/`; where a person deleted the clone first, what only it held is gone, and git's cleanup in the project finishes again once that task's copy is removed.
+The files command refuses the sign-ins and keys set aside there as it refuses them in their own places (`docs/files.md`, "What is refused").
 
 ### The computer it leaves
 
