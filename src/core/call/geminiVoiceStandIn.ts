@@ -28,9 +28,17 @@ export type GeminiStandInSession = {
   closed?: number;
 };
 
+/**
+ * How the stand-in closes each session, as Google closed sessions on its own
+ * address: at the setup, as on a model that refuses the setup's fields, or
+ * at the first message after it, as on a model that takes no typed note.
+ */
+export type GeminiStandInClose = { at: "setup" | "message"; code: number; reason: string };
+
 export class GeminiVoiceStandIn {
   readonly sessions: GeminiStandInSession[] = [];
   sessionMs = GEMINI_SESSION_MS;
+  closes: GeminiStandInClose | undefined;
   private server: WebSocketServer | undefined;
 
   async start(): Promise<string> {
@@ -58,12 +66,18 @@ export class GeminiVoiceStandIn {
     socket.on("message", (data) => {
       if (session) {
         session.heard += 1;
+        if (this.closes?.at === "message" && session.heard === 1)
+          socket.close(this.closes.code, this.closes.reason);
         return;
       }
       const message = JSON.parse(data.toString()) as { setup?: Record<string, unknown> };
       if (!message.setup) return;
       session = { setup: message.setup, heard: 0 };
       this.sessions.push(session);
+      if (this.closes?.at === "setup") {
+        socket.close(this.closes.code, this.closes.reason);
+        return;
+      }
       if (!message.setup.contextWindowCompression)
         ends = setTimeout(
           // i18n-exempt: Google's close reason, which the app never shows
