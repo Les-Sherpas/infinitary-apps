@@ -21,7 +21,7 @@ describe("the first mate's start of a change its crew stopped", () => {
   const why = "CONTRIBUTING.md says a release workflow change waits for a maintainer";
   const until = "a maintainer replies on the change";
 
-  function stopped(owner?: "outside" | "captain") {
+  function stopped(owner?: "outside" | "captain" | "firstmate") {
     const f = setup({ silent: true });
     seedTask(f.tasks, {
       id: "change",
@@ -69,6 +69,18 @@ describe("the first mate's start of a change its crew stopped", () => {
     expect(text).toContain(
       "if neither holds, leave it waiting, since its stop said someone outside the captain and crew ends the wait; when another task's close ends it, link it with link_tasks blocks from that task.",
     );
+    expect(text).not.toContain("ask the captain");
+  });
+
+  // Review finding F10: no one else ends a wait the first mate owns, so its refusal names the first mate's own move.
+  it("refuses with the first mate's own move when the stop said the first mate ends the wait", async () => {
+    const f = stopped("firstmate");
+    await wakeTurn(f);
+    const text = await f.startNow();
+    expect(text).toContain(
+      "if neither holds, its stop said you end the wait: do what it waits until, then start it with reason naming what you did.",
+    );
+    expect(text).not.toContain("leave it waiting");
     expect(text).not.toContain("ask the captain");
   });
 

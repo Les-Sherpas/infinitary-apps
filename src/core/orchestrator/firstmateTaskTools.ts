@@ -57,9 +57,8 @@ export type FirstmateTaskToolsHost = {
 
 /** Who a crew stop said ends its wait, for the words of a refused start. */
 // i18n-exempt: served to the first mate's start tool, never shown to a person
-const STOP_OWNER_WORDS: Record<Exclude<CrewStopOwner, "captain">, string> = {
+const STOP_OWNER_WORDS: Record<Exclude<CrewStopOwner, "captain" | "firstmate">, string> = {
   task: "other work",
-  firstmate: "you",
   outside: "someone outside the captain and crew",
 };
 
@@ -157,7 +156,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
     const otherwise =
       stop.owner === undefined || stop.owner === "captain"
         ? "ask the captain on one card"
-        : `leave it waiting, since its stop said ${STOP_OWNER_WORDS[stop.owner]} ends the wait; when another task's close ends it, link it with ${seatTool("link_tasks")} blocks from that task`;
+        : stop.owner === "firstmate"
+          ? "its stop said you end the wait: do what it waits until, then start it with reason naming what you did"
+          : `leave it waiting, since its stop said ${STOP_OWNER_WORDS[stop.owner]} ends the wait; when another task's close ends it, link it with ${seatTool("link_tasks")} blocks from that task`;
     return {
       refused: `Not started: ${record.key || record.id} waits in the backlog on a stop ${who} declared: "${stop.why}", until ${stop.until}. Start it on the captain's words (this turn's, or cited with from), or pass reason naming how that wait cleared; if neither holds, ${otherwise}.`,
     };
