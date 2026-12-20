@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shellBrowserSchema } from "./cards";
 import * as m from "./i18n/messages.generated";
 import { GROK_PROVIDER_ID } from "./providers";
 import { VOICE_MOVES } from "./voiceMoves";
@@ -283,6 +284,28 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
     moveId: z.string().min(1).max(128),
     move: z.enum(VOICE_MOVES),
     card: z.string().max(200).optional(),
+  }),
+  /**
+   * The button a call's voice got ready on the card in front, which waits for
+   * the captain's yes to its read-back (docs/live-voice.md, "Buttons held for
+   * the click"): the window lights it, and `cardId` null puts the light out.
+   * Only a window whose connection lists `call-voice-held-presses` hears one.
+   */
+  z.strictObject({
+    kind: z.literal("armed"),
+    callId: z.string(),
+    cardId: z.string().min(1).max(128).nullable(),
+    actionId: z.string().min(1).max(128).optional(),
+  }),
+  /**
+   * A browser hand-off the voice pressed after the captain's yes: the window
+   * opens the task's browser view as the button's click would. Only a window
+   * whose connection lists `call-voice-held-presses` hears one.
+   */
+  z.strictObject({
+    kind: z.literal("browser"),
+    callId: z.string(),
+    browser: shellBrowserSchema,
   }),
 ]);
 export type CallLive = z.infer<typeof callLiveSchema>;
