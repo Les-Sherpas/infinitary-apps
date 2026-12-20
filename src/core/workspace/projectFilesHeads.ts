@@ -16,6 +16,7 @@ const ORIGIN = "refs/remotes/origin/";
  */
 export function defaultBranchRefs(repoDir: string, name?: string): Promise<string> {
   const names = new Set([...FALLBACK_NAMES, ...(name ? [name] : [])]);
+  // i18n-exempt: git's own format fields, read only by `listedName`
   return git(repoDir, [
     "for-each-ref",
     "--format=%(refname) %(objectname) %(symref)",
@@ -108,7 +109,7 @@ export class ProjectFilesHeads {
     // points, since a move to a branch origin lacks drops its line.
     const seen =
       originHead !== undefined
-        ? `${refs}\norigin HEAD file: ${originHead}`
+        ? `${refs}\n\n${originHead}`
         : refs.split("\n").some((line) => line.startsWith(`${ORIGIN}HEAD `))
           ? refs
           : undefined;
