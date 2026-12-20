@@ -6497,6 +6497,11 @@ public enum PhoneMessages {
     public static func `settingsPolicyUnknownValuesDescription`(`values`: String) -> String { PhoneWords.format("settingsPolicyUnknownValuesDescription", [`values`]) }
     public static func `settingsPolicyUnreadable`() -> String { PhoneWords.format("settingsPolicyUnreadable", []) }
     public static func `settingsPolicyUnreadableDescription`() -> String { PhoneWords.format("settingsPolicyUnreadableDescription", []) }
+    public static func `settingsPolicyUnreadableNoAnswer`() -> String { PhoneWords.format("settingsPolicyUnreadableNoAnswer", []) }
+    public static func `settingsPolicyUnreadableNotPolicy`() -> String { PhoneWords.format("settingsPolicyUnreadableNotPolicy", []) }
+    public static func `settingsPolicyUnreadableNotPolicyKey`(`key`: String) -> String { PhoneWords.format("settingsPolicyUnreadableNotPolicyKey", [`key`]) }
+    public static func `settingsPolicyUnreadableRefused`() -> String { PhoneWords.format("settingsPolicyUnreadableRefused", []) }
+    public static func `settingsPolicyUnreadableSince`(`when`: String) -> String { PhoneWords.format("settingsPolicyUnreadableSince", [`when`]) }
     public static func `settingsPolicyUpdateChannel`() -> String { PhoneWords.format("settingsPolicyUpdateChannel", []) }
     public static func `settingsPolicyUpdateChannelAlpha`() -> String { PhoneWords.format("settingsPolicyUpdateChannelAlpha", []) }
     public static func `settingsPolicyUpdateChannelStable`() -> String { PhoneWords.format("settingsPolicyUpdateChannelStable", []) }
@@ -14881,6 +14886,11 @@ extension PhoneWords {
         "settingsPolicyUnknownValuesDescription": ["values"],
         "settingsPolicyUnreadable": [],
         "settingsPolicyUnreadableDescription": [],
+        "settingsPolicyUnreadableNoAnswer": [],
+        "settingsPolicyUnreadableNotPolicy": [],
+        "settingsPolicyUnreadableNotPolicyKey": ["key"],
+        "settingsPolicyUnreadableRefused": [],
+        "settingsPolicyUnreadableSince": ["when"],
         "settingsPolicyUpdateChannel": [],
         "settingsPolicyUpdateChannelAlpha": [],
         "settingsPolicyUpdateChannelStable": [],

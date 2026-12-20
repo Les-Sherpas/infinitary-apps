@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@. Ta wersja Infinitary niczego w związku z nimi nie dopuszcza ani nie blokuje.";
 "settingsPolicyUnreadable" = "Zasady, których nie udało się odczytać";
 "settingsPolicyUnreadableDescription" = "Infinitary nie może ich odczytać, więc do czasu, aż to się uda, wszystkie pozostałe ustawienia powyżej są wyłączone, nie uruchamia się żaden serwer MCP, załoga pracuje tylko w trybie „Najpierw pytaj”, a aktualizacje obejmują wyłącznie wydania stabilne.";
+"settingsPolicyUnreadableNoAnswer" = "Komputer nie odpowiedział w ciągu 10 sekund, gdy Infinitary o nie poprosił.";
+"settingsPolicyUnreadableNotPolicy" = "To nie są zasady, które Infinitary potrafi odczytać.";
+"settingsPolicyUnreadableNotPolicyKey" = "Ich wartość %1$@ nie jest taką, którą Infinitary potrafi odczytać.";
+"settingsPolicyUnreadableRefused" = "Komputer nie pozwolił Infinitary ich odczytać.";
+"settingsPolicyUnreadableSince" = "Nieczytelne od %1$@.";
 "settingsPolicyUpdateChannel" = "Kanał aktualizacji";
 "settingsPolicyUpdateChannelAlpha" = "Ten komputer aktualizuje się także do wczesnych wydań.";
 "settingsPolicyUpdateChannelStable" = "Ten komputer aktualizuje się tylko do wydań stabilnych i czeka na następne, zamiast wracać do starszej wersji.";

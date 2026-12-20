@@ -93,6 +93,7 @@ import { crewApprovals } from "./policy/crewApprovals";
 import { startLocalYes } from "./policy/localYesWiring";
 import { createManagedPolicy, type ManagedPolicyOwner } from "./policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "./policy/policyAddress";
+import { policyChangeRecordPath } from "./policy/policyChangeRecord";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
 import { listPanelFolders } from "./projectFiles/panelFolders";
 import { listRunbookFolders } from "./projectFiles/runbookFolders";
@@ -188,6 +189,7 @@ export async function createServices(
     options.policy ??
     (await createManagedPolicy({
       standIns,
+      changes: policyChangeRecordPath(paths.userData),
       address: {
         folder: join(paths.userData, POLICY_ADDRESS_FOLDER),
         userAgent: policyUserAgent(host.app.version),

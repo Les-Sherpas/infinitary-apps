@@ -7455,6 +7455,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Esta versão do Infinitary não permite nem bloqueia nada por eles.</string>
     <string name="settingsPolicyUnreadable">Política que não pôde ser lida</string>
     <string name="settingsPolicyUnreadableDescription">O Infinitary não conseguiu lê-la, então cada outro ajuste acima fica desativado, nenhum servidor MCP inicia, a tripulação só trabalha em “Perguntar antes” e as atualizações ficam nas versões estáveis, até que consiga.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">O computador não respondeu em 10 segundos quando o Infinitary a pediu.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">Não é uma política que o Infinitary consiga ler.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">O valor %1$s dela não é um que o Infinitary consiga ler.</string>
+    <string name="settingsPolicyUnreadableRefused">O computador não deixou o Infinitary lê-la.</string>
+    <string name="settingsPolicyUnreadableSince">Ilegível desde %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Canal de atualização</string>
     <string name="settingsPolicyUpdateChannelAlpha">Este computador também atualiza para versões iniciais.</string>
     <string name="settingsPolicyUpdateChannelStable">Este computador só atualiza para versões estáveis e espera a próxima em vez de voltar para uma versão mais antiga.</string>

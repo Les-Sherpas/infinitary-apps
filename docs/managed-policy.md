@@ -109,6 +109,16 @@ A `reg` that could not start counts as refused, but one stopped at its 10-second
 A hive with no `SOFTWARE\Policies` key has no source; `reg` cannot list it, so PowerShell answers that, and any other error it meets stays unreadable.
 Every program runs with the environment `hostEnv()` gives, and every source is read side by side.
 
+An unreadable source says why (`problem`, `src/shared/managedPolicy.ts`): `no-answer` when every program asked for it was stopped at its 10-second limit (`reg` and Windows PowerShell for a registry key, `plutil` for a profile), `refused` when a program refused or could not start or a file or folder may not be opened, and `not-policy` when it is not JSON, a known key holds a value of the wrong kind or a list is past its caps, with the first key at fault where there is one (`problemKey`).
+A profile `plutil` opens but cannot convert is `not-policy`.
+The owner stamps each unreadable source with when it turned unreadable (`unreadableSince`), kept across reads while it stays unreadable; the stamp lives in memory, so it restarts with the app.
+An older computer's source carries none of these, and an older side reads a newer one's as before (`src/shared/contract-changes/policy-read-reason.md`).
+
+Each computer keeps `logs/policy-changes.jsonl` in its data folder, newest 1,000 lines, never sent (`src/core/policy/policyChangeRecord.ts`, `docs/sharing.md`, "What the app reads and never sends").
+It gets one line each time a source's state or reason changes, and one for each source the first read of a run finds: when, the source's location and kind, from and to (`start`, `absent`, `read` or `unreadable`), the reason, and each program the read started, with its outcome and milliseconds.
+It holds no policy value.
+Only the owner that keeps the data folder's policy address copies writes it, so each data folder has one writer, on the home and on every computer that runs work; an owner that only loads them, such as an update command's, writes nothing.
+
 On Windows, `C:\ProgramData\Infinitary` is always read; when `ProgramData` names another folder, that folder's `Infinitary` is read beside it, so a changed environment can only add a source.
 `C:\ProgramData` lets every account make a folder in it, and the account that makes a folder owns it and can delete what is put there, so the administrator creates `Infinitary` and its `managed-policy.d` themselves, with standard users allowed only to read.
 
@@ -445,6 +455,7 @@ Settings > General shows a Set by your organization section only on a computer s
 While `disableBrowser` is on too, the Built-in browser engine row says the crew opens no browser at all, since that key wins, so it never offers an installed Chrome or Edge beside a Task browsers row that reads Off.
 The A yes on this computer row says a yes is required, and while a yes stands, a Yeses given on this computer row lists each with when it ends, beside End every yes.
 An unreadable source, a source with unknown keys, a source with unknown list items and a source with unknown choices each get a row naming the source.
+The Policy that could not be read row also says why - no answer within 10 seconds, a refusal, or not a policy the app can read, naming the key at fault - and since when, for a source whose computer says so.
 Where the organization's managed Claude Code settings name a collector the app can send to, the section shows on that computer too, with a row naming its host as where usage and error reports go (`usage.reporting`'s `managed`; `docs/usage-report.md`, "Errors, the heartbeat and kept batches").
 Each policy address gets a row naming the address, the serial of the last copy accepted and when it last answered, marked Applied or Unreadable, and while it is unreadable, why.
 The rows have no switch; nothing a person does in the app changes them.

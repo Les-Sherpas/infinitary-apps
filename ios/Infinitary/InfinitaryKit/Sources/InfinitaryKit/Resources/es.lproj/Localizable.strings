@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@. Esta versión de Infinitary no permite ni bloquea nada por ellos.";
 "settingsPolicyUnreadable" = "Directiva que no se pudo leer";
 "settingsPolicyUnreadableDescription" = "Infinitary no pudo leerla, así que cada otro ajuste de arriba sigue desactivado, no se inicia ningún servidor MCP, la tripulación solo trabaja en «Preguntar antes» y las actualizaciones siguen en versiones estables, hasta que pueda.";
+"settingsPolicyUnreadableNoAnswer" = "El equipo no respondió en 10 segundos cuando Infinitary la pidió.";
+"settingsPolicyUnreadableNotPolicy" = "No es una directiva que Infinitary pueda leer.";
+"settingsPolicyUnreadableNotPolicyKey" = "Su valor %1$@ no es uno que Infinitary pueda leer.";
+"settingsPolicyUnreadableRefused" = "El equipo no dejó que Infinitary la leyera.";
+"settingsPolicyUnreadableSince" = "Ilegible desde %1$@.";
 "settingsPolicyUpdateChannel" = "Canal de actualizaciones";
 "settingsPolicyUpdateChannelAlpha" = "Esta computadora también se actualiza a versiones tempranas.";
 "settingsPolicyUpdateChannelStable" = "Esta computadora solo se actualiza a versiones estables, y espera a la siguiente en lugar de volver a una versión anterior.";

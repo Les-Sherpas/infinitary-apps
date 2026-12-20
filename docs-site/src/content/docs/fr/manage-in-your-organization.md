@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "0b5335b5ec2b7cf1"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -510,6 +510,7 @@ Pour un déploiement par étapes, donnez à chaque groupe d’ordinateurs un pro
 Réglages → **Général** affiche **Défini par votre organisation**, uniquement sur un ordinateur que vous gérez, avec une ligne pour chaque clé que vous fixez et l’endroit d’où elle vient.
 Rien n’y peut être modifié dans l’app.
 Un endroit illisible, ainsi que les clés ou valeurs que cette version ne connaît pas, ont chacun leur propre ligne.
+La ligne d’un endroit illisible indique aussi pourquoi, par exemple aucune réponse en 10 secondes ou une clé dont la valeur n’a pas le bon type, et depuis quand.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Infinitary et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="Réglages, Général, avec Défini par votre organisation entre Réinitialiser Infinitary et Partage : Navigateurs des tâches et Connexions depuis d’autres appareils affichent tous deux Désactivé, depuis le profil de configuration." width="984" height="492" />

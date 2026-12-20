@@ -6975,6 +6975,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s。此版本的 Infinitary 不会因它们允许或阻止任何内容。</string>
     <string name="settingsPolicyUnreadable">无法读取的策略</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary 无法读取它，所以在能读取之前，上面的其他每项设置都保持关闭，不会启动任何 MCP 服务器，船员只在“先询问”下工作，更新保持在稳定版。</string>
+    <string name="settingsPolicyUnreadableNoAnswer">Infinitary 请求读取时，电脑在 10 秒内没有回应。</string>
+    <string name="settingsPolicyUnreadableNotPolicy">它不是 Infinitary 能读取的策略。</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">它的 %1$s 值不是 Infinitary 能读取的值。</string>
+    <string name="settingsPolicyUnreadableRefused">电脑拒绝让 Infinitary 读取它。</string>
+    <string name="settingsPolicyUnreadableSince">自 %1$s 起无法读取。</string>
     <string name="settingsPolicyUpdateChannel">更新渠道</string>
     <string name="settingsPolicyUpdateChannelAlpha">这台电脑也会更新到早期版本。</string>
     <string name="settingsPolicyUpdateChannelStable">这台电脑只更新到稳定版，并等待下一个稳定版，而不会退回到更旧的版本。</string>

@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@。このバージョンの Infinitary はこれらについて何も許可もブロックもしません。";
 "settingsPolicyUnreadable" = "読み取れなかったポリシー";
 "settingsPolicyUnreadableDescription" = "Infinitary はこれを読み取れませんでした。読み取れるようになるまで、上のほかの設定はすべてオフのまま、MCP サーバーは起動せず、乗組員は「先に確認」でのみ動き、アップデートは安定版に限られたままです。";
+"settingsPolicyUnreadableNoAnswer" = "Infinitary が問い合わせたとき、コンピューターは 10 秒以内に応答しませんでした。";
+"settingsPolicyUnreadableNotPolicy" = "Infinitary が読み取れるポリシーではありません。";
+"settingsPolicyUnreadableNotPolicyKey" = "%1$@ の値が Infinitary の読み取れる値ではありません。";
+"settingsPolicyUnreadableRefused" = "コンピューターが Infinitary による読み取りを拒否しました。";
+"settingsPolicyUnreadableSince" = "%1$@ から読み取れていません。";
 "settingsPolicyUpdateChannel" = "アップデートチャンネル";
 "settingsPolicyUpdateChannelAlpha" = "このコンピューターは早期リリースにもアップデートします。";
 "settingsPolicyUpdateChannelStable" = "このコンピューターは安定版にのみアップデートし、古いバージョンに戻らず次の安定版を待ちます。";

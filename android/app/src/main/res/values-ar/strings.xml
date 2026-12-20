@@ -8175,6 +8175,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. لا يسمح هذا الإصدار من Infinitary بشيء ولا يحظر شيئًا بسببها.</string>
     <string name="settingsPolicyUnreadable">سياسة تعذّرت قراءتها</string>
     <string name="settingsPolicyUnreadableDescription">تعذّر على Infinitary قراءتها، لذا يبقى كل إعداد آخر أعلاه متوقفًا، ولا يبدأ أي خادم MCP، ولا يعمل الطاقم إلا وفق «السؤال أولًا»، وتبقى التحديثات على الإصدارات المستقرة، حتى يتمكن من قراءتها.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">لم يُجب الكمبيوتر خلال 10 ثوانٍ عندما طلبها Infinitary.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">ليست سياسة يستطيع Infinitary قراءتها.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">قيمتها %1$s ليست قيمة يستطيع Infinitary قراءتها.</string>
+    <string name="settingsPolicyUnreadableRefused">رفض الكمبيوتر أن يقرأها Infinitary.</string>
+    <string name="settingsPolicyUnreadableSince">تتعذّر قراءتها منذ %1$s.</string>
     <string name="settingsPolicyUpdateChannel">قناة التحديث</string>
     <string name="settingsPolicyUpdateChannelAlpha">يُحدَّث هذا الحاسوب إلى الإصدارات المبكرة أيضًا.</string>
     <string name="settingsPolicyUpdateChannelStable">لا يُحدَّث هذا الحاسوب إلا إلى الإصدارات المستقرة، وينتظر الإصدار التالي بدل العودة إلى إصدار أقدم.</string>

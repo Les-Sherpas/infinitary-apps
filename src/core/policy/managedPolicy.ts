@@ -16,6 +16,12 @@ import {
   sameConfig,
 } from "./policyAddress";
 import {
+  type PolicyChangeLine,
+  PolicyChangeRecord,
+  type PolicyChangeState,
+  type PolicyProgramRun,
+} from "./policyChangeRecord";
+import {
   isFolder,
   type PolicyAddressConfig,
   type PolicyIo,
@@ -36,6 +42,54 @@ export const POLICY_POLL_MS = 30_000;
 const SETTLE_MS = 200;
 
 type Listener = (policy: ManagedPolicy) => void;
+
+/** A reader's programs as they ran, gathered until the owner takes the read that started them. */
+type WatchedIo = { io: PolicyIo; runs: PolicyProgramRun[] };
+
+/**
+ * One watch per reader, so the first read before the owner exists and every
+ * later read go through the same `PolicyIo`, which `readRegistryKey`
+ * remembers a refusing `reg` by.
+ */
+const watchedIos = new WeakMap<PolicyIo, WatchedIo>();
+
+function watchedIo(io: PolicyIo, now: () => number): WatchedIo {
+  const held = watchedIos.get(io);
+  if (held) return held;
+  const runs: PolicyProgramRun[] = [];
+  const program = (file: string): PolicyProgramRun["program"] =>
+    file === io.reg
+      ? "reg"
+      : file === io.powershell
+        ? "powershell"
+        : file === io.plutil
+          ? "plutil"
+          : "other";
+  const watched: WatchedIo = {
+    runs,
+    io: {
+      ...io,
+      run: async (file, args) => {
+        const started = now();
+        const answer = await io.run(file, args);
+        const ms = Math.max(0, Math.round(now() - started));
+        // runProgram answers -1 for a program that never ran or was stopped.
+        if (answer.timedOut) runs.push({ program: program(file), outcome: "no-answer", ms });
+        else if (answer.code === 0) runs.push({ program: program(file), outcome: "answered", ms });
+        else if (answer.code < 0) runs.push({ program: program(file), outcome: "not-started", ms });
+        else runs.push({ program: program(file), outcome: "exited", code: answer.code, ms });
+        return answer;
+      },
+    },
+  };
+  watchedIos.set(io, watched);
+  watchedIos.set(watched.io, watched);
+  return watched;
+}
+
+/** A source's place, the same across reads. */
+const placeOf = (source: Pick<PolicySource, "kind" | "location">) =>
+  `${source.kind} ${source.location}`;
 
 /** How a policy address is read: where its copy is kept, as whom, and through what. */
 export type PolicyAddressOptions = {
@@ -71,15 +125,82 @@ export class ManagedPolicyOwner {
   private stopped = false;
   private keeping: boolean;
   private readonly pendingCopies = new Set<Promise<void>>();
+  private readonly watched: WatchedIo;
+  /** Whether a read has been taken yet in this run, so the first one's lines say `start`. */
+  private taken = false;
+  private readonly changes: PolicyChangeRecord | undefined;
 
   constructor(
     private readonly places: PolicyPlaces,
-    private readonly io: PolicyIo,
+    io: PolicyIo,
     first: ManagedPolicy,
     private readonly addressOptions: PolicyAddressOptions = { userAgent: "Infinitary" },
+    /** Where each change of a source is kept (`policyChangeRecordPath`); none keeps nothing. */
+    changesPath?: string,
   ) {
     this.policy = first;
     this.keeping = !addressOptions.loadOnly;
+    this.watched = watchedIo(io, addressOptions.now ?? Date.now);
+    this.changes = changesPath ? new PolicyChangeRecord(changesPath) : undefined;
+  }
+
+  private get io(): PolicyIo {
+    return this.watched.io;
+  }
+
+  /**
+   * Stamps each unreadable source with when it turned unreadable, kept
+   * across reads while it stays so, and, on the owner that keeps this data
+   * folder's files, writes one line for each source whose state or problem
+   * moved, with the programs the read started.
+   */
+  private async note(sources: PolicySource[]): Promise<PolicySource[]> {
+    const now = this.addressOptions.now ?? Date.now;
+    const at = new Date(now()).toISOString();
+    const before = new Map(this.local.map((source) => [placeOf(source), source]));
+    const stamped = sources.map((source) => {
+      if (source.state !== "unreadable") return source;
+      const held = before.get(placeOf(source));
+      const since =
+        held?.state === "unreadable" && held.unreadableSince ? held.unreadableSince : at;
+      return { ...source, unreadableSince: since };
+    });
+    const programs = this.watched.runs.splice(0);
+    const first = !this.taken;
+    this.taken = true;
+    if (!this.changes || !this.keeping || this.stopped) return stamped;
+    const lines: PolicyChangeLine[] = [];
+    const line = (
+      source: PolicySource,
+      from: PolicyChangeState,
+      to: PolicyChangeLine["to"],
+    ): PolicyChangeLine => ({
+      at,
+      location: source.location,
+      kind: source.kind,
+      from,
+      to,
+      ...(to === "unreadable" && source.problem ? { problem: source.problem } : {}),
+      ...(to === "unreadable" && source.problemKey ? { problemKey: source.problemKey } : {}),
+      programs,
+    });
+    for (const source of stamped) {
+      const held = before.get(placeOf(source));
+      const from: PolicyChangeState = first ? "start" : (held?.state ?? "absent");
+      const moved =
+        from !== source.state ||
+        (source.state === "unreadable" &&
+          (held?.problem !== source.problem || held?.problemKey !== source.problemKey));
+      if (moved) lines.push(line(source, from, source.state));
+    }
+    if (!first) {
+      const present = new Set(stamped.map(placeOf));
+      for (const held of this.local)
+        if (!present.has(placeOf(held))) lines.push(line(held, held.state, "absent"));
+    }
+    // Awaited so a read's lines are on disk before the read is published.
+    for (const each of lines) await this.changes.append(each);
+    return stamped;
   }
 
   /**
@@ -89,7 +210,7 @@ export class ManagedPolicyOwner {
    * still holds - and unreadable after that until its answer comes.
    */
   async take(sources: PolicySource[], addresses: readonly PolicyAddressConfig[]): Promise<void> {
-    this.local = sources;
+    this.local = await this.note(sources);
     const kept: PolicyAddressReader[] = [];
     const opened: PolicyAddressReader[] = [];
     for (const config of addresses) {
@@ -293,6 +414,11 @@ export type ManagedPolicyOptions = {
   address?: PolicyAddressOptions;
   /** The system's readers; a test stands in for `reg.exe` here. */
   io?: PolicyIo;
+  /**
+   * Where each change of a source is kept (`policyChangeRecordPath` of the
+   * data folder); only an owner that keeps the data folder's files writes it.
+   */
+  changes?: string;
   platform?: NodeJS.Platform;
   env?: NodeJS.ProcessEnv;
 };
@@ -323,8 +449,15 @@ export async function createManagedPolicy(
   options: ManagedPolicyOptions,
 ): Promise<ManagedPolicyOwner> {
   const { places, io } = readers(options);
-  const { sources, addresses } = await readLocalPolicy(places, io);
-  const owner = new ManagedPolicyOwner(places, io, policyOf(sources), options.address);
+  const watched = watchedIo(io, options.address?.now ?? Date.now);
+  const { sources, addresses } = await readLocalPolicy(places, watched.io);
+  const owner = new ManagedPolicyOwner(
+    places,
+    io,
+    policyOf(sources),
+    options.address,
+    options.changes,
+  );
   await owner.take(sources, addresses);
   owner.recompute();
   owner.start();
