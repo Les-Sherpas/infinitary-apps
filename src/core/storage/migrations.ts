@@ -1786,4 +1786,9 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
   // own comment says what and how to undo it.
   addTaskStays,
+  // The call's turn a spoken message was said in (docs/live-voice.md,
+  // "Turns"): null on every existing row, which reads as no turn, as a
+  // message saved before turns were kept. `AskStore` is the only writer; no
+  // published view reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "captain_asks", "call_turn", "TEXT"),
 ];
