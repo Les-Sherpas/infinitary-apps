@@ -67,6 +67,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "device-address",
   "home-update",
   "policy-address",
+  "policy-held",
   "policy-local-yes",
   "policy-reporting",
   "policy-unknown",
