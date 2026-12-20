@@ -596,9 +596,7 @@ function privateRefusal(path: string): FileRefusal {
  */
 async function reachesPlace(path: string, places: readonly string[]): Promise<boolean> {
   const looked = new Map<string, Promise<Stats | undefined>>();
-  const found = await Promise.all(
-    (await placesNow(places)).map((place) => factsOf(place, looked)),
-  );
+  const found = await Promise.all((await placesNow(places)).map((place) => factsOf(place, looked)));
   const ids = new Set(found.flatMap((facts) => (facts ? [identityOf(facts)] : [])));
   if (ids.size === 0) return false;
   for (let at = path; ; at = dirname(at)) {
