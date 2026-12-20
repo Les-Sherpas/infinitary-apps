@@ -99,6 +99,7 @@ import {
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
 import { CallsOverLink } from "../callsHere";
+import { BrowserPicks } from "./browserPicks";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -383,6 +384,7 @@ export type ViewBackendOptions = {
   /** The other Mac's Fix it on this Mac's row: check the work half again. */
   onSetUpWork?: () => void;
   /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
+  chooseBrowserFiles?: import("@core/host").HostTaskBrowser["chooseFiles"];
   keyReminders?: () => WindowKeyReminders | null;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
@@ -516,7 +518,15 @@ export class ViewBackend {
   /** The window shows another first mate (`ViewBackendOptions.background`). */
   private background: boolean;
 
+  private picks: BrowserPicks;
+
+  private releasePicks(): void {
+    this.picks.dispose();
+    this.picks = new BrowserPicks(this.options.chooseBrowserFiles);
+  }
+
   constructor(private readonly options: ViewBackendOptions) {
+    this.picks = new BrowserPicks(options.chooseBrowserFiles);
     this.privateNetwork = options.privateNetwork ?? (() => holdsPrivateNetwork());
     this.joined = options.joined;
     this.record = options.record;
@@ -710,26 +720,28 @@ export class ViewBackend {
           void answerWindowAsk(
             payload,
             options.record.grant.deviceId,
-            (asked, args) =>
-              isLocalTailscaleWindowChannel(asked)
-                ? answerLocalTailscale(options.localTailscale, asked, args)
-                : asked === "inf:devices:secret-recovery"
-                  ? this.recovery.answer(parseInvokeRequest(asked, args)[0])
-                  : asked === "inf:devices:confirm-move"
-                    ? this.approver.confirmMove(
-                        parseInvokeRequest(asked, args)[0],
-                        options.record.grant.deviceId,
-                      )
-                    : asked === "inf:devices:reach"
-                      ? answerReachAsk(
-                          args,
-                          options.reachDial ?? pinnedReach,
-                          options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
-                          options.remoteAccessSignal,
-                        )
-                      : WINDOW_ONLY_CHANNELS.has(asked)
-                        ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                        : this.dispatch(asked as CoreInvokeChannel, [...args]),
+            (asked, args) => {
+              if (isLocalTailscaleWindowChannel(asked))
+                return answerLocalTailscale(options.localTailscale, asked, args);
+              if (asked === "inf:devices:secret-recovery")
+                return this.recovery.answer(parseInvokeRequest(asked, args)[0]);
+              if (asked === "inf:devices:confirm-move")
+                return this.approver.confirmMove(
+                  parseInvokeRequest(asked, args)[0],
+                  options.record.grant.deviceId,
+                );
+              if (asked === "inf:devices:browser-files") return this.picks.answer(args);
+              if (asked === "inf:devices:reach")
+                return answerReachAsk(
+                  args,
+                  options.reachDial ?? pinnedReach,
+                  options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
+                  options.remoteAccessSignal,
+                );
+              return WINDOW_ONLY_CHANNELS.has(asked)
+                ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                : this.dispatch(asked as CoreInvokeChannel, [...args]);
+            },
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -783,6 +795,7 @@ export class ViewBackend {
       },
       // Catching up with the other Mac's version ends with the connection it read it on.
       onDropped: () => {
+        this.releasePicks();
         this.calls.dropped();
         this.follows.lost();
       },
@@ -1292,6 +1305,7 @@ export class ViewBackend {
   }
 
   dispose(): void {
+    this.picks.dispose();
     this.pairedClipboard?.close();
     if (this.disposed) return;
     this.disposed = true;
@@ -1341,6 +1355,7 @@ export class ViewBackend {
     if (this.background !== shown || this.disposed) return;
     this.background = !shown;
     if (!shown) {
+      this.releasePicks();
       this.follows.stepAside();
       // Only the shown first mate's pictures are drawn; the next showing asks again.
       this.pictures.clear();

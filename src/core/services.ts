@@ -199,7 +199,6 @@ export async function createServices(
       },
     }));
   const stopPolicyPush = policy.subscribe((current) => emit("inf:policy", current));
-  const yesAtHome = startLocalYes({ paths, host, policy, emit, devices: () => devices });
   const saidPolicies = new SaidPolicies();
   // A journey's Claude Code policy, read where the organization's
   // server-managed settings would be (docs/harness-policies.md, "In a journey").
@@ -226,7 +225,9 @@ export async function createServices(
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
+  let atHome = () => false;
   const { own, claudeBackend } = startHomeAccounts({
+    atHome: () => atHome(),
     host,
     paths,
     standIns,
@@ -446,6 +447,14 @@ export async function createServices(
     log: (line) => console.warn(`[jobs] ${line}`),
   });
   const shellGroups = shellGroupsOf(tasks);
+  const yesAtHome = startLocalYes({
+    paths,
+    host,
+    policy,
+    emit,
+    shellGroups,
+    devices: () => devices,
+  });
   const jobs = new JobManager({
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),
@@ -673,6 +682,7 @@ export async function createServices(
     board: () => taskProtocol.board(),
     homeName,
   });
+  atHome = () => someoneHere.atHome();
   const sourceLocation = {
     isPackaged: host.app.packaged,
     resourcesPath: host.app.resourcesDir,
