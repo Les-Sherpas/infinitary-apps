@@ -13,15 +13,19 @@ import "./private.css";
  * (`FRAME_PRIVATE_SCRIPT`).
  *
  * Pointing at a bar says what it hides; a click shows those words, and so
- * does Enter on a control that holds them; Esc hides every one shown again.
+ * does Enter on a control that holds them; Esc, while one shown is still
+ * drawn here or in a page, hides every one shown again, in the window and
+ * every page.
  * A field holding a detail draws dots until it has the focus.
  */
 
 /** The highlight's name, which `private.css` draws as a bar. */
 export const PRIVATE_HIGHLIGHT = "inf-private";
 /**
- * Never read: code a page runs, and the parts a person types in, which draw
- * dots instead (`FIELDS`).
+ * Never read: code a page runs, and the parts a person types in. Text fields
+ * draw dots instead (`FIELDS`); a list box and an editable region draw
+ * neither, and the window's own lists draw stand-ins (docs/private-details.md,
+ * "What it does not cover").
  */
 const SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
 /** The fields whose words draw as dots while they hold a detail and have no focus. */
@@ -35,6 +39,12 @@ type Hidden = OnScreenDetail & { node: Text; range: Range };
 const found = new Map<Text, Hidden[]>();
 /** The words a press showed, wherever they are drawn, until Esc or the switch hides them again. */
 const revealed = new Set<string>();
+/** The pages (a card's page, a panel) that say they draw a detail a press showed, by document. */
+const pagesShowing = new Set<string>();
+/** Moves each time Esc hides every shown detail; each page hears it with the theme and hides its own (`FramePrivacy`). */
+let hiddenCount = 0;
+/** Whether a shown detail is drawn in the window or any page, which each page hears so its Esc can hide them. */
+let anyShown = false;
 let hiding = true;
 let started = false;
 /** The box a label for a bar stands on: words have no element of their own to label. */
@@ -114,6 +124,7 @@ function paint(): void {
   if (!highlights) return;
   if (!hiding) {
     highlights.delete(PRIVATE_HIGHLIGHT);
+    noteShown();
     return;
   }
   const bars = new Highlight();
@@ -127,6 +138,14 @@ function paint(): void {
   // Above Find's own highlights, whose current match would otherwise draw the words in its color.
   bars.priority = 2;
   highlights.set(PRIVATE_HIGHLIGHT, bars);
+  noteShown();
+}
+
+function noteShown(): void {
+  const now = hiding && (pagesShowing.size > 0 || shownDrawn());
+  if (now === anyShown) return;
+  anyShown = now;
+  told();
 }
 
 /**
@@ -235,6 +254,54 @@ export function privateVersion(): number {
   return version;
 }
 
+/** How many times Esc hid every shown detail, for `FramePrivacy.hidden`. */
+export function privateHiddenCount(): number {
+  return hiddenCount;
+}
+
+/** A page says whether it draws a detail a press showed (`FRAME_PRIVATE_SCRIPT`). */
+export function pageShowsPrivate(document: string, showing: boolean): void {
+  if (showing) pagesShowing.add(document);
+  else pagesShowing.delete(document);
+  noteShown();
+}
+
+/** Whether a shown detail is drawn in the window or any page now, for `FramePrivacy.shown`. */
+export function privateAnyShown(): boolean {
+  return anyShown;
+}
+
+/** Hides every detail a press showed, in the window and, through `privateHiddenCount`, in every page. */
+export function hideShownPrivate(): void {
+  revealed.clear();
+  pagesShowing.clear();
+  hiddenCount += 1;
+  paint();
+  told();
+}
+
+function shownDrawn(): boolean {
+  for (const [node, details] of found)
+    if (node.isConnected) for (const detail of details) if (revealed.has(detail.text)) return true;
+  return false;
+}
+
+/**
+ * The control Enter acts on: the focused element, or the row a composite widget lights while it keeps the focus
+ * (aria-activedescendant); none for the page itself or a part a person types in.
+ */
+function controlOf(element: Element | null): HTMLElement | null {
+  if (
+    !(element instanceof HTMLElement) ||
+    element === document.body ||
+    element === document.documentElement ||
+    element.matches(SKIP)
+  )
+    return null;
+  const lit = element.getAttribute("aria-activedescendant");
+  return lit ? document.getElementById(lit) : element;
+}
+
 /** The hidden details inside `element`, in reading order. */
 function hiddenIn(element: Element): Hidden[] {
   const inside: Hidden[] = [];
@@ -266,24 +333,26 @@ function onClick(event: MouseEvent): void {
 
 function onKeyDown(event: KeyboardEvent): void {
   if (!hiding || event.isComposing) return;
-  if (event.key === "Escape" && revealed.size > 0) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    revealed.clear();
-    paint();
-    told();
+  if (event.key === "Escape") {
+    // Esc is taken only while a shown detail is still drawn; words that left the screen are forgotten and Esc goes on
+    // to close the topmost thing (docs/keyboard.md).
+    if (pagesShowing.size > 0 || shownDrawn()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      hideShownPrivate();
+    } else revealed.clear();
     return;
   }
   if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
     return;
-  const active = document.activeElement;
-  if (!(active instanceof HTMLElement) || active.matches(SKIP)) return;
-  const inside = hiddenIn(active);
+  const control = controlOf(document.activeElement);
+  if (!control) return;
+  const inside = hiddenIn(control);
   if (inside.length === 0) return;
   // Enter shows the words a control holds before it acts, as a click on them does.
   event.preventDefault();
   event.stopImmediatePropagation();
-  labelLeave(active);
+  labelLeave(control);
   revealPrivate(inside.map((detail) => detail.text));
 }
 
@@ -294,7 +363,9 @@ function onFocusIn(event: FocusEvent): void {
     return;
   }
   if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
-  const kind = kindOf(hiddenIn(target));
+  const control = controlOf(target);
+  if (!control) return;
+  const kind = kindOf(hiddenIn(control));
   if (kind) labelEnter(target, PRIVATE_WORDS.focus(kind));
 }
 
@@ -323,6 +394,7 @@ export function setPrivateHiding(on: boolean): void {
   if (on === hiding) return;
   hiding = on;
   revealed.clear();
+  pagesShowing.clear();
   found.clear();
   if (on) readTree(document.documentElement);
   point(null);

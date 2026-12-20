@@ -33,10 +33,11 @@ const PATHS = [
   ),
 ];
 const EMAIL = new RegExp(String.raw`[${LETTER}._%+-]+@[${LETTER}.-]+\.\p{L}{2,}`, "gu");
-const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)`;
+// An octet may carry leading zeros (`192.168.01.20`), as people and some tools write it.
+const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
 // An IPv6 address stands apart from words: no letter, digit or underscore touches it, so code such as `std::fs` or a
-// style rule's `a::before` is never one.
-const V6_BEFORE = String.raw`(?<![\p{L}\p{N}_:])`;
+// style rule's `a::before` is never one. One colon after a word may lead it, as in `addr:fe80::1`; two never do.
+const V6_BEFORE = String.raw`(?:(?<![\p{L}\p{N}_:])|(?<=[\p{L}\p{N}_]:))`;
 // A colon may end the sentence's clause after one ("answered on fe80::1: done"), never continue its groups.
 const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
 /** Network addresses written as numbers: IPv4 and IPv6. */
@@ -69,16 +70,12 @@ const SCREEN_EMAIL = new RegExp(
  */
 export const SSH_ADDRESS = new RegExp(`[${LETTER}._%+-]+@[${LETTER}.-]*${LOCAL_SUFFIX}`, "gu");
 
-/**
- * One detail found. `numbered` marks a network address written as numbers, never one by its local name, which the
- * screen leaves drawn as it leaves computer names.
- */
+/** One detail found. */
 export type FoundDetail = {
   kind: PrivateDetailKind;
   start: number;
   end: number;
   text: string;
-  numbered?: true;
 };
 
 /** Earlier kinds win where two finds overlap: a key inside a path is a key. */
@@ -111,20 +108,14 @@ export class PrivateDetailFinder {
   /** Every private detail in `text`, earlier kinds first where two overlap, in the order they appear. */
   find(text: string): FoundDetail[] {
     const all: FoundDetail[] = [];
-    const add = (kind: PrivateDetailKind, pattern: RegExp, numbered?: true) => {
+    const add = (kind: PrivateDetailKind, pattern: RegExp) => {
       for (const match of text.matchAll(pattern))
-        all.push({
-          kind,
-          start: match.index,
-          end: match.index + match[0].length,
-          text: match[0],
-          ...(numbered ? { numbered } : {}),
-        });
+        all.push({ kind, start: match.index, end: match.index + match[0].length, text: match[0] });
     };
     for (const pattern of Object.values(KEY_FORMATS)) add("key", pattern);
     for (const pattern of PATHS) add("path", pattern);
     add("email", EMAIL);
-    for (const pattern of NUMBERED_ADDRESSES) add("address", pattern, true);
+    for (const pattern of NUMBERED_ADDRESSES) add("address", pattern);
     add("address", LOCAL_NAMES);
     if (this.computers) add("computer", this.computers);
     all.sort((a, b) => RANK[a.kind] - RANK[b.kind] || b.end - b.start - (a.end - a.start));
@@ -158,7 +149,8 @@ export const ON_SCREEN_PATTERNS: ReadonlyArray<{ kind: OnScreenKind; pattern: Re
 
 /**
  * Whether `text` may hold a detail the screen hides: every on-screen pattern needs one of these, so text without
- * any is skipped unread, which keeps a long page's pass short. `tests` hold it to `ON_SCREEN_PATTERNS`.
+ * any is skipped unread, which keeps a long page's pass short. A test plants a sample of every `KEY_FORMATS` name
+ * and every other on-screen kind to hold it to `ON_SCREEN_PATTERNS`.
  */
 export const ON_SCREEN_HINT =
   /@|\d\.\d|[0-9A-Fa-f]:[0-9A-Fa-f:]|sk-|xai-|gh[opusr]_|github_pat_|glpat-|ATATT|-----BEGIN|AKIA|xox[abprs]-|GOCSPX-|AIza/;

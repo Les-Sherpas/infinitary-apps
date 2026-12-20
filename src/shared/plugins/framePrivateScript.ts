@@ -23,13 +23,17 @@ const PATTERNS = JSON.stringify(
  * next frame is drawn, so no frame shows a detail that just arrived.
  *
  * Pointing at a bar shows a label saying what it hides; a click shows those
- * words, and so does Enter on a control holding them; Esc hides every one
- * shown again. A field holding a detail draws dots until it has the focus.
+ * words, and so does Enter on a control holding them. Esc, while one shown is
+ * still drawn here, in the window or another page (`FramePrivacy.shown`),
+ * hides every one shown again everywhere (`private-shown` and `private-hide`
+ * tell the window). A field holding a detail draws dots until it has the
+ * focus.
  */
 export const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, label: null, pointing: null, queued: false, x: 0, y: 0 };
   var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) { return { kind: each[0], pattern: new RegExp(each[1], each[2]) }; });
   var PRIVATE_HINT = new RegExp(${JSON.stringify(ON_SCREEN_HINT.source)});
+  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
   var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
   var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
   function privateDetails(text) {
@@ -86,17 +90,36 @@ export const FRAME_PRIVATE_SCRIPT = `
     while ((node = walk.nextNode())) privateReadNode(node, true);
     privateMarkFields(root);
   }
+  // The window hears whether this page draws a shown detail, so its Esc hides this page's too (privateOnScreen.ts).
+  function privateShowing(showing) {
+    if (showing === privacy.showing) return;
+    privacy.showing = showing;
+    privateMarkShown();
+    post({ type: "private-shown", shown: showing });
+  }
+  // The root says whether Esc here would hide a shown detail, as a reader outside the page can see.
+  function privateMarkShown() {
+    document.documentElement.toggleAttribute("data-inf-private-shown", privacy.showing || privacy.elsewhere);
+  }
   function privatePaint() {
     if (!globalThis.CSS || !CSS.highlights) return;
-    if (!privacy.on) { CSS.highlights.delete("inf-private"); return; }
+    if (!privacy.on) { CSS.highlights.delete("inf-private"); privateShowing(false); return; }
     var bars = new Highlight();
+    var showing = false;
     privacy.found.forEach(function (details, node) {
       if (!node.isConnected) { privacy.found.delete(node); return; }
-      details.forEach(function (detail) { if (!privacy.revealed.has(detail.text)) bars.add(detail.range); });
+      details.forEach(function (detail) { if (privacy.revealed.has(detail.text)) showing = true; else bars.add(detail.range); });
     });
     // Above Find's own highlights, whose current match would otherwise draw the words in its color.
     bars.priority = 2;
     CSS.highlights.set("inf-private", bars);
+    privateShowing(showing);
+  }
+  // A composite widget keeps the focus on itself and lights one row (aria-activedescendant): that row is the control.
+  function privateControl(element) {
+    if (!element || element === document.body || element === document.documentElement || element.matches(PRIVATE_SKIP)) return null;
+    var lit = element.getAttribute("aria-activedescendant");
+    return lit ? document.getElementById(lit) : element;
   }
   function privateChanged(records) {
     if (!privacy.on) return;
@@ -172,6 +195,14 @@ export const FRAME_PRIVATE_SCRIPT = `
   function privateSet(state) {
     if (!state || typeof state !== "object") return;
     if (state.words && state.words.point && state.words.focus) privacy.words = state.words;
+    privacy.elsewhere = state.shown === true;
+    privateMarkShown();
+    // The window's count moves when its Esc hid every shown detail, this page's included.
+    if (typeof state.hidden === "number" && state.hidden !== privacy.hidden) {
+      var hid = privacy.hidden !== null;
+      privacy.hidden = state.hidden;
+      if (hid && privacy.revealed.size) { privacy.revealed.clear(); privatePaint(); }
+    }
     var on = state.hide !== false;
     if (on === privacy.on) return;
     privacy.on = on;
@@ -203,17 +234,21 @@ export const FRAME_PRIVATE_SCRIPT = `
   }, true);
   window.addEventListener("keydown", function (event) {
     if (!privacy.on || event.isComposing) return;
-    if (event.key === "Escape" && privacy.revealed.size) {
+    if (event.key === "Escape") {
+      // Esc is taken only while a shown detail is still drawn; words that left the page are forgotten and Esc goes on.
+      var showing = privacy.showing || privacy.elsewhere;
+      privacy.revealed.clear();
+      if (!showing) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      privacy.revealed.clear();
       privatePaint();
+      post({ type: "private-hide" });
       return;
     }
     if (event.key !== "Enter" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    var active = document.activeElement;
-    if (!active || active === document.body || active.matches(PRIVATE_SKIP)) return;
-    var inside = privateInside(active);
+    var control = privateControl(document.activeElement);
+    if (!control) return;
+    var inside = privateInside(control);
     if (!inside.length) return;
     // Enter shows the words a control holds before it acts, as a click on them does.
     event.preventDefault();
@@ -226,7 +261,9 @@ export const FRAME_PRIVATE_SCRIPT = `
     if (!target || target.nodeType !== 1) return;
     if (target.matches(PRIVATE_FIELDS)) { privateMarkField(target); return; }
     if (!target.matches(":focus-visible") || !privacy.words) return;
-    var inside = privateInside(target);
+    var control = privateControl(target);
+    if (!control) return;
+    var inside = privateInside(control);
     if (inside.length) privateLabel(privacy.words.focus[inside[0].kind], target.getBoundingClientRect());
   }, true);
   document.addEventListener("focusout", function (event) {

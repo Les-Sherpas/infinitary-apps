@@ -36,7 +36,10 @@ Pointing at a bar shows a label saying what it hides, such as "Hidden email addr
 Click to show it."
 A click shows those words everywhere the window draws them, and does nothing else.
 The keyboard's focus on a control holding a hidden detail says what it holds, and Enter shows it before the control acts.
-Esc hides every detail shown again, as does turning the switch on again.
+The control is the focused element, or the row a list lights while it keeps the focus itself (`aria-activedescendant`); with nothing focused, Enter shows nothing.
+Esc, while a shown detail is still drawn in the window or any of its pages, hides every detail shown again, in the window and in every page, and does nothing else; once every shown detail has left the screen, Esc forgets them and goes on to close the topmost thing (`docs/keyboard.md`).
+A page tells the window whether it draws a shown detail (`private-shown`) and that its own Esc hid them (`private-hide`); the window's `FramePrivacy.hidden` count moves when its Esc hides them, and each page hides its own as it moves, and `FramePrivacy.shown` tells each page whether a shown detail is drawn anywhere, so its Esc hides them too.
+Turning the switch on again hides every shown detail too.
 
 A field holding a detail, such as the message box with an email typed in, draws dots until it has the focus.
 
@@ -62,3 +65,5 @@ Nothing stored or sent to a model changes: the switch changes only what the scre
 - A detail split across two text nodes, such as an email with part of it in bold.
 - Text in an attribute a person reads only on pointing, such as a `title`.
 - Selected text, which draws in the selection's own colors.
+- A list box (`select`) or an editable region (`contenteditable`) in a card's page or a panel, which draws neither bars nor dots; the window's own lists use stand-ins.
+- A PDF's pages in the file viewer, which draw on a canvas.

@@ -39,6 +39,7 @@ import {
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
+import { hideShownPrivate, pageShowsPrivate } from "../../app/privateOnScreen";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
@@ -712,6 +713,7 @@ export class FrameController {
       case "ready":
         if (message.document && this.retiredDocuments.has(message.document)) return;
         if (this.documentId !== message.document) {
+          if (this.documentId !== undefined) pageShowsPrivate(this.documentId, false);
           this.retireDocument();
           this.spec.form?.onDocumentChange?.();
         }
@@ -893,6 +895,13 @@ export class FrameController {
       case "pressed":
         this.pressed += 1;
         this.spec.onPressed?.();
+        return;
+      // The window's Esc hides a page's shown details too (app/privateOnScreen.ts).
+      case "private-shown":
+        if (message.document === this.documentId) pageShowsPrivate(message.document, message.shown);
+        return;
+      case "private-hide":
+        if (message.document === this.documentId) hideShownPrivate();
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -1305,6 +1314,7 @@ export class FrameController {
     if (this.documentId !== undefined) {
       this.spec.onTyping?.(undefined);
       this.spec.onAsking?.(undefined);
+      pageShowsPrivate(this.documentId, false);
     }
     this.revealing?.resolve(undefined);
     this.questioning?.resolve(undefined);

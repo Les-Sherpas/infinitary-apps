@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { onScreenDetails, PrivateDetailFinder } from "./privateDetails";
+import type { KEY_FORMATS } from "./keyFormats";
+import { ON_SCREEN_HINT, onScreenDetails, PrivateDetailFinder } from "./privateDetails";
 
 /**
  * The Share panel finds private details in a card's words and hides them (docs/card-links.md, "The Share panel"). Code
@@ -80,6 +81,37 @@ describe("details hidden on screen", () => {
     expect(onScreen("It answered on fd7a:115c:a1e0::1: then stopped.")).toEqual([
       ["address", "fd7a:115c:a1e0::1"],
     ]);
+  });
+
+  it("hides an IPv6 address one colon after a word, and an IPv4 address with a leading zero", () => {
+    expect(onScreen("It said addr:fe80::1, host:2001:db8::1 and 192.168.01.20.")).toEqual([
+      ["address", "fe80::1"],
+      ["address", "2001:db8::1"],
+      ["address", "192.168.01.20"],
+    ]);
+  });
+
+  /** One made-up sample in each key format the app knows; the record's type fails the typecheck for a format added without one. */
+  const KEY_SAMPLES: Record<keyof typeof KEY_FORMATS, string> = {
+    anthropic: "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd",
+    openai: "sk-proj-Hd72kLq9Wm3xT5vB",
+    xai: "xai-Lm4Pq8Rt2Vw6Yz0Bc3Df",
+    github: "ghr_A1b2C3d4E5f6G7h8I9j0",
+    githubPat: "github_pat_11ABCDEFG0aBcDeFgHiJkL",
+    // Joined so the repository host's secret scanning does not take this made-up sample for a real token.
+    gitlab: ["glpat", "Xy7Zw3Vu9Ts1Rq5Po2Nm"].join("-"),
+    atlassian: "ATATT3xFfGF0Tq9wE8rT7yU6iO5p",
+    privateKey:
+      "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----",
+    awsKeyId: "AKIAIOSFODNN7EXAMPLE",
+    slack: "xoxp-1234567890-abcdefghij",
+    googleClientSecret: "GOCSPX-Ab3dEf6hIj9kLm2nOp5qRs8t",
+    googleApiKey: "AIzaSyD4f8Gh2Jk6Lm0Np4Qr8St2Vw6Xy0Za3Bc",
+  };
+
+  it.each(Object.entries(KEY_SAMPLES))("hides a %s key", (_name, key) => {
+    expect(ON_SCREEN_HINT.test(key)).toBe(true);
+    expect(onScreen(`It printed ${key} in the log.`)).toEqual([["key", key]]);
   });
 
   it("hides an email inside a path and leaves the rest of the path drawn", () => {

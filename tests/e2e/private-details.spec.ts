@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -12,9 +14,10 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { activityFrame, expandDock } from "./rails";
 import { settingRow } from "./settings";
 import { showCard, shownEntry, stageAtRest } from "./stack";
-import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
+import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * Personal details hidden on screen (docs/private-details.md). The captain's ask: "i want every PII to be hidden behind
@@ -28,12 +31,17 @@ const TITLE = "Send the invoice to the studio";
 const EMAIL = "sam.rivera@example.com";
 const OTHER_EMAIL = "sam@studio.example";
 const KEY = "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd";
+const PRINTER = "10.0.0.12";
+const RELAY = "172.16.4.9";
 const BODY =
   `<p>Sam Rivera asked for the invoice at <b>${EMAIL}</b>.</p>` +
   "<p>The studio server answers at 192.168.1.20 and fd7a:115c:a1e0::1 on Sam’s MacBook Pro.</p>" +
-  `<p>The draft sits in ~/Projects/studio-site, signed with ${KEY}.</p>`;
+  `<p>The draft sits in ~/Projects/studio-site, signed with ${KEY}.</p>` +
+  `<p><button type="button" id="printer">Print at ${PRINTER}</button></p>` +
+  `<figure aria-label="Relay"><svg viewBox="0 0 220 24" width="220" height="24"><text x="4" y="17">relay ${RELAY}</text></svg></figure>`;
+const OUTCOME = `The invoice went to ${EMAIL} from 192.168.1.20.`;
 /** Every counted detail the seeded window draws somewhere. */
-const COUNTED = [EMAIL, OTHER_EMAIL, "192.168.1.20", "fd7a:115c:a1e0::1", KEY, "10.0.0.12"];
+const COUNTED = [EMAIL, OTHER_EMAIL, "192.168.1.20", "fd7a:115c:a1e0::1", KEY, PRINTER, RELAY];
 /** Words the captain said are fine to show. */
 const FINE = ["Sam’s MacBook Pro", "~/Projects/studio-site", "Sam Rivera"];
 
@@ -94,6 +102,52 @@ async function middleOf(holder: Locator, words: string): Promise<{ x: number; y:
   return box;
 }
 
+/**
+ * A press at the middle of `words` inside a card's page, played in the frame: a native click into a frame can be lost
+ * in the hidden test window.
+ */
+async function clickWordsIn(holder: Locator, words: string): Promise<void> {
+  await holder.evaluate((element, wanted) => {
+    const walk = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode() as Text | null; node; node = walk.nextNode() as Text | null) {
+      const at = node.data.indexOf(wanted);
+      if (at < 0) continue;
+      const range = element.ownerDocument.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + wanted.length);
+      const [box] = range.getClientRects();
+      if (!box) break;
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      (element.ownerDocument.elementFromPoint(x, y) ?? element).dispatchEvent(
+        new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          view: window,
+          clientX: x,
+          clientY: y,
+        }),
+      );
+      return;
+    }
+    throw new Error(`${wanted} is not drawn`);
+  }, words);
+}
+
+/** Starts counting the Escape presses that reach the page's document after the hiding pass let them through. */
+const hearEscape = (body: Locator) =>
+  body.evaluate((element) => {
+    const page = element.ownerDocument.defaultView as Window & { escapes?: number };
+    page.escapes = 0;
+    element.ownerDocument.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") page.escapes = (page.escapes ?? 0) + 1;
+    });
+  });
+const escapesHeard = (body: Locator) =>
+  body.evaluate(
+    (element) => (element.ownerDocument.defaultView as Window & { escapes?: number }).escapes ?? 0,
+  );
+
 function seed(): string {
   const userDataDir = scratchDir("infinitary-private-details-");
   seedAccountRoot(userDataDir);
@@ -130,7 +184,14 @@ function seed(): string {
     store.appendMessage({
       cardId: "card-private",
       who: "captain",
-      text: `Use ${EMAIL}, and the printer at 10.0.0.12.`,
+      text: `Use ${EMAIL}, and the printer at ${PRINTER}.`,
+    });
+    seedTask(new TaskService({ db, strict: true }), {
+      id: "send-invoice",
+      title: "Send the studio invoice",
+      status: "idle",
+      startPolicy: "on-request",
+      outcome: OUTCOME,
     });
   } finally {
     db.close();
@@ -139,7 +200,10 @@ function seed(): string {
 }
 
 test("emails, network addresses and keys are hidden on screen until shown", async () => {
-  const { app, page, close } = await launchApp({ userDataDir: seed(), withMockProvider: true });
+  const { app, page, close, userDataDir, homeDir } = await launchApp({
+    userDataDir: seed(),
+    withMockProvider: true,
+  });
   try {
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await showCard(page, TITLE);
@@ -153,7 +217,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     const shown = await windowBars(page);
     const inPage = await pageBars(page);
     expect(shown.found).toBeGreaterThanOrEqual(2);
-    expect(inPage.found).toBe(4);
+    expect(inPage.found).toBe(6);
     for (const words of FINE)
       expect([...shown.barred, ...inPage.barred].some((barred) => barred.includes(words))).toBe(
         false,
@@ -176,6 +240,10 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect(promptInput(page)).not.toHaveAttribute("data-inf-private-field");
     await entry.locator("[data-card-title]").click();
     await expect(promptInput(page)).toHaveAttribute("data-inf-private-field", "");
+    await focusOn(promptInput(page));
+    await expect(promptInput(page)).not.toHaveAttribute("data-inf-private-field");
+    await entry.locator("[data-card-title]").click();
+    await expect(promptInput(page)).toHaveAttribute("data-inf-private-field", "");
     await regionShot(promptInput(page), picture("after-field.png"));
     await regionShot(entry.locator("[data-card-surface]"), picture("after-card.png"));
     if (evidence)
@@ -191,29 +259,87 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await regionShot(entry.locator("[data-card-surface]"), picture("after-pointing.png"));
     await page.mouse.click(email.x, email.y);
     await expect.poll(async () => (await windowBars(page)).open).toContain(EMAIL);
-    expect((await windowBars(page)).open).not.toContain("10.0.0.12");
+    expect((await windowBars(page)).open).not.toContain(PRINTER);
     await page.keyboard.press("Escape");
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
 
+    // With nothing focused, Enter shows nothing.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press("Enter");
+    expect((await windowBars(page)).open).toEqual([]);
+    expect((await pageBars(page)).open).toEqual([]);
+
     // The card's page shows its own bar on a click.
-    // An in-frame press at the bar's middle: a native click into a frame can be lost in the hidden test window.
-    await cardBody(page, TITLE)
-      .locator("b")
-      .evaluate((bold) => {
-        const box = bold.getBoundingClientRect();
-        bold.dispatchEvent(
-          new MouseEvent("click", {
-            bubbles: true,
-            cancelable: true,
-            view: window,
-            clientX: box.left + box.width / 2,
-            clientY: box.top + box.height / 2,
-          }),
-        );
-      });
+    const body = cardBody(page, TITLE).locator("body");
+    await clickWordsIn(body, EMAIL);
     await expect.poll(async () => (await pageBars(page)).open).toEqual([EMAIL]);
-    await cardBody(page, TITLE).locator("body").press("Escape");
+    await body.press("Escape");
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+
+    // Enter on a control holding a detail shows it before the control acts; a click on its bar shows it and runs
+    // nothing.
+    const printer = cardBody(page, TITLE).locator("#printer");
+    await printer.evaluate((button) => {
+      const page = button.ownerDocument.defaultView as Window & { printed?: number };
+      page.printed = 0;
+      button.addEventListener("click", () => {
+        page.printed = (page.printed ?? 0) + 1;
+      });
+    });
+    const printed = () =>
+      printer.evaluate(
+        (button) => (button.ownerDocument.defaultView as Window & { printed?: number }).printed,
+      );
+    await printer.press("Enter");
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([PRINTER]);
+    expect(await printed()).toBe(0);
+    await printer.press("Enter");
+    await expect.poll(printed).toBe(1);
+    await printer.press("Escape");
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+    await clickWordsIn(printer, PRINTER);
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([PRINTER]);
+    expect(await printed()).toBe(1);
+
+    // One Esc hides what is shown in the window and in every page, wherever it is pressed.
+    await page.mouse.click(email.x, email.y);
+    await expect.poll(async () => (await windowBars(page)).open).toContain(EMAIL);
+    await entry.locator("[data-card-title]").click();
+    await page.keyboard.press("Escape");
+    await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+    await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+    await page.mouse.click(email.x, email.y);
+    await expect.poll(async () => (await windowBars(page)).open).toContain(EMAIL);
+    await expect(cardBody(page, TITLE).locator("html")).toHaveAttribute(
+      "data-inf-private-shown",
+      "",
+    );
+    await body.press("Escape");
+    await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+
+    // Once a shown detail has left the page, Esc goes on to the page's own keys.
+    await body.evaluate((element) => {
+      const line = element.ownerDocument.createElement("p");
+      line.id = "gone";
+      line.textContent = "Reach 10.9.8.7 now.";
+      element.append(line);
+    });
+    await clickWordsIn(body, "10.9.8.7");
+    await expect
+      .poll(async () => (await body.evaluate(readBars, ["10.9.8.7"])).open)
+      .toEqual(["10.9.8.7"]);
+    await body.evaluate((element) => element.ownerDocument.getElementById("gone")?.remove());
+    await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
+      "data-inf-private-shown",
+    );
+    await hearEscape(body);
+    await body.press("Escape");
+    await expect.poll(() => escapesHeard(body)).toBe(1);
+
+    // A bar paints over a figure's words too.
+    const figure = cardBody(page, TITLE).locator("figure svg");
+    await regionShot(figure, picture("after-svg-hidden.png"));
+    const hiddenSvg = await figure.screenshot();
 
     // A page's words that arrive later are hidden before the frame that draws them.
     const arrival = await cardBody(page, TITLE)
@@ -241,9 +367,28 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await windowBars(page)).barred).toEqual([]);
     await expect.poll(async () => (await pageBars(page)).barred).toEqual([]);
     await regionShot(entry.locator("[data-card-surface]"), picture("after-shown.png"));
+    expect((await figure.screenshot()).equals(hiddenSvg)).toBe(false);
     await pressWindowKey(app, "s", ["meta", "alt"]);
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
+    expect((await figure.screenshot()).equals(hiddenSvg)).toBe(true);
+
+    // Command search turns it off and on too.
+    await runFromSearch(app, page, "private.toggle");
+    await expect.poll(async () => (await windowBars(page)).barred).toEqual([]);
+    await runFromSearch(app, page, "private.toggle");
+    await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+
+    // A side panel's page hides its own.
+    await expandDock(page, "activity");
+    const activity = activityFrame(page).locator("body");
+    await expect(activity).toContainText(EMAIL);
+    await expect
+      .poll(async () => {
+        const bars = await activity.evaluate(readBars, COUNTED);
+        return { found: bars.found > 0, open: bars.open };
+      })
+      .toEqual({ found: true, open: [] });
 
     // Settings → General holds the switch, off from the start.
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
@@ -269,8 +414,32 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       EMAIL,
     ]);
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+    // A native list's options, which no bar covers, name the accounts by stand-ins too.
+    const options = () =>
+      page
+        .locator("[data-settings-column] select option")
+        .evaluateAll((all) => all.map((each) => each.textContent ?? ""));
+    expect((await options()).join("\n")).not.toContain(EMAIL);
     await regionShot(list, picture("after-accounts.png"));
+
+    // Shown, the rows and options read the real emails, and the choice is kept across a relaunch.
+    await pressWindowKey(app, "s", ["meta", "alt"]);
+    await expect(list.locator("[data-account-name]")).toHaveText([OTHER_EMAIL, EMAIL]);
+    expect((await options()).join("\n")).toContain(EMAIL);
   } finally {
     await close();
+  }
+  const again = await launchApp({ userDataDir, homeDir, withMockProvider: true });
+  try {
+    await showCard(again.page, TITLE);
+    await expect.poll(async () => (await pageBars(again.page)).barred).toEqual([]);
+    await expect.poll(async () => (await windowBars(again.page)).barred).toEqual([]);
+    await pressKey(again.page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await expect(settingRow(again.page, "private-details").getByRole("switch")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+  } finally {
+    await again.close();
   }
 });

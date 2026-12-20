@@ -173,6 +173,10 @@ export const FRAME_COPY_TEXT_MAX = 1_048_576;
  */
 export type FramePrivacy = {
   hide: boolean;
+  /** Moves each time the window's Esc hid every shown detail; the page hides its own shown details as it moves. */
+  hidden: number;
+  /** Whether a shown detail is drawn in the window or any page, so the page's Esc hides them while one is. */
+  shown: boolean;
   words: { point: Record<OnScreenKind, string>; focus: Record<OnScreenKind, string> };
 };
 
@@ -587,6 +591,15 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** A press began in the frame's own window. */
   z.object({ fm: fmMarker, type: z.literal("pressed"), document: z.string() }),
+  /** Whether the page draws a personal detail a press showed (`FRAME_PRIVATE_SCRIPT`). */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("private-shown"),
+    document: z.string(),
+    shown: z.boolean(),
+  }),
+  /** The page's Esc hid the details a press showed there; the window hides every other shown one too. */
+  z.object({ fm: fmMarker, type: z.literal("private-hide"), document: z.string() }),
   z.object({ fm: fmMarker, type: z.literal("key"), document: z.string(), press: offeredKeySchema }),
   z.object({ fm: fmMarker, type: z.literal("typing"), document: z.string(), typing: z.boolean() }),
   /**
