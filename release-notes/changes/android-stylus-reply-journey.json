@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-stylus-reply-journey",
+      "reason": "Repairs the Android stylus journey's check that the message box stays at the top after a stylus writes in a card's reply: it now reads the box and the card once the keyboard is down, since the keyboard coming up between its two readings stepped the box aside and moved the card above where the box had stood. Tests only; the app does not change."
+    }
+  ]
+}
