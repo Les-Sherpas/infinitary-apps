@@ -34,6 +34,17 @@ function wordsOf(text: string): Set<string> {
   );
 }
 
+/**
+ * What one word may add to another and stay the same word, as "noted" does to
+ * "note" and "adding" to "add".
+ */
+const ENDINGS = new Set(["", "d", "ed", "ing"]);
+
+function sameWord(one: string, other: string): boolean {
+  if (one.length < other.length) return sameWord(other, one);
+  return one.startsWith(other) && ENDINGS.has(one.slice(other.length));
+}
+
 /** A stop that ends a sentence: one followed by a space, a capital or nothing. */
 const SENTENCE_END = /[.!?]+["'”’)]*(?=\s|\p{Lu}|$)/u;
 
@@ -110,8 +121,9 @@ export class VoiceWords {
     if (!before?.request.overlap) return { choices: [newest], pick: newest };
     const said = wordsOf(pieces.map((piece) => piece.text).join(""));
     const shared = (record: Spoken) =>
-      [...wordsOf(`${record.say} ${record.request.reply}`)].filter((word) => said.has(word))
-        .length;
+      [...wordsOf(`${record.say} ${record.request.reply}`)].filter((word) =>
+        [...said].some((other) => sameWord(word, other)),
+      ).length;
     const [earlier, newer] = [shared(before), shared(newest)];
     if (earlier === newer) return { choices: [newest, before] };
     return { choices: [newest, before], pick: earlier > newer ? before : newest };

@@ -209,4 +209,23 @@ describe("the call replay's words for an overlapped request", () => {
       },
     ]);
   });
+
+  it("reads a word with another ending as the same word, as noted for a note", () => {
+    // Grok's words in a replay of the call; "It's noted." went to the card,
+    // which left the note's result unheard.
+    const records = [
+      spoken(card, 28_869, { startedAt: 29_627, resultAt: 32_130 }),
+      spoken(note, 32_283, { startedAt: 34_132, resultAt: 36_633 }),
+    ];
+    const said = sort(records, [
+      [29_600, "On it."],
+      [32_500, "The flaky sign-in card"],
+      [32_600, " is on your screen."],
+      [32_700, "cut"],
+      [34_100, "Adding that now."],
+      [37_000, "It's noted."],
+      [37_400, " The card reflects it."],
+    ]);
+    expect(said[1]).toEqual({ saidBefore: "Adding that now.", saidAfter: "It's noted." });
+  });
 });
