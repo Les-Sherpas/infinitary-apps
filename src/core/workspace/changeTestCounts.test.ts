@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { testCounts } from "./changeTestCounts";
 
-// Intent: the merge question learns, per changed test file, how many tests a change added,
-// removed and newly skipped, so "tests added or repaired, never weakened, skipped or
-// deleted" can be judged without any code line (docs/decision-models.md, "merge").
+// Intent: the merge question learns, per changed test file, how many tests declared by
+// name a change added, removed and newly marked skipped, so it can judge a deleted or
+// skipped declared test without any code line (docs/decision-models.md, "merge").
 
 const before = `import { describe, expect, it } from "vitest";
 
