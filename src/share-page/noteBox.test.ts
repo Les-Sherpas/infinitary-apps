@@ -33,13 +33,10 @@ describe("the note box's height", () => {
   // The field at a computer: --text-sm (12.5px) at --leading-body (1.55) is a 19.375px line, between two --space-2
   // (8px) paddings and a 1px border on each side.
   const field = { line: 19.375, padding: 16, border: 2 };
-  const lines = (count: number) => ({ ...field, scrollHeight: count * 19.375 + 16, empty: false });
+  const lines = (count: number) => ({ ...field, scrollHeight: count * 19.375 + 16 });
 
   it("is one line at rest, the reply field's pill", () => {
-    expect(noteFieldHeight({ ...field, scrollHeight: 35.375, empty: true })).toEqual({
-      height: 37.375,
-      scrolls: false,
-    });
+    expect(noteFieldHeight(lines(1))).toEqual({ height: 37.375, scrolls: false });
   });
 
   it("grows a line at a time up to five lines", () => {

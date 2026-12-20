@@ -19,22 +19,21 @@ export function noteEnter(keys: Omit<EnterKeys, "recording">, touch: boolean): E
   return action === "send" && touch && !keys.meta && !keys.ctrl ? "newline" : action;
 }
 
-/** What the field measures of itself, in CSS pixels; `scrollHeight` counts its padding but not its border. */
+/**
+ * What the field measures of itself, in CSS pixels; `scrollHeight` counts its padding but not its border, and for an
+ * empty field it is its placeholder's height.
+ */
 export type NoteFieldMetrics = {
   line: number;
   padding: number;
   border: number;
   scrollHeight: number;
-  empty: boolean;
 };
 
-/**
- * The field's border-box height: its words' lines from one up to `NOTE_LINE_CAP`, and whether it scrolls past them.
- * An empty field is one line whatever its placeholder measures.
- */
+/** The field's border-box height: its words' lines from one up to `NOTE_LINE_CAP`, and whether it scrolls past them. */
 export function noteFieldHeight(metrics: NoteFieldMetrics): { height: number; scrolls: boolean } {
-  const { line, padding, border, scrollHeight, empty } = metrics;
-  const content = empty ? line : scrollHeight - padding;
+  const { line, padding, border, scrollHeight } = metrics;
+  const content = scrollHeight - padding;
   const cap = NOTE_LINE_CAP * line;
   return {
     height: Math.max(line, Math.min(content, cap)) + padding + border,

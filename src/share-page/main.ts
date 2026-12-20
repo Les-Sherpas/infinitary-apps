@@ -296,6 +296,7 @@ class SharedPage {
   );
   private offer = el("div", { class: "offer", hidden: true }, this.copyButton, this.annotateButton);
   private copied: ReturnType<typeof setTimeout> | undefined;
+  private placeholderBox = el("div", { class: "note-measure", "aria-hidden": "true" });
   /** The selected words Copy and Annotate are offered for, while the offer shows. */
   private pending: FrameAnnotationTarget | undefined;
   /** Point at, the first button in the card's head as in the app, its outline pointer arrow. */
@@ -432,9 +433,20 @@ class SharedPage {
         this.drawField();
       }
     }).observe(this.text);
+    // The placeholder's lines are measured in the page's own type, which may load after the first draw.
+    void document.fonts.ready.then(() => this.drawField());
     this.name.addEventListener("change", () => keepViewerName(this.name.value));
     // A press on the offer leaves the focus, and so the selection, in the card's frame.
     this.offer.addEventListener("mousedown", (event) => event.preventDefault());
+    // A press elsewhere on the page closes the offer, as a press outside the app's offer does; a press in the card's
+    // frame closes it through the frame's own message.
+    document.addEventListener("pointerdown", (event) => {
+      if (
+        !this.offer.hidden &&
+        !(event.target instanceof Node && this.offer.contains(event.target))
+      )
+        this.hideOffer();
+    });
     this.copyButton.addEventListener("click", () => void this.copySelection());
     this.annotateButton.addEventListener("click", () => this.frame?.annotateSelection());
     this.drawCopy(false);
@@ -1105,13 +1117,19 @@ class SharedPage {
       // land at its end.
       const { selectionStart, selectionEnd } = field;
       field.style.height = "auto";
+      const padding = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
       const { height, scrolls } = noteFieldHeight({
         line,
-        padding: Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom),
+        padding,
         border:
           Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.borderBottomWidth),
-        scrollHeight: field.scrollHeight,
-        empty: field.value === "",
+        // An empty field is as tall as its placeholder's lines, so the placeholder, which says who sees a note, is
+        // never cut off; engines differ on whether the placeholder counts in scrollHeight, so it is measured apart
+        // and rounded to whole pixels as scrollHeight is, or the same words would jump a fraction once typed.
+        scrollHeight:
+          field.value === ""
+            ? Math.round(this.placeholderHeight(field, style) + padding)
+            : field.scrollHeight,
       });
       field.style.height = `${height}px`;
       field.style.overflowY = scrolls ? "auto" : "hidden";
@@ -1120,11 +1138,31 @@ class SharedPage {
     this.postButton.toggleAttribute("data-lit", field.value.trim() !== "" && !this.posting);
   }
 
+  /** The height of the field's placeholder laid out at the field's width in the field's type. */
+  private placeholderHeight(field: HTMLTextAreaElement, style: CSSStyleDeclaration): number {
+    const box = this.placeholderBox;
+    box.textContent = field.placeholder;
+    box.style.width = `${field.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight)}px`;
+    for (const name of [
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "lineHeight",
+      "letterSpacing",
+    ] as const)
+      box.style[name] = style[name];
+    if (!box.isConnected) document.body.append(box);
+    return box.getBoundingClientRect().height;
+  }
+
   /** Point at on or off; on, the card shows its body, as the app's press turns an in-place thread back to the card. */
   private point(on: boolean): void {
     this.pointing = on;
     this.pointButton.setAttribute("aria-pressed", String(on));
-    if (on) this.view = "card";
+    if (on) {
+      this.view = "card";
+      this.hideOffer();
+    }
     this.drawNotes();
   }
 

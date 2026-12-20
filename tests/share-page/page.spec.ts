@@ -588,6 +588,26 @@ test("the note box works as a card's reply field does", async ({ page }) => {
 });
 
 /**
+ * INF-15957, a fault found while moving the note box into the card: on a phone the pill cut its placeholder, which
+ * says everyone with the link sees a note, mid-word. An empty box is as tall as its placeholder's words, which take
+ * two lines at a small phone's 320 px.
+ */
+test("an empty note box shows its whole placeholder", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, (await share(envelope(1))).url);
+  const field = page.getByRole("textbox", { name: "Your note" });
+  const height = () => field.evaluate((box) => box.getBoundingClientRect().height);
+  const resting = await height();
+  await field.fill("Seen.");
+  const oneLine = await height();
+  await field.fill("Your note. Everyone with the link sees it.");
+  expect(await height()).toBe(resting);
+  expect(resting).toBeGreaterThan(oneLine);
+  await field.fill("");
+  expect(await height()).toBe(resting);
+});
+
+/**
  * INF-15957: Enter posts, so an Enter pressed again before the service takes the note must not post it twice. The
  * service's echo of the note is held until the second press, so the words are still in the box when it lands.
  */

@@ -213,7 +213,7 @@ button.link:hover {
   display: none;
 }
 
-.card-foot h2,
+.composer h2,
 .notes-head h2 {
   margin: 0;
   color: var(--fg-2);
@@ -755,9 +755,17 @@ button.chat .key {
 
 .composer textarea::placeholder {
   color: var(--fg-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+/* The note field's placeholder laid out unseen at the field's width, to measure its lines (`placeholderHeight`). */
+.note-measure {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .composer textarea:focus,
@@ -767,11 +775,13 @@ button.chat .key {
   box-shadow: var(--focus-ring);
 }
 
-/* The name a note goes out under: quiet at the row's start, a field once pointed at or focused. */
+/* The name a note goes out under: quiet at the end of the row under the card's buttons, below Post, or beside Post
+   when the card has no buttons; a field once pointed at or focused. */
 .composer .name {
   display: flex;
-  flex: 1;
+  flex: 0 1 15rem;
   gap: 6px;
+  margin-inline-start: auto;
   align-items: center;
   min-width: 0;
   padding-inline-start: var(--space-2);
