@@ -813,8 +813,9 @@ test("notes sit beside the card as its thread and fold back into it", async ({ b
   await open(second, shared.url);
   await second.getByRole("textbox", { name: "Your note" }).fill("Weekly is too fast.");
   await second.getByRole("button", { name: "Post" }).click();
+  await expect(column).toBeVisible();
   await expect(column.locator(".note").last()).toContainText("Weekly is too fast.");
-  await expect(latest).toBeHidden();
+  await expect(shown.locator(".latest")).toBeHidden();
   await other.close();
 });
 
