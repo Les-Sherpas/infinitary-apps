@@ -887,9 +887,9 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
                 ...new Set(
                   [...open, ...closed, ...comments.filter((c) => c.created_at >= commentsFrom)]
                     .filter((t) =>
-                      ["OWNER", "MEMBER", "COLLABORATOR"].includes(t.author_association),
+                      ["OWNER", "MEMBER", "COLLABORATOR"].includes(String(t.author_association)),
                     )
-                    .map((t) => t.user.login),
+                    .map((t) => String(t.user?.login)),
                 ),
               ].sort();
               expect(Object.keys(saved.permissions).sort(), label).toEqual(writers);

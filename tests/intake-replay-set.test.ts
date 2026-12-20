@@ -521,7 +521,7 @@ describe("outside intake replay seats' tools", () => {
             "infinitary-forge-axi read --path '/repos/example-org/infinitary/pulls?state=open' --fields number",
         }),
       ).toMatch(/^exit 0\n/);
-      const { shellRuns } = host.state() as {
+      const { shellRuns } = host.state() as unknown as {
         shellRuns: { command: string; printed?: boolean }[];
       };
       expect(
