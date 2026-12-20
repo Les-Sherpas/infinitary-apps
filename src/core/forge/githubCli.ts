@@ -11,8 +11,8 @@ import { keptProgramLookup } from "../userBin";
  * app access, so its sign-in reaches what the app's cannot.
  *
  * The app never keeps GitHub CLI's token: it asks the program the person
- * installed (`gh auth token --hostname <host>`) each time a sign-in is
- * needed, and GitHub CLI refreshes an expiring token of its own first. The
+ * installed (`gh auth token --hostname <host>`, with `--user <login>` once
+ * the host holds several accounts) each time a sign-in is needed, and GitHub CLI refreshes an expiring token of its own first. The
  * app never runs GitHub CLI's sign-in, never installs it and never signs
  * it out.
  */
@@ -37,7 +37,8 @@ export type GitHubCliToken =
 /** How the sign-in service reaches GitHub CLI; tests hand in a scripted one. */
 export type GitHubCli = {
   find: () => string | undefined;
-  token: (program: string, host: string) => Promise<GitHubCliToken>;
+  /** `user` names the account, the login GitHub CLI keeps it under; absent, GitHub CLI's active one. */
+  token: (program: string, host: string, user?: string) => Promise<GitHubCliToken>;
   /** Hears `find`'s answer change without a call to it, as when GitHub CLI is installed while the app runs. */
   onFound?: (listener: () => void) => void;
 };
@@ -50,15 +51,19 @@ export function isGitHubCliPath(path: string): boolean {
 /** A token GitHub CLI prints: one line of letters, digits and underscores, as GitHub issues them. */
 const TOKEN = /^[A-Za-z0-9_]{1,1024}$/;
 
+/** The first GitHub CLI whose `auth token` takes `--user`, which names one of several accounts. */
+export const GITHUB_CLI_NAMES_ACCOUNTS = "2.40";
+
 export function readGitHubCliToken(
   program: string,
   host: string,
   env: NodeJS.ProcessEnv = hostEnv(),
+  user?: string,
 ): Promise<GitHubCliToken> {
   return new Promise((resolve) => {
     execFile(
       program,
-      ["auth", "token", "--hostname", host],
+      ["auth", "token", "--hostname", host, ...(user ? ["--user", user] : [])],
       { timeout: GITHUB_CLI_TIMEOUT_MS, env, windowsHide: true },
       (error, stdout, stderr) => {
         if (error) {
@@ -67,8 +72,16 @@ export function readGitHubCliToken(
             resolve({ problem: "missing", reason: `GitHub CLI was not found at ${program}` });
           } else if ((error as { killed?: boolean }).killed) {
             resolve({ problem: "failed", reason: "GitHub CLI did not answer in time" });
+          } else if (user && /unknown flag:? --user/i.test(String(stderr))) {
+            resolve({
+              problem: "failed",
+              reason: `GitHub CLI is older than ${GITHUB_CLI_NAMES_ACCOUNTS}, which names one of several accounts`,
+            });
           } else if (/no oauth token|not logged in/i.test(String(stderr))) {
-            resolve({ problem: "none", reason: `GitHub CLI holds no sign-in for ${host}` });
+            resolve({
+              problem: "none",
+              reason: `GitHub CLI holds no sign-in for ${user ? `${user} on ` : ""}${host}`,
+            });
           } else {
             resolve({ problem: "failed", reason: `GitHub CLI exited with ${String(code)}` });
           }
@@ -111,7 +124,7 @@ export function githubCliFor(options: { packaged: boolean; env?: NodeJS.ProcessE
           : lookup(hostEnv());
       return found && isGitHubCliPath(found) ? found : undefined;
     },
-    token: (program, host) => readGitHubCliToken(program, host),
+    token: (program, host, user) => readGitHubCliToken(program, host, hostEnv(), user),
     onFound: (listener) => listeners.add(listener),
   };
 }

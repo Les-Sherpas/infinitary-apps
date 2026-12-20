@@ -106,10 +106,17 @@ export function askSignInsAgainAt(
             .view()
             // Unknown or unavailable is not absent: only the host's own refusal asks again.
             .signIns.filter((signIn) => signIn.state !== "needs_reauth")
-            .map((signIn) => signIn.host),
-        forgeInUse: (host) =>
-          services.repos.list().some((repo) => repo.host?.name === host) ||
-          forgeHostIntegrationIds(host).some((id) => services.scheduler.listeners(id) > 0),
+            .map((signIn) => signIn.key ?? signIn.host),
+        // Each account is asked for on its own: a project uses only the one it records.
+        forgeInUse: (key) =>
+          services.repos.list().some(
+            (repo) =>
+              !!repo.host?.name &&
+              services.forges.keyServing({
+                host: repo.host.name,
+                ...(repo.forgeAccount ? { account: repo.forgeAccount } : {}),
+              }) === key,
+          ) || forgeHostIntegrationIds(key).some((id) => services.scheduler.listeners(id) > 0),
       },
       {
         ask: (id, signIn, from) => cards.addSignInAgainCard(id, signIn, from),
@@ -326,15 +333,24 @@ export function outgoingHomeMove(
           seen.set(account.providerId, catalogEntry(account.providerId)?.name ?? account.label);
       return [...seen].map(([id, name]) => ({ id, name: name.slice(0, 64) }));
     },
-    forges: () =>
-      services.forges.view().signIns.map((signIn) => ({ host: signIn.host, name: signIn.name })),
+    forges: () => {
+      const rows = services.forges.view().signIns;
+      // A host with several accounts names each by its login, so each asks on its own line.
+      return rows.map((signIn) => ({
+        host: signIn.key ?? signIn.host,
+        name:
+          signIn.login && rows.filter((row) => row.host === signIn.host).length > 1
+            ? `${signIn.name} (${signIn.login})`
+            : signIn.name,
+      }));
+    },
     firstMateProvider: () => services.settings.getFirstmateModel()?.provider ?? null,
     signInsThere: async (deviceId) => {
       const there = await services.deviceSignIns.signInsOf(deviceId);
       if (!there) return null;
       return {
         providers: there.accounts.map((account) => account.providerId),
-        forges: (there.forges?.signIns ?? []).map((signIn) => signIn.host),
+        forges: (there.forges?.signIns ?? []).map((signIn) => signIn.key ?? signIn.host),
       };
     },
     sshComputers: () =>

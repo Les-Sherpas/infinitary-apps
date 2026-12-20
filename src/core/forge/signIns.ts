@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import {
   type ForgeKind,
@@ -7,6 +7,15 @@ import {
   type KnownForgeHost,
   kindByName,
 } from "@shared/forge";
+import {
+  firstAccountOn,
+  furtherSignInKey,
+  type HeldAccount,
+  hostOfSignInKey,
+  isFirstSignInKey,
+  type ProjectAccount,
+  signInServingProject,
+} from "@shared/forgeAccounts";
 import {
   type CommitIdentity,
   type ForgeBrowserSignIn,
@@ -54,9 +63,12 @@ export {
 /**
  * The app's own sign-ins where projects live (git integration PR 1.2,
  * `docs/forge.md`): a sibling of the account vault, never a row in the
- * provider catalog and never visible to routing. One sign-in per host:
+ * provider catalog and never visible to routing. One sign-in per account,
+ * under its key (`@shared/forgeAccounts`): the host's own name for its
+ * first account, `<host>+<id>` for each further one (docs/forge.md,
+ * "Several accounts on one host"):
  *
- *   userData/forges/<host>/            0700
+ *   userData/forges/<key>/             0700
  *       sign-in.json                   0600 { scopes, login, createdAt, id?, user?,
  *                                             secret? | sealed?, renews?,
  *                                             expiresAt?, refreshExpiresAt?,
@@ -226,9 +238,13 @@ type Renewal =
   | { outcome: "refused"; reason: string }
   | { outcome: "unavailable"; reason: string };
 
-/** A change of one host's health, for the host's card and feed line. */
+/** A change of one sign-in's health, for its card and feed line. */
 export type ForgeHealthChange = {
   host: string;
+  /** The sign-in's key (`@shared/forgeAccounts`); absent, the host's first account. */
+  key?: string;
+  /** Who the host last said the account is; absent or null where it never answered. */
+  login?: string | null;
   name: string;
   from: ForgeSignInState | "none";
   to: ForgeSignInState | "none";
@@ -248,6 +264,8 @@ type Flight = {
   flow: ForgeSignInFlow;
   abort: AbortController;
   onEnd?: ((ending: ForgeSignInEnding) => void) | undefined;
+  /** The sign-in this one was asked to make again, by its key (`placeNew`). */
+  wanted?: string | undefined;
 };
 
 /**
@@ -275,8 +293,21 @@ export type ForgeSignInsOptions = {
   projectHosts?: () => readonly KnownForgeHost[];
   /** A key sign-in was kept: that host's projects are its kind's projects now. */
   onSignedIn?: (known: KnownForgeHost) => void;
-  /** How many of the person's projects live on a host, for the row's words. */
-  projectsOn: (host: string) => number;
+  /**
+   * A further account on a host is about to be kept: every project there
+   * that records no account is given `account`, the one it used until now,
+   * before the new account can serve anything. `account` is absent where
+   * that account's number is not known.
+   */
+  onAccountAdded?: (host: string, account: string | undefined) => void;
+  /**
+   * A sign-in is about to go while another stays on its host: every project
+   * there that records no account is given `account`, the one it used, so
+   * it waits for that account rather than being served by the other.
+   */
+  onAccountRemoved?: (host: string, account: string | undefined) => void;
+  /** How many of the person's projects a sign-in serves, by its key, for the row's words. */
+  projectsOn: (key: string) => number;
   /** The whole view, after every change. */
   push: (view: ForgesView) => void;
   onHealthChange?: (change: ForgeHealthChange) => void;
@@ -339,11 +370,12 @@ export class ForgeSignIns {
     return this.options.store.commitIdentity(host);
   }
 
-  setCommitIdentity(host: string, identity: CommitIdentity | null, expected: string): void {
+  setCommitIdentity(key: string, identity: CommitIdentity | null, expected: string): void {
+    const host = hostOfSignInKey(key);
     const kind = kindByName(host) ?? this.knownHosts().find((item) => item.host === host)?.kind;
-    if ((kind !== "github" && kind !== "gitlab") || !this.isSignedIn(host))
+    if ((kind !== "github" && kind !== "gitlab") || !this.isSignedIn(key))
       throw new Error(`No GitHub or GitLab connection for ${host}.`);
-    this.options.store.setCommitIdentity(host, identity, expected);
+    this.options.store.setCommitIdentity(key, identity, expected);
     this.pushView();
   }
 
@@ -356,31 +388,41 @@ export class ForgeSignIns {
   }
 
   view(): ForgesView {
-    const signIns = this.signedInHosts().map((host) => {
-      const record = this.options.store.read(host);
-      const health = this.health.get(host);
+    const signIns = this.signedInHosts().map((key) => {
+      const host = hostOfSignInKey(key);
+      const record = this.options.store.read(key);
+      const health = this.health.get(key);
       return {
         host,
-        name: this.provider(host)?.name ?? host,
+        key,
+        ...(record && record !== "unreadable" && record.user ? { user: record.user } : {}),
+        name: this.provider(key)?.name ?? host,
         login: health?.login ?? (record && record !== "unreadable" ? record.login : null),
         state: record === "unreadable" ? ("unknown" as const) : (health?.state ?? "unknown"),
         ...(record &&
         record !== "unreadable" &&
         ["github", "gitlab"].includes(record.kind ?? kindByName(host) ?? "github")
           ? {
-              commitIdentity: this.identityView(host, record),
+              commitIdentity: this.identityView(key, record),
               identityRevision: commitIdentityRevision(record),
             }
           : {}),
-        projects: this.options.projectsOn(host),
+        projects: this.options.projectsOn(key),
         since: record && record !== "unreadable" ? record.createdAt : 0,
         ...(record && record !== "unreadable" && record.applicationId
           ? { applicationId: record.applicationId }
           : {}),
-        ...serverOf(this.provider(host)),
+        ...serverOf(this.provider(key)),
         ...(record && record !== "unreadable" && record.way ? { way: record.way } : {}),
       };
     });
+    // A host's first account first, then the others in the order they were added.
+    signIns.sort(
+      (a, b) =>
+        a.host.localeCompare(b.host) ||
+        Number(!isFirstSignInKey(a.key)) - Number(!isFirstSignInKey(b.key)) ||
+        a.since - b.since,
+    );
     return {
       signIns,
       hosts: [
@@ -404,8 +446,58 @@ export class ForgeSignIns {
     };
   }
 
-  nameOf(host: string): string | undefined {
-    return this.provider(host)?.name;
+  nameOf(key: string): string | undefined {
+    return this.provider(key)?.name;
+  }
+
+  /**
+   * Every sign-in on file, readable or not, as the project rule reads them
+   * (`@shared/forgeAccounts`); an unreadable one names no account.
+   */
+  accounts(host?: string): HeldAccount[] {
+    return this.signedInHosts().flatMap((key) => {
+      const on = hostOfSignInKey(key);
+      if (host !== undefined && on !== host) return [];
+      const record = this.options.store.read(key);
+      const readable = record && record !== "unreadable" ? record : undefined;
+      return [
+        {
+          key,
+          host: on,
+          ...(readable?.user ? { user: readable.user } : {}),
+          createdAt: readable?.createdAt ?? 0,
+        },
+      ];
+    });
+  }
+
+  /**
+   * The one sign-in that serves a project's requests, by its key, or none:
+   * the account the project records alone, never another account on its
+   * host (`signInServingProject`).
+   */
+  keyServing(project: ProjectAccount): string | undefined {
+    return signInServingProject(project, this.accounts(project.host));
+  }
+
+  /** The sign-in work with no project uses on a host (`firstAccountOn`). */
+  keyOn(host: string): string | undefined {
+    return firstAccountOn(host, this.accounts(host));
+  }
+
+  /** The sign-in on a host holding the account with this permanent number. */
+  keyOfUser(host: string, user: string): string | undefined {
+    return this.accounts(host).find((account) => account.user === user)?.key;
+  }
+
+  /** The login of the account with this number on a host, signed in or signed out here. */
+  loginOfUser(host: string, user: string): string | undefined {
+    return this.options.store.loginOfUser(host, user);
+  }
+
+  /** The permanent number of the account a sign-in holds, where the host named one. */
+  userOf(key: string): string | undefined {
+    return this.usable(key)?.user;
   }
 
   /**
@@ -430,10 +522,18 @@ export class ForgeSignIns {
     return forgeGitHosts(this.options, { servers: true });
   }
 
-  /** Whether a host has a sign-in on file (whatever its health). */
-  isSignedIn(host: string): boolean {
-    const record = this.options.store.read(host);
-    return record !== undefined && record !== "unreadable";
+  /**
+   * Whether a sign-in is on file (whatever its health): the one a key names
+   * (`@shared/forgeAccounts`), or for a host, any account there.
+   */
+  isSignedIn(target: string): boolean {
+    const readable = (key: string) => {
+      const record = this.options.store.read(key);
+      return record !== undefined && record !== "unreadable";
+    };
+    if (readable(target)) return true;
+    if (target !== hostOfSignInKey(target)) return false;
+    return this.accounts(target).some((account) => readable(account.key));
   }
 
   /** Whether a host's sign-in file is here, readable or not, without reading its token. */
@@ -605,7 +705,9 @@ export class ForgeSignIns {
 
   /** The hosts git reaches through the endpoint: each of `gitHosts` with a readable sign-in here. */
   routedGitHosts(hosts: readonly string[] = this.gitHosts()): string[] {
-    return hosts.filter((host) => this.usable(host) !== undefined);
+    return hosts.filter((host) =>
+      this.accounts(host).some((account) => this.usable(account.key) !== undefined),
+    );
   }
 
   /** A refusal or failure of the git endpoint, in the health log; it never holds the sign-in. */
@@ -621,9 +723,12 @@ export class ForgeSignIns {
    * that could not start throws and calls nothing.
    */
   async signIn(
-    host: string,
+    target: string,
     options: { onEnd?: (ending: ForgeSignInEnding) => void } = {},
   ): Promise<ForgeSignInFlow> {
+    // A key asks to make that account's sign-in again; the account the person approves decides.
+    const host = hostOfSignInKey(target);
+    const wanted = target === host ? undefined : target;
     const provider = this.provider(host);
     if (!provider) throw new Error(`${host} offers no sign-in`);
     const { start, wait } = provider;
@@ -656,7 +761,7 @@ export class ForgeSignIns {
       verificationUri: code.verificationUri,
       expiresAt: this.now() + code.expiresInS * 1000,
     };
-    const flight: Flight = { flow, abort, onEnd: options.onEnd };
+    const flight: Flight = { flow, abort, onEnd: options.onEnd, wanted };
     this.flight = flight;
     this.pushView();
     void this.finish(provider, wait, code, flight);
@@ -725,8 +830,10 @@ export class ForgeSignIns {
     }
     this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
-    const before = this.health.get(host)?.state ?? "none";
-    await this.keepNew(host, {
+    const signIn = await this.placeNew(host, { user: reading.user, login: reading.login });
+    if (signIn !== host) this.onServers.set(signIn, provider);
+    const before = this.health.get(signIn)?.state ?? "none";
+    await this.keepNew(signIn, {
       token: key,
       scopes: reading.scopes ?? [],
       login: reading.login,
@@ -735,10 +842,10 @@ export class ForgeSignIns {
       kind: server.kind,
       gitUser: reading.gitUser ?? server.gitUser,
     });
-    this.health.set(host, { state: "ok", login: reading.login });
+    this.health.set(signIn, { state: "ok", login: reading.login });
     if (this.ended?.host === host) this.ended = null;
-    this.record(host, before, "ok", `signed in with a key, ${answerOf(reading)}`);
-    this.signedIn(host, before, "ok");
+    this.record(signIn, before, "ok", `signed in with a key, ${answerOf(reading)}`);
+    this.signedIn(signIn, before, "ok");
     this.options.onSignedIn?.({ host, kind: server.kind });
     this.pushView();
     return { ok: true, host };
@@ -788,9 +895,11 @@ export class ForgeSignIns {
     }
     if (!offered) this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
-    const before = this.health.get(host)?.state ?? "none";
-    const replaced = this.usable(host);
-    this.options.store.replace(host, {
+    const signIn = await this.placeNew(host, { user: reading.user, login: reading.login });
+    if (!offered && signIn !== host) this.onServers.set(signIn, provider);
+    const before = this.health.get(signIn)?.state ?? "none";
+    const replaced = this.usable(signIn);
+    this.options.store.replace(signIn, {
       token: "",
       scopes: reading.scopes ?? [],
       login: reading.login,
@@ -801,12 +910,12 @@ export class ForgeSignIns {
       program,
     });
     this.forgetKept(replaced);
-    this.held.delete(host);
-    this.cliTokens.set(host, { token: asked.token, at: this.now() });
-    this.health.set(host, { state: "ok", login: reading.login });
+    this.held.delete(signIn);
+    this.cliTokens.set(signIn, { token: asked.token, at: this.now() });
+    this.health.set(signIn, { state: "ok", login: reading.login });
     if (this.ended?.host === host) this.ended = null;
-    this.record(host, before, "ok", `signed in through GitHub CLI, ${answerOf(reading)}`);
-    this.signedIn(host, before, "ok");
+    this.record(signIn, before, "ok", `signed in through GitHub CLI, ${answerOf(reading)}`);
+    this.signedIn(signIn, before, "ok");
     if (!offered && server) this.options.onSignedIn?.({ host, kind: server.kind });
     this.pushView();
     return { ok: true, host };
@@ -829,11 +938,20 @@ export class ForgeSignIns {
     this.pushView();
   }
 
-  /** Forget a host's sign-in: its directory goes, and so does anything said about it. */
+  /** Forget one sign-in by its key: its directory goes, and so does anything said about it. */
   signOut(host: string): void {
-    if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
+    if (
+      this.flight?.wanted === host ||
+      this.flight?.flow.host === host ||
+      this.starting?.host === host
+    )
+      this.cancel();
     const before = this.health.get(host)?.state ?? "none";
     const record = this.usable(host);
+    const on = hostOfSignInKey(host);
+    // Nothing is written while the host holds one account: the next one serves its projects.
+    if (this.accounts(on).length > 1 && this.keyServing({ host: on }) === host)
+      this.options.onAccountRemoved?.(on, record?.user);
     this.options.store.remove(host);
     this.forgetKept(record);
     this.onServers.delete(host);
@@ -1022,9 +1140,12 @@ export class ForgeSignIns {
     if (running) return running;
     const cli = this.options.cli;
     const program = record.program;
+    // With several accounts on the host, GitHub CLI's active one may be another's: name this one.
+    const named =
+      this.accounts(hostOfSignInKey(host)).length > 1 && record.login ? record.login : undefined;
     const asking = (
       cli && program
-        ? cli.token(program, host)
+        ? cli.token(program, hostOfSignInKey(host), named)
         : Promise.resolve<GitHubCliToken>({
             problem: "missing",
             reason: "GitHub CLI is not available here",
@@ -1085,9 +1206,15 @@ export class ForgeSignIns {
     if (this.flight !== flight) return;
     this.flight = undefined;
     const server = provider.server ? this.serverFor(provider.server.kind) : undefined;
-    const before = this.health.get(provider.host)?.state ?? "none";
+    const key = await this.placeNew(
+      provider.host,
+      reading.state === "ok" ? { user: reading.user, login: reading.login } : { login: null },
+      flight.wanted,
+    );
+    if (key !== provider.host && provider.applicationId) this.onServers.set(key, provider);
+    const before = this.health.get(key)?.state ?? "none";
     const lifetime = lifetimeOf(result, issuedAt);
-    await this.keepNew(provider.host, {
+    await this.keepNew(key, {
       token: result.token,
       scopes: result.scopes,
       login: reading.state === "ok" ? reading.login : null,
@@ -1099,17 +1226,17 @@ export class ForgeSignIns {
     });
     const state: ForgeSignInState =
       reading.state === "ok" ? "ok" : reading.state === "rejected" ? "needs_reauth" : "unavailable";
-    this.health.set(provider.host, {
+    this.health.set(key, {
       state,
       login: reading.state === "ok" ? reading.login : null,
     });
     this.record(
-      provider.host,
+      key,
       before,
       state,
       `signed in, ${answerOf(reading)}${lifetime.expiresAt ? `, short-lived until ${isoOf(lifetime.expiresAt)}` : ""}`,
     );
-    this.signedIn(provider.host, before, state);
+    this.signedIn(key, before, state);
     if (server) this.options.onSignedIn?.({ host: provider.host, kind: server.kind });
     flight.onEnd?.("signed-in");
     this.pushView();
@@ -1127,7 +1254,12 @@ export class ForgeSignIns {
     const servers = this.knownHosts()
       .map(({ host }) => host)
       .filter((host) => this.options.store.read(host) !== undefined);
-    for (const host of [...this.options.providers.map((provider) => provider.host), ...servers]) {
+    const further = this.signedInHosts().filter((key) => !isFirstSignInKey(key));
+    for (const host of [
+      ...this.options.providers.map((provider) => provider.host),
+      ...servers,
+      ...further,
+    ]) {
       const record = this.options.store.read(host);
       const onFile =
         record === undefined
@@ -1171,7 +1303,7 @@ export class ForgeSignIns {
     // A new, unfinished registration may be cached for Retry; it never renews the saved sign-in.
     const provider =
       record.applicationId && record.kind
-        ? this.serverFor(record.kind)?.signIn(host, record.applicationId)
+        ? this.serverFor(record.kind)?.signIn(hostOfSignInKey(host), record.applicationId)
         : this.provider(host);
     const kept = keptOf(record);
     const renewWith = provider?.renew;
@@ -1354,6 +1486,44 @@ export class ForgeSignIns {
   private heldFor(host: string, record: ForgeSignInRecord): Held | undefined {
     const held = this.held.get(host);
     return held && held.from === keptKey(record) ? held : undefined;
+  }
+
+  /**
+   * Where a new sign-in on `host` is kept (docs/forge.md, "Several accounts
+   * on one host"): over the sign-in of the same account, which it renews;
+   * else over the one a sign-in again was asked for (`wanted`) or any other
+   * on the host that cannot be read, which names no account; else under the
+   * host's own name while that is free; else under a new further key. An
+   * account the host did not name replaces `wanted` or the host's first,
+   * as before several accounts. Before a further account is kept, every
+   * project on the host that records no account is given the one it used
+   * until now (`onAccountAdded`), so the new account serves none of them.
+   */
+  private async placeNew(
+    host: string,
+    reading: { user?: string | undefined; login: string | null },
+    wanted?: string,
+  ): Promise<string> {
+    const onHost = this.accounts(host);
+    const same = onHost.find((account) => {
+      if (reading.user && account.user) return account.user === reading.user;
+      const record = this.usable(account.key);
+      return reading.login !== null && record?.login === reading.login;
+    });
+    if (same) return same.key;
+    const unreadable = (key: string) => this.options.store.read(key) === "unreadable";
+    if (wanted && hostOfSignInKey(wanted) === host && (unreadable(wanted) || !reading.login))
+      return wanted;
+    if (!reading.login) return onHost.find((account) => account.key === host)?.key ?? host;
+    const broken = onHost.find((account) => unreadable(account.key));
+    if (broken) return broken.key;
+    if (onHost.length === 0) return host;
+    // The account every project there without one uses now learns its number first.
+    const serving = signInServingProject({ host }, onHost);
+    if (serving && !this.usable(serving)?.user) await this.checkHost(serving);
+    this.options.onAccountAdded?.(host, serving ? this.usable(serving)?.user : undefined);
+    if (!onHost.some((account) => account.key === host)) return host;
+    return furtherSignInKey(host, randomBytes(8).toString("hex"));
   }
 
   /**
@@ -1588,7 +1758,14 @@ export class ForgeSignIns {
     to: ForgeSignInState | "none",
   ): void {
     if (from === to) return;
-    this.options.onHealthChange?.({ host, name: this.provider(host)?.name ?? host, from, to });
+    this.options.onHealthChange?.({
+      host: hostOfSignInKey(host),
+      key: host,
+      login: this.usable(host)?.login ?? this.health.get(host)?.login ?? null,
+      name: this.provider(host)?.name ?? hostOfSignInKey(host),
+      from,
+      to,
+    });
   }
 
   /**
@@ -1605,8 +1782,9 @@ export class ForgeSignIns {
     else this.changed(host, from, to);
   }
 
+  /** Every sign-in on file by its key, readable or not. */
   private signedInHosts(): string[] {
-    return this.options.store.hosts().filter((host) => this.options.store.read(host) !== undefined);
+    return this.options.store.keys().filter((key) => this.options.store.read(key) !== undefined);
   }
 
   /**
@@ -1614,18 +1792,20 @@ export class ForgeSignIns {
    * on the person's own server this service knows (`knownHosts`), or one a
    * kind of server by its name alone (a `.ghe.com` host), with a key.
    */
-  private provider(host: string): ForgeSignInProvider | undefined {
+  private provider(key: string): ForgeSignInProvider | undefined {
+    const host = hostOfSignInKey(key);
     const offered = this.options.providers.find((provider) => provider.host === host);
     if (offered) return offered;
     if (!isForgeHostName(host)) return undefined;
-    const made = this.onServers.get(host);
+    const made = this.onServers.get(key);
     if (made) return made;
     const kind = this.knownHosts().find((entry) => entry.host === host)?.kind ?? kindByName(host);
     const server = kind ? this.serverFor(kind) : undefined;
     if (!server) return undefined;
-    const record = this.usable(host);
+    // Each account renews through the application it signed in with.
+    const record = this.usable(key);
     const provider = server.signIn(host, record?.applicationId);
-    this.onServers.set(host, provider);
+    this.onServers.set(key, provider);
     return provider;
   }
 
@@ -1747,9 +1927,18 @@ export function forgeKnownHosts(sources: ForgeHostSources): KnownForgeHost[] {
   for (const server of sources.servers ?? []) {
     for (const host of server.hosts ?? []) known.set(host, server.kind as ForgeKind);
   }
-  for (const host of sources.store.hosts()) {
-    if (offered.has(host)) continue;
-    const record = sources.store.read(host);
+  // A host's accounts are one host: its first readable record names its kind.
+  const filed = new Set<string>();
+  for (const key of sources.store.keys()) {
+    const host = hostOfSignInKey(key);
+    if (offered.has(host) || filed.has(host)) continue;
+    const record = sources.store.read(key);
+    if (
+      record === "unreadable" &&
+      sources.store.keys().some((other) => other !== key && hostOfSignInKey(other) === host)
+    )
+      continue;
+    filed.add(host);
     // A sign-in on file that names no kind is GitHub's, the one kind that ever wrote one.
     const kind = (record && record !== "unreadable" ? record.kind : undefined) ?? "github";
     if (serverFor(kind)) known.set(host, kind);
@@ -1764,14 +1953,20 @@ export function forgeKnownHosts(sources: ForgeHostSources): KnownForgeHost[] {
     .sort((a, b) => a.host.localeCompare(b.host));
 }
 
-/** The known hosts a store holds a readable sign-in for, read the same way at home and on a computer. */
+/** The known hosts a store holds a readable sign-in for, any account's, read the same way at home and on a computer. */
 export function forgeFiledHosts(sources: ForgeHostSources): string[] {
+  const readable = new Set(
+    sources.store
+      .keys()
+      .filter((key) => {
+        const record = sources.store.read(key);
+        return record !== undefined && record !== "unreadable";
+      })
+      .map(hostOfSignInKey),
+  );
   return forgeKnownHosts(sources)
     .map(({ host }) => host)
-    .filter((host) => {
-      const record = sources.store.read(host);
-      return record !== undefined && record !== "unreadable";
-    });
+    .filter((host) => readable.has(host));
 }
 
 /**

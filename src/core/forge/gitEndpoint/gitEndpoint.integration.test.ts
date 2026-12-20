@@ -57,6 +57,8 @@ const HELPER = join(__dirname, "../../../../resources/git-credential-infinitary"
 const BASIC = `Basic ${Buffer.from(`${PERSON}:${SIGN_IN}`).toString("base64")}`;
 const TASK = "task-1";
 const OWNED = "inf/task-branch";
+/** The host's number for an account a project records and no sign-in holds. */
+const SIGNED_OUT = "7310442";
 
 /** Each git on this computer, by the folder that holds it ("" for the search path's). */
 const GITS: { name: string; dir: string }[] = (() => {
@@ -341,6 +343,10 @@ beforeAll(async () => {
       routedGitHosts: () => [HOST],
       noteGit: (line) => logs.push(line),
       rejected: () => {},
+      // One sign-in on each host, kept under the host's own name; the
+      // account SIGNED_OUT names is held by none.
+      keyServing: ({ host: on, account }) => (account === SIGNED_OUT ? undefined : on),
+      keyOn: (on) => on,
     },
     resetHosts: () => [HOST],
     upstream: () => ({ origin: host.origin }),
@@ -348,6 +354,8 @@ beforeAll(async () => {
   route.attach({
     ownedBranches: () => owned,
     workingBranches: () => ["release"],
+    accountFor: (_owner, _host, repository) =>
+      repository.startsWith("o/held") ? { account: SIGNED_OUT } : {},
   });
 
   // The starting state every run copies: a host repository with main,
@@ -653,6 +661,25 @@ describe("any other child's git through the endpoint", () => {
       `[remote rejected] ${OWNED} -> ${OWNED} (refused: this key fetches only, it pushes nothing)`,
     );
     expect(host.seen.some((e) => e.url.endsWith("/git-receive-pack"))).toBe(false);
+  });
+});
+
+// The task's rule (docs/forge.md, "Several accounts on one host"): a
+// project's request is sent with that project's account or not sent.
+describe("a project whose account is signed out", () => {
+  it("is refused with a sign-in git reads as one, and the host never hears of it", async () => {
+    prepare("held", "endpoint");
+    const key = readFileSync(route.endpoint.taskKey(TASK), "utf8").trim();
+    const answer = await fetch(
+      `${route.endpoint.address}/forge/${HOST}/o/held.git/info/refs?service=git-upload-pack`,
+      {
+        headers: { authorization: `Basic ${Buffer.from(`infinitary:${key}`).toString("base64")}` },
+      },
+    );
+    expect(answer.status).toBe(401);
+    expect(answer.headers.get("www-authenticate")).toMatch(/^Basic/);
+    expect(await answer.text()).toContain(`no sign-in to ${HOST} that serves this project`);
+    expect(host.seen).toEqual([]);
   });
 });
 

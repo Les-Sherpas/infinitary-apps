@@ -174,6 +174,7 @@ export type PlacedSessionsOptions = {
   /** A project's saved address, cloned from while its folder here is missing (`PlacedCopies`). */
   projectOrigin?: (repoId: string) => string | null | undefined;
   workingBranch?: PlacedCopiesOptions["workingBranch"];
+  projectAccount?: PlacedCopiesOptions["projectAccount"];
   /** Every project's id, to find the one a leftover working copy there was cloned from. */
   projects?: () => readonly string[];
   /**
@@ -290,6 +291,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       folderMissing: options.folderMissing,
       projectOrigin: options.projectOrigin,
       workingBranch: options.workingBranch,
+      ...(options.projectAccount ? { projectAccount: options.projectAccount } : {}),
       projects: options.projects ?? (() => []),
       deviceName: (deviceId) => this.nameOf(deviceId),
       projectName: options.projectName,

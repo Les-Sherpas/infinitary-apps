@@ -161,6 +161,7 @@ describe("signing in", () => {
     expect(view.signIns).toEqual([
       {
         host: "github.com",
+        key: "github.com",
         name: "GitHub",
         login: "octo",
         state: "ok",
@@ -171,7 +172,16 @@ describe("signing in", () => {
       },
     ]);
     expect(store.read("github.com")).toMatchObject({ token: "gho_new", login: "octo" });
-    expect(changes).toEqual([{ host: "github.com", name: "GitHub", from: "none", to: "ok" }]);
+    expect(changes).toEqual([
+      {
+        host: "github.com",
+        key: "github.com",
+        login: "octo",
+        name: "GitHub",
+        from: "none",
+        to: "ok",
+      },
+    ]);
     expect(JSON.stringify(pushed)).not.toContain("gho_new");
   });
 
@@ -273,7 +283,16 @@ describe("signing in", () => {
     signIns.signOut("github.com");
     expect(existsSync(join(root, "github.com"))).toBe(false);
     expect(signIns.view().signIns).toEqual([]);
-    expect(changes).toEqual([{ host: "github.com", name: "GitHub", from: "unknown", to: "none" }]);
+    expect(changes).toEqual([
+      {
+        host: "github.com",
+        key: "github.com",
+        login: null,
+        name: "GitHub",
+        from: "unknown",
+        to: "none",
+      },
+    ]);
   });
 });
 
@@ -302,7 +321,14 @@ describe("health, through the five rules", () => {
     await signIns.checkHealth();
     expect(signIns.view().signIns[0]?.state).toBe("needs_reauth");
     expect(changes).toEqual([
-      { host: "github.com", name: "GitHub", from: "unknown", to: "needs_reauth" },
+      {
+        host: "github.com",
+        key: "github.com",
+        login: "octo",
+        name: "GitHub",
+        from: "unknown",
+        to: "needs_reauth",
+      },
     ]);
   });
 
@@ -905,12 +931,20 @@ describe("a key sign-in to a host on the person's own server", () => {
     });
     expect(h.known).toEqual([{ host: "github.corp.example", kind: "github" }]);
     expect(h.changes).toEqual([
-      { host: "github.corp.example", name: "github.corp.example", from: "none", to: "ok" },
+      {
+        host: "github.corp.example",
+        key: "github.corp.example",
+        login: "mona",
+        name: "github.corp.example",
+        from: "none",
+        to: "ok",
+      },
     ]);
     const view = signIns.view();
     expect(view.signIns).toEqual([
       {
         host: "github.corp.example",
+        key: "github.corp.example",
         name: "github.corp.example",
         login: "mona",
         state: "ok",
@@ -1025,6 +1059,8 @@ describe("a key sign-in to a host on the person's own server", () => {
     expect(signIns.stateOf("github.corp.example")).toBe("needs_reauth");
     expect(h.changes.at(-1)).toEqual({
       host: "github.corp.example",
+      key: "github.corp.example",
+      login: "mona",
       name: "github.corp.example",
       from: "ok",
       to: "needs_reauth",
@@ -1141,6 +1177,7 @@ describe("a sign-in through GitHub CLI", () => {
     expect(signIns.view().signIns).toEqual([
       {
         host: "github.com",
+        key: "github.com",
         name: "GitHub",
         login: "octo",
         state: "ok",
@@ -1151,7 +1188,16 @@ describe("a sign-in through GitHub CLI", () => {
         way: "cli",
       },
     ]);
-    expect(h.changes).toEqual([{ host: "github.com", name: "GitHub", from: "none", to: "ok" }]);
+    expect(h.changes).toEqual([
+      {
+        host: "github.com",
+        key: "github.com",
+        login: "octo",
+        name: "GitHub",
+        from: "none",
+        to: "ok",
+      },
+    ]);
     expect(await signIns.token("github.com")).toBe(CLI_TOKEN);
     expect(JSON.stringify(h.pushed)).not.toContain(CLI_TOKEN);
     expect(readFileSync(join(h.root, HEALTH_LOG), "utf8")).toContain(
@@ -1349,6 +1395,30 @@ describe("a sign-in through GitHub CLI", () => {
       });
       expect(await readGitHubCliToken(join(gh, "..", "nothing"), "github.com", env)).toMatchObject({
         problem: "missing",
+      });
+    });
+
+    // Several accounts on one host (docs/forge.md): GitHub CLI is asked for the account by its login.
+    it("asks GitHub CLI for one of several accounts by its login, and names a version too old to", async () => {
+      const dir = scratchDir("infinitary-gh-users-");
+      const gh = join(dir, "gh");
+      writeFileSync(
+        gh,
+        `#!/bin/sh\nif [ "$*" = "auth token --hostname github.com --user octo-work" ]; then echo gho_work_account_0123; exit 0; fi\nif [ "$*" = "auth token --hostname github.com" ]; then echo ${CLI_TOKEN}; exit 0; fi\necho "no oauth token found for github.com account $6" >&2\nexit 1\n`,
+        { mode: 0o755 },
+      );
+      const old = join(dir, "gh-2.39");
+      writeFileSync(old, `#!/bin/sh\necho "unknown flag: --user" >&2\nexit 1\n`, { mode: 0o755 });
+      const env = { PATH: process.env.PATH };
+      expect(await readGitHubCliToken(gh, "github.com", env, "octo-work")).toEqual({
+        token: "gho_work_account_0123",
+      });
+      expect(await readGitHubCliToken(gh, "github.com", env, "octo-gone")).toMatchObject({
+        problem: "none",
+      });
+      expect(await readGitHubCliToken(old, "github.com", env, "octo-work")).toEqual({
+        problem: "failed",
+        reason: "GitHub CLI is older than 2.40, which names one of several accounts",
       });
     });
   });

@@ -45,6 +45,8 @@ export type PlacedMovesHost = {
     prepared: ReturnType<typeof preparedPublicationRemote>;
     origin: string | undefined;
   }>;
+  /** The account the project records, for `deviceId`; throws when that computer predates several accounts. */
+  accountFor(deviceId: string, repoId: string): string | undefined;
 };
 
 /**
@@ -138,6 +140,8 @@ export class PlacedMoves {
       // commit the task's branch left it at.
       const { prepared, origin } = await this.host.movingOrigin(deviceId, taskId, input.repoId);
       const seed = input.repoId ? undefined : await this.host.seed(deviceId, taskId);
+      const account =
+        origin && input.repoId ? this.host.accountFor(deviceId, input.repoId) : undefined;
       const base = {
         task: taskId,
         ...(origin
@@ -145,6 +149,7 @@ export class PlacedMoves {
               project: {
                 origin,
                 ...(prepared?.pushOrigin ? { pushOrigin: prepared.pushOrigin } : {}),
+                ...(account ? { account } : {}),
               },
             }
           : input.repoId

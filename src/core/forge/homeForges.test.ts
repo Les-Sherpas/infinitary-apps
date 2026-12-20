@@ -17,7 +17,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { SettingsStore } from "../storage/settingsStore";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
-import { startHomeForges } from "./homeForges";
+import { accountOpening, startHomeForges } from "./homeForges";
 
 fakeCrewTimersEachTest();
 
@@ -113,5 +113,40 @@ describe("a Bitbucket sign-in at the home", () => {
     expect(cards().some((card) => card.id === forgeSignInCardId(HOST))).toBe(false);
     expect(sessions.open).toHaveBeenCalledTimes(1);
     expect(await forges.signIns.token(HOST)).toBe(NEW_KEY);
+  });
+});
+
+// The task's Add project rule (docs/forge.md, "Several accounts on one host"):
+// no account opens it, ask to sign in; one does, use it; several do, use the
+// only one that can push, else ask.
+describe("the account a pasted project is added with", () => {
+  const personal = { user: "583231", login: "octo" };
+  const work = { user: "7310442", login: "octo-work" };
+  it("is none when no account opens it", () => {
+    expect(accountOpening([])).toEqual({ kind: "none" });
+  });
+  it("is the one account that opens it, even one that cannot push", () => {
+    expect(accountOpening([{ ...work, canPush: false }])).toEqual({
+      kind: "use",
+      account: "7310442",
+    });
+  });
+  it("is the only one of several that can push", () => {
+    expect(
+      accountOpening([
+        { ...personal, canPush: false },
+        { ...work, canPush: true },
+      ]),
+    ).toEqual({ kind: "use", account: "7310442" });
+  });
+  it("asks when several can push, or none of several can", () => {
+    const both = { kind: "choose", accounts: [personal, work] };
+    expect(
+      accountOpening([
+        { ...personal, canPush: true },
+        { ...work, canPush: true },
+      ]),
+    ).toEqual(both);
+    expect(accountOpening([{ ...personal, canPush: false }, { ...work }])).toEqual(both);
   });
 });

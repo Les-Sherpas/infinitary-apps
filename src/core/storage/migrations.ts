@@ -1736,4 +1736,11 @@ export const MIGRATIONS: readonly Migration[] = [
   // `UsageStore` is the only writer; no published view reads it. Dropping
   // the column reverses it.
   (db) => addColumn(db, "usage_events", "question", "TEXT"),
+  // The code-host account a project uses (docs/forge.md, "Several accounts on
+  // one host"): the host's permanent number for it. Null on every existing
+  // project, which keeps using its host's only account, or its first.
+  // RepoRegistry is the only writer, and only once a host holds a second
+  // account. The project view reads it as `forgeAccount`, optional, so an
+  // older version reads past it. Dropping the column reverses it.
+  (db) => addColumn(db, "repos", "forge_account", "TEXT"),
 ];

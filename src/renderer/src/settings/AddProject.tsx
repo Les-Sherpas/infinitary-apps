@@ -20,6 +20,7 @@ import {
   taskKeyTyped,
 } from "./addProjectWords";
 import { startFirstmateMove } from "./firstmateMove";
+import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { type ProjectAccountChoice, ProjectAccountChoices } from "./ProjectAccountChoices";
 import type { GroupProject } from "./projectGroups";
 
@@ -114,17 +115,26 @@ export function AddProject({
   }, []);
   const host = forges?.hosts.find((entry) => entry.host === mode);
   const signedIn = !!forges?.signIns.some((entry) => entry.host === mode);
+  // A host with several accounts lists one account's projects at a time,
+  // and a project added from that list uses that account for everything.
+  const hostAccounts = forges?.signIns.filter((entry) => entry.host === mode) ?? [];
+  const [accountKey, setAccountKey] = useState<string | null>(null);
+  const account =
+    hostAccounts.find((entry) => (entry.key ?? entry.host) === accountKey) ?? hostAccounts[0];
+  const listed = account ? (account.key ?? account.host) : host?.host;
+  const forgeAccount =
+    hostAccounts.length > 1 && account?.user ? { forgeAccount: account.user } : {};
   useEffect(() => {
     let live = true;
     setProjects([]);
     setComplete(true);
-    if (!host || !signedIn) {
+    if (!host || !signedIn || !listed) {
       setLoading(false);
       return;
     }
     setLoading(true);
     void window.infinitary.forges
-      .projects(host.host)
+      .projects(listed)
       .then(
         (listing) => {
           if (!live) return;
@@ -141,9 +151,10 @@ export function AddProject({
     return () => {
       live = false;
     };
-  }, [host, signedIn]);
+  }, [host, signedIn, listed]);
   const chooseMode = (next: string | null) => {
     setMode(next);
+    setAccountKey(null);
     setError(null);
     setStatus(null);
     setSearch("");
@@ -227,7 +238,7 @@ export function AddProject({
       setError(m.settingsAddProjectWrongHost({ host: host.name }));
       return;
     }
-    void add({ kind: "clone", origin: link.trim() }, "link");
+    void add({ kind: "clone", origin: link.trim(), ...forgeAccount }, "link");
   };
   return (
     <section
@@ -470,6 +481,24 @@ export function AddProject({
                 )}
                 {signedIn && (
                   <div>
+                    {hostAccounts.length > 1 && (
+                      <p data-add-project-account="">
+                        <label htmlFor={`${ids}-account`}>{m.settingsAddProjectAccount()}</label>{" "}
+                        <select
+                          id={`${ids}-account`}
+                          value={listed}
+                          disabled={!!busy}
+                          onChange={(event) => setAccountKey(event.target.value)}
+                          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+                        >
+                          {hostAccounts.map((entry) => (
+                            <option key={entry.key ?? entry.host} value={entry.key ?? entry.host}>
+                              {entry.login ?? entry.host}
+                            </option>
+                          ))}
+                        </select>
+                      </p>
+                    )}
                     <p>{m.settingsAddProjectYourRepos({ host: host.name })}</p>
                     <Input
                       aria-label={m.settingsAddProjectFind()}
@@ -526,7 +555,7 @@ export function AddProject({
                                 disabled={!!busy}
                                 onClick={() =>
                                   void add(
-                                    { kind: "clone", origin: project.cloneUrl },
+                                    { kind: "clone", origin: project.cloneUrl, ...forgeAccount },
                                     project.fullName,
                                   )
                                 }

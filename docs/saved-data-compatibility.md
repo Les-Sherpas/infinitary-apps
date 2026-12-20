@@ -1375,3 +1375,10 @@ A job a task left running on a computer that runs work while still open, as afte
 The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
 An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
 The format revision stays at 1.
+
+## Several accounts on one code host
+
+A migration adds `forge_account` to `repos`, null on every existing project, which keeps using its host's only account (`docs/forge.md`, "Several accounts on one host"); `RepoRegistry` is its only writer.
+The project view reads it as an optional `forgeAccount`, so an older build reads past it; undoing the migration drops the column.
+A further account's sign-in sits in its own folder, `forges/<host>+<id>/`, which an older build never lists, so it still reads the host's first account from `forges/<host>/` as before.
+The format revision stays at 1.

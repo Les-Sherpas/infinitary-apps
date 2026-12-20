@@ -12,13 +12,16 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { ForgeKind } from "@shared/forge";
-import { type CommitIdentity, commitIdentitySchema, isForgeHostName } from "@shared/forges";
+import { type HeldAccount, hostOfSignInKey, isForgeSignInKey } from "@shared/forgeAccounts";
+import { type CommitIdentity, commitIdentitySchema } from "@shared/forges";
 import { isGitHubCliPath } from "./githubCli";
 import type { KeptSignIn } from "./signInValues";
 
 /**
- * The sign-in files where projects live, one per host, and the facts read
- * from one (`signIns.ts` describes the folder and its one reader).
+ * The sign-in files where projects live, one per account, and the facts read
+ * from one (`signIns.ts` describes the folder and its one reader). Every
+ * method takes a sign-in's key (`@shared/forgeAccounts`): the host's name
+ * for its first account, `<host>+<id>` for each further one.
  */
 
 export type ForgeSignInRecord = {
@@ -59,15 +62,18 @@ export type ForgeSignInRecord = {
  * The key this store keeps one sign-in under: the one name both a connection
  * that calls through the sign-in (`IntegrationConnection.forgeSignIn`) and
  * the gateway, naming the sign-in that would send a write, give it, so the
- * two meet on the sign-in rather than on a kind or an id. This store holds
- * one sign-in per host.
+ * two meet on the sign-in rather than on a kind or an id. A host's first
+ * account is kept under the host's own name, which every earlier version
+ * reads; each further account under `<host>+<id>` (`@shared/forgeAccounts`).
  */
-export function forgeSignInKey(host: string): string {
-  return host;
+export function forgeSignInKey(key: string): string {
+  return key;
 }
 
 export const SIGN_IN_FILE = "sign-in.json";
 export const FORGETTING_FILE = "forgetting.json";
+/** The logins of accounts signed out here, by `<host>#<user>`, for the cards that wait on them. */
+const SIGNED_OUT_FILE = "accounts.json";
 export const HEALTH_LOG = "health.log";
 export const HEALTH_LOG_MAX_BYTES = 64 * 1024;
 /** A short-lived sign-in renews this long before it runs out: ten of the tick's minutes. */
@@ -91,18 +97,43 @@ export function commitIdentityRevision(record: ForgeSignInRecord): string {
 export class ForgeSignInStore {
   constructor(readonly root: string) {}
 
-  dirFor(host: string): string {
-    if (!isForgeHostName(host)) throw new Error(`not a host name: ${host}`);
-    return join(this.root, host);
+  dirFor(key: string): string {
+    if (!isForgeSignInKey(key)) throw new Error(`not a sign-in key: ${key}`);
+    return join(this.root, key);
   }
 
-  /** The hosts with a directory, whatever state their file is in. */
-  hosts(): string[] {
+  /** The sign-in keys with a directory, whatever state their file is in. */
+  keys(): string[] {
     if (!existsSync(this.root)) return [];
     return readdirSync(this.root, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && isForgeHostName(entry.name))
+      .filter((entry) => entry.isDirectory() && isForgeSignInKey(entry.name))
       .map((entry) => entry.name)
       .sort();
+  }
+
+  /**
+   * Every sign-in on a host as the project rule reads them
+   * (`@shared/forgeAccounts`), read from their files without any token; an
+   * unreadable one names no account.
+   */
+  accounts(host: string): HeldAccount[] {
+    return this.keys()
+      .filter((key) => hostOfSignInKey(key) === host)
+      .map((key) => {
+        const record = this.read(key);
+        const readable = record && record !== "unreadable" ? record : undefined;
+        return {
+          key,
+          host,
+          ...(readable?.user ? { user: readable.user } : {}),
+          createdAt: readable?.createdAt ?? 0,
+        };
+      });
+  }
+
+  /** The hosts with a directory for any of their accounts, whatever state the files are in. */
+  hosts(): string[] {
+    return [...new Set(this.keys().map(hostOfSignInKey))].sort();
   }
 
   /** The sign-in, nothing when there is none, `unreadable` when the file is there but broken. */
@@ -212,7 +243,7 @@ export class ForgeSignInStore {
   }
 
   /**
-   * The hosts with a sign-in file here, readable or not, without reading any
+   * The sign-in keys with a file here, readable or not, without reading any
    * file: null where the folder cannot be listed, so an unreadable store is
    * never read as none.
    */
@@ -220,9 +251,9 @@ export class ForgeSignInStore {
     try {
       if (statSync(this.root, { throwIfNoEntry: false }) === undefined) return [];
       return readdirSync(this.root, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && isForgeHostName(entry.name))
+        .filter((entry) => entry.isDirectory() && isForgeSignInKey(entry.name))
         .map((entry) => entry.name)
-        .filter((host) => this.present(host));
+        .filter((key) => this.present(key));
     } catch {
       return null;
     }
@@ -244,7 +275,53 @@ export class ForgeSignInStore {
   }
 
   remove(host: string): void {
+    // A project keeps the account it records after a sign-out, and its
+    // waiting card names it by login, which only the sign-in knew.
+    const record = this.read(host);
+    if (record && record !== "unreadable" && record.user && record.login)
+      this.rememberLogin(hostOfSignInKey(host), record.user, record.login);
     rmSync(this.dirFor(host), { recursive: true, force: true });
+  }
+
+  /**
+   * The login an account on `host` last signed in as, by the host's number
+   * for it: from its sign-in while one holds it, else from the accounts
+   * signed out here (`accounts.json`), never sent anywhere.
+   */
+  loginOfUser(host: string, user: string): string | undefined {
+    for (const key of this.keys().filter((each) => hostOfSignInKey(each) === host)) {
+      const record = this.read(key);
+      if (record && record !== "unreadable" && record.user === user && record.login)
+        return record.login;
+    }
+    return this.signedOut()[`${host}#${user}`];
+  }
+
+  private signedOut(): Record<string, string> {
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(join(this.root, SIGNED_OUT_FILE), "utf8"));
+      if (!parsed || typeof parsed !== "object") return {};
+      return Object.fromEntries(
+        Object.entries(parsed).filter(
+          (entry): entry is [string, string] => typeof entry[1] === "string",
+        ),
+      );
+    } catch {
+      return {};
+    }
+  }
+
+  private rememberLogin(host: string, user: string, login: string): void {
+    const file = join(this.root, SIGNED_OUT_FILE);
+    const temp = `${file}.${process.pid}.tmp`;
+    writeFileSync(
+      temp,
+      `${JSON.stringify({ ...this.signedOut(), [`${host}#${user}`]: login })}\n`,
+      {
+        mode: 0o600,
+      },
+    );
+    renameSync(temp, file);
   }
 
   /** The kept values a sign-out could not forget yet, tried again on each move. */

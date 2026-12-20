@@ -297,15 +297,26 @@ export function startHomeCrew({
     fileRules: (repoId) => later.fileRules(repoId),
     ...(later.projectRunbooks ? { projectRunbooks: later.projectRunbooks } : {}),
     ...(later.projectPanels ? { projectPanels: later.projectPanels } : {}),
+    forgeAccountOf: (host, user) => {
+      const key = forgeSignIns.keyOfUser(host, user);
+      const login = forgeSignIns.loginOfUser(host, user);
+      return { ...(key ? { key } : {}), ...(login ? { login } : {}) };
+    },
     commitName: (cwd, taskId) => {
       const task = tasks.get(taskId);
       const facts = task?.shape?.in_place;
       if (isFolderRepair(facts) && facts.started_in === cwd) return resolveCommitName(cwd);
       // At first open the record holds no branch name yet; the task id finds the marked branch.
       const branch = task?.branch;
-      return sessionCommitName(cwd, branch ? { branch } : { taskId }, (host) =>
-        forgeSignIns.commitIdentity(host),
-      );
+      // "Commits as" is each account's own: the task's project's account names its commits.
+      const project = task?.repoId ? repos.get(task.repoId) : undefined;
+      return sessionCommitName(cwd, branch ? { branch } : { taskId }, (host) => {
+        const key =
+          project?.host?.name === host
+            ? forgeSignIns.keyServing({ host, account: project.forgeAccount })
+            : forgeSignIns.keyOn(host);
+        return key ? forgeSignIns.commitIdentity(key) : null;
+      });
     },
     mergeDecision: {
       models: decisions,

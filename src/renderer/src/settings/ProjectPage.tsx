@@ -12,6 +12,7 @@ import {
 } from "@shared/contributorDisclosure";
 import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hasChangeRequests } from "@shared/forge";
+import type { ForgesView } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import {
   hostTakesBatches,
@@ -579,6 +580,7 @@ function RepositorySettings({
   const changes = (
     <>
       {!personal && <FileSettingsWaiting repo={repo} />}
+      {!personal && <ForgeAccountField repo={repo} onPatch={onPatch} />}
       {!personal && <WorkingBranchField repo={repo} onPatch={onPatch} />}
       <PolicyRow
         // The personal workspace is a workspace kind, not a posture, so
@@ -1185,6 +1187,59 @@ function WorkingBranchField({
         </p>
       )}
     </>
+  );
+}
+
+/**
+ * Account (docs/forge.md, "Several accounts on one host"): the code-host
+ * account the project uses for everything there, shown only while its host
+ * holds two or more. A project that records none uses the host's first.
+ */
+function ForgeAccountField({
+  repo,
+  onPatch,
+}: {
+  repo: RepoView;
+  onPatch: (changes: RepoPolicyPatch) => void;
+}) {
+  const [forges, setForges] = useState<ForgesView | null>(null);
+  useEffect(() => {
+    void window.infinitary.forges
+      .list()
+      .then(setForges)
+      .catch(() => undefined);
+    return window.infinitary.forges.onChange(setForges);
+  }, []);
+  const host = repo.host?.name;
+  const accounts = (forges?.signIns ?? []).filter(
+    (entry): entry is typeof entry & { user: string } => entry.host === host && !!entry.user,
+  );
+  if (!host || accounts.length < 2) return null;
+  const current =
+    repo.forgeAccount ?? accounts.find((entry) => (entry.key ?? entry.host) === host)?.user ?? "";
+  return (
+    <PolicyRow
+      title={m.settingsProjectsForgeAccount()}
+      description={m.settingsProjectsForgeAccountDescription()}
+      control={
+        <select
+          aria-label={m.settingsProjectsForgeAccount()}
+          data-forge-account=""
+          value={current}
+          onChange={(event) => onPatch({ forgeAccount: event.target.value })}
+          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+        >
+          {repo.forgeAccount && !accounts.some((entry) => entry.user === repo.forgeAccount) && (
+            <option value={repo.forgeAccount}>{m.settingsProjectsForgeAccountSignedOut()}</option>
+          )}
+          {accounts.map((entry) => (
+            <option key={entry.user} value={entry.user}>
+              {entry.login ?? entry.user}
+            </option>
+          ))}
+        </select>
+      }
+    />
   );
 }
 

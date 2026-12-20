@@ -50,6 +50,17 @@ export type ForgeLocation = {
   dir: string;
   /** A verified fork that supplies task branches while requests target this location. */
   source?: { id: number; fullName: string };
+  /**
+   * The project's account where it lives, by the host's permanent number
+   * for it (`RepoView.forgeAccount`); absent while its host held one.
+   */
+  account?: string;
+  /**
+   * The sign-in every request goes through, by its key, for work with no
+   * project (an integration row's calls); absent, the project's account
+   * decides (`ForgeSignIns.keyServing`).
+   */
+  signIn?: string;
 };
 
 export type ForgeChange = {
@@ -566,6 +577,12 @@ export interface Forge {
    * for one in place of the general refusal.
    */
   readonly noRunsWords?: string;
+  /**
+   * The sign-in its requests go through now, by its key
+   * (`@shared/forgeAccounts`), or none: the project's account alone. A
+   * kept write finds its connection by it (`IntegrationConnection.forgeSignIn`).
+   */
+  signInKey?: () => string | undefined;
   /** Native evidence attachments, offered only on hosts qualified for publication. */
   readonly attachments?: ForgeAttachments;
   readonly contributions?: ForgeContributions;

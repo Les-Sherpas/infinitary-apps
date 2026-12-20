@@ -27,6 +27,7 @@ import {
   type RunningAsFact,
   userDisplayName,
 } from "./devices";
+import { isForgeSignInKey } from "./forgeAccounts";
 import {
   commitIdentitySchema,
   connectionIdentityViewSchema,
@@ -85,6 +86,17 @@ const okSchema = z.object({ ok: z.literal(true) });
 export const forgeHostSchema = z.string().min(1).max(253).regex(FORGE_HOST_NAME);
 
 /**
+ * One of a computer's sign-ins where projects live: its host, for the
+ * first account there, or a further account's key (`@shared/forgeAccounts`,
+ * `forge-accounts`), sent only to a computer that lists that change.
+ */
+export const forgeSignInTargetSchema = z
+  .string()
+  .min(1)
+  .max(300)
+  .refine(isForgeSignInKey, "not a code-host sign-in");
+
+/**
  * A computer's own sign-ins where projects live, for its clones and pushes:
  * each host it is signed in to with who the host says it is and that
  * sign-in's health as read there, and every host it offers a sign-in to.
@@ -93,6 +105,13 @@ export const computerForgesSchema = z.object({
   signIns: z.array(
     z.object({
       host: forgeHostSchema,
+      /**
+       * The sign-in's key there (`@shared/forgeAccounts`, `forge-accounts`):
+       * its host for the first account, absent from a computer before it.
+       */
+      key: z.string().min(1).max(300).optional(),
+      /** The host's permanent number for the account, which a project records. */
+      user: z.string().max(100).optional(),
       /** The person's word for the host ("GitHub"). */
       name: z.string().min(1).max(64),
       /** Who the host says it is signed in as; null until it has answered once. */
@@ -368,7 +387,7 @@ export const signInOrders = {
    */
   "inf:sign-ins:forge": {
     effect: "change",
-    request: z.tuple([z.object({ signInId: signInIdSchema, host: forgeHostSchema })]),
+    request: z.tuple([z.object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })]),
     response: okSchema,
   },
   /**
@@ -408,13 +427,17 @@ export const signInOrders = {
   },
   "inf:sign-ins:commit-identity": {
     effect: "change",
-    request: z.tuple([forgeHostSchema, commitIdentitySchema.nullable(), z.string().length(64)]),
+    request: z.tuple([
+      forgeSignInTargetSchema,
+      commitIdentitySchema.nullable(),
+      z.string().length(64),
+    ]),
     response: okSchema,
   },
   /** Signs that computer out where a project lives: its sign-in there is deleted. */
   "inf:sign-ins:forge-out": {
     effect: "change",
-    request: z.tuple([z.object({ host: forgeHostSchema })]),
+    request: z.tuple([z.object({ host: forgeSignInTargetSchema })]),
     response: okSchema,
   },
   /**

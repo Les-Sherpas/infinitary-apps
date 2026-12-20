@@ -4397,6 +4397,7 @@ projectSummaryWorking	count	count
 projectsAddressDiffers		
 projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
+projectsForgeAccountUpdate	name	
 projectsHost		
 projectsMoveAfterNew	key	
 projectsMoveAfterRevive	key	
@@ -4942,6 +4943,7 @@ sentPictureUnnamed
 sentPicturesViewerTitle		
 settingsAccountsCount	count	count
 settingsAccountsWaiting	accounts,count	count
+settingsAddProjectAccount		
 settingsAddProjectAdd		
 settingsAddProjectAddFolder		
 settingsAddProjectAdded	name	
@@ -4950,6 +4952,7 @@ settingsAddProjectAddedLeftFolder	name
 settingsAddProjectAddedMark		
 settingsAddProjectAdding		
 settingsAddProjectAlreadyAdded	name	
+settingsAddProjectChooseAccount	accounts	
 settingsAddProjectClose		
 settingsAddProjectFind		
 settingsAddProjectFirstmate		
@@ -4963,6 +4966,7 @@ settingsAddProjectLimitedAccounts
 settingsAddProjectName		
 settingsAddProjectNew		
 settingsAddProjectNewProject	folder,place	
+settingsAddProjectNoAccountOpens	host	
 settingsAddProjectNotAllListed	host	
 settingsAddProjectOrPasteLink	host	
 settingsAddProjectOtherHost		
@@ -6060,6 +6064,8 @@ settingsImageGenerationGrokWhere
 settingsImageGenerationHeading		
 settingsImageGenerationIntro		
 settingsImageGenerationSaveFailed		
+settingsIntegrationsAccountProjects	account,projects	
+settingsIntegrationsAccountRemoval	account	
 settingsIntegrationsActionCount	count	count
 settingsIntegrationsActionsLabel	name	
 settingsIntegrationsAs	account	
@@ -6098,7 +6104,10 @@ settingsIntegrationsGroupSends
 settingsIntegrationsHomeLine	count,hosts	count
 settingsIntegrationsHomeLineNone		
 settingsIntegrationsIntro		
+settingsIntegrationsKeepAccount		
+settingsIntegrationsLeaveProjectsWaiting		
 settingsIntegrationsMcpAdd		
+settingsIntegrationsMoveProjects	account	
 settingsIntegrationsPauseDetail		
 settingsIntegrationsPaused		
 settingsIntegrationsPlace		
@@ -6724,6 +6733,9 @@ settingsProjectsFolderLine
 settingsProjectsFolderPickerFailed		
 settingsProjectsFolderSave		
 settingsProjectsFolderUseDefault		
+settingsProjectsForgeAccount		
+settingsProjectsForgeAccountDescription		
+settingsProjectsForgeAccountSignedOut		
 settingsProjectsGroupNameDescription	key	
 settingsProjectsIntegrations		
 settingsProjectsIntegrationsDescription		

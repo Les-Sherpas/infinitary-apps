@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "Repozytoria";
 "projectsAddressDiffers" = "Aplikacja znalazła w folderze tego projektu inny adres niż ten, który zapisała.";
 "projectsAddressKept" = "Dopóki nie zastosujesz zmiany, projekt zachowuje zapisany adres.";
+"projectsForgeAccountUpdate" = "Komputer %1$@ wymaga aktualizacji, zanim będzie mógł pracować nad projektem, który używa jednego z kilku kont na swoim hostingu kodu.";
 "projectsHost" = "hosting projektu";
 "projectsMoveAfterNew" = "Własny projekt (%1$@)";
 "projectsMoveAfterRevive" = "Znowu własny projekt (%1$@)";
@@ -4734,6 +4735,7 @@
 "sentPictureGone" = "Zapisanej kopii już nie ma";
 "sentPictureUnnamed" = "Obraz";
 "sentPicturesViewerTitle" = "Wysłane przez ciebie obrazy";
+"settingsAddProjectAccount" = "Konto";
 "settingsAddProjectAdd" = "Dodaj";
 "settingsAddProjectAddFolder" = "Dodaj folder";
 "settingsAddProjectAdded" = "Dodano projekt %1$@.";
@@ -4742,6 +4744,7 @@
 "settingsAddProjectAddedMark" = "dodano";
 "settingsAddProjectAdding" = "Dodawanie...";
 "settingsAddProjectAlreadyAdded" = "Projekt %1$@ jest już dodany. Jego wiersz jest otwarty.";
+"settingsAddProjectChooseAccount" = "Ten projekt może otworzyć więcej niż jedno z twoich kont: %1$@. Wybierz go z listy jednego konta, aby dodać go przez to konto.";
 "settingsAddProjectClose" = "Zamknij";
 "settingsAddProjectFind" = "Znajdź repozytorium";
 "settingsAddProjectFirstmate" = "Przenieś konfigurację kunchenguid/firstmate";
@@ -4755,6 +4758,7 @@
 "settingsAddProjectName" = "Nazwa";
 "settingsAddProjectNew" = "Nowy projekt";
 "settingsAddProjectNewProject" = "Pusty projekt w folderze %1$@. Komputer, na którym są scalane jego zmiany: %2$@; możesz to zmienić w wierszu projektu.";
+"settingsAddProjectNoAccountOpens" = "Żadne z twoich kont w serwisie %1$@ nie może otworzyć tego projektu. Zaloguj się na takie, które może, i spróbuj ponownie.";
 "settingsAddProjectNotAllListed" = "Nie sprawdzono wszystkich repozytoriów w serwisie %1$@, więc części może tu brakować. Aby dodać repozytorium, wklej jego link poniżej.";
 "settingsAddProjectOrPasteLink" = "Albo wklej link z serwisu %1$@";
 "settingsAddProjectOtherHost" = "W sprawie innego hostingu zwróć się do pierwszego oficera.";
@@ -5828,6 +5832,8 @@
 "settingsImageGenerationHeading" = "Generowanie obrazów";
 "settingsImageGenerationIntro" = "Członkowie załogi tworzą nimi obrazy, gdy wymaga tego ich praca – na przykład ikonę, sprite’a albo ilustrację.";
 "settingsImageGenerationSaveFailed" = "Nie udało się zapisać listy „Generowanie obrazów”. Spróbuj ponownie.";
+"settingsIntegrationsAccountProjects" = "Projekty używające konta %1$@: %2$@. Przenieś je na inne konto albo zostaw ich zadania w oczekiwaniu, aż ponownie zalogujesz się na konto %1$@.";
+"settingsIntegrationsAccountRemoval" = "Usuń konto %1$@";
 "settingsIntegrationsActionsLabel" = "Działania: %1$@";
 "settingsIntegrationsAs" = "jako %1$@";
 "settingsIntegrationsAskerLine" = "Pyta %1$@: Infinitary nie pyta; %1$@ pyta, zanim odczyta lub zmieni to, co należy do innych lub co inni widzą.";
@@ -5862,7 +5868,10 @@
 "settingsIntegrationsGroupSends" = "Wysyłanie";
 "settingsIntegrationsHomeLineNone" = "Komputer pierwszego oficera.";
 "settingsIntegrationsIntro" = "To, do czego twój pierwszy oficer i twoja załoga mają dostęp poza twoimi projektami, oraz to, jak każdy komputer łączy się z miejscem, w którym znajdują się twoje projekty.";
+"settingsIntegrationsKeepAccount" = "Zachowaj konto";
+"settingsIntegrationsLeaveProjectsWaiting" = "Zostaw je w oczekiwaniu i usuń";
 "settingsIntegrationsMcpAdd" = "Serwer MCP";
+"settingsIntegrationsMoveProjects" = "Przenieś je na konto %1$@ i usuń";
 "settingsIntegrationsPauseDetail" = "Nikt z niego nie korzysta, dopóki go nie wznowisz";
 "settingsIntegrationsPaused" = "pauza";
 "settingsIntegrationsPlace" = "Zawsze dozwolone tutaj";
@@ -6476,6 +6485,9 @@
 "settingsProjectsFolderPickerFailed" = "Nie udało się otworzyć okna wyboru folderu. Spróbuj ponownie.";
 "settingsProjectsFolderSave" = "Zapisz";
 "settingsProjectsFolderUseDefault" = "Użyj domyślnego";
+"settingsProjectsForgeAccount" = "Konto";
+"settingsProjectsForgeAccountDescription" = "Konto na hostingu kodu tego projektu, które pobiera, wypycha, otwiera pull requesty i którego nazwa trafia do commitów.";
+"settingsProjectsForgeAccountSignedOut" = "Wylogowano (zadania na nie czekają)";
 "settingsProjectsGroupNameDescription" = "Twój projekt zachowuje prefiks zadań %1$@ i swoją historię. Każde repozytorium zachowuje własną nazwę.";
 "settingsProjectsIntegrations" = "Integracje";
 "settingsProjectsIntegrationsDescription" = "Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.";

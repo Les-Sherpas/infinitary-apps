@@ -320,6 +320,32 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
   GitHub CLI's way keeps no token here, as before.
 - **An older version** reads a moved file as unreadable and asks for a sign-in rather than failing (`docs/saved-data-compatibility.md`, "A code-host sign-in kept in Secrets").
 
+## Several accounts on one host
+
+A code host holds several accounts, and each project uses exactly one of them for everything: its API calls, its clones, fetches and pushes through the app's git, its forks, batches and holds, and the name its commits carry.
+
+- **Each sign-in is kept under its own key** (`src/shared/forgeAccounts.ts`): the host's own name for the host's first account, the folder every earlier version reads, and `<host>+<id>` with a random id for each further one, a folder an earlier version never lists.
+  Which account a key holds is its record's permanent user number (`user`), never its login, which the person can change; signing in again as an account already held replaces that account's sign-in in place.
+- **One rule picks the sign-in for a project** (`signInServingProject`, read through `ForgeSignIns.keyServing`): a project that records its account is served by that account's sign-in alone, and by nothing while that account is signed out; a project that records none is served by its host's only account, else by the host's first account.
+  Work with no project - the first mate's own calls, /feedback - uses the host's first account (`firstAccountOn`).
+  The API client, the git endpoint (`signInServing` in `gitEndpoint/openGitRoute.ts`), the app's own git, forks, batches, holds and commit names all go through that rule; a request no sign-in serves is refused, never sent with another account.
+  The git endpoint answers such a request 401, so git's own refusal makes the task wait on the account's sign-in.
+- **The project record keeps its account** (`repos.forge_account`, the project view's `forgeAccount`): the host's number for the account.
+  Nothing is written while a host holds one account; adding a second stamps the account every existing project on that host used onto it, and signing out of an account while another stays stamps the projects it served, so none moves to another account by itself.
+- **Add project** lists each account's projects, with an Account choice once the host holds two or more.
+  A pasted link that no account can open asks the person to sign in; one that one account can open uses it; one that several can open uses the only one of them that can push, else asks the person to pick it from one account's list.
+  A project's page shows its Account choice only while its host holds two or more accounts.
+- **A signed-out account keeps its projects waiting.**
+  A task whose project's account is signed out, or cannot reach the project, waits on a sign-in card naming the account and the computer (`accountWaitTarget`, `forge-sign-in:<host>#<user>`), and resumes when that account signs in again.
+  Signing out of an account from Settings -> Integrations lists the projects that use it and offers to move them to another account on the host, or leave them waiting.
+- **Computers that run work** keep their own sign-ins, one per account the same way; the home sends the project's account number with each working copy order, and the computer uses the sign-in holding that account, or waits on it.
+  A computer whose version predates several accounts is refused work on a project that records one, with a card asking to update it (`ComputerBehindError`).
+- **Commits as** stays per sign-in, so each account names its own commits.
+- **GitHub CLI's way** asks for the account by its login (`gh auth token --hostname <host> --user <login>`, GitHub CLI 2.40 or later) once the host holds several accounts.
+- **Integrations** show one GitHub row per account ("Several accounts" in `docs/integrations.md`).
+- **Older windows and computers** see each host's first account only (`src/shared/contract-changes/forge-accounts.md`).
+- **Not yet**: when a computer becomes the home while both homes held a different account under the same key, the move can keep two sign-ins of one account; signing out of one of them clears it.
+
 ## Crew git through the app
 
 No crewmate holds a code host's sign-in: every child the app starts, a crewmate's shell on any client, the first mate's tools and the app's own git, reaches a host the app signs in to over `https://` through the app's git endpoint, which adds the sign-in in the app's own process (`src/core/forge/gitEndpoint/`).

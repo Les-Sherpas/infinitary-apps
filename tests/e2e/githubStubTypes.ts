@@ -104,6 +104,17 @@ export type StubRuleset = {
   rules: { type: string; parameters?: Record<string, unknown> }[];
 };
 
+/** A further GitHub account (`GitHubStub.addAccount`), as GitHub knows it. */
+export type StubAccount = {
+  /** The token its sign-in carries. */
+  token: string;
+  login: string;
+  /** GitHub's permanent number for the account. */
+  id: number;
+  /** The repositories it can open, newest first, as `GET /user/repos` lists them. */
+  projects: { fullName: string; private?: boolean; updatedAt?: string }[];
+};
+
 export type GitHubStub = {
   url: string;
   /** The environment that points the app here. */
@@ -269,6 +280,16 @@ export type GitHubStub = {
   };
   /** The person's repositories `GET /user/repos` lists, newest first. */
   setProjects: (projects: { fullName: string; private?: boolean; updatedAt?: string }[]) => void;
+  /**
+   * Another GitHub account, whose sign-in carries `token` (`device.approve(token)`):
+   * `GET /user` answers its login and number, `GET /user/repos` its own projects,
+   * and GitHub answers a read of one of its projects only with its token, and a
+   * read of any other project with its token 404, as for a private repository
+   * the account cannot see. The account `setProjects` lists answers every other token.
+   */
+  addAccount: (account: StubAccount) => void;
+  /** Every API request GitHub took a sign-in on, `METHOD /path` (query dropped), with the token it carried. */
+  signedRequests: () => { request: string; token: string }[];
   /** The person's open changes `forge.changes` reads, beside any the app opened. */
   setOpenChanges: (
     changes: { number: number; title: string; draft?: boolean; checks?: string | null }[],

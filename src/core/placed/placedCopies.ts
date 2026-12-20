@@ -114,6 +114,12 @@ export type PlacedCopiesOptions = {
   /** A paired computer's name, as Devices lists it. */
   deviceName: (deviceId: string) => string;
   projectName: (repoId: string) => string | undefined;
+  /**
+   * The host's number for the code-host account a project records
+   * (docs/forge.md, "Several accounts on one host"); absent while its host
+   * held one account.
+   */
+  projectAccount?: (repoId: string) => string | undefined;
   broadcastEvent: (event: FmEvent) => void;
   now: () => number;
   log: (line: string) => void;
@@ -155,6 +161,7 @@ const REVIEW_SINCE_READ = contractChange("review-since-read");
 const MERGE_FILE_STATS = contractChange("merge-file-stats");
 /** A keep there saves always, a retire there discards, and files are checked there (`working-copy-shape.md`). */
 const WORKING_COPY_SHAPE = contractChange("working-copy-shape");
+const FORGE_ACCOUNTS = contractChange("forge-accounts");
 
 export class PreparationUnknown extends Error {}
 export class PreparationFailed extends Error {}
@@ -190,6 +197,7 @@ export class PlacedCopies {
         this.download(deviceId, taskId, ref, size, dir, file),
       seed: (deviceId, taskId) => this.seed(deviceId, taskId),
       movingOrigin: (deviceId, taskId, repoId) => this.movingOrigin(deviceId, taskId, repoId),
+      accountFor: (deviceId, repoId) => this.accountFor(deviceId, repoId),
     });
     this.artifacts = new PlacedArtifactWrites(options, (deviceId, channel, args) =>
       this.ask(deviceId, channel, args),
@@ -254,6 +262,7 @@ export class PlacedCopies {
         // A working branch cleared meanwhile ends the wait: the start needs no update.
         () => !!(repoId && this.options.workingBranch?.(repoId, taskId)?.trim()),
       );
+    const account = project && repoId ? this.accountFor(deviceId, repoId) : undefined;
     let answer: WorkOrderResponse<"inf:working-copy:prepare">;
     try {
       answer = await this.ask(deviceId, "inf:working-copy:prepare", [
@@ -265,6 +274,7 @@ export class PlacedCopies {
                 project: {
                   origin: project.origin,
                   ...(project.pushOrigin ? { pushOrigin: project.pushOrigin } : {}),
+                  ...(account ? { account } : {}),
                 },
               }
             : {}),
@@ -370,6 +380,23 @@ export class PlacedCopies {
 
   private followsProjectAddress(deviceId: string): boolean {
     return listsChange(this.options.devices.version(deviceId)?.changes, FOLLOWS_PROJECT_ADDRESS);
+  }
+
+  /**
+   * The account a project records, to send with its working copy; a
+   * computer from before several accounts cannot use it, so the task waits
+   * for that computer's update rather than run with another account there.
+   */
+  private accountFor(deviceId: string, repoId: string): string | undefined {
+    const account = this.options.projectAccount?.(repoId);
+    if (account && !listsChange(this.options.devices.version(deviceId)?.changes, FORGE_ACCOUNTS))
+      throw new ComputerBehindError(
+        m.projectsForgeAccountUpdate({ name: this.options.deviceName(deviceId) }),
+        deviceId,
+        FORGE_ACCOUNTS,
+        () => !!this.options.projectAccount?.(repoId),
+      );
+    return account;
   }
 
   private takesWorkingBranch(deviceId: string): boolean {

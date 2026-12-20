@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { UseOnLeftOut, usedOn } from "@shared/accountUseOn";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { HERE } from "@shared/deviceNames";
+import { signInServingProject } from "@shared/forgeAccounts";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
@@ -333,6 +334,10 @@ export async function startConversations(options: {
   const copies = new WorkingCopies(options.dataDir, {
     signedInTo: (host) =>
       new ForgeSignInStore(computerForgesDir(options.dataDir)).hosts().includes(host),
+    signedInAs: (host, account) =>
+      new ForgeSignInStore(computerForgesDir(options.dataDir))
+        .accounts(host)
+        .some((held) => held.user === account),
     knownHosts: () => computerKnownHosts(options.dataDir),
   });
   // Here a task owns the branch the home named for its working copy, and a
@@ -345,6 +350,7 @@ export async function startConversations(options: {
       return branch ? [branch] : [];
     },
     workingBranches: (forgeHost, repository) => copies.workingBranchesOf(forgeHost, repository),
+    accountFor: (owner, forgeHost, repository) => copies.accountFor(owner, forgeHost, repository),
   });
   copies.sweep();
   const tasks = options.tasks;
@@ -409,8 +415,14 @@ export async function startConversations(options: {
   host = new SessionHost({
     tasks,
     copies,
-    commitName: (cwd, taskId) =>
-      sessionCommitName(cwd, { taskId }, (host) => forgeStore.commitIdentity(host)),
+    // "Commits as" is each account's own: the task's project's account names its commits.
+    commitName: async (cwd, taskId) => {
+      const account = await copies.accountOfTask(taskId);
+      return sessionCommitName(cwd, { taskId }, (host) => {
+        const key = signInServingProject({ host, account }, forgeStore.accounts(host));
+        return key ? forgeStore.commitIdentity(key) : null;
+      });
+    },
     secretRunsDir,
     ...(options.commandFolders ? { commandFolders: options.commandFolders } : {}),
     personal: new PersonalCopy(join(options.dataDir, "personal")),

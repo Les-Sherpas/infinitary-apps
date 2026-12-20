@@ -50,6 +50,12 @@ export const repoSetupSpecSchema = z.discriminatedUnion("kind", [
     name: z.string().optional(),
     key: projectKeyChoiceSchema.optional(),
     project: projectJoinSchema.optional(),
+    /**
+     * The host's number for the account it uses there, picked in Add
+     * project when the host holds several (`forge-accounts`); absent, the
+     * app picks the one that can open it.
+     */
+    forgeAccount: z.string().min(1).max(100).optional(),
   }),
   z.strictObject({
     kind: z.literal("init"),
@@ -383,12 +389,19 @@ export const repoPolicyPatchSchema = z
      * an empty setting keeps the host's default branch.
      */
     workingBranch: workingBranchSchema.nullable().optional(),
+    /**
+     * The project page's Account, shown once its host holds two accounts
+     * (docs/forge.md, "Several accounts on one host"): the host's permanent
+     * number for the account the project uses there. Null takes it back to
+     * the host's only account, or its first.
+     */
+    forgeAccount: z.string().min(1).max(100).nullable().optional(),
   })
   .strict()
   .refine((patch) => Object.values(patch).some((value) => value !== undefined), {
     // i18n-exempt: a tool answer served to the first mate
     message:
-      "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, or several",
+      "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several",
   });
 export type RepoPolicyPatch = z.infer<typeof repoPolicyPatchSchema>;
 
@@ -486,6 +499,12 @@ export const repoViewSchema = z.object({
   origin: z.string().nullable(),
   /** Where the project lives, read from `origin`; null = kept on this Mac. */
   host: repoHostSchema,
+  /**
+   * The host's permanent number for the code-host account the project
+   * uses for everything there (docs/forge.md, "Several accounts on one
+   * host"); absent while its host held one account, which it uses.
+   */
+  forgeAccount: z.string().min(1).max(100).optional(),
   contribution: contributionRouteSchema.optional(),
   /** A successful host inspection, including a direct route with no fork requirement. */
   contributionChecked: z.boolean().optional(),

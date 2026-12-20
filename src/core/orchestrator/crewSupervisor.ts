@@ -5,6 +5,7 @@ import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
 import { hasChangeRequests } from "@shared/forge";
+import { accountWaitTarget } from "@shared/forgeAccounts";
 import type { PlanChange } from "@shared/planParts";
 import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
@@ -1487,11 +1488,19 @@ export class CrewSupervisor {
     this.placedSessions.placedSettled(taskId);
   }
 
-  /** Resume work paused by a typed askpass/auth refusal once that host's sign-in is ready. */
-  async resumeForgeSignInTasks(host: string): Promise<void> {
-    const ref = `forge-sign-in:${host}`;
+  /**
+   * Resume work paused by a typed askpass/auth refusal once a sign-in on
+   * that host is ready: work waiting for the host, and work waiting for the
+   * account `user` names (`accountWaitTarget`).
+   */
+  async resumeForgeSignInTasks(host: string, user?: string): Promise<void> {
+    const refs = new Set(
+      [host, ...(user ? [accountWaitTarget(host, user)] : [])].map(
+        (target) => `forge-sign-in:${target}`,
+      ),
+    );
     for (const record of this.options.tasks.listOpen()) {
-      if (record.kind !== "work" || record.gate?.ref !== ref) continue;
+      if (record.kind !== "work" || !record.gate?.ref || !refs.has(record.gate.ref)) continue;
       this.options.tasks.placement.setGate(
         record.id,
         null,
