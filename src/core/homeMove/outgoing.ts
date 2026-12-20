@@ -165,6 +165,14 @@ export type OutgoingHost = {
    * Written at the stop, before the record's last files cross.
    */
   leaveBehind?: (deviceId: string, leave: MoveLeave) => void;
+  /**
+   * Seals each code-host sign-in Secrets keep into its file for this
+   * computer's work and forgets its entry (`ForgeSignIns.sealForLeaving`),
+   * at the stop and before the Secrets are sealed for the move, so the
+   * record carries no entry for them. Absent where this computer has no
+   * native store to keep the sealing key; never rejects.
+   */
+  sealSignIns?: () => Promise<void>;
   /** The started tasks on this computer, each read against moving to `to`. */
   localTasks: (to: string, signal?: AbortSignal) => Promise<LocalTask[]>;
   moveTask: (taskId: string, to: string) => Promise<{ ok: boolean; text: string }>;
@@ -885,6 +893,7 @@ export class OutgoingHomeMove {
       const ownName = await this.host.ownName();
       movedHome = this.host.addMovedHome(ownName, running.to);
       this.host.leaveBehind?.(movedHome.deviceId, running.leave);
+      await this.host.sealSignIns?.().catch(() => {});
       if (typeof running.secrets === "object")
         running.secrets.sealed = await (
           this.host.moveSecrets?.seal(

@@ -165,6 +165,27 @@ function forgeSignInBroker(waiting: Map<string, Waiting>): SecretBroker {
   };
 }
 
+/**
+ * The home's custody while its first mate leaves (`ForgeSignIns.sealForLeaving`):
+ * a new value is sealed for this computer's work half, while a sign-in
+ * Secrets still keep is read, renewed in place and forgotten there, so a
+ * renewal during the pass never makes a second entry. It answers as a
+ * sealing custody, so no move takes a seal back into Secrets before the
+ * record leaves.
+ */
+export function leavingValues(
+  home: ForgeSignInValues,
+  sealed: ForgeSignInValues,
+): ForgeSignInValues {
+  const of = (kept: KeptSignIn) => ("secret" in kept ? home : sealed);
+  return {
+    kind: "sealed",
+    keep: (value, label, into) => (into ? of(into) : sealed).keep(value, label, into),
+    use: (input) => of(input.kept).use(input),
+    forget: (kept) => of(kept).forget(kept),
+  };
+}
+
 /** The one custody slot the sealing key lives in, beside the standby lock's. */
 export const SIGN_IN_SEAL_SLOT = "forge-sign-ins" as const;
 

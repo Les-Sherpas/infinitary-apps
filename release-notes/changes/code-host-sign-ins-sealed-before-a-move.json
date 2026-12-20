@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "code-host-sign-ins-sealed-before-a-move",
+      "reason": "Completes the not yet released change that keeps code-host sign-ins in Secrets: a computer the first mate moves away from keeps its GitHub, GitLab and Bitbucket sign-ins sealed for its own work, as it kept them before that change, and the new home's Secrets get no entry for them, so nothing a person saw in a released version changes."
+    }
+  ]
+}
