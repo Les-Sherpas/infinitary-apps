@@ -455,7 +455,7 @@ describe("the gate", () => {
 
   it("checks a draft against the item's kind on GitHub, not the kind the drafter wrote", () => {
     const meta = { ...openMeta(), kind: "pull" as const };
-    expect(decide({ ...base(), meta }).reasons).toContain("the draft calls a pull request a issue");
+    expect(decide({ ...base(), meta }).reasons).toContain("the draft calls a pull request an issue");
   });
 
   it("refuses a draft holding a token shape and keeps no body of it", () => {
@@ -545,7 +545,7 @@ describe("Rule: no draft would send unless every check passes", () => {
       (c) => {
         c.draft.kind = "pull";
       },
-      "the draft calls a issue a pull request",
+      "the draft calls an issue a pull request",
     ],
     [
       "release",
@@ -745,7 +745,7 @@ describe("the comparison with the local rounds", () => {
     ]);
   });
 
-  it("compares the same act's replies by disposition, and never counts a skip as agreement", () => {
+  it("compares the same act's replies by disposition, never counts a skip as agreement and keeps a decided read over a refused one", () => {
     const replies = localReplies(comments, permissions);
     const actAt = "2026-12-19T09:10:00Z";
     expect(
@@ -786,10 +786,16 @@ describe("the comparison with the local rounds", () => {
         {
           decisions: [
             { number: 412, actAt, decision: "skip" },
+            { number: 415, actAt, decision: "refused" },
             { number: 418, actAt, decision: "hold" },
           ],
         },
-        { decisions: [{ number: 412, actAt, decision: "would-send", disposition: "answered" }] },
+        {
+          decisions: [
+            { number: 412, actAt, decision: "would-send", disposition: "answered" },
+            { number: 415, actAt, decision: "hold", noMark: true },
+          ],
+        },
         { decisions: [{ number: 412, actAt, decision: "would-send", disposition: "answered" }] },
       ],
       usages: [],
@@ -797,9 +803,10 @@ describe("the comparison with the local rounds", () => {
     });
     expect(report.rows.map((row) => `${row.number} ${row.outcome}`)).toEqual([
       "412 agree",
+      "415 local-only",
       "418 not-comparable",
     ]);
-    expect(report.agreement).toBe(1);
+    expect(report.agreement).toBe(0.5);
   });
 
   it("reports tokens per item and the items that ran before a plan limit stopped runs", () => {

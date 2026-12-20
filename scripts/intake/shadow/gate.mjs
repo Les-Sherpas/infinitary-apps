@@ -49,7 +49,7 @@ export function decide({ draft, digest, verdict, meta, releases, strategyFile, p
     if (meta.state !== "open") reasons.push("the item is closed");
     if (!owesReply(meta)) reasons.push("a crew reply already came after the newest outside act");
     if (draft.author && meta.author && draft.author.toLowerCase() !== meta.author.toLowerCase()) reasons.push("the draft names another author");
-    if (draft.kind !== meta.kind) reasons.push(`the draft calls a ${meta.kind === "pull" ? "pull request" : "issue"} a ${draft.kind === "pull" ? "pull request" : "issue"}`);
+    if (draft.kind !== meta.kind) reasons.push(`the draft calls ${meta.kind === "pull" ? "a pull request" : "an issue"} ${draft.kind === "pull" ? "a pull request" : "an issue"}`);
   }
   const release = draft.release ? releases.find((r) => r.tag === draft.release) : null;
   if (draft.release && !release) reasons.push(`release ${draft.release} is not a published release`);
@@ -105,7 +105,7 @@ export function gateBatch({ batch, digest, drafts, verdicts, metas, releases, st
     const draft = draftsBy.get(number);
     const actAt = metas[number] ? newestOutsideAct(metas[number]) : null;
     if (!digests.has(number)) {
-      decisions.push({ number, actAt, decision: "unread", reasons: ["not in the digest; a later run reads it again"] });
+      decisions.push({ number, actAt, decision: "unread", reasons: ["not in the digest; it is read again after a new outside act or on the next Pacific day"] });
     } else if (draft) {
       const result = decide({ draft, digest: digests.get(number), verdict: verdictsBy.get(number), meta: metas[number], releases, strategyFile, pagePath });
       decisions.push({ number, actAt, kind: draft.kind, noMark: Boolean(draft.noMark), offer: draft.offer ?? null, ...result, ...(result.decision === "refused" ? {} : { body: draft.body }) });

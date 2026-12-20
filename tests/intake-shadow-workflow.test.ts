@@ -144,6 +144,29 @@ describe("the intake shadow's workflow", () => {
     }
   });
 
+  // A bot's comment starts a run whose list is skipped, and a failed cursor job would sit on
+  // main's newest commit as a failed check (docs/forge.md, "A main failure's wake").
+  it("keeps the list's cursor only after a list ran and no job failed", () => {
+    const keep = workflow.jobs["keep-cursor"] as Job & { needs: string[]; if: string };
+    expect(keep.needs).toEqual(["list", "read", "draft", "check", "gate"]);
+    expect(keep.if).toBe(
+      "${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}",
+    );
+  });
+
+  // A cursor is renewed only by a whole successful run and kept 2 days, so after 2 days of failed
+  // runs the newest one has expired, and downloading it would fail every later list.
+  it("takes the ledger and cursor only from artifacts that have not expired", () => {
+    const find = workflow.jobs.list!.steps.find((step) => step.run?.includes("intake-shadow-ledger"));
+    const lookups = find!.run!.split("\n").filter((line) => line.includes("actions/artifacts?name="));
+    expect(lookups.map((line) => /name=([\w-]+)/.exec(line)![1])).toEqual([
+      "intake-shadow-ledger",
+      "intake-shadow-cursor",
+    ]);
+    for (const line of lookups)
+      expect(line).toContain("[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty");
+  });
+
   it("reads at most 25 batches at once, and runs one list at a time", () => {
     for (const id of ["read", "draft", "check", "gate"])
       expect(workflow.jobs[id]!.strategy?.["max-parallel"], id).toBe(BATCHES_PER_RUN);

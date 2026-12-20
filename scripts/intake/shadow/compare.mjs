@@ -61,10 +61,10 @@ export function compareItem(decision, replies) {
 
 /**
  * One decision for each item and outside act: a later run that read the same act again adds no
- * row. A decided read wins over an unread or skipped one of the same act.
+ * row. A decided read wins over an unread, skipped or refused one of the same act.
  */
 export function oneDecisionPerAct(decisions) {
-  const undecided = new Set(["unread", "skip"]);
+  const undecided = new Set(["unread", "skip", "refused"]);
   const kept = new Map();
   for (const decision of decisions) {
     const key = `${decision.number}@${decision.actAt ?? ""}`;
