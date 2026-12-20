@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "phone-join-failure-words",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your phone says when joining failed on the phone itself",
+      "body": "When joining a computer failed inside your iPhone, iPad or Android phone, such as the phone's own key or saving the computer, Android said your computer was out of reach and the iPhone and iPad showed a system message. Both now say the phone could not finish joining and to try again with a new link from Devices on your computer. A computer no route reaches still reads as out of reach.",
+      "noPicture": "Only the words of one error line change, and it shows only after a failure inside the phone that a test phone cannot be made to have.",
+      "noDocsSite": "No docs site page lists the words a failed join shows; iPhone and iPad's join steps stay true.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

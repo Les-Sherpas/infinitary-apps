@@ -299,7 +299,7 @@ struct AddressJoin: Equatable {
                 keptPushes()
                 proposal = nil; removed = false; failedTailscaleJoinLink = nil; CharacterCues.greetOnNextSight(); showKept()
                 connection?.noteUsage(.ftueJoined)
-            } catch { problem = error.localizedDescription }
+            } catch { if let words = PhoneJoinFailure.words(error) { problem = words } }
         }
     }
 

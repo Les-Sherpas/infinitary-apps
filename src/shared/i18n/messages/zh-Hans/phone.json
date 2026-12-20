@@ -263,6 +263,7 @@
   "phoneJoinScanTitle": "扫描二维码",
   "phoneJoinUnavailable": "你的电脑无法联系。请检查 Infinitary 是否已打开，以及两台设备是否在同一网络上。",
   "phoneJoinUnconfirmed": "无法确认这项更改。再次发送之前，请先检查你的电脑。",
+  "phoneJoinUnfinished": "这台手机未能完成加入。请用电脑“设备”中的新链接再试一次。",
   "phoneJoinWelcomeLine": "你的大副住在你的 Mac 上。加入它，就能在这里查看你的卡片和动态。",
   "phoneJoinWelcomeTitle": "欢迎登上 Infinitary",
   "phoneJoinWrongComputer": "这不是你的链接所指的电脑。没有发送任何内容。",

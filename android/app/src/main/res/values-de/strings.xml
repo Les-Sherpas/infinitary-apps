@@ -3998,6 +3998,7 @@
     <string name="phoneJoinScanTitle">Code scannen</string>
     <string name="phoneJoinUnavailable">Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.</string>
     <string name="phoneJoinUnconfirmed">Die Änderung konnte nicht bestätigt werden. Sieh auf deinem Computer nach, bevor du sie erneut sendest.</string>
+    <string name="phoneJoinUnfinished">Dieses Telefon konnte die Verbindung nicht abschließen. Versuche es erneut mit einem neuen Link unter „Geräte“ auf deinem Computer.</string>
     <string name="phoneJoinWelcomeLine">Dein erster Offizier lebt auf deinem Mac. Verbinde dich mit ihm, um deine Karten und Aktivität hier zu lesen.</string>
     <string name="phoneJoinWelcomeTitle">Willkommen an Bord von Infinitary</string>
     <string name="phoneJoinWrongComputer">Das ist nicht der Computer, den dein Link nennt. Es wurde nichts gesendet.</string>
