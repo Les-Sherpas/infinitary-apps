@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "shared-page-made-with-link",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Made with Infinitary on a shared card's page opens the website",
+      "body": "At the foot of the web page a shared card's link opens, Made with Infinitary now opens Infinitary's website in a new window; before, pressing it did nothing. The card's page stays open, and the website is not told which page you came from.",
+      "noPicture": "The words look as before, only a little darker; what changed is that pressing them opens the website, which a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

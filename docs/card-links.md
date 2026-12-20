@@ -43,6 +43,7 @@ Open is offered only for an https address that is not on the viewer's own comput
 An address is on the viewer's own computer or phone when its host is `localhost` or a name under `.localhost`, or an IPv4 address in `127.0.0.0/8` or `0.0.0.0/8` written alone or inside IPv6 (`::a.b.c.d`, `::ffff:a.b.c.d`), which takes in `::1` and `::`; dots at the end of a host change nothing.
 The page reads the address as the browser does, so a host spelled as a whole number, in hex or octal, shortened, with escapes or in capitals is read in its one written form.
 A name that a resolver answers with a loopback address is not known before the link opens, so the page cannot refuse it.
+Made with Infinitary at the foot of every page is the page's own link, so it opens `https://getinfinitary.com/` in a new window without asking, with no opener and no referrer.
 
 ### Where a card's own scripts run
 

@@ -178,7 +178,15 @@ function footer(onReport: (() => void) | undefined, author?: string): HTMLElemen
     { class: "foot" },
     author !== undefined && el("p", {}, ...named((name) => m.shareDecidesNote({ name }), author)),
     onReport && button(m.shareReport(), onReport, { class: "quiet" }),
-    el("p", { class: "made" }, m.shareMadeWith()),
+    el(
+      "p",
+      { class: "made" },
+      el(
+        "a",
+        { href: "https://getinfinitary.com/", target: "_blank", rel: "noopener noreferrer" },
+        m.shareMadeWith(),
+      ),
+    ),
   );
 }
 
