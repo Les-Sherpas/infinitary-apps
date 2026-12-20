@@ -78,7 +78,7 @@ export function wordsSha(direction: Pick<MergeDirection, "text">): string {
 export class MergeReadings {
   private readonly asking = new Map<string, Promise<RadarReading | undefined>>();
   constructor(
-    private readonly models: EventScreenModels,
+    private readonly models: EventScreenModels & { switchMark(): number },
     private readonly ledger: MergeReadingLedger,
     private readonly now: () => number = Date.now,
     /**

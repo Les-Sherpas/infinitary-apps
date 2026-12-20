@@ -31,7 +31,15 @@ import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
   models: EventScreenModels & { switchMark(): number };
-  ledger: Pick<DecisionStore, "merge" | "recordMerge" | "mergeReading" | "recordMergeReading">;
+  ledger: Pick<
+    DecisionStore,
+    | "merge"
+    | "recordMerge"
+    | "mergeReading"
+    | "recordMergeReading"
+    | "mergeReadingTold"
+    | "recordMergeReadingTold"
+  >;
   words(record: TaskRecord): string;
   directions(repo: string): MergeDirection[];
   /** An automation rule by its id, when it still exists: its name and schedule. */
