@@ -76,15 +76,19 @@ import {
   turnTaker,
   unpackBytes,
 } from "./packs";
-import { hashFile, landingOf, removePlaced, restoreAside, setAsideRecord } from "./record";
+import {
+  ARRIVING_FILES,
+  HOME_ARRIVING_DIR,
+  hashFile,
+  landingOf,
+  removePlaced,
+  restoreAside,
+  setAsideRecord,
+} from "./record";
 import { keepSignInsToAsk } from "./signInAgain";
 import { type FreeBytes, freeAt, oneDisk } from "./space";
 
-/**
- * The folder in the work folder where a move's files wait until it arrives,
- * and its arrival is kept after; a removal takes it (`cleanUp`).
- */
-export const HOME_ARRIVING_DIR = "home-arriving";
+export { HOME_ARRIVING_DIR } from "./record";
 /** A move's arrival in its folder, which every later ask of it answers (`arrived`). */
 export const ARRIVED_FILE = "arrived.json";
 /** Written before the destination changes anything of its own, and gone once the arrive finished or was undone. */
@@ -449,7 +453,7 @@ export class IncomingHomeMove {
    */
   filesOf(move: string): string {
     this.layingOut.add(move);
-    return join(this.dirOf(move), "files");
+    return join(this.dirOf(move), ARRIVING_FILES);
   }
 
   /**
@@ -573,7 +577,7 @@ export class IncomingHomeMove {
     writePrivate(join(dir, ARRIVED_FILE), `${JSON.stringify(arrived)}\n`);
     rmSync(join(dir, ARRIVING_FILE), { force: true });
     rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
-    rmSync(join(dir, "files"), { recursive: true, force: true });
+    rmSync(join(dir, ARRIVING_FILES), { recursive: true, force: true });
     this.closeReceived(move);
     this.closeEarlier(move);
     for (const suffix of ["", "-wal", "-shm"])
@@ -797,7 +801,7 @@ export class IncomingHomeMove {
         return false;
       const dir = this.dirOf(name);
       if (existsSync(join(dir, ARRIVED_FILE)) || existsSync(join(dir, ARRIVING_FILE))) return false;
-      const files = join(dir, "files");
+      const files = join(dir, ARRIVING_FILES);
       return (
         !existsSync(join(files, HOME_MOVE_MANIFEST_LINES)) &&
         !existsSync(join(files, HOME_MOVE_MANIFEST))
@@ -870,7 +874,7 @@ export class IncomingHomeMove {
       this.earlier.set(order.move, earlier);
     }
     const left = earlier;
-    const at = (root: string, path: string) => join(root, "files", ...path.split("/"));
+    const at = (root: string, path: string) => join(root, ARRIVING_FILES, ...path.split("/"));
     const sized = (file: string, size: number) => {
       try {
         return statSync(file).size === size;
@@ -975,7 +979,7 @@ export class IncomingHomeMove {
 
   /** The move's manifest, as a move sends it or as a takeover lays it out; null before it arrived. */
   private manifestOf(move: string): ManifestReader | null {
-    const files = join(this.dirOf(move), "files");
+    const files = join(this.dirOf(move), ARRIVING_FILES);
     return readManifest(join(files, HOME_MOVE_MANIFEST_LINES), join(files, HOME_MOVE_MANIFEST));
   }
 
@@ -1012,7 +1016,7 @@ export class IncomingHomeMove {
     const dir = this.dirOf(order.move);
     if (existsSync(join(dir, ARRIVED_FILE))) return { kept: order.files?.length ?? 1 };
     const bytes = await unpackBytes(order);
-    const at = (path: string) => join(dir, "files", ...path.split("/"));
+    const at = (path: string) => join(dir, ARRIVING_FILES, ...path.split("/"));
     const received = this.receivedOf(order.move);
     if (order.files) {
       const parts = splitPack(order.files, bytes);
@@ -1090,7 +1094,7 @@ export class IncomingHomeMove {
   }): Promise<{ complete: boolean }> {
     const dir = this.dirOf(piece.move);
     if (existsSync(join(dir, ARRIVED_FILE))) return { complete: true };
-    const file = join(dir, "files", ...piece.path.split("/"));
+    const file = join(dir, ARRIVING_FILES, ...piece.path.split("/"));
     const bytes = Buffer.from(piece.data, "base64");
     if (piece.offset + bytes.length > piece.size) throw new Error("The piece runs past its file.");
     mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
@@ -1162,7 +1166,7 @@ export class IncomingHomeMove {
         );
       throw new Error("The move was cut short here and is undone. Move your first mate again.");
     }
-    const files = join(dir, "files");
+    const files = join(dir, ARRIVING_FILES);
     const linesFile = join(files, HOME_MOVE_MANIFEST_LINES);
     const manifestFile = existsSync(linesFile) ? linesFile : join(files, HOME_MOVE_MANIFEST);
     if (!existsSync(manifestFile) || (await hashFile(manifestFile)) !== order.manifestSha256)
