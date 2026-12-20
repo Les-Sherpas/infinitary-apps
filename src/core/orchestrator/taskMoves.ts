@@ -16,6 +16,7 @@ import { briefCarriesPictures } from "./crewBrief";
 import type { MoveAsk, MoveTarget, TaskRuntime } from "./crewRuntime";
 import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { EffortSwitches } from "./effortSwitches";
 import { ModelReroutes, type ModelWaitCause } from "./modelReroutes";
 import { moveAccount } from "./moveAccount";
 import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./moveErrors";
@@ -118,6 +119,8 @@ export class TaskMoves {
   private readonly computers: ComputerMoves;
   readonly eligibility: ComputerMoveEligibility;
   private readonly reroutes: ModelReroutes;
+  /** Changes of a started task's effort (`EffortSwitches`), sharing `moving` and `carrying`. */
+  readonly efforts: EffortSwitches;
 
   constructor(
     private readonly options: CrewSupervisorOptions,
@@ -138,6 +141,14 @@ export class TaskMoves {
       providerName: (provider) => this.providerName(provider),
       computerName: (id) => this.computerName(id),
       refuseOpened: (id, machine) => this.refuseOpened(id, machine),
+    });
+    this.efforts = new EffortSwitches({
+      options,
+      host,
+      moving: this.moving,
+      carrying: this.carrying,
+      otherMove: (id) => this.moving.has(id) || this.switches.has(id) || this.isCrossing(id),
+      providerName: (provider) => this.providerName(provider),
     });
   }
 
@@ -325,6 +336,11 @@ export class TaskMoves {
       ...(model ? { model } : {}),
       ...(level ? { level } : {}),
     });
+  }
+
+  /** The record's Change now for a waiting change of effort, or with null its Keep (`EffortSwitches`). */
+  switchEffort(taskId: string, to: "now" | null): Promise<Answer> | Answer {
+    return to === "now" ? this.efforts.now(taskId) : this.efforts.keep(taskId, "captain");
   }
 
   /**
@@ -554,11 +570,16 @@ export class TaskMoves {
    * A switch to another model as the record shows it (`TaskView.modelSwitch`):
    * the one waiting for its turn to end, or the one running now.
    */
-  modelSwitchFacts(record: TaskRecord): Pick<TaskView, "modelSwitch" | "modelSwitchable"> {
-    const switchable =
-      record.model && !("refused" in this.modelMoveSource(record.id))
+  modelSwitchFacts(
+    record: TaskRecord,
+  ): Pick<TaskView, "modelSwitch" | "modelSwitchable" | "effortSwitch"> {
+    const effort = this.efforts.view(record);
+    const switchable = {
+      ...(record.model && !("refused" in this.modelMoveSource(record.id))
         ? { modelSwitchable: true as const }
-        : {};
+        : {}),
+      ...(effort ? { effortSwitch: effort } : {}),
+    };
     const running = this.switches.get(record.id);
     if (running) return { ...switchable, modelSwitch: running.view };
     const waiting = record.shape?.model_switch;

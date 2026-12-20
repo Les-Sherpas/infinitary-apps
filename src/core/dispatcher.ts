@@ -444,6 +444,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:task:move-options": (taskId) => services.supervisor.moves.moveOptions(taskId),
     "inf:task:switch-model": (taskId, to) => services.supervisor.moves.switchModel(taskId, to),
     "inf:task:switch-options": (taskId) => services.supervisor.moves.switchOptions(taskId),
+    "inf:task:switch-effort": async (taskId, to) =>
+      services.supervisor.moves.switchEffort(taskId, to),
     "inf:task:move": async (taskId, to, options) => {
       const done =
         to === null

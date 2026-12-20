@@ -6,8 +6,8 @@
  * on. Each case drives the supervisor's public doors and reads the record.
  */
 
-import type { ModelSession } from "@core/session/session";
-import { parseOfferingKey } from "@shared/modelSlots";
+import type { ModelSession, SessionSpec } from "@core/session/session";
+import { parseOfferingKey, type ReasoningChoice } from "@shared/modelSlots";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it, vi } from "vitest";
@@ -59,12 +59,14 @@ function movePick(shape: WorkShape) {
 async function busyTask() {
   const opened: FakeCrewmate[] = [];
   let sessions = 0;
-  const open = vi.fn(async (spec: { model?: { provider: string; id: string } }) => {
+  const open = vi.fn(async (spec: SessionSpec) => {
     sessions += 1;
+    // Each session serves the effort its spec asked for, as a reasoning model does.
     const crewmate = fakeCrewmate({
       model: spec.model ?? GROK,
       sessionId: `s-${sessions}`,
       resume: { backend: "pi", sessionFile: `/tmp/s-${sessions}.jsonl` },
+      reasoning: { level: spec.thinking.level },
     });
     opened.push(crewmate);
     return crewmate as ModelSession;
@@ -390,6 +392,217 @@ describe("a switch beside a move to another computer", () => {
   });
 });
 
+/** The task's effort lines on its timeline, in order. */
+function effortLines(h: Busy): string[] {
+  return h.tasks
+    .timeline(h.taskId)
+    .filter((event) => event.kind === "note" && /reasoning/.test(event.text))
+    .map((event) => event.text)
+    .filter((text) => !text.startsWith("updated:"));
+}
+
+/**
+ * `update_task reasoning` by `by`, as the first mate's tool sends it
+ * (`firstmateTaskTools.ts`): the task's own effort changes, then a change
+ * that moved it is handed to the open conversation.
+ */
+function askEffort(
+  supervisor: CrewSupervisor,
+  h: Busy,
+  level: ReasoningChoice | null,
+  by: "captain" | "firstmate" = "firstmate",
+) {
+  const before = h.tasks.get(h.taskId)?.shape?.override_reasoning;
+  h.tasks.updateFields(h.taskId, { reasoning: level }, by);
+  if (h.tasks.get(h.taskId)?.shape?.override_reasoning === before) return undefined;
+  return supervisor.moves.efforts.asked(h.taskId, by, before);
+}
+
+/** The effort the task's newest crewmate serves. */
+const servedNow = (h: Busy) => h.opened.at(-1)?.reasoning()?.level;
+
+// Outside request #1964, part 2, with the captain's pick: a bare change
+// "Apply when the current turn ends, reopening the same conversation".
+describe("a change of effort asked mid-turn", () => {
+  it("waits on the record, shows, and reopens the same conversation on the same model at the turn's end", async () => {
+    const h = await busyTask();
+    expect(servedNow(h)).toBe("xhigh");
+    expect(askEffort(h.supervisor, h, "low")).toEqual({
+      ok: true,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" reopens at low effort once its crewmate's turn ends.`,
+    });
+    expect(h.tasks.get(h.taskId)?.shape).toMatchObject({
+      override_reasoning: "low",
+      effort_switch: { by: "firstmate", running: "xhigh" },
+    });
+    expect(h.supervisor.moves.modelSwitchFacts(h.tasks.get(h.taskId) as never)).toMatchObject({
+      effortSwitch: { to: "low", running: "xhigh", state: "waiting" },
+    });
+    // Never cut short: nothing stopped the turn, and nothing opened yet.
+    expect(h.opened[0]?.aborts).toEqual([]);
+    expect(h.open).toHaveBeenCalledTimes(1);
+
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(2));
+    await tick();
+    expect(servedNow(h)).toBe("low");
+    expect(key(h.opened[1]?.modelRef() as never)).toBe(key(GROK));
+    const reopened = h.open.mock.calls[1]?.[0];
+    expect(reopened?.shape).toMatchObject({
+      record: { resume: { backend: "pi", sessionFile: "/tmp/s-1.jsonl" } },
+    });
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
+    expect(effortLines(h)).toEqual([
+      "your first mate asked for Low reasoning when its turn ends",
+      "your first mate changed its reasoning from Extra high to Low",
+    ]);
+    const notes = h.tasks
+      .timeline(h.taskId)
+      .filter((e) => /reasoning/.test(e.text) && !e.text.startsWith("updated:"));
+    expect(notes.map((event) => event.data)).toEqual([
+      expect.objectContaining({
+        news: false,
+        said: expect.objectContaining({ m: "crewmateEffortAskedFirstmate" }),
+      }),
+      expect.objectContaining({
+        news: true,
+        said: expect.objectContaining({ m: "crewmateEffortChangedFirstmate" }),
+        effortOpened: { model: key(GROK), reasoning: { level: "low" } },
+      }),
+    ]);
+  });
+
+  it("ends with Keep, which puts back the task's own effort, and the turn's end reopens nothing", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    askEffort(h.supervisor, h, "medium");
+    expect(h.supervisor.moves.efforts.keep(h.taskId, "captain")).toEqual({
+      ok: true,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" keeps extra high effort; its change of effort ended.`,
+    });
+    const shape = h.tasks.get(h.taskId)?.shape;
+    expect(shape?.effort_switch).toBeUndefined();
+    expect(shape?.override_reasoning).toBeUndefined();
+    h.opened[0]?.finishPrompt();
+    await tick();
+    await tick();
+    expect(h.open).toHaveBeenCalledTimes(1);
+    expect(effortLines(h)).toEqual([
+      "your first mate asked for Low reasoning when its turn ends",
+      "your first mate asked for Medium reasoning when its turn ends",
+      "you kept Extra high reasoning; the change to Medium ended",
+    ]);
+  });
+
+  it("changes nothing when asked for the effort it runs at, and ends a change still waiting", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    expect(askEffort(h.supervisor, h, "xhigh")).toEqual({
+      ok: true,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" already runs at extra high effort.`,
+    });
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
+    h.opened[0]?.finishPrompt();
+    await tick();
+    await tick();
+    expect(h.open).toHaveBeenCalledTimes(1);
+    expect(effortLines(h).at(-1)).toBe(
+      "your first mate kept Extra high reasoning; the change to Extra high ended",
+    );
+  });
+
+  it("Change now ends the turn, reopens at the new effort, and carries the work on, keeping a merge approval", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    const revoke = vi.spyOn(h.supervisor.settling.approvals, "revokeMergeAuthorization");
+    expect((await h.supervisor.moves.switchEffort(h.taskId, "now")).ok).toBe(true);
+    expect(h.opened[0]?.aborts).toHaveLength(1);
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.opened[1]?.promptCalls).toHaveLength(1));
+    expect(servedNow(h)).toBe("low");
+    expect(h.opened[1]?.promptCalls[0]).toContain(CONTEXT_CONTINUE_TEXT);
+    expect(revoke).not.toHaveBeenCalled();
+  });
+
+  it("survives a quit, and the first open after it opens at the new effort with no second reopen", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    await h.supervisor.disposeAll();
+    h.inbox.resetInFlight();
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toMatchObject({ running: "xhigh" });
+    const after = restart(h);
+    await after.steer.steerCrewmate(h.taskId, "carry on");
+    await vi.waitFor(() => expect(h.opened.at(-1)?.promptCalls.length).toBeGreaterThan(0));
+    expect(h.open).toHaveBeenCalledTimes(2);
+    expect(servedNow(h)).toBe("low");
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
+    expect(effortLines(h).at(-1)).toBe(
+      "your first mate changed its reasoning from Extra high to Low",
+    );
+    await after.disposeAll();
+  });
+
+  // "A start whose conversation has not opened opens at it; an edit landing
+  // after the start's read applies at the end of the first turn."
+  it("asked after the start read the record but before its conversation opened, reopens at the first turn's end", async () => {
+    const opened: FakeCrewmate[] = [];
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const open = vi.fn(async (spec: SessionSpec) => {
+      if (opened.length === 0) await gate;
+      const crewmate = fakeCrewmate({
+        model: spec.model ?? GROK,
+        sessionId: `s-${opened.length + 1}`,
+        resume: { backend: "pi", sessionFile: "/tmp/s-1.jsonl" },
+        reasoning: { level: spec.thinking.level },
+      });
+      opened.push(crewmate);
+      return crewmate as ModelSession;
+    });
+    const h0 = setup(fakeCrewmate(), {
+      routedModel: GROK,
+      movePick,
+      modelName: (model) => NAMES[key(model)] ?? model.id,
+      open,
+    });
+    const { taskId } = await h0.supervisor.intake.commission({
+      title: "Fix the header",
+      intent: intentOf("fix the header"),
+    });
+    await vi.waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+    const h = { ...h0, taskId, opened, open };
+    askEffort(h.supervisor, h, "low");
+    release();
+    await vi.waitFor(() => expect(opened[0]?.promptCalls).toHaveLength(1));
+    expect(opened[0]?.reasoning()?.level).toBe("xhigh");
+    expect(h.tasks.get(taskId)?.shape?.effort_switch).toBeDefined();
+    opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(open).toHaveBeenCalledTimes(2));
+    await tick();
+    expect(opened[1]?.reasoning()?.level).toBe("low");
+    expect(h.tasks.get(taskId)?.shape?.effort_switch).toBeUndefined();
+  });
+
+  // "A model switch asked with an effort in one call switches once at that
+  // effort"; "a change waiting beside a model switch ... is applied by that
+  // one reopen, never two".
+  it("goes with a model switch asked beside it in one reopen", async () => {
+    const h = await busyTask();
+    askEffort(h.supervisor, h, "low");
+    await h.supervisor.moves.requestMove(h.taskId, { by: "firstmate", model: key(CODEX) });
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(key(CODEX)));
+    await tick();
+    await tick();
+    expect(h.open).toHaveBeenCalledTimes(2);
+    expect(key(h.opened[1]?.modelRef() as never)).toBe(key(CODEX));
+    expect(servedNow(h)).toBe("low");
+    expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toBeUndefined();
+  });
+});
+
 /** The next launch over what this one left, opening crewmates as `busyTask` does. */
 function restart(h: Busy): CrewSupervisor {
   return reboot(h, h.open as never, {
@@ -525,4 +738,129 @@ async function settled(h: Busy, supervisor: CrewSupervisor): Promise<void> {
     });
   });
   await tick();
+}
+
+/*
+ * Formal verification, bounded check of a change of effort (outside request
+ * #1964, part 2). The rule: a change of a started task's effort asked while
+ * its crewmate's turn runs reopens the conversation once, at that turn's end
+ * or at the first open after a quit, at the newest effort asked; never after
+ * Keep or an ask for the effort it runs at; it never cuts a turn short but
+ * by Change now; and a model switch waiting beside it carries it in that one
+ * reopen.
+ *
+ * Every sequence of up to EFFORT_BOUND events over effort (update_task
+ * reasoning, alternating Low and Extra high, so an ask can land on the
+ * effort it runs at), keep (the footer's Keep), ask (a model switch), end,
+ * quit and now (the footer's Change now) runs on the real supervisor. After
+ * each event the task's own effort, whether a change waits, the effort and
+ * model its newest session serves, how many sessions opened and how many
+ * turns were stopped must be the ones the rule says.
+ */
+const EFFORT_BOUND = 3;
+const EFFORT_EVENTS = ["effort", "keep", "ask", "end", "quit", "now"] as const;
+type EffortEvent = (typeof EFFORT_EVENTS)[number];
+
+function* effortSequences(length: number): Generator<EffortEvent[]> {
+  if (length === 0) {
+    yield [];
+    return;
+  }
+  for (const shorter of effortSequences(length - 1))
+    for (const event of EFFORT_EVENTS) yield [...shorter, event];
+}
+
+describe(`a change of effort across every order of up to ${EFFORT_BOUND} events (bounded check)`, () => {
+  for (let length = 1; length <= EFFORT_BOUND; length += 1)
+    for (const order of effortSequences(length)) it(order.join(" "), () => playEffort(order));
+});
+
+/** One order on a fresh task, checked against the rule after every event. */
+async function playEffort(order: EffortEvent[]): Promise<void> {
+  const h = await busyTask();
+  let supervisor = h.supervisor;
+  // The rule's own reading. The task starts on Grok 5 at its level's default, Extra high.
+  let named: ReasoningChoice | undefined;
+  let before: ReasoningChoice | undefined;
+  let effortWaits = false;
+  let runningEffort: string = "xhigh";
+  let runningModel = key(GROK);
+  let modelWaits: string | undefined;
+  let opens = 0;
+  let stops = 0;
+  const target = () => named ?? "xhigh";
+  const reopens = () => {
+    if (modelWaits === undefined && !effortWaits) return;
+    if (modelWaits !== undefined) runningModel = modelWaits;
+    modelWaits = undefined;
+    effortWaits = false;
+    runningEffort = target();
+    opens += 1;
+  };
+  const where = (step: number) => `${order.join(" ")} (after event ${step + 1})`;
+  for (const [step, event] of order.entries()) {
+    if (event === "effort") {
+      const next: ReasoningChoice = target() === "low" ? "xhigh" : "low";
+      const was = named;
+      askEffort(supervisor, h, next, "captain");
+      named = next;
+      if (next === runningEffort) effortWaits = false;
+      else {
+        if (!effortWaits) before = was;
+        effortWaits = true;
+      }
+    } else if (event === "keep") {
+      const answer = supervisor.moves.efforts.keep(h.taskId, "captain");
+      expect(answer.ok, where(step)).toBe(effortWaits);
+      if (effortWaits) named = before;
+      effortWaits = false;
+    } else if (event === "ask") {
+      const other = runningModel === key(GROK) ? key(CODEX) : key(GROK);
+      const target = modelWaits ? undefined : other;
+      await supervisor.moves.requestMove(h.taskId, {
+        by: "captain",
+        model: target ?? runningModel,
+      });
+      modelWaits = target;
+    } else if (event === "end" || event === "now") {
+      const crewmate = h.opened.at(-1) as FakeCrewmate;
+      let carries = false;
+      if (event === "now") {
+        const answer = await supervisor.moves.switchEffort(h.taskId, "now");
+        expect(answer.ok, where(step)).toBe(effortWaits);
+        if (!effortWaits) continue;
+        stops += 1;
+        carries = true;
+      }
+      crewmate.finishPrompt();
+      await vi.waitFor(() => {
+        expect(supervisor.moves.isMoving(h.taskId)).toBe(false);
+        expect(supervisor.moves.efforts.isRunning(h.taskId)).toBe(false);
+      });
+      await tick();
+      reopens();
+      if (carries)
+        await vi.waitFor(() =>
+          expect(h.opened.at(-1)?.promptCalls.length, where(step)).toBeGreaterThan(0),
+        );
+      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+    } else {
+      await supervisor.disposeAll();
+      h.inbox.resetInFlight();
+      supervisor = restart(h);
+      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "carry on"));
+      if (modelWaits === undefined && !effortWaits) opens += 1;
+      reopens();
+    }
+    await tick();
+    const record = h.tasks.get(h.taskId);
+    expect(record?.shape?.override_reasoning, where(step)).toBe(named);
+    expect(record?.shape?.effort_switch !== undefined, where(step)).toBe(effortWaits);
+    expect(servedNow(h), where(step)).toBe(runningEffort);
+    expect(record?.model, where(step)).toBe(runningModel);
+    expect(h.open.mock.calls.length - 1, where(step)).toBe(opens);
+    const stopped = h.opened.reduce((sum, crewmate) => sum + crewmate.aborts.length, 0);
+    expect(stopped, where(step)).toBe(stops);
+  }
+  await supervisor.disposeAll();
 }

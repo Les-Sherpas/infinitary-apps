@@ -11,7 +11,7 @@ import { liveValidationSummarySchema } from "./liveValidationSummary";
 import { modelChoiceSchema } from "./modelChoice";
 import { modelReasonSchema } from "./modelReason";
 import { slotSchema } from "./modelSlots";
-import { modelSwitchViewSchema } from "./modelSwitch";
+import { effortSwitchViewSchema, modelSwitchViewSchema } from "./modelSwitch";
 import { personalReadSchema } from "./personalSet";
 import { placementSnapshotSchema } from "./placement";
 import { reasoningSchema } from "./reasoning";
@@ -525,6 +525,13 @@ const taskViewShape = {
    * "The model menu"): it runs on a model, and where it runs is in reach.
    */
   modelSwitchable: z.literal(true).optional(),
+  /**
+   * A change of started work's reasoning effort that waits for its
+   * crewmate's turn to end or reopens the conversation now
+   * (docs/task-record.md, "Changing a started task's effort"). Absent
+   * otherwise, and on an older home.
+   */
+  effortSwitch: effortSwitchViewSchema.optional(),
   kind: taskKindSchema,
   title: z.string(),
   /**

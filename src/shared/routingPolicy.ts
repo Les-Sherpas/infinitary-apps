@@ -11,7 +11,7 @@ import {
   intelligenceBucketSchema,
   reasoningChoiceSchema,
 } from "./modelSlots";
-import { modelSwitchSchema } from "./modelSwitch";
+import { effortSwitchSchema, modelSwitchSchema } from "./modelSwitch";
 import {
   awayCopySchema,
   computerMoveSchema,
@@ -273,6 +273,8 @@ export const workShapeSchema = z.object({
   hours_watch: hoursWatchSchema.optional(),
   /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
   model_switch: modelSwitchSchema.optional(),
+  /** A change of effort waiting for its crewmate's turn to end, written only by the host (`effortSwitchSchema`). */
+  effort_switch: effortSwitchSchema.optional(),
   /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
   move_cancel: moveCancelSchema.optional(),
   /** The commit this Mac last brought home of its branch on a computer that runs work, written only by the host (`homeCopySchema`). */
@@ -618,6 +620,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "hours_watch",
   "line_places",
   "model_switch",
+  "effort_switch",
   "move_cancel",
   "home_copy",
   "away_copies",

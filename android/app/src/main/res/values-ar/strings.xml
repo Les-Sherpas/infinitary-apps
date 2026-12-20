@@ -2170,6 +2170,16 @@
         <item quantity="many">لا يظهر %1$s سطرًا سابقًا.</item>
         <item quantity="other">لا يظهر %1$s سطر سابق.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">طلبتَ الاستدلال %1$s عند انتهاء دوره</string>
+    <string name="crewmateEffortAskedFirstmate">طلب نائب القبطان الاستدلال %1$s عند انتهاء دوره</string>
+    <string name="crewmateEffortChangedCaptain">غيّرتَ استدلاله من %1$s إلى %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">غيّر نائب القبطان استدلاله من %1$s إلى %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">غيّرتَ استدلاله إلى %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">غيّر نائب القبطان استدلاله إلى %1$s</string>
+    <string name="crewmateEffortKeptCaptain">أبقيتَ على الاستدلال %1$s؛ انتهى التغيير إلى %2$s</string>
+    <string name="crewmateEffortKeptCurrentCaptain">أبقيتَ على استدلاله الحالي؛ انتهى التغيير إلى %1$s</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">أبقى نائب القبطان على استدلاله الحالي؛ انتهى التغيير إلى %1$s</string>
+    <string name="crewmateEffortKeptFirstmate">أبقى نائب القبطان على الاستدلال %1$s؛ انتهى التغيير إلى %2$s</string>
     <string name="crewmateEmpty">لا توجد أسطر من المحادثة لعرضها بعد.</string>
     <string name="crewmateFailed">تعذّر إكمال دوره:</string>
     <string name="crewmateField">رسالة إلى فرد الطاقم</string>
@@ -5714,6 +5724,12 @@
     <string name="recordDropCancel">إلغاء</string>
     <string name="recordDropReviewStale">تغيّرت هذه المهمة. راجعها مرة أخرى قبل إسقاطها.</string>
     <string name="recordDropTask">إسقاط المهمة</string>
+    <string name="recordEffortKeep">الإبقاء على %1$s</string>
+    <string name="recordEffortKeepCurrent">الإبقاء على الاستدلال الحالي</string>
+    <string name="recordEffortNow">التغيير الآن</string>
+    <string name="recordEffortRunning">يتغيّر الاستدلال إلى %1$s الآن. يواصل من حيث توقف الدور الأخير.</string>
+    <string name="recordEffortWaiting">سيتغيّر الاستدلال إلى %2$s عند انتهاء هذا الدور. يعمل على %1$s حتى ذلك الحين.</string>
+    <string name="recordEffortWaitingUnknown">سيتغيّر الاستدلال إلى %1$s عند انتهاء هذا الدور.</string>
     <string name="recordFactBranch">الفرع</string>
     <string name="recordFactCare">العناية</string>
     <string name="recordFactComputerChoice">اختيار الحاسوب</string>

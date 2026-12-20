@@ -544,6 +544,16 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
             : keepModel
               ? supervisor.moves.keepModel(record.id, "firstmate")
               : undefined;
+          // An effort named for started work is the task's own at once; its
+          // open conversation reopens at it when its turn ends, or with the
+          // model switch asked beside it, in one reopen (`EffortSwitches`).
+          const effortBefore = record.shape?.override_reasoning;
+          const effort =
+            input.reasoning !== undefined &&
+            tasks.get(record.id)?.shape?.override_reasoning !== effortBefore
+              ? supervisor.moves.efforts.asked(record.id, "firstmate", effortBefore)
+              : undefined;
+          const effortText = effort && !move?.ok ? effort.text : undefined;
           const repositoryMove =
             toRepository !== undefined
               ? await supervisor.repositoryMoves.move(record.id, toRepository, "firstmate")
@@ -616,7 +626,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
             supervisor.intake.graphChanged();
           }
           const now = tasks.get(record.id);
-          return `Updated ${now?.key || record.id}: ${changes.join(", ")}.${policyNote ? ` ${policyNote}` : ""}${wrote.length ? ` The app wrote your reason as your line under card ${wrote.join(", ")}, where the captain's merge click ended.` : ""}${repositoryMove ? ` ${repositoryMove.text}` : ""}${move ? ` ${move.text}` : ""}${backlog ? ` ${backlog.text}` : ""}${stopText ? ` ${stopText}` : ""}`;
+          return `Updated ${now?.key || record.id}: ${changes.join(", ")}.${policyNote ? ` ${policyNote}` : ""}${wrote.length ? ` The app wrote your reason as your line under card ${wrote.join(", ")}, where the captain's merge click ended.` : ""}${repositoryMove ? ` ${repositoryMove.text}` : ""}${move ? ` ${move.text}` : ""}${effortText ? ` ${effortText}` : ""}${backlog ? ` ${backlog.text}` : ""}${stopText ? ` ${stopText}` : ""}`;
         })();
         // The change took effect: the task is the message's work.
         if (about) host.asks.attach(about, "update_task");

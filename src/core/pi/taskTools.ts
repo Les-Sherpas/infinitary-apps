@@ -551,7 +551,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       reasoning: Type.Optional(
         Type.Union([stringEnum(reasoningChoiceSchema.options), Type.Null()], {
-          description: "Captain-named starting effort for open work; null inherits Models.",
+          description:
+            "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
         }),
       ),
       delivery: Type.Optional(

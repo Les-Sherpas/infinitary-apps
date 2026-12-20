@@ -1620,6 +1620,16 @@ crewmateClosed
 crewmateCompacted		
 crewmateCut	count	count
 crewmateEarlier	count	count
+crewmateEffortAskedCaptain	to	
+crewmateEffortAskedFirstmate	to	
+crewmateEffortChangedCaptain	from,to	
+crewmateEffortChangedFirstmate	from,to	
+crewmateEffortChangedToCaptain	to	
+crewmateEffortChangedToFirstmate	to	
+crewmateEffortKeptCaptain	running,to	
+crewmateEffortKeptCurrentCaptain	to	
+crewmateEffortKeptCurrentFirstmate	to	
+crewmateEffortKeptFirstmate	running,to	
 crewmateEmpty		
 crewmateFailed		
 crewmateField		
@@ -4450,6 +4460,12 @@ recordDeliveryPullRequest
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
+recordEffortKeep	running	
+recordEffortKeepCurrent		
+recordEffortNow		
+recordEffortRunning	to	
+recordEffortWaiting	running,to	
+recordEffortWaitingUnknown	to	
 recordFactBranch		
 recordFactCare		
 recordFactComputerChoice		

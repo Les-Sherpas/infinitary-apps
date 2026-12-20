@@ -26,6 +26,8 @@ source:
     "aafa49e9940f1417"
   "#switch-a-tasks-model":
     "da013bd4e54bb297"
+  "#change-a-tasks-reasoning":
+    "44d42d6aff6b7ee9"
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
@@ -285,6 +287,19 @@ Mỗi bước có một dòng trong mục **Hoạt động** của tác vụ.
 
 Đổi mô hình không giống với việc yêu cầu một kết quả tốt hơn.
 Thử lại trên một mô hình mạnh hơn sẽ bắt đầu một tác vụ mới tiếp nối công việc, với khóa riêng; còn đổi mô hình giữ nguyên cùng một tác vụ.
+
+## Đổi mức suy luận của tác vụ {#change-a-tasks-reasoning}
+
+Một tác vụ đã bắt đầu có thể làm việc ở mức suy luận khác, như **Thấp** hoặc **Rất cao**, và tiếp tục trong cùng cuộc trò chuyện trên cùng mô hình.
+Hãy nhờ thuyền phó của bạn, chẳng hạn “Cho WEB-12 suy luận cao”.
+
+Thủy thủ đang giữa một lượt sẽ làm xong lượt đó trước: hồ sơ tác vụ ghi “Sẽ đổi suy luận sang” mức mới “khi lượt này kết thúc”, và thủy thủ làm việc ở mức hiện tại đến lúc đó.
+Trong lúc chờ:
+
+- **Đổi ngay** dừng lượt, và thủy thủ tiếp tục công việc ở mức mới.
+- **Giữ**, theo sau là mức hiện tại, giữ nguyên mức đó.
+
+Thay đổi vẫn được giữ nếu bạn thoát ứng dụng, và mỗi bước có một dòng trong mục **Hoạt động** của tác vụ.
 
 ## Hỏi trước khi gộp {#asking-before-merging}
 

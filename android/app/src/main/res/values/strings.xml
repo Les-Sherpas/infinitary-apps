@@ -1858,6 +1858,16 @@
         <item quantity="one">%1$s earlier line is not shown.</item>
         <item quantity="other">%1$s earlier lines are not shown.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">you asked for %1$s reasoning when its turn ends</string>
+    <string name="crewmateEffortAskedFirstmate">your first mate asked for %1$s reasoning when its turn ends</string>
+    <string name="crewmateEffortChangedCaptain">you changed its reasoning from %1$s to %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">your first mate changed its reasoning from %1$s to %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">you changed its reasoning to %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">your first mate changed its reasoning to %1$s</string>
+    <string name="crewmateEffortKeptCaptain">you kept %1$s reasoning; the change to %2$s ended</string>
+    <string name="crewmateEffortKeptCurrentCaptain">you kept its current reasoning; the change to %1$s ended</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">your first mate kept its current reasoning; the change to %1$s ended</string>
+    <string name="crewmateEffortKeptFirstmate">your first mate kept %1$s reasoning; the change to %2$s ended</string>
     <string name="crewmateEmpty">No session lines to show yet.</string>
     <string name="crewmateFailed">Its turn failed:</string>
     <string name="crewmateField">Message to the crewmate</string>
@@ -4994,6 +5004,12 @@
     <string name="recordDropCancel">Cancel</string>
     <string name="recordDropReviewStale">This task changed. Review it again before dropping it.</string>
     <string name="recordDropTask">Drop task</string>
+    <string name="recordEffortKeep">Keep %1$s</string>
+    <string name="recordEffortKeepCurrent">Keep current reasoning</string>
+    <string name="recordEffortNow">Change now</string>
+    <string name="recordEffortRunning">Changing reasoning to %1$s now. It picks up where the last turn stopped.</string>
+    <string name="recordEffortWaiting">Changing reasoning to %2$s when this turn ends. It works at %1$s until then.</string>
+    <string name="recordEffortWaitingUnknown">Changing reasoning to %1$s when this turn ends.</string>
     <string name="recordFactBranch">Branch</string>
     <string name="recordFactCare">Rigor</string>
     <string name="recordFactComputerChoice">Computer choice</string>

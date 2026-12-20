@@ -26,6 +26,8 @@ source:
     "aafa49e9940f1417"
   "#switch-a-tasks-model":
     "da013bd4e54bb297"
+  "#change-a-tasks-reasoning":
+    "44d42d6aff6b7ee9"
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
@@ -285,6 +287,19 @@ Jeder Schritt bekommt eine Zeile in der **Aktivität** der Aufgabe.
 
 Wechseln ist nicht dasselbe, wie um ein besseres Ergebnis zu bitten.
 Ein neuer Versuch mit einem stärkeren Modell startet eine neue Aufgabe, die die Arbeit weiterführt, mit eigenem Schlüssel; ein Wechsel behält dieselbe Aufgabe.
+
+## Den Denkaufwand einer Aufgabe ändern {#change-a-tasks-reasoning}
+
+Eine begonnene Aufgabe kann mit einem anderen Denkaufwand arbeiten, etwa **Niedrig** oder **Sehr hoch**, und im selben Gespräch auf demselben Modell weitermachen.
+Sag es deinem ersten Offizier, etwa „Gib WEB-12 hohen Denkaufwand“.
+
+Ein Crewmitglied mitten in einem Durchgang beendet ihn zuerst: Der Eintrag der Aufgabe zeigt „Denkaufwand wechselt zu“ der neuen Stufe, „sobald dieser Durchgang endet“, und bis dahin arbeitet es mit der aktuellen Stufe.
+Solange die Änderung wartet:
+
+- **Jetzt ändern** hält den Durchgang an, und das Crewmitglied führt die Arbeit mit der neuen Stufe weiter.
+- Die aktuelle Stufe mit **behalten** dahinter bleibt bei ihr.
+
+Die Änderung bleibt erhalten, wenn du die App beendest, und jeder Schritt bekommt eine Zeile in der **Aktivität** der Aufgabe.
 
 ## Vor dem Zusammenführen fragen {#asking-before-merging}
 

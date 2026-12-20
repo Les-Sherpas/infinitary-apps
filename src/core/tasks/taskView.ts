@@ -47,7 +47,10 @@ export type LiveFacts = {
   posture: WorkPosture | undefined;
   place: TaskPlace | undefined;
   computerMove:
-    | Pick<TaskView, "movable" | "computerMove" | "modelSwitch" | "modelSwitchable">
+    | Pick<
+        TaskView,
+        "movable" | "computerMove" | "modelSwitch" | "modelSwitchable" | "effortSwitch"
+      >
     | undefined;
   startAttempt: { phase: "preparing" | "checking"; since: number } | undefined;
 };

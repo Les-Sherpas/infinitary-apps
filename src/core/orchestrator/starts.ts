@@ -731,6 +731,8 @@ export class CrewStarts {
         (model) => stopUnaskedPremium(this.core, taskId, model),
       );
       task.session = session;
+      // An effort named after the start read it waits for this first turn's end.
+      this.core.moves.efforts.opened(taskId, task);
       // Done can close the task while its session opens. Check before the
       // dispatch write, with no await between the check and the write.
       this.core.sessions.endIfLetGo(task);

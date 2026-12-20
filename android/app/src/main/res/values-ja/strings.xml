@@ -1780,6 +1780,16 @@
     <plurals name="crewmateEarlier">
         <item quantity="other">これより前の%1$s行は表示されていません。</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">あなたがターン終了後に推論を %1$s に変えるよう頼みました</string>
+    <string name="crewmateEffortAskedFirstmate">一等航海士がターン終了後に推論を %1$s に変えるよう頼みました</string>
+    <string name="crewmateEffortChangedCaptain">あなたが推論を %1$s から %2$s に変えました</string>
+    <string name="crewmateEffortChangedFirstmate">一等航海士が推論を %1$s から %2$s に変えました</string>
+    <string name="crewmateEffortChangedToCaptain">あなたが推論を %1$s に変えました</string>
+    <string name="crewmateEffortChangedToFirstmate">一等航海士が推論を %1$s に変えました</string>
+    <string name="crewmateEffortKeptCaptain">あなたが推論を %1$s のままにしました。%2$s への変更は終わりました</string>
+    <string name="crewmateEffortKeptCurrentCaptain">あなたが今の推論のままにしました。%1$s への変更は終わりました</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">一等航海士が今の推論のままにしました。%1$s への変更は終わりました</string>
+    <string name="crewmateEffortKeptFirstmate">一等航海士が推論を %1$s のままにしました。%2$s への変更は終わりました</string>
     <string name="crewmateEmpty">表示できる会話の行はまだありません。</string>
     <string name="crewmateFailed">ターンが失敗しました：</string>
     <string name="crewmateField">乗組員へのメッセージ</string>
@@ -4814,6 +4824,12 @@
     <string name="recordDropCancel">キャンセル</string>
     <string name="recordDropReviewStale">このタスクは変更されました。取りやめる前にもう一度確認してください。</string>
     <string name="recordDropTask">タスクを取りやめ</string>
+    <string name="recordEffortKeep">%1$s のままにする</string>
+    <string name="recordEffortKeepCurrent">今の推論のままにする</string>
+    <string name="recordEffortNow">今すぐ変える</string>
+    <string name="recordEffortRunning">推論を %1$s に変えています。前のターンが止まったところから続けます。</string>
+    <string name="recordEffortWaiting">このターンが終わったら推論を %2$s に変えます。それまでは %1$s で作業します。</string>
+    <string name="recordEffortWaitingUnknown">このターンが終わったら推論を %1$s に変えます。</string>
     <string name="recordFactBranch">ブランチ</string>
     <string name="recordFactCare">慎重さ</string>
     <string name="recordFactComputerChoice">コンピューターの選択</string>

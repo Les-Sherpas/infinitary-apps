@@ -1780,6 +1780,16 @@
     <plurals name="crewmateEarlier">
         <item quantity="other">Có %1$s dòng trước đó không được hiển thị.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">bạn đã yêu cầu suy luận %1$s khi lượt của nó kết thúc</string>
+    <string name="crewmateEffortAskedFirstmate">thuyền phó của bạn đã yêu cầu suy luận %1$s khi lượt của nó kết thúc</string>
+    <string name="crewmateEffortChangedCaptain">bạn đã đổi suy luận của nó từ %1$s sang %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">thuyền phó của bạn đã đổi suy luận của nó từ %1$s sang %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">bạn đã đổi suy luận của nó sang %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">thuyền phó của bạn đã đổi suy luận của nó sang %1$s</string>
+    <string name="crewmateEffortKeptCaptain">bạn đã giữ suy luận %1$s; việc đổi sang %2$s đã kết thúc</string>
+    <string name="crewmateEffortKeptCurrentCaptain">bạn đã giữ suy luận hiện tại của nó; việc đổi sang %1$s đã kết thúc</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">thuyền phó của bạn đã giữ suy luận hiện tại của nó; việc đổi sang %1$s đã kết thúc</string>
+    <string name="crewmateEffortKeptFirstmate">thuyền phó của bạn đã giữ suy luận %1$s; việc đổi sang %2$s đã kết thúc</string>
     <string name="crewmateEmpty">Chưa có dòng cuộc trò chuyện nào để hiển thị.</string>
     <string name="crewmateFailed">Lượt của nó không thành công:</string>
     <string name="crewmateField">Tin nhắn cho thủy thủ</string>
@@ -4814,6 +4824,12 @@
     <string name="recordDropCancel">Hủy</string>
     <string name="recordDropReviewStale">Tác vụ này đã thay đổi. Hãy xem lại trước khi bỏ qua.</string>
     <string name="recordDropTask">Bỏ qua tác vụ</string>
+    <string name="recordEffortKeep">Giữ %1$s</string>
+    <string name="recordEffortKeepCurrent">Giữ suy luận hiện tại</string>
+    <string name="recordEffortNow">Đổi ngay</string>
+    <string name="recordEffortRunning">Đang đổi suy luận sang %1$s. Nó tiếp tục từ chỗ lượt trước dừng lại.</string>
+    <string name="recordEffortWaiting">Sẽ đổi suy luận sang %2$s khi lượt này kết thúc. Đến lúc đó vẫn làm việc ở mức %1$s.</string>
+    <string name="recordEffortWaitingUnknown">Sẽ đổi suy luận sang %1$s khi lượt này kết thúc.</string>
     <string name="recordFactBranch">Nhánh</string>
     <string name="recordFactCare">Độ kỹ lưỡng</string>
     <string name="recordFactComputerChoice">Lựa chọn máy tính</string>

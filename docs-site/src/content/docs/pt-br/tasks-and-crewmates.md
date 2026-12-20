@@ -26,6 +26,8 @@ source:
     "aafa49e9940f1417"
   "#switch-a-tasks-model":
     "da013bd4e54bb297"
+  "#change-a-tasks-reasoning":
+    "44d42d6aff6b7ee9"
   "#asking-before-merging":
     "253f96cb080d6559"
   "#a-step-that-waits-on-work":
@@ -285,6 +287,19 @@ Cada passo ganha uma linha na **Atividade** da tarefa.
 
 Trocar não é o mesmo que pedir um resultado melhor.
 Uma nova tentativa em um modelo mais forte começa uma tarefa nova que continua o trabalho, com a própria chave; uma troca mantém a mesma tarefa.
+
+## Mudar o raciocínio de uma tarefa {#change-a-tasks-reasoning}
+
+Uma tarefa que já começou pode trabalhar em outro nível de raciocínio, como **Baixo** ou **Muito alto**, e continuar na mesma conversa, no mesmo modelo.
+Peça ao seu imediato, por exemplo "Dê raciocínio alto para WEB-12".
+
+Um tripulante no meio de um turno termina o turno primeiro: o registro da tarefa diz "O raciocínio vai mudar para" o novo nível "quando este turno terminar", e o tripulante trabalha no nível atual até lá.
+Enquanto ela espera:
+
+- **Mudar agora** interrompe o turno, e o tripulante continua o trabalho no novo nível.
+- **Manter**, seguido do nível atual, continua nele.
+
+A mudança é mantida se você sair do app, e cada passo ganha uma linha na **Atividade** da tarefa.
 
 ## Perguntar antes de mesclar {#asking-before-merging}
 

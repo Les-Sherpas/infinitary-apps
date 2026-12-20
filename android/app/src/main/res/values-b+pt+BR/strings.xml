@@ -1936,6 +1936,16 @@
         <item quantity="many">%1$s linhas anteriores não são mostradas.</item>
         <item quantity="other">%1$s linhas anteriores não são mostradas.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">você pediu raciocínio %1$s quando o turno dele terminar</string>
+    <string name="crewmateEffortAskedFirstmate">seu imediato pediu raciocínio %1$s quando o turno dele terminar</string>
+    <string name="crewmateEffortChangedCaptain">você mudou o raciocínio dele de %1$s para %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">seu imediato mudou o raciocínio dele de %1$s para %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">você mudou o raciocínio dele para %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">seu imediato mudou o raciocínio dele para %1$s</string>
+    <string name="crewmateEffortKeptCaptain">você manteve o raciocínio %1$s; a mudança para %2$s terminou</string>
+    <string name="crewmateEffortKeptCurrentCaptain">você manteve o raciocínio atual dele; a mudança para %1$s terminou</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">seu imediato manteve o raciocínio atual dele; a mudança para %1$s terminou</string>
+    <string name="crewmateEffortKeptFirstmate">seu imediato manteve o raciocínio %1$s; a mudança para %2$s terminou</string>
     <string name="crewmateEmpty">Ainda não há linhas da sessão para mostrar.</string>
     <string name="crewmateFailed">O turno dele falhou:</string>
     <string name="crewmateField">Mensagem ao tripulante</string>
@@ -5174,6 +5184,12 @@
     <string name="recordDropCancel">Cancelar</string>
     <string name="recordDropReviewStale">Esta tarefa mudou. Revise-a de novo antes de abandoná-la.</string>
     <string name="recordDropTask">Abandonar tarefa</string>
+    <string name="recordEffortKeep">Manter %1$s</string>
+    <string name="recordEffortKeepCurrent">Manter o raciocínio atual</string>
+    <string name="recordEffortNow">Mudar agora</string>
+    <string name="recordEffortRunning">Mudando o raciocínio para %1$s. Continua de onde o último turno parou.</string>
+    <string name="recordEffortWaiting">O raciocínio vai mudar para %2$s quando este turno terminar. Até lá, trabalha em %1$s.</string>
+    <string name="recordEffortWaitingUnknown">O raciocínio vai mudar para %1$s quando este turno terminar.</string>
     <string name="recordFactBranch">Branch</string>
     <string name="recordFactCare">Cuidado</string>
     <string name="recordFactComputerChoice">Escolha do computador</string>

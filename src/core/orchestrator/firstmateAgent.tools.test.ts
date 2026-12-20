@@ -355,6 +355,29 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     expect(tasks.get(id)?.shape?.override_model_id).toBe("claude-fable-5-1");
   });
 
+  // Outside request #1964, part 2: update_task reasoning passes on started
+  // work, and the change goes to the open conversation (`EffortSwitches`).
+  it("names a reasoning effort on started work and hands it to the open conversation", async () => {
+    const { agent, specs, tasks, supervisor } = setup();
+    await agent.converse("start the color work with a fable crewmate");
+    const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
+    const text = async (name: string, params: Record<string, unknown>) => {
+      const tool = tools.find((entry) => entry.name === name);
+      if (!tool) throw new Error(`missing ${name}`);
+      return (await tool.execute("c", params, undefined, undefined, {})).content[0]?.text ?? "";
+    };
+    await text("create_task", { title: "Colors", goal: "Colors", user_words: "colors" });
+    await text("update_task", { task: "SCR-1", start_now: true });
+    const id = tasks.byKey("SCR-1")?.id ?? "";
+    await startedBehind(tasks, id);
+    const asked = vi.spyOn(supervisor.moves.efforts, "asked");
+
+    const answer = await text("update_task", { task: "SCR-1", reasoning: "low" });
+    expect(answer).toContain("Updated SCR-1: reasoning low.");
+    expect(tasks.get(id)?.shape?.override_reasoning).toBe("low");
+    expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined);
+  });
+
   it("answers a spawn on a named model through native tools without confirming a model nothing recorded (FI3-444)", async () => {
     // This harness routes nothing and its crew sessions name no model, so
     // nothing confirms the one the captain named.

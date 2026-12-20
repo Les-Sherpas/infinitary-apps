@@ -3795,6 +3795,71 @@
         ]
       }
     },
+    "inf:task:switch-effort": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "now"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          }
+        ]
+      }
+    },
     "inf:repos:list": {
       "effect": "read",
       "reach": "views",
@@ -86241,6 +86306,48 @@
                   "type": "boolean",
                   "const": true
                 },
+                "effortSwitch": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "running": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "switching"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "state"
+                  ]
+                },
                 "kind": {
                   "type": "string",
                   "enum": [
@@ -88665,6 +88772,48 @@
             "type": "boolean",
             "const": true
           },
+          "effortSwitch": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "default"
+                ]
+              },
+              "running": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "default"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "waiting",
+                  "switching"
+                ]
+              }
+            },
+            "required": [
+              "to",
+              "state"
+            ]
+          },
           "kind": {
             "type": "string",
             "enum": [
@@ -90993,6 +91142,48 @@
                   "type": "boolean",
                   "const": true
                 },
+                "effortSwitch": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "running": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "switching"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "state"
+                  ]
+                },
                 "kind": {
                   "type": "string",
                   "enum": [
@@ -93296,6 +93487,48 @@
                 "modelSwitchable": {
                   "type": "boolean",
                   "const": true
+                },
+                "effortSwitch": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "running": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "switching"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "state"
+                  ]
                 },
                 "kind": {
                   "type": "string",
@@ -101234,6 +101467,48 @@
               "type": "boolean",
               "const": true
             },
+            "effortSwitch": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "running": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "waiting",
+                    "switching"
+                  ]
+                }
+              },
+              "required": [
+                "to",
+                "state"
+              ]
+            },
             "kind": {
               "type": "string",
               "enum": [
@@ -103559,6 +103834,48 @@
             "modelSwitchable": {
               "type": "boolean",
               "const": true
+            },
+            "effortSwitch": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "running": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "waiting",
+                    "switching"
+                  ]
+                }
+              },
+              "required": [
+                "to",
+                "state"
+              ]
             },
             "kind": {
               "type": "string",
@@ -178973,6 +179290,48 @@
                   "type": "boolean",
                   "const": true
                 },
+                "effortSwitch": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "running": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "switching"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "state"
+                  ]
+                },
                 "kind": {
                   "type": "string",
                   "enum": [
@@ -181347,6 +181706,48 @@
                 "modelSwitchable": {
                   "type": "boolean",
                   "const": true
+                },
+                "effortSwitch": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "running": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "switching"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "state"
+                  ]
                 },
                 "kind": {
                   "type": "string",

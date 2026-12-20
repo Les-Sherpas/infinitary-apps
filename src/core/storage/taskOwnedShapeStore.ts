@@ -34,6 +34,7 @@ export const PLACEMENT_FIELDS = [
   "hours_watch",
   "line_places",
   "model_switch",
+  "effort_switch",
   "move_cancel",
   "home_copy",
   "away_copies",

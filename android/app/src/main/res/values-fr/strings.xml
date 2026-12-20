@@ -1936,6 +1936,16 @@
         <item quantity="many">%1$s lignes précédentes ne sont pas affichées.</item>
         <item quantity="other">%1$s lignes précédentes ne sont pas affichées.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">vous avez demandé un raisonnement %1$s à la fin de son tour</string>
+    <string name="crewmateEffortAskedFirstmate">votre second a demandé un raisonnement %1$s à la fin de son tour</string>
+    <string name="crewmateEffortChangedCaptain">vous avez fait passer son raisonnement de %1$s à %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">votre second a fait passer son raisonnement de %1$s à %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">vous avez fait passer son raisonnement à %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">votre second a fait passer son raisonnement à %1$s</string>
+    <string name="crewmateEffortKeptCaptain">vous avez gardé le raisonnement %1$s ; le passage à %2$s a pris fin</string>
+    <string name="crewmateEffortKeptCurrentCaptain">vous avez gardé son raisonnement actuel ; le passage à %1$s a pris fin</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">votre second a gardé son raisonnement actuel ; le passage à %1$s a pris fin</string>
+    <string name="crewmateEffortKeptFirstmate">votre second a gardé le raisonnement %1$s ; le passage à %2$s a pris fin</string>
     <string name="crewmateEmpty">Aucune ligne de conversation à afficher pour l’instant.</string>
     <string name="crewmateFailed">Son tour a échoué :</string>
     <string name="crewmateField">Message à l’équipier</string>
@@ -5174,6 +5184,12 @@
     <string name="recordDropCancel">Annuler</string>
     <string name="recordDropReviewStale">Cette tâche a changé. Regardez-la de nouveau avant de l’écarter.</string>
     <string name="recordDropTask">Écarter la tâche</string>
+    <string name="recordEffortKeep">Garder %1$s</string>
+    <string name="recordEffortKeepCurrent">Garder le raisonnement actuel</string>
+    <string name="recordEffortNow">Changer maintenant</string>
+    <string name="recordEffortRunning">Passage du raisonnement à %1$s. Il reprend là où le dernier tour s\'est arrêté.</string>
+    <string name="recordEffortWaiting">Le raisonnement passe à %2$s à la fin de ce tour. D\'ici là, il travaille en %1$s.</string>
+    <string name="recordEffortWaitingUnknown">Le raisonnement passe à %1$s à la fin de ce tour.</string>
     <string name="recordFactBranch">Branche</string>
     <string name="recordFactCare">Soin</string>
     <string name="recordFactComputerChoice">Choix de l’ordinateur</string>

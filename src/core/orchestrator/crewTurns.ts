@@ -1379,6 +1379,11 @@ export class CrewTurns {
       // Delivery waits for the look's answer, so a look that awaits
       // anything before it claims the pause never loses that race.
       void this.core.moves.runComputerMove(task.id, deliver);
+    } else if (this.core.options.tasks.get(task.id)?.shape?.effort_switch) {
+      // A change of effort asked mid-turn reopens the same conversation at
+      // the new effort here, after any reopen above that would carry it,
+      // and delivers what waits once reopened (docs/task-record.md).
+      void this.core.moves.efforts.run(task.id, deliver);
     } else {
       deliver();
     }

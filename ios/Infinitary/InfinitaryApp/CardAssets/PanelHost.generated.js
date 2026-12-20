@@ -60556,6 +60556,350 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} earlier lines are not shown.`;
     }
   }
+  function crewmateEffortAskedCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبتَ الاستدلال ${to} عند انتهاء دوره`;
+      case "de":
+        return `du hast Denkaufwand ${to} gewünscht, sobald sein Durchgang endet`;
+      case "es":
+        return `pediste razonamiento ${to} cuando termine su turno`;
+      case "fr":
+        return `vous avez demandé un raisonnement ${to} à la fin de son tour`;
+      case "ja":
+        return `あなたがターン終了後に推論を ${to} に変えるよう頼みました`;
+      case "ko":
+        return `내가 차례가 끝나면 추론을 ${to}(으)로 바꾸도록 요청했어요`;
+      case "pl":
+        return `na twoją prośbę rozumowanie zmieni się na ${to}, gdy skończy się jego tura`;
+      case "pt-BR":
+        return `você pediu raciocínio ${to} quando o turno dele terminar`;
+      case "ru":
+        return `вы попросили рассуждения ${to}, когда закончится его ход`;
+      case "vi":
+        return `bạn đã yêu cầu suy luận ${to} khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `你要求在它这一轮结束后把推理改为 ${to}`;
+      case "zh-Hant":
+        return `你要求在它這一輪結束後把推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöû ášķéð ƒöŕ ${to} ŕéášöñîñĝ ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you asked for ‬${to}‮ reasoning when its turn ends‬`;
+    }
+    return `you asked for ${to} reasoning when its turn ends`;
+  }
+  function crewmateEffortAskedFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب نائب القبطان الاستدلال ${to} عند انتهاء دوره`;
+      case "de":
+        return `dein erster Offizier hat Denkaufwand ${to} gewünscht, sobald sein Durchgang endet`;
+      case "es":
+        return `tu primer oficial pidió razonamiento ${to} cuando termine su turno`;
+      case "fr":
+        return `votre second a demandé un raisonnement ${to} à la fin de son tour`;
+      case "ja":
+        return `一等航海士がターン終了後に推論を ${to} に変えるよう頼みました`;
+      case "ko":
+        return `일등항해사가 차례가 끝나면 추론을 ${to}(으)로 바꾸도록 요청했어요`;
+      case "pl":
+        return `na prośbę twojego pierwszego oficera rozumowanie zmieni się na ${to}, gdy skończy się jego tura`;
+      case "pt-BR":
+        return `seu imediato pediu raciocínio ${to} quando o turno dele terminar`;
+      case "ru":
+        return `ваш старпом попросил рассуждения ${to}, когда закончится его ход`;
+      case "vi":
+        return `thuyền phó của bạn đã yêu cầu suy luận ${to} khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `你的大副要求在它这一轮结束后把推理改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副要求在它這一輪結束後把推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ášķéð ƒöŕ ${to} ŕéášöñîñĝ ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate asked for ‬${to}‮ reasoning when its turn ends‬`;
+    }
+    return `your first mate asked for ${to} reasoning when its turn ends`;
+  }
+  function crewmateEffortChangedCaptain(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرتَ استدلاله من ${from} إلى ${to}`;
+      case "de":
+        return `du hast den Denkaufwand von ${from} zu ${to} geändert`;
+      case "es":
+        return `cambiaste su razonamiento de ${from} a ${to}`;
+      case "fr":
+        return `vous avez fait passer son raisonnement de ${from} à ${to}`;
+      case "ja":
+        return `あなたが推論を ${from} から ${to} に変えました`;
+      case "ko":
+        return `내가 추론을 ${from}에서 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez ciebie z ${from} na ${to}`;
+      case "pt-BR":
+        return `você mudou o raciocínio dele de ${from} para ${to}`;
+      case "ru":
+        return `вы сменили его рассуждения с ${from} на ${to}`;
+      case "vi":
+        return `bạn đã đổi suy luận của nó từ ${from} sang ${to}`;
+      case "zh-Hans":
+        return `你把它的推理从 ${from} 改为 ${to}`;
+      case "zh-Hant":
+        return `你把它的推理從 ${from} 改為 ${to}`;
+      case "en-XA":
+        return `[ýöû çĥáñĝéð îţš ŕéášöñîñĝ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you changed its reasoning from ‬${from}‮ to ‬${to}`;
+    }
+    return `you changed its reasoning from ${from} to ${to}`;
+  }
+  function crewmateEffortChangedFirstmate(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر نائب القبطان استدلاله من ${from} إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den Denkaufwand von ${from} zu ${to} geändert`;
+      case "es":
+        return `tu primer oficial cambió su razonamiento de ${from} a ${to}`;
+      case "fr":
+        return `votre second a fait passer son raisonnement de ${from} à ${to}`;
+      case "ja":
+        return `一等航海士が推論を ${from} から ${to} に変えました`;
+      case "ko":
+        return `일등항해사가 추론을 ${from}에서 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez twojego pierwszego oficera z ${from} na ${to}`;
+      case "pt-BR":
+        return `seu imediato mudou o raciocínio dele de ${from} para ${to}`;
+      case "ru":
+        return `ваш старпом сменил его рассуждения с ${from} на ${to}`;
+      case "vi":
+        return `thuyền phó của bạn đã đổi suy luận của nó từ ${from} sang ${to}`;
+      case "zh-Hans":
+        return `你的大副把它的推理从 ${from} 改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副把它的推理從 ${from} 改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé çĥáñĝéð îţš ŕéášöñîñĝ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate changed its reasoning from ‬${from}‮ to ‬${to}`;
+    }
+    return `your first mate changed its reasoning from ${from} to ${to}`;
+  }
+  function crewmateEffortChangedToCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرتَ استدلاله إلى ${to}`;
+      case "de":
+        return `du hast den Denkaufwand zu ${to} geändert`;
+      case "es":
+        return `cambiaste su razonamiento a ${to}`;
+      case "fr":
+        return `vous avez fait passer son raisonnement à ${to}`;
+      case "ja":
+        return `あなたが推論を ${to} に変えました`;
+      case "ko":
+        return `내가 추론을 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez ciebie na ${to}`;
+      case "pt-BR":
+        return `você mudou o raciocínio dele para ${to}`;
+      case "ru":
+        return `вы сменили его рассуждения на ${to}`;
+      case "vi":
+        return `bạn đã đổi suy luận của nó sang ${to}`;
+      case "zh-Hans":
+        return `你把它的推理改为 ${to}`;
+      case "zh-Hant":
+        return `你把它的推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöû çĥáñĝéð îţš ŕéášöñîñĝ ţö ${to} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you changed its reasoning to ‬${to}`;
+    }
+    return `you changed its reasoning to ${to}`;
+  }
+  function crewmateEffortChangedToFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر نائب القبطان استدلاله إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den Denkaufwand zu ${to} geändert`;
+      case "es":
+        return `tu primer oficial cambió su razonamiento a ${to}`;
+      case "fr":
+        return `votre second a fait passer son raisonnement à ${to}`;
+      case "ja":
+        return `一等航海士が推論を ${to} に変えました`;
+      case "ko":
+        return `일등항해사가 추론을 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez twojego pierwszego oficera na ${to}`;
+      case "pt-BR":
+        return `seu imediato mudou o raciocínio dele para ${to}`;
+      case "ru":
+        return `ваш старпом сменил его рассуждения на ${to}`;
+      case "vi":
+        return `thuyền phó của bạn đã đổi suy luận của nó sang ${to}`;
+      case "zh-Hans":
+        return `你的大副把它的推理改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副把它的推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé çĥáñĝéð îţš ŕéášöñîñĝ ţö ${to} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate changed its reasoning to ‬${to}`;
+    }
+    return `your first mate changed its reasoning to ${to}`;
+  }
+  function crewmateEffortKeptCaptain(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقيتَ على الاستدلال ${running}؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `du hast Denkaufwand ${running} behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `mantuviste el razonamiento ${running}; el cambio a ${to} terminó`;
+      case "fr":
+        return `vous avez gardé le raisonnement ${running} ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `あなたが推論を ${running} のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `내가 ${running} 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `rozumowanie ${running} zostawione przez ciebie; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `você manteve o raciocínio ${running}; a mudança para ${to} terminou`;
+      case "ru":
+        return `вы оставили рассуждения ${running}; смена на ${to} отменена`;
+      case "vi":
+        return `bạn đã giữ suy luận ${running}; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你保留了 ${running} 推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你保留了 ${running} 推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöû ķéþţ ${running} ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you kept ‬${running}‮ reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `you kept ${running} reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptCurrentCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقيتَ على استدلاله الحالي؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `du hast den aktuellen Denkaufwand behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `mantuviste su razonamiento actual; el cambio a ${to} terminó`;
+      case "fr":
+        return `vous avez gardé son raisonnement actuel ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `あなたが今の推論のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `내가 현재 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `obecne rozumowanie zostawione przez ciebie; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `você manteve o raciocínio atual dele; a mudança para ${to} terminou`;
+      case "ru":
+        return `вы оставили текущие рассуждения; смена на ${to} отменена`;
+      case "vi":
+        return `bạn đã giữ suy luận hiện tại của nó; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你保留了它当前的推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你保留了它目前的推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöû ķéþţ îţš çûŕŕéñţ ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you kept its current reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `you kept its current reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptCurrentFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقى نائب القبطان على استدلاله الحالي؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den aktuellen Denkaufwand behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `tu primer oficial mantuvo su razonamiento actual; el cambio a ${to} terminó`;
+      case "fr":
+        return `votre second a gardé son raisonnement actuel ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `一等航海士が今の推論のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `일등항해사가 현재 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `obecne rozumowanie zostawione przez twojego pierwszego oficera; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `seu imediato manteve o raciocínio atual dele; a mudança para ${to} terminou`;
+      case "ru":
+        return `ваш старпом оставил текущие рассуждения; смена на ${to} отменена`;
+      case "vi":
+        return `thuyền phó của bạn đã giữ suy luận hiện tại của nó; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你的大副保留了它当前的推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你的大副保留了它目前的推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ķéþţ îţš çûŕŕéñţ ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate kept its current reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `your first mate kept its current reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptFirstmate(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقى نائب القبطان على الاستدلال ${running}؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat Denkaufwand ${running} behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `tu primer oficial mantuvo el razonamiento ${running}; el cambio a ${to} terminó`;
+      case "fr":
+        return `votre second a gardé le raisonnement ${running} ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `一等航海士が推論を ${running} のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `일등항해사가 ${running} 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `rozumowanie ${running} zostawione przez twojego pierwszego oficera; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `seu imediato manteve o raciocínio ${running}; a mudança para ${to} terminou`;
+      case "ru":
+        return `ваш старпом оставил рассуждения ${running}; смена на ${to} отменена`;
+      case "vi":
+        return `thuyền phó của bạn đã giữ suy luận ${running}; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你的大副保留了 ${running} 推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你的大副保留了 ${running} 推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ķéþţ ${running} ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate kept ‬${running}‮ reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `your first mate kept ${running} reasoning; the change to ${to} ended`;
+  }
   function crewmateEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -118395,6 +118739,209 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Drop task‬`;
     }
     return `Drop task`;
+  }
+  function recordEffortKeep(input2) {
+    const running = input2.running;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء على ${running}`;
+      case "de":
+        return `${running} behalten`;
+      case "es":
+        return `Mantener ${running}`;
+      case "fr":
+        return `Garder ${running}`;
+      case "ja":
+        return `${running} のままにする`;
+      case "ko":
+        return `${running} 유지`;
+      case "pl":
+        return `Zostaw ${running}`;
+      case "pt-BR":
+        return `Manter ${running}`;
+      case "ru":
+        return `Оставить ${running}`;
+      case "vi":
+        return `Giữ ${running}`;
+      case "zh-Hans":
+        return `保留 ${running}`;
+      case "zh-Hant":
+        return `保留 ${running}`;
+      case "en-XA":
+        return `[Ķééþ ${running} ~~]`;
+      case "ar-XB":
+        return `‮Keep ‬${running}`;
+    }
+    return `Keep ${running}`;
+  }
+  function recordEffortKeepCurrent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء على الاستدلال الحالي`;
+      case "de":
+        return `Aktuellen Denkaufwand behalten`;
+      case "es":
+        return `Mantener el razonamiento actual`;
+      case "fr":
+        return `Garder le raisonnement actuel`;
+      case "ja":
+        return `今の推論のままにする`;
+      case "ko":
+        return `현재 추론 유지`;
+      case "pl":
+        return `Zostaw obecne rozumowanie`;
+      case "pt-BR":
+        return `Manter o raciocínio atual`;
+      case "ru":
+        return `Оставить текущие рассуждения`;
+      case "vi":
+        return `Giữ suy luận hiện tại`;
+      case "zh-Hans":
+        return `保留当前推理`;
+      case "zh-Hant":
+        return `保留目前的推理`;
+      case "en-XA":
+        return `[Ķééþ çûŕŕéñţ ŕéášöñîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep current reasoning‬`;
+    }
+    return `Keep current reasoning`;
+  }
+  function recordEffortNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغيير الآن`;
+      case "de":
+        return `Jetzt ändern`;
+      case "es":
+        return `Cambiar ahora`;
+      case "fr":
+        return `Changer maintenant`;
+      case "ja":
+        return `今すぐ変える`;
+      case "ko":
+        return `지금 바꾸기`;
+      case "pl":
+        return `Zmień teraz`;
+      case "pt-BR":
+        return `Mudar agora`;
+      case "ru":
+        return `Сменить сейчас`;
+      case "vi":
+        return `Đổi ngay`;
+      case "zh-Hans":
+        return `立即更改`;
+      case "zh-Hant":
+        return `立即更改`;
+      case "en-XA":
+        return `[Çĥáñĝé ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Change now‬`;
+    }
+    return `Change now`;
+  }
+  function recordEffortRunning(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتغيّر الاستدلال إلى ${to} الآن. يواصل من حيث توقف الدور الأخير.`;
+      case "de":
+        return `Denkaufwand wechselt jetzt zu ${to}. Es macht dort weiter, wo der letzte Durchgang aufgehört hat.`;
+      case "es":
+        return `Cambiando el razonamiento a ${to}. Retoma donde se detuvo el último turno.`;
+      case "fr":
+        return `Passage du raisonnement à ${to}. Il reprend là où le dernier tour s'est arrêté.`;
+      case "ja":
+        return `推論を ${to} に変えています。前のターンが止まったところから続けます。`;
+      case "ko":
+        return `추론을 ${to}(으)로 바꾸는 중입니다. 지난 차례가 멈춘 곳부터 이어갑니다.`;
+      case "pl":
+        return `Trwa zmiana rozumowania na ${to}. Praca będzie kontynuowana od miejsca, w którym zatrzymała się ostatnia tura.`;
+      case "pt-BR":
+        return `Mudando o raciocínio para ${to}. Continua de onde o último turno parou.`;
+      case "ru":
+        return `Рассуждения меняются на ${to}. Работа продолжится с того места, где остановился последний ход.`;
+      case "vi":
+        return `Đang đổi suy luận sang ${to}. Nó tiếp tục từ chỗ lượt trước dừng lại.`;
+      case "zh-Hans":
+        return `正在把推理改为 ${to}。它会从上一轮停下的地方继续。`;
+      case "zh-Hant":
+        return `正在把推理改為 ${to}。它會從上一輪停下的地方繼續。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ñöŵ. Îţ þîçķš ûþ ŵĥéŕé ţĥé ļášţ ţûŕñ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ now. It picks up where the last turn stopped.‬`;
+    }
+    return `Changing reasoning to ${to} now. It picks up where the last turn stopped.`;
+  }
+  function recordEffortWaiting(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيتغيّر الاستدلال إلى ${to} عند انتهاء هذا الدور. يعمل على ${running} حتى ذلك الحين.`;
+      case "de":
+        return `Denkaufwand wechselt zu ${to}, sobald dieser Durchgang endet. Bis dahin arbeitet es mit ${running}.`;
+      case "es":
+        return `El razonamiento cambiará a ${to} cuando termine este turno. Hasta entonces trabaja en ${running}.`;
+      case "fr":
+        return `Le raisonnement passe à ${to} à la fin de ce tour. D'ici là, il travaille en ${running}.`;
+      case "ja":
+        return `このターンが終わったら推論を ${to} に変えます。それまでは ${running} で作業します。`;
+      case "ko":
+        return `이 차례가 끝나면 추론을 ${to}(으)로 바꿉니다. 그때까지 ${running}(으)로 작업합니다.`;
+      case "pl":
+        return `Zmiana rozumowania na ${to} nastąpi po zakończeniu tej tury. Do tego czasu działa na poziomie ${running}.`;
+      case "pt-BR":
+        return `O raciocínio vai mudar para ${to} quando este turno terminar. Até lá, trabalha em ${running}.`;
+      case "ru":
+        return `Рассуждения сменятся на ${to}, когда закончится этот ход. До тех пор работает на уровне ${running}.`;
+      case "vi":
+        return `Sẽ đổi suy luận sang ${to} khi lượt này kết thúc. Đến lúc đó vẫn làm việc ở mức ${running}.`;
+      case "zh-Hans":
+        return `这一轮结束后把推理改为 ${to}。在此之前按 ${running} 工作。`;
+      case "zh-Hant":
+        return `這一輪結束後把推理改為 ${to}。在此之前按 ${running} 工作。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ŵĥéñ ţĥîš ţûŕñ éñðš. Îţ ŵöŕķš áţ ${running} ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ when this turn ends. It works at ‬${running}‮ until then.‬`;
+    }
+    return `Changing reasoning to ${to} when this turn ends. It works at ${running} until then.`;
+  }
+  function recordEffortWaitingUnknown(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيتغيّر الاستدلال إلى ${to} عند انتهاء هذا الدور.`;
+      case "de":
+        return `Denkaufwand wechselt zu ${to}, sobald dieser Durchgang endet.`;
+      case "es":
+        return `El razonamiento cambiará a ${to} cuando termine este turno.`;
+      case "fr":
+        return `Le raisonnement passe à ${to} à la fin de ce tour.`;
+      case "ja":
+        return `このターンが終わったら推論を ${to} に変えます。`;
+      case "ko":
+        return `이 차례가 끝나면 추론을 ${to}(으)로 바꿉니다.`;
+      case "pl":
+        return `Zmiana rozumowania na ${to} nastąpi po zakończeniu tej tury.`;
+      case "pt-BR":
+        return `O raciocínio vai mudar para ${to} quando este turno terminar.`;
+      case "ru":
+        return `Рассуждения сменятся на ${to}, когда закончится этот ход.`;
+      case "vi":
+        return `Sẽ đổi suy luận sang ${to} khi lượt này kết thúc.`;
+      case "zh-Hans":
+        return `这一轮结束后把推理改为 ${to}。`;
+      case "zh-Hant":
+        return `這一輪結束後把推理改為 ${to}。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ŵĥéñ ţĥîš ţûŕñ éñðš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ when this turn ends.‬`;
+    }
+    return `Changing reasoning to ${to} when this turn ends.`;
   }
   function recordFactBranch() {
     switch (currentLanguage()) {
@@ -263804,6 +264351,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateCompacted,
     crewmateCut,
     crewmateEarlier,
+    crewmateEffortAskedCaptain,
+    crewmateEffortAskedFirstmate,
+    crewmateEffortChangedCaptain,
+    crewmateEffortChangedFirstmate,
+    crewmateEffortChangedToCaptain,
+    crewmateEffortChangedToFirstmate,
+    crewmateEffortKeptCaptain,
+    crewmateEffortKeptCurrentCaptain,
+    crewmateEffortKeptCurrentFirstmate,
+    crewmateEffortKeptFirstmate,
     crewmateEmpty,
     crewmateFailed,
     crewmateField,
@@ -265406,6 +265963,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordDropCancel,
     recordDropReviewStale,
     recordDropTask,
+    recordEffortKeep,
+    recordEffortKeepCurrent,
+    recordEffortNow,
+    recordEffortRunning,
+    recordEffortWaiting,
+    recordEffortWaitingUnknown,
     recordFactBranch,
     recordFactCare,
     recordFactComputerChoice,
@@ -270895,6 +271458,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateCompacted": [],
     "crewmateCut": ["count"],
     "crewmateEarlier": ["count"],
+    "crewmateEffortAskedCaptain": ["to"],
+    "crewmateEffortAskedFirstmate": ["to"],
+    "crewmateEffortChangedCaptain": ["from", "to"],
+    "crewmateEffortChangedFirstmate": ["from", "to"],
+    "crewmateEffortChangedToCaptain": ["to"],
+    "crewmateEffortChangedToFirstmate": ["to"],
+    "crewmateEffortKeptCaptain": ["running", "to"],
+    "crewmateEffortKeptCurrentCaptain": ["to"],
+    "crewmateEffortKeptCurrentFirstmate": ["to"],
+    "crewmateEffortKeptFirstmate": ["running", "to"],
     "crewmateEmpty": [],
     "crewmateFailed": [],
     "crewmateField": [],
@@ -272497,6 +273070,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordDropCancel": [],
     "recordDropReviewStale": [],
     "recordDropTask": [],
+    "recordEffortKeep": ["running"],
+    "recordEffortKeepCurrent": [],
+    "recordEffortNow": [],
+    "recordEffortRunning": ["to"],
+    "recordEffortWaiting": ["running", "to"],
+    "recordEffortWaitingUnknown": ["to"],
     "recordFactBranch": [],
     "recordFactCare": [],
     "recordFactComputerChoice": [],
@@ -293230,6 +293809,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     running: string(),
     state: _enum(["waiting", "switching"])
   });
+  const effortSwitchSchema = object({
+    at: number(),
+    by: _enum(["captain", "firstmate"]),
+    running: reasoningSchema.shape.level.optional(),
+    before: reasoningChoiceSchema.optional()
+  });
+  const effortSwitchViewSchema = object({
+    to: reasoningSchema.shape.level,
+    running: reasoningSchema.shape.level.optional(),
+    state: _enum(["waiting", "switching"])
+  });
   const switchMissSchema = _enum([
     "provider",
     "unserved",
@@ -293430,6 +294020,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     hours_watch: hoursWatchSchema.optional(),
     /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
+    /** A change of effort waiting for its crewmate's turn to end, written only by the host (`effortSwitchSchema`). */
+    effort_switch: effortSwitchSchema.optional(),
     /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
     move_cancel: moveCancelSchema.optional(),
     /** The commit this Mac last brought home of its branch on a computer that runs work, written only by the host (`homeCopySchema`). */
@@ -295387,6 +295979,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * "The model menu"): it runs on a model, and where it runs is in reach.
      */
     modelSwitchable: literal(true).optional(),
+    /**
+     * A change of started work's reasoning effort that waits for its
+     * crewmate's turn to end or reopens the conversation now
+     * (docs/task-record.md, "Changing a started task's effort"). Absent
+     * otherwise, and on an older home.
+     */
+    effortSwitch: effortSwitchViewSchema.optional(),
     kind: taskKindSchema,
     title: string(),
     /**

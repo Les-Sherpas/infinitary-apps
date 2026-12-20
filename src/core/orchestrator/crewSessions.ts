@@ -941,7 +941,11 @@ export class CrewSessions {
       ? this.core.options.personal
       : undefined;
     const asked: Pick<CrewmateSpec, "model" | "thinkingLevel" | "quick"> = move
-      ? { model: move.model, thinkingLevel: move.thinkingLevel }
+      ? {
+          model: move.model,
+          thinkingLevel: move.thinkingLevel,
+          ...(move.quick ? { quick: true } : {}),
+        }
       : rerouted
         ? {
             model: rerouted.model,
@@ -1102,6 +1106,9 @@ export class CrewSessions {
     this.endIfLetGo(task);
     this.acceptOpened(session);
     this.core.moves.openedThere(record.id);
+    // Every open reads the task's own effort: one that opened at an effort
+    // change still waiting spends it, so the turn's end reopens nothing more.
+    this.core.moves.efforts.opened(record.id, task);
     // A sibling account the resume moved to is written, and said, only
     // once the conversation on it was accepted. A move to another computer
     // binds an account there by its own choice, never because the one it

@@ -1858,6 +1858,16 @@
         <item quantity="one">%1$s frühere Zeile wird nicht angezeigt.</item>
         <item quantity="other">%1$s frühere Zeilen werden nicht angezeigt.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">du hast Denkaufwand %1$s gewünscht, sobald sein Durchgang endet</string>
+    <string name="crewmateEffortAskedFirstmate">dein erster Offizier hat Denkaufwand %1$s gewünscht, sobald sein Durchgang endet</string>
+    <string name="crewmateEffortChangedCaptain">du hast den Denkaufwand von %1$s zu %2$s geändert</string>
+    <string name="crewmateEffortChangedFirstmate">dein erster Offizier hat den Denkaufwand von %1$s zu %2$s geändert</string>
+    <string name="crewmateEffortChangedToCaptain">du hast den Denkaufwand zu %1$s geändert</string>
+    <string name="crewmateEffortChangedToFirstmate">dein erster Offizier hat den Denkaufwand zu %1$s geändert</string>
+    <string name="crewmateEffortKeptCaptain">du hast Denkaufwand %1$s behalten; der Wechsel zu %2$s ist beendet</string>
+    <string name="crewmateEffortKeptCurrentCaptain">du hast den aktuellen Denkaufwand behalten; der Wechsel zu %1$s ist beendet</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">dein erster Offizier hat den aktuellen Denkaufwand behalten; der Wechsel zu %1$s ist beendet</string>
+    <string name="crewmateEffortKeptFirstmate">dein erster Offizier hat Denkaufwand %1$s behalten; der Wechsel zu %2$s ist beendet</string>
     <string name="crewmateEmpty">Noch keine Zeilen der Unterhaltung zu zeigen.</string>
     <string name="crewmateFailed">Sein Durchgang ist fehlgeschlagen:</string>
     <string name="crewmateField">Nachricht an das Crewmitglied</string>
@@ -4994,6 +5004,12 @@
     <string name="recordDropCancel">Abbrechen</string>
     <string name="recordDropReviewStale">Diese Aufgabe hat sich geändert. Sieh sie dir noch einmal an, bevor du sie aufgibst.</string>
     <string name="recordDropTask">Aufgabe aufgeben</string>
+    <string name="recordEffortKeep">%1$s behalten</string>
+    <string name="recordEffortKeepCurrent">Aktuellen Denkaufwand behalten</string>
+    <string name="recordEffortNow">Jetzt ändern</string>
+    <string name="recordEffortRunning">Denkaufwand wechselt jetzt zu %1$s. Es macht dort weiter, wo der letzte Durchgang aufgehört hat.</string>
+    <string name="recordEffortWaiting">Denkaufwand wechselt zu %2$s, sobald dieser Durchgang endet. Bis dahin arbeitet es mit %1$s.</string>
+    <string name="recordEffortWaitingUnknown">Denkaufwand wechselt zu %1$s, sobald dieser Durchgang endet.</string>
     <string name="recordFactBranch">Branch</string>
     <string name="recordFactCare">Sorgfalt</string>
     <string name="recordFactComputerChoice">Wahl des Computers</string>

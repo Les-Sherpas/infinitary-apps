@@ -965,6 +965,31 @@ At the turn's end the switch goes first, in place, ahead of a queued account swi
 The computer move names "its switch to another model ends" among what it waits for while a switch waits or runs (`ComputerMoveEligibility`), and goes at the next safe pause after it, on the new model.
 A switch asked while the task crosses to another computer is refused in words, since its conversation is between computers.
 
+### Changing a started task's effort
+
+The first mate names a started task's effort with `update_task reasoning` (a bare change applies when the current turn ends; the model menu offers no effort list).
+The edit writes the task's own effort at once, so every reopen opens at it: a model switch, an account switch, a move to another computer and the first open after a quit.
+A start whose conversation has not opened yet opens at it; an edit that lands after the start read the record waits for that first turn's end.
+A task with no conversation open here waits for nothing: its next open reads the record.
+
+While the task's conversation is open at another effort, the change waits on the record as the shape's `effort_switch` (`effortSwitchSchema` in `src/shared/modelSwitch.ts`), written only by the host beside `model_switch`: who asked, the effort the conversation ran at, and the task's own effort before the first ask still waiting (`EffortSwitches` in `src/core/orchestrator/effortSwitches.ts`).
+It writes one Activity line naming who asked and the effort it goes to (`TaskService.placement.setEffortSwitch`).
+A new ask replaces a waiting one and keeps its effort from before; an ask for the effort the conversation runs at, after the model's cap and the Quick step (`ModelSlots.servedReasoning`), changes nothing and ends a change still waiting.
+At the turn's end the crew lets the session go and reopens the same conversation on the same model and account at the new effort (`CrewTurns.afterTurn`, after a model switch, a queued account switch and a computer move, any of which would carry the change in its own reopen), then delivers what waits on its lane.
+Any open that opens at the new effort spends a change still waiting, with one Activity and feed line naming who changed the effort from which level to which (`EffortSwitches.opened`), so a change beside a model switch or a computer move costs one reopen, never two.
+That line carries the level the reopen opened at, which the record's reasoning reads.
+A quit leaves the change on the record; the first open after it reads the new effort and spends it.
+A computer that runs work reopens the conversation it holds at the new effort, since the reopen names the model and effort as a move does.
+Each change of effort costs one request that reads the conversation without its prompt cache.
+A rested builder's kept level (`repairLane.ts`) takes the task's own effort too (`reopenedOn`).
+
+The record's footer shows a waiting change on its own line under a model switch's (`EffortSwitchLine` in `src/renderer/src/cards/RecordModelSwitch.tsx`, from the task view's `effortSwitch`): "Changing reasoning to <to> when this turn ends. It works at <running> until then."
+Change now (`inf:task:switch-effort` with "now") ends the turn as Switch now does, keeping a merge approval the captain gave, and the work carries on at the new effort once the conversation reopens; with no turn running it reopens at once.
+Keep <running> (`inf:task:switch-effort` with null) ends the change, puts back the task's own effort from before it, and writes an Activity line naming who kept which effort.
+While the conversation reopens, the line reads "Changing reasoning to <to> now. It picks up where the last turn stopped." and the buttons go.
+The first mate ends a waiting change by naming the effort the conversation runs at.
+A stronger-model retry still drops a named effort, as the captain chose on its own card.
+
 ### The model menu
 
 The record's Model value opens a menu for started work that may switch (`RecordModelValue` in `src/renderer/src/cards/RecordModelMenu.tsx`), and `task.switch-model` presses it (`docs/keyboard.md`).
@@ -995,11 +1020,12 @@ Each note carries the typed requested, sent and provider-confirmed service with 
 
 ## Requested reasoning
 
-A reasoning effort the captain names for a task - low, medium, high, extra high or max - is its shape's `override_reasoning`: `spawn_crewmate.shape.override_reasoning` at the start, or `update_task reasoning` on open work no crewmate holds, which null clears.
+A reasoning effort the captain names for a task - low, medium, high, extra high or max - is its shape's `override_reasoning`: `spawn_crewmate.shape.override_reasoning` at the start, or `update_task reasoning` on open or started work, which null clears.
 It is the captain's own word for that task, never the first mate's judgment, and never inherited from a parent, basis or failed attempt; start again copies it with the task's other asks.
 Its crewmate opens at it in place of the model's Settings → Models choice and the level's default, capped to what the model offers and not stepped down for Quick care (`docs/routing.md`, "Reasoning effort"); the Settings choice is unchanged.
-A started conversation keeps the level it opened at, so the edit is refused once a crewmate holds the task.
-The task query names it as `reasoning`; the crewmate summary shows the level the session opened at.
+Every reopen of a conversation reads it again, so a started task takes it at its next reopen, and one whose conversation is open reopens at it when its turn ends ("Changing a started task's effort" below).
+Finished and dropped work, and a question, decision or operation, refuse the edit in words that say which tasks take it.
+The task query names it as `reasoning`; the crewmate summary shows the level the session opened at, or the level the newest reopen for a change of effort opened at.
 
 ## Placement commitments
 

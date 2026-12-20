@@ -1254,6 +1254,13 @@ Both are optional fields in JSON the tables already hold, so no migration adds t
 An older build's shape schema strips both on read, so it neither shows nor runs a waiting switch and routes the task by its other fields; its next write of that table drops them.
 The format revision therefore stays at 1.
 
+## A change of effort that waits
+
+A started task's change of reasoning effort that waits for its crewmate's turn is the shape's optional `effort_switch`, kept in `task_placement_requests` beside `model_switch` (`docs/task-record.md`, "Changing a started task's effort").
+It is an optional field in JSON the table already holds, so no migration adds it, and a task saved before it has no change waiting.
+An older build's shape schema strips it on read, so it neither shows the change nor reopens at the turn's end; the task's own effort is already written, so that build's next reopen opens at it.
+The format revision therefore stays at 1.
+
 ## The model that wrote a first mate card
 
 CardStore writes the optional reasoning level to `cards.model_effort`, beside its existing `model`, and keeps both on replaced versions in `card_revisions`.

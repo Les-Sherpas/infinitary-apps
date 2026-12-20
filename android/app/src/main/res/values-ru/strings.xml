@@ -2014,6 +2014,16 @@
         <item quantity="many">%1$s более ранних строк не показано.</item>
         <item quantity="other">%1$s более ранние строки не показаны.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">вы попросили рассуждения %1$s, когда закончится его ход</string>
+    <string name="crewmateEffortAskedFirstmate">ваш старпом попросил рассуждения %1$s, когда закончится его ход</string>
+    <string name="crewmateEffortChangedCaptain">вы сменили его рассуждения с %1$s на %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">ваш старпом сменил его рассуждения с %1$s на %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">вы сменили его рассуждения на %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">ваш старпом сменил его рассуждения на %1$s</string>
+    <string name="crewmateEffortKeptCaptain">вы оставили рассуждения %1$s; смена на %2$s отменена</string>
+    <string name="crewmateEffortKeptCurrentCaptain">вы оставили текущие рассуждения; смена на %1$s отменена</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">ваш старпом оставил текущие рассуждения; смена на %1$s отменена</string>
+    <string name="crewmateEffortKeptFirstmate">ваш старпом оставил рассуждения %1$s; смена на %2$s отменена</string>
     <string name="crewmateEmpty">Строк разговора пока нет.</string>
     <string name="crewmateFailed">Его ход завершился ошибкой:</string>
     <string name="crewmateField">Сообщение члену экипажа</string>
@@ -5354,6 +5364,12 @@
     <string name="recordDropCancel">Отменить</string>
     <string name="recordDropReviewStale">Эта задача изменилась. Посмотрите её ещё раз, прежде чем снимать.</string>
     <string name="recordDropTask">Снять задачу</string>
+    <string name="recordEffortKeep">Оставить %1$s</string>
+    <string name="recordEffortKeepCurrent">Оставить текущие рассуждения</string>
+    <string name="recordEffortNow">Сменить сейчас</string>
+    <string name="recordEffortRunning">Рассуждения меняются на %1$s. Работа продолжится с того места, где остановился последний ход.</string>
+    <string name="recordEffortWaiting">Рассуждения сменятся на %2$s, когда закончится этот ход. До тех пор работает на уровне %1$s.</string>
+    <string name="recordEffortWaitingUnknown">Рассуждения сменятся на %1$s, когда закончится этот ход.</string>
     <string name="recordFactBranch">Ветка</string>
     <string name="recordFactCare">Тщательность</string>
     <string name="recordFactComputerChoice">Выбор компьютера</string>

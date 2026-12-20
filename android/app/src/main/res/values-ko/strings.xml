@@ -1780,6 +1780,16 @@
     <plurals name="crewmateEarlier">
         <item quantity="other">앞의 %1$s줄은 보이지 않아요.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">내가 차례가 끝나면 추론을 %1$s(으)로 바꾸도록 요청했어요</string>
+    <string name="crewmateEffortAskedFirstmate">일등항해사가 차례가 끝나면 추론을 %1$s(으)로 바꾸도록 요청했어요</string>
+    <string name="crewmateEffortChangedCaptain">내가 추론을 %1$s에서 %2$s(으)로 바꿨어요</string>
+    <string name="crewmateEffortChangedFirstmate">일등항해사가 추론을 %1$s에서 %2$s(으)로 바꿨어요</string>
+    <string name="crewmateEffortChangedToCaptain">내가 추론을 %1$s(으)로 바꿨어요</string>
+    <string name="crewmateEffortChangedToFirstmate">일등항해사가 추론을 %1$s(으)로 바꿨어요</string>
+    <string name="crewmateEffortKeptCaptain">내가 %1$s 추론을 유지했어요. %2$s(으)로의 변경은 끝났어요</string>
+    <string name="crewmateEffortKeptCurrentCaptain">내가 현재 추론을 유지했어요. %1$s(으)로의 변경은 끝났어요</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">일등항해사가 현재 추론을 유지했어요. %1$s(으)로의 변경은 끝났어요</string>
+    <string name="crewmateEffortKeptFirstmate">일등항해사가 %1$s 추론을 유지했어요. %2$s(으)로의 변경은 끝났어요</string>
     <string name="crewmateEmpty">아직 보여 줄 대화 내용이 없어요.</string>
     <string name="crewmateFailed">이번 차례가 실패했어요:</string>
     <string name="crewmateField">선원에게 보낼 메시지</string>
@@ -4814,6 +4824,12 @@
     <string name="recordDropCancel">취소</string>
     <string name="recordDropReviewStale">이 작업이 바뀌었어요. 중단하기 전에 다시 검토하세요.</string>
     <string name="recordDropTask">작업 중단</string>
+    <string name="recordEffortKeep">%1$s 유지</string>
+    <string name="recordEffortKeepCurrent">현재 추론 유지</string>
+    <string name="recordEffortNow">지금 바꾸기</string>
+    <string name="recordEffortRunning">추론을 %1$s(으)로 바꾸는 중입니다. 지난 차례가 멈춘 곳부터 이어갑니다.</string>
+    <string name="recordEffortWaiting">이 차례가 끝나면 추론을 %2$s(으)로 바꿉니다. 그때까지 %1$s(으)로 작업합니다.</string>
+    <string name="recordEffortWaitingUnknown">이 차례가 끝나면 추론을 %1$s(으)로 바꿉니다.</string>
     <string name="recordFactBranch">분기</string>
     <string name="recordFactCare">주의 수준</string>
     <string name="recordFactComputerChoice">컴퓨터 선택</string>

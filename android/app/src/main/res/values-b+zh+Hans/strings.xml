@@ -1780,6 +1780,16 @@
     <plurals name="crewmateEarlier">
         <item quantity="other">更早的 %1$s 行未显示。</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">你要求在它这一轮结束后把推理改为 %1$s</string>
+    <string name="crewmateEffortAskedFirstmate">你的大副要求在它这一轮结束后把推理改为 %1$s</string>
+    <string name="crewmateEffortChangedCaptain">你把它的推理从 %1$s 改为 %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">你的大副把它的推理从 %1$s 改为 %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">你把它的推理改为 %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">你的大副把它的推理改为 %1$s</string>
+    <string name="crewmateEffortKeptCaptain">你保留了 %1$s 推理；改为 %2$s 的更改已结束</string>
+    <string name="crewmateEffortKeptCurrentCaptain">你保留了它当前的推理；改为 %1$s 的更改已结束</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">你的大副保留了它当前的推理；改为 %1$s 的更改已结束</string>
+    <string name="crewmateEffortKeptFirstmate">你的大副保留了 %1$s 推理；改为 %2$s 的更改已结束</string>
     <string name="crewmateEmpty">暂无可显示的对话内容。</string>
     <string name="crewmateFailed">它的这一轮失败了：</string>
     <string name="crewmateField">发给船员的消息</string>
@@ -4814,6 +4824,12 @@
     <string name="recordDropCancel">取消</string>
     <string name="recordDropReviewStale">此任务已有变化。放弃前请再审查一次。</string>
     <string name="recordDropTask">放弃任务</string>
+    <string name="recordEffortKeep">保留 %1$s</string>
+    <string name="recordEffortKeepCurrent">保留当前推理</string>
+    <string name="recordEffortNow">立即更改</string>
+    <string name="recordEffortRunning">正在把推理改为 %1$s。它会从上一轮停下的地方继续。</string>
+    <string name="recordEffortWaiting">这一轮结束后把推理改为 %2$s。在此之前按 %1$s 工作。</string>
+    <string name="recordEffortWaitingUnknown">这一轮结束后把推理改为 %1$s。</string>
     <string name="recordFactBranch">分支</string>
     <string name="recordFactCare">把关</string>
     <string name="recordFactComputerChoice">电脑的选择</string>

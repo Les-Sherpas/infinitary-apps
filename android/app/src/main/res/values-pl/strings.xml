@@ -2014,6 +2014,16 @@
         <item quantity="many">%1$s wcześniejszych wierszy nie jest pokazanych.</item>
         <item quantity="other">%1$s wcześniejszego wiersza nie jest pokazane.</item>
     </plurals>
+    <string name="crewmateEffortAskedCaptain">na twoją prośbę rozumowanie zmieni się na %1$s, gdy skończy się jego tura</string>
+    <string name="crewmateEffortAskedFirstmate">na prośbę twojego pierwszego oficera rozumowanie zmieni się na %1$s, gdy skończy się jego tura</string>
+    <string name="crewmateEffortChangedCaptain">rozumowanie zmienione przez ciebie z %1$s na %2$s</string>
+    <string name="crewmateEffortChangedFirstmate">rozumowanie zmienione przez twojego pierwszego oficera z %1$s na %2$s</string>
+    <string name="crewmateEffortChangedToCaptain">rozumowanie zmienione przez ciebie na %1$s</string>
+    <string name="crewmateEffortChangedToFirstmate">rozumowanie zmienione przez twojego pierwszego oficera na %1$s</string>
+    <string name="crewmateEffortKeptCaptain">rozumowanie %1$s zostawione przez ciebie; zmiana na %2$s zakończona</string>
+    <string name="crewmateEffortKeptCurrentCaptain">obecne rozumowanie zostawione przez ciebie; zmiana na %1$s zakończona</string>
+    <string name="crewmateEffortKeptCurrentFirstmate">obecne rozumowanie zostawione przez twojego pierwszego oficera; zmiana na %1$s zakończona</string>
+    <string name="crewmateEffortKeptFirstmate">rozumowanie %1$s zostawione przez twojego pierwszego oficera; zmiana na %2$s zakończona</string>
     <string name="crewmateEmpty">Nie ma jeszcze wierszy rozmowy do pokazania.</string>
     <string name="crewmateFailed">Jego tura się nie powiodła:</string>
     <string name="crewmateField">Wiadomość do członka załogi</string>
@@ -5354,6 +5364,12 @@
     <string name="recordDropCancel">Anuluj</string>
     <string name="recordDropReviewStale">To zadanie się zmieniło. Przejrzyj je ponownie, zanim je porzucisz.</string>
     <string name="recordDropTask">Porzuć zadanie</string>
+    <string name="recordEffortKeep">Zostaw %1$s</string>
+    <string name="recordEffortKeepCurrent">Zostaw obecne rozumowanie</string>
+    <string name="recordEffortNow">Zmień teraz</string>
+    <string name="recordEffortRunning">Trwa zmiana rozumowania na %1$s. Praca będzie kontynuowana od miejsca, w którym zatrzymała się ostatnia tura.</string>
+    <string name="recordEffortWaiting">Zmiana rozumowania na %2$s nastąpi po zakończeniu tej tury. Do tego czasu działa na poziomie %1$s.</string>
+    <string name="recordEffortWaitingUnknown">Zmiana rozumowania na %1$s nastąpi po zakończeniu tej tury.</string>
     <string name="recordFactBranch">Gałąź</string>
     <string name="recordFactCare">Staranność</string>
     <string name="recordFactComputerChoice">Wybór komputera</string>
