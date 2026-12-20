@@ -1,6 +1,12 @@
 import type { PanelBatchRepo, PanelBatchTask, PanelProps, PanelTaskRow } from "@infinitary/contracts";
 import { Button, focusWithRing, StatusDot, type StatusDotTone, useMinute } from "@infinitary/ui";
-import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import * as m from "../messages.generated";
 import styles from "../panel.css";
 import {
@@ -350,9 +356,9 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                         <td className="fm-batches-details-title">{change.title}</td>
                         <td className="fm-batches-details-state">
                           <StateMark tone={cells.tone} words={cells.state} />
-                          {cells.state}
+                          {keepKeys(cells.state, change)}
                         </td>
-                        <td className="fm-batches-details-joins">{cells.joins}</td>
+                        <td className="fm-batches-details-joins">{keepKeys(cells.joins, change)}</td>
                       </tr>
                     );
                   })}
@@ -463,6 +469,25 @@ function StateMark({ tone, words }: { tone: StatusDotTone; words: string }) {
     <span className="fm-batches-details-dot" aria-hidden="true">
       <StatusDot tone={tone} label={words} nativeTitle={false} />
     </span>
+  );
+}
+
+/**
+ * `words` with the change key it names kept on one line: a column that wraps on a narrow card
+ * would otherwise break a key after its hyphen, which then no longer reads as one key.
+ */
+function keepKeys(words: string, change: PanelBatchRepo["line"][number]): ReactNode {
+  const key = [change.practiceAheadKey, change.practiceWaitsKey, change.afterKey].find(
+    (each): each is string => typeof each === "string" && each !== "" && words.includes(each),
+  );
+  if (!key) return words;
+  const at = words.indexOf(key);
+  return (
+    <>
+      {words.slice(0, at)}
+      <span className="fm-batches-details-key-words">{key}</span>
+      {words.slice(at + key.length)}
+    </>
   );
 }
 

@@ -229,6 +229,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.fm-batches-details-key-words {
+  white-space: nowrap;
+}
+
 /* A left-out change's next step and why are sentences, which wrap. */
 .fm-batches-details-changes .fm-batches-details-sentence {
   min-inline-size: 14em;
