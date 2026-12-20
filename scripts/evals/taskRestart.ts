@@ -244,8 +244,9 @@ export PLAYWRIGHT_BROWSERS_PATH=${q(playwright)}
 export TMPDIR=${q(folders.tempDir)}
 PATH=$(printf '%s' "$PATH" | tr ':' '\\n' | grep -v '/Infinitary.app/' | paste -sd: -)
 export PATH=${q(folders.bin)}:"$PATH"
+# The runner clears the parent channel before granting the case its own.
 for name in $(env | sed -n 's/^\\(INFINITARY_[A-Z_]*\\)=.*/\\1/p'); do
-  ${comparison ? `case "$name" in ${AXI_ADDRESS_ENV}|${AXI_KEY_ENV}|${AXI_VERSION_ENV}|INFINITARY_DATA) continue ;; esac` : ""}
+  case "$name" in ${AXI_ADDRESS_ENV}|${AXI_KEY_ENV}|${AXI_VERSION_ENV}|INFINITARY_DATA) continue ;; esac
   unset "$name"
 done
 ${comparison ? `unset CLAUDE_CONFIG_DIR CLAUDE_SECURESTORAGE_CONFIG_DIR ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_OAUTH_REFRESH_TOKEN
