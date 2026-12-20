@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@. 이 버전의 Infinitary는 이것들에 대해 아무것도 허용하거나 차단하지 않아요.";
 "settingsPolicyUnreadable" = "읽지 못한 정책";
 "settingsPolicyUnreadableDescription" = "Infinitary가 이것을 읽지 못해서, 읽을 수 있을 때까지 위의 다른 모든 설정은 꺼진 채로, MCP 서버는 시작되지 않고, 선원들은 ‘먼저 묻기’로만 일하며, 업데이트는 안정 버전에 머물러요.";
+"settingsPolicyUnreadableNoAnswer" = "Infinitary가 요청했을 때 컴퓨터가 10초 안에 응답하지 않았어요.";
+"settingsPolicyUnreadableNotPolicy" = "Infinitary가 읽을 수 있는 정책이 아니에요.";
+"settingsPolicyUnreadableNotPolicyKey" = "%1$@ 값이 Infinitary가 읽을 수 있는 값이 아니에요.";
+"settingsPolicyUnreadableRefused" = "컴퓨터가 Infinitary의 읽기를 거부했어요.";
+"settingsPolicyUnreadableSince" = "%1$@부터 읽지 못했어요.";
 "settingsPolicyUpdateChannel" = "업데이트 채널";
 "settingsPolicyUpdateChannelAlpha" = "이 컴퓨터는 초기 버전으로도 업데이트해요.";
 "settingsPolicyUpdateChannelStable" = "이 컴퓨터는 안정 버전으로만 업데이트하고, 이전 버전으로 돌아가지 않고 다음 안정 버전을 기다려요.";

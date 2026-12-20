@@ -6491,6 +6491,11 @@ settingsPolicyUnknownValues
 settingsPolicyUnknownValuesDescription	values	
 settingsPolicyUnreadable		
 settingsPolicyUnreadableDescription		
+settingsPolicyUnreadableNoAnswer		
+settingsPolicyUnreadableNotPolicy		
+settingsPolicyUnreadableNotPolicyKey	key	
+settingsPolicyUnreadableRefused		
+settingsPolicyUnreadableSince	when	
 settingsPolicyUpdateChannel		
 settingsPolicyUpdateChannelAlpha		
 settingsPolicyUpdateChannelStable		

@@ -36,6 +36,7 @@ import { readLocalYes } from "../policy/localYes";
 import { askDoor } from "../policy/localYesDoor";
 import { createManagedPolicy, type ManagedPolicyOwner } from "../policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "../policy/policyAddress";
+import { policyChangeRecordPath } from "../policy/policyChangeRecord";
 import { appCommandFolders } from "../secrets/commandFolders";
 import type { StandbyLockHost } from "../standby/lock";
 import { readStandIns } from "../standIns";
@@ -362,6 +363,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     return runCommand(args, context);
   const owner = await createManagedPolicy({
     env: context.env,
+    changes: policyChangeRecordPath(context.place.dataDir),
     standIns: readStandIns(context.place.packaged, context.env),
     address: {
       folder: join(context.place.dataDir, POLICY_ADDRESS_FOLDER),

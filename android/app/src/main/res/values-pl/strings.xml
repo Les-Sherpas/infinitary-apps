@@ -7695,6 +7695,11 @@
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Ta wersja Infinitary niczego w związku z nimi nie dopuszcza ani nie blokuje.</string>
     <string name="settingsPolicyUnreadable">Zasady, których nie udało się odczytać</string>
     <string name="settingsPolicyUnreadableDescription">Infinitary nie może ich odczytać, więc do czasu, aż to się uda, wszystkie pozostałe ustawienia powyżej są wyłączone, nie uruchamia się żaden serwer MCP, załoga pracuje tylko w trybie „Najpierw pytaj”, a aktualizacje obejmują wyłącznie wydania stabilne.</string>
+    <string name="settingsPolicyUnreadableNoAnswer">Komputer nie odpowiedział w ciągu 10 sekund, gdy Infinitary o nie poprosił.</string>
+    <string name="settingsPolicyUnreadableNotPolicy">To nie są zasady, które Infinitary potrafi odczytać.</string>
+    <string name="settingsPolicyUnreadableNotPolicyKey">Ich wartość %1$s nie jest taką, którą Infinitary potrafi odczytać.</string>
+    <string name="settingsPolicyUnreadableRefused">Komputer nie pozwolił Infinitary ich odczytać.</string>
+    <string name="settingsPolicyUnreadableSince">Nieczytelne od %1$s.</string>
     <string name="settingsPolicyUpdateChannel">Kanał aktualizacji</string>
     <string name="settingsPolicyUpdateChannelAlpha">Ten komputer aktualizuje się także do wczesnych wydań.</string>
     <string name="settingsPolicyUpdateChannelStable">Ten komputer aktualizuje się tylko do wydań stabilnych i czeka na następne, zamiast wracać do starszej wersji.</string>

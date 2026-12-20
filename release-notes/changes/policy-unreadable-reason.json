@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "policy-unreadable-reason",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Settings says why your organization's policy could not be read, and since when",
+      "body": "When a computer cannot read a place that holds your organization's policy, the Policy that could not be read row in Settings, General now says why: the computer gave no answer within 10 seconds, it refused, or the policy holds something Infinitary cannot read, naming the key at fault. It also says since when. Each computer also keeps a local record of every time a policy place turns readable or unreadable, with how long each system check took, so an administrator can see when and why it happened. The record holds no policy values and is never sent.",
+      "picture": {
+        "dark": "policy-unreadable-reason-dark.webp",
+        "light": "policy-unreadable-reason-light.webp",
+        "alt": "Settings, General, Set by your organization: the Policy that could not be read row says its disableBrowser value is not one Infinitary can read, and since when."
+      },
+      "docsSite": ["manage-in-your-organization"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
