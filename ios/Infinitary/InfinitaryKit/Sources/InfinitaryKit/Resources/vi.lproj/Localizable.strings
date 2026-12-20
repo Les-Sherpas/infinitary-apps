@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Đang chờ %1$@ rà soát";
 "taskPostureReviewUnnamed" = "Đang chờ một lượt rà soát bắt buộc";
 "taskPostureWaitingFor" = "Đang chờ %1$@";
+"taskQueueWaitCouldNotStartAlso" = "Không thể khởi chạy. %1$@ Ngoài ra: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "Không thể khởi chạy. %1$@ Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "Không thể khởi chạy. %1$@ Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức. Ngoài ra: %2$@";
 "taskQueueWaitEvent" = "Đang chờ %1$@";
 "taskQueueWaitFilingUnread" = "Thuyền phó của bạn chưa xem qua";
 "taskQueueWaitFilingYours" = "Đang chờ bạn nhấn Bắt đầu";

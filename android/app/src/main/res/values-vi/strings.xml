@@ -8576,7 +8576,9 @@
     <string name="taskPostureReview">Đang chờ %1$s rà soát</string>
     <string name="taskPostureReviewUnnamed">Đang chờ một lượt rà soát bắt buộc</string>
     <string name="taskPostureWaitingFor">Đang chờ %1$s</string>
+    <string name="taskQueueWaitCouldNotStartAlso">Không thể khởi chạy. %1$s Ngoài ra: %2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Không thể khởi chạy. %1$s Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức.</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">Không thể khởi chạy. %1$s Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức. Ngoài ra: %2$s</string>
     <string name="taskQueueWaitEvent">Đang chờ %1$s</string>
     <string name="taskQueueWaitFilingUnread">Thuyền phó của bạn chưa xem qua</string>
     <string name="taskQueueWaitFilingYours">Đang chờ bạn nhấn Bắt đầu</string>

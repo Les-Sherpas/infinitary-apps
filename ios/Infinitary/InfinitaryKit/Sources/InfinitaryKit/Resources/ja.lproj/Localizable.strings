@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "%1$@ のレビュー待ち";
 "taskPostureReviewUnnamed" = "必須のレビュー待ち";
 "taskPostureWaitingFor" = "%1$@ 待ち";
+"taskQueueWaitCouldNotStartAlso" = "開始できませんでした。%1$@ さらに：%2$@";
 "taskQueueWaitCouldNotStartRetries" = "開始できませんでした。%1$@ そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。";
+"taskQueueWaitCouldNotStartRetriesAlso" = "開始できませんでした。%1$@ そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。さらに：%2$@";
 "taskQueueWaitEvent" = "%1$@ を待っています";
 "taskQueueWaitFilingUnread" = "一等航海士はまだ確認していません";
 "taskQueueWaitFilingYours" = "あなたが開始を押すのを待っています";

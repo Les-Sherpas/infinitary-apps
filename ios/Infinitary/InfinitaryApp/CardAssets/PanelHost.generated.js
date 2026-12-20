@@ -245935,6 +245935,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for ${who}`;
   }
+  function taskQueueWaitCouldNotStartAlso(input2) {
+    const reason = input2.reason;
+    const wait = input2.wait;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر البدء. ${reason} وأيضًا: ${wait}`;
+      case "de":
+        return `Konnte nicht starten. ${reason} Außerdem: ${wait}`;
+      case "es":
+        return `No se pudo iniciar. ${reason} Además: ${wait}`;
+      case "fr":
+        return `Démarrage impossible. ${reason} En outre : ${wait}`;
+      case "ja":
+        return `開始できませんでした。${reason} さらに：${wait}`;
+      case "ko":
+        return `시작하지 못했어요. ${reason} 또한: ${wait}`;
+      case "pl":
+        return `Nie udało się uruchomić. ${reason} Ponadto: ${wait}`;
+      case "pt-BR":
+        return `Não foi possível iniciar. ${reason} Além disso: ${wait}`;
+      case "ru":
+        return `Не удалось запустить. ${reason} Кроме того: ${wait}`;
+      case "vi":
+        return `Không thể khởi chạy. ${reason} Ngoài ra: ${wait}`;
+      case "zh-Hans":
+        return `无法开始。${reason} 另外：${wait}`;
+      case "zh-Hant":
+        return `無法開始。${reason} 另外：${wait}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šţáŕţ. ${reason} Åļšö: ${wait} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not start. ‬${reason}‮ Also: ‬${wait}`;
+    }
+    return `Could not start. ${reason} Also: ${wait}`;
+  }
   function taskQueueWaitCouldNotStartRetries(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
@@ -245968,6 +246003,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Could not start. ‬${reason}‮ It starts again by itself once a subscription there has room.‬`;
     }
     return `Could not start. ${reason} It starts again by itself once a subscription there has room.`;
+  }
+  function taskQueueWaitCouldNotStartRetriesAlso(input2) {
+    const reason = input2.reason;
+    const wait = input2.wait;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر البدء. ${reason} ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها. وأيضًا: ${wait}`;
+      case "de":
+        return `Konnte nicht starten. ${reason} Sie startet von selbst neu, sobald ein Abo dort Platz hat. Außerdem: ${wait}`;
+      case "es":
+        return `No se pudo iniciar. ${reason} Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen. Además: ${wait}`;
+      case "fr":
+        return `Démarrage impossible. ${reason} Elle redémarre d’elle-même dès qu’un abonnement y a de la marge. En outre : ${wait}`;
+      case "ja":
+        return `開始できませんでした。${reason} そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。さらに：${wait}`;
+      case "ko":
+        return `시작하지 못했어요. ${reason} 그곳의 구독에 여유가 생기면 저절로 다시 시작해요. 또한: ${wait}`;
+      case "pl":
+        return `Nie udało się uruchomić. ${reason} Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas. Ponadto: ${wait}`;
+      case "pt-BR":
+        return `Não foi possível iniciar. ${reason} Ela inicia de novo sozinha quando uma assinatura lá tiver folga. Além disso: ${wait}`;
+      case "ru":
+        return `Не удалось запустить. ${reason} Она запустится снова сама, когда у подписки там появится запас. Кроме того: ${wait}`;
+      case "vi":
+        return `Không thể khởi chạy. ${reason} Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức. Ngoài ra: ${wait}`;
+      case "zh-Hans":
+        return `无法开始。${reason} 那里的订阅有余量后，它会自动重新开始。另外：${wait}`;
+      case "zh-Hant":
+        return `無法開始。${reason} 那裡的訂閱方案有餘裕後，它會自動重新開始。另外：${wait}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šţáŕţ. ${reason} Îţ šţáŕţš áĝáîñ ƀý îţšéļƒ öñçé á šûƀšçŕîþţîöñ ţĥéŕé ĥáš ŕööɱ. Åļšö: ${wait} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not start. ‬${reason}‮ It starts again by itself once a subscription there has room. Also: ‬${wait}`;
+    }
+    return `Could not start. ${reason} It starts again by itself once a subscription there has room. Also: ${wait}`;
   }
   function taskQueueWaitEvent(input2) {
     const event = input2.event;
@@ -268904,7 +268974,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskPostureReview,
     taskPostureReviewUnnamed,
     taskPostureWaitingFor,
+    taskQueueWaitCouldNotStartAlso,
     taskQueueWaitCouldNotStartRetries,
+    taskQueueWaitCouldNotStartRetriesAlso,
     taskQueueWaitEvent,
     taskQueueWaitFilingUnread,
     taskQueueWaitFilingYours,
@@ -275993,7 +276065,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskPostureReview": ["who"],
     "taskPostureReviewUnnamed": [],
     "taskPostureWaitingFor": ["who"],
+    "taskQueueWaitCouldNotStartAlso": ["reason", "wait"],
     "taskQueueWaitCouldNotStartRetries": ["reason"],
+    "taskQueueWaitCouldNotStartRetriesAlso": ["reason", "wait"],
     "taskQueueWaitEvent": ["event"],
     "taskQueueWaitFilingUnread": [],
     "taskQueueWaitFilingYours": [],

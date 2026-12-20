@@ -215,6 +215,27 @@ describe("the task graph (R1)", () => {
       expect(tasks.graph.listReady().map((ready) => ready.id)).not.toContain(task.id);
     });
 
+    // INF-16076: crew status read "queued, Waiting for INF-15804" for two parts whose start
+    // had failed, so the first mate expected them to start at the merge and set no check-back.
+    it("reads a failed start as could not start in crew status, ahead of the wait it still has", async () => {
+      const { supervisor, tasks, task, sessions } = hooked();
+      vi.mocked(sessions.open).mockRejectedValueOnce(new Error("Claude is not signed in here."));
+      expect(await supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
+      await vi.waitFor(() => expect(sessions.open).toHaveBeenCalledTimes(1));
+      await tick();
+      const base = seedTask(tasks, { id: "base", title: "Approve the base", status: "running" });
+      tasks.graph.link(base.id, task.id, "blocks", "firstmate");
+      const row = supervisor.facts.crewStatus(task.id)[0];
+      expect(row?.status).toBe("could not start");
+      expect(row?.gate?.split(" · ")[0]).toBe(
+        `Could not start. Claude is not signed in here. Also: Waiting for ${base.key}`,
+      );
+      expect(await supervisor.moves.requestMove(task.id, { by: "firstmate" })).toEqual({
+        ok: false,
+        text: `${task.key} "${task.title}" is could not start; only started work moves.`,
+      });
+    });
+
     it("shows a Start saved in the inbox as Starting again after a quit", async () => {
       const { supervisor, tasks, inbox, task } = hooked();
       const id = inbox.enqueueWake(

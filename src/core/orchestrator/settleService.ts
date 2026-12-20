@@ -12,6 +12,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import type { ForgePull } from "../forge";
 import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
+import { failedStartOf } from "../tasks/roomRetry";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
@@ -53,9 +54,13 @@ import type { TaskClose, TaskClosing } from "./taskClose";
 import type { TaskDrop } from "./taskDrop";
 import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
-/** The record's state in the words the tools and refusals use. */
+/**
+ * The record's state in the words the tools and refusals use. A failed start
+ * back on request is not queued: nothing starts it until someone does.
+ */
 export function describeStatus(record: TaskRecord): string {
-  if (record.status === "open") return "queued";
+  // i18n-exempt: served to the first mate's tools and model, never shown to a person
+  if (record.status === "open") return failedStartOf(record) ? "could not start" : "queued";
   if (record.status === "active") return record.activity ?? "active";
   return record.closedReason ?? record.status;
 }

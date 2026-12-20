@@ -8576,7 +8576,9 @@
     <string name="taskPostureReview">%1$s のレビュー待ち</string>
     <string name="taskPostureReviewUnnamed">必須のレビュー待ち</string>
     <string name="taskPostureWaitingFor">%1$s 待ち</string>
+    <string name="taskQueueWaitCouldNotStartAlso">開始できませんでした。%1$s さらに：%2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">開始できませんでした。%1$s そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">開始できませんでした。%1$s そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。さらに：%2$s</string>
     <string name="taskQueueWaitEvent">%1$s を待っています</string>
     <string name="taskQueueWaitFilingUnread">一等航海士はまだ確認していません</string>
     <string name="taskQueueWaitFilingYours">あなたが開始を押すのを待っています</string>

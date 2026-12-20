@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Aguardando a revisão de %1$@";
 "taskPostureReviewUnnamed" = "Aguardando uma revisão obrigatória";
 "taskPostureWaitingFor" = "Aguardando %1$@";
+"taskQueueWaitCouldNotStartAlso" = "Não foi possível iniciar. %1$@ Além disso: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "Não foi possível iniciar. %1$@ Ela inicia de novo sozinha quando uma assinatura lá tiver folga.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "Não foi possível iniciar. %1$@ Ela inicia de novo sozinha quando uma assinatura lá tiver folga. Além disso: %2$@";
 "taskQueueWaitEvent" = "Aguardando %1$@";
 "taskQueueWaitFilingUnread" = "Seu imediato ainda não olhou";
 "taskQueueWaitFilingYours" = "Aguarda você pressionar Iniciar";

@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Ждёт ревью: %1$@";
 "taskPostureReviewUnnamed" = "Ждёт обязательного ревью";
 "taskPostureWaitingFor" = "Ждёт: %1$@";
+"taskQueueWaitCouldNotStartAlso" = "Не удалось запустить. %1$@ Кроме того: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "Не удалось запустить. %1$@ Она запустится снова сама, когда у подписки там появится запас.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "Не удалось запустить. %1$@ Она запустится снова сама, когда у подписки там появится запас. Кроме того: %2$@";
 "taskQueueWaitEvent" = "Ждёт события: %1$@";
 "taskQueueWaitFilingUnread" = "Старпом ещё не посмотрел её";
 "taskQueueWaitFilingYours" = "Ждёт, пока вы нажмёте «Запустить»";

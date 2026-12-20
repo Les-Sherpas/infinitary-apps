@@ -8576,7 +8576,9 @@
     <string name="taskPostureReview">正在等待 %1$s 審查</string>
     <string name="taskPostureReviewUnnamed">正在等待必要的審查</string>
     <string name="taskPostureWaitingFor">正在等待 %1$s</string>
+    <string name="taskQueueWaitCouldNotStartAlso">無法開始。%1$s 另外：%2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">無法開始。%1$s 那裡的訂閱方案有餘裕後，它會自動重新開始。</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">無法開始。%1$s 那裡的訂閱方案有餘裕後，它會自動重新開始。另外：%2$s</string>
     <string name="taskQueueWaitEvent">正在等待 %1$s</string>
     <string name="taskQueueWaitFilingUnread">你的大副還沒看過</string>
     <string name="taskQueueWaitFilingYours">等待你按下開始</string>

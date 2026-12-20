@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "بانتظار مراجعة %1$@";
 "taskPostureReviewUnnamed" = "بانتظار مراجعة مطلوبة";
 "taskPostureWaitingFor" = "بانتظار %1$@";
+"taskQueueWaitCouldNotStartAlso" = "تعذّر البدء. %1$@ وأيضًا: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "تعذّر البدء. %1$@ ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "تعذّر البدء. %1$@ ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها. وأيضًا: %2$@";
 "taskQueueWaitEvent" = "بانتظار %1$@";
 "taskQueueWaitFilingUnread" = "لم يطّلع عليها نائب القبطان بعد";
 "taskQueueWaitFilingYours" = "تنتظر أن تضغط على بدء";

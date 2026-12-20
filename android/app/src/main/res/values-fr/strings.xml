@@ -9130,7 +9130,9 @@
     <string name="taskPostureReview">Attend la revue de %1$s</string>
     <string name="taskPostureReviewUnnamed">Attend une revue requise</string>
     <string name="taskPostureWaitingFor">Attend %1$s</string>
+    <string name="taskQueueWaitCouldNotStartAlso">Démarrage impossible. %1$s En outre : %2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Démarrage impossible. %1$s Elle redémarre d’elle-même dès qu’un abonnement y a de la marge.</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">Démarrage impossible. %1$s Elle redémarre d’elle-même dès qu’un abonnement y a de la marge. En outre : %2$s</string>
     <string name="taskQueueWaitEvent">Attend %1$s</string>
     <string name="taskQueueWaitFilingUnread">Votre second ne l’a pas encore examinée</string>
     <string name="taskQueueWaitFilingYours">Attend que vous appuyiez sur Démarrer</string>
