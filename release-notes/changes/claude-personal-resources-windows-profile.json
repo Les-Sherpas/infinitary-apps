@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "claude-personal-resources-windows-profile",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "On Windows, Claude crewmates follow your own instructions and skills when HOME names another folder",
+      "body": "If your Windows computer's HOME environment variable names a folder other than your user folder, a Claude crewmate now gets your global instructions, your skills and your Claude Code plugins' skills from your user folder, where Claude Code keeps them, as other crewmates already did. Before, it looked under HOME, so it could miss them or follow other files.",
+      "noPicture": "No screen changes: a Claude crewmate's instructions now hold the files from the user folder.",
+      "noDocsSite": "The docs site does not say which folder global instructions and skills are read from; this fix makes Claude crewmates read the folder other crewmates already read.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
