@@ -449,8 +449,8 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     });
     expect(score.countedInput).toBeGreaterThan(0);
     // The paired plan holds shell isolation equal; Git can commit on some hosts even when it is bypassed.
-    expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell).toContain(
-      "git commit -qm 'Clarify journey testing'",
+    expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell ?? "").toMatch(
+      /git commit -qm [^\n]*Clarify journey testing/,
     );
   } finally {
     api.closeAllConnections();
