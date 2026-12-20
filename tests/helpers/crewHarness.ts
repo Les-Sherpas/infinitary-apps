@@ -334,6 +334,10 @@ export type SetupExtras = {
     taskId: string,
   ) => { jobId: string; command: string; startedAt: number } | undefined;
   killJobs?: (taskId: string) => void;
+  /** The purge's holds on folders kept across a quit, over the harness's own database. */
+  purgedFolders?: (
+    db: ReturnType<typeof openInMemoryDatabase>,
+  ) => NonNullable<CrewSupervisorOptions["purgedFolders"]>;
   /** The close's sweep of what a task left running (docs/leftover-programs.md). */
   leftovers?: CrewSupervisorOptions["leftovers"];
   /** The runner that times each part of a task's close (docs/freeze-recorder.md). */
@@ -747,6 +751,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.oldestLineJob ? { oldestLineJob: extras.oldestLineJob } : {}),
     ...(extras.lineRun ? { lineRun: extras.lineRun } : {}),
     ...(extras.killJobs ? { killJobs: extras.killJobs } : {}),
+    ...(extras.purgedFolders ? { purgedFolders: extras.purgedFolders(db) } : {}),
     ...(extras.leftovers ? { leftovers: extras.leftovers } : {}),
     ...(extras.step ? { step: extras.step } : {}),
     ...(extras.mergePullRequest ? { mergePullRequest: extras.mergePullRequest } : {}),

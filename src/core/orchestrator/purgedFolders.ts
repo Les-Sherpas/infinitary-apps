@@ -1,4 +1,6 @@
+import { join } from "node:path";
 import { rm } from "../plainFs";
+import type { SettingsStore } from "../storage/settingsStore";
 
 /**
  * Node's own retries, with its growing delay, of a removal that met a file
@@ -9,7 +11,35 @@ import { rm } from "../plainFs";
 const REMOVAL_RETRIES = 3;
 
 /** A purged task's folder, and the close of the session the purge let go of in it. */
-export type PurgedFolder = { dir: string; closed?: Promise<void> };
+export type PurgedFolder = { taskId: string; dir: string; closed?: Promise<void> };
+
+/**
+ * The purged tasks whose folder a session the purge let go of may still
+ * write into, in the settings table so a quit keeps them: each is held from
+ * the purge until a removal after its session's close, since a session
+ * still closing when the app quits leaves what it wrote after the purge's
+ * removal in a folder no task's record names (`removeLeftPurgedFolders`).
+ */
+export class PurgedFolderHolds {
+  constructor(
+    private readonly settings: Pick<SettingsStore, "getPurgedTaskFolders" | "setPurgedTaskFolders">,
+  ) {}
+
+  held(): string[] {
+    return this.settings.getPurgedTaskFolders();
+  }
+
+  hold(taskIds: readonly string[]): void {
+    if (taskIds.length === 0) return;
+    this.settings.setPurgedTaskFolders([...new Set([...this.held(), ...taskIds])]);
+  }
+
+  release(taskId: string): void {
+    const held = this.held();
+    if (held.includes(taskId))
+      this.settings.setPurgedTaskFolders(held.filter((held) => held !== taskId));
+  }
+}
 
 /**
  * Removes each purged task's folder once the session the purge let go of in
@@ -20,13 +50,16 @@ export type PurgedFolder = { dir: string; closed?: Promise<void> };
  * follower's stop, `CrewSessions.releases`) get `boundMs` together; a session
  * still closing then has its folder removed as it stands and again once it
  * closes. Every other folder is tried, so one refusal never leaves the rest;
- * the answer is the refusals, in order.
+ * the answer is the refusals, in order. Each folder with a session stays in
+ * `holds` until a removal after that session's close.
  */
 export async function removePurgedFolders(
   folders: readonly PurgedFolder[],
   others: Iterable<Promise<void>>,
   boundMs: number,
+  holds?: Pick<PurgedFolderHolds, "hold" | "release">,
 ): Promise<unknown[]> {
+  holds?.hold(folders.flatMap((folder) => (folder.closed ? [folder.taskId] : [])));
   const closed = new Set<PurgedFolder>();
   const closes = folders.flatMap((folder) =>
     folder.closed
@@ -49,19 +82,53 @@ export async function removePurgedFolders(
         .catch(() => {})
         .then(() => ended(close))
         .then(() => removeFolder(folder.dir))
+        .then(() => holds?.release(folder.taskId))
         .catch((caught: unknown) => {
           console.warn(
-            "[crew] a purged task's folder refused removal after its session closed:",
+            "[crew] a purged task's folder stays held for the next start after its session closed:",
             caught,
           );
         });
       continue;
     }
-    await removeFolder(folder.dir).catch((caught: unknown) => {
-      refusals.push(caught);
-    });
+    const removed = await removeFolder(folder.dir).then(
+      () => true,
+      (caught: unknown) => {
+        refusals.push(caught);
+        return false;
+      },
+    );
+    if (removed && close) holds?.release(folder.taskId);
   }
   return refusals;
+}
+
+/**
+ * At a start, removes the folder of each purged task a quit left held: no
+ * session of this run writes there. A held task that still has its record,
+ * as after a quit during the purge's wait, keeps its folder, and a folder
+ * that refuses stays held for the next start. A folder nothing held stays
+ * whatever record it lacks, since a start never guesses what a folder is.
+ */
+export async function removeLeftPurgedFolders(
+  crewmatesDir: string,
+  holds: PurgedFolderHolds,
+  hasRecord: (taskId: string) => boolean,
+): Promise<void> {
+  for (const taskId of holds.held()) {
+    if (!hasRecord(taskId)) {
+      try {
+        await removeFolder(join(crewmatesDir, taskId));
+      } catch (caught) {
+        console.warn(
+          "[crew] a purged task's folder a quit left stays held for the next start:",
+          caught,
+        );
+        continue;
+      }
+    }
+    holds.release(taskId);
+  }
 }
 
 /** Through `plainFs`, so an `.asar` file a crewmate left in its folder is removed as the file it is. */

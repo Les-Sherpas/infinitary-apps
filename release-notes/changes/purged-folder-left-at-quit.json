@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "purged-folder-left-at-quit",
+      "reason": "A purged task's folder that a crewmate's still-closing session wrote into after the purge, when the app quit before that session closed, is now removed at the next start; it held a few session lines no screen shows, so nothing a person sees changes."
+    }
+  ]
+}

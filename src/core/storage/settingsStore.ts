@@ -106,6 +106,7 @@ import {
   type WebSearchChoice,
   type WebSearchRow,
 } from "@shared/webSearch";
+import { placedTaskIdSchema } from "@shared/workIdentity";
 import { usageWrappedSavedSchema } from "@shared/wrappedPicture";
 import { z } from "zod";
 import { runbookStateSchema } from "../../shared/runbooks";
@@ -1257,6 +1258,23 @@ export class SettingsStore {
 
   setKeptFilesRemovedAt(at: number): void {
     this.set("kept-files-removed-at", at);
+  }
+
+  /**
+   * The purged tasks whose folder a session the purge let go of may still
+   * write into (`PurgedFolderHolds`). Each entry is read on its own, and only
+   * a task id that names a folder inside `crewmates/` counts, since a start
+   * removes each one's folder.
+   */
+  getPurgedTaskFolders(): string[] {
+    const saved = this.get("purged-task-folders");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((entry): entry is string => placedTaskIdSchema.safeParse(entry).success);
+  }
+
+  setPurgedTaskFolders(taskIds: readonly string[]): void {
+    if (taskIds.length === 0) this.remove("purged-task-folders");
+    else this.set("purged-task-folders", taskIds);
   }
 
   /**

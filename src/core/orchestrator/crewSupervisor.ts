@@ -1663,12 +1663,14 @@ export class CrewSupervisor {
       records.map((record) => {
         const closed = closing.get(record.id);
         return {
+          taskId: record.id,
           dir: join(this.options.paths.crewmatesDir, record.id),
           ...(closed ? { closed } : {}),
         };
       }),
       this.sessions.releases(),
       PURGE_SETTLE_MS,
+      this.options.purgedFolders,
     );
     for (const record of records) {
       if (record.worktreeDir && record.workspaceState !== "removed") {
