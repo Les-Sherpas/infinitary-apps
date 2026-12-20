@@ -2052,6 +2052,11 @@ A difference between "this computer" and "a computer that runs work" stands only
 The same reasons decide every other setup a feature may leave out, such as a Windows PC, a phone or a computer with no screen ("A new feature works in every setup", `docs/principles.md`).
 A plan or a change that keeps two paths names its reason, and a channel, a card, a view or a catalog key does not come in a second copy for another computer: it takes the computer as a parameter, as `ProviderChips` and `CustomApiForm` take a place.
 
+`pnpm check` and `pnpm check:changed` run `node scripts/home-only.ts` for the 2026-12-20 principle in `docs/principles.md`.
+It counts core channels with `reach: "home"`, members of `ONLY_IN_ITS_OWN_WINDOW`, `fromHome` arrivals (including each offer through `deviceCard`) and renderer reads of `fromAView` by file, including reads that pass the decision on.
+`scripts/home-only-ledger.ts` marks each count as the window's own computer, a first mate tool, a plan part opening the control, or one of the seven reasons with an explanation.
+Open a new control to every controlling window, or name what keeps it local; when a change opens a control, remove its count in the same change.
+
 `node scripts/second-copies.ts`, which `pnpm check` and `pnpm check:changed` run, holds the second copies the code has today and every branch on where a task or account lives outside the adapter folders `src/core/placed`, `src/core/helper`, `src/core/devices` and `src/core/computers`, in `scripts/second-copies-ledger.ts`.
 A branch counts when a line compares anything with the home's id, `LOCAL_MACHINE_ID` or `RUNS_ON_THIS_MAC`, as in `machineOf(task.id) === LOCAL_MACHINE_ID`.
 It also counts when a line tests `deviceId`, `machineId` or `outOfReach` for being set, makes one a boolean with `Boolean(...)`, keeps or finds list items by one in a `filter`, `some`, `every` or `find` arrow, or compares one with `null` or `undefined`.
