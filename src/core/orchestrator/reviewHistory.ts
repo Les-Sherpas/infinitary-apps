@@ -80,6 +80,23 @@ export function isCaptainAnswer(event: TaskEvent): boolean {
   return !NOT_AN_ANSWER_BEFORE_HOW.has(action);
 }
 
+/**
+ * The captain's own words on a card: a choice on it, or a line they wrote
+ * under it, which reaches the card's author as a thread steer. A Review
+ * finding card the captain decides by a reply is settled by its reviewer,
+ * so that reply is the captain's answer.
+ */
+export function isCaptainWord(event: TaskEvent): boolean {
+  if (isCaptainAnswer(event)) return true;
+  if (event.kind !== "steered" || event.data?.via !== "thread") return false;
+  const span = event.data.words as { from: number; to: number } | undefined;
+  return (
+    typeof event.data.cardId === "string" &&
+    span !== undefined &&
+    event.text.slice(span.from, span.to).trim() !== ""
+  );
+}
+
 function answerCarried(event: TaskEvent): string[] {
   const parsed = choiceCarriedRecordSchema.safeParse(event.data?.carried);
   if (!parsed.success) return [];

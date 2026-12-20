@@ -368,6 +368,23 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
     }
   });
 
+  // A Review finding card the captain decides by a reply is settled by its
+  // reviewer, so the reply is the captain's answer to that card.
+  it("sends a finding already sent at this version again once the captain replied under the reviewer's card", async () => {
+    const env = await reviewedBuilder({ card: true });
+    try {
+      const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
+      env.supervisor.cardActions.replyToCard(card?.id ?? "", "Make the change here after all.");
+      await tick();
+      const fixes = env.fixes().length;
+      await env.reverdict([F1]);
+      expect(env.fixes()).toHaveLength(fixes + 1);
+      expect(env.fixes().at(-1)).toContain("F1 warning");
+    } finally {
+      env.repo.dispose();
+    }
+  });
+
   // Rule: after a review returns findings, every builder report made with
   // nothing changed - except a check-back or closing words while its work
   // still moves - is followed by a reviewer turn or by a first-mate wake
@@ -416,14 +433,15 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
         let spent = false;
         // Whether the last verdict put the repeated finding to the captain.
         let captain = false;
-        // The newest auto-fix finding the builder got at this version.
-        let sent = F1;
+        // Every auto-fix finding the builder got at this version.
+        const sent = [F1];
         for (const [step, event] of sequence.entries()) {
           const label = `${sequence.join(",")} @${step}`;
           if (event === "newFinding") {
             const fixes = env.fixes().length;
-            sent = { ...F1, id: `N${step}`, text: `A new finding at step ${step}.` };
-            await env.reverdict([sent]);
+            const fresh = { ...F1, id: `N${step}`, text: `A new finding at step ${step}.` };
+            sent.push(fresh);
+            await env.reverdict([fresh]);
             expect(env.fixes(), label).toHaveLength(fixes + 1);
             expect(env.fixes().at(-1), label).toContain(`N${step} warning`);
             spent = false;
@@ -432,20 +450,23 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
           if (event === "sameFinding") {
             const fixes = env.fixes().length;
             const verdicts = env.tasks.get(env.taskId)?.delivery?.liveValidation?.reviews.length;
-            await expect(env.recordReview([sent]), label).rejects.toThrow(
-              new RegExp(`Finding ${sent.id} already went to the builder as auto-fix`),
+            const ids = sent.map((finding) => finding.id);
+            await expect(env.recordReview(sent), label).rejects.toThrow(
+              `${ids.length === 1 ? "Finding" : "Findings"} ${ids.join(", ")} already went to the builder as auto-fix`,
             );
             expect(env.tasks.get(env.taskId)?.delivery?.liveValidation?.reviews.length, label).toBe(
               verdicts,
             );
-            await env.reverdict([{ ...sent, action: "ask-user" }]);
+            await env.reverdict(
+              sent.map((finding) => ({ ...finding, action: "ask-user" as const })),
+            );
             expect(env.fixes(), label).toHaveLength(fixes);
             captain = true;
             continue;
           }
           const rereads = env.rereads().length;
           const ops = env.ops.length;
-          const text = `${event} ${step}: no new commit for ${sent.id}.`;
+          const text = `${event} ${step}: no new commit for ${sent.at(-1)?.id}.`;
           await env.builderReports(event, text);
           const woke = env.ops.slice(ops);
           if (captain) {

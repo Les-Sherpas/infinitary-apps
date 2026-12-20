@@ -60,7 +60,7 @@ import {
   parseRepairAssessment,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { fixOnce } from "./repeatedFixes";
+import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
 import { earlierHistory, isCaptainAnswer, reviewHistory } from "./reviewHistory";
@@ -1050,9 +1050,7 @@ export class Reviews {
       cards: this.host.cards.shownCards(task.id),
       ...(history.length > 0 ? { history } : {}),
     };
-    const fixes = (typed.findings ?? [])
-      .filter((finding) => finding.action === "auto-fix" && finding.severity !== "info")
-      .map(renderFinding);
+    const fixes = fixFindings(typed.findings).map(renderFinding);
     if (fixes.length > 0)
       await this.deliverToBuilder(builder, {
         facts: {

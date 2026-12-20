@@ -57,7 +57,7 @@ import { READER_DATA_LABEL, readerDataAnswer, readerDataLine } from "./readerDat
 import { repeatedFixes } from "./repeatedFixes";
 import { implausibleReport } from "./reportPlausibility";
 import { carryPassedReview, taskChangeReader } from "./reviewCarry";
-import { isCaptainAnswer } from "./reviewHistory";
+import { isCaptainWord } from "./reviewHistory";
 import { planOpen, savedPlanText } from "./savedPlan";
 import { carryTakenOverReview } from "./takeoverCarry";
 import { retireCheckQuestions } from "./validationQuestionRetire";
@@ -456,7 +456,7 @@ export class ReportIntake {
       );
     }
     // #2120: an auto-fix finding the builder already got at this version,
-    // with no answer of the captain's since, is not sent again; the
+    // with no answer or reply of the captain's since, is not sent again; the
     // reviewer asks the captain or drops it.
     if (input.kind === "review" && builder && assigned) {
       const repeated = repeatedFixes({
@@ -466,13 +466,13 @@ export class ReportIntake {
         revision: assigned.revision,
         stateRevision: assigned.stateRevision ?? 0,
         review: input,
-        answeredAt: this.options.tasks.timeline(task.id).findLast(isCaptainAnswer)?.at,
+        answeredAt: this.options.tasks.timeline(task.id).findLast(isCaptainWord)?.at,
         sent: (once) => this.options.inbox.woken(builder.id, once),
       });
       if (repeated.length)
         // i18n-exempt: refusal served only to the reviewer crewmate
         throw new Error(
-          `Live validation refused: nothing was recorded. ${repeated.length === 1 ? `Finding ${repeated[0]} already went` : `Findings ${repeated.join(", ")} already went`} to the builder as auto-fix at this version (${assigned.head.slice(0, 7)}, evidence revision ${assigned.revision}), and the captain has not answered your card since. Keep it only as ask-user, for the captain, or drop it if the builder's answer settles it; findings with new ids still go to the builder as fixes. Record the review again.`,
+          `Live validation refused: nothing was recorded. ${repeated.length === 1 ? `Finding ${repeated[0]} already went` : `Findings ${repeated.join(", ")} already went`} to the builder as auto-fix at this version (${assigned.head.slice(0, 7)}, evidence revision ${assigned.revision}), and the captain has not answered or replied under your card since. A finding the builder already has from this version stays out of a new record until the builder answers it; once its answer disputes it, says it cannot make it or leaves it unmade, record it as ask-user for the captain, or drop it if the answer settles it. Findings with new ids still go to the builder as fixes. Record the review again.`,
         );
     }
     const current = this.options.tasks.get(owner.id);
