@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "ab9fc188eba22500"
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -99,7 +99,7 @@ Công việc cần đến nó sẽ chờ cho đến khi bạn đăng nhập lạ
 
 Bạn có thể đăng nhập GitHub, GitLab, GitHub Enterprise hoặc Bitbucket bằng nhiều hơn một tài khoản, và mỗi dự án dùng đúng một tài khoản trong số đó cho mọi việc: clone, đẩy lên, các pull request của nó và tên mà các commit của nó mang.
 Khi có từ hai tài khoản trở lên trên một máy chủ, **Thêm dự án** có lựa chọn **Tài khoản** liệt kê các dự án của tài khoản đó, và trang của một dự án trong **Cài đặt → Dự án** có cài đặt **Tài khoản**.
-Một liên kết được dán sẽ dùng tài khoản mở được nó, hoặc trong số đó tài khoản đẩy lên được; nếu vẫn còn nhiều hơn một, hãy chọn dự án từ danh sách của một tài khoản.
+Một liên kết được dán, một thư mục được thêm hoặc một địa chỉ được đổi sẽ dùng tài khoản mở được nó, hoặc trong số đó tài khoản đẩy lên được; nếu vẫn còn nhiều hơn một, hãy chọn một tài khoản ở mục **Tài khoản** rồi thêm lại.
 Các dự án bạn đã thêm trước tài khoản thứ hai giữ tài khoản chúng đã dùng.
 Nếu tài khoản của một dự án bị đăng xuất hoặc mất quyền truy cập, các tác vụ của dự án sẽ chờ trên một thẻ nêu tên tài khoản và máy tính, và không bao giờ dùng tài khoản khác.
 

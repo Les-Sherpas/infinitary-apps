@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "ab9fc188eba22500"
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -99,7 +99,7 @@ Arbeit, die sie braucht, wartet, bis du das getan hast.
 
 Du kannst dich bei GitHub, GitLab, GitHub Enterprise oder Bitbucket mit mehr als einem Konto anmelden, und jedes Projekt nutzt für alles genau eines davon: zum Klonen, zum Pushen, für seine Pull Requests und für den Namen, den seine Commits tragen.
 Mit zwei oder mehr Konten bei einem Host hat **Projekt hinzufügen** eine Auswahl **Konto**, die die Projekte dieses Kontos auflistet, und die Seite eines Projekts unter **Einstellungen → Projekte** hat eine Einstellung **Konto**.
-Ein eingefügter Link nutzt das Konto, das ihn öffnen kann, oder unter diesen das, das pushen kann; bleiben dann mehrere übrig, wähle das Projekt aus der Liste eines Kontos.
+Ein eingefügter Link, ein hinzugefügter Ordner oder eine geänderte Adresse nutzt das Konto, das ihn öffnen kann, oder unter diesen das, das pushen kann; bleiben dann mehrere übrig, wähl eines unter **Konto** und füg es noch einmal hinzu.
 Projekte, die du vor dem zweiten Konto hinzugefügt hast, behalten das Konto, das sie genutzt haben.
 Ist das Konto eines Projekts abgemeldet oder verliert es den Zugriff, warten seine Aufgaben auf einer Karte, die das Konto und den Computer nennt, und nutzen nie ein anderes Konto.
 

@@ -397,7 +397,9 @@ export const repoPolicyPatchSchema = z
      * The project page's Account, shown once its host holds two accounts
      * (docs/forge.md, "Several accounts on one host"): the host's permanent
      * number for the account the project uses there. Null takes it back to
-     * the host's only account, or its first.
+     * the host's only account, or its first. Sent with an address on another
+     * host, it is the person's Account choice instead: the Add project rule
+     * picks the account, and this decides only when that rule leaves several.
      */
     forgeAccount: z.string().min(1).max(100).nullable().optional(),
   })

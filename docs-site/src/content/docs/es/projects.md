@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "ab9fc188eba22500"
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -99,7 +99,7 @@ El trabajo que lo necesita espera hasta que lo hagas.
 
 Puedes iniciar sesión en GitHub, GitLab, GitHub Enterprise o Bitbucket con más de una cuenta, y cada proyecto usa exactamente una de ellas para todo: clonar, insertar, sus solicitudes de incorporación de cambios y el nombre que llevan sus confirmaciones.
 Con dos o más cuentas en un mismo sitio, **Agregar proyecto** tiene una opción **Cuenta** que muestra los proyectos de esa cuenta, y la página de un proyecto en **Configuración → Proyectos** tiene un ajuste **Cuenta**.
-Un enlace pegado usa la cuenta que puede abrirlo, o de esas la que puede insertar; si aun así queda más de una, elige el proyecto en la lista de una cuenta.
+Un enlace pegado, una carpeta agregada o una dirección cambiada usa la cuenta que puede abrirlo, o de esas la que puede insertar; si aun así queda más de una, elige una en **Cuenta** y vuelve a agregarlo.
 Los proyectos que agregaste antes de la segunda cuenta conservan la cuenta que usaban.
 Si la cuenta de un proyecto cierra sesión o pierde el acceso, sus tareas esperan en una tarjeta que nombra la cuenta y la computadora, y nunca usan otra cuenta.
 
