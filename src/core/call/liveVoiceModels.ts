@@ -161,6 +161,13 @@ export type OpenedVoice = {
   session: VoiceSession;
   model: { provider: string; id: string };
   accountId?: string;
+  /**
+   * The provider names each of the captain's turns as it takes them
+   * (`VoiceEvents.taken`), so a call can tell the captain's yes from late
+   * words of an earlier turn. A voice without it leaves buttons held for the
+   * click to the click (docs/live-voice.md, "Buttons held for the click").
+   */
+  namesTurns?: true;
 };
 
 /** Why no session opened. */
@@ -440,7 +447,12 @@ export class LiveVoiceModels {
             ...(carry ? { carry } : {}),
           }),
     );
-    return { session, model: { provider: "openai", id: model }, accountId };
+    return {
+      session,
+      model: { provider: "openai", id: model },
+      accountId,
+      ...(model === GPT_LIVE_MODEL ? {} : { namesTurns: true as const }),
+    };
   }
 
   private async openOpenRouter(
@@ -470,6 +482,7 @@ export class LiveVoiceModels {
       session,
       model: { provider: OPENROUTER_PROVIDER_ID, id: model },
       accountId: account.id,
+      namesTurns: true,
     };
   }
 
@@ -511,6 +524,7 @@ export class LiveVoiceModels {
       session,
       model: { provider: LIVE_VOICE_GROK_PROVIDER, id: model },
       accountId: account.id,
+      namesTurns: true,
     };
   }
 

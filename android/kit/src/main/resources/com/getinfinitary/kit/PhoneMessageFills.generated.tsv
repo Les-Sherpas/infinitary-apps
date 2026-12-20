@@ -8042,6 +8042,7 @@ terminalStepVersion	version
 trayOpen		
 trayQuit		
 uiButtonPending		
+uiCallArmed		
 uiCallConnecting		
 uiCallControls		
 uiCallEnd		

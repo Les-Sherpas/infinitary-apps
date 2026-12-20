@@ -7769,6 +7769,7 @@
 "trayOpen" = "Otwórz Infinitary";
 "trayQuit" = "Zakończ Infinitary";
 "uiButtonPending" = "Trwa praca...";
+"uiCallArmed" = "Czeka na Twoją zgodę";
 "uiCallConnecting" = "Łączenie…";
 "uiCallControls" = "Połączenie z twoim pierwszym oficerem";
 "uiCallEnd" = "Zakończ połączenie";
