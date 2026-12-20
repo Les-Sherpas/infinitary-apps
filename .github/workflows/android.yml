@@ -6,10 +6,11 @@ name: android
 #
 # Like phone.yml, it runs on request and from releases, never on a pull request (INF-2139, the captain: "let's pull
 # journeys and phone checks off PRs now"). A request runs the Gradle build, the JVM tests of android/kit and
-# android/app (Robolectric) and the screen pictures in one job, and the emulator journeys its chooser deals into jobs
-# of about 10 recorded minutes (scripts/affected-android.ts). A call, the swept batch's or a release's, names its
-# version and whether journeys run; the batch's runs none (batch-checks.yml). A journeys job's start and its dealt
-# parts fit its timeout-minutes on a slow runner (tests/affected-android.test.ts).
+# android/app (Robolectric) and the screen pictures in one job, the release bundle's build and its launch on an
+# emulator in two more (android-release-launch.yml), and the emulator journeys its chooser deals into jobs of about 10
+# recorded minutes (scripts/affected-android.ts). A call, the swept batch's or a release's, names its version and
+# whether the journeys and the release bundle's launch run; the batch's runs neither (batch-checks.yml). A journeys
+# job's start and its dealt parts fit its timeout-minutes on a slow runner (tests/affected-android.test.ts).
 #
 # Gradle's cache, Robolectric's framework and the Tailscale library are saved only by android-cache.yml's fill on main,
 # which calls the checks job with fill set, so a branch, a batch or a release reads main's and never fills its own.
@@ -29,7 +30,7 @@ on:
         type: string
         default: ''
       journeys:
-        description: Run the emulator journeys; off runs only the build, JVM tests and pictures
+        description: Run the emulator journeys and the release bundle's launch; off runs only the build, JVM tests and pictures
         type: boolean
         default: true
       base:
@@ -47,7 +48,7 @@ on:
         required: true
         type: string
       journeys:
-        description: Run every emulator journey part beside the JVM tests and pictures
+        description: Run every emulator journey part and the release bundle's launch beside the JVM tests and pictures
         type: boolean
         default: false
       fill:
@@ -201,6 +202,17 @@ jobs:
             android/app/build/reports/tests/
           retention-days: 3
           if-no-files-found: ignore
+
+  # The release bundle, built here unsigned, installed on an emulator as Play would split it and walked through the
+  # sample (android-release-launch.yml). It runs wherever the journeys do; a release also runs it on the signed bundle
+  # it uploads.
+  release-launch:
+    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
+    name: ${{ format('{0} · Release bundle launch', inputs.trigger || 'Manual request') }}
+    uses: ./.github/workflows/android-release-launch.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+      trigger: ${{ inputs.trigger || 'Manual request' }}
 
   request:
     if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}

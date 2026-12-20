@@ -128,10 +128,11 @@ Full local journey suites remain prohibited.
 
 ## Actions artifact retention
 
-Large, short-lived uploads use explicit three-day retention: `phone-results`, `phone-pictures`, `phone-logs`, `phone-simulator-logs`, `linux-packages`, the Android check's `android-pictures`, `android-test-reports` and `android-journeys-job-<n>`, and the `source-desktop-*` family, including overflow-parallel journeys.
+Large, short-lived uploads use explicit three-day retention: `phone-results`, `phone-pictures`, `phone-logs`, `phone-simulator-logs`, `linux-packages`, the Android check's `android-pictures`, `android-test-reports` and `android-journeys-job-<n>`, the release launch check's `android-release-bundle-launch` and, in a release, `android-bundle-<version>-<code>-launch`, and the `source-desktop-*` family, including overflow-parallel journeys.
 Two of them are shorter.
 A requested run's `linux-packages` are kept 1 day, while a release's stay 3 days for a release that resumes.
 `phone-results` from a failed phone check are kept 1 day, while a recording run's stay 3 days for its export.
+The unsigned `android-release-bundle` the Android check builds for its release launch check is kept 1 day, since only that run's launch reads it.
 This keeps recent diagnostic evidence and same-run package handoffs without accumulating weeks of bundles and binaries.
 Phone result bundles upload only on failure or a recording request.
 A `source-desktop-*` upload from a run whose journeys passed holds only `source-results.json`, any recorded demo and each test's `evidence/` folder (`testInfo.outputPath("evidence", name)`); a run that did not pass keeps the window and everything under `test-results/`.
@@ -1346,6 +1347,7 @@ Status-only TestFlight requests start no phone or signing job.
 Like `phone.yml`, no pull request starts it (INF-2139): a task whose change touches `android/`, a phone generator or the check itself requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/android.yml/dispatches` and `{"ref":"<branch>","inputs":{"affected":"true"},"return_run_details":true}` ("What a task branch requests").
 Its `checks` job runs `./gradlew :kit:build :app:assembleDebug :app:testDebugUnitTest` in `android/`: the build, the JVM tests of both modules in Robolectric, the screen pictures, and the kit's release build check, which reads saved facts and a board through the kit as R8 renames it for release (`docs/android-build.md`, "The release build check").
 It then runs `node scripts/android-alignment.ts` on the debug APK, which refuses a native library that would not load on a phone with 16 KB pages (`docs/android-build.md`, "Tailscale").
+Wherever it runs journeys, its `release-launch` job calls `android-release-launch.yml`, which builds `:app:bundleRelease` unsigned, installs it on an API 36 emulator as Play would split it, walks the sample's first steps and holds that the app keeps running (`docs/android-build.md`, "The release launch check").
 Every job that builds the app first takes the Tailscale library from `.github/actions/android-tailscale`, which restores main's build of the same sources or builds it with Go and the NDK.
 The pictures are Roborazzi's, each screen in `PICTURED_SCREENS` drawn in light, dark, Arabic, 200% font, a compact phone, a wide tablet and a book-style foldable's inner screen (`android/app/src/test/kotlin/com/getinfinitary/app/pictures/`), and the job keeps them as `android-pictures`, the before and after pictures an Android change's story takes ("Capturing pictures of a change").
 Its `journeys` jobs run the emulator journeys, instrumented test classes under `android/app/src/androidTest/`, each one a part in `ANDROID_PARTS` (`scripts/android-test-plan.ts`), on an API 36 x86_64 emulator that runs at full speed through the hosted image's KVM.

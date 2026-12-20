@@ -213,6 +213,7 @@ export const PHONE_GENERATORS = [
 /** The Android check's own files: a change to one checks the check. */
 export const ANDROID_LANE_FILES = [
   ".github/workflows/android.yml",
+  ".github/workflows/android-release-launch.yml",
   "scripts/android-test-plan.ts",
   "scripts/affected-android.ts",
   "scripts/android-part-times.json",
@@ -226,6 +227,7 @@ export const ANDROID_LANE_FILES = [
   "scripts/android-doze-post.sh",
   "scripts/phone-test-home.ts",
   "scripts/android-alignment.ts",
+  "scripts/android-release-launch.ts",
   "scripts/build-android-tailscale.sh",
   ".github/actions/android-tailscale/action.yml",
 ] as const;

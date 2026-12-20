@@ -53,10 +53,11 @@ const steps = ({ job }: RunJob) => (job as { steps?: Step[] }).steps ?? [];
 
 const RETRIES = "Give a refused download minutes to recover";
 const setsUpGradle = (step: Step) => step.uses?.startsWith("gradle/actions/setup-gradle@") ?? false;
-// A build in the job's own steps, or the emulator journeys' script, which runs connectedDebugAndroidTest.
+// A build in the job's own steps, the emulator journeys' script, which runs connectedDebugAndroidTest, or the release
+// launch check's, which runs bundletool through Gradle.
 const runsGradle = (step: Step) =>
   `${step.run ?? ""} ${String(step.with?.script ?? "")}`.match(
-    /\.\/gradlew|android-journeys\.ts/,
+    /\.\/gradlew|android-journeys\.ts|android-release-launch\.ts/,
   ) !== null;
 
 /**
@@ -200,6 +201,9 @@ describe("the Android check's caches", () => {
           resolve: { result: "success", outputs: { mode, source_commit: SHA } },
           lane: { result: "success" },
           request: dealt,
+          build: { result: "success" },
+          bundle: { result: "success" },
+          launch: { result: "success" },
         },
       });
     const jobs = [
@@ -215,7 +219,7 @@ describe("the Android check's caches", () => {
       ...runJobs("android.yml", {
         github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
         inputs: { affected: true },
-        needs: { request: dealt },
+        needs: { request: dealt, build: { result: "success" } },
       }),
       ...release("upload"),
       ...release("closed"),
@@ -224,10 +228,16 @@ describe("the Android check's caches", () => {
       "Main push · Fill the Android Gradle cache / Main push · Android build, JVM tests and pictures (Linux)",
       "Merge batch · Android build, JVM tests and pictures (Linux)",
       "Manual request · Android build, JVM tests and pictures (Linux)",
+      "Manual request · Release bundle launch / Manual request · Build the release bundle (Linux)",
+      "Manual request · Release bundle launch / Manual request · Launch the release bundle (emulator)",
       "Manual request · Android journeys (emulator; job 1/1)",
       "Requested Play upload · Android checks / Requested Play upload · Android build, JVM tests and pictures (Linux)",
+      "Requested Play upload · Android checks / Requested Play upload · Release bundle launch / Requested Play upload · Build the release bundle (Linux)",
+      "Requested Play upload · Android checks / Requested Play upload · Release bundle launch / Requested Play upload · Launch the release bundle (emulator)",
       "Requested Play upload · Android checks / Requested Play upload · Android journeys (emulator; job 1/1)",
-      "Requested Play upload · Build, sign and upload the bundle",
+      "Requested Play upload · Build and sign the bundle",
+      "Requested Play upload · Release bundle launch / Requested Play upload · Launch the release bundle (emulator)",
+      "Requested Play upload · Upload the bundle to Play's internal track",
       "Requested Play move · Play listing pictures / Requested Play move · Build the Play picture app",
       "Requested Play move · Publish the listing and move the build",
     ]);
@@ -586,7 +596,15 @@ describe("the Android check's caches", () => {
       },
     });
     expect(batch.flatMap((job) => writes(job))).toEqual([false, false, false]);
-    expect(request.flatMap((job) => writes(job))).toEqual([false, false, false, false, false]);
+    expect(request.flatMap((job) => writes(job))).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
     expect(batch.flatMap((job) => rerunsTests(job, false))).toEqual([false]);
     // A batch runs no journey and a request's own emulator job fetches what it reads, so neither fetches it twice.
     expect(batch.flatMap((job) => fetchesJourneyInputs(job, "success"))).toEqual([false]);
@@ -629,9 +647,26 @@ describe("the Android check's caches", () => {
       inputs: { journeys: true },
       needs: { request: dealt },
     });
-    // Each runs the build job, with its setup and framework save, and one emulator job.
-    expect(release.flatMap((job) => writes(job))).toEqual([false, false, false, false, false]);
-    expect(request.flatMap((job) => writes(job))).toEqual([false, false, false, false, false]);
+    // Each runs the build job, with its setup and framework save, the release bundle's build and launch, and one
+    // emulator job.
+    expect(release.flatMap((job) => writes(job))).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    expect(request.flatMap((job) => writes(job))).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
     expect([...release, ...request].flatMap((job) => rerunsTests(job, false))).toEqual([
       false,
       false,

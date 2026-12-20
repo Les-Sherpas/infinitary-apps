@@ -15,6 +15,7 @@ import {
 } from "../scripts/android-release.ts";
 import { isPseudoLanguage } from "../src/shared/i18n/languages";
 import { CATALOG_LANGUAGES } from "../src/shared/i18n/messages.generated";
+import { runJobNames } from "./helpers/ciJobNames";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // Part android-release of the approved Android plan (docs/android.md, "Releases on Google Play"): only a dispatch on
@@ -368,21 +369,75 @@ describe("android-release.yml", () => {
       .map(([id, job]) => [id, job.environment]);
     expect(holding).toEqual([
       ["bundle", "android-release"],
+      ["upload", "android-release"],
       ["internal", "android-release"],
       ["move", "android-release"],
     ]);
   });
 
   // Re-run failed jobs keeps the resolve job's outputs and never runs it again, so the bundle job must refuse
-  // a rerun itself before the upload key exists.
-  it("refuses an upload rerun inside the bundle job before the upload key is laid out", () => {
-    const steps = jobs.bundle?.steps ?? [];
+  // a rerun itself before the upload key exists, and the upload job, which a rerun of a failed launch reruns, before
+  // it reads Play's credentials.
+  it.each([
+    ["bundle", "ANDROID_UPLOAD_KEYSTORE"],
+    ["upload", "PLAY_SERVICE_ACCOUNT_JSON"],
+  ])("refuses an upload rerun inside the %s job before it reads %s", (id, secret) => {
+    const steps = jobs[id]?.steps ?? [];
     const refusal = steps.findIndex((step) => /android-release\.ts resolve\b/.test(step.run ?? ""));
-    const key = steps.findIndex((step) =>
-      /secrets\.ANDROID_UPLOAD_KEYSTORE/.test(JSON.stringify(step)),
+    const reads = steps.findIndex((step) =>
+      new RegExp(`secrets\\.${secret}\\b`).test(JSON.stringify(step)),
     );
     expect(refusal).toBeGreaterThanOrEqual(0);
-    expect(key).toBeGreaterThan(refusal);
+    expect(reads).toBeGreaterThan(refusal);
+  });
+
+  // The release launch check runs on the bundle Play gets, and the upload waits for it (docs/android.md, "Releases on
+  // Google Play"; the release review of build 15, which died at its start on every phone).
+  it("uploads only after the launch check passed on the same kept bundle, in a launch job that holds no secret", () => {
+    const shown = (launch: string) =>
+      runJobNames("android-release.yml", {
+        github: { event_name: "workflow_dispatch", ref: "refs/heads/main" },
+        inputs: { version: "0.2.2", move: "none", hand_upload: false },
+        needs: {
+          resolve: {
+            result: "success",
+            outputs: {
+              mode: "upload",
+              version: "0.2.2",
+              version_code: "16",
+              source_commit: dispatch.GITHUB_SHA,
+            },
+          },
+          lane: { result: "success" },
+          bundle: { result: "success" },
+          launch: { result: launch },
+        },
+      });
+    const upload = "Requested Play upload · Upload the bundle to Play's internal track";
+    expect(shown("success")).toContain(
+      "Requested Play upload · Release bundle launch / Requested Play upload · Launch the release bundle (emulator)",
+    );
+    expect(shown("success")).not.toContain(
+      "Requested Play upload · Release bundle launch / Requested Play upload · Build the release bundle (Linux)",
+    );
+    expect(shown("success")).toContain(upload);
+    expect(shown("failure")).not.toContain(upload);
+
+    type Step = { uses?: string; with?: Record<string, string>; run?: string };
+    const all = jobs as Record<string, { with?: Record<string, string>; steps?: Step[] }>;
+    const kept = all.bundle?.steps?.find((step) =>
+      step.uses?.startsWith("actions/upload-artifact@"),
+    )?.with?.name;
+    const fetched = all.upload?.steps?.find((step) =>
+      step.uses?.startsWith("actions/download-artifact@"),
+    )?.with;
+    expect(kept).toMatch(/^android-bundle-/);
+    expect(all.launch?.with?.bundle).toBe(kept);
+    expect(fetched?.name).toBe(kept);
+    expect(
+      all.upload?.steps?.find((step) => /publishReleaseBundle/.test(step.run ?? ""))?.run,
+    ).toContain(`--artifact-dir ${fetched?.path?.replace(/^android\//, "")}`);
+    expect(JSON.stringify(all.launch)).not.toMatch(/secrets\./);
   });
 
   it("lets only the tag job's token write", () => {
