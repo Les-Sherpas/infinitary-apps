@@ -689,6 +689,28 @@ export class TaskPlacement {
     })();
   }
 
+  /**
+   * The person at the computer Automatic chose said Not now to the task's
+   * start (docs/managed-policy.md, "A yes on this computer"): the choice
+   * and the computer it wrote go together, so the next start compares the
+   * computers again rather than waiting bound to one it leaves out. Only
+   * the order presented goes, and never from a task that holds a branch or
+   * a conversation, which stays where it started.
+   */
+  clearPlacement(id: string, orderId: string): void {
+    this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      if (
+        !record?.placement ||
+        record.placement.snapshot.orderId !== orderId ||
+        record.branch ||
+        record.sessionFile
+      )
+        return;
+      this.writer.patch(id, { placement: null, deviceId: null, updatedAt: this.writer.now() });
+    })();
+  }
+
   /** Bind a computer before its first turn; a committed Automatic choice stays fixed. */
   setDevice(id: string, deviceId: string | null): void {
     this.writer.write(() => {

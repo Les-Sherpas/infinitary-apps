@@ -1507,7 +1507,7 @@ A part that starts on an earlier part's approved version (`TaskGraph.approvedBas
 `AutomaticPlacement` refuses every other computer that runs work (`approvedBaseReaders`, read inside `commitPlacement` like the basis), whatever its room or the decision model's pick, and the decision model is never offered one.
 While none of those can take the part, out of reach or full, it waits in line with the ordinary wait words, and each refused computer reads "the task can start only on another computer"; once the earlier part merges, no approved version holds it and Automatic compares every computer again.
 A queued task's first start from the ready sweep waits for the first mate's go before any placement (`docs/task-graph.md`, "A queued task's go"); a standing direction about which computer runs work, or when, reaches an Automatic task through the computer question, so while Automatic reads the hours (`readsHours`) the first mate names a computer in `update_task runs_on` only when the captain names one for that task.
-A task's first committed computer wins over every later project edit, including a committed home selection represented by null.
+A task's first committed computer wins over every later project edit, including a committed home selection represented by null, until the person at that computer says Not now to its start (below).
 If routing names no model for the home, it can still qualify when its local runtime serves a default model of its own.
 It ranks after every computer whose routing names a model, and it needs room like any other.
 Chosen, it takes that existing unrouted home start without a commitment, since a commitment names its model, so it reserves no pending demand.
@@ -1558,6 +1558,8 @@ A missing preparation reply keeps the reservation and computer across retries an
 The helper journals `preparation-unknown` before starting preparation; it returns `preparation-failed` only when its first attempt has demonstrably ended.
 A failed replay after restart keeps the same order uncertain rather than treating a second failure as proof that the first attempt ended.
 A proven failed attempt may reserve a new order on the same computer, never choose another computer.
+The one exception is a start the person at the chosen computer refused with Not now (`docs/managed-policy.md`, "A yes on this computer"), whose commitment and computer are cleared in one write (`TaskService.placement.clearPlacement`), even after its preparation began: Automatic leaves that computer out of the task's comparisons while this run lasts (`AutomaticPlacement.refusedThere`), so the task's next start compares the others and may start on one, rather than waiting bound to a computer it no longer compares.
+A working copy that start made there before its conversation was refused goes by the leftover rule (above, "Leftovers"), since the record no longer names that computer.
 Otherwise the task owner releases pending demand only after proven failed or completed preparation, cleanup, or a sample begun after running was witnessed again.
 `AutomaticPlacement` takes that witness just before the shared feed asks for every reading (`ComputerResourceFeed.onSample`), as well as while it compares computers.
 A witness at the same moment a sample begins counts for that sample, and a sample's start is the receiver's own record of when it asked for that reading (`ComputerResourceFeed.sampledAt`), never rebuilt from the reading's age and a second clock read.
@@ -1628,7 +1630,7 @@ Task Details show the chosen computer and a brief reason, or a waiting task's wa
 A computer refused for an inherited system or chip reads what it runs and what the task was held to, such as "Mac mini: Intel, while this task was held to Apple silicon, inherited from this computer."
 Settings, Devices names each computer's chip on its row, from what it said at pairing (`chipWords`, `src/shared/deviceNames.ts`).
 `TaskDetail.placement` carries the bounded snapshot.
-`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention.
+`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention, until a Not now clears the commitment (above).
 Live resource refreshes still write no task, database or panel-store history.
 No live migration, automatic sign-ins, enforcement, GPU admission or continuous history is introduced.
 
