@@ -2,7 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildSharePage } from "../../scripts/build-share-page.ts";
 import { openModuleRunner, REPO_ROOT } from "../../scripts/moduleRunner.ts";
-import { SHARE_TEST, startShareServers } from "./server";
+import {
+  SHARE_PORTS_VARIABLE,
+  type ShareAddresses,
+  shareAddresses,
+  startShareServers,
+} from "./server";
 
 /** Where the setup leaves the built page and the cards' envelopes for the tests to read. */
 export const SHARE_TEST_DIR = join(REPO_ROOT, "out/share-page-test");
@@ -16,20 +21,33 @@ export type FixtureCard = {
 };
 
 /**
- * Builds the page for the test addresses, makes each saved card's envelope as the app makes one when it shares a card
- * (its saved facts worded, its markup and the card stylesheet as the window draws them), and serves the page.
+ * Starts the servers on ports the system picks, builds the page for their addresses, makes each saved card's envelope
+ * as the app makes one when it shares a card (its saved facts worded, its markup and the card stylesheet as the window
+ * draws them), and hands the ports to the test processes, which Playwright starts with this process's environment.
  * `SHARE_SERVICE` names the share service itself (a local `wrangler dev`) for the tests to run against instead of the
  * stand-in.
  */
 export default async function setup(): Promise<() => Promise<void>> {
   const bundle = join(SHARE_TEST_DIR, "page");
   mkdirSync(SHARE_TEST_DIR, { recursive: true });
+  const servers = await startShareServers(bundle, process.env.SHARE_SERVICE);
+  try {
+    await prepare(bundle, shareAddresses(servers.ports));
+  } catch (error) {
+    await servers.close();
+    throw error;
+  }
+  process.env[SHARE_PORTS_VARIABLE] = JSON.stringify(servers.ports);
+  return () => servers.close();
+}
+
+async function prepare(bundle: string, addresses: ShareAddresses): Promise<void> {
   await buildSharePage({
     out: bundle,
-    pageOrigin: SHARE_TEST.page,
-    frameOrigin: SHARE_TEST.frame,
+    pageOrigin: addresses.page,
+    frameOrigin: addresses.frame,
     service: "",
-    turnstileScript: SHARE_TEST.turnstileScript,
+    turnstileScript: addresses.turnstileScript,
     turnstileSite: "stand-in-site",
   });
   const cards = JSON.parse(
@@ -64,6 +82,4 @@ export default async function setup(): Promise<() => Promise<void>> {
   } finally {
     await runner.close();
   }
-  const servers = await startShareServers(bundle, process.env.SHARE_SERVICE);
-  return () => servers.close();
 }
