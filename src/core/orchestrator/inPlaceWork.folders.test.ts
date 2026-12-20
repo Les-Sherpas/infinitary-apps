@@ -487,6 +487,60 @@ describe("a project kept only on this computer (#1854, #1978, real git)", {
     expect(await git(h.folder, ["remote"])).toBe("");
     await h.supervisor.disposeAll();
   });
+
+  // INF-15361: the repair a missing folder files compared the folder, once
+  // back, with origin's branch, which such a folder never has, so it stayed
+  // open, and its brief and closing line spoke of where the project lives.
+  it("a repair for its missing folder asks for no clone or remote, and closes once the folder is back clean on its branch", async () => {
+    const h = await localOnly();
+    seedTask(h.tasks, {
+      id: "second01",
+      title: "Write the second note",
+      status: "queued",
+      repoId: h.repo.id,
+    });
+    // The folder sits on a drive that is not connected.
+    const away = join(scratchDir("infinitary-unplugged-"), "notes");
+    renameSync(h.folder, away);
+
+    await h.supervisor.starts.dispatchQueuedTask("second01");
+    const [repair] = h.repairs();
+    if (!repair) throw new Error("no repair task was filed");
+    expect(repair.shape?.in_place).toMatchObject({ cause: "missing", noticed: "start" });
+
+    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    const brief = h.crewmate.promptCalls[0] ?? "";
+    expect(brief).toContain(`Goal: bring back the folder of notes at ${h.folder}`);
+    expect(brief).toContain(
+      `This project is kept only on this computer, so there is nothing to clone it from: never create, initialize or clone a folder at ${h.folder}, and add no remote.`,
+    );
+    expect(brief).not.toContain("where the project lives, as last read");
+    expect(brief).not.toContain("level with");
+    expect(brief).not.toContain("clone it again");
+    h.crewmate.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"), REAL_GIT_WAIT);
+
+    await h.supervisor.inPlaceWork.closeCurrentFolders();
+    expect(h.tasks.get(repair.id)?.status).toBe("active");
+
+    // The drive is connected again, with a stray edit in the folder.
+    writeFileSync(join(away, "draft.md"), "the captain's draft\n");
+    renameSync(away, h.folder);
+    await h.supervisor.inPlaceWork.closeCurrentFolders();
+    expect(h.tasks.get(repair.id)?.status).toBe("active");
+
+    rmSync(join(h.folder, "draft.md"));
+    await h.supervisor.inPlaceWork.closeCurrentFolders();
+    expect(h.tasks.get(repair.id)).toMatchObject({ status: "done", closedReason: "finished" });
+    expect(h.tasks.timeline(repair.id)).toContainEqual(
+      expect.objectContaining({
+        text: "The project's folder is back: on main, with no uncommitted edits.",
+        feed: true,
+      }),
+    );
+    expect(await git(h.folder, ["remote"])).toBe("");
+    await h.supervisor.disposeAll();
+  });
 });
 
 /**

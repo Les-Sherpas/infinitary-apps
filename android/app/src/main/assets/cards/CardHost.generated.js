@@ -81289,6 +81289,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${who}Project ${name} · created`;
   }
+  function feedProjectFolderBack(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاد مجلد المشروع: على الفرع ${branch}، بلا تعديلات غير مودَعة.`;
+      case "de":
+        return `Der Ordner des Projekts ist wieder da: auf ${branch}, ohne nicht übernommene Änderungen.`;
+      case "es":
+        return `La carpeta del proyecto volvió: en ${branch}, sin cambios sin confirmar.`;
+      case "fr":
+        return `Le dossier du projet est de retour : sur ${branch}, sans modifications non validées.`;
+      case "ja":
+        return `プロジェクトのフォルダが戻りました。${branch} にあり、未コミットの変更はありません。`;
+      case "ko":
+        return `프로젝트 폴더가 돌아왔어요. ${branch} 분기에 있고, 커밋하지 않은 변경이 없어요.`;
+      case "pl":
+        return `Folder projektu wrócił: na gałęzi ${branch}, bez zmian niezapisanych w commicie.`;
+      case "pt-BR":
+        return `A pasta do projeto voltou: no branch ${branch}, sem alterações não confirmadas.`;
+      case "ru":
+        return `Папка проекта вернулась: на ветке ${branch}, без незафиксированных правок.`;
+      case "vi":
+        return `Thư mục của dự án đã trở lại: trên nhánh ${branch}, không có thay đổi chưa commit.`;
+      case "zh-Hans":
+        return `项目的文件夹已恢复：位于 ${branch} 分支，没有未提交的改动。`;
+      case "zh-Hant":
+        return `專案的資料夾已恢復：位於 ${branch} 分支，沒有未提交的變更。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ'š ƒöļðéŕ îš ƀáçķ: öñ ${branch}, ŵîţĥ ñö ûñçöɱɱîţţéð éðîţš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project's folder is back: on ‬${branch}‮, with no uncommitted edits.‬`;
+    }
+    return `The project's folder is back: on ${branch}, with no uncommitted edits.`;
+  }
+  function feedProjectFolderUpToDate(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد المشروع محدَّث: على الفرع ${branch}، بلا تعديلات غير مودَعة.`;
+      case "de":
+        return `Der Ordner des Projekts ist aktuell: auf ${branch}, ohne nicht übernommene Änderungen.`;
+      case "es":
+        return `La carpeta del proyecto está al día: en ${branch}, sin cambios sin confirmar.`;
+      case "fr":
+        return `Le dossier du projet est à jour : sur ${branch}, sans modifications non validées.`;
+      case "ja":
+        return `プロジェクトのフォルダは最新です。${branch} にあり、未コミットの変更はありません。`;
+      case "ko":
+        return `프로젝트 폴더가 최신 상태예요. ${branch} 분기에 있고, 커밋하지 않은 변경이 없어요.`;
+      case "pl":
+        return `Folder projektu jest aktualny: na gałęzi ${branch}, bez zmian niezapisanych w commicie.`;
+      case "pt-BR":
+        return `A pasta do projeto está atualizada: no branch ${branch}, sem alterações não confirmadas.`;
+      case "ru":
+        return `Папка проекта актуальна: на ветке ${branch}, без незафиксированных правок.`;
+      case "vi":
+        return `Thư mục của dự án đã được cập nhật: trên nhánh ${branch}, không có thay đổi chưa commit.`;
+      case "zh-Hans":
+        return `项目的文件夹已是最新：位于 ${branch} 分支，没有未提交的改动。`;
+      case "zh-Hant":
+        return `專案的資料夾已是最新：位於 ${branch} 分支，沒有未提交的變更。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ'š ƒöļðéŕ îš ûþ ţö ðáţé: öñ ${branch}, ŵîţĥ ñö ûñçöɱɱîţţéð éðîţš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project's folder is up to date: on ‬${branch}‮, with no uncommitted edits.‬`;
+    }
+    return `The project's folder is up to date: on ${branch}, with no uncommitted edits.`;
+  }
   function feedProjectLinked(input2) {
     const name = input2.name;
     const who = input2.who;
@@ -263833,6 +263901,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedProgramPartsStopped,
     feedProjectCloned,
     feedProjectCreated,
+    feedProjectFolderBack,
+    feedProjectFolderUpToDate,
     feedProjectLinked,
     feedProjectRemoved,
     feedProjectRepositoryAdded,
@@ -270915,6 +270985,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedProgramPartsStopped": ["done", "stopped", "title", "total"],
     "feedProjectCloned": ["name", "who"],
     "feedProjectCreated": ["name", "who"],
+    "feedProjectFolderBack": ["branch"],
+    "feedProjectFolderUpToDate": ["branch"],
     "feedProjectLinked": ["name", "who"],
     "feedProjectRemoved": ["name", "who"],
     "feedProjectRepositoryAdded": ["name", "project", "who"],

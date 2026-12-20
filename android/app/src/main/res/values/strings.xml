@@ -2483,6 +2483,8 @@
     <string name="feedProgramPartsStopped">%1$s/%4$s parts done · %2$s stopped · %3$s</string>
     <string name="feedProjectCloned">%2$sProject %1$s · cloned</string>
     <string name="feedProjectCreated">%2$sProject %1$s · created</string>
+    <string name="feedProjectFolderBack">The project\'s folder is back: on %1$s, with no uncommitted edits.</string>
+    <string name="feedProjectFolderUpToDate">The project\'s folder is up to date: on %1$s, with no uncommitted edits.</string>
     <string name="feedProjectLinked">%2$sProject %1$s · linked</string>
     <string name="feedProjectRemoved">%2$sProject %1$s · removed</string>
     <string name="feedProjectRepositoryAdded">%3$sProject %2$s · added %1$s</string>

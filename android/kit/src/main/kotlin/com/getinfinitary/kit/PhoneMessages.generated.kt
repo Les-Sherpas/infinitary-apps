@@ -2218,6 +2218,8 @@ object PhoneMessages {
     fun `feedProgramPartsStopped`(`done`: String, `stopped`: String, `title`: String, `total`: String): String = PhoneWords.format("feedProgramPartsStopped", listOf(`done`, `stopped`, `title`, `total`))
     fun `feedProjectCloned`(`name`: String, `who`: String): String = PhoneWords.format("feedProjectCloned", listOf(`name`, `who`))
     fun `feedProjectCreated`(`name`: String, `who`: String): String = PhoneWords.format("feedProjectCreated", listOf(`name`, `who`))
+    fun `feedProjectFolderBack`(`branch`: String): String = PhoneWords.format("feedProjectFolderBack", listOf(`branch`))
+    fun `feedProjectFolderUpToDate`(`branch`: String): String = PhoneWords.format("feedProjectFolderUpToDate", listOf(`branch`))
     fun `feedProjectLinked`(`name`: String, `who`: String): String = PhoneWords.format("feedProjectLinked", listOf(`name`, `who`))
     fun `feedProjectRemoved`(`name`: String, `who`: String): String = PhoneWords.format("feedProjectRemoved", listOf(`name`, `who`))
     fun `feedProjectRepositoryAdded`(`name`: String, `project`: String, `who`: String): String = PhoneWords.format("feedProjectRepositoryAdded", listOf(`name`, `project`, `who`))

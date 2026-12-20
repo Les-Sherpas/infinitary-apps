@@ -141,6 +141,8 @@
   "feedProgramPartsStopped": "{done}/{total} phần xong · {stopped} đã dừng · {title}",
   "feedProjectCloned": "{who}Dự án {name} · đã clone",
   "feedProjectCreated": "{who}Dự án {name} · đã tạo",
+  "feedProjectFolderBack": "Thư mục của dự án đã trở lại: trên nhánh {branch}, không có thay đổi chưa commit.",
+  "feedProjectFolderUpToDate": "Thư mục của dự án đã được cập nhật: trên nhánh {branch}, không có thay đổi chưa commit.",
   "feedProjectLinked": "{who}Dự án {name} · đã liên kết",
   "feedProjectRemoved": "{who}Dự án {name} · đã gỡ bỏ",
   "feedProjectRepositoryAdded": "{who}Dự án {project} · đã thêm {name}",

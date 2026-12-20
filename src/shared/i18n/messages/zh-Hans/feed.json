@@ -141,6 +141,8 @@
   "feedProgramPartsStopped": "已完成 {done}/{total} 个部分 · {stopped} 个已停止 · {title}",
   "feedProjectCloned": "{who}项目 {name} · 已克隆",
   "feedProjectCreated": "{who}项目 {name} · 已创建",
+  "feedProjectFolderBack": "项目的文件夹已恢复：位于 {branch} 分支，没有未提交的改动。",
+  "feedProjectFolderUpToDate": "项目的文件夹已是最新：位于 {branch} 分支，没有未提交的改动。",
   "feedProjectLinked": "{who}项目 {name} · 已关联",
   "feedProjectRemoved": "{who}项目 {name} · 已移除",
   "feedProjectRepositoryAdded": "{who}项目 {project} · 已添加 {name}",

@@ -144,6 +144,8 @@
   "feedProgramPartsStopped": "{done}/{total} Teile erledigt · {stopped} gestoppt · {title}",
   "feedProjectCloned": "{who}Projekt {name} · geklont",
   "feedProjectCreated": "{who}Projekt {name} · erstellt",
+  "feedProjectFolderBack": "Der Ordner des Projekts ist wieder da: auf {branch}, ohne nicht übernommene Änderungen.",
+  "feedProjectFolderUpToDate": "Der Ordner des Projekts ist aktuell: auf {branch}, ohne nicht übernommene Änderungen.",
   "feedProjectLinked": "{who}Projekt {name} · verknüpft",
   "feedProjectRemoved": "{who}Projekt {name} · entfernt",
   "feedProjectRepositoryAdded": "{who}Projekt {project} · {name} hinzugefügt",

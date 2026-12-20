@@ -150,6 +150,8 @@
   "feedProgramPartsStopped": "Ukończone części: {done}/{total} · zatrzymane: {stopped} · {title}",
   "feedProjectCloned": "{who}Projekt {name} · sklonowano",
   "feedProjectCreated": "{who}Projekt {name} · utworzono",
+  "feedProjectFolderBack": "Folder projektu wrócił: na gałęzi {branch}, bez zmian niezapisanych w commicie.",
+  "feedProjectFolderUpToDate": "Folder projektu jest aktualny: na gałęzi {branch}, bez zmian niezapisanych w commicie.",
   "feedProjectLinked": "{who}Projekt {name} · połączono",
   "feedProjectRemoved": "{who}Projekt {name} · usunięto",
   "feedProjectRepositoryAdded": "{who}Projekt {project} · dodano repozytorium {name}",
