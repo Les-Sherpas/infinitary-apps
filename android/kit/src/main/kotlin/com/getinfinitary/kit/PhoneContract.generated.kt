@@ -40,6 +40,7 @@ object PhoneContract {
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateChecks = "home-update-check"
+    val googlePlayPage: String? = null
     const val homeUpdateFolded = 17
     const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623

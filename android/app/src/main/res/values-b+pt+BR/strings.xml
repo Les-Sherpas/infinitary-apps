@@ -4130,13 +4130,16 @@
     <string name="phoneJoinNearbyScanLabel">Ler o código em %1$s</string>
     <string name="phoneJoinNeedsComputer">Este app funciona com o Infinitary no seu computador.</string>
     <string name="phoneJoinNoCamera">Este dispositivo não tem câmera disponível. Cole o link do seu computador.</string>
+    <string name="phoneJoinPasteAppLink">Este link serve para baixar o app. Para conectar, clique em Já tenho o app no seu computador e depois copie o link em Conectar.</string>
     <string name="phoneJoinPasteField">Link do seu computador</string>
     <string name="phoneJoinPasteHelp">No seu computador, abra Ajustes → Dispositivos → Um celular e copie o link.</string>
     <string name="phoneJoinPasteLine">Copie o link em Um celular, em Dispositivos, e cole-o aqui.</string>
     <string name="phoneJoinPasteTitle">Colar o link</string>
     <string name="phoneJoinRemovedLine">Este dispositivo não mostra mais o seu computador. Crie um novo link em Dispositivos no seu computador para se conectar de novo.</string>
     <string name="phoneJoinRemovedTitle">Removido do seu computador</string>
+    <string name="phoneJoinScanAppCode">Este código serve para baixar o app. Para conectar, clique em Já tenho o app no seu computador e depois leia o código em Conectar.</string>
     <string name="phoneJoinScanLine">Aponte a câmera para o código em Um celular, em Dispositivos.</string>
+    <string name="phoneJoinScanOtherCode">Este código não conecta a um computador. Aponte a câmera para o código em Um celular, em Dispositivos.</string>
     <string name="phoneJoinScanTitle">Ler o código</string>
     <string name="phoneJoinUnavailable">Seu computador está fora de alcance. Verifique se o Infinitary está aberto e se os dois dispositivos estão na mesma rede.</string>
     <string name="phoneJoinUnconfirmed">Não foi possível confirmar a alteração. Verifique seu computador antes de enviá-la de novo.</string>

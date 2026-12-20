@@ -72,6 +72,7 @@ import SwiftUI
 struct PhoneView: View {
     @Bindable var model: PhoneModel
     @State private var scanning = false
+    @State private var scanSeen: JoinText?
     @State private var pasting = false
     @State private var addressing = false
     @State private var linkText = ""
@@ -191,10 +192,12 @@ struct PhoneView: View {
             }) { item in
                 TailscaleSafariSheet(url: item.url)
             }
-            .sheet(isPresented: $scanning) {
+            .sheet(isPresented: $scanning, onDismiss: { scanSeen = nil }) {
                 NavigationStack {
                     CodeScanner(scanned: { value in scanning = false; model.propose(value) },
+                                seen: { scanSeen = $0 },
                                 failed: { words in scanning = false; model.problem = words })
+                        .overlay(alignment: .bottom) { ScanSeenLine(seen: scanSeen) }
                         .phoneTitle(PhoneMessages.phoneJoinScanTitle())
                         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(PhoneMessages.phoneCommonCancel()) { scanning = false } } }
                 }

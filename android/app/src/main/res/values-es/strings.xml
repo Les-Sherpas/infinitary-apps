@@ -4130,13 +4130,16 @@
     <string name="phoneJoinNearbyScanLabel">Escanear el código en %1$s</string>
     <string name="phoneJoinNeedsComputer">Esta app funciona con Infinitary en tu computadora.</string>
     <string name="phoneJoinNoCamera">Este dispositivo no tiene ninguna cámara disponible. Pega el enlace de tu computadora.</string>
+    <string name="phoneJoinPasteAppLink">Este enlace sirve para obtener la app. Para unirte, pulsa Ya tengo la app en tu computadora y luego copia el enlace que aparece en Unirse.</string>
     <string name="phoneJoinPasteField">Enlace de tu computadora</string>
     <string name="phoneJoinPasteHelp">En tu computadora, abre Configuración → Dispositivos → Un teléfono y copia su enlace.</string>
     <string name="phoneJoinPasteLine">Copia el enlace que aparece en Un teléfono, en Dispositivos, y pégalo aquí.</string>
     <string name="phoneJoinPasteTitle">Pega su enlace</string>
     <string name="phoneJoinRemovedLine">Este dispositivo ya no muestra tu computadora. Crea un enlace nuevo en Dispositivos en tu computadora para volver a unirte.</string>
     <string name="phoneJoinRemovedTitle">Quitado de tu computadora</string>
+    <string name="phoneJoinScanAppCode">Este código sirve para obtener la app. Para unirte, pulsa Ya tengo la app en tu computadora y luego escanea el código que aparece en Unirse.</string>
     <string name="phoneJoinScanLine">Apunta la cámara al código que aparece en Un teléfono, en Dispositivos.</string>
+    <string name="phoneJoinScanOtherCode">Este código no sirve para unirte a una computadora. Apunta la cámara al código que aparece en Un teléfono, en Dispositivos.</string>
     <string name="phoneJoinScanTitle">Escanea el código</string>
     <string name="phoneJoinUnavailable">Tu computadora está fuera de alcance. Comprueba que Infinitary esté abierto y que ambos dispositivos compartan una red.</string>
     <string name="phoneJoinUnconfirmed">No se pudo confirmar el cambio. Revisa tu computadora antes de volver a enviarlo.</string>

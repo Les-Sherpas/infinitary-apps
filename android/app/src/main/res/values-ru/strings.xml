@@ -4264,13 +4264,16 @@
     <string name="phoneJoinNearbyScanLabel">Сканировать код на компьютере %1$s</string>
     <string name="phoneJoinNeedsComputer">Это приложение работает вместе с Infinitary на вашем компьютере.</string>
     <string name="phoneJoinNoCamera">На этом устройстве нет доступной камеры. Вместо этого вставьте ссылку с вашего компьютера.</string>
+    <string name="phoneJoinPasteAppLink">Эта ссылка нужна, чтобы установить приложение. Чтобы подключиться, нажмите «Приложение уже установлено» на компьютере, затем скопируйте ссылку в пункте «Подключиться».</string>
     <string name="phoneJoinPasteField">Ссылка с вашего компьютера</string>
     <string name="phoneJoinPasteHelp">На компьютере откройте Настройки → Устройства → Телефон и скопируйте ссылку.</string>
     <string name="phoneJoinPasteLine">Скопируйте ссылку в пункте «Телефон» раздела «Устройства» и вставьте её сюда.</string>
     <string name="phoneJoinPasteTitle">Вставить ссылку</string>
     <string name="phoneJoinRemovedLine">Это устройство больше не показывает ваш компьютер. Чтобы подключиться снова, создайте новую ссылку в разделе «Устройства» на компьютере.</string>
     <string name="phoneJoinRemovedTitle">Удалено с вашего компьютера</string>
+    <string name="phoneJoinScanAppCode">Этот код нужен, чтобы установить приложение. Чтобы подключиться, нажмите «Приложение уже установлено» на компьютере, затем отсканируйте код в пункте «Подключиться».</string>
     <string name="phoneJoinScanLine">Наведите камеру на код в пункте «Телефон» раздела «Устройства».</string>
+    <string name="phoneJoinScanOtherCode">Этот код не подключает к компьютеру. Наведите камеру на код в пункте «Телефон» раздела «Устройства».</string>
     <string name="phoneJoinScanTitle">Сканировать код</string>
     <string name="phoneJoinUnavailable">Ваш компьютер вне досягаемости. Убедитесь, что приложение Infinitary открыто и оба устройства в одной сети.</string>
     <string name="phoneJoinUnconfirmed">Не удалось подтвердить изменение. Проверьте компьютер, прежде чем отправлять снова.</string>

@@ -3596,13 +3596,16 @@ public enum PhoneMessages {
     public static func `phoneJoinNearbyScanLabel`(`computer`: String) -> String { PhoneWords.format("phoneJoinNearbyScanLabel", [`computer`]) }
     public static func `phoneJoinNeedsComputer`() -> String { PhoneWords.format("phoneJoinNeedsComputer", []) }
     public static func `phoneJoinNoCamera`() -> String { PhoneWords.format("phoneJoinNoCamera", []) }
+    public static func `phoneJoinPasteAppLink`() -> String { PhoneWords.format("phoneJoinPasteAppLink", []) }
     public static func `phoneJoinPasteField`() -> String { PhoneWords.format("phoneJoinPasteField", []) }
     public static func `phoneJoinPasteHelp`() -> String { PhoneWords.format("phoneJoinPasteHelp", []) }
     public static func `phoneJoinPasteLine`() -> String { PhoneWords.format("phoneJoinPasteLine", []) }
     public static func `phoneJoinPasteTitle`() -> String { PhoneWords.format("phoneJoinPasteTitle", []) }
     public static func `phoneJoinRemovedLine`() -> String { PhoneWords.format("phoneJoinRemovedLine", []) }
     public static func `phoneJoinRemovedTitle`() -> String { PhoneWords.format("phoneJoinRemovedTitle", []) }
+    public static func `phoneJoinScanAppCode`() -> String { PhoneWords.format("phoneJoinScanAppCode", []) }
     public static func `phoneJoinScanLine`() -> String { PhoneWords.format("phoneJoinScanLine", []) }
+    public static func `phoneJoinScanOtherCode`() -> String { PhoneWords.format("phoneJoinScanOtherCode", []) }
     public static func `phoneJoinScanTitle`() -> String { PhoneWords.format("phoneJoinScanTitle", []) }
     public static func `phoneJoinUnavailable`() -> String { PhoneWords.format("phoneJoinUnavailable", []) }
     public static func `phoneJoinUnconfirmed`() -> String { PhoneWords.format("phoneJoinUnconfirmed", []) }
@@ -11988,13 +11991,16 @@ extension PhoneWords {
         "phoneJoinNearbyScanLabel": ["computer"],
         "phoneJoinNeedsComputer": [],
         "phoneJoinNoCamera": [],
+        "phoneJoinPasteAppLink": [],
         "phoneJoinPasteField": [],
         "phoneJoinPasteHelp": [],
         "phoneJoinPasteLine": [],
         "phoneJoinPasteTitle": [],
         "phoneJoinRemovedLine": [],
         "phoneJoinRemovedTitle": [],
+        "phoneJoinScanAppCode": [],
         "phoneJoinScanLine": [],
+        "phoneJoinScanOtherCode": [],
         "phoneJoinScanTitle": [],
         "phoneJoinUnavailable": [],
         "phoneJoinUnconfirmed": [],

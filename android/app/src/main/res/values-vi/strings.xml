@@ -3862,13 +3862,16 @@
     <string name="phoneJoinNearbyScanLabel">Quét mã trên %1$s</string>
     <string name="phoneJoinNeedsComputer">Ứng dụng này hoạt động cùng Infinitary trên máy tính của bạn.</string>
     <string name="phoneJoinNoCamera">Thiết bị này không có máy ảnh khả dụng. Hãy dán liên kết máy tính của bạn để thay thế.</string>
+    <string name="phoneJoinPasteAppLink">Liên kết này dùng để tải ứng dụng. Để tham gia, hãy nhấn Tôi đã có ứng dụng trên máy tính, rồi sao chép liên kết trong mục Tham gia.</string>
     <string name="phoneJoinPasteField">Liên kết máy tính của bạn</string>
     <string name="phoneJoinPasteHelp">Trên máy tính của bạn, mở Cài đặt → Thiết bị → Một điện thoại, rồi sao chép liên kết.</string>
     <string name="phoneJoinPasteLine">Sao chép liên kết trong mục Một điện thoại ở phần Thiết bị, rồi dán vào đây.</string>
     <string name="phoneJoinPasteTitle">Dán liên kết</string>
     <string name="phoneJoinRemovedLine">Thiết bị này không còn hiển thị máy tính của bạn nữa. Tạo liên kết mới trong mục Thiết bị trên máy tính để tham gia lại.</string>
     <string name="phoneJoinRemovedTitle">Đã gỡ khỏi máy tính của bạn</string>
+    <string name="phoneJoinScanAppCode">Mã này dùng để tải ứng dụng. Để tham gia, hãy nhấn Tôi đã có ứng dụng trên máy tính, rồi quét mã trong mục Tham gia.</string>
     <string name="phoneJoinScanLine">Hướng máy ảnh vào mã trong mục Một điện thoại ở phần Thiết bị.</string>
+    <string name="phoneJoinScanOtherCode">Mã này không dùng để tham gia máy tính. Hướng máy ảnh vào mã trong mục Một điện thoại ở phần Thiết bị.</string>
     <string name="phoneJoinScanTitle">Quét mã</string>
     <string name="phoneJoinUnavailable">Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.</string>
     <string name="phoneJoinUnconfirmed">Không thể xác nhận thay đổi. Hãy kiểm tra trên máy tính trước khi gửi lại.</string>

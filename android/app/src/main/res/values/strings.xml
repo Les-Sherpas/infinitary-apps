@@ -3996,13 +3996,16 @@
     <string name="phoneJoinNearbyScanLabel">Scan the code on %1$s</string>
     <string name="phoneJoinNeedsComputer">This app works with Infinitary on your computer.</string>
     <string name="phoneJoinNoCamera">This device has no camera available. Paste your computer’s link instead.</string>
+    <string name="phoneJoinPasteAppLink">This link gets the app. To join, press I have the app on your computer, then copy the link under Join.</string>
     <string name="phoneJoinPasteField">Your computer’s link</string>
     <string name="phoneJoinPasteHelp">On your computer, open Settings → Devices → A phone, then copy its link.</string>
     <string name="phoneJoinPasteLine">Copy the link under A phone in Devices, then paste it here.</string>
     <string name="phoneJoinPasteTitle">Paste its link</string>
     <string name="phoneJoinRemovedLine">This device no longer shows your computer. Make a new link in Devices on your computer to join again.</string>
     <string name="phoneJoinRemovedTitle">Removed from your computer</string>
+    <string name="phoneJoinScanAppCode">This code gets the app. To join, press I have the app on your computer, then scan the code under Join.</string>
     <string name="phoneJoinScanLine">Point your camera at the code under A phone in Devices.</string>
+    <string name="phoneJoinScanOtherCode">This code does not join a computer. Point your camera at the code under A phone in Devices.</string>
     <string name="phoneJoinScanTitle">Scan the code</string>
     <string name="phoneJoinUnavailable">Your computer is out of reach. Check that Infinitary is open and both devices share a network.</string>
     <string name="phoneJoinUnconfirmed">Could not confirm the change. Check your computer before sending it again.</string>
