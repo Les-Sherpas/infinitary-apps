@@ -1,9 +1,11 @@
 import { spawn } from "node:child_process";
-import { accessSync, constants } from "node:fs";
+import { accessSync, constants, readFileSync } from "node:fs";
 import type { Socket } from "node:net";
+import { availableParallelism, totalmem } from "node:os";
 import { delimiter, join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
+import { emptyCapacity } from "../src/core/placed/resourceCapacity.ts";
 import { LOAD_COMMAND } from "../src/shared/loadCommand.ts";
 import { PHONE_LANE_NEEDS } from "./phone-test-plan.ts";
 
@@ -112,18 +114,67 @@ const REPEATS_WORKER_MOST_MIB = 5632;
 
 /**
  * Worker count and load-line needs for `pnpm test:repeats`, which holds one place for every round: its workers as
- * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured.
+ * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured, but
+ * never more than `mostMib`, the most this computer's line gives one run (`oneRunMostMib`), since the line refuses a
+ * run that asks more as one that could never start. `measuredMib` names what such a round asks where it fits.
  */
 export function unitRepeatsNeeds(
   files: number,
   maxWorkers?: number,
-): { workers: number; needs: HeavyRunNeeds } {
+  mostMib = Number.POSITIVE_INFINITY,
+): { workers: number; needs: HeavyRunNeeds; measuredMib?: number } {
   const { workers } = vitestRunNeeds(files, maxWorkers);
   const doublings = Math.log2(Math.max(1, files / workers));
   const worker = Math.min(REPEATS_WORKER_MOST_MIB, REPEATS_WORKER_MIB + REPEATS_WORKER_DOUBLING_MIB * doublings);
   // Whole 256 MiB steps, so the line's words name a round figure.
   const memoryMib = Math.ceil((REPEATS_RUNNER_MIB + workers * worker) / 256) * 256;
-  return { workers, needs: { processors: workers, memoryMib } };
+  if (memoryMib <= mostMib) return { workers, needs: { processors: workers, memoryMib } };
+  return { workers, needs: { processors: workers, memoryMib: mostMib }, measuredMib: memoryMib };
+}
+
+const MIB = 1024 ** 2;
+
+function readOrNothing(path: string): string | undefined {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The lowest memory limit (`memory.max`) on Linux's control groups from the root down to this process's own, or
+ * undefined where there is none, as off Linux. Where task programs run in groups of their own, that is the crew
+ * slice's limit, the memory ceiling every task's programs share (`crewCeiling`, src/core/crewGroups.ts). Node's
+ * `process.constrainedMemory()` reads only the process's own group, a task's scope, which carries no limit.
+ */
+export function cgroupMemoryLimitBytes(read: (path: string) => string | undefined = readOrNothing): number | undefined {
+  const own = read("/proc/self/cgroup")
+    ?.split("\n")
+    .find((line) => line.startsWith("0::"))
+    ?.slice(3)
+    .trim();
+  if (!own) return undefined;
+  const parts = own.split("/").filter(Boolean);
+  let lowest: number | undefined;
+  for (let depth = 0; depth <= parts.length; depth++) {
+    // "max" where a group sets no limit, and no file at the root.
+    const limit = Number(read(join("/sys/fs/cgroup", ...parts.slice(0, depth), "memory.max"))?.trim());
+    if (Number.isFinite(limit) && limit > 0) lowest = Math.min(lowest ?? limit, limit);
+  }
+  return lowest;
+}
+
+/**
+ * The most memory this computer's load line gives one run, in whole 256 MiB steps below it: installed memory less the
+ * line's margin (`emptyCapacity`), and no more than a control group's limit above this process
+ * (`cgroupMemoryLimitBytes`), as the line keeps runs within the crew's ceiling (docs/heavy-runs.md, "Capacity and
+ * pressure").
+ */
+export function oneRunMostMib(totalBytes = totalmem(), limitBytes = cgroupMemoryLimitBytes()): number {
+  const installed = emptyCapacity(availableParallelism(), totalBytes).memoryBytes;
+  const most = Math.min(installed, limitBytes ?? Number.POSITIVE_INFINITY);
+  return Math.floor(most / MIB / 256) * 256;
 }
 
 /** INF-2165: local journeys default to two workers; CLI overrides are resolved by Playwright. */

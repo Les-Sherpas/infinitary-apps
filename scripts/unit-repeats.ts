@@ -4,7 +4,15 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
-import { ownHoldPayload, passHold, takeHeavyRunPlace, thisRun, unitRepeatsNeeds } from "./heavy-run-place.ts";
+import {
+  mayAskLine,
+  oneRunMostMib,
+  ownHoldPayload,
+  passHold,
+  takeHeavyRunPlace,
+  thisRun,
+  unitRepeatsNeeds,
+} from "./heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { prRuns } from "./pr-paths.ts";
 import { workingTree } from "./rebase-recheck.ts";
@@ -450,10 +458,14 @@ export function runLocalUnits(
   return runRepetitions(selection.repeat, shard, run, report, workers);
 }
 
-/** The one place every local round of `runLocalUnits` runs in, sized to its widest round. */
-export function localRunNeeds(selection: LocalSelection, workers?: number): ReturnType<typeof unitRepeatsNeeds> {
+/** The one place every local round of `runLocalUnits` runs in, sized to its widest round, within `mostMib`. */
+export function localRunNeeds(
+  selection: LocalSelection,
+  workers?: number,
+  mostMib?: number,
+): ReturnType<typeof unitRepeatsNeeds> {
   const gates = selection.once.filter((file) => SELECTOR_GATES.includes(file)).length;
-  return unitRepeatsNeeds(Math.max(selection.repeat.length, gates, selection.once.length - gates), workers);
+  return unitRepeatsNeeds(Math.max(selection.repeat.length, gates, selection.once.length - gates), workers, mostMib);
 }
 
 /**
@@ -674,7 +686,11 @@ async function main(): Promise<void> {
   const requestedWorkers = workers !== undefined ? Number(workers) : undefined;
   if (requestedWorkers !== undefined && (!Number.isInteger(requestedWorkers) || requestedWorkers < 1))
     throw new Error(`Invalid worker count: ${workers}`);
-  const sized = localRunNeeds(selection, requestedWorkers);
+  const sized = localRunNeeds(selection, requestedWorkers, oneRunMostMib());
+  if (sized.measuredMib !== undefined && !ownHoldPayload() && mayAskLine())
+    report([
+      `This computer's load line gives one run at most ${sized.needs.memoryMib} MiB, so this run asks that, below the ${sized.measuredMib} MiB a round this wide asks where it fits; it may use more than it declares.`,
+    ]);
   const place = await takeHeavyRunPlace("unit-repeats", { needs: sized.needs, rerun: thisRun() });
   try {
     const effectiveWorkers = place.needs || place.hold ? String(sized.workers) : workers;
