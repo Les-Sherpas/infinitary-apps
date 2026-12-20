@@ -51,21 +51,36 @@ const repo: PanelBatchRepo = {
       practice: "fits",
       afterKey: "INF-15565",
     }),
-    change(2, "INF-15971", "Files command refuses the sign-ins and keys in a kept copy of the record", {
-      practice: "waiting-repair",
-      practiceAheadKey: "INF-15896",
-    }),
+    change(
+      2,
+      "INF-15971",
+      "Files command refuses the sign-ins and keys in a kept copy of the record",
+      {
+        practice: "waiting-repair",
+        practiceAheadKey: "INF-15896",
+      },
+    ),
     change(3, "INF-15896", "fix(files): refuse the kept browser profiles in the app data folder", {
       practice: "rebuilding",
     }),
-    change(4, "INF-16005", "fix(settings): keep the live voice check line after Settings opens again", {}),
+    change(
+      4,
+      "INF-16005",
+      "fix(settings): keep the live voice check line after Settings opens again",
+      {},
+    ),
     change(5, "INF-15548", "test(call): score spoken card asks in the call replay", {
       practiceWaitsKey: "INF-15546",
       afterKey: "INF-15546",
     }),
-    change(6, "INF-15617", "feat(forge): seal code-host sign-ins for the computer a first mate moves away from", {
-      practice: "fits",
-    }),
+    change(
+      6,
+      "INF-15617",
+      "feat(forge): seal code-host sign-ins for the computer a first mate moves away from",
+      {
+        practice: "fits",
+      },
+    ),
   ],
   open: null,
   leftOut: [
@@ -111,7 +126,11 @@ function draw(width: number): HTMLElement {
         return () => {};
       },
     },
-    point: { openTask: async () => true, showCard: async () => true, openSettings: async () => true },
+    point: {
+      openTask: async () => true,
+      showCard: async () => true,
+      openSettings: async () => true,
+    },
     view: { focusedProjectId: null, openTaskIds: [], shownTaskId: null },
   } as unknown as PanelProps;
   flushSync(() => root.render(<BatchesDetails {...props} />));
@@ -149,7 +168,9 @@ test("each waiting change's state and when it joins stand under their own headin
     expect(left(row.cells[2]?.firstElementChild)).toBe(left(state));
     expect(left(row.cells[3])).toBe(left(joins));
   }
-  expect(table?.getBoundingClientRect().right).toBeLessThanOrEqual(host.getBoundingClientRect().right);
+  expect(table?.getBoundingClientRect().right).toBeLessThanOrEqual(
+    host.getBoundingClientRect().right,
+  );
 });
 
 test("at the narrowest a card is dragged, no column of the changes waiting or left out leaves the card", () => {
@@ -157,5 +178,7 @@ test("at the narrowest a card is dragged, no column of the changes waiting or le
   const tables = [...host.querySelectorAll("table")];
   expect(tables).toHaveLength(2);
   for (const table of tables)
-    expect(table.getBoundingClientRect().right).toBeLessThanOrEqual(host.getBoundingClientRect().right);
+    expect(table.getBoundingClientRect().right).toBeLessThanOrEqual(
+      host.getBoundingClientRect().right,
+    );
 });

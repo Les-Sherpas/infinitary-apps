@@ -1512,8 +1512,10 @@ test("a stacked change approved before the change it is stacked on fits right be
     await panelHeaderButton(page, PANEL, "open").click();
     const details = shownPanelCardBody(page, PANEL, "details");
     await expect(
-      details.locator("[data-batches-details-line] li").filter({ hasText: keys.units ?? "" }),
-    ).toContainText(words.batchesPanelWaitsFitsAfter({ key: keys.parser }), { timeout: 30_000 });
+      details
+        .locator('[data-batches-details-line] tr[data-batches-details-state="fits"]')
+        .filter({ hasText: keys.units ?? "" }),
+    ).toContainText(words.batchesPanelJoinsBehind({ key: keys.parser }), { timeout: 30_000 });
     if (evidence)
       await regionShot(
         details.locator("[data-batches-details-line]"),
