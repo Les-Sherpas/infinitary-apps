@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import {
   chmodSync,
   copyFileSync,
@@ -36,6 +37,7 @@ import {
   world,
   writeJson,
 } from "../../../tests/helpers/workTakeoverWorld";
+import { FileReach, protectedPlaces } from "../files/fileReach";
 import { HandOverEnd } from "../helper/handOverEnd";
 import { AccountVault } from "../pi/accountVault";
 import { STANDBY_DIR } from "../standby/keeper";
@@ -276,6 +278,38 @@ describe("a first mate arriving over a computer's work service", () => {
       // A login both held: the service's folder for it went aside, never dropped.
       expect(existsSync(join(aside, "accounts", CLAUDE, "svc-claude", "kept.json"))).toBe(true);
       expect(existsSync(join(aside, "forges", "github.com", "sign-in.json"))).toBe(true);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "keeps the running service's display key in the work folder, where the files command refuses it",
+    async () => {
+      // INF-15878: on Linux the running service's display reads this key, and
+      // its later children find that display by the key's path.
+      const at = await world();
+      // An X authority entry as the display's start writes it: any display here, one MIT-MAGIC-COOKIE-1.
+      const key = Buffer.concat([
+        Buffer.from([0xff, 0xff, 0, 0, 0, 0, 0, 18]),
+        Buffer.from("MIT-MAGIC-COOKIE-1"),
+        Buffer.from([0, 16]),
+        randomBytes(16),
+      ]);
+      writeFileSync(join(at.workDir, "display.auth"), key, { mode: 0o600 });
+      await handOver(at);
+      expect(readFileSync(join(at.workDir, "display.auth"))).toEqual(key);
+      expect(readdirSync(join(at.homeData, "moved-away", MOVE, "work"))).not.toContain(
+        "display.auth",
+      );
+      const files = new FileReach({
+        home: at.root,
+        protectedPlaces: protectedPlaces({ userData: at.homeData, home: at.root }),
+        stagingDir: join(at.root, "file-reach"),
+      });
+      const work = await files.answer("inf:files:list", [{ path: at.workDir }]);
+      expect(work.entries.filter((entry) => entry.name === "display.auth")).toEqual([
+        { name: "display.auth", kind: "protected" },
+      ]);
     },
     TIMEOUT_MS,
   );
