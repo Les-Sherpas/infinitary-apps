@@ -281,6 +281,24 @@ struct PhonePushTests {
         #expect(ReadOnlySession.pushOpening("card-5c02e4f1-answered", contact: "in-reach", stack: stack) == .past)
     }
 
+    // Size-warning split: preserve a tap made before the first cards read (docs/ios.md, “Card pushes”).
+    @MainActor @Test(.timeLimit(.minutes(1))) func aDeferredTapOpensItsCardAfterTheFirstRead() async throws {
+        let session = ReadOnlySession.sample()
+        let cardID = "sample-photo"
+        let (reached, ready) = AsyncStream<Void>.makeStream()
+        session.onReached = { ready.yield(); ready.finish() }
+        session.openCard(cardID)
+        #expect(session.showCardID == nil)
+        session.start()
+        defer { session.stop() }
+        var contact = reached.makeAsyncIterator()
+        try #require(await contact.next() != nil)
+
+        #expect(session.cards.contains { $0.id == cardID })
+        #expect(session.showCardID == cardID)
+        #expect(session.pushOpens == 1)
+    }
+
     /// The captain's answer on INF-4794's review: "if i forget a computer, then the phone app should stop showing any
     /// push notifications from that home".
     @MainActor @Test func forgettingAComputerStopsItsNotifications() async throws {
