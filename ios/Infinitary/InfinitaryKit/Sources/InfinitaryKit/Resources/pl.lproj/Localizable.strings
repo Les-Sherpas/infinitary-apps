@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "Zwykły";
 "uiTaskPriorityUrgent" = "Pilny";
 "uiTaskResourceRun" = "Uruchomienie";
+"uiTaskResourceRunDisk" = "czeka na miejsce na dysku · wolne: %1$@ GB";
 "uiTaskResourceRunHigh" = "wysoki priorytet";
 "uiTaskResourceRunLow" = "niski priorytet";
 "uiTaskResourceRunUnavailable" = "Stan uruchomienia niedostępny na komputerze %1$@";

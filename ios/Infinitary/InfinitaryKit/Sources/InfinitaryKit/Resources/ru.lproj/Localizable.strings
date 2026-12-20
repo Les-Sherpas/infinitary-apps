@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "Обычный";
 "uiTaskPriorityUrgent" = "Срочно";
 "uiTaskResourceRun" = "Запуск";
+"uiTaskResourceRunDisk" = "ждёт места на диске · свободно: %1$@ ГБ";
 "uiTaskResourceRunHigh" = "высокий приоритет";
 "uiTaskResourceRunLow" = "низкий приоритет";
 "uiTaskResourceRunUnavailable" = "Состояние запуска недоступно на компьютере %1$@";

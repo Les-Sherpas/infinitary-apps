@@ -8744,6 +8744,7 @@
     <string name="uiTaskPriorityNormal">Bình thường</string>
     <string name="uiTaskPriorityUrgent">Khẩn cấp</string>
     <string name="uiTaskResourceRun">Lượt chạy</string>
+    <string name="uiTaskResourceRunDisk">đang chờ dung lượng đĩa · còn trống %1$s GB</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="other">đứng đầu hàng chờ · còn trống %2$s bộ xử lý và %1$s GB</item>
     </plurals>

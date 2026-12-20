@@ -8744,6 +8744,7 @@
     <string name="uiTaskPriorityNormal">通常</string>
     <string name="uiTaskPriorityUrgent">緊急</string>
     <string name="uiTaskResourceRun">実行</string>
+    <string name="uiTaskResourceRunDisk">ディスクの空き待ち · 空き %1$s GB</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="other">次に実行 · 空き %2$s プロセッサ・%1$s GB</item>
     </plurals>

@@ -251678,6 +251678,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Run`;
   }
+  function uiTaskResourceRunDisk(input2) {
+    const space = input2.space;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار مساحة على القرص · المتاح: ${space} غيغابايت`;
+      case "de":
+        return `wartet auf Speicherplatz · ${space} GB frei`;
+      case "es":
+        return `esperando espacio en disco · ${space} GB libres`;
+      case "fr":
+        return `en attente d’espace disque · ${space} Go libres`;
+      case "ja":
+        return `ディスクの空き待ち · 空き ${space} GB`;
+      case "ko":
+        return `디스크 공간 대기 중 · ${space}GB 여유`;
+      case "pl":
+        return `czeka na miejsce na dysku · wolne: ${space} GB`;
+      case "pt-BR":
+        return `aguardando espaço em disco · ${space} GB livres`;
+      case "ru":
+        return `ждёт места на диске · свободно: ${space} ГБ`;
+      case "vi":
+        return `đang chờ dung lượng đĩa · còn trống ${space} GB`;
+      case "zh-Hans":
+        return `等待磁盘空间 · 空闲 ${space} GB`;
+      case "zh-Hant":
+        return `等待磁碟空間 · 閒置 ${space} GB`;
+      case "en-XA":
+        return `[ŵáîţîñĝ ƒöŕ ðîšķ šþáçé · ${space} ĜƁ ƒŕéé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting for disk space · ‬${space}‮ GB free‬`;
+    }
+    return `waiting for disk space · ${space} GB free`;
+  }
   function uiTaskResourceRunFree(input2) {
     const memory = input2.memory;
     const processors = formatNumber(input2.processors);
@@ -265764,6 +265798,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskPriorityNormal,
     uiTaskPriorityUrgent,
     uiTaskResourceRun,
+    uiTaskResourceRunDisk,
     uiTaskResourceRunFree,
     uiTaskResourceRunHigh,
     uiTaskResourceRunLow,
@@ -272763,6 +272798,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskPriorityNormal": [],
     "uiTaskPriorityUrgent": [],
     "uiTaskResourceRun": [],
+    "uiTaskResourceRunDisk": ["space"],
     "uiTaskResourceRunFree": ["memory", "processors"],
     "uiTaskResourceRunHigh": [],
     "uiTaskResourceRunLow": [],
@@ -285011,6 +285047,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       cpu: number().finite().nonnegative(),
       memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
     }).optional(),
+    /**
+     * A waiting run its line holds because the disk holding its task's work reads
+     * under the disk floor: that disk's free bytes. It starts once the disk reads
+     * above the floor. Absent otherwise, and from an older computer (`load-disk-hold.md`).
+     */
+    diskFreeBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
     /**
      * Milliseconds since the run joined the line, read on the computer that owns
      * the line from its own saved join time, so no two computers' clocks are compared.

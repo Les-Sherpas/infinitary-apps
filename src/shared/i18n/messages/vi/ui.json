@@ -150,6 +150,7 @@
   "uiTaskPriorityNormal": "Bình thường",
   "uiTaskPriorityUrgent": "Khẩn cấp",
   "uiTaskResourceRun": "Lượt chạy",
+  "uiTaskResourceRunDisk": "đang chờ dung lượng đĩa · còn trống {space} GB",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "đứng đầu hàng chờ · còn trống {processors} bộ xử lý và {memory} GB"

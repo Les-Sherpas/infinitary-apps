@@ -34,7 +34,7 @@ import {
 import { JOB_ID } from "../jobs/jobManager";
 import { windowsBash } from "../pi/windowsBash";
 import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
-import { loadLargeWords, loadWaitWords } from "../placed/loadWords";
+import { loadDiskWords, loadLargeWords, loadWaitWords } from "../placed/loadWords";
 import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
 import { hostPlatform } from "../platform";
 import type { SecretAskInput } from "../secrets/asks";
@@ -951,6 +951,14 @@ export class AxiChannel {
               }
             : {}),
           ...(run.reason ? { reason: run.reason, note: loadWaitWords() } : {}),
+          // Held for disk space: the free space in GiB to one place, which the wrapper
+          // leaves out of what decides whether it prints the answer again.
+          ...("diskFreeBytes" in run && run.diskFreeBytes !== undefined
+            ? {
+                disk: loadDiskWords(),
+                diskFreeGiB: Math.floor((run.diskFreeBytes / 1024 ** 3) * 10) / 10,
+              }
+            : {}),
           ...("free" in run && run.free
             ? {
                 free: {

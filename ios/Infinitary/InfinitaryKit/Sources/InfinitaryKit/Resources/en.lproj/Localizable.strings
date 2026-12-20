@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "Normal";
 "uiTaskPriorityUrgent" = "Urgent";
 "uiTaskResourceRun" = "Run";
+"uiTaskResourceRunDisk" = "waiting for disk space · %1$@ GB free";
 "uiTaskResourceRunHigh" = "high priority";
 "uiTaskResourceRunLow" = "low priority";
 "uiTaskResourceRunUnavailable" = "Run status unavailable on %1$@";

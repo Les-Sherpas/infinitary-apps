@@ -8744,6 +8744,7 @@
     <string name="uiTaskPriorityNormal">보통</string>
     <string name="uiTaskPriorityUrgent">긴급</string>
     <string name="uiTaskResourceRun">실행</string>
+    <string name="uiTaskResourceRunDisk">디스크 공간 대기 중 · %1$sGB 여유</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="other">다음 차례 · 프로세서 %2$s개와 %1$sGB 여유</item>
     </plurals>

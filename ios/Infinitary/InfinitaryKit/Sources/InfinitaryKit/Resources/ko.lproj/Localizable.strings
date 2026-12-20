@@ -7903,6 +7903,7 @@
 "uiTaskPriorityNormal" = "보통";
 "uiTaskPriorityUrgent" = "긴급";
 "uiTaskResourceRun" = "실행";
+"uiTaskResourceRunDisk" = "디스크 공간 대기 중 · %1$@GB 여유";
 "uiTaskResourceRunHigh" = "우선순위 높음";
 "uiTaskResourceRunLow" = "우선순위 낮음";
 "uiTaskResourceRunUnavailable" = "%1$@에서 실행 상태를 알 수 없음";

@@ -30,6 +30,7 @@ import { z } from "zod";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
 import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
+import { DiskHold, type LineDisk } from "./lineDisk";
 import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
 import { type LoadJobs, loadGroupExists, stopLoadGroup } from "./loadGroup";
 import { addReading, compareInLine, type InLine, taskHoldings } from "./loadOrder";
@@ -131,6 +132,8 @@ export type LoadJournalEntry = {
   /** Blocked front's passing rule: window while smaller runs may pass (PASSING_WINDOW_MS), closed after it. */
   passing?: "window" | "closed";
   pressure?: string;
+  /** A run held because its task's disk read this many free bytes, under the floor. */
+  diskFreeBytes?: number;
   running?: number;
   ahead?: number;
   /** The run's task priority when it is not normal (2): 0 urgent, 1 high, 3 low. */
@@ -304,6 +307,9 @@ export class LoadLine {
    */
   private readonly asked = new Map<string, number>();
   private blocked: string | undefined;
+  private readonly disk = new DiskHold();
+  /** Runs the disk held at the last pass, by their disk's free bytes; each journaled once per hold. */
+  private diskHeld = new Map<string, number>();
   /**
    * The run first in line and when its passing window started, on this host
    * lifetime's monotonic clock: when it became first, less the window time it
@@ -660,6 +666,12 @@ export class LoadLine {
     this.notify();
   }
 
+  /** A disk reading (`lineDiskOf`) for the disk hold (`DiskHold`); running runs go on. */
+  observeDisk(reading: LineDisk): void {
+    this.disk.observe(reading, this.now());
+    if (this.held.length) this.reconsider();
+  }
+
   /** Live declared command groups, including ones awaiting admission; no resource sampling. */
   taskIds(): string[] {
     return [...new Set(this.held.map((held) => held.taskId))];
@@ -680,6 +692,10 @@ export class LoadLine {
     const level = (held: Held) => {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
       return priority === NORMAL_PRIORITY ? {} : { priority };
+    };
+    const diskOf = (held: Held) => {
+      const free = this.diskHeld.get(held.id);
+      return free === undefined ? {} : { diskFreeBytes: free };
     };
     return {
       runs: this.held.map((held): LoadRun => {
@@ -730,6 +746,7 @@ export class LoadLine {
           ...level(held),
           reason,
           ...(reason === "capacity" && this.room?.id === held.id ? { free: this.room.free } : {}),
+          ...diskOf(held),
           ...age(held),
         };
       }),
@@ -1293,10 +1310,20 @@ export class LoadLine {
           ? { cpu: round(remaining.cpu), memoryBytes: installed }
           : { cpu: round(remaining.cpu), memoryBytes: Math.floor(remaining.memoryBytes) };
     const started = new Map<string, number>();
+    const diskHeld = new Map<string, number>();
+    const disk = this.disk.pass(this.now(), this.held);
     // Most urgent first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
       const overridden = this.options.overridden?.(held.taskId) === true;
+      // A disk-held run keeps its place, holds back no other run and starts in this order once its disk is free.
+      const diskFreeBytes = overridden ? undefined : disk.held(held.taskId);
+      if (diskFreeBytes !== undefined) {
+        diskHeld.set(held.id, diskFreeBytes);
+        if (!this.diskHeld.has(held.id))
+          entries.push({ event: "blocked", taskId: held.taskId, hold: held.id, diskFreeBytes });
+        continue;
+      }
       const measured =
         remaining !== null &&
         running > 0 &&
@@ -1367,6 +1394,7 @@ export class LoadLine {
       }
       holdings.set(held.taskId, (holdings.get(held.taskId) ?? 0) + held.demand.memoryBytes);
       running++;
+      disk.start(held.taskId);
       started.set(held.id, this.wallNow());
     }
     this.commit(
@@ -1385,6 +1413,7 @@ export class LoadLine {
     }
     this.markFront();
     this.blocked = blocked;
+    this.diskHeld = diskHeld;
     this.room = room;
     for (const entry of entries) this.journal(entry);
   }
@@ -1714,9 +1743,9 @@ export class LoadLine {
   }
 }
 
-/** What a waiting wrapper shows of its run, less the room and minutes that change with every reading. */
-function shown(run: { state: string; ahead: number; reason?: string }): string {
-  return `${run.state}:${run.ahead}:${run.reason ?? ""}`;
+/** What a waiting wrapper shows of its run, less the room, free disk and minutes that change with every reading. */
+function shown(run: Pick<LoadRun, "state" | "ahead" | "reason" | "diskFreeBytes">): string {
+  return `${run.state}:${run.ahead}:${run.reason ?? ""}:${run.diskFreeBytes === undefined ? "" : "disk"}`;
 }
 
 function round(value: number): number {

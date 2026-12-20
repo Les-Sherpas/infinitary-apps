@@ -150,6 +150,7 @@
   "uiTaskPriorityNormal": "普通",
   "uiTaskPriorityUrgent": "緊急",
   "uiTaskResourceRun": "執行",
+  "uiTaskResourceRunDisk": "等待磁碟空間 · 閒置 {space} GB",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "排在最前 · 閒置 {processors} 個處理器和 {memory} GB"

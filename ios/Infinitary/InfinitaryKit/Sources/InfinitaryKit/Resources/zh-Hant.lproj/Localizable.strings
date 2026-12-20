@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "普通";
 "uiTaskPriorityUrgent" = "緊急";
 "uiTaskResourceRun" = "執行";
+"uiTaskResourceRunDisk" = "等待磁碟空間 · 閒置 %1$@ GB";
 "uiTaskResourceRunHigh" = "高優先順序";
 "uiTaskResourceRunLow" = "低優先順序";
 "uiTaskResourceRunUnavailable" = "無法取得 %1$@ 上的執行狀態";

@@ -382,6 +382,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     repeat: restClock.every,
     observed: (observation, processes, started, window, cpuWindow) =>
       loadLine.observe(observation, processes, started, window, cpuWindow),
+    diskObserved: (disk) => loadLine.observeDisk(disk),
   });
   // Its git reaches where projects live through its own endpoint, which adds
   // this computer's own sign-in there (docs/forge.md, "Crew git through the

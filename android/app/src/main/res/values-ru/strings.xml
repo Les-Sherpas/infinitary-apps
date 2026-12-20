@@ -9584,6 +9584,7 @@
     <string name="uiTaskPriorityNormal">Обычный</string>
     <string name="uiTaskPriorityUrgent">Срочно</string>
     <string name="uiTaskResourceRun">Запуск</string>
+    <string name="uiTaskResourceRunDisk">ждёт места на диске · свободно: %1$s ГБ</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="one">первый в очереди · свободно: %2$s процессор и %1$s ГБ</item>
         <item quantity="few">первый в очереди · свободно: %2$s процессора и %1$s ГБ</item>

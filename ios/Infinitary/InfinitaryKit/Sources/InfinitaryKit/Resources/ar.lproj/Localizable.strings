@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "عادية";
 "uiTaskPriorityUrgent" = "عاجلة";
 "uiTaskResourceRun" = "التشغيل";
+"uiTaskResourceRunDisk" = "بانتظار مساحة على القرص · المتاح: %1$@ غيغابايت";
 "uiTaskResourceRunHigh" = "أولوية عالية";
 "uiTaskResourceRunLow" = "أولوية منخفضة";
 "uiTaskResourceRunUnavailable" = "حالة التشغيل غير متاحة على %1$@";

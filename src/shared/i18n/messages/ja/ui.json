@@ -150,6 +150,7 @@
   "uiTaskPriorityNormal": "通常",
   "uiTaskPriorityUrgent": "緊急",
   "uiTaskResourceRun": "実行",
+  "uiTaskResourceRunDisk": "ディスクの空き待ち · 空き {space} GB",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "次に実行 · 空き {processors} プロセッサ・{memory} GB"

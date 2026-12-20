@@ -8186,6 +8186,7 @@ object PhoneMessages {
     fun `uiTaskPriorityNormal`(): String = PhoneWords.format("uiTaskPriorityNormal", listOf())
     fun `uiTaskPriorityUrgent`(): String = PhoneWords.format("uiTaskPriorityUrgent", listOf())
     fun `uiTaskResourceRun`(): String = PhoneWords.format("uiTaskResourceRun", listOf())
+    fun `uiTaskResourceRunDisk`(`space`: String): String = PhoneWords.format("uiTaskResourceRunDisk", listOf(`space`))
     fun `uiTaskResourceRunFree`(`memory`: String, `processors`: Int): String = PhoneWords.format("uiTaskResourceRunFree", listOf(`memory`, `processors`), count = `processors`)
     fun `uiTaskResourceRunHigh`(): String = PhoneWords.format("uiTaskResourceRunHigh", listOf())
     fun `uiTaskResourceRunLow`(): String = PhoneWords.format("uiTaskResourceRunLow", listOf())

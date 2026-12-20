@@ -976,7 +976,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
     `[fm-op] Memory warning ${facts.warning.id} on ${facts.label}, begun ${facts.warning.since}, ended at ${facts.endedAt}: the computer read normal after ${facts.clearMinutes} minutes without warning or critical. Show no card for this. Take down an offer about this warning that nobody answered. Facts: ${JSON.stringify(facts)}.`,
   "disk-filling": (facts) =>
     [
-      `[fm-op] Disk warning ${facts.warningId}. Nothing was stopped or deleted. Space returns only when nothing holds the file open. Work starts and places as usual.`,
+      `[fm-op] Disk warning ${facts.warningId}. Nothing was stopped or deleted. Space returns only when nothing holds the file open. Work starts and places as usual, but while the disk holding a task's work reads under 10 GiB free, that computer's heavy-run line starts one heavy run at a time on that disk, never none; runs already going keep going, and a waiting run starts once the run going there ends or the disk reads more.`,
       // i18n-exempt: Operational instructions served only to the first mate.
       `For an open task's writer, use ${seatTool("steer_crewmate")} at once. Name the task-relative file or measured folder, size, program and growth where known. Ask the crewmate to verify the writer, stop what writes it, and remove or empty the file unless the task needs it. Folder growth is a lead, not proof of a particular writer. Do not delete or stop anything yourself.`,
       // i18n-exempt: Operational instructions served only to the first mate.
@@ -1019,6 +1019,12 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
         ? [
             // i18n-exempt: instructions served to the first mate
             "Tasks under kept were already kept on this computer by the captain and stay off the card.",
+          ]
+        : []),
+      ...(facts.run.diskFreeBytes !== undefined
+        ? [
+            // i18n-exempt: instructions served to the first mate
+            "This run waits for disk space: run.diskFreeBytes is the free space on the disk holding its task's work, under the 10 GiB floor below which the line starts one heavy run at a time on that disk; it starts once the run going there ends or that disk reads more. Say so beside its wait. While Computer cleanup is enabled, this wait alone is reason for one card offering its read-only disk look on this computer, unless an offer or look for disk space there is already open.",
           ]
         : []),
       ...(facts.lineRoom

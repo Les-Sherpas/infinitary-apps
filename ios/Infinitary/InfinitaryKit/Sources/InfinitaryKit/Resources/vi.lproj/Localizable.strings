@@ -7901,6 +7901,7 @@
 "uiTaskPriorityNormal" = "Bình thường";
 "uiTaskPriorityUrgent" = "Khẩn cấp";
 "uiTaskResourceRun" = "Lượt chạy";
+"uiTaskResourceRunDisk" = "đang chờ dung lượng đĩa · còn trống %1$@ GB";
 "uiTaskResourceRunHigh" = "ưu tiên cao";
 "uiTaskResourceRunLow" = "ưu tiên thấp";
 "uiTaskResourceRunUnavailable" = "Không có trạng thái lượt chạy trên %1$@";

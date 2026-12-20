@@ -8744,6 +8744,7 @@
     <string name="uiTaskPriorityNormal">普通</string>
     <string name="uiTaskPriorityUrgent">紧急</string>
     <string name="uiTaskResourceRun">运行</string>
+    <string name="uiTaskResourceRunDisk">等待磁盘空间 · 空闲 %1$s GB</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="other">排在最前 · 空闲 %2$s 个处理器和 %1$s GB</item>
     </plurals>

@@ -150,6 +150,7 @@
   "uiTaskPriorityNormal": "보통",
   "uiTaskPriorityUrgent": "긴급",
   "uiTaskResourceRun": "실행",
+  "uiTaskResourceRunDisk": "디스크 공간 대기 중 · {space}GB 여유",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "다음 차례 · 프로세서 {processors}개와 {memory}GB 여유"

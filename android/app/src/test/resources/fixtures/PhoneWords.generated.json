@@ -7403,6 +7403,7 @@
   {"said":{"m":"uiTaskPriorityNormal"},"words":"Normal"},
   {"said":{"m":"uiTaskPriorityUrgent"},"words":"Urgent"},
   {"said":{"m":"uiTaskResourceRun"},"words":"Run"},
+  {"said":{"m":"uiTaskResourceRunDisk","a":{"space":"‹space›"}},"words":"waiting for disk space · ‹space› GB free"},
   {"said":{"m":"uiTaskResourceRunFree","a":{"memory":"‹memory›","processors":0}},"words":"first in line · 0 processors and ‹memory› GB free"},
   {"said":{"m":"uiTaskResourceRunFree","a":{"memory":"‹memory›","processors":1}},"words":"first in line · 1 processor and ‹memory› GB free"},
   {"said":{"m":"uiTaskResourceRunFree","a":{"memory":"‹memory›","processors":2}},"words":"first in line · 2 processors and ‹memory› GB free"},

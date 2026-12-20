@@ -9304,6 +9304,7 @@
     <string name="uiTaskPriorityNormal">Normal</string>
     <string name="uiTaskPriorityUrgent">Urgente</string>
     <string name="uiTaskResourceRun">Ejecución</string>
+    <string name="uiTaskResourceRunDisk">esperando espacio en disco · %1$s GB libres</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="one">primero en la fila · %2$s procesador y %1$s GB libres</item>
         <item quantity="many">primero en la fila · %2$s procesadores y %1$s GB libres</item>

@@ -10144,6 +10144,7 @@
     <string name="uiTaskPriorityNormal">عادية</string>
     <string name="uiTaskPriorityUrgent">عاجلة</string>
     <string name="uiTaskResourceRun">التشغيل</string>
+    <string name="uiTaskResourceRunDisk">بانتظار مساحة على القرص · المتاح: %1$s غيغابايت</string>
     <plurals name="uiTaskResourceRunFree">
         <item quantity="zero">الأول في الدور · المتاح: %2$s معالج و%1$s غيغابايت</item>
         <item quantity="one">الأول في الدور · المتاح: %2$s معالج و%1$s غيغابايت</item>
