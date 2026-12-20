@@ -97,6 +97,7 @@ export const POLICY_KEY_RULES = {
   disableDiagnostics: { kind: "switch" },
   disableCardSharing: { kind: "switch" },
   disableUsageConnection: { kind: "switch" },
+  disableSecretsWithoutAsking: { kind: "switch" },
   disablePersonalResources: { kind: "switch" },
   disableClaudePluginSkills: { kind: "switch" },
   disableRepositorySkills: { kind: "switch" },
@@ -876,6 +877,8 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
       return m.settingsPolicyCardSharing();
     case "disableUsageConnection":
       return m.settingsPolicyUsageConnection();
+    case "disableSecretsWithoutAsking":
+      return m.settingsPolicySecretsWithoutAsking();
     case "disablePersonalResources":
       return m.settingsPolicyPersonal();
     case "disableClaudePluginSkills":

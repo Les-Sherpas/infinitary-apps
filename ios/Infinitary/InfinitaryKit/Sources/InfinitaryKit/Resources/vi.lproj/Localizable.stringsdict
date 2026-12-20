@@ -2856,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Cho phép đúng %1$ld lần dùng Bí mật đang hiển thị trong Infinitary, ngay bây giờ và mỗi khi được hỏi lại.</string>
+      <string>Cho phép %1$ld lần dùng Bí mật đang hiển thị trong Infinitary ngay bây giờ, và đặt các bí mật của chúng thành “Luôn cho phép” cho mọi chương trình.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

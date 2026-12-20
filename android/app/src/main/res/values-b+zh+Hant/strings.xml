@@ -5096,10 +5096,9 @@
         <item quantity="other">允許 %1$s 分鐘</item>
     </plurals>
     <string name="secretsAllowTask">在此任務中允許</string>
-    <string name="secretsApprovalAllowed">已允許。這次完全相同的執行現在是一項已儲存的決定。</string>
-    <string name="secretsApprovalAlways">完全相同的這次執行，來自任何任務，直到在設定中移除</string>
-    <string name="secretsApprovalAlwaysOn">%1$s 上完全相同的這次執行，來自任何任務，直到在設定中移除</string>
-    <string name="secretsApprovalAlwaysProject">此專案中完全相同的這次執行，在你的任何一台電腦上，來自任何任務，直到在設定中移除</string>
+    <string name="secretsApprovalAllowed">已允許。這次執行的機密現在為「一律允許」。</string>
+    <string name="secretsApprovalAlways">任何程式、任何任務、你的任何電腦，直到你在設定中關閉</string>
+    <string name="secretsApprovalAlwaysCap">「一律允許」適合設有支出上限的金鑰。</string>
     <string name="secretsApprovalAskedApp">由 Infinitary 自己提出，不是某項任務。</string>
     <string name="secretsApprovalCannotConfirm">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。在 Linux 上，.deb 或 .rpm 安裝套件會安裝這項確認；AppImage 無法安裝。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。</string>
@@ -5107,7 +5106,7 @@
     <string name="secretsApprovalChecked">檢查過的全部內容</string>
     <string name="secretsApprovalComputer">所在電腦</string>
     <string name="secretsApprovalConfirm">每次允許都會要求你的指紋或密碼。</string>
-    <string name="secretsApprovalConfirmAlways">允許 Infinitary 中顯示的這次機密使用，現在以及之後每次再被請求時。</string>
+    <string name="secretsApprovalConfirmAlways">現在允許 Infinitary 中顯示的這次機密使用，並將其機密設為對任何程式「一律允許」。</string>
     <string name="secretsApprovalConfirmElsewhere">這台電腦無法確認是你本人，請在 %1$s 上允許。</string>
     <string name="secretsApprovalConfirmOnce">允許一次 Infinitary 中顯示的這次機密使用。</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -5129,11 +5128,11 @@
     <string name="secretsApprovalNamedOne">機密 %1$s</string>
     <string name="secretsApprovalNamedTwo">機密 %1$s 和 %2$s</string>
     <string name="secretsApprovalNever">允許會核准這次執行，以及船員理由中點名的測試（如有）；從不核准其他任何動作，例如部署或傳送內容。</string>
-    <string name="secretsApprovalNotKept">這次執行已允許，但因為你的決定在執行期間有變，已儲存的決定沒有保留。其他都沒有變。</string>
-    <string name="secretsApprovalNotKeptLate">這次執行已允許，但因為執行過了太久才開始，已儲存的決定沒有保留。</string>
-    <string name="secretsApprovalNotKeptLocked">這次執行已允許，但因為系統的機密儲存區已鎖定，已儲存的決定沒有保留。</string>
-    <string name="secretsApprovalNotKeptUnavailable">這次執行已允許，但因為機密無法存取其受保護的儲存空間，已儲存的決定沒有保留。</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">這次執行已允許，但機密無法確認已儲存的決定是否保留。重新啟動 Infinitary 即可再次使用機密，並查看它是否保留。</string>
+    <string name="secretsApprovalNotKept">這次執行已允許，但因為你的決定在執行期間有變，其機密沒有設為「一律允許」。其他都沒有變。</string>
+    <string name="secretsApprovalNotKeptLate">這次執行已允許，但因為執行過了太久才開始，其機密沒有設為「一律允許」。</string>
+    <string name="secretsApprovalNotKeptLocked">這次執行已允許，但因為系統的機密儲存區已鎖定，其機密沒有設為「一律允許」。</string>
+    <string name="secretsApprovalNotKeptUnavailable">這次執行已允許，但因為機密無法存取其受保護的儲存空間，其機密沒有設為「一律允許」。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">這次執行已允許，但機密無法確認其機密是否已設為「一律允許」。重新啟動 Infinitary 即可再次使用機密，並查看是否已設好。</string>
     <string name="secretsApprovalOnce">本次執行</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">在你的電腦上，只重複這次完全相同的讀取，最多 %1$s 次。你可以在設定 → 機密中停止。</item>
@@ -5248,11 +5247,11 @@
     <string name="secretsRecoveryNoWindow">Infinitary 的視窗已關閉，因此沒有開啟檔案選擇器。請開啟視窗後再試一次。沒有任何變更。</string>
     <string name="secretsRecoveryOldWindow">Infinitary 的視窗來自較舊的版本，無法開啟這些檔案選擇器。請結束 Infinitary 並重新開啟，然後再試一次。沒有任何變更。</string>
     <string name="secretsRowsAllow">允許</string>
-    <string name="secretsRowsAlways">完全相同的每個已勾選執行，來自任何任務，直到在設定中移除</string>
+    <string name="secretsRowsAlways">將已勾選執行所列的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉</string>
     <string name="secretsRowsAskedBy">任務：%1$s</string>
     <string name="secretsRowsConfirm">用指紋或密碼確認一次，即允許所有已勾選的列。你查看之後才到的使用會再次詢問。</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">現在以及每次再次請求時，都允許 Infinitary 中顯示的這 %1$s 次機密使用。</item>
+        <item quantity="other">現在允許 Infinitary 中顯示的這 %1$s 次機密使用，並將其機密設為對任何程式「一律允許」。</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">這台電腦無法確認是你本人，請在 %1$s 上允許：在那裡按一次，允許所有已勾選的列。</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -6980,6 +6979,8 @@
     <string name="settingsPolicyRunbooksMissing">未在這台電腦上安裝：%1$s。</string>
     <string name="settingsPolicyRunbooksOff">保持關閉：%1$s。</string>
     <string name="settingsPolicyRunbooksOn">保持開啟：%1$s。</string>
+    <string name="settingsPolicySecretsWithoutAsking">不必詢問即可使用的機密</string>
+    <string name="settingsPolicySecretsWithoutAskingOff">已關閉。任何機密都不能設為「一律允許」，先前已設的會再次詢問。</string>
     <string name="settingsPolicySourceProfile">設定描述檔</string>
     <string name="settingsPolicySourceProfileUser">你帳號的設定描述檔</string>
     <string name="settingsPolicySourceWindowsMachine">這台電腦的 Windows 原則</string>
@@ -7371,10 +7372,24 @@
     <string name="settingsScreenSections">設定區塊</string>
     <string name="settingsSecretsAdd">新增機密</string>
     <string name="settingsSecretsAddedWithProgram">隨程式一起新增</string>
+    <string name="settingsSecretsAllowedBySetting">依你的設定允許</string>
     <string name="settingsSecretsAllowedForItsTask">已為其任務允許</string>
     <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上為其任務允許</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s 可在「%2$s」中使用</string>
     <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在「%3$s」中使用</string>
+    <string name="settingsSecretsAlwaysConfirm">將 %1$s 設為「一律允許」，讓船員執行的任何程式都能使用它，不必詢問你。</string>
+    <string name="settingsSecretsAlwaysLabel">船員使用</string>
+    <string name="settingsSecretsAlwaysNote">船員執行的任何程式都能在你的任何電腦上不經卡片使用這把金鑰。接收它的一方可以保留或傳送它。只為在供應商處設有支出上限的金鑰選擇此項。</string>
+    <string name="settingsSecretsAlwaysOffAnswer">每次詢問</string>
+    <string name="settingsSecretsAlwaysOffBody">每次使用都會再次顯示它的卡片，在你允許之前不會執行任何內容。</string>
+    <string name="settingsSecretsAlwaysOffConfirm">將 %1$s 設為每次使用前詢問你。</string>
+    <string name="settingsSecretsAlwaysOffKeep">保持「一律允許」</string>
+    <string name="settingsSecretsAlwaysOffSaved">%1$s 每次使用前會再次詢問你。</string>
+    <string name="settingsSecretsAlwaysOffTitle">在使用 %1$s 前詢問？</string>
+    <string name="settingsSecretsAlwaysOnSaved">%1$s 現在為「一律允許」。</string>
+    <string name="settingsSecretsAlwaysOnlyThere">在 %1$s 上的 Infinitary 中開啟「一律允許」</string>
+    <string name="settingsSecretsAlwaysPolicyOff">你的組織已為機密關閉「一律允許」。</string>
+    <string name="settingsSecretsAlwaysStatus">一律允許 · %1$s</string>
     <string name="settingsSecretsBackupNote">儲存一份加密副本和另外存放的復原金鑰。請把兩者分開保管：同時擁有兩者的人就能讀取儲存的值。金鑰無法重設。</string>
     <string name="settingsSecretsBroughtFrom">從 %1$s 匯入</string>
     <string name="settingsSecretsCancel">取消</string>
@@ -7485,6 +7500,7 @@
     <string name="settingsSecretsRestoreNote">還原會取代儲存的值，並清除已儲存的決定、手機核准和暫時存取權。歷史紀錄會保留，但它絕不會允許任何使用。</string>
     <string name="settingsSecretsRowOfferSays">在其所在列按「複製值」，你的大副所在的電腦確認是你本人後，會把值放到那台電腦的剪貼簿上，並在 %1$s 秒後清除。你在那裡做的事仍由你自己決定。</string>
     <string name="settingsSecretsRowOfferTitle">在機密中開啟 %1$s</string>
+    <string name="settingsSecretsSavedStillAsks">已儲存。因為「一律允許」未獲確認，它每次使用前仍會詢問你。</string>
     <string name="settingsSecretsSaving">儲存中…</string>
     <string name="settingsSecretsSignedInSites">已登入的網站</string>
     <string name="settingsSecretsSitesOnly">%1$s 不保存受保護的機密，所以這裡只顯示已登入的網站。</string>

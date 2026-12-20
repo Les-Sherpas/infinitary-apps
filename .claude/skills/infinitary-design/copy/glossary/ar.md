@@ -24,7 +24,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Allow for this task (secrets approval button) | السماح لهذه المهمة | Lets the same program use the secret again within one task. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | قارئ الرصيد | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | قراءة | «لا قراءة», as the spent-allowance card says. |
-| Always allow (secrets approval button) | السماح دائمًا | Saves one exact run for any task. |
+| Always allow (secrets approval button) | السماح دائمًا | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | «مسموح دائمًا» | Quoted mid-sentence; the status line writes it bare. |
 | Always use | الاستخدام دائمًا | Quoted «الاستخدام دائمًا» mid-sentence. |
 | an automation | أتمتة | One is "أتمتة" ("هذه الأتمتة"), several are "عمليات الأتمتة". |
 | Appearance | المظهر | |
@@ -35,6 +36,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Ask before merging (a project's switch) | «السؤال قبل الدمج» | |
 | Ask first | السؤال أولًا | a Crew actions mode |
 | Asks first | يسأل أولًا | |
+| Asks you (the other choice of that setting) | «يسألك» | |
 | audit event | حدث تدقيق | Plural "أحداث تدقيق". |
 | audit log (sent to an organization's collector) | سجل التدقيق | |
 | Automatic review | مراجعة تلقائية | a Crew actions mode |
@@ -73,6 +75,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | crew | الطاقم | |
 | Crew actions | إجراءات الطاقم | Settings → General's setting |
 | crew section (a runbook's guidance for crewmates) | قسم الطاقم | Plural "أقسام الطاقم". |
+| Crew use (a secret's label for Always allowed or Asks you) | استخدام الطاقم | |
 | crew's browser | متصفح الطاقم | |
 | crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |

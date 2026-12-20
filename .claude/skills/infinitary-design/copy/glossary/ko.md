@@ -23,11 +23,13 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Allow for this task (secrets approval button) | 이 작업에 허용 | Lets the same program use the secret again within one task. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | 한도 리더 | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | 한도 정보 | "한도 정보 없음" when no allowance was read. |
-| Always allow (secrets approval button) | 항상 허용 | Saves one exact run for any task. |
+| Always allow (secrets approval button) | 항상 허용 | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | “항상 허용” | Quoted mid-sentence; the status line writes it bare. |
 | Always use | 항상 사용 | The model setting that skips levels |
 | Appearance | 모양 | As macOS's Korean System Settings names it |
 | Approves secret uses (switch) | 비밀 정보 사용 승인 | The computer's Settings → Devices should show the same words. |
 | Ask first | 먼저 묻기 | a Crew actions mode |
+| Asks you (the other choice of that setting) | “매번 물어봄” | |
 | audit log / audit event | 감사 로그 / 감사 이벤트 | What Infinitary sends an organization's collector about what the crew did. |
 | Automatic review | 자동 검토 | a Crew actions mode |
 | Automation | 자동화 | |
@@ -65,6 +67,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | credits (X's pay-per-use credits, bought on its developer console) | 크레딧 | The same word as a provider's credits; 종량제 크레딧 where the pay-per-use sense matters. |
 | crew | 선원들 | The first mate's helpers as a group |
 | Crew actions | 선원들의 동작 | Settings → General's setting |
+| Crew use (a secret's label for Always allowed or Asks you) | 선원들의 사용 | |
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |

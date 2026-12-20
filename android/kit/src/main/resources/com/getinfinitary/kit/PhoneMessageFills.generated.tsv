@@ -4702,8 +4702,7 @@ secretsAllowShort	minutes	minutes
 secretsAllowTask		
 secretsApprovalAllowed		
 secretsApprovalAlways		
-secretsApprovalAlwaysOn	computer	
-secretsApprovalAlwaysProject		
+secretsApprovalAlwaysCap		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
 secretsApprovalCannotConfirmNoPassword		
@@ -6492,6 +6491,8 @@ settingsPolicyRunbooks
 settingsPolicyRunbooksMissing	items	
 settingsPolicyRunbooksOff	items	
 settingsPolicyRunbooksOn	items	
+settingsPolicySecretsWithoutAsking		
+settingsPolicySecretsWithoutAskingOff		
 settingsPolicySourceProfile		
 settingsPolicySourceProfileUser		
 settingsPolicySourceWindowsMachine		
@@ -6857,10 +6858,24 @@ settingsSaveReloadFailed	hint,message
 settingsScreenSections		
 settingsSecretsAdd		
 settingsSecretsAddedWithProgram		
+settingsSecretsAllowedBySetting		
 settingsSecretsAllowedForItsTask		
 settingsSecretsAllowedForItsTaskOn	computer	
 settingsSecretsAllowedForTaskRow	program,task	
 settingsSecretsAllowedForTaskRowOn	computer,program,task	
+settingsSecretsAlwaysConfirm	name	
+settingsSecretsAlwaysLabel		
+settingsSecretsAlwaysNote		
+settingsSecretsAlwaysOffAnswer		
+settingsSecretsAlwaysOffBody		
+settingsSecretsAlwaysOffConfirm	name	
+settingsSecretsAlwaysOffKeep		
+settingsSecretsAlwaysOffSaved	name	
+settingsSecretsAlwaysOffTitle	name	
+settingsSecretsAlwaysOnSaved	name	
+settingsSecretsAlwaysOnlyThere	mac	
+settingsSecretsAlwaysPolicyOff		
+settingsSecretsAlwaysStatus	status	
 settingsSecretsBackupNote		
 settingsSecretsBroughtFrom	tool	
 settingsSecretsCancel		
@@ -6969,6 +6984,7 @@ settingsSecretsRestartToUseThere	mac
 settingsSecretsRestoreNote		
 settingsSecretsRowOfferSays	seconds	
 settingsSecretsRowOfferTitle	secret	
+settingsSecretsSavedStillAsks		
 settingsSecretsSaving		
 settingsSecretsSignedInSites		
 settingsSecretsSitesOnly	place	

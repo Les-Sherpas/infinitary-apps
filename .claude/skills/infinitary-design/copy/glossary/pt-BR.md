@@ -22,11 +22,13 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Allow for this task (secrets approval button) | Permitir nesta tarefa | Lets the same program use the secret again within one task. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | leitor de franquia | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | leitura | “Sem leitura”, “nenhuma leitura diz…”. |
-| Always allow (secrets approval button) | Sempre permitir | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Sempre permitir | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | “Sempre permitida” | Quoted mid-sentence; the status line writes it bare. |
 | app | app | Short and common in Brazil; "o app". |
 | Appearance | Aparência | |
 | Approves secret uses (switch) | Aprova usos de segredos | The computer's Settings → Devices should show the same words. |
 | Ask first | Perguntar antes | a Crew actions mode |
+| Asks you (the other choice of that setting) | “Pergunta a você” | |
 | audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Revisão automática | a Crew actions mode |
 | automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu imediato"). |
@@ -65,6 +67,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | credits (X's pay-per-use credits, bought on its developer console) | créditos | The same word as a provider's credits; "créditos de pagamento por uso" where the sense matters. |
 | crew | tripulação | |
 | Crew actions | Ações da tripulação | Settings → General's setting |
+| Crew use (a secret's label for Always allowed or Asks you) | Uso pela tripulação | |
 | crew's browser (a task's own browser) | navegador da tripulação | |
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
 | custom API | API personalizada | Feminine: "uma API personalizada". |

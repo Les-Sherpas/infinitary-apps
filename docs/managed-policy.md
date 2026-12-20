@@ -16,6 +16,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `disableDiagnostics` | switch | `true` turns off Diagnostics: its install ID, the events waiting and every paired phone's events are dropped, and nothing is kept or sent (`docs/sharing.md`, "The administrator's policy"). |
 | `disableCardSharing` | switch | `true` turns off sharing cards as links: no card offers Share, the panel refuses Create link and Update link, and Settings > General says so under Card links, where the open links stay listed to copy or end (`docs/card-links.md`, "Which cards offer Share"). |
 | `disableUsageConnection` | switch | `true` turns off the person's own reporting connection in Settings > Intelligence: none can be added or edited, and a saved one sends nothing and drops what waits, while it stays saved with Remove still offered (`docs/usage-report.md`, "Under an administrator's policy"). A company's Claude Code reporting setup is not this connection and keeps reporting. |
+| `disableSecretsWithoutAsking` | switch | `true` turns off Always allowed for kept secrets: Settings > Secrets shows the choice off, the Secrets card offers no Always allow, and every secret set to Always allowed asks before each use again, while the setting stays saved for when the policy is lifted (`docs/secrets.md`, "Always allowed"). |
 | `disablePersonalResources` | switch | `true` turns off the person's own global instructions and skills, and their own runbooks, copies of built-ins included (`docs/personal-resources.md`, `docs/runbooks.md`). |
 | `disableClaudePluginSkills` | switch | `true` turns off skills from the person's turned-on Claude Code plugins (`docs/personal-resources.md`, "Claude Code plugins"). |
 | `disableRepositorySkills` | switch | `true` turns off skills from a working copy's own folders and runbooks and panels from a project's own `.infinitary` folder, panels its runbooks list included; its `AGENTS.md` or `CLAUDE.md` still loads (`docs/claude-client.md`, `docs/antigravity-client.md`, `docs/runbooks.md` "From a project", `docs/project-files.md` "Panels"). |
@@ -57,7 +58,7 @@ Every other key a source names is listed in Settings and does nothing, so a poli
 A Mac profile's own `Payload…` keys belong to the profile and are not listed.
 
 This page covers reading, reporting and showing the policy; a part that a key turns off says on its own page how it reads the effective policy below.
-Diagnostics, the usage report and shared cards leave only from the computer that keeps the first mate, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone.
+Diagnostics, the usage report and shared cards leave only from the computer that keeps the first mate, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone, as does `disableSecretsWithoutAsking`, since Secrets decides every use there.
 
 ## Sources
 

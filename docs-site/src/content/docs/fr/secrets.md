@@ -5,17 +5,19 @@ source:
   "#where-your-secrets-live":
     "c666432f7d2215a6"
   "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
+    "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "772884be728eb1ea"
+    "74825bf7aab5dc02"
   "#when-several-runs-wait":
-    "efa61dd02027b4c2"
+    "93db47a9d10cc745"
   "#saved-decisions":
-    "764dcaf5f8b2a097"
+    "7da78f952c1c3a02"
+  "#always-allowed":
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -23,15 +25,15 @@ source:
   "#keys-for-your-integrations":
     "e33fcbf98aab9345"
   "#use-history-and-backups":
-    "df0aac666d890d79"
+    "8b1cc02571e16440"
   "#when-your-computer-cannot-confirm-you":
-    "12f606c592455d0d"
+    "260e35764261a344"
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
+    "536ce36cb46210dd"
 title: Secrets
 description: Gardez les mots de passe et les clés dont votre équipage a besoin, autorisez chaque utilisation sur une carte et voyez ce qui les a utilisés.
 ---
@@ -70,7 +72,8 @@ Les changements de secrets, d’accès ou d’historique apparaissent dans **Act
 2. Donnez-lui un **Nom**, comme « Déploiement du site web ».
 3. Collez la valeur dans **Valeur du secret**.
 4. Si vous gardez deux secrets du même nom, distinguez-les avec **Emplacement (facultatif)**, comme staging ou production.
-5. Choisissez **Enregistrer le secret**.
+5. Laissez **Utilisation par l’équipage** sur **Vous demande**, ou choisissez **Toujours autorisée** pour que l’équipage puisse l’utiliser sans carte ([Toujours autorisée](#always-allowed)).
+6. Choisissez **Enregistrer le secret**.
 
 La valeur reste masquée après l’enregistrement.
 Seule une utilisation que vous autorisez la reçoit, sauf si vous la copiez vous-même.
@@ -128,9 +131,8 @@ Choisissez ensuite :
   Ce choix n’est proposé que pour la tâche d’un équipier, et jamais pour un secret réglé pour demander à chaque fois.
   Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’un même script dans une tâche ne vous demande qu’une fois.
   Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de ce programme depuis cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
-- **Toujours autoriser** le donne à cette exécution et enregistre cette exécution exacte, pour n’importe quelle tâche : le même programme, les mêmes fichiers, arguments et dossier.
-  Une exécution dans la copie de travail d’une tâche est enregistrée par sa place dans le projet, donc une autre tâche du même projet peut la lancer sans changement, sur l’ordinateur où vit votre second ou sur n’importe quel ordinateur qui exécute votre travail.
-  Tout ce qui diffère demande de nouveau.
+- **Toujours autoriser** le donne à cette exécution et règle chaque secret de la carte sur [Toujours autorisée](#always-allowed) : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages.
+  Ce choix n’est proposé que dans Infinitary sur l’ordinateur où vit votre second.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.
 
 Une ligne au-dessus des boutons indique jusqu’où va chacun.
@@ -153,7 +155,8 @@ Pendant qu’une demande attend, Réglages → Secrets l’affiche en haut, avec
 Quand des équipiers demandent plusieurs exécutions en même temps, depuis une tâche ou plusieurs, une seule carte affiche chaque exécution sur une ligne, avec la tâche qui l’a demandée.
 Chaque ligne arrive cochée, et le nombre au-dessus des boutons indique combien vous en autorisez ; décochez une exécution dont vous ne voulez pas.
 Une seule confirmation autorise chaque exécution cochée, chacune exactement comme sa ligne la montre, et une exécution décochée est refusée, ce que son équipier apprend.
-**Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que lorsque chaque exécution de la carte pourrait les recevoir, et chaque exécution garde la sienne.
+**Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que si chaque exécution de la carte pouvait les avoir.
+**Toujours autoriser** règle sur Toujours autorisée chaque secret que nomment les exécutions cochées.
 Une exécution qui demande pendant que la carte est affichée la rejoint, et un clic sur la carte telle qu’elle était avant ne fait rien : relisez-la, puis choisissez.
 Une demande qu’Infinitary fait pour lui-même, et non pour un équipier, garde sa propre carte.
 Un téléphone, un Mac ou un PC Windows qui approuve pour l’ordinateur où vit votre second autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
@@ -162,10 +165,29 @@ Un appareil dont Infinitary est plus ancien autorise une exécution cochée par 
 ## Décisions enregistrées {#saved-decisions}
 
 Ouvrez **Accès, historique et récupération** sous la liste des secrets, puis **Décisions enregistrées**.
-Chaque décision que vous avez enregistrée avec **Toujours autoriser** est listée en une phrase.
+Chaque décision que vous avez enregistrée avec **Toujours autoriser** dans une version antérieure d’Infinitary est listée en une phrase, et ne couvre toujours que cette exécution exacte.
+**Toujours autoriser** n’en enregistre plus de nouvelles : il règle les secrets sur [Toujours autorisée](#always-allowed).
+Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
 
-Vous n’enregistrez une décision que sur la carte d’une demande.
-Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer, et l’équipage vous redemande avant sa prochaine utilisation.
+## Toujours autorisée {#always-allowed}
+
+Chaque secret est sur **Vous demande**, comme au départ, ou sur **Toujours autorisée**.
+Un secret sur **Toujours autorisée** est utilisé sans carte par n’importe quel programme que lance votre équipage, dans n’importe quelle tâche, sur n’importe lequel de vos ordinateurs.
+Cela convient à une clé dont le fournisseur plafonne les dépenses, comme une clé d’API avec une limite d’utilisation, où approuver chaque utilisation ne fait que vous ralentir.
+Ce qui la reçoit peut la garder ou l’envoyer : choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.
+
+Ouvrez la ligne du secret dans Réglages → **Secrets** et appuyez sur **Vous demande** pour passer à **Toujours autorisée** ; votre ordinateur vous demande de confirmer.
+Sa ligne affiche alors « Toujours autorisée » avant sa dernière utilisation.
+Appuyez sur **Toujours autorisée** pour revenir en arrière : la ligne demande « Demander avant de l’utiliser ? », puis votre ordinateur vous demande de confirmer.
+Vous ne l’activez que dans Infinitary sur l’ordinateur où vit votre second.
+Sur un ordinateur qui ne peut pas confirmer votre identité, un Mac ou un PC Windows qui approuve l’utilisation des secrets peut revenir en arrière, comme il peut **Retirer** une décision.
+
+Une utilisation de plusieurs secrets ne s’exécute sans carte que si chacun est sur Toujours autorisée.
+Toujours autorisée est votre accord pour que l’équipage utilise ce secret et pour ce qu’il dépense ; tout le reste de ce que fait l’exécution, comme envoyer, déployer ou publier, demande toujours.
+**Historique d’utilisation** marque chaque utilisation de ce type « Autorisé par votre réglage ».
+**Copier la valeur** demande toujours de confirmer à chaque fois.
+Remplacer le secret garde le réglage, et l’oublier le supprime.
+Votre organisation peut désactiver Toujours autorisée ; chaque secret demande alors de nouveau, et le réglage revient quand la politique est levée ([Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/)).
 
 ## Approuver depuis votre téléphone {#approve-from-your-phone}
 
@@ -226,7 +248,7 @@ Il reste jusqu’à ce que vous le supprimiez, avec **Exporter l’historique** 
 
 **Sauvegarde et restauration** propose **Enregistrer une sauvegarde chiffrée**, qui enregistre une copie chiffrée et une clé de récupération séparée.
 Conservez-les à l’écart l’une de l’autre : quiconque a les deux peut lire les valeurs enregistrées, et il n’existe aucune réinitialisation de la clé.
-**Restaurer depuis une sauvegarde** remplace vos valeurs stockées, et efface les décisions enregistrées, les approbations par téléphone et les accès temporaires.
+**Restaurer depuis une sauvegarde** remplace vos valeurs stockées, et efface les décisions enregistrées, Toujours autorisée, les approbations par téléphone et les accès temporaires.
 
 ## Quand votre ordinateur ne peut pas confirmer que c’est vous {#when-your-computer-cannot-confirm-you}
 
@@ -237,7 +259,7 @@ Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de burea
 Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
 Après chaque démarrage d’Infinitary, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
-Une utilisation que vous avez enregistrée avec **Toujours autoriser** s’exécute toujours.
+Une utilisation couverte par une décision enregistrée, ou dont tous les secrets sont sur Toujours autorisée, s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
 Répondez à la question, puis ouvrez Secrets sur l’ordinateur nommé et confirmez avec son Touch ID, son mot de passe ou Windows Hello.
@@ -286,7 +308,7 @@ Appuyez sur **Déplacer maintenant** et confirmez une fois sur l’ordinateur qu
 Ils passent scellés pour que seul le nouvel ordinateur puisse les ouvrir, et rien n’est demandé là-bas.
 Si le trousseau de cet ordinateur est verrouillé quand votre second y démarre, une carte là-bas vous demande de le déverrouiller et d’appuyer sur **Réessayer**.
 Vos appareils qui approuvent suivent aussi, et un Mac que votre second quitte en devient un.
-Les décisions enregistrées repartent de zéro sur le nouvel ordinateur.
+Les décisions enregistrées repartent de zéro sur le nouvel ordinateur, et chaque secret demande de nouveau jusqu’à ce que vous le régliez sur Toujours autorisée là-bas.
 Si vous ne confirmez pas, votre second reste où il est.
 Un ordinateur plus ancien, ou qui ne peut pas les garder, n’en reçoit aucun : vos secrets restent alors sur l’ordinateur que votre second quitte, et vous les ajoutez de nouveau sur le nouveau.
 

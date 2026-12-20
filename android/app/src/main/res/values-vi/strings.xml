@@ -5096,10 +5096,9 @@
         <item quantity="other">Cho phép trong %1$s phút</item>
     </plurals>
     <string name="secretsAllowTask">Cho phép trong tác vụ này</string>
-    <string name="secretsApprovalAllowed">Đã cho phép. Lần chạy chính xác này hiện là một quyết định đã lưu.</string>
-    <string name="secretsApprovalAlways">Lần chạy chính xác này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
-    <string name="secretsApprovalAlwaysOn">Lần chạy chính xác này trên %1$s, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
-    <string name="secretsApprovalAlwaysProject">Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
+    <string name="secretsApprovalAllowed">Đã cho phép. Các bí mật của lần chạy này giờ là “Luôn cho phép”.</string>
+    <string name="secretsApprovalAlways">Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt</string>
+    <string name="secretsApprovalAlwaysCap">“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.</string>
     <string name="secretsApprovalAskedApp">Do chính Infinitary yêu cầu, không phải từ một tác vụ.</string>
     <string name="secretsApprovalCannotConfirm">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Trên Linux, gói .deb hoặc .rpm sẽ cài đặt phần xác nhận này; tệp AppImage thì không thể.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.</string>
@@ -5107,7 +5106,7 @@
     <string name="secretsApprovalChecked">Mọi thứ đã được kiểm tra</string>
     <string name="secretsApprovalComputer">Trên máy tính</string>
     <string name="secretsApprovalConfirm">Mỗi lần đồng ý đều yêu cầu dấu vân tay hoặc mật khẩu của bạn.</string>
-    <string name="secretsApprovalConfirmAlways">Cho phép đúng lần dùng Bí mật đang hiển thị trong Infinitary, cả lúc này và mọi lần được hỏi lại sau này.</string>
+    <string name="secretsApprovalConfirmAlways">Cho phép lần dùng Bí mật đang hiển thị trong Infinitary ngay bây giờ, và đặt các bí mật của nó thành “Luôn cho phép” cho mọi chương trình.</string>
     <string name="secretsApprovalConfirmElsewhere">Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từ %1$s.</string>
     <string name="secretsApprovalConfirmOnce">Cho phép đúng lần dùng Bí mật đang hiển thị trong Infinitary một lần.</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -5129,11 +5128,11 @@
     <string name="secretsApprovalNamedOne">bí mật %1$s</string>
     <string name="secretsApprovalNamedTwo">hai bí mật %1$s và %2$s</string>
     <string name="secretsApprovalNever">Việc cho phép duyệt lần chạy này và, khi lý do của thủy thủ nêu một bài kiểm tra, bài kiểm tra đó; không bao giờ duyệt điều gì khác, như triển khai hay gửi dữ liệu.</string>
-    <string name="secretsApprovalNotKept">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.</string>
-    <string name="secretsApprovalNotKeptLate">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì lần chạy mất quá lâu mới bắt đầu.</string>
-    <string name="secretsApprovalNotKeptLocked">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì kho bí mật của hệ thống đang bị khóa.</string>
-    <string name="secretsApprovalNotKeptUnavailable">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được quyết định đã lưu có được giữ lại hay không. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem quyết định đó có được giữ lại không.</string>
+    <string name="secretsApprovalNotKept">Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.</string>
+    <string name="secretsApprovalNotKeptLate">Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì lần chạy mất quá lâu mới bắt đầu.</string>
+    <string name="secretsApprovalNotKeptLocked">Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì kho bí mật của hệ thống đang bị khóa.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được các bí mật của nó đã được đặt thành “Luôn cho phép” hay chưa. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem chúng đã được đặt chưa.</string>
     <string name="secretsApprovalOnce">Lần chạy này</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$s lần. Bạn có thể dừng trong Cài đặt → Bí mật.</item>
@@ -5248,11 +5247,11 @@
     <string name="secretsRecoveryNoWindow">Không có hộp chọn tệp nào mở ra vì cửa sổ Infinitary đang đóng. Hãy mở nó rồi thử lại. Không có gì thay đổi.</string>
     <string name="secretsRecoveryOldWindow">Cửa sổ Infinitary thuộc phiên bản cũ hơn và không mở được các hộp chọn tệp này. Hãy thoát Infinitary, mở lại rồi thử lại. Không có gì thay đổi.</string>
     <string name="secretsRowsAllow">Cho phép</string>
-    <string name="secretsRowsAlways">Đúng từng lần chạy được chọn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
+    <string name="secretsRowsAlways">Đặt mọi bí mật mà các lần chạy được chọn nêu tên thành “Luôn cho phép”: mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi tắt trong Cài đặt</string>
     <string name="secretsRowsAskedBy">Tác vụ: %1$s</string>
     <string name="secretsRowsConfirm">Một lần xác nhận bằng dấu vân tay hoặc mật khẩu cho phép mọi dòng được chọn. Lần dùng đến sau khi bạn xem sẽ hỏi lại.</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">Cho phép đúng %1$s lần dùng Bí mật đang hiển thị trong Infinitary, ngay bây giờ và mỗi khi được hỏi lại.</item>
+        <item quantity="other">Cho phép %1$s lần dùng Bí mật đang hiển thị trong Infinitary ngay bây giờ, và đặt các bí mật của chúng thành “Luôn cho phép” cho mọi chương trình.</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từ %1$s: một lần nhấn ở đó cho phép mọi dòng được chọn.</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -6980,6 +6979,8 @@
     <string name="settingsPolicyRunbooksMissing">Chưa cài đặt trên máy tính này: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Luôn tắt: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Luôn bật: %1$s.</string>
+    <string name="settingsPolicySecretsWithoutAsking">Bí mật được dùng mà không cần hỏi</string>
+    <string name="settingsPolicySecretsWithoutAskingOff">Tắt. Không bí mật nào có thể được đặt thành “Luôn cho phép”, và bí mật đã đặt trước đó sẽ hỏi lại.</string>
     <string name="settingsPolicySourceProfile">hồ sơ cấu hình</string>
     <string name="settingsPolicySourceProfileUser">hồ sơ cấu hình của tài khoản bạn</string>
     <string name="settingsPolicySourceWindowsMachine">chính sách Windows của máy tính này</string>
@@ -7371,10 +7372,24 @@
     <string name="settingsScreenSections">Các mục Cài đặt</string>
     <string name="settingsSecretsAdd">Thêm bí mật</string>
     <string name="settingsSecretsAddedWithProgram">Được thêm cùng chương trình</string>
+    <string name="settingsSecretsAllowedBySetting">Được cho phép theo cài đặt của bạn</string>
     <string name="settingsSecretsAllowedForItsTask">Được cho phép cho tác vụ của nó</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Được cho phép cho tác vụ của nó trên %1$s</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s có thể dùng mục này cho “%2$s”</string>
     <string name="settingsSecretsAllowedForTaskRowOn">%2$s trên %1$s có thể dùng mục này cho “%3$s”</string>
+    <string name="settingsSecretsAlwaysConfirm">Đặt %1$s thành “Luôn cho phép”, để mọi chương trình mà thủy thủ đoàn chạy đều có thể dùng nó mà không hỏi bạn.</string>
+    <string name="settingsSecretsAlwaysLabel">Quyền dùng của thủy thủ đoàn</string>
+    <string name="settingsSecretsAlwaysNote">Mọi chương trình thủy thủ đoàn của bạn chạy đều có thể dùng khóa này, trên mọi máy tính của bạn, mà không cần thẻ. Bên nhận nó có thể giữ lại hoặc gửi đi. Chỉ chọn điều này cho khóa có hạn mức chi tiêu tại nhà cung cấp.</string>
+    <string name="settingsSecretsAlwaysOffAnswer">Hỏi mỗi lần</string>
+    <string name="settingsSecretsAlwaysOffBody">Mỗi lần dùng sẽ hiện lại thẻ của nó, và không có gì chạy cho đến khi bạn cho phép.</string>
+    <string name="settingsSecretsAlwaysOffConfirm">Đặt %1$s để hỏi bạn trước mỗi lần dùng.</string>
+    <string name="settingsSecretsAlwaysOffKeep">Giữ “Luôn cho phép”</string>
+    <string name="settingsSecretsAlwaysOffSaved">%1$s sẽ hỏi lại bạn trước mỗi lần dùng.</string>
+    <string name="settingsSecretsAlwaysOffTitle">Hỏi trước khi dùng %1$s?</string>
+    <string name="settingsSecretsAlwaysOnSaved">%1$s giờ là “Luôn cho phép”.</string>
+    <string name="settingsSecretsAlwaysOnlyThere">Bật “Luôn cho phép” trong Infinitary trên %1$s</string>
+    <string name="settingsSecretsAlwaysPolicyOff">Tổ chức của bạn đã tắt “Luôn cho phép” cho bí mật.</string>
+    <string name="settingsSecretsAlwaysStatus">Luôn cho phép · %1$s</string>
     <string name="settingsSecretsBackupNote">Lưu một bản sao đã mã hóa và một khóa khôi phục riêng biệt. Hãy cất giữ tách riêng: bất kỳ ai có cả hai đều có thể đọc các giá trị đã lưu. Không thể đặt lại khóa.</string>
     <string name="settingsSecretsBroughtFrom">Chuyển từ %1$s</string>
     <string name="settingsSecretsCancel">Hủy</string>
@@ -7485,6 +7500,7 @@
     <string name="settingsSecretsRestoreNote">Khôi phục sẽ thay thế các giá trị đã lưu và xóa các quyết định đã lưu, lượt duyệt trên điện thoại và quyền truy cập tạm thời. Lịch sử vẫn giữ lại và không bao giờ cấp quyền sử dụng.</string>
     <string name="settingsSecretsRowOfferSays">Sao chép giá trị trên dòng sẽ đưa giá trị vào bộ nhớ tạm của máy tính nơi thuyền phó ở, sau khi máy tính đó xác nhận đó là bạn, và xóa khỏi bộ nhớ tạm sau %1$s giây. Bạn làm gì với nó ở đó là việc của riêng bạn.</string>
     <string name="settingsSecretsRowOfferTitle">Mở %1$s trong Bí mật</string>
+    <string name="settingsSecretsSavedStillAsks">Đã lưu. Nó vẫn hỏi bạn trước mỗi lần dùng, vì “Luôn cho phép” chưa được xác nhận.</string>
     <string name="settingsSecretsSaving">Đang lưu…</string>
     <string name="settingsSecretsSignedInSites">Trang đã đăng nhập</string>
     <string name="settingsSecretsSitesOnly">%1$s không giữ bí mật được bảo vệ nào, nên ở đây chỉ hiện các trang đã đăng nhập.</string>

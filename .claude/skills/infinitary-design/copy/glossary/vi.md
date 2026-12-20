@@ -24,7 +24,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | allowance left | hạn mức còn lại | "còn 40% hạn mức". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | trình đọc hạn mức | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | lần đọc hạn mức | “Chưa đọc hạn mức” when none was read. |
-| Always allow (secrets approval button) | Luôn cho phép | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Luôn cho phép | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | “Luôn cho phép” | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Giao diện | |
 | approval mode (`allowedApprovalModes`) | chế độ phê duyệt | One of the Crew actions modes an organization's policy allows. |
 | Approve and build / Save and defer (a plan card's buttons) | Duyệt và xây dựng / Lưu và để sau | |
@@ -32,6 +33,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Ask before merging | Hỏi trước khi gộp | |
 | Ask first | Hỏi trước | a Crew actions mode |
 | Asks first | Hỏi trước | |
+| Asks you (the other choice of that setting) | “Hỏi bạn” | |
 | audit log, audit event (sent to an organization's collector) | nhật ký kiểm tra, sự kiện kiểm tra | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Rà soát tự động | a Crew actions mode |
 | automation | tự động hóa | The Settings section and each scheduled prompt in it. |
@@ -73,6 +75,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | crew | thủy thủ đoàn | |
 | Crew actions | Thao tác của thủy thủ đoàn | Settings → General's setting |
 | crew sections (a runbook's) | các mục cho thủy thủ đoàn | What a runbook tells its crewmates. |
+| Crew use (a secret's label for Always allowed or Asks you) | Quyền dùng của thủy thủ đoàn | |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
 | custom API | API tùy chỉnh | |

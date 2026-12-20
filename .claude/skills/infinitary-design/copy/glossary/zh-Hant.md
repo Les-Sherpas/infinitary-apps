@@ -25,13 +25,15 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | allowance left | 剩餘 {percent}% | The meter's own short form. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | 額度讀取器 | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | 讀數 | 「沒有讀數」, as the spent-allowance card says. |
-| Always allow (secrets approval button) | 一律允許 | Saves one exact run for any task. |
+| Always allow (secrets approval button) | 一律允許 | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | 「一律允許」 | Quoted mid-sentence; the status line writes it bare. |
 | Always use | 一律使用 | The setting that sends all crew work to one model; quoted as「一律使用」in sentences. |
 | Appearance | 外觀 | Standard. |
 | approval mode (`allowedApprovalModes`, what Crew actions picks) | 核准模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 核准使用機密 | The computer's Settings → Devices should show the same words. |
 | Ask first | 先問過你 | a Crew actions mode |
 | Asks first | 先問過你 | Warmer than 先詢問 and still short. |
+| Asks you (the other choice of that setting) | 「詢問你」 | |
 | audit log / audit event (sent to an organization's collector) | 稽核日誌 / 稽核事件 | Taiwan's 稽核, as Microsoft Taiwan writes it; 審計 reads as mainland. |
 | Automatic review | 自動審查 | a Crew actions mode |
 | Automation | 自動化 | Standard. |
@@ -70,6 +72,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | crew | 船員 | Chinese needs no plural; the orbit label reads 船員 and counts take 位. |
 | Crew actions | 船員操作 | Settings → General's setting |
 | crew sections (a runbook's) | 船員章節 | What a runbook tells its crewmates. |
+| Crew use (a secret's label for Always allowed or Asks you) | 船員使用 | |
 | crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |

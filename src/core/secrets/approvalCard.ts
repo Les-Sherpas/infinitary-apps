@@ -34,13 +34,6 @@ type ProgramRun = {
   cwd: string;
   /** The computer that runs work it runs on, by the name the person knows it by; absent here. */
   computer?: string;
-  /**
-   * Its saved decision follows the project: the run lies inside the asking
-   * task's working copy, here or on a computer that runs work, so Always
-   * allow covers the same run from any task of that project on any computer
-   * (docs/secrets.md, "A decision that follows the project").
-   */
-  follows?: true;
 };
 
 /**
@@ -270,7 +263,8 @@ export function secretAllowLinesHidden(offers: "task" | "once" | "none"): string
  * The controller still owns the exact offer and every approval. Where only an
  * enrolled phone, Mac or Windows PC can allow, the line names each by its `approvers`
  * label, since this computer cannot. `forTask` adds Allow for this task's
- * line, which this computer's window and an approving device offer.
+ * line, which this computer's window and an approving device offer; `always`
+ * false leaves out Always allow, which the administrator's policy turned off.
  */
 export function secretApprovalBody(
   use: Use,
@@ -281,6 +275,7 @@ export function secretApprovalBody(
   confirms: SecretAllowsWhere = "here",
   approvers: readonly string[] = [],
   noPassword = false,
+  always = true,
 ): string {
   const text = escapeCardText;
   const words = SECRET_APPROVAL_CARD_WORDS;
@@ -324,6 +319,7 @@ export function secretApprovalBody(
   ].join("");
   const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = confirms === "here";
+  const offersAlways = lasting && !use.shortReadEligible && always;
   const choices = [
     choice(SECRETS_WORDS.once, words.once, "once"),
     forTask && run.kind === "program"
@@ -337,17 +333,9 @@ export function secretApprovalBody(
       ? ""
       : use.shortReadEligible
         ? choice(SECRETS_WORDS.short, words.read, "lasting")
-        : choice(
-            SECRETS_WORDS.always,
-            run.kind !== "program"
-              ? words.always
-              : run.follows
-                ? words.alwaysProject
-                : run.computer
-                  ? words.alwaysOn(run.computer)
-                  : words.always,
-            "lasting",
-          ),
+        : offersAlways
+          ? choice(SECRETS_WORDS.always, words.always, "lasting")
+          : "",
   ].join("");
   return `<style>
     .secret-request { max-width:44rem; color:var(--fg-2); }
@@ -397,7 +385,7 @@ export function secretApprovalBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${words.keep(many)} ${offersAlways ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }
@@ -422,7 +410,6 @@ export function secretAskOf(
         cwd: script.facts.cwd,
         env: script.facts.env,
         ...(script.computer ? { computer: script.computer.label } : {}),
-        ...(script.follows ? { follows: true as const } : {}),
       },
     };
   const broker = owner.describeBrokered(request);
@@ -544,7 +531,7 @@ export function secretRowsBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="inf-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

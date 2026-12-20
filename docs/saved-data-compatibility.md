@@ -1296,6 +1296,18 @@ A second migration adds three tables for what came in from a link (`addCardLinkI
 The tables hold strangers' words: no published view, prompt, search or report reads them.
 An older build refuses the profile for the same reason; undoing the migration drops the three tables and removes its history row.
 
+## Secrets set to Always allowed
+
+Secrets' protected authority record (`<userData>/secrets/authority.json`) may carry a top-level `alwaysAllowed`, the references of the secrets set to Always allowed (`docs/secrets.md`, "Always allowed").
+It is absent while no secret is set, so a record saved before reads the same and keeps its digest, and no migration adds it.
+The setting is never written as an Allow rule without an operation, because an older build's record check refuses such a rule and would then answer the whole record as tampered.
+An older build loads a record holding `alwaysAllowed`: its record check reads only the fields it knows, and its digest and MAC cover the whole record as stored, unknown keys included.
+It ignores the list, so every such secret asks before each use there, and its Always allow saves an exact-run Allow as it always did.
+Its next save of the record, such as a card's Always allow, a removed decision or a device enrolled, writes a new revision without the list, so going back to a newer build shows every secret at Asks you again, and the person sets them again; a build that saves nothing keeps the list for a newer build.
+A Secrets journal line that requests a use may carry `bySetting: true`, and the history item read from it carries the same field.
+An older build reads past the key and shows the use as approved by a saved decision, the approval line it carries; its strict history schema refuses a recovery archive or recovered history holding such an item, as for `failure` ("A failed Secrets run's reason"), and a build that knows the field reads them again.
+The format revision stays at 1.
+
 ## A failed Secrets run's reason
 
 A Secrets journal line that ends a use (`completed` or `ended`, `<userData>/secrets/history.jsonl`) may carry an optional `failure`, why the run failed from a closed list (`docs/secrets.md`, "Why a run failed"), and the history item read from it carries the same field.

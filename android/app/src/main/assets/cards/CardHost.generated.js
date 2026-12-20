@@ -127864,135 +127864,101 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsApprovalAllowed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تم السماح. صار هذا التشغيل نفسه قرارًا محفوظًا.`;
+        return `تم السماح. صارت أسرار هذا التشغيل الآن «مسموح دائمًا».`;
       case "de":
-        return `Erlaubt. Genau dieser Lauf ist jetzt eine gespeicherte Entscheidung.`;
+        return `Erlaubt. Die Geheimnisse dieses Laufs sind jetzt „Immer erlaubt“.`;
       case "es":
-        return `Permitido. Esta ejecución exacta es ahora una decisión guardada.`;
+        return `Permitido. Los secretos de esta ejecución ahora están en «Siempre permitida».`;
       case "fr":
-        return `Autorisé. Cette exécution exacte est désormais une décision enregistrée.`;
+        return `Autorisé. Les secrets de cette exécution sont désormais réglés sur « Toujours autorisée ».`;
       case "ja":
-        return `許可しました。この実行は保存された判断になりました。`;
+        return `許可しました。この実行のシークレットは「常に許可」になりました。`;
       case "ko":
-        return `허용했어요. 정확히 이 실행이 이제 저장된 결정이에요.`;
+        return `허용했어요. 이 실행의 비밀 정보가 이제 “항상 허용”이에요.`;
       case "pl":
-        return `Zezwolono. To dokładne uruchomienie jest teraz zapisaną decyzją.`;
+        return `Zezwolono. Sekrety tego uruchomienia mają teraz ustawienie „Zawsze dozwolone”.`;
       case "pt-BR":
-        return `Permitido. Esta execução exata agora é uma decisão salva.`;
+        return `Permitido. Os segredos desta execução agora estão em “Sempre permitida”.`;
       case "ru":
-        return `Разрешено. Именно этот запуск теперь сохранён как решение.`;
+        return `Разрешено. Секретам этого запуска задано «Всегда разрешено».`;
       case "vi":
-        return `Đã cho phép. Lần chạy chính xác này hiện là một quyết định đã lưu.`;
+        return `Đã cho phép. Các bí mật của lần chạy này giờ là “Luôn cho phép”.`;
       case "zh-Hans":
-        return `已允许。这次完全相同的运行现在是一个已保存的决定。`;
+        return `已允许。这次运行的机密现在为“始终允许”。`;
       case "zh-Hant":
-        return `已允許。這次完全相同的執行現在是一項已儲存的決定。`;
+        return `已允許。這次執行的機密現在為「一律允許」。`;
       case "en-XA":
-        return `[Åļļöŵéð. Ţĥîš éẋáçţ ŕûñ îš ñöŵ á šáṽéð ðéçîšîöñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵéð. Îţš šéçŕéţš áŕé ñöŵ Åļŵáýš áļļöŵéð. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Allowed. This exact run is now a saved decision.‬`;
+        return `‮Allowed. Its secrets are now Always allowed.‬`;
     }
-    return `Allowed. This exact run is now a saved decision.`;
+    return `Allowed. Its secrets are now Always allowed.`;
   }
   function secretsApprovalAlways() {
     switch (currentLanguage()) {
       case "ar":
-        return `هذا التشغيل نفسه، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات`;
       case "de":
-        return `Genau dieser Lauf, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
+        return `Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest`;
       case "es":
-        return `Esta ejecución exacta, desde cualquier tarea, hasta que la quites en Configuración`;
+        return `Cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración`;
       case "fr":
-        return `Cette exécution exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
+        return `N’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages`;
       case "ja":
-        return `この実行そのもの。どのタスクからでも、設定で削除するまで`;
+        return `どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで`;
       case "ko":
-        return `이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지`;
       case "pl":
-        return `To dokładne uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach`;
       case "pt-BR":
-        return `Esta execução exata, de qualquer tarefa, até você remover nos Ajustes`;
+        return `Qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes`;
       case "ru":
-        return `Именно этот запуск из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках`;
       case "vi":
-        return `Lần chạy chính xác này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt`;
       case "zh-Hans":
-        return `完全相同的这次运行，来自任何任务，直到在设置中移除`;
+        return `任何程序、任何任务、你的任何电脑，直到你在设置中关闭`;
       case "zh-Hant":
-        return `完全相同的這次執行，來自任何任務，直到在設定中移除`;
+        return `任何程式、任何任務、你的任何電腦，直到你在設定中關閉`;
       case "en-XA":
-        return `[Ţĥîš éẋáçţ ŕûñ, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ ýöû šŵîţçĥ îţ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This exact run, from any task, until removed in Settings‬`;
+        return `‮Any program, any task, any of your computers, until you switch it off in Settings‬`;
     }
-    return `This exact run, from any task, until removed in Settings`;
+    return `Any program, any task, any of your computers, until you switch it off in Settings`;
   }
-  function secretsApprovalAlwaysOn(input2) {
-    const computer = input2.computer;
+  function secretsApprovalAlwaysCap() {
     switch (currentLanguage()) {
       case "ar":
-        return `هذا التشغيل نفسه على ${computer}، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.`;
       case "de":
-        return `Genau dieser Lauf auf ${computer}, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
+        return `„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.`;
       case "es":
-        return `Esta ejecución exacta en ${computer}, desde cualquier tarea, hasta que la quites en Configuración`;
+        return `«Permitir siempre» conviene a una clave con límite de gasto.`;
       case "fr":
-        return `Cette exécution exacte sur ${computer}, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
+        return `« Toujours autoriser » convient à une clé avec un plafond de dépenses.`;
       case "ja":
-        return `${computer} でのこの実行そのもの。どのタスクからでも、設定で削除するまで`;
+        return `「常に許可」は支出上限のあるキーに向いています。`;
       case "ko":
-        return `${computer}에서의 이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `“항상 허용”은 지출 한도가 있는 키에 알맞아요.`;
       case "pl":
-        return `To dokładne uruchomienie na komputerze ${computer}, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.`;
       case "pt-BR":
-        return `Esta execução exata em ${computer}, de qualquer tarefa, até você remover nos Ajustes`;
+        return `“Sempre permitir” combina com uma chave com limite de gastos.`;
       case "ru":
-        return `Именно этот запуск на компьютере ${computer} из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `«Разрешать всегда» подходит для ключа с лимитом расходов.`;
       case "vi":
-        return `Lần chạy chính xác này trên ${computer}, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.`;
       case "zh-Hans":
-        return `${computer} 上完全相同的这次运行，来自任何任务，直到在设置中移除`;
+        return `“始终允许”适合设有支出上限的密钥。`;
       case "zh-Hant":
-        return `${computer} 上完全相同的這次執行，來自任何任務，直到在設定中移除`;
+        return `「一律允許」適合設有支出上限的金鑰。`;
       case "en-XA":
-        return `[Ţĥîš éẋáçţ ŕûñ öñ ${computer}, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļŵáýš áļļöŵ šûîţš á ķéý ŵîţĥ á šþéñðîñĝ çáþ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This exact run on ‬${computer}‮, from any task, until removed in Settings‬`;
+        return `‮Always allow suits a key with a spending cap.‬`;
     }
-    return `This exact run on ${computer}, from any task, until removed in Settings`;
-  }
-  function secretsApprovalAlwaysProject() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات`;
-      case "de":
-        return `Genau dieser Lauf in diesem Projekt, auf jedem deiner Computer, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
-      case "es":
-        return `Esta ejecución exacta en este proyecto, en cualquiera de tus computadoras, desde cualquier tarea, hasta que la quites en Configuración`;
-      case "fr":
-        return `Cette exécution exacte dans ce projet, sur n’importe lequel de vos ordinateurs, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
-      case "ja":
-        return `このプロジェクトでのこの実行そのもの。あなたのどのコンピューターでも、どのタスクからでも、設定で削除するまで`;
-      case "ko":
-        return `이 프로젝트에서의 이 실행 그대로, 내 어느 컴퓨터에서든, 어느 작업에서든, 설정에서 제거할 때까지`;
-      case "pl":
-        return `To dokładne uruchomienie w tym projekcie, na dowolnym z twoich komputerów, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
-      case "pt-BR":
-        return `Esta execução exata neste projeto, em qualquer um dos seus computadores, de qualquer tarefa, até você remover nos Ajustes`;
-      case "ru":
-        return `Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках`;
-      case "vi":
-        return `Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
-      case "zh-Hans":
-        return `此项目中完全相同的这次运行，在你的任何一台电脑上，来自任何任务，直到在设置中移除`;
-      case "zh-Hant":
-        return `此專案中完全相同的這次執行，在你的任何一台電腦上，來自任何任務，直到在設定中移除`;
-      case "en-XA":
-        return `[Ţĥîš éẋáçţ ŕûñ îñ ţĥîš þŕöĵéçţ, öñ áñý öƒ ýöûŕ çöɱþûţéŕš, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This exact run in this project, on any of your computers, from any task, until removed in Settings‬`;
-    }
-    return `This exact run in this project, on any of your computers, from any task, until removed in Settings`;
+    return `Always allow suits a key with a spending cap.`;
   }
   function secretsApprovalAskedApp() {
     switch (currentLanguage()) {
@@ -128228,35 +128194,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsApprovalConfirmAlways() {
     switch (currentLanguage()) {
       case "ar":
-        return `السماح باستخدام الأسرار نفسه المعروض في Infinitary الآن وفي كل مرة يُطلب فيها مجددًا.`;
+        return `السماح باستخدام الأسرار المعروض في Infinitary الآن، وضبط أسراره على «مسموح دائمًا» لأي برنامج.`;
       case "de":
-        return `Die in Infinitary gezeigte genaue Nutzung der Geheimnisse jetzt und bei jeder erneuten Anfrage erlauben.`;
+        return `Die in Infinitary gezeigte Nutzung der Geheimnisse jetzt erlauben und die darin genannten Geheimnisse für jedes Programm auf „Immer erlaubt“ setzen.`;
       case "es":
-        return `Permitir el uso exacto de Secretos que muestra Infinitary ahora y cada vez que se vuelva a pedir.`;
+        return `Permitir ahora el uso de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.`;
       case "fr":
-        return `Autoriser l’utilisation exacte des Secrets affichée dans Infinitary maintenant et chaque fois qu’elle est redemandée.`;
+        return `Autoriser maintenant l’utilisation des Secrets affichée dans Infinitary, et régler ses secrets sur « Toujours autorisée » pour n’importe quel programme.`;
       case "ja":
-        return `Infinitary に表示されたシークレットの使い方を、今回と、今後同じ依頼が来るたびに許可します。`;
+        return `Infinitary に表示されたシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。`;
       case "ko":
-        return `Infinitary에 표시된 비밀 정보 사용을 지금, 그리고 다시 요청될 때마다 그대로 허용해요.`;
+        return `Infinitary에 표시된 비밀 정보 사용을 지금 허용하고, 그 비밀 정보를 모든 프로그램에 “항상 허용”으로 설정해요.`;
       case "pl":
-        return `Zezwól na dokładnie to użycie Sekretów, które pokazuje Infinitary – teraz i za każdym razem, gdy ta prośba pojawi się ponownie.`;
+        return `Zezwól teraz na użycie Sekretów, które pokazuje Infinitary, i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.`;
       case "pt-BR":
-        return `Permitir o uso exato de Segredos mostrado no Infinitary agora e sempre que for pedido de novo.`;
+        return `Permitir agora o uso de Segredos mostrado no Infinitary e colocar os segredos dele em “Sempre permitida” para qualquer programa.`;
       case "ru":
-        return `Разрешить показанное в Infinitary использование Секретов сейчас и каждый раз, когда его запросят снова.`;
+        return `Разрешить показанное в Infinitary использование Секретов сейчас и задать его секретам «Всегда разрешено» для любой программы.`;
       case "vi":
-        return `Cho phép đúng lần dùng Bí mật đang hiển thị trong Infinitary, cả lúc này và mọi lần được hỏi lại sau này.`;
+        return `Cho phép lần dùng Bí mật đang hiển thị trong Infinitary ngay bây giờ, và đặt các bí mật của nó thành “Luôn cho phép” cho mọi chương trình.`;
       case "zh-Hans":
-        return `允许 Infinitary 中显示的这次机密使用，现在以及之后每次再被请求时。`;
+        return `现在允许 Infinitary 中显示的这次机密使用，并将其机密设为对任何程序“始终允许”。`;
       case "zh-Hant":
-        return `允許 Infinitary 中顯示的這次機密使用，現在以及之後每次再被請求時。`;
+        return `現在允許 Infinitary 中顯示的這次機密使用，並將其機密設為對任何程式「一律允許」。`;
       case "en-XA":
-        return `[Åļļöŵ ţĥé éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵ ţĥé Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ, áñð šéţ îţš šéçŕéţš ţö Åļŵáýš áļļöŵéð ƒöŕ áñý þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Allow the exact Secrets use shown in Infinitary now and every time it is asked again.‬`;
+        return `‮Allow the Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.‬`;
     }
-    return `Allow the exact Secrets use shown in Infinitary now and every time it is asked again.`;
+    return `Allow the Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.`;
   }
   function secretsApprovalConfirmElsewhere(input2) {
     const devices = input2.devices;
@@ -129003,167 +128969,167 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsApprovalNotKept() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.`;
+        return `سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.`;
       case "de":
-        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil sich deine Entscheidungen während des Laufs geändert haben. Sonst hat sich nichts geändert.`;
+        return `Dieser Lauf wurde erlaubt, aber seine Geheimnisse wurden nicht auf „Immer erlaubt“ gesetzt, weil sich deine Entscheidungen während des Laufs geändert haben. Sonst hat sich nichts geändert.`;
       case "es":
-        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque tus decisiones cambiaron mientras se ejecutaba. Nada más cambió.`;
+        return `Esta ejecución se permitió, pero sus secretos no se pusieron en «Siempre permitida» porque tus decisiones cambiaron mientras se ejecutaba. Nada más cambió.`;
       case "fr":
-        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.`;
+        return `Cette exécution a été autorisée, mais ses secrets n’ont pas été réglés sur « Toujours autorisée », car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.`;
       case "ja":
-        return `この実行は許可されましたが、実行中に判断が変わったため、保存された判断は残しませんでした。ほかは何も変わっていません。`;
+        return `この実行は許可されましたが、実行中に判断が変わったため、シークレットは「常に許可」になりませんでした。ほかは何も変わっていません。`;
       case "ko":
-        return `이 실행은 허용됐지만, 실행 중에 결정이 바뀌어서 저장된 결정은 남기지 않았어요. 다른 것은 바뀌지 않았어요.`;
+        return `이 실행은 허용됐지만, 실행 중에 결정이 바뀌어서 비밀 정보를 “항상 허용”으로 설정하지 않았어요. 다른 것은 바뀌지 않았어요.`;
       case "pl":
-        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ twoje decyzje zmieniły się w jego trakcie. Nic więcej się nie zmieniło.`;
+        return `Na to uruchomienie zezwolono, ale jego sekretów nie ustawiono na „Zawsze dozwolone”, ponieważ twoje decyzje zmieniły się w jego trakcie. Nic więcej się nie zmieniło.`;
       case "pt-BR":
-        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.`;
+        return `Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque suas decisões mudaram durante a execução. Nada mais mudou.`;
       case "ru":
-        return `Этот запуск разрешён, но решение не сохранено: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.`;
+        return `Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.`;
       case "vi":
-        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.`;
+        return `Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.`;
       case "zh-Hans":
-        return `这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。`;
+        return `这次运行已允许，但由于你的决定在运行期间有变，其机密没有设为“始终允许”。其他都没有变。`;
       case "zh-Hant":
-        return `這次執行已允許，但因為你的決定在執行期間有變，已儲存的決定沒有保留。其他都沒有變。`;
+        return `這次執行已允許，但因為你的決定在執行期間有變，其機密沒有設為「一律允許」。其他都沒有變。`;
       case "en-XA":
-        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé ýöûŕ ðéçîšîöñš çĥáñĝéð ŵĥîļé îţ ŕáñ. Ñöţĥîñĝ éļšé çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ îţš šéçŕéţš ŵéŕé ñöţ šéţ ţö Åļŵáýš áļļöŵéð ƀéçáûšé ýöûŕ ðéçîšîöñš çĥáñĝéð ŵĥîļé îţ ŕáñ. Ñöţĥîñĝ éļšé çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed.‬`;
+        return `‮This run was allowed, but its secrets were not set to Always allowed because your decisions changed while it ran. Nothing else changed.‬`;
     }
-    return `This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed.`;
+    return `This run was allowed, but its secrets were not set to Always allowed because your decisions changed while it ran. Nothing else changed.`;
   }
   function secretsApprovalNotKeptLate() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.`;
+        return `سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.`;
       case "de":
-        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Lauf zu lange zum Starten gebraucht hat.`;
+        return `Dieser Lauf wurde erlaubt, aber seine Geheimnisse wurden nicht auf „Immer erlaubt“ gesetzt, weil der Lauf zu lange zum Starten gebraucht hat.`;
       case "es":
-        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque la ejecución tardó demasiado en empezar.`;
+        return `Esta ejecución se permitió, pero sus secretos no se pusieron en «Siempre permitida» porque la ejecución tardó demasiado en empezar.`;
       case "fr":
-        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.`;
+        return `Cette exécution a été autorisée, mais ses secrets n’ont pas été réglés sur « Toujours autorisée », car l’exécution a mis trop de temps à démarrer.`;
       case "ja":
-        return `この実行は許可されましたが、実行の開始に時間がかかりすぎたため、保存された判断は残しませんでした。`;
+        return `この実行は許可されましたが、実行の開始に時間がかかりすぎたため、シークレットは「常に許可」になりませんでした。`;
       case "ko":
-        return `이 실행은 허용됐지만, 실행이 시작되기까지 너무 오래 걸려서 저장된 결정은 남기지 않았어요.`;
+        return `이 실행은 허용됐지만, 실행이 시작되기까지 너무 오래 걸려서 비밀 정보를 “항상 허용”으로 설정하지 않았어요.`;
       case "pl":
-        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ uruchomienie zbyt długo się zaczynało.`;
+        return `Na to uruchomienie zezwolono, ale jego sekretów nie ustawiono na „Zawsze dozwolone”, ponieważ uruchomienie zbyt długo się zaczynało.`;
       case "pt-BR":
-        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.`;
+        return `Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque a execução demorou demais para começar.`;
       case "ru":
-        return `Этот запуск разрешён, но решение не сохранено: запуск слишком долго не начинался.`;
+        return `Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: запуск слишком долго не начинался.`;
       case "vi":
-        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì lần chạy mất quá lâu mới bắt đầu.`;
+        return `Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì lần chạy mất quá lâu mới bắt đầu.`;
       case "zh-Hans":
-        return `这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。`;
+        return `这次运行已允许，但由于运行过了太久才开始，其机密没有设为“始终允许”。`;
       case "zh-Hant":
-        return `這次執行已允許，但因為執行過了太久才開始，已儲存的決定沒有保留。`;
+        return `這次執行已允許，但因為執行過了太久才開始，其機密沒有設為「一律允許」。`;
       case "en-XA":
-        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé ţĥé ŕûñ ţööķ ţöö ļöñĝ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ îţš šéçŕéţš ŵéŕé ñöţ šéţ ţö Åļŵáýš áļļöŵéð ƀéçáûšé ţĥé ŕûñ ţööķ ţöö ļöñĝ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This run was allowed, but the saved decision was not kept because the run took too long to start.‬`;
+        return `‮This run was allowed, but its secrets were not set to Always allowed because the run took too long to start.‬`;
     }
-    return `This run was allowed, but the saved decision was not kept because the run took too long to start.`;
+    return `This run was allowed, but its secrets were not set to Always allowed because the run took too long to start.`;
   }
   function secretsApprovalNotKeptLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن مخزن الأسرار في النظام مقفل.`;
+        return `سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن مخزن الأسرار في النظام مقفل.`;
       case "de":
-        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Geheimnisspeicher des Systems gesperrt ist.`;
+        return `Dieser Lauf wurde erlaubt, aber seine Geheimnisse wurden nicht auf „Immer erlaubt“ gesetzt, weil der Geheimnisspeicher des Systems gesperrt ist.`;
       case "es":
-        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque el almacén de secretos del sistema está bloqueado.`;
+        return `Esta ejecución se permitió, pero sus secretos no se pusieron en «Siempre permitida» porque el almacén de secretos del sistema está bloqueado.`;
       case "fr":
-        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.`;
+        return `Cette exécution a été autorisée, mais ses secrets n’ont pas été réglés sur « Toujours autorisée », car le coffre de secrets du système est verrouillé.`;
       case "ja":
-        return `この実行は許可されましたが、システムのシークレット保管庫がロックされているため、保存された判断は残しませんでした。`;
+        return `この実行は許可されましたが、システムのシークレット保管庫がロックされているため、シークレットは「常に許可」になりませんでした。`;
       case "ko":
-        return `이 실행은 허용됐지만, 시스템의 비밀 정보 저장소가 잠겨 있어서 저장된 결정은 남기지 않았어요.`;
+        return `이 실행은 허용됐지만, 시스템의 비밀 정보 저장소가 잠겨 있어서 비밀 정보를 “항상 허용”으로 설정하지 않았어요.`;
       case "pl":
-        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ systemowy magazyn sekretów jest zablokowany.`;
+        return `Na to uruchomienie zezwolono, ale jego sekretów nie ustawiono na „Zawsze dozwolone”, ponieważ systemowy magazyn sekretów jest zablokowany.`;
       case "pt-BR":
-        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.`;
+        return `Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque o armazenamento de segredos do sistema está bloqueado.`;
       case "ru":
-        return `Этот запуск разрешён, но решение не сохранено: системное хранилище секретов заблокировано.`;
+        return `Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: системное хранилище секретов заблокировано.`;
       case "vi":
-        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì kho bí mật của hệ thống đang bị khóa.`;
+        return `Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì kho bí mật của hệ thống đang bị khóa.`;
       case "zh-Hans":
-        return `这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。`;
+        return `这次运行已允许，但由于系统的机密存储已锁定，其机密没有设为“始终允许”。`;
       case "zh-Hant":
-        return `這次執行已允許，但因為系統的機密儲存區已鎖定，已儲存的決定沒有保留。`;
+        return `這次執行已允許，但因為系統的機密儲存區已鎖定，其機密沒有設為「一律允許」。`;
       case "en-XA":
-        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé ţĥé šýšţéɱ’š šéçŕéţ šţöŕé îš ļöçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ îţš šéçŕéţš ŵéŕé ñöţ šéţ ţö Åļŵáýš áļļöŵéð ƀéçáûšé ţĥé šýšţéɱ’š šéçŕéţ šţöŕé îš ļöçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This run was allowed, but the saved decision was not kept because the system’s secret store is locked.‬`;
+        return `‮This run was allowed, but its secrets were not set to Always allowed because the system’s secret store is locked.‬`;
     }
-    return `This run was allowed, but the saved decision was not kept because the system’s secret store is locked.`;
+    return `This run was allowed, but its secrets were not set to Always allowed because the system’s secret store is locked.`;
   }
   function secretsApprovalNotKeptUnavailable() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.`;
+        return `سُمح بهذا التشغيل، لكن أسراره لم تُضبط على «مسموح دائمًا» لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.`;
       case "de":
-        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil Geheimnisse seinen geschützten Speicher nicht erreichen konnte.`;
+        return `Dieser Lauf wurde erlaubt, aber seine Geheimnisse wurden nicht auf „Immer erlaubt“ gesetzt, weil Geheimnisse seinen geschützten Speicher nicht erreichen konnte.`;
       case "es":
-        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque Secretos no pudo acceder a su almacenamiento protegido.`;
+        return `Esta ejecución se permitió, pero sus secretos no se pusieron en «Siempre permitida» porque Secretos no pudo acceder a su almacenamiento protegido.`;
       case "fr":
-        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car Secrets n’a pas pu atteindre son stockage protégé.`;
+        return `Cette exécution a été autorisée, mais ses secrets n’ont pas été réglés sur « Toujours autorisée », car Secrets n’a pas pu atteindre son stockage protégé.`;
       case "ja":
-        return `この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、保存された判断は残しませんでした。`;
+        return `この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、シークレットは「常に許可」になりませんでした。`;
       case "ko":
-        return `이 실행은 허용됐지만, 비밀 정보가 보호된 저장소에 접근하지 못해서 저장된 결정은 남기지 않았어요.`;
+        return `이 실행은 허용됐지만, 비밀 정보가 보호된 저장소에 접근하지 못해서 비밀 정보를 “항상 허용”으로 설정하지 않았어요.`;
       case "pl":
-        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ Sekrety nie mogły dotrzeć do swojego chronionego magazynu.`;
+        return `Na to uruchomienie zezwolono, ale jego sekretów nie ustawiono na „Zawsze dozwolone”, ponieważ Sekrety nie mogły dotrzeć do swojego chronionego magazynu.`;
       case "pt-BR":
-        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque Segredos não conseguiu acessar seu armazenamento protegido.`;
+        return `Esta execução foi permitida, mas os segredos dela não foram colocados em “Sempre permitida” porque Segredos não conseguiu acessar seu armazenamento protegido.`;
       case "ru":
-        return `Этот запуск разрешён, но решение не сохранено: Секреты не смогли обратиться к своему защищённому хранилищу.`;
+        return `Этот запуск разрешён, но его секретам не задано «Всегда разрешено»: Секреты не смогли обратиться к своему защищённому хранилищу.`;
       case "vi":
-        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.`;
+        return `Lần chạy này đã được cho phép, nhưng các bí mật của nó chưa được đặt thành “Luôn cho phép” vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.`;
       case "zh-Hans":
-        return `这次运行已允许，但由于机密无法访问其受保护的存储，已保存的决定没有保留。`;
+        return `这次运行已允许，但由于机密无法访问其受保护的存储，其机密没有设为“始终允许”。`;
       case "zh-Hant":
-        return `這次執行已允許，但因為機密無法存取其受保護的儲存空間，已儲存的決定沒有保留。`;
+        return `這次執行已允許，但因為機密無法存取其受保護的儲存空間，其機密沒有設為「一律允許」。`;
       case "en-XA":
-        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé Šéçŕéţš çöûļð ñöţ ŕéáçĥ îţš þŕöţéçţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ îţš šéçŕéţš ŵéŕé ñöţ šéţ ţö Åļŵáýš áļļöŵéð ƀéçáûšé Šéçŕéţš çöûļð ñöţ ŕéáçĥ îţš þŕöţéçţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This run was allowed, but the saved decision was not kept because Secrets could not reach its protected storage.‬`;
+        return `‮This run was allowed, but its secrets were not set to Always allowed because Secrets could not reach its protected storage.‬`;
     }
-    return `This run was allowed, but the saved decision was not kept because Secrets could not reach its protected storage.`;
+    return `This run was allowed, but its secrets were not set to Always allowed because Secrets could not reach its protected storage.`;
   }
   function secretsApprovalNotKeptUnconfirmed() {
     switch (currentLanguage()) {
       case "ar":
-        return `سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كان القرار المحفوظ قد احتُفظ به. أعد تشغيل Infinitary لتستخدم الأسرار من جديد وترى هل احتُفظ به.`;
+        return `سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كانت أسراره قد ضُبطت على «مسموح دائمًا». أعد تشغيل Infinitary لتستخدم الأسرار من جديد وترى هل ضُبطت.`;
       case "de":
-        return `Dieser Lauf wurde erlaubt, aber Geheimnisse konnte nicht bestätigen, ob die gespeicherte Entscheidung behalten wurde. Starte Infinitary neu, um Geheimnisse wieder zu nutzen und zu sehen, ob sie behalten wurde.`;
+        return `Dieser Lauf wurde erlaubt, aber Geheimnisse konnte nicht bestätigen, ob seine Geheimnisse auf „Immer erlaubt“ gesetzt wurden. Starte Infinitary neu, um Geheimnisse wieder zu nutzen und zu sehen, ob das geschehen ist.`;
       case "es":
-        return `Esta ejecución se permitió, pero Secretos no pudo confirmar si la decisión guardada se conservó. Reinicia Infinitary para volver a usar Secretos y ver si se conservó.`;
+        return `Esta ejecución se permitió, pero Secretos no pudo confirmar si sus secretos se pusieron en «Siempre permitida». Reinicia Infinitary para volver a usar Secretos y ver si se pusieron.`;
       case "fr":
-        return `Cette exécution a été autorisée, mais Secrets n’a pas pu confirmer si la décision enregistrée a été gardée. Redémarrez Infinitary pour utiliser de nouveau Secrets et voir si elle l’a été.`;
+        return `Cette exécution a été autorisée, mais Secrets n’a pas pu confirmer si ses secrets ont été réglés sur « Toujours autorisée ». Redémarrez Infinitary pour utiliser de nouveau Secrets et voir s’ils l’ont été.`;
       case "ja":
-        return `この実行は許可されましたが、保存された判断が残ったかどうかをシークレットで確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、残ったかどうかも確認できます。`;
+        return `この実行は許可されましたが、シークレットが「常に許可」になったかどうかを確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、なったかどうかも確認できます。`;
       case "ko":
-        return `이 실행은 허용됐지만, 비밀 정보가 저장된 결정이 남았는지 확인하지 못했어요. Infinitary를 다시 시작하면 비밀 정보를 다시 쓸 수 있고, 남았는지도 볼 수 있어요.`;
+        return `이 실행은 허용됐지만, 비밀 정보가 “항상 허용”으로 설정됐는지 확인하지 못했어요. Infinitary를 다시 시작하면 비밀 정보를 다시 쓸 수 있고, 설정됐는지도 볼 수 있어요.`;
       case "pl":
-        return `Na to uruchomienie zezwolono, ale Sekrety nie mogły potwierdzić, czy zapisaną decyzję zachowano. Uruchom ponownie Infinitary, aby znów korzystać z Sekretów i sprawdzić, czy ją zachowano.`;
+        return `Na to uruchomienie zezwolono, ale Sekrety nie mogły potwierdzić, czy jego sekrety ustawiono na „Zawsze dozwolone”. Uruchom ponownie Infinitary, aby znów korzystać z Sekretów i sprawdzić, czy je ustawiono.`;
       case "pt-BR":
-        return `Esta execução foi permitida, mas Segredos não conseguiu confirmar se a decisão salva foi mantida. Reinicie o Infinitary para usar Segredos de novo e ver se ela foi mantida.`;
+        return `Esta execução foi permitida, mas Segredos não conseguiu confirmar se os segredos dela foram colocados em “Sempre permitida”. Reinicie o Infinitary para usar Segredos de novo e ver se foram.`;
       case "ru":
-        return `Этот запуск разрешён, но Секреты не смогли подтвердить, сохранилось ли решение. Перезапустите Infinitary, чтобы снова пользоваться Секретами и увидеть, сохранилось ли оно.`;
+        return `Этот запуск разрешён, но Секреты не смогли подтвердить, задано ли его секретам «Всегда разрешено». Перезапустите Infinitary, чтобы снова пользоваться Секретами и увидеть, задано ли оно.`;
       case "vi":
-        return `Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được quyết định đã lưu có được giữ lại hay không. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem quyết định đó có được giữ lại không.`;
+        return `Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được các bí mật của nó đã được đặt thành “Luôn cho phép” hay chưa. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem chúng đã được đặt chưa.`;
       case "zh-Hans":
-        return `这次运行已允许，但机密无法确认已保存的决定是否保留。重启 Infinitary 即可再次使用机密，并查看它是否保留。`;
+        return `这次运行已允许，但机密无法确认其机密是否已设为“始终允许”。重启 Infinitary 即可再次使用机密，并查看是否已设好。`;
       case "zh-Hant":
-        return `這次執行已允許，但機密無法確認已儲存的決定是否保留。重新啟動 Infinitary 即可再次使用機密，並查看它是否保留。`;
+        return `這次執行已允許，但機密無法確認其機密是否已設為「一律允許」。重新啟動 Infinitary 即可再次使用機密，並查看是否已設好。`;
       case "en-XA":
-        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ Šéçŕéţš çöûļð ñöţ çöñƒîŕɱ ŵĥéţĥéŕ ţĥé šáṽéð ðéçîšîöñ ŵáš ķéþţ. Ŕéšţáŕţ Îñƒîñîţáŕý ţö ûšé Šéçŕéţš áĝáîñ áñð šéé ŵĥéţĥéŕ îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ Šéçŕéţš çöûļð ñöţ çöñƒîŕɱ ŵĥéţĥéŕ îţš šéçŕéţš ŵéŕé šéţ ţö Åļŵáýš áļļöŵéð. Ŕéšţáŕţ Îñƒîñîţáŕý ţö ûšé Šéçŕéţš áĝáîñ áñð šéé ŵĥéţĥéŕ ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This run was allowed, but Secrets could not confirm whether the saved decision was kept. Restart Infinitary to use Secrets again and see whether it was.‬`;
+        return `‮This run was allowed, but Secrets could not confirm whether its secrets were set to Always allowed. Restart Infinitary to use Secrets again and see whether they were.‬`;
     }
-    return `This run was allowed, but Secrets could not confirm whether the saved decision was kept. Restart Infinitary to use Secrets again and see whether it was.`;
+    return `This run was allowed, but Secrets could not confirm whether its secrets were set to Always allowed. Restart Infinitary to use Secrets again and see whether they were.`;
   }
   function secretsApprovalOnce() {
     switch (currentLanguage()) {
@@ -133082,35 +133048,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsRowsAlways() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل تشغيل محدد بعينه، من أي مهمة، حتى تزيله من الإعدادات`;
+        return `يضبط كل سر تذكره التشغيلات المحددة على «مسموح دائمًا»: أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات`;
       case "de":
-        return `Genau jeder angehakte Lauf, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
+        return `Setzt jedes Geheimnis, das die angehakten Läufe nennen, auf „Immer erlaubt“: jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest`;
       case "es":
-        return `Cada ejecución marcada exacta, desde cualquier tarea, hasta que la quites en Configuración`;
+        return `Pone en «Siempre permitida» cada secreto que nombran las ejecuciones marcadas: cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración`;
       case "fr":
-        return `Chaque exécution cochée exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
+        return `Règle sur « Toujours autorisée » chaque secret nommé par les exécutions cochées : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages`;
       case "ja":
-        return `チェックした各実行そのもの。どのタスクからでも、設定で削除するまで`;
+        return `チェックした実行が挙げるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで`;
       case "ko":
-        return `선택한 각 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지`;
+        return `선택한 실행에 나오는 모든 비밀 정보를 “항상 허용”으로 설정해요. 어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지`;
       case "pl":
-        return `Dokładnie każde zaznaczone uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
+        return `Ustawia na „Zawsze dozwolone” każdy sekret wymieniony w zaznaczonych uruchomieniach: dowolny program, dowolne zadanie, dowolny z twoich komputerów, do czasu wyłączenia w Ustawieniach`;
       case "pt-BR":
-        return `Cada execução marcada exata, de qualquer tarefa, até você remover nos Ajustes`;
+        return `Coloca em “Sempre permitida” cada segredo que as execuções marcadas citam: qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes`;
       case "ru":
-        return `Именно каждый отмеченный запуск из любой задачи, пока вы не удалите разрешение в Настройках`;
+        return `Задаёт «Всегда разрешено» каждому секрету, который называют отмеченные запуски: любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках`;
       case "vi":
-        return `Đúng từng lần chạy được chọn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
+        return `Đặt mọi bí mật mà các lần chạy được chọn nêu tên thành “Luôn cho phép”: mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi tắt trong Cài đặt`;
       case "zh-Hans":
-        return `完全相同的每个已勾选运行，来自任何任务，直到在设置中移除`;
+        return `将已勾选运行所列的每个机密设为“始终允许”：任何程序、任何任务、你的任何电脑，直到在设置中关闭`;
       case "zh-Hant":
-        return `完全相同的每個已勾選執行，來自任何任務，直到在設定中移除`;
+        return `將已勾選執行所列的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉`;
       case "en-XA":
-        return `[Éáçĥ ţîçķéð ŕûñ éẋáçţļý, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéţš éṽéŕý šéçŕéţ ţĥé ţîçķéð ŕûñš ñáɱé ţö Åļŵáýš áļļöŵéð: áñý þŕöĝŕáɱ, áñý ţášķ, áñý öƒ ýöûŕ çöɱþûţéŕš, ûñţîļ ýöû šŵîţçĥ îţ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each ticked run exactly, from any task, until removed in Settings‬`;
+        return `‮Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings‬`;
     }
-    return `Each ticked run exactly, from any task, until removed in Settings`;
+    return `Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings`;
   }
   function secretsRowsAskedBy(input2) {
     const task = input2.task;
@@ -133185,119 +133151,119 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `السماح بـ ${count} استخدام للأسرار كما يعرضها Infinitary الآن وفي كل مرة يُطلب فيها مجددًا.`;
+            return `السماح بـ ${count} استخدام للأسرار كما يعرضها Infinitary الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.`;
           case "one":
-            return `السماح باستخدام الأسرار المعروض في Infinitary الآن وفي كل مرة يُطلب فيها مجددًا.`;
+            return `السماح باستخدام الأسرار المعروض في Infinitary الآن، وضبط أسراره على «مسموح دائمًا» لأي برنامج.`;
           case "two":
-            return `السماح باستخدامي الأسرار المعروضين في Infinitary الآن وفي كل مرة يُطلب فيها أي منهما مجددًا.`;
+            return `السماح باستخدامي الأسرار المعروضين في Infinitary الآن، وضبط أسرارهما على «مسموح دائمًا» لأي برنامج.`;
           case "few":
-            return `السماح بـ ${count} استخدامات للأسرار كما يعرضها Infinitary الآن وفي كل مرة يُطلب فيها أي منها مجددًا.`;
+            return `السماح بـ ${count} استخدامات للأسرار كما يعرضها Infinitary الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.`;
           case "many":
-            return `السماح بـ ${count} استخدامًا للأسرار كما يعرضها Infinitary الآن وفي كل مرة يُطلب فيها أي منها مجددًا.`;
+            return `السماح بـ ${count} استخدامًا للأسرار كما يعرضها Infinitary الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.`;
           default:
-            return `السماح بـ ${count} استخدام للأسرار كما يعرضها Infinitary الآن وفي كل مرة يُطلب فيها أي منها مجددًا.`;
+            return `السماح بـ ${count} استخدام للأسرار كما يعرضها Infinitary الآن، وضبط أسرارها على «مسموح دائمًا» لأي برنامج.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Die ${count} in Infinitary gezeigte genaue Nutzung der Geheimnisse jetzt und bei jeder erneuten Anfrage erlauben.`;
+            return `Die ${count} in Infinitary gezeigte Nutzung der Geheimnisse jetzt erlauben und die darin genannten Geheimnisse für jedes Programm auf „Immer erlaubt“ setzen.`;
           default:
-            return `Die ${count} in Infinitary gezeigten genauen Nutzungen der Geheimnisse jetzt und bei jeder erneuten Anfrage erlauben.`;
+            return `Die ${count} in Infinitary gezeigten Nutzungen der Geheimnisse jetzt erlauben und die darin genannten Geheimnisse für jedes Programm auf „Immer erlaubt“ setzen.`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Permitir el ${count} uso exacto de Secretos que muestra Infinitary ahora y cada vez que se vuelva a pedir.`;
+            return `Permitir ahora el ${count} uso de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.`;
           case "many":
-            return `Permitir los ${count} usos exactos de Secretos que muestra Infinitary ahora y cada vez que se vuelvan a pedir.`;
+            return `Permitir ahora los ${count} usos de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.`;
           default:
-            return `Permitir los ${count} usos exactos de Secretos que muestra Infinitary ahora y cada vez que se vuelvan a pedir.`;
+            return `Permitir ahora los ${count} usos de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Autoriser l’utilisation exacte des Secrets affichée dans Infinitary (${count}) maintenant et à chaque nouvelle demande.`;
+            return `Autoriser maintenant l’utilisation des Secrets affichée dans Infinitary (${count}), et régler ses secrets sur « Toujours autorisée » pour n’importe quel programme.`;
           case "many":
-            return `Autoriser les ${count} utilisations exactes des Secrets affichées dans Infinitary maintenant et à chaque nouvelle demande.`;
+            return `Autoriser maintenant les ${count} utilisations des Secrets affichées dans Infinitary, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.`;
           default:
-            return `Autoriser les ${count} utilisations exactes des Secrets affichées dans Infinitary maintenant et à chaque nouvelle demande.`;
+            return `Autoriser maintenant les ${count} utilisations des Secrets affichées dans Infinitary, et régler leurs secrets sur « Toujours autorisée » pour n’importe quel programme.`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Infinitary に表示された ${count} 件のシークレットの使い方を、今回も、次に尋ねられたときも許可します。`;
+            return `Infinitary に表示された${count}件のシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Infinitary에 표시된 비밀 정보 사용 ${count}건을 지금과 다시 요청될 때마다 그대로 허용해요.`;
+            return `Infinitary에 표시된 비밀 정보 사용 ${count}건을 지금 허용하고, 그 비밀 정보를 모든 프로그램에 “항상 허용”으로 설정해요.`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Zezwól na ${count} dokładnie określone użycie sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się o nie prośba.`;
+            return `Zezwól teraz na ${count} użycie sekretów pokazane w Infinitary i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.`;
           case "few":
-            return `Zezwól na ${count} dokładnie określone użycia sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.`;
+            return `Zezwól teraz na ${count} użycia sekretów pokazane w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.`;
           case "many":
-            return `Zezwól na ${count} dokładnie określonych użyć sekretów pokazanych w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.`;
+            return `Zezwól teraz na ${count} użyć sekretów pokazanych w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.`;
           default:
-            return `Zezwól na ${count} dokładnie określonego użycia sekretów pokazanego w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.`;
+            return `Zezwól teraz na ${count} użycia sekretów pokazanego w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Permitir o ${count} uso exato de Segredos mostrado no Infinitary agora e toda vez que for pedido de novo.`;
+            return `Permitir agora o ${count} uso de Segredos mostrado no Infinitary e colocar os segredos dele em “Sempre permitida” para qualquer programa.`;
           case "many":
-            return `Permitir os ${count} usos exatos de Segredos mostrados no Infinitary agora e toda vez que forem pedidos de novo.`;
+            return `Permitir agora os ${count} usos de Segredos mostrados no Infinitary e colocar os segredos deles em “Sempre permitida” para qualquer programa.`;
           default:
-            return `Permitir os ${count} usos exatos de Segredos mostrados no Infinitary agora e toda vez que forem pedidos de novo.`;
+            return `Permitir agora os ${count} usos de Segredos mostrados no Infinitary e colocar os segredos deles em “Sempre permitida” para qualquer programa.`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Разрешать ${count} показанное в Infinitary использование Секретов сейчас и при каждом новом запросе.`;
+            return `Разрешить ${count} показанное в Infinitary использование Секретов сейчас и задать его секретам «Всегда разрешено» для любой программы.`;
           case "few":
-            return `Разрешать ${count} показанных в Infinitary использования Секретов сейчас и при каждом новом запросе.`;
+            return `Разрешить ${count} показанных в Infinitary использования Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.`;
           case "many":
-            return `Разрешать ${count} показанных в Infinitary использований Секретов сейчас и при каждом новом запросе.`;
+            return `Разрешить ${count} показанных в Infinitary использований Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.`;
           default:
-            return `Разрешать ${count} показанного в Infinitary использования Секретов сейчас и при каждом новом запросе.`;
+            return `Разрешить ${count} показанного в Infinitary использования Секретов сейчас и задать их секретам «Всегда разрешено» для любой программы.`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Cho phép đúng ${count} lần dùng Bí mật đang hiển thị trong Infinitary, ngay bây giờ và mỗi khi được hỏi lại.`;
+            return `Cho phép ${count} lần dùng Bí mật đang hiển thị trong Infinitary ngay bây giờ, và đặt các bí mật của chúng thành “Luôn cho phép” cho mọi chương trình.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `现在以及每次再次请求时，都允许 Infinitary 中显示的这 ${count} 次机密使用。`;
+            return `现在允许 Infinitary 中显示的这 ${count} 次机密使用，并将其机密设为对任何程序“始终允许”。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `現在以及每次再次請求時，都允許 Infinitary 中顯示的這 ${count} 次機密使用。`;
+            return `現在允許 Infinitary 中顯示的這 ${count} 次機密使用，並將其機密設為對任何程式「一律允許」。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé îţ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} Šéçŕéţš ûšé šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ, áñð šéţ îţš šéçŕéţš ţö Åļŵáýš áļļöŵéð ƒöŕ áñý þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Åļļöŵ ţĥé ${count} éẋáçţ Šéçŕéţš ûšéš šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ áñð éṽéŕý ţîɱé éáçĥ îš ášķéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Åļļöŵ ţĥé ${count} Šéçŕéţš ûšéš šĥöŵñ îñ Îñƒîñîţáŕý ñöŵ, áñð šéţ ţĥéîŕ šéçŕéţš ţö Åļŵáýš áļļöŵéð ƒöŕ áñý þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮Allow the ‬${count}‮ exact Secrets use shown in Infinitary now and every time it is asked again.‬`;
+            return `‮Allow the ‬${count}‮ Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.‬`;
           default:
-            return `‮Allow the ‬${count}‮ exact Secrets uses shown in Infinitary now and every time each is asked again.‬`;
+            return `‮Allow the ‬${count}‮ Secrets uses shown in Infinitary now, and set their secrets to Always allowed for any program.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `Allow the ${count} exact Secrets use shown in Infinitary now and every time it is asked again.`;
+        return `Allow the ${count} Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.`;
       default:
-        return `Allow the ${count} exact Secrets uses shown in Infinitary now and every time each is asked again.`;
+        return `Allow the ${count} Secrets uses shown in Infinitary now, and set their secrets to Always allowed for any program.`;
     }
   }
   function secretsRowsConfirmElsewhere(input2) {
@@ -191753,6 +191719,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Kept on: ${items}.`;
   }
+  function settingsPolicySecretsWithoutAsking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسرار تُستخدم دون سؤال`;
+      case "de":
+        return `Geheimnisse ohne Nachfrage`;
+      case "es":
+        return `Secretos usados sin preguntar`;
+      case "fr":
+        return `Secrets utilisés sans demander`;
+      case "ja":
+        return `確認なしで使われるシークレット`;
+      case "ko":
+        return `묻지 않고 사용하는 비밀 정보`;
+      case "pl":
+        return `Sekrety używane bez pytania`;
+      case "pt-BR":
+        return `Segredos usados sem perguntar`;
+      case "ru":
+        return `Секреты без запроса`;
+      case "vi":
+        return `Bí mật được dùng mà không cần hỏi`;
+      case "zh-Hans":
+        return `无需询问即可使用的机密`;
+      case "zh-Hant":
+        return `不必詢問即可使用的機密`;
+      case "en-XA":
+        return `[Šéçŕéţš ûšéð ŵîţĥöûţ ášķîñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets used without asking‬`;
+    }
+    return `Secrets used without asking`;
+  }
+  function settingsPolicySecretsWithoutAskingOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقفة. لا يمكن ضبط أي سر على «مسموح دائمًا»، وما ضُبط عليه من قبل يسأل من جديد.`;
+      case "de":
+        return `Aus. Kein Geheimnis kann auf „Immer erlaubt“ gesetzt werden, und eines, das schon so gesetzt war, fragt wieder.`;
+      case "es":
+        return `Desactivado. Ningún secreto puede ponerse en «Siempre permitida», y uno que ya lo estaba vuelve a preguntar.`;
+      case "fr":
+        return `Désactivé. Aucun secret ne peut être réglé sur « Toujours autorisée », et un secret réglé ainsi auparavant redemande.`;
+      case "ja":
+        return `オフ。どのシークレットも「常に許可」にできず、以前そうしたものも再び確認します。`;
+      case "ko":
+        return `꺼짐. 어떤 비밀 정보도 “항상 허용”으로 설정할 수 없고, 전에 설정한 것도 다시 물어요.`;
+      case "pl":
+        return `Wyłączone. Żadnego sekretu nie można ustawić na „Zawsze dozwolone”, a te ustawione wcześniej znów pytają.`;
+      case "pt-BR":
+        return `Desativado. Nenhum segredo pode ser colocado em “Sempre permitida”, e um que já estava volta a perguntar.`;
+      case "ru":
+        return `Отключено. Ни одному секрету нельзя задать «Всегда разрешено», а заданные раньше снова спрашивают.`;
+      case "vi":
+        return `Tắt. Không bí mật nào có thể được đặt thành “Luôn cho phép”, và bí mật đã đặt trước đó sẽ hỏi lại.`;
+      case "zh-Hans":
+        return `已关闭。任何机密都不能设为“始终允许”，之前已设的会再次询问。`;
+      case "zh-Hant":
+        return `已關閉。任何機密都不能設為「一律允許」，先前已設的會再次詢問。`;
+      case "en-XA":
+        return `[Öƒƒ. Ñö šéçŕéţ çáñ ƀé šéţ ţö Åļŵáýš áļļöŵéð, áñð öñé šéţ ƀéƒöŕé ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off. No secret can be set to Always allowed, and one set before asks again.‬`;
+    }
+    return `Off. No secret can be set to Always allowed, and one set before asks again.`;
+  }
   function settingsPolicySourceProfile() {
     switch (currentLanguage()) {
       case "ar":
@@ -205042,6 +205074,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Added with the program`;
   }
+  function settingsSecretsAllowedBySetting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح بإعدادك`;
+      case "de":
+        return `Durch deine Einstellung erlaubt`;
+      case "es":
+        return `Permitido por tu configuración`;
+      case "fr":
+        return `Autorisé par votre réglage`;
+      case "ja":
+        return `あなたの設定で許可`;
+      case "ko":
+        return `내 설정으로 허용됨`;
+      case "pl":
+        return `Dozwolony przez twoje ustawienie`;
+      case "pt-BR":
+        return `Permitido pelo seu ajuste`;
+      case "ru":
+        return `Разрешено вашей настройкой`;
+      case "vi":
+        return `Được cho phép theo cài đặt của bạn`;
+      case "zh-Hans":
+        return `按你的设置允许`;
+      case "zh-Hant":
+        return `依你的設定允許`;
+      case "en-XA":
+        return `[Åļļöŵéð ƀý ýöûŕ šéţţîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed by your setting‬`;
+    }
+    return `Allowed by your setting`;
+  }
   function settingsSecretsAllowedForItsTask() {
     switch (currentLanguage()) {
       case "ar":
@@ -205179,6 +205244,442 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${program2}‮ on ‬${computer}‮ may use it for “‬${task}‮”‬`;
     }
     return `${program2} on ${computer} may use it for “${task}”`;
+  }
+  function settingsSecretsAlwaysConfirm(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبط ${name} على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.`;
+      case "de":
+        return `${name} auf „Immer erlaubt“ setzen, damit jedes Programm, das die Crew ausführt, es nutzen kann, ohne dich zu fragen.`;
+      case "es":
+        return `Poner ${name} en «Siempre permitida», para que cualquier programa que ejecute la tripulación pueda usarlo sin preguntarte.`;
+      case "fr":
+        return `Régler ${name} sur « Toujours autorisée », pour que n’importe quel programme exécuté par l’équipage puisse l’utiliser sans vous demander.`;
+      case "ja":
+        return `${name} を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。`;
+      case "ko":
+        return `${name}을(를) “항상 허용”으로 설정해서 선원들이 실행하는 어떤 프로그램이든 묻지 않고 사용할 수 있게 해요.`;
+      case "pl":
+        return `Ustaw sekret ${name} na „Zawsze dozwolone”, aby każdy program uruchamiany przez załogę mógł go używać bez pytania ciebie.`;
+      case "pt-BR":
+        return `Colocar ${name} em “Sempre permitida”, para que qualquer programa que a tripulação executa possa usá-lo sem perguntar a você.`;
+      case "ru":
+        return `Задать секрету ${name} «Всегда разрешено», чтобы любая программа, которую запускает экипаж, могла использовать его, не спрашивая вас.`;
+      case "vi":
+        return `Đặt ${name} thành “Luôn cho phép”, để mọi chương trình mà thủy thủ đoàn chạy đều có thể dùng nó mà không hỏi bạn.`;
+      case "zh-Hans":
+        return `将 ${name} 设为“始终允许”，让船员运行的任何程序都能使用它而无需询问你。`;
+      case "zh-Hant":
+        return `將 ${name} 設為「一律允許」，讓船員執行的任何程式都能使用它，不必詢問你。`;
+      case "en-XA":
+        return `[Šéţ ${name} ţö Åļŵáýš áļļöŵéð, šö áñý þŕöĝŕáɱ ţĥé çŕéŵ ŕûñš çáñ ûšé îţ ŵîţĥöûţ ášķîñĝ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set ‬${name}‮ to Always allowed, so any program the crew runs can use it without asking you.‬`;
+    }
+    return `Set ${name} to Always allowed, so any program the crew runs can use it without asking you.`;
+  }
+  function settingsSecretsAlwaysLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام الطاقم`;
+      case "de":
+        return `Nutzung durch die Crew`;
+      case "es":
+        return `Uso por la tripulación`;
+      case "fr":
+        return `Utilisation par l’équipage`;
+      case "ja":
+        return `乗組員による使用`;
+      case "ko":
+        return `선원들의 사용`;
+      case "pl":
+        return `Użycie przez załogę`;
+      case "pt-BR":
+        return `Uso pela tripulação`;
+      case "ru":
+        return `Использование экипажем`;
+      case "vi":
+        return `Quyền dùng của thủy thủ đoàn`;
+      case "zh-Hans":
+        return `船员使用`;
+      case "zh-Hant":
+        return `船員使用`;
+      case "en-XA":
+        return `[Çŕéŵ ûšé ~~~]`;
+      case "ar-XB":
+        return `‮Crew use‬`;
+    }
+    return `Crew use`;
+  }
+  function settingsSecretsAlwaysNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.`;
+      case "de":
+        return `Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.`;
+      case "es":
+        return `Cualquier programa que ejecute tu tripulación puede usar esta clave, en cualquiera de tus computadoras, sin tarjeta. Lo que la recibe puede guardarla o enviarla. Elige esto solo para una clave con límite de gasto en su proveedor.`;
+      case "fr":
+        return `N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.`;
+      case "ja":
+        return `乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。`;
+      case "ko":
+        return `선원들이 실행하는 어떤 프로그램이든 내 어느 컴퓨터에서든 카드 없이 이 키를 사용할 수 있어요. 받는 쪽은 그것을 보관하거나 보낼 수 있어요. 제공업체에서 지출 한도를 걸어 둔 키에만 선택하세요.`;
+      case "pl":
+        return `Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.`;
+      case "pt-BR":
+        return `Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.`;
+      case "ru":
+        return `Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.`;
+      case "vi":
+        return `Mọi chương trình thủy thủ đoàn của bạn chạy đều có thể dùng khóa này, trên mọi máy tính của bạn, mà không cần thẻ. Bên nhận nó có thể giữ lại hoặc gửi đi. Chỉ chọn điều này cho khóa có hạn mức chi tiêu tại nhà cung cấp.`;
+      case "zh-Hans":
+        return `船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。`;
+      case "zh-Hant":
+        return `船員執行的任何程式都能在你的任何電腦上不經卡片使用這把金鑰。接收它的一方可以保留或傳送它。只為在供應商處設有支出上限的金鑰選擇此項。`;
+      case "en-XA":
+        return `[Åñý þŕöĝŕáɱ ýöûŕ çŕéŵ ŕûñš çáñ ûšé ţĥîš ķéý, öñ áñý öƒ ýöûŕ çöɱþûţéŕš, ŵîţĥ ñö çáŕð. Ŵĥáţ ŕéçéîṽéš îţ çáñ ķééþ öŕ šéñð îţ. Çĥööšé ţĥîš öñļý ƒöŕ á ķéý ŵîţĥ á šþéñðîñĝ çáþ áţ îţš þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.‬`;
+    }
+    return `Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.`;
+  }
+  function settingsSecretsAlwaysOffAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال في كل مرة`;
+      case "de":
+        return `Jedes Mal fragen`;
+      case "es":
+        return `Preguntar cada vez`;
+      case "fr":
+        return `Demander à chaque fois`;
+      case "ja":
+        return `毎回確認する`;
+      case "ko":
+        return `매번 묻기`;
+      case "pl":
+        return `Pytaj za każdym razem`;
+      case "pt-BR":
+        return `Perguntar toda vez`;
+      case "ru":
+        return `Спрашивать каждый раз`;
+      case "vi":
+        return `Hỏi mỗi lần`;
+      case "zh-Hans":
+        return `每次询问`;
+      case "zh-Hant":
+        return `每次詢問`;
+      case "en-XA":
+        return `[Åšķ éáçĥ ţîɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Ask each time‬`;
+    }
+    return `Ask each time`;
+  }
+  function settingsSecretsAlwaysOffBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل استخدام له يعرض بطاقته من جديد، ولا يعمل شيء حتى تسمح به.`;
+      case "de":
+        return `Jede Nutzung zeigt wieder ihre Karte, und nichts läuft, bis du es erlaubst.`;
+      case "es":
+        return `Cada uso vuelve a mostrar su tarjeta, y nada se ejecuta hasta que lo permitas.`;
+      case "fr":
+        return `Chaque utilisation affiche de nouveau sa carte, et rien ne s’exécute tant que vous ne l’autorisez pas.`;
+      case "ja":
+        return `使うたびにカードが再び表示され、許可するまで何も実行されません。`;
+      case "ko":
+        return `사용할 때마다 카드가 다시 표시되고, 허용할 때까지 아무것도 실행되지 않아요.`;
+      case "pl":
+        return `Każde jego użycie znów pokazuje kartę i nic się nie uruchomi, dopóki na to nie zezwolisz.`;
+      case "pt-BR":
+        return `Cada uso dele mostra o cartão de novo, e nada é executado até você permitir.`;
+      case "ru":
+        return `При каждом использовании снова показывается его карточка, и ничего не запускается, пока вы не разрешите.`;
+      case "vi":
+        return `Mỗi lần dùng sẽ hiện lại thẻ của nó, và không có gì chạy cho đến khi bạn cho phép.`;
+      case "zh-Hans":
+        return `每次使用都会再次显示它的卡片，在你允许之前不会运行任何内容。`;
+      case "zh-Hant":
+        return `每次使用都會再次顯示它的卡片，在你允許之前不會執行任何內容。`;
+      case "en-XA":
+        return `[Éáçĥ ûšé öƒ îţ šĥöŵš îţš çáŕð áĝáîñ, áñð ñöţĥîñĝ ŕûñš ûñţîļ ýöû áļļöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each use of it shows its card again, and nothing runs until you allow it.‬`;
+    }
+    return `Each use of it shows its card again, and nothing runs until you allow it.`;
+  }
+  function settingsSecretsAlwaysOffConfirm(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبط ${name} ليسألك قبل كل استخدام.`;
+      case "de":
+        return `${name} so einstellen, dass es dich vor jeder Nutzung fragt.`;
+      case "es":
+        return `Hacer que ${name} te pregunte antes de cada uso.`;
+      case "fr":
+        return `Régler ${name} pour qu’il vous demande avant chaque utilisation.`;
+      case "ja":
+        return `${name} を使うたびに確認するように設定します。`;
+      case "ko":
+        return `${name}을(를) 사용할 때마다 먼저 묻도록 설정해요.`;
+      case "pl":
+        return `Ustaw sekret ${name} tak, aby pytał cię przed każdym użyciem.`;
+      case "pt-BR":
+        return `Fazer ${name} perguntar a você antes de cada uso.`;
+      case "ru":
+        return `Настроить секрет ${name}, чтобы он спрашивал вас перед каждым использованием.`;
+      case "vi":
+        return `Đặt ${name} để hỏi bạn trước mỗi lần dùng.`;
+      case "zh-Hans":
+        return `将 ${name} 设为每次使用前询问你。`;
+      case "zh-Hant":
+        return `將 ${name} 設為每次使用前詢問你。`;
+      case "en-XA":
+        return `[Šéţ ${name} ţö ášķ ýöû ƀéƒöŕé éáçĥ ûšé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Set ‬${name}‮ to ask you before each use.‬`;
+    }
+    return `Set ${name} to ask you before each use.`;
+  }
+  function settingsSecretsAlwaysOffKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء «مسموح دائمًا»`;
+      case "de":
+        return `„Immer erlaubt“ behalten`;
+      case "es":
+        return `Mantener «Siempre permitida»`;
+      case "fr":
+        return `Garder « Toujours autorisée »`;
+      case "ja":
+        return `「常に許可」のままにする`;
+      case "ko":
+        return `“항상 허용” 유지`;
+      case "pl":
+        return `Zostaw „Zawsze dozwolone”`;
+      case "pt-BR":
+        return `Manter “Sempre permitida”`;
+      case "ru":
+        return `Оставить «Всегда разрешено»`;
+      case "vi":
+        return `Giữ “Luôn cho phép”`;
+      case "zh-Hans":
+        return `保持“始终允许”`;
+      case "zh-Hant":
+        return `保持「一律允許」`;
+      case "en-XA":
+        return `[Ķééþ Åļŵáýš áļļöŵéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep Always allowed‬`;
+    }
+    return `Keep Always allowed`;
+  }
+  function settingsSecretsAlwaysOffSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صار ${name} يسألك من جديد قبل كل استخدام.`;
+      case "de":
+        return `${name} fragt dich wieder vor jeder Nutzung.`;
+      case "es":
+        return `${name} vuelve a preguntarte antes de cada uso.`;
+      case "fr":
+        return `${name} vous demande de nouveau avant chaque utilisation.`;
+      case "ja":
+        return `${name} は使うたびに再び確認します。`;
+      case "ko":
+        return `${name}은(는) 사용할 때마다 다시 먼저 물어요.`;
+      case "pl":
+        return `Sekret ${name} znów pyta cię przed każdym użyciem.`;
+      case "pt-BR":
+        return `${name} volta a perguntar a você antes de cada uso.`;
+      case "ru":
+        return `Секрет ${name} снова спрашивает вас перед каждым использованием.`;
+      case "vi":
+        return `${name} sẽ hỏi lại bạn trước mỗi lần dùng.`;
+      case "zh-Hans":
+        return `${name} 每次使用前会再次询问你。`;
+      case "zh-Hant":
+        return `${name} 每次使用前會再次詢問你。`;
+      case "en-XA":
+        return `[${name} ášķš ýöû áĝáîñ ƀéƒöŕé éáçĥ ûšé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ asks you again before each use.‬`;
+    }
+    return `${name} asks you again before each use.`;
+  }
+  function settingsSecretsAlwaysOffTitle(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال قبل استخدام ${name}؟`;
+      case "de":
+        return `Vor jeder Nutzung von ${name} fragen?`;
+      case "es":
+        return `¿Preguntar antes de usar ${name}?`;
+      case "fr":
+        return `Demander avant d’utiliser ${name} ?`;
+      case "ja":
+        return `${name} を使う前に確認しますか？`;
+      case "ko":
+        return `${name}을(를) 사용하기 전에 물을까요?`;
+      case "pl":
+        return `Pytać przed użyciem sekretu ${name}?`;
+      case "pt-BR":
+        return `Perguntar antes de usar ${name}?`;
+      case "ru":
+        return `Спрашивать перед использованием секрета ${name}?`;
+      case "vi":
+        return `Hỏi trước khi dùng ${name}?`;
+      case "zh-Hans":
+        return `在使用 ${name} 前询问？`;
+      case "zh-Hant":
+        return `在使用 ${name} 前詢問？`;
+      case "en-XA":
+        return `[Åšķ ƀéƒöŕé ${name} îš ûšéð? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask before ‬${name}‮ is used?‬`;
+    }
+    return `Ask before ${name} is used?`;
+  }
+  function settingsSecretsAlwaysOnSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صار ${name} الآن «مسموح دائمًا».`;
+      case "de":
+        return `${name} ist jetzt „Immer erlaubt“.`;
+      case "es":
+        return `${name} ahora está en «Siempre permitida».`;
+      case "fr":
+        return `${name} est désormais réglé sur « Toujours autorisée ».`;
+      case "ja":
+        return `${name} は「常に許可」になりました。`;
+      case "ko":
+        return `${name}은(는) 이제 “항상 허용”이에요.`;
+      case "pl":
+        return `Sekret ${name} ma teraz ustawienie „Zawsze dozwolone”.`;
+      case "pt-BR":
+        return `${name} agora está em “Sempre permitida”.`;
+      case "ru":
+        return `Секрету ${name} задано «Всегда разрешено».`;
+      case "vi":
+        return `${name} giờ là “Luôn cho phép”.`;
+      case "zh-Hans":
+        return `${name} 现在为“始终允许”。`;
+      case "zh-Hant":
+        return `${name} 現在為「一律允許」。`;
+      case "en-XA":
+        return `[${name} îš ñöŵ Åļŵáýš áļļöŵéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is now Always allowed.‬`;
+    }
+    return `${name} is now Always allowed.`;
+  }
+  function settingsSecretsAlwaysOnlyThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل «مسموح دائمًا» في Infinitary على ${mac}`;
+      case "de":
+        return `„Immer erlaubt“ in Infinitary auf ${mac} einschalten`;
+      case "es":
+        return `Activa «Siempre permitida» en Infinitary en ${mac}`;
+      case "fr":
+        return `Activer « Toujours autorisée » dans Infinitary sur ${mac}`;
+      case "ja":
+        return `${mac} の Infinitary で「常に許可」をオンにする`;
+      case "ko":
+        return `${mac}의 Infinitary에서 “항상 허용” 켜기`;
+      case "pl":
+        return `Włącz „Zawsze dozwolone” w Infinitary na komputerze ${mac}`;
+      case "pt-BR":
+        return `Ative “Sempre permitida” no Infinitary em ${mac}`;
+      case "ru":
+        return `Включить «Всегда разрешено» в Infinitary на компьютере ${mac}`;
+      case "vi":
+        return `Bật “Luôn cho phép” trong Infinitary trên ${mac}`;
+      case "zh-Hans":
+        return `在 ${mac} 上的 Infinitary 中开启“始终允许”`;
+      case "zh-Hant":
+        return `在 ${mac} 上的 Infinitary 中開啟「一律允許」`;
+      case "en-XA":
+        return `[Ţûŕñ öñ Åļŵáýš áļļöŵéð îñ Îñƒîñîţáŕý öñ ${mac} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on Always allowed in Infinitary on ‬${mac}`;
+    }
+    return `Turn on Always allowed in Infinitary on ${mac}`;
+  }
+  function settingsSecretsAlwaysPolicyOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقفت مؤسستك «مسموح دائمًا» للأسرار.`;
+      case "de":
+        return `Deine Organisation hat „Immer erlaubt“ für Geheimnisse ausgeschaltet.`;
+      case "es":
+        return `Tu organización desactivó «Siempre permitida» para los secretos.`;
+      case "fr":
+        return `Votre organisation a désactivé « Toujours autorisée » pour les secrets.`;
+      case "ja":
+        return `組織がシークレットの「常に許可」をオフにしています。`;
+      case "ko":
+        return `조직에서 비밀 정보의 “항상 허용”을 꺼 두었어요.`;
+      case "pl":
+        return `Twoja organizacja wyłączyła „Zawsze dozwolone” dla sekretów.`;
+      case "pt-BR":
+        return `Sua organização desativou “Sempre permitida” para segredos.`;
+      case "ru":
+        return `Ваша организация отключила «Всегда разрешено» для секретов.`;
+      case "vi":
+        return `Tổ chức của bạn đã tắt “Luôn cho phép” cho bí mật.`;
+      case "zh-Hans":
+        return `你的组织已为机密关闭“始终允许”。`;
+      case "zh-Hant":
+        return `你的組織已為機密關閉「一律允許」。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ Åļŵáýš áļļöŵéð ƒöŕ šéçŕéţš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization turned off Always allowed for secrets.‬`;
+    }
+    return `Your organization turned off Always allowed for secrets.`;
+  }
+  function settingsSecretsAlwaysStatus(input2) {
+    const status = input2.status;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح دائمًا · ${status}`;
+      case "de":
+        return `Immer erlaubt · ${status}`;
+      case "es":
+        return `Siempre permitida · ${status}`;
+      case "fr":
+        return `Toujours autorisée · ${status}`;
+      case "ja":
+        return `常に許可 · ${status}`;
+      case "ko":
+        return `항상 허용 · ${status}`;
+      case "pl":
+        return `Zawsze dozwolone · ${status}`;
+      case "pt-BR":
+        return `Sempre permitida · ${status}`;
+      case "ru":
+        return `Всегда разрешено · ${status}`;
+      case "vi":
+        return `Luôn cho phép · ${status}`;
+      case "zh-Hans":
+        return `始终允许 · ${status}`;
+      case "zh-Hant":
+        return `一律允許 · ${status}`;
+      case "en-XA":
+        return `[Åļŵáýš áļļöŵéð · ${status} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Always allowed · ‬${status}`;
+    }
+    return `Always allowed · ${status}`;
   }
   function settingsSecretsBackupNote() {
     switch (currentLanguage()) {
@@ -208866,6 +209367,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Open ‬${secret}‮ in Secrets‬`;
     }
     return `Open ${secret} in Secrets`;
+  }
+  function settingsSecretsSavedStillAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ. لا يزال يسألك قبل كل استخدام، لأن «مسموح دائمًا» لم يُؤكَّد.`;
+      case "de":
+        return `Gespeichert. Es fragt dich weiter vor jeder Nutzung, weil „Immer erlaubt“ nicht bestätigt wurde.`;
+      case "es":
+        return `Guardado. Sigue preguntándote antes de cada uso, porque «Siempre permitida» no se confirmó.`;
+      case "fr":
+        return `Enregistré. Il vous demande toujours avant chaque utilisation, car « Toujours autorisée » n’a pas été confirmé.`;
+      case "ja":
+        return `保存しました。「常に許可」が確認されなかったため、使うたびに引き続き確認します。`;
+      case "ko":
+        return `저장했어요. “항상 허용”이 확인되지 않아서 사용할 때마다 계속 먼저 물어요.`;
+      case "pl":
+        return `Zapisano. Nadal pyta cię przed każdym użyciem, ponieważ „Zawsze dozwolone” nie zostało potwierdzone.`;
+      case "pt-BR":
+        return `Salvo. Ele ainda pergunta a você antes de cada uso, porque “Sempre permitida” não foi confirmado.`;
+      case "ru":
+        return `Сохранено. Секрет по-прежнему спрашивает вас перед каждым использованием, потому что «Всегда разрешено» не подтверждено.`;
+      case "vi":
+        return `Đã lưu. Nó vẫn hỏi bạn trước mỗi lần dùng, vì “Luôn cho phép” chưa được xác nhận.`;
+      case "zh-Hans":
+        return `已保存。由于“始终允许”未获确认，它每次使用前仍会询问你。`;
+      case "zh-Hant":
+        return `已儲存。因為「一律允許」未獲確認，它每次使用前仍會詢問你。`;
+      case "en-XA":
+        return `[Šáṽéð. Îţ šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ ûšé, ƀéçáûšé Åļŵáýš áļļöŵéð ŵáš ñöţ çöñƒîŕɱéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. It still asks you before each use, because Always allowed was not confirmed.‬`;
+    }
+    return `Saved. It still asks you before each use, because Always allowed was not confirmed.`;
   }
   function settingsSecretsSaving() {
     switch (currentLanguage()) {
@@ -263602,8 +264136,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAllowTask,
     secretsApprovalAllowed,
     secretsApprovalAlways,
-    secretsApprovalAlwaysOn,
-    secretsApprovalAlwaysProject,
+    secretsApprovalAlwaysCap,
     secretsApprovalAskedApp,
     secretsApprovalCannotConfirm,
     secretsApprovalCannotConfirmNoPassword,
@@ -265392,6 +265925,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyRunbooksMissing,
     settingsPolicyRunbooksOff,
     settingsPolicyRunbooksOn,
+    settingsPolicySecretsWithoutAsking,
+    settingsPolicySecretsWithoutAskingOff,
     settingsPolicySourceProfile,
     settingsPolicySourceProfileUser,
     settingsPolicySourceWindowsMachine,
@@ -265757,10 +266292,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsScreenSections,
     settingsSecretsAdd,
     settingsSecretsAddedWithProgram,
+    settingsSecretsAllowedBySetting,
     settingsSecretsAllowedForItsTask,
     settingsSecretsAllowedForItsTaskOn,
     settingsSecretsAllowedForTaskRow,
     settingsSecretsAllowedForTaskRowOn,
+    settingsSecretsAlwaysConfirm,
+    settingsSecretsAlwaysLabel,
+    settingsSecretsAlwaysNote,
+    settingsSecretsAlwaysOffAnswer,
+    settingsSecretsAlwaysOffBody,
+    settingsSecretsAlwaysOffConfirm,
+    settingsSecretsAlwaysOffKeep,
+    settingsSecretsAlwaysOffSaved,
+    settingsSecretsAlwaysOffTitle,
+    settingsSecretsAlwaysOnSaved,
+    settingsSecretsAlwaysOnlyThere,
+    settingsSecretsAlwaysPolicyOff,
+    settingsSecretsAlwaysStatus,
     settingsSecretsBackupNote,
     settingsSecretsBroughtFrom,
     settingsSecretsCancel,
@@ -265869,6 +266418,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsRestoreNote,
     settingsSecretsRowOfferSays,
     settingsSecretsRowOfferTitle,
+    settingsSecretsSavedStillAsks,
     settingsSecretsSaving,
     settingsSecretsSignedInSites,
     settingsSecretsSitesOnly,
@@ -270640,8 +271190,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAllowTask": [],
     "secretsApprovalAllowed": [],
     "secretsApprovalAlways": [],
-    "secretsApprovalAlwaysOn": ["computer"],
-    "secretsApprovalAlwaysProject": [],
+    "secretsApprovalAlwaysCap": [],
     "secretsApprovalAskedApp": [],
     "secretsApprovalCannotConfirm": [],
     "secretsApprovalCannotConfirmNoPassword": [],
@@ -272430,6 +272979,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyRunbooksMissing": ["items"],
     "settingsPolicyRunbooksOff": ["items"],
     "settingsPolicyRunbooksOn": ["items"],
+    "settingsPolicySecretsWithoutAsking": [],
+    "settingsPolicySecretsWithoutAskingOff": [],
     "settingsPolicySourceProfile": [],
     "settingsPolicySourceProfileUser": [],
     "settingsPolicySourceWindowsMachine": [],
@@ -272795,10 +273346,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsScreenSections": [],
     "settingsSecretsAdd": [],
     "settingsSecretsAddedWithProgram": [],
+    "settingsSecretsAllowedBySetting": [],
     "settingsSecretsAllowedForItsTask": [],
     "settingsSecretsAllowedForItsTaskOn": ["computer"],
     "settingsSecretsAllowedForTaskRow": ["program", "task"],
     "settingsSecretsAllowedForTaskRowOn": ["computer", "program", "task"],
+    "settingsSecretsAlwaysConfirm": ["name"],
+    "settingsSecretsAlwaysLabel": [],
+    "settingsSecretsAlwaysNote": [],
+    "settingsSecretsAlwaysOffAnswer": [],
+    "settingsSecretsAlwaysOffBody": [],
+    "settingsSecretsAlwaysOffConfirm": ["name"],
+    "settingsSecretsAlwaysOffKeep": [],
+    "settingsSecretsAlwaysOffSaved": ["name"],
+    "settingsSecretsAlwaysOffTitle": ["name"],
+    "settingsSecretsAlwaysOnSaved": ["name"],
+    "settingsSecretsAlwaysOnlyThere": ["mac"],
+    "settingsSecretsAlwaysPolicyOff": [],
+    "settingsSecretsAlwaysStatus": ["status"],
     "settingsSecretsBackupNote": [],
     "settingsSecretsBroughtFrom": ["tool"],
     "settingsSecretsCancel": [],
@@ -272907,6 +273472,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsRestoreNote": [],
     "settingsSecretsRowOfferSays": ["seconds"],
     "settingsSecretsRowOfferTitle": ["secret"],
+    "settingsSecretsSavedStillAsks": [],
     "settingsSecretsSaving": [],
     "settingsSecretsSignedInSites": [],
     "settingsSecretsSitesOnly": ["place"],

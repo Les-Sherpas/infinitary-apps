@@ -131,6 +131,11 @@ export const placedSecretUseAnswerSchema = z.union([
          * it is, only to a computer listing `secret-first-run-in-place`.
          */
         firstInPlace: z.literal(true).optional(),
+        /**
+         * Every secret it names is set to Always allowed, so it runs with no
+         * card, only to a computer listing `secret-always-allowed`.
+         */
+        allowedBy: z.literal("setting").optional(),
       }),
     ]),
   }),
@@ -142,6 +147,11 @@ export const placedSecretUseAnswerSchema = z.union([
      * only to a computer listing `secret-task-yes-elsewhere`.
      */
     inPlace: z.literal(true).optional(),
+    /**
+     * Every secret it names is set to Always allowed, so it runs with no
+     * card, only to a computer listing `secret-always-allowed`.
+     */
+    allowedBy: z.literal("setting").optional(),
   }),
   z.strictObject({ ok: z.literal(true) }),
 ]);

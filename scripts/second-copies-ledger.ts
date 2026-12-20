@@ -554,7 +554,10 @@ export const LEDGER: Ledger = {
           stands("owns", "the yes a computer's own policy asks for is that computer's alone, kept by its own process for the devices that would drive it", 1),
         ],
         "src/core/runbooks/homeRunbooks.ts": [stands("owns", OWN_POLICY, 4)],
-        "src/core/services.ts": [stands("owns", OWN_POLICY, 1)],
+        "src/core/services.ts": [
+          stands("owns", OWN_POLICY, 1),
+          stands("owns", "the home's Secrets decide every crew use of a kept secret on any computer, so the home's own policy says whether a key may be used without asking", 1),
+        ],
         "src/core/settingsChannels.ts": [merges("policy-shape", 2)],
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/tailscale/homeTailscale.ts": [stands("owns", OWN_POLICY, 1)],

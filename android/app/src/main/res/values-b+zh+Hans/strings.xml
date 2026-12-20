@@ -5096,10 +5096,9 @@
         <item quantity="other">允许 %1$s 分钟</item>
     </plurals>
     <string name="secretsAllowTask">在此任务中允许</string>
-    <string name="secretsApprovalAllowed">已允许。这次完全相同的运行现在是一个已保存的决定。</string>
-    <string name="secretsApprovalAlways">完全相同的这次运行，来自任何任务，直到在设置中移除</string>
-    <string name="secretsApprovalAlwaysOn">%1$s 上完全相同的这次运行，来自任何任务，直到在设置中移除</string>
-    <string name="secretsApprovalAlwaysProject">此项目中完全相同的这次运行，在你的任何一台电脑上，来自任何任务，直到在设置中移除</string>
+    <string name="secretsApprovalAllowed">已允许。这次运行的机密现在为“始终允许”。</string>
+    <string name="secretsApprovalAlways">任何程序、任何任务、你的任何电脑，直到你在设置中关闭</string>
+    <string name="secretsApprovalAlwaysCap">“始终允许”适合设有支出上限的密钥。</string>
     <string name="secretsApprovalAskedApp">由 Infinitary 自己提出，而不是某个任务。</string>
     <string name="secretsApprovalCannotConfirm">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。在 Linux 上，.deb 或 .rpm 安装包会安装这项确认；AppImage 无法安装。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。你的 Windows 帐户没有密码：请在 Windows 设置、帐户、登录选项中设置一个。</string>
@@ -5107,7 +5106,7 @@
     <string name="secretsApprovalChecked">检查过的全部内容</string>
     <string name="secretsApprovalComputer">所在电脑</string>
     <string name="secretsApprovalConfirm">每次允许都会要求你的指纹或密码。</string>
-    <string name="secretsApprovalConfirmAlways">允许 Infinitary 中显示的这次机密使用，现在以及之后每次再被请求时。</string>
+    <string name="secretsApprovalConfirmAlways">现在允许 Infinitary 中显示的这次机密使用，并将其机密设为对任何程序“始终允许”。</string>
     <string name="secretsApprovalConfirmElsewhere">这台电脑无法确认是你本人，请在 %1$s 上允许。</string>
     <string name="secretsApprovalConfirmOnce">允许一次 Infinitary 中显示的这次机密使用。</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -5129,11 +5128,11 @@
     <string name="secretsApprovalNamedOne">机密 %1$s</string>
     <string name="secretsApprovalNamedTwo">机密 %1$s 和 %2$s</string>
     <string name="secretsApprovalNever">允许会批准这次运行，以及船员理由中点名的测试（如有）；从不批准其他任何操作，例如部署或发送内容。</string>
-    <string name="secretsApprovalNotKept">这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。</string>
-    <string name="secretsApprovalNotKeptLate">这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。</string>
-    <string name="secretsApprovalNotKeptLocked">这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。</string>
-    <string name="secretsApprovalNotKeptUnavailable">这次运行已允许，但由于机密无法访问其受保护的存储，已保存的决定没有保留。</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">这次运行已允许，但机密无法确认已保存的决定是否保留。重启 Infinitary 即可再次使用机密，并查看它是否保留。</string>
+    <string name="secretsApprovalNotKept">这次运行已允许，但由于你的决定在运行期间有变，其机密没有设为“始终允许”。其他都没有变。</string>
+    <string name="secretsApprovalNotKeptLate">这次运行已允许，但由于运行过了太久才开始，其机密没有设为“始终允许”。</string>
+    <string name="secretsApprovalNotKeptLocked">这次运行已允许，但由于系统的机密存储已锁定，其机密没有设为“始终允许”。</string>
+    <string name="secretsApprovalNotKeptUnavailable">这次运行已允许，但由于机密无法访问其受保护的存储，其机密没有设为“始终允许”。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">这次运行已允许，但机密无法确认其机密是否已设为“始终允许”。重启 Infinitary 即可再次使用机密，并查看是否已设好。</string>
     <string name="secretsApprovalOnce">本次运行</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">在你的电脑上，只重复这一次完全相同的读取，最多 %1$s 次。你可以在设置 → 机密中停止。</item>
@@ -5248,11 +5247,11 @@
     <string name="secretsRecoveryNoWindow">Infinitary 的窗口已关闭，因此没有打开文件选择器。请打开窗口后再试一次。没有任何更改。</string>
     <string name="secretsRecoveryOldWindow">Infinitary 的窗口来自较旧的版本，无法打开这些文件选择器。请退出 Infinitary 并重新打开，然后再试一次。没有任何更改。</string>
     <string name="secretsRowsAllow">允许</string>
-    <string name="secretsRowsAlways">完全相同的每个已勾选运行，来自任何任务，直到在设置中移除</string>
+    <string name="secretsRowsAlways">将已勾选运行所列的每个机密设为“始终允许”：任何程序、任何任务、你的任何电脑，直到在设置中关闭</string>
     <string name="secretsRowsAskedBy">任务：%1$s</string>
     <string name="secretsRowsConfirm">用指纹或密码确认一次，即允许所有已勾选的行。你查看之后才到的使用会再次询问。</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">现在以及每次再次请求时，都允许 Infinitary 中显示的这 %1$s 次机密使用。</item>
+        <item quantity="other">现在允许 Infinitary 中显示的这 %1$s 次机密使用，并将其机密设为对任何程序“始终允许”。</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">这台电脑无法确认是你本人，请在 %1$s 上允许：在那里按一次，允许所有已勾选的行。</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -6980,6 +6979,8 @@
     <string name="settingsPolicyRunbooksMissing">未在这台电脑上安装：%1$s。</string>
     <string name="settingsPolicyRunbooksOff">保持关闭：%1$s。</string>
     <string name="settingsPolicyRunbooksOn">保持开启：%1$s。</string>
+    <string name="settingsPolicySecretsWithoutAsking">无需询问即可使用的机密</string>
+    <string name="settingsPolicySecretsWithoutAskingOff">已关闭。任何机密都不能设为“始终允许”，之前已设的会再次询问。</string>
     <string name="settingsPolicySourceProfile">配置描述文件</string>
     <string name="settingsPolicySourceProfileUser">你账户的配置描述文件</string>
     <string name="settingsPolicySourceWindowsMachine">这台电脑的 Windows 策略</string>
@@ -7371,10 +7372,24 @@
     <string name="settingsScreenSections">设置分区</string>
     <string name="settingsSecretsAdd">添加机密</string>
     <string name="settingsSecretsAddedWithProgram">随程序一起添加</string>
+    <string name="settingsSecretsAllowedBySetting">按你的设置允许</string>
     <string name="settingsSecretsAllowedForItsTask">已为其任务允许</string>
     <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上为其任务允许</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s 可在“%2$s”中使用</string>
     <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在“%3$s”中使用</string>
+    <string name="settingsSecretsAlwaysConfirm">将 %1$s 设为“始终允许”，让船员运行的任何程序都能使用它而无需询问你。</string>
+    <string name="settingsSecretsAlwaysLabel">船员使用</string>
+    <string name="settingsSecretsAlwaysNote">船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。</string>
+    <string name="settingsSecretsAlwaysOffAnswer">每次询问</string>
+    <string name="settingsSecretsAlwaysOffBody">每次使用都会再次显示它的卡片，在你允许之前不会运行任何内容。</string>
+    <string name="settingsSecretsAlwaysOffConfirm">将 %1$s 设为每次使用前询问你。</string>
+    <string name="settingsSecretsAlwaysOffKeep">保持“始终允许”</string>
+    <string name="settingsSecretsAlwaysOffSaved">%1$s 每次使用前会再次询问你。</string>
+    <string name="settingsSecretsAlwaysOffTitle">在使用 %1$s 前询问？</string>
+    <string name="settingsSecretsAlwaysOnSaved">%1$s 现在为“始终允许”。</string>
+    <string name="settingsSecretsAlwaysOnlyThere">在 %1$s 上的 Infinitary 中开启“始终允许”</string>
+    <string name="settingsSecretsAlwaysPolicyOff">你的组织已为机密关闭“始终允许”。</string>
+    <string name="settingsSecretsAlwaysStatus">始终允许 · %1$s</string>
     <string name="settingsSecretsBackupNote">保存一份加密副本和一个单独的恢复密钥。请将它们分开保管：同时拥有两者的人都能读取已保存的值。密钥无法重置。</string>
     <string name="settingsSecretsBroughtFrom">从 %1$s 导入</string>
     <string name="settingsSecretsCancel">取消</string>
@@ -7485,6 +7500,7 @@
     <string name="settingsSecretsRestoreNote">恢复会替换已存储的值，并清除已保存的决定、手机批准和临时访问权限。历史记录会保留，但它永远不会允许任何使用。</string>
     <string name="settingsSecretsRowOfferSays">在其所在行点按“复制值”，你的大副所在的电脑确认是你本人后，会把值放到那台电脑的剪贴板上，并在 %1$s 秒后清除。你在那里做的事仍由你自己决定。</string>
     <string name="settingsSecretsRowOfferTitle">在机密中打开 %1$s</string>
+    <string name="settingsSecretsSavedStillAsks">已保存。由于“始终允许”未获确认，它每次使用前仍会询问你。</string>
     <string name="settingsSecretsSaving">正在保存…</string>
     <string name="settingsSecretsSignedInSites">已登录的网站</string>
     <string name="settingsSecretsSitesOnly">%1$s 不保存受保护的机密，所以这里只显示已登录的网站。</string>

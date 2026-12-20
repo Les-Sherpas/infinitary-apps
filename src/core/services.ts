@@ -1047,6 +1047,7 @@ export async function createServices(
     workDevices,
     devices,
     broadcastEvent,
+    alwaysOff: () => policy.current().effective.disableSecretsWithoutAsking === true,
   });
   integrationSecrets = secrets;
   for (const broker of integrationBrokers.splice(0)) secrets.registerBroker(broker);

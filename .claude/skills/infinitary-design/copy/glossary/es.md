@@ -24,12 +24,14 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Allow for this task (secrets approval button) | Permitir para esta tarea | Lets the same program use the secret again within one task. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | lector de asignación | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | lectura | «Sin lectura», «ninguna lectura indica…». |
-| Always allow (secrets approval button) | Permitir siempre | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Permitir siempre | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | «Siempre permitida» | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Apariencia | |
 | approval mode (`allowedApprovalModes`) | modo de aprobación | One of the Crew actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | pantalla de aprobación | |
 | Approves secret uses (switch) | Aprueba usos de secretos | The computer's Settings → Devices should show the same words. |
 | Ask first | Preguntar antes | a Crew actions mode |
+| Asks you (the other choice of that setting) | «Te pregunta» | |
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
 | audit log (sent to an organization's collector) | registro de auditoría | |
 | Automatic review | Revisión automática | a Crew actions mode |
@@ -67,6 +69,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | crew | tripulación | |
 | Crew actions | Acciones de la tripulación | Settings → General's setting |
 | crew section (a runbook's guidance for crewmates) | sección de la tripulación | Feminine. |
+| Crew use (a secret's label for Always allowed or Asks you) | Uso por la tripulación | |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |

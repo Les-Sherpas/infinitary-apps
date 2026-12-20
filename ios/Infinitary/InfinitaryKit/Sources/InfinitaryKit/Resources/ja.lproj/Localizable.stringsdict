@@ -2856,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Infinitary に表示された %1$ld 件のシークレットの使い方を、今回も、次に尋ねられたときも許可します。</string>
+      <string>Infinitary に表示された%1$ld件のシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

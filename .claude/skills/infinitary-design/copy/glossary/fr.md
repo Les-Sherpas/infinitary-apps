@@ -24,7 +24,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | allowance left | restant | "40 % restant". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | lecteur d’allocation | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | mesure | « Aucune mesure », as the spent-allowance card says. |
-| Always allow (secrets approval button) | Toujours autoriser | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Toujours autoriser | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | « Toujours autorisée » | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Apparence | |
 | approval mode (`allowedApprovalModes`) | mode d’approbation | One of the Crew actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | écran d’approbation | |
@@ -32,6 +33,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Ask before merging | Demander avant de fusionner | |
 | Ask first | Demander d’abord | a Crew actions mode |
 | Asks first | Demande d’abord | |
+| Asks you (the other choice of that setting) | « Vous demande » | |
 | audit log / audit event | journal d’audit / événement d’audit | What Infinitary sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
 | Automatic review | Revue automatique | a Crew actions mode |
 | automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
@@ -69,6 +71,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | crew | équipage | |
 | Crew actions | Actions de l’équipage | Settings → General's setting |
 | crew section (a runbook's guidance for crewmates) | section de l’équipage | Feminine. |
+| Crew use (a secret's label for Always allowed or Asks you) | Utilisation par l’équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |

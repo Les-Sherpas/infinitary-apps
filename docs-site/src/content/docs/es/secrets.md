@@ -5,17 +5,19 @@ source:
   "#where-your-secrets-live":
     "c666432f7d2215a6"
   "#keep-a-secret":
-    "b7dcb4bb45ef7e5d"
+    "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "772884be728eb1ea"
+    "74825bf7aab5dc02"
   "#when-several-runs-wait":
-    "efa61dd02027b4c2"
+    "93db47a9d10cc745"
   "#saved-decisions":
-    "764dcaf5f8b2a097"
+    "7da78f952c1c3a02"
+  "#always-allowed":
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -23,15 +25,15 @@ source:
   "#keys-for-your-integrations":
     "e33fcbf98aab9345"
   "#use-history-and-backups":
-    "df0aac666d890d79"
+    "8b1cc02571e16440"
   "#when-your-computer-cannot-confirm-you":
-    "12f606c592455d0d"
+    "260e35764261a344"
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "eb30b42b53a84d06"
+    "536ce36cb46210dd"
 title: Secretos
 description: Guarda las contraseñas y claves que necesita tu tripulación, permite cada uso en una tarjeta y mira qué las usó.
 ---
@@ -70,7 +72,8 @@ Los cambios en secretos, accesos e historial de uso aparecen en **Actividad** co
 2. Dale un **Nombre**, como «Despliegue del sitio web».
 3. Pega el valor en **Valor del secreto**.
 4. Si guardas dos secretos con el mismo nombre, distínguelos con **Lugar (opcional)**, como staging o production.
-5. Elige **Guardar secreto**.
+5. Deja **Uso por la tripulación** en **Te pregunta**, o elige **Siempre permitida** para que la tripulación pueda usarlo sin tarjeta ([Siempre permitida](#always-allowed)).
+6. Elige **Guardar secreto**.
 
 El valor se queda oculto después de guardarlo.
 Solo lo recibe un uso que permitas, salvo que lo copies tú mismo.
@@ -128,9 +131,8 @@ Luego elige:
   Solo se ofrece para la tarea de un tripulante, y nunca para un secreto configurado para preguntar cada vez.
   También puedes elegirlo en un teléfono, Mac o PC con Windows que aprueba usos de secretos, para que una serie de ejecuciones de un mismo script en una tarea te pregunte una sola vez.
   Cuando el programa se ejecuta en otra computadora que ejecuta trabajo, cubre solo las ejecuciones de ese programa desde esa tarea en esa computadora, y la línea junto al botón nombra la computadora.
-- **Permitir siempre** lo da a esta ejecución y guarda esta ejecución exacta, para cualquier tarea: el mismo programa, archivos, argumentos y carpeta.
-  Una ejecución dentro de la copia de trabajo de una tarea se guarda por su lugar en el proyecto, así que otra tarea del mismo proyecto puede ejecutarla sin cambios, en la computadora donde vive tu primer oficial o en cualquier computadora que ejecute tu trabajo.
-  Cualquier diferencia vuelve a preguntar.
+- **Permitir siempre** lo da a esta ejecución y pone cada secreto de la tarjeta en [Siempre permitida](#always-allowed): cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración.
+  Solo se ofrece en Infinitary en la computadora donde vive tu primer oficial.
 - **Ahora no** lo rechaza, y la próxima ejecución vuelve a preguntar.
 
 Una línea encima de los botones dice hasta dónde llega cada uno.
@@ -153,7 +155,8 @@ Mientras una petición espera, Configuración → Secretos la muestra arriba, co
 Cuando los tripulantes piden varias ejecuciones a la vez, de una tarea o de muchas, una sola tarjeta muestra cada ejecución en una fila, con la tarea que la pidió.
 Cada fila viene marcada, y el número encima de los botones dice cuántas estás permitiendo; desmarca la ejecución que no quieras.
 Una sola confirmación permite cada ejecución marcada, cada una exactamente como la muestra su fila, y una ejecución desmarcada se rechaza, y su tripulante se entera.
-**Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos, y cada ejecución conserva el suyo.
+**Permitir para cada tarea** y **Permitir siempre** aparecen solo cuando todas las ejecuciones de la tarjeta podrían tenerlos.
+**Permitir siempre** pone en Siempre permitida cada secreto que nombran las ejecuciones marcadas.
 Una ejecución que pide mientras la tarjeta está a la vista se suma a ella, y pulsar la tarjeta tal como estaba antes no hace nada, así que vuelve a leerla y elige.
 Una petición que Infinitary hace para sí mismo, no para un tripulante, conserva una tarjeta propia.
 Un teléfono, una Mac o una PC con Windows que aprueba por la computadora donde vive tu primer oficial permite todas las ejecuciones marcadas con una pulsación y una confirmación en ella, como Face ID, Touch ID o Windows Hello, para esta vez o para cada tarea.
@@ -162,10 +165,29 @@ Uno con una versión anterior de Infinitary permite una ejecución marcada por c
 ## Decisiones guardadas {#saved-decisions}
 
 Abre **Acceso, historial y recuperación** debajo de la lista de secretos, y luego **Decisiones guardadas**.
-Cada decisión que guardaste con **Permitir siempre** aparece como una frase.
-
-Solo guardas una decisión en la tarjeta de una petición.
+Cada decisión que guardaste con **Permitir siempre** en una versión anterior de Infinitary aparece como una frase, y sigue cubriendo solo esa ejecución exacta.
+**Permitir siempre** ya no guarda decisiones nuevas: pone los secretos en [Siempre permitida](#always-allowed).
 Aquí puedes **Quitar** una: tu computadora te pide confirmar, y la tripulación vuelve a preguntarte antes de su próximo uso.
+
+## Siempre permitida {#always-allowed}
+
+Cada secreto está en **Te pregunta**, como empieza, o en **Siempre permitida**.
+Un secreto en **Siempre permitida** lo usa sin tarjeta cualquier programa que ejecute tu tripulación, en cualquier tarea y en cualquiera de tus computadoras.
+Conviene para una clave cuyo proveedor limita lo que puede gastar, como una clave de API con un límite de uso, donde aprobar cada uso solo te frena.
+Lo que la recibe puede guardarla o enviarla, así que elige esto solo para una clave con límite de gasto en su proveedor.
+
+Abre la fila del secreto en Configuración → **Secretos** y pulsa **Te pregunta** para cambiarlo a **Siempre permitida**; tu computadora te pide confirmar.
+Su fila muestra entonces «Siempre permitida» antes de su último uso.
+Pulsa **Siempre permitida** para volver atrás: la fila pregunta «¿Preguntar antes de usarlo?», y luego tu computadora te pide confirmar.
+Solo puedes activarlo en Infinitary en la computadora donde vive tu primer oficial.
+En una computadora que no puede confirmar que eres tú, un Mac o PC con Windows que aprueba usos de secretos puede volver atrás, igual que puede **Quitar** una decisión.
+
+Un uso con varios secretos se ejecuta sin tarjeta solo cuando todos están en Siempre permitida.
+Siempre permitida es tu sí a que la tripulación use el secreto y a lo que gaste; cualquier otra cosa que haga la ejecución, como enviar, desplegar o publicar, sigue preguntando.
+**Historial de uso** marca cada uso así con «Permitido por tu configuración».
+**Copiar valor** sigue pidiéndote confirmar cada vez.
+Reemplazar el secreto mantiene la opción, y olvidarlo la quita.
+Tu organización puede desactivar Siempre permitida; entonces cada secreto vuelve a preguntar, y la opción regresa cuando se levanta la política ([Administrar Infinitary en tu organización](/es/manage-in-your-organization/)).
 
 ## Aprobar desde tu teléfono {#approve-from-your-phone}
 
@@ -226,7 +248,7 @@ Se queda hasta que lo eliminas, con **Exportar historial** y **Eliminar historia
 
 **Copia de seguridad y restauración** tiene **Guardar copia de seguridad cifrada**, que guarda una copia cifrada y una clave de recuperación aparte.
 Guárdalas por separado: cualquiera que tenga las dos puede leer los valores guardados, y la clave no se puede restablecer.
-**Restaurar desde una copia de seguridad** reemplaza tus valores guardados, y borra las decisiones guardadas, las aprobaciones de teléfonos y el acceso temporal.
+**Restaurar desde una copia de seguridad** reemplaza tus valores guardados, y borra las decisiones guardadas, Siempre permitida, las aprobaciones de teléfonos y el acceso temporal.
 
 ## Cuando tu computadora no puede confirmar que eres tú {#when-your-computer-cannot-confirm-you}
 
@@ -237,7 +259,7 @@ En una computadora Linux con el paquete .deb, .rpm o Arch que no tiene escritori
 En una PC con Windows así, el aviso indica poner una contraseña en Configuración de Windows, en Cuentas → Opciones de inicio de sesión, donde también puedes configurar Windows Hello.
 Después de cada inicio de Infinitary, aparece cuando pulsas Aceptar en Seguridad de Windows sin escribir una contraseña.
 **Agregar secreto** y **Traer de otra herramienta** quedan desactivados, y también **Aprueba usos de secretos** en Configuración → **Dispositivos** en esa computadora, **Quitar** en **Decisiones guardadas** y **Dejar de aprobar**.
-Un uso que guardaste con **Permitir siempre** sigue ejecutándose.
+Un uso que cubre una decisión guardada, o cuyos secretos están todos en Siempre permitida, sigue ejecutándose.
 Si un teléfono, Mac o PC con Windows ya aprueba usos de secretos, la sección lo nombra, y también cada uso en espera: permite cada uso desde allí, una vez o para su tarea, y **Agregar secreto** y **Traer de otra herramienta** siguen activados.
 Si una ventana enlazada de Mac o de PC con Windows ya puede aprobar, Quitar y Dejar de aprobar vuelven a estar disponibles en Secretos del primer oficial.
 Responde la pregunta allí y abre Secretos en la computadora indicada para confirmar con su Touch ID, contraseña o Windows Hello.
@@ -286,7 +308,7 @@ Pulsa **Mudar ahora** y confirma una vez en la computadora que deja: en una Mac 
 Pasan sellados para que solo la nueva computadora pueda abrirlos, y ahí no se pregunta nada.
 Si el llavero de esa computadora está bloqueado cuando tu primer oficial arranca ahí, una tarjeta ahí te pide desbloquearlo y pulsar **Volver a intentar**.
 Tus dispositivos que aprueban se mudan también, y una Mac que deja tu primer oficial pasa a ser uno de ellos.
-Las decisiones guardadas empiezan vacías en la nueva computadora.
+Las decisiones guardadas empiezan vacías en la nueva computadora, y cada secreto vuelve a preguntar hasta que lo pongas ahí en Siempre permitida.
 Si no confirmas, tu primer oficial se queda donde está.
 Una computadora más antigua, o una que no puede guardarlos, no recibe ninguno: tus secretos se quedan entonces en la computadora que deja tu primer oficial, y vuelves a agregarlos en la nueva.
 

@@ -20632,6 +20632,9 @@
                         "disableUsageConnection": {
                           "type": "boolean"
                         },
+                        "disableSecretsWithoutAsking": {
+                          "type": "boolean"
+                        },
                         "disablePersonalResources": {
                           "type": "boolean"
                         },
@@ -20938,6 +20941,9 @@
                         "disableUsageConnection": {
                           "type": "boolean"
                         },
+                        "disableSecretsWithoutAsking": {
+                          "type": "boolean"
+                        },
                         "disablePersonalResources": {
                           "type": "boolean"
                         },
@@ -21238,6 +21244,10 @@
                     "type": "boolean"
                   },
                   "disableUsageConnection": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "disableSecretsWithoutAsking": {
                     "default": false,
                     "type": "boolean"
                   },
@@ -106839,6 +106849,9 @@
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
+                    "disableSecretsWithoutAsking": {
+                      "type": "boolean"
+                    },
                     "disablePersonalResources": {
                       "type": "boolean"
                     },
@@ -107146,6 +107159,9 @@
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
+                    "disableSecretsWithoutAsking": {
+                      "type": "boolean"
+                    },
                     "disablePersonalResources": {
                       "type": "boolean"
                     },
@@ -107450,6 +107466,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "disableSecretsWithoutAsking": {
+                "default": false,
+                "type": "boolean"
+              },
               "disablePersonalResources": {
                 "default": false,
                 "type": "boolean"
@@ -107722,6 +107742,7 @@
               "disableDiagnostics",
               "disableCardSharing",
               "disableUsageConnection",
+              "disableSecretsWithoutAsking",
               "disablePersonalResources",
               "disableClaudePluginSkills",
               "disableRepositorySkills",
@@ -134477,6 +134498,23 @@
                         "required": [
                           "kind"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "always"
+                          },
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ref"
+                        ]
                       }
                     ]
                   },
@@ -134980,6 +135018,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "bySetting": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "device": {
                   "type": "string"
                 },
@@ -135126,6 +135168,17 @@
                 "task"
               ]
             }
+          },
+          "alwaysAllowed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+            }
+          },
+          "alwaysOff": {
+            "type": "boolean",
+            "const": true
           },
           "devices": {
             "type": "array",
@@ -135345,6 +135398,9 @@
               },
               "environment": {
                 "type": "string"
+              },
+              "alwaysAllowed": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -135466,6 +135522,23 @@
                         },
                         "required": [
                           "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "always"
+                          },
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ref"
                         ]
                       }
                     ]
@@ -135970,6 +136043,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "bySetting": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "device": {
                   "type": "string"
                 },
@@ -136116,6 +136193,17 @@
                 "task"
               ]
             }
+          },
+          "alwaysAllowed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+            }
+          },
+          "alwaysOff": {
+            "type": "boolean",
+            "const": true
           },
           "devices": {
             "type": "array",
@@ -136608,6 +136696,42 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "always-on"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "always-off"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "forget"
                   },
                   "ref": {
@@ -136938,6 +137062,23 @@
                         },
                         "required": [
                           "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "always"
+                          },
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ref"
                         ]
                       }
                     ]
@@ -137442,6 +137583,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "bySetting": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "device": {
                   "type": "string"
                 },
@@ -137588,6 +137733,17 @@
                 "task"
               ]
             }
+          },
+          "alwaysAllowed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+            }
+          },
+          "alwaysOff": {
+            "type": "boolean",
+            "const": true
           },
           "devices": {
             "type": "array",
@@ -162578,6 +162734,10 @@
                       "firstInPlace": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "allowedBy": {
+                        "type": "string",
+                        "const": "setting"
                       }
                     },
                     "required": [
@@ -162705,6 +162865,10 @@
               "inPlace": {
                 "type": "boolean",
                 "const": true
+              },
+              "allowedBy": {
+                "type": "string",
+                "const": "setting"
               }
             },
             "required": [
@@ -190627,6 +190791,9 @@
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
+                    "disableSecretsWithoutAsking": {
+                      "type": "boolean"
+                    },
                     "disablePersonalResources": {
                       "type": "boolean"
                     },
@@ -190934,6 +191101,9 @@
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
+                    "disableSecretsWithoutAsking": {
+                      "type": "boolean"
+                    },
                     "disablePersonalResources": {
                       "type": "boolean"
                     },
@@ -191238,6 +191408,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "disableSecretsWithoutAsking": {
+                "default": false,
+                "type": "boolean"
+              },
               "disablePersonalResources": {
                 "default": false,
                 "type": "boolean"
@@ -191510,6 +191684,7 @@
               "disableDiagnostics",
               "disableCardSharing",
               "disableUsageConnection",
+              "disableSecretsWithoutAsking",
               "disablePersonalResources",
               "disableClaudePluginSkills",
               "disableRepositorySkills",

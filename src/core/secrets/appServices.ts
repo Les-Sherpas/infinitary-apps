@@ -1,4 +1,5 @@
 import type { SecretConsumer } from "@shared/secrets";
+import { namedSecrets } from "./authority";
 import { type BrokeredUse, type SecretBroker, validBrokeredUse } from "./brokers";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
@@ -144,7 +145,7 @@ export class SecretAppServices {
         this.ending.delete(receipt.request);
       }
     }
-    // Always allow saves its rule once the use has begun: the consumer's next use waits for it.
+    // Always allow sets its secrets once the use has begun: the consumer's next use waits for that save.
     await this.host.deciding.get(`use-${final.request}`);
     if (final.state !== "completed") return { state: final.state };
     return { state: "completed", result: owner.protected.takeBrokerResult(final.request) };
@@ -248,7 +249,7 @@ export class SecretAppServices {
     const entries = await owner.protected.metadata();
     const ref = newReference(label, [
       ...entries.map((entry) => entry.ref),
-      ...(owner.protected.authority()?.rules.map((rule) => rule.secret) ?? []),
+      ...namedSecrets(owner.protected.authority()),
       ...owner.protected.history().flatMap((item) => item.secrets),
       ...this.unwritten,
     ]);

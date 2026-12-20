@@ -2856,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Infinitary에 표시된 비밀 정보 사용 %1$ld건을 지금과 다시 요청될 때마다 그대로 허용해요.</string>
+      <string>Infinitary에 표시된 비밀 정보 사용 %1$ld건을 지금 허용하고, 그 비밀 정보를 모든 프로그램에 “항상 허용”으로 설정해요.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

@@ -2856,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>現在以及每次再次請求時，都允許 Infinitary 中顯示的這 %1$ld 次機密使用。</string>
+      <string>現在允許 Infinitary 中顯示的這 %1$ld 次機密使用，並將其機密設為對任何程式「一律允許」。</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

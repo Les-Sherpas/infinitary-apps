@@ -3262,9 +3262,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Allow the %1$ld exact Secrets use shown in Infinitary now and every time it is asked again.</string>
+      <string>Allow the %1$ld Secrets use shown in Infinitary now, and set its secrets to Always allowed for any program.</string>
       <key>other</key>
-      <string>Allow the %1$ld exact Secrets uses shown in Infinitary now and every time each is asked again.</string>
+      <string>Allow the %1$ld Secrets uses shown in Infinitary now, and set their secrets to Always allowed for any program.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

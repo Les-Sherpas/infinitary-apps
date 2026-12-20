@@ -5096,10 +5096,9 @@
         <item quantity="other">%1$s 分間許可</item>
     </plurals>
     <string name="secretsAllowTask">このタスクで許可</string>
-    <string name="secretsApprovalAllowed">許可しました。この実行は保存された判断になりました。</string>
-    <string name="secretsApprovalAlways">この実行そのもの。どのタスクからでも、設定で削除するまで</string>
-    <string name="secretsApprovalAlwaysOn">%1$s でのこの実行そのもの。どのタスクからでも、設定で削除するまで</string>
-    <string name="secretsApprovalAlwaysProject">このプロジェクトでのこの実行そのもの。あなたのどのコンピューターでも、どのタスクからでも、設定で削除するまで</string>
+    <string name="secretsApprovalAllowed">許可しました。この実行のシークレットは「常に許可」になりました。</string>
+    <string name="secretsApprovalAlways">どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
+    <string name="secretsApprovalAlwaysCap">「常に許可」は支出上限のあるキーに向いています。</string>
     <string name="secretsApprovalAskedApp">タスクではなく、Infinitary 自身が頼んでいます。</string>
     <string name="secretsApprovalCannotConfirm">このコンピュータではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認する電話、Mac、Windows PC もありません。Linuxでは、.debまたは.rpmパッケージがこの確認を入れます。AppImageでは入れられません。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。</string>
@@ -5107,7 +5106,7 @@
     <string name="secretsApprovalChecked">確認したことすべて</string>
     <string name="secretsApprovalComputer">コンピューター</string>
     <string name="secretsApprovalConfirm">どの許可も、指紋かパスワードを求めます。</string>
-    <string name="secretsApprovalConfirmAlways">Infinitary に表示されたシークレットの使い方を、今回と、今後同じ依頼が来るたびに許可します。</string>
+    <string name="secretsApprovalConfirmAlways">Infinitary に表示されたシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</string>
     <string name="secretsApprovalConfirmElsewhere">このコンピュータではご本人の確認ができません。%1$s で許可してください。</string>
     <string name="secretsApprovalConfirmOnce">Infinitary に表示されたシークレットの使い方を、そのまま1回だけ許可します。</string>
     <plurals name="secretsApprovalConfirmRead">
@@ -5129,11 +5128,11 @@
     <string name="secretsApprovalNamedOne">シークレット %1$s</string>
     <string name="secretsApprovalNamedTwo">シークレット %1$s と %2$s</string>
     <string name="secretsApprovalNever">許可すると、この実行と、乗組員の理由がテストを挙げている場合はそのテストが承認されます。デプロイや送信など、それ以外が承認されることはありません。</string>
-    <string name="secretsApprovalNotKept">この実行は許可されましたが、実行中に判断が変わったため、保存された判断は残しませんでした。ほかは何も変わっていません。</string>
-    <string name="secretsApprovalNotKeptLate">この実行は許可されましたが、実行の開始に時間がかかりすぎたため、保存された判断は残しませんでした。</string>
-    <string name="secretsApprovalNotKeptLocked">この実行は許可されましたが、システムのシークレット保管庫がロックされているため、保存された判断は残しませんでした。</string>
-    <string name="secretsApprovalNotKeptUnavailable">この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、保存された判断は残しませんでした。</string>
-    <string name="secretsApprovalNotKeptUnconfirmed">この実行は許可されましたが、保存された判断が残ったかどうかをシークレットで確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、残ったかどうかも確認できます。</string>
+    <string name="secretsApprovalNotKept">この実行は許可されましたが、実行中に判断が変わったため、シークレットは「常に許可」になりませんでした。ほかは何も変わっていません。</string>
+    <string name="secretsApprovalNotKeptLate">この実行は許可されましたが、実行の開始に時間がかかりすぎたため、シークレットは「常に許可」になりませんでした。</string>
+    <string name="secretsApprovalNotKeptLocked">この実行は許可されましたが、システムのシークレット保管庫がロックされているため、シークレットは「常に許可」になりませんでした。</string>
+    <string name="secretsApprovalNotKeptUnavailable">この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、シークレットは「常に許可」になりませんでした。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">この実行は許可されましたが、シークレットが「常に許可」になったかどうかを確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、なったかどうかも確認できます。</string>
     <string name="secretsApprovalOnce">今回の実行</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">このコンピューターで、この読み取りだけを最大 %1$s 回まで繰り返します。設定 → シークレットで止められます。</item>
@@ -5248,11 +5247,11 @@
     <string name="secretsRecoveryNoWindow">Infinitary のウインドウが閉じているため、ファイル選択画面が開きませんでした。ウインドウを開いてから、もう一度お試しください。何も変更されていません。</string>
     <string name="secretsRecoveryOldWindow">Infinitary のウインドウが古いバージョンのため、これらのファイル選択画面を開けません。Infinitary を終了して開き直してから、もう一度お試しください。何も変更されていません。</string>
     <string name="secretsRowsAllow">許可</string>
-    <string name="secretsRowsAlways">チェックした各実行そのもの。どのタスクからでも、設定で削除するまで</string>
+    <string name="secretsRowsAlways">チェックした実行が挙げるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
     <string name="secretsRowsAskedBy">タスク: %1$s</string>
     <string name="secretsRowsConfirm">指紋かパスワードによる1回の確認で、チェックしたすべての行を許可します。見た後に届いた使い方は、改めて尋ねます。</string>
     <plurals name="secretsRowsConfirmAlways">
-        <item quantity="other">Infinitary に表示された %1$s 件のシークレットの使い方を、今回も、次に尋ねられたときも許可します。</item>
+        <item quantity="other">Infinitary に表示された%1$s件のシークレットの使い方を今回許可し、そのシークレットをどのプログラムにも「常に許可」にします。</item>
     </plurals>
     <string name="secretsRowsConfirmElsewhere">このコンピュータではご本人の確認ができません。%1$s で許可してください。そこで1回押すと、チェックしたすべての行を許可します。</string>
     <plurals name="secretsRowsConfirmOnce">
@@ -6980,6 +6979,8 @@
     <string name="settingsPolicyRunbooksMissing">このコンピューターにはインストールされていません: %1$s。</string>
     <string name="settingsPolicyRunbooksOff">常にオフ: %1$s。</string>
     <string name="settingsPolicyRunbooksOn">常にオン: %1$s。</string>
+    <string name="settingsPolicySecretsWithoutAsking">確認なしで使われるシークレット</string>
+    <string name="settingsPolicySecretsWithoutAskingOff">オフ。どのシークレットも「常に許可」にできず、以前そうしたものも再び確認します。</string>
     <string name="settingsPolicySourceProfile">構成プロファイル</string>
     <string name="settingsPolicySourceProfileUser">あなたのアカウントの構成プロファイル</string>
     <string name="settingsPolicySourceWindowsMachine">このコンピューターの Windows ポリシー</string>
@@ -7371,10 +7372,24 @@
     <string name="settingsScreenSections">設定のセクション</string>
     <string name="settingsSecretsAdd">シークレットを追加</string>
     <string name="settingsSecretsAddedWithProgram">プログラムと一緒に追加</string>
+    <string name="settingsSecretsAllowedBySetting">あなたの設定で許可</string>
     <string name="settingsSecretsAllowedForItsTask">そのタスクで許可済み</string>
     <string name="settingsSecretsAllowedForItsTaskOn">%1$s でそのタスクに許可済み</string>
     <string name="settingsSecretsAllowedForTaskRow">%1$s は「%2$s」で使えます</string>
     <string name="settingsSecretsAllowedForTaskRowOn">%1$s の %2$s は「%3$s」で使えます</string>
+    <string name="settingsSecretsAlwaysConfirm">%1$s を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。</string>
+    <string name="settingsSecretsAlwaysLabel">乗組員による使用</string>
+    <string name="settingsSecretsAlwaysNote">乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。</string>
+    <string name="settingsSecretsAlwaysOffAnswer">毎回確認する</string>
+    <string name="settingsSecretsAlwaysOffBody">使うたびにカードが再び表示され、許可するまで何も実行されません。</string>
+    <string name="settingsSecretsAlwaysOffConfirm">%1$s を使うたびに確認するように設定します。</string>
+    <string name="settingsSecretsAlwaysOffKeep">「常に許可」のままにする</string>
+    <string name="settingsSecretsAlwaysOffSaved">%1$s は使うたびに再び確認します。</string>
+    <string name="settingsSecretsAlwaysOffTitle">%1$s を使う前に確認しますか？</string>
+    <string name="settingsSecretsAlwaysOnSaved">%1$s は「常に許可」になりました。</string>
+    <string name="settingsSecretsAlwaysOnlyThere">%1$s の Infinitary で「常に許可」をオンにする</string>
+    <string name="settingsSecretsAlwaysPolicyOff">組織がシークレットの「常に許可」をオフにしています。</string>
+    <string name="settingsSecretsAlwaysStatus">常に許可 · %1$s</string>
     <string name="settingsSecretsBackupNote">暗号化したコピーと、それとは別の復元キーを保存します。2つは別々に保管してください：両方を持つ人は誰でも保存された値を読めます。キーのリセットはできません。</string>
     <string name="settingsSecretsBroughtFrom">%1$s から取り込み</string>
     <string name="settingsSecretsCancel">キャンセル</string>
@@ -7485,6 +7500,7 @@
     <string name="settingsSecretsRestoreNote">復元すると、保存された値が置き換えられ、保存済みの判断、スマートフォンでの承認、一時的なアクセスが消去されます。履歴は残りますが、履歴によって使用が許可されることはありません。</string>
     <string name="settingsSecretsRowOfferSays">行の「値をコピー」は、一等航海士がいるコンピュータがあなた本人であることを確認すると値をそのコンピュータのクリップボードに置き、%1$s 秒後に消去します。そこでの操作はあなただけのものです。</string>
     <string name="settingsSecretsRowOfferTitle">シークレットで %1$s を開く</string>
+    <string name="settingsSecretsSavedStillAsks">保存しました。「常に許可」が確認されなかったため、使うたびに引き続き確認します。</string>
     <string name="settingsSecretsSaving">保存中…</string>
     <string name="settingsSecretsSignedInSites">サインイン済みのサイト</string>
     <string name="settingsSecretsSitesOnly">%1$s は保護されたシークレットを保管していないため、ここにはサインイン済みのサイトだけが表示されます。</string>

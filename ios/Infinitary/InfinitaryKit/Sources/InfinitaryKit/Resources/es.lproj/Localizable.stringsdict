@@ -3668,11 +3668,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Permitir el %1$ld uso exacto de Secretos que muestra Infinitary ahora y cada vez que se vuelva a pedir.</string>
+      <string>Permitir ahora el %1$ld uso de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.</string>
       <key>many</key>
-      <string>Permitir los %1$ld usos exactos de Secretos que muestra Infinitary ahora y cada vez que se vuelvan a pedir.</string>
+      <string>Permitir ahora los %1$ld usos de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.</string>
       <key>other</key>
-      <string>Permitir los %1$ld usos exactos de Secretos que muestra Infinitary ahora y cada vez que se vuelvan a pedir.</string>
+      <string>Permitir ahora los %1$ld usos de Secretos que muestra Infinitary y poner sus secretos en «Siempre permitida» para cualquier programa.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>

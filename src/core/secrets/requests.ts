@@ -54,9 +54,10 @@ export type UseFailure = SecretUseFailure;
 /**
  * An inject's answer: its receipt, and `privateCopy` while a run that starts
  * its script or file arguments from private copies waits or runs, so the asker
- * hears where its files go before they are gone.
+ * hears where its files go before they are gone. `allowedBy` says it ran with
+ * no card because every secret it names is set to Always allowed.
  */
-export type InjectAnswer = UseReceipt & { privateCopy?: true };
+export type InjectAnswer = UseReceipt & { privateCopy?: true; allowedBy?: "setting" };
 
 /** What the crew's pre-check reads: an injection's run, before it is asked with a reason. */
 export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
@@ -93,6 +94,8 @@ export type UseCheck =
   | { problem: UseCheckProblem }
   | {
       decision: "never" | "ask" | "allow";
+      /** Every secret it names is set to Always allowed, so it runs with no card. */
+      allowedBy?: "setting";
       program: string;
       interpreter?: string;
       files: string[];
@@ -141,7 +144,13 @@ export type ElsewhereUse = {
  */
 export type ElsewhereCheck =
   | { problem: "secret" | "unavailable" }
-  | { decision: "never" | "ask" | "allow"; inPlace?: true; firstInPlace?: true };
+  | {
+      decision: "never" | "ask" | "allow";
+      inPlace?: true;
+      firstInPlace?: true;
+      /** Every secret it names is set to Always allowed, so it runs with no card. */
+      allowedBy?: "setting";
+    };
 
 export type EndedUseReceipt = UseReceipt & {
   state: Exclude<UseState, "waiting" | "executing">;
@@ -158,6 +167,8 @@ export type PreparedUse = {
   /** Canonical digest of the backend-checked complete operation, including secret versions and policy. */
   digest: string;
   rule: "never" | "ask" | "allow";
+  /** Every secret it names is set to Always allowed, which is why `rule` is allow. */
+  allowedBy?: "setting";
   /** Revalidates every bound fact, including custody availability, immediately before consumption. */
   current: () => Promise<boolean>;
   /**
@@ -511,6 +522,11 @@ export class SecretRequests {
   status(request: string): UseReceipt | undefined {
     const kept = this.requests.get(request);
     return kept ? this.view(kept) : undefined;
+  }
+
+  /** Why a use was allowed with no card, when its secrets' Always allowed setting allowed it. */
+  allowedBy(request: string): "setting" | undefined {
+    return this.requests.get(request)?.prepared?.allowedBy;
   }
 
   /** A terminal observation only after disposal/journaling, for callers attaching after submission. */

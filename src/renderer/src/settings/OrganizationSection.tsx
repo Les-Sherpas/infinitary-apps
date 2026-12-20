@@ -141,6 +141,10 @@ export const keyWords = (
     title: m.settingsPolicyUsageConnection,
     off: m.settingsPolicyUsageConnectionOff,
   },
+  disableSecretsWithoutAsking: {
+    title: m.settingsPolicySecretsWithoutAsking,
+    off: m.settingsPolicySecretsWithoutAskingOff,
+  },
   disablePersonalResources: { title: m.settingsPolicyPersonal, off: m.settingsPolicyPersonalOff },
   disableClaudePluginSkills: {
     title: m.settingsPolicyPluginSkills,

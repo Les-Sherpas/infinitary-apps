@@ -132,6 +132,8 @@ describe("Secrets from a window on another computer", () => {
       { kind: "start-over" },
       { kind: "save-rules", rules: [] },
       { kind: "ask-phone", paired: "a-phone" },
+      // INF-15946's plan, part 1: Always allowed is turned on only in the first mate's computer's own window.
+      { kind: "always-on", ref: entry.ref },
     ];
     for (const action of refused) {
       const view = await fromAir(() => settings.action(action));

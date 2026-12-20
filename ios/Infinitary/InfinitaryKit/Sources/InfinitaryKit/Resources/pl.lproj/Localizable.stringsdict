@@ -4074,13 +4074,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól na %1$ld dokładnie określone użycie sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się o nie prośba.</string>
+      <string>Zezwól teraz na %1$ld użycie sekretów pokazane w Infinitary i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>few</key>
-      <string>Zezwól na %1$ld dokładnie określone użycia sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazane w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>many</key>
-      <string>Zezwól na %1$ld dokładnie określonych użyć sekretów pokazanych w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użyć sekretów pokazanych w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>other</key>
-      <string>Zezwól na %1$ld dokładnie określonego użycia sekretów pokazanego w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazanego w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
