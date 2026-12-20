@@ -8,7 +8,7 @@ import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 import type { MergeReadings } from "./mergeReadings";
 
-export const MERGE_QUESTION_VERSION = "merge8";
+export const MERGE_QUESTION_VERSION = "merge11";
 export const MERGE_DECISION_DEADLINE_MS = 20_000;
 
 export type MergeDirection = Pick<
@@ -54,7 +54,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
         `Direction d:${d.id} alone authorizes merging this whole change.`;
     // i18n-exempt: the options and instructions served to the decision model
     criteria[`ask:d:${d.id}`] =
-      `The words of d:${d.id} explicitly require the person to decide this merge. A direction permitting a merge is not a requirement to ask.`;
+      `The words of d:${d.id} explicitly require the person to decide this merge, including when the change falls under an exception or ask-first clause in those words or misses a condition they set, such as a level of care. A direction permitting a merge is not a requirement to ask.`;
   }
   return {
     type: "choice",
