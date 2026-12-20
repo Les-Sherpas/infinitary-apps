@@ -19,7 +19,7 @@ import type { BoundTool, CrewmateToolDelegate, ToolOutput } from "../../src/core
 import type { SessionImage } from "../../src/core/session/session.ts";
 import type { ChangePresentationDraft } from "../../src/shared/changePresentation.ts";
 import type { RepoDelivery } from "../../src/shared/repos.ts";
-import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../../src/core/axi/names.ts";
+import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV, CREW_SHELL_PROGRAM } from "../../src/core/axi/names.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 import type { WorkspaceHost, WorkspaceLimits } from "./runner.ts";
@@ -231,7 +231,7 @@ const git = (cwd: string, args: string[], env?: NodeJS.ProcessEnv) =>
 export function shellPrograms(folders: ReturnType<typeof caseFolders>, playwright: string, comparison = false): Record<string, string> {
   const q = (value: string) => `'${value.replaceAll("'", `'\\''`)}'`;
   return {
-    "infinitary-crew-shell": `#!/bin/bash
+    [CREW_SHELL_PROGRAM]: `#!/bin/bash
 # The command is the last argument (CLAUDE_CODE_SHELL_PREFIX).
 command="\${@: -1}"
 export HOME=${q(folders.home)}
@@ -456,7 +456,11 @@ export const restartHost = async (
       tools: [...host.spec.tools, ...ours],
       builtins: "coding" as const,
       cwd: folders.copy,
-      shell: { env: {}, path: [folders.bin] },
+      // The case channel puts its app launchers first on PATH, but Bash must keep the case wrapper.
+      shell: {
+        env: { CLAUDE_CODE_SHELL_PREFIX: join(folders.bin, CREW_SHELL_PROGRAM) },
+        path: [folders.bin],
+      },
     },
     prompt: test.context,
     promptImages: restart.pictures.map(
