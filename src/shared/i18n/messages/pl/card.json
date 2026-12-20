@@ -723,6 +723,20 @@
     "many": "{count} dni",
     "other": "{count} dnia"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} dzień, po pierwszym tygodniu",
+    "few": "{count} dni, po pierwszym tygodniu",
+    "many": "{count} dni, po pierwszym tygodniu",
+    "other": "{count} dnia, po pierwszym tygodniu"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} dzień, od {date}",
+    "few": "{count} dni, od {date}",
+    "many": "{count} dni, od {date}",
+    "other": "{count} dnia, od {date}"
+  },
   "cardShareDays": "Link działa przez",
   "cardShareDetailCount": {
     "plural": "count",

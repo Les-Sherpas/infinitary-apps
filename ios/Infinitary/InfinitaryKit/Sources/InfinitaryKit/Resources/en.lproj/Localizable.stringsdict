@@ -1091,6 +1091,38 @@
       <string>%1$ld days</string>
     </dict>
   </dict>
+  <key>cardShareDayCountAfterFirstWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld day, after your first week</string>
+      <key>other</key>
+      <string>%1$ld days, after your first week</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountFrom</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld day, from %2$@</string>
+      <key>other</key>
+      <string>%1$ld days, from %2$@</string>
+    </dict>
+  </dict>
   <key>cardShareDetailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

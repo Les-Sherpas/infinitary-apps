@@ -649,6 +649,16 @@
     "one": "{count} Tag",
     "other": "{count} Tage"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} Tag, nach deiner ersten Woche",
+    "other": "{count} Tage, nach deiner ersten Woche"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} Tag, ab dem {date}",
+    "other": "{count} Tage, ab dem {date}"
+  },
   "cardShareDays": "Link gilt",
   "cardShareDetailCount": {
     "plural": "count",

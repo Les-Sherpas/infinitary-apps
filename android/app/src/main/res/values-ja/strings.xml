@@ -1272,6 +1272,12 @@
     <plurals name="cardShareDayCount">
         <item quantity="other">%1$s日</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="other">%1$s日（最初の1週間の後）</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="other">%1$s日（%2$s から）</item>
+    </plurals>
     <string name="cardShareDays">リンクの有効期間</string>
     <plurals name="cardShareDetailCount">
         <item quantity="other">%1$s回</item>
