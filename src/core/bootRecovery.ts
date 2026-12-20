@@ -67,9 +67,10 @@ export function interruptedJobNote(
  * cut-off that ended while the app was closed is heard first, so the inbox
  * and idle sweeps that follow deliver each lane's kept guidance as one turn;
  * wakes a previous version parked on the retired supervision lane go to the
- * first mate.
+ * first mate. It settles once the idle sweep has run, on a turn of its own
+ * after the rest of the start.
  */
-export function recoverAtBoot(options: {
+export async function recoverAtBoot(options: {
   /** This launch entered safe mode and switched the panels off. */
   enteredSafeMode: boolean;
   jobs: Pick<JobEnds, "recover">;
@@ -82,7 +83,7 @@ export function recoverAtBoot(options: {
   inbox: Pick<InboxStore, "allFor" | "reassign">;
   now: () => number;
   broadcastEvent: (event: FmEvent) => void;
-}): void {
+}): Promise<void> {
   const { supervisor, inbox, now, broadcastEvent } = options;
   if (options.enteredSafeMode) {
     // Safe mode is a fact the captain has to be told, not a silent loss:
@@ -108,11 +109,6 @@ export function recoverAtBoot(options: {
   // stops under twice").
   supervisor.turns.tellCrashHolds();
   void supervisor.watch.sweepInbox(now());
-  // The idle reconciler's boot sweep (docs/report-sort.md): a record the
-  // ladder should already have acted on while the app was closed acts now,
-  // from its saved clock and rung - once, never a storm, and its wakes
-  // coalesce into one Firstmate turn.
-  supervisor.watch.reconcileIdle(now());
   // Wakes a previous version parked on the retired supervision lane still
   // name real work: hand them to the Firstmate rather than leaving them to
   // rot on a lane with no reader (S7c).
@@ -123,4 +119,17 @@ export function recoverAtBoot(options: {
       FIRSTMATE_RECIPIENT,
     );
   }
+  // After the timers that are due: the start runs as one stretch of the
+  // main thread, and with this sweep in it that stretch comes near the
+  // freeze line on a slow processor and a record the captain's size
+  // (INF-15995). The freeze recorder's beat is a timer, but a timer set here
+  // can come due before the beat and run first in the same turn, so the
+  // sweep waits for that turn's immediates, which run once every due timer
+  // has.
+  await new Promise<void>((resolve) => setTimeout(() => setImmediate(resolve), 0));
+  // The idle reconciler's boot sweep (docs/report-sort.md): a record the
+  // ladder should already have acted on while the app was closed acts now,
+  // from its saved clock and rung - once, never a storm, and its wakes
+  // coalesce into one Firstmate turn.
+  supervisor.watch.reconcileIdle(now());
 }

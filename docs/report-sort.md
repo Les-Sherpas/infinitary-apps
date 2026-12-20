@@ -445,6 +445,7 @@ Once the ladder has acted and while the turn is nobody's, `crew_status` carries 
 **Restarts and sleeps.**
 The clock is the saved `idle_since`; a record from before the clock, or one a quit interrupted mid-turn, starts its clock at the first reconcile that sees it.
 A record overdue when the app opens acts at the boot sweep, coalesced with its siblings into one first mate turn (`WAKE_COALESCE_MS`); the rung and count survive, so there is no storm.
+The boot sweep runs on a turn of its own once the timers due as the start finishes have run (`recoverAtBoot`), and the core's start waits for it: with it, the start is one stretch of the main thread that comes near the freeze line on a slow processor (INF-15995, `docs/freeze-recorder.md`).
 
 **A bound on background jobs as proof of life** (the captain's Q9): a running job counts as moving for `JOB_BOUND_MS` (the turn's own two-hour bound) and no longer.
 Past it, one wake names the job's command (`rule:job-bound`), once per job even across a restart (`docs/inbox.md`, "Once per fact"), and the job stops counting, so the ladder climbs from its first rung.

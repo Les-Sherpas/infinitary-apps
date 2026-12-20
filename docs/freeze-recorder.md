@@ -44,6 +44,8 @@ A core started with nothing armed, such as one in plain Node, starts a watchdog 
 Electron's creation of the app's first window is one long native call on a slow processor, which the app cannot divide.
 So the app's start waits for a timer turn between the core's start and the window's creation (`src/main/app.ts`): the timers that came due while the core started run before the window is made, and the two are separate stalls (INF-2338).
 An immediate would not do it: it runs in the same turn as the input that finished the start, with no timer between.
+Inside the core's start, boot recovery's idle sweep waits for such a turn too, so the services started before it and that sweep are separate stalls (`recoverAtBoot`, INF-15995).
+A timer alone would not do it there: a timer set less than a beat after the last heartbeat comes due before the next beat and runs first in the same turn, so the sweep waits for that turn's immediates, which run once every due timer has, the beat included.
 
 ## The record
 

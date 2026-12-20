@@ -1452,15 +1452,16 @@ export async function createServices(
       : supervisor.watch.deliverJobEnd(end);
   // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
   // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the first mate.
-  if (!options.paused)
-    recoverAtBoot({
-      enteredSafeMode,
-      jobs: jobEnds,
-      supervisor,
-      inbox,
-      now: ticker.now,
-      broadcastEvent,
-    });
+  const recovered = options.paused
+    ? undefined
+    : recoverAtBoot({
+        enteredSafeMode,
+        jobs: jobEnds,
+        supervisor,
+        inbox,
+        now: ticker.now,
+        broadcastEvent,
+      });
   const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({
     deviceSignIns,
     computerPort,
@@ -1578,6 +1579,10 @@ export async function createServices(
     supervisor,
     policy,
   });
+  // Boot recovery's idle sweep runs on a turn of its own, after the rest of
+  // the start above: the services return, and the window opens, once it has
+  // run.
+  await recovered;
   startTimings.mark("firstmate-wiring");
   startTimings.finish();
   return {
