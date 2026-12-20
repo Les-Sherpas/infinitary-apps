@@ -9,7 +9,8 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { inFlightFrom, parseTaskAnswer } from "../scripts/intake/in-flight.mjs";
+import { inFlightFrom, itemsLine, parseTaskAnswer } from "../scripts/intake/in-flight.mjs";
+import { pickFrom, seededRandom } from "./helpers/seededRandom";
 
 const answers = (files: Record<string, string>) =>
   Object.fromEntries(
@@ -301,5 +302,136 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     expect(() =>
       parseTaskAnswer('error: "Unknown flag: --json"\ncode: VALIDATION_ERROR', "tasks-asks-1"),
     ).toThrow("tasks-asks-1 holds a refused read (Unknown flag: --json): read it again");
+  });
+});
+
+/**
+ * A follow-up's `Items:` line counts only the item numbers its list holds, never the digits in the
+ * words, file names and task keys a proposer goes on with on the same line (INF-15855's follow-up).
+ * Read whole, INF-15815's line put 6, 15335 and 15704 in flight beside its 15 items, and the live
+ * asks follow-ups' lines added such numbers as 1, 222, 256 and 699. The goals are those tasks' own.
+ */
+describe("itemsLine, the item numbers an Items line lists", () => {
+  it.each([
+    [
+      "INF-15815, a round key and a report file after the list",
+      "Items: #1236, #1253, #1259, #1273, #1285, #1287, #1300, #1301, #1309, #1316, #1318, #1319, #1322, #1333, #1335. Drafts are in round INF-15704's report (overflow/task-report-6aa15335.txt); read it whole, including its plan decision, recheck and send per docs/outside-intake.md.",
+      [1236, 1253, 1259, 1273, 1285, 1287, 1300, 1301, 1309, 1316, 1318, 1319, 1322, 1333, 1335],
+    ],
+    [
+      "SCR-2708, keys before the list ends and a commit id after it",
+      "Items: #804, #810, #860 from round INF-15695 on INF-15691's digest. Draft replies per docs/outside-intake.md; #860 claims a fix only once a published tag holds 699dd1bee3. Each draft passes draft-check.mjs.",
+      [804, 810, 860],
+    ],
+    [
+      "SCR-2709, a word after an item, and a list ended by a semicolon",
+      "Items: #810 offer, #837, PRs #821, #822, #824, #825, #833, #876, #882, #891, #920, #932, #933, #934, #936, #953 from round INF-15695 on INF-15691's digest; also check INF-12679 (#808) has a reproduce step and whether main already fixes INF-13998 (#890).",
+      [810, 837, 821, 822, 824, 825, 833, 876, 882, 891, 920, 932, 933, 934, 936, 953],
+    ],
+    [
+      "SCR-2710, notes with commas in brackets inside the list",
+      "Items: #1046, #1051, #1052, #1054, #1061, #1063, #1065, #1073, #992 (accepted reply after reproduce, confirm fix state per waiting task) and PRs #968, #1010, #1015, #1022, #1057 (needs-info check), from round INF-15694 on INF-15692's digest. Each draft passes draft-check.mjs.",
+      [1046, 1051, 1052, 1054, 1061, 1063, 1065, 1073, 992, 968, 1010, 1015, 1022, 1057],
+    ],
+    [
+      "SCR-2714, a file name whose dot ends no sentence",
+      "Items: #1122, #1204, plus fenced one-item rereads for PRs #1173 and #1175, from round INF-15703 (read its report overflow/task-report-682f4c8b.txt whole). Also: link INF-12614 to plan INF-12906; route INF-12795's standby finding to INF-12832; reconcile INF-12762 with INF-12971 and INF-13301.",
+      [1122, 1204, 1173, 1175],
+    ],
+  ])("reads %s", (_case, goal, items) => {
+    expect(itemsLine(goal)).toEqual(items);
+  });
+
+  it("gives back the numbers a generated Items line lists, whatever words go with them", () => {
+    // Each case writes a line in the shapes the live goals above take: items with or without `#`,
+    // notes and keys inside the list, then a sentence end and words with numbers of every kind.
+    const next = seededRandom(0x15855);
+    const int = (low: number, high: number) => low + Math.floor(next() * (high - low + 1));
+    const chance = (share: number) => next() < share;
+    const hex = (length: number) => {
+      const digits = Array.from({ length }, () => pickFrom(next, [..."0123456789abcdef"]));
+      digits[int(0, length - 1)] = pickFrom(next, [..."abcdef"]);
+      return digits.join("");
+    };
+    const key = () => `${pickFrom(next, ["INF", "SCR", "FI3"])}-${int(1, 19999)}`;
+    const file = () => `overflow/task-report-${hex(8)}.txt`;
+    const version = () => `${int(0, 2)}.${int(0, 20)}.${int(0, 300)}`;
+    /** Words with digits that are never an item, as a list's notes and the words after it hold. */
+    const joined = () =>
+      pickFrom(next, [
+        key,
+        () => `${key()}'s`,
+        file,
+        () => hex(int(7, 12)),
+        version,
+        () => `v${version()}-alpha.${int(1, 300)}`,
+        () => "SHA-256",
+        () => "UTF-8",
+      ])();
+    const notes = [
+      () => " offer",
+      () => " (picks)",
+      () => " (accepted reply after reproduce, confirm fix state per waiting task)",
+      () => ` at ${hex(8)}`,
+      () => ` (reported on ${version()})`,
+      () => ` reconcile ${key()} with ${key()}/${key()}`,
+      () => ` (see ${file()})`,
+      () => " thank-you queue",
+      () => ` (${joined()})`,
+    ];
+    const lead = ["PRs ", "plus ", "plus review of PR ", "record repair for "];
+    const middles = [
+      () => ` from round ${key()} on ${key()}'s digest`,
+      () => ` from round ${key()} (read its report ${file()} whole)`,
+      () => `, all per round ${key()}'s report (${file()})`,
+    ];
+    /** After the list ends, standing numbers too: a line's later sentences cite items and counts. */
+    const after = () =>
+      pickFrom(next, [
+        () => joined(),
+        () => `#${int(1, 99999)}`,
+        () => String(int(1, 99999)),
+        () => `batch ${int(1, 30)} of ${int(1, 30)}`,
+        () =>
+          pickFrom(next, [
+            "read",
+            "it",
+            "whole",
+            "and",
+            "send",
+            "per",
+            "docs/outside-intake.md",
+            "also",
+          ]),
+      ])();
+
+    for (let round = 0; round < 3000; round++) {
+      const items = Array.from({ length: chance(0.03) ? 0 : int(1, 20) }, () =>
+        pickFrom(next, [int(1, 9), int(10, 999), int(1000, 99999), int(1000, 99999)]),
+      );
+      let line = "Items:";
+      items.forEach((item, at) => {
+        if (at > 0) line += pickFrom(next, [", ", " and ", ", and ", ", "]);
+        else line += " ";
+        if (at > 0 && chance(0.15)) line += pickFrom(next, lead);
+        line += `${chance(0.75) ? "#" : ""}${item}`;
+        if (chance(0.2)) line += pickFrom(next, notes)();
+      });
+      if (items.length === 0) line += " none";
+      if (chance(0.5)) line += pickFrom(next, middles)();
+      const end = pickFrom(next, [
+        { mark: ".", more: true },
+        { mark: ";", more: true },
+        { mark: ".", more: false },
+        { mark: "", more: false },
+      ]);
+      line += end.mark;
+      if (end.more)
+        line += ` ${Array.from({ length: int(1, 12) }, after).join(" ")}${chance(0.5) ? "." : ""}`;
+      const goal = chance(0.3)
+        ? `${line}\n\nAsks from the outside intake round ${key()}, #${int(1, 99999)}.`
+        : line;
+      expect(itemsLine(goal), goal).toEqual(items);
+    }
   });
 });
