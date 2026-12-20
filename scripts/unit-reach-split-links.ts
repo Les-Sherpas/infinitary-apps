@@ -120,6 +120,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/reviewHandoff.test.ts",
       "src/core/orchestrator/settleFeed.test.ts",
       "src/core/orchestrator/settleFolderWork.test.ts",
+      "src/core/orchestrator/settleOwners.continuingMerge.test.ts",
       "src/core/orchestrator/settleOwners.keptMergeCarefulRepair.test.ts",
       "src/core/orchestrator/settleService.localLand.git.test.ts",
       "src/core/orchestrator/settleService.test.ts",

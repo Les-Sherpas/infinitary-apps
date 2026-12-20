@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "continuing-merge-link-writes-reach-row",
+      "reason": "Test tooling only: the unit test chooser's row for the link writes split out of taskGraph.ts now lists the continuing-merge test, which reads taskGraph.ts, so the chooser's own test passes again."
+    }
+  ]
+}
