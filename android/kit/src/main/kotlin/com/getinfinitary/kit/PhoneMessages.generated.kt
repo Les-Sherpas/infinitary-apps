@@ -953,6 +953,8 @@ object PhoneMessages {
     fun `cardLinkRefusedDismiss`(): String = PhoneWords.format("cardLinkRefusedDismiss", listOf())
     fun `cardLinkVoteCount`(`count`: Int): String = PhoneWords.format("cardLinkVoteCount", listOf(`count`), count = `count`)
     fun `cardLinkVotesFromLink`(`count`: Int): String = PhoneWords.format("cardLinkVotesFromLink", listOf(`count`), count = `count`)
+    fun `cardMergeDiscard`(): String = PhoneWords.format("cardMergeDiscard", listOf())
+    fun `cardMergeDiscardConfirm`(): String = PhoneWords.format("cardMergeDiscardConfirm", listOf())
     fun `cardModelAndEffort`(`level`: String, `model`: String): String = PhoneWords.format("cardModelAndEffort", listOf(`level`, `model`))
     fun `cardModelCreditsMove`(`model`: String): String = PhoneWords.format("cardModelCreditsMove", listOf(`model`))
     fun `cardModelCreditsOthers`(): String = PhoneWords.format("cardModelCreditsOthers", listOf())

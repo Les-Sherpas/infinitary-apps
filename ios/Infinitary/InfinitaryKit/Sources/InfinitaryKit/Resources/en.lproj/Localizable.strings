@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Use in my reply";
 "cardLinkRefused" = "Infinitary did not open this address";
 "cardLinkRefusedDismiss" = "Dismiss";
+"cardMergeDiscard" = "Discard";
+"cardMergeDiscardConfirm" = "This ends the task without merging, but keeps your work saved.";
 "cardModelAndEffort" = "%2$@ · Reasoning: %1$@";
 "cardModelCreditsMove" = "Move your first mate to %1$@ until then?";
 "cardModelCreditsOthers" = "Its other models still have allowance, and your messages are kept.";

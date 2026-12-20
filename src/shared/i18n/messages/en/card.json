@@ -408,6 +408,8 @@
     "one": "{count} vote from the link",
     "other": "{count} votes from the link"
   },
+  "cardMergeDiscard": "Discard",
+  "cardMergeDiscardConfirm": "This ends the task without merging, but keeps your work saved.",
   "cardModelAndEffort": "{model} · Reasoning: {level}",
   "cardModelCreditsMove": "Move your first mate to {model} until then?",
   "cardModelCreditsOthers": "Its other models still have allowance, and your messages are kept.",

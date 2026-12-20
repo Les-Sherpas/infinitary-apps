@@ -508,6 +508,8 @@
     "many": "{count} صوتًا من الرابط",
     "other": "{count} صوت من الرابط"
   },
+  "cardMergeDiscard": "تجاهل",
+  "cardMergeDiscardConfirm": "ستنتهي المهمة من دون دمج، لكن عملك سيبقى محفوظًا.",
   "cardModelAndEffort": "{model} · الاستدلال: {level}",
   "cardModelCreditsMove": "هل تنقل نائب القبطان إلى {model} حتى ذلك الحين؟",
   "cardModelCreditsOthers": "لا يزال لدى نماذجه الأخرى رصيد، ورسائلك محفوظة.",

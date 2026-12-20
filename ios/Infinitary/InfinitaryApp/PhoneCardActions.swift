@@ -60,6 +60,11 @@ extension PhoneCardPane {
     }
 
     func choose(_ action: PhoneJSON) {
+        if action["confirmDiscard"].flag { discardOffer = PhoneSwipeCardVersion(card); return }
+        sendChoice(action)
+    }
+
+    func sendChoice(_ action: PhoneJSON) {
         deckBridge?.flushBeforeTap?()
         if onMac(action) { host.notice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name); return }
         if PhoneSecretAsk.isKeep(action) {
@@ -303,7 +308,7 @@ extension PhoneCardPane {
         deckBridge.readState = {
             PhoneSwipeCardState(
                 canChange: session.canChange,
-                changing: host.changing,
+                changing: host.changing || discardOffer != nil,
                 revealed: footReady,
                 showsBack: showsBack,
                 requiredUnanswered: unanswered,

@@ -1231,6 +1231,8 @@
         <item quantity="many">%1$s głosów z linku</item>
         <item quantity="other">%1$s głosu z linku</item>
     </plurals>
+    <string name="cardMergeDiscard">Odrzuć</string>
+    <string name="cardMergeDiscardConfirm">Zadanie zakończy się bez scalania, ale Twoja praca pozostanie zapisana.</string>
     <string name="cardModelAndEffort">%2$s · Rozumowanie: %1$s</string>
     <string name="cardModelCreditsMove">Przenieść do tego czasu twojego pierwszego oficera na model %1$s?</string>
     <string name="cardModelCreditsOthers">Pozostałe modele tego konta nadal mają limit, a twoje wiadomości są zachowane.</string>

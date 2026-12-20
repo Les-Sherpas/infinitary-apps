@@ -458,6 +458,8 @@
     "many": "{count} голосов по ссылке",
     "other": "{count} голоса по ссылке"
   },
+  "cardMergeDiscard": "Отбросить",
+  "cardMergeDiscardConfirm": "Задача завершится без слияния, но ваша работа сохранится.",
   "cardModelAndEffort": "{model} · Рассуждение: {level}",
   "cardModelCreditsMove": "Перевести вашего старпома на модель {model} до тех пор?",
   "cardModelCreditsOthers": "У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.",

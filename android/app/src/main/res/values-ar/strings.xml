@@ -1343,6 +1343,8 @@
         <item quantity="many">%1$s صوتًا من الرابط</item>
         <item quantity="other">%1$s صوت من الرابط</item>
     </plurals>
+    <string name="cardMergeDiscard">تجاهل</string>
+    <string name="cardMergeDiscardConfirm">ستنتهي المهمة من دون دمج، لكن عملك سيبقى محفوظًا.</string>
     <string name="cardModelAndEffort">%2$s · الاستدلال: %1$s</string>
     <string name="cardModelCreditsMove">هل تنقل نائب القبطان إلى %1$s حتى ذلك الحين؟</string>
     <string name="cardModelCreditsOthers">لا يزال لدى نماذجه الأخرى رصيد، ورسائلك محفوظة.</string>

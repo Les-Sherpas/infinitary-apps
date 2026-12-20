@@ -1231,6 +1231,8 @@
         <item quantity="many">%1$s голосов по ссылке</item>
         <item quantity="other">%1$s голоса по ссылке</item>
     </plurals>
+    <string name="cardMergeDiscard">Отбросить</string>
+    <string name="cardMergeDiscardConfirm">Задача завершится без слияния, но ваша работа сохранится.</string>
     <string name="cardModelAndEffort">%2$s · Рассуждение: %1$s</string>
     <string name="cardModelCreditsMove">Перевести вашего старпома на модель %1$s до тех пор?</string>
     <string name="cardModelCreditsOthers">У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.</string>

@@ -433,6 +433,8 @@
     "many": "{count} de votes depuis le lien",
     "other": "{count} votes depuis le lien"
   },
+  "cardMergeDiscard": "Abandonner",
+  "cardMergeDiscardConfirm": "La tâche se termine sans fusion, mais votre travail reste enregistré.",
   "cardModelAndEffort": "{model} · Raisonnement : {level}",
   "cardModelCreditsMove": "Passer votre second à {model} d’ici là ?",
   "cardModelCreditsOthers": "Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.",

@@ -383,6 +383,8 @@
     "plural": "count",
     "other": "{count} phiếu từ liên kết"
   },
+  "cardMergeDiscard": "Hủy bỏ",
+  "cardMergeDiscardConfirm": "Tác vụ kết thúc mà không gộp, nhưng công việc của bạn vẫn được lưu.",
   "cardModelAndEffort": "{model} · Suy luận: {level}",
   "cardModelCreditsMove": "Chuyển thuyền phó của bạn sang {model} cho đến lúc đó?",
   "cardModelCreditsOthers": "Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.",

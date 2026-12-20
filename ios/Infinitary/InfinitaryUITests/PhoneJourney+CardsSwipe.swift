@@ -183,8 +183,33 @@ extension PhoneJourney {
 
         try await verifySwipeDeckOrder()
         try await verifySwipeHeldDeck()
+        try await verifyDiscardQuestion()
         try await verifyPlanCritiqueTap()
         try await verifyNoteWaitsForItsBody()
+    }
+
+    /// #1316: a menu pick and a footer tap ask the same question before a merge card can discard.
+    private func verifyDiscardQuestion() async throws {
+        let fixture = try await home("swipe-discard-fixture")
+        let title = try XCTUnwrap(fixture["title"] as? String)
+        showCard(title)
+        waitForShownBodyRevealed()
+        picture("merge-choices")
+        throwCard(right: false, from: cardHeading(title))
+        let row = app.buttons["swipe-menu-row-discard"].firstMatch
+        XCTAssertTrue(waitForPhonePress(row, timeout: 10), app.debugDescription)
+        tapOnPhone(row)
+        let cancel = app.buttons["card-discard-cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForPresence(timeout: 10), app.debugDescription)
+        picture("merge-discard")
+        tapOnPhone(cancel)
+        let unchanged = try await swipeHomeState()
+        XCTAssertTrue(unchanged.openIds.contains("buoy-merge"))
+        tapOnPhone(app.buttons["card-action-discard"].firstMatch)
+        let confirm = app.buttons["card-discard-confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(confirm)
+        try await waitForHomeAction("buoy-merge", expectedActionID: "discard")
     }
 
     /// INF-11143, the captain: "after i actually release the first card, it's not the previously revealed card that shows

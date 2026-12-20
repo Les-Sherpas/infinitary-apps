@@ -383,6 +383,8 @@
     "plural": "count",
     "other": "来自链接的 {count} 票"
   },
+  "cardMergeDiscard": "丢弃",
+  "cardMergeDiscardConfirm": "任务将结束，不会合并，但工作成果会保留。",
   "cardModelAndEffort": "{model} · 推理：{level}",
   "cardModelCreditsMove": "在那之前把你的大副改用 {model} 吗？",
   "cardModelCreditsOthers": "它的其他模型仍有额度，你的消息也已保存。",

@@ -1063,6 +1063,8 @@
     <plurals name="cardLinkVotesFromLink">
         <item quantity="other">來自連結的 %1$s 票</item>
     </plurals>
+    <string name="cardMergeDiscard">捨棄</string>
+    <string name="cardMergeDiscardConfirm">任務將結束，不會合併，但工作成果會保留。</string>
     <string name="cardModelAndEffort">%2$s · 推理：%1$s</string>
     <string name="cardModelCreditsMove">在那之前把你的大副改用 %1$s 嗎？</string>
     <string name="cardModelCreditsOthers">它的其他模型仍有額度，你的訊息也已儲存。</string>

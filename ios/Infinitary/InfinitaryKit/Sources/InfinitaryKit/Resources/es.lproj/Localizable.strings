@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Usar en mi respuesta";
 "cardLinkRefused" = "Infinitary no abrió esta dirección";
 "cardLinkRefusedDismiss" = "Descartar";
+"cardMergeDiscard" = "Descartar";
+"cardMergeDiscardConfirm" = "La tarea termina sin fusionar los cambios, pero tu trabajo queda guardado.";
 "cardModelAndEffort" = "%2$@ · Razonamiento: %1$@";
 "cardModelCreditsMove" = "¿Pasar a tu primer oficial a %1$@ hasta entonces?";
 "cardModelCreditsOthers" = "Sus otros modelos aún tienen asignación, y tus mensajes se guardan.";

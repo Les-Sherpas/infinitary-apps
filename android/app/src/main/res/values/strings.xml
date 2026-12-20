@@ -1119,6 +1119,8 @@
         <item quantity="one">%1$s vote from the link</item>
         <item quantity="other">%1$s votes from the link</item>
     </plurals>
+    <string name="cardMergeDiscard">Discard</string>
+    <string name="cardMergeDiscardConfirm">This ends the task without merging, but keeps your work saved.</string>
     <string name="cardModelAndEffort">%2$s · Reasoning: %1$s</string>
     <string name="cardModelCreditsMove">Move your first mate to %1$s until then?</string>
     <string name="cardModelCreditsOthers">Its other models still have allowance, and your messages are kept.</string>

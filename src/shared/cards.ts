@@ -153,6 +153,8 @@ export const cardActionSchema = z.object({
    * card it words; no agent declares it, and a body's script cannot press it.
    */
   care: rigorSchema.optional(),
+  /** Only the host marks its merge card’s Discard for inline confirmation. */
+  confirmDiscard: z.literal(true).optional(),
   /**
    * The soft hold the captain's click passes at the card's version before
    * its merge runs (INF-1137 friction 6, docs/delivery-rigor.md "Its

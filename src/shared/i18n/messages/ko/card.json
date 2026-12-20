@@ -383,6 +383,8 @@
     "plural": "count",
     "other": "링크에서 온 투표 {count}개"
   },
+  "cardMergeDiscard": "폐기",
+  "cardMergeDiscardConfirm": "병합하지 않고 작업을 종료하지만 작업 내용은 저장됩니다.",
   "cardModelAndEffort": "{model} · 추론: {level}",
   "cardModelCreditsMove": "그때까지 일등항해사를 {model}(으)로 옮길까요?",
   "cardModelCreditsOthers": "다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.",

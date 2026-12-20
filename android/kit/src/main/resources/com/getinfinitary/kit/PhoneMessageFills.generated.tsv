@@ -947,6 +947,8 @@ cardLinkRefused
 cardLinkRefusedDismiss		
 cardLinkVoteCount	count	count
 cardLinkVotesFromLink	count	count
+cardMergeDiscard		
+cardMergeDiscardConfirm		
 cardModelAndEffort	level,model	
 cardModelCreditsMove	model	
 cardModelCreditsOthers		

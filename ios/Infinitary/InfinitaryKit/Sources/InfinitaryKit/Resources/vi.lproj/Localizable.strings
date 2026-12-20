@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Dùng trong câu trả lời của tôi";
 "cardLinkRefused" = "Infinitary không mở địa chỉ này";
 "cardLinkRefusedDismiss" = "Bỏ qua";
+"cardMergeDiscard" = "Hủy bỏ";
+"cardMergeDiscardConfirm" = "Tác vụ kết thúc mà không gộp, nhưng công việc của bạn vẫn được lưu.";
 "cardModelAndEffort" = "%2$@ · Suy luận: %1$@";
 "cardModelCreditsMove" = "Chuyển thuyền phó của bạn sang %1$@ cho đến lúc đó?";
 "cardModelCreditsOthers" = "Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.";

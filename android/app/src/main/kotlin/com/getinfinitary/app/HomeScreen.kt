@@ -106,6 +106,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
@@ -143,6 +146,7 @@ import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.PhoneSwipeCardState
+import com.getinfinitary.kit.PhoneSwipeCardVersion
 import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
@@ -1053,7 +1057,9 @@ internal fun CardPage(
         }
     }
 
+    var discard by remember(PhoneSwipeCardVersion.of(card), shown, showsBack) { mutableStateOf<JsonElement?>(null) }
     fun choose(action: JsonElement) {
+        if (action["confirmDiscard"].flag) { discard = action; return }
         if (PhoneSecrets.onComputer(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
         if (ask != null && PhoneSecretAsk.isKeep(action)) { deck?.flush?.invoke(); keepSecrets(ask); return }
         if (bring != null && PhoneSecretBring.isBring(action)) { deck?.flush?.invoke(); bringSecrets(bring); return }
@@ -1139,7 +1145,7 @@ internal fun CardPage(
             deck.cardId = card.id
             deck.state = {
                 PhoneSwipeCardState(
-                    canChange = canChange, changing = busy, revealed = revealed, showsBack = showsBack,
+                    canChange = canChange, changing = busy || discard != null, revealed = revealed, showsBack = showsBack,
                     requiredUnanswered = card.waitsOnAnswers(reading), carryHolds = carryOf(fieldNow()).holds,
                     isSecretsApproval = use != null,
                 )
@@ -1152,7 +1158,7 @@ internal fun CardPage(
                     else -> null
                 }
             }
-            // A menu row made on the computer or through Secrets runs its button's own press, as its tap does.
+            // A menu row that needs another step follows the same path as its button.
             deck.press = { action ->
                 val choice = use?.let { secrets?.choice(action["id"].text, it) }
                 if (choice != null) decide(action, choice) else choose(action)
@@ -1188,7 +1194,13 @@ internal fun CardPage(
     /** The choices, on either side: Chat leads them on a secret ask's face, and the back leaves Save secret and Bring on the face. */
     @Composable
     fun Choices(back: Boolean) {
-        if (use != null && secrets != null) {
+        val question = discard
+        if (question != null && back == showsBack && shown && !card.isPast) {
+            DiscardQuestion(enabled && revealed && !carry.holds) { confirm ->
+                discard = null
+                if (confirm) prepareChoice(question)?.let(::pressNow)
+            }
+        } else if (use != null && secrets != null) {
             ApprovalFoot(card, use, secrets, computer, enabled && revealed, ::decide)
         } else {
             // The line names what goes with a button, so it shows only over a foot that has one.
@@ -1776,4 +1788,22 @@ private fun KeptRow(
         }
         RowChevron(20.dp)
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DiscardQuestion(enabled: Boolean, answer: (Boolean) -> Unit) {
+    val cancel = remember { FocusRequester() }
+    Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2)) {
+        Text(PhoneMessages.`cardMergeDiscardConfirm`(), color = LocalPalette.current.secondary)
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End)) {
+            Box(Modifier.focusRequester(cancel)) {
+                PhoneButton(PhoneMessages.`recordDropCancel`(), tag = "card-discard-cancel") { answer(false) }
+            }
+            Box(Modifier.onPreviewKeyEvent { it.key == Key.Enter || it.key == Key.NumPadEnter }) {
+                PhoneButton(PhoneMessages.`cardMergeDiscard`(), danger = true, enabled = enabled, tag = "card-discard-confirm") { answer(true) }
+            }
+        }
+    }
+    LaunchedEffect(cancel) { cancel.requestFocus() }
 }

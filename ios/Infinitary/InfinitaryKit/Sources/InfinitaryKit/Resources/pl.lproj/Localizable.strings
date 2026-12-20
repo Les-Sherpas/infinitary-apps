@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Użyj w mojej odpowiedzi";
 "cardLinkRefused" = "Aplikacja Infinitary nie otworzyła tego adresu";
 "cardLinkRefusedDismiss" = "Zamknij";
+"cardMergeDiscard" = "Odrzuć";
+"cardMergeDiscardConfirm" = "Zadanie zakończy się bez scalania, ale Twoja praca pozostanie zapisana.";
 "cardModelAndEffort" = "%2$@ · Rozumowanie: %1$@";
 "cardModelCreditsMove" = "Przenieść do tego czasu twojego pierwszego oficera na model %1$@?";
 "cardModelCreditsOthers" = "Pozostałe modele tego konta nadal mają limit, a twoje wiadomości są zachowane.";

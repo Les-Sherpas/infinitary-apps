@@ -888,6 +888,8 @@
   {"said":{"m":"cardLinkVotesFromLink","a":{"count":1}},"words":"1 vote from the link"},
   {"said":{"m":"cardLinkVotesFromLink","a":{"count":2}},"words":"2 votes from the link"},
   {"said":{"m":"cardLinkVotesFromLink","a":{"count":1234}},"words":"1,234 votes from the link"},
+  {"said":{"m":"cardMergeDiscard"},"words":"Discard"},
+  {"said":{"m":"cardMergeDiscardConfirm"},"words":"This ends the task without merging, but keeps your work saved."},
   {"said":{"m":"cardModelAndEffort","a":{"level":"‹level›","model":"‹model›"}},"words":"‹model› · Reasoning: ‹level›"},
   {"said":{"m":"cardModelCreditsMove","a":{"model":"‹model›"}},"words":"Move your first mate to ‹model› until then?"},
   {"said":{"m":"cardModelCreditsOthers"},"words":"Its other models still have allowance, and your messages are kept."},

@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "استخدمها في ردّي";
 "cardLinkRefused" = "لم يفتح Infinitary هذا العنوان";
 "cardLinkRefusedDismiss" = "تجاهل";
+"cardMergeDiscard" = "تجاهل";
+"cardMergeDiscardConfirm" = "ستنتهي المهمة من دون دمج، لكن عملك سيبقى محفوظًا.";
 "cardModelAndEffort" = "%2$@ · الاستدلال: %1$@";
 "cardModelCreditsMove" = "هل تنقل نائب القبطان إلى %1$@ حتى ذلك الحين؟";
 "cardModelCreditsOthers" = "لا يزال لدى نماذجه الأخرى رصيد، ورسائلك محفوظة.";
