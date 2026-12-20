@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "gemini-refusal-cannot-hold-call",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Settings says when a Gemini live model cannot hold a call",
+      "body": "Picking a Gemini live model that refuses the call's setup or its typed words, as Google's transcribe and translate models do, said your earlier pick could not be reached and marked nothing. Live voice now names the model you tried, says it cannot hold a call, marks it in the list of models, and keeps your earlier pick.",
+      "picture": {
+        "dark": "gemini-refusal-cannot-hold-call-dark.webp",
+        "light": "gemini-refusal-cannot-hold-call-light.webp",
+        "alt": "Settings, Live voice with Gemini 3.8 Live still picked: the line under it says Gemini 4 Live Translate answered the test call without speaking or acting and cannot hold a call, and Gemini 3.5 Transcribe Live and Gemini 4 Live Translate both read cannot hold a call in the list of models"
+      },
+      "noDocsSite": "The first mate page already says a pick is kept only if its test call works; this fix changes only what Live voice says and marks when it does not.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

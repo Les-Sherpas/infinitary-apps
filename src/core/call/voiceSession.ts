@@ -41,8 +41,12 @@ export type VoiceEvents = {
   press?(call: { id: string; move: string } & VoicePressArgs): void;
   /** What a response cost, as the provider reported it. */
   usage(usage: VoiceUsage): void;
-  /** The provider ended the session, or it failed. */
-  closed(how: "provider-closed" | "failed", detail?: string): void;
+  /**
+   * The provider ended the session, or it failed; `provider-refused` when the
+   * provider ended it refusing what the session sent, as Gemini's
+   * `GEMINI_REFUSED` close says.
+   */
+  closed(how: VoiceClosed, detail?: string): void;
   /** The provider's handle on the conversation so far, which a new session can resume from. */
   resumable?(handle: string): void;
   /** The provider will end the session soon, as Gemini's GoAway says. */
@@ -59,6 +63,9 @@ export type VoiceEvents = {
   /** A quiet call opened a new session, whose audio starts at `fromAudioMs` of the call's. */
   reopened?(why: Reopened, fromAudioMs: number): void;
 };
+
+/** How a session ended (`VoiceEvents.closed`). */
+export type VoiceClosed = "provider-closed" | "provider-refused" | "failed";
 
 /** One side's words on the call, as a new session is told them. */
 export type Said = { role: "USER" | "ASSISTANT"; text: string };
@@ -623,6 +630,16 @@ function geminiEvents(message: Record<string, unknown>): string[] {
 }
 
 /**
+ * The close code Gemini Live ends a session with when the model refuses what
+ * the session sent, as read on Google's own address: the setup's fields, as
+ * audio replies for a transcribe model, or a typed note, which a translate
+ * model takes no part of. Google closes with it for a missing or malformed
+ * token too, which the token minted for this one session just before it
+ * opened is not.
+ */
+export const GEMINI_REFUSED = 1007;
+
+/**
  * Gemini Live, over Google's bidirectional protocol, opened with a
  * one-session token minted from the person's key inside Secrets, so the key
  * never reaches the session or its address.
@@ -685,7 +702,11 @@ export async function openGeminiVoice(input: {
           },
         }),
       ),
-  );
+  ).catch((error: unknown) => {
+    throw error instanceof VoiceRefused && error.code === GEMINI_REFUSED
+      ? new VoiceUnreachable(REFUSED_SETUP)
+      : error;
+  });
   let closed = false;
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
@@ -743,10 +764,10 @@ export async function openGeminiVoice(input: {
       });
     }
   });
-  socket.on("close", () => {
+  socket.on("close", (code: number) => {
     if (closed) return;
     closed = true;
-    input.events.closed("provider-closed");
+    input.events.closed(code === GEMINI_REFUSED ? "provider-refused" : "provider-closed");
   });
   socket.on("error", (error: Error) => {
     if (closed) return;
