@@ -167,7 +167,8 @@ export async function sweepLeftovers(input: LeftoverSweep): Promise<LeftoversRep
     for (const stop of takeStops(input.taskFolder))
       ran.push({ stop, outcome: await runStop(stop, input.taskFolder, timeMs) });
     const keeps = takeKeeps(input.taskFolder);
-    // A merged or answered close leaves the job running, its folder kept.
+    // A merged or answered close, or one of a task still open, as after a
+    // move off this computer, leaves the job running, its folder kept.
     if (input.keeps === "keep") kept = keeps.map(({ cwd: _cwd, at: _at, ...job }) => job).reverse();
     // Any other close removes it, once, after the stops, in its kept folder as
     // Kept running's Remove does, never in the shell's folder the keep was

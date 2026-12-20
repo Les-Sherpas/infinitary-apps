@@ -289456,7 +289456,11 @@ ${FRAME_KEYBOARD_SCRIPT}
      * (`leftBehindSchema`), so the computer's list says when it is cleared.
      */
     keptInFile: literal(true).optional(),
-    /** The keeps a merged or answered close left running, which the home records (`KeptJobs`). */
+    /**
+     * The keeps a close left running, which the home records (`KeptJobs`):
+     * a merged or answered close's, or a still-open task's, as after a move
+     * off that computer.
+     */
     kept: array(taskKeepSchema.omit({ cwd: true, at: true })).optional(),
     /** How each keep's remove went at a discard, cancel or failure close, after the stops. */
     removed: array(stopOutcomeSchema).optional(),
@@ -289470,7 +289474,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       startedAt: number().int().nonnegative().optional(),
       /**
        * What the close does with the task's keeps (`kept-jobs.md`): a merged or
-       * answered close keeps them running, any other runs their removes.
+       * answered close, or one of a task still open, as after a move off that
+       * computer, keeps them running; any other runs their removes.
        * Absent, as from a home without the change, they are removed.
        */
       keeps: _enum(["keep", "remove"]).optional()
