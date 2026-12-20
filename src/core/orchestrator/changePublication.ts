@@ -874,14 +874,30 @@ export class ChangePublication {
       }
       // A project whose merges need a review gets the crew's own pull request
       // as a draft, so no teammate is asked before the captain's click
-      // (docs/forge.md, "A project whose merges need a review").
+      // (docs/forge.md, "A project whose merges need a review"). Its record is
+      // kept the moment the host answers the opening, before the story's
+      // read-back can fail. An opening whose answer never came kept no number,
+      // and an update always names one, so a draft found under such a story
+      // is this opening's and gets its record once the story is reconciled.
+      const unansweredOpening =
+        existing?.draft === true &&
+        ledger?.publication !== undefined &&
+        ledger.publication.state !== "confirmed" &&
+        ledger.publication.number === undefined &&
+        !ledger.published;
       const reviewDraft =
         own &&
-        !existing &&
+        (!existing || unansweredOpening) &&
         !prerequisite &&
         !contributesUpstream(current.delivery?.contribution) &&
         hasChangeRequests(forge.kind) &&
         (await this.reviewGated(current, located.repo, forge, base));
+      const keepReviewDraft = (opened: ForgeChange) => {
+        if (opened.number !== undefined)
+          this.options.tasks.delivery.recordChangeEvidence(taskId, {
+            reviewDraft: { number: opened.number, draft: opened.draft === true },
+          });
+      };
       let change: ForgeChange;
       let described = "";
       if (usesStory) {
@@ -904,7 +920,7 @@ export class ChangePublication {
                   ...(prerequisite && !existing ? { draft: hasChangeRequests(forge.kind) } : {}),
                 }
               : {}),
-            ...(reviewDraft ? { draft: true } : {}),
+            ...(reviewDraft ? { draft: true, opened: keepReviewDraft } : {}),
             ...(selectedRequest !== undefined ? { selectedRequest } : {}),
             ...(base ? { onto: { base, number: existing?.number } } : {}),
             ...(known ? { known: known.number } : {}),
@@ -968,10 +984,7 @@ export class ChangePublication {
           { head: validationHead ?? "" },
         );
       change = await this.readiness.readyPrerequisite(record.id, forge, change);
-      if (reviewDraft && change.number !== undefined)
-        this.options.tasks.delivery.recordChangeEvidence(taskId, {
-          reviewDraft: { number: change.number, draft: change.draft === true },
-        });
+      if (reviewDraft) keepReviewDraft(change);
       const origin = this.context.approvedOrigin(taskId);
       if (
         own &&
