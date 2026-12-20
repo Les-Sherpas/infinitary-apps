@@ -433,8 +433,9 @@ class SharedPage {
         this.drawField();
       }
     }).observe(this.text);
-    // The placeholder's lines are measured in the page's own type, which may load after the first draw.
-    void document.fonts.ready.then(() => this.drawField());
+    // The placeholder's lines are measured in the page's own type, which loads after the first draw. The font set's
+    // ready promise is no use here: it resolves before the page asks for its type, while loadingdone fires as it lands.
+    document.fonts.addEventListener("loadingdone", () => this.drawField());
     this.name.addEventListener("change", () => keepViewerName(this.name.value));
     // A press on the offer leaves the focus, and so the selection, in the card's frame.
     this.offer.addEventListener("mousedown", (event) => event.preventDefault());
