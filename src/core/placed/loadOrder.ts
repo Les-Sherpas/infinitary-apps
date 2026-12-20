@@ -51,3 +51,18 @@ export function addReading(sorted: number[], bytes: number): void {
   }
   sorted.splice(low, 0, bytes);
 }
+
+/** What a waiting wrapper shows of its run, less the room, free disk and minutes that change with every reading. */
+export function shown(run: {
+  state: string;
+  ahead: number;
+  reason?: string;
+  diskFreeBytes?: number;
+}): string {
+  return `${run.state}:${run.ahead}:${run.reason ?? ""}:${run.diskFreeBytes === undefined ? "" : "disk"}`;
+}
+
+/** Processors to two decimal places. */
+export function round(value: number): number {
+  return Math.round(value * 100) / 100;
+}
