@@ -197,7 +197,9 @@ export function chromeCacheFolder(
   let caches: string;
   if (platform === "darwin") {
     const home = env.CFFIXED_USER_HOME || homedir();
+    // i18n-exempt: folder names macOS gives, never words shown to a person
     data = join(home, "Library", "Application Support");
+    // i18n-exempt: folder names macOS gives, never words shown to a person
     caches = join(home, "Library", "Caches");
   } else if (platform === "linux") {
     const home = env.HOME || homedir();
