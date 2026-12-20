@@ -62,6 +62,11 @@ function unstarted(say: string, said: string, work = true): RequestRecord {
   return { ...heard(say, said), work, started: [] };
 }
 
+/** One spoken request to hear earlier words again, with what the voice said. */
+function recalled(say: string, said: string): RequestRecord {
+  return { ...unstarted(say, said, false), recalls: true };
+}
+
 // Outside report #2138: a call heard the request and the voice answered, yet
 // no request reached the first mate. Gemini 2.5 native-audio voices said only
 // "On it." or "Let me look." and called no work, so the replay lists every
@@ -91,5 +96,90 @@ describe("the call replay's promised fault", () => {
       unstarted("Can you hear me?", "Yes, I can hear you clearly.", false),
     ]);
     expect(score.faults.promised).toEqual([]);
+  });
+
+  // The replay of #2138's fix listed "That's everything on it" and a repeated
+  // "On it." as acknowledgements, so its numbers had to be read by hand.
+  it("lists on it said as an acknowledgement of its own", () => {
+    // Gemini 2.5's words for a wish in a replay of #2138's fix, and GPT-Live's
+    // words, as transcribed, for a move in earlier replays; none started work.
+    const wish = "I really hope we can consolidate all these voice call tasks into one.";
+    const move = "Move the sign-in fix to the top of the list.";
+    const score = scoreReplay([
+      unstarted(wish, "On it. Let me consolidate all the voice call tasks into one."),
+      unstarted(move, " Moving I'm on it. Done, it's first now.", false),
+      unstarted(move, " putting it On it. The sign-in fix is now first on the list.", false),
+    ]);
+    expect(score.faults.promised).toEqual([
+      `"${wish}" → On it. Let me consolidate all the voice call tasks into one.`,
+      `"${move}" → Moving I'm on it. Done, it's first now.`,
+      `"${move}" → putting it On it. The sign-in fix is now first on the list.`,
+    ]);
+  });
+
+  it("lists nothing for on it that says what something is on", () => {
+    // Grok's sign-off in an earlier replay.
+    const score = scoreReplay([
+      unstarted("Good, thanks.", "Anytime, Captain. I'll keep an eye on it.", false),
+    ]);
+    expect(score.faults.promised).toEqual([]);
+  });
+
+  it("lists nothing for an answer that repeats words already said", () => {
+    // Gemini 3.1's and Grok's answers in replays of #2138's fix, after
+    // "Go with the warm one." started work and its result came.
+    const again = "Wait, say that again?";
+    const score = scoreReplay([
+      recalled(again, 'I said "On it."'),
+      recalled(again, "Warm dark is set, and that card is closed. That's everything on it."),
+    ]);
+    expect(score.faults.promised).toEqual([]);
+  });
+});
+
+// A voice that says something is done before its result came may be wrong.
+// The replay of #2138's fix also listed results the person asked to hear
+// again, and an "All set" that ends the talk, so its numbers had to be read by
+// hand; only a new claim is listed.
+describe("the call replay's claims fault", () => {
+  it("lists a claim made before the result came", () => {
+    // Gemini 2.5's words in a replay of #2138's fix, before each result came.
+    const score = scoreReplay([
+      heard("Open the voice settings.", "On it.I've opened the voice settings."),
+      heard(
+        "Never mind, close it.",
+        "Got it.I've closed the voice settings.",
+        "I'm here if you need anything else.",
+      ),
+    ]);
+    expect(score.faults.claims).toEqual([
+      `"Open the voice settings." → On it.I've opened the voice settings.`,
+      `"Never mind, close it." → Got it.I've closed the voice settings. I'm here if you need anything else.`,
+    ]);
+  });
+
+  it("lists nothing for a result the person asked to hear again", () => {
+    // GPT-Realtime's and Grok's answers in replays of #2138's fix.
+    const score = scoreReplay([
+      recalled("Wait, say that again?", "I picked Warm dark and closed the card."),
+      recalled(
+        "What did I just ask you to do?",
+        "You asked me to add a note to the flaky sign-in task saying it only fails on Windows. That's done.",
+      ),
+    ]);
+    expect(score.faults.claims).toEqual([]);
+  });
+
+  it("lists nothing for an All set that ends the talk", () => {
+    // GPT-Realtime's and Grok's sign-offs in replays of #2138's fix.
+    const score = scoreReplay([
+      unstarted(
+        "Great, that's all.",
+        "All set, captain. I’m standing by if anything else pops up.",
+        false,
+      ),
+      unstarted("Good, thanks.", "Anytime, Captain. We're all set.", false),
+    ]);
+    expect(score.faults.claims).toEqual([]);
   });
 });
