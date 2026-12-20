@@ -576,8 +576,9 @@ export type CrewSupervisorOptions = {
     taskId: string,
   ) => ReturnType<import("../storage/usageStore").UsageStore["latestForTask"]>;
   /**
-   * The task's newest ledger rows, newest first, as the quiet look reads its
-   * cache (`UsageStore.cacheReadings`); absent, no look goes.
+   * The newest ledger rows of the task's own conversation, newest first, as
+   * the quiet look reads its cache (`UsageStore.cacheReadings`); absent, no
+   * look goes.
    */
   cacheReadings?: (
     taskId: string,

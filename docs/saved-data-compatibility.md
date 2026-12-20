@@ -519,6 +519,14 @@ Null on every existing row, which never sends a look.
 Dropping the three columns reverses it: no look goes until a new row names its lifetime and start.
 An older build refuses the profile on its migration history ("Before services start").
 
+## A decision question's ledger rows
+
+`usage_events.question` names the decision question a recorded request answered, by its caller's purpose, such as `action-review` (`docs/usage.md`, "What the ledger records").
+Null on every existing row and on every row of a conversation's own requests, so an older question's row reads as the task's conversation, as before.
+`UsageStore.record` is its only writer; no published view reads it.
+Dropping the column reverses it: the quiet look then reads a question asked about the task as the conversation's own request again.
+An older build refuses the profile on its migration history ("Before services start").
+
 ## Grouping the crew animation
 
 Grouping the crew animation (`docs/crew-orbits.md`, "Grouping the crew") is the `crew-grouping` settings row on the computer where the first mate lives, written only while it is By project or No grouping (`project` or `none`), so a profile with nothing chosen needs no migration.

@@ -75,6 +75,13 @@ export type UsageInput = {
   requestStartedAt?: number;
   /** The lane row of the quiet look whose turn made the request (`TaskRuntime.quietLook`). */
   quietLook?: number;
+  /**
+   * The decision question the request answered, by its caller's purpose
+   * (`DecisionCaller.purpose`, such as `action-review`). A question asked
+   * about a task is booked under that task's id beside its conversation's
+   * own requests, and this alone tells the two apart.
+   */
+  question?: string;
   at: number;
 };
 
@@ -430,8 +437,8 @@ export class UsageStore {
          input, output, cache_read, cache_write, cost, cost_source,
          cost_input, cost_output, cost_cache_read, cost_cache_write, reasoning,
          request_kind, pause_ms, reread, assumed_lifetime, woken_by, measured_counts,
-         request_calls, cache_lifetime, request_started_at, quiet_look, at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         request_calls, cache_lifetime, request_started_at, quiet_look, question, at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ));
     const request = input.usage.request;
     const turn = request?.kind === "turn" ? request : undefined;
@@ -482,6 +489,7 @@ export class UsageStore {
         input.usage.cacheLifetime ?? null,
         input.requestStartedAt ?? null,
         input.quietLook ?? null,
+        input.question ?? null,
         input.at,
       );
     };
@@ -980,9 +988,12 @@ export class UsageStore {
   }
 
   /**
-   * One task's newest ledger rows, newest first, as the quiet look reads
-   * them (`quietLook.ts`): the newest is the conversation's last request,
-   * and the run of quiet looks before any other turn's row lies among them.
+   * One task's newest ledger rows of its own conversation, newest first, as
+   * the quiet look reads them (`quietLook.ts`): the newest is the
+   * conversation's last request, and the run of quiet looks before any other
+   * turn's row lies among them. A decision question's row (`question`) is
+   * left out: its request read the question's own conversation, never the
+   * task's, and it can land after the task's last request.
    */
   cacheReadings(taskId: string, limit: number): CacheReading[] {
     const rows = prepared(
@@ -991,7 +1002,8 @@ export class UsageStore {
       `SELECT provider, input, cache_read AS cacheRead, cache_write AS cacheWrite,
               cache_lifetime AS cacheLifetime, request_started_at AS requestStartedAt,
               quiet_look AS quietLook, at
-         FROM usage_events WHERE task_id = ? ORDER BY at DESC, id DESC LIMIT ?`,
+         FROM usage_events WHERE task_id = ? AND question IS NULL
+         ORDER BY at DESC, id DESC LIMIT ?`,
     ).all(taskId, limit) as (Omit<CacheReading, "cacheLifetime"> & {
       cacheLifetime: string | null;
     })[];
