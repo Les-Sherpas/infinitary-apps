@@ -16,7 +16,7 @@ import type { AppPaths } from "../paths";
 import type { TrackingStore } from "../releaseTracking";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
-import type { Forge, ForgeLocation } from "./forge";
+import { type Forge, ForgeAllowanceSpent, ForgeError, type ForgeLocation } from "./forge";
 import { githubCliFor } from "./githubCli";
 import { forgeHealthNoteLine } from "./healthNote";
 import {
@@ -170,6 +170,8 @@ export function startHomeForges(options: {
     onAccountAdded: (forgeHost, account) => repos.stampAccount(forgeHost, account),
     // Its account goes: each project that used it without recording it waits for it.
     onAccountRemoved: (forgeHost, account) => repos.stampAccount(forgeHost, account),
+    recordsNoAccount: (forgeHost) =>
+      repos.hosts().some((row) => row.host?.name === forgeHost && !row.account),
     projectsOn: (forgeHost) => projectsOnForge(forgeHost),
     push: (view) => {
       options.push(view);
@@ -442,8 +444,8 @@ export function startHomeForges(options: {
           const project = await forgeOnHost(account.key)
             ?.findProject?.(fullName)
             .catch((caught: unknown) => {
-              // A signed-out account cannot open it now; any other failure says nothing either way.
-              if (!isSignInForgeFailure(caught)) unknown = true;
+              // A signed-out account, or one the host refuses it to (such as an organization's single sign-on), cannot open it; a spent allowance or any other failure says nothing either way.
+              if (!cannotOpen(caught)) unknown = true;
               return null;
             });
           return project && account.user
@@ -581,4 +583,14 @@ function settledFirst(forge: Forge, beforeAct: () => Promise<void>): Forge {
       return skipping(...args);
     };
   return forge;
+}
+
+/** A project read's failure that says the account cannot open the project, rather than nothing. */
+function cannotOpen(caught: unknown): boolean {
+  return (
+    isSignInForgeFailure(caught) ||
+    (caught instanceof ForgeError &&
+      caught.failure === "permission" &&
+      !(caught instanceof ForgeAllowanceSpent))
+  );
 }

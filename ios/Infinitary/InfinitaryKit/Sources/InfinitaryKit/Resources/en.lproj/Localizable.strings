@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Picture";
 "sentPicturesViewerTitle" = "Pictures you sent";
 "settingsAddProjectAccount" = "Account";
+"settingsAddProjectAccountAutomatic" = "The one that can open it";
 "settingsAddProjectAccountCheckFailed" = "Infinitary could not check which of your %1$@ accounts can open this project. Try again in a moment.";
 "settingsAddProjectAdd" = "Add";
 "settingsAddProjectAddFolder" = "Add folder";
@@ -4745,7 +4746,7 @@
 "settingsAddProjectAddedMark" = "added";
 "settingsAddProjectAdding" = "Adding...";
 "settingsAddProjectAlreadyAdded" = "%1$@ is already added. Its row is open.";
-"settingsAddProjectChooseAccount" = "More than one of your accounts can open this project: %1$@. Pick it from one account's list to add it with that account.";
+"settingsAddProjectChooseAccount" = "More than one of your accounts can open this project: %1$@. Choose one under Account, then add it again.";
 "settingsAddProjectClose" = "Close";
 "settingsAddProjectFind" = "Find a repo";
 "settingsAddProjectFirstmate" = "Migrate a kunchenguid/firstmate setup";
@@ -5613,6 +5614,7 @@
 "settingsFontReading" = "Reading font";
 "settingsFontReadingDescription" = "What the crew writes on cards.";
 "settingsFontSameAsApp" = "Same as the app font";
+"settingsForgeAccountSignInAgain" = "Infinitary could not read the %1$@ sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.";
 "settingsForgeAccountUnconfirmed" = "Infinitary could not confirm which %1$@ account your projects use now, so nothing changed. Try again in a moment.";
 "settingsForgeBrowserGitlabAdd" = "Add new application";
 "settingsForgeBrowserGitlabApplicationId" = "Application ID";

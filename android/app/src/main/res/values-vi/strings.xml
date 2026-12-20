@@ -5366,6 +5366,7 @@
         <item quantity="other">%1$s · %2$s cần đăng nhập</item>
     </plurals>
     <string name="settingsAddProjectAccount">Tài khoản</string>
+    <string name="settingsAddProjectAccountAutomatic">Tài khoản mở được dự án</string>
     <string name="settingsAddProjectAccountCheckFailed">Infinitary không kiểm tra được tài khoản %1$s nào của bạn mở được dự án này. Hãy thử lại sau giây lát.</string>
     <string name="settingsAddProjectAdd">Thêm</string>
     <string name="settingsAddProjectAddFolder">Thêm thư mục</string>
@@ -5375,7 +5376,7 @@
     <string name="settingsAddProjectAddedMark">đã thêm</string>
     <string name="settingsAddProjectAdding">Đang thêm…</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s đã được thêm. Hàng của dự án này đang mở.</string>
-    <string name="settingsAddProjectChooseAccount">Có hơn một tài khoản của bạn mở được dự án này: %1$s. Hãy chọn dự án trong danh sách của một tài khoản để thêm bằng tài khoản đó.</string>
+    <string name="settingsAddProjectChooseAccount">Có hơn một tài khoản của bạn mở được dự án này: %1$s. Hãy chọn một tài khoản ở mục Tài khoản rồi thêm lại.</string>
     <string name="settingsAddProjectClose">Đóng</string>
     <string name="settingsAddProjectFind">Tìm dự án</string>
     <string name="settingsAddProjectFirstmate">Chuyển thiết lập kunchenguid/firstmate sang đây</string>
@@ -6282,6 +6283,7 @@
     <string name="settingsFontReading">Phông chữ đọc</string>
     <string name="settingsFontReadingDescription">Nội dung thủy thủ đoàn viết trên các thẻ.</string>
     <string name="settingsFontSameAsApp">Giống phông chữ ứng dụng</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary không đọc được lần đăng nhập %1$s mà dự án của bạn dùng, nên không biết chúng dùng tài khoản nào. Hãy đăng nhập lại tài khoản đó rồi thử lại.</string>
     <string name="settingsForgeAccountUnconfirmed">Infinitary không xác nhận được dự án của bạn đang dùng tài khoản %1$s nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.</string>
     <string name="settingsForgeBrowserGitlabAdd">Thêm ứng dụng mới</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID ứng dụng</string>

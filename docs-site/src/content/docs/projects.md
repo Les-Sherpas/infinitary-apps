@@ -70,7 +70,7 @@ Work that needs it waits until you do.
 
 You can sign in to GitHub, GitLab, GitHub Enterprise or Bitbucket with more than one account, and each project uses exactly one of them for everything: cloning, pushing, its pull requests and the name its commits carry.
 With two or more accounts on a host, **Add project** has an **Account** choice that lists that account's projects, and a project's page in **Settings → Projects** has an **Account** setting.
-A pasted link uses the account that can open it, or the one of those that can push; when that leaves more than one, pick the project from one account's list.
+A pasted link, an added folder or a changed address uses the account that can open it, or the one of those that can push; when that leaves more than one, choose one under **Account** and add it again.
 Projects you added before the second account keep the account they used.
 If a project's account is signed out or loses access, its tasks wait on a card that names the account and the computer, and never use another account.
 

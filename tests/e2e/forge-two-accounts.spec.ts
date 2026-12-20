@@ -160,6 +160,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
   hostedRepository(root, WORK_PROJECT);
   hostedRepository(root, WORK_ONLY);
   hostedRepository(root, WORK_PUSHES);
+  hostedRepository(root, BOTH_PUSH);
   // The host takes either account's sign-in; which one each request carried is the subject.
   const host = await startGitHttpHost((authorization) =>
     [GITHUB_STUB_KEY, WORK.token].includes(gitToken(authorization) ?? ""),
@@ -270,7 +271,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     expect(signedFor(WORK_ONLY)).toContain(WORK.token);
     expect(signedFor(WORK_PUSHES)).not.toContain(GITHUB_STUB_KEY);
     expect(signedFor(WORK_PUSHES)).toContain(WORK.token);
-    // Both can push: nothing is added, and the person is asked to pick it from one account's list.
+    // Both can push: nothing is added, and the person is asked to choose one under Account.
     await paste(BOTH_PUSH);
     await expect(add.getByRole("status")).toContainText(
       m.settingsAddProjectChooseAccount({ accounts: `${STUB_LOGIN}, ${WORK.login}` }),
@@ -279,6 +280,16 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     expect(
       (await page.evaluate(() => window.infinitary.repos.list())).map((repo) => repo.name),
     ).not.toContain("handbook");
+    // Added again with octo-work chosen under Account, it uses octo-work.
+    await add.locator("[data-add-project-account] select").selectOption({ label: WORK.login });
+    await add.getByPlaceholder("https://github.com/owner/project").press("Enter");
+    await expect(page.locator("[data-repository-notice]")).toContainText(
+      m.settingsAddProjectAdded({ name: "handbook" }),
+      { timeout: 60_000 },
+    );
+    expect((await repoNamed(page, "handbook")).forgeAccount).toBe(workId);
+    expect(signedFor(BOTH_PUSH)).toContain(WORK.token);
+    expect(signedFor(BOTH_PUSH)).not.toContain(GITHUB_STUB_KEY);
   });
 
   await test.step("each project's requests carry its own account's sign-in, never the other's", async () => {
@@ -325,6 +336,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     await expect(removal).toContainText("atlas");
     await expect(removal).toContainText("charts");
     await expect(removal).toContainText("roadmap");
+    await expect(removal).toContainText("handbook");
     await removal.locator("[data-account-leave]").click();
     await expect
       .poll(() => signInStates(page), { timeout: 30_000 })
@@ -389,7 +401,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     await expect
       .poll(() => signInStates(page), { timeout: 30_000 })
       .toEqual([["github.com", "ok"]]);
-    for (const name of ["atlas", "charts", "roadmap"])
+    for (const name of ["atlas", "charts", "roadmap", "handbook"])
       expect((await repoNamed(page, name)).forgeAccount).toBe(octoId);
     // Projects that were octo's keep it.
     expect((await repoNamed(page, "website")).forgeAccount).toBe(octoId);

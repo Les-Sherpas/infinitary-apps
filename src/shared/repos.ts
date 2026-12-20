@@ -56,6 +56,8 @@ export const repoSetupSpecSchema = z.discriminatedUnion("kind", [
      * app picks the one that can open it.
      */
     forgeAccount: z.string().min(1).max(100).optional(),
+    /** The account the person chose under Account, used only when several could serve the project. */
+    accountChoice: z.string().min(1).max(100).optional(),
   }),
   z.strictObject({
     kind: z.literal("init"),
@@ -69,6 +71,8 @@ export const repoSetupSpecSchema = z.discriminatedUnion("kind", [
     name: z.string().optional(),
     key: projectKeyChoiceSchema.optional(),
     project: projectJoinSchema.optional(),
+    /** The account the person chose under Account, used only when several could serve the project. */
+    accountChoice: z.string().min(1).max(100).optional(),
   }),
 ]);
 export type RepoSetupSpec = z.infer<typeof repoSetupSpecSchema>;

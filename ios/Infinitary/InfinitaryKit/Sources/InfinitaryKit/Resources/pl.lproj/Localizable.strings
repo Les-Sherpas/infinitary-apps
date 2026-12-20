@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Obraz";
 "sentPicturesViewerTitle" = "Wysłane przez ciebie obrazy";
 "settingsAddProjectAccount" = "Konto";
+"settingsAddProjectAccountAutomatic" = "To, które może go otworzyć";
 "settingsAddProjectAccountCheckFailed" = "Infinitary nie mógł sprawdzić, które z twoich kont w serwisie %1$@ może otworzyć ten projekt. Spróbuj ponownie za chwilę.";
 "settingsAddProjectAdd" = "Dodaj";
 "settingsAddProjectAddFolder" = "Dodaj folder";
@@ -4745,7 +4746,7 @@
 "settingsAddProjectAddedMark" = "dodano";
 "settingsAddProjectAdding" = "Dodawanie...";
 "settingsAddProjectAlreadyAdded" = "Projekt %1$@ jest już dodany. Jego wiersz jest otwarty.";
-"settingsAddProjectChooseAccount" = "Ten projekt może otworzyć więcej niż jedno z twoich kont: %1$@. Wybierz go z listy jednego konta, aby dodać go przez to konto.";
+"settingsAddProjectChooseAccount" = "Ten projekt może otworzyć więcej niż jedno z twoich kont: %1$@. Wybierz jedno w polu Konto i dodaj go ponownie.";
 "settingsAddProjectClose" = "Zamknij";
 "settingsAddProjectFind" = "Znajdź repozytorium";
 "settingsAddProjectFirstmate" = "Przenieś konfigurację kunchenguid/firstmate";
@@ -5613,6 +5614,7 @@
 "settingsFontReading" = "Czcionka do czytania";
 "settingsFontReadingDescription" = "To, co załoga pisze na kartach.";
 "settingsFontSameAsApp" = "Taka sama jak czcionka aplikacji";
+"settingsForgeAccountSignInAgain" = "Infinitary nie mógł odczytać logowania do serwisu %1$@, którego używają twoje projekty, więc nie wie, którego konta używają. Zaloguj się ponownie na to konto i spróbuj jeszcze raz.";
 "settingsForgeAccountUnconfirmed" = "Infinitary nie mógł potwierdzić, którego konta w serwisie %1$@ używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.";
 "settingsForgeBrowserGitlabAdd" = "Add new application";
 "settingsForgeBrowserGitlabApplicationId" = "Application ID";

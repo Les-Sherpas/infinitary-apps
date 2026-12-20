@@ -195,6 +195,13 @@ describe("the account a pasted project is added with, read from the host", () =>
     const forges = await twoAccounts(500);
     expect(await forges.accountToAdd(ORIGIN)).toEqual({ kind: "unknown", host: HOST });
   });
+  it("is the account that can open it when the host refuses the other account the project", async () => {
+    const forges = await twoAccounts(403);
+    expect(await forges.accountToAdd(ORIGIN)).toEqual({
+      kind: "use",
+      account: users[FIRST_KEY]?.uuid,
+    });
+  });
   it("is the account that can open it when the other's read found nothing", async () => {
     const forges = await twoAccounts(404);
     expect(await forges.accountToAdd(ORIGIN)).toEqual({

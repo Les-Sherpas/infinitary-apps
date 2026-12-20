@@ -11,7 +11,7 @@ import {
   DEFAULT_CONTRIBUTOR_DISCLOSURE,
 } from "@shared/contributorDisclosure";
 import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
-import { hasChangeRequests } from "@shared/forge";
+import { forgeOf, hasChangeRequests } from "@shared/forge";
 import type { ForgesView } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -38,6 +38,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button, GroupedPills, Input, Switch } from "../design";
 import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
+import { AccountChoice, choosableAccounts } from "./AccountChoice";
 import { AddProject } from "./AddProject";
 import { BatchHoldPanel, BatchWaitPanel } from "./BatchHoldPanel";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
@@ -926,8 +927,26 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
   const [scope, setScope] = useState(repo.scope ?? "");
   const [path, setPath] = useState(repo.path);
   const [origin, setOrigin] = useState(repo.origin ?? "");
+  const [originAccount, setOriginAccount] = useState("");
+  const ids = useId();
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [forges, setForges] = useState<ForgesView | null>(null);
+  useEffect(() => {
+    void window.infinitary.forges
+      .list()
+      .then(setForges)
+      .catch(() => undefined);
+    return window.infinitary.forges.onChange(setForges);
+  }, []);
+  // An address moved onto another host with several accounts offers the Account choice, which
+  // decides only when more than one of them could serve the project.
+  const movedTo = choosableAccounts(forges).find(
+    (entry) =>
+      entry.host !== repo.host?.name &&
+      forgeOf(origin, [{ host: entry.host, kind: "git" }]).host === entry.host,
+  )?.host;
+  const originAccounts = movedTo ? choosableAccounts(forges, movedTo) : [];
   useEffect(() => {
     setName(repo.name);
     setScope(repo.scope ?? "");
@@ -951,7 +970,13 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
           : {}),
         ...(path !== repo.path ? { path } : {}),
         ...((origin || null) !== repo.origin
-          ? { origin: origin || null, ...(!origin ? { delivery: "local-only" as const } : {}) }
+          ? {
+              origin: origin || null,
+              ...(!origin ? { delivery: "local-only" as const } : {}),
+              ...(originAccount && originAccounts.length > 0
+                ? { forgeAccount: originAccount }
+                : {}),
+            }
           : {}),
       });
     } catch (caught) {
@@ -1038,6 +1063,16 @@ function ProjectDetails({ repo, withName }: { repo: RepoView; withName: boolean 
           />
         }
       />
+      {originAccounts.length > 0 && (
+        <AccountChoice
+          id={`${ids}-origin-account`}
+          accounts={originAccounts}
+          forges={forges}
+          value={originAccount}
+          onChange={setOriginAccount}
+          disabled={saving}
+        />
+      )}
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: ROW_GAP }}>
         <Button
           type="submit"

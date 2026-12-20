@@ -5784,6 +5784,7 @@
         <item quantity="other">%1$s · %2$s nécessitent une connexion</item>
     </plurals>
     <string name="settingsAddProjectAccount">Compte</string>
+    <string name="settingsAddProjectAccountAutomatic">Celui qui peut l’ouvrir</string>
     <string name="settingsAddProjectAccountCheckFailed">Infinitary n’a pas pu vérifier lequel de vos comptes %1$s peut ouvrir ce projet. Réessayez dans un instant.</string>
     <string name="settingsAddProjectAdd">Ajouter</string>
     <string name="settingsAddProjectAddFolder">Ajouter le dossier</string>
@@ -5793,7 +5794,7 @@
     <string name="settingsAddProjectAddedMark">ajouté</string>
     <string name="settingsAddProjectAdding">Ajout...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s est déjà ajouté. Sa ligne est ouverte.</string>
-    <string name="settingsAddProjectChooseAccount">Plusieurs de vos comptes peuvent ouvrir ce projet : %1$s. Choisissez-le dans la liste d’un compte pour l’ajouter avec ce compte.</string>
+    <string name="settingsAddProjectChooseAccount">Plusieurs de vos comptes peuvent ouvrir ce projet : %1$s. Choisissez-en un dans Compte, puis ajoutez-le à nouveau.</string>
     <string name="settingsAddProjectClose">Fermer</string>
     <string name="settingsAddProjectFind">Trouver un dépôt</string>
     <string name="settingsAddProjectFirstmate">Migrer une configuration kunchenguid/firstmate</string>
@@ -6726,6 +6727,7 @@
     <string name="settingsFontReading">Police de lecture</string>
     <string name="settingsFontReadingDescription">Ce que l’équipage écrit sur les cartes.</string>
     <string name="settingsFontSameAsApp">Comme la police de l’app</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary n’a pas pu lire la connexion %1$s qu’utilisent vos projets, il ne sait donc pas quel compte ils utilisent. Reconnectez-vous à ce compte, puis réessayez.</string>
     <string name="settingsForgeAccountUnconfirmed">Infinitary n’a pas pu confirmer quel compte %1$s vos projets utilisent actuellement, donc rien n’a changé. Réessayez dans un instant.</string>
     <string name="settingsForgeBrowserGitlabAdd">Ajouter une nouvelle application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID de l’application</string>

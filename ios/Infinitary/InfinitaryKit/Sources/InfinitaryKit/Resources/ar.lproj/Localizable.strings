@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "صورة";
 "sentPicturesViewerTitle" = "الصور التي أرسلتها";
 "settingsAddProjectAccount" = "الحساب";
+"settingsAddProjectAccountAutomatic" = "الحساب الذي يستطيع فتحه";
 "settingsAddProjectAccountCheckFailed" = "تعذّر على Infinitary التحقق من أي حساباتك على %1$@ يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.";
 "settingsAddProjectAdd" = "إضافة";
 "settingsAddProjectAddFolder" = "إضافة مجلد";
@@ -4745,7 +4746,7 @@
 "settingsAddProjectAddedMark" = "مضاف";
 "settingsAddProjectAdding" = "جارٍ الإضافة...";
 "settingsAddProjectAlreadyAdded" = "%1$@ مضاف بالفعل. صفه مفتوح.";
-"settingsAddProjectChooseAccount" = "يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$@. اختره من قائمة حساب واحد لإضافته بذلك الحساب.";
+"settingsAddProjectChooseAccount" = "يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$@. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.";
 "settingsAddProjectClose" = "إغلاق";
 "settingsAddProjectFind" = "البحث عن مستودع";
 "settingsAddProjectFirstmate" = "ترحيل إعداد kunchenguid/firstmate";
@@ -5613,6 +5614,7 @@
 "settingsFontReading" = "خط القراءة";
 "settingsFontReadingDescription" = "ما يكتبه الطاقم على البطاقات.";
 "settingsFontSameAsApp" = "مثل خط التطبيق";
+"settingsForgeAccountSignInAgain" = "تعذّر على Infinitary قراءة تسجيل الدخول إلى %1$@ الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.";
 "settingsForgeAccountUnconfirmed" = "تعذّر على Infinitary التأكد من حساب %1$@ الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.";
 "settingsForgeBrowserGitlabAdd" = "إضافة تطبيق جديد";
 "settingsForgeBrowserGitlabApplicationId" = "معرّف التطبيق";

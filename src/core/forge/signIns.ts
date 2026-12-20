@@ -321,6 +321,11 @@ export type ForgeSignInsOptions = {
    * it waits for that account rather than being served by the other.
    */
   onAccountRemoved?: (host: string, account: string) => void;
+  /**
+   * Whether a project on the host records no account: only then must the
+   * account serving it be known before another account comes or it goes.
+   */
+  recordsNoAccount?: (host: string) => boolean;
   /** How many of the person's projects a sign-in serves, by its key, for the row's words. */
   projectsOn: (key: string) => number;
   /** The whole view, after every change. */
@@ -967,12 +972,13 @@ export class ForgeSignIns {
     // Nothing is written while the host holds one account: the next one serves its projects.
     if (this.accounts(on).length > 1 && this.keyServing({ host: on }) === host) {
       // Without its number the projects it served could not keep it, and would move to another account.
-      const removed = this.options.onAccountRemoved;
-      if (removed && !record?.user) {
+      if (!record?.user && this.options.recordsNoAccount?.(on)) {
+        const name = this.nameOf(host) ?? on;
+        if (!record) throw new Error(m.settingsForgeAccountSignInAgain({ host: name }));
         void this.checkHost(host);
-        throw new Error(m.settingsForgeAccountUnconfirmed({ host: this.nameOf(host) ?? on }));
+        throw new Error(m.settingsForgeAccountUnconfirmed({ host: name }));
       }
-      if (record?.user) removed?.(on, record.user);
+      if (record?.user) this.options.onAccountRemoved?.(on, record.user);
     }
     this.options.store.remove(host);
     this.forgetKept(record);
@@ -1542,11 +1548,18 @@ export class ForgeSignIns {
     if (onHost.length === 0) return host;
     // The account every project there without one uses now learns its number first.
     const serving = signInServingProject({ host }, onHost);
-    if (serving && !this.usable(serving)?.user) await this.checkHost(serving);
+    const needed = !!serving && !!this.options.recordsNoAccount?.(host);
+    if (needed && serving && !this.usable(serving)?.user) await this.checkHost(serving);
     const servingUser = serving ? this.usable(serving)?.user : undefined;
     // Without its number those projects could not keep it, and the new account would serve them.
-    if (this.options.onAccountAdded && serving && !servingUser)
-      throw new Error(m.settingsForgeAccountUnconfirmed({ host: this.nameOf(host) ?? host }));
+    if (needed && serving && !servingUser) {
+      const name = this.nameOf(serving) ?? host;
+      throw new Error(
+        this.usable(serving)
+          ? m.settingsForgeAccountUnconfirmed({ host: name })
+          : m.settingsForgeAccountSignInAgain({ host: name }),
+      );
+    }
     if (servingUser) this.options.onAccountAdded?.(host, servingUser);
     if (!onHost.some((account) => account.key === host)) return host;
     return furtherSignInKey(host, randomBytes(8).toString("hex"));

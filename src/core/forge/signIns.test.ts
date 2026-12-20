@@ -871,6 +871,7 @@ describe("a key sign-in to a host on the person's own server", () => {
     whoAmI?: (host: string, token: string) => Promise<ForgeWhoAmI>;
     projectHosts?: KnownForgeHost[];
     onAccountAdded?: (host: string, account: string) => void;
+    recordsNoAccount?: (host: string) => boolean;
   }) {
     const asked: { host: string; token: string }[] = [];
     const server: ForgeServer = {
@@ -903,6 +904,7 @@ describe("a key sign-in to a host on the person's own server", () => {
         projectHosts: () => options.projectHosts ?? [],
         onSignedIn: (entry) => known.push(entry),
         ...(options.onAccountAdded ? { onAccountAdded: options.onAccountAdded } : {}),
+        ...(options.recordsNoAccount ? { recordsNoAccount: options.recordsNoAccount } : {}),
         projectsOn: () => 1,
         push: (view) => pushed.push(view),
         onHealthChange: (change) => changes.push(change),
@@ -1077,7 +1079,7 @@ describe("a key sign-in to a host on the person's own server", () => {
 
   // Several accounts on one host (docs/forge.md): a second account must never arrive while the projects
   // the first one serves cannot be given its number, or they would move to the second.
-  it("refuses a second account while the first account's number cannot be read, and keeps only the first", async () => {
+  function secondAccount(recordsNoAccount: boolean) {
     const SECOND = "ghp_enterprise_key_second_0123456789";
     const stamped: string[] = [];
     const h = serverHarness({
@@ -1092,7 +1094,22 @@ describe("a key sign-in to a host on the person's own server", () => {
             } as ForgeWhoAmI)
           : ({ state: "ok", login: "mona", status: 200, scopes: ["repo"] } as ForgeWhoAmI),
       onAccountAdded: (_host, account) => stamped.push(account),
+      recordsNoAccount: () => recordsNoAccount,
     });
+    return { SECOND, stamped, h };
+  }
+
+  it("takes a second account while the first account's number cannot be read when every project records its account", async () => {
+    const { SECOND, stamped, h } = secondAccount(false);
+    const signIns = h.service();
+    await signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: KEY });
+    await signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: SECOND });
+    expect(stamped).toEqual([]);
+    expect(signIns.view().signIns.map((signIn) => signIn.login)).toEqual(["mona", "hubot"]);
+  });
+
+  it("refuses a second account while the first account's number cannot be read, and keeps only the first", async () => {
+    const { SECOND, stamped, h } = secondAccount(true);
     const signIns = h.service();
     await signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: KEY });
     await expect(

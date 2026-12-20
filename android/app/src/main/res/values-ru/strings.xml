@@ -5993,6 +5993,7 @@
         <item quantity="other">%1$s · %2$s ждут входа</item>
     </plurals>
     <string name="settingsAddProjectAccount">Аккаунт</string>
+    <string name="settingsAddProjectAccountAutomatic">Тот, который может его открыть</string>
     <string name="settingsAddProjectAccountCheckFailed">Infinitary не удалось проверить, какой из ваших аккаунтов на %1$s может открыть этот проект. Попробуйте снова через минуту.</string>
     <string name="settingsAddProjectAdd">Добавить</string>
     <string name="settingsAddProjectAddFolder">Добавить папку</string>
@@ -6002,7 +6003,7 @@
     <string name="settingsAddProjectAddedMark">добавлен</string>
     <string name="settingsAddProjectAdding">Добавление…</string>
     <string name="settingsAddProjectAlreadyAdded">Проект %1$s уже добавлен. Его строка открыта.</string>
-    <string name="settingsAddProjectChooseAccount">Этот проект могут открыть несколько ваших аккаунтов: %1$s. Выберите его в списке одного аккаунта, чтобы добавить через этот аккаунт.</string>
+    <string name="settingsAddProjectChooseAccount">Этот проект могут открыть несколько ваших аккаунтов: %1$s. Выберите один в поле «Аккаунт» и добавьте проект ещё раз.</string>
     <string name="settingsAddProjectClose">Закрыть</string>
     <string name="settingsAddProjectFind">Найти репозиторий</string>
     <string name="settingsAddProjectFirstmate">Перенести настройку kunchenguid/firstmate</string>
@@ -6948,6 +6949,7 @@
     <string name="settingsFontReading">Шрифт для чтения</string>
     <string name="settingsFontReadingDescription">То, что экипаж пишет в карточках.</string>
     <string name="settingsFontSameAsApp">Как шрифт приложения</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary не удалось прочитать вход на %1$s, который используют ваши проекты, поэтому неизвестно, какой аккаунт они используют. Войдите в этот аккаунт снова и повторите попытку.</string>
     <string name="settingsForgeAccountUnconfirmed">Infinitary не удалось подтвердить, какой аккаунт на %1$s сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.</string>
     <string name="settingsForgeBrowserGitlabAdd">Добавить новое приложение</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID приложения</string>

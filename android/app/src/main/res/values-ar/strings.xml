@@ -6411,6 +6411,7 @@
         <item quantity="other">%1$s · %2$s تحتاج إلى تسجيل الدخول</item>
     </plurals>
     <string name="settingsAddProjectAccount">الحساب</string>
+    <string name="settingsAddProjectAccountAutomatic">الحساب الذي يستطيع فتحه</string>
     <string name="settingsAddProjectAccountCheckFailed">تعذّر على Infinitary التحقق من أي حساباتك على %1$s يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.</string>
     <string name="settingsAddProjectAdd">إضافة</string>
     <string name="settingsAddProjectAddFolder">إضافة مجلد</string>
@@ -6420,7 +6421,7 @@
     <string name="settingsAddProjectAddedMark">مضاف</string>
     <string name="settingsAddProjectAdding">جارٍ الإضافة...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s مضاف بالفعل. صفه مفتوح.</string>
-    <string name="settingsAddProjectChooseAccount">يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$s. اختره من قائمة حساب واحد لإضافته بذلك الحساب.</string>
+    <string name="settingsAddProjectChooseAccount">يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$s. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.</string>
     <string name="settingsAddProjectClose">إغلاق</string>
     <string name="settingsAddProjectFind">البحث عن مستودع</string>
     <string name="settingsAddProjectFirstmate">ترحيل إعداد kunchenguid/firstmate</string>
@@ -7392,6 +7393,7 @@
     <string name="settingsFontReading">خط القراءة</string>
     <string name="settingsFontReadingDescription">ما يكتبه الطاقم على البطاقات.</string>
     <string name="settingsFontSameAsApp">مثل خط التطبيق</string>
+    <string name="settingsForgeAccountSignInAgain">تعذّر على Infinitary قراءة تسجيل الدخول إلى %1$s الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.</string>
     <string name="settingsForgeAccountUnconfirmed">تعذّر على Infinitary التأكد من حساب %1$s الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.</string>
     <string name="settingsForgeBrowserGitlabAdd">إضافة تطبيق جديد</string>
     <string name="settingsForgeBrowserGitlabApplicationId">معرّف التطبيق</string>

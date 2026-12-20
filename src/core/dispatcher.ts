@@ -561,15 +561,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         );
       try {
         const before = services.repos.get(repoId);
-        // A project moved onto another host takes that host's account by the Add project rule.
+        // A project moved onto another host takes that host's account by the Add project rule; an
+        // account sent with the address decides only when the rule leaves several.
         if (
           changes.origin &&
-          changes.forgeAccount === undefined &&
           forgeOf(changes.origin, services.forges.knownHosts()).host !==
             (before?.host?.name ?? null)
         ) {
-          const account = await accountForOrigin(services, changes.origin);
-          if (account) changes = { ...changes, forgeAccount: account };
+          const { forgeAccount: chosen, ...rest } = changes;
+          const account = await accountForOrigin(services, changes.origin, chosen ?? undefined);
+          changes = account ? { ...rest, forgeAccount: account } : rest;
         }
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);

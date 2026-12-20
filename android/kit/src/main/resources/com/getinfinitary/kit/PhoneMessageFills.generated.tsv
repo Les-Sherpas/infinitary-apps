@@ -4944,6 +4944,7 @@ sentPicturesViewerTitle
 settingsAccountsCount	count	count
 settingsAccountsWaiting	accounts,count	count
 settingsAddProjectAccount		
+settingsAddProjectAccountAutomatic		
 settingsAddProjectAccountCheckFailed	host	
 settingsAddProjectAdd		
 settingsAddProjectAddFolder		
@@ -5834,6 +5835,7 @@ settingsFontOwn	font
 settingsFontReading		
 settingsFontReadingDescription		
 settingsFontSameAsApp		
+settingsForgeAccountSignInAgain	host	
 settingsForgeAccountUnconfirmed	host	
 settingsForgeBrowserGitlabAdd		
 settingsForgeBrowserGitlabApplicationId		

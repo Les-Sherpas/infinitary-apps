@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Imagen";
 "sentPicturesViewerTitle" = "Imágenes que enviaste";
 "settingsAddProjectAccount" = "Cuenta";
+"settingsAddProjectAccountAutomatic" = "La que pueda abrirlo";
 "settingsAddProjectAccountCheckFailed" = "Infinitary no pudo comprobar cuál de tus cuentas de %1$@ puede abrir este proyecto. Vuelve a intentarlo en un momento.";
 "settingsAddProjectAdd" = "Agregar";
 "settingsAddProjectAddFolder" = "Agregar carpeta";
@@ -4745,7 +4746,7 @@
 "settingsAddProjectAddedMark" = "agregado";
 "settingsAddProjectAdding" = "Agregando...";
 "settingsAddProjectAlreadyAdded" = "%1$@ ya está agregado. Su fila está abierta.";
-"settingsAddProjectChooseAccount" = "Más de una de tus cuentas puede abrir este proyecto: %1$@. Elígelo en la lista de una cuenta para agregarlo con esa cuenta.";
+"settingsAddProjectChooseAccount" = "Más de una de tus cuentas puede abrir este proyecto: %1$@. Elige una en Cuenta y vuelve a agregarlo.";
 "settingsAddProjectClose" = "Cerrar";
 "settingsAddProjectFind" = "Buscar un repositorio";
 "settingsAddProjectFirstmate" = "Migrar una configuración de kunchenguid/firstmate";
@@ -5613,6 +5614,7 @@
 "settingsFontReading" = "Fuente de lectura";
 "settingsFontReadingDescription" = "Lo que la tripulación escribe en las tarjetas.";
 "settingsFontSameAsApp" = "La misma que la fuente de la app";
+"settingsForgeAccountSignInAgain" = "Infinitary no pudo leer el inicio de sesión de %1$@ que usan tus proyectos, así que no sabe qué cuenta usan. Vuelve a iniciar sesión en esa cuenta e inténtalo de nuevo.";
 "settingsForgeAccountUnconfirmed" = "Infinitary no pudo confirmar qué cuenta de %1$@ usan ahora tus proyectos, así que no cambió nada. Vuelve a intentarlo en un momento.";
 "settingsForgeBrowserGitlabAdd" = "Añadir nueva aplicación";
 "settingsForgeBrowserGitlabApplicationId" = "ID de aplicación";

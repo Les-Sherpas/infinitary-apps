@@ -5366,6 +5366,7 @@
         <item quantity="other">%1$s · %2$s件はサインインが必要</item>
     </plurals>
     <string name="settingsAddProjectAccount">アカウント</string>
+    <string name="settingsAddProjectAccountAutomatic">開けるアカウント</string>
     <string name="settingsAddProjectAccountCheckFailed">Infinitary は、%1$s のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsAddProjectAdd">追加</string>
     <string name="settingsAddProjectAddFolder">フォルダを追加</string>
@@ -5375,7 +5376,7 @@
     <string name="settingsAddProjectAddedMark">追加済み</string>
     <string name="settingsAddProjectAdding">追加中...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s はすでに追加されています。その行を開きました。</string>
-    <string name="settingsAddProjectChooseAccount">このプロジェクトを開けるアカウントが複数あります：%1$s。追加に使うアカウントのリストから選ぶと、そのアカウントで追加されます。</string>
+    <string name="settingsAddProjectChooseAccount">このプロジェクトを開けるアカウントが複数あります：%1$s。「アカウント」で1つ選んでから、もう一度追加してください。</string>
     <string name="settingsAddProjectClose">閉じる</string>
     <string name="settingsAddProjectFind">リポジトリを検索</string>
     <string name="settingsAddProjectFirstmate">kunchenguid/firstmate の環境を移行</string>
@@ -6282,6 +6283,7 @@
     <string name="settingsFontReading">読むためのフォント</string>
     <string name="settingsFontReadingDescription">乗組員がカードに書く文章です。</string>
     <string name="settingsFontSameAsApp">アプリのフォントと同じ</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary は、プロジェクトが使っている %1$s のサインインを読み取れなかったため、どのアカウントを使っているか分かりません。そのアカウントにもう一度サインインしてからお試しください。</string>
     <string name="settingsForgeAccountUnconfirmed">Infinitary は、プロジェクトが今使っている %1$s のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsForgeBrowserGitlabAdd">新しいアプリケーションを追加</string>
     <string name="settingsForgeBrowserGitlabApplicationId">アプリケーションID</string>

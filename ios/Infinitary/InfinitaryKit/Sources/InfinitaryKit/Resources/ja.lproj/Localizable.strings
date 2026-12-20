@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "画像";
 "sentPicturesViewerTitle" = "送信した画像";
 "settingsAddProjectAccount" = "アカウント";
+"settingsAddProjectAccountAutomatic" = "開けるアカウント";
 "settingsAddProjectAccountCheckFailed" = "Infinitary は、%1$@ のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。";
 "settingsAddProjectAdd" = "追加";
 "settingsAddProjectAddFolder" = "フォルダを追加";
@@ -4745,7 +4746,7 @@
 "settingsAddProjectAddedMark" = "追加済み";
 "settingsAddProjectAdding" = "追加中...";
 "settingsAddProjectAlreadyAdded" = "%1$@ はすでに追加されています。その行を開きました。";
-"settingsAddProjectChooseAccount" = "このプロジェクトを開けるアカウントが複数あります：%1$@。追加に使うアカウントのリストから選ぶと、そのアカウントで追加されます。";
+"settingsAddProjectChooseAccount" = "このプロジェクトを開けるアカウントが複数あります：%1$@。「アカウント」で1つ選んでから、もう一度追加してください。";
 "settingsAddProjectClose" = "閉じる";
 "settingsAddProjectFind" = "リポジトリを検索";
 "settingsAddProjectFirstmate" = "kunchenguid/firstmate の環境を移行";
@@ -5613,6 +5614,7 @@
 "settingsFontReading" = "読むためのフォント";
 "settingsFontReadingDescription" = "乗組員がカードに書く文章です。";
 "settingsFontSameAsApp" = "アプリのフォントと同じ";
+"settingsForgeAccountSignInAgain" = "Infinitary は、プロジェクトが使っている %1$@ のサインインを読み取れなかったため、どのアカウントを使っているか分かりません。そのアカウントにもう一度サインインしてからお試しください。";
 "settingsForgeAccountUnconfirmed" = "Infinitary は、プロジェクトが今使っている %1$@ のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。";
 "settingsForgeBrowserGitlabAdd" = "新しいアプリケーションを追加";
 "settingsForgeBrowserGitlabApplicationId" = "アプリケーションID";

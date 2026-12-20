@@ -76,6 +76,7 @@ function app() {
     onAccountRemoved: (_host, account) => {
       for (const project of projects) project.account ??= account;
     },
+    recordsNoAccount: () => projects.some((project) => !project.account),
   });
   return { projects, signIns };
 }

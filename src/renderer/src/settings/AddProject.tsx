@@ -10,6 +10,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
+import { AccountChoice, choosableAccounts } from "./AccountChoice";
 import {
   ADD_PROJECT_WORDS,
   FOLDER_THERE_WORDS,
@@ -64,8 +65,11 @@ export function AddProject({
   const [forges, setForges] = useState<ForgesView | null>(null);
   const [mode, setMode] = useState<string | null>(null);
   const [folderPath, setFolderPath] = useState("");
+  const [folderAccount, setFolderAccount] = useState("");
   const [name, setName] = useState("");
   const [link, setLink] = useState("");
+  // The link the core last refused: adding it again lets the Account choice decide between accounts.
+  const [refusedLink, setRefusedLink] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [projects, setProjects] = useState<ForgeProject[]>([]);
   // False when the host's listing stopped at its page budget: some projects were not read.
@@ -124,6 +128,21 @@ export function AddProject({
   const listed = account ? (account.key ?? account.host) : host?.host;
   const forgeAccount =
     hostAccounts.length > 1 && account?.user ? { forgeAccount: account.user } : {};
+  // A folder's host is known only once the core reads its git, so its choice lists every host's accounts.
+  const folderAccounts = choosableAccounts(forges);
+  const folderChoice = folderAccount ? { accountChoice: folderAccount } : {};
+  // With such accounts the folder button opens a form that offers the choice before the folder is picked.
+  const folderForm = !!there || folderAccounts.length > 0;
+  const folderAccountChoice = folderAccounts.length > 0 && (
+    <AccountChoice
+      id={`${ids}-folder-account`}
+      accounts={folderAccounts}
+      forges={forges}
+      value={folderAccount}
+      onChange={setFolderAccount}
+      disabled={!!busy}
+    />
+  );
   useEffect(() => {
     let live = true;
     setProjects([]);
@@ -202,6 +221,7 @@ export function AddProject({
       }
       setStatus(notice);
     } catch (caught) {
+      if (spec.kind === "clone" && key === "link") setRefusedLink(spec.origin);
       setError(caught instanceof Error ? caught.message : String(caught));
     } finally {
       setBusy(null);
@@ -213,7 +233,7 @@ export function AddProject({
     setBusy("folder");
     try {
       const path = await window.infinitary.app.chooseFolder();
-      if (path) await add({ kind: "adopt", path }, "folder");
+      if (path) await add({ kind: "adopt", path, ...folderChoice }, "folder");
     } catch {
       setError(m.settingsProjectsFolderPickerFailed());
     } finally {
@@ -238,8 +258,19 @@ export function AddProject({
       setError(m.settingsAddProjectWrongHost({ host: host.name }));
       return;
     }
-    // A pasted link names no account: the core picks the one that can open it.
-    void add({ kind: "clone", origin: link.trim() }, "link");
+    // The core picks the account that can open a pasted link. Added again after a refusal, the
+    // Account choice decides, which the core heeds only when several accounts could serve it.
+    const origin = link.trim();
+    void add(
+      {
+        kind: "clone",
+        origin,
+        ...(refusedLink === origin && hostAccounts.length > 1 && account?.user
+          ? { accountChoice: account.user }
+          : {}),
+      },
+      "link",
+    );
   };
   return (
     <section
@@ -271,9 +302,9 @@ export function AddProject({
           size="sm"
           style={{ borderRadius: "var(--radius-pill)" }}
           disabled={!!busy}
-          {...(there ? { "aria-expanded": mode === FOLDER_MODE } : {})}
+          {...(folderForm ? { "aria-expanded": mode === FOLDER_MODE } : {})}
           onClick={() =>
-            there ? chooseMode(mode === FOLDER_MODE ? null : FOLDER_MODE) : void chooseFolder()
+            folderForm ? chooseMode(mode === FOLDER_MODE ? null : FOLDER_MODE) : void chooseFolder()
           }
         >
           <svg
@@ -422,7 +453,7 @@ export function AddProject({
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                void add({ kind: "adopt", path: folderPath.trim() }, "folder");
+                void add({ kind: "adopt", path: folderPath.trim(), ...folderChoice }, "folder");
               }}
             >
               <label htmlFor={`${ids}-folder`}>{FOLDER_THERE_WORDS.label(there)}</label>
@@ -439,7 +470,15 @@ export function AddProject({
                   {busy === "folder" ? m.settingsAddProjectAdding() : FOLDER_THERE_WORDS.add}
                 </Button>
               </div>
+              {folderAccountChoice}
             </form>
+          ) : mode === FOLDER_MODE ? (
+            <div>
+              {folderAccountChoice}
+              <Button size="sm" disabled={!!busy} onClick={() => void chooseFolder()}>
+                {busy === "folder" ? m.settingsAddProjectAdding() : ADD_PROJECT_WORDS.folderHere}
+              </Button>
+            </div>
           ) : mode === "new" ? (
             <form
               onSubmit={(event) => {
