@@ -22,6 +22,7 @@ import {
 import { withoutReaderMarks } from "../orchestrator/readerData";
 import type { CardStore } from "../storage/cardStore";
 import {
+  type ConcernedTaskEvent,
   type TaskEvent,
   type TaskEventKind,
   timelineEventIdentity,
@@ -155,6 +156,12 @@ export type TimelineExpansion =
   | { id: string; status: "available"; record: TimelineRecord }
   | { id: string; status: "unavailable"; reason: "gone" | "unknown" };
 
+/** A task's own events and those of other tasks concerning it, as one read of the record took them. */
+export type TaskEventsRead = {
+  own: readonly TaskEvent[];
+  concerning: readonly ConcernedTaskEvent[];
+};
+
 export type TaskTimelineOptions = {
   tasks: TaskService;
   modelLabel?: (model: string) => string | undefined;
@@ -196,15 +203,21 @@ export class TaskTimeline {
 
   /**
    * Plain readings and exact retained details shared with Activity; no current-row substitution.
-   * `evidence` is the task's card observations when the caller already read them.
+   * `evidence` is the task's card observations, and `events` its own events
+   * and those concerning it, when the caller already read them.
    */
-  history(taskId: string, evidence?: readonly CardObservation[]): TimelineReading[] {
+  history(
+    taskId: string,
+    evidence?: readonly CardObservation[],
+    events?: TaskEventsRead,
+  ): TimelineReading[] {
     const { placed, records, activityGroups } = this.collect(
       taskId,
       undefined,
       true,
       shownEvent,
       evidence,
+      events,
     );
     const wordsOf = this.offerWords(taskId);
     return placed
@@ -375,9 +388,9 @@ export class TaskTimeline {
    * Every entry up to `cut` (or up to now, which becomes the cut), aliases
    * folded, in order. `shown` rewrites each task event before its summary
    * is cut to one line, so a summary keeps the words a reader's marks and
-   * reminders would push past its first line. `evidence`, the task's whole
-   * card evidence a caller already read, stands for reading it, so only a
-   * read with no cut passes it.
+   * reminders would push past its first line. `evidence` and `events`, the
+   * task's whole card evidence and events a caller already read, stand for
+   * reading them, so only a read with no cut passes them.
    */
   private collect(
     taskId: string,
@@ -385,6 +398,7 @@ export class TaskTimeline {
     includeRecords = false,
     shown: <T extends TaskEvent>(event: T) => T = (event) => event,
     evidence?: readonly CardObservation[],
+    events?: TaskEventsRead,
   ): {
     placed: Placed[];
     cut: TimelineCut;
@@ -393,12 +407,10 @@ export class TaskTimeline {
   } {
     const { tasks, cards } = this.options;
     const upTo = (id: number, bound: number | undefined) => bound === undefined || id <= bound;
-    const own = tasks
-      .timeline(taskId)
+    const own = (events?.own ?? tasks.timeline(taskId))
       .filter((event) => upTo(event.id, cut?.event))
       .map(shown);
-    const concerned = tasks
-      .concerning(taskId)
+    const concerned = (events?.concerning ?? tasks.concerning(taskId))
       .filter((event) => upTo(event.id, cut?.event))
       .map(shown);
     const observations = cards

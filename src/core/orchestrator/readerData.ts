@@ -195,11 +195,20 @@ export function withoutReaderMarksIn<T>(value: T): T {
   return shownValue(value) as T;
 }
 
+// A long record's read runs to megabytes in many thousands of parts, nearly
+// all holding no mark: the walk allocates nothing until a part changes.
 function shownValue(value: unknown): unknown {
   if (typeof value === "string") return withoutReaderMarks(value);
   if (Array.isArray(value)) {
-    const shown = value.map(shownValue);
-    return shown.some((item, index) => item !== value[index]) ? shown : value;
+    let shown: unknown[] | undefined;
+    for (let index = 0; index < value.length; index++) {
+      const item: unknown = value[index];
+      const next = shownValue(item);
+      if (next === item) continue;
+      shown ??= value.slice();
+      shown[index] = next;
+    }
+    return shown ?? value;
   }
   if (
     value === null ||
@@ -207,11 +216,14 @@ function shownValue(value: unknown): unknown {
     Object.getPrototypeOf(value) !== Object.prototype
   )
     return value;
+  const fields = value as Record<string, unknown>;
   let shown: Record<string, unknown> | undefined;
-  for (const [key, item] of Object.entries(value)) {
+  for (const key in fields) {
+    if (!Object.hasOwn(fields, key)) continue;
+    const item = fields[key];
     const next = shownValue(item);
     if (next === item) continue;
-    shown ??= { ...(value as Record<string, unknown>) };
+    shown ??= { ...fields };
     shown[key] = next;
   }
   return shown ?? value;

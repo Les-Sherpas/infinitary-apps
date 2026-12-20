@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "long-record-reads-lighter",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Shorter pauses while a long task's record is open",
+      "body": "While a task's record is open, Infinitary reads it again each time the task changes. On long-running tasks each read now takes 30 to 45 percent less time, so the window pauses less while you watch one work. The record shows the same as before.",
+      "noPicture": "Nothing on screen changes; each read behind the same record takes less time, which a still picture cannot show.",
+      "noDocsSite": "No docs site page describes how a task's record is read behind the view, and the record shows the same as before.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
