@@ -332,11 +332,14 @@ export class ComputerMoveEligibility {
         : await checkedOutHead(this.options, record).catch(() => undefined));
     const needBytes = await workNeedBytes(repoDir);
     if (to !== RUNS_ON_THIS_MAC) {
+      // The move removes this copy before it lands (`ComputerMoves.runComputerMoveOperation`).
+      const left = record.shape?.away_copies?.findLast((entry) => entry.from === to);
       const asked = this.options.machines?.rehearseMoveIn?.(to, record.id, {
         repoId: record.repoId,
         ...(head ? { head } : {}),
         branch,
         needBytes,
+        ...(left && left.kept?.removed === undefined ? { leftGoes: true } : {}),
       });
       return (await asked)?.refused;
     }

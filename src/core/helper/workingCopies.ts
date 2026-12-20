@@ -1004,7 +1004,7 @@ export class WorkingCopies {
   rehearseMoveIn(
     request: WorkOrderRequest<"inf:working-copy:move-check">[0],
   ): Promise<WorkOrderResponse<"inf:working-copy:move-check">> {
-    const { task, project, head, branch, needBytes } = request;
+    const { task, project, head, branch, needBytes, leftGoes } = request;
     return this.serial(task, async () => {
       const remote = project && "origin" in project && project.pushOrigin ? project : undefined;
       try {
@@ -1040,6 +1040,8 @@ export class WorkingCopies {
         const local = join(this.reposDir, `local-${project.local}`);
         repoDir = existsSync(local) ? local : undefined;
       }
+      // The copy it left goes with its folder and branch (`retire`) before `moveIn`.
+      if (leftGoes && this.has(task)) return { outcome: "takes" as const };
       if (this.has(task)) {
         // `moveIn` unpacks only into a working copy at the moved commit.
         const at = await git(this.dir(task), ["rev-parse", "HEAD"]).catch(() => undefined);

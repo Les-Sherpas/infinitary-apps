@@ -97,7 +97,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
     case "inf:working-copy:move-check": {
       const [check] = request as WorkOrderRequest<"inf:working-copy:move-check">;
       // As `move-in` refuses it, read from what the conversation saved, holding nothing.
-      if (host.tasks.state(check.task).closed)
+      if (!check.leftGoes && host.tasks.state(check.task).closed)
         return {
           outcome: "refused",
           kind: "closed",

@@ -5,6 +5,15 @@ import { type LandingCheck, unreadTipCheck } from "../workspace/landingRehearsal
 
 type MoveCheck = "inf:working-copy:move-check";
 
+/** What a home move's rehearsal asks of the computer the task moves to (`inf:working-copy:move-check`). */
+export interface MoveCheckInput {
+  repoId: string | null;
+  head?: string;
+  branch: string;
+  needBytes: number;
+  leftGoes?: boolean;
+}
+
 /** What a home move's rehearsal reaches on this Mac and of the computer the task moves to. */
 export interface RehearsalReach {
   homeRepo: (repoId: string | null) => Promise<string | undefined>;
@@ -26,7 +35,7 @@ export interface RehearsalReach {
 export async function rehearseMoveIn(
   reach: RehearsalReach,
   taskId: string,
-  input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+  input: MoveCheckInput,
 ): Promise<LandingCheck> {
   const repoDir = await reach.homeRepo(input.repoId);
   if (!repoDir)
@@ -57,6 +66,7 @@ export async function rehearseMoveIn(
     ...(input.head ? { head: input.head } : {}),
     branch: input.branch,
     needBytes: input.needBytes,
+    ...(input.leftGoes ? { leftGoes: true } : {}),
   });
   if (answer.outcome === "refused") return { refused: { kind: answer.kind, text: answer.text } };
   if (answer.outcome === "unread")

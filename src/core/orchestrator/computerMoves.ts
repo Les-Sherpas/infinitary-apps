@@ -275,9 +275,11 @@ export class ComputerMoves {
         text: `${handle} cannot move: keep names files in its working copy on ${fromName}, which is out of reach.`,
       };
     // Its rehearsal on the computer it moves to: a refusal there asks nothing of the computer it leaves.
+    // What it serves is read as it last said: a computer just back may not
+    // answer a fresh read yet, and the safe pause reads it fresh before anything is let go.
     let refusal: LandingRefusal | undefined;
     try {
-      refusal = await this.eligibility.landingRefusal(record, to, from, away);
+      refusal = await this.eligibility.landingRefusal(record, to, from, away, false);
     } catch (caught) {
       return cannotMove(
         handle,

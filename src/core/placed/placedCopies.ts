@@ -59,7 +59,7 @@ import {
   sourceRefFor,
   type WorktreeAcquisition,
 } from "../workspace/workspaceService";
-import { rehearseMoveIn } from "./placedRehearsal";
+import { type MoveCheckInput, rehearseMoveIn } from "./placedRehearsal";
 import { sendSourceFile } from "./sourceFiles";
 import { FOLLOWS_PROJECT_ADDRESS, type WorkDevices } from "./workDevices";
 
@@ -1272,7 +1272,7 @@ export class PlacedCopies {
   async rehearseMoveIn(
     deviceId: string,
     taskId: string,
-    input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+    input: MoveCheckInput,
   ): Promise<LandingCheck> {
     return rehearseMoveIn(
       {

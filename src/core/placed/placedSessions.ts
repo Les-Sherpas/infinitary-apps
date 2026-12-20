@@ -55,6 +55,7 @@ import { accountKey, PlacedAccounts, type PlacedAccountsOptions } from "./placed
 import type { CallbackReach } from "./placedCallbacks";
 import { PlacedCloses } from "./placedCloses";
 import { PlacedCopies, type PlacedCopiesOptions, type PlacedCopy } from "./placedCopies";
+import type { MoveCheckInput } from "./placedRehearsal";
 import { PlacedLedger } from "./placedLedger";
 import { PlacedOpens } from "./placedOpens";
 import { deleteOutside, type OutsideReach } from "./placedOutside";
@@ -678,7 +679,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   rehearseMoveIn(
     machine: string,
     taskId: string,
-    input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+    input: MoveCheckInput,
   ): Promise<LandingCheck> | undefined {
     // A computer on a build without it is moved to as before, finding out at landing.
     if (!this.listsChange(machine, LANDING_REHEARSAL)) return undefined;

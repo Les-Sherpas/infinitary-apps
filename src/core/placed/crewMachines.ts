@@ -13,6 +13,7 @@ import type { ModelSession, SessionFactories } from "../session/session";
 import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import type { PlacedCopy } from "./placedCopies";
+import type { MoveCheckInput } from "./placedRehearsal";
 
 /**
  * What the crew and the home's other parts read of the computers that run
@@ -469,7 +470,7 @@ export type CrewMachines = {
   rehearseMoveIn?(
     machine: string,
     taskId: string,
-    input: { repoId: string | null; head?: string; branch: string; needBytes: number },
+    input: MoveCheckInput,
   ): Promise<LandingCheck> | undefined;
   /** Removes the copy a move off that computer left there while it was out of reach (`PlacedCopies.removeAwayCopy`). */
   removeAwayCopy?(machine: string, taskId: string): Promise<void>;

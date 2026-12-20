@@ -520,6 +520,13 @@ export const workingCopyOrders = {
         branch: taskBranchSchema,
         /** The disk space the task's work needs where its working copy goes, in bytes. */
         needBytes: z.number().int().nonnegative(),
+        /**
+         * The copy this task left here when it moved off this computer out of
+         * reach is removed before the landing (`inf:working-copy:retire`, then
+         * `inf:session:remove`): its closed conversation, folder and branch are
+         * not read.
+         */
+        leftGoes: z.literal(true).optional(),
       }),
     ]),
     response: z.discriminatedUnion("outcome", [
