@@ -11,7 +11,7 @@ import { opensPullRequest } from "@shared/repos";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { ForgePull } from "../forge";
 import { appMergedAt, currentChange } from "../storage/changeProjection";
-import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
+import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { failedStartOf } from "../tasks/roomRetry";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
@@ -204,8 +204,8 @@ export class SettleService {
    * The decisions hold on a merge the captain neither clicked nor said yes to
    * on a call (`clickedByCaptain`): an open question, write request or
    * validation question about the task, a recorded wait on the captain, or a
-   * gate on the task, unless his words
-   * recorded as an override pass `decisions` at version `at`. Undefined
+   * gate on the task that something ends where the task stands, unless his
+   * words recorded as an override pass `decisions` at version `at`. Undefined
    * lets the merge through.
    */
   private decisionsHold(
@@ -234,29 +234,14 @@ export class SettleService {
         )
         .map((card) => card.id),
     );
-    const gateIsPassed =
-      record.gate?.kind === "captain" && record.gate.ref && passed.has(record.gate.ref);
     const wait = record.delivery?.captainWait;
     const waitIsPassed = wait?.cardId && passed.has(wait.cardId);
-    // A report's check-back schedules another look, not a decision.
-    // Keep scheduled continuations and allowance gates as real holds.
-    const reminder =
-      record.gate?.kind === "at-time" &&
-      record.delivery?.checkBack !== undefined &&
-      record.gate.until === record.delivery.checkBack.until;
     const question = decisions.find((card) => !passed.has(card.id));
-    const heldGate = record.gate && !gateIsPassed && !reminder ? record.gate : undefined;
     const reason = question
       ? `the open question "${question.title}" needs an answer`
       : wait && !waitIsPassed
         ? `the crewmate is waiting on the captain: ${wait.reason}`
-        : heldGate
-          ? heldGate.kind === "at-time"
-            ? "the task is waiting for its scheduled continuation"
-            : heldGate.kind === "quota-reset"
-              ? "the task is waiting for your plan's allowance"
-              : "the task is parked on the captain"
-          : undefined;
+        : gateHoldWords(record, passed);
     return reason ? `${reason}. ${seatWords(softHoldWords("decisions", "firstmate"))}` : undefined;
   }
 
@@ -1584,4 +1569,33 @@ function clickedByCaptain(record: TaskRecord, actor: MergeActor): boolean {
   if (actor !== "captain") return false;
   const approval = standingAuthorization(record.delivery);
   return (!approval || approval.issuer === "captain") && !approval?.fromWords;
+}
+
+/**
+ * The words the task's own gate holds a merge the captain did not click with
+ * (`SettleService.decisionsHold`), or undefined when it holds none. `passed`
+ * names the cards whose wait is on the merge itself, such as the story note of
+ * work that merges on its own (INF-2761), so a captain gate on one holds
+ * nothing.
+ */
+export function gateHoldWords(
+  record: Pick<TaskRecord, "gate" | "status"> & {
+    delivery: Pick<TaskDelivery, "checkBack"> | null;
+  },
+  passed: ReadonlySet<string>,
+): string | undefined {
+  const gate = record.gate;
+  if (!gate) return undefined;
+  if (gate.kind === "captain")
+    return gate.ref && passed.has(gate.ref) ? undefined : "the task is parked on the captain";
+  // Only open work's start sweep ends an allowance gate (`IdleLadder.sweepGates`):
+  // on started work nothing ends it, so it holds nothing there, as the
+  // next-move check reads it. Holding on it would leave a merge that merges
+  // on its own waiting for the captain's words about no decision.
+  if (gate.kind === "quota-reset")
+    return record.status === "open" ? "the task is waiting for your plan's allowance" : undefined;
+  // A report's check-back schedules another look, not a decision.
+  const back = record.delivery?.checkBack;
+  if (back !== undefined && gate.until === back.until) return undefined;
+  return "the task is waiting for its scheduled continuation";
 }

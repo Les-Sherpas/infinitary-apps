@@ -357,7 +357,7 @@ It has two writers on an active row: a crewmate's report that names `check_back`
 Any turn's start clears it (`TaskService.turns.clearDeclaration`), with the rest of a report's declaration: the task is moving again, so its idle reminders count from that turn.
 A hold that ends sooner on an event names its Automation rule in the gate's `ref`, and that rule's run ends it as its time would (`docs/automation.md`, "A rule that ends a hold").
 A crewmate declares a wait with `waiting_on_captain` (`docs/report-sort.md`); the host does not parse a free-text wait.
-A `quota-reset` gate on an active row still reads held, but nothing ends it: the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done").
+A `quota-reset` gate on an active row still reads held, but nothing ends it: the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done") or on a merge the captain did not click (`gateHoldWords`, `docs/delivery-rigor.md`, "The holds").
 
 A host card with actions and no task files an open `operation` row, `captain` gate ref = the card id (`TaskService.capture.fileHostCardTask`), so the host's own asks count as waiting on the captain while their shown decisions are ready, like every other card.
 An explicit choice closes the row `done/answered`; host withdrawal records `dropped/superseded`, and a recorded terminal dismissal records `dropped/cancelled`, with no feed line (host bookkeeping).
