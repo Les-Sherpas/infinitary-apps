@@ -1057,7 +1057,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:crew:counts": () => services.supervisor.facts.crewCounts(),
 
-    "inf:tasks:board": (read) => services.taskProtocol.board(read),
+    "inf:tasks:board": (read) => services.taskProtocol.boardRead(read),
 
     "inf:tasks:detail": (taskId, read) => namedFor(read, services.taskProtocol.detail(taskId)),
 

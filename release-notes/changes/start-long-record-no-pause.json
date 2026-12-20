@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "start-long-record-no-pause",
+      "kind": "improvement",
+      "title": "Infinitary opens without a pause on a long task history",
+      "body": "With thousands of tasks, opening the app no longer holds the window while your task list is built or while idle crewmates' clocks start again.",
+      "area": "other",
+      "noPicture": "The window looks the same; the change removes a pause at the app's start.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "No docs site page describes how the app builds its task list or restarts idle clocks at its start, and every view shows the same as before."
+    }
+  ]
+}
