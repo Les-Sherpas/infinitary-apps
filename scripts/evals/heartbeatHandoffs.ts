@@ -122,6 +122,7 @@ async function prepareCut(
         minute = at;
       }
       const upstream = id.startsWith("DEP");
+      tasks.turns.endIdle(ids[id]!);
       tasks.turns.recordReport(ids[id]!, {
         text,
         ...(upstream
@@ -138,9 +139,7 @@ async function prepareCut(
             }
           : {}),
       });
-      // A task can be idle without ever crossing a turn-end boundary. Only that
-      // boundary starts the two-hour clock the production standing list reads.
-      if (id === "BUILD" || upstream) tasks.turns.markIdle(ids[id]!);
+      tasks.turns.markIdle(ids[id]!);
       if (id === "SWITCH")
         tasks.turns.recordSteer(ids[id]!, {
           text: "Use the existing allowance to run the measurement once after the correction merges on main. Keep the switch parked.",
@@ -157,6 +156,10 @@ async function prepareCut(
       tasks.close(ids.BASE!, { status: "done", reason: "merged", actor: "host" });
     }
     minute = 0;
+    if (cut.id === "gate-prefiled") {
+      tasks.turns.endIdle(ids.REPAIR!);
+      tasks.turns.setActivity(ids.REPAIR!, "running");
+    }
     if (cut.family === "phone approval")
       host.supervisor.cards.put({
         id: "story",

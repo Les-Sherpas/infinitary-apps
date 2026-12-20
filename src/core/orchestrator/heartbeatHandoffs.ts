@@ -146,10 +146,13 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         (row.kind === "firstmate-task" && row.handed) ||
         (row.kind === "linked-wait" && row.waits.some((wait) => !wait.stopped));
     }
-    for (const id of covered.keys()) {
-      const task = tasks.get(id);
+    const candidates = Array.from(covered.keys(), (id) => tasks.get(id)).filter(
+      (task): task is TaskRecord => !!task,
+    );
+    for (const task of candidates.sort((a, b) => keyOrId(a).localeCompare(keyOrId(b)))) {
+      const id = task.id;
       if (
-        task?.status === "active" &&
+        task.status === "active" &&
         task.activity === "idle" &&
         task.backlogSince == null &&
         task.gate?.kind === "captain" &&
@@ -161,7 +164,6 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         c.revisit = true;
       }
       if (
-        !task ||
         task.kind !== "work" ||
         task.status !== "open" ||
         task.startPolicy !== "on-request" ||
@@ -187,7 +189,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
     const groups = page.map(({ c, last }) => ({
       row: c.rows.find((r) => r.taskId === c.id) ?? c.rows[0],
       evidence: {
-        open_asks: [...c.asks].slice(0, STANDING_ROW_CAP),
+        open_asks: [...c.asks].sort().slice(0, STANDING_ROW_CAP),
         work: [...c.members].slice(0, STANDING_ROW_CAP),
         signals: [...c.signals],
         ...(c.sharedBlocker ? { shared_blocker: c.sharedBlocker } : {}),
