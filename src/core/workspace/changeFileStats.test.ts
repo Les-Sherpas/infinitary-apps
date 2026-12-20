@@ -10,6 +10,9 @@ import { APP_GIT_EMAIL, APP_GIT_NAME } from "./git";
 
 vi.mock("../utilityQos", async (importOriginal) => unclampedQos(importOriginal));
 
+// Measured at 86 ms; five times that rounds up to the 5 s floor.
+vi.setConfig({ testTimeout: 5_000 });
+
 const git = (dir: string, args: string[]) =>
   execFileSync(
     "git",
