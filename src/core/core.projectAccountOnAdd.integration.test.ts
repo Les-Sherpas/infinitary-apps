@@ -86,6 +86,8 @@ test("an adopted folder and a moved address take the account the person chose wh
       undefined,
     ]);
     const moved = `https://${HOST}/field-team/handbook.git`;
+    // The configure step accepts only the address the folder's git already names.
+    await git(notes.repo.path, ["remote", "add", "origin", moved]);
     await expect(
       core.dispatch("inf:repos:configure", [notes.repo.id, { origin: moved }]),
     ).rejects.toThrow(asked);
