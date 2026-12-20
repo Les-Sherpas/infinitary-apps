@@ -829,21 +829,32 @@ export function carryWaitsOn(
   host: {
     closeUnhandled(taskId: string): boolean;
     notify(wake: TypedWake, record: TaskRecord): void;
+    /**
+     * The once-name of the wake's next repeat, when one is due: each of these
+     * waits for the first mate's go (`WaitOwners`), so its wake comes again
+     * while it stands (`firstmateRepeat`).
+     */
+    again?(record: TaskRecord, once: string): string | undefined;
   },
 ): void {
+  const tell = (wake: TypedWake & { once: string }, record: TaskRecord) => {
+    host.notify(wake, record);
+    const again = host.again?.(record, wake.once);
+    if (again) host.notify({ ...wake, once: again }, record);
+  };
   graph.carryAnswers("host");
   for (const { record, waits } of graph.listNothingMerged()) {
     if (waits.some((wait) => host.closeUnhandled(wait.id))) continue;
-    host.notify(nothingMergedWake(record, waits), record);
+    tell(nothingMergedWake(record, waits), record);
   }
   for (const { record, projects } of graph.listMergedApart()) {
     if (graph.blockers(record.id).some((wait) => host.closeUnhandled(wait.id))) continue;
-    host.notify(tagProjectsWake(record, projects), record);
+    tell(tagProjectsWake(record, projects), record);
   }
   graph.carryLatePlanWaits("host");
   for (const { record, plans } of graph.listAwaitingPlanParts()) {
     if (plans.some((plan) => host.closeUnhandled(plan.id))) continue;
-    host.notify(
+    tell(
       planPartsWaitWake(
         record,
         plans.map((plan) => planPartsOf(plan, graph.filedPlanParts(plan))),

@@ -184,6 +184,42 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     expect(f.tasks.graph.waitingOn("draft").map((task) => task.id)).toEqual(["label"]);
   });
 
+  // INF-15889's plan, part owner-first: a captain outcome names what only the
+  // captain gives, and the first mate's own card carries the question.
+  it("names update_task captain_part, which records only beside the first mate's own card", async () => {
+    const f = await firstmate();
+    seedTask(f.tasks, { id: "build", title: "Build the reply template", status: "running" });
+    seedTask(f.tasks, {
+      id: "draft",
+      title: "Draft the reply wording",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    f.tasks.graph.linkWaits("build", ["draft"], "crewmate");
+    await f.stand();
+    const [wake] = f.told("draft");
+    expect(wake).toContain(
+      "put that question to them on your own card naming it in task_id and record which with update_task captain_part",
+    );
+    expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
+      `Cannot record captain_part on ${f.key("draft")}: no decision card of yours asks the captain about it.`,
+    );
+    expect(f.tasks.starts.captainPartOf("draft")).toBeUndefined();
+    const asked = f.supervisor.cards.addFirstmateCard({
+      taskId: "draft",
+      title: "Send the reply from your account?",
+      body: "<p>Only you can allow a reply from your account.</p>",
+      actions: [
+        { id: "send", label: "Send it", default: true },
+        { id: "wait", label: "Not now" },
+      ],
+    });
+    expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
+      `Recorded that ${f.key("draft")} waits on the captain's consent, asked on your card ${asked}`,
+    );
+    expect(f.tasks.starts.captainPartOf("draft")).toMatchObject({ gives: "consent", card: asked });
+  });
+
   it("names no start for a tag-moment task with nothing merged, whose start is refused", async () => {
     const f = await firstmate();
     seedTask(f.tasks, { id: "repro", title: "Reproduce issue #78", status: "running" });

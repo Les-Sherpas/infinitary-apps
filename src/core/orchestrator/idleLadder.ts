@@ -53,6 +53,7 @@ import { asksAbout } from "./reviewCard";
 import { proofAwaitingReaderOf } from "./reviewCarry";
 import { carryWaitsOn } from "./startWakes";
 import { waitingGuidance } from "./waitingGuidance";
+import { firstmateRepeat, ownerPass, WaitOwners } from "./waitOwner";
 import type { TypedWake, WakeFacts, WakeTask } from "./wakes";
 
 /**
@@ -283,6 +284,8 @@ export class IdleLadder {
 
   /** Begun work's parts that wait for a start (INF-3846 piece 2). */
   private readonly nextMove: NextMove;
+  /** Who owns each task's wait (`WaitOwners`), read by the next-move check and the third rung. */
+  readonly owners: WaitOwners;
 
   private readonly accountHolds: AccountHolds;
 
@@ -290,9 +293,8 @@ export class IdleLadder {
   private clocksToStart: string[] | undefined;
 
   constructor(private readonly host: IdleLadderHost) {
-    this.nextMove = new NextMove(host, STALL_WAKE_MS, (taskId, now) =>
-      this.jobInBound(taskId, now),
-    );
+    this.owners = new WaitOwners(host, (taskId, now) => this.jobInBound(taskId, now));
+    this.nextMove = new NextMove(host, this.owners, STALL_WAKE_MS, IDLE_IGNORED_MS);
     this.steers = new DependencySteers(host, (record) => this.liveWaits(record));
     this.accountHolds = new AccountHolds(host);
   }
@@ -1202,7 +1204,12 @@ export class IdleLadder {
     }
     const since = Math.max(lastAct ?? idleSince, this.lastFirstmateActionAt(record.id));
     if (now - since < IDLE_IGNORED_MS) return;
-    if (count < 2) {
+    // The third rung reads who owns the wait (INF-15889's plan, part
+    // owner-first): another owner moves it, so no card asks the captain,
+    // and a wait the first mate owns only ever wakes the first mate again.
+    const owner = this.owners.ownerOf(record, ownerPass(), now);
+    if (owner && owner.kind !== "captain" && owner.kind !== "firstmate") return;
+    if (count < 2 || owner?.kind === "firstmate") {
       this.wake(record, runtime, now, count + 1, turn);
       return;
     }
@@ -1655,6 +1662,10 @@ export class IdleLadder {
     carryWaitsOn(tasks.graph, {
       closeUnhandled: (id) => this.host.closeUnhandled?.(id) ?? false,
       notify: (wake, record) => this.host.notifyOp(wake, "agent", record.id),
+      // The go such work waits for is the first mate's own move (`WaitOwners`):
+      // its wake comes again each time it goes unanswered, never as a card.
+      again: (record, once) =>
+        firstmateRepeat(this.host.inbox, record.id, once, this.host.now(), IDLE_IGNORED_MS),
     });
     this.host.remindUnfiledPlans?.();
     // The ready query (design section 7): everything it lists starts now,

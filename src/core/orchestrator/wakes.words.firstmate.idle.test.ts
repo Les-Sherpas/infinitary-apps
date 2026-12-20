@@ -210,10 +210,12 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
             task: { id: "c2d8e1a0", key: "INF-10", title: "Move secrets behind one owner" },
           },
           standingMs: 3_600_000,
+          wake: 1,
+          repeatMs: 1_800_000,
         },
       },
       words:
-        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready with blocked_by naming what it waits on ([] for nothing) to start once nothing holds it. When another task\'s close ends the wait, queue it behind that task with update_task start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Only when the captain owns the wait, put it to them on a card naming it in task_id. You are told this once: if it still stands after this turn, the app shows the captain one card about it.',
+        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready with blocked_by naming what it waits on ([] for nothing) to start once nothing holds it. When another task\'s close ends the wait, queue it behind that task with update_task start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Only when the captain owns the wait, put it to them on a card naming it in task_id. Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id and record which with update_task captain_part. If it still stands with no outcome, you are told again in 30m, and after that second wake the app shows the captain one card saying you did not answer.',
     },
     {
       name: "started work went back to the backlog",
@@ -225,10 +227,12 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
           stands: "backlog",
           begun: { why: "started" },
           standingMs: 900_000,
+          wake: 1,
+          repeatMs: 1_800_000,
         },
       },
       words:
-        "[fm-op] task INF-12 \"Restructure the wakes file\" is begun work (it started before), and nothing will move it: it went back to the backlog 15m ago and waits there for a start, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now. When another task's close ends the wait, link it with link_tasks blocks from that task to INF-12: nothing asks about it while that task is open. When it is no longer needed, close it with settle_task done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged. Only when the captain owns the wait, put it to them on a card naming it in task_id. You are told this once: if it still stands after this turn, the app shows the captain one card about it.",
+        "[fm-op] task INF-12 \"Restructure the wakes file\" is begun work (it started before), and nothing will move it: it went back to the backlog 15m ago and waits there for a start, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now. When another task's close ends the wait, link it with link_tasks blocks from that task to INF-12: nothing asks about it while that task is open. When it is no longer needed, close it with settle_task done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged. Only when the captain owns the wait, put it to them on a card naming it in task_id. Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id and record which with update_task captain_part. If it still stands with no outcome, you are told again in 30m, and after that second wake the app shows the captain one card saying you did not answer.",
     },
     {
       // #357: the crew's stop names who, why and until, and the only starts it takes.
@@ -241,6 +245,8 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
           stands: "backlog",
           begun: { why: "started" },
           standingMs: 900_000,
+          wake: 1,
+          repeatMs: 1_800_000,
           stop: {
             by: "review",
             review: "INF-14",
@@ -250,7 +256,79 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
         },
       },
       words:
-        "[fm-op] task INF-12 \"Restructure the wakes file\" was stopped by its review INF-14 15m ago and waits in the backlog: CONTRIBUTING.md says a release workflow change waits for a maintainer. It waits until a maintainer replies on the change. While it waits nothing returns to review and no review handoff reaches it. Start it with update_task start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared). Its stop names no owner, so read its why and until for who ends the wait. When another task's close ends the wait, link it with link_tasks blocks from that task to INF-12: nothing asks about it while that task is open. When it is no longer needed, close it with settle_task done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged. Only when the captain owns the wait, put it to them on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. You are told this once: if it still stands after this turn, the app shows the captain one card about it.",
+        "[fm-op] task INF-12 \"Restructure the wakes file\" was stopped by its review INF-14 15m ago and waits in the backlog: CONTRIBUTING.md says a release workflow change waits for a maintainer. It waits until a maintainer replies on the change. While it waits nothing returns to review and no review handoff reaches it. Start it with update_task start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared). Its stop names no owner, so read its why and until for who ends the wait. When another task's close ends the wait, link it with link_tasks blocks from that task to INF-12: nothing asks about it while that task is open. When it is no longer needed, close it with settle_task done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged. Only when the captain owns the wait, put it to them on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id and record which with update_task captain_part. If it still stands with no outcome, you are told again in 30m, and after that second wake the app shows the captain one card saying you did not answer.",
+    },
+    {
+      // INF-15889's plan, part owner-first: the second unanswered wake, after
+      // which the captain's safety-net card comes.
+      name: "a part's second wake with no outcome recorded",
+      wake: {
+        facts: {
+          kind: "next-move",
+          task: TASK,
+          key: "INF-12",
+          stands: "on-request",
+          begun: {
+            why: "part",
+            task: { id: "c2d8e1a0", key: "INF-10", title: "Move secrets behind one owner" },
+          },
+          standingMs: 6_000_000,
+          wake: 2,
+          repeatMs: 1_800_000,
+        },
+      },
+      words:
+        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h 40m for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready with blocked_by naming what it waits on ([] for nothing) to start once nothing holds it. When another task\'s close ends the wait, queue it behind that task with update_task start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Only when the captain owns the wait, put it to them on a card naming it in task_id. Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id and record which with update_task captain_part. This is wake 2 with no outcome recorded: if it still stands in 30m, the app shows the captain one card saying you did not answer.',
+    },
+    {
+      // INF-15889's plan, part owner-first: a wait the first mate owns wakes
+      // it each repeat time and never reaches the captain.
+      name: "a part assigned to the first mate",
+      wake: {
+        facts: {
+          kind: "next-move",
+          task: TASK,
+          key: "INF-12",
+          stands: "on-request",
+          begun: {
+            why: "part",
+            task: { id: "c2d8e1a0", key: "INF-10", title: "Move secrets behind one owner" },
+          },
+          standingMs: 6_000_000,
+          wake: 3,
+          repeatMs: 1_800_000,
+          firstmate: "assigned",
+        },
+      },
+      words:
+        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h 40m for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready with blocked_by naming what it waits on ([] for nothing) to start once nothing holds it. When another task\'s close ends the wait, queue it behind that task with update_task start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Only when the captain owns the wait, put it to them on a card naming it in task_id. This wait is yours (it is assigned to you): you are told again every 30m while it stands, and the app never asks the captain about it, so give it its move now.',
+    },
+    {
+      // INF-15889's plan, part owner-first: a stop someone outside ends is
+      // told once a stay and never reaches the captain.
+      name: "started work whose stop someone outside ends",
+      wake: {
+        facts: {
+          kind: "next-move",
+          task: TASK,
+          key: "INF-12",
+          stands: "backlog",
+          begun: { why: "started" },
+          standingMs: 900_000,
+          wake: 1,
+          repeatMs: 1_800_000,
+          outside: true,
+          stop: {
+            by: "review",
+            review: "INF-14",
+            why: "CONTRIBUTING.md says a release workflow change waits for a maintainer",
+            until: "a maintainer replies on the change",
+            owner: "outside",
+          },
+        },
+      },
+      words:
+        "[fm-op] task INF-12 \"Restructure the wakes file\" was stopped by its review INF-14 15m ago and waits in the backlog: CONTRIBUTING.md says a release workflow change waits for a maintainer. It waits until a maintainer replies on the change. While it waits nothing returns to review and no review handoff reaches it. Start it with update_task start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared). Its stop said someone outside the captain and crew ends the wait: once that has happened, start it with reason naming it. When another task's close ends the wait, link it with link_tasks blocks from that task to INF-12: nothing asks about it while that task is open. When it is no longer needed, close it with settle_task done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged. Only when the captain owns the wait, put it to them on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. You are told this once a stay, and the app never asks the captain about a wait someone outside ends.",
     },
     {
       // #1466 case 1: a crewmate's filing nobody judged, told what asks it to wait.
