@@ -18,19 +18,17 @@ import {
 import { RIGOR_WORDS } from "@shared/vocabulary";
 import type { AppToolWordsMode } from "../axi/appToolWords";
 import { resolveFirstmateCardId } from "../pi/cardTool";
-import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
 import type { HoursEnd } from "../placed/hoursEnd";
 import { CrewPrograms, ProgramRunner } from "../program/programRunner";
 import { JobEnds, memoryJobRows } from "../session/conversationRules";
 import type { WritingModel } from "../session/session";
 import { LOCAL_MACHINE_ID } from "../session/session";
-import { bindTools, type EmittedCardInput } from "../session/tools";
+import type { EmittedCardInput } from "../session/tools";
 import type { DuplicateResult } from "../storage/cardStore";
 import { currentChange } from "../storage/changeProjection";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { CompletionOffer, TaskRecord } from "../storage/taskRecords";
-import { carryOnWords } from "../tasks/recordActivity";
 import { TaskService } from "../tasks/taskService";
 import { type AskEnding, askEndingOf } from "./askEnding";
 import { BuildRows } from "./buildRows";
@@ -67,13 +65,13 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
+import { PlacedCrewSessions } from "./placedCrewSessions";
 import {
   checkPlanDeclaration,
   type PlanStartHost,
   remindUnfiledPlans,
   startApprovedPlan,
 } from "./planStarts";
-import { premiumWaitServed } from "./premiumHold";
 import { publicationRepo } from "./publicationRepo";
 import { removePurgedFolders } from "./purgedFolders";
 import { ReportIntake } from "./reportIntake";
@@ -119,7 +117,8 @@ import { deliverableOf } from "./workShape";
  *
  * It is the crew's composition root: it builds the owners that do the work
  * and the `CrewCore` they share, and keeps only the first mate's card
- * writes, the review facts, the policy changes and the placed entry points.
+ * writes, the review facts and the policy changes. It delegates its placed
+ * entry points to `PlacedCrewSessions`.
  */
 export class CrewSupervisor {
   private readonly tasks = new Map<string, TaskRuntime>();
@@ -158,6 +157,7 @@ export class CrewSupervisor {
   readonly costLimits: CostLimits;
   /** The crew a restart or an update cut, watched until each carries on or stops. */
   private readonly restarts: RestartWatch;
+  private readonly placedSessions: PlacedCrewSessions;
   /** A crewmate's own cards: its emit_card, the completion card the host finishes, and its refusals. */
   readonly crewmateCards: CrewmateCards;
   /** Integration calls held for the captain: their approval cards and what came of them. */
@@ -381,6 +381,9 @@ export class CrewSupervisor {
     this.facts = facts;
     this.toolHooks = toolHooks;
     this.restarts = new RestartWatch(options, { now: this.now });
+    this.placedSessions = new PlacedCrewSessions(core, (taskId, held) =>
+      this.placedLetGo(taskId, held),
+    );
     this.costLimits = new CostLimits(options, {
       now: this.now,
       runtimes: () => this.tasks.values(),
@@ -1444,175 +1447,44 @@ export class CrewSupervisor {
     });
   }
 
-  /**
-   * A task that runs on a computer that runs work, whose conversation no
-   * crewmate here holds - this Mac restarted, and that computer runs its
-   * turn or asks about it first - opens here now (src/core/placed/).
-   * Never while its work crosses to another computer: that computer let go
-   * of the conversation for the move, and what it says now, such as its
-   * client's end, waits there and is refused once the move commits
-   * (docs/helper.md, "The work crossing").
-   */
-  async adoptPlaced(taskId: string): Promise<void> {
-    if (this.tasks.get(taskId)?.session) return;
-    const record = this.options.tasks.get(taskId);
-    if (!record?.deviceId || !TaskService.isResumable(record))
-      throw new Error(`Task ${taskId} does not run on another computer.`);
-    if (this.moves.isCrossing(taskId) && record.shape?.computer_move?.from === record.deviceId)
-      throw new Error(`Task ${taskId} is moving off that computer.`);
-    await this.sessions.resumeTask(taskId);
+  adoptPlaced(taskId: string): Promise<void> {
+    return this.placedSessions.adoptPlaced(taskId);
   }
 
-  /**
-   * A task's conversation opened again on the computer that runs it, after
-   * that computer restarted (src/core/placed/), in the session this crewmate
-   * holds: one that started over there is carried into its new
-   * conversation as an open carries it, before its lane goes on.
-   */
   placedReopened(taskId: string): void {
-    // What it holds there now took words: nothing there is refused any more.
-    this.moves.openedThere(taskId);
-    const task = this.tasks.get(taskId);
-    if (task?.session) {
-      // The conversation there may have started over, or folded while that
-      // computer could not say so, under the session held here: its next
-      // turn is told its directions again (`crewDirections.ts`).
-      task.directions = undefined;
-      task.heldAssignment = undefined;
-      task.heldReview = undefined;
-      task.heldPending = undefined;
-      task.heldComputers = undefined;
-      task.heldTimeZone = undefined;
-      if (task.turn.busy && !this.restarts.observing(taskId)) {
-        this.restarts.observe(taskId);
-        this.restarts.recordRestartOutcome(
-          taskId,
-          "waiting",
-          "its computer reopened and has not confirmed a new request yet",
-        );
-        this.options.broadcastEvent({
-          type: "firstmate_note",
-          text: carryOnWords([{ key: task.key, title: task.title }]),
-        });
-      }
-      this.sessions.carryRestart(task, this.facts.machineOf(taskId), task.session);
-    }
+    this.placedSessions.placedReopened(taskId);
   }
 
-  /**
-   * The model a conversation opening again on `machine` - after that
-   * computer restarted, or a turn ended that an open found running there -
-   * asks for, when the one it had left every level: routed again among
-   * that computer's models, with the move recorded only once a
-   * conversation opened on it (`TaskMoves.routeAgainIfLeft`), "wait" when
-   * none can take it and "stale" when the task is no longer that
-   * computer's. Undefined keeps the one it opened with.
-   */
   reopenModel(
     taskId: string,
     machine: string,
     attach: boolean,
   ): ReturnType<NonNullable<PlacedHost["reopenModel"]>> {
-    // A part's named model now at premium without its program's ask opens no new conversation.
-    if (premiumWaitServed(this.options, taskId)) return Promise.resolve("wait");
-    // Answered at once when nothing can have left, so a reopen that keeps
-    // its model sends its open as soon as it would have without routing.
-    if (!this.moves.mayRouteAgain(taskId)) return undefined;
-    return this.moves.routeAgainIfLeft(taskId, { machine, attach }).then((routed) => {
-      if (!routed || routed === "wait" || routed === "stale") return routed;
-      return {
-        model: routed.model,
-        ...(routed.binding ? { accountId: routed.binding } : {}),
-        thinking: { level: routed.thinkingLevel, ...(routed.quick ? { quick: true } : {}) },
-        commit: routed.commit,
-        passOver: routed.passOver,
-      };
-    });
+    return this.placedSessions.reopenModel(taskId, machine, attach);
   }
 
-  /**
-   * A task's conversation did not open again on its computer in the
-   * session this crewmate holds (`PlacedHost.letGo`): the crewmate lets it
-   * go, so its next turn opens a new one by the ordinary resume, once a
-   * turn it was in has ended.
-   */
   placedLetGo(taskId: string, held?: TaskRuntime, now?: boolean): void {
-    const task = this.tasks.get(taskId);
-    if (!task || task.turn.closing || (held && task !== held)) return;
-    // A turn still out ends first through its own end - taken, failed or
-    // given back to the lane - so none of its rows is lost with the session;
-    // it goes as that turn ends, before words given back start another on it.
-    // Asked to go only now, it stays held instead.
-    if (task.turn.busy) {
-      if (!now) this.turns.atTurnOver(task, () => this.placedLetGo(taskId, task));
-      return;
-    }
-    this.sessions.releaseSession(task);
-    this.tasks.delete(taskId);
-    this.facts.broadcastCrewCounts();
-    // Words its turn gave back unspent go to the conversation the task opens next.
-    void this.watch.sweepTaskLane(taskId, this.now());
+    this.placedSessions.placedLetGo(taskId, held, now);
   }
 
-  /**
-   * How the task's open conversation's served text names the app's tools
-   * (`TaskRuntime.appToolWords`), which its computer's answers to its tool
-   * calls speak in too; tools while none is open.
-   */
   appToolWordsOf(taskId: string): AppToolWordsMode {
-    return this.tasks.get(taskId)?.appToolWords ?? "tools";
+    return this.placedSessions.appToolWordsOf(taskId);
   }
 
-  /**
-   * The tool names this task's crewmate binds now. Read at a reopen, so a
-   * computer that restarted on a newer contract is given a version-gated
-   * tool the conversation opened without.
-   */
   toolsNow(taskId: string): readonly string[] | undefined {
-    const task = this.tasks.get(taskId);
-    if (!task) return undefined;
-    const personal = this.facts.isPersonalTask(taskId) ? this.options.personal : undefined;
-    return bindTools(crewmateToolsFor(), this.toolHooks.crewmateHooks(task, personal)).map(
-      (tool) => tool.name,
-    );
+    return this.placedSessions.toolsNow(taskId);
   }
 
-  /**
-   * A closed task's work came home from the computer that ran it
-   * (`PlacedCopies.retire`): the ready sweep starts any task that waited to
-   * branch from it (`heldForSourceHome`).
-   */
   placedWorkHome(): void {
-    void this.watch.sweepGates(this.now());
+    this.placedSessions.placedWorkHome();
   }
 
-  /**
-   * These tasks' computer is in reach again and caught up: what waited on
-   * their lanes goes now, and a start that waited for it may start.
-   */
   placedCaughtUp(taskIds: readonly string[]): void {
-    // An open settling after the home quit: the task record may be closed already.
-    if (this.disposed) return;
-    for (const taskId of taskIds) {
-      if (this.options.tasks.get(taskId)?.status !== "active") continue;
-      // Rows a restart here left in flight that no turn there took: the
-      // computer never started them, so they go again.
-      const holding = new Set(this.tasks.get(taskId)?.turn.rows ?? []);
-      const stranded = this.options.inbox
-        .inFlight(taskId)
-        .filter((row) => !holding.has(row.id))
-        .map((row) => row.id);
-      this.options.inbox.reparkUndelivered(stranded);
-      void this.watch.sweepTaskLane(taskId, this.now());
-    }
-    void this.watch.sweepGates(this.now());
-    this.facts.broadcastCrewCounts();
+    this.placedSessions.placedCaughtUp(taskIds);
   }
 
-  /** One task's conversation finished opening while its computer is caught up (`PlacedHost.settled`). */
   placedSettled(taskId: string): void {
-    if (this.disposed || this.options.tasks.get(taskId)?.status !== "active") return;
-    void this.watch.sweepTaskLane(taskId, this.now());
+    this.placedSessions.placedSettled(taskId);
   }
 
   /** Resume work paused by a typed askpass/auth refusal once that host's sign-in is ready. */

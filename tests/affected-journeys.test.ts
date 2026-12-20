@@ -1208,6 +1208,22 @@ describe("complete journey selection", () => {
       ]);
   });
 
+  // The supervisor split keeps its host-card journey coverage, including the batch-only case.
+  it("keeps the supervisor's host-card journeys for edits to the placed session owner alone", () => {
+    const changed = ["src/core/orchestrator/placedCrewSessions.ts"];
+    const reached = select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead });
+    const branch = requested(reached);
+    expect([...branch.keys()]).toEqual(
+      expect.arrayContaining([
+        "tests/e2e/secret-ask.spec.ts",
+        "tests/e2e/secret-bring.spec.ts",
+        "tests/e2e/devices-work-setup.spec.ts",
+      ]),
+    );
+    expect(reached.has("tests/e2e/card-leave.spec.ts")).toBe(true);
+    expect(branch.has("tests/e2e/card-leave.spec.ts")).toBe(false);
+  });
+
   // The weekly audit of Nov 30 to Dec 7 (INF-10224, the captain's choice "Five
   // journey request rows for flows no import reaches"): each journey broke in
   // the swept batch on the file named here, and no request had run it.
