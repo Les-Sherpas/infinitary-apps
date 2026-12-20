@@ -4618,6 +4618,8 @@
 "secretsPcNotSetUp" = "この PC はシークレットの使用を承認しません。設定するには、設定、デバイスでこの PC の行にある「シークレットの使用を承認」をオンにし、%1$@で確認してください。";
 "secretsPcSaveOnHome" = "%1$@で決定を保存してください。この PC で許可できるのは今回のみです。";
 "secretsPcSaveOnHomeTask" = "%1$@で決定を保存してください。この PC で許可できるのは今回のみか、このタスクでの許可です。";
+"secretsRecoveryNoWindow" = "Infinitary のウインドウが閉じているため、ファイル選択画面が開きませんでした。ウインドウを開いてから、もう一度お試しください。何も変更されていません。";
+"secretsRecoveryOldWindow" = "Infinitary のウインドウが古いバージョンのため、これらのファイル選択画面を開けません。Infinitary を終了して開き直してから、もう一度お試しください。何も変更されていません。";
 "secretsRowsAllow" = "許可";
 "secretsRowsAlways" = "チェックした各実行そのもの。どのタスクからでも、設定で削除するまで";
 "secretsRowsAskedBy" = "タスク: %1$@";

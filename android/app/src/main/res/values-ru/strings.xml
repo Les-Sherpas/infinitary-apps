@@ -5827,6 +5827,8 @@
     <string name="secretsPcNotSetUp">Этот ПК не одобряет использование секретов. Чтобы настроить это, включите «Одобряет использование секретов» в его строке в разделе Настройки → Устройства, а затем подтвердите на %1$s.</string>
     <string name="secretsPcSaveOnHome">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз.</string>
     <string name="secretsPcSaveOnHomeTask">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз или для этой задачи.</string>
+    <string name="secretsRecoveryNoWindow">Окно выбора файлов не открылось, потому что окно Infinitary закрыто. Откройте его и попробуйте снова. Ничего не изменилось.</string>
+    <string name="secretsRecoveryOldWindow">Окно Infinitary от более старой версии и не может открыть эти окна выбора файлов. Закройте Infinitary, откройте его снова и попробуйте ещё раз. Ничего не изменилось.</string>
     <string name="secretsRowsAllow">Разрешить</string>
     <string name="secretsRowsAlways">Именно каждый отмеченный запуск из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsRowsAskedBy">Задача: %1$s</string>

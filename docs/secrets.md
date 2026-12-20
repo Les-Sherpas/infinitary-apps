@@ -176,6 +176,7 @@ The Keychain trusts the app that created an item by its signature, so a release 
 The login keychain's lock is kept per session, so the store is unlocked only for a run in the account's logged-in session, where the log in unlocked it.
 `start-at-boot` starts the run there, as a login agent, at boot too once the Mac logs the account in automatically ([run](run.md), "Starting at boot").
 Where an installed Mac app's window starts that same run through that agent and opens beside it ([run](run.md), "The window starts it"), Secrets, their confirmations and the Unlock dialog come from the run, in the logged-in session; where the window runs its first mate itself, as when the command cannot start or after Start it here, they come from the window's own process.
+The recovery files' pickers alone come from the window in both cases, since a run has no window to show them over ("Recovery boundary").
 A run outside that session, such as one typed over a remote connection or a system job an earlier version set up, reads Secrets as locked, never lost, even after the account logs in at the Mac.
 Unlock cannot help it: the window opened beside it asks the run's own process, which cannot show either dialog ([run](run.md), "The window opened beside it").
 On Linux it composes the Secret Service custody, polkit and the custody's own unlock.
@@ -1046,6 +1047,10 @@ It refuses damaged or unreadable entries instead of silently making an incomplet
 The private native writer in `src/main/host/secretRecoveryFiles.ts` creates the two chosen files exclusively with private permissions, syncs their contents and directories, and never overwrites an existing archive or key.
 A partial save leaves its newly created files in place and reports that the pair is incomplete; two destinations cannot commit atomically.
 Native file dialogs choose both destinations or source files without sending their paths or contents through renderer, task or general IPC channels.
+Where the window runs its first mate itself, its own dialogs open over it (`createSecretRecoveryDialogs`, `src/main/host/secretRecoveryDialogs.ts`).
+Where a command runs the first mate and the window opens beside it ([run](run.md), "What only a window can do"), the run has no window to show them over, so it asks the window's program on that window's own connection (the `secrets-recovery` ask of `inf:own-window:ask`, `window-secret-recovery.md`).
+The window's program shows the same dialogs over its window and answers with the two chosen paths only; the run then writes or reads those files through its own private file owner, so no archive or key bytes cross.
+With no window open, Settings says to open Infinitary's window and try again, and a window from before that ask says to quit Infinitary and open it again; neither opens a picker or changes anything.
 The reader accepts only regular files and an exact-length recovery key, refuses final symbolic links, and never prints a parse error containing archived data.
 Settings → Secrets → Access, history & recovery → Backup and restore explains separate key storage, replacement of values, reset permissions, retained history and incomplete or unknown outcomes.
 The Settings controller runs Backup, Restore and Start over, and takes a copy's sealed values, through `SecretsRecovery` (`settingsRecovery.ts`), one at a time.

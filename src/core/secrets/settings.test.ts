@@ -1,6 +1,7 @@
 import { realpathSync } from "node:fs";
 import { cp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import { secretName } from "@shared/secretNames";
 import {
   decisionWords,
@@ -216,6 +217,25 @@ describe("trusted Secrets settings", () => {
     expect(cancelled.message).toBe(SECRETS_RECOVERY_WORDS.cancelled);
     expect(cancelled.entries).toEqual(original.entries);
     expect(cancelled.home).toBe(original.home);
+  });
+
+  // Outside issue #2132: beside a command the pickers are the window's, so with no window,
+  // or one from before it could show them, Settings says so rather than "No recovery files selected".
+  it("says to open the window when no picker could open, and changes nothing", async () => {
+    const f = fixture();
+    const settings = f.make(true, {
+      chooseSave: async () => "no-window",
+      chooseRestore: async () => "old-window",
+    });
+    await settings.put(INPUT);
+    const original = await settings.view();
+    expect((await settings.action({ kind: "backup-recovery" })).message).toBe(
+      m.secretsRecoveryNoWindow(),
+    );
+    const restore = await settings.action({ kind: "restore-recovery" });
+    expect(restore.message).toBe(m.secretsRecoveryOldWindow());
+    expect(restore.entries).toEqual(original.entries);
+    expect(restore.home).toBe(original.home);
   });
 
   it("Start over turns a removed data folder's leftover custody into an empty list the captain can add to", async () => {

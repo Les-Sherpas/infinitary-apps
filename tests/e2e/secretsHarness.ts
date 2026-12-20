@@ -162,6 +162,7 @@ export async function secretsEntry(
         import { disposableCustody, standInKeyring } from './tests/helpers/disposableCustody';
         import { httpSecretBroker } from './src/core/secrets/httpBroker';
         import { readSecretRecoveryFiles, saveSecretRecoveryFiles } from './src/main/host/secretRecoveryFiles';
+        import { createSecretRecoveryDialogs } from './src/main/host/secretRecoveryDialogs';
         // Taken before the app answers any request, so every Playwright call
         // into this process reads this computer's own window, never the
         // paired window whose request it interrupted (docs/e2e-contracts.md,
@@ -191,7 +192,9 @@ export async function secretsEntry(
             custody: fixture.custody,
             recovery: {
               chooseSave: async () => fixture.recovery.cancel ? undefined : files => saveSecretRecoveryFiles(fixture.recovery, files),
-              chooseRestore: async () => fixture.recovery.cancel ? undefined : readSecretRecoveryFiles(fixture.recovery)
+              chooseRestore: async () => fixture.recovery.cancel ? undefined : readSecretRecoveryFiles(fixture.recovery),
+              // The real private file owner for paths the window beside a run chose (docs/secrets.md, "Recovery boundary").
+              atPaths: createSecretRecoveryDialogs().atPaths
             },
             authentication: {
               available: async () => fixture.canConfirm,

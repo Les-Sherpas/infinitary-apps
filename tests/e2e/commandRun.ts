@@ -40,16 +40,18 @@ export async function runEnv(userDataDir: string, extra: Record<string, string> 
 /**
  * `<app> <switches> run <args>` as its starter runs it: what it says, and its end. `switches` are
  * Chromium's, which go before `run`, as the Linux user service's `--ozone-platform=x11` does.
+ * `entry` stands in for the built app, such as `secretsEntry({ run: true })`'s disposable Secrets.
  */
-export function run(env: Record<string, string>, args: string[] = [], switches: string[] = []) {
-  const child = spawn(
-    electronPath as unknown as string,
-    [builtAppDir(), ...switches, "run", ...args],
-    {
-      env,
-      cwd: scratchDir("infinitary-run-command-cwd-"),
-    },
-  );
+export function run(
+  env: Record<string, string>,
+  args: string[] = [],
+  switches: string[] = [],
+  entry = builtAppDir(),
+) {
+  const child = spawn(electronPath as unknown as string, [entry, ...switches, "run", ...args], {
+    env,
+    cwd: scratchDir("infinitary-run-command-cwd-"),
+  });
   children.push(child);
   let out = "";
   let error = "";

@@ -263,6 +263,24 @@ describe("the window beside a command's first mate", () => {
     await expect
       .poll(() => command.there.answers.at(-1))
       .toEqual(["ask-2", { kind: "choose-files", paths: ["/home/kai/report.pdf"] }]);
+    // Outside issue #2132: a Secrets backup's pickers are this window's, and only their paths go back.
+    command.run.core.events.emit("inf:own-window:ask", {
+      id: "ask-3",
+      ask: { kind: "secrets-recovery", step: "save" },
+    });
+    await expect
+      .poll(() => command.there.answers.at(-1))
+      .toEqual([
+        "ask-3",
+        {
+          kind: "secrets-recovery",
+          paths: {
+            archive: "/home/kai/Secrets.infinitary-recovery",
+            key: "/media/kai/USB/Secrets.infinitary-recovery-key",
+          },
+        },
+      ]);
+    expect(at.program.recoverySteps).toEqual(["save"]);
     expect(
       at.pushes.filter(
         (push) => push.channel === "inf:own-window:ask" || push.channel === "inf:presence:dock",
