@@ -2343,7 +2343,8 @@ The button's effect is `open` on `devices` with `make` (`link`, `command` or `us
 A phone's link rides the optional `phone` field rather than a new `make`, so a view from before ignores it and opens Settings -> Devices with nothing made.
 The address, move and copy cards carry `item: <id>` instead, which only chooses that computer's row: its Change address, Runs your first mate and Can run your first mate stay the captain's clicks, as does Keep this one on the two first mates' question.
 The GitHub sign-in card opens Settings -> Integrations with that computer's sign-in started (`forgeSignInOn`), as its row's own Sign in does.
-A controlling window opens the same Settings section, unless the pairing lacks support for that control. In that case it leaves the card up and says where to choose instead (`docs/view.md`, "Card buttons that open Settings").
+A controlling window opens the same Settings section, unless the pairing lacks support for that control.
+In that case it leaves the card up and says where to choose instead (`docs/view.md`, "Card buttons that open Settings").
 A value a line does not read, such as an address that is not one, is refused as `app_change`'s answer, and no card is offered for it; so is updating a computer out of reach, whose version the home cannot tell, or one on this Mac's version already.
 `app_state` carries each computer's `otherVersion`, so the first mate can say which run another version.
 A computer that runs work out of reach is not removed on arrival: its question opens instead, so the captain chooses whether to wait for it.

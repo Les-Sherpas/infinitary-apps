@@ -13,7 +13,7 @@ source:
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#choose-what-a-computer-can-do":
-    "43c4df03c159b3ad"
+    "d74e9ce99a500953"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
@@ -27,13 +27,13 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "5a33c6740f8ffcfa"
+    "188a85733ee5ef57"
   "#keep-a-copy-on-another-computer":
-    "99f32f246ccf2f87"
+    "87e63937a6f9bfe4"
   "#take-over":
     "aa03ed3a1d83433d"
   "#if-the-lost-computer-comes-back":
-    "9fb9c31ba707d999"
+    "04a3bbb183ecce2e"
   "#how-computers-find-each-other":
     "ad34814b06cb5570"
   "#reach-your-first-mate-at-another-address":
