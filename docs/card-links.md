@@ -222,6 +222,7 @@ Remove deletes a note and its replies from the page and the app.
 The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the first mate's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
 The phone asks the same channels a window on another computer does and holds no key: the first mate's computer builds the preview, seals the copy, talks to the share service and reads what came in.
 The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/Infinitary/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
+Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.
 Create link then opens the phone's own share sheet with the link's address; opening a link inside the apps is not offered.
 A shared card's body runs the author's vote drawing in the phone's card frame as on the Mac (`phoneCard.votes`), and From the link offers the same votes, notes, Use in my reply and Remove.
 
