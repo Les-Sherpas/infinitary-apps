@@ -818,6 +818,7 @@ Paste a new link to come back."
 
 Returning to its own first launch starts this Mac's core in place when this process never ran it - the app started as a view.
 A core already stopped in this process (the app joined in this run) is never started twice: the app starts again in a new process instead, and an isolated run (e2e) quits so its driver starts it.
+A window opened beside a command starts again in a new process too, since its browser profile is not the data folder: that launch starts the command again, as any launch does (`docs/run.md`, "The window starts it").
 The first-launch gate stays derived (`docs/first-launch.md`); the line only says what happened.
 
 ## Tests

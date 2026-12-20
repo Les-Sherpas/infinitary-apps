@@ -63,7 +63,8 @@ const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
  * it always has: the core stops and the window starts over as the other
  * Mac's. Leaving the last first mate, or being removed there, switches back:
  * the core starts - once per process, so a second start means relaunching
- * the app.
+ * the app, as a window opened beside a command does, since its own profile
+ * is not the data folder.
  */
 export class Shell {
   readonly preferences = new SwitchablePreferences();
