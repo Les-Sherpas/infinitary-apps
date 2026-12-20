@@ -5,7 +5,7 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
     "ea93e138e9c5a831"
   "#turn-it-on":
@@ -60,7 +60,7 @@ Chọn một tự động hóa để đọc hoặc thay đổi nó.
 5. Dưới **Yêu cầu gửi thuyền phó**, viết yêu cầu.
 6. Chọn **Lưu bản nháp** để giữ lại cho sau, hoặc **Bật…** để kiểm tra và bật nó.
 
-**Xem trước** hiện ba thời điểm chạy tiếp theo, và yêu cầu đúng như thuyền phó sẽ nhận được.
+**Xem trước** hiện ba thời điểm chạy tiếp theo, và yêu cầu đúng như thuyền phó sẽ nhận được. Với tự động hóa dùng **Câu trả lời của nó thay đổi**, **Đọc một lần** trong **Xem trước** đọc một lần và hiện 10 dòng đầu của câu trả lời cùng tổng số dòng; không lưu gì cả.
 Không có gì được gửi đi.
 
 ## Khi nào nó chạy {#when-it-runs}

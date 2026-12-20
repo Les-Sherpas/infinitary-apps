@@ -5,7 +5,7 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
     "ea93e138e9c5a831"
   "#turn-it-on":
@@ -60,7 +60,7 @@ Elige una automatización para leerla o cambiarla.
 5. En **Dile a tu primer oficial**, escribe la indicación.
 6. Elige **Guardar borrador** para guardarla para más adelante, o **Activar…** para revisarla y activarla.
 
-**Vista previa** muestra las próximas tres veces que se ejecutará, y la indicación tal como la recibirá tu primer oficial.
+**Vista previa** muestra las próximas tres veces que se ejecutará, y la indicación tal como la recibirá tu primer oficial. En una automatización con **Su respuesta cambia**, **Leer una vez** en **Vista previa** hace su lectura una vez y muestra las primeras 10 líneas de la respuesta y cuántas hay; no guarda nada.
 No se envía nada.
 
 ## Cuándo se ejecuta {#when-it-runs}

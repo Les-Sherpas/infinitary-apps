@@ -5,7 +5,7 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
     "ea93e138e9c5a831"
   "#turn-it-on":
@@ -60,7 +60,7 @@ Wähl eine Automatisierung aus, um sie zu lesen oder zu ändern.
 5. Schreib unter **Sag deinem ersten Offizier** die Nachricht.
 6. Wähl **Entwurf speichern**, um sie für später aufzuheben, oder **Einschalten …**, um sie zu prüfen und einzuschalten.
 
-**Vorschau** zeigt die nächsten drei Zeitpunkte, zu denen sie läuft, und die Nachricht, wie dein erster Offizier sie bekommt.
+**Vorschau** zeigt die nächsten drei Zeitpunkte, zu denen sie läuft, und die Nachricht, wie dein erster Offizier sie bekommt. Bei einer Automatisierung auf **Die Antwort ändert sich** liest **Einmal lesen** unter **Vorschau** einmal und zeigt die ersten 10 Zeilen der Antwort und wie viele es sind; gespeichert wird nichts.
 Es wird nichts gesendet.
 
 ## Wann sie läuft {#when-it-runs}

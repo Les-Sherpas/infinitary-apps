@@ -33,7 +33,7 @@ Pick an automation to read or change it.
 5. Under **Tell your first mate**, write the prompt.
 6. Choose **Save draft** to keep it for later, or **Turn on…** to check it and turn it on.
 
-**Preview** shows the next three times it will run, and the prompt as your first mate will get it.
+**Preview** shows the next three times it will run, and the prompt as your first mate will get it. For an automation on **Its answer changes**, **Read it once** under **Preview** makes its read one time and shows the first 10 lines of the answer and how many there are; it saves nothing.
 Nothing is sent.
 
 ## When it runs

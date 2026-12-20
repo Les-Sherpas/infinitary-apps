@@ -5,7 +5,7 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
     "ea93e138e9c5a831"
   "#turn-it-on":
@@ -60,7 +60,7 @@ Choisissez une automatisation pour la lire ou la modifier.
 5. Sous **Dites à votre second**, écrivez la consigne.
 6. Choisissez **Enregistrer le brouillon** pour la garder pour plus tard, ou **Activer…** pour la vérifier et la mettre en marche.
 
-**Aperçu** affiche les trois prochaines exécutions, et la consigne telle que votre second la recevra.
+**Aperçu** affiche les trois prochaines exécutions, et la consigne telle que votre second la recevra. Pour une automatisation sur **Sa réponse change**, **Lire une fois** sous **Aperçu** fait sa lecture une seule fois et montre les 10 premières lignes de la réponse et leur nombre total ; rien n’est enregistré.
 Rien n’est envoyé.
 
 ## Quand elle s’exécute {#when-it-runs}

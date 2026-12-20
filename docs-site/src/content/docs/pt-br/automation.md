@@ -5,7 +5,7 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
     "ea93e138e9c5a831"
   "#turn-it-on":
@@ -60,7 +60,7 @@ Escolha uma automação para lê-la ou mudá-la.
 5. Em **Diga ao seu imediato**, escreva o pedido.
 6. Escolha **Salvar rascunho** para guardá-la para depois, ou **Ativar…** para verificá-la e ligá-la.
 
-**Prévia** mostra os próximos três horários em que ela vai rodar, e o pedido do jeito que o seu imediato vai recebê-lo.
+**Prévia** mostra os próximos três horários em que ela vai rodar, e o pedido do jeito que o seu imediato vai recebê-lo. Numa automação em **A resposta muda**, **Ler uma vez** em **Prévia** faz a leitura uma vez e mostra as primeiras 10 linhas da resposta e quantas são; nada é salvo.
 Nada é enviado.
 
 ## Quando ela roda {#when-it-runs}
