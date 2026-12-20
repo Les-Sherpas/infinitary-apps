@@ -161,8 +161,9 @@ export class WaitOwners {
     const graph = this.host.tasks.graph;
     const waits = graph.waitingOn(record.id);
     const live = waits.filter((waited) => !TaskService.isClosed(waited));
-    if (record.status === "open" ? waits.length > 0 : live.length > 0)
-      return { kind: "task", head: chainHead(graph, record) ?? waits[0] };
+    const first = waits[0];
+    if (first && (record.status === "open" || live.length > 0))
+      return { kind: "task", head: chainHead(graph, record) ?? first };
     // The ladder gates started work on every decision card about it
     // (`IdleLadder.syncCaptainGate`), the host's own next-move and last-part
     // cards included; those are the question this reading decides, so a gate

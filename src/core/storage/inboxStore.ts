@@ -628,6 +628,7 @@ export class InboxStore {
   wokenTimes(ref: string, once: string): { once: string; at: number }[] {
     const rows = this.db
       .prepare(
+        // i18n-exempt: SQL, never shown to a person
         "SELECT once_key, at FROM inbox_once WHERE ref = ? AND (once_key = ? OR substr(once_key, 1, length(?)) = ?) ORDER BY at, once_key",
       )
       .all(ref, once, `${once}:again:`, `${once}:again:`) as { once_key: string; at: number }[];
