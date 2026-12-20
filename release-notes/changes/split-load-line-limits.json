@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-load-line-limits",
+      "reason": "Internal: the heavy-run line's named limits and claim shapes moved out of loadLine.ts into loadLineLimits.ts to keep the file under the size warning; nothing a person sees changes."
+    }
+  ]
+}

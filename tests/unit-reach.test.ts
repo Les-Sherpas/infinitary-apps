@@ -485,6 +485,12 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/crewSessionPlacement.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
+    // The heavy-run line's limits are read by loadLine.ts alone, which many tests import.
+    [
+      "src/core/placed/loadLine.ts",
+      "src/core/placed/loadLineLimits.ts",
+      "src/core/placed/loadLine.test.ts",
+    ],
     // It pins the tests a change selects, which the split owners' rows help decide.
     [
       "scripts/unit-reach-links.ts",
