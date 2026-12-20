@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -269,6 +271,12 @@ Haz clic o toca **Copiar**, o llega a él con Tab y pulsa Intro, y todo el recua
 El botón muestra **Copiado** un momento.
 No se envía nada: pegas el texto donde lo quieras.
 **Copiar** funciona igual en tu computadora, en una ventana de otra computadora, en tu iPhone, iPad y teléfono Android, y en una tarjeta pasada.
+
+## Compartir una tarjeta {#sharing-a-card}
+
+Elige **Compartir…** en el menú **⋯** de la tarjeta, o presiona ⇧⌘S (Ctrl+Shift+S en Linux y Windows), para enviar la tarjeta como una página web que cualquiera con el enlace puede leer, en la que puede votar y dejar notas.
+Una tarjeta compartida muestra cuántos votos y notas llegaron, justo antes de su menú **⋯**.
+Consulta [Compartir una tarjeta como enlace](/es/share-a-card/).
 
 ## Tarjetas de fusión {#merge-cards}
 

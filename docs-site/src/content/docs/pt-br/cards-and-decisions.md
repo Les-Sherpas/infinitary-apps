@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -269,6 +271,12 @@ Clique ou toque em **Copiar**, ou chegue até ele com Tab e pressione Enter, e a
 O botão mostra **Copiado** por um momento.
 Nada é enviado: você cola o texto onde quiser.
 **Copiar** funciona do mesmo jeito no seu computador, em uma janela de outro computador, no seu iPhone, iPad e celular Android, e em um cartão anterior.
+
+## Compartilhar um cartão {#sharing-a-card}
+
+Escolha **Compartilhar…** no menu **⋯** do cartão, ou pressione ⇧⌘S (Ctrl+Shift+S no Linux e no Windows), para enviar o cartão como uma página web que qualquer pessoa com o link pode ler, votar e comentar com notas.
+Um cartão compartilhado mostra quantos votos e notas chegaram, logo antes do menu **⋯** dele.
+Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
 
 ## Cartões de mesclagem {#merge-cards}
 

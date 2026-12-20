@@ -227,6 +227,12 @@ The button reads **Copied** for a moment.
 Nothing is sent: you paste the text where you want it.
 **Copy** works the same on your computer, in a window on another computer, on your iPhone, iPad and Android phone, and on a past card.
 
+## Sharing a card
+
+Pick **Share…** in the card's **⋯** menu, or press ⇧⌘S (Ctrl+Shift+S on Linux and Windows), to send the card as a web page that anyone with the link can read, vote on and leave notes on.
+A shared card shows how many votes and notes came in, just before its **⋯** menu.
+See [Share a card as a link](/share-a-card/).
+
 ## Merge cards
 
 When a change is ready, its crewmate brings a merge card.

@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -270,6 +272,12 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
 按鈕會短暫顯示**已複製**。
 不會傳送任何內容：你把文字貼到需要的地方即可。
 **拷貝**在你的電腦上、另一台電腦的視窗裡、iPhone、iPad 和 Android 手機上，以及過去的卡片裡都一樣可用。
+
+## 分享卡片 {#sharing-a-card}
+
+在卡片的 **⋯** 選單中選擇 **分享…**，或按 ⇧⌘S（Linux 和 Windows 上是 Ctrl+Shift+S），就能把卡片當成網頁送出，拿到連結的任何人都能閱讀、投票和留下筆記。
+分享過的卡片會在它的 **⋯** 選單前顯示收到了多少票和多少則筆記。
+請看 [以連結分享卡片](/zh-hant/share-a-card/)。
 
 ## 合併卡片 {#merge-cards}
 
