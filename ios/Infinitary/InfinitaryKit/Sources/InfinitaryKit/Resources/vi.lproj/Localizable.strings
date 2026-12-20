@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "Chỉ lần này";
 "secretsAllowTask" = "Cho phép trong tác vụ này";
 "secretsApprovalAllowed" = "Đã cho phép. Các bí mật của lần chạy này giờ là “Luôn cho phép”.";
-"secretsApprovalAlways" = "Đặt mọi bí mật ở đây thành “Luôn cho phép”: mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi tắt trong Cài đặt";
+"secretsApprovalAlways" = "Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt";
+"secretsApprovalAlwaysCap" = "“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.";
 "secretsApprovalAskedApp" = "Do chính Infinitary yêu cầu, không phải từ một tác vụ.";
 "secretsApprovalCannotConfirm" = "Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Trên Linux, gói .deb hoặc .rpm sẽ cài đặt phần xác nhận này; tệp AppImage thì không thể.";
 "secretsApprovalCannotConfirmNoPassword" = "Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "%2$@ trên %1$@ có thể dùng mục này cho “%3$@”";
 "settingsSecretsAlwaysConfirm" = "Đặt %1$@ thành “Luôn cho phép”, để mọi chương trình mà thủy thủ đoàn chạy đều có thể dùng nó mà không hỏi bạn.";
 "settingsSecretsAlwaysLabel" = "Quyền dùng của thủy thủ đoàn";
-"settingsSecretsAlwaysNote" = "“Luôn cho phép” cho phép mọi chương trình mà thủy thủ đoàn chạy, trong mọi tác vụ trên mọi máy tính của bạn, dùng nó mà không cần thẻ. Hãy đặt hạn mức chi tiêu cho nó tại nhà cung cấp.";
+"settingsSecretsAlwaysNote" = "Mọi chương trình thủy thủ đoàn của bạn chạy đều có thể dùng khóa này, trên mọi máy tính của bạn, mà không cần thẻ. Bên nhận nó có thể giữ lại hoặc gửi đi. Chỉ chọn điều này cho khóa có hạn mức chi tiêu tại nhà cung cấp.";
 "settingsSecretsAlwaysOffAnswer" = "Hỏi mỗi lần";
 "settingsSecretsAlwaysOffBody" = "Mỗi lần dùng sẽ hiện lại thẻ của nó, và không có gì chạy cho đến khi bạn cho phép.";
 "settingsSecretsAlwaysOffConfirm" = "Đặt %1$@ để hỏi bạn trước mỗi lần dùng.";

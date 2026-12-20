@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "Nur dieses Mal";
 "secretsAllowTask" = "Für diese Aufgabe erlauben";
 "secretsApprovalAllowed" = "Erlaubt. Die Geheimnisse dieses Laufs sind jetzt „Immer erlaubt“.";
-"secretsApprovalAlways" = "Setzt jedes Geheimnis hier auf „Immer erlaubt“: jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest";
+"secretsApprovalAlways" = "Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest";
+"secretsApprovalAlwaysCap" = "„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.";
 "secretsApprovalAskedApp" = "Von Infinitary selbst erbeten, nicht von einer Aufgabe.";
 "secretsApprovalCannotConfirm" = "Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Unter Linux installiert das .deb- oder .rpm-Paket diese Bestätigung; ein AppImage kann das nicht.";
 "secretsApprovalCannotConfirmNoPassword" = "Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Dein Windows-Konto hat kein Passwort: Lege eines unter Windows-Einstellungen, Konten, Anmeldeoptionen fest.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "%2$@ auf %1$@ darf es für „%3$@“ nutzen";
 "settingsSecretsAlwaysConfirm" = "%1$@ auf „Immer erlaubt“ setzen, damit jedes Programm, das die Crew ausführt, es nutzen kann, ohne dich zu fragen.";
 "settingsSecretsAlwaysLabel" = "Nutzung durch die Crew";
-"settingsSecretsAlwaysNote" = "„Immer erlaubt“ lässt jedes Programm, das die Crew ausführt, es in jeder Aufgabe auf jedem deiner Computer ohne Karte nutzen. Leg bei seinem Anbieter ein Ausgabenlimit dafür fest.";
+"settingsSecretsAlwaysNote" = "Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.";
 "settingsSecretsAlwaysOffAnswer" = "Jedes Mal fragen";
 "settingsSecretsAlwaysOffBody" = "Jede Nutzung zeigt wieder ihre Karte, und nichts läuft, bis du es erlaubst.";
 "settingsSecretsAlwaysOffConfirm" = "%1$@ so einstellen, dass es dich vor jeder Nutzung fragt.";

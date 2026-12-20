@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "b85801f19203edf0"
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -174,7 +174,7 @@ Aqui você pode **Remover** uma: seu computador pede que você confirme, e a tri
 Cada segredo fica em **Pergunta a você**, como começa, ou em **Sempre permitida**.
 Um segredo em **Sempre permitida** é usado sem cartão por qualquer programa que sua tripulação rode, em qualquer tarefa, em qualquer um dos seus computadores.
 Serve para uma chave cujo provedor limita o quanto ela pode gastar, como uma chave de API com limite de uso, em que aprovar cada uso só atrasa você.
-Defina um limite de gastos para ela no provedor.
+O que a recebe pode guardá-la ou enviá-la, então escolha isto só para uma chave com limite de gastos no provedor.
 
 Abra a linha do segredo em Ajustes → **Segredos** e pressione **Pergunta a você** para mudar para **Sempre permitida**; seu computador pede que você confirme.
 A linha passa a mostrar “Sempre permitida” antes do último uso.

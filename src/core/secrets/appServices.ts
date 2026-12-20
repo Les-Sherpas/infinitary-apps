@@ -145,7 +145,7 @@ export class SecretAppServices {
         this.ending.delete(receipt.request);
       }
     }
-    // Always allow saves its rule once the use has begun: the consumer's next use waits for it.
+    // Always allow sets its secrets once the use has begun: the consumer's next use waits for that save.
     await this.host.deciding.get(`use-${final.request}`);
     if (final.state !== "completed") return { state: final.state };
     return { state: "completed", result: owner.protected.takeBrokerResult(final.request) };

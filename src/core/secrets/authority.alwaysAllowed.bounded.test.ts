@@ -14,7 +14,7 @@ import { RootKeys, sha256 } from "./custody";
  * covered by an earlier exact-run Allow, and no saved Never covers any of its
  * keys; an administrator's policy that turns the setting off leaves only the
  * exact-run decisions; the use is named as allowed by the setting only when
- * the setting is why it runs.
+ * every key it names passes by the setting.
  *
  * Bound: every key state below (a Never on no run, this run or any run; an Ask
  * on no run, this run, any run or another run; an Allow on no run, this run or
@@ -132,7 +132,9 @@ describe("Always allowed in the saved decisions' order", () => {
         const label = `${use.map((state) => state.ref).join(" + ")} ${standing ? "" : "(policy off)"}`;
         expect(evaluation.effect, label).toBe(effect);
         expect(evaluation.allowedBy, label).toBe(
-          effect === "allow" && answers.includes("setting") ? "setting" : undefined,
+          effect === "allow" && answers.every((answer) => answer === "setting")
+            ? "setting"
+            : undefined,
         );
         cases += 1;
       }

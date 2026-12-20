@@ -139,7 +139,7 @@ Here you can **Remove** one: your computer asks you to confirm, and the crew ask
 Each secret is at **Asks you**, as it starts, or **Always allowed**.
 A secret at **Always allowed** is used with no card by any program your crew runs, in any task, on any of your computers.
 It suits a key whose provider caps what it can spend, such as an API key with a usage limit, where approving each use only slows you down.
-Keep a spending cap on it with its provider.
+What receives it can keep or send it, so choose this only for a key with a spending cap at its provider.
 
 Open the secret's row in Settings → **Secrets** and press **Asks you** to switch it to **Always allowed**; your computer asks you to confirm.
 Its row then reads "Always allowed" before its last use.

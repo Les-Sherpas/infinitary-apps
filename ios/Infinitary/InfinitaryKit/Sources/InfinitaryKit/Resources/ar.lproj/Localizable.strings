@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "هذه المرة فقط";
 "secretsAllowTask" = "السماح لهذه المهمة";
 "secretsApprovalAllowed" = "تم السماح. صارت أسرار هذا التشغيل الآن «مسموح دائمًا».";
-"secretsApprovalAlways" = "يضبط كل سر هنا على «مسموح دائمًا»: أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات";
+"secretsApprovalAlways" = "أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات";
+"secretsApprovalAlwaysCap" = "يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.";
 "secretsApprovalAskedApp" = "طلبه Infinitary نفسه، لا مهمة.";
 "secretsApprovalCannotConfirm" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. على Linux، تثبّت حزمة ‎.deb أو ‎.rpm هذا التأكيد، ولا تستطيع AppImage ذلك.";
 "secretsApprovalCannotConfirmNoPassword" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "يمكن لـ %2$@ على %1$@ استخدامه في «%3$@»";
 "settingsSecretsAlwaysConfirm" = "ضبط %1$@ على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.";
 "settingsSecretsAlwaysLabel" = "استخدام الطاقم";
-"settingsSecretsAlwaysNote" = "يتيح «مسموح دائمًا» لأي برنامج يشغّله الطاقم، في أي مهمة وعلى أي حاسوب من حواسيبك، استخدامه دون بطاقة. ضع له حدًا للإنفاق لدى مزوّده.";
+"settingsSecretsAlwaysNote" = "يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.";
 "settingsSecretsAlwaysOffAnswer" = "السؤال في كل مرة";
 "settingsSecretsAlwaysOffBody" = "كل استخدام له يعرض بطاقته من جديد، ولا يعمل شيء حتى تسمح به.";
 "settingsSecretsAlwaysOffConfirm" = "ضبط %1$@ ليسألك قبل كل استخدام.";

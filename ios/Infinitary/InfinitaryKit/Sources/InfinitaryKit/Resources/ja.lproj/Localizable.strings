@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "今回のみ";
 "secretsAllowTask" = "このタスクで許可";
 "secretsApprovalAllowed" = "許可しました。この実行のシークレットは「常に許可」になりました。";
-"secretsApprovalAlways" = "ここにあるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで";
+"secretsApprovalAlways" = "どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで";
+"secretsApprovalAlwaysCap" = "「常に許可」は支出上限のあるキーに向いています。";
 "secretsApprovalAskedApp" = "タスクではなく、Infinitary 自身が頼んでいます。";
 "secretsApprovalCannotConfirm" = "このコンピュータではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認する電話、Mac、Windows PC もありません。Linuxでは、.debまたは.rpmパッケージがこの確認を入れます。AppImageでは入れられません。";
 "secretsApprovalCannotConfirmNoPassword" = "このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "%1$@ の %2$@ は「%3$@」で使えます";
 "settingsSecretsAlwaysConfirm" = "%1$@ を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。";
 "settingsSecretsAlwaysLabel" = "乗組員による使用";
-"settingsSecretsAlwaysNote" = "「常に許可」にすると、乗組員が実行するどのプログラムも、どのタスクでも、どのコンピューターでも、カードなしで使えます。プロバイダー側で利用上限を設定しておいてください。";
+"settingsSecretsAlwaysNote" = "乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。";
 "settingsSecretsAlwaysOffAnswer" = "毎回確認する";
 "settingsSecretsAlwaysOffBody" = "使うたびにカードが再び表示され、許可するまで何も実行されません。";
 "settingsSecretsAlwaysOffConfirm" = "%1$@ を使うたびに確認するように設定します。";

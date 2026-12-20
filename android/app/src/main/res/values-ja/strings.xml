@@ -5075,7 +5075,8 @@
     </plurals>
     <string name="secretsAllowTask">このタスクで許可</string>
     <string name="secretsApprovalAllowed">許可しました。この実行のシークレットは「常に許可」になりました。</string>
-    <string name="secretsApprovalAlways">ここにあるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
+    <string name="secretsApprovalAlways">どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
+    <string name="secretsApprovalAlwaysCap">「常に許可」は支出上限のあるキーに向いています。</string>
     <string name="secretsApprovalAskedApp">タスクではなく、Infinitary 自身が頼んでいます。</string>
     <string name="secretsApprovalCannotConfirm">このコンピュータではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認する電話、Mac、Windows PC もありません。Linuxでは、.debまたは.rpmパッケージがこの確認を入れます。AppImageでは入れられません。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。</string>
@@ -7346,7 +7347,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%1$s の %2$s は「%3$s」で使えます</string>
     <string name="settingsSecretsAlwaysConfirm">%1$s を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。</string>
     <string name="settingsSecretsAlwaysLabel">乗組員による使用</string>
-    <string name="settingsSecretsAlwaysNote">「常に許可」にすると、乗組員が実行するどのプログラムも、どのタスクでも、どのコンピューターでも、カードなしで使えます。プロバイダー側で利用上限を設定しておいてください。</string>
+    <string name="settingsSecretsAlwaysNote">乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。</string>
     <string name="settingsSecretsAlwaysOffAnswer">毎回確認する</string>
     <string name="settingsSecretsAlwaysOffBody">使うたびにカードが再び表示され、許可するまで何も実行されません。</string>
     <string name="settingsSecretsAlwaysOffConfirm">%1$s を使うたびに確認するように設定します。</string>

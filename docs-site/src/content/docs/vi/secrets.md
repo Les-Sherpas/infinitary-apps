@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "b85801f19203edf0"
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -174,7 +174,7 @@ Tại đây bạn có thể **Gỡ bỏ** một quyết định: máy tính củ
 Mỗi bí mật ở **Hỏi bạn**, như lúc đầu, hoặc **Luôn cho phép**.
 Một bí mật ở **Luôn cho phép** được mọi chương trình thủy thủ đoàn của bạn chạy dùng mà không cần thẻ, trong mọi tác vụ, trên mọi máy tính của bạn.
 Nó hợp với một khóa mà nhà cung cấp giới hạn số tiền có thể tiêu, chẳng hạn khóa API có hạn mức sử dụng, khi việc duyệt từng lần dùng chỉ làm bạn chậm lại.
-Hãy đặt hạn mức chi tiêu cho nó ở nhà cung cấp.
+Bên nhận nó có thể giữ lại hoặc gửi đi, nên chỉ chọn điều này cho khóa có hạn mức chi tiêu ở nhà cung cấp.
 
 Mở dòng của bí mật trong Cài đặt → **Bí mật** và bấm **Hỏi bạn** để chuyển sang **Luôn cho phép**; máy tính của bạn yêu cầu bạn xác nhận.
 Dòng đó sau đó hiện “Luôn cho phép” trước lần dùng gần nhất.

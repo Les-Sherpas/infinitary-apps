@@ -5657,7 +5657,8 @@
     </plurals>
     <string name="secretsAllowTask">Zezwól dla tego zadania</string>
     <string name="secretsApprovalAllowed">Zezwolono. Sekrety tego uruchomienia mają teraz ustawienie „Zawsze dozwolone”.</string>
-    <string name="secretsApprovalAlways">Ustawia każdy sekret tutaj na „Zawsze dozwolone”: dowolny program, dowolne zadanie, dowolny z twoich komputerów, do czasu wyłączenia w Ustawieniach</string>
+    <string name="secretsApprovalAlways">Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach</string>
+    <string name="secretsApprovalAlwaysCap">„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.</string>
     <string name="secretsApprovalAskedApp">Prosi o to samo Infinitary, a nie zadanie.</string>
     <string name="secretsApprovalCannotConfirm">Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. W Linuksie to potwierdzanie instaluje pakiet .deb lub .rpm; AppImage tego nie potrafi.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. Twoje konto Windows nie ma hasła: ustaw je w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania.</string>
@@ -8105,7 +8106,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">Program %2$s na komputerze %1$s może go używać w zadaniu „%3$s”</string>
     <string name="settingsSecretsAlwaysConfirm">Ustaw sekret %1$s na „Zawsze dozwolone”, aby każdy program uruchamiany przez załogę mógł go używać bez pytania ciebie.</string>
     <string name="settingsSecretsAlwaysLabel">Użycie przez załogę</string>
-    <string name="settingsSecretsAlwaysNote">„Zawsze dozwolone” pozwala każdemu programowi uruchamianemu przez załogę, w dowolnym zadaniu na dowolnym z twoich komputerów, używać go bez karty. Ustaw dla niego limit wydatków u jego dostawcy.</string>
+    <string name="settingsSecretsAlwaysNote">Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.</string>
     <string name="settingsSecretsAlwaysOffAnswer">Pytaj za każdym razem</string>
     <string name="settingsSecretsAlwaysOffBody">Każde jego użycie znów pokazuje kartę i nic się nie uruchomi, dopóki na to nie zezwolisz.</string>
     <string name="settingsSecretsAlwaysOffConfirm">Ustaw sekret %1$s tak, aby pytał cię przed każdym użyciem.</string>

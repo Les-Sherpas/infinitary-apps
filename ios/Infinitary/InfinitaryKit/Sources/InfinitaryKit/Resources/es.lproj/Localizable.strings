@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "Solo esta vez";
 "secretsAllowTask" = "Permitir para esta tarea";
 "secretsApprovalAllowed" = "Permitido. Los secretos de esta ejecución ahora están en «Siempre permitida».";
-"secretsApprovalAlways" = "Pone cada secreto de aquí en «Siempre permitida»: cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración";
+"secretsApprovalAlways" = "Cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración";
+"secretsApprovalAlwaysCap" = "«Permitir siempre» conviene a una clave con límite de gasto.";
 "secretsApprovalAskedApp" = "Lo pidió el propio Infinitary, no una tarea.";
 "secretsApprovalCannotConfirm" = "Este ordenador no puede confirmar que eres tú, así que no ofrece Permitir, y ningún teléfono, Mac ni PC con Windows aprueba usos de secretos. En Linux, el paquete .deb o .rpm instala esa confirmación; una AppImage no puede.";
 "secretsApprovalCannotConfirmNoPassword" = "Esta computadora no puede confirmar que eres tú, así que no ofrece Permitir, y ningún teléfono, Mac ni PC con Windows aprueba usos de secretos. Tu cuenta de Windows no tiene contraseña: pon una en Configuración de Windows, Cuentas, Opciones de inicio de sesión.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "%2$@ en %1$@ puede usarlo para «%3$@»";
 "settingsSecretsAlwaysConfirm" = "Poner %1$@ en «Siempre permitida», para que cualquier programa que ejecute la tripulación pueda usarlo sin preguntarte.";
 "settingsSecretsAlwaysLabel" = "Uso por la tripulación";
-"settingsSecretsAlwaysNote" = "«Siempre permitida» deja que cualquier programa que ejecute la tripulación, en cualquier tarea y en cualquiera de tus computadoras, lo use sin tarjeta. Ponle un límite de gasto con su proveedor.";
+"settingsSecretsAlwaysNote" = "Cualquier programa que ejecute tu tripulación puede usar esta clave, en cualquiera de tus computadoras, sin tarjeta. Lo que la recibe puede guardarla o enviarla. Elige esto solo para una clave con límite de gasto en su proveedor.";
 "settingsSecretsAlwaysOffAnswer" = "Preguntar cada vez";
 "settingsSecretsAlwaysOffBody" = "Cada uso vuelve a mostrar su tarjeta, y nada se ejecuta hasta que lo permitas.";
 "settingsSecretsAlwaysOffConfirm" = "Hacer que %1$@ te pregunte antes de cada uso.";

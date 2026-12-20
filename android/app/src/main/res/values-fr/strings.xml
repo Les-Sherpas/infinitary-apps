@@ -5463,7 +5463,8 @@
     </plurals>
     <string name="secretsAllowTask">Autoriser pour cette tâche</string>
     <string name="secretsApprovalAllowed">Autorisé. Les secrets de cette exécution sont désormais réglés sur « Toujours autorisée ».</string>
-    <string name="secretsApprovalAlways">Règle chaque secret ici sur « Toujours autorisée » : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages</string>
+    <string name="secretsApprovalAlways">N’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages</string>
+    <string name="secretsApprovalAlwaysCap">« Toujours autoriser » convient à une clé avec un plafond de dépenses.</string>
     <string name="secretsApprovalAskedApp">Demandé par Infinitary lui-même, pas par une tâche.</string>
     <string name="secretsApprovalCannotConfirm">Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Sous Linux, le paquet .deb ou .rpm installe cette confirmation ; une AppImage ne le peut pas.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Votre compte Windows n’a pas de mot de passe : définissez-en un dans Paramètres Windows, Comptes, Options de connexion.</string>
@@ -7852,7 +7853,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%2$s sur %1$s peut l’utiliser pour « %3$s »</string>
     <string name="settingsSecretsAlwaysConfirm">Régler %1$s sur « Toujours autorisée », pour que n’importe quel programme exécuté par l’équipage puisse l’utiliser sans vous demander.</string>
     <string name="settingsSecretsAlwaysLabel">Utilisation par l’équipage</string>
-    <string name="settingsSecretsAlwaysNote">« Toujours autorisée » permet à n’importe quel programme exécuté par l’équipage, dans n’importe quelle tâche et sur n’importe lequel de vos ordinateurs, de l’utiliser sans carte. Fixez-lui un plafond de dépenses auprès de son fournisseur.</string>
+    <string name="settingsSecretsAlwaysNote">N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.</string>
     <string name="settingsSecretsAlwaysOffAnswer">Demander à chaque fois</string>
     <string name="settingsSecretsAlwaysOffBody">Chaque utilisation affiche de nouveau sa carte, et rien ne s’exécute tant que vous ne l’autorisez pas.</string>
     <string name="settingsSecretsAlwaysOffConfirm">Régler %1$s pour qu’il vous demande avant chaque utilisation.</string>

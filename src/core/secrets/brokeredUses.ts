@@ -191,6 +191,7 @@ export class BrokeredUses {
         reason: input.reason,
         rule: evaluation.effect,
         ...(consent === "given" ? { given: true as const } : {}),
+        ...(!consent && evaluation.allowedBy === "setting" ? { bySetting: true as const } : {}),
       });
       if (consent !== "given" && (evaluation.effect === "allow" || permission))
         await ready.journal.append({

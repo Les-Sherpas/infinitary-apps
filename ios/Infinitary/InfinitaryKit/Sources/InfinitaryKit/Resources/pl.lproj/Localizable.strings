@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "Tylko tym razem";
 "secretsAllowTask" = "Zezwól dla tego zadania";
 "secretsApprovalAllowed" = "Zezwolono. Sekrety tego uruchomienia mają teraz ustawienie „Zawsze dozwolone”.";
-"secretsApprovalAlways" = "Ustawia każdy sekret tutaj na „Zawsze dozwolone”: dowolny program, dowolne zadanie, dowolny z twoich komputerów, do czasu wyłączenia w Ustawieniach";
+"secretsApprovalAlways" = "Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach";
+"secretsApprovalAlwaysCap" = "„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.";
 "secretsApprovalAskedApp" = "Prosi o to samo Infinitary, a nie zadanie.";
 "secretsApprovalCannotConfirm" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. W Linuksie to potwierdzanie instaluje pakiet .deb lub .rpm; AppImage tego nie potrafi.";
 "secretsApprovalCannotConfirmNoPassword" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. Twoje konto Windows nie ma hasła: ustaw je w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "Program %2$@ na komputerze %1$@ może go używać w zadaniu „%3$@”";
 "settingsSecretsAlwaysConfirm" = "Ustaw sekret %1$@ na „Zawsze dozwolone”, aby każdy program uruchamiany przez załogę mógł go używać bez pytania ciebie.";
 "settingsSecretsAlwaysLabel" = "Użycie przez załogę";
-"settingsSecretsAlwaysNote" = "„Zawsze dozwolone” pozwala każdemu programowi uruchamianemu przez załogę, w dowolnym zadaniu na dowolnym z twoich komputerów, używać go bez karty. Ustaw dla niego limit wydatków u jego dostawcy.";
+"settingsSecretsAlwaysNote" = "Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.";
 "settingsSecretsAlwaysOffAnswer" = "Pytaj za każdym razem";
 "settingsSecretsAlwaysOffBody" = "Każde jego użycie znów pokazuje kartę i nic się nie uruchomi, dopóki na to nie zezwolisz.";
 "settingsSecretsAlwaysOffConfirm" = "Ustaw sekret %1$@ tak, aby pytał cię przed każdym użyciem.";

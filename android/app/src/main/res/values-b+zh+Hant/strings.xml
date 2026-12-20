@@ -5075,7 +5075,8 @@
     </plurals>
     <string name="secretsAllowTask">在此任務中允許</string>
     <string name="secretsApprovalAllowed">已允許。這次執行的機密現在為「一律允許」。</string>
-    <string name="secretsApprovalAlways">將這裡的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉</string>
+    <string name="secretsApprovalAlways">任何程式、任何任務、你的任何電腦，直到你在設定中關閉</string>
+    <string name="secretsApprovalAlwaysCap">「一律允許」適合設有支出上限的金鑰。</string>
     <string name="secretsApprovalAskedApp">由 Infinitary 自己提出，不是某項任務。</string>
     <string name="secretsApprovalCannotConfirm">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。在 Linux 上，.deb 或 .rpm 安裝套件會安裝這項確認；AppImage 無法安裝。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。</string>
@@ -7346,7 +7347,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在「%3$s」中使用</string>
     <string name="settingsSecretsAlwaysConfirm">將 %1$s 設為「一律允許」，讓船員執行的任何程式都能使用它，不必詢問你。</string>
     <string name="settingsSecretsAlwaysLabel">船員使用</string>
-    <string name="settingsSecretsAlwaysNote">「一律允許」讓船員執行的任何程式，在任何任務、你的任何電腦上，都能不經卡片使用它。請在其供應商處為它設定支出上限。</string>
+    <string name="settingsSecretsAlwaysNote">船員執行的任何程式都能在你的任何電腦上不經卡片使用這把金鑰。接收它的一方可以保留或傳送它。只為在供應商處設有支出上限的金鑰選擇此項。</string>
     <string name="settingsSecretsAlwaysOffAnswer">每次詢問</string>
     <string name="settingsSecretsAlwaysOffBody">每次使用都會再次顯示它的卡片，在你允許之前不會執行任何內容。</string>
     <string name="settingsSecretsAlwaysOffConfirm">將 %1$s 設為每次使用前詢問你。</string>

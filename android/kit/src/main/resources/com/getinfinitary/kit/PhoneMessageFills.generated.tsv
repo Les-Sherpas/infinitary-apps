@@ -4684,6 +4684,7 @@ secretsAllowShort	minutes	minutes
 secretsAllowTask		
 secretsApprovalAllowed		
 secretsApprovalAlways		
+secretsApprovalAlwaysCap		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
 secretsApprovalCannotConfirmNoPassword		

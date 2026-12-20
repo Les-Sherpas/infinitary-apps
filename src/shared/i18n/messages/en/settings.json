@@ -2183,7 +2183,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{program} on {computer} may use it for “{task}”",
   "settingsSecretsAlwaysConfirm": "Set {name} to Always allowed, so any program the crew runs can use it without asking you.",
   "settingsSecretsAlwaysLabel": "Crew use",
-  "settingsSecretsAlwaysNote": "Always allowed lets any program the crew runs, in any task on any of your computers, use it with no card. Keep a spending cap on it with its provider.",
+  "settingsSecretsAlwaysNote": "Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.",
   "settingsSecretsAlwaysOffAnswer": "Ask each time",
   "settingsSecretsAlwaysOffBody": "Each use of it shows its card again, and nothing runs until you allow it.",
   "settingsSecretsAlwaysOffConfirm": "Set {name} to ask you before each use.",

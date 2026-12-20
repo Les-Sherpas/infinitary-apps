@@ -4490,7 +4490,8 @@
 "secretsAllowOnce" = "Only this time";
 "secretsAllowTask" = "Allow for this task";
 "secretsApprovalAllowed" = "Allowed. Its secrets are now Always allowed.";
-"secretsApprovalAlways" = "Sets every secret here to Always allowed: any program, any task, any of your computers, until switched off in Settings";
+"secretsApprovalAlways" = "Any program, any task, any of your computers, until you switch it off in Settings";
+"secretsApprovalAlwaysCap" = "Always allow suits a key with a spending cap.";
 "secretsApprovalAskedApp" = "Asked by Infinitary itself, not by a task.";
 "secretsApprovalCannotConfirm" = "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.";
 "secretsApprovalCannotConfirmNoPassword" = "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.";
@@ -4616,7 +4617,7 @@
 "secretsPcSaveOnHome" = "Save a decision on %1$@. This PC can allow only this time.";
 "secretsPcSaveOnHomeTask" = "Save a decision on %1$@. This PC can allow only this time or for this task.";
 "secretsRowsAllow" = "Allow";
-"secretsRowsAlways" = "Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until switched off in Settings";
+"secretsRowsAlways" = "Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings";
 "secretsRowsAskedBy" = "Task: %1$@";
 "secretsRowsConfirm" = "One confirmation with your fingerprint or password allows every ticked row. A use that arrives after you look asks again.";
 "secretsRowsConfirmElsewhere" = "This computer cannot confirm it is you, so allow from %1$@: one press there allows every ticked row.";
@@ -6584,7 +6585,7 @@
 "settingsSecretsAllowedForTaskRowOn" = "%2$@ on %1$@ may use it for “%3$@”";
 "settingsSecretsAlwaysConfirm" = "Set %1$@ to Always allowed, so any program the crew runs can use it without asking you.";
 "settingsSecretsAlwaysLabel" = "Crew use";
-"settingsSecretsAlwaysNote" = "Always allowed lets any program the crew runs, in any task on any of your computers, use it with no card. Keep a spending cap on it with its provider.";
+"settingsSecretsAlwaysNote" = "Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.";
 "settingsSecretsAlwaysOffAnswer" = "Ask each time";
 "settingsSecretsAlwaysOffBody" = "Each use of it shows its card again, and nothing runs until you allow it.";
 "settingsSecretsAlwaysOffConfirm" = "Set %1$@ to ask you before each use.";

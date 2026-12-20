@@ -5269,7 +5269,8 @@
     </plurals>
     <string name="secretsAllowTask">Für diese Aufgabe erlauben</string>
     <string name="secretsApprovalAllowed">Erlaubt. Die Geheimnisse dieses Laufs sind jetzt „Immer erlaubt“.</string>
-    <string name="secretsApprovalAlways">Setzt jedes Geheimnis hier auf „Immer erlaubt“: jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest</string>
+    <string name="secretsApprovalAlways">Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest</string>
+    <string name="secretsApprovalAlwaysCap">„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.</string>
     <string name="secretsApprovalAskedApp">Von Infinitary selbst erbeten, nicht von einer Aufgabe.</string>
     <string name="secretsApprovalCannotConfirm">Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Unter Linux installiert das .deb- oder .rpm-Paket diese Bestätigung; ein AppImage kann das nicht.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Dein Windows-Konto hat kein Passwort: Lege eines unter Windows-Einstellungen, Konten, Anmeldeoptionen fest.</string>
@@ -7599,7 +7600,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%2$s auf %1$s darf es für „%3$s“ nutzen</string>
     <string name="settingsSecretsAlwaysConfirm">%1$s auf „Immer erlaubt“ setzen, damit jedes Programm, das die Crew ausführt, es nutzen kann, ohne dich zu fragen.</string>
     <string name="settingsSecretsAlwaysLabel">Nutzung durch die Crew</string>
-    <string name="settingsSecretsAlwaysNote">„Immer erlaubt“ lässt jedes Programm, das die Crew ausführt, es in jeder Aufgabe auf jedem deiner Computer ohne Karte nutzen. Leg bei seinem Anbieter ein Ausgabenlimit dafür fest.</string>
+    <string name="settingsSecretsAlwaysNote">Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.</string>
     <string name="settingsSecretsAlwaysOffAnswer">Jedes Mal fragen</string>
     <string name="settingsSecretsAlwaysOffBody">Jede Nutzung zeigt wieder ihre Karte, und nichts läuft, bis du es erlaubst.</string>
     <string name="settingsSecretsAlwaysOffConfirm">%1$s so einstellen, dass es dich vor jeder Nutzung fragt.</string>

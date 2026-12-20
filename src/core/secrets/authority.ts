@@ -329,17 +329,13 @@ export function evaluateRules(
 ): Evaluation {
   const keys: readonly string[] = typeof operation === "string" ? [operation] : operation;
   const matched: string[] = [];
-  let bySetting = false;
-  const effects = secrets.map((secret) => {
+  const effects = secrets.map((secret): RuleEffect | "setting" => {
     const applies = rules.filter(
       (rule) =>
         rule.secret === secret && (rule.operation === undefined || keys.includes(rule.operation)),
     );
     const never = applies.filter((rule) => rule.effect === "never");
-    if (never.length === 0 && alwaysAllowed.includes(secret)) {
-      bySetting = true;
-      return "allow" as const;
-    }
+    if (never.length === 0 && alwaysAllowed.includes(secret)) return "setting";
     for (const effect of ["never", "ask", "allow"] as const) {
       const hits = applies.filter((rule) => rule.effect === effect);
       if (hits.length > 0) {
@@ -354,14 +350,18 @@ export function evaluateRules(
       ? "ask"
       : effects.includes("never")
         ? "never"
-        : effects.every((one) => one === "allow")
+        : effects.every((one) => one === "allow" || one === "setting")
           ? "allow"
           : "ask";
-  // Named only when the setting is why this use runs with no card.
+  // Named only when the setting alone is why this use runs with no card: a
+  // use whose other key an exact-run Allow covers still runs as that rule's
+  // run does, from private copies.
   return {
     effect,
     matched: [...new Set(matched)],
-    ...(effect === "allow" && bySetting ? { allowedBy: "setting" as const } : {}),
+    ...(effect === "allow" && effects.every((one) => one === "setting")
+      ? { allowedBy: "setting" as const }
+      : {}),
   };
 }
 

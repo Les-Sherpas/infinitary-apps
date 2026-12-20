@@ -653,6 +653,7 @@ function SecretsPage() {
               <SecureEntry
                 key={editing === "new" ? "new" : editing.ref}
                 entry={editing === "new" ? undefined : editing}
+                alwaysOffered={view.alwaysAllowed !== undefined}
                 alwaysRefusal={alwaysAddRefusal(view, there)}
                 onCancel={finishEntry}
                 onSaved={(next) => {
@@ -942,7 +943,8 @@ function OwnSecret({
       {always ? (
         <SecretQuestion question={always} answering={busy} onAnswer={asking.answer} first />
       ) : (
-        !question && <CrewUse entry={entry} asking={asking} />
+        !question &&
+        view.alwaysAllowed !== undefined && <CrewUse entry={entry} asking={asking} />
       )}
       {question ? (
         <SecretQuestion question={question} answering={busy} onAnswer={asking.answer} />
@@ -1329,11 +1331,14 @@ function alwaysAddRefusal(view: SecretsView, there: string | null): string | und
 
 function SecureEntry({
   entry,
+  alwaysOffered,
   alwaysRefusal,
   onCancel,
   onSaved,
 }: {
   entry?: Entry;
+  /** False for a home that keeps no Always allowed setting, which shows no choice. */
+  alwaysOffered: boolean;
   /** Why a new secret cannot start at Always allowed here (docs/secrets.md, "Always allowed"). */
   alwaysRefusal?: string;
   onCancel: () => void;
@@ -1360,7 +1365,9 @@ function SecureEntry({
       environment,
       expectedVersion: entry?.version ?? 0,
       expectedRevision: entry?.revision ?? null,
-      ...(!entry && always && alwaysRefusal === undefined ? { alwaysAllowed: true } : {}),
+      ...(!entry && alwaysOffered && always && alwaysRefusal === undefined
+        ? { alwaysAllowed: true }
+        : {}),
     };
     const parsed = secretEntryInputSchema.safeParse(input);
     if (!parsed.success) {
@@ -1435,7 +1442,7 @@ function SecureEntry({
           placeholder={SECRETS_WORDS.placeHint}
         />
       </label>
-      {!entry && (
+      {!entry && alwaysOffered && (
         <div className="fm-secrets-crew-use" data-secret-crew-use="">
           <div className="fm-secrets-row">
             <span>{m.settingsSecretsAlwaysLabel()}</span>

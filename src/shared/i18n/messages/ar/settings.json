@@ -2375,7 +2375,7 @@
   "settingsSecretsAllowedForTaskRowOn": "يمكن لـ {program} على {computer} استخدامه في «{task}»",
   "settingsSecretsAlwaysConfirm": "ضبط {name} على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.",
   "settingsSecretsAlwaysLabel": "استخدام الطاقم",
-  "settingsSecretsAlwaysNote": "يتيح «مسموح دائمًا» لأي برنامج يشغّله الطاقم، في أي مهمة وعلى أي حاسوب من حواسيبك، استخدامه دون بطاقة. ضع له حدًا للإنفاق لدى مزوّده.",
+  "settingsSecretsAlwaysNote": "يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.",
   "settingsSecretsAlwaysOffAnswer": "السؤال في كل مرة",
   "settingsSecretsAlwaysOffBody": "كل استخدام له يعرض بطاقته من جديد، ولا يعمل شيء حتى تسمح به.",
   "settingsSecretsAlwaysOffConfirm": "ضبط {name} ليسألك قبل كل استخدام.",

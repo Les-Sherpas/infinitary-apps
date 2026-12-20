@@ -5463,7 +5463,8 @@
     </plurals>
     <string name="secretsAllowTask">Permitir nesta tarefa</string>
     <string name="secretsApprovalAllowed">Permitido. Os segredos desta execução agora estão em “Sempre permitida”.</string>
-    <string name="secretsApprovalAlways">Coloca cada segredo daqui em “Sempre permitida”: qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes</string>
+    <string name="secretsApprovalAlways">Qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes</string>
+    <string name="secretsApprovalAlwaysCap">“Sempre permitir” combina com uma chave com limite de gastos.</string>
     <string name="secretsApprovalAskedApp">Pedido pelo próprio Infinitary, não por uma tarefa.</string>
     <string name="secretsApprovalCannotConfirm">Este computador não consegue confirmar que é você, então não oferece Permitir, e nenhum telefone, Mac ou PC com Windows aprova usos de segredos. No Linux, o pacote .deb ou .rpm instala essa confirmação; um AppImage não consegue.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Este computador não consegue confirmar que é você, então não oferece Permitir, e nenhum celular, Mac ou PC com Windows aprova usos de segredos. Sua conta do Windows não tem senha: defina uma em Configurações do Windows, Contas, Opções de entrada.</string>
@@ -7852,7 +7853,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%2$s em %1$s pode usá-lo em “%3$s”</string>
     <string name="settingsSecretsAlwaysConfirm">Colocar %1$s em “Sempre permitida”, para que qualquer programa que a tripulação executa possa usá-lo sem perguntar a você.</string>
     <string name="settingsSecretsAlwaysLabel">Uso pela tripulação</string>
-    <string name="settingsSecretsAlwaysNote">“Sempre permitida” deixa qualquer programa que a tripulação executa, em qualquer tarefa e em qualquer um dos seus computadores, usá-lo sem cartão. Defina um limite de gastos para ele no provedor.</string>
+    <string name="settingsSecretsAlwaysNote">Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.</string>
     <string name="settingsSecretsAlwaysOffAnswer">Perguntar toda vez</string>
     <string name="settingsSecretsAlwaysOffBody">Cada uso dele mostra o cartão de novo, e nada é executado até você permitir.</string>
     <string name="settingsSecretsAlwaysOffConfirm">Fazer %1$s perguntar a você antes de cada uso.</string>

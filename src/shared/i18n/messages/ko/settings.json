@@ -2129,7 +2129,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{computer}의 {program}이(가) “{task}”에 사용할 수 있어요",
   "settingsSecretsAlwaysConfirm": "{name}을(를) “항상 허용”으로 설정해서 선원들이 실행하는 어떤 프로그램이든 묻지 않고 사용할 수 있게 해요.",
   "settingsSecretsAlwaysLabel": "선원들의 사용",
-  "settingsSecretsAlwaysNote": "“항상 허용”으로 두면 선원들이 실행하는 어떤 프로그램이든, 어느 작업에서든 내 어느 컴퓨터에서든 카드 없이 사용할 수 있어요. 제공자에서 지출 한도를 걸어 두세요.",
+  "settingsSecretsAlwaysNote": "선원들이 실행하는 어떤 프로그램이든 내 어느 컴퓨터에서든 카드 없이 이 키를 사용할 수 있어요. 받는 쪽은 그것을 보관하거나 보낼 수 있어요. 제공업체에서 지출 한도를 걸어 둔 키에만 선택하세요.",
   "settingsSecretsAlwaysOffAnswer": "매번 묻기",
   "settingsSecretsAlwaysOffBody": "사용할 때마다 카드가 다시 표시되고, 허용할 때까지 아무것도 실행되지 않아요.",
   "settingsSecretsAlwaysOffConfirm": "{name}을(를) 사용할 때마다 먼저 묻도록 설정해요.",

@@ -132,8 +132,6 @@ export type UseDescription = {
   operation: string;
   /** Every key a saved decision may name for this run (`PreparedRecipient.operations`). */
   operations: string[];
-  /** `operation` names the project, so an Allow saved for it follows the project (`PreparedRecipient.follows`). */
-  follows?: true;
   facts: RecipientFacts;
   /** The computer the program runs on, when it is not this one. */
   computer?: UseComputer;
@@ -667,7 +665,6 @@ export class ProtectedSecrets implements SecretsBackend {
       request,
       operation: recipient.operation,
       operations: [...recipient.operations],
-      ...(recipient.follows ? { follows: true as const } : {}),
       facts: recipient.facts,
       ...(computer ? { computer: { id: computer.id, label: computer.label } } : {}),
       secrets: entries.map(preparedSecret),
@@ -1389,7 +1386,11 @@ export class ProtectedSecrets implements SecretsBackend {
     const decision = evaluated.effect;
     // A run the setting allows runs in place there, where that computer binds one so.
     if (evaluated.allowedBy === "setting")
-      return computer.inPlace ? { decision, inPlace: true } : { decision };
+      return {
+        decision,
+        allowedBy: "setting",
+        ...(computer.inPlace ? { inPlace: true as const } : {}),
+      };
     if (
       decision === "ask" &&
       computer.inPlace &&

@@ -144,7 +144,13 @@ export type ElsewhereUse = {
  */
 export type ElsewhereCheck =
   | { problem: "secret" | "unavailable" }
-  | { decision: "never" | "ask" | "allow"; inPlace?: true; firstInPlace?: true };
+  | {
+      decision: "never" | "ask" | "allow";
+      inPlace?: true;
+      firstInPlace?: true;
+      /** Every secret it names is set to Always allowed, so it runs with no card. */
+      allowedBy?: "setting";
+    };
 
 export type EndedUseReceipt = UseReceipt & {
   state: Exclude<UseState, "waiting" | "executing">;

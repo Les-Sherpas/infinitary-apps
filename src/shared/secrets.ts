@@ -1291,6 +1291,10 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get always() {
     return m.secretsApprovalAlways();
   },
+  /** Follows `keep` on a card that offers Always allow (the approved plan's warning). */
+  get alwaysCap() {
+    return m.secretsApprovalAlwaysCap();
+  },
   /** The muted line under the button lines: what still holds whichever yes it is. */
   keep: (many: boolean) => (many ? m.secretsApprovalKeepMany() : m.secretsApprovalKeepOne()),
   get never() {

@@ -4,6 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { secretName } from "@shared/secretNames";
 import { SECRET_QUESTION_WORDS, SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it, vi } from "vitest";
+import { earlierAllow } from "../../../tests/helpers/earlierDecision";
 import { fixture, INPUT } from "../../../tests/helpers/settingsHome";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 
@@ -105,6 +106,52 @@ describe("a secret set to Always allowed", () => {
       request: answer.request,
       bySetting: true,
     });
+  });
+
+  // The served rule and the crew's answer say "every key is Always allowed":
+  // a run whose other key only a decision saved earlier covers is no such run.
+  it("is not named as why a run is allowed when another key it names is allowed only by a decision saved earlier", async () => {
+    const f = fixture();
+    await f.settings.put(KEY);
+    await f.settings.put({ ...KEY, ref: "map-key", label: "Map key" });
+    const w = await folder(f);
+    const both = (id: string) => ({ ...w.use(id), env: { TOKEN: REF, MAP: "map-key" } });
+    const command = f.settings.commandFor({ task: "deploy-task" });
+    const first = await command.inject(both("report-1"));
+    expect(first.state).toBe("waiting");
+    const save = earlierAllow(await f.owner(), first.request);
+    await f.click(SECRETS_WORDS.once);
+    await completed(f, first.request);
+    await save();
+    await f.settings.action({ kind: "always-on", ref: REF });
+    expect((await f.settings.view()).alwaysAllowed).toEqual([REF]);
+
+    const { cwd, argv, env } = both("check");
+    const check = await command.check({ cwd, argv: [...argv], env });
+    expect(check).toMatchObject({ decision: "allow" });
+    expect(check).not.toHaveProperty("allowedBy");
+    const cards = f.cards.length;
+    const answer = await command.inject(both("report-2"));
+    expect(answer).not.toHaveProperty("allowedBy");
+    await completed(f, answer.request);
+    expect(f.cards).toHaveLength(cards);
+    expect((await f.settings.view()).history.at(-1)).toMatchObject({ request: answer.request });
+    expect((await f.settings.view()).history.at(-1)).not.toHaveProperty("bySetting");
+  });
+
+  it("lets a service use that names it run with no card, marked as allowed by the setting in Use history", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.settings.action({ kind: "always-on", ref: INPUT.ref });
+    const cards = f.cards.length;
+    const used = await f.request("calendar-read");
+    expect(used.state).not.toBe("waiting");
+    await completed(f, used.request);
+    expect(f.cards).toHaveLength(cards);
+    expect(f.sent).toHaveLength(1);
+    expect(
+      (await f.settings.view()).history.find((one) => one.request === used.request),
+    ).toMatchObject({ bySetting: true });
   });
 
   it("stays at Asks you when the confirmation to turn it on fails", async () => {

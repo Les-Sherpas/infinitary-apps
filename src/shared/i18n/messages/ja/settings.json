@@ -2135,7 +2135,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{computer} の {program} は「{task}」で使えます",
   "settingsSecretsAlwaysConfirm": "{name} を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。",
   "settingsSecretsAlwaysLabel": "乗組員による使用",
-  "settingsSecretsAlwaysNote": "「常に許可」にすると、乗組員が実行するどのプログラムも、どのタスクでも、どのコンピューターでも、カードなしで使えます。プロバイダー側で利用上限を設定しておいてください。",
+  "settingsSecretsAlwaysNote": "乗組員が実行するどのプログラムも、どのコンピューターでも、カードなしでこのキーを使えます。受け取った側はそれを保持したり送信したりできます。プロバイダー側で支出上限を設定したキーにだけ選んでください。",
   "settingsSecretsAlwaysOffAnswer": "毎回確認する",
   "settingsSecretsAlwaysOffBody": "使うたびにカードが再び表示され、許可するまで何も実行されません。",
   "settingsSecretsAlwaysOffConfirm": "{name} を使うたびに確認するように設定します。",

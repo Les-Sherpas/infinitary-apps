@@ -319,6 +319,7 @@ export function secretApprovalBody(
   ].join("");
   const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = confirms === "here";
+  const offersAlways = lasting && !use.shortReadEligible && always;
   const choices = [
     choice(SECRETS_WORDS.once, words.once, "once"),
     forTask && run.kind === "program"
@@ -332,7 +333,7 @@ export function secretApprovalBody(
       ? ""
       : use.shortReadEligible
         ? choice(SECRETS_WORDS.short, words.read, "lasting")
-        : always
+        : offersAlways
           ? choice(SECRETS_WORDS.always, words.always, "lasting")
           : "",
   ].join("");
@@ -384,7 +385,7 @@ export function secretApprovalBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${words.keep(many)} ${offersAlways ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }
@@ -530,7 +531,7 @@ export function secretRowsBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="inf-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

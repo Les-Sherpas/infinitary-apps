@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "b85801f19203edf0"
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -174,7 +174,7 @@ Hier kannst du eine **entfernen**: Dein Computer bittet dich um eine Bestätigun
 Jedes Geheimnis steht auf **Fragt dich**, wie am Anfang, oder auf **Immer erlaubt**.
 Ein Geheimnis auf **Immer erlaubt** nutzt jedes Programm, das deine Crew ausführt, ohne Karte, in jeder Aufgabe und auf jedem deiner Computer.
 Es passt zu einem Schlüssel, dessen Anbieter begrenzt, was er ausgeben kann, etwa einem API-Schlüssel mit Nutzungslimit, bei dem dich das Freigeben jeder Nutzung nur aufhält.
-Leg beim Anbieter ein Ausgabenlimit dafür fest.
+Was ihn empfängt, kann ihn behalten oder weitergeben, also wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.
 
 Öffne die Zeile des Geheimnisses in Einstellungen → **Geheimnisse** und drück **Fragt dich**, um auf **Immer erlaubt** umzuschalten; dein Computer bittet dich um eine Bestätigung.
 Die Zeile zeigt dann „Immer erlaubt“ vor der letzten Nutzung.

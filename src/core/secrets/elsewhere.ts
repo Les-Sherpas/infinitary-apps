@@ -147,12 +147,13 @@ export class SecretUsesElsewhere {
         // Only a computer marked `inPlace` is covered by one, so an older
         // computer's strict schema never meets the field.
         const described = owner.protected.describe(handed.request);
+        const bySetting = described?.evaluation.allowedBy === "setting";
         const covered =
-          context.computer.inPlace === true &&
-          (described?.allowance !== undefined || described?.evaluation.allowedBy === "setting");
+          context.computer.inPlace === true && (described?.allowance !== undefined || bySetting);
         return {
           receipt: receipt(owner.requests.status(handed.request) ?? handed),
           ...(covered ? { inPlace: true as const } : {}),
+          ...(bySetting ? { allowedBy: "setting" as const } : {}),
         };
       }
       case "status": {
@@ -280,6 +281,22 @@ export function withoutRunFiles(answer: PlacedSecretUseAnswer): PlacedSecretUseA
   if ("receipt" in answer && answer.receipt) {
     const { filesRemoved: _filesRemoved, ...receipt } = answer.receipt;
     return { ...answer, receipt };
+  }
+  return answer;
+}
+
+/**
+ * The same answer for a computer whose build lists no `secret-always-allowed`:
+ * its strict schema has no word that the setting allowed the run.
+ */
+export function withoutAllowedBy(answer: PlacedSecretUseAnswer): PlacedSecretUseAnswer {
+  if ("check" in answer && "allowedBy" in answer.check) {
+    const { allowedBy: _allowedBy, ...check } = answer.check;
+    return { check };
+  }
+  if ("receipt" in answer && "allowedBy" in answer) {
+    const { allowedBy: _allowedBy, ...rest } = answer;
+    return rest;
   }
   return answer;
 }

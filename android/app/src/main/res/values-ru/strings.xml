@@ -5657,7 +5657,8 @@
     </plurals>
     <string name="secretsAllowTask">Разрешить для этой задачи</string>
     <string name="secretsApprovalAllowed">Разрешено. Секретам этого запуска задано «Всегда разрешено».</string>
-    <string name="secretsApprovalAlways">Задаёт каждому секрету здесь «Всегда разрешено»: любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
+    <string name="secretsApprovalAlways">Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
+    <string name="secretsApprovalAlwaysCap">«Разрешать всегда» подходит для ключа с лимитом расходов.</string>
     <string name="secretsApprovalAskedApp">Запрос от самого Infinitary, а не от задачи.</string>
     <string name="secretsApprovalCannotConfirm">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. В Linux такое подтверждение устанавливает пакет .deb или .rpm; AppImage этого не умеет.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
@@ -8105,7 +8106,7 @@
     <string name="settingsSecretsAllowedForTaskRowOn">%2$s на компьютере %1$s может использовать его для задачи «%3$s»</string>
     <string name="settingsSecretsAlwaysConfirm">Задать секрету %1$s «Всегда разрешено», чтобы любая программа, которую запускает экипаж, могла использовать его, не спрашивая вас.</string>
     <string name="settingsSecretsAlwaysLabel">Использование экипажем</string>
-    <string name="settingsSecretsAlwaysNote">«Всегда разрешено» позволяет любой программе, которую запускает экипаж, в любой задаче на любом из ваших компьютеров использовать его без карточки. Задайте для него лимит расходов у его провайдера.</string>
+    <string name="settingsSecretsAlwaysNote">Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.</string>
     <string name="settingsSecretsAlwaysOffAnswer">Спрашивать каждый раз</string>
     <string name="settingsSecretsAlwaysOffBody">При каждом использовании снова показывается его карточка, и ничего не запускается, пока вы не разрешите.</string>
     <string name="settingsSecretsAlwaysOffConfirm">Настроить секрет %1$s, чтобы он спрашивал вас перед каждым использованием.</string>

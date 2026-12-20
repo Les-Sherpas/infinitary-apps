@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "b85801f19203edf0"
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -174,7 +174,7 @@ Ici, vous pouvez en **Retirer** une : votre ordinateur vous demande de confirmer
 Chaque secret est sur **Vous demande**, comme au départ, ou sur **Toujours autorisée**.
 Un secret sur **Toujours autorisée** est utilisé sans carte par n’importe quel programme que lance votre équipage, dans n’importe quelle tâche, sur n’importe lequel de vos ordinateurs.
 Cela convient à une clé dont le fournisseur plafonne les dépenses, comme une clé d’API avec une limite d’utilisation, où approuver chaque utilisation ne fait que vous ralentir.
-Fixez-lui un plafond de dépenses chez son fournisseur.
+Ce qui la reçoit peut la garder ou l’envoyer : choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.
 
 Ouvrez la ligne du secret dans Réglages → **Secrets** et appuyez sur **Vous demande** pour passer à **Toujours autorisée** ; votre ordinateur vous demande de confirmer.
 Sa ligne affiche alors « Toujours autorisée » avant sa dernière utilisation.

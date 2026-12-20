@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "b85801f19203edf0"
+    "65d799da637712b9"
   "#approve-from-your-phone":
     "bc9823f685084f63"
   "#move-secrets-from-another-tool":
@@ -174,7 +174,7 @@ Aquí puedes **Quitar** una: tu computadora te pide confirmar, y la tripulación
 Cada secreto está en **Te pregunta**, como empieza, o en **Siempre permitida**.
 Un secreto en **Siempre permitida** lo usa sin tarjeta cualquier programa que ejecute tu tripulación, en cualquier tarea y en cualquiera de tus computadoras.
 Conviene para una clave cuyo proveedor limita lo que puede gastar, como una clave de API con un límite de uso, donde aprobar cada uso solo te frena.
-Ponle un límite de gasto con su proveedor.
+Lo que la recibe puede guardarla o enviarla, así que elige esto solo para una clave con límite de gasto en su proveedor.
 
 Abre la fila del secreto en Configuración → **Secretos** y pulsa **Te pregunta** para cambiarlo a **Siempre permitida**; tu computadora te pide confirmar.
 Su fila muestra entonces «Siempre permitida» antes de su último uso.

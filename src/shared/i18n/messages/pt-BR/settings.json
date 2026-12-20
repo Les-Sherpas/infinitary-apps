@@ -2231,7 +2231,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{program} em {computer} pode usá-lo em “{task}”",
   "settingsSecretsAlwaysConfirm": "Colocar {name} em “Sempre permitida”, para que qualquer programa que a tripulação executa possa usá-lo sem perguntar a você.",
   "settingsSecretsAlwaysLabel": "Uso pela tripulação",
-  "settingsSecretsAlwaysNote": "“Sempre permitida” deixa qualquer programa que a tripulação executa, em qualquer tarefa e em qualquer um dos seus computadores, usá-lo sem cartão. Defina um limite de gastos para ele no provedor.",
+  "settingsSecretsAlwaysNote": "Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.",
   "settingsSecretsAlwaysOffAnswer": "Perguntar toda vez",
   "settingsSecretsAlwaysOffBody": "Cada uso dele mostra o cartão de novo, e nada é executado até você permitir.",
   "settingsSecretsAlwaysOffConfirm": "Fazer {name} perguntar a você antes de cada uso.",

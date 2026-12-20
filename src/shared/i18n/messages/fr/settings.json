@@ -2231,7 +2231,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{program} sur {computer} peut l’utiliser pour « {task} »",
   "settingsSecretsAlwaysConfirm": "Régler {name} sur « Toujours autorisée », pour que n’importe quel programme exécuté par l’équipage puisse l’utiliser sans vous demander.",
   "settingsSecretsAlwaysLabel": "Utilisation par l’équipage",
-  "settingsSecretsAlwaysNote": "« Toujours autorisée » permet à n’importe quel programme exécuté par l’équipage, dans n’importe quelle tâche et sur n’importe lequel de vos ordinateurs, de l’utiliser sans carte. Fixez-lui un plafond de dépenses auprès de son fournisseur.",
+  "settingsSecretsAlwaysNote": "N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.",
   "settingsSecretsAlwaysOffAnswer": "Demander à chaque fois",
   "settingsSecretsAlwaysOffBody": "Chaque utilisation affiche de nouveau sa carte, et rien ne s’exécute tant que vous ne l’autorisez pas.",
   "settingsSecretsAlwaysOffConfirm": "Régler {name} pour qu’il vous demande avant chaque utilisation.",

@@ -2135,7 +2135,7 @@
   "settingsSecretsAllowedForTaskRowOn": "{computer} 上的 {program} 可在“{task}”中使用",
   "settingsSecretsAlwaysConfirm": "将 {name} 设为“始终允许”，让船员运行的任何程序都能使用它而无需询问你。",
   "settingsSecretsAlwaysLabel": "船员使用",
-  "settingsSecretsAlwaysNote": "“始终允许”让船员运行的任何程序，在任何任务、你的任何电脑上，都能不经卡片使用它。请在其服务商处为它设置支出上限。",
+  "settingsSecretsAlwaysNote": "船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。",
   "settingsSecretsAlwaysOffAnswer": "每次询问",
   "settingsSecretsAlwaysOffBody": "每次使用都会再次显示它的卡片，在你允许之前不会运行任何内容。",
   "settingsSecretsAlwaysOffConfirm": "将 {name} 设为每次使用前询问你。",
