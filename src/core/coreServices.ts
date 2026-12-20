@@ -381,8 +381,8 @@ export type CoreServices = {
   placed: PlacedWork & { stopCopies(): Promise<void> };
   /** The jobs kept running past their task's close, and each one's check and remove (docs/leftover-programs.md, "Kept running"). */
   keptRunning: KeptRunning;
-  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md); its kept jobs record is the one the home writes. */
-  leftovers: Pick<LeftoverPrograms, "settled" | "keptJobs">;
+  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md), a first mate's move for every one begun (docs/leftover-programs.md, "A first mate's move"); its kept jobs record is the one the home writes. */
+  leftovers: Pick<LeftoverPrograms, "settled" | "allSettled" | "keptJobs">;
   /**
    * The core's way to the computers that run work (src/core/placed/workDevices.ts):
    * the shell attaches the connection once it listens.
