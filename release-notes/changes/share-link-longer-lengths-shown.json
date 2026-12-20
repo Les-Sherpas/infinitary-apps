@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "share-link-longer-lengths-shown",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Sharing a card shows 14 and 30 days in your first week, with the day they open",
+      "body": "In your first week of sharing, links last up to 7 days. The Link lasts list in the Share panel now also lists 14 and 30 days, unavailable until your first week ends, and names that day. Before, the list stopped at 7 days.",
+      "noPicture": "The new lengths show in the list's own pop-up menu, which the app's pictures of the window cannot capture.",
+      "noDocsSite": "The docs site does not describe the Share panel's Link lasts list or the sharing allowance.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

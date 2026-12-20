@@ -1272,6 +1272,12 @@
     <plurals name="cardShareDayCount">
         <item quantity="other">%1$s 天</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="other">%1$s 天（第一週後）</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="other">%1$s 天（%2$s 起）</item>
+    </plurals>
     <string name="cardShareDays">連結有效期</string>
     <plurals name="cardShareDetailCount">
         <item quantity="other">%1$s 次</item>

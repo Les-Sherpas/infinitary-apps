@@ -1272,6 +1272,12 @@
     <plurals name="cardShareDayCount">
         <item quantity="other">%1$s ngày</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="other">%1$s ngày, sau tuần đầu tiên</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="other">%1$s ngày, từ %2$s</item>
+    </plurals>
     <string name="cardShareDays">Thời hạn liên kết</string>
     <plurals name="cardShareDetailCount">
         <item quantity="other">%1$s lần</item>

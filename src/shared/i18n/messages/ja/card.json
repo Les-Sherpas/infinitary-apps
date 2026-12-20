@@ -612,6 +612,14 @@
     "plural": "count",
     "other": "{count}日"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count}日（最初の1週間の後）"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count}日（{date} から）"
+  },
   "cardShareDays": "リンクの有効期間",
   "cardShareDetailCount": {
     "plural": "count",

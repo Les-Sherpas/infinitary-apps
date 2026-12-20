@@ -1476,6 +1476,18 @@
         <item quantity="many">%1$s дней</item>
         <item quantity="other">%1$s дня</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="one">%1$s день, после первой недели</item>
+        <item quantity="few">%1$s дня, после первой недели</item>
+        <item quantity="many">%1$s дней, после первой недели</item>
+        <item quantity="other">%1$s дня, после первой недели</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="one">%1$s день, с %2$s</item>
+        <item quantity="few">%1$s дня, с %2$s</item>
+        <item quantity="many">%1$s дней, с %2$s</item>
+        <item quantity="other">%1$s дня, с %2$s</item>
+    </plurals>
     <string name="cardShareDays">Срок действия ссылки</string>
     <plurals name="cardShareDetailCount">
         <item quantity="one">%1$s раз</item>

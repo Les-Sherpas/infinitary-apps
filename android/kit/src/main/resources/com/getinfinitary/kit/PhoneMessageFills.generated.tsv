@@ -1132,6 +1132,8 @@ cardShareCopied
 cardShareCopyLink		
 cardShareCreate		
 cardShareDayCount	count	count
+cardShareDayCountAfterFirstWeek	count	count
+cardShareDayCountFrom	count,date	count
 cardShareDays		
 cardShareDetailCount	count	count
 cardShareDetailShow	text	

@@ -723,6 +723,20 @@
     "many": "{count} дней",
     "other": "{count} дня"
   },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} день, после первой недели",
+    "few": "{count} дня, после первой недели",
+    "many": "{count} дней, после первой недели",
+    "other": "{count} дня, после первой недели"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} день, с {date}",
+    "few": "{count} дня, с {date}",
+    "many": "{count} дней, с {date}",
+    "other": "{count} дня, с {date}"
+  },
   "cardShareDays": "Срок действия ссылки",
   "cardShareDetailCount": {
     "plural": "count",

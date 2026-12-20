@@ -1340,6 +1340,14 @@
         <item quantity="one">%1$s Tag</item>
         <item quantity="other">%1$s Tage</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="one">%1$s Tag, nach deiner ersten Woche</item>
+        <item quantity="other">%1$s Tage, nach deiner ersten Woche</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="one">%1$s Tag, ab dem %2$s</item>
+        <item quantity="other">%1$s Tage, ab dem %2$s</item>
+    </plurals>
     <string name="cardShareDays">Link gilt</string>
     <plurals name="cardShareDetailCount">
         <item quantity="one">%1$s-mal</item>

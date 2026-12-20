@@ -12,7 +12,7 @@ Top to bottom, each section's heading at `--text-sm` weight 500 `--fg-1` and its
 6. Pictures, when the card has any: the line that text inside a picture is not found, then each picture by its alt text with a Leave out switch.
 7. Your name on the page, an optional field.
 8. Never sent: the thread, versions, task, project, model and answer, then attached files by name and recordings when there are any.
-9. Link lasts, a select of days the allowance allows, before a link exists; the free links in use, and in the first week the smaller allowance and when it grows.
+9. Link lasts, a select of 1, 3, 7, 14 and 30 days before a link exists, the lengths past the allowance listed disabled with the day they open (or "after your first week" before the first link); the free links in use, and in the first week the smaller allowance and when it grows.
 10. Once a link exists: its address in `--font-mono`, until when it is open and whether the card changed since, and the Show what I decide switch with its line.
 11. A refusal, when one came, in `--danger` as an alert.
 12. The buttons at the end: Close (ghost), then Create link (primary) before a link exists; after it, End link (danger), Update link (secondary, enabled once the card was revised or a choice changed) and Copy link (primary), which reads Copied once pressed.

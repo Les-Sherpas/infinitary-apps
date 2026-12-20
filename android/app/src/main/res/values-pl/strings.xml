@@ -1476,6 +1476,18 @@
         <item quantity="many">%1$s dni</item>
         <item quantity="other">%1$s dnia</item>
     </plurals>
+    <plurals name="cardShareDayCountAfterFirstWeek">
+        <item quantity="one">%1$s dzień, po pierwszym tygodniu</item>
+        <item quantity="few">%1$s dni, po pierwszym tygodniu</item>
+        <item quantity="many">%1$s dni, po pierwszym tygodniu</item>
+        <item quantity="other">%1$s dnia, po pierwszym tygodniu</item>
+    </plurals>
+    <plurals name="cardShareDayCountFrom">
+        <item quantity="one">%1$s dzień, od %2$s</item>
+        <item quantity="few">%1$s dni, od %2$s</item>
+        <item quantity="many">%1$s dni, od %2$s</item>
+        <item quantity="other">%1$s dnia, od %2$s</item>
+    </plurals>
     <string name="cardShareDays">Link działa przez</string>
     <plurals name="cardShareDetailCount">
         <item quantity="one">%1$s raz</item>
