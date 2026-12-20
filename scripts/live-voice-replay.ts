@@ -31,8 +31,9 @@ import type { Card } from "../src/shared/cards.ts";
 import type { FmEvent } from "../src/shared/events.ts";
 import type { LiveVoicePick, LiveVoiceSettings } from "../src/shared/liveVoice.ts";
 import { Microphone, Speaker, speech } from "./live-voice/audio.ts";
-import { CALLS, CARDS, type SpokenCall, type SpokenRequest } from "./live-voice/calls.ts";
+import { CALLS, CARDS, type SpokenCall } from "./live-voice/calls.ts";
 import { type RequestRecord, scoreReplay } from "./live-voice/score.ts";
+import { QUIET_MS, type Spoken, VoiceWords } from "./live-voice/words.ts";
 import { openModuleRunner } from "./moduleRunner.ts";
 
 const OPENROUTER_URL = "wss://openrouter.ai/api/alpha/realtime";
@@ -74,12 +75,8 @@ const VOICES: Record<string, Voice> = {
   },
 };
 
-type Spoken = RequestRecord & { request: SpokenRequest };
-
 /** How long the first mate's turn takes to answer, about what a quick one does. */
 const TURN_MS = 2_500;
-/** How long the voice stays quiet before its answer counts as finished. */
-const QUIET_MS = 1_500;
 /** The longest one request may take before the next is spoken. */
 const REQUEST_MS = 25_000;
 /** How long after a result the voice may take to say it. */
@@ -316,6 +313,7 @@ async function holdCall(
   usage: unknown[],
 ): Promise<RequestRecord[]> {
   const records: Spoken[] = [];
+  const said = new VoiceWords(records);
   const open = new Map<string, RequestRecord>();
   const listeners = new Set<(event: FmEvent) => void>();
   const speaker = new Speaker();
@@ -386,12 +384,12 @@ async function holdCall(
           lastVoiceAt = Date.now();
         } else if (live.kind === "cut") {
           speaker.cut();
+          said.end();
           line("  cut off", "");
         } else if (live.kind === "words") {
           const record = records.at(-1);
-          if (record && live.who === "captain") record.heard += `${live.text} `;
-          else if (record && record.resultAt) record.saidAfter += live.text;
-          else if (record) record.saidBefore += live.text;
+          if (live.who !== "captain") said.add(live.text, Date.now());
+          else if (record) record.heard += `${live.text} `;
           line(live.who === "captain" ? "  heard:" : "  voice:", live.text);
         } else if (live.kind === "state" && live.state === "ended") ended = live.ended;
       },
@@ -437,6 +435,7 @@ async function holdCall(
   } finally {
     microphone.stop();
     service.end(call.callId);
+    said.end();
   }
   return records;
 }
