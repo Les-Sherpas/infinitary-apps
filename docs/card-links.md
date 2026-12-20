@@ -85,6 +85,7 @@ After the author updates the card, a note whose part changed moves under "On an 
 A note's words, and every name, are drawn as text, never as markup.
 
 The note box works as a card's reply field does in the app (`src/share-page/noteBox.ts`): one pill a line tall at rest, growing a line at a time to five lines, then scrolling.
+Where a phone's narrow box wraps its placeholder, the empty pill takes the placeholder's lines, so the words saying who sees a note are never cut.
 On a computer Enter posts and Shift or Option with Enter adds a line, from the app's own Enter table (`src/shared/enterKeys.ts`, `docs/composer.md` "Keys"); on a touch screen Return adds a line, as in the phone apps, and Post or Cmd+Return posts.
 The box sits at the card's foot under a hairline, as a card's reply field does; under the field come the card's buttons with Post at their row's end, drawn as the app's Chat with its speech bubble and ⏎ (left off on a touch screen), lit once there are words, and under them the votes' line and the optional name.
 A part's quote above the field stays one line and keeps the box inside the card.

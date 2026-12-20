@@ -2,8 +2,8 @@ import { type EnterAction, type EnterKeys, enterAction } from "@shared/enterKeys
 
 /**
  * The note box on a shared card's page answers as the app's card reply field does (docs/card-links.md, "Notes"; the
- * design skill's `components/cards/CardThread.prompt.md`): one line at rest that grows with its words, and Enter
- * from the composer's own table.
+ * design skill's `components/cards/CardThread.prompt.md`): one line at rest, or its placeholder's lines where a
+ * phone wraps them, that grows with its words, and Enter from the composer's own table.
  */
 
 /** Five lines, where the app's reply field stops growing inside a card (`REPLY_LINE_CAP` in `CardThread.tsx`). */
