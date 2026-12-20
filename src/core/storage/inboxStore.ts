@@ -585,6 +585,7 @@ export class InboxStore {
   noteInspection(ref: string, at: number): void {
     prepared(
       this.db,
+      // i18n-exempt: SQL, never displayed
       "INSERT INTO inbox_once (ref, once_key, at) VALUES (?, 'heartbeat-inspection', ?) ON CONFLICT(ref, once_key) DO UPDATE SET at = max(at, excluded.at)",
     ).run(ref, at);
   }

@@ -3,7 +3,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import type { AskEnding } from "./askEnding";
-import type { IdleLadder } from "./idleLadder";
+import type { HeartbeatWaits } from "./idleLadder";
 import {
   IDLE_ROW_MS,
   STANDING_ROW_CAP,
@@ -14,7 +14,7 @@ import {
 } from "./standingWork";
 
 export type HandoffHost = StandingWorkHost & {
-  waits: StandingWorkHost["waits"] & Pick<IdleLadder, "declaredOutside">;
+  waits: HeartbeatWaits;
   ending: Pick<AskEnding, "openThreads" | "listedWork" | "state">;
   inbox: Pick<InboxStore, "woken" | "inspectionAt" | "noteInspection" | "recordOnce">;
 };

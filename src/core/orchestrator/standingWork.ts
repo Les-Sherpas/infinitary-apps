@@ -713,11 +713,12 @@ export function standingWorkText(
     ? audit.groups.map((g) => ({ ...g.evidence, ...(g.row ? detail(g.row) : {}) }))
     : list.rows.map(detail);
   const standing_work = {
-    // i18n-exempt: sent to the first mate in English; a heartbeat's History shows it as sent
     ...(audit ? { open_ask_count: audit.openAsks } : {}),
     note: audit
-      ? "Due handoffs grouped by cause. Open requests locate work but grant no authority. A previous inspection is not a receipt."
-      : `Waiting work: parked parts, waits nothing ends, holds over a day, waits on unstarted work, work idle over ${IDLE_ROW_MS / 3_600_000} hours that nothing runs or watches, approved changes a newer batch formed without (in its line, or out of it with the kept merge's stop and the red checks in the host's own reading), and tasks assigned to you that you have not closed, rows marked new first, then oldest first. A row is new when it joins the list and again at 1, 3 and 7 days, then every 7 days. Reading it grants no permission.`,
+      ? // i18n-exempt: the audit prompt is served to the first mate in English
+        "Due handoffs grouped by cause. Open requests locate work but grant no authority. A previous inspection is not a receipt."
+      : // i18n-exempt: the standing inventory is served to the first mate in English
+        `Waiting work: parked parts, waits nothing ends, holds over a day, waits on unstarted work, work idle over ${IDLE_ROW_MS / 3_600_000} hours that nothing runs or watches, approved changes a newer batch formed without (in its line, or out of it with the kept merge's stop and the red checks in the host's own reading), and tasks assigned to you that you have not closed, rows marked new first, then oldest first. A row is new when it joins the list and again at 1, 3 and 7 days, then every 7 days. Reading it grants no permission.`,
     rows,
     ...(list.more > 0 ? { more: list.more } : {}),
     filed_for_later: {
