@@ -62,6 +62,7 @@ export function automationHandlers(
           )
         : services.scheduler.create(rule.spec, rule.prompt, true, rule.name, rule.projectId, {
             draft: rule.enable !== true,
+            by: "captain",
             ...(rule.standingStarts ? { standingStarts: rule.standingStarts } : {}),
             say,
           });

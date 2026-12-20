@@ -47,6 +47,8 @@ Nothing is sent.
 
 **Work reaches a tag** happens once one of your project's tags holds all the merged work of the tasks you name, and it says which tag. You can give a tag name pattern, such as `^v[0-9]`, so only tags whose names match count. Infinitary looks every 5 minutes, and a tag made while the app was closed counts at its next look.
 
+**Its answer changes** watches a read from something you connected, such as a GitHub path, an MCP server's tool or a Google read, and runs only when its answer differs from the last look. Each run lists the lines that were added and how many went. **Tell when** picks any change or only new lines, and **After a run** waits 15 minutes before the next look or tells every change. Infinitary looks every minute on GitHub and GitLab and every 5 minutes on Bitbucket and Google, and waits as long as the service asks. A read that asks you first is read only once you turn the automation on.
+
 A daily or weekly automation keeps the **Time zone** you pick, so it runs at the same time wherever your computer is.
 
 The **Insert** buttons under the prompt each put a detail in it, such as the time it was planned for.

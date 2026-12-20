@@ -334,6 +334,7 @@ export class GitLabClient {
     const remaining = response.headers.get("ratelimit-remaining");
     const reset = Number(response.headers.get("ratelimit-reset"));
     const retryAfter = Number(response.headers.get("retry-after"));
+    const limit = Number(response.headers.get("ratelimit-limit"));
     const answerOf = (body: string): ForgeApiResponse => ({
       status: response.status,
       requestId: response.headers.get("x-request-id"),
@@ -344,6 +345,7 @@ export class GitLabClient {
               remaining: Number(remaining),
               resetAt:
                 Number.isFinite(reset) && reset > 0 ? new Date(reset * 1000).toISOString() : null,
+              ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
       retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
       link: response.headers.get("link"),

@@ -265,6 +265,29 @@ A look that fails because Google asked the app to wait, until midnight Pacific t
   Its description tells it to wait on an event when an integration's event announces what the captain asked to hear about, such as a workflow run finishing, rather than make a clock rule that checks.
   A recurring rule the first mate makes on an action that names no source carrying the captain's authority waits as a draft, as any does.
 
+### Watches
+
+A watch is an event rule on `answer_changed`, "Its answer changes", which every integration with a read action tells: GitHub, GitHub Enterprise, GitLab, Bitbucket, Google, and an MCP server with a read-only tool (`docs/integrations.md`, "A watch").
+It answers a person who wanted checks about once a minute where a faster answer is worth it, without a clock rule that wakes the first mate every 15 minutes to read the same thing.
+The host makes the read on its tick, never in a model turn, and wakes the first mate only when the answer changes (`src/core/integrations/answerWatch.ts`).
+
+- Its filters name the read - a forge's `path` and `fields`, or another kind's `read` (an action's name) and `input` (its JSON) - and two choices: `tell`, `any` (the default) for any change or `new` for only new lines, and `burst`, `wait-15` (the default) or `every`.
+  The event's `checkFilter` refuses a read its action cannot take, with words saying what passes.
+- Each answer becomes lines: a JSON list is one line per item, an object holding one list is that list's items, another object is one line per field, and other text is one line per line, at most 500 lines.
+  The cursor keeps a hash of each line of the last answer.
+  The first look only finds its place; a later answer that differs is one run listing each added line, fenced as data from outside, and how many lines went, which arrives unfenced since the app wrote it.
+  Each change's lines carry ids of their own, so a line that comes back later arrives again, and no change arrives twice.
+  Under `new`, an answer that only lost lines moves the cursor and sends nothing.
+- `wait-15` puts the rule's next look 15 minutes after its last run, so a busy answer wakes the first mate at most once in any 15 minutes; `every` looks again at its cadence.
+- The cadence is the kind's: GitHub and GitLab every minute through their free look reads (GitHub's unchanged reads cost nothing, INF-2151), Bitbucket every 5 minutes since it counts every read against 1,000 an hour, Google inside its shared five minutes, and an MCP server at its other events' cadence, else every minute.
+- Every watch on one sign-in obeys its host (`WatchGate` in `src/core/orchestrator/watchGate.ts`): after a limit answer none looks before the time the host named (`retry-after`, the reset of a spent allowance) and never sooner than a minute, doubling while the host keeps asking, up to an hour; a host's `x-poll-interval` sets the next look; at most 5 look at once; and with under a fifth of its hourly calls left, each looks once in 15 minutes until the reset.
+  The gate lives in memory: a restart forgets it, and a look that meets the same limit waits again.
+- A watch reads only what the person allows (`watchSave` and `watchHeld` in `src/core/orchestrator/watchRules.ts`).
+  A read whose action is Always allowed, or covered by a kept yes for its place, looks.
+  A read that would ask looks only after the captain's Turn on in Settings, whose review shows the exact read; the rule keeps a hash of that read as their yes (`schedules.event_read_yes`), which covers no other read.
+  The first mate's save of a read that would ask is a draft; a hold's or put-off's wait on one is refused, since no Turn on reviews it.
+  A read that is Off, or that the administrator's policy denies, is refused at save and every look fails with that reason, as does a read that asks with no Turn on for it, so the rule shows as failing ("When every look fails").
+
 ### When every look fails
 
 A look that fails, because the integration answered with an error, changes nothing on its own: the rule keeps its place and looks again at its cadence.
@@ -454,4 +477,5 @@ GitHub's run events declare `repository` (required), `workflow` and `branch` (`d
 Slack's `thread_replied` declares `thread` (required) and `from`, `message_posted` declares `channel` (required) and `from`, and `mentioned` declares `channel` (`docs/integrations.md`, "Slack's events").
 An X row's `mentioned` declares `from`, an X handle (`docs/integrations.md`, "X's events").
 Gmail's `message_received` declares `search`, Gmail's own search words that the look adds to its search; an empty value fires for every new mail.
+A watch declares its read's fields and `tell` and `burst` ("Watches"); Settings draws `tell` and `burst` as choices, with the catalog's words for each.
 An event may declare a save check (`checkFilter`): the scheduler refuses a rule whose filter it answers with a problem, and shows those words, as for Gmail search words that would leave the look's parentheses.

@@ -685,6 +685,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an older build rejects a sign-ins file holding a longer scope; a longer granted scope is left out of the saved record, and the sign-in is kept and works",
     ),
   },
+  // A watch's cursor (docs/automation.md, "Watches"): the approved plan for outside request #422 keeps
+  // at most 500 lines of the last answer.
+  "src/core/integrations/answerWatch.ts": {
+    WATCH_LINES_MAX: {
+      rests: "consent",
+      way: "lines past the 500th are neither kept nor told, as the docs say; the person names fewer fields or a narrower read",
+    },
+  },
   "src/core/integrations/insideJob.ts": {
     JOB_REASON_MAX: physical("a yes with a longer reason is never screened against, so its call raises the ordinary card"),
   },
@@ -740,6 +748,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     RESOLVED_CONTEXT_LIMIT: record("the rest are counted; each task's record holds them (tasks by key)"),
     THREAD_CONTEXT_LIMIT: physical("older threads drop out uncounted; each card's thread stays on record"),
     CARD_EXCERPT_LIMIT: physical("clipped with an ellipsis; the card itself keeps the whole body"),
+  },
+  // A host's wait on a watch (docs/automation.md, "Watches"): the approved plan for outside request #422
+  // asks at least a minute, doubling while the host keeps asking; a host's allowance renews within the hour.
+  "src/core/orchestrator/watchGate.ts": {
+    HOST_WAIT_MIN_MS: {
+      rests: "consent",
+      way: "a longer time the host names is waited in full; a shorter one waits the minute",
+    },
+    HOST_WAIT_MAX_MS: outside(
+      "a host naming a later time is waited until then; the hourly allowance renews within it, so a doubled wait need not grow past it",
+    ),
   },
   "src/core/orchestrator/githubGateway.ts": {
     READER_ANSWER_MAX: outside(
@@ -1554,6 +1573,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   },
   "src/core/knowledge/access.ts": {
     MAX: "refused in words naming the field's bound; shorten it",
+  },
+  // 500 characters is a judgment: one added line stays readable in a run's prompt.
+  "src/core/integrations/answerWatch.ts": {
+    LINE_MAX: "a longer added line is told cut with an ellipsis; the first mate makes the same read to see it whole",
   },
   "src/core/orchestrator/reportPlausibility.ts": {
     MIN_REPORT_WORDS: "refused naming the bound; the crewmate stays steerable to report again",

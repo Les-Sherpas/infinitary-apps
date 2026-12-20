@@ -153857,6 +153857,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn on…`;
   }
+  function settingsAutomationEventAnswerChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتغيّر إجابته`;
+      case "de":
+        return `Die Antwort ändert sich`;
+      case "es":
+        return `Su respuesta cambia`;
+      case "fr":
+        return `Sa réponse change`;
+      case "ja":
+        return `応答が変わったとき`;
+      case "ko":
+        return `응답이 바뀔 때`;
+      case "pl":
+        return `Jego odpowiedź się zmienia`;
+      case "pt-BR":
+        return `A resposta muda`;
+      case "ru":
+        return `Его ответ меняется`;
+      case "vi":
+        return `Câu trả lời của nó thay đổi`;
+      case "zh-Hans":
+        return `其回答发生变化`;
+      case "zh-Hant":
+        return `其回答有所變化`;
+      case "en-XA":
+        return `[Îţš áñšŵéŕ çĥáñĝéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Its answer changes‬`;
+    }
+    return `Its answer changes`;
+  }
   function settingsAutomationEventIn(input2) {
     const event = input2.event;
     const integration = input2.integration;
@@ -154663,6 +154696,204 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tasks (one or more, separated by commas)‬`;
     }
     return `Tasks (one or more, separated by commas)`;
+  }
+  function settingsAutomationFilterWatchBurst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد التشغيل`;
+      case "de":
+        return `Nach einem Lauf`;
+      case "es":
+        return `Tras una ejecución`;
+      case "fr":
+        return `Après une exécution`;
+      case "ja":
+        return `実行のあと`;
+      case "ko":
+        return `실행 후`;
+      case "pl":
+        return `Po uruchomieniu`;
+      case "pt-BR":
+        return `Depois de uma execução`;
+      case "ru":
+        return `После запуска`;
+      case "vi":
+        return `Sau một lần chạy`;
+      case "zh-Hans":
+        return `运行之后`;
+      case "zh-Hant":
+        return `執行之後`;
+      case "en-XA":
+        return `[Åƒţéŕ á ŕûñ ~~~~]`;
+      case "ar-XB":
+        return `‮After a run‬`;
+    }
+    return `After a run`;
+  }
+  function settingsAutomationFilterWatchFields() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحقول (اتركه فارغًا للكل)`;
+      case "de":
+        return `Felder (leer für alle)`;
+      case "es":
+        return `Campos (vacío para todos)`;
+      case "fr":
+        return `Champs (vide pour tous)`;
+      case "ja":
+        return `フィールド（空欄ならすべて）`;
+      case "ko":
+        return `필드(비워 두면 전체)`;
+      case "pl":
+        return `Pola (puste – wszystkie)`;
+      case "pt-BR":
+        return `Campos (vazio para todos)`;
+      case "ru":
+        return `Поля (пусто — все)`;
+      case "vi":
+        return `Trường (để trống cho tất cả)`;
+      case "zh-Hans":
+        return `字段（留空则为全部）`;
+      case "zh-Hant":
+        return `欄位（留空則為全部）`;
+      case "en-XA":
+        return `[Ƒîéļðš (éɱþţý ƒöŕ áļļ) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fields (empty for all)‬`;
+    }
+    return `Fields (empty for all)`;
+  }
+  function settingsAutomationFilterWatchInput() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المدخلات`;
+      case "de":
+        return `Eingabe`;
+      case "es":
+        return `Entrada`;
+      case "fr":
+        return `Entrée`;
+      case "ja":
+        return `入力`;
+      case "ko":
+        return `입력`;
+      case "pl":
+        return `Dane wejściowe`;
+      case "pt-BR":
+        return `Entrada`;
+      case "ru":
+        return `Входные данные`;
+      case "vi":
+        return `Đầu vào`;
+      case "zh-Hans":
+        return `输入`;
+      case "zh-Hant":
+        return `輸入`;
+      case "en-XA":
+        return `[Îñþûţ ~~]`;
+      case "ar-XB":
+        return `‮Input‬`;
+    }
+    return `Input`;
+  }
+  function settingsAutomationFilterWatchPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المسار المراد قراءته`;
+      case "de":
+        return `Zu lesender Pfad`;
+      case "es":
+        return `Ruta que leer`;
+      case "fr":
+        return `Chemin à lire`;
+      case "ja":
+        return `読み取るパス`;
+      case "ko":
+        return `읽을 경로`;
+      case "pl":
+        return `Ścieżka do odczytu`;
+      case "pt-BR":
+        return `Caminho a ler`;
+      case "ru":
+        return `Путь для чтения`;
+      case "vi":
+        return `Đường dẫn cần đọc`;
+      case "zh-Hans":
+        return `要读取的路径`;
+      case "zh-Hant":
+        return `要讀取的路徑`;
+      case "en-XA":
+        return `[Þáţĥ ţö ŕéáð ~~~~]`;
+      case "ar-XB":
+        return `‮Path to read‬`;
+    }
+    return `Path to read`;
+  }
+  function settingsAutomationFilterWatchRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة`;
+      case "de":
+        return `Lesen`;
+      case "es":
+        return `Lectura`;
+      case "fr":
+        return `Lecture`;
+      case "ja":
+        return `読み取り`;
+      case "ko":
+        return `읽기`;
+      case "pl":
+        return `Odczyt`;
+      case "pt-BR":
+        return `Leitura`;
+      case "ru":
+        return `Чтение`;
+      case "vi":
+        return `Lệnh đọc`;
+      case "zh-Hans":
+        return `读取`;
+      case "zh-Hant":
+        return `讀取`;
+      case "en-XA":
+        return `[Ŕéáð ~~]`;
+      case "ar-XB":
+        return `‮Read‬`;
+    }
+    return `Read`;
+  }
+  function settingsAutomationFilterWatchTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبلغ عندما`;
+      case "de":
+        return `Melden, wenn`;
+      case "es":
+        return `Avisar cuando`;
+      case "fr":
+        return `Prévenir quand`;
+      case "ja":
+        return `知らせる条件`;
+      case "ko":
+        return `알릴 때`;
+      case "pl":
+        return `Powiadom, gdy`;
+      case "pt-BR":
+        return `Avisar quando`;
+      case "ru":
+        return `Сообщать, когда`;
+      case "vi":
+        return `Báo khi`;
+      case "zh-Hans":
+        return `何时告知`;
+      case "zh-Hant":
+        return `何時告知`;
+      case "en-XA":
+        return `[Ţéļļ ŵĥéñ ~~~]`;
+      case "ar-XB":
+        return `‮Tell when‬`;
+    }
+    return `Tell when`;
   }
   function settingsAutomationFilterXFrom() {
     switch (currentLanguage()) {
@@ -159470,6 +159701,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮version ‬${version2}`;
     }
     return `version ${version2}`;
+  }
+  function settingsAutomationWatchBurstEvery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبلغ عن كل تغيير`;
+      case "de":
+        return `Jede Änderung melden`;
+      case "es":
+        return `Avisar de cada cambio`;
+      case "fr":
+        return `Prévenir à chaque changement`;
+      case "ja":
+        return `変わるたびに知らせる`;
+      case "ko":
+        return `바뀔 때마다 알리기`;
+      case "pl":
+        return `Powiadamiaj o każdej zmianie`;
+      case "pt-BR":
+        return `Avisar a cada mudança`;
+      case "ru":
+        return `Сообщать о каждом изменении`;
+      case "vi":
+        return `Báo mọi thay đổi`;
+      case "zh-Hans":
+        return `每次变化都告知`;
+      case "zh-Hant":
+        return `每次變化都告知`;
+      case "en-XA":
+        return `[Ţéļļ éṽéŕý çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell every change‬`;
+    }
+    return `Tell every change`;
+  }
+  function settingsAutomationWatchBurstWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظر 15 دقيقة`;
+      case "de":
+        return `15 Minuten warten`;
+      case "es":
+        return `Esperar 15 minutos`;
+      case "fr":
+        return `Attendre 15 minutes`;
+      case "ja":
+        return `15 分待つ`;
+      case "ko":
+        return `15분 기다리기`;
+      case "pl":
+        return `Czekaj 15 minut`;
+      case "pt-BR":
+        return `Esperar 15 minutos`;
+      case "ru":
+        return `Ждать 15 минут`;
+      case "vi":
+        return `Chờ 15 phút`;
+      case "zh-Hans":
+        return `等待 15 分钟`;
+      case "zh-Hant":
+        return `等待 15 分鐘`;
+      case "en-XA":
+        return `[Ŵáîţ 15 ɱîñûţéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Wait 15 minutes‬`;
+    }
+    return `Wait 15 minutes`;
+  }
+  function settingsAutomationWatchTellAny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتغيّر أي شيء`;
+      case "de":
+        return `Sich etwas ändert`;
+      case "es":
+        return `Cambie algo`;
+      case "fr":
+        return `Quelque chose change`;
+      case "ja":
+        return `何かが変わったとき`;
+      case "ko":
+        return `무엇이든 바뀔 때`;
+      case "pl":
+        return `Cokolwiek się zmieni`;
+      case "pt-BR":
+        return `Algo mudar`;
+      case "ru":
+        return `Что-то меняется`;
+      case "vi":
+        return `Có bất kỳ thay đổi nào`;
+      case "zh-Hans":
+        return `有任何变化`;
+      case "zh-Hant":
+        return `有任何變化`;
+      case "en-XA":
+        return `[Åñýţĥîñĝ çĥáñĝéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Anything changes‬`;
+    }
+    return `Anything changes`;
+  }
+  function settingsAutomationWatchTellNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر أسطر جديدة`;
+      case "de":
+        return `Neue Zeilen erscheinen`;
+      case "es":
+        return `Aparezcan líneas nuevas`;
+      case "fr":
+        return `De nouvelles lignes apparaissent`;
+      case "ja":
+        return `新しい行が増えたとき`;
+      case "ko":
+        return `새 줄이 생길 때`;
+      case "pl":
+        return `Pojawią się nowe wiersze`;
+      case "pt-BR":
+        return `Surgirem linhas novas`;
+      case "ru":
+        return `Появляются новые строки`;
+      case "vi":
+        return `Có dòng mới`;
+      case "zh-Hans":
+        return `出现新行`;
+      case "zh-Hant":
+        return `出現新行`;
+      case "en-XA":
+        return `[Ñéŵ ļîñéš áþþéáŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮New lines appear‬`;
+    }
+    return `New lines appear`;
   }
   function settingsAutomationWed() {
     switch (currentLanguage()) {
@@ -293525,6 +293888,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationDraftNote,
     settingsAutomationEmpty,
     settingsAutomationEnable,
+    settingsAutomationEventAnswerChanged,
     settingsAutomationEventIn,
     settingsAutomationEventNotConnected,
     settingsAutomationEventReleasePublished,
@@ -293548,6 +293912,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationFilterSlackThread,
     settingsAutomationFilterTaggedTag,
     settingsAutomationFilterTaggedTasks,
+    settingsAutomationFilterWatchBurst,
+    settingsAutomationFilterWatchFields,
+    settingsAutomationFilterWatchInput,
+    settingsAutomationFilterWatchPath,
+    settingsAutomationFilterWatchRead,
+    settingsAutomationFilterWatchTell,
     settingsAutomationFilterXFrom,
     settingsAutomationFirstMateGets,
     settingsAutomationFri,
@@ -293676,6 +294046,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationUseOnNote,
     settingsAutomationUseOnWhen,
     settingsAutomationVersion,
+    settingsAutomationWatchBurstEvery,
+    settingsAutomationWatchBurstWait,
+    settingsAutomationWatchTellAny,
+    settingsAutomationWatchTellNew,
     settingsAutomationWed,
     settingsAutomationWednesday,
     settingsAutomationWhatHappens,
@@ -300890,6 +301264,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationDraftNote": [],
     "settingsAutomationEmpty": [],
     "settingsAutomationEnable": [],
+    "settingsAutomationEventAnswerChanged": [],
     "settingsAutomationEventIn": ["event", "integration"],
     "settingsAutomationEventNotConnected": [],
     "settingsAutomationEventReleasePublished": [],
@@ -300913,6 +301288,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationFilterSlackThread": [],
     "settingsAutomationFilterTaggedTag": [],
     "settingsAutomationFilterTaggedTasks": [],
+    "settingsAutomationFilterWatchBurst": [],
+    "settingsAutomationFilterWatchFields": [],
+    "settingsAutomationFilterWatchInput": [],
+    "settingsAutomationFilterWatchPath": [],
+    "settingsAutomationFilterWatchRead": [],
+    "settingsAutomationFilterWatchTell": [],
     "settingsAutomationFilterXFrom": [],
     "settingsAutomationFirstMateGets": [],
     "settingsAutomationFri": [],
@@ -301041,6 +301422,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationUseOnNote": [],
     "settingsAutomationUseOnWhen": [],
     "settingsAutomationVersion": ["version"],
+    "settingsAutomationWatchBurstEvery": [],
+    "settingsAutomationWatchBurstWait": [],
+    "settingsAutomationWatchTellAny": [],
+    "settingsAutomationWatchTellNew": [],
     "settingsAutomationWed": [],
     "settingsAutomationWednesday": [],
     "settingsAutomationWhatHappens": [],

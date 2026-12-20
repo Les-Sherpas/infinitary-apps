@@ -206,6 +206,12 @@ describe("Google as an integration", () => {
             every: 5,
             filters: [{ name: "calendar", label: "Calendar", defaultValue: "primary" }],
           }),
+          // Outside request #422: a Google read's answer is watched inside the shared five minutes.
+          expect.objectContaining({
+            name: "answer_changed",
+            label: "Its answer changes",
+            every: 5,
+          }),
         ],
       }),
     ]);

@@ -661,15 +661,33 @@ function When({
               style={{ ...FIELD_STYLE, ...LABEL_STYLE }}
             >
               {field.label}
-              <Input
-                id={`automation-filter-${field.name}`}
-                aria-label={field.label}
-                placeholder={field.defaultValue}
-                value={form.filter[field.name] ?? ""}
-                onChange={(event) =>
-                  set("filter", { ...form.filter, [field.name]: event.target.value })
-                }
-              />
+              {field.choices ? (
+                <select
+                  id={`automation-filter-${field.name}`}
+                  aria-label={field.label}
+                  value={form.filter[field.name] || field.defaultValue || ""}
+                  onChange={(event) =>
+                    set("filter", { ...form.filter, [field.name]: event.target.value })
+                  }
+                  style={SELECT_STYLE}
+                >
+                  {field.choices.map((choice) => (
+                    <option key={choice.value} value={choice.value}>
+                      {choice.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <Input
+                  id={`automation-filter-${field.name}`}
+                  aria-label={field.label}
+                  placeholder={field.defaultValue}
+                  value={form.filter[field.name] ?? ""}
+                  onChange={(event) =>
+                    set("filter", { ...form.filter, [field.name]: event.target.value })
+                  }
+                />
+              )}
             </label>
           ))}
         </div>

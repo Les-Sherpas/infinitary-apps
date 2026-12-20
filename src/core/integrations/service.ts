@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import type { ReviewVerdict } from "@shared/actionGate";
 import type { ApprovalMode } from "@shared/approvalMode";
 import * as m from "@shared/i18n/messages.generated";
@@ -41,6 +41,7 @@ import {
 } from "../yeses/integrationYeses";
 import { coverReviewed, MODE_WORDS, modeKeepOf, type OutsideCaller } from "../yeses/outsideYeses";
 import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
+import { ANSWER_CHANGED, isGoneItem, WATCH_FENCE } from "./answerWatch";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -92,6 +93,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
+import { freshFence, keptLabelOf } from "./rowFence";
 import { grantRule, pressGroup } from "./rulePresses";
 import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
@@ -105,6 +107,7 @@ import {
 } from "./serviceTypes";
 import type { IntegrationSettings } from "./store";
 import { ConnectionUseOnGate, USE_ON_ROSTER_WORDS } from "./useOn";
+import { watchConsent } from "./watchConsent";
 
 /**
  * The integrations' one writer and one door for every caller
@@ -131,20 +134,6 @@ function yesRow(row: Row): YesRow {
 
 /** A placed call (`IntegrationsService.insideJob`) with its connection and action as checked again. */
 type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationActionSpec };
-
-/** A fence's random value: 64 bits, which nobody who wrote the fenced words could guess. */
-const FENCE_VALUE_BYTES = 8;
-
-/**
- * The label a row's words are kept under for a while, noted against the
- * conversation that reads them so they go when due: a connection's own
- * label that declares its days (X's), or the binding's label for a row
- * with none of its own (Google's). Undefined for words kept no days.
- */
-function keptLabelOf(row: Row): string | undefined {
-  if (row.connection.fence) return row.connection.kept ? row.connection.fence : undefined;
-  return row.binding.fence;
-}
 
 /** What a crewmate hears of an integration ask the captain answered Not now. */
 // i18n-exempt: words served to the crew, which stay English
@@ -420,7 +409,30 @@ export class IntegrationsService {
       ...(spec.atOnce ? { atOnce: true } : {}),
       ...(row.settings.paused ? { paused: true } : {}),
       ...this.useOn.listen(row),
+      ...(spec.watches
+        ? {
+            watch: {
+              signIn: row.connection.forgeSignIn ?? row.ref,
+              consent: (filter: Record<string, string> | undefined) =>
+                this.watchConsent(row, spec.name, filter),
+            },
+          }
+        : {}),
     };
+  }
+
+  /** Whether a watch may make the read its filter names (`watchConsent`). */
+  private watchConsent(row: Row, event: string, filter: Record<string, string> | undefined) {
+    const spec = row.connection.events?.find((entry) => entry.name === event);
+    const name = this.names.rowName(row);
+    return watchConsent(spec, filter, {
+      name,
+      actions: row.connection.actions,
+      off: row.settings.off,
+      denied: (action) => mcpRefusal(this.mcpPolicy(), row.connection, name, action),
+      goes: (action, input) =>
+        "goes" in this.consent.cover({ kind: "firstmate" }, row, action, input),
+    });
   }
 
   async call(
@@ -1483,8 +1495,12 @@ Do not repeat this call; read ${name} to check what happened first.`
     const fields = row.connection.events?.find((spec) => spec.name === event)?.filters ?? [];
     if (Object.keys(filter ?? {}).some((key) => !fields.some((field) => field.name === key)))
       throw new IntegrationRefusal("This event does not declare that filter.");
+    const consent = event === ANSWER_CHANGED && this.watchConsent(row, event, filter);
+    if (typeof consent === "object") throw new IntegrationRefusal(consent.off);
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
-    const label = row.connection.fence ?? row.binding.fence;
+    // A watch's lines are whatever anyone who writes there wrote, fenced from every kind.
+    const watchFence = event === ANSWER_CHANGED ? WATCH_FENCE : undefined;
+    const label = row.connection.fence ?? row.binding.fence ?? watchFence;
     if (!label) return look;
     const noted = keptLabelOf(row) !== undefined;
     // A rule's events reach the first mate; a panel's, that panel; a hold's
@@ -1494,28 +1510,17 @@ Do not repeat this call; read ${name} to check what happened first.`
       this.options.reads?.note(FIRSTMATE_READER, (this.options.now ?? Date.now)());
     return {
       ...look,
-      items: look.items.map((item) => ({
-        ...item,
-        summary: fenced(item.summary, this.fence(label, reader, noted)),
-      })),
+      items: look.items.map((item) =>
+        isGoneItem(item.id)
+          ? item
+          : { ...item, summary: fenced(item.summary, this.fence(label, reader, noted)) },
+      ),
     };
   }
 
-  /**
-   * A fresh fence for one answer or summary of a kind whose words anyone
-   * can write (`IntegrationBinding.fence`): a random value nobody who wrote
-   * them could know, and the moment they were read, noted against the
-   * conversation that receives them so they go when due (`OutsideReads`).
-   * A connection's own fence that keeps no days is not `noted`: its reads
-   * never tie a reader to another kind's deletion.
-   */
+  /** A fresh fence for words anyone can write (`freshFence`). */
   private fence(label: string, reader: IntegrationCaller, noted = true): Fence {
-    const at = (this.options.now ?? Date.now)();
-    if (noted) {
-      if (reader.kind === "panel") this.options.panelReads?.(reader.panel.key, label, at);
-      else this.options.reads?.note(reader.kind === "task" ? reader.taskId : FIRSTMATE_READER, at);
-    }
-    return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
+    return freshFence(this.options, label, reader, noted);
   }
 
   /** Every label kept for a while, which the sweep and the delete reach. */

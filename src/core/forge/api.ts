@@ -113,8 +113,11 @@ export type ReleaseUpload = {
 export type ForgeApiResponse = {
   status: number;
   requestId: string | null;
-  rateLimit: { remaining: number; resetAt: string | null } | null;
+  /** `limit` is the window's size, where the host says it. */
+  rateLimit: { remaining: number; resetAt: string | null; limit?: number } | null;
   retryAfterSeconds: number | null;
+  /** How long the host asks a client to wait before reading again (GitHub's `x-poll-interval`). */
+  pollIntervalSeconds?: number | null;
   /** The raw `Link` header, for the next page. */
   link: string | null;
   body: string;
