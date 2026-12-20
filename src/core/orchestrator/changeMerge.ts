@@ -64,6 +64,7 @@ import {
   hostRemoved,
   otherMerged,
   otherMergedFacts,
+  queuedVersion,
   readDecided,
   readinessStop,
   readinessStops,
@@ -242,14 +243,16 @@ export class ChangeMerge {
       };
     let attempt: MergeAttempt = { ok: false, text: "" };
     let settle = false;
-    // The version a try sent whose answer never came: a later try that finds
-    // the merge made at that version found the app's own (`sentReadBack`).
-    let lost: string | undefined;
+    // The version a merge request the app sent went out at: one the host's
+    // own merge queue took under this approval on an earlier run, or a try's
+    // whose answer never came. A read that finds the merge made at that
+    // version found the app's own (`sentReadBack`).
+    let sent = queuedVersion(guard);
     for (let i = 0; i < MERGE_RETRY_DELAYS_MS.length + 1; i++) {
       attempt = await this.mergeOnce(taskId, guard, boundary, settle);
       if (attempt.ok || !(attempt.transient || attempt.baseMoved)) break;
       settle ||= attempt.baseMoved === true;
-      if (attempt.dispatched && attempt.transient) lost = attempt.dispatched;
+      if (attempt.dispatched && attempt.transient) sent = attempt.dispatched;
       // A request that went out and whose answer never came may have merged:
       // read the pull request back before anything is sent again (FI3-304).
       if (guard && attempt.dispatched && attempt.transient) {
@@ -269,7 +272,7 @@ export class ChangeMerge {
       if (delay === undefined) break;
       await sleep(delay);
     }
-    const outcome = withSentReadBack(stripAttempt(attempt), lost);
+    const outcome = withSentReadBack(stripAttempt(attempt), sent);
     if (guard && !outcome.ok && attempt.transient && !outcome.stop) {
       return { ...outcome, stop: attempt.dispatched ? "outcome" : "transient" };
     }
