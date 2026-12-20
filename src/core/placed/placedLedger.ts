@@ -220,11 +220,17 @@ export class PlacedLedger {
     return [...this.read().values()];
   }
 
-  /** Kept before it is returned, so a callback asked again is answered from here. */
-  keep(line: CallLine): void {
+  /**
+   * Kept before it is returned, so a callback asked again is answered from
+   * here: written before this returns, and answered from here once the
+   * promise resolves, when it is synced. A read or write that fails throws
+   * here; a sync that fails rejects.
+   */
+  keep(line: CallLine): Promise<void> {
     const calls = this.read();
-    this.callLog.append([line]);
-    calls.set(line.callId, line);
+    return this.callLog.appendThenSync([line]).then(() => {
+      calls.set(line.callId, line);
+    });
   }
 
   /** `calls.jsonl` was rewritten in place: it is read again at its next use. */
