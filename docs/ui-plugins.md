@@ -449,6 +449,7 @@ A statement with no result columns is not a read (VACUUM never meets the authori
 The real connection's authorizer then admits only read actions.
 **It runs in a process of its own, never a worker thread** (the captain's call on the vehicle, 2026-09-24): one native SQLite step cannot be interrupted from JavaScript, and a worker whose statement never ends keeps spinning after `terminate()`, holds its WAL read snapshot and blocks the app's quit.
 `SqlService` (`services.sql`) starts the process on the first query, hands it one query at a time with the database path in its first message, and KILLS it when a statement passes 250 ms - the caller gets `sql_timeout` and the next query a fresh process.
+The 250 ms timer runs on the core's main thread, so when it comes due it first reads an answer the process already sent (a main-thread stall makes it fire late), and refuses and kills only a statement still running.
 The process is Electron's `utilityProcess` in the app (`HostCapabilities.sqlProcess`, `src/main/host/sqlProcess.ts`; the build's own `sqlProcess` entry beside `keychainProcessMain`) and Node's `fork` in tests and a headless core (`forkChildProcess`), because the packaged binary's run-as-node fuse is off.
 
 **The grant**: `capabilities.sql: ["v_usage_v1"]` on the plugin manifest (`unservableGrants` refuses an unpublished view as `sql:<name>`, and `reads: ["sql"]` as a bare read; `consentSummary` lists the `views`), and `sql` beside `reads` on a personal `manifest.json` until Phase A folds both into the one manifest's capability block.
