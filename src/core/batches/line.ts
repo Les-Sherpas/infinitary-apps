@@ -420,7 +420,7 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
       ...bound,
       line: [
         ...bound.line.filter((entry) => entry.taskId !== approved.taskId),
-        joining(bound.line, approved),
+        withJoinTime(bound.line, approved),
       ].sort((a, b) => a.at - b.at),
       leftOut: bound.leftOut.filter((entry) => entry.taskId !== approved.taskId),
     };
@@ -428,7 +428,7 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
   const without = withdraw(bound, approved.taskId);
   return {
     ...without,
-    line: [...without.line, joining(bound.line, approved)].sort((a, b) => a.at - b.at),
+    line: [...without.line, withJoinTime(bound.line, approved)].sort((a, b) => a.at - b.at),
     leftOut: without.leftOut.filter((entry) => entry.taskId !== approved.taskId),
   };
 }
@@ -438,7 +438,7 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
  * left, so it keeps when it joined, or that the time is unknown for an entry saved before
  * that was kept (`BatchChange.admitted`); a new version, or one coming back, joins now.
  */
-function joining(line: readonly BatchChange[], approved: BatchChange): BatchChange {
+function withJoinTime(line: readonly BatchChange[], approved: BatchChange): BatchChange {
   const same = line.find(
     (entry) => entry.taskId === approved.taskId && entry.head === approved.head,
   );
