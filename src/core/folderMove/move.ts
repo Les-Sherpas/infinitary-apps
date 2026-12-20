@@ -50,7 +50,7 @@ import {
 import { chromiumHolder } from "./takeOver";
 import {
   compareTrees,
-  LEFT_BEHIND,
+  leftBehind,
   surveyTree,
   type TreeSurvey,
   type UnitKind,
@@ -571,7 +571,7 @@ function commit(staged: string, to: string): void {
               : name,
           ),
         );
-      else if (NOT_SAVED_WORK.has(name) || LEFT_BEHIND.has(name))
+      else if (NOT_SAVED_WORK.has(name) || leftBehind([name]))
         rmSync(entry, { recursive: true, force: true });
       else throw new Error(`${name} appeared in ${to} during the move.`);
     }

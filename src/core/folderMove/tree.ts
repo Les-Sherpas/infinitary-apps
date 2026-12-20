@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { BigIntStats, Dirent, Stats } from "node:fs";
 import { isAbsolute, join, sep } from "node:path";
 import { isWordState } from "@shared/wordProfiles";
+import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import { createReadStream, lstat, readdir, readlink } from "../plainFs";
 
 /**
@@ -14,8 +15,10 @@ import { createReadStream, lstat, readdir, readlink } from "../plainFs";
 /**
  * What the move leaves behind, by name at the folder's top: Chromium's own
  * locks and caches, which a new run makes again, retired working copies
- * waiting to be deleted, and the task channel's keys, which the app empties
- * each time it opens (docs/axi-commands.md). Nothing in them is saved work.
+ * waiting to be deleted, the task channel's keys, which the app empties
+ * each time it opens (docs/axi-commands.md), and the key to the display a
+ * run with no window draws on, which its next start makes again. Nothing in
+ * them is saved work.
  */
 export const LEFT_BEHIND: ReadonlySet<string> = new Set([
   "SingletonLock",
@@ -32,6 +35,7 @@ export const LEFT_BEHIND: ReadonlySet<string> = new Set([
   "ShaderCache",
   "worktree-trash",
   "task-channel",
+  DISPLAY_KEY_FILE,
 ]);
 
 /**
@@ -51,20 +55,27 @@ export const WORK_LEFT_BEHIND: ReadonlySet<string> = new Set([
   "route.json",
   "route.lock",
   "running.lock",
-  "display.auth",
+  DISPLAY_KEY_FILE,
   "worktree-trash",
   "task-channel",
 ]);
 
 /**
- * Whether the move leaves the entry at these parts of the path behind: what `LEFT_BEHIND` names, and
- * the profile a launch keeps for the copy that shows the person a word, with its record
- * (`isWordState`), which is never copied from the older folder; the app's own stays where it is.
+ * Whether the move leaves the entry at these parts of the path behind: what `LEFT_BEHIND` and
+ * `WORK_LEFT_BEHIND` name, a part file a display's start left beside its key, and the profile a
+ * launch keeps for the copy that shows the person a word, with its record (`isWordState`), which is
+ * never copied from the older folder; the app's own stays where it is.
  */
 export function leftBehind(parts: readonly string[]): boolean {
-  if (parts.length === 1)
-    return LEFT_BEHIND.has(parts[0] as string) || isWordState(parts[0] as string);
-  return parts.length === 2 && parts[0] === "work" && WORK_LEFT_BEHIND.has(parts[1] as string);
+  const [top, inWork] = parts;
+  if (top === undefined) return false;
+  if (parts.length === 1) return LEFT_BEHIND.has(top) || isDisplayKeyPart(top) || isWordState(top);
+  return (
+    parts.length === 2 &&
+    top === "work" &&
+    inWork !== undefined &&
+    (WORK_LEFT_BEHIND.has(inWork) || isDisplayKeyPart(inWork))
+  );
 }
 
 /**
