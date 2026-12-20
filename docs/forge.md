@@ -2310,7 +2310,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   At a version the captain's standing approval covers, a finish with every check passed sends no wake and runs the approval instead, and any other wake carries the approval's line (INF-4018, `docs/delivery-rigor.md` "No second card for an approved version").
   A `gone` wake after the pull request read merged outside the app carries no approval line, since nothing is left for the approval to merge or repair (INF-4161).
   The end wake carries the finished check states without a passing verdict; `timed-out`, still running after `CHECK_WATCH_BOUND_MS` (two hours), or with no check started in that time (`noneStarted`), when it names the absence declaration instead; `gone` (no open change for the branch); `unreadable` (a sign-in, permission or other refusal; a transient failure reads again inside the bound).
-  A spent hourly allowance is not a refusal: the watch keeps standing, wakes nobody, and reads again at the reset GitHub named (`ForgeAllowanceSpent.resetAt`, INF-2149); the quiet refresh and the merge read wait the same.
+  A refusal for GitHub's rate limit, a spent hourly allowance or its secondary limit, is not a refusal of the read: the watch keeps standing, wakes nobody, and reads again at the time GitHub named, or a minute on when it named none (`ForgeAllowanceSpent.resetAt`, INF-2149, INF-16087); the quiet refresh and the merge read wait the same.
   Each wake is named by the watch and the event (`check-watch:<head>:<since>:failure` or `:end`), and the inbox records the name with the row it queues (`InboxStore.enqueueSteerOnce`), so a restart between the wake and the clear never sends it again.
   A wake recorded before the early wake existed, named `check-watch:<head>:<since>`, still counts as the end wake.
   The watch relays failure states without deciding readiness; the fact reader retains any explicit allowed-to-fail metadata.
@@ -2358,7 +2358,7 @@ The inbox records `main-check-finished:<sha>`, so a restart does not send that c
 The named task's close still resumes the crewmate.
 On Bitbucket and Bitbucket Data Center the reading is the build statuses on the main branch's head.
 A host without `branchChecks` — a plain Git host, and GitLab until it can read a branch's checks apart from a merge request — keeps that close as the only resume.
-A failed read waits out the check watch's slow pause and wakes nobody; on a spent hourly allowance it waits until the reset GitHub named, when that is later.
+A failed read waits out the check watch's slow pause and wakes nobody; on GitHub's rate limit it waits until the time GitHub named, when that is later.
 The same branch reading answers a crewmate's own failed check at once: a reading of the task's pull request that finds a check red records the default branch's newest run of it as evidence ("Check facts and crew judgment", INF-1915 fix 1), so the diagnosis a `baseline-blocked` classification needs starts from a typed fact rather than a second read.
 
 ## The checks cell's time
@@ -2403,7 +2403,9 @@ If the first failure reading also sees the run ended, only the end wake goes.
 GitLab jobs marked `allow_failure` do not send an early wake; GitHub exposes no such flag in its jobs API, and a continue-on-error job reported successful is not a failure.
 The watch never guesses allowed failure from a job's name.
 The end names passed, failed or cancelled; a run still going at three hours, a gone run or an unreadable run sends an end wake too.
-A typed transient host failure reads again within the bound, and a spent hourly allowance reads again at its reset, also within the bound; a sign-in or other permission refusal ends the watch immediately.
+A typed transient host failure reads again within the bound; a sign-in or other permission refusal ends the watch immediately.
+A refusal for the host's rate limit, a spent hourly allowance or GitHub's secondary limit, is a wait within the bound, never an unreadable run: the next read goes no sooner than the time the host named and than a wait that starts at a minute and doubles each time the read is refused again, up to an hour (`hostWaitAfter`, INF-16087), as GitHub's rate-limit page asks.
+Each watch keeps its own doubling while the app runs, and a read that answers ends it; a restart starts again at a minute, and the saved next read still keeps the time the host named.
 An incomplete jobs list is named on a failure wake rather than claiming every failed job was seen.
 A run of the open batch's branch, read by a task that is not one of the batch's changes, carries the batch on its failure and end wakes (`runBatchFacts`, `src/core/orchestrator/ownBatches.ts`; INF-4574).
 For a batch of several the wake says the app holds the batch and the first mate starts one repair that owns the failure, so the crewmate finds that repair by the batch's pull request and names or waits on it, unless its own task is the repair; for a batch of one it names the change's own task as the owner.
@@ -2468,7 +2470,7 @@ The deadline is an `AbortSignal.timeout`, so a unit test counts it on its worker
 
 ## Failures are typed
 
-A forge throws `ForgeError` with a `failure`: `transient` (any 5xx or the host unreachable - `ChangeMerge.merge` retries these quietly), `sign-in` (a 401), `permission` (a 403, never retried; a spent hourly allowance, a 403 or 429 with no calls left, is a `ForgeAllowanceSpent` carrying the reset time, which the timed reads wait for), `not-found`, `refused` (a stale head, a default branch that moved on, branch protection), `unsupported`.
+A forge throws `ForgeError` with a `failure`: `transient` (any 5xx or the host unreachable - `ChangeMerge.merge` retries these quietly), `sign-in` (a 401), `permission` (a 403, never retried; GitHub's refusal for its rate limit, a 403 or 429 with no calls left, any 429, a 403 with a retry-after, or a 403 that names its secondary rate limit, is a `ForgeAllowanceSpent` carrying the time GitHub named, the later of its retry-after and, with no calls left, its reset, or a minute on when it named none, which the timed reads wait for), `not-found`, `refused` (a stale head, a default branch that moved on, branch protection), `unsupported`.
 GitHub's 405 "Base branch was modified" to a merge request is a `ForgeBaseMoved`, still `refused`: the default branch moved while GitHub merged, which says nothing about the change.
 A merge that meets it is sent again with the same short backoff, each try reading the pull request until GitHub decides (`UNDECIDED_REREAD_MS`) and sending only when it reads clean at the approved head, the captain's own click included; a conflict or another stop it reads then stops the merge as it would any other time.
 Still refused after the last try, a kept approval waits on `computing`, which the host reads again on its own and which wakes no one.

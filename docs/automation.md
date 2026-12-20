@@ -272,6 +272,14 @@ The first mate hears of it once, in an `automation-looks-failing` wake naming th
 The wake's `once` names the rule's revision and place, so a restart, which starts the count again, tells nothing new about a rule that has neither changed nor moved.
 Pausing, editing, deleting or signing out ends the row.
 
+### When the host says to wait
+
+A look GitHub refuses for its rate limit, a spent hourly allowance or its secondary limit (`docs/forge.md`, "Failures are typed"), holds every rule that looks through the same connection, whatever its event (`LookHolds`, `src/core/orchestrator/lookHolds.ts`).
+No look goes through it, a look asked for at once included, before the time GitHub named, and none before a wait that starts at a minute and doubles each time a look after a wait is refused again, up to an hour (`hostWaitAfter`; INF-16087), as GitHub's rate-limit page asks: reading on while limited may get an app banned.
+A held rule's first look after the hold goes at its next cadence, and the first look that answers ends the hold.
+Each refused look counts as a failed look ("When every look fails"); a held tick sends no look, so it counts nothing.
+The hold is kept while the app runs; after a restart the rules look again at their cadence, and a new refusal starts the wait at a minute.
+
 ### The event screen
 
 An event rule may say what it waits for, in words (`waitsFor` on the event spec): the first mate passes `event_waits_for` to `schedule_prompt`, and Settings' Setup shows it as an Only if field in the When group.

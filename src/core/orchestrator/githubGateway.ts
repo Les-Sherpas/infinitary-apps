@@ -27,6 +27,7 @@ import {
   type ForgeRepo,
   type GithubReadInput,
   type GithubWriteInput,
+  githubLimitOf,
   isSignInForgeFailure,
   type LocatedReleaseFile,
   OversizedAnswer,
@@ -384,7 +385,8 @@ export class GithubGatewayService {
    * An Automation rule's look at GitHub's events through the same sign-in
    * (docs/integrations.md, "GitHub's events"): a read, under the same shape
    * checks and answer cap, that throws when it cannot read, so the rule
-   * keeps its place and waits.
+   * keeps its place and waits; a rate-limit refusal throws the host's wait
+   * (`ForgeAllowanceSpent`), which holds the rule's looks until then.
    */
   readForLook(input: GithubReadInput, host?: string): Promise<string> {
     return this.answerWith(
@@ -528,7 +530,15 @@ export class GithubGatewayService {
       };
       let outcome: string | OversizedAnswer;
       try {
-        outcome = serve(fromPlace(await this.send(caller, api, route.method, path), skip));
+        const response = fromPlace(await this.send(caller, api, route.method, path), skip);
+        // A look is the host's own timed read: GitHub refusing it for its
+        // rate limit is a wait the rule keeps, never an answer to read.
+        const limited =
+          caller === LOOK_CALLS
+            ? githubLimitOf(response, route.method, path, this.options.now())
+            : undefined;
+        if (limited) throw limited;
+        outcome = serve(response);
       } catch (caught) {
         if (!(caught instanceof OversizedAnswer)) throw caught;
         // A page from the asked place can fit once the items before it are
