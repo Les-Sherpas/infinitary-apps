@@ -65,6 +65,7 @@ test("a window start whose app code cannot load says why and ends with exit code
   });
   const code = await new Promise<number | null>((resolve) => child.once("exit", resolve));
   expect(code, error).toBe(1);
-  const said = error.split("\n").filter((line) => line.startsWith(RUN_WORDS.couldNotStart("")[0]));
+  const lead = RUN_WORDS.couldNotStart("").join("\n");
+  const said = error.split("\n").filter((line) => line.startsWith(lead));
   expect(said, error).toEqual([expect.stringContaining(app.missing)]);
 });
