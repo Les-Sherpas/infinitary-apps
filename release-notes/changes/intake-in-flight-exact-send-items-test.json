@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-in-flight-exact-send-items-test",
+      "reason": "Repo rule only: the outside intake regression test now checks the exact items held by a send task with a suffixed title. App behavior is unchanged."
+    }
+  ]
+}

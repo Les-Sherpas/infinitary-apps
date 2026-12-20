@@ -235,13 +235,9 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     expect(result.tasks.map(({ key, title, from }) => ({ key, title, from }))).toEqual([
       { key: "INF-15816", title: "Send outside intake drafts, batch 23", from: ["INF-15815"] },
     ]);
-    // INF-15815's Items line runs on into a file name and a key, whose numbers itemsLine also
-    // reads, so this checks only that the 15 items it lists are held.
-    expect(result.items).toEqual(
-      expect.arrayContaining([
-        1236, 1253, 1259, 1273, 1285, 1287, 1300, 1301, 1309, 1316, 1318, 1319, 1322, 1333, 1335,
-      ]),
-    );
+    expect(result.items).toEqual([
+      1236, 1253, 1259, 1273, 1285, 1287, 1300, 1301, 1309, 1316, 1318, 1319, 1322, 1333, 1335,
+    ]);
     expect(result.handCheck).toEqual([]);
   });
 
