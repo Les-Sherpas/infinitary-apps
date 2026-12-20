@@ -78,7 +78,7 @@ extension PhoneCardPane {
     /// height. A note asks nothing in its body, so one whose body stopped is not left waiting for a Retry to work.
     var footReady: Bool { host.revealed || (card.actions.isEmpty && host.failure != nil) }
 
-    /// The button a call's voice got ready on this card, lit with the chosen edge while it waits for the captain's yes
+    /// The button a call's voice got ready on this card, lit with a ring while it waits for the captain's yes
     /// to its read-back, as the Mac's window lights it (docs/live-voice.md, "Buttons held for the click").
     func armed(_ action: PhoneJSON) -> Bool {
         guard let armed = session.call.armed, !card.isPast else { return false }
@@ -124,7 +124,7 @@ extension PhoneCardPane {
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                             }
                         }
-                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"] || lit))
+                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action))
                         .accessibilityValue(lit ? PhoneMessages.uiCallArmed() : chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
