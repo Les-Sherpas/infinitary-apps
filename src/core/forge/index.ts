@@ -90,8 +90,6 @@ export {
   ForgeMergeUnconfirmed,
   ForgeMovedError,
   ForgeWriteError,
-  HOST_WAIT_FIRST_MS,
-  HOST_WAIT_LONGEST_MS,
   hostWaitAfter,
   isFullCommitId,
   isRedCheckState,

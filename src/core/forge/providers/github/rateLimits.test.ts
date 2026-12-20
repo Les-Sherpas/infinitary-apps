@@ -50,7 +50,7 @@ describe("GitHub's rate-limit refusals (INF-16087)", () => {
     expect(caught).toMatchObject({
       failure: "permission",
       resetAt: ANSWERED + 60_000,
-      message: `GitHub answered 403 to GET /repos/kunchenguid/infinitary/actions/runs/${RUN}: You have exceeded a secondary rate limit. Please wait a few minutes before you try again. (GitHub asked to wait before the next call)`,
+      message: `GitHub answered 403 to GET /repos/kunchenguid/infinitary/actions/runs/${RUN}: You have exceeded a secondary rate limit. Please wait a few minutes before you try again.`,
     });
   });
 

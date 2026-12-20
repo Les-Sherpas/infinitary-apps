@@ -1,13 +1,13 @@
 import { cutText } from "@shared/textCut";
 import type { ForgeApiResponse } from "../../api";
-import { ForgeAllowanceSpent, ForgeBaseMoved, ForgeError, HOST_WAIT_FIRST_MS } from "../../forge";
+import { ForgeAllowanceSpent, ForgeBaseMoved, ForgeError, HOST_WAIT_FLOOR_MS } from "../../forge";
 
 /**
  * GitHub's words for its secondary limit, which it may send with calls left
  * and no retry-after, as in this refusal of a read: "You have exceeded a
  * secondary rate limit. Please wait a few minutes before you try again."
  */
-const SECONDARY_LIMIT = /\bsecondary rate limit\b/i;
+const SECONDARY_WORDS = /\bsecondary rate limit\b/i;
 
 /** What a 403 or 429 from GitHub says about its rate limit. */
 type LimitFacts = {
@@ -39,13 +39,13 @@ function limitedUntil(facts: LimitFacts, now: number): number | undefined {
     facts.status === 403 &&
     !facts.spent &&
     facts.retryAt === undefined &&
-    !SECONDARY_LIMIT.test(facts.said)
+    !SECONDARY_WORDS.test(facts.said)
   )
     return undefined;
   const named = [facts.retryAt, facts.spent ? facts.resetAt : undefined].filter(
     (at): at is number => at !== undefined,
   );
-  return named.length > 0 ? Math.max(...named) : now + HOST_WAIT_FIRST_MS;
+  return named.length > 0 ? Math.max(...named) : now + HOST_WAIT_FLOOR_MS;
 }
 
 /**
@@ -92,9 +92,10 @@ function answerWords(
 function allowanceSpent(facts: LimitFacts, what: string, now: number) {
   const until = limitedUntil(facts, now);
   if (until === undefined) return undefined;
+  // A secondary limit's own message says why; a spent allowance's may not.
   return new ForgeAllowanceSpent(
     until,
-    `${what} (${facts.spent ? "the hourly allowance is spent" : "GitHub asked to wait before the next call"})`,
+    facts.spent ? `${what} (the hourly allowance is spent)` : what,
   );
 }
 

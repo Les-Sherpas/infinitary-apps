@@ -451,12 +451,12 @@ export function allowanceResetOf(caught: unknown): number | undefined {
  * minute before retrying", and while the limit holds, "wait for an
  * exponentially increasing amount of time between retries".
  */
-export const HOST_WAIT_FIRST_MS = 60_000;
+export const HOST_WAIT_FLOOR_MS = 60_000;
 /**
  * The longest wait a repeated refusal grows to: the hourly allowance's own
  * window, so a host that answers again is read within the hour.
  */
-export const HOST_WAIT_LONGEST_MS = 60 * 60_000;
+const HOST_WAIT_CAP_MS = 60 * 60_000;
 
 /**
  * How long a timed read waits after the host refused it for its rate
@@ -466,7 +466,7 @@ export const HOST_WAIT_LONGEST_MS = 60 * 60_000;
  * later.
  */
 export function hostWaitAfter(lastWait: number | undefined): number {
-  return lastWait === undefined ? HOST_WAIT_FIRST_MS : Math.min(lastWait * 2, HOST_WAIT_LONGEST_MS);
+  return lastWait === undefined ? HOST_WAIT_FLOOR_MS : Math.min(lastWait * 2, HOST_WAIT_CAP_MS);
 }
 
 /** A change's own title, without the marker a host such as GitLab keeps in a draft's title (`Draft: `). */
