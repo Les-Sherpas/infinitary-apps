@@ -1,5 +1,9 @@
 import { changeSpan } from "@shared/changeSpan";
-import { checkSnapshotSchema, checkSnapshotSummary } from "@shared/checkSnapshot";
+import {
+  checkSnapshotSchema,
+  checkSnapshotSummary,
+  checkSnapshotTally,
+} from "@shared/checkSnapshot";
 import { reportSummary } from "@shared/feed";
 import { formatNumber } from "@shared/i18n/format";
 import {
@@ -140,9 +144,10 @@ export type ActivityContext = {
  *   (`said`), so the window words it in its own language, and so does each
  *   line this reading words itself from typed facts: the task's creation,
  *   its start, a move to another model, the captain's reply or a reply under
- *   a card, a pull request opened or merged, a close before start, and
- *   another task's event. Its `text` stays the English agents read; the
- *   checks lines and a line its writer saved as words alone carry no fact;
+ *   a card, a pull request opened or merged, a close before start, the
+ *   checks, a reading's tally included (`checkSnapshotTally`), and another
+ *   task's event. Its `text` stays the English agents read; a line its
+ *   writer saved as words alone carries no fact;
  * - a status line that does not close the task folds, with any fact it saved;
  * - a `ci` reading with the same result as the last one shown, or with no
  *   change to read, folds;
@@ -288,18 +293,21 @@ export function condenseActivity(
         const parsed = checkSnapshotSchema.safeParse(data.checks);
         const snapshot = parsed.success ? checkSnapshotSummary(parsed.data) : undefined;
         const result = snapshot?.overall ?? (typeof data.ci === "string" ? data.ci : undefined);
-        const words = snapshot
-          ? `Checks: ${snapshot.words}${change ? ` on ${change.startsWith("#") ? "pull request" : "branch"} ${change}` : ""}.`
+        // The line agents read is the fact's English whatever the home speaks,
+        // so a reading's words in another language never reach them.
+        const fact = parsed.success
+          ? checksReadSaid(checkSnapshotTally(parsed.data), change)
           : result
-            ? checksSentence(result, change, data.ciRounds)
-            : event.text;
+            ? checksSaid(result, change, data.ciRounds)
+            : undefined;
+        const words = fact ? englishOf(fact) : event.text;
         const identity = snapshot ? JSON.stringify([snapshot.words]) : result;
         if (!result || result === "no-pr" || identity === lastCi) {
-          fold(words);
+          fold(words, fact);
           break;
         }
         lastCi = identity;
-        show(words);
+        show(words, fact);
         break;
       }
       case "pr_opened": {
@@ -818,17 +826,53 @@ function changeLabelOf(data: Record<string, unknown>): string | undefined {
   return typeof data.prNumber === "number" ? `#${data.prNumber}` : undefined;
 }
 
-/** A checks event's line: how the checks on its change read, with the round when they failed. */
+/** A checks event's line in English, as agents read it whatever the home speaks. */
 export function checksSentence(
   result: string,
   change: string | undefined,
   rounds: unknown,
 ): string {
-  const on = change ? ` on ${change.startsWith("#") ? "pull request" : "branch"} ${change}` : "";
-  if (result === "green") return `The checks passed${on}.`;
-  if (result === "pending") return `The checks are running${on}.`;
+  return englishOf(checksSaid(result, change, rounds));
+}
+
+/** A checks event's line as a fact: how the checks on its change read, with the round when they failed. */
+function checksSaid(result: string, change: string | undefined, rounds: unknown): Said {
+  const pull = change?.startsWith("#");
   if (result === "merged")
-    return `The ${change ? `pull request ${change}` : "pull request"} was merged outside the app.`;
-  const round = typeof rounds === "number" ? `, recorded round ${rounds}` : "";
-  return `The checks failed${on}${round}.`;
+    return change
+      ? said("recordChecksMergedOutsideNamed", { change })
+      : said("recordChecksMergedOutside");
+  if (result === "green")
+    return !change
+      ? said("recordChecksPassed")
+      : pull
+        ? said("recordChecksPassedOnPullRequest", { change })
+        : said("recordChecksPassedOnBranch", { change });
+  if (result === "pending")
+    return !change
+      ? said("recordChecksRunning")
+      : pull
+        ? said("recordChecksRunningOnPullRequest", { change })
+        : said("recordChecksRunningOnBranch", { change });
+  if (typeof rounds === "number") {
+    const round = String(rounds);
+    return !change
+      ? said("recordChecksFailedRound", { round })
+      : pull
+        ? said("recordChecksFailedOnPullRequestRound", { change, round })
+        : said("recordChecksFailedOnBranchRound", { change, round });
+  }
+  return !change
+    ? said("recordChecksFailed")
+    : pull
+      ? said("recordChecksFailedOnPullRequest", { change })
+      : said("recordChecksFailedOnBranch", { change });
+}
+
+/** A checks reading's line as a fact: its tally (`checkSnapshotTally`) on the task's change. */
+function checksReadSaid(tally: SaidPart, change: string | undefined): Said {
+  if (!change) return said("recordChecksRead", { tally });
+  return change.startsWith("#")
+    ? said("recordChecksReadOnPullRequest", { tally, change })
+    : said("recordChecksReadOnBranch", { tally, change });
 }
