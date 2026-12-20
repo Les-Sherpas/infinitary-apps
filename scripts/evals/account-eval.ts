@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { defaultUserDataDir } from "../dispatch-corpus/userData.ts";
@@ -8,6 +9,7 @@ import type * as Eval from "./runner.ts";
 const { values } = parseArgs({
   options: {
     module: { type: "string" },
+    "resume-unstarted": { type: "string" },
     out: { type: "string", default: "test-results/account-eval" },
     "user-data": { type: "string" },
     live: { type: "boolean", default: false },
@@ -26,6 +28,8 @@ const { values } = parseArgs({
 if (values.help) {
   console.log(`Developer account evaluation: default mode writes a free run sheet, never calls a model.
   --out DIR --user-data DIR --module PATH (optional exported evaluation module)
+  --resume-unstarted PRIOR_DIR
+    On a fresh sheet, include only module cases with zero requests after a provider stop.
   --firstmate-account ID --firstmate-provider PROVIDER --firstmate-model MODEL
     Omit all three to read only the two Firstmate settings rows.
   --builder-account ID --builder-provider PROVIDER --builder-model MODEL
@@ -75,7 +79,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
       join(REPO_ROOT, "scripts/evals/toolArm.ts"),
     );
     const arm = toolArmOf(values.arm);
-    const evaluation = values.module
+    let evaluation = values.module
       ? (await runner.import<{ evaluation: Eval.EvaluationModule }>(resolve(values.module)))
           .evaluation
       : undefined;
@@ -91,6 +95,17 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
       if (main !== version && !ancestor) throw new Error(continuation
         ? "Fetch origin/main and check out the round's first version; it must still be in main history"
         : "Compare from current origin/main, then regenerate the run sheet");
+    }
+    const prior = values["resume-unstarted"];
+    if (prior) {
+      const read = (file: string) => JSON.parse(readFileSync(join(prior, file), "utf8"));
+      if (!evaluation || resolve(prior) === resolve(values.out) ||
+        read("run-sheet.json").module !== evaluation.name || read("usage.json").stop !== "provider failure")
+        throw new Error("Resume needs a matching provider-stopped module and a new output folder");
+      evaluation = { ...evaluation, cases: evaluation.cases.filter(({ id }) => {
+        const trial = read(`${id}.json`);
+        return trial.id === id && trial.reason === "provider failure" && trial.requests === 0;
+      }) };
     }
     const result = await module.runEvaluation(
       {

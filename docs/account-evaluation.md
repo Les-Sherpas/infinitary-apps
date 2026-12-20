@@ -39,6 +39,9 @@ Approval permits this one run, never a merge.
 A consumed output folder refuses another run, including another dry run; use a fresh folder and obtain fresh approval instead.
 Output folders within either real app profile are refused, so use a scratch location even if your working copy happens to live under the release profile.
 
+After a provider stop, use `--resume-unstarted PRIOR_DIR` with the same module and a fresh output directory to prepare a sheet for only the cases that made zero requests.
+Keep the option on the live command; the new sheet and its hash govern this round. The earlier responses stay in their original directory.
+
 ## Standing-direction lifecycle evaluation
 
 Use `--module scripts/evals/directionLifecycle.ts` for INF-1256's direction lifecycle cases.
