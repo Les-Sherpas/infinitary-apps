@@ -25,6 +25,8 @@ export type GeminiStandInSession = {
   setup: Record<string, unknown>;
   /** How many messages the app sent after its setup. */
   heard: number;
+  /** The words of each note the app put in the conversation, oldest first. */
+  notes: string[];
   /** The close code it ended with, once ended. */
   closed?: number;
 };
@@ -80,15 +82,20 @@ export class GeminiVoiceStandIn {
       if (session) session.closed = code;
     });
     socket.on("message", (data) => {
+      const message = JSON.parse(data.toString()) as {
+        setup?: Record<string, unknown>;
+        clientContent?: { turns?: { parts?: { text?: string }[] }[] };
+      };
       if (session) {
         session.heard += 1;
+        for (const turn of message.clientContent?.turns ?? [])
+          for (const part of turn.parts ?? []) if (part.text) session.notes.push(part.text);
         if (this.closes?.at === "message" && session.heard === 1)
           socket.close(this.closes.code, this.closes.reason);
         return;
       }
-      const message = JSON.parse(data.toString()) as { setup?: Record<string, unknown> };
       if (!message.setup) return;
-      session = { setup: message.setup, heard: 0 };
+      session = { setup: message.setup, heard: 0, notes: [] };
       this.sessions.push(session);
       if (this.closes?.at === "setup") {
         socket.close(this.closes.code, this.closes.reason);
