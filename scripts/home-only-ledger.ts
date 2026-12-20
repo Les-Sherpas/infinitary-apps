@@ -4,7 +4,6 @@ export const PARTS = [
   "lasting-yeses",
   "secrets-upkeep",
   "move-from-any-window",
-  "home-settings-everywhere",
   "dictation-everywhere",
   "prompts-reach-you",
   "admin-steps",
@@ -29,7 +28,6 @@ const policy: Entry[] = [
     why: "The organization's policy requires the person on the computer running the command.",
   },
 ];
-const settings: Entry[] = [{ count: 1, kind: "opens", part: "home-settings-everywhere" }];
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
 const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
 const lastingYeses: Entry[] = [{ count: 1, kind: "opens", part: "lasting-yeses" }];
@@ -50,18 +48,16 @@ export const LEDGER: Ledger = {
   "inf:voice:primed": windowOnly,
   "inf:settings:keys:get": windowOnly,
   "inf:settings:keys:set": windowOnly,
-  "inf:runbooks:folder": settings,
+  "inf:runbooks:folder": windowOnly,
   "inf:update:hold": windowOnly,
   "inf:local-yes:get": policy,
   "inf:local-yes:answer": policy,
   "inf:local-yes:end": policy,
-  "inf:plugins:off-panels": settings,
   "inf:secrets:rehearse": tool,
   "inf:settings:show": tool,
   "inf:settings:own-list:set": windowOnly,
   "inf:settings:appearance:set": windowOnly,
   "inf:settings:layout:set": windowOnly,
-  "inf:settings:panels:set": settings,
   "inf:settings:dictation:get": dictation,
   "inf:settings:dictation:set": dictation,
   "inf:voice:status": dictation,
