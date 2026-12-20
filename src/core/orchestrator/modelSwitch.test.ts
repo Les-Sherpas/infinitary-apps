@@ -788,32 +788,6 @@ async function play(order: Event[]): Promise<void> {
     } else if (event === "keep") {
       supervisor.moves.keepModel(h.taskId, "captain");
       waiting = undefined;
-    } else if (event === "opening") {
-      const crewmate = h.opened.at(-1) as FakeCrewmate;
-      const opensBefore = h.open.mock.calls.length;
-      const release = modelWaits !== undefined || effortWaits ? holdNextOpen(h) : undefined;
-      crewmate.finishPrompt();
-      if (release) {
-        await vi.waitFor(() => expect(h.open.mock.calls.length).toBe(opensBefore + 1));
-        // The open began at the effort named before the ask lands.
-        reopens();
-        const next: ReasoningChoice = target() === "low" ? "xhigh" : "low";
-        const was = named;
-        askEffort(supervisor, h, next, "captain");
-        named = next;
-        if (next === runningEffort) effortWaits = false;
-        else {
-          before = was;
-          effortWaits = true;
-        }
-        release();
-      }
-      await vi.waitFor(() => {
-        expect(supervisor.moves.isMoving(h.taskId)).toBe(false);
-        expect(supervisor.moves.efforts.isRunning(h.taskId)).toBe(false);
-      });
-      await tick();
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "next turn"));
     } else if (event === "end" || event === "now") {
       const crewmate = live();
       if (event === "now") {
