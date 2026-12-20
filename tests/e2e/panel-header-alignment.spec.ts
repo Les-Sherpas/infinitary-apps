@@ -48,8 +48,35 @@ type Centres = Record<string, number>;
  * run's own size a 12.5px "x", 6.07 px tall, read 6 px at 1x and 7 px at 2x,
  * so the measured centre sat up to half a pixel from letters a picture shows
  * on the dot (INF-969). At 64 times the size, that rounding is under 0.01 px.
+ *
+ * It reads only once nothing in the row moves: no motion plays on a box in it
+ * or on a box it sits in, and no summary line is leaving it. A newer Activity
+ * line rises in from `--move-stack` below while the one it replaces lifts
+ * out, and on a hosted Mac both held their first frame through two reads, so
+ * `settled` took the rising dot, 8 px low, beside the leaving words (INF-15886).
+ * The last check and the read run in one page task, so no line arrives
+ * between them. A motion that never ends is not waited for, as in `atRest`.
  */
-function readCentres(row: Element, pieces: Piece[]): Centres {
+async function readCentres(row: Element, pieces: Piece[]): Promise<Centres> {
+  const moving = () =>
+    document.getAnimations().filter((motion) => {
+      const effect = motion.effect;
+      return (
+        effect instanceof KeyframeEffect &&
+        effect.target !== null &&
+        (row.contains(effect.target) || effect.target.contains(row)) &&
+        motion.playState === "running" &&
+        effect.getComputedTiming().endTime !== Number.POSITIVE_INFINITY
+      );
+    });
+  for (
+    let motions = moving();
+    motions.length > 0 || row.querySelector("[data-panel-summary-line-leaving]") !== null;
+    motions = moving()
+  ) {
+    await Promise.all(motions.map((motion) => motion.finished.catch(() => undefined)));
+    await new Promise((drawn) => requestAnimationFrame(drawn));
+  }
   const enlarged = 64;
   const top = row.getBoundingClientRect().top;
   const canvas = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
@@ -89,11 +116,15 @@ function expectOneCentre(centres: Centres, where: string) {
 
 type Piece = { name: string; selector: string; letters?: "x" | "H" };
 
-/** The collapsed Activity header: its line's dot, words and age, and the chevron. */
+/** The collapsed Activity header: its shown line's dot, words and age, and the chevron. */
 const ACTIVITY_HEADER: Piece[] = [
   { name: "chevron", selector: "[data-panel-expand-chevron] svg" },
   { name: "dot", selector: '[data-panel-summary-line] [role="img"]' },
-  { name: "words", selector: "span:has(> [data-panel-summary-words])", letters: "x" },
+  {
+    name: "words",
+    selector: "[data-panel-summary-line] span:has(> [data-panel-summary-words])",
+    letters: "x",
+  },
   { name: "age", selector: "[data-panel-summary]", letters: "x" },
 ];
 
@@ -156,7 +187,6 @@ for (const deviceScaleFactor of [1, 2]) {
         await setCollapsed(page, "activity");
         await setCollapsed(page, "now");
         await expect(dockSummaryLine(page, "activity")).toBeVisible();
-        await expect(page.locator("[data-panel-summary-line-leaving]")).toHaveCount(0);
         expectOneCentre(
           await centresOf(
             page,
