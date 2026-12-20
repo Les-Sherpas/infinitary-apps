@@ -827,6 +827,13 @@ export type FirstmateApi = {
       submission?: CardSubmission,
     ) => Promise<InvokeResponse<"inf:cards:act">>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
+    /**
+     * Bring a card forward (docs/card-threads.md, "Moving a card"): a row brings its
+     * automation card, and a crewmate's card held for its close-out shows now.
+     */
+    show: (cardId: string) => Promise<InvokeResponse<"inf:cards:show">>;
+    /** Where every open card stands, with the rows an automation card draws (`inf:cards:places`). */
+    places: () => Promise<InvokeResponse<"inf:cards:places">>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**
      * A live note's own button: Done or Got it (INF-2794), with the words

@@ -31,7 +31,7 @@ source:
   "#what-an-integration-can-tell":
     "bd61cabcca4cb06f"
   "#the-infinitary-command":
-    "0f126f1f528ab85f"
+    "74fcf724a8802167"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -433,6 +433,7 @@ Das Feld **Infinitary-Befehl** ist für Programme, die du auf dem Computer ausf�
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
 Ein Crewmitglied bekommt ihn nie.
 Jede Karte, die er auflistet, sagt, wo sie ist: vor dir, in der Karte einer Automatisierung, beiseitegelegt, wartend oder beendet und noch sichtbar, bis du sie schließt, damit ein Programm weiß, welche Karten du siehst.
+Er kann auch eine Karte beiseitelegen, eine nach vorn holen oder alle Karten zurückholen, wie dein eigenes Minus.
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.

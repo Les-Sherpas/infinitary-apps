@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c584dd81dfb2017d"
+    "98ebb639b57ec617"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -111,6 +111,7 @@ Es beantwortet auch die Karte vorne für dich: Es wählt Optionen, tippt in ihre
 Alles andere dazwischen, etwa eine andere Karte vorne oder eine geänderte Karte, löscht die Hervorhebung und drückt nichts.
 Einige Schaltflächen bleiben auch dann dein eigener Klick: immer erlauben oder ein Ja dauerhaft machen, ein Merge an den Branch-Regeln vorbei, ein Schritt, den du im Terminal ausführst, Geheimnisse speichern oder hereinholen und Schaltflächen, die die Einstellungen öffnen.
 Mit den Live-Modellen von Gemini und Nova Sonic, die nicht markieren, wo deine Redebeiträge beginnen, bleibt eine Schaltfläche, die auf deinen Klick wartet, dein Klick.
+Eine Karte, die du nach ihrem Titel nennst, kommt nach vorn, wo immer sie ist, auch wenn du sie beiseitegelegt hast oder sie in der Karte einer Automatisierung gezeigt wird.
 Das klappt mit jedem Live-Sprachmodell außer GPT-Live, das nur spricht.
 
 Wähl zuerst ein Live-Sprachmodell unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache**.

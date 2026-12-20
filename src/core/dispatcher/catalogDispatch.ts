@@ -79,6 +79,24 @@ export function heardFromActor<A extends readonly unknown[]>(
 }
 
 /**
+ * Lines whose trail only the first mate writes: the captain's own card
+ * moves (the window's minus and show, the phone's, the command's) leave no
+ * line, so they run on their direct path, never queued behind Settings
+ * writes or reading the stack's places before and after.
+ */
+const FIRST_MATE_TRAILS: ReadonlySet<ActionName> = new Set(["show-card", "card-aside"]);
+
+/** The catalog lines a request runs for this actor, which `createCoreDispatcher` orders. */
+export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): ActionName[] {
+  return ACTION_NAMES.filter(
+    (name) =>
+      (ACTIONS[name].change === channel ||
+        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel))) &&
+      (actor.kind === "firstmate" || !FIRST_MATE_TRAILS.has(name)),
+  );
+}
+
+/**
  * One catalog change, run (primitives/app-actions.md, "Operations and
  * lifecycle"): it checks the actor, parses the request, reads the value
  * before, runs the handler and, for an applied change, writes its trail line.
@@ -174,11 +192,7 @@ export function createCatalogDispatch({
               ),
             );
     const args = heardFromActor(channel, parseInvokeRequest(channel, rawArgs), actor);
-    const names = ACTION_NAMES.filter(
-      (name) =>
-        ACTIONS[name].change === channel ||
-        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel)),
-    );
+    const names = catalogLines(channel, actor);
     // An act run on a read (Check for updates) changes nothing to compare:
     // its trail is its own answer, so it reads nothing before or after.
     const reads = invokeContract[channel].effect !== "change";
@@ -543,6 +557,13 @@ export function createCatalogDispatch({
         // The captain's own click on the Cards row is not news; Firstmate's
         // pointing is, as one feed line and never a card.
         if (actor.kind === "firstmate") trail(name, { title: (result as PastCard).title }, actor);
+      } else if (name === "card-aside") {
+        // Only the first mate's move runs this line (`FIRST_MATE_TRAILS`); its
+        // line names the card that went aside, a row's automation card.
+        const { cards } = services.supervisor;
+        const place = cards.place(args[0] as string);
+        const moved = place?.place === "inside" ? place.holder : (args[0] as string);
+        trail(name, { title: cards.get(moved)?.title ?? moved }, actor);
       } else if (name === "show-task") {
         // As show-card: the first mate's pointing is one feed line.
         if (actor.kind === "firstmate") {

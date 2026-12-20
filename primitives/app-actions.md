@@ -85,6 +85,8 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - Settings → Automation's edits are catalog lines over `inf:automation:list` ([automation.md](automation.md)).
 - Settings → Intelligence (first mate model and account, crew slots, pins, routing, decision answerer) is catalog lines ([intelligence-buckets.md](intelligence-buckets.md)).
 - Proposal and hand-over cards are ordinary host cards under [cards-and-consent.md](cards-and-consent.md); `show-card` brings a card forward and runs no effect.
+- Card moves: `show-card` (`inf:cards:show`) and `card-aside` (`inf:cards:minimize`, putting aside only) are `asked` lines over the requests the window's minus and its show send, so the captain's own press and the first mate's move are one path (`src/shared/cardMoveActions.ts`, `docs/card-threads.md`, "Moving a card"); each reads every card off the stack by its place before and after, and only the first mate's move leaves a feed line.
+  `card-aside` says to put a card aside only when the captain asks, never on the first mate's own judgment.
 - The trail is the task record's `operation` rows and Activity's feed lines ([tasks.md](tasks.md)).
 
 ## Failure and recovery

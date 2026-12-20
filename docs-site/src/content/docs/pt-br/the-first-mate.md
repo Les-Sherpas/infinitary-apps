@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c584dd81dfb2017d"
+    "98ebb639b57ec617"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -111,6 +111,7 @@ Ele também responde por você o cartão da frente: escolhe opções, digita nos
 Qualquer outra coisa no meio, como outro cartão vindo para a frente ou o cartão mudando, apaga a luz e não aperta nada.
 Alguns botões continuam sendo o seu próprio clique mesmo assim: permitir sempre ou tornar um sim permanente, um merge passando por cima das regras do branch, um passo que você roda no Terminal, guardar ou trazer segredos e botões que abrem os Ajustes.
 Com os modelos ao vivo do Gemini e o Nova Sonic, que não marcam onde começam as suas falas, um botão que espera o seu clique continua sendo o seu clique.
+Um cartão que você pede pelo título vem para a frente onde quer que esteja, mesmo que você o tenha deixado de lado ou que ele apareça dentro do cartão de uma automação.
 Isso funciona com todo modelo de voz ao vivo, menos o GPT-Live, que só conversa.
 
 Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.
