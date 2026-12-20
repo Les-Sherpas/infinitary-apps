@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import electronPath from "electron";
@@ -248,6 +248,35 @@ test("the app will not run work as the user Firstmate itself runs as", async () 
   expect(join.lines().slice(-2)).toEqual(helperWords.sameUser);
   expect(at.pairing.list()).toEqual([]);
   expect(new JoinedHome(me.dataDir).read()).toBeNull();
+});
+
+/**
+ * INF-15825: a work command whose start throws ends with that error and a
+ * non-zero exit, so the person, the home's command or the service manager that
+ * started it can start it again, rather than running on with nothing said.
+ * Data: a person types the join into Terminal where their work folder is one
+ * they may not write, as one an earlier command run as another user made is.
+ * Completion: the command exits. Linux only: there the start writes the work
+ * folder, its display's key, before the command runs; a Mac's start writes
+ * nothing there.
+ */
+test("on Linux, a join whose work folder this user may not write ends with that error and exit code 1", async () => {
+  test.skip(process.platform !== "linux", "only Linux's start writes the work folder");
+  const at = await home(ME.uid + 1);
+  const me = user();
+  mkdirSync(me.dataDir);
+  // e2e-fixture: mutation -- the person's work folder is one they may not write.
+  chmodSync(me.dataDir, 0o555);
+  try {
+    const join = work(["join", await at.link()], me.env, "yes\n");
+    expect(await join.exited, join.error()).toBe(1);
+    expect(join.error()).toContain(`Error: EACCES: permission denied, open '${me.dataDir}/`);
+    expect(join.lines()).toEqual([]);
+    expect(at.pairing.list()).toEqual([]);
+  } finally {
+    // e2e-fixture: mutation -- writable again, so the test's scratch folder can be removed.
+    chmodSync(me.dataDir, 0o755);
+  }
 });
 
 test("an installed build runs the work mode: it answers its version and that it has joined nothing", async () => {
