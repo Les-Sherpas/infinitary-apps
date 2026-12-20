@@ -95,6 +95,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Dynamic routing | 動的な振り分け | Plain words for sending work to a level and then to the model with the most allowance left; ルーティング would be jargon. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 先行実行 | |
 | End access (on a secret's row) | アクセスを終了 | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | エンドツーエンドで暗号化 | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimate / estimated (cost) | 推定 | As in 推定値 and 推定（米ドル）; the command search keeps 見積もり as a search word. |
 | evidence / source | 根拠 / 出典 | A finding's support and what it cites. |
 | exclusive full screen (a game's display mode) | 排他的フルスクリーン | As games name it in their display settings. |

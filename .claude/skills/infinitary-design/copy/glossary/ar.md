@@ -97,6 +97,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | early run (a held batch's checks run with its fix before the fix is approved) | التشغيل المبكر | |
 | End access (on a secret's row) | إنهاء الوصول | Ends what Allow for this task allowed. |
 | End call / Mute / Unmute (a call's buttons) | إنهاء المكالمة / كتم الصوت / إلغاء كتم الصوت | The app's own words; "إغلاق الخط" for hanging up in prose. |
+| end-to-end encrypted (a phone's card notifications) | مشفّرة تمامًا بين الطرفين | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | error (never said) | تعذّر … | A line says what could not be done ("تعذّر فتح هذه اللوحة."). |
 | estimated (Usage) | تقديري | |
 | evidence | الأدلة | "أدلة متعارضة" for differing evidence. |

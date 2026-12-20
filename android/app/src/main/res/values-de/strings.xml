@@ -3787,7 +3787,7 @@
     <string name="phoneAddressCopyKeyInstead">Oder kopiere den Schlüssel dieses Telefons in dein Konto dort und versuch es dann erneut.</string>
     <string name="phoneAddressKeyRefused">%1$s hat den Schlüssel dieses Telefons nicht zugelassen und nimmt kein Passwort an. Füge diesen Schlüssel dort zu den autorisierten Schlüsseln deines Kontos hinzu und versuch es dann erneut.</string>
     <string name="phoneAddressKeyRefusedPassword">%1$s hat den Schlüssel dieses Telefons noch nicht zugelassen. Gib dort einmal dein Passwort ein, dann lässt Infinitary den Schlüssel zu. Vom Passwort wird nichts gespeichert.</string>
-    <string name="phoneAddressLooking">Suche nach Computern mit aktivierter „Entfernter Anmeldung“ in diesem Netzwerk …</string>
+    <string name="phoneAddressLooking">Suche nach Computern in diesem Netzwerk, die SSH-Anmeldungen annehmen …</string>
     <string name="phoneAddressLookingFailed">Die Suche nach Computern in diesem Netzwerk ist fehlgeschlagen. Du kannst trotzdem eine Adresse eingeben.</string>
     <string name="phoneAddressLookingNotAllowed">iOS hat Infinitary nicht erlaubt, in diesem Netzwerk nach Computern zu suchen. Erlaube „Lokales Netzwerk“ für Infinitary in den Einstellungen. Du kannst trotzdem eine Adresse eingeben.</string>
     <string name="phoneAddressNoNetwork">Dieses Telefon ist in keinem Netzwerk, in dem es suchen kann. Du kannst trotzdem eine Adresse eingeben.</string>
@@ -3811,7 +3811,7 @@
     <string name="phoneAddressTrustLine">Dieses Telefon hat sich noch nie bei %1$s angemeldet. Sein Fingerabdruck lautet:</string>
     <string name="phoneAddressTrustNamed">%1$s vertrauen</string>
     <string name="phoneAddressTrustWarning">Fahre nur in deinem eigenen Netzwerk oder mit deinem eigenen Computer fort. Dieses Telefon fragt einmal und bricht ab, falls sich der Fingerabdruck jemals ändert.</string>
-    <string name="phoneAddressTypingHelp">Gib dein Konto und deinen Computer ein, so wie du dich bei ihm anmelden würdest. „Entfernte Anmeldung“ muss in den Teilen-Einstellungen deines Mac aktiviert sein, unter Linux SSH.</string>
+    <string name="phoneAddressTypingHelp">Gib dein Konto und deinen Computer ein, so wie du dich bei ihm anmelden würdest. Schalte auf einem Mac „Entfernte Anmeldung“ in den Teilen-Einstellungen ein, unter Linux den SSH-Server.</string>
     <string name="phoneAppHideKeyboard">Tastatur ausblenden</string>
     <string name="phoneAppYourComputer">Dein Computer</string>
     <string name="phoneApprovalChanged">Die gespeicherte Geheimnisfreigabe dieses Telefons hat sich geändert, daher wurde nichts ersetzt.</string>
@@ -4010,7 +4010,7 @@
     <string name="phoneHomeUpdateStillAvailable">Version %1$s ist weiterhin verfügbar.</string>
     <string name="phoneIdentityNotKept">Die Identität dieses Telefons konnte nicht gelesen oder gespeichert werden. Entsperre dein Telefon und versuch es erneut.</string>
     <string name="phoneIdentityUnreadable">Die Identität dieses Telefons konnte nicht gelesen werden.</string>
-    <string name="phoneJoinAddressLine">Ein Computer mit aktivierter „Entfernter Anmeldung“, etwa kun@studio.</string>
+    <string name="phoneJoinAddressLine">Ein Mac- oder Linux-Computer, bei dem du dich über SSH anmeldest.</string>
     <string name="phoneJoinAddressTitle">Über die Adresse verbinden</string>
     <string name="phoneJoinAgain">Erneut verbinden</string>
     <string name="phoneJoinCameraFailed">Die Kamera konnte nicht geöffnet werden. Füge stattdessen den Link ein.</string>
@@ -4045,7 +4045,7 @@
     <string name="phoneJoinUnavailable">Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.</string>
     <string name="phoneJoinUnconfirmed">Die Änderung konnte nicht bestätigt werden. Sieh auf deinem Computer nach, bevor du sie erneut sendest.</string>
     <string name="phoneJoinUnfinished">Dieses Telefon konnte die Verbindung nicht abschließen. Versuche es erneut mit einem neuen Link unter „Geräte“ auf deinem Computer.</string>
-    <string name="phoneJoinWelcomeLine">Dein erster Offizier lebt auf deinem Mac. Verbinde dich mit ihm, um deine Karten und Aktivität hier zu lesen.</string>
+    <string name="phoneJoinWelcomeLine">Dein erster Offizier lebt auf deinem Computer. Verbinde dich mit ihm, um deine Karten und Aktivität hier zu lesen.</string>
     <string name="phoneJoinWelcomeTitle">Willkommen an Bord von Infinitary</string>
     <string name="phoneJoinWrongComputer">Das ist nicht der Computer, den dein Link nennt. Es wurde nichts gesendet.</string>
     <string name="phoneJoinYourComputer">dein Computer</string>
@@ -4084,9 +4084,9 @@
     <string name="phoneNoticeNewCard">Neue Karte</string>
     <string name="phoneNoticeOpenHint">Öffnet die Karte</string>
     <string name="phoneNoticeReply">Antwort</string>
-    <string name="phonePairLinkSpent">Dieser Link funktioniert nicht mehr. Erstelle auf deinem Mac unter „Geräte“ einen neuen.</string>
-    <string name="phonePairRefused">Dein Mac konnte dieses Telefon nicht hinzufügen. Erstelle unter „Geräte“ einen neuen Link und versuch es erneut.</string>
-    <string name="phonePairUpdateMac">Aktualisiere Infinitary auf deinem Mac, bevor du dieses Telefon verbindest.</string>
+    <string name="phonePairLinkSpent">Dieser Link funktioniert nicht mehr. Erstelle auf deinem Computer unter „Geräte“ einen neuen.</string>
+    <string name="phonePairRefused">Dein Computer konnte dieses Telefon nicht hinzufügen. Erstelle unter „Geräte“ einen neuen Link und versuch es erneut.</string>
+    <string name="phonePairUpdateComputer">Aktualisiere Infinitary auf deinem Computer, bevor du dieses Telefon verbindest.</string>
     <string name="phonePanelFileMismatch">Die angekommene Datei passt nicht zu dem, was dieses Panel aufbewahrt hat. Versuche es erneut.</string>
     <string name="phonePanelFileWaiting">Wartet auf %1$s</string>
     <string name="phonePanelIntegrity">Eine seiner Dateien stimmte nicht mit dem überein, was der Computer angegeben hat, daher wurde es nicht ausgeführt.</string>
@@ -4097,11 +4097,11 @@
     <string name="phonePanelWebTooLarge">Das Panel ist zu groß.</string>
     <string name="phonePromptCamera">Infinitary scannt den Code, den du auf deinem Computer unter „Geräte“ öffnest, damit sich dieses Telefon mit ihm verbinden kann, und nimmt die Fotos auf, die du einer Antwort hinzufügst.</string>
     <string name="phonePromptFaceId">Infinitary fragt vor jeder Nutzung deiner Geheimnisse, die du auf diesem Gerät erlaubst, nach Face ID.</string>
-    <string name="phonePromptLocalNetwork">Infinitary findet deinen Computer und liest seine Karten und Aktivität in deinem Netzwerk. Wenn du dich über eine Adresse verbindest, listet es hier die Computer mit aktivierter „Entfernter Anmeldung“ auf.</string>
+    <string name="phonePromptLocalNetwork">Infinitary findet deinen Computer und liest seine Karten und Aktivität in deinem Netzwerk. Wenn du dich über eine Adresse verbindest, listet es hier die Computer auf, die SSH-Anmeldungen annehmen.</string>
     <string name="phonePromptMicrophone">Während eines Anrufs mit deinem ersten Offizier sendet Infinitary, was du sagst, an deinen Computer und von dort an das Live-Sprachmodell, das du ausgewählt hast.</string>
     <string name="phonePromptPhotosAdd">Infinitary sichert ein Bild oder Video aus der Datei einer Karte in deinen Fotos, wenn du das auswählst.</string>
-    <string name="phonePushAskLine">%1$s versiegelt jede neue Karte und Antwort nur für dieses %2$s. Das Relay von Infinitary gibt sie an Apple weiter und kann sie nicht lesen.</string>
-    <string name="phonePushAskLineGoogle">%1$s versiegelt jede neue Karte und Antwort nur für dieses %2$s. Das Relay von Infinitary gibt sie an Google weiter und kann sie nicht lesen.</string>
+    <string name="phonePushAskLine">%1$s schickt diesem %2$s für jede neue Karte und Antwort eine Mitteilung. Sie sind Ende-zu-Ende-verschlüsselt, daher kann nur dieses %2$s sie lesen. Infinitary Labs und Apple sehen, dass eine Mitteilung ankam, aber nie, was darin steht.</string>
+    <string name="phonePushAskLineGoogle">%1$s schickt diesem Telefon für jede neue Karte und Antwort eine Mitteilung. Sie sind Ende-zu-Ende-verschlüsselt, daher kann nur dieses Telefon sie lesen. Infinitary Labs und Google sehen, dass eine Mitteilung ankam, aber nie, was darin steht.</string>
     <string name="phonePushAskTitle">Für jede Karte eine Mitteilung erhalten?</string>
     <string name="phonePushCardReady">Eine Karte ist bereit</string>
     <string name="phonePushChannel">Karten</string>
@@ -4542,13 +4542,13 @@
         <item quantity="one">%1$s Aufgabe läuft.</item>
         <item quantity="other">%1$s Aufgaben laufen.</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">Gib die Adresse als dein Konto und deinen Computer ein, etwa kun@studio.</string>
+    <string name="phoneSshJoinAddressInvalid">Gib die Adresse als dein Konto und deinen Computer ein, etwa you@desktop.</string>
     <string name="phoneSshJoinComputerTooOld">Infinitary auf %1$s braucht ein Update, bevor sich dieses Telefon über die Adresse damit verbinden kann.</string>
     <string name="phoneSshJoinFailed">Anmeldung bei %1$s fehlgeschlagen. Versuch es erneut.</string>
     <string name="phoneSshJoinHostChanged">Der Fingerabdruck von %1$s hat sich geändert, seit dieses Telefon ihm vertraut hat. Es wurde nichts gesendet. Wenn du ihn nicht geändert hast, antwortet unter dieser Adresse womöglich jemand anderes.</string>
     <string name="phoneSshJoinKeyRefused">%1$s hat den Schlüssel dieses Telefons nicht zugelassen.</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">%1$s hat den Schlüssel dieses Telefons nicht zugelassen und nimmt kein Passwort an. Kopiere den Schlüssel dieses Telefons in dein Konto dort und versuch es dann erneut.</string>
-    <string name="phoneSshJoinLoginOff">%1$s hat geantwortet, aber nicht für eine Anmeldung. Schalte „Entfernte Anmeldung“ in den Teilen-Einstellungen deines Mac ein, unter Linux den SSH-Server.</string>
+    <string name="phoneSshJoinLoginOff">%1$s hat geantwortet, aber nicht für eine Anmeldung. Schalte auf einem Mac „Entfernte Anmeldung“ in den Teilen-Einstellungen ein, unter Linux den SSH-Server.</string>
     <string name="phoneSshJoinNoCurl">%1$s braucht curl, damit sich dieses Telefon verbinden kann. Installiere curl dort und versuch es dann erneut.</string>
     <string name="phoneSshJoinNoLink">Infinitary auf %1$s konnte keinen Link erstellen. Öffne dort „Geräte“, um den Grund zu sehen.</string>
     <string name="phoneSshJoinNotOpen">Infinitary ist auf %1$s nicht geöffnet. Öffne es dort und versuch es dann erneut.</string>

@@ -91,6 +91,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | early run (a held batch's checks run with its fix before the fix is approved) | exécution anticipée | |
 | End access (on a secret's row) | Mettre fin à l’accès | Ends what Allow for this task allowed. |
 | End call / Mute / Unmute (a call's buttons) | Raccrocher / Couper le micro / Rétablir le micro | The app's own words; "micro coupé" for muted. |
+| end-to-end encrypted (a phone's card notifications) | chiffrées de bout en bout | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | error (never said) | what happened | "Fusion impossible", "n’a pas pu", never "erreur". |
 | evidence | éléments | "Éléments divergents", "Ouvrez ses éléments"; plain and countable. |
 | exclusive full screen (a game's display mode) | plein écran exclusif | As games name it in their display settings. |

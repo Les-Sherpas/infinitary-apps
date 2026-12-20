@@ -4045,7 +4045,7 @@
     <string name="phoneAddressCopyKeyInstead">Или скопируйте ключ этого телефона в свой аккаунт на том компьютере, затем повторите попытку.</string>
     <string name="phoneAddressKeyRefused">Компьютер %1$s не принял ключ этого телефона и не принимает пароль. Добавьте этот ключ в авторизованные ключи своего аккаунта на нём, затем повторите попытку.</string>
     <string name="phoneAddressKeyRefusedPassword">Компьютер %1$s пока не принимает ключ этого телефона. Один раз введите свой пароль от него, и Infinitary добавит ключ. Пароль нигде не сохраняется.</string>
-    <string name="phoneAddressLooking">Поиск компьютеров в этой сети, где включён «Удаленный вход»…</string>
+    <string name="phoneAddressLooking">Поиск компьютеров в этой сети, которые принимают вход по SSH…</string>
     <string name="phoneAddressLookingFailed">Не удалось выполнить поиск компьютеров в этой сети. Адрес можно ввести вручную.</string>
     <string name="phoneAddressLookingNotAllowed">iOS не разрешает Infinitary искать компьютеры в этой сети. В Настройках включите для Infinitary параметр «Локальная сеть». Адрес можно ввести вручную.</string>
     <string name="phoneAddressNoNetwork">Этот телефон не подключён к сети, в которой можно выполнить поиск. Адрес можно ввести вручную.</string>
@@ -4071,7 +4071,7 @@
     <string name="phoneAddressTrustLine">Этот телефон ещё не входил на компьютер %1$s. Отпечаток компьютера:</string>
     <string name="phoneAddressTrustNamed">Доверять компьютеру %1$s</string>
     <string name="phoneAddressTrustWarning">Продолжайте, только если это ваша сеть или ваш компьютер. Этот телефон спросит один раз и остановится, если отпечаток когда-нибудь изменится.</string>
-    <string name="phoneAddressTypingHelp">Введите свой аккаунт и компьютер так же, как при входе на него. На Mac в разделе «Общий доступ» настроек должен быть включён «Удаленный вход», на Linux — SSH.</string>
+    <string name="phoneAddressTypingHelp">Введите свой аккаунт и компьютер так же, как при входе на него. На Mac включите «Удаленный вход» в разделе «Общий доступ» настроек, на Linux — SSH-сервер.</string>
     <string name="phoneAppHideKeyboard">Скрыть клавиатуру</string>
     <string name="phoneAppYourComputer">Ваш компьютер</string>
     <string name="phoneApprovalChanged">Сохранённое на этом телефоне одобрение секретов изменилось, поэтому ничего не заменено.</string>
@@ -4278,7 +4278,7 @@
     <string name="phoneHomeUpdateStillAvailable">Версия %1$s по-прежнему доступна.</string>
     <string name="phoneIdentityNotKept">Не удалось прочитать или сохранить идентификатор этого телефона. Разблокируйте телефон и повторите попытку.</string>
     <string name="phoneIdentityUnreadable">Не удалось прочитать идентификатор этого телефона.</string>
-    <string name="phoneJoinAddressLine">Компьютер, на котором включён «Удаленный вход», например kun@studio.</string>
+    <string name="phoneJoinAddressLine">Mac или компьютер с Linux, на который вы входите по SSH.</string>
     <string name="phoneJoinAddressTitle">Подключиться по адресу</string>
     <string name="phoneJoinAgain">Подключиться снова</string>
     <string name="phoneJoinCameraFailed">Не удалось открыть камеру. Вместо этого вставьте ссылку.</string>
@@ -4313,7 +4313,7 @@
     <string name="phoneJoinUnavailable">Ваш компьютер вне досягаемости. Убедитесь, что приложение Infinitary открыто и оба устройства в одной сети.</string>
     <string name="phoneJoinUnconfirmed">Не удалось подтвердить изменение. Проверьте компьютер, прежде чем отправлять снова.</string>
     <string name="phoneJoinUnfinished">Этому телефону не удалось завершить подключение. Попробуйте снова с новой ссылкой из раздела «Устройства» на вашем компьютере.</string>
-    <string name="phoneJoinWelcomeLine">Ваш старпом живёт на вашем Mac. Подключитесь к нему, чтобы читать здесь карточки и Активность.</string>
+    <string name="phoneJoinWelcomeLine">Ваш старпом живёт на вашем компьютере. Подключитесь к нему, чтобы читать здесь карточки и Активность.</string>
     <string name="phoneJoinWelcomeTitle">Добро пожаловать на борт Infinitary</string>
     <string name="phoneJoinWrongComputer">Это не тот компьютер, который указан в ссылке. Ничего не отправлено.</string>
     <string name="phoneJoinYourComputer">ваш компьютер</string>
@@ -4354,9 +4354,9 @@
     <string name="phoneNoticeNewCard">Новая карточка</string>
     <string name="phoneNoticeOpenHint">Открывает карточку</string>
     <string name="phoneNoticeReply">Ответ</string>
-    <string name="phonePairLinkSpent">Эта ссылка больше не работает. Создайте новую в разделе «Устройства» на вашем Mac.</string>
-    <string name="phonePairRefused">Ваш Mac не смог добавить этот телефон. Создайте новую ссылку в разделе «Устройства» и повторите попытку.</string>
-    <string name="phonePairUpdateMac">Обновите Infinitary на вашем Mac, прежде чем подключать этот телефон.</string>
+    <string name="phonePairLinkSpent">Эта ссылка больше не работает. Создайте новую в разделе «Устройства» на вашем компьютере.</string>
+    <string name="phonePairRefused">Ваш компьютер не смог добавить этот телефон. Создайте новую ссылку в разделе «Устройства» и повторите попытку.</string>
+    <string name="phonePairUpdateComputer">Обновите Infinitary на вашем компьютере, прежде чем подключать этот телефон.</string>
     <string name="phonePanelFileMismatch">Полученный файл не соответствует тому, что сохранила эта панель. Повторите попытку.</string>
     <string name="phonePanelFileWaiting">Ожидание компьютера %1$s</string>
     <string name="phonePanelIntegrity">Один из файлов панели не совпал с тем, что о нём сообщил компьютер, поэтому панель не запущена.</string>
@@ -4367,11 +4367,11 @@
     <string name="phonePanelWebTooLarge">Панель слишком большая.</string>
     <string name="phonePromptCamera">Infinitary сканирует код, который вы открываете в разделе «Устройства» на компьютере, чтобы этот телефон мог к нему подключиться, и снимает фото, которые вы добавляете к ответу.</string>
     <string name="phonePromptFaceId">Infinitary запрашивает Face ID перед каждым использованием ваших секретов, которое вы разрешаете с этого устройства.</string>
-    <string name="phonePromptLocalNetwork">Infinitary находит ваш компьютер и читает его карточки и Активность в вашей сети, а при подключении по адресу показывает здесь компьютеры, на которых включён «Удаленный вход».</string>
+    <string name="phonePromptLocalNetwork">Infinitary находит ваш компьютер и читает его карточки и Активность в вашей сети, а при подключении по адресу показывает здесь компьютеры, которые принимают вход по SSH.</string>
     <string name="phonePromptMicrophone">Во время звонка со старпомом Infinitary отправляет ваши слова на ваш компьютер, а оттуда — выбранной вами модели живого голоса.</string>
     <string name="phonePromptPhotosAdd">Infinitary сохраняет изображение или видео из файла карточки в Фото, когда вы это выбираете.</string>
-    <string name="phonePushAskLine">Компьютер %1$s запечатывает каждую новую карточку и ответ только для этого %2$s. Ретранслятор Infinitary передаёт их Apple и не может их прочитать.</string>
-    <string name="phonePushAskLineGoogle">Компьютер %1$s запечатывает каждую новую карточку и ответ только для этого %2$s. Ретранслятор Infinitary передаёт их Google и не может их прочитать.</string>
+    <string name="phonePushAskLine">Компьютер %1$s присылает на этот %2$s уведомление о каждой новой карточке и ответе. Они защищены сквозным шифрованием, поэтому прочитать их может только этот %2$s. Infinitary Labs и Apple видят, что уведомление пришло, но никогда — что в нём.</string>
+    <string name="phonePushAskLineGoogle">Компьютер %1$s присылает на этот телефон уведомление о каждой новой карточке и ответе. Они защищены сквозным шифрованием, поэтому прочитать их может только этот телефон. Infinitary Labs и Google видят, что уведомление пришло, но никогда — что в нём.</string>
     <string name="phonePushAskTitle">Получать уведомление о каждой карточке?</string>
     <string name="phonePushCardReady">Карточка готова</string>
     <string name="phonePushChannel">Карточки</string>
@@ -4852,13 +4852,13 @@
         <item quantity="many">%1$s задач в работе.</item>
         <item quantity="other">%1$s задачи в работе.</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">Введите адрес в виде аккаунта и компьютера, например kun@studio.</string>
+    <string name="phoneSshJoinAddressInvalid">Введите адрес в виде аккаунта и компьютера, например you@desktop.</string>
     <string name="phoneSshJoinComputerTooOld">Infinitary на компьютере %1$s нужно обновить, чтобы этот телефон мог подключиться к нему по адресу.</string>
     <string name="phoneSshJoinFailed">Не удалось войти на компьютер %1$s. Повторите попытку.</string>
     <string name="phoneSshJoinHostChanged">Отпечаток компьютера %1$s изменился с тех пор, как этот телефон стал ему доверять. Ничего не отправлено. Если вы его не меняли, по этому адресу может отвечать кто-то другой.</string>
     <string name="phoneSshJoinKeyRefused">Компьютер %1$s не принял ключ этого телефона.</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">Компьютер %1$s не принял ключ этого телефона и не принимает пароль. Скопируйте ключ этого телефона в свой аккаунт на нём, затем повторите попытку.</string>
-    <string name="phoneSshJoinLoginOff">Компьютер %1$s ответил, но не принимает вход. Включите «Удаленный вход» в разделе «Общий доступ» настроек Mac или SSH-сервер на Linux.</string>
+    <string name="phoneSshJoinLoginOff">Компьютер %1$s ответил, но не принимает вход. На Mac включите «Удаленный вход» в разделе «Общий доступ» настроек, на Linux — SSH-сервер.</string>
     <string name="phoneSshJoinNoCurl">Чтобы этот телефон мог подключиться, на компьютере %1$s нужен curl. Установите там curl и повторите попытку.</string>
     <string name="phoneSshJoinNoLink">Не удалось создать ссылку в Infinitary на компьютере %1$s. Откройте там «Устройства», чтобы узнать причину.</string>
     <string name="phoneSshJoinNotOpen">Приложение Infinitary не открыто на компьютере %1$s. Откройте его там и повторите попытку.</string>

@@ -89,6 +89,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | early run (a held batch's checks run with its fix before the fix is approved) | ejecución anticipada | |
 | End access (on a secret's row) | Terminar acceso | Ends what Allow for this task allowed. |
 | End call / Mute / Unmute (a call's buttons) | Colgar / Silenciar / Dejar de silenciar | The app's own words; "colgar" for hanging up in prose too. |
+| end-to-end encrypted (a phone's card notifications) | cifradas de extremo a extremo | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | escalate (never said) | un modelo más potente | |
 | exclusive full screen (a game's display mode) | pantalla completa exclusiva | As games name it in their display settings. |
 | exempt (from a host's rule set) | exento | The rule set applies none of its rules to that sign-in. |

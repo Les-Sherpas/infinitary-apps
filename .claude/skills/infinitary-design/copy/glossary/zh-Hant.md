@@ -89,6 +89,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Dynamic routing | 動態分配 | Plain words for sending work to a level and then to the model with the most allowance left. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 提前執行 | |
 | End access (on a secret's row) | 結束存取 | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | 端對端加密 | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | escalation (never said) | 更強的模型 | Never 升級處理. |
 | estimate / estimated (cost) | 估計 | As in 估計美元. |
 | evidence / source | 證據 / 來源 | A finding's support and what it cites. |

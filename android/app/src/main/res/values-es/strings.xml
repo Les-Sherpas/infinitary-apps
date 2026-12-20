@@ -3916,7 +3916,7 @@
     <string name="phoneAddressCopyKeyInstead">O copia la clave de este teléfono en tu cuenta de allí y vuelve a intentarlo.</string>
     <string name="phoneAddressKeyRefused">%1$s no dejó entrar la clave de este teléfono y no acepta contraseña. Agrega esta clave a las claves autorizadas de tu cuenta allí y vuelve a intentarlo.</string>
     <string name="phoneAddressKeyRefusedPassword">%1$s aún no ha dejado entrar la clave de este teléfono. Escribe tu contraseña allí una vez e Infinitary deja entrar la clave. No guarda nada de la contraseña.</string>
-    <string name="phoneAddressLooking">Buscando computadoras con Sesión remota activada en esta red…</string>
+    <string name="phoneAddressLooking">Buscando computadoras en esta red que aceptan inicios de sesión por SSH…</string>
     <string name="phoneAddressLookingFailed">No se pudieron buscar computadoras en esta red. Aún puedes escribir una dirección.</string>
     <string name="phoneAddressLookingNotAllowed">iOS no ha permitido que Infinitary busque computadoras en esta red. Permite Red local para Infinitary en Ajustes. Aún puedes escribir una dirección.</string>
     <string name="phoneAddressNoNetwork">Este teléfono no está en una red en la que pueda buscar. Aún puedes escribir una dirección.</string>
@@ -3941,7 +3941,7 @@
     <string name="phoneAddressTrustLine">Este teléfono no ha iniciado sesión en %1$s antes. Su huella digital es:</string>
     <string name="phoneAddressTrustNamed">Confiar en %1$s</string>
     <string name="phoneAddressTrustWarning">Continúa solo en tu propia red o con tu propia computadora. Este teléfono pregunta una vez y se detiene si la huella digital cambia alguna vez.</string>
-    <string name="phoneAddressTypingHelp">Escribe tu cuenta y tu computadora, como si iniciaras sesión en ella. Sesión remota debe estar activada en los ajustes de Compartir de tu Mac, o SSH en Linux.</string>
+    <string name="phoneAddressTypingHelp">Escribe tu cuenta y tu computadora, como si iniciaras sesión en ella. En una Mac, activa Sesión remota en los ajustes de Compartir; en Linux, el servidor SSH.</string>
     <string name="phoneAppHideKeyboard">Ocultar teclado</string>
     <string name="phoneAppYourComputer">Tu computadora</string>
     <string name="phoneApprovalChanged">La aprobación de Secretos guardada en este teléfono cambió, así que no se reemplazó nada.</string>
@@ -4144,7 +4144,7 @@
     <string name="phoneHomeUpdateStillAvailable">La versión %1$s sigue disponible.</string>
     <string name="phoneIdentityNotKept">No se pudo leer ni guardar la identidad de este teléfono. Desbloquea tu teléfono y vuelve a intentarlo.</string>
     <string name="phoneIdentityUnreadable">No se pudo leer la identidad de este teléfono.</string>
-    <string name="phoneJoinAddressLine">Una computadora con Sesión remota activada, como kun@studio.</string>
+    <string name="phoneJoinAddressLine">Una Mac o una computadora Linux en la que inicias sesión por SSH.</string>
     <string name="phoneJoinAddressTitle">Unirse por su dirección</string>
     <string name="phoneJoinAgain">Volver a unirse</string>
     <string name="phoneJoinCameraFailed">No se pudo abrir la cámara. Pega el enlace.</string>
@@ -4179,7 +4179,7 @@
     <string name="phoneJoinUnavailable">Tu computadora está fuera de alcance. Comprueba que Infinitary esté abierto y que ambos dispositivos compartan una red.</string>
     <string name="phoneJoinUnconfirmed">No se pudo confirmar el cambio. Revisa tu computadora antes de volver a enviarlo.</string>
     <string name="phoneJoinUnfinished">Este teléfono no pudo terminar de unirse. Vuelve a intentarlo con un enlace nuevo desde Dispositivos en tu computadora.</string>
-    <string name="phoneJoinWelcomeLine">Tu primer oficial vive en tu Mac. Únete a ella para leer aquí tus tarjetas y tu Actividad.</string>
+    <string name="phoneJoinWelcomeLine">Tu primer oficial vive en tu computadora. Únete a ella para leer aquí tus tarjetas y tu Actividad.</string>
     <string name="phoneJoinWelcomeTitle">Te damos la bienvenida a bordo de Infinitary</string>
     <string name="phoneJoinWrongComputer">Esta no es la computadora que nombra tu enlace. No se envió nada.</string>
     <string name="phoneJoinYourComputer">tu computadora</string>
@@ -4219,9 +4219,9 @@
     <string name="phoneNoticeNewCard">Tarjeta nueva</string>
     <string name="phoneNoticeOpenHint">Abre la tarjeta</string>
     <string name="phoneNoticeReply">Respuesta</string>
-    <string name="phonePairLinkSpent">Este enlace ya no funciona. Crea uno nuevo en Dispositivos en tu Mac.</string>
-    <string name="phonePairRefused">Tu Mac no pudo agregar este teléfono. Crea un enlace nuevo en Dispositivos y vuelve a intentarlo.</string>
-    <string name="phonePairUpdateMac">Actualiza Infinitary en tu Mac antes de unir este teléfono.</string>
+    <string name="phonePairLinkSpent">Este enlace ya no funciona. Crea uno nuevo en Dispositivos en tu computadora.</string>
+    <string name="phonePairRefused">Tu computadora no pudo agregar este teléfono. Crea un enlace nuevo en Dispositivos y vuelve a intentarlo.</string>
+    <string name="phonePairUpdateComputer">Actualiza Infinitary en tu computadora antes de unir este teléfono.</string>
     <string name="phonePanelFileMismatch">El archivo que llegó no coincide con lo que guardó este panel. Reintenta.</string>
     <string name="phonePanelFileWaiting">Esperando a %1$s</string>
     <string name="phonePanelIntegrity">Uno de sus archivos no coincidía con lo que la computadora dijo que contiene, así que no se ejecutó.</string>
@@ -4232,11 +4232,11 @@
     <string name="phonePanelWebTooLarge">El panel es demasiado grande.</string>
     <string name="phonePromptCamera">Infinitary escanea el código que abres en Dispositivos en tu computadora para que este teléfono pueda unirse a ella, y toma las fotos que agregas a una respuesta.</string>
     <string name="phonePromptFaceId">Infinitary pide Face ID antes de cada uso de tus secretos que permitas desde este dispositivo.</string>
-    <string name="phonePromptLocalNetwork">Infinitary encuentra tu computadora y lee sus tarjetas y su Actividad en tu red, y muestra aquí las computadoras con Sesión remota activada cuando te unes por una dirección.</string>
+    <string name="phonePromptLocalNetwork">Infinitary encuentra tu computadora y lee sus tarjetas y su Actividad en tu red, y muestra aquí las computadoras que aceptan inicios de sesión por SSH cuando te unes por una dirección.</string>
     <string name="phonePromptMicrophone">Mientras estás en una llamada con tu primer oficial, Infinitary envía lo que dices a tu computadora, y de ahí al modelo de voz en vivo que elegiste.</string>
     <string name="phonePromptPhotosAdd">Infinitary guarda en tus fotos una imagen o un video del archivo de una tarjeta cuando tú lo eliges.</string>
-    <string name="phonePushAskLine">%1$s sella cada tarjeta y respuesta nuevas solo para este %2$s. El relé de Infinitary las pasa a Apple y no puede leerlas.</string>
-    <string name="phonePushAskLineGoogle">%1$s sella cada tarjeta y respuesta nuevas solo para este %2$s. El relé de Infinitary las pasa a Google y no puede leerlas.</string>
+    <string name="phonePushAskLine">%1$s envía a este %2$s una notificación por cada tarjeta y respuesta nuevas. Están cifradas de extremo a extremo, así que solo este %2$s puede leerlas. Infinitary Labs y Apple pueden saber que llegó una notificación, pero nunca lo que dice.</string>
+    <string name="phonePushAskLineGoogle">%1$s envía a este teléfono una notificación por cada tarjeta y respuesta nuevas. Están cifradas de extremo a extremo, así que solo este teléfono puede leerlas. Infinitary Labs y Google pueden saber que llegó una notificación, pero nunca lo que dice.</string>
     <string name="phonePushAskTitle">¿Recibir una notificación por cada tarjeta?</string>
     <string name="phonePushCardReady">Hay una tarjeta lista</string>
     <string name="phonePushChannel">Tarjetas</string>
@@ -4697,13 +4697,13 @@
         <item quantity="many">%1$s tareas están en curso.</item>
         <item quantity="other">%1$s tareas están en curso.</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">Escribe la dirección como tu cuenta y tu computadora, por ejemplo kun@studio.</string>
+    <string name="phoneSshJoinAddressInvalid">Escribe la dirección como tu cuenta y tu computadora, por ejemplo you@desktop.</string>
     <string name="phoneSshJoinComputerTooOld">Infinitary en %1$s necesita una actualización antes de que este teléfono pueda unirse por su dirección.</string>
     <string name="phoneSshJoinFailed">No se pudo iniciar sesión en %1$s. Vuelve a intentarlo.</string>
     <string name="phoneSshJoinHostChanged">La huella digital de %1$s cambió desde que este teléfono confió en ella. No se envió nada. Si no la cambiaste tú, puede que otra persona esté respondiendo en esa dirección.</string>
     <string name="phoneSshJoinKeyRefused">%1$s no dejó entrar la clave de este teléfono.</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">%1$s no dejó entrar la clave de este teléfono y no acepta contraseña. Copia la clave de este teléfono en tu cuenta de allí y vuelve a intentarlo.</string>
-    <string name="phoneSshJoinLoginOff">%1$s respondió, pero no para iniciar sesión. Activa Sesión remota en los ajustes de Compartir de tu Mac, o el servidor SSH en Linux.</string>
+    <string name="phoneSshJoinLoginOff">%1$s respondió, pero no para iniciar sesión. En una Mac, activa Sesión remota en los ajustes de Compartir; en Linux, el servidor SSH.</string>
     <string name="phoneSshJoinNoCurl">%1$s necesita curl para que este teléfono se una. Instala curl allí y vuelve a intentarlo.</string>
     <string name="phoneSshJoinNoLink">Infinitary en %1$s no pudo crear un enlace. Abre Dispositivos allí para ver por qué.</string>
     <string name="phoneSshJoinNotOpen">Infinitary no está abierto en %1$s. Ábrelo allí y vuelve a intentarlo.</string>

@@ -91,6 +91,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Dynamic routing | 动态分配 | Plain words for sending work to a level and then to the model with the most allowance left. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 提前运行 | |
 | End access (on a secret's row) | 结束访问 | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | 端到端加密 | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimate / estimated (cost) | 估算 | As in 估算美元. |
 | evidence / source | 证据 / 来源 | A finding's support and what it cites. |
 | exclusive full screen (a game's display mode) | 独占全屏 | As games name it in their display settings. |

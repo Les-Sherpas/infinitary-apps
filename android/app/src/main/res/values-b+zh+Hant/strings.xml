@@ -3658,7 +3658,7 @@
     <string name="phoneAddressCopyKeyInstead">或是把這支手機的金鑰拷貝到你在那裡的帳號，然後再試一次。</string>
     <string name="phoneAddressKeyRefused">%1$s 沒有接受這支手機的金鑰，而且不接受密碼。請在那裡把這把金鑰加入你帳號的授權金鑰，然後再試一次。</string>
     <string name="phoneAddressKeyRefusedPassword">%1$s 還沒有接受這支手機的金鑰。在那裡輸入一次你的密碼，Infinitary 就會讓金鑰通過。密碼完全不會被保留。</string>
-    <string name="phoneAddressLooking">正在這個網路上尋找已開啟「遠端登入」的電腦…</string>
+    <string name="phoneAddressLooking">正在這個網路上尋找接受 SSH 登入的電腦…</string>
     <string name="phoneAddressLookingFailed">無法在這個網路上尋找電腦。你仍然可以輸入位址。</string>
     <string name="phoneAddressLookingNotAllowed">iOS 尚未允許 Infinitary 在這個網路上尋找電腦。請到「設定」允許 Infinitary 使用「區域網路」。你仍然可以輸入位址。</string>
     <string name="phoneAddressNoNetwork">這支手機目前不在可以查看的網路上。你仍然可以輸入位址。</string>
@@ -3681,7 +3681,7 @@
     <string name="phoneAddressTrustLine">這支手機之前沒有登入過 %1$s。它的指紋是：</string>
     <string name="phoneAddressTrustNamed">信任 %1$s</string>
     <string name="phoneAddressTrustWarning">請只在你自己的網路上或對你自己的電腦繼續。這支手機只會問一次，若指紋之後有變動就會停止。</string>
-    <string name="phoneAddressTypingHelp">輸入你的帳號和電腦，就像你登入它時一樣。Mac 必須在「共享」設定中開啟「遠端登入」，Linux 則須開啟 SSH。</string>
+    <string name="phoneAddressTypingHelp">輸入你的帳號和電腦，就像你登入它時一樣。Mac 請在「共享」設定中開啟「遠端登入」，Linux 請開啟 SSH 伺服器。</string>
     <string name="phoneAppHideKeyboard">隱藏鍵盤</string>
     <string name="phoneAppYourComputer">你的電腦</string>
     <string name="phoneApprovalChanged">這支手機儲存的機密核准已變更，所以沒有取代任何東西。</string>
@@ -3876,7 +3876,7 @@
     <string name="phoneHomeUpdateStillAvailable">版本 %1$s 仍可供使用。</string>
     <string name="phoneIdentityNotKept">無法讀取或保存這支手機的身分。請解鎖手機後再試一次。</string>
     <string name="phoneIdentityUnreadable">無法讀取這支手機的身分。</string>
-    <string name="phoneJoinAddressLine">已開啟「遠端登入」的電腦，例如 kun@studio。</string>
+    <string name="phoneJoinAddressLine">一台你透過 SSH 登入的 Mac 或 Linux 電腦。</string>
     <string name="phoneJoinAddressTitle">用位址加入</string>
     <string name="phoneJoinAgain">再次加入</string>
     <string name="phoneJoinCameraFailed">無法開啟相機。請改為貼上連結。</string>
@@ -3911,7 +3911,7 @@
     <string name="phoneJoinUnavailable">你的電腦連絡不上。請確認 Infinitary 已開啟，而且兩台裝置在同一個網路上。</string>
     <string name="phoneJoinUnconfirmed">無法確認這項變更。再次傳送之前，請先查看你的電腦。</string>
     <string name="phoneJoinUnfinished">這支手機無法完成加入。請用電腦「裝置」中的新連結再試一次。</string>
-    <string name="phoneJoinWelcomeLine">你的大副住在你的 Mac 上。加入它，就能在這裡讀取你的卡片和動態。</string>
+    <string name="phoneJoinWelcomeLine">你的大副住在你的電腦上。加入它，就能在這裡讀取你的卡片和動態。</string>
     <string name="phoneJoinWelcomeTitle">歡迎登上 Infinitary</string>
     <string name="phoneJoinWrongComputer">這不是你的連結所指的電腦。沒有送出任何東西。</string>
     <string name="phoneJoinYourComputer">你的電腦</string>
@@ -3949,9 +3949,9 @@
     <string name="phoneNoticeNewCard">新卡片</string>
     <string name="phoneNoticeOpenHint">開啟卡片</string>
     <string name="phoneNoticeReply">回覆</string>
-    <string name="phonePairLinkSpent">這個連結已失效。請在你 Mac 的「裝置」中產生新連結。</string>
-    <string name="phonePairRefused">你的 Mac 無法加入這支手機。請在「裝置」中產生新連結，然後再試一次。</string>
-    <string name="phonePairUpdateMac">加入這支手機之前，請先更新你 Mac 上的 Infinitary。</string>
+    <string name="phonePairLinkSpent">這個連結已失效。請在你電腦的「裝置」中產生新連結。</string>
+    <string name="phonePairRefused">你的電腦無法加入這支手機。請在「裝置」中產生新連結，然後再試一次。</string>
+    <string name="phonePairUpdateComputer">加入這支手機之前，請先更新你電腦上的 Infinitary。</string>
     <string name="phonePanelFileMismatch">收到的檔案與此面板保存的不符。請重試。</string>
     <string name="phonePanelFileWaiting">正在等待 %1$s</string>
     <string name="phonePanelIntegrity">它的一個檔案與電腦聲明的內容不符，所以沒有執行。</string>
@@ -3962,11 +3962,11 @@
     <string name="phonePanelWebTooLarge">這個面板太大了。</string>
     <string name="phonePromptCamera">Infinitary 會掃描你在電腦「裝置」中開啟的條碼，讓這支手機加入它，也會拍攝你加到回覆裡的照片。</string>
     <string name="phonePromptFaceId">你從這台裝置允許的每次機密使用，Infinitary 都會先要求 Face ID。</string>
-    <string name="phonePromptLocalNetwork">Infinitary 會在你的網路上找到你的電腦、讀取它的卡片和動態；當你用位址加入時，也會在這裡列出已開啟「遠端登入」的電腦。</string>
+    <string name="phonePromptLocalNetwork">Infinitary 會在你的網路上找到你的電腦、讀取它的卡片和動態；當你用位址加入時，也會在這裡列出接受 SSH 登入的電腦。</string>
     <string name="phonePromptMicrophone">與你的大副通話期間，Infinitary 會把你說的話傳送到你的電腦，再傳送到你選擇的即時語音模型。</string>
     <string name="phonePromptPhotosAdd">在你選擇時，Infinitary 會把卡片檔案中的圖片或影片儲存到你的照片中。</string>
-    <string name="phonePushAskLine">%1$s 會把每張新卡片和回覆只為這台 %2$s 封好。Infinitary 的中繼服務只把它轉交給 Apple，無法讀取內容。</string>
-    <string name="phonePushAskLineGoogle">%1$s 會把每張新卡片和回覆只為這台 %2$s 封好。Infinitary 的中繼服務只把它轉交給 Google，無法讀取內容。</string>
+    <string name="phonePushAskLine">每當有新卡片或回覆，%1$s 都會傳一則通知到這台 %2$s。通知經過端對端加密，只有這台 %2$s 能讀取。Infinitary Labs 和 Apple 只能知道有通知送達，永遠看不到內容。</string>
+    <string name="phonePushAskLineGoogle">每當有新卡片或回覆，%1$s 都會傳一則通知到這支手機。通知經過端對端加密，只有這支手機能讀取。Infinitary Labs 和 Google 只能知道有通知送達，永遠看不到內容。</string>
     <string name="phonePushAskTitle">每張卡片都要發通知嗎？</string>
     <string name="phonePushCardReady">有一張卡片已就緒</string>
     <string name="phonePushChannel">卡片</string>
@@ -4387,13 +4387,13 @@
     <plurals name="phoneShortcutWorking">
         <item quantity="other">%1$s 項任務正在進行。</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">請以你的帳號和電腦輸入位址，例如 kun@studio。</string>
+    <string name="phoneSshJoinAddressInvalid">請以你的帳號和電腦輸入位址，例如 you@desktop。</string>
     <string name="phoneSshJoinComputerTooOld">%1$s 上的 Infinitary 需要更新，這支手機才能用位址加入它。</string>
     <string name="phoneSshJoinFailed">無法登入 %1$s。請再試一次。</string>
     <string name="phoneSshJoinHostChanged">自從這支手機信任 %1$s 之後，它的指紋已變更。沒有送出任何東西。如果不是你變更的，可能有其他人在那個位址上回應。</string>
     <string name="phoneSshJoinKeyRefused">%1$s 沒有接受這支手機的金鑰。</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">%1$s 沒有接受這支手機的金鑰，而且不接受密碼。請把這支手機的金鑰拷貝到你在那裡的帳號，然後再試一次。</string>
-    <string name="phoneSshJoinLoginOff">%1$s 有回應，但不接受登入。請在 Mac 的「共享」設定中開啟「遠端登入」，Linux 則開啟 SSH 伺服器。</string>
+    <string name="phoneSshJoinLoginOff">%1$s 有回應，但不接受登入。Mac 請在「共享」設定中開啟「遠端登入」，Linux 請開啟 SSH 伺服器。</string>
     <string name="phoneSshJoinNoCurl">%1$s 需要 curl，這支手機才能加入它。請在那裡安裝 curl，然後再試一次。</string>
     <string name="phoneSshJoinNoLink">%1$s 上的 Infinitary 無法產生連結。請在那裡開啟「裝置」查看原因。</string>
     <string name="phoneSshJoinNotOpen">%1$s 上沒有開啟 Infinitary。請在那裡開啟它，然後再試一次。</string>

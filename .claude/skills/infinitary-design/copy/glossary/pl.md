@@ -103,6 +103,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Dynamic routing | Dynamiczny przydział | |
 | early run (a held batch's checks run with its fix before the fix is approved) | wczesny przebieg | |
 | End access (on a secret's row) | Zakończ dostęp | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | szyfrowane end-to-end | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimated (Usage) | szacunek | "≈ szacunek" |
 | evidence | dowody | "Sprzeczne dowody" |
 | exclusive full screen (a game's display mode) | pełny ekran na wyłączność | As games name it in their display settings. |

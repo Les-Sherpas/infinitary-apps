@@ -48,7 +48,7 @@ fun CardAlertAskDialog(computer: String, answer: (turnOn: Boolean) -> Unit) {
         title = { Text(PhoneMessages.`phonePushAskTitle`(), style = PhoneFonts.headline, color = palette.text) },
         text = {
             Text(
-                PhoneMessages.`phonePushAskLineGoogle`(`computer` = computer, `device` = deviceName(LocalContext.current)),
+                PhoneMessages.`phonePushAskLineGoogle`(`computer` = computer),
                 style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("push-ask-line"),
             )
         },

@@ -3677,7 +3677,7 @@ phoneNoticeOpenHint
 phoneNoticeReply		
 phonePairLinkSpent		
 phonePairRefused		
-phonePairUpdateMac		
+phonePairUpdateComputer		
 phonePanelFileMismatch		
 phonePanelFileWaiting	computer	
 phonePanelIntegrity		
@@ -3692,7 +3692,7 @@ phonePromptLocalNetwork
 phonePromptMicrophone		
 phonePromptPhotosAdd		
 phonePushAskLine	computer,device	
-phonePushAskLineGoogle	computer,device	
+phonePushAskLineGoogle	computer	
 phonePushAskTitle		
 phonePushCardReady		
 phonePushChannel		

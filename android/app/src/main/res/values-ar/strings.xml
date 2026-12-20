@@ -4303,7 +4303,7 @@
     <string name="phoneAddressCopyKeyInstead">أو انسخ مفتاح هذا الهاتف إلى حسابك هناك، ثم حاول مجددًا.</string>
     <string name="phoneAddressKeyRefused">لم يقبل %1$s مفتاح هذا الهاتف، ولا يقبل كلمة سر. أضف هذا المفتاح إلى المفاتيح المصرّح بها في حسابك هناك، ثم حاول مجددًا.</string>
     <string name="phoneAddressKeyRefusedPassword">لم يقبل %1$s مفتاح هذا الهاتف بعد. اكتب كلمة السر الخاصة بك هناك مرة واحدة، وسيُدخل Infinitary المفتاح. لا يحتفظ بأي شيء من كلمة السر.</string>
-    <string name="phoneAddressLooking">جارٍ البحث عن حواسيب على هذه الشبكة فُعّل فيها تسجيل الدخول عن بُعد…</string>
+    <string name="phoneAddressLooking">جارٍ البحث عن حواسيب على هذه الشبكة تقبل تسجيل الدخول عبر SSH…</string>
     <string name="phoneAddressLookingFailed">تعذّر البحث عن حواسيب على هذه الشبكة. لا يزال بإمكانك كتابة عنوان.</string>
     <string name="phoneAddressLookingNotAllowed">لم يسمح iOS لـ Infinitary بالبحث عن حواسيب على هذه الشبكة. اسمح بالوصول إلى «الشبكة المحلية» لـ Infinitary في الإعدادات. لا يزال بإمكانك كتابة عنوان.</string>
     <string name="phoneAddressNoNetwork">هذا الهاتف ليس على شبكة يمكنه البحث فيها. لا يزال بإمكانك كتابة عنوان.</string>
@@ -4331,7 +4331,7 @@
     <string name="phoneAddressTrustLine">لم يسجّل هذا الهاتف الدخول إلى %1$s من قبل. بصمته هي:</string>
     <string name="phoneAddressTrustNamed">الوثوق بـ %1$s</string>
     <string name="phoneAddressTrustWarning">لا تتابع إلا على شبكتك أنت أو مع حاسوبك أنت. يسأل هذا الهاتف مرة واحدة، ويتوقف إذا تغيّرت البصمة يومًا.</string>
-    <string name="phoneAddressTypingHelp">اكتب حسابك وحاسوبك كما تفعل عند تسجيل الدخول إليه. يجب تفعيل تسجيل الدخول عن بُعد في إعدادات المشاركة على حاسوب Mac، أو SSH على Linux.</string>
+    <string name="phoneAddressTypingHelp">اكتب حسابك وحاسوبك كما تفعل عند تسجيل الدخول إليه. على Mac، فعّل تسجيل الدخول عن بُعد في إعدادات المشاركة، وعلى Linux فعّل خادم SSH.</string>
     <string name="phoneAppHideKeyboard">إخفاء لوحة المفاتيح</string>
     <string name="phoneAppYourComputer">حاسوبك</string>
     <string name="phoneApprovalChanged">تغيّرت موافقة الأسرار المحفوظة على هذا الهاتف، لذا لم يُستبدل شيء.</string>
@@ -4546,7 +4546,7 @@
     <string name="phoneHomeUpdateStillAvailable">لا يزال الإصدار %1$s متاحًا.</string>
     <string name="phoneIdentityNotKept">تعذّرت قراءة هوية هذا الهاتف أو حفظها. افتح قفل هاتفك وحاول مجددًا.</string>
     <string name="phoneIdentityUnreadable">تعذّرت قراءة هوية هذا الهاتف.</string>
-    <string name="phoneJoinAddressLine">حاسوب فُعّل فيه تسجيل الدخول عن بُعد، مثل kun@studio.</string>
+    <string name="phoneJoinAddressLine">حاسوب Mac أو Linux تسجّل الدخول إليه عبر SSH.</string>
     <string name="phoneJoinAddressTitle">الانضمام بعنوانه</string>
     <string name="phoneJoinAgain">الانضمام مجددًا</string>
     <string name="phoneJoinCameraFailed">تعذّر فتح الكاميرا. الصق الرابط بدلًا من ذلك.</string>
@@ -4581,7 +4581,7 @@
     <string name="phoneJoinUnavailable">حاسوبك خارج المتناول. تحقق من أن Infinitary مفتوح وأن الجهازين على الشبكة نفسها.</string>
     <string name="phoneJoinUnconfirmed">تعذّر تأكيد التغيير. تحقق من حاسوبك قبل إرساله مجددًا.</string>
     <string name="phoneJoinUnfinished">تعذّر على هذا الهاتف إكمال الانضمام. حاول مجددًا برابط جديد من «الأجهزة» على حاسوبك.</string>
-    <string name="phoneJoinWelcomeLine">يقيم نائب القبطان على حاسوب Mac الخاص بك. انضم إليه لتقرأ بطاقاتك ونشاطك هنا.</string>
+    <string name="phoneJoinWelcomeLine">يقيم نائب القبطان على حاسوبك. انضم إليه لتقرأ بطاقاتك ونشاطك هنا.</string>
     <string name="phoneJoinWelcomeTitle">مرحبًا بك على متن Infinitary</string>
     <string name="phoneJoinWrongComputer">ليس هذا هو الحاسوب الذي يذكره رابطك. لم يُرسَل شيء.</string>
     <string name="phoneJoinYourComputer">حاسوبك</string>
@@ -4624,9 +4624,9 @@
     <string name="phoneNoticeNewCard">بطاقة جديدة</string>
     <string name="phoneNoticeOpenHint">يفتح البطاقة</string>
     <string name="phoneNoticeReply">رد</string>
-    <string name="phonePairLinkSpent">لم يعد هذا الرابط يعمل. أنشئ رابطًا جديدًا في «الأجهزة» على حاسوب Mac.</string>
-    <string name="phonePairRefused">تعذّر على حاسوب Mac إضافة هذا الهاتف. أنشئ رابطًا جديدًا في «الأجهزة» وحاول مجددًا.</string>
-    <string name="phonePairUpdateMac">حدّث Infinitary على حاسوب Mac قبل ضم هذا الهاتف.</string>
+    <string name="phonePairLinkSpent">لم يعد هذا الرابط يعمل. أنشئ رابطًا جديدًا في «الأجهزة» على حاسوبك.</string>
+    <string name="phonePairRefused">تعذّر على حاسوبك إضافة هذا الهاتف. أنشئ رابطًا جديدًا في «الأجهزة» وحاول مجددًا.</string>
+    <string name="phonePairUpdateComputer">حدّث Infinitary على حاسوبك قبل ضم هذا الهاتف.</string>
     <string name="phonePanelFileMismatch">الملف الذي وصل لا يطابق ما احتفظت به هذه اللوحة. أعد المحاولة.</string>
     <string name="phonePanelFileWaiting">في انتظار %1$s</string>
     <string name="phonePanelIntegrity">لم يطابق أحد ملفاتها ما قال الحاسوب إنه يحويه، لذا لم تُشغَّل.</string>
@@ -4637,11 +4637,11 @@
     <string name="phonePanelWebTooLarge">اللوحة كبيرة جدًا.</string>
     <string name="phonePromptCamera">يمسح Infinitary الرمز الذي تفتحه في «الأجهزة» على حاسوبك ليتمكن هذا الهاتف من الانضمام إليه، ويلتقط الصور التي تضيفها إلى رد.</string>
     <string name="phonePromptFaceId">يطلب Infinitary بصمة الوجه قبل كل استخدام لأسرارك تسمح به من هذا الجهاز.</string>
-    <string name="phonePromptLocalNetwork">يعثر Infinitary على حاسوبك ويقرأ بطاقاته ونشاطه على شبكتك، ويعرض هنا الحواسيب التي فُعّل فيها تسجيل الدخول عن بُعد عندما تنضم بعنوان.</string>
+    <string name="phonePromptLocalNetwork">يعثر Infinitary على حاسوبك ويقرأ بطاقاته ونشاطه على شبكتك، ويعرض هنا الحواسيب التي تقبل تسجيل الدخول عبر SSH عندما تنضم بعنوان.</string>
     <string name="phonePromptMicrophone">أثناء مكالمتك مع نائب القبطان، يرسل Infinitary ما تقوله إلى حاسوبك، ومنه إلى نموذج الصوت المباشر الذي اخترته.</string>
     <string name="phonePromptPhotosAdd">يحفظ Infinitary صورة أو فيديو من ملف بطاقة في صورك عندما تختار ذلك.</string>
-    <string name="phonePushAskLine">يختم %1$s كل بطاقة ورد جديدين لجهاز %2$s هذا وحده. يمرّرهما خادم Infinitary الوسيط إلى Apple ولا يستطيع قراءتهما.</string>
-    <string name="phonePushAskLineGoogle">يختم %1$s كل بطاقة ورد جديدين لجهاز %2$s هذا وحده. يمرّرهما خادم Infinitary الوسيط إلى Google ولا يستطيع قراءتهما.</string>
+    <string name="phonePushAskLine">يرسل %1$s إلى جهاز %2$s هذا إشعارًا لكل بطاقة ورد جديدين. الإشعارات مشفّرة تمامًا بين الطرفين، فلا يقرؤها إلا جهاز %2$s هذا. تعرف Infinitary Labs و Apple أن إشعارًا وصل، لكنهما لا تعرفان محتواه أبدًا.</string>
+    <string name="phonePushAskLineGoogle">يرسل %1$s إلى هذا الهاتف إشعارًا لكل بطاقة ورد جديدين. الإشعارات مشفّرة تمامًا بين الطرفين، فلا يقرؤها إلا هذا الهاتف. تعرف Infinitary Labs و Google أن إشعارًا وصل، لكنهما لا تعرفان محتواه أبدًا.</string>
     <string name="phonePushAskTitle">هل تريد إشعارًا لكل بطاقة؟</string>
     <string name="phonePushCardReady">هناك بطاقة جاهزة</string>
     <string name="phonePushChannel">البطاقات</string>
@@ -5162,13 +5162,13 @@
         <item quantity="many">عدد المهام قيد العمل: %1$s.</item>
         <item quantity="other">عدد المهام قيد العمل: %1$s.</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">اكتب العنوان على هيئة حسابك وحاسوبك، مثل kun@studio.</string>
+    <string name="phoneSshJoinAddressInvalid">اكتب العنوان على هيئة حسابك وحاسوبك، مثل you@desktop.</string>
     <string name="phoneSshJoinComputerTooOld">يحتاج Infinitary على %1$s إلى تحديث قبل أن يتمكن هذا الهاتف من الانضمام إليه بعنوانه.</string>
     <string name="phoneSshJoinFailed">تعذّر تسجيل الدخول إلى %1$s. حاول مجددًا.</string>
     <string name="phoneSshJoinHostChanged">تغيّرت بصمة %1$s منذ أن وثق به هذا الهاتف. لم يُرسَل شيء. إن لم تغيّرها أنت، فربما يستجيب شخص آخر على ذلك العنوان.</string>
     <string name="phoneSshJoinKeyRefused">لم يقبل %1$s مفتاح هذا الهاتف.</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">لم يقبل %1$s مفتاح هذا الهاتف، ولا يقبل كلمة سر. انسخ مفتاح هذا الهاتف إلى حسابك هناك، ثم حاول مجددًا.</string>
-    <string name="phoneSshJoinLoginOff">استجاب %1$s، لكن ليس لتسجيل الدخول. فعّل تسجيل الدخول عن بُعد في إعدادات المشاركة على حاسوب Mac، أو خادم SSH على Linux.</string>
+    <string name="phoneSshJoinLoginOff">استجاب %1$s، لكن ليس لتسجيل الدخول. على Mac، فعّل تسجيل الدخول عن بُعد في إعدادات المشاركة، وعلى Linux فعّل خادم SSH.</string>
     <string name="phoneSshJoinNoCurl">يحتاج %1$s إلى curl لينضم إليه هذا الهاتف. ثبّت curl هناك، ثم حاول مجددًا.</string>
     <string name="phoneSshJoinNoLink">تعذّر على Infinitary على %1$s إنشاء رابط. افتح «الأجهزة» هناك لمعرفة السبب.</string>
     <string name="phoneSshJoinNotOpen">Infinitary غير مفتوح على %1$s. افتحه هناك، ثم حاول مجددًا.</string>

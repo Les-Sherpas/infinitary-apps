@@ -95,6 +95,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | dropdown (a card question's closed list of options) | danh sách thả xuống | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | lượt chạy sớm | |
 | End access (on a secret's row) | Kết thúc quyền truy cập | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | được mã hóa đầu cuối | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | error (never said) | what happened | "Không thể gộp", "không thể thực hiện", never "lỗi" where a plain reason works. |
 | evidence | bằng chứng | "Bằng chứng khác nhau", "Mở bằng chứng". |
 | exclusive full screen (a game's display mode) | toàn màn hình độc quyền | As games name it in their display settings. |

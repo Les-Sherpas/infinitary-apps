@@ -104,6 +104,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Dynamic routing | Динамическое распределение | |
 | early run (a held batch's checks run with its fix before the fix is approved) | ранний прогон | |
 | End access (on a secret's row) | Закрыть доступ | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | защищены сквозным шифрованием | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimated (Usage) | оценка | "≈ оценка" |
 | evidence | свидетельства | "Противоречивые свидетельства" |
 | exclusive full screen (a game's display mode) | эксклюзивный полноэкранный режим | As games name it in their display settings. |

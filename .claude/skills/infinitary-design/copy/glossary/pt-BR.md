@@ -87,6 +87,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | dropdown (a card question's closed list of options) | lista suspensa | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | execução antecipada | |
 | End access (on a secret's row) | Encerrar acesso | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | criptografadas de ponta a ponta | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | exclusive full screen (a game's display mode) | tela cheia exclusiva | As games name it in their display settings. |
 | exempt (from a host's rule set) | isento | The rule set applies none of its rules to that sign-in. |
 | extra usage (Claude's credits past the allowance) | uso extra | |

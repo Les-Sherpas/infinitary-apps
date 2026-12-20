@@ -90,6 +90,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Dynamic routing | 동적 배분 | Sending work by level, then by allowance left |
 | early run (a held batch's checks run with its fix before the fix is approved) | 조기 실행 | |
 | End access (on a secret's row) | 접근 끝내기 | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | 종단간 암호화 | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | evidence | 근거 | "Differing evidence" is 엇갈리는 근거 |
 | exclusive full screen (a game's display mode) | 독점 전체 화면 | As games name it in their display settings. |
 | exempt (from a host's rule set) | 면제 | The rule set applies none of its rules to that sign-in. |

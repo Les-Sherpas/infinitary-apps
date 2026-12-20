@@ -3658,7 +3658,7 @@
     <string name="phoneAddressCopyKeyInstead">Hoặc sao chép khóa của điện thoại này vào tài khoản của bạn ở đó, rồi thử lại.</string>
     <string name="phoneAddressKeyRefused">%1$s không cho khóa của điện thoại này đăng nhập và không nhận mật khẩu. Hãy thêm khóa này vào danh sách khóa được phép trong tài khoản của bạn ở đó, rồi thử lại.</string>
     <string name="phoneAddressKeyRefusedPassword">%1$s chưa cho khóa của điện thoại này đăng nhập. Nhập mật khẩu của bạn ở đó một lần để Infinitary thêm khóa. Ứng dụng không lưu lại mật khẩu.</string>
-    <string name="phoneAddressLooking">Đang tìm các máy tính trên mạng này có bật Đăng nhập từ xa…</string>
+    <string name="phoneAddressLooking">Đang tìm các máy tính trên mạng này chấp nhận đăng nhập qua SSH…</string>
     <string name="phoneAddressLookingFailed">Không thể tìm máy tính trên mạng này. Bạn vẫn có thể nhập địa chỉ.</string>
     <string name="phoneAddressLookingNotAllowed">iOS chưa cho phép Infinitary tìm máy tính trên mạng này. Hãy bật Mạng cục bộ cho Infinitary trong Cài đặt. Bạn vẫn có thể nhập địa chỉ.</string>
     <string name="phoneAddressNoNetwork">Điện thoại này không ở trên mạng có thể tìm kiếm. Bạn vẫn có thể nhập địa chỉ.</string>
@@ -3681,7 +3681,7 @@
     <string name="phoneAddressTrustLine">Điện thoại này chưa từng đăng nhập vào %1$s. Dấu vân tay của máy là:</string>
     <string name="phoneAddressTrustNamed">Tin cậy %1$s</string>
     <string name="phoneAddressTrustWarning">Chỉ tiếp tục trên mạng của riêng bạn hoặc với máy tính của bạn. Điện thoại này chỉ hỏi một lần và sẽ dừng lại nếu dấu vân tay thay đổi.</string>
-    <string name="phoneAddressTypingHelp">Nhập tài khoản và máy tính của bạn, như cách bạn thường đăng nhập. Cần bật Đăng nhập từ xa trong cài đặt Chia sẻ trên Mac, hoặc SSH trên Linux.</string>
+    <string name="phoneAddressTypingHelp">Nhập tài khoản và máy tính của bạn, như cách bạn thường đăng nhập. Trên Mac, hãy bật Đăng nhập từ xa trong cài đặt Chia sẻ; trên Linux, hãy bật máy chủ SSH.</string>
     <string name="phoneAppHideKeyboard">Ẩn bàn phím</string>
     <string name="phoneAppYourComputer">Máy tính của bạn</string>
     <string name="phoneApprovalChanged">Quyền duyệt Bí mật đã lưu trên điện thoại này đã thay đổi, nên không có gì bị thay thế.</string>
@@ -3876,7 +3876,7 @@
     <string name="phoneHomeUpdateStillAvailable">Phiên bản %1$s vẫn có sẵn.</string>
     <string name="phoneIdentityNotKept">Không thể đọc hoặc lưu danh tính của điện thoại này. Hãy mở khóa điện thoại và thử lại.</string>
     <string name="phoneIdentityUnreadable">Không thể đọc danh tính của điện thoại này.</string>
-    <string name="phoneJoinAddressLine">Máy tính có bật Đăng nhập từ xa, chẳng hạn kun@studio.</string>
+    <string name="phoneJoinAddressLine">Máy Mac hoặc máy tính Linux mà bạn đăng nhập qua SSH.</string>
     <string name="phoneJoinAddressTitle">Tham gia bằng địa chỉ</string>
     <string name="phoneJoinAgain">Tham gia lại</string>
     <string name="phoneJoinCameraFailed">Không thể mở máy ảnh. Hãy dán liên kết để thay thế.</string>
@@ -3911,7 +3911,7 @@
     <string name="phoneJoinUnavailable">Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.</string>
     <string name="phoneJoinUnconfirmed">Không thể xác nhận thay đổi. Hãy kiểm tra trên máy tính trước khi gửi lại.</string>
     <string name="phoneJoinUnfinished">Điện thoại này không thể hoàn tất việc tham gia. Hãy thử lại bằng liên kết mới từ mục Thiết bị trên máy tính của bạn.</string>
-    <string name="phoneJoinWelcomeLine">Thuyền phó của bạn ở trên máy Mac. Hãy tham gia để xem các thẻ và Hoạt động của bạn tại đây.</string>
+    <string name="phoneJoinWelcomeLine">Thuyền phó của bạn ở trên máy tính của bạn. Hãy tham gia để xem các thẻ và Hoạt động của bạn tại đây.</string>
     <string name="phoneJoinWelcomeTitle">Chào mừng đến với Infinitary</string>
     <string name="phoneJoinWrongComputer">Đây không phải máy tính được nêu trong liên kết của bạn. Không có gì được gửi.</string>
     <string name="phoneJoinYourComputer">máy tính của bạn</string>
@@ -3949,9 +3949,9 @@
     <string name="phoneNoticeNewCard">Thẻ mới</string>
     <string name="phoneNoticeOpenHint">Mở thẻ</string>
     <string name="phoneNoticeReply">Phản hồi</string>
-    <string name="phonePairLinkSpent">Liên kết này không còn hiệu lực. Hãy tạo liên kết mới trong mục Thiết bị trên máy Mac của bạn.</string>
-    <string name="phonePairRefused">Máy Mac của bạn không thể thêm điện thoại này. Hãy tạo liên kết mới trong mục Thiết bị và thử lại.</string>
-    <string name="phonePairUpdateMac">Hãy cập nhật Infinitary trên máy Mac trước khi tham gia bằng điện thoại này.</string>
+    <string name="phonePairLinkSpent">Liên kết này không còn hiệu lực. Hãy tạo liên kết mới trong mục Thiết bị trên máy tính của bạn.</string>
+    <string name="phonePairRefused">Máy tính của bạn không thể thêm điện thoại này. Hãy tạo liên kết mới trong mục Thiết bị và thử lại.</string>
+    <string name="phonePairUpdateComputer">Hãy cập nhật Infinitary trên máy tính trước khi tham gia bằng điện thoại này.</string>
     <string name="phonePanelFileMismatch">Tệp vừa nhận không khớp với những gì bảng này đã giữ. Hãy thử lại.</string>
     <string name="phonePanelFileWaiting">Đang chờ %1$s</string>
     <string name="phonePanelIntegrity">Một tệp của bảng không khớp với thông tin máy tính cung cấp, nên bảng không được chạy.</string>
@@ -3962,11 +3962,11 @@
     <string name="phonePanelWebTooLarge">Bảng này quá lớn.</string>
     <string name="phonePromptCamera">Infinitary quét mã bạn mở trong mục Thiết bị trên máy tính để điện thoại này tham gia, và chụp ảnh bạn thêm vào phản hồi.</string>
     <string name="phonePromptFaceId">Infinitary yêu cầu Face ID trước mỗi lần bạn cho phép dùng bí mật từ thiết bị này.</string>
-    <string name="phonePromptLocalNetwork">Infinitary tìm máy tính của bạn để đọc các thẻ và Hoạt động trên mạng, đồng thời liệt kê các máy tính có bật Đăng nhập từ xa khi bạn tham gia bằng địa chỉ.</string>
+    <string name="phonePromptLocalNetwork">Infinitary tìm máy tính của bạn để đọc các thẻ và Hoạt động trên mạng, đồng thời liệt kê các máy tính chấp nhận đăng nhập qua SSH khi bạn tham gia bằng địa chỉ.</string>
     <string name="phonePromptMicrophone">Trong cuộc gọi với thuyền phó, Infinitary gửi những gì bạn nói đến máy tính của bạn, rồi đến mô hình giọng nói trực tiếp bạn đã chọn.</string>
     <string name="phonePromptPhotosAdd">Infinitary lưu ảnh hoặc video từ tệp của thẻ vào ảnh của bạn khi bạn chọn lưu.</string>
-    <string name="phonePushAskLine">%1$s niêm phong từng thẻ mới và phản hồi riêng cho %2$s này. Trạm chuyển tiếp của Infinitary chỉ chuyển tiếp đến Apple và không thể đọc được nội dung.</string>
-    <string name="phonePushAskLineGoogle">%1$s niêm phong từng thẻ mới và phản hồi riêng cho %2$s này. Trạm chuyển tiếp của Infinitary chỉ chuyển tiếp đến Google và không thể đọc được nội dung.</string>
+    <string name="phonePushAskLine">%1$s gửi thông báo đến %2$s này cho mỗi thẻ và phản hồi mới. Thông báo được mã hóa đầu cuối, nên chỉ %2$s này đọc được. Infinitary Labs và Apple chỉ biết có thông báo đến, không bao giờ biết nội dung.</string>
+    <string name="phonePushAskLineGoogle">%1$s gửi thông báo đến điện thoại này cho mỗi thẻ và phản hồi mới. Thông báo được mã hóa đầu cuối, nên chỉ điện thoại này đọc được. Infinitary Labs và Google chỉ biết có thông báo đến, không bao giờ biết nội dung.</string>
     <string name="phonePushAskTitle">Nhận thông báo cho mỗi thẻ?</string>
     <string name="phonePushCardReady">Có một thẻ đã sẵn sàng</string>
     <string name="phonePushChannel">Thẻ</string>
@@ -4387,13 +4387,13 @@
     <plurals name="phoneShortcutWorking">
         <item quantity="other">%1$s tác vụ đang làm.</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">Nhập địa chỉ gồm tài khoản và máy tính của bạn, chẳng hạn kun@studio.</string>
+    <string name="phoneSshJoinAddressInvalid">Nhập địa chỉ gồm tài khoản và máy tính của bạn, chẳng hạn you@desktop.</string>
     <string name="phoneSshJoinComputerTooOld">Infinitary trên %1$s cần được cập nhật trước khi điện thoại này có thể tham gia bằng địa chỉ.</string>
     <string name="phoneSshJoinFailed">Không thể đăng nhập vào %1$s. Hãy thử lại.</string>
     <string name="phoneSshJoinHostChanged">Dấu vân tay của %1$s đã thay đổi kể từ lần điện thoại này tin cậy. Không có gì được gửi. Nếu bạn không thay đổi, có thể một máy khác đang phản hồi tại địa chỉ đó.</string>
     <string name="phoneSshJoinKeyRefused">%1$s không cho khóa của điện thoại này đăng nhập.</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">%1$s không cho khóa của điện thoại này đăng nhập và không nhận mật khẩu. Hãy sao chép khóa của điện thoại này vào tài khoản của bạn ở đó, rồi thử lại.</string>
-    <string name="phoneSshJoinLoginOff">%1$s có phản hồi nhưng không cho phép đăng nhập. Hãy bật Đăng nhập từ xa trong cài đặt Chia sẻ trên Mac, hoặc máy chủ SSH trên Linux.</string>
+    <string name="phoneSshJoinLoginOff">%1$s có phản hồi nhưng không cho phép đăng nhập. Trên Mac, hãy bật Đăng nhập từ xa trong cài đặt Chia sẻ; trên Linux, hãy bật máy chủ SSH.</string>
     <string name="phoneSshJoinNoCurl">%1$s cần curl để điện thoại này tham gia. Hãy cài đặt curl ở đó, rồi thử lại.</string>
     <string name="phoneSshJoinNoLink">Infinitary trên %1$s không thể tạo liên kết. Hãy mở mục Thiết bị ở đó để xem lý do.</string>
     <string name="phoneSshJoinNotOpen">Infinitary chưa mở trên %1$s. Hãy mở ứng dụng ở đó, rồi thử lại.</string>

@@ -3658,7 +3658,7 @@
     <string name="phoneAddressCopyKeyInstead">または、このスマートフォンのキーをそこでのアカウントにコピーしてから、もう一度お試しください。</string>
     <string name="phoneAddressKeyRefused">%1$s はこのスマートフォンのキーを受け入れず、パスワードも使えません。このキーをそこでのアカウントの承認済みキーに追加してから、もう一度お試しください。</string>
     <string name="phoneAddressKeyRefusedPassword">%1$s はまだこのスマートフォンのキーを受け入れていません。そこでのパスワードを一度入力すると、Infinitary がキーを登録します。パスワードは一切保存しません。</string>
-    <string name="phoneAddressLooking">このネットワーク上でリモートログインがオンのコンピューターを探しています…</string>
+    <string name="phoneAddressLooking">このネットワーク上で SSH のサインインを受け付けるコンピューターを探しています…</string>
     <string name="phoneAddressLookingFailed">このネットワーク上でコンピューターを探せませんでした。アドレスを入力することもできます。</string>
     <string name="phoneAddressLookingNotAllowed">iOS が、このネットワーク上でコンピューターを探すことを Infinitary に許可していません。「設定」で Infinitary の「ローカルネットワーク」を許可してください。アドレスを入力することもできます。</string>
     <string name="phoneAddressNoNetwork">このスマートフォンは検索できるネットワークに接続していません。アドレスを入力することもできます。</string>
@@ -3681,7 +3681,7 @@
     <string name="phoneAddressTrustLine">このスマートフォンは以前に %1$s にサインインしたことがありません。フィンガープリントは次のとおりです：</string>
     <string name="phoneAddressTrustNamed">%1$s を信頼</string>
     <string name="phoneAddressTrustWarning">続行するのは、自分のネットワーク上か自分のコンピューターの場合だけにしてください。このスマートフォンが確認するのは一度だけで、フィンガープリントが変わった場合は停止します。</string>
-    <string name="phoneAddressTypingHelp">サインインするときと同じように、アカウントとコンピューターを入力してください。Mac の「共有」設定で「リモートログイン」を、Linux では SSH をオンにしておく必要があります。</string>
+    <string name="phoneAddressTypingHelp">サインインするときと同じように、アカウントとコンピューターを入力してください。Mac では「共有」設定で「リモートログイン」を、Linux では SSH サーバーをオンにしてください。</string>
     <string name="phoneAppHideKeyboard">キーボードを隠す</string>
     <string name="phoneAppYourComputer">コンピューター</string>
     <string name="phoneApprovalChanged">このスマートフォンに保存されたシークレットの承認が変更されたため、何も置き換えられていません。</string>
@@ -3876,7 +3876,7 @@
     <string name="phoneHomeUpdateStillAvailable">バージョン %1$s は引き続き利用できます。</string>
     <string name="phoneIdentityNotKept">このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。</string>
     <string name="phoneIdentityUnreadable">このスマートフォンの識別情報を読み込めませんでした。</string>
-    <string name="phoneJoinAddressLine">リモートログインがオンのコンピューター（例：kun@studio）。</string>
+    <string name="phoneJoinAddressLine">SSH でサインインする Mac または Linux のコンピューター。</string>
     <string name="phoneJoinAddressTitle">アドレスで接続</string>
     <string name="phoneJoinAgain">もう一度接続</string>
     <string name="phoneJoinCameraFailed">カメラを開けませんでした。代わりにリンクを貼り付けてください。</string>
@@ -3911,7 +3911,7 @@
     <string name="phoneJoinUnavailable">コンピューターと連絡がつきません。Infinitary が開いていて、両方のデバイスが同じネットワークにあることを確認してください。</string>
     <string name="phoneJoinUnconfirmed">変更を確認できませんでした。もう一度送信する前に、コンピューターを確認してください。</string>
     <string name="phoneJoinUnfinished">このスマートフォンは接続を完了できませんでした。コンピューターの「デバイス」から新しいリンクを使って、もう一度お試しください。</string>
-    <string name="phoneJoinWelcomeLine">一等航海士は Mac にいます。接続すると、カードとアクティビティをここで確認できます。</string>
+    <string name="phoneJoinWelcomeLine">一等航海士はあなたのコンピューターにいます。接続すると、カードとアクティビティをここで確認できます。</string>
     <string name="phoneJoinWelcomeTitle">Infinitary へようこそ</string>
     <string name="phoneJoinWrongComputer">これはリンクが示すコンピューターではありません。何も送信されていません。</string>
     <string name="phoneJoinYourComputer">コンピューター</string>
@@ -3949,9 +3949,9 @@
     <string name="phoneNoticeNewCard">新しいカード</string>
     <string name="phoneNoticeOpenHint">カードを開きます</string>
     <string name="phoneNoticeReply">返信</string>
-    <string name="phonePairLinkSpent">このリンクはもう使えません。Mac の「デバイス」で新しいリンクを作成してください。</string>
-    <string name="phonePairRefused">Mac はこのスマートフォンを追加できませんでした。「デバイス」で新しいリンクを作成して、もう一度お試しください。</string>
-    <string name="phonePairUpdateMac">このスマートフォンを接続する前に、Mac の Infinitary をアップデートしてください。</string>
+    <string name="phonePairLinkSpent">このリンクはもう使えません。コンピューターの「デバイス」で新しいリンクを作成してください。</string>
+    <string name="phonePairRefused">コンピューターはこのスマートフォンを追加できませんでした。「デバイス」で新しいリンクを作成して、もう一度お試しください。</string>
+    <string name="phonePairUpdateComputer">このスマートフォンを接続する前に、コンピューターの Infinitary をアップデートしてください。</string>
     <string name="phonePanelFileMismatch">届いたファイルがこのパネルの保存したものと一致しません。もう一度試してください。</string>
     <string name="phonePanelFileWaiting">%1$s を待っています</string>
     <string name="phonePanelIntegrity">ファイルの1つがコンピューターの示した内容と一致しなかったため、実行しませんでした。</string>
@@ -3962,11 +3962,11 @@
     <string name="phonePanelWebTooLarge">パネルが大きすぎます。</string>
     <string name="phonePromptCamera">Infinitary は、このスマートフォンをコンピューターに接続するために、コンピューターの「デバイス」で開いたコードを読み取ります。また、返信に添付する写真を撮影します。</string>
     <string name="phonePromptFaceId">Infinitary は、このデバイスから許可するシークレットの使用のたびに Face ID を求めます。</string>
-    <string name="phonePromptLocalNetwork">Infinitary は、ネットワーク上でコンピューターを見つけてそのカードとアクティビティを読み込みます。また、アドレスで接続するときに、リモートログインがオンのコンピューターをここに一覧表示します。</string>
+    <string name="phonePromptLocalNetwork">Infinitary は、ネットワーク上でコンピューターを見つけてそのカードとアクティビティを読み込みます。また、アドレスで接続するときに、SSH のサインインを受け付けるコンピューターをここに一覧表示します。</string>
     <string name="phonePromptMicrophone">一等航海士との通話中、Infinitary はあなたが話した内容をコンピュータに送り、そこからあなたが選んだライブ音声モデルに送ります。</string>
     <string name="phonePromptPhotosAdd">カードのファイルの画像やビデオを、選んだときに Infinitary が写真に保存します。</string>
-    <string name="phonePushAskLine">%1$s は新しいカードと返信をこの %2$s だけのために封じます。Infinitary の中継サーバーはそれを Apple に渡すだけで、読むことはできません。</string>
-    <string name="phonePushAskLineGoogle">%1$s は新しいカードと返信をこの %2$s だけのために封じます。Infinitary の中継サーバーはそれを Google に渡すだけで、読むことはできません。</string>
+    <string name="phonePushAskLine">%1$s は、新しいカードと返信のたびにこの %2$s へ通知を送ります。通知はエンドツーエンドで暗号化されるため、読めるのはこの %2$s だけです。Infinitary Labs と Apple にわかるのは通知が届いたことだけで、内容はわかりません。</string>
+    <string name="phonePushAskLineGoogle">%1$s は、新しいカードと返信のたびにこのスマートフォンへ通知を送ります。通知はエンドツーエンドで暗号化されるため、読めるのはこのスマートフォンだけです。Infinitary Labs と Google にわかるのは通知が届いたことだけで、内容はわかりません。</string>
     <string name="phonePushAskTitle">カードごとに通知を受け取りますか？</string>
     <string name="phonePushCardReady">カードが届いています</string>
     <string name="phonePushChannel">カード</string>
@@ -4387,13 +4387,13 @@
     <plurals name="phoneShortcutWorking">
         <item quantity="other">%1$s 件のタスクが作業中です。</item>
     </plurals>
-    <string name="phoneSshJoinAddressInvalid">アドレスは、アカウントとコンピューターを kun@studio のように入力してください。</string>
+    <string name="phoneSshJoinAddressInvalid">アドレスは、アカウントとコンピューターを you@desktop のように入力してください。</string>
     <string name="phoneSshJoinComputerTooOld">このスマートフォンがアドレスで接続するには、%1$s の Infinitary をアップデートする必要があります。</string>
     <string name="phoneSshJoinFailed">%1$s にサインインできませんでした。もう一度お試しください。</string>
     <string name="phoneSshJoinHostChanged">このスマートフォンが信頼した後で、%1$s のフィンガープリントが変わりました。何も送信されていません。心当たりがない場合、そのアドレスで別の誰かが応答している可能性があります。</string>
     <string name="phoneSshJoinKeyRefused">%1$s はこのスマートフォンのキーを受け入れませんでした。</string>
     <string name="phoneSshJoinKeyRefusedNoPassword">%1$s はこのスマートフォンのキーを受け入れず、パスワードも使えません。このスマートフォンのキーをそこでのアカウントにコピーしてから、もう一度お試しください。</string>
-    <string name="phoneSshJoinLoginOff">%1$s は応答しましたが、サインインを受け付けていません。Mac の「共有」設定で「リモートログイン」を、Linux では SSH サーバーをオンにしてください。</string>
+    <string name="phoneSshJoinLoginOff">%1$s は応答しましたが、サインインを受け付けていません。Mac では「共有」設定で「リモートログイン」を、Linux では SSH サーバーをオンにしてください。</string>
     <string name="phoneSshJoinNoCurl">このスマートフォンが接続するには、%1$s に curl が必要です。そこで curl をインストールしてから、もう一度お試しください。</string>
     <string name="phoneSshJoinNoLink">%1$s の Infinitary はリンクを作成できませんでした。そこで「デバイス」を開いて理由を確認してください。</string>
     <string name="phoneSshJoinNotOpen">%1$s で Infinitary が開いていません。そこで開いてから、もう一度お試しください。</string>
