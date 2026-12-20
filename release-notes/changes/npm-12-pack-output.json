@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "npm-12-pack-output",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Panels and runbooks from a package install with the newest package manager",
+      "body": "Asking your first mate to add a panel or runbook from a package now works on a computer with the newest version of the package manager it uses. Before, the add was refused, saying it could not read what was fetched. Adding from a folder or a git address was never affected.",
+      "noPicture": "No screen changes: an add that was refused now goes through.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
