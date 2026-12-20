@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-review-waits-for-accepted-reply",
+      "reason": "Changes only this repository's intake procedure: reviews wait on the task sending their acceptance reply. No app behavior changes."
+    }
+  ]
+}
