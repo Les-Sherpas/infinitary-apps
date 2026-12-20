@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -132,11 +133,16 @@ class CardsShareJourney : CardBodyJourney() {
      * puts the keyboard down.
      */
     private fun hideWord(word: String) {
-        // A sheet just opened or made again holds its preview at half the screen until the page reports the height it
-        // drew; the preview then shrinks and lifts Hide words, so a tap on its way as it moves lands where the field was,
-        // and Enter goes to the sheet itself, which leaves the word in the field.
-        if (!CardNodes.waitUntil(WAIT_MS) { CardNodes.read(instrumentation).any { it.id == "share-preview-drawn" } }) {
-            fail("The Share sheet's preview never reported the height it drew\n${dump()}")
+        // A sheet just opened, or made again with the activity for a new night mode, reads the card from the start: it
+        // says Reading, then adds the preview and Hide words below it and rises to its new height. The preview stands at
+        // half the screen until the page reports the height it drew, then shrinks and lifts Hide words. A tap on its way
+        // lands where the field was, and Enter goes to the sheet itself, which leaves the word in the field; a swipe
+        // toward Hide words while the sheet still reaches past the screen's foot starts inside Android's home gesture,
+        // which takes it and closes the sheet. The old activity's sheet stays among the windows for a moment after a
+        // night mode change, already drawn, so only a sheet in a window of its own answers, once it stands still.
+        var last: Rect? = null
+        if (!CardNodes.waitUntil(WAIT_MS) { drawnSheet().let { now -> (now != null && now == last).also { last = now } } }) {
+            fail("The Share sheet never stood still alone with its preview drawn\n${dump()}")
         }
         val field = inSheet("share-sheet", By.res("share-hide-field"), "Hide words")
         field.click()
@@ -163,16 +169,32 @@ class CardsShareJourney : CardBodyJourney() {
      * had not yet noted while the field held the focus and the keyboard was up. Compose clears a focused node's focus
      * when this node is asked to (`ACTION_CLEAR_FOCUS`).
      */
-    private fun hideField(): AccessibilityNodeInfo? {
+    private fun hideField(): AccessibilityNodeInfo? = roots().firstNotNullOfOrNull { find(it, "share-hide-field") }
+
+    /**
+     * Where the Share sheet stands while one window alone holds it and its preview reported the height it drew, or null.
+     * `share-preview-drawn` stands only once the computer's preview and choices came in, so Hide words is in the sheet
+     * by then.
+     */
+    private fun drawnSheet(): Rect? {
+        val sheets = roots().mapNotNull { root -> find(root, "share-sheet")?.let { root to it } }
+        val (root, sheet) = sheets.singleOrNull() ?: return null
+        if (find(root, "share-preview-drawn") == null) return null
+        return Rect().also(sheet::getBoundsInScreen)
+    }
+
+    /** The root of every window, read past the accessibility cache. */
+    private fun roots(): List<AccessibilityNodeInfo> {
         val automation = instrumentation.uiAutomation
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automation.clearCache()
-        fun find(node: AccessibilityNodeInfo?, depth: Int): AccessibilityNodeInfo? {
-            if (node == null || depth > MOST_DEPTH) return null
-            if (node.viewIdResourceName == "share-hide-field") return node
-            for (index in 0 until node.childCount) find(node.getChild(index), depth + 1)?.let { return it }
-            return null
-        }
-        return automation.windows.firstNotNullOfOrNull { find(it.root, 0) }
+        return automation.windows.mapNotNull { it.root }
+    }
+
+    private fun find(node: AccessibilityNodeInfo?, id: String, depth: Int = 0): AccessibilityNodeInfo? {
+        if (node == null || depth > MOST_DEPTH) return null
+        if (node.viewIdResourceName == id) return node
+        for (index in 0 until node.childCount) find(node.getChild(index), id, depth + 1)?.let { return it }
+        return null
     }
 
     /** A node of an open sheet, scrolled to as a person scrolls down its content. */
@@ -207,7 +229,7 @@ class CardsShareJourney : CardBodyJourney() {
         const val COUNT = "1 vote · 1 note"
         /** The same for one vote and no notes. */
         const val COUNT_REMOVED = "1 vote · 0 notes"
-        /** How deep the search for Hide words goes, as deep as `CardNodes` reads a window. */
+        /** How deep a search of a window goes, as deep as `CardNodes` reads one. */
         const val MOST_DEPTH = 120
         /** The direction isolates a typed name sits in on screen. */
         val ISOLATES = Regex("[⁨⁩]")
