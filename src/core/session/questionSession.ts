@@ -38,6 +38,8 @@ export function questionSessionSpec(input: {
    * before the option's line.
    */
   reasoned?: boolean;
+  /** The question's own prompt cache lifetime (`DecisionQuestion.promptCache`). */
+  promptCache?: "5m";
 }): SessionSpec {
   return {
     machine: LOCAL_MACHINE_ID,
@@ -51,6 +53,7 @@ export function questionSessionSpec(input: {
     builtins: "none",
     tools: [],
     shape: { turns: "one" },
+    ...(input.promptCache ? { promptCache: input.promptCache } : {}),
     bounds: {
       request: {
         // INF-1451: Sonnet can spend the entire word-only cap on hidden

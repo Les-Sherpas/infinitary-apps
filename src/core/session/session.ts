@@ -296,6 +296,12 @@ export type SessionSpec = {
    * and each search's output is handed to `onResult`.
    */
   clientSearch?: { onResult(output: unknown): void };
+  /**
+   * A one-shot question's own prompt cache lifetime (`DecisionQuestion.promptCache`):
+   * the Claude client writes five minutes for it instead of its own lifetime.
+   * Pi's sessions already write five minutes.
+   */
+  promptCache?: "5m";
   /** Opt-in to personal instructions and skills: this user's own, or `personalRoot`'s. */
   personalResources?: boolean;
   /**

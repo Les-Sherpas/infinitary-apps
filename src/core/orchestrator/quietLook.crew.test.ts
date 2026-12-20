@@ -27,6 +27,7 @@ import {
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import type { AppDatabase } from "../storage/db";
 import { UsageStore } from "../storage/usageStore";
 
 fakeCrewTimersEachTest();
@@ -54,8 +55,28 @@ describe("the quiet look (docs/report-sort.md)", () => {
       });
   }
 
-  /** A Claude crewmate that reported a check-back 90 minutes out, its turn's request begun at `start`. */
-  async function waiting(captainWait?: { reason: string }) {
+  /**
+   * An action review's ledger row as the decision service records it, under
+   * the crewmate's task id: Haiku 5.5's steady review on a subscription, its
+   * instruction read back and the rest written for five minutes (issue #2123's
+   * live measurement).
+   */
+  function reviewRow(db: AppDatabase, taskId: string): void {
+    new UsageStore(db).record({
+      taskId,
+      accountId: "acct_claude",
+      model: { provider: CLAUDE_PROVIDER_ID, id: "claude-haiku-5-5" },
+      usage: { input: 3, output: 6, cacheRead: 735, cacheWrite: 5_018, cacheLifetime: "5m" },
+      at: hostClock(),
+    });
+  }
+
+  /**
+   * A Claude crewmate that reported a check-back 90 minutes out, its turn's
+   * last request begun at `start`; `reviewed`, that request follows a shell
+   * call the action reviewer read first.
+   */
+  async function waiting(captainWait?: { reason: string }, reviewed = false) {
     const crewmate = fakeCrewmate({
       model: { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" },
     });
@@ -65,8 +86,16 @@ describe("the quiet look (docs/report-sort.md)", () => {
       intent: intentOf("Publish the release once its run passes"),
     });
     await settle();
+    if (reviewed) {
+      request(crewmate, taskId, { cacheRead: 0, cacheWrite: 41_200 })();
+      reviewRow(h.db, taskId);
+    }
     const start = clock.now;
-    const ended = request(crewmate, taskId, { cacheRead: 0, cacheWrite: 41_200 });
+    const ended = request(
+      crewmate,
+      taskId,
+      reviewed ? { cacheRead: 41_200, cacheWrite: 30 } : { cacheRead: 0, cacheWrite: 41_200 },
+    );
     h.specs[0]?.onReport?.("The release run is still going.", undefined, {
       ...(captainWait
         ? { wait: captainWait }
@@ -150,6 +179,20 @@ describe("the quiet look (docs/report-sort.md)", () => {
     await settle();
     expect(h.crewmate.promptCalls).toHaveLength(3);
     expect(h.crewmate.promptCalls.at(-1)).toContain(WAITING_FOR);
+  });
+
+  // INF-11334's intent, kept for issue #2123: the action reviewer's rows share
+  // the crewmate's task id and now write the five-minute lifetime, which is
+  // the reviewer's own conversation and never the crewmate's.
+  it("still goes when the action reviewer wrote a five-minute row in the crewmate's turn", async () => {
+    const h = await waiting(undefined, true);
+    expect(
+      new UsageStore(h.db).cacheReadings(h.taskId, 5).map((reading) => reading.cacheLifetime),
+    ).toEqual(["1h", "5m", "1h"]);
+    await h.tick(minutes(49));
+    expect(h.looks()).toHaveLength(0);
+    await h.tick(minutes(54));
+    expect(h.looks()).toHaveLength(1);
   });
 
   it("becomes an ordinary turn when the crewmate reports in it", async () => {
