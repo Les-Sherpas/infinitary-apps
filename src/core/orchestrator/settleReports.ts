@@ -15,6 +15,7 @@ import { SETTLE_FOLD } from "../tasks/taskFeed";
 import { TaskService } from "../tasks/taskService";
 import { keptFeedSaid } from "./mergeAuthorization";
 import type { MergeIssuer } from "./mergeIssuerWords";
+import { localConflictFills } from "./settleCardFacts";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
 import type { MergeActor } from "./settleRefusals";
 import { cannotMergeSaid, placeOf } from "./settleWords";
@@ -86,15 +87,8 @@ export class SettleReports {
       }
       return;
     }
-    if (result.localConflict) {
-      this.settleLine(
-        taskId,
-        said("mergeLocalConflict", {
-          branch: result.localConflict.into,
-          files: result.localConflict.files.join(", "),
-        }),
-      );
-    }
+    if (result.localConflict)
+      this.settleLine(taskId, said("mergeLocalConflict", localConflictFills(result.localConflict)));
     this.host.tasks.note(taskId, result.text, {
       news: true,
       data: { refused: mode, ...(result.problem ? { problem: result.problem } : {}) },

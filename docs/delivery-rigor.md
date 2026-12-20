@@ -666,7 +666,15 @@ A failed batch still needs a repair.
   While the redraw writes, its author's story calls (prepare_change, open_change, emit_card with a story and show_merge_card) wait for it to finish instead of being refused as a story operation already in progress.
   A held card is still the task's open merge card, so the author's next merge card revises it in place, while checks run too.
   A first mate merge card is held and its author woken, never redrawn.
-  A local conflict is different: the press already resolved the card, and the app withdraws its automatic merge note. The hold lives on the task (`TaskDelivery.localConflict`), not on an open decision. Activity names the landing branch and files. The author gets `merge-card-behind` once per card and conflicted commit, not a separate first mate refusal wake. It brings its branch up to date, resolves the clash, validates and commits again, declares `conflictRepair` on a Careful task and shows a fresh card. Neither the rejected version nor a version `git merge-tree` finds in conflict can be prepared or shown. The earlier click grants nothing on the repair; autonomy can merge the fresh version.
+  A local conflict is different: the press already resolved the card, and the app withdraws its automatic merge note.
+  The hold lives on the task (`TaskDelivery.localConflict`), not on an open decision.
+  Activity names the landing branch and files.
+  The author gets `merge-card-behind` once per card and conflicted commit, not a separate first mate refusal wake.
+  It brings its branch up to date, resolves the clash, validates and commits again, declares `conflictRepair` on a Careful task and shows a fresh card.
+  Automatic approval does not establish the Careful decision a repair declaration needs; without one the repaired version needs its own review and proof.
+  Neither the rejected version nor a version `git merge-tree` finds in conflict can be prepared or shown.
+  Fast-forwards need no conflict read, and Git versions without `merge-tree --write-tree` keep the previous in-folder merge behavior.
+  The earlier click grants nothing on the repair; autonomy can merge the fresh version.
   An offer an earlier version saved has its own held line, refusal and wake, which say an earlier version showed the card and never that another pull request became current; showing the card again saves an offer that records where its change lives, so Merge returns.
   A click that lands on a card behind its change merges nothing, names the newer version and shows the card as it now stands; a click on a card that changed while the captain read it says so.
   The unpushed commits are a typed reading (`TaskDelivery.unpushed`, `unpushedCommits`): after each crewmate turn the check watch reads, in the task's working copy, how many commits its checked-out tip holds past the version just read where the project lives (INF-7438).

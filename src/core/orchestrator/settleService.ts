@@ -383,6 +383,7 @@ export class SettleService {
           ok: false,
           stop: "conflict",
           localConflict: caught.clash,
+          // i18n-exempt: the first mate’s settle result; Activity uses the catalog.
           text: `Cannot merge: ${caught.message} The app handed this repair to the author. No approval carries over.`,
         };
       }

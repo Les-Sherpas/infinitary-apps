@@ -32,7 +32,7 @@ import { currentChange, storyNeverSent } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { earlyPublication, unresolvedPublication } from "../tasks/liveValidation";
 import { git, gitFailure, renamedFrom } from "../workspace/git";
-import { LocalMergeConflict, landingBranch, localMergeTree } from "../workspace/localLand";
+import { checkLocalMergeTree, LocalMergeConflict, landingBranch } from "../workspace/localLand";
 import { checkedOutRefFor } from "../workspace/workspaceService";
 import type { ChangeChecks } from "./changeChecks";
 import {
@@ -411,7 +411,7 @@ export class ChangePublication {
     const into = await landingBranch(dir, branchWorkGoesInto(record, repo));
     if (!into) throw new Error("Check out the landing branch before showing the merge card.");
     const target = await git(dir, ["rev-parse", `refs/heads/${into}^{commit}`]);
-    await localMergeTree(dir, into, target, head);
+    await checkLocalMergeTree(dir, into, target, head);
   }
 
   /**

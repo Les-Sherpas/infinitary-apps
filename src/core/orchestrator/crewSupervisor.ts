@@ -51,7 +51,6 @@ import { CrewToolHooks } from "./crewToolHooks";
 import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
-import { mergeCardBehindWake } from "./deliveryWakes";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
@@ -81,7 +80,7 @@ import { ReviewReads } from "./reviewReads";
 import { Reviews } from "./reviews";
 import { ownMergeThread, reworkHold } from "./reworkHold";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
-import { type MergeBehind, SettleFacts } from "./settleCardFacts";
+import { SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
 import { CrewStarts } from "./starts";
 import { eventWatchGoneWake } from "./startWakes";
@@ -431,7 +430,7 @@ export class CrewSupervisor {
       sendOnlyRound: (card) => this.cardActions.merges.sendOnlyRound(card),
       mergeAnyway: (card) => this.cardActions.merges.mergeAnyway(card),
       mergeBehind: (card) => this.cardActions.merges.mergeBehind(card),
-      mergeFellBehind: (cardId, behind) => this.mergeFellBehind(cardId, behind),
+      mergeFellBehind: (cardId, behind) => this.cardActions.merges.mergeFellBehind(cardId, behind),
       holdsUntilMerge: (card) => this.storyNotes.holdsUntilMerge(card),
       reworkHold: (card) =>
         reworkHold(card, {
@@ -572,35 +571,8 @@ export class CrewSupervisor {
         : {}),
       ...(options.validateLocalStory ? { validateLocalStory: options.validateLocalStory } : {}),
       ...(options.mergeReview ? { mergeReview: options.mergeReview } : {}),
-      localRepair: (taskId, clash, actor) => {
-        const record = options.tasks.get(taskId);
-        if (!record || TaskService.isClosed(record)) return;
-        const delivery = record.delivery;
-        const offers =
-          delivery?.completionOffers?.filter(
-            (o) => !o.retired && o.headSha === clash.head && o.prNumber === undefined,
-          ) ?? [];
-        // A press already resolved its card. An automatic merge replaced its
-        // offer with a buttonless note, so match that note by card id.
-        const clicked = actor === "captain" ? delivery?.mergeClick?.cardId : undefined;
-        const cardId =
-          clicked ?? offers.at(-1)?.cardId ?? this.cards.openMergeAction(taskId)?.cardId ?? taskId;
-        options.tasks.delivery.recordChangeEvidence(taskId, { localConflict: clash });
-        for (const card of this.cards.values()) {
-          if (card.taskId !== taskId) continue;
-          const offer = delivery?.completionOffers?.find(
-            (o) => o.cardId === card.id && o.offerId === card.offerId,
-          );
-          if (offer && offer.headSha !== clash.head) continue;
-          if (card.id === cardId || offers.some((o) => o.cardId === card.id))
-            this.cards.takeDown(card.id, "local-conflict");
-        }
-        this.mergeFellBehind(
-          cardId,
-          { why: "conflict", shown: clash.head, conflict: clash },
-          record,
-        );
-      },
+      localRepair: (taskId, clash, actor) =>
+        this.cardActions.merges.localRepair(taskId, clash, actor),
       keptStopped: (taskId, wake) => {
         const still = this.options.tasks.get(taskId);
         if (!still || TaskService.isClosed(still)) return;
@@ -1318,42 +1290,6 @@ export class CrewSupervisor {
 
   private bypassesSupervision(taskId: string): boolean {
     return this.options.tasks.get(taskId)?.shape?.kind === "review";
-  }
-
-  /**
-   * A merge card behind its change (INF-4031): a crewmate's card is redrawn
-   * at its newest story once that story is ready at the current version;
-   * otherwise its author hears it once per card and version, and
-   * show_merge_card revises the card. A first mate card is never redrawn,
-   * since its words are its own. A newer story at the same version is only
-   * redrawn: the click it keeps needs no one woken.
-   */
-  private mergeFellBehind(cardId: string, behind: MergeBehind, resolved?: TaskRecord): void {
-    const card = this.cards.get(cardId);
-    const record = resolved ?? (card?.taskId ? this.options.tasks.get(card.taskId) : undefined);
-    if (!record || TaskService.isClosed(record)) return;
-    const crewmate = !cardId.startsWith(FIRSTMATE_CARD_PREFIX);
-    const tell = () => {
-      if (behind.why === "story") return;
-      const wake = mergeCardBehindWake(
-        { id: cardId },
-        record,
-        behind,
-        crewmate ? "crewmate" : "firstmate",
-      );
-      // A task that merged or closed meanwhile takes no wake: its card goes with it.
-      if (crewmate)
-        void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);
-      else this.hooks.notifyOp(wake, "agent", record.id);
-    };
-    const runtime = crewmate ? this.tasks.get(record.id) : undefined;
-    if (
-      !card ||
-      behind.conflict ||
-      !runtime ||
-      !this.crewmateCards.redrawBehind(runtime, card, behind, tell)
-    )
-      tell();
   }
 
   /** Called after the atomic record edit; never dispatches or restarts work. */

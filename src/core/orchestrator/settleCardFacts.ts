@@ -158,6 +158,10 @@ export function holdsMerge(behind: MergeBehind | null | undefined): behind is Me
   return behind != null && behind.why !== "story";
 }
 
+export function localConflictFills(conflict: { into: string; files: string[] }) {
+  return { branch: conflict.into, files: conflict.files.join(", ") };
+}
+
 /** The held line itself, keeping the merges it took off. */
 export function heldLine(
   why: Exclude<MergeBehind["why"], "story">,
@@ -166,7 +170,7 @@ export function heldLine(
 ): string {
   const kept = escapeCardText(JSON.stringify(merges));
   const words = conflict
-    ? said("mergeLocalConflict", { branch: conflict.into, files: conflict.files.join(", ") })
+    ? said("mergeLocalConflict", localConflictFills(conflict))
     : said(
         why === "pushed"
           ? "mergeHeldPushed"

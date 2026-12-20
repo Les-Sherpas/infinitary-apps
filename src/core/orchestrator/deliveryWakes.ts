@@ -968,10 +968,13 @@ function renderDependencyClosed(facts: Extract<WakeFacts, { kind: "dependency-cl
 function renderMergeCardBehind(facts: Extract<WakeFacts, { kind: "merge-card-behind" }>): string {
   if (facts.conflict) {
     const { into, files } = facts.conflict;
+    // i18n-exempt: repair instructions sent only to the author’s agent.
     const reason = `Local merge of ${facts.shown} conflicts with ${JSON.stringify(into)} in ${JSON.stringify(files)}. No merge approval carries over.`;
     if (facts.lane === "firstmate")
+      // i18n-exempt: sent only in the first mate’s wake.
       return `[fm-op] Your merge card ${facts.card} for task ${facts.task.id}: ${reason} Have its crewmate update and revalidate the branch, then revise your card with ${seatTool("emit_card")} at the repaired version.`;
-    return `Your merge card ${facts.card}: ${reason} Rebase only your own commits onto the landing branch, resolve the named files, validate again and commit the repair. On a Careful task declare it with ${appTool("check_change")} conflictRepair from ${facts.shown}. Show a fresh merge card with ${appTool("show_merge_card")} at the new commit.`;
+    // i18n-exempt: sent only in the crewmate’s wake.
+    return `Your merge card ${facts.card}: ${reason} Rebase only your own commits onto the landing branch, resolve the named files, validate again and commit the repair. On a Careful task declare it with ${appTool("check_change")} conflictRepair from ${facts.shown}. An automatic merge without a captain decision establishes no Careful approval: if the declaration cannot record review history, get a fresh review and proof before offering the repair. Show a fresh merge card with ${appTool("show_merge_card")} at the new commit.`;
   }
   if (facts.why === "earlier") {
     const shows = facts.shown ? ` at ${facts.shown.slice(0, 7)}` : "";

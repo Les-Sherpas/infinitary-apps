@@ -16,13 +16,30 @@ export type LocalConflict = { into: string; target: string; head: string; files:
 export class LocalMergeConflict extends Error {
   constructor(readonly clash: LocalConflict) {
     super(
+      // i18n-exempt: instructions for the agent preparing the story, never the Activity line.
       `Local merge conflict with ${clash.into} in ${JSON.stringify(clash.files)}. Bring the task branch up to date, resolve the conflict and commit before showing the merge card.`,
     );
   }
 }
 
+/** Git before 2.38 cannot read a merge tree without a common base argument.
+ * Only the advisory read can be skipped: landing beside the folder needs a real tree. */
+export async function checkLocalMergeTree(
+  repoDir: string,
+  into: string,
+  target: string,
+  head: string,
+): Promise<void> {
+  if (await isAncestor(repoDir, target, head)) return;
+  try {
+    await localMergeTree(repoDir, into, target, head);
+  } catch (caught) {
+    if ((caught as { code?: unknown }).code !== 129) throw caught;
+  }
+}
+
 /** NUL separators keep a newline in a filename from naming two files. */
-export async function localMergeTree(
+async function localMergeTree(
   repoDir: string,
   into: string,
   target: string,
