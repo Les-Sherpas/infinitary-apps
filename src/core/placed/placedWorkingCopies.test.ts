@@ -1105,7 +1105,7 @@ describe("a task that runs on a computer that runs work", () => {
     await home.placed.bringBranchHome("t-gone");
     // A commit only that computer holds, which the task's moved work lacks.
     writeFileSync(join(there, "header.html"), "<header></header>\n");
-    await commit(there, "feat: a header only there");
+    const onlyThere = await commit(there, "feat: a header only there");
 
     await home.drop();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
@@ -1125,12 +1125,14 @@ describe("a task that runs on a computer that runs work", () => {
     await expect
       .poll(() => home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept, { timeout: 15_000 })
       .toBeDefined();
+    const kept = home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept;
+    const branch = home.tasks.get("t-gone")?.branch ?? "";
     // The folder went and its branch stayed, as an interrupted removal leaves it.
-    const clone = dirname(
-      await git(there, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
-    );
+    const clone = await git(there, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
     rmSync(there, { recursive: true, force: true });
     await git(clone, ["worktree", "prune"]);
+    expect(existsSync(there)).toBe(false);
+    expect(await git(clone, ["rev-parse", "--verify", `refs/heads/${branch}`])).toBe(onlyThere);
 
     expect(
       await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "captain"),
@@ -1140,6 +1142,8 @@ describe("a task that runs on a computer that runs work", () => {
       .toBeUndefined();
     expect(home.tasks.get("t-gone")?.deviceId).toBe(at.deviceId);
     expect(await git(at.folders("t-gone").work, ["rev-parse", "HEAD"])).toBe(tip);
+    expect(home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept?.removed).toBeDefined();
+    expect(await git(project.home, ["show", `${kept?.ref}:header.html`])).toBe("<header></header>");
   });
 
   it("says when this Mac brought a task's branch here even when asked while the bring is landing it", async () => {
