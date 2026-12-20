@@ -30,6 +30,7 @@ import {
   sinceFrom,
 } from "../scripts/intake/shadow/list.mjs";
 import { TOKEN_SHAPES, tokenShapes } from "../scripts/intake/shadow/token-shape.mjs";
+import { DISPOSITIONS } from "../scripts/triage-mark.mjs";
 
 const STRATEGY = join(process.cwd(), "STRATEGY.md");
 const CREWMATE = readMethodTemplates().crewmateLine;
@@ -871,4 +872,16 @@ it("builds each agent's prompt from its role file and the method's sections, eac
       expect(headings, `${role}: ${title}`).toHaveLength(1);
     }
   }
+});
+
+// The replay's drafts left disposition null under a needs-info or accepted mark, and the gate held
+// each one for the mismatch.
+it("offers the drafter every disposition a triage mark can carry", () => {
+  const shapeLine = systemPrompt("drafter")
+    .split("\n")
+    .find((line) => line.includes('"disposition":'));
+  const offered = [...(shapeLine ?? "").matchAll(/"([a-z-]+)"/g)]
+    .map((m) => m[1])
+    .filter((word) => word !== "noMark" && word !== "disposition");
+  expect(offered.sort()).toEqual(Object.keys(DISPOSITIONS).sort());
 });
