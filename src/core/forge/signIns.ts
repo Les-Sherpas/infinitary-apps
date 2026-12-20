@@ -574,6 +574,7 @@ export class ForgeSignIns {
         ? await sealed.keep(opened.value, this.labelOf(host, record)).catch(() => undefined)
         : undefined;
     if (!stored) {
+      // i18n-exempt: a line of the health log, never shown to a person
       const why = "value" in opened ? "no sealing key here" : keptReason(opened.problem);
       // i18n-exempt: a line of the health log, never shown to a person
       this.write(`${isoOf(this.now())} ${host} sign-in not sealed: ${why}`);
