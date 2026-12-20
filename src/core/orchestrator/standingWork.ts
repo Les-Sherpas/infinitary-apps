@@ -121,11 +121,12 @@ export type StandingRow =
     })
   | (RowBase & {
       /**
-       * Approved work a batch formed without: its change waits in its
-       * project's batch line, or its kept approval stands with no change in
-       * the line or the open batch, approved before that project's newest
-       * batch formed, which did not carry it. Its since is that formation, so
-       * each batch formed without it reads new again.
+       * Approved work a batch formed without: its change joined its
+       * project's batch line before that project's newest batch formed, or
+       * its kept approval, given before that batch formed, stands with no
+       * change in the line or the open batch, and that batch did not carry
+       * it. Its since is that formation, so each batch formed without it
+       * reads new again.
        */
       kind: "passed-over";
       /** The project whose batches it waits for. */
@@ -133,8 +134,8 @@ export type StandingRow =
     } & (
         | {
             place: "line";
-            /** When its version was approved into the line. */
-            inLineSince: number;
+            /** When its version joined the line; absent for an entry saved before that was kept. */
+            inLineSince?: number;
             /**
              * The task out of the line it waits behind, by key (`lineBehind`), with the changes
              * in line between and where that task's own kept merge stopped.
@@ -278,8 +279,10 @@ function batchedProjects(host: StandingWorkHost): Map<string, BatchedProject> {
  * Each change in a project's line that the project's newest batch formed
  * without (INF-12070 fix 2), by task: INF-10838's approved change sat in
  * line while three batches formed without it, and the kept merge resting
- * there (`mergeInLine`) kept it off the idle row. A change approved after
- * that batch formed has not met a batch yet, and a change that batch carried
+ * there (`mergeInLine`) kept it off the idle row. A version that joined the
+ * line after that batch formed (`BatchChange.admitted`) has not met a batch
+ * yet, however long ago it was approved, as INF-16005's version repaired
+ * under its kept approval joined after a batch formed; a change that batch carried
  * before it came back to the line, or that a batch merged at its version
  * (`receiptAt`), is not passed over. One built on another task's approved
  * version (`after`), or stacked on the branch of another change in line
@@ -302,7 +305,9 @@ function passedOverChanges(
   };
   for (const { name, record, formed, carried } of projects.values()) {
     for (const change of record.line) {
-      if (change.at >= formed || carried.has(change.taskId)) continue;
+      // An entry saved before admission times were kept is judged by its approval, the earliest
+      // it could have joined: it may be listed though it joined later, but never missed.
+      if ((change.admitted ?? change.at) >= formed || carried.has(change.taskId)) continue;
       if (receiptAt(record, change.taskId, change.head)) continue;
       const on = goesBehind(change, record.line);
       if (on !== undefined && !closed(on)) {
@@ -401,7 +406,7 @@ function passedOver(
     since: line.formed,
     project: line.project,
     place: "line",
-    inLineSince: line.change.at,
+    ...(line.change.admitted !== undefined ? { inLineSince: line.change.admitted } : {}),
     ...(chain && behindKey
       ? {
           behind: {
@@ -633,7 +638,7 @@ export function standingWorkText(tasks: TaskService, list: StandingWork, now: nu
         return row.place === "line"
           ? {
               project: row.project,
-              in_line_since: iso(row.inLineSince),
+              ...(row.inLineSince !== undefined ? { in_line_since: iso(row.inLineSince) } : {}),
               ...(row.behind
                 ? {
                     waits_behind: row.behind.key,

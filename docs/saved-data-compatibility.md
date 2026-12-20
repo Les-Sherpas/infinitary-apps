@@ -818,6 +818,13 @@ A controlling computer writes its marker before a 0% look and fails that save wh
 When the moved look cannot be saved, `JoinedHome.look` still answers it at 40% and leaves the marker absent, so the next read tries the move again.
 `appearance.json` keeps its shape and version, so an older build still reads it; it ignores the marker.
 
+## When a version joined the batch line
+
+A project's `repos.batch_json` keeps, on each change in its batch line, when that version joined the line (`BatchChange.admitted`, `docs/forge.md`, "Batches of your own"), beside the approval time that orders the line.
+An entry saved by an earlier build has none and is never given one: the standing list judges it by its approval time, as before, and names no time it joined (`docs/report-sort.md`, "A change passed over").
+An older build's schema strips the field on read, so a line it saves loses its join times and reads here as entries saved before them.
+No database migration or saved-data format revision is needed.
+
 ## A task's pin
 
 Migration 122 adds the `pinned_at` column to `tasks`, empty on every row, and a partial index over the pinned rows, so the board reads the few pinned tasks without walking the record (INF-3127).
