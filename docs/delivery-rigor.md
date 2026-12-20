@@ -673,7 +673,9 @@ A failed batch still needs a repair.
   It brings its branch up to date, resolves the clash, validates and commits again, declares `conflictRepair` on a Careful task and shows a fresh card.
   Automatic approval does not establish the Careful decision a repair declaration needs; without one the repaired version needs its own review and proof.
   Neither the rejected version nor a version `git merge-tree` finds in conflict can be prepared or shown.
-  Fast-forwards need no conflict read, and Git versions without `merge-tree --write-tree` keep the previous in-folder merge behavior.
+  Fast-forwards need no conflict read.
+  Git versions without `merge-tree --write-tree` cannot refuse an offer early on that reading.
+  If the in-folder merge itself stops with unmerged paths, the app reads them before aborting the merge and hands the conflict to the author, including when the branch moved after the read.
   The earlier click grants nothing on the repair; autonomy can merge the fresh version.
   An offer an earlier version saved has its own held line, refusal and wake, which say an earlier version showed the card and never that another pull request became current; showing the card again saves an offer that records where its change lives, so Merge returns.
   A click that lands on a card behind its change merges nothing, names the newer version and shows the card as it now stands; a click on a card that changed while the captain read it says so.

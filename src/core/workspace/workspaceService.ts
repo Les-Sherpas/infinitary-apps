@@ -46,6 +46,7 @@ import {
   checkLocalMergeTree,
   headLandedIn,
   type LocalLanding,
+  LocalMergeConflict,
   landBesideFolder,
   landingBranch,
   requireFolderTakesMerge,
@@ -1174,7 +1175,14 @@ export class WorkspaceService {
       try {
         await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
       } catch (caught) {
+        // Older Git cannot preflight, and the branch can move after a read.
+        // Aborting removes the unmerged entries that distinguish a conflict from a hook refusal.
+        const paths = await git(repoDir, ["diff", "--name-only", "--diff-filter=U", "-z"], {
+          trim: false,
+        }).catch(() => "");
         await git(repoDir, ["merge", "--abort"]).catch(() => {});
+        const files = paths.split("\0").filter(Boolean);
+        if (files.length) throw new LocalMergeConflict({ into, target: from, head, files });
         const said = caught instanceof Error ? caught.message : String(caught);
         throw new Error(
           `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,

@@ -1163,9 +1163,10 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
 
 // #1316: an older system Git cannot read an advisory merge tree. Its usage
 // error must not prevent an offer, but a real conflict must still stop one.
-it("skips a fast-forward read and tolerates only unsupported merge-tree usage", async () => {
+it("skips fast-forward reads and hands back in-folder conflicts even without merge-tree support", async () => {
   const { workspace } = await service();
-  const { repoDir, cwd } = await workspace.createTaskWorktree("meter129");
+  const task = await workspace.createTaskWorktree("meter129");
+  const { repoDir, cwd } = task;
   const base = await git(repoDir, ["rev-parse", "main"]);
   for (const [dir, words] of [
     [cwd, "Task meter"],
@@ -1186,6 +1187,12 @@ it("skips a fast-forward read and tolerates only unsupported merge-tree usage", 
     expect(commands.mock.calls.some(([, args]) => args[0] === "merge-tree")).toBe(false);
     await expect(checkLocalMergeTree(repoDir, "main", target, head)).resolves.toBeUndefined();
     expect(commands.mock.calls.some(([, args]) => args[0] === "merge-tree")).toBe(true);
+    await expect(workspace.landTaskWork(task)).rejects.toMatchObject({
+      clash: { into: "main", target, head, files: ["README.md"] },
+    });
+    expect(await git(repoDir, ["rev-parse", "HEAD"])).toBe(target);
+    expect(await git(repoDir, ["status", "--porcelain"])).toBe("");
+    expect(readFileSync(join(repoDir, "README.md"), "utf8")).toBe("Main meter");
   } finally {
     commands.mockRestore();
   }
