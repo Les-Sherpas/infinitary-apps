@@ -489,7 +489,16 @@ The ladder's rungs read started crewmates; a part of begun work that waits for a
 The check (`NextMove`, `src/core/orchestrator/nextMove.ts`) is the same pass widened to those parts, run at the end of `IdleLadder.reconcileIdle` inside its projection, with no queue, timer or scheduler of its own.
 
 It reads live work that waits for a start: open work on request, and started work in the backlog.
-A delivery step, a review task and a parent whose parts do the work are not read (a task that delivers an answer is read itself, since its parts are never read in its place); an open part with an uncleared wait moves once that work closes, and a wait that can never clear has its own wake.
+A delivery step, a review task and a parent whose parts do the work are not read (a task that delivers an answer is read itself, since its parts are never read in its place).
+
+A part whose wait has an owner other than the captain is not read either, the same for open work and for started work in the backlog (INF-15889, part backlog-waits; `ownerHolds` in `nextMove.ts`), since that owner's own move wakes whoever comes next:
+
+- a task assigned to the first mate (`docs/task-graph.md`, "A task assigned to the first mate"), which the first mate does itself and the standing list keeps naming (#1799);
+- a gate with its own owner: a time, which the gate sweep ends (a check-back or the first mate's hold included), a quota reset or a computer on open work, whose start sweep ends it, or a captain gate naming a card still held from the captain; nothing ends a quota-reset gate on started work, so there it holds nothing;
+- an uncleared wait on other work (`TaskGraph.waitingOn`), which moves once that work closes (#1250); on open work a wait that can never clear has its own wake (`dead-gate`), which reads no started work, so in the backlog only a wait on live work holds; or
+- a job running for it inside the job bound (`IdleLadder.jobInBound`), whose exit is news the first mate hears.
+
+The first mate's `update_task start_now` of started work in the backlog with a wait not closed done is refused as open work's start is, naming that work (`HostOps.backlogStartRefusal`); the captain's own Start still starts it.
 Such a part is begun work when, at its own level or at any level of its live parents above it:
 
 - that parent or another part under it started building work (a task that delivers an answer, `shape.deliverable` `answer`, is not building work, and a dropped part does not count), so a part under a sub-task of begun work is begun too;
@@ -518,6 +527,7 @@ Begun work is always in one of three states, and a part in none of them stands s
 A standing part's stay begins at the newest typed fact that left it standing, read from the record and never stored: its creation, its newest line that stopped or started it (a board move, an edit of its start policy, the first mate's record of a captain stop, or a failed start that put it back on request), its move to the backlog, the close of the last work it waited on, and the start of the work that made it begun or the moment a put-off that made it begun was kept.
 The end of another card about it, a first mate question naming it included, begins no new stay: an answer that left it waiting changed nothing about the part, so the wake and card that stay already had do not come back (#1001); it only restarts the settle time, so the first mate's turn on that answer is never raced.
 Once it has stood for `STALL_WAKE_MS`, counted from the newer of its stay's start and the end of another card about it, and no news about it waits on the first mate's lane, the first mate gets one typed `next-move` wake (`rule:next-move-wake`), once per stay (`docs/inbox.md`, "Once per fact"), naming why it is begun, telling it to read the task's history for a pause the captain asked for in words or by such a card choice and record that stop, and otherwise the ways to give it a next move: a start, a card to the captain naming it in `task_id` or `related`, or a drop.
+When started work in the backlog stands again because the last work it waited on closed done, its wake names that work (`cleared`) and says that `update_task start_now` with reason naming that close starts it, which its line records as the reason (#357's "first mate citing your words or a cleared reason"); the backlog's own news of the close reaches the first mate only once per stay (`docs/task-board.md`, "A started task in the backlog").
 A part its crew stopped (`docs/task-board.md`, "A stop the crew declared") is not stopped by the captain, so it stands still too: its wake and card name who stopped it, why and until, the wake tells the first mate to start it only on the captain's words or once what it waits for has cleared, and the card says nothing returns to review until it starts.
 When the first mate has finished a turn on that news and the part still stands, the host raises one card, `card-next-move-<task>` (`rule:next-move-card`): Start it starts the task (host op `start-task`), Leave it only closes the card, and a reply goes to the first mate.
 The card's raised line on the task's timeline keeps it to one per stay, so Leave it does not bring it back until a new stay begins; timeline compaction never folds that line, however long the timeline grows (`docs/task-retention.md`).
@@ -549,7 +559,7 @@ A stopped part is its parent's last when all of these hold:
 - the parent is live, does not deliver an answer (its parts are ideas for later) and is not stopped by the captain itself;
 - every other part of the parent, a delivery step aside, is closed, done or dropped, and there is at least one;
 - the last of them closed after the part's newest line that stopped or started it, since a stop recorded once the parent already waited on the part alone says nothing new;
-- an open part is held at no gate and by no uncleared wait, so the captain's start alone would start it; and
+- no owner other than the captain holds it, as in the next-move check: no first mate assignment, gate with its own owner, uncleared wait or running job; and
 - the captain does not hold it, as above: a decision card, a first mate question naming it, a put-off, a marked saved answer or its browser in their hands.
 
 Once the last close has stood for `STALL_WAKE_MS`, the host raises one decision on the part, `card-last-part-<task>` (`rule:last-part-card`), saying the parent waits only on this part, which waits in the backlog because the captain asked.
