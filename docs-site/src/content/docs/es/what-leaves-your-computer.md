@@ -12,8 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#whether-card-links-are-open":
-    "103701228aecdfc3"
+  "#a-card-you-share-as-a-link":
+    "de098abec6976c7a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+    "d43c69e1be589710"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -90,9 +90,15 @@ Un inicio de sesión que escribes para otra computadora va a esa computadora una
 La computadora donde vive tu primer oficial no guarda ninguna copia.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
-## Si los enlaces de tarjetas están abiertos {#whether-card-links-are-open}
+## Una tarjeta que compartes como enlace {#a-card-you-share-as-a-link}
 
-El menú **⋯** de una tarjeta puede preguntar a nuestro servicio para compartir si acepta enlaces de tarjetas, sin llevar nada de la tarjeta.
+Cuando presionas **Crear enlace** o **Actualizar enlace** en el panel para compartir de una tarjeta, esa tarjeta sale hacia nuestro servicio para compartir, sellada en tu computadora con una clave que forma parte del enlace, así que no podemos leerla.
+Solo lleva lo que el panel te mostró: lo que ocultaste sigue oculto, y el hilo, la tarea y los archivos adjuntos se quedan en tu computadora.
+Los votos y las notas de la página se sellan de la misma forma, y tu computadora los vuelve a leer para mostrarlos en la tarjeta.
+**Terminar enlace** lo borra todo.
+Consulta [Compartir una tarjeta como enlace](/es/share-a-card/).
+
+El menú **⋯** de una tarjeta también puede preguntar a nuestro servicio para compartir si acepta enlaces de tarjetas, sin llevar nada de la tarjeta.
 Nunca pregunta mientras esté activa la política `disableCardSharing` de un administrador; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).
 
 ## Las integraciones que conectas {#integrations-you-connect}
@@ -183,7 +189,7 @@ Una clave de Gemini se queda en tu computadora, en [Secretos](/es/secrets/), e I
 ## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}
 
 Configuración → **General** → **Compartir** tiene el interruptor **Diagnósticos**.
-Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, la pregunta del menú de una tarjeta sobre si los enlaces de tarjetas están abiertos (arriba) y una denuncia que envíes desde tu teléfono (abajo).
+Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, la pregunta del menú de una tarjeta sobre si los enlaces de tarjetas están abiertos y una tarjeta que compartes como enlace (arriba) y una denuncia que envíes desde tu teléfono (abajo).
 Está activado a menos que lo desactives, y nada en la app depende de él.
 
 En tu primer inicio, un aviso debajo del cuadro de mensaje dice lo que envía, con **Desactivar** y **Aceptar**.
