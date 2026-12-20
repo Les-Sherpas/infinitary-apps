@@ -164,7 +164,8 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 The voice opens with the served call instructions and the tool `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up.
 A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and every answer on the card in front, and `work` for everything else, to say in a few words what moved and where a card brought forward was, to say a button's words as it presses it, and to ask first when unsure which button, option or question the person means.
 GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work, so on a GPT-Live call the voice only talks and every move goes to work.
-It calls `work` in the same turn it hears the request, and only then says a short first-person acknowledgement, since a voice told only to acknowledge while work runs may say "On it." and never call `work`; it says a result as its own.
+A voice with the `work` tool calls it in the same turn it hears the request, and only then says a short first-person acknowledgement, since a voice told only to acknowledge while work runs may say "On it." and never call `work`; GPT-Live's marking wording still has it acknowledge while work runs.
+Every voice says a result as its own.
 Calling `work` is its own doing, so it never says it hands, passes or notes anything for anyone, itself included, never waits aloud to see what comes back, and never speaks of itself in the third person or of a copy of itself.
 
 ### Moving through the cards
