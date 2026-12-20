@@ -44,12 +44,18 @@ placedWorldHooks({ now: () => Date.now(), reset: () => {} });
  * The rule (docs/helper.md, "The work crossing"): while a task's work crosses
  * off a computer that runs work, nothing that computer sends reopens the
  * task's conversation on it, at any step of the move; after a move that does
- * not finish its next event is taken there again, and after the move commits
- * it is refused. A bounded check: one case for each step where that computer
- * can speak during a move home, every one of them run on the real home and
- * computer.
+ * not finish its next event is taken there again, right after the last one
+ * the home took, and after the move commits it is refused. A bounded check:
+ * one case for each step where that computer can speak during a move home,
+ * and a move home that fails either before its commit or at it, every one of
+ * them run on the real home and computer.
  */
-type Step = "pack" | "unpack here" | "after the commit" | "after a move that did not finish";
+type Step =
+  | "pack"
+  | "unpack here"
+  | "after the commit"
+  | "after a move that did not finish"
+  | "after a move whose commit failed";
 
 async function movingHome(step: Step) {
   const project = await gitProject();
@@ -74,6 +80,8 @@ async function movingHome(step: Step) {
       }
     ).seq;
   const said: Array<"taken" | string> = [];
+  // Taken is the home's answer that it holds that computer's events through this one, so that
+  // computer sends on from the next; a lower answer has it send this one again, and it is stuck.
   const say = async (seq = numbered() + 1) =>
     home.placed
       .answer(at.deviceId, "inf:work:events", {
@@ -81,7 +89,7 @@ async function movingHome(step: Step) {
         events: [{ seq, at: Date.now(), event: { type: "background_work_changed" } }],
       })
       .then(
-        () => said.push("taken"),
+        ({ through }) => said.push(through === seq ? "taken" : `left at ${through}`),
         (caught: unknown) => said.push(caught instanceof Error ? caught.message : String(caught)),
       );
   const crossing = () => home.supervisor.moves.isCrossing("t-let-go");
@@ -106,6 +114,11 @@ async function movingHome(step: Step) {
       if (step === "after a move that did not finish") throw new Error("this disk is full");
       await sayWhileCrossing();
       return createTaskWorktree.apply(this, args);
+    });
+  // SQLite's own words for a write refused on a full disk (SQLITE_FULL).
+  if (step === "after a move whose commit failed")
+    vi.spyOn(home.tasks.placement, "commitComputerMove").mockImplementation(() => {
+      throw new Error("database or disk is full");
     });
   const afterCommit = numbered() + 1;
   expect(
@@ -151,12 +164,17 @@ describe("a task moving off a computer that runs work", () => {
     expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
   });
 
-  it("takes what that computer says again after a move that did not finish", async () => {
-    const { at, home, said, say } = await movingHome("after a move that did not finish");
+  // The commit's case is INF-15993's: the home's place was set aside before the commit, so a
+  // commit that threw left that computer's next event unread.
+  it.each<[Step, string]>([
+    ["after a move that did not finish", "this disk is full"],
+    ["after a move whose commit failed", "database or disk is full"],
+  ])("takes what that computer says next where it left off %s", async (step, reason) => {
+    const { at, home, said, say } = await movingHome(step);
 
     expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
     const lines = home.tasks.timeline("t-let-go").map((event) => event.text);
-    expect(lines.some((text) => text.includes("did not finish: this disk is full"))).toBe(true);
+    expect(lines.some((text) => text.includes(`did not finish: ${reason}`))).toBe(true);
     await say();
     expect(said).toEqual(["taken"]);
     expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
