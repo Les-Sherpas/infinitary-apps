@@ -29,6 +29,11 @@ export type MergeReadingLedger = {
     answeredVersion: string,
     model?: string,
   ): void;
+  mergeReadingTold(directionId: string, wordsSha: string, version: string): boolean;
+  recordMergeReadingTold(
+    at: number,
+    told: { directionId: string; wordsSha: string; version: string },
+  ): void;
 };
 
 /**
@@ -42,9 +47,10 @@ export const READING_VOTES = 3;
 /**
  * The reading most answers gave, when it is more than half of the votes
  * asked. With no majority among every vote answered, the words are unclear,
- * which reads as unsure; with a vote missing, the missing one could have
- * decided, so nothing is kept and a later read asks again. A kept unsure
- * stops every merge under its direction until the words change.
+ * which reads as unsure; with a vote missing, failed or abstained, the
+ * missing one could have decided, so nothing is kept and a later read asks
+ * again. A kept unsure stops every merge under its direction until the words
+ * change.
  */
 export function majority(readings: readonly RadarReading[]): RadarReading | undefined {
   const needed = Math.floor(READING_VOTES / 2) + 1;
@@ -72,10 +78,26 @@ export function wordsSha(direction: Pick<MergeDirection, "text">): string {
 export class MergeReadings {
   private readonly asking = new Map<string, Promise<RadarReading | undefined>>();
   constructor(
-    private readonly models: EventScreenModels,
+    private readonly models: EventScreenModels & { switchMark(): number },
     private readonly ledger: MergeReadingLedger,
     private readonly now: () => number = Date.now,
+    /**
+     * Told once per direction's words when they are kept as unsure, or when
+     * most votes abstained: either way merges under that direction ask, and
+     * the person would not know why otherwise. An abstention keeps nothing,
+     * so it is asked again at each offer; the ledger's told mark keeps that
+     * quiet across restarts.
+     */
+    private readonly onUnreadable?: (direction: MergeDirection) => void,
   ) {}
+
+  /**
+   * Words most votes abstained on, with the use switch mark at that time. A
+   * read ahead skips them until a switch moves, since it runs at every start
+   * and knowledge write and the same model would abstain again at three
+   * billed calls each; a merge offer still asks.
+   */
+  private readonly abstained = new Map<string, number>();
 
   /** The kept reading of each direction that has one. */
   kept(directions: readonly MergeDirection[]): Record<string, RadarReading> {
@@ -89,8 +111,11 @@ export class MergeReadings {
 
   /**
    * Every direction's reading, asking only for those without a kept one;
-   * absent where the ask got no answer. One ask per words at a time: a merge
-   * offer and a read ahead of it share the same call.
+   * absent where the ask got no answer. Words most votes abstained on read as
+   * unsure for this read only and are never kept, so merges under other
+   * directions can stand while that direction's merges ask, and a later read
+   * asks again. One ask per words at a time: a merge offer and a read ahead of
+   * it share the same call.
    */
   async read(
     directions: readonly MergeDirection[],
@@ -105,6 +130,12 @@ export class MergeReadings {
       if (reading) readings[d.id] = reading;
     });
     return readings;
+  }
+
+  /** Read one direction ahead of any offer, skipping words most votes just abstained on. */
+  async readAhead(d: MergeDirection, signal: AbortSignal): Promise<void> {
+    if (this.abstained.get(`${d.id}:${wordsSha(d)}`) === this.models.switchMark()) return;
+    await this.read([d], signal);
   }
 
   private ask(
@@ -130,12 +161,23 @@ export class MergeReadings {
       ),
     )
       .then((answers) => {
+        // Only an answer is a vote. An abstention is a model that could not
+        // tell, and kept as unsure it would stop every merge under the
+        // direction until its words change (INF-15759: Jev's abstentions were
+        // kept as unsure for every direction). A reasoning model's own unsure
+        // is an answer, since the reading question offers it as an option.
         const given = answers.filter(
-          (answer): answer is DecisionAnswer =>
-            answer?.outcome === "answered" || answer?.outcome === "abstained",
+          (answer): answer is DecisionAnswer => answer?.outcome === "answered",
         );
+        const abstained = answers.filter((answer) => answer?.outcome === "abstained").length;
         const reading = majority(given.map((answer) => answer.value as RadarReading));
-        if (!reading) return undefined;
+        if (!reading) {
+          if (abstained <= READING_VOTES / 2) return undefined;
+          this.abstained.set(key, this.models.switchMark());
+          this.tell(d, sha);
+          return "unsure";
+        }
+        this.abstained.delete(key);
         const first = given.find((answer) => answer.value === reading);
         this.ledger.recordMergeReading(
           this.now(),
@@ -143,11 +185,22 @@ export class MergeReadings {
           first?.version ?? READING_QUESTION_VERSION,
           first?.source,
         );
+        if (reading === "unsure") this.tell(d, sha);
         return reading;
       })
       .catch(() => undefined)
       .finally(() => this.asking.delete(key));
     this.asking.set(key, run);
     return run;
+  }
+
+  private tell(d: MergeDirection, sha: string): void {
+    if (this.ledger.mergeReadingTold(d.id, sha, READING_QUESTION_VERSION)) return;
+    this.ledger.recordMergeReadingTold(this.now(), {
+      directionId: d.id,
+      wordsSha: sha,
+      version: READING_QUESTION_VERSION,
+    });
+    this.onUnreadable?.(d);
   }
 }

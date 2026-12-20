@@ -13,6 +13,7 @@ import {
 } from "@shared/cards";
 import type { ConversationPage, ConversationPageRequest } from "@shared/conversation";
 import { reportSummary } from "@shared/feed";
+import { englishOf, said } from "@shared/i18n/said";
 import type { LastTurn, LastTurnReply } from "@shared/lastTurn";
 import { savedTaskTitle } from "@shared/taskTitle";
 import { messageThroughNow, THROUGH_THE_VOICE, throughNow } from "../askedFromTheCommand";
@@ -46,8 +47,11 @@ import {
   originNoteText,
   RUN_NOTE_KEY,
   type SavedOrigin,
+  STARTED_RUN_KEY,
+  sameRun,
   savedOriginOf,
   savedRunOf,
+  startedRunOf,
   type TaskOriginLine,
 } from "./taskOrigin";
 import type { TaskService } from "./taskService";
@@ -293,6 +297,50 @@ export class TaskCapture {
   }
 
   /**
+   * The automation run that started this task's work: the newest run that
+   * started it after its origin was saved (`saveStartedRun`), else the run
+   * its work came from (`automationRun`).
+   */
+  startingRun(id: string): AutomationOrigin | undefined {
+    return this.startedRun(id) ?? this.automationRun(id);
+  }
+
+  private startedRun(id: string): AutomationOrigin | undefined {
+    const events = this.writer.events.listFor(id);
+    for (let index = events.length - 1; index >= 0; index--) {
+      const event = events[index];
+      const run = event ? startedRunOf(event) : undefined;
+      if (run) return run;
+    }
+    return undefined;
+  }
+
+  /**
+   * Keep the automation run that started a task whose origin was already
+   * saved, such as a backlog task a nightly sweep starts; a start by the run
+   * its work already came from adds nothing.
+   */
+  saveStartedRun(taskId: string, run: AutomationOrigin): void {
+    this.writer.write(() => {
+      this.writer.mustGet(taskId);
+      const current = this.startingRun(taskId);
+      if (current && sameRun(current, run)) return;
+      const line = run.name
+        ? said("automationStartedTask", { name: run.name })
+        : said("automationStartedTaskUnnamed");
+      this.writer.addEvent({
+        taskId,
+        at: this.writer.now(),
+        actor: "host",
+        kind: "note",
+        text: englishOf(line),
+        data: { [STARTED_RUN_KEY]: run, said: line },
+        feed: false,
+      });
+    })();
+  }
+
+  /**
    * The one lookup rule notes, a run's history and the lead share. A
    * program's part, which the program files with no note, comes from its
    * program's run.
@@ -312,9 +360,17 @@ export class TaskCapture {
    * Start again's fresh row keeps the run its dropped task kept, and the
    * host's mark stays the host's: saved on the fresh row when Start again
    * files it, never read back through a `replaced-by` link, which a carrier
-   * an existing task closed into also has.
+   * an existing task closed into also has. The run that started the dropped
+   * task is carried too, after its origin, so the fresh row's change is
+   * still offered under that run.
    */
   carryStartAgain(fromId: string, toId: string): void {
+    this.carryOrigin(fromId, toId);
+    const started = this.startedRun(fromId);
+    if (started) this.saveStartedRun(toId, started);
+  }
+
+  private carryOrigin(fromId: string, toId: string): void {
     this.writer.write(() => {
       const run = this.automationRun(fromId);
       const marked = this.hostMarked(fromId);

@@ -428,6 +428,8 @@ automationRunFound	words
 automationRunSkipped	count,date	count
 automationRunSkippedState		
 automationScreenedNote		
+automationStartedTask	name	
+automationStartedTaskUnnamed		
 automationStateCompleted		
 automationStateDraft		
 automationStateEnabled		
@@ -2912,8 +2914,10 @@ mergeDirectionAtVersion	answer,head
 mergeDirectionInvalidated		
 mergeDirectionNone		
 mergeDirectionPermit	id	
+mergeDirectionReadingStopped	id	
 mergeDirectionSource	id,words	
 mergeDirectionStale		
+mergeDirectionUnread	id	
 mergeDirectionUnsure		
 mergeDirectionUseOff		
 mergeHeldCommitted		
@@ -2927,6 +2931,7 @@ mergeReadingAskHigh	dimension
 mergeReadingAskNotAllLow		
 mergeReadingNoHigh		
 mergeReadingNone		
+mergeReadingUnclear	id,words	
 mergeRecheckAsk	changes,id	
 mergeRecheckDirectionAdded	id	
 mergeRecheckDirectionChanged	id	
