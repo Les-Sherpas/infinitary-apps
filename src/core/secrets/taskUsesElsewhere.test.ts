@@ -464,29 +464,33 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  it("covers the program at the same path there with other content too, as it binds no program", BUDGET, async () => {
-    const h = home();
-    await h.settings.put(secret("deploy-key", "Deploy key"));
-    const f = await folder();
-    // A program the task's own folder holds, so it is the program that runs; a script, since a
-    // copied system binary loses its signature and macOS kills it.
-    const program = join(f.cwd, "tool");
-    await writeFile(program, "#!/bin/sh\nexit 0\n");
-    await chmod(program, 0o755);
-    const there = workComputer(h, BUILD_MAC);
-    const asked = await there.inject(f.use("first", [program]));
-    await h.click(SECRETS_WORDS.task);
-    await h.settled(asked.request);
-    expect(
-      await there.check({ cwd: f.cwd, argv: [program], env: { KEY: "deploy-key" } }),
-    ).toMatchObject({ decision: "allow" });
-    await writeFile(program, "#!/bin/sh\n: other content\nexit 0\n");
-    const cards = h.cards.length;
-    const other = await there.inject(f.use("other-content", [program]));
-    await h.settled(other.request);
-    expect(h.cards).toHaveLength(cards);
-    expect(h.confirms()).toBe(1);
-  });
+  it(
+    "covers the program at the same path there with other content too, as it binds no program",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const f = await folder();
+      // A program the task's own folder holds, so it is the program that runs; a script, since a
+      // copied system binary loses its signature and macOS kills it.
+      const program = join(f.cwd, "tool");
+      await writeFile(program, "#!/bin/sh\nexit 0\n");
+      await chmod(program, 0o755);
+      const there = workComputer(h, BUILD_MAC);
+      const asked = await there.inject(f.use("first", [program]));
+      await h.click(SECRETS_WORDS.task);
+      await h.settled(asked.request);
+      expect(
+        await there.check({ cwd: f.cwd, argv: [program], env: { KEY: "deploy-key" } }),
+      ).toMatchObject({ decision: "allow" });
+      await writeFile(program, "#!/bin/sh\n: other content\nexit 0\n");
+      const cards = h.cards.length;
+      const other = await there.inject(f.use("other-content", [program]));
+      await h.settled(other.request);
+      expect(h.cards).toHaveLength(cards);
+      expect(h.confirms()).toBe(1);
+    },
+  );
 
   it(
     "keeps today's card for a computer without the change: no Allow for this task",
