@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "run-start-failure-exits",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Infinitary started by a command no longer hangs when it cannot start",
+      "body": "When Infinitary started with no window by a command, such as at start-up, could not start, for example because it could not write to its own folder, it could hang without saying why, and nothing started it again. It now stops and says why, so whatever started it tries again, and a command typed in a terminal shows the reason.",
+      "noPicture": "Nothing on screen changes; the command's reason appears in its terminal or log, and it ends instead of hanging.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
