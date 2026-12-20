@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "pull request";
 "feedDirectionRetiredAtClose" = "保留到本任務完成的指引已停用：%1$@";
 "feedDiscarded" = "已捨棄";
+"feedDiscardedSaved" = "已捨棄。工作已儲存。在任務記錄中選擇「重新開始」即可還原。";
 "feedDiskFilling" = "磁碟空間正在耗盡 · %1$@";
 "feedDiskLow" = "磁碟空間不足 · %1$@";
 "feedDiskWriterPaused" = "已暫停 %1$@：磁碟空間不足";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "你在「%1$@」下回覆了。";
 "recordRepliedNoWordsUntitled" = "你在一張卡片下回覆了。";
 "recordRepliedUntitled" = "你在一張卡片下回覆：%1$@";
+"recordRestoreDiscarded" = "工作已儲存。選擇「重新開始」即可還原。";
 "recordReviewCarried" = "此任務沿用 %2$@ 在 %1$@ 通過的審查：同一個提交。";
 "recordReviewCarriedProof" = "此任務沿用 %2$@ 在 %1$@ 通過的審查，以及當時接受的證明：同一個提交。";
 "recordReviewPassedIn" = "已在 %1$@ 中通過";

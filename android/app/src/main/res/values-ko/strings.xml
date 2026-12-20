@@ -2374,6 +2374,7 @@
     <string name="feedDeliveryPull">끌어오기 요청</string>
     <string name="feedDirectionRetiredAtClose">이 작업이 끝날 때까지 유지한 지침을 종료했어요: %1$s</string>
     <string name="feedDiscarded">폐기함</string>
+    <string name="feedDiscardedSaved">폐기함. 작업이 저장되었습니다. 작업 기록에서 ‘다시 시작’을 선택하면 복원됩니다.</string>
     <string name="feedDiskFilling">디스크가 차고 있음 · %1$s</string>
     <string name="feedDiskLow">디스크 공간 부족 · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s 일시 정지: 디스크 공간 부족</string>
@@ -4978,6 +4979,7 @@
     <string name="recordRepliedNoWords">\"%1$s\"에서 답장했어요.</string>
     <string name="recordRepliedNoWordsUntitled">카드에서 답장했어요.</string>
     <string name="recordRepliedUntitled">카드에서 답장했어요: %1$s</string>
+    <string name="recordRestoreDiscarded">작업이 저장되었습니다. ‘다시 시작’을 선택하면 복원됩니다.</string>
     <string name="recordReviewCarried">이 작업은 %2$s이(가) %1$s에서 통과한 검토를 이어받습니다. 같은 커밋입니다.</string>
     <string name="recordReviewCarriedProof">이 작업은 %2$s이(가) %1$s에서 통과한 검토와 그때 받아들여진 증거를 이어받습니다. 같은 커밋입니다.</string>
     <string name="recordReviewPassedIn">%1$s에서 통과</string>

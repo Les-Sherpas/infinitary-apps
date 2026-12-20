@@ -226,6 +226,7 @@
   "recordRepliedNoWords": "Respondiste en «{title}».",
   "recordRepliedNoWordsUntitled": "Respondiste en una tarjeta.",
   "recordRepliedUntitled": "Respondiste en una tarjeta: {words}",
+  "recordRestoreDiscarded": "Tu trabajo está guardado. Elige «Volver a iniciar» para recuperarlo.",
   "recordReviewCarried": "Esta tarea conserva la revisión que {key} superó en {head}: el mismo commit.",
   "recordReviewCarriedProof": "Esta tarea conserva la revisión que {key} superó en {head} y la prueba aceptada allí: el mismo commit.",
   "recordReviewPassedIn": "superada en {key}",

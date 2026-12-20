@@ -2552,6 +2552,7 @@
     <string name="feedDeliveryPull">solicitud de incorporación de cambios</string>
     <string name="feedDirectionRetiredAtClose">La directriz que regía hasta terminar esta tarea queda retirada: %1$s</string>
     <string name="feedDiscarded">Descartada</string>
+    <string name="feedDiscardedSaved">Descartada. Trabajo guardado. Elige «Volver a iniciar» en la ficha de la tarea para recuperarlo.</string>
     <string name="feedDiskFilling">El disco se está llenando · %1$s</string>
     <string name="feedDiskLow">Poco espacio en disco · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s en pausa: poco espacio en disco</string>
@@ -5364,6 +5365,7 @@
     <string name="recordRepliedNoWords">Respondiste en «%1$s».</string>
     <string name="recordRepliedNoWordsUntitled">Respondiste en una tarjeta.</string>
     <string name="recordRepliedUntitled">Respondiste en una tarjeta: %1$s</string>
+    <string name="recordRestoreDiscarded">Tu trabajo está guardado. Elige «Volver a iniciar» para recuperarlo.</string>
     <string name="recordReviewCarried">Esta tarea conserva la revisión que %2$s superó en %1$s: el mismo commit.</string>
     <string name="recordReviewCarriedProof">Esta tarea conserva la revisión que %2$s superó en %1$s y la prueba aceptada allí: el mismo commit.</string>
     <string name="recordReviewPassedIn">superada en %1$s</string>

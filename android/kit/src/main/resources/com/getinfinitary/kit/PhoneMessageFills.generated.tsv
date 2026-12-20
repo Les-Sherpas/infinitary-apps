@@ -2192,6 +2192,7 @@ feedDeliveryLocal
 feedDeliveryPull		
 feedDirectionRetiredAtClose	text	
 feedDiscarded		
+feedDiscardedSaved		
 feedDiskFilling	computer	
 feedDiskLow	computer	
 feedDiskWriterPaused	program	
@@ -4588,6 +4589,7 @@ recordReplied	title,words
 recordRepliedNoWords	title	
 recordRepliedNoWordsUntitled		
 recordRepliedUntitled	words	
+recordRestoreDiscarded		
 recordReviewCarried	head,key	
 recordReviewCarriedProof	head,key	
 recordReviewPassedIn	key	

@@ -623,6 +623,15 @@ export function branchFromSource(
   };
 }
 
+/** Start again carries only the replaced change's own work in this repository, never a basis or a retry. */
+export function restartWork(tasks: TaskService, record: TaskRecord) {
+  const task = tasks.graph.startedAgainFrom(record);
+  if (!task || task.repoId !== record.repoId || deliverableOf(task) !== "change") return undefined;
+  const ref = keptRefOf(tasks, task.id);
+  if (ref || sourceComingHome(tasks, task.id, record.repoId, record.id)) return { task, ref };
+  return undefined;
+}
+
 /**
  * A `branch_from` source whose crewmate has closed while its working copy
  * is still on the computer that ran it, with nothing of it saved here yet:

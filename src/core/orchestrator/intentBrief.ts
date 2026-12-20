@@ -1122,15 +1122,18 @@ export function basisSectionParts(
   reviewer = false,
 ): BriefPart[] {
   const { taskId } = facts;
+  // A replacement link can also hand work over without starting the branch at that work.
+  const recover =
+    source === "replacement" && (facts.branch || facts.keptRef || facts.startingRef)
+      ? " Recover its saved work yourself."
+      : "";
   const report = (eventId: number, text: string): BriefPart =>
     taskId ? { taskId, eventId, text } : text;
   const lines: BriefPart[] = [
     source === "basis"
       ? `This work is grounded in ${facts.key} "${facts.title}", whose answer is the spec for it. What that task established:`
       : source === "replacement"
-        ? // Work in another repository is out of reach here (INF-5003): its
-          // line below says where it lives instead of asking for a recovery.
-          `This task starts dropped work ${facts.key} "${facts.title}" again as its replacement, not a stronger-model retry.${facts.elsewhere ? "" : " Recover its saved work yourself; the new working copy is not preloaded."} What that task recorded:`
+        ? `This task starts dropped work ${facts.key} "${facts.title}" again as its replacement, not a stronger-model retry.${recover} What that task recorded:`
         : `Recorded origin ${facts.key} "${facts.title}" (discovered-from provenance, not inferred approval). What that task recorded:`,
   ];
   if (facts.userWords) {

@@ -80398,6 +80398,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Discarded`;
   }
+  function feedDiscardedSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التجاهل. حُفظ العمل. اختر «بدء من جديد» في سجل المهمة لاستعادته.`;
+      case "de":
+        return `Verworfen. Arbeit gespeichert. Wähle im Aufgabenprotokoll „Erneut starten“, um sie wiederherzustellen.`;
+      case "es":
+        return `Descartada. Trabajo guardado. Elige «Volver a iniciar» en la ficha de la tarea para recuperarlo.`;
+      case "fr":
+        return `Abandonnée. Travail enregistré. Choisissez « Redémarrer » dans la fiche de la tâche pour le récupérer.`;
+      case "ja":
+        return `破棄。作業は保存されています。タスクの記録で「もう一度開始」を選ぶと復元できます。`;
+      case "ko":
+        return `폐기함. 작업이 저장되었습니다. 작업 기록에서 ‘다시 시작’을 선택하면 복원됩니다.`;
+      case "pl":
+        return `Odrzucone. Praca została zapisana. Wybierz „Uruchom ponownie” w karcie zadania, aby ją przywrócić.`;
+      case "pt-BR":
+        return `Descartada. Trabalho salvo. Escolha “Iniciar de novo” no registro da tarefa para recuperá-lo.`;
+      case "ru":
+        return `Отброшена. Работа сохранена. Чтобы восстановить её, выберите «Запустить снова» в журнале задачи.`;
+      case "vi":
+        return `Đã hủy bỏ. Đã lưu công việc. Chọn “Bắt đầu lại” trong hồ sơ tác vụ để khôi phục.`;
+      case "zh-Hans":
+        return `已丢弃。工作已保存。在任务记录中选择“重新开始”即可恢复。`;
+      case "zh-Hant":
+        return `已捨棄。工作已儲存。在任務記錄中選擇「重新開始」即可還原。`;
+      case "en-XA":
+        return `[Ðîšçáŕðéð. Ŵöŕķ šáṽéð. Çĥööšé Šţáŕţ áĝáîñ öñ ţĥé ţášķ ŕéçöŕð ţö ŕéšţöŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discarded. Work saved. Choose Start again on the task record to restore it.‬`;
+    }
+    return `Discarded. Work saved. Choose Start again on the task record to restore it.`;
+  }
   function feedDiskFilling(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -123731,6 +123764,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You replied under a card: ‬${words2}`;
     }
     return `You replied under a card: ${words2}`;
+  }
+  function recordRestoreDiscarded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ عملك. اختر «بدء من جديد» لاستعادته.`;
+      case "de":
+        return `Deine Arbeit ist gespeichert. Mit „Erneut starten“ stellst du sie wieder her.`;
+      case "es":
+        return `Tu trabajo está guardado. Elige «Volver a iniciar» para recuperarlo.`;
+      case "fr":
+        return `Votre travail est enregistré. Choisissez « Redémarrer » pour le récupérer.`;
+      case "ja":
+        return `作業は保存されています。「もう一度開始」を選ぶと復元できます。`;
+      case "ko":
+        return `작업이 저장되었습니다. ‘다시 시작’을 선택하면 복원됩니다.`;
+      case "pl":
+        return `Twoja praca została zapisana. Wybierz „Uruchom ponownie”, aby ją przywrócić.`;
+      case "pt-BR":
+        return `Seu trabalho está salvo. Escolha “Iniciar de novo” para recuperá-lo.`;
+      case "ru":
+        return `Работа сохранена. Чтобы восстановить её, выберите «Запустить снова».`;
+      case "vi":
+        return `Công việc đã được lưu. Chọn “Bắt đầu lại” để khôi phục.`;
+      case "zh-Hans":
+        return `工作已保存。选择“重新开始”即可恢复。`;
+      case "zh-Hant":
+        return `工作已儲存。選擇「重新開始」即可還原。`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ îš šáṽéð. Çĥööšé Šţáŕţ áĝáîñ ţö ŕéšţöŕé îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your work is saved. Choose Start again to restore it.‬`;
+    }
+    return `Your work is saved. Choose Start again to restore it.`;
   }
   function recordReviewCarried(input2) {
     const head2 = input2.head;
@@ -264595,6 +264661,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedDeliveryPull,
     feedDirectionRetiredAtClose,
     feedDiscarded,
+    feedDiscardedSaved,
     feedDiskFilling,
     feedDiskLow,
     feedDiskWriterPaused,
@@ -265763,6 +265830,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordRepliedNoWords,
     recordRepliedNoWordsUntitled,
     recordRepliedUntitled,
+    recordRestoreDiscarded,
     recordReviewCarried,
     recordReviewCarriedProof,
     recordReviewPassedIn,
@@ -271700,6 +271768,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedDeliveryPull": [],
     "feedDirectionRetiredAtClose": ["text"],
     "feedDiscarded": [],
+    "feedDiscardedSaved": [],
     "feedDiskFilling": ["computer"],
     "feedDiskLow": ["computer"],
     "feedDiskWriterPaused": ["program"],
@@ -272868,6 +272937,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordRepliedNoWords": ["title"],
     "recordRepliedNoWordsUntitled": [],
     "recordRepliedUntitled": ["words"],
+    "recordRestoreDiscarded": [],
     "recordReviewCarried": ["head", "key"],
     "recordReviewCarriedProof": ["head", "key"],
     "recordReviewPassedIn": ["key"],

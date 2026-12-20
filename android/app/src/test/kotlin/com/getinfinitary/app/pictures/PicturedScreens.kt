@@ -21,6 +21,7 @@ val PICTURED_SCREENS: List<PicturedScreen> = listOf(
     PicturedScreen("card-bar") { CardBarPicture() },
     PicturedScreen("share-sheet") { ShareSheetPicture() },
     PicturedScreen("link-input-sheet") { LinkInputSheetPicture() },
+    PicturedScreen("discarded-record") { DiscardedRecordPicture() },
     PicturedScreen("task-timeline") { TaskTimelinePicture() },
     PicturedScreen("record-tabs") { RecordTabsPicture() },
     PicturedScreen("card-files") { CardFilesPicture() },

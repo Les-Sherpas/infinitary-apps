@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "pull request";
 "feedDirectionRetiredAtClose" = "Đã ngừng dùng chỉ dẫn được giữ đến khi việc này xong: %1$@";
 "feedDiscarded" = "Đã hủy bỏ";
+"feedDiscardedSaved" = "Đã hủy bỏ. Đã lưu công việc. Chọn “Bắt đầu lại” trong hồ sơ tác vụ để khôi phục.";
 "feedDiskFilling" = "Ổ đĩa sắp đầy · %1$@";
 "feedDiskLow" = "Ổ đĩa gần hết dung lượng · %1$@";
 "feedDiskWriterPaused" = "Đã tạm dừng %1$@: ổ đĩa gần hết dung lượng";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "Bạn đã trả lời trên “%1$@”.";
 "recordRepliedNoWordsUntitled" = "Bạn đã trả lời trên một thẻ.";
 "recordRepliedUntitled" = "Bạn đã trả lời trên một thẻ: %1$@";
+"recordRestoreDiscarded" = "Công việc đã được lưu. Chọn “Bắt đầu lại” để khôi phục.";
 "recordReviewCarried" = "Tác vụ này kế thừa lượt rà soát mà %2$@ đã vượt qua tại %1$@: cùng một commit.";
 "recordReviewCarriedProof" = "Tác vụ này kế thừa lượt rà soát mà %2$@ đã vượt qua tại %1$@, cùng bằng chứng đã được chấp nhận ở đó: cùng một commit.";
 "recordReviewPassedIn" = "đã qua trong %1$@";

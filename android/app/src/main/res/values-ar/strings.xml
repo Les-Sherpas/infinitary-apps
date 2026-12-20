@@ -2819,6 +2819,7 @@
     <string name="feedDeliveryPull">طلب سحب</string>
     <string name="feedDirectionRetiredAtClose">أُوقف التوجيه الذي بقي حتى اكتمال هذه المهمة: %1$s</string>
     <string name="feedDiscarded">تم التجاهل</string>
+    <string name="feedDiscardedSaved">تم التجاهل. حُفظ العمل. اختر «بدء من جديد» في سجل المهمة لاستعادته.</string>
     <string name="feedDiskFilling">القرص يمتلئ · %1$s</string>
     <string name="feedDiskLow">مساحة القرص منخفضة · %1$s</string>
     <string name="feedDiskWriterPaused">تم إيقاف %1$s مؤقتًا: مساحة القرص منخفضة</string>
@@ -5943,6 +5944,7 @@
     <string name="recordRepliedNoWords">رددت في «%1$s».</string>
     <string name="recordRepliedNoWordsUntitled">رددت في بطاقة.</string>
     <string name="recordRepliedUntitled">رددت في بطاقة: %1$s</string>
+    <string name="recordRestoreDiscarded">حُفظ عملك. اختر «بدء من جديد» لاستعادته.</string>
     <string name="recordReviewCarried">تحمل هذه المهمة المراجعة التي اجتازتها %2$s عند %1$s: الإيداع نفسه.</string>
     <string name="recordReviewCarriedProof">تحمل هذه المهمة المراجعة التي اجتازتها %2$s عند %1$s، والإثبات المقبول هناك: الإيداع نفسه.</string>
     <string name="recordReviewPassedIn">اجتازت في %1$s</string>

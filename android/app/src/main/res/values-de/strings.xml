@@ -2463,6 +2463,7 @@
     <string name="feedDeliveryPull">Pull Request</string>
     <string name="feedDirectionRetiredAtClose">Die Vorgabe, die galt, bis diese Aufgabe erledigt war, ist beendet: %1$s</string>
     <string name="feedDiscarded">Verworfen</string>
+    <string name="feedDiscardedSaved">Verworfen. Arbeit gespeichert. Wähle im Aufgabenprotokoll „Erneut starten“, um sie wiederherzustellen.</string>
     <string name="feedDiskFilling">Datenträger füllt sich · %1$s</string>
     <string name="feedDiskLow">Wenig freier Speicherplatz · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s pausiert: wenig Speicherplatz</string>
@@ -5171,6 +5172,7 @@
     <string name="recordRepliedNoWords">Du hast unter „%1$s“ geantwortet.</string>
     <string name="recordRepliedNoWordsUntitled">Du hast unter einer Karte geantwortet.</string>
     <string name="recordRepliedUntitled">Du hast unter einer Karte geantwortet: %1$s</string>
+    <string name="recordRestoreDiscarded">Deine Arbeit ist gespeichert. Mit „Erneut starten“ stellst du sie wieder her.</string>
     <string name="recordReviewCarried">Diese Aufgabe übernimmt das Review, das %2$s bei %1$s bestanden hat: derselbe Commit.</string>
     <string name="recordReviewCarriedProof">Diese Aufgabe übernimmt das Review, das %2$s bei %1$s bestanden hat, und den dort akzeptierten Nachweis: derselbe Commit.</string>
     <string name="recordReviewPassedIn">bestanden in %1$s</string>

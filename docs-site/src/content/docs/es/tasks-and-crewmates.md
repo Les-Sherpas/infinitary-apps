@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: Tareas y tripulantes
 description: Qué es una tarea, cómo pasa de pendiente a terminada, dónde seguirla y cómo orientar al tripulante que la hace.
 ---
@@ -312,6 +312,7 @@ La mayoría de las tareas se cierran solas:
 
 - Fusionar su cambio cierra la tarea.
 - **Descartar** en su tarjeta de fusión abandona el trabajo.
+  Para recuperar el trabajo guardado, abre la ficha de la tarea y elige **Volver a iniciar**. Una tarea nueva continúa desde la versión guardada.
 - **Hecho** en una nota que responde tu pregunta la cierra como respondida.
 
 También puedes cerrar una desde su tarjeta:

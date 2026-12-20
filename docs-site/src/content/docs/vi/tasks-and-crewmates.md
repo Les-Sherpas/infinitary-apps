@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: Tác vụ và thủy thủ
 description: Tác vụ là gì, cách nó đi từ kho chờ đến xong, theo dõi nó ở đâu, và cách điều hướng thủy thủ đang làm nó.
 ---
@@ -312,6 +312,7 @@ Hầu hết các tác vụ tự đóng:
 
 - Gộp thay đổi của tác vụ sẽ đóng tác vụ.
 - **Hủy bỏ** trên thẻ gộp sẽ bỏ đi công việc.
+  Để khôi phục công việc đã lưu, hãy mở hồ sơ tác vụ và chọn **Bắt đầu lại**. Tác vụ mới sẽ tiếp tục từ phiên bản đã lưu.
 - **Xong** trên một ghi chú trả lời câu hỏi của bạn sẽ đóng tác vụ là đã được trả lời.
 
 Bạn cũng có thể đóng một tác vụ từ thẻ của nó:

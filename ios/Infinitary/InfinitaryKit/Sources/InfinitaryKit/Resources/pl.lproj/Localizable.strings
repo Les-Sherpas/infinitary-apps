@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "pull request";
 "feedDirectionRetiredAtClose" = "Wytyczna obowiązująca do ukończenia tego zadania została wycofana: %1$@";
 "feedDiscarded" = "Odrzucone";
+"feedDiscardedSaved" = "Odrzucone. Praca została zapisana. Wybierz „Uruchom ponownie” w karcie zadania, aby ją przywrócić.";
 "feedDiskFilling" = "Dysk się zapełnia · %1$@";
 "feedDiskLow" = "Mało miejsca na dysku · %1$@";
 "feedDiskWriterPaused" = "Zapauzowano %1$@: mało miejsca na dysku";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "Twoja odpowiedź na karcie „%1$@”.";
 "recordRepliedNoWordsUntitled" = "Twoja odpowiedź na karcie.";
 "recordRepliedUntitled" = "Twoja odpowiedź na karcie: %1$@";
+"recordRestoreDiscarded" = "Twoja praca została zapisana. Wybierz „Uruchom ponownie”, aby ją przywrócić.";
 "recordReviewCarried" = "To zadanie przejmuje recenzję, którą zadanie %2$@ przeszło w wersji %1$@: to ten sam commit.";
 "recordReviewCarriedProof" = "To zadanie przejmuje recenzję, którą zadanie %2$@ przeszło w wersji %1$@, oraz przyjęte tam potwierdzenie: to ten sam commit.";
 "recordReviewPassedIn" = "zaliczona w zadaniu %1$@";

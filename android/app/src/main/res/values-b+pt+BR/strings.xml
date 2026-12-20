@@ -2552,6 +2552,7 @@
     <string name="feedDeliveryPull">solicitação de pull</string>
     <string name="feedDirectionRetiredAtClose">A diretriz mantida até esta tarefa terminar foi retirada: %1$s</string>
     <string name="feedDiscarded">Descartada</string>
+    <string name="feedDiscardedSaved">Descartada. Trabalho salvo. Escolha “Iniciar de novo” no registro da tarefa para recuperá-lo.</string>
     <string name="feedDiskFilling">O disco está enchendo · %1$s</string>
     <string name="feedDiskLow">Pouco espaço em disco · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s em pausa: pouco espaço em disco</string>
@@ -5364,6 +5365,7 @@
     <string name="recordRepliedNoWords">Você respondeu em “%1$s”.</string>
     <string name="recordRepliedNoWordsUntitled">Você respondeu em um cartão.</string>
     <string name="recordRepliedUntitled">Você respondeu em um cartão: %1$s</string>
+    <string name="recordRestoreDiscarded">Seu trabalho está salvo. Escolha “Iniciar de novo” para recuperá-lo.</string>
     <string name="recordReviewCarried">Esta tarefa herda a revisão aprovada em %2$s no commit %1$s: o mesmo commit.</string>
     <string name="recordReviewCarriedProof">Esta tarefa herda a revisão aprovada em %2$s no commit %1$s e a prova aceita ali: o mesmo commit.</string>
     <string name="recordReviewPassedIn">aprovada em %1$s</string>

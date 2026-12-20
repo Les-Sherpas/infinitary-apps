@@ -2641,6 +2641,7 @@
     <string name="feedDeliveryPull">пул-реквест</string>
     <string name="feedDirectionRetiredAtClose">Указание, действовавшее до завершения этой задачи, отозвано: %1$s</string>
     <string name="feedDiscarded">Отброшена</string>
+    <string name="feedDiscardedSaved">Отброшена. Работа сохранена. Чтобы восстановить её, выберите «Запустить снова» в журнале задачи.</string>
     <string name="feedDiskFilling">Диск заполняется · %1$s</string>
     <string name="feedDiskLow">Мало места на диске · %1$s</string>
     <string name="feedDiskWriterPaused">Приостановлена программа %1$s: мало места на диске</string>
@@ -5557,6 +5558,7 @@
     <string name="recordRepliedNoWords">Вы ответили в карточке «%1$s».</string>
     <string name="recordRepliedNoWordsUntitled">Вы ответили в карточке.</string>
     <string name="recordRepliedUntitled">Вы ответили в карточке: %1$s</string>
+    <string name="recordRestoreDiscarded">Работа сохранена. Чтобы восстановить её, выберите «Запустить снова».</string>
     <string name="recordReviewCarried">Эта задача берёт ревью, пройденное задачей %2$s на версии %1$s: это тот же коммит.</string>
     <string name="recordReviewCarriedProof">Эта задача берёт ревью, пройденное задачей %2$s на версии %1$s, и принятое там подтверждение: это тот же коммит.</string>
     <string name="recordReviewPassedIn">пройдено в задаче %1$s</string>

@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "pull request";
 "feedDirectionRetiredAtClose" = "The direction kept until this task was done is retired: %1$@";
 "feedDiscarded" = "Discarded";
+"feedDiscardedSaved" = "Discarded. Work saved. Choose Start again on the task record to restore it.";
 "feedDiskFilling" = "Disk filling · %1$@";
 "feedDiskLow" = "Disk low · %1$@";
 "feedDiskWriterPaused" = "Paused %1$@: disk space low";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "You replied under \"%1$@\".";
 "recordRepliedNoWordsUntitled" = "You replied under a card.";
 "recordRepliedUntitled" = "You replied under a card: %1$@";
+"recordRestoreDiscarded" = "Your work is saved. Choose Start again to restore it.";
 "recordReviewCarried" = "This task carries the review %2$@ passed at %1$@: the same commit.";
 "recordReviewCarriedProof" = "This task carries the review %2$@ passed at %1$@, and the proof accepted there: the same commit.";
 "recordReviewPassedIn" = "passed in %1$@";

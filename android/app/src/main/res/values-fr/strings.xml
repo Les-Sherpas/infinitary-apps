@@ -2552,6 +2552,7 @@
     <string name="feedDeliveryPull">demande de tirage</string>
     <string name="feedDirectionRetiredAtClose">La consigne qui valait jusqu’à la fin de cette tâche est retirée : %1$s</string>
     <string name="feedDiscarded">Abandonnée</string>
+    <string name="feedDiscardedSaved">Abandonnée. Travail enregistré. Choisissez « Redémarrer » dans la fiche de la tâche pour le récupérer.</string>
     <string name="feedDiskFilling">Le disque se remplit · %1$s</string>
     <string name="feedDiskLow">Peu d’espace disque · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s en pause : espace disque faible</string>
@@ -5364,6 +5365,7 @@
     <string name="recordRepliedNoWords">Vous avez répondu sous « %1$s ».</string>
     <string name="recordRepliedNoWordsUntitled">Vous avez répondu sous une carte.</string>
     <string name="recordRepliedUntitled">Vous avez répondu sous une carte : %1$s</string>
+    <string name="recordRestoreDiscarded">Votre travail est enregistré. Choisissez « Redémarrer » pour le récupérer.</string>
     <string name="recordReviewCarried">Cette tâche reprend la revue que %2$s a réussie à %1$s : le même commit.</string>
     <string name="recordReviewCarriedProof">Cette tâche reprend la revue que %2$s a réussie à %1$s, et la preuve acceptée là : le même commit.</string>
     <string name="recordReviewPassedIn">réussie dans %1$s</string>

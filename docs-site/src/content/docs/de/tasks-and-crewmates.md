@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "7c8ffc068dacebfc"
+    "88d0bc7b75c516d4"
 title: Aufgaben und Crewmitglieder
 description: Was eine Aufgabe ist, wie sie vom Backlog bis zu „Fertig“ wandert, wo du sie verfolgst und wie du das Crewmitglied lenkst, das sie bearbeitet.
 ---
@@ -312,6 +312,7 @@ Die meisten Aufgaben schließen sich von selbst:
 
 - Das Zusammenführen ihrer Änderung schließt die Aufgabe.
 - **Verwerfen** auf ihrer Karte zum Zusammenführen gibt die Arbeit auf.
+  Um die gespeicherte Arbeit wiederherzustellen, öffne das Aufgabenprotokoll und wähle **Erneut starten**. Eine neue Aufgabe setzt die Arbeit ab der gespeicherten Version fort.
 - **Fertig** auf einer Notiz, die deine Frage beantwortet, schließt sie als beantwortet.
 
 Du kannst eine auch von ihrer Karte aus schließen:

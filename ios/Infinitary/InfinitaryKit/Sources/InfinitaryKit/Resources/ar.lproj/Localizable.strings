@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "طلب سحب";
 "feedDirectionRetiredAtClose" = "أُوقف التوجيه الذي بقي حتى اكتمال هذه المهمة: %1$@";
 "feedDiscarded" = "تم التجاهل";
+"feedDiscardedSaved" = "تم التجاهل. حُفظ العمل. اختر «بدء من جديد» في سجل المهمة لاستعادته.";
 "feedDiskFilling" = "القرص يمتلئ · %1$@";
 "feedDiskLow" = "مساحة القرص منخفضة · %1$@";
 "feedDiskWriterPaused" = "تم إيقاف %1$@ مؤقتًا: مساحة القرص منخفضة";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "رددت في «%1$@».";
 "recordRepliedNoWordsUntitled" = "رددت في بطاقة.";
 "recordRepliedUntitled" = "رددت في بطاقة: %1$@";
+"recordRestoreDiscarded" = "حُفظ عملك. اختر «بدء من جديد» لاستعادته.";
 "recordReviewCarried" = "تحمل هذه المهمة المراجعة التي اجتازتها %2$@ عند %1$@: الإيداع نفسه.";
 "recordReviewCarriedProof" = "تحمل هذه المهمة المراجعة التي اجتازتها %2$@ عند %1$@، والإثبات المقبول هناك: الإيداع نفسه.";
 "recordReviewPassedIn" = "اجتازت في %1$@";

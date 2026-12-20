@@ -2184,7 +2184,8 @@ That computer's new working copy starts from the branch work goes into, the proj
 A computer that does not list `working-branch-prepare` is asked to update before new work in a project with a working branch starts there, and is not sent the field.
 A destination that cannot say, such as one on an older contract, or a commit the home still lacks, as when that fetch failed, means the whole history crosses as before.
 A destination computer on a contract before 8.4 (`INFINITARY_NAMES_SINCE`) takes only Firstmate 3000's names, so the home names `refs/fm3000/sources/` to it and bundles kept work under a stand-in `refs/fm3000/kept/for-older/` ref it removes after.
-The new working copy is not preloaded: its brief names the imported ref to recover from.
+An ordinary handoff names the imported ref to recover from without preloading the new working copy.
+Start again on a dropped change with saved work uses the guarded first step below with that imported ref, after the save reaches the home.
 A task that branches from another (`branch_from`) whose work is kept on the home crosses the same way: its working copy there is made at the branch work goes into, the source's last commit crosses into its private ref, and its brief has the crewmate move its new branch onto that ref once, before anything else and only on a working copy with no edits or commits of its own, stopping to report otherwise (`renderBranchFromCarriedLine`).
 A branch whose name the transfer order does not take, such as `release/1.2`, crosses under a stand-in kept ref made here only for the bundle (`PlacedCopies.sourceRef`).
 A source whose working copy is on another computer is refused at filing while it is open or running, as on the home; one that has closed there with its work not yet home is filed, and its start waits until `PlacedCopies.retire` has saved that work here, which then runs the ready sweep (`docs/task-record.md`, "A typed result and where a working copy starts").

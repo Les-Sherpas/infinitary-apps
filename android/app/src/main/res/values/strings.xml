@@ -2463,6 +2463,7 @@
     <string name="feedDeliveryPull">pull request</string>
     <string name="feedDirectionRetiredAtClose">The direction kept until this task was done is retired: %1$s</string>
     <string name="feedDiscarded">Discarded</string>
+    <string name="feedDiscardedSaved">Discarded. Work saved. Choose Start again on the task record to restore it.</string>
     <string name="feedDiskFilling">Disk filling · %1$s</string>
     <string name="feedDiskLow">Disk low · %1$s</string>
     <string name="feedDiskWriterPaused">Paused %1$s: disk space low</string>
@@ -5171,6 +5172,7 @@
     <string name="recordRepliedNoWords">You replied under \"%1$s\".</string>
     <string name="recordRepliedNoWordsUntitled">You replied under a card.</string>
     <string name="recordRepliedUntitled">You replied under a card: %1$s</string>
+    <string name="recordRestoreDiscarded">Your work is saved. Choose Start again to restore it.</string>
     <string name="recordReviewCarried">This task carries the review %2$s passed at %1$s: the same commit.</string>
     <string name="recordReviewCarriedProof">This task carries the review %2$s passed at %1$s, and the proof accepted there: the same commit.</string>
     <string name="recordReviewPassedIn">passed in %1$s</string>

@@ -397,7 +397,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
  * high or low open or active task, then the key; the title under them.
  */
 @Composable
-private fun Head(task: PhoneTask, now: Double) {
+internal fun Head(task: PhoneTask, now: Double) {
     val palette = LocalPalette.current
     val status = PhoneRecord.status(task, now)
     val tone = PhoneRecord.pillTone(task)
@@ -447,7 +447,7 @@ internal fun Tabs(tabs: List<PhoneRecord.Tab>, shown: String, pick: (String) -> 
 }
 
 @Composable
-private fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, openKey: (String) -> Unit) {
+internal fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, openKey: (String) -> Unit) {
     val palette = LocalPalette.current
     val board by session.taskBoard.collectAsState()
     val attention = PhoneRecord.attention(task, now)
@@ -1038,7 +1038,7 @@ private fun SteerBox(
 
 /** The Mac's record bar: Drop task or Decline at the leading edge, the next step at the trailing edge. */
 @Composable
-private fun RecordBar(
+internal fun RecordBar(
     task: PhoneTask,
     bar: PhoneRecord.Bar,
     dropping: Boolean,

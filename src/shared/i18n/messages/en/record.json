@@ -210,6 +210,7 @@
   "recordRepliedNoWords": "You replied under \"{title}\".",
   "recordRepliedNoWordsUntitled": "You replied under a card.",
   "recordRepliedUntitled": "You replied under a card: {words}",
+  "recordRestoreDiscarded": "Your work is saved. Choose Start again to restore it.",
   "recordReviewCarried": "This task carries the review {key} passed at {head}: the same commit.",
   "recordReviewCarriedProof": "This task carries the review {key} passed at {head}, and the proof accepted there: the same commit.",
   "recordReviewPassedIn": "passed in {key}",

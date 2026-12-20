@@ -194,6 +194,7 @@
   "recordRepliedNoWords": "你在“{title}”下回复了。",
   "recordRepliedNoWordsUntitled": "你在一张卡片下回复了。",
   "recordRepliedUntitled": "你在一张卡片下回复：{words}",
+  "recordRestoreDiscarded": "工作已保存。选择“重新开始”即可恢复。",
   "recordReviewCarried": "此任务沿用 {key} 在 {head} 通过的审查：同一个提交。",
   "recordReviewCarriedProof": "此任务沿用 {key} 在 {head} 通过的审查，以及当时接受的证明：同一个提交。",
   "recordReviewPassedIn": "已在 {key} 中通过",

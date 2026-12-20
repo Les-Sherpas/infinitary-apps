@@ -2374,6 +2374,7 @@
     <string name="feedDeliveryPull">拉取请求</string>
     <string name="feedDirectionRetiredAtClose">保留到本任务完成的指引已停用：%1$s</string>
     <string name="feedDiscarded">已丢弃</string>
+    <string name="feedDiscardedSaved">已丢弃。工作已保存。在任务记录中选择“重新开始”即可恢复。</string>
     <string name="feedDiskFilling">磁盘空间正在耗尽 · %1$s</string>
     <string name="feedDiskLow">磁盘空间不足 · %1$s</string>
     <string name="feedDiskWriterPaused">已暂停 %1$s：磁盘空间不足</string>
@@ -4978,6 +4979,7 @@
     <string name="recordRepliedNoWords">你在“%1$s”下回复了。</string>
     <string name="recordRepliedNoWordsUntitled">你在一张卡片下回复了。</string>
     <string name="recordRepliedUntitled">你在一张卡片下回复：%1$s</string>
+    <string name="recordRestoreDiscarded">工作已保存。选择“重新开始”即可恢复。</string>
     <string name="recordReviewCarried">此任务沿用 %2$s 在 %1$s 通过的审查：同一个提交。</string>
     <string name="recordReviewCarriedProof">此任务沿用 %2$s 在 %1$s 通过的审查，以及当时接受的证明：同一个提交。</string>
     <string name="recordReviewPassedIn">已在 %1$s 中通过</string>

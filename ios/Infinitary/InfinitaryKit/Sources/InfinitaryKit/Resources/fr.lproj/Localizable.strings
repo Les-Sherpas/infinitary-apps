@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "demande de tirage";
 "feedDirectionRetiredAtClose" = "La consigne qui valait jusqu’à la fin de cette tâche est retirée : %1$@";
 "feedDiscarded" = "Abandonnée";
+"feedDiscardedSaved" = "Abandonnée. Travail enregistré. Choisissez « Redémarrer » dans la fiche de la tâche pour le récupérer.";
 "feedDiskFilling" = "Le disque se remplit · %1$@";
 "feedDiskLow" = "Peu d’espace disque · %1$@";
 "feedDiskWriterPaused" = "%1$@ en pause : espace disque faible";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "Vous avez répondu sous « %1$@ ».";
 "recordRepliedNoWordsUntitled" = "Vous avez répondu sous une carte.";
 "recordRepliedUntitled" = "Vous avez répondu sous une carte : %1$@";
+"recordRestoreDiscarded" = "Votre travail est enregistré. Choisissez « Redémarrer » pour le récupérer.";
 "recordReviewCarried" = "Cette tâche reprend la revue que %2$@ a réussie à %1$@ : le même commit.";
 "recordReviewCarriedProof" = "Cette tâche reprend la revue que %2$@ a réussie à %1$@, et la preuve acceptée là : le même commit.";
 "recordReviewPassedIn" = "réussie dans %1$@";

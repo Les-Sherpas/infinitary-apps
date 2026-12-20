@@ -485,6 +485,37 @@ describe("a start that loses its computer", () => {
 });
 
 describe("a task that branches from work kept here", () => {
+  // Outside request #1316: the work computer must start from the carried commit, not its default branch.
+  it("starts a discarded change again from its one carried save, with the clean-copy guard", async () => {
+    const h = await placedTask();
+    const old = seedTask(h.tasks, {
+      id: "old-chart",
+      title: "Chart the harbour",
+      status: "idle",
+      repoId: h.repo.id,
+      shape: { kind: "chore", deliverable: "change" },
+    });
+    h.tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
+    h.tasks.placement.markWorkspaceRemoved(old.id);
+    const ref = `refs/infinitary/kept/${old.id}`;
+    h.tasks.note(old.id, "working copy removed; its work is saved", {
+      news: false,
+      data: { saved: { ref } },
+    });
+    const fresh = h.tasks.starts.startAgain(old.id, {
+      id: "new-chart",
+      actor: "captain",
+      shape: { kind: "chore", deliverable: "change" },
+    });
+    h.tasks.updateFields(fresh.id, { runsOn: { ask: MACHINE, words: NAME } }, "firstmate");
+    await h.supervisor.starts.dispatchQueuedTask(fresh.id);
+    await tick();
+    expect(h.sourceRef).toHaveBeenCalledExactlyOnceWith(MACHINE, fresh.id, h.repo.id, old.id, ref);
+    const brief = h.crew.promptCalls[0];
+    expect(brief).toContain(`git reset --hard refs/infinitary/sources/${fresh.id}-${old.id}`);
+    expect(brief).toContain("never reset: stop and report");
+  });
+
   it("starts on a computer that runs work with that work carried across", async () => {
     const h = await placedTask({ branchFrom: true });
     const source = h.source;

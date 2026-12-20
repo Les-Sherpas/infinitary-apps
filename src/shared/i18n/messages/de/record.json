@@ -210,6 +210,7 @@
   "recordRepliedNoWords": "Du hast unter „{title}“ geantwortet.",
   "recordRepliedNoWordsUntitled": "Du hast unter einer Karte geantwortet.",
   "recordRepliedUntitled": "Du hast unter einer Karte geantwortet: {words}",
+  "recordRestoreDiscarded": "Deine Arbeit ist gespeichert. Mit „Erneut starten“ stellst du sie wieder her.",
   "recordReviewCarried": "Diese Aufgabe übernimmt das Review, das {key} bei {head} bestanden hat: derselbe Commit.",
   "recordReviewCarriedProof": "Diese Aufgabe übernimmt das Review, das {key} bei {head} bestanden hat, und den dort akzeptierten Nachweis: derselbe Commit.",
   "recordReviewPassedIn": "bestanden in {key}",

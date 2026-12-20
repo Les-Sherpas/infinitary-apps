@@ -226,6 +226,7 @@
   "recordRepliedNoWords": "Você respondeu em “{title}”.",
   "recordRepliedNoWordsUntitled": "Você respondeu em um cartão.",
   "recordRepliedUntitled": "Você respondeu em um cartão: {words}",
+  "recordRestoreDiscarded": "Seu trabalho está salvo. Escolha “Iniciar de novo” para recuperá-lo.",
   "recordReviewCarried": "Esta tarefa herda a revisão aprovada em {key} no commit {head}: o mesmo commit.",
   "recordReviewCarriedProof": "Esta tarefa herda a revisão aprovada em {key} no commit {head} e a prova aceita ali: o mesmo commit.",
   "recordReviewPassedIn": "aprovada em {key}",

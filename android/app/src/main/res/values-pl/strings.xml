@@ -2641,6 +2641,7 @@
     <string name="feedDeliveryPull">pull request</string>
     <string name="feedDirectionRetiredAtClose">Wytyczna obowiązująca do ukończenia tego zadania została wycofana: %1$s</string>
     <string name="feedDiscarded">Odrzucone</string>
+    <string name="feedDiscardedSaved">Odrzucone. Praca została zapisana. Wybierz „Uruchom ponownie” w karcie zadania, aby ją przywrócić.</string>
     <string name="feedDiskFilling">Dysk się zapełnia · %1$s</string>
     <string name="feedDiskLow">Mało miejsca na dysku · %1$s</string>
     <string name="feedDiskWriterPaused">Zapauzowano %1$s: mało miejsca na dysku</string>
@@ -5557,6 +5558,7 @@
     <string name="recordRepliedNoWords">Twoja odpowiedź na karcie „%1$s”.</string>
     <string name="recordRepliedNoWordsUntitled">Twoja odpowiedź na karcie.</string>
     <string name="recordRepliedUntitled">Twoja odpowiedź na karcie: %1$s</string>
+    <string name="recordRestoreDiscarded">Twoja praca została zapisana. Wybierz „Uruchom ponownie”, aby ją przywrócić.</string>
     <string name="recordReviewCarried">To zadanie przejmuje recenzję, którą zadanie %2$s przeszło w wersji %1$s: to ten sam commit.</string>
     <string name="recordReviewCarriedProof">To zadanie przejmuje recenzję, którą zadanie %2$s przeszło w wersji %1$s, oraz przyjęte tam potwierdzenie: to ten sam commit.</string>
     <string name="recordReviewPassedIn">zaliczona w zadaniu %1$s</string>

@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "Pull Request";
 "feedDirectionRetiredAtClose" = "Die Vorgabe, die galt, bis diese Aufgabe erledigt war, ist beendet: %1$@";
 "feedDiscarded" = "Verworfen";
+"feedDiscardedSaved" = "Verworfen. Arbeit gespeichert. Wähle im Aufgabenprotokoll „Erneut starten“, um sie wiederherzustellen.";
 "feedDiskFilling" = "Datenträger füllt sich · %1$@";
 "feedDiskLow" = "Wenig freier Speicherplatz · %1$@";
 "feedDiskWriterPaused" = "%1$@ pausiert: wenig Speicherplatz";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "Du hast unter „%1$@“ geantwortet.";
 "recordRepliedNoWordsUntitled" = "Du hast unter einer Karte geantwortet.";
 "recordRepliedUntitled" = "Du hast unter einer Karte geantwortet: %1$@";
+"recordRestoreDiscarded" = "Deine Arbeit ist gespeichert. Mit „Erneut starten“ stellst du sie wieder her.";
 "recordReviewCarried" = "Diese Aufgabe übernimmt das Review, das %2$@ bei %1$@ bestanden hat: derselbe Commit.";
 "recordReviewCarriedProof" = "Diese Aufgabe übernimmt das Review, das %2$@ bei %1$@ bestanden hat, und den dort akzeptierten Nachweis: derselbe Commit.";
 "recordReviewPassedIn" = "bestanden in %1$@";

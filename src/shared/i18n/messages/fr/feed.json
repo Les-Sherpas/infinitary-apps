@@ -107,6 +107,7 @@
   "feedDeliveryPull": "demande de tirage",
   "feedDirectionRetiredAtClose": "La consigne qui valait jusqu’à la fin de cette tâche est retirée : {text}",
   "feedDiscarded": "Abandonnée",
+  "feedDiscardedSaved": "Abandonnée. Travail enregistré. Choisissez « Redémarrer » dans la fiche de la tâche pour le récupérer.",
   "feedDiskFilling": "Le disque se remplit · {computer}",
   "feedDiskLow": "Peu d’espace disque · {computer}",
   "feedDiskWriterPaused": "{program} en pause : espace disque faible",

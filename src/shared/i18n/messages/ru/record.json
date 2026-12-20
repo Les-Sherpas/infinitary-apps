@@ -242,6 +242,7 @@
   "recordRepliedNoWords": "Вы ответили в карточке «{title}».",
   "recordRepliedNoWordsUntitled": "Вы ответили в карточке.",
   "recordRepliedUntitled": "Вы ответили в карточке: {words}",
+  "recordRestoreDiscarded": "Работа сохранена. Чтобы восстановить её, выберите «Запустить снова».",
   "recordReviewCarried": "Эта задача берёт ревью, пройденное задачей {key} на версии {head}: это тот же коммит.",
   "recordReviewCarriedProof": "Эта задача берёт ревью, пройденное задачей {key} на версии {head}, и принятое там подтверждение: это тот же коммит.",
   "recordReviewPassedIn": "пройдено в задаче {key}",

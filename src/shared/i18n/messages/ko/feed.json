@@ -101,6 +101,7 @@
   "feedDeliveryPull": "끌어오기 요청",
   "feedDirectionRetiredAtClose": "이 작업이 끝날 때까지 유지한 지침을 종료했어요: {text}",
   "feedDiscarded": "폐기함",
+  "feedDiscardedSaved": "폐기함. 작업이 저장되었습니다. 작업 기록에서 ‘다시 시작’을 선택하면 복원됩니다.",
   "feedDiskFilling": "디스크가 차고 있음 · {computer}",
   "feedDiskLow": "디스크 공간 부족 · {computer}",
   "feedDiskWriterPaused": "{program} 일시 정지: 디스크 공간 부족",

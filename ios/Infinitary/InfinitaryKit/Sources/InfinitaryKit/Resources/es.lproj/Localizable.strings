@@ -2104,6 +2104,7 @@
 "feedDeliveryPull" = "solicitud de incorporación de cambios";
 "feedDirectionRetiredAtClose" = "La directriz que regía hasta terminar esta tarea queda retirada: %1$@";
 "feedDiscarded" = "Descartada";
+"feedDiscardedSaved" = "Descartada. Trabajo guardado. Elige «Volver a iniciar» en la ficha de la tarea para recuperarlo.";
 "feedDiskFilling" = "El disco se está llenando · %1$@";
 "feedDiskLow" = "Poco espacio en disco · %1$@";
 "feedDiskWriterPaused" = "%1$@ en pausa: poco espacio en disco";
@@ -4396,6 +4397,7 @@
 "recordRepliedNoWords" = "Respondiste en «%1$@».";
 "recordRepliedNoWordsUntitled" = "Respondiste en una tarjeta.";
 "recordRepliedUntitled" = "Respondiste en una tarjeta: %1$@";
+"recordRestoreDiscarded" = "Tu trabajo está guardado. Elige «Volver a iniciar» para recuperarlo.";
 "recordReviewCarried" = "Esta tarea conserva la revisión que %2$@ superó en %1$@: el mismo commit.";
 "recordReviewCarriedProof" = "Esta tarea conserva la revisión que %2$@ superó en %1$@ y la prueba aceptada allí: el mismo commit.";
 "recordReviewPassedIn" = "superada en %1$@";

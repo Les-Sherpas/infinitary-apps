@@ -432,10 +432,7 @@ export class TaskGraph {
     while (current && !seen.has(current.id)) {
       seen.add(current.id);
       origins.push(...this.discoveredOrigins(current.id));
-      const { key } = current;
-      current = this.replacedPredecessors(current.id).find((predecessor) =>
-        this.writer.events.hasNoteWith(predecessor.id, START_AGAIN_KEY, key),
-      );
+      current = this.startedAgainFrom(current);
     }
     return origins;
   }
@@ -603,6 +600,13 @@ export class TaskGraph {
   /** The attempts a stronger-model move retried this task as, by id: the other side of `escalatedFrom`. */
   escalatedTo(id: string): string[] {
     return this.writer.escalationRefs(id, "escalated_to");
+  }
+
+  /** A replaced-by link alone can also mean the work was folded into another task. */
+  startedAgainFrom(task: Pick<TaskRecord, "id" | "key">): TaskRecord | undefined {
+    return this.replacedPredecessors(task.id).find((previous) =>
+      this.writer.events.hasNoteWith(previous.id, START_AGAIN_KEY, task.key),
+    );
   }
 
   /** Predecessors are work to recover, never a spec or a routing discount. */

@@ -2374,6 +2374,7 @@
     <string name="feedDeliveryPull">pull request</string>
     <string name="feedDirectionRetiredAtClose">Đã ngừng dùng chỉ dẫn được giữ đến khi việc này xong: %1$s</string>
     <string name="feedDiscarded">Đã hủy bỏ</string>
+    <string name="feedDiscardedSaved">Đã hủy bỏ. Đã lưu công việc. Chọn “Bắt đầu lại” trong hồ sơ tác vụ để khôi phục.</string>
     <string name="feedDiskFilling">Ổ đĩa sắp đầy · %1$s</string>
     <string name="feedDiskLow">Ổ đĩa gần hết dung lượng · %1$s</string>
     <string name="feedDiskWriterPaused">Đã tạm dừng %1$s: ổ đĩa gần hết dung lượng</string>
@@ -4978,6 +4979,7 @@
     <string name="recordRepliedNoWords">Bạn đã trả lời trên “%1$s”.</string>
     <string name="recordRepliedNoWordsUntitled">Bạn đã trả lời trên một thẻ.</string>
     <string name="recordRepliedUntitled">Bạn đã trả lời trên một thẻ: %1$s</string>
+    <string name="recordRestoreDiscarded">Công việc đã được lưu. Chọn “Bắt đầu lại” để khôi phục.</string>
     <string name="recordReviewCarried">Tác vụ này kế thừa lượt rà soát mà %2$s đã vượt qua tại %1$s: cùng một commit.</string>
     <string name="recordReviewCarriedProof">Tác vụ này kế thừa lượt rà soát mà %2$s đã vượt qua tại %1$s, cùng bằng chứng đã được chấp nhận ở đó: cùng một commit.</string>
     <string name="recordReviewPassedIn">đã qua trong %1$s</string>
