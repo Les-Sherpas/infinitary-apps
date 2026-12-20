@@ -183,6 +183,16 @@ export class ComputerMoveEligibility {
   /** The bulk view needs eligibility, not a refusal sentence for each row. */
   moveBlocker(record: TaskRecord, replacing = false): (() => string) | undefined {
     const handle = () => `${record.key || record.id} "${record.title}"`;
+    // Never started, its place is its Runs on, which the first mate can still change.
+    if (
+      record.kind === "work" &&
+      record.status === "open" &&
+      !record.placement &&
+      !record.branch &&
+      !record.sessionFile
+    )
+      return () =>
+        `${handle()} has not started, so it starts where its Runs on says; change that with ${seatTool("update_task")} runs_on.`;
     if (record.kind !== "work" || record.status !== "active" || TaskService.isClosed(record))
       return () =>
         `${handle()} is ${describeStatus(record)}; only started work moves to another computer.`;
