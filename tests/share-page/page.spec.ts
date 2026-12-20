@@ -738,24 +738,41 @@ async function selectInCard(
 }
 
 /**
- * INF-15957, the captain's reply on the first version: "in the infinitary app, it's a "reply" box directly at the
- * bottom area of the card. the "point at" entry point is also different." The note box sits in the card's foot under
- * its body, the card's buttons under it with Post at their row's end, and Point at is a button in the card's head.
+ * INF-15957: the captain's reply on the first version, "the "point at" entry point is also different", puts Point at
+ * in the card's head; their pick among the foot's designs, "Ballot, then note", lays out the foot under the card's
+ * body: the card's buttons as a ballot's rows, the note box under them, then the name and Post at the row's end. Once
+ * this browser voted, each row shows its count and a bar as long as its share of the votes.
  */
-test("the note box sits at the card's foot and Point at in its head, as on a card in the app", async ({
+test("the card's foot is a ballot, then the note box, and Point at sits in its head", async ({
   page,
 }) => {
   await open(page, (await share(envelope(0))).url);
   const shown = card(page);
   const foot = shown.locator(".card-foot");
   const cardBody = await drawnBox(shown.locator(".card-body"));
+  const choice = foot.getByRole("button", { name: "Approve and build" });
+  const row = await drawnBox(choice);
   const field = await drawnBox(foot.getByRole("textbox", { name: "Your note" }));
-  const choice = await drawnBox(foot.getByRole("button", { name: "Approve and build" }));
+  const name = await drawnBox(foot.getByRole("textbox", { name: "Your name", exact: true }));
   const post = await drawnBox(foot.getByRole("button", { name: "Post" }));
-  expect(field.y).toBeGreaterThanOrEqual(cardBody.y + cardBody.height - 1);
-  expect(choice.y).toBeGreaterThanOrEqual(field.y + field.height - 1);
-  expect(post.x).toBeGreaterThanOrEqual(choice.x + choice.width - 1);
+  expect(row.y).toBeGreaterThanOrEqual(cardBody.y + cardBody.height - 1);
+  expect(row.width).toBeCloseTo(field.width, 0);
+  expect(field.y).toBeGreaterThanOrEqual(row.y + row.height - 1);
+  expect(post.y).toBeGreaterThanOrEqual(field.y + field.height - 1);
+  expect(post.x + post.width).toBeCloseTo(field.x + field.width, 0);
+  expect(name.x + name.width).toBeLessThanOrEqual(post.x);
   await picture(page, "card-foot");
+  const bar = (button: Locator) =>
+    button.evaluate((made) => parseFloat(getComputedStyle(made, "::before").width));
+  expect(await bar(choice)).toBe(0);
+  await choice.click();
+  await expect(choice).toHaveAttribute("aria-pressed", "true");
+  // One vote, this browser's: its row holds the whole share, and every other row none.
+  await expect(choice.locator(".count")).toHaveText("1");
+  await expect.poll(() => bar(choice)).toBeCloseTo((await drawnBox(choice)).width - 2, 0);
+  const others = foot.locator(".choice[aria-pressed=false]");
+  await expect(others.first().locator(".count")).toHaveText("0");
+  expect(await bar(others.first())).toBe(0);
   const point = shown.locator(".card-head").getByRole("button", { name: "Point at" });
   await expect(point).toHaveAttribute("aria-pressed", "false");
   await point.click();

@@ -277,27 +277,68 @@ button.icon:hover::after {
   }
 }
 
+/* The card's buttons as a ballot's rows, the whole width of the box: a mark, the label, and once the split shows the
+   count at the row's end and a bar behind the row as long as its share of the votes (`--share`, set by main.ts). */
 .choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  display: grid;
+  gap: 6px;
 }
 
 .choice {
-  display: inline-flex;
-  gap: var(--space-2);
+  position: relative;
+  display: flex;
+  gap: 10px;
   align-items: center;
-  min-height: 44px;
+  width: 100%;
+  min-height: 36px;
+  padding-block: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  background: none;
+  text-align: start;
+}
+
+.choice::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--share, 0%);
+  background: var(--accent-dim);
+  transition: width var(--dur-med) var(--ease-out);
 }
 
 .choice[aria-pressed="true"] {
   border-color: var(--accent);
-  background: var(--accent-dim);
+}
+
+.choice .pick {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--fg-3);
+  border-radius: 50%;
+}
+
+.choice[aria-pressed="true"] .pick {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 3px, transparent 3.5px);
+}
+
+.choice .label {
+  flex: 1;
+  min-width: 0;
 }
 
 .choice .count {
   font-family: var(--font-mono);
+  font-size: var(--text-xs);
   color: var(--fg-2);
+}
+
+.choice[aria-pressed="true"] .count {
+  color: var(--accent);
 }
 
 .choice:disabled {
@@ -660,78 +701,74 @@ button.chat .key {
   white-space: nowrap;
 }
 
-/* The note box is the app's reply field (the design skill's components/cards/CardThread.prompt.md): a pill one line
-   tall at rest that grows a line at a time; under it the card's buttons with Post, drawn as the app's Chat, at the
-   row's end, and a line with the vote count at the start and the name a note goes out under at the end. A card with
-   no buttons has the name and Post on one row. */
+/* The foot as the captain picked it among its designs, "Ballot, then note": the card's question with the votes' line
+   at its end, the card's buttons as a ballot's rows, under them what a voter may do next, then the note box, the
+   app's reply field (the design skill's components/cards/CardThread.prompt.md), a pill one line tall at rest that
+   grows a line at a time, and under it the name a note goes out under with Post, drawn as the app's Chat, at the
+   row's end. A card with no buttons keeps the box and the row under it. */
 .composer {
   --note-text: var(--text-sm);
   --note-height: var(--reply-height);
   display: grid;
-  /* Columns of the box's width: an auto column takes the width of a long part's quote, kept to one line above the
+  /* One column of the box's width: an auto column takes the width of a long part's quote, kept to one line above the
      field, and runs the box off the page. */
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "anchor anchor"
-    "text text"
-    "heading heading"
-    "choices post"
-    "under under";
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 
-.composer[data-plain] {
-  grid-template-areas:
-    "anchor anchor"
-    "text text"
-    "under post";
+.ballot-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
 }
 
-.composer .anchor {
-  grid-area: anchor;
-}
-
-.composer textarea {
-  grid-area: text;
-}
-
-.composer h2 {
-  grid-area: heading;
-  margin-block-start: var(--space-1);
-}
-
-.composer h2[hidden] {
+.ballot-head[hidden] {
   display: none;
 }
 
-.composer .choices {
-  grid-area: choices;
+.ballot-head h2 {
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-.composer button.chat {
-  grid-area: post;
-  align-self: end;
+.ballot-head .under {
+  margin-inline-start: auto;
+  font-size: var(--text-xs);
+  text-align: end;
 }
 
-.composer[data-plain] button.chat {
-  align-self: center;
+.ballot-head .under:empty,
+.vote-acts:empty {
+  display: none;
 }
 
-.under-row {
+.vote-acts {
   display: flex;
   flex-wrap: wrap;
-  grid-area: under;
   gap: var(--space-1) var(--space-3);
+  align-items: center;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.choices + .anchor:not([hidden]) {
+  margin-block-start: var(--space-1);
+}
+
+.post-row {
+  display: flex;
+  gap: var(--space-3);
   align-items: center;
   min-width: 0;
 }
 
-.under-row .under {
-  flex: 1 1 auto;
-}
-
-.under-row .under:empty {
-  display: none;
+.post-row button.chat {
+  margin-inline-start: auto;
 }
 
 .composer textarea {
@@ -775,13 +812,12 @@ button.chat .key {
   box-shadow: var(--focus-ring);
 }
 
-/* The name a note goes out under: quiet at the end of the row under the card's buttons, below Post, or beside Post
-   when the card has no buttons; a field once pointed at or focused. */
+/* The name a note goes out under: quiet at the start of the row under the note box, Post at its end; a field once
+   pointed at or focused. */
 .composer .name {
   display: flex;
   flex: 0 1 15rem;
   gap: 6px;
-  margin-inline-start: auto;
   align-items: center;
   min-width: 0;
   padding-inline-start: var(--space-2);

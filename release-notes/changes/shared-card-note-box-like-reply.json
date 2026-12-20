@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "shared-card-note-box-like-reply",
-      "reason": "The shared card page now lays out notes as a card's reply and thread do in the app: the note box at the card's foot with the card's buttons and Post as Chat, Point at in the card's head, Copy and Annotate on selected words, and notes beside the card that fold back into it. Shared links have no release note yet; the note that opens sharing describes the page as it stands then."
+      "reason": "The shared card page now lays out notes like a card's reply and thread in the app: the card's buttons as ballot rows above the note box, the name and Post as Chat under it, Point at in the card's head, Copy and Annotate on selected words, and notes beside the card. Shared links have no release note yet; the note that opens sharing describes the page as it stands then."
     }
   ]
 }

@@ -264,6 +264,9 @@ class SharedPage {
     "aria-labelledby": "choices-heading",
   });
   private under = el("p", { class: "under" });
+  /** What a person who voted may do next (name themselves, say why, take the vote back), under the ballot's rows. */
+  private voteActs = el("p", { class: "vote-acts" });
+  private ballotHead = el("div", { class: "ballot-head" }, this.choicesHeading, this.under);
   private anchor = el("div", { class: "anchor", hidden: true });
   private text = el("textarea", {
     rows: "1",
@@ -373,15 +376,16 @@ class SharedPage {
       ),
       this.name,
     );
-    // The card's one field, as the app draws it: the pill under a hairline, then the card's buttons with Post at the
-    // row's end. One form, so it moves between the card's foot and the notes column whole, its words and focus kept.
+    // The captain's pick among the foot's designs, "Ballot, then note": the card's buttons as rows of a ballot under
+    // its question and the votes' line, then the note box, then the name and Post on one row. One form, so it moves
+    // between the card's foot and the notes column whole, its words and focus kept.
     this.composer.replaceChildren(
+      this.ballotHead,
+      this.choices,
+      this.voteActs,
       this.anchor,
       this.text,
-      this.choicesHeading,
-      this.choices,
-      this.postButton,
-      el("div", { class: "under-row" }, this.under, nameLabel),
+      el("div", { class: "post-row" }, nameLabel, this.postButton),
     );
     this.notesColumn.replaceChildren(
       el(
@@ -803,20 +807,21 @@ class SharedPage {
   }
 
   /**
-   * "What would you do?": the card's buttons, each a vote, never anything that acts. They sit under the note box with
-   * Post at their row's end, as a card's buttons sit under its field with Chat, and a press carries the box's words as
-   * a note, as a card's button carries its field's words with the choice.
+   * "What would you do?": the card's buttons, each a vote, never anything that acts. They are a ballot's rows above the
+   * note box, each with its mark, and once the split shows its count and a bar as long as its share of the votes; a
+   * press carries the box's words as a note, as a card's button carries its field's words with the choice.
    */
   private drawFoot(): void {
     const plain = this.card.buttons.length === 0;
-    this.composer.toggleAttribute("data-plain", plain);
-    this.choicesHeading.hidden = plain;
+    this.ballotHead.hidden = plain;
     if (plain) {
       this.choices.replaceChildren();
       this.under.replaceChildren();
+      this.voteActs.replaceChildren();
       return;
     }
     const state = buttonState(this.book, this.tallies, this.closed, this.counter());
+    const total = [...state.counts.values()].reduce((sum, count) => sum + count, 0);
     this.choices.replaceChildren(
       ...this.card.buttons.map((choice) => {
         const ballot = this.book.buttons.get(choice.id);
@@ -829,9 +834,12 @@ class SharedPage {
             "aria-pressed": String(state.mine === choice.id),
             disabled: this.closed || !ballot,
           },
-          el("span", {}, choice.label),
+          el("span", { class: "pick", "aria-hidden": "true" }),
+          el("span", { class: "label" }, choice.label),
           state.shown && el("span", { class: "count" }, formatNumber(count)),
         );
+        if (state.shown && total > 0)
+          made.style.setProperty("--share", `${(count / total) * 100}%`);
         made.addEventListener("click", () => {
           if (!ballot) return;
           this.vote(ballot);
@@ -853,7 +861,8 @@ class SharedPage {
         { class: "link" },
       ),
     );
-    this.under.replaceChildren(state.line, ...acts);
+    this.under.replaceChildren(state.line);
+    this.voteActs.replaceChildren(...acts);
   }
 
   // Notes

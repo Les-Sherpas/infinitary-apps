@@ -62,7 +62,8 @@ A person sees how a question's votes split only once they voted on it; before th
 Pressing an option votes for it; pressing it again takes the vote back.
 Once the author decides, voting closes and everyone sees the author's words when they chose to show them; a person who voted on a question still sees its split, and one who did not sees how many voted.
 Notes, replies and places on pictures stay open until the link ends.
-The card's buttons become "What would you do?" under the note box, at the card's foot: each is a vote, never an action, and a press with words in the box posts them as a note, as a card's button carries its field's words in the app.
+The card's buttons become "What would you do?" at the card's foot, a ballot's rows above the note box: each is a vote, never an action, and a press with words in the box posts them as a note, as a card's button carries its field's words in the app.
+Once a person voted, each row shows its count and a bar behind it as long as its share of the votes.
 
 One vote per browser, not per person: each browser keeps a random key per link (`src/share-page/viewer.ts`), which the service counts votes under.
 A name is optional, typed once and kept in that browser; without one a person is "Guest 6", and a typed name always reads "(name not checked)".
@@ -87,7 +88,8 @@ A note's words, and every name, are drawn as text, never as markup.
 The note box works as a card's reply field does in the app (`src/share-page/noteBox.ts`): one pill a line tall at rest, growing a line at a time to five lines, then scrolling.
 Where a phone's narrow box wraps its placeholder, the empty pill takes the placeholder's lines, so the words saying who sees a note are never cut.
 On a computer Enter posts and Shift or Option with Enter adds a line, from the app's own Enter table (`src/shared/enterKeys.ts`, `docs/composer.md` "Keys"); on a touch screen Return adds a line, as in the phone apps, and Post or Cmd+Return posts.
-The box sits at the card's foot under a hairline, as a card's reply field does; under the field come the card's buttons with Post at their row's end, drawn as the app's Chat with its speech bubble and ⏎ (left off on a touch screen), lit once there are words, and under them the votes' line and the optional name.
+The card's foot, under a hairline, reads top to bottom: the question with the votes' line at its end, the card's buttons as a ballot's rows, what a voter may do next (Add your name, Say why, Take it back), the field, and one row with the optional name at its start and Post at its end, drawn as the app's Chat with its speech bubble and ⏎ (left off on a touch screen), lit once there are words.
+A card with no buttons keeps only the field and that row.
 A part's quote above the field stays one line and keeps the box inside the card.
 Post with nothing typed puts the caret in the field, and the caret stays there through a post.
 An Enter pressed again while a note is on its way posts nothing more.
