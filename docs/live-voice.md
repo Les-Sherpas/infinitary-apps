@@ -29,7 +29,7 @@ It lists every live voice model this computer's sign-ins reach (`LiveVoiceModels
   Google also lists live models made for one job other than a conversation, and they cannot open the app's call: transcription and robotics models refuse its audio replies at setup, translation models accept the setup but refuse the typed card note every call sends next, and an extended-thinking model refuses a setup that sets no thinking level.
   Google's list carries no field that tells them apart, so the app leaves out each model whose ID holds one of those words: `transcribe`, `translate`, `robotics` or `extended-thinking`.
   The list is read again when Settings asks for the group and when the key changes.
-- **GPT-Live 1.1** and **GPT-Realtime-2.1**, while a custom API saved for OpenAI's own address with a key is on ("OpenAI" below).
+- **GPT-Live 1.2** and **GPT-Realtime-2.1**, while a custom API saved for OpenAI's own address with a key is on ("OpenAI" below).
 - **Nova 2.5 Sonic** and **Nova 2 Sonic**, while an Amazon Bedrock account that can open Nova's stream is on ("Nova Sonic" below).
 - **Grok Voice through OpenRouter** (`x-ai/grok-voice`), while an OpenRouter account is on and not known to be signed out ("OpenRouter" below).
 
@@ -74,6 +74,10 @@ The key stays with the connection's owner (`CustomApiAccountOwner`): it opens th
 GPT-Realtime speaks the same realtime protocol as Grok Voice, with its own setup fields (`OPENAI_REALTIME`, `src/core/call/voiceSession.ts`).
 
 GPT-Live speaks OpenAI's Live protocol (`src/core/call/gptLiveVoice.ts`).
+The app offers GPT-Live 1.2 and opens it with its speech eagerness at `low`, which waits longer for the person to finish before it answers.
+GPT-Live 1.1 at its default began answering a request it could guess, such as "What's the next card?", as "next" ended: it described the card in front and marked no work.
+On 1.1, a low eagerness or a line in its instructions still let it answer early in about a quarter of live replay runs, and left its test call unanswered more often; 1.2 at low waited for the whole request in all 30.
+A pick an earlier build saved on GPT-Live 1.1 opens GPT-Live 1.2 (`SettingsStore.getLiveVoice`, `docs/saved-data-compatibility.md`, "A GPT-Live pick saved as 1.1").
 It calls no tool: it marks the moment it needs work done, and what was asked is read from its own transcript of the person, once the words have settled (`HeardTurns`, `src/core/call/heardTurns.ts`).
 A word heard goes into one request and never a second, so a mark with nothing new said is told its work is already under way.
 What the person says on either side of a short reply the voice begins as they stop, such as "Sure." after "Hang on a second.", is one request only when they go on within two seconds (`MID_REQUEST_MS`).

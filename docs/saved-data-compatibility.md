@@ -1336,3 +1336,10 @@ A captain's reply on such a row (`thread-reply`) may carry an optional `filesCro
 It lives in the same `payload` JSON, so no migration adds it, and a reply saved before it carries none and reads as before, saying its files did not arrive.
 Naming the files removes it (`reviseFiles`); a launch that finds it still there holds the lane and copies them again (`CrewSteer.resumeCrossing`).
 An older build reads past the key and keeps it when it names the files; a later launch of this build then copies them once more and names them again, which changes nothing the crewmate reads.
+
+## A GPT-Live pick saved as 1.1
+
+The Live voice row (`live-voice`) keeps the picked model's ID, and an earlier build offered GPT-Live as `gpt-live-1.1`, which this build no longer lists (`docs/live-voice.md`, "OpenAI").
+`SettingsStore.getLiveVoice` reads such a pick as `gpt-live-1.2`, so its call opens GPT-Live 1.2 and Settings shows it picked and ready, under the approval already saved and with no new test call.
+The read changes nothing saved: the row keeps `gpt-live-1.1` until the person picks a voice again, so an earlier build still finds the pick it offered.
+Once this build writes `gpt-live-1.2`, an earlier build reads that pick as one it does not list and shows the voice as unavailable until the person picks again there.

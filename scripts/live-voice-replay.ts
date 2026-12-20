@@ -77,7 +77,7 @@ const VOICES: Record<string, Voice> = {
     key: "OPENAI_API_KEY",
   },
   "gpt-live": {
-    pick: { source: "openai", model: "gpt-live-1.1" },
+    pick: { source: "openai", model: "gpt-live-1.2" },
     key: "OPENAI_API_KEY",
     marks: true,
   },

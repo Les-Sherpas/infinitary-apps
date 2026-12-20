@@ -1,6 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  EARLIER_GPT_LIVE_MODEL,
+  GPT_LIVE_MODEL,
   LIVE_VOICE_APPROVAL_VERSION,
   type LiveVoiceCheck,
   type LiveVoicePick,
@@ -12,7 +14,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bedrockVoicePlace, connectNova } from "../pi/bedrockVoice";
 import { openOpenAiVoiceSocket } from "../pi/openAiVoiceSocket";
 import { CALL_SETUP } from "../prompts/liveVoiceCall";
-import { openInMemoryDatabase } from "../storage/db";
+import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { type GeminiStandInClose, GeminiVoiceStandIn } from "./geminiVoiceStandIn";
 import { LiveVoiceModels, type LiveVoiceModelsOptions, type VoiceAccount } from "./liveVoiceModels";
@@ -36,6 +38,7 @@ let voice: VoiceStandIn;
 let nova: NovaVoiceStandIn;
 let options: LiveVoiceModelsOptions;
 let settings: SettingsStore;
+let db: AppDatabase;
 let bedrockEnv: Record<string, string>;
 let novaUrl: string;
 /** The accounts the person has, by the source they open. */
@@ -55,7 +58,8 @@ beforeEach(async () => {
   const url = await voice.start();
   nova = new NovaVoiceStandIn();
   novaUrl = await nova.start();
-  settings = new SettingsStore(openInMemoryDatabase());
+  db = openInMemoryDatabase();
+  settings = new SettingsStore(db);
   bedrockEnv = AWS;
   used = [];
   accounts = { bedrock: [], openrouter: [], openAi: [] };
@@ -131,7 +135,7 @@ describe("the Live voice models list", () => {
     expect(await listed()).toEqual([]);
     withEvery();
     expect(await listed()).toEqual([
-      "openai: GPT-Live 1.1",
+      "openai: GPT-Live 1.2",
       "openai: GPT-Realtime-2.1",
       "bedrock: Nova 2.5 Sonic",
       "bedrock: Nova 2 Sonic",
@@ -172,8 +176,8 @@ const socketReached = (): Reached => ({
 
 const VOICES: [string, LiveVoicePick, () => Reached, Reached][] = [
   [
-    "GPT-Live 1.1 on an OpenAI key",
-    { source: "openai", model: "gpt-live-1.1" },
+    "GPT-Live 1.2 on an OpenAI key",
+    { source: "openai", model: GPT_LIVE_MODEL },
     socketReached,
     { address: "/v1/live/sessions", signIn: "Bearer openai-test-key" },
   ],
@@ -287,7 +291,7 @@ describe("a provider's own terms", () => {
     voice.silentOpenings = silent;
     const models = new LiveVoiceModels({ ...options, silentTryMs: 400, testCallMs: 1_500 });
     await models.refresh();
-    const pick = { source: "openai", model: "gpt-live-1.1" } as const;
+    const pick = { source: "openai", model: GPT_LIVE_MODEL } as const;
     const view = await models.set({ pick, approve: LIVE_VOICE_APPROVAL_VERSION });
     expect(view.check).toEqual(check);
     expect(settings.getLiveVoice().pick).toEqual(kept ? pick : null);
@@ -297,7 +301,7 @@ describe("a provider's own terms", () => {
 
   it.each([
     ["gpt-realtime-2.1", "input_audio_buffer.append"],
-    ["gpt-live-1.1", "session.input_audio.append"],
+    [GPT_LIVE_MODEL, "session.input_audio.append"],
   ])("sends %s the person's speech at the 24 kHz OpenAI takes", async (model, type) => {
     const { session } = await open("openai", model);
     // A tenth of a second of a steady tone, as the window captures it.
@@ -313,6 +317,28 @@ describe("a provider's own terms", () => {
     expect(heard.length).toBeLessThanOrEqual(4_800);
     expect(heard.readInt16LE(heard.length - 2)).toBe(900);
     session.close();
+  });
+
+  // GPT-Live 1.1 began answering "What's the next card?" before "card" at
+  // any eagerness; 1.2 at low waited for the whole request.
+  it("opens a GPT-Live pick an earlier build saved on 1.1 as GPT-Live 1.2, told to let the person finish, and keeps the saved row", async () => {
+    const { session } = await open("openai", EARLIER_GPT_LIVE_MODEL);
+    const start = await until(
+      () => voice.received.find((message) => message.type === "session.start"),
+      "the session's start",
+    );
+    expect(start.session).toMatchObject({ model: GPT_LIVE_MODEL, speech_eagerness: "low" });
+    session.close();
+    const models = new LiveVoiceModels(options);
+    await models.refresh();
+    expect(models.view()).toMatchObject({
+      pick: { source: "openai", model: GPT_LIVE_MODEL },
+      state: "ready",
+    });
+    const row = db.prepare("SELECT value FROM settings WHERE key = ?").get("live-voice") as {
+      value: string;
+    };
+    expect(JSON.parse(row.value).pick).toEqual({ source: "openai", model: EARLIER_GPT_LIVE_MODEL });
   });
 
   it("leaves nothing in usage for a voice that reports no tokens, as Grok does", async () => {
@@ -406,7 +432,7 @@ describe("a Gemini model that closes the test call", () => {
       { outcome: "unreachable", reason: "network" },
     ],
   ])("%s, and the earlier pick stays", async (_what, close, row, check) => {
-    const earlier = { source: "openai" as const, model: "gpt-live-1.1" };
+    const earlier = { source: "openai" as const, model: GPT_LIVE_MODEL };
     settings.setLiveVoice({
       version: 1,
       pick: earlier,

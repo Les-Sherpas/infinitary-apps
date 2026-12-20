@@ -145,6 +145,11 @@ export async function openGptLiveVoice(input: {
             instructions: marking,
             ...(history.length > 0 ? { input: history } : {}),
             audio: { format, output: { voice: "marin" } },
+            // At its default eagerness GPT-Live can begin answering "What's the
+            // next card?" as "next" ends, describe the card in front and mark
+            // nothing; at low, 1.2 waited for the whole request in live replay
+            // runs. It takes this only in the session's start.
+            speech_eagerness: "low",
             delegation: { type: "client" },
           },
         }),
