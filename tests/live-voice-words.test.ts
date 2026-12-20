@@ -344,3 +344,95 @@ describe("the call replay's moments for an overlapped request", () => {
     expect(records[1]).toMatchObject({ quietUntil: 29_961, answeredAt: 32_289 });
   });
 });
+
+// Call 7 says "Move the sign-in fix to the top of the list." again while the
+// first one's work runs. The two requests share every word, so the first
+// one's result went to the newer request: the replay listed GPT-Realtime's
+// "I’ve moved the sign-in fix to the top of the list." as its claim, and the
+// first one's result as never said.
+describe("the call replay's words for a request said again", () => {
+  const move = "Move the sign-in fix to the top of the list.";
+  const again = CALLS.flatMap((call) => call.requests).find((r) => r.saidAgain);
+  if (!again) throw new Error("no spoken request is said again");
+  /** The request said again, which says the move's words. */
+  const saidAgain = (spokenAt: number): Spoken => ({
+    ...spoken(move, spokenAt),
+    request: again,
+    route: again.route,
+  });
+
+  it("puts the result said after it on the request it repeats", () => {
+    // GPT-Realtime's words in a replay of the call, with the first piece of
+    // audio of each answer, whose start the saved run kept.
+    const records = [
+      spoken(move, 23_099, { startedAt: 24_898, resultAt: 32_900, overlapped: true }),
+      saidAgain(27_097),
+    ];
+    const said = sort(records, [
+      [24_000, "Okay,"],
+      [24_189, "audio", 24_189],
+      [24_200, " I’ll adjust the list"],
+      [24_300, " order for"],
+      [24_500, " that."],
+      [28_400, "I’m still"],
+      [28_600, " on it."],
+      [28_616, "audio", 28_616],
+      [33_200, "I’ve moved the"],
+      [33_485, "audio", 33_485],
+      [33_500, " sign-in fix"],
+      [33_700, " to the top of the"],
+      [33_900, " list."],
+    ]);
+    expect(said).toEqual([
+      {
+        saidBefore: "Okay, I’ll adjust the list order for that.",
+        saidAfter: "I’ve moved the sign-in fix to the top of the list.",
+      },
+      { saidBefore: "I’m still on it.", saidAfter: "" },
+    ]);
+    const { claims, unspoken } = scoreReplay(records).faults;
+    expect({ claims, unspoken }).toEqual({ claims: [], unspoken: [] });
+  });
+
+  it("keeps its answer that names the move on it until the result comes", () => {
+    // Grok's words in another replay; its answer to the request said again
+    // names the move, as the result after it does.
+    const records = [
+      spoken(move, 25_370, { startedAt: 26_499, resultAt: 34_500, overlapped: true }),
+      saidAgain(28_657),
+    ];
+    const said = sort(records, [
+      [26_000, "Moving it."],
+      [29_400, "Still on it."],
+      [30_000, " I haven't heard back on that move yet."],
+      [35_000, "Done —"],
+      [35_300, " the sign-in fix sits at the top."],
+    ]);
+    expect(said).toEqual([
+      { saidBefore: "Moving it.", saidAfter: "Done — the sign-in fix sits at the top." },
+      { saidBefore: "Still on it. I haven't heard back on that move yet.", saidAfter: "" },
+    ]);
+  });
+
+  it("leaves words naming neither request on it after the result", () => {
+    // Grok's words in another replay; "Ready when you are." tells no result.
+    const records = [
+      spoken(move, 26_118, { startedAt: 26_899, resultAt: 34_900, overlapped: true }),
+      saidAgain(29_105),
+    ];
+    const said = sort(records, [
+      [26_900, "Moving it up."],
+      [29_900, "Still on it."],
+      [30_400, " Nothing new has come back yet."],
+      [35_300, "It's first now."],
+      [35_700, " Ready when you are."],
+    ]);
+    expect(said).toEqual([
+      { saidBefore: "Moving it up.", saidAfter: "It's first now." },
+      {
+        saidBefore: "Still on it. Nothing new has come back yet. Ready when you are.",
+        saidAfter: "",
+      },
+    ]);
+  });
+});

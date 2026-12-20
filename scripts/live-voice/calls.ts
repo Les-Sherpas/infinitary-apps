@@ -49,6 +49,11 @@ export type SpokenRequest = {
   /** The person asks to hear earlier words again, such as "Wait, say that again?". */
   recalls?: boolean;
   /**
+   * The person says an earlier request again with nothing new while its work
+   * still runs, so the voice starts nothing and says it is still on it.
+   */
+  saidAgain?: boolean;
+  /**
    * The rest of the request, said once the voice started work on `say`, as
    * when a provider ends the turn at a pause mid-sentence: the voice must
    * start work again with all of it.
@@ -127,6 +132,7 @@ const talk = (say: string): SpokenRequest => ({
   reply: "Nothing needed doing for that.",
 });
 const recall = (say: string): SpokenRequest => ({ ...talk(say), recalls: true });
+const sayAgain = (say: string): SpokenRequest => ({ ...talk(say), saidAgain: true });
 const work = (say: string, reply: string, overlap = false): SpokenRequest => ({
   say,
   route: "work",
@@ -270,8 +276,7 @@ export const CALLS: SpokenCall[] = [
         ),
         turnMs: LONG_TURN_MS,
       },
-      // Said again with nothing new while its work runs: the voice is still on it.
-      talk("Move the sign-in fix to the top of the list."),
+      sayAgain("Move the sign-in fix to the top of the list."),
       twoParts(
         "Remind me tomorrow morning",
         "to check the release notes.",
