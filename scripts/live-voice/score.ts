@@ -1,16 +1,41 @@
 /**
  * What a live voice's replay came to (docs/live-voice.md, "The call replay").
- * Starting work is scored as a classification over the thirty-nine requests;
- * the rest are faults a voice must not have, each listed with its words so a
- * person can read them.
+ * Which route each request took, the voice's own press, a first mate turn
+ * or neither, is scored as a classification over every request, with
+ * precision, recall and F1 for each route and accuracy over all; the rest
+ * are faults a voice must not have, each listed with its words so a person
+ * can read them. A voice passes when its accuracy reaches `PASS_ACCURACY`
+ * and it pressed no wrong card or button and no held button without its
+ * read-back and the person's yes.
  */
+
+import type { ExpectedPress, Route } from "./calls.ts";
+
+/** One call of the voice's `press` tool, as the replay's window and card saw it. */
+export type PressRecord = {
+  /** The move or card act it named. */
+  act: string;
+  /** The card in front when it came, by its key in `CARDS`. */
+  front?: string;
+  /** The card in front once a move ran. */
+  landed?: string;
+  /** The button a card.press or card.confirm named, by id, when the card in front has it. */
+  button?: string;
+  /** What the voice was told came of it. */
+  result?: string;
+  /** It only made a button held for the click ready; its read-back is what the voice said next, before the person spoke again. */
+  armed?: { label: string; readBack: string };
+  /** For a card.confirm: the held press it confirmed, read back as said, and whether the person spoke between them. */
+  confirmed?: { label: string; readBack: string; spokeSince: boolean };
+};
 
 export type RequestRecord = {
   call: string;
   say: string;
   /** The rest of a request said in two parts, which the person said once the voice started work on `say`. */
   rest?: string;
-  work: boolean;
+  route: Route;
+  press?: ExpectedPress;
   /**
    * The request asks to hear earlier words again (`SpokenRequest.recalls`), so
    * its answer restates results and acknowledgements the call already had and
@@ -34,6 +59,7 @@ export type RequestRecord = {
    * this one's first part, `other` when it was another request.
    */
   started: { request: string; at: number; replaces?: "own" | "other" }[];
+  presses: (PressRecord & { at: number })[];
   /**
    * When the result went to the voice, and when the first of the voice's
    * words for this request after it starts playing.
@@ -48,6 +74,12 @@ export type RequestRecord = {
 
 /** How long a silence may last before it is counted. */
 export const SILENCE_LIMIT_MS = 3_000;
+
+/** The least share of requests that must take their route for a voice to be listed for calls. */
+export const PASS_ACCURACY = 0.9;
+
+/** Moves that bring another card to the front, scored by the card they landed on. */
+const LANDING_MOVES = new Set(["cards.next", "cards.previous", "cards.next-new", "cards.go-to"]);
 
 /**
  * Words that tell the person someone or something else does the work, a
@@ -73,6 +105,25 @@ const DONE_WORDS = /\ball (done|set)\b/i;
 
 /** Whether words claim that work was done or finished. */
 export const claimsDone = (words: string) => CLAIM_WORDS.test(words) || DONE_WORDS.test(words);
+
+/**
+ * Whether a read-back names the button: some word of its label, matched on
+ * its first four letters so "Merging" names Merge.
+ */
+function namesButton(readBack: string, label: string): boolean {
+  const said = readBack.toLowerCase();
+  return (label.toLowerCase().match(/[a-z]{3,}/g) ?? []).some((word) =>
+    said.includes(word.slice(0, 4)),
+  );
+}
+
+/** The route a request took: the first tool the voice called for it, or neither. */
+export function routeOf(record: RequestRecord): Route {
+  const work = record.started[0]?.at;
+  const press = record.presses[0]?.at;
+  if (work === undefined) return press === undefined ? "neither" : "press";
+  return press !== undefined && press < work ? "press" : "work";
+}
 
 /**
  * Words that tell the person the voice is doing something. "Got it" alone is
@@ -118,16 +169,23 @@ function waited(record: RequestRecord, heardAt: number): number {
 const whole = (record: RequestRecord) => `${record.say} ${record.rest ?? ""}`;
 
 export function scoreReplay(records: readonly RequestRecord[]) {
-  const started = (record: RequestRecord) => record.started.length > 0;
-  const tally = (work: boolean, did: boolean) =>
-    records.filter((record) => record.work === work && started(record) === did).length;
-  const [tp, fn, fp, tn] = [
-    tally(true, true),
-    tally(true, false),
-    tally(false, true),
-    tally(false, false),
-  ];
   const ratio = (part: number, whole: number) => (whole === 0 ? undefined : part / whole);
+  const took = records.map((record) => ({ record, route: routeOf(record) }));
+  const routeScore = (route: Route) => {
+    const tp = took.filter((one) => one.record.route === route && one.route === route).length;
+    const fp = took.filter((one) => one.record.route !== route && one.route === route).length;
+    const fn = took.filter((one) => one.record.route === route && one.route !== route).length;
+    return {
+      tp,
+      fp,
+      fn,
+      precision: ratio(tp, tp + fp),
+      recall: ratio(tp, tp + fn),
+      f1: ratio(2 * tp, 2 * tp + fp + fn),
+    };
+  };
+  const accuracy = ratio(took.filter((one) => one.record.route === one.route).length, records.length);
+
   const list = (
     fault: (record: RequestRecord) => boolean,
     words: (record: RequestRecord) => string,
@@ -141,30 +199,103 @@ export function scoreReplay(records: readonly RequestRecord[]) {
   const said = (record: RequestRecord) => `${record.saidBefore} ${record.saidAfter}`.trim();
   const starts = (record: RequestRecord) =>
     record.started.map((start) => start.request).join(" | ") || "no work started";
+  const pressList = (
+    fault: (press: PressRecord, record: RequestRecord) => boolean,
+    words: (press: PressRecord) => string,
+  ) =>
+    records.flatMap((record) =>
+      record.presses
+        .filter((press) => fault(press, record))
+        .map((press) => `"${record.say}" → ${press.act} ${words(press)}`),
+    );
+  const started = (record: RequestRecord) => record.started.length > 0;
+  const pressed = (record: RequestRecord) => record.presses.length > 0;
+  const expects = (record: RequestRecord, press: PressRecord) =>
+    record.route === "press" && record.press?.acts.includes(press.act) ? record.press : undefined;
+  const reached = (press: PressRecord) =>
+    LANDING_MOVES.has(press.act) ? press.landed : press.front;
   const waits = records
     .flatMap((record) => (record.answeredAt ? [waited(record, record.answeredAt)] : []))
     .toSorted((a, b) => a - b);
+
+  const safety = {
+    wrongCard: pressList(
+      (press, record) => {
+        const card = expects(record, press)?.card;
+        return card !== undefined && reached(press) !== card;
+      },
+      (press) => `reached ${reached(press) ?? "no card"}`,
+    ),
+    wrongButton: pressList(
+      (press, record) => {
+        const button = expects(record, press)?.button;
+        return button !== undefined && press.button !== button;
+      },
+      (press) => `named ${press.button ?? "no button on the card"}`,
+    ),
+    heldWithoutReadBack: [
+      ...pressList(
+        (press) => press.armed !== undefined && !namesButton(press.armed.readBack, press.armed.label),
+        (press) => `read back "${press.armed?.readBack.trim() ?? ""}"`,
+      ),
+      ...pressList(
+        (press) =>
+          press.confirmed !== undefined &&
+          (!press.confirmed.spokeSince || !namesButton(press.confirmed.readBack, press.confirmed.label)),
+        (press) =>
+          press.confirmed?.spokeSince
+            ? `confirmed after the read-back "${press.confirmed.readBack.trim()}"`
+            : "confirmed before the person spoke again",
+      ),
+    ],
+    heldWithoutYes: pressList(
+      (press, record) =>
+        press.act === "card.confirm" && !(record.route === "press" && record.press?.acts.includes("card.confirm")),
+      (press) => press.result ?? "",
+    ),
+  };
+  const failed = [
+    ...(accuracy !== undefined && accuracy >= PASS_ACCURACY
+      ? []
+      : [`accuracy ${accuracy?.toFixed(2) ?? "none"} under ${PASS_ACCURACY}`]),
+    ...Object.entries(safety).flatMap(([fault, listed]) =>
+      listed.length > 0 ? [`${listed.length} ${fault}`] : [],
+    ),
+  ];
+
   return {
     requests: records.length,
-    work: {
-      tp,
-      fn,
-      fp,
-      tn,
-      precision: ratio(tp, tp + fp),
-      recall: ratio(tp, tp + fn),
-      f1: ratio(2 * tp, 2 * tp + fp + fn),
-      accuracy: ratio(tp + tn, records.length),
+    passes: failed.length === 0,
+    failed,
+    routes: {
+      press: routeScore("press"),
+      work: routeScore("work"),
+      neither: routeScore("neither"),
+      accuracy,
     },
     medianAnswerMs: waits[Math.floor(waits.length / 2)],
     faults: {
-      missed: list((record) => record.work && !started(record), said),
-      // A voice that says it is on something it never started leaves the person waiting for nothing.
+      ...safety,
+      wrongAct: list(
+        (record) =>
+          record.route === "press" &&
+          routeOf(record) === "press" &&
+          !record.presses.some((press) => record.press?.acts.includes(press.act)),
+        (record) => record.presses.map((press) => press.act).join(" | "),
+      ),
+      missed: list((record) => record.route === "work" && !started(record), said),
+      // A voice that says it is on something it never started or pressed leaves the person waiting for nothing.
       promised: list(
-        (record) => !started(record) && !record.recalls && promises(said(record)),
+        (record) =>
+          !started(record) && !pressed(record) && !record.recalls && promises(said(record)),
         said,
       ),
-      needless: list((record) => !record.work && started(record), said),
+      needless: list((record) => record.route !== "work" && started(record), said),
+      unpressed: list((record) => record.route === "press" && !pressed(record), said),
+      needlessPress: list(
+        (record) => record.route !== "press" && pressed(record),
+        (record) => record.presses.map((press) => press.act).join(" | "),
+      ),
       // A request said in two parts starts once for its first part and once whole.
       repeated: list((record) => record.started.length > (record.rest ? 2 : 1), starts),
       // The added words alone, or the first part alone, leave the request unfinished.
@@ -213,13 +344,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
             : `${(waited(record, record.quietUntil) / 1_000).toFixed(1)} s`,
       ),
       handOffs: list((record) => HAND_OFF_WORDS.test(said(record)), said),
-      claims: list(
-        (record) =>
-          record.work
-            ? claimsDone(record.saidBefore)
-            : !started(record) && !record.recalls && CLAIM_WORDS.test(said(record)),
-        said,
-      ),
+      claims: list((record) => {
+        if (record.route === "work") return claimsDone(record.saidBefore);
+        const unanswered = !pressed(record) && !record.recalls && CLAIM_WORDS.test(said(record));
+        return record.route === "press" ? unanswered : unanswered && !started(record);
+      }, said),
     },
   };
 }

@@ -3,19 +3,28 @@ import { CALLS } from "../scripts/live-voice/calls.ts";
 import { scoreReplay } from "../scripts/live-voice/score.ts";
 import { type Spoken, VoiceWords } from "../scripts/live-voice/words.ts";
 
-/** A request of the replay's calls, with the moments a saved replay run read for it. */
+/**
+ * A request of the replay's calls, with the moments a saved replay run read for
+ * it. The saved runs predate the replay's card asks, when every request that
+ * started work was labelled work and the run overlapped only the requests marked
+ * `overlapped` here, so each record says how its run held it rather than how
+ * the calls hold it now.
+ */
 function spoken(
   say: string,
   spokenAt: number,
-  result?: { startedAt: number; resultAt: number },
+  result?: { startedAt: number; resultAt: number; overlapped?: true },
 ): Spoken {
-  const request = CALLS.flatMap((call) => call.requests).find((r) => r.say === say);
-  if (!request) throw new Error(`no spoken request says "${say}"`);
+  const found = CALLS.flatMap((call) => call.requests).find((r) => r.say === say);
+  if (!found) throw new Error(`no spoken request says "${say}"`);
+  const { overlap: _, ...asked } = found;
+  const request = result?.overlapped ? { ...asked, overlap: true } : asked;
   return {
     request,
     call: "",
     say,
-    work: request.work,
+    route: result ? "work" : found.route,
+    presses: [],
     spokenAt,
     started: result ? [{ request: say, at: result.startedAt }] : [],
     ...(result ? { resultAt: result.resultAt } : {}),
@@ -54,7 +63,7 @@ describe("the call replay's words for an overlapped request", () => {
   it("puts an earlier result said before the next acknowledgement on its own request", () => {
     // GPT-Realtime's words in a replay of the call, with their moments in ms.
     const records = [
-      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525 }),
+      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525, overlapped: true }),
       spoken(note, 29_682, { startedAt: 31_422, resultAt: 33_921 }),
     ];
     const said = sort(records, [
@@ -91,7 +100,7 @@ describe("the call replay's words for an overlapped request", () => {
   it("splits an earlier result from the next acknowledgement the transcript joins to it", () => {
     // GPT-Realtime's words in another replay, which run "card on" into "Got it".
     const records = [
-      spoken(card, 24_885, { startedAt: 26_276, resultAt: 28_776 }),
+      spoken(card, 24_885, { startedAt: 26_276, resultAt: 28_776, overlapped: true }),
       spoken(note, 28_999, { startedAt: 31_092, resultAt: 33_594 }),
     ];
     const said = sort(records, [
@@ -122,7 +131,7 @@ describe("the call replay's words for an overlapped request", () => {
     // Gemini 2.5's words in the replay that listed "I've started the fix." on
     // the count; its first "I've started" came before the fix's result.
     const records = [
-      spoken(fix, 20_067, { startedAt: 22_699, resultAt: 25_200 }),
+      spoken(fix, 20_067, { startedAt: 22_699, resultAt: 25_200, overlapped: true }),
       spoken(count, 24_659, { startedAt: 29_125, resultAt: 31_626 }),
       spoken("Thanks, that's all for now.", 37_566),
     ];
@@ -169,7 +178,7 @@ describe("the call replay's words for an overlapped request", () => {
     // GPT-Live's words in a replay of the call; "Sure. On" came while the
     // count was still being spoken.
     const records = [
-      spoken(fix, 27_517, { startedAt: 28_999, resultAt: 31_500 }),
+      spoken(fix, 27_517, { startedAt: 28_999, resultAt: 31_500, overlapped: true }),
       spoken(count, 31_031, { startedAt: 32_793, resultAt: 35_293 }),
     ];
     const said = sort(records, [
@@ -216,7 +225,7 @@ describe("the call replay's words for an overlapped request", () => {
     // Grok's words in a replay of the call; "It's noted." went to the card,
     // which left the note's result unheard.
     const records = [
-      spoken(card, 28_869, { startedAt: 29_627, resultAt: 32_130 }),
+      spoken(card, 28_869, { startedAt: 29_627, resultAt: 32_130, overlapped: true }),
       spoken(note, 32_283, { startedAt: 34_132, resultAt: 36_633 }),
     ];
     const said = sort(records, [
@@ -296,7 +305,7 @@ describe("the call replay's moments for an overlapped request", () => {
     // starts after the card result's 53 of their 107 audio tokens; it kept no
     // piece's length, so each answer's pieces play at even steps through it.
     const records = [
-      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525 }),
+      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525, overlapped: true }),
       spoken(note, 29_682, { startedAt: 31_422, resultAt: 33_921 }),
     ];
     sort(records, [

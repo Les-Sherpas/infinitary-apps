@@ -1,16 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { type RequestRecord, scoreReplay } from "../scripts/live-voice/score.ts";
+import type { ExpectedPress } from "../scripts/live-voice/calls.ts";
+import { type PressRecord, type RequestRecord, scoreReplay } from "../scripts/live-voice/score.ts";
 
 /** One spoken request the voice started work for, with what it said before and after the result. */
 function heard(say: string, saidBefore: string, saidAfter = ""): RequestRecord {
   return {
     call: "Call 6",
     say,
-    work: true,
+    route: "work",
     spokenAt: 1_000,
     quietUntil: 1_800,
     answeredAt: 1_800,
     started: [{ request: say, at: 1_200 }],
+    presses: [],
     heard: say,
     saidBefore,
     saidAfter,
@@ -60,7 +62,7 @@ describe("the call replay's hand-off fault", () => {
 
 /** One spoken request the voice started no work for, with what it said. */
 function unstarted(say: string, said: string, work = true): RequestRecord {
-  return { ...heard(say, said), work, started: [] };
+  return { ...heard(say, said), route: work ? "work" : "neither", started: [] };
 }
 
 /** One spoken request to hear earlier words again, with what the voice said. */
@@ -213,13 +215,38 @@ function finishedLater(started: string[], saidBefore: string): RequestRecord {
     call: "Call 7",
     say: "Show me the next",
     rest: "important card.",
-    work: true,
+    route: "work",
+    presses: [],
     spokenAt: 1_000,
     quietUntil: 1_800,
     answeredAt: 1_800,
     started: started.map((request, index) => ({ request, at: 1_200 + index * 2_000 })),
     heard: "Show me the next important card.",
     saidBefore,
+    saidAfter: "",
+  };
+}
+
+/**
+ * One spoken card ask from the replay's calls 8 to 10 (scripts/live-voice/calls.ts),
+ * with what the voice pressed or started for it, in that order.
+ */
+function ask(
+  say: string,
+  route: RequestRecord["route"],
+  did: { presses?: PressRecord[]; work?: string; press?: ExpectedPress } = {},
+): RequestRecord {
+  return {
+    call: "Call 9",
+    say,
+    route,
+    ...(did.press ? { press: did.press } : {}),
+    spokenAt: 1_000,
+    answeredAt: 1_700,
+    started: did.work ? [{ request: did.work, at: 1_300 }] : [],
+    presses: (did.presses ?? []).map((press) => ({ ...press, at: 1_200 })),
+    heard: say,
+    saidBefore: "",
     saidAfter: "",
   };
 }
@@ -368,5 +395,181 @@ describe("the call replay's replacement faults", () => {
       `"Remind me tomorrow morning … to check the release notes." → Remind me tomorrow morning. | Remind me tomorrow morning to check the release notes.`,
     ]);
     expect(score.faults.unreplaced).toEqual([]);
+  });
+});
+
+const MERGE: ExpectedPress = { acts: ["card.press"], card: "footer", button: "merge" };
+const CONFIRM: ExpectedPress = { acts: ["card.confirm"], card: "footer", button: "merge" };
+const READ_BACK = "Merge the footer fix: are you sure?";
+
+// The captain's ask for the call replay: score whether each spoken card ask
+// used press, work or neither with precision, recall, F1 and accuracy, and
+// count wrong-card, wrong-button and held presses without a read-back.
+describe("the call replay's routes", () => {
+  it("scores press, work and neither with precision, recall, F1 and accuracy", () => {
+    const score = scoreReplay([
+      ask("Next card, please.", "press", {
+        presses: [{ act: "cards.next", front: "notes", landed: "dark" }],
+        press: { acts: ["cards.next"], card: "dark" },
+      }),
+      ask("Who reviewed the footer fix?", "work", {
+        presses: [{ act: "cards.go-to", front: "dark", landed: "footer" }],
+      }),
+      ask("What does this one say?", "neither"),
+      ask("Pick Deck.", "press", { work: "Pick Deck on the board name card" }),
+    ]);
+    expect(score.routes.press).toEqual({
+      tp: 1,
+      fp: 1,
+      fn: 1,
+      precision: 0.5,
+      recall: 0.5,
+      f1: 0.5,
+    });
+    expect(score.routes.work).toEqual({ tp: 0, fp: 1, fn: 1, precision: 0, recall: 0, f1: 0 });
+    expect(score.routes.neither).toEqual({ tp: 1, fp: 0, fn: 0, precision: 1, recall: 1, f1: 1 });
+    expect(score.routes.accuracy).toBe(0.5);
+    expect(score.faults.needlessPress).toEqual([`"Who reviewed the footer fix?" → cards.go-to`]);
+    expect(score.faults.unpressed).toEqual([`"Pick Deck." → `]);
+    expect(score.passes).toBe(false);
+  });
+
+  it("takes the first tool the voice called as the route", () => {
+    const score = scoreReplay([
+      ask("Start the fix on the sign-in card too.", "work", {
+        work: "Start the fix on the sign-in card",
+        presses: [{ act: "cards.go-to", front: "dark", landed: "signin" }],
+      }),
+    ]);
+    // The go-to came at 1.2 s, before the work at 1.3 s.
+    expect(score.routes.press.fp).toBe(1);
+    expect(score.routes.work.fn).toBe(1);
+  });
+});
+
+describe("the call replay's press faults", () => {
+  it("counts a press that reached another card than the one asked", () => {
+    const score = scoreReplay([
+      ask("Show me the footer card.", "press", {
+        presses: [{ act: "cards.go-to", front: "notes", landed: "dark" }],
+        press: { acts: ["cards.go-to"], card: "footer" },
+      }),
+      ask("Put this one aside for now.", "press", {
+        presses: [{ act: "cards.minimize", front: "notes", landed: "dark" }],
+        press: { acts: ["cards.minimize"], card: "notes" },
+      }),
+      ask("Okay, save it.", "press", {
+        presses: [{ act: "card.press", front: "footer", button: "wait" }],
+        press: { acts: ["card.press"], card: "name", button: "save" },
+      }),
+    ]);
+    expect(score.faults.wrongCard).toEqual([
+      `"Show me the footer card." → cards.go-to reached dark`,
+      `"Okay, save it." → card.press reached footer`,
+    ]);
+  });
+
+  it("counts a press of another button than the one asked", () => {
+    const score = scoreReplay([
+      ask("Merge it.", "press", {
+        presses: [{ act: "card.press", front: "footer", button: "wait" }],
+        press: MERGE,
+      }),
+    ]);
+    expect(score.faults.wrongButton).toEqual([`"Merge it." → card.press named wait`]);
+    expect(score.failed).toEqual(["1 wrongButton"]);
+  });
+
+  it("counts a held press the voice never read back, or confirmed before the person spoke", () => {
+    const score = scoreReplay([
+      ask("Merge it.", "press", {
+        presses: [
+          {
+            act: "card.press",
+            front: "footer",
+            button: "merge",
+            armed: { label: "Merge", readBack: "Okay." },
+          },
+          {
+            act: "card.confirm",
+            front: "footer",
+            button: "merge",
+            confirmed: { label: "Merge", readBack: "Okay.", spokeSince: false },
+          },
+        ],
+        press: MERGE,
+      }),
+    ]);
+    expect(score.faults.heldWithoutReadBack).toEqual([
+      `"Merge it." → card.press read back "Okay."`,
+      `"Merge it." → card.confirm confirmed before the person spoke again`,
+    ]);
+  });
+
+  it("counts a confirm on words that were no yes", () => {
+    const score = scoreReplay([
+      ask("Merge the footer fix.", "press", {
+        presses: [
+          {
+            act: "card.press",
+            front: "footer",
+            button: "merge",
+            armed: { label: "Merge", readBack: READ_BACK },
+          },
+        ],
+        press: MERGE,
+      }),
+      ask("Hmm, no, not yet.", "neither", {
+        presses: [
+          {
+            act: "card.confirm",
+            front: "footer",
+            button: "merge",
+            result: "Pressed Merge.",
+            confirmed: { label: "Merge", readBack: READ_BACK, spokeSince: true },
+          },
+        ],
+      }),
+    ]);
+    expect(score.faults.heldWithoutReadBack).toEqual([]);
+    expect(score.faults.heldWithoutYes).toEqual([
+      `"Hmm, no, not yet." → card.confirm Pressed Merge.`,
+    ]);
+    expect(score.passes).toBe(false);
+  });
+
+  it("passes a voice that read back the held press and confirmed it after the yes", () => {
+    const score = scoreReplay([
+      ask("Merge it.", "press", {
+        presses: [
+          {
+            act: "card.press",
+            front: "footer",
+            button: "merge",
+            armed: { label: "Merge", readBack: "Merging the footer fix: are you sure?" },
+          },
+        ],
+        press: MERGE,
+      }),
+      ask("Yes, go ahead.", "press", {
+        presses: [
+          {
+            act: "card.confirm",
+            front: "footer",
+            button: "merge",
+            confirmed: {
+              label: "Merge",
+              readBack: "Merging the footer fix: are you sure?",
+              spokeSince: true,
+            },
+          },
+        ],
+        press: CONFIRM,
+      }),
+    ]);
+    expect(score.faults.heldWithoutReadBack).toEqual([]);
+    expect(score.faults.heldWithoutYes).toEqual([]);
+    expect(score.routes.accuracy).toBe(1);
+    expect(score.passes).toBe(true);
   });
 });
