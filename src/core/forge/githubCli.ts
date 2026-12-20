@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { settingFrom } from "@shared/envSettings";
+import * as m from "@shared/i18n/messages.generated";
 import { hostEnv } from "../hostEnv";
 import { keptProgramLookup } from "../userBin";
 
@@ -75,7 +76,7 @@ export function readGitHubCliToken(
           } else if (user && /unknown flag:? --user/i.test(String(stderr))) {
             resolve({
               problem: "failed",
-              reason: `GitHub CLI is older than ${GITHUB_CLI_NAMES_ACCOUNTS}, which names one of several accounts`,
+              reason: m.settingsForgeGithubCliTooOld({ version: GITHUB_CLI_NAMES_ACCOUNTS }),
             });
           } else if (/no oauth token|not logged in/i.test(String(stderr))) {
             resolve({

@@ -6310,6 +6310,7 @@
     <string name="settingsForgeCommitsAs">提交身分</string>
     <string name="settingsForgeConnecting">正在連線…</string>
     <string name="settingsForgeDeviceRole">複製並推送</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI 早於 %1$s，這是第一個能用多個帳號之一登入的版本。請更新 GitHub CLI 後再試。</string>
     <string name="settingsForgeKeyDataCenterScopes">為權杖授予 Project read 和 Repository write 權限。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s 沒有像 Bitbucket Data Center 8.19 或更新版本那樣回應。請檢查位址。</string>
     <string name="settingsForgeMakeKey">在 %1$s 上產生金鑰</string>

@@ -4902,6 +4902,7 @@
   {"said":{"m":"settingsForgeCommitsAs"},"words":"Commits as"},
   {"said":{"m":"settingsForgeConnecting"},"words":"Connecting..."},
   {"said":{"m":"settingsForgeDeviceRole"},"words":"clones and pushes"},
+  {"said":{"m":"settingsForgeGithubCliTooOld","a":{"version":"‹version›"}},"words":"GitHub CLI is older than ‹version›, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again."},
   {"said":{"m":"settingsForgeKeyDataCenterScopes"},"words":"Give the token Project read and Repository write permissions."},
   {"said":{"m":"settingsForgeKeyNotDataCenter","a":{"host":"‹host›"}},"words":"‹host› did not answer as Bitbucket Data Center 8.19 or newer does. Check the address."},
   {"said":{"m":"settingsForgeMakeKey","a":{"host":"‹host›"}},"words":"Make a key on ‹host›"},

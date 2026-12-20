@@ -965,6 +965,7 @@
   "settingsForgeCommitsAs": "커밋 작성자",
   "settingsForgeConnecting": "연결 중...",
   "settingsForgeDeviceRole": "복제하고 푸시해요",
+  "settingsForgeGithubCliTooOld": "GitHub CLI가 {version}보다 오래된 버전이에요. 여러 계정 중 하나로 로그인할 수 있는 첫 버전이 {version}이에요. GitHub CLI를 업데이트한 다음 다시 시도하세요.",
   "settingsForgeKeyDataCenterScopes": "토큰에 Project read 및 Repository write 권한을 주세요.",
   "settingsForgeKeyNotDataCenter": "{host}이(가) Bitbucket Data Center 8.19 이상처럼 응답하지 않았어요. 주소를 확인하세요.",
   "settingsForgeMakeKey": "{host}에서 키 만들기",

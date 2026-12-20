@@ -6532,6 +6532,7 @@
     <string name="settingsForgeCommitsAs">Commits as</string>
     <string name="settingsForgeConnecting">Connecting...</string>
     <string name="settingsForgeDeviceRole">clones and pushes</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI is older than %1$s, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.</string>
     <string name="settingsForgeKeyDataCenterScopes">Give the token Project read and Repository write permissions.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.</string>
     <string name="settingsForgeMakeKey">Make a key on %1$s</string>

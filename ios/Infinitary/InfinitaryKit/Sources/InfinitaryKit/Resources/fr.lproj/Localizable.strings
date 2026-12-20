@@ -5641,6 +5641,7 @@
 "settingsForgeCommitsAs" = "Commits au nom de";
 "settingsForgeConnecting" = "Connexion...";
 "settingsForgeDeviceRole" = "clone et pousse";
+"settingsForgeGithubCliTooOld" = "GitHub CLI est antérieur à %1$@, la première version capable de se connecter avec l’un de plusieurs comptes. Mettez à jour GitHub CLI, puis réessayez.";
 "settingsForgeKeyDataCenterScopes" = "Donnez au jeton les autorisations Project read et Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ n’a pas répondu comme Bitbucket Data Center 8.19 ou plus récent. Vérifiez l’adresse.";
 "settingsForgeMakeKey" = "Créer une clé sur %1$@";

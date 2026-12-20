@@ -995,6 +995,7 @@
   "settingsForgeCommitsAs": "Commits como",
   "settingsForgeConnecting": "Conectando...",
   "settingsForgeDeviceRole": "clona e faz push",
+  "settingsForgeGithubCliTooOld": "O GitHub CLI é anterior à {version}, a primeira versão que consegue entrar com uma de várias contas. Atualize o GitHub CLI e tente de novo.",
   "settingsForgeKeyDataCenterScopes": "Dê ao token as permissões Project read e Repository write.",
   "settingsForgeKeyNotDataCenter": "{host} não respondeu como o Bitbucket Data Center 8.19 ou mais recente. Confira o endereço.",
   "settingsForgeMakeKey": "Criar uma chave no {host}",

@@ -1040,6 +1040,7 @@
   "settingsForgeCommitsAs": "يودِع باسم",
   "settingsForgeConnecting": "جارٍ الاتصال...",
   "settingsForgeDeviceRole": "يستنسخ ويدفع",
+  "settingsForgeGithubCliTooOld": "إصدار GitHub CLI أقدم من {version}، وهو أول إصدار يمكنه تسجيل الدخول بحساب واحد من عدة حسابات. حدّث GitHub CLI ثم حاول مجددًا.",
   "settingsForgeKeyDataCenterScopes": "امنح الرمز صلاحيتي Project read وRepository write.",
   "settingsForgeKeyNotDataCenter": "لم يستجب {host} كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.",
   "settingsForgeMakeKey": "إنشاء مفتاح على {host}",

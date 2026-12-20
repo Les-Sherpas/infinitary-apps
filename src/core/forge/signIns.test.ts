@@ -1418,7 +1418,8 @@ describe("a sign-in through GitHub CLI", () => {
       });
       expect(await readGitHubCliToken(old, "github.com", env, "octo-work")).toEqual({
         problem: "failed",
-        reason: "GitHub CLI is older than 2.40, which names one of several accounts",
+        reason:
+          "GitHub CLI is older than 2.40, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.",
       });
     });
   });

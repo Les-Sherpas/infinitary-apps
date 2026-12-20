@@ -965,6 +965,7 @@
   "settingsForgeCommitsAs": "コミットの作成者",
   "settingsForgeConnecting": "接続中...",
   "settingsForgeDeviceRole": "クローンしてプッシュ",
+  "settingsForgeGithubCliTooOld": "GitHub CLI が {version} より古いバージョンです。複数のアカウントのうち 1 つでサインインできるのは {version} 以降です。GitHub CLI を更新してから、もう一度お試しください。",
   "settingsForgeKeyDataCenterScopes": "トークンに Project read と Repository write の権限を付与します。",
   "settingsForgeKeyNotDataCenter": "{host} は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。",
   "settingsForgeMakeKey": "{host} でキーを作成",

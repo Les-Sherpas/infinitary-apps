@@ -5641,6 +5641,7 @@
 "settingsForgeCommitsAs" = "Автор коммитов";
 "settingsForgeConnecting" = "Подключение…";
 "settingsForgeDeviceRole" = "клонирует и отправляет";
+"settingsForgeGithubCliTooOld" = "GitHub CLI старше версии %1$@, первой, которая умеет входить в один из нескольких аккаунтов. Обновите GitHub CLI и попробуйте снова.";
 "settingsForgeKeyDataCenterScopes" = "Дайте токену права «Project read» и «Repository write».";
 "settingsForgeKeyNotDataCenter" = "Сервер %1$@ ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.";
 "settingsForgeMakeKey" = "Создать ключ на %1$@";

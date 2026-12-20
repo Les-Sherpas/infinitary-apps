@@ -6976,6 +6976,7 @@
     <string name="settingsForgeCommitsAs">Автор коммитов</string>
     <string name="settingsForgeConnecting">Подключение…</string>
     <string name="settingsForgeDeviceRole">клонирует и отправляет</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI старше версии %1$s, первой, которая умеет входить в один из нескольких аккаунтов. Обновите GitHub CLI и попробуйте снова.</string>
     <string name="settingsForgeKeyDataCenterScopes">Дайте токену права «Project read» и «Repository write».</string>
     <string name="settingsForgeKeyNotDataCenter">Сервер %1$s ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.</string>
     <string name="settingsForgeMakeKey">Создать ключ на %1$s</string>

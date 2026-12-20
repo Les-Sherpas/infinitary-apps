@@ -7420,6 +7420,7 @@
     <string name="settingsForgeCommitsAs">يودِع باسم</string>
     <string name="settingsForgeConnecting">جارٍ الاتصال...</string>
     <string name="settingsForgeDeviceRole">يستنسخ ويدفع</string>
+    <string name="settingsForgeGithubCliTooOld">إصدار GitHub CLI أقدم من %1$s، وهو أول إصدار يمكنه تسجيل الدخول بحساب واحد من عدة حسابات. حدّث GitHub CLI ثم حاول مجددًا.</string>
     <string name="settingsForgeKeyDataCenterScopes">امنح الرمز صلاحيتي Project read وRepository write.</string>
     <string name="settingsForgeKeyNotDataCenter">لم يستجب %1$s كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.</string>
     <string name="settingsForgeMakeKey">إنشاء مفتاح على %1$s</string>

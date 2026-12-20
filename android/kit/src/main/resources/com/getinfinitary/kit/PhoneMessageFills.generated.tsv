@@ -5862,6 +5862,7 @@ settingsForgeCommitUnreadable
 settingsForgeCommitsAs		
 settingsForgeConnecting		
 settingsForgeDeviceRole		
+settingsForgeGithubCliTooOld	version	
 settingsForgeKeyDataCenterScopes		
 settingsForgeKeyNotDataCenter	host	
 settingsForgeMakeKey	host	

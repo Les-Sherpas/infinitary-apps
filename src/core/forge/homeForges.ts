@@ -491,7 +491,13 @@ export function startHomeForges(options: {
           supervisor.cards.hostCards.clearAuthDecisionCard(
             forgeSignInCardId(accountWaitTarget(forgeHost, user)),
           );
-        void supervisor.resumeForgeSignInTasks(forgeHost, user);
+        void supervisor
+          .resumeForgeSignInTasks(forgeHost)
+          .then(() =>
+            user
+              ? supervisor.resumeForgeSignInTasks(accountWaitTarget(forgeHost, user))
+              : undefined,
+          );
         void (async () => {
           const resumedSetups = (await resumeProjectSetups?.(forgeHost)) ?? 0;
           supervisor.finishCardForgeSignIn(forgeHost, forgeName, {

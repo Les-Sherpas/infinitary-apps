@@ -114,11 +114,7 @@ export type PlacedCopiesOptions = {
   /** A paired computer's name, as Devices lists it. */
   deviceName: (deviceId: string) => string;
   projectName: (repoId: string) => string | undefined;
-  /**
-   * The host's number for the code-host account a project records
-   * (docs/forge.md, "Several accounts on one host"); absent while its host
-   * held one account.
-   */
+  /** The code-host account a project records by its number (docs/forge.md, "Several accounts on one host"). */
   projectAccount?: (repoId: string) => string | undefined;
   broadcastEvent: (event: FmEvent) => void;
   now: () => number;
@@ -382,11 +378,7 @@ export class PlacedCopies {
     return listsChange(this.options.devices.version(deviceId)?.changes, FOLLOWS_PROJECT_ADDRESS);
   }
 
-  /**
-   * The account a project records, to send with its working copy; a
-   * computer from before several accounts cannot use it, so the task waits
-   * for that computer's update rather than run with another account there.
-   */
+  /** A project's account for its working copy: an older computer is waited for, never run with another account. */
   private accountFor(deviceId: string, repoId: string): string | undefined {
     const account = this.options.projectAccount?.(repoId);
     if (account && !listsChange(this.options.devices.version(deviceId)?.changes, FORGE_ACCOUNTS))

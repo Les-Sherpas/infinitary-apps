@@ -6754,6 +6754,7 @@
     <string name="settingsForgeCommitsAs">Confirma como</string>
     <string name="settingsForgeConnecting">Conectando...</string>
     <string name="settingsForgeDeviceRole">clona e inserta</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI es anterior a %1$s, la primera versión que puede iniciar sesión con una de varias cuentas. Actualiza GitHub CLI y vuelve a intentarlo.</string>
     <string name="settingsForgeKeyDataCenterScopes">Dale al token los permisos Project read y Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s no respondió como Bitbucket Data Center 8.19 o posterior. Revisa la dirección.</string>
     <string name="settingsForgeMakeKey">Crear una clave en %1$s</string>

@@ -5868,6 +5868,7 @@ object PhoneMessages {
     fun `settingsForgeCommitsAs`(): String = PhoneWords.format("settingsForgeCommitsAs", listOf())
     fun `settingsForgeConnecting`(): String = PhoneWords.format("settingsForgeConnecting", listOf())
     fun `settingsForgeDeviceRole`(): String = PhoneWords.format("settingsForgeDeviceRole", listOf())
+    fun `settingsForgeGithubCliTooOld`(`version`: String): String = PhoneWords.format("settingsForgeGithubCliTooOld", listOf(`version`))
     fun `settingsForgeKeyDataCenterScopes`(): String = PhoneWords.format("settingsForgeKeyDataCenterScopes", listOf())
     fun `settingsForgeKeyNotDataCenter`(`host`: String): String = PhoneWords.format("settingsForgeKeyNotDataCenter", listOf(`host`))
     fun `settingsForgeMakeKey`(`host`: String): String = PhoneWords.format("settingsForgeMakeKey", listOf(`host`))

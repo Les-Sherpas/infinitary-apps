@@ -965,6 +965,7 @@
   "settingsForgeCommitsAs": "Commit với tên",
   "settingsForgeConnecting": "Đang kết nối…",
   "settingsForgeDeviceRole": "clone và đẩy lên",
+  "settingsForgeGithubCliTooOld": "GitHub CLI cũ hơn {version}, phiên bản đầu tiên có thể đăng nhập bằng một trong nhiều tài khoản. Hãy cập nhật GitHub CLI rồi thử lại.",
   "settingsForgeKeyDataCenterScopes": "Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.",
   "settingsForgeKeyNotDataCenter": "{host} không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.",
   "settingsForgeMakeKey": "Tạo khóa trên {host}",

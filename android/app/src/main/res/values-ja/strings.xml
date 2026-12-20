@@ -6310,6 +6310,7 @@
     <string name="settingsForgeCommitsAs">コミットの作成者</string>
     <string name="settingsForgeConnecting">接続中...</string>
     <string name="settingsForgeDeviceRole">クローンしてプッシュ</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI が %1$s より古いバージョンです。複数のアカウントのうち 1 つでサインインできるのは %1$s 以降です。GitHub CLI を更新してから、もう一度お試しください。</string>
     <string name="settingsForgeKeyDataCenterScopes">トークンに Project read と Repository write の権限を付与します。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。</string>
     <string name="settingsForgeMakeKey">%1$s でキーを作成</string>

@@ -965,6 +965,7 @@
   "settingsForgeCommitsAs": "提交身分",
   "settingsForgeConnecting": "正在連線…",
   "settingsForgeDeviceRole": "複製並推送",
+  "settingsForgeGithubCliTooOld": "GitHub CLI 早於 {version}，這是第一個能用多個帳號之一登入的版本。請更新 GitHub CLI 後再試。",
   "settingsForgeKeyDataCenterScopes": "為權杖授予 Project read 和 Repository write 權限。",
   "settingsForgeKeyNotDataCenter": "{host} 沒有像 Bitbucket Data Center 8.19 或更新版本那樣回應。請檢查位址。",
   "settingsForgeMakeKey": "在 {host} 上產生金鑰",

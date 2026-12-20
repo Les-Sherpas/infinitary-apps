@@ -6310,6 +6310,7 @@
     <string name="settingsForgeCommitsAs">Commit với tên</string>
     <string name="settingsForgeConnecting">Đang kết nối…</string>
     <string name="settingsForgeDeviceRole">clone và đẩy lên</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI cũ hơn %1$s, phiên bản đầu tiên có thể đăng nhập bằng một trong nhiều tài khoản. Hãy cập nhật GitHub CLI rồi thử lại.</string>
     <string name="settingsForgeKeyDataCenterScopes">Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.</string>
     <string name="settingsForgeMakeKey">Tạo khóa trên %1$s</string>

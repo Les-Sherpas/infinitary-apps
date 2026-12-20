@@ -30,7 +30,21 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
+import { forgeGitHosts, forgeKnownHosts } from "./forgeHostsOnFile";
 import { GITHUB_CLI_KEPT_MS, type GitHubCli, type GitHubCliToken } from "./githubCli";
+import {
+  answerOf,
+  intoOf,
+  isoOf,
+  KEY,
+  keptName,
+  keptReading,
+  keptReason,
+  lifetimeOf,
+  messageOf,
+  serverOf,
+  whoAmI,
+} from "./signInReadings";
 import {
   commitIdentityRevision,
   type ForgeSignInRecord,
@@ -48,6 +62,7 @@ import {
   leavingValues,
 } from "./signInValues";
 
+export { forgeFiledHosts, forgeGitHosts, forgeKnownHosts } from "./forgeHostsOnFile";
 export {
   commitIdentityRevision,
   FORGETTING_FILE,
@@ -1826,164 +1841,9 @@ export class ForgeSignIns {
   }
 }
 
-/** A kept value's name, by which one list entry is told from another. */
-function keptName(kept: KeptSignIn): string {
-  return "secret" in kept ? `secret:${kept.secret}` : `sealed:${kept.sealed}`;
-}
-
-/**
- * Where a renewal keeps its new value: under the Secrets entry the file
- * names, even while a seal that a cut-short move left still names the
- * value, so one sign-in never forks into two entries.
- */
-function intoOf(record: ForgeSignInRecord, kept: KeptSignIn): KeptSignIn {
-  return record.secret ? { secret: record.secret } : kept;
-}
-
-function keptReason(problem: "unavailable" | "absent"): string {
-  return problem === "absent"
-    ? "its kept sign-in cannot be opened on this computer"
-    : "its kept sign-in could not be read now";
-}
-
-/** A kept sign-in that could not be read, as the health read takes it. */
-function keptReading(problem: "unavailable" | "absent"): ForgeWhoAmI {
-  return problem === "absent"
-    ? { state: "rejected" }
-    : { state: "unavailable", reason: keptReason(problem) };
-}
-
-function serverOf(provider: ForgeSignInProvider | undefined): { server?: ForgeServerView } {
-  return provider?.server ? { server: provider.server } : {};
-}
-
-/** A key a host issues: letters, digits, underscores, dashes and dots, nothing else. */
-const KEY = /^[A-Za-z0-9_.-]{20,1024}$/;
-
-function whoAmI(provider: ForgeSignInProvider, token: string): Promise<ForgeWhoAmI> {
-  return provider
-    .whoAmI(token)
-    .catch((caught): ForgeWhoAmI => ({ state: "unavailable", reason: messageOf(caught) }));
-}
-
-function lifetimeOf(
-  issued: Pick<ForgeIssued, "refreshToken" | "expiresInS" | "refreshExpiresInS">,
-  at: number,
-): Pick<ForgeSignInRecord, "refreshToken" | "expiresAt" | "refreshExpiresAt"> {
-  return {
-    ...(issued.refreshToken ? { refreshToken: issued.refreshToken } : {}),
-    ...(issued.expiresInS !== undefined ? { expiresAt: at + issued.expiresInS * 1000 } : {}),
-    ...(issued.refreshExpiresInS !== undefined
-      ? { refreshExpiresAt: at + issued.refreshExpiresInS * 1000 }
-      : {}),
-  };
-}
-
 function renewalNote(renewal: Renewal | undefined): string {
   if (!renewal || renewal.outcome === "superseded") return "";
   if (renewal.outcome === "renewed") return ", after a renewal";
   if (renewal.outcome === "refused") return `, the renewal was refused (${renewal.reason})`;
   return `, the renewal could not be asked (${renewal.reason})`;
-}
-
-function answerOf(reading: ForgeWhoAmI): string {
-  if (reading.state === "unavailable") {
-    const { reason, status } = reading;
-    return status === undefined || reason.startsWith(String(status))
-      ? reason
-      : `${status}, ${reason}`;
-  }
-  return reading.status === undefined ? "no status" : `answered ${reading.status}`;
-}
-
-/** A moment as the health log dates it; a stored time too far out to date is written as it is. */
-function isoOf(ms: number): string {
-  const at = new Date(ms);
-  return Number.isNaN(at.getTime()) ? String(ms) : at.toISOString();
-}
-
-function messageOf(caught: unknown): string {
-  return caught instanceof Error ? caught.message : String(caught);
-}
-
-type ForgeHostSources = {
-  store: ForgeSignInStore;
-  providers: readonly Pick<ForgeSignInProvider, "host">[];
-  servers?: readonly Pick<ForgeServer, "kind" | "hosts">[] | undefined;
-  projectHosts?: (() => readonly KnownForgeHost[]) | undefined;
-};
-
-/**
- * The hosts on the person's own server a store's owner knows, each with
- * its kind (`ForgeSignIns.knownHosts`): each public host a kind of server
- * names, every one with a sign-in on file, and every one the person's
- * projects live on; a kind of server not offered is not known. The home
- * and a computer that runs work read the same rule over their own stores.
- */
-export function forgeKnownHosts(sources: ForgeHostSources): KnownForgeHost[] {
-  const offered = new Set(sources.providers.map((provider) => provider.host));
-  const serverFor = (kind: string) => sources.servers?.some((server) => server.kind === kind);
-  const known = new Map<string, ForgeKind>();
-  for (const server of sources.servers ?? []) {
-    for (const host of server.hosts ?? []) known.set(host, server.kind as ForgeKind);
-  }
-  // A host's accounts are one host: its first readable record names its kind.
-  const filed = new Set<string>();
-  for (const key of sources.store.keys()) {
-    const host = hostOfSignInKey(key);
-    if (offered.has(host) || filed.has(host)) continue;
-    const record = sources.store.read(key);
-    if (
-      record === "unreadable" &&
-      sources.store.keys().some((other) => other !== key && hostOfSignInKey(other) === host)
-    )
-      continue;
-    filed.add(host);
-    // A sign-in on file that names no kind is GitHub's, the one kind that ever wrote one.
-    const kind = (record && record !== "unreadable" ? record.kind : undefined) ?? "github";
-    if (serverFor(kind)) known.set(host, kind);
-  }
-  for (const entry of sources.projectHosts?.() ?? []) {
-    if (offered.has(entry.host) || known.has(entry.host) || !isForgeHostName(entry.host)) continue;
-    if (isPublicForgeHost(entry.host) || !serverFor(entry.kind)) continue;
-    known.set(entry.host, entry.kind);
-  }
-  return [...known]
-    .map(([host, kind]) => ({ host, kind }))
-    .sort((a, b) => a.host.localeCompare(b.host));
-}
-
-/** The known hosts a store holds a readable sign-in for, any account's, read the same way at home and on a computer. */
-export function forgeFiledHosts(sources: ForgeHostSources): string[] {
-  const readable = new Set(
-    sources.store
-      .keys()
-      .filter((key) => {
-        const record = sources.store.read(key);
-        return record !== undefined && record !== "unreadable";
-      })
-      .map(hostOfSignInKey),
-  );
-  return forgeKnownHosts(sources)
-    .map(({ host }) => host)
-    .filter((host) => readable.has(host));
-}
-
-/**
- * The hosts git answers with a computer's own sign-in alone
- * (`ForgeSignIns.gitHosts`), on every computer: each host that offers the
- * code, each host with a sign-in on file, and with `servers` each host of a
- * server the app offers a sign-in to. A computer that runs work leaves the
- * last out: under a home too old to offer that server's sign-in, a project
- * there still clones with the computer's own git login.
- */
-export function forgeGitHosts(sources: ForgeHostSources, options: { servers: boolean }): string[] {
-  const filed = forgeFiledHosts(sources);
-  return [
-    ...new Set([
-      ...sources.providers.map((provider) => provider.host),
-      ...(options.servers ? (sources.servers ?? []).flatMap((server) => server.hosts ?? []) : []),
-      ...filed,
-    ]),
-  ];
 }
