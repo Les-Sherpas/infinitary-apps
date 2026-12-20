@@ -281,7 +281,9 @@ export class IdleLadder {
   private readonly accountHolds: AccountHolds;
 
   constructor(private readonly host: IdleLadderHost) {
-    this.nextMove = new NextMove(host, STALL_WAKE_MS);
+    this.nextMove = new NextMove(host, STALL_WAKE_MS, (taskId, now) =>
+      this.jobInBound(taskId, now),
+    );
     this.steers = new DependencySteers(host, (record) => this.liveWaits(record));
     this.accountHolds = new AccountHolds(host);
   }
