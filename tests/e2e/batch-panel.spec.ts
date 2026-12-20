@@ -1564,9 +1564,13 @@ test("a stacked change whose base task is out of line reads as waiting for that 
     }
     await panelHeaderButton(page, PANEL, "open").click();
     const details = shownPanelCardBody(page, PANEL, "details");
-    await expect(
-      details.locator("[data-batches-details-line] li").filter({ hasText: keys.units ?? "" }),
-    ).toContainText(words.batchesPanelWaitsBase({ key: dates }), { timeout: 30_000 });
+    const units = details
+      .locator('[data-batches-details-line] tr[data-batches-details-state="waits-for"]')
+      .filter({ hasText: keys.units ?? "" });
+    await expect(units).toContainText(words.batchesPanelChangeWaitsFor({ key: dates }), {
+      timeout: 30_000,
+    });
+    await expect(units).toContainText(words.batchesPanelJoinsChecked());
     if (evidence)
       await regionShot(
         details.locator("[data-batches-details-line]"),
