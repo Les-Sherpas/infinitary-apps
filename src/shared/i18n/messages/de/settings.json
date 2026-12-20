@@ -152,7 +152,7 @@
   "settingsAutomationInsertTimeZone": "Zeitzone",
   "settingsAutomationKeptCheck": "Prüfen",
   "settingsAutomationKeptCheckUnfinished": "Die Prüfung wurde nicht fertig · {time}",
-  "settingsAutomationKeptDescription": "Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.",
+  "settingsAutomationKeptDescription": "Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die weiterlaufen, wenn ihre Aufgabe endet oder auf einen anderen Computer wechselt. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.",
   "settingsAutomationKeptForget": "Vergessen (läuft auf {computer} eventuell weiter)",
   "settingsAutomationKeptFrom": "{computer} · {account} · eingerichtet von {key}",
   "settingsAutomationKeptList": "Weiterlaufende Jobs",

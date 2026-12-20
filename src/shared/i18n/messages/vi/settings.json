@@ -150,7 +150,7 @@
   "settingsAutomationInsertTimeZone": "Múi giờ",
   "settingsAutomationKeptCheck": "Kiểm tra",
   "settingsAutomationKeptCheckUnfinished": "Kiểm tra chưa hoàn tất · {time}",
-  "settingsAutomationKeptDescription": "Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.",
+  "settingsAutomationKeptDescription": "Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại hoặc chuyển sang máy tính khác. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.",
   "settingsAutomationKeptForget": "Quên (công việc vẫn có thể đang chạy trên {computer})",
   "settingsAutomationKeptFrom": "{computer} · {account} · do {key} thiết lập",
   "settingsAutomationKeptList": "Các công việc vẫn đang chạy",

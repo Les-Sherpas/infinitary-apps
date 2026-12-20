@@ -163,7 +163,7 @@ Elas são conselhos, nunca instruções.
 
 ## Continua rodando {#kept-running}
 
-Embaixo da lista, **Continua rodando** mostra trabalhos que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa deles foi encerrada.
+Embaixo da lista, **Continua rodando** mostra trabalhos que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa deles foi encerrada ou foi para outro computador.
 **Verificar** confere se um trabalho ainda roda, e **Remover** o tira dali.
 
 ## O painel Automação {#the-automation-panel}
