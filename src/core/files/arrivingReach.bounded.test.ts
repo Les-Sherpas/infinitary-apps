@@ -15,8 +15,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 // Two real moves, each with git and SQLite backups, then every file they left
-// asked of four readers: five times its fastest measured run, rounded up.
-vi.setConfig({ testTimeout: 20_000 });
+// asked of four readers (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 10_000 });
 
 /**
  * INF-15966: a move copies the first mate's record into the destination
@@ -33,7 +33,10 @@ vi.setConfig({ testTimeout: 20_000 });
  * of its own; after each, every file of a record under `home-arriving/` is
  * asked of every reader that computer has - its work run's reach, its own
  * first mate's, and a card's files check beside each - named as it is and
- * through a link, by reaches that looked before either move was made.
+ * through a link, by reaches that looked before either move was made; and
+ * every other file the old home holds is asked at its place in each record,
+ * where the move carried nothing, of the two reaches by its name, which
+ * refuse a place of sign-ins before anything is there to read.
  */
 
 function writeJson(path: string, value: unknown): void {
@@ -146,62 +149,87 @@ describe("the files command beside a first mate moving here", () => {
     const ownFirstMate = reachOf(homePlaces, to.homeDir);
     await workRun.answer("inf:files:list", [{ path: workDir }]);
     await ownFirstMate.answer("inf:files:list", [{ path: workDir }]);
-    const readers: [string, (path: string) => Promise<boolean>][] = [
+    type Reader = [string, (path: string) => Promise<boolean>];
+    const reaches: Reader[] = [
       ["the work run's reach", (path) => refused(workRun, path)],
       ["its own first mate's reach", (path) => refused(ownFirstMate, path)],
+    ];
+    // A card's files take only a file that is there.
+    const cardFiles: Reader[] = [
       ["a card's files from the work run", (path) => isProtectedFile(path, workPlaces)],
       ["a card's files from its own first mate", (path) => isProtectedFile(path, homePlaces)],
     ];
 
-    /** Each record file under `home-arriving/` a reader answers otherwise than the app data folder does. */
+    /** Each path in a record under `home-arriving/` a reader answers otherwise than the app data folder does. */
     const look = async () => {
       const mismatched: string[] = [];
       const refusedThere = new Set<string>();
+      const refusedByName = new Set<string>();
+      const homeFiles = filesUnder(old.userData).map((path) => relative(old.userData, path));
       for (const move of readdirSync(arriving)) {
         const files = join(arriving, move, ARRIVING_FILES);
-        for (const path of filesUnder(files)) {
-          const record = relative(files, path).split(sep);
-          const wanted = await refused(there, join(old.userData, ...record));
-          if (wanted) refusedThere.add(record.join("/"));
-          for (const named of [path, join(link, relative(arriving, path))])
-            for (const [reader, refuses] of readers)
-              if ((await refuses(named)) !== wanted)
-                mismatched.push(`${reader} ${wanted ? "copies" : "refuses"} ${named}`);
+        const held = new Set(filesUnder(files).map((path) => relative(files, path)));
+        for (const record of new Set([...held, ...homeFiles])) {
+          const wanted = await refused(there, join(old.userData, record));
+          const path = join(files, record);
+          if (held.has(record)) {
+            if (wanted) refusedThere.add(record.split(sep).join("/"));
+            for (const named of [path, join(link, relative(arriving, path))])
+              for (const [reader, refuses] of [...reaches, ...cardFiles])
+                if ((await refuses(named)) !== wanted)
+                  mismatched.push(`${reader} ${wanted ? "copies" : "refuses"} ${named}`);
+          } else {
+            if (wanted) refusedByName.add(record.split(sep).join("/"));
+            for (const [reader, refuses] of reaches)
+              if ((await refuses(path)) !== wanted)
+                mismatched.push(`${reader} ${wanted ? "lets through" : "refuses"} ${path}`);
+          }
         }
       }
-      return { mismatched, refusedThere: [...refusedThere].sort() };
+      return {
+        mismatched,
+        refusedThere: [...refusedThere].sort(),
+        refusedByName: [...refusedByName].sort(),
+      };
     };
+    // What a move leaves of the places refused in an app data folder: the
+    // places it carries (`RECORD_ROOTS`), and those it never does, empty.
+    const refusedThere = [
+      "devices/devices.json",
+      "devices/home-cert.pem",
+      "devices/home-key.pem",
+      "integrations/google.json",
+      "integrations/mcp.json",
+      "integrations/secrets/google/secrets.json",
+    ];
+    const refusedByName = [
+      "accounts/registry.json",
+      "auth/claude.json",
+      "decisions/kept.json",
+      "forges/github.com/sign-in.json",
+      "joined/home.json",
+      `${PHONE_DOOR_FOLDER}/door.json`,
+      "pi-agent/auth.json",
+      "sign-in/ssh-key/id_ed25519",
+      "task-channel/key.json",
+      "web-sign-ins/docs.example.com.json",
+    ].sort();
 
     await failedBeforeStop(old, to);
     const [first] = readdirSync(arriving);
-    expect(await look()).toEqual({
-      mismatched: [],
-      // What a move carries of the places refused in an app data folder (`RECORD_ROOTS`).
-      refusedThere: [
-        "devices/devices.json",
-        "devices/home-cert.pem",
-        "devices/home-key.pem",
-        "integrations/google.json",
-        "integrations/mcp.json",
-        "integrations/secrets/google/secrets.json",
-      ],
-    });
+    expect(await look()).toEqual({ mismatched: [], refusedThere, refusedByName });
 
-    // The next move takes what the first left into its own folder, made after every reader looked.
+    // The next move takes what the first left into its own folder, made after
+    // every reader looked; the first move's folder keeps none of the sign-ins
+    // and keys, so there each is asked by its name.
     await failedBeforeStop(old, to);
     const second = readdirSync(arriving).find((name) => name !== first) as string;
     const secondFiles = join(arriving, second, ARRIVING_FILES);
     expect(filesUnder(secondFiles)).toContain(join(secondFiles, "devices", "home-key.pem"));
     expect(await look()).toEqual({
       mismatched: [],
-      refusedThere: [
-        "devices/devices.json",
-        "devices/home-cert.pem",
-        "devices/home-key.pem",
-        "integrations/google.json",
-        "integrations/mcp.json",
-        "integrations/secrets/google/secrets.json",
-      ],
+      refusedThere,
+      refusedByName: [...refusedByName, ...refusedThere].sort(),
     });
     // The record's other files still copy there, as they do in the app data folder.
     for (const path of [
