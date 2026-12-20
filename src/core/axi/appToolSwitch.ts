@@ -19,14 +19,16 @@ import type { AppToolWordsMode } from "./appToolWords";
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build
  * reads the release setting. Every alpha setting is on (INF-9584 part 9,
- * `switch-on`). Release builds serve commands to Claude and Antigravity
- * crewmates: on the second alpha day Claude crewmates passed every bar the
- * evaluation rules set against the tools week and Pi missed four (INF-14533,
- * `claude-release`); Antigravity crewmates passed 18 of 18 runs on commands,
- * as on tools, at 31% fewer input tokens a request, and on tools a project
- * with many skills overflows Antigravity's tool budget (INF-15568). The first
- * mate stays off in release builds by the captain's seat answer (INF-9709,
- * `first-mate-stays`).
+ * `switch-on`). Release builds serve commands to every crewmate: on the
+ * second alpha day Claude crewmates passed every bar the evaluation rules set
+ * against the tools week (INF-14533, `claude-release`); Antigravity crewmates
+ * passed 18 of 18 runs on commands, as on tools, at 31% fewer input tokens a
+ * request, and on tools a project with many skills overflows Antigravity's
+ * tool budget (INF-15568); Pi crewmates passed four of the six bars on a day
+ * of alpha work and missed refused reports and cards and input per build
+ * call, neither from the commands themselves, and the captain chose release
+ * (INF-15109, `release`). The first mate stays off in release builds by the
+ * captain's seat answer (INF-9709, `first-mate-stays`).
  */
 
 /** The runtimes a crewmate or the first mate runs on, each with its own switch. */
@@ -42,7 +44,7 @@ export type AppToolSwitch = Readonly<
 export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitch>> = {
   crewmate: {
     claude: { alpha: true, release: true },
-    pi: { alpha: true, release: false },
+    pi: { alpha: true, release: true },
     antigravity: { alpha: true, release: true },
   },
   firstmate: {
@@ -56,8 +58,8 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
  * `INFINITARY_APP_TOOL_COMMANDS`: a test or evaluation run turns commands on
  * whatever the build, for `all` runtimes or a comma-separated list of them
  * (`claude,pi`); `none` serves every runtime tools, for an evaluation's tools
- * arm and a journey's hermetic start, since a release build serves Claude
- * and Antigravity crewmates commands. Any other word changes nothing.
+ * arm and a journey's hermetic start, since a release build serves every
+ * crewmate commands. Any other word changes nothing.
  */
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
