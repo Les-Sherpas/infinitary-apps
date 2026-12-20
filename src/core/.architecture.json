@@ -2789,6 +2789,11 @@
     },
     {
       "from": "homeMove",
+      "to": "forge",
+      "why": "seals the code-host sign-ins Secrets keep before the record leaves"
+    },
+    {
+      "from": "homeMove",
       "to": "storage",
       "why": "opens the record it hands over"
     },

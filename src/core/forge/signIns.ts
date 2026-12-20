@@ -32,7 +32,12 @@ import {
   renews,
   sameLasting,
 } from "./signInStore";
-import type { ForgeSignInValues, KeptAnswer, KeptSignIn } from "./signInValues";
+import {
+  type ForgeSignInValues,
+  type KeptAnswer,
+  type KeptSignIn,
+  leavingValues,
+} from "./signInValues";
 
 export {
   commitIdentityRevision,
@@ -509,6 +514,81 @@ export class ForgeSignIns {
     if (!this.values) return;
     await this.forgetLeft();
     await Promise.all(this.signedInHosts().map((host) => this.moveHost(host)));
+  }
+
+  /**
+   * Before a first mate moves away from this computer (docs/forge.md,
+   * "Where a sign-in is kept"): each sign-in kept in Secrets is sealed into
+   * its file under `sealed`, this computer's own sealing key its work half
+   * opens after the move, and its entry is forgotten, so the record carries
+   * none to the new home. A sign-in whose value cannot be read or sealed now
+   * stays as it was. From here on this run seals what it renews and takes
+   * no seal back into Secrets; a move that fails starts the app again, and
+   * that start's move takes them back. Never rejects.
+   */
+  async sealForLeaving(sealed: ForgeSignInValues): Promise<void> {
+    const home = this.values;
+    if (home?.kind !== "secret" || sealed.kind !== "sealed") return;
+    // Entries a sign-out could not forget would otherwise cross with the record too.
+    await this.forgetLeft();
+    this.values = leavingValues(home, sealed);
+    await Promise.all(this.signedInHosts().map((host) => this.sealHost(host, home, sealed)));
+  }
+
+  /** One host's seal, after any move or seal of it already running; renewals asked meanwhile wait for it. */
+  private sealHost(host: string, home: ForgeSignInValues, sealed: ForgeSignInValues) {
+    const before = this.moving.get(host) ?? Promise.resolve();
+    const seal: Promise<void> = before
+      .then(() => this.runSeal(host, home, sealed))
+      .catch((caught) =>
+        // i18n-exempt: a line for the console log, never shown to a person
+        this.log(`could not seal the sign-in for ${host}: ${messageOf(caught)}`),
+      )
+      .finally(() => {
+        if (this.moving.get(host) === seal) this.moving.delete(host);
+      });
+    this.moving.set(host, seal);
+    return seal;
+  }
+
+  private async runSeal(host: string, home: ForgeSignInValues, sealed: ForgeSignInValues) {
+    // A renewal already running keeps its new value in the entry before it is read.
+    await this.renewing.get(host);
+    const record = this.usable(host);
+    const kept = record ? keptOf(record) : undefined;
+    if (!record || !kept || !("secret" in kept)) return;
+    const name = this.provider(host)?.name ?? host;
+    const opened = await home
+      .use({ host, name, kept, use: "read", work: async (value) => value })
+      .catch((): KeptAnswer<string> => ({ problem: "unavailable" }));
+    const stored =
+      "value" in opened
+        ? await sealed.keep(opened.value, this.labelOf(host, record)).catch(() => undefined)
+        : undefined;
+    if (!stored) {
+      // i18n-exempt: a line of the health log, never shown to a person
+      const why = "value" in opened ? "no sealing key here" : keptReason(opened.problem);
+      // i18n-exempt: a line of the health log, never shown to a person
+      this.write(`${isoOf(this.now())} ${host} sign-in not sealed: ${why}`);
+      return;
+    }
+    const now = this.usable(host);
+    if (!now || !sameLasting(now, record)) return;
+    // The seal is written while the file still names the entry, so a start here after a cut
+    // before the forget takes the seal back under the same reference, not a second entry.
+    const both: ForgeSignInRecord = { ...now, ...stored };
+    this.options.store.write(host, both);
+    const held = this.heldFor(host, record);
+    if (held) this.held.set(host, { ...held, from: keptKey(both) });
+    const forgotten = await home.forget(kept).catch(() => false);
+    // One Secrets cannot forget now goes with the record; the home forgets it at its next start here.
+    if (!forgotten) this.writeForgetting([...this.options.store.forgetting(), kept]);
+    const { secret: _left, ...next } = both;
+    this.options.store.write(host, next);
+    // i18n-exempt: a line of the health log, never shown to a person
+    this.write(
+      `${isoOf(this.now())} ${host} sign-in sealed for this computer's work${forgotten ? "" : "; its Secrets entry could not be forgotten"}`,
+    );
   }
 
   /**
@@ -1393,7 +1473,9 @@ export class ForgeSignIns {
     if (running) return running;
     const move = this.runMove(host)
       .catch((caught) => this.log(`could not move the sign-in for ${host}: ${messageOf(caught)}`))
-      .finally(() => this.moving.delete(host));
+      .finally(() => {
+        if (this.moving.get(host) === move) this.moving.delete(host);
+      });
     this.moving.set(host, move);
     return move;
   }

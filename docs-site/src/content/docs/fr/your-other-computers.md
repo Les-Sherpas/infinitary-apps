@@ -27,7 +27,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "528f773b49f294dc"
+    "b4262d55b97ef36c"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -263,7 +263,6 @@ La liste propose aussi **Démarrer le second à la connexion sur Mac mini**, ave
 Une fois qu’il y tourne, cet ordinateur peut contrôler et faire tourner votre second.
 L’ordinateur qu’il a quitté continue à prendre du travail, et garde **Peut contrôler votre second** et **Peut faire tourner votre second** activés, sauf si vous avez désactivé l’un d’eux pour lancer le déplacement.
 Il garde les abonnements et les autres connexions que votre second y avait, et prend donc du travail sans vous demander de vous reconnecter.
-Seule exception : une connexion à GitHub, GitLab ou Bitbucket que votre second gardait dans Secrets ; cet ordinateur vous demande de vous y reconnecter.
 Vos [Secrets](/fr/secrets/#when-your-first-mate-moves) partent avec lui une fois que vous confirmez sur l’ordinateur qu’il quitte, et vous vous reconnectez là-bas seulement aux abonnements qui lui manquent.
 Ce que cet ordinateur exécutait déjà pour vous revient à votre second : ses abonnements, ses autres connexions et ses tâches, si bien qu’il reste un seul ordinateur dans votre liste.
 Si votre second s’y est installé avec une version antérieure, il fait de même au premier démarrage après une mise à jour, et Activité le dit une fois ; s’il n’y arrive pas, la ligne de cet ordinateur dans Réglages → **Appareils** le dit, son travail continue comme avant, et votre second réessaie après sa prochaine mise à jour.

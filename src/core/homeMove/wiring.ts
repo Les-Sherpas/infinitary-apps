@@ -28,6 +28,7 @@ import { ownComputerName } from "../devices/computerName";
 import { runDnsSd, SYSTEM_DNS_SD } from "../devices/dnsSd";
 import { localNetworkRefused } from "../devices/nearby";
 import type { CoreEventSink } from "../events";
+import { sealedSignInValues } from "../forge/signInValues";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
 import { forgeHostIntegrationIds } from "../integrations/providers/forgeHosts";
@@ -176,6 +177,8 @@ export function outgoingHomeMove(
   const ownName = () => ownComputerName({ packaged: host.app.packaged, env: process.env });
   const standIns = readStandIns(host.app.packaged, process.env);
   const { homeMoveOfferMs } = standIns;
+  // The sealing key's store is the standby lock's, which this computer's work half reads too.
+  const lock = host.secrets?.standbyLock;
   // Only macOS asks before an app dials the local network, and only its dns-sd says so.
   const dnsSd = standIns.dnsSd || (hostPlatform() === "darwin" ? SYSTEM_DNS_SD : undefined);
   return new OutgoingHomeMove({
@@ -335,6 +338,9 @@ export function outgoingHomeMove(
       const dir = join(userData, "secrets");
       return existsSync(dir) && readdirSync(dir).length > 0;
     },
+    ...(lock
+      ? { sealSignIns: () => services.forges.sealForLeaving(sealedSignInValues(lock)) }
+      : {}),
     secretsGoTo: (deviceId) => sealedFor(userData, deviceId),
     moveSecrets: moveSecretsHost(
       userData,

@@ -27,7 +27,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "528f773b49f294dc"
+    "b4262d55b97ef36c"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -263,7 +263,6 @@ Quando seu imediato chega, Atividade diz se ele inicia lá ao fazer login; você
 Quando ele roda lá, esse computador pode controlar e executar seu imediato.
 O computador que ele deixou continua aceitando trabalho, e mantém **Pode controlar seu imediato** e **Pode executar seu imediato** ativados, a menos que você tenha desativado um deles para começar a mudança.
 Ele mantém as assinaturas e os outros logins que seu imediato tinha ali, então aceita trabalho sem pedir que você entre de novo.
-A exceção é um login no GitHub, GitLab ou Bitbucket que seu imediato guardava em Segredos: esse computador pede que você entre nele de novo.
 Seus [Segredos](/pt-br/secrets/#when-your-first-mate-moves) vão junto quando você confirma no computador que ele deixa, e você faz login de novo lá só nas assinaturas que faltam nele.
 O que esse computador já executava para você passa a ser do seu imediato: as assinaturas, os outros logins e as tarefas dele, então ele continua sendo um só computador na sua lista.
 Se o seu imediato se mudou para lá numa versão anterior, ele faz o mesmo na primeira vez que inicia depois de uma atualização, e Atividade avisa uma vez; se não conseguir, a linha desse computador em Ajustes → **Dispositivos** diz isso, o trabalho dele continua rodando como antes e o seu imediato tenta de novo depois da próxima atualização.

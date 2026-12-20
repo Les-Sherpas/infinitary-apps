@@ -307,8 +307,13 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
   Its sign-ins' lasting values are sealed with AES-256-GCM under one random key its own native store keeps - the Keychain, the Secret Service or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot - and the seal is written in the sign-in's file in place of the token (`sealed`).
   A computer with no native store keeps the token in its file, as before.
   When a first mate starts on that computer, the home opens each seal with the same key and moves the sign-in into Secrets.
-  When a first mate leaves a computer, the sign-ins it kept in Secrets are not opened by that computer's work half, so each reads as needing a sign-in again there.
-  The move carries their hidden entries to the new home's Secrets, where no sign-in names them and Settings offers no Forget, so each lasting value stays there until Reset.
+- **Before a first mate moves away.**
+  At the move's stop, before the Secrets are sealed for the move, the home seals each sign-in Secrets keep under that same `forge-sign-ins` key into its file and forgets its entry (`ForgeSignIns.sealForLeaving`, called from `OutgoingHomeMove`), so the computer's work half opens it after the move with no new sign-in, and the new home's Secrets get no entry for it.
+  A renewal already running finishes first, and one asked during the seal waits for it; from then until the run ends a renewal seals its new value too.
+  Where the sign-in cannot be read or no sealing key can be kept, it stays in Secrets as before, and the work half asks for it again; an entry Secrets cannot forget goes along with the record, the health log says so, and `forgetting.json` notes it for a first mate that starts here again.
+  The seal is written while the file still names the entry, and the reference leaves the file only after the forget, so a seal cut off at any step stops the move, and the first mate's next start here takes the sign-in back into that one entry (`signIns.leaving.bounded.test.ts` checks every step).
+  A home that quits after the stop, before its destination answers, starts paused with the seals as they are and moves nothing back into Secrets (`startHomeSignIns`); a resumed move that completes leaves the seals to the work half, and one refused starts the app again unpaused, whose move takes them back.
+  A first mate that steps down after a takeover seals nothing: the computer that took over already holds a copy of the entry, and this computer's work half asks for the sign-in again.
 - **What it does not close.**
   On Linux and Windows a program running as the same user that reads Secrets' root from its store and the sealed files can still reach a sign-in, as `docs/secrets.md` says of every value ("Threat model and the accepted boundary"); the same holds for a work computer's sealing key and its files.
   Only a shell fenced off from the store would close that, and crew shells are not fenced today.
