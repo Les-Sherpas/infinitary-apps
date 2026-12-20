@@ -16,7 +16,8 @@ export const IN_PLACE_OPENING = "You work in place";
  * brief without its delivery line. It names no delivery, no pull request and
  * no completion decision, because the task ships nothing. A missing folder's
  * brief has the crewmate find out why, from the folder above it, and clone
- * it again only when it was deleted.
+ * it again only when it was deleted. A project with no address gets a brief
+ * that adds no remote and asks only that its folder holds the merged version.
  */
 export function renderFolderRepairBrief(
   facts: InPlaceFacts & {
@@ -65,6 +66,27 @@ export function renderFolderRepairBrief(
       `Once the folder is back, clean, on the branch work goes into and level with where the project lives, report what you did and why it was missing in a few sentences. Infinitary sees the folder back and closes this task itself; show a card only when you must ask the captain.`,
     ].join("\n");
   }
+  // A project with no address keeps its work in the folder itself: to close
+  // this task the host reads its working branch, or with none the branch the
+  // folder has checked out, so the brief asks for no remote (#1854, #1978).
+  if (!facts.branch && !facts.origin) {
+    // i18n-exempt: served to the repair's crewmate
+    return [
+      `Goal: make sure the folder of ${facts.project} at ${facts.folder} holds the merged version: checked out on the branch work goes into, with no uncommitted edits, and at or past ${facts.reach ?? "the merged version"}.`,
+      "",
+      `Infinitary filed this task itself. ${found}, it could not bring the project's folder up to date: ${folderRefreshWords(facts.cause)}. This project is kept only on this computer, so its work merges in the folder itself and there is nothing to fetch.`,
+      "",
+      ...factLines,
+      "",
+      `${IN_PLACE_OPENING}: your working directory is this folder itself, not a working copy of your own. This task has no branch, no pull request and no merge card, and it ships nothing.`,
+      "Read the folder first: its status, the branch it is on, its stashes, and whether that branch holds the merged version.",
+      "Add no remote: a project kept only on this computer needs none. Infinitary reads the branch work goes into from the project's working branch, or with none set, from the branch the folder has checked out.",
+      "Uncommitted edits are the captain's: set them aside safely, on a backup branch or a stash with a message naming this task, and report exactly what you set aside and where.",
+      "Never do any of these without the captain's word on a card: discard or overwrite uncommitted edits or commits, switch the folder to another branch, add, change or remove a remote, push, or open a pull request. Setting edits aside on a backup branch or a stash is allowed.",
+      "When the merged version is not on the folder's branch, or you cannot tell whether it is safe, ask the captain on a card before you change anything.",
+      "Once the folder is clean, on its branch and at or past the merged version, report what you found in a few sentences. Infinitary sees the folder up to date and closes this task itself; show a card only when you must ask the captain.",
+    ].join("\n");
+  }
   // With no default branch read, the folder is up to date only once origin's
   // HEAD names one: the host reads it there to close this task, and the next
   // merge's update reads it there too (INF-583).
@@ -73,13 +95,9 @@ export function renderFolderRepairBrief(
     : [
         ...(facts.cause !== "no-origin"
           ? []
-          : facts.origin
-            ? [
-                `The folder has no remote called origin: add it at ${facts.origin}, where the project lives. Rename or remove no other remote without the captain's word on a card.`,
-              ]
-            : [
-                "The folder has no remote called origin, and Infinitary has no address where the project lives: ask the captain on a card where it lives before you add one.",
-              ]),
+          : [
+              `The folder has no remote called origin: add it at ${facts.origin}, where the project lives. Rename or remove no other remote without the captain's word on a card.`,
+            ]),
         "Infinitary reads the folder's default branch from origin's HEAD (refs/remotes/origin/HEAD), after every merge and to see that this task is done, and it read none this time. Make sure origin's HEAD names the default branch: `git remote set-head origin --auto` sets it from where the project lives, while a pull or fetch of one branch leaves it unset.",
       ];
   return [

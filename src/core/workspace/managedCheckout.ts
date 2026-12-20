@@ -169,6 +169,11 @@ export class ManagedCheckout {
     return existsSync(repoDir) ? this.branchWorkFollows(repoDir) : "";
   }
 
+  async folderCheckedOut(repoDir: string): Promise<string> {
+    if (!existsSync(repoDir)) return "";
+    return git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(() => "");
+  }
+
   /** The working branch when set, otherwise the default branch origin declares. */
   private async branchWorkFollows(repoDir: string): Promise<string> {
     return this.workingBranch(repoDir)?.trim() || (await this.originDefaultBranch(repoDir));

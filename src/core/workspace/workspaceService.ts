@@ -1014,6 +1014,11 @@ export class WorkspaceService {
     return this.managedCheckout.folderDefaultBranch(repoDir);
   }
 
+  /** The branch the folder has checked out, or "" when it is gone or on none. */
+  folderCheckedOut(repoDir: string): Promise<string> {
+    return this.managedCheckout.folderCheckedOut(repoDir);
+  }
+
   /**
    * Whether a project's folder is up to date, read without changing it
    * (INF-549): clean, on `branch`, and at or past `reach` - or, with no

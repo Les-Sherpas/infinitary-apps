@@ -144,6 +144,8 @@ Once a minute the host reads each such folder without changing it (`WorkspaceSer
 That pass goes over every live task, and it reads the project only of work in place.
 A refusal for `no-origin` or `no-default-branch` read no default branch, so the minute's read takes it from the folder's own `origin/HEAD`, as the next merge's update does (INF-583).
 Its brief has the crewmate add origin at the project's address when the folder has none, and name origin's default branch with `git remote set-head origin --auto`, since a pull of one branch leaves `origin/HEAD` unset.
+A project with no address, kept only on this computer, has no remote to fetch from, so a merge leaves its folder as it is and files no repair, as the start check skips it (#1854, #1978).
+A folder repair of such a project that read no branch, such as one a merge filed before, takes the branch work goes into from its working branch or, with none, the branch its folder has checked out, where a merged close reads the commit (`WorkspaceService.folderCheckedOut`), and closes once the folder is clean on it and at or past the merged version; its brief adds no remote and asks for no `origin/HEAD`.
 Removing a working copy never touches a directory that is the repository itself or holds it, so a failed start of a task that works in place leaves its folder, or the folder above a missing one with everything in it, as it was (INF-585).
 It deletes a directory git refused to remove only when it is in the worktrees area, so a failed start never deletes a folder outside it, whatever the record says the task started in.
 
