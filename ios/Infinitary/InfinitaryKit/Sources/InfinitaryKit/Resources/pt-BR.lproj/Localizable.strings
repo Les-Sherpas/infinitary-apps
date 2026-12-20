@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Imagem";
 "sentPicturesViewerTitle" = "Imagens que você enviou";
 "settingsAddProjectAccount" = "Conta";
+"settingsAddProjectAccountCheckFailed" = "O Infinitary não conseguiu verificar qual das suas contas do %1$@ pode abrir este projeto. Tente de novo em instantes.";
 "settingsAddProjectAdd" = "Adicionar";
 "settingsAddProjectAddFolder" = "Adicionar pasta";
 "settingsAddProjectAdded" = "%1$@ adicionado.";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "Fonte de leitura";
 "settingsFontReadingDescription" = "O que a tripulação escreve nos cartões.";
 "settingsFontSameAsApp" = "A mesma do app";
+"settingsForgeAccountUnconfirmed" = "O Infinitary não conseguiu confirmar qual conta do %1$@ seus projetos usam agora, então nada mudou. Tente de novo em instantes.";
 "settingsForgeBrowserGitlabAdd" = "Adicionar nova aplicação";
 "settingsForgeBrowserGitlabApplicationId" = "ID do aplicativo";
 "settingsForgeBrowserGitlabConfidential" = "Confidencial";

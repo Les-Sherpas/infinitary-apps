@@ -6411,6 +6411,7 @@
         <item quantity="other">%1$s · %2$s تحتاج إلى تسجيل الدخول</item>
     </plurals>
     <string name="settingsAddProjectAccount">الحساب</string>
+    <string name="settingsAddProjectAccountCheckFailed">تعذّر على Infinitary التحقق من أي حساباتك على %1$s يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.</string>
     <string name="settingsAddProjectAdd">إضافة</string>
     <string name="settingsAddProjectAddFolder">إضافة مجلد</string>
     <string name="settingsAddProjectAdded">أُضيف %1$s.</string>
@@ -7391,6 +7392,7 @@
     <string name="settingsFontReading">خط القراءة</string>
     <string name="settingsFontReadingDescription">ما يكتبه الطاقم على البطاقات.</string>
     <string name="settingsFontSameAsApp">مثل خط التطبيق</string>
+    <string name="settingsForgeAccountUnconfirmed">تعذّر على Infinitary التأكد من حساب %1$s الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.</string>
     <string name="settingsForgeBrowserGitlabAdd">إضافة تطبيق جديد</string>
     <string name="settingsForgeBrowserGitlabApplicationId">معرّف التطبيق</string>
     <string name="settingsForgeBrowserGitlabConfidential">سري</string>

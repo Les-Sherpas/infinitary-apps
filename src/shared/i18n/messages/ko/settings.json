@@ -8,6 +8,7 @@
     "other": "{accounts} · {count}개 로그인 필요"
   },
   "settingsAddProjectAccount": "계정",
+  "settingsAddProjectAccountCheckFailed": "Infinitary가 이 프로젝트를 열 수 있는 {host} 계정을 확인하지 못했어요. 잠시 후 다시 시도하세요.",
   "settingsAddProjectAdd": "추가",
   "settingsAddProjectAddFolder": "폴더 추가",
   "settingsAddProjectAdded": "{name}을(를) 추가했어요.",
@@ -936,6 +937,7 @@
   "settingsFontReading": "읽기 글꼴",
   "settingsFontReadingDescription": "선원들이 카드에 쓰는 글이에요.",
   "settingsFontSameAsApp": "앱 글꼴과 같게",
+  "settingsForgeAccountUnconfirmed": "Infinitary가 프로젝트에서 지금 쓰는 {host} 계정을 확인하지 못해 아무것도 바꾸지 않았어요. 잠시 후 다시 시도하세요.",
   "settingsForgeBrowserGitlabAdd": "새 애플리케이션 추가",
   "settingsForgeBrowserGitlabApplicationId": "애플리케이션 ID",
   "settingsForgeBrowserGitlabConfidential": "기밀",

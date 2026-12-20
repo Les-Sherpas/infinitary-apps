@@ -5366,6 +5366,7 @@
         <item quantity="other">%1$s · %2$s件はサインインが必要</item>
     </plurals>
     <string name="settingsAddProjectAccount">アカウント</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary は、%1$s のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsAddProjectAdd">追加</string>
     <string name="settingsAddProjectAddFolder">フォルダを追加</string>
     <string name="settingsAddProjectAdded">%1$s を追加しました。</string>
@@ -6281,6 +6282,7 @@
     <string name="settingsFontReading">読むためのフォント</string>
     <string name="settingsFontReadingDescription">乗組員がカードに書く文章です。</string>
     <string name="settingsFontSameAsApp">アプリのフォントと同じ</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary は、プロジェクトが今使っている %1$s のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsForgeBrowserGitlabAdd">新しいアプリケーションを追加</string>
     <string name="settingsForgeBrowserGitlabApplicationId">アプリケーションID</string>
     <string name="settingsForgeBrowserGitlabConfidential">機密</string>

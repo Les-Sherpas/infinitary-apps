@@ -33,6 +33,12 @@ export type ForgeWriteAsk = {
    */
   signIn?: string;
   /**
+   * The host's permanent number for the account a write through an account
+   * was asked through, where the host named one: the click sends it only
+   * through that same account, whichever key holds it then.
+   */
+  account?: string;
+  /**
    * It addresses the task's own repository where the project lives, as the
    * host's route reads its path, not merely through its sign-in: only such a
    * write may offer a standing yes (docs/forge.md, "A yes that still stands").

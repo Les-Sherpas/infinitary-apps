@@ -112,7 +112,15 @@ export type StubAccount = {
   /** GitHub's permanent number for the account. */
   id: number;
   /** The repositories it can open, newest first, as `GET /user/repos` lists them. */
-  projects: { fullName: string; private?: boolean; updatedAt?: string }[];
+  projects: {
+    fullName: string;
+    private?: boolean;
+    updatedAt?: string;
+    /** Whether this account may push there; true when absent. */
+    push?: boolean;
+    /** The first account can open it too, and push there as `push` says (true when absent). */
+    sharedWithFirst?: { push?: boolean };
+  }[];
 };
 
 export type GitHubStub = {

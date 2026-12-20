@@ -5784,6 +5784,7 @@
         <item quantity="other">%1$s · %2$s necesitan iniciar sesión</item>
     </plurals>
     <string name="settingsAddProjectAccount">Cuenta</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary no pudo comprobar cuál de tus cuentas de %1$s puede abrir este proyecto. Vuelve a intentarlo en un momento.</string>
     <string name="settingsAddProjectAdd">Agregar</string>
     <string name="settingsAddProjectAddFolder">Agregar carpeta</string>
     <string name="settingsAddProjectAdded">Se agregó %1$s.</string>
@@ -6725,6 +6726,7 @@
     <string name="settingsFontReading">Fuente de lectura</string>
     <string name="settingsFontReadingDescription">Lo que la tripulación escribe en las tarjetas.</string>
     <string name="settingsFontSameAsApp">La misma que la fuente de la app</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary no pudo confirmar qué cuenta de %1$s usan ahora tus proyectos, así que no cambió nada. Vuelve a intentarlo en un momento.</string>
     <string name="settingsForgeBrowserGitlabAdd">Añadir nueva aplicación</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID de aplicación</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidencial</string>

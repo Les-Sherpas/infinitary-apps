@@ -12,6 +12,7 @@
     "other": "{accounts} · {count} necesitan iniciar sesión"
   },
   "settingsAddProjectAccount": "Cuenta",
+  "settingsAddProjectAccountCheckFailed": "Infinitary no pudo comprobar cuál de tus cuentas de {host} puede abrir este proyecto. Vuelve a intentarlo en un momento.",
   "settingsAddProjectAdd": "Agregar",
   "settingsAddProjectAddFolder": "Agregar carpeta",
   "settingsAddProjectAdded": "Se agregó {name}.",
@@ -966,6 +967,7 @@
   "settingsFontReading": "Fuente de lectura",
   "settingsFontReadingDescription": "Lo que la tripulación escribe en las tarjetas.",
   "settingsFontSameAsApp": "La misma que la fuente de la app",
+  "settingsForgeAccountUnconfirmed": "Infinitary no pudo confirmar qué cuenta de {host} usan ahora tus proyectos, así que no cambió nada. Vuelve a intentarlo en un momento.",
   "settingsForgeBrowserGitlabAdd": "Añadir nueva aplicación",
   "settingsForgeBrowserGitlabApplicationId": "ID de aplicación",
   "settingsForgeBrowserGitlabConfidential": "Confidencial",

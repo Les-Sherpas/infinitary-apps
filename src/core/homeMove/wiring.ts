@@ -8,6 +8,7 @@ import {
   isControllingComputer,
   wordedDeviceLabel,
 } from "@shared/devices";
+import { hostOfSignInKey } from "@shared/forgeAccounts";
 import {
   HOME_DIAL_ORDER,
   HOME_MOVE_ADDED_ADDRESS_CHANGE,
@@ -52,7 +53,7 @@ import { type HomeHandOver, type LocalTask, OutgoingHomeMove } from "./outgoing"
 import { pinnedReach, pinnedReachThrough } from "./reach";
 import { HOME_MOVING } from "./record";
 import { moveSecretsHost } from "./secrets";
-import { askSignInsAgain } from "./signInAgain";
+import { askSignInsAgain, forgeAccountId } from "./signInAgain";
 
 /**
  * Stops everything the first mate does but its connection to its devices,
@@ -106,17 +107,17 @@ export function askSignInsAgainAt(
             .view()
             // Unknown or unavailable is not absent: only the host's own refusal asks again.
             .signIns.filter((signIn) => signIn.state !== "needs_reauth")
-            .map((signIn) => signIn.key ?? signIn.host),
-        // Each account is asked for on its own: a project uses only the one it records.
-        forgeInUse: (key) =>
-          services.repos.list().some(
-            (repo) =>
-              !!repo.host?.name &&
-              services.forges.keyServing({
-                host: repo.host.name,
-                ...(repo.forgeAccount ? { account: repo.forgeAccount } : {}),
-              }) === key,
-          ) || forgeHostIntegrationIds(key).some((id) => services.scheduler.listeners(id) > 0),
+            .map((signIn) => forgeAccountId(signIn.key ?? signIn.host, signIn.user)),
+        // Each account is asked for on its own: a project uses only the one it records, and
+        // one that records none the host's first account, the old home's own host key. An
+        // account the old home named no number for is in use by any project on its host.
+        forgeInUse: ({ key, user }) =>
+          services.repos.list().some((repo) => {
+            const host = repo.host?.name;
+            if (!host || host !== hostOfSignInKey(key)) return false;
+            if (!user) return true;
+            return repo.forgeAccount ? repo.forgeAccount === user : key === host;
+          }) || forgeHostIntegrationIds(key).some((id) => services.scheduler.listeners(id) > 0),
       },
       {
         ask: (id, signIn, from) => cards.addSignInAgainCard(id, signIn, from),
@@ -338,6 +339,7 @@ export function outgoingHomeMove(
       // A host with several accounts names each by its login, so each asks on its own line.
       return rows.map((signIn) => ({
         host: signIn.key ?? signIn.host,
+        ...(signIn.user ? { user: signIn.user } : {}),
         name:
           signIn.login && rows.filter((row) => row.host === signIn.host).length > 1
             ? `${signIn.name} (${signIn.login})`
@@ -350,7 +352,9 @@ export function outgoingHomeMove(
       if (!there) return null;
       return {
         providers: there.accounts.map((account) => account.providerId),
-        forges: (there.forges?.signIns ?? []).map((signIn) => signIn.key ?? signIn.host),
+        forges: (there.forges?.signIns ?? []).map((signIn) =>
+          forgeAccountId(signIn.key ?? signIn.host, signIn.user),
+        ),
       };
     },
     sshComputers: () =>

@@ -344,7 +344,7 @@ A code host holds several accounts, and each project uses exactly one of them fo
 - **GitHub CLI's way** asks for the account by its login (`gh auth token --hostname <host> --user <login>`, GitHub CLI 2.40 or later) once the host holds several accounts.
 - **Integrations** show one GitHub row per account ("Several accounts" in `docs/integrations.md`).
 - **Older windows and computers** see each host's first account only (`src/shared/contract-changes/forge-accounts.md`).
-- **Not yet**: when a computer becomes the home while both homes held a different account under the same key, the move can keep two sign-ins of one account; signing out of one of them clears it.
+- **A moved home** asks again for each account the old home held, matched by host and the host's number (`forgeAccountId` in `src/core/homeMove/signInAgain.ts`), since a further account's key has a random part each computer picks.
 
 ## Crew git through the app
 

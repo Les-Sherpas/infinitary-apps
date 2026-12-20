@@ -150,3 +150,56 @@ describe("the account a pasted project is added with", () => {
     expect(accountOpening([{ ...personal, canPush: false }, { ...work }])).toEqual(both);
   });
 });
+
+// Several accounts on one host (docs/forge.md): a read that failed for another reason than not finding the
+// project says nothing about that account, so Add project neither picks the other account nor
+// says none can open it.
+describe("the account a pasted project is added with, read from the host", () => {
+  const SECOND_KEY = "ATATT3xFfGF0disposable_second-key=8C9D0E1F";
+  const users: Record<string, { nickname: string; uuid: string }> = {
+    [FIRST_KEY]: { nickname: "octo", uuid: "{5f1c2a3b-0000-4000-8000-000000000001}" },
+    [SECOND_KEY]: { nickname: "octo-work", uuid: "{5f1c2a3b-0000-4000-8000-000000000002}" },
+  };
+  async function twoAccounts(secondRead: number) {
+    vi.stubEnv("INFINITARY_BITBUCKET_API_URL", API);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(async (input, init) => {
+        const token = new Headers(init?.headers).get("Authorization")?.replace(/^Bearer /, "");
+        const user = token ? users[token] : undefined;
+        if (!user) return Response.json({ type: "error" }, { status: 401 });
+        if (String(input) === `${API}/user`) return Response.json({ type: "user", ...user });
+        if (String(input).startsWith(`${API}/repositories/field-team/field-notes`))
+          return token === FIRST_KEY
+            ? Response.json({ full_name: "field-team/field-notes", is_private: true })
+            : Response.json({ type: "error" }, { status: secondRead });
+        return Response.json({ type: "error" }, { status: 404 });
+      }),
+    );
+    const ctx = setup(fakeCrewmate());
+    const forges = startHomeForges({
+      host: {
+        app: { packaged: false, appDir: ctx.paths.fleetDir, resourcesDir: ctx.paths.fleetDir },
+      } as unknown as Pick<HostCapabilities, "app">,
+      paths: ctx.paths,
+      repos: ctx.repos,
+      push: () => {},
+    });
+    for (const key of [FIRST_KEY, SECOND_KEY])
+      expect(await forges.signIns.signInWithKey({ kind: "bitbucket", address: HOST, key })).toEqual(
+        { ok: true, host: HOST },
+      );
+    return forges;
+  }
+  it("is unknown when the other account's read failed", async () => {
+    const forges = await twoAccounts(500);
+    expect(await forges.accountToAdd(ORIGIN)).toEqual({ kind: "unknown", host: HOST });
+  });
+  it("is the account that can open it when the other's read found nothing", async () => {
+    const forges = await twoAccounts(404);
+    expect(await forges.accountToAdd(ORIGIN)).toEqual({
+      kind: "use",
+      account: users[FIRST_KEY]?.uuid,
+    });
+  });
+});

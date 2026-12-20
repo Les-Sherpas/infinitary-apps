@@ -18,6 +18,7 @@
     "other": "{accounts} · {count} تحتاج إلى تسجيل الدخول"
   },
   "settingsAddProjectAccount": "الحساب",
+  "settingsAddProjectAccountCheckFailed": "تعذّر على Infinitary التحقق من أي حساباتك على {host} يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.",
   "settingsAddProjectAdd": "إضافة",
   "settingsAddProjectAddFolder": "إضافة مجلد",
   "settingsAddProjectAdded": "أُضيف {name}.",
@@ -1011,6 +1012,7 @@
   "settingsFontReading": "خط القراءة",
   "settingsFontReadingDescription": "ما يكتبه الطاقم على البطاقات.",
   "settingsFontSameAsApp": "مثل خط التطبيق",
+  "settingsForgeAccountUnconfirmed": "تعذّر على Infinitary التأكد من حساب {host} الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.",
   "settingsForgeBrowserGitlabAdd": "إضافة تطبيق جديد",
   "settingsForgeBrowserGitlabApplicationId": "معرّف التطبيق",
   "settingsForgeBrowserGitlabConfidential": "سري",

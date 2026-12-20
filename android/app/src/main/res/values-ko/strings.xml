@@ -5366,6 +5366,7 @@
         <item quantity="other">%1$s · %2$s개 로그인 필요</item>
     </plurals>
     <string name="settingsAddProjectAccount">계정</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary가 이 프로젝트를 열 수 있는 %1$s 계정을 확인하지 못했어요. 잠시 후 다시 시도하세요.</string>
     <string name="settingsAddProjectAdd">추가</string>
     <string name="settingsAddProjectAddFolder">폴더 추가</string>
     <string name="settingsAddProjectAdded">%1$s을(를) 추가했어요.</string>
@@ -6281,6 +6282,7 @@
     <string name="settingsFontReading">읽기 글꼴</string>
     <string name="settingsFontReadingDescription">선원들이 카드에 쓰는 글이에요.</string>
     <string name="settingsFontSameAsApp">앱 글꼴과 같게</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary가 프로젝트에서 지금 쓰는 %1$s 계정을 확인하지 못해 아무것도 바꾸지 않았어요. 잠시 후 다시 시도하세요.</string>
     <string name="settingsForgeBrowserGitlabAdd">새 애플리케이션 추가</string>
     <string name="settingsForgeBrowserGitlabApplicationId">애플리케이션 ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">기밀</string>

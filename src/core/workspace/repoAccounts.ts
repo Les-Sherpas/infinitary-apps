@@ -48,15 +48,11 @@ export class RepoAccounts {
     this.db.prepare("UPDATE repos SET forge_account = ? WHERE id = ?").run(account, id);
   }
 
-  /** Why a project's Account cannot be set to `account`, or nothing when it can. */
-  refusal(
-    host: string | null | undefined,
-    account: string,
-    movesAddress: boolean,
-  ): string | undefined {
-    if (!host || movesAddress)
+  /** Why a project's Account cannot be set to `account` on `host`, where it lives or moves to, or nothing when it can. */
+  refusal(host: string | null | undefined, account: string): string | undefined {
+    if (!host)
       // i18n-exempt: a tool answer served to the first mate
-      return "Choose a project's account apart from its address, on a project that lives on a code host.";
+      return "Choose an account only for a project that lives on a code host.";
     if (!this.held(host).includes(account))
       // i18n-exempt: a tool answer served to the first mate
       return `No account with that number is signed in to ${host}; sign it in first.`;

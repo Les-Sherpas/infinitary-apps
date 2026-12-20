@@ -10,6 +10,7 @@
     "other": "{accounts} · {count} brauchen eine Anmeldung"
   },
   "settingsAddProjectAccount": "Konto",
+  "settingsAddProjectAccountCheckFailed": "Infinitary konnte nicht prüfen, welches deiner Konten auf {host} dieses Projekt öffnen kann. Versuch es gleich noch einmal.",
   "settingsAddProjectAdd": "Hinzufügen",
   "settingsAddProjectAddFolder": "Ordner hinzufügen",
   "settingsAddProjectAdded": "{name} hinzugefügt.",
@@ -951,6 +952,7 @@
   "settingsFontReading": "Leseschrift",
   "settingsFontReadingDescription": "Was die Crew auf Karten schreibt.",
   "settingsFontSameAsApp": "Wie die App-Schrift",
+  "settingsForgeAccountUnconfirmed": "Infinitary konnte nicht bestätigen, welches Konto auf {host} deine Projekte jetzt nutzen, deshalb hat sich nichts geändert. Versuch es gleich noch einmal.",
   "settingsForgeBrowserGitlabAdd": "Neue Anwendung hinzufügen",
   "settingsForgeBrowserGitlabApplicationId": "Anwendungs-ID",
   "settingsForgeBrowserGitlabConfidential": "Vertraulich",

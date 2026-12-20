@@ -10,6 +10,7 @@
     "other": "{accounts} · {count} need a sign-in"
   },
   "settingsAddProjectAccount": "Account",
+  "settingsAddProjectAccountCheckFailed": "Infinitary could not check which of your {host} accounts can open this project. Try again in a moment.",
   "settingsAddProjectAdd": "Add",
   "settingsAddProjectAddFolder": "Add folder",
   "settingsAddProjectAdded": "Added {name}.",
@@ -951,6 +952,7 @@
   "settingsFontReading": "Reading font",
   "settingsFontReadingDescription": "What the crew writes on cards.",
   "settingsFontSameAsApp": "Same as the app font",
+  "settingsForgeAccountUnconfirmed": "Infinitary could not confirm which {host} account your projects use now, so nothing changed. Try again in a moment.",
   "settingsForgeBrowserGitlabAdd": "Add new application",
   "settingsForgeBrowserGitlabApplicationId": "Application ID",
   "settingsForgeBrowserGitlabConfidential": "Confidential",

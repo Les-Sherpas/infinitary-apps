@@ -5993,6 +5993,7 @@
         <item quantity="other">%1$s · %2$s ждут входа</item>
     </plurals>
     <string name="settingsAddProjectAccount">Аккаунт</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary не удалось проверить, какой из ваших аккаунтов на %1$s может открыть этот проект. Попробуйте снова через минуту.</string>
     <string name="settingsAddProjectAdd">Добавить</string>
     <string name="settingsAddProjectAddFolder">Добавить папку</string>
     <string name="settingsAddProjectAdded">Проект %1$s добавлен.</string>
@@ -6947,6 +6948,7 @@
     <string name="settingsFontReading">Шрифт для чтения</string>
     <string name="settingsFontReadingDescription">То, что экипаж пишет в карточках.</string>
     <string name="settingsFontSameAsApp">Как шрифт приложения</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary не удалось подтвердить, какой аккаунт на %1$s сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.</string>
     <string name="settingsForgeBrowserGitlabAdd">Добавить новое приложение</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID приложения</string>
     <string name="settingsForgeBrowserGitlabConfidential">Конфиденциально</string>

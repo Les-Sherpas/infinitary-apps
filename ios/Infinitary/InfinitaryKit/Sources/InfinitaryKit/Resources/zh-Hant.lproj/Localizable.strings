@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "圖片";
 "sentPicturesViewerTitle" = "你傳送的圖片";
 "settingsAddProjectAccount" = "帳號";
+"settingsAddProjectAccountCheckFailed" = "Infinitary 無法確認你的哪個 %1$@ 帳號可以開啟這個專案。請稍後再試一次。";
 "settingsAddProjectAdd" = "加入";
 "settingsAddProjectAddFolder" = "加入資料夾";
 "settingsAddProjectAdded" = "已加入 %1$@。";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "閱讀字體";
 "settingsFontReadingDescription" = "船員在卡片上寫的內容。";
 "settingsFontSameAsApp" = "與應用程式字體相同";
+"settingsForgeAccountUnconfirmed" = "Infinitary 無法確認你的專案現在使用哪個 %1$@ 帳號，所以沒有做任何變更。請稍後再試一次。";
 "settingsForgeBrowserGitlabAdd" = "新增應用程式";
 "settingsForgeBrowserGitlabApplicationId" = "應用程式 ID";
 "settingsForgeBrowserGitlabConfidential" = "機密";

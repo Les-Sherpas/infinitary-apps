@@ -26,10 +26,11 @@ import { shownCard } from "./stack";
  * Several GitHub accounts, one for each project (`docs/forge.md`, "Several
  * accounts on one host"). The app starts signed in to GitHub as octo, signs
  * in a second account, octo-work, through GitHub's device flow, and adds a
- * project from each account's list. Every request a project makes - its
+ * project from each account's list and three by pasted links. Every request a project makes - its
  * clone through the app's git endpoint and its API reads - carries that
  * project's account's sign-in, and once octo-work is signed out its project's
- * work waits for octo-work rather than going out as octo. The GitHub
+ * work waits for octo-work rather than going out as octo, until octo-work
+ * signs in again; signing it out once more moves its projects to octo. The GitHub
  * stand-in answers each token as its own account; a local `git http-backend`
  * stands in for github.com behind the app's git endpoint
  * (`INFINITARY_GIT_UPSTREAM_URL`). Every sign-in is made up.
@@ -41,6 +42,10 @@ const WORK = { token: "gho_e2e_work_sign_in", login: "octo-work", id: 7310442 };
 const OCTO_PROJECT = "octo/website";
 const WORK_PROJECT = "octo-work/atlas";
 const WORK_OTHER = "octo-work/charts";
+/** Pasted links: one octo-work alone can open, one both open and only octo-work can push to, one both can push to. */
+const WORK_ONLY = "octo-work/charts";
+const WORK_PUSHES = "acme/roadmap";
+const BOTH_PUSH = "acme/handbook";
 /** The task asked for in octo-work's project once octo-work is signed out; its title names the project. */
 const WAITING_TASK = "check atlas";
 
@@ -153,6 +158,8 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
   const root = scratchDir("infinitary-two-accounts-host-");
   hostedRepository(root, OCTO_PROJECT);
   hostedRepository(root, WORK_PROJECT);
+  hostedRepository(root, WORK_ONLY);
+  hostedRepository(root, WORK_PUSHES);
   // The host takes either account's sign-in; which one each request carried is the subject.
   const host = await startGitHttpHost((authorization) =>
     [GITHUB_STUB_KEY, WORK.token].includes(gitToken(authorization) ?? ""),
@@ -169,11 +176,33 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     projects: [
       { fullName: WORK_PROJECT, updatedAt: "2026-09-23T10:00:00Z" },
       { fullName: WORK_OTHER, updatedAt: "2026-09-21T10:00:00Z" },
+      { fullName: WORK_ONLY, updatedAt: "2026-09-19T10:00:00Z" },
+      {
+        fullName: WORK_PUSHES,
+        updatedAt: "2026-09-18T10:00:00Z",
+        sharedWithFirst: { push: false },
+      },
+      { fullName: BOTH_PUSH, updatedAt: "2026-09-17T10:00:00Z", sharedWithFirst: { push: true } },
     ],
   });
   const octoId = String(STUB_USER_ID);
   const workId = String(WORK.id);
   const githubRows = () => section(page).locator('[data-forge-row="github.com"]');
+  // Git's first request carries no key, and the endpoint asks the host
+  // for a renamed repository's redirect with no sign-in at all; only
+  // requests that carry a sign-in are counted.
+  const signedFor = (fullName: string) =>
+    gitTokensFor(host, fullName).filter((token) => token !== undefined);
+  const waitingCardId = forgeSignInCardId(accountWaitTarget("github.com", workId));
+  const waitingCard = async () =>
+    (await page.evaluate(() => window.infinitary.cards.list())).find(
+      (card) => card.id === waitingCardId,
+    );
+  const waitingTask = async () =>
+    (await page.evaluate(() => window.infinitary.tasks.board())).tasks
+      .filter((task) => task.title.includes(WAITING_TASK))
+      .map((task) => ({ project: task.repo?.name, status: task.status }));
+  let atlasRequestsBefore = 0;
 
   await test.step("a second account signs in through GitHub's device flow, and the existing projects keep the first", async () => {
     // Both projects there were added while the host held one account, so they record none.
@@ -213,6 +242,43 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
       octoId,
     );
     // Settings stays open on the added project; Integrations is its own tab.
+  });
+
+  await test.step("a pasted link uses the only account that can open it, else the only one that can push, and asks when both can push", async () => {
+    const add = page.locator("[data-add-project]");
+    const paste = async (fullName: string) => {
+      await page.locator("[data-project-back]").click();
+      await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
+      const link = add.getByPlaceholder("https://github.com/owner/project");
+      await link.fill(`https://github.com/${fullName}`);
+      await link.press("Enter");
+    };
+    await paste(WORK_ONLY);
+    await expect(page.locator("[data-repository-notice]")).toContainText(
+      m.settingsAddProjectAdded({ name: "charts" }),
+      { timeout: 60_000 },
+    );
+    expect((await repoNamed(page, "charts")).forgeAccount).toBe(workId);
+    await paste(WORK_PUSHES);
+    await expect(page.locator("[data-repository-notice]")).toContainText(
+      m.settingsAddProjectAdded({ name: "roadmap" }),
+      { timeout: 60_000 },
+    );
+    expect((await repoNamed(page, "roadmap")).forgeAccount).toBe(workId);
+    // Each clone went out with octo-work's sign-in alone.
+    expect(signedFor(WORK_ONLY)).not.toContain(GITHUB_STUB_KEY);
+    expect(signedFor(WORK_ONLY)).toContain(WORK.token);
+    expect(signedFor(WORK_PUSHES)).not.toContain(GITHUB_STUB_KEY);
+    expect(signedFor(WORK_PUSHES)).toContain(WORK.token);
+    // Both can push: nothing is added, and the person is asked to pick it from one account's list.
+    await paste(BOTH_PUSH);
+    await expect(add.getByRole("status")).toContainText(
+      m.settingsAddProjectChooseAccount({ accounts: `${STUB_LOGIN}, ${WORK.login}` }),
+      { timeout: 30_000 },
+    );
+    expect(
+      (await page.evaluate(() => window.infinitary.repos.list())).map((repo) => repo.name),
+    ).not.toContain("handbook");
   });
 
   await test.step("each project's requests carry its own account's sign-in, never the other's", async () => {
@@ -257,6 +323,8 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     // The account's projects are named before it goes; they are left waiting for it.
     const removal = page.locator("[data-account-removal]");
     await expect(removal).toContainText("atlas");
+    await expect(removal).toContainText("charts");
+    await expect(removal).toContainText("roadmap");
     await removal.locator("[data-account-leave]").click();
     await expect
       .poll(() => signInStates(page), { timeout: 30_000 })
@@ -264,19 +332,9 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     expect((await repoNamed(page, "atlas")).forgeAccount).toBe(workId);
     await page.keyboard.press("Escape");
 
-    // Git's first request carries no key, and the endpoint asks the host
-    // for a renamed repository's redirect with no sign-in at all; only
-    // requests that carry a sign-in are counted.
-    const signedFor = (fullName: string) =>
-      gitTokensFor(host, fullName).filter((token) => token !== undefined);
-    const atlasRequestsBefore = signedFor(WORK_PROJECT).length;
+    atlasRequestsBefore = signedFor(WORK_PROJECT).length;
     // A task in octo-work's project: its start fetches the project first.
     await send(page, `${SPAWN_PROMPT_MARKER} ${WAITING_TASK}`);
-    const cardId = forgeSignInCardId(accountWaitTarget("github.com", workId));
-    const waitingCard = async () =>
-      (await page.evaluate(() => window.infinitary.cards.list())).find(
-        (card) => card.id === cardId,
-      );
     await expect.poll(waitingCard, { timeout: 90_000 }).toBeDefined();
     const card = await waitingCard();
     test
@@ -285,17 +343,55 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     // The card names the account it waits for, signed out as it is.
     expect(card?.title).toContain(WORK.login);
     await expect(shownCard(page, card?.title ?? "")).toBeVisible({ timeout: 30_000 });
-    const tasks = (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
     // The task is in octo-work's project, and went back to the line rather
     // than starting with another account.
-    expect(
-      tasks
-        .filter((task) => task.title.includes(WAITING_TASK))
-        .map((task) => ({ project: task.repo?.name, status: task.status })),
-    ).toEqual([{ project: "atlas", status: "open" }]);
+    expect(await waitingTask()).toEqual([{ project: "atlas", status: "open" }]);
     // The endpoint refused it before the host: nothing more reached atlas, and never as octo.
     expect(signedFor(WORK_PROJECT)).toHaveLength(atlasRequestsBefore);
     expect(gitTokensFor(host, WORK_PROJECT)).not.toContain(GITHUB_STUB_KEY);
     expect(apiTokensFor(stub, WORK_PROJECT)).not.toContain(GITHUB_STUB_KEY);
+  });
+  await test.step("octo-work signing in again resumes its project's waiting task, with octo-work's sign-in", async () => {
+    await openIntegrations(page);
+    await page.locator('[data-integration-add="github"]').getByRole("button").click();
+    await expect(codeOf(page)).toBeVisible({ timeout: 15_000 });
+    stub.device.approve(WORK.token);
+    await expect
+      .poll(() => signInStates(page), { timeout: 30_000 })
+      .toEqual([
+        ["github.com", "ok"],
+        ["github.com", "ok"],
+      ]);
+    await page.keyboard.press("Escape");
+    // The card comes down and the task leaves the line, its start fetching atlas as octo-work.
+    await expect.poll(waitingCard, { timeout: 60_000 }).toBeUndefined();
+    await expect
+      .poll(async () => (await waitingTask()).map((task) => task.status), { timeout: 90_000 })
+      .not.toEqual(["open"]);
+    await expect
+      .poll(() => signedFor(WORK_PROJECT).length, { timeout: 60_000 })
+      .toBeGreaterThan(atlasRequestsBefore);
+    expect(gitTokensFor(host, WORK_PROJECT)).not.toContain(GITHUB_STUB_KEY);
+  });
+
+  await test.step("signing octo-work out once more can move its projects to octo", async () => {
+    await openIntegrations(page);
+    const workRow = rowOf(page, WORK.login);
+    await workRow
+      .getByRole("button", {
+        name: m.settingsIntegrationsActionsLabel({ name: accountName(WORK.login) }),
+      })
+      .click();
+    await page.getByRole("menuitem", { name: m.settingsIntegrationsSignOutRemove() }).click();
+    const removal = page.locator("[data-account-removal]");
+    await expect(removal).toContainText("atlas");
+    await removal.locator(`[data-account-move="${octoId}"]`).click();
+    await expect
+      .poll(() => signInStates(page), { timeout: 30_000 })
+      .toEqual([["github.com", "ok"]]);
+    for (const name of ["atlas", "charts", "roadmap"])
+      expect((await repoNamed(page, name)).forgeAccount).toBe(octoId);
+    // Projects that were octo's keep it.
+    expect((await repoNamed(page, "website")).forgeAccount).toBe(octoId);
   });
 });

@@ -7,6 +7,7 @@ import { computerPresenceOf } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
+import { accountWaitTarget } from "@shared/forgeAccounts";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -66,7 +67,7 @@ import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
-import { withForgeAccount } from "./forge/projectAccountChoice";
+import { accountForOrigin, adoptingAccount, withForgeAccount } from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -466,7 +467,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:setup": async (spec, accounts) => {
       try {
+        const adopting = await adoptingAccount(services, spec);
         const result = await services.repos.setup(await withForgeAccount(services, spec));
+        if (adopting && result.created && !result.repo.forgeAccount)
+          result.repo = services.repos.configure(result.repo.id, { forgeAccount: adopting });
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
         if (result.created) {
@@ -556,6 +560,17 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           "Finish or drop the project’s planned and working tasks before changing its folder.",
         );
       try {
+        const before = services.repos.get(repoId);
+        // A project moved onto another host takes that host's account by the Add project rule.
+        if (
+          changes.origin &&
+          changes.forgeAccount === undefined &&
+          forgeOf(changes.origin, services.forges.knownHosts()).host !==
+            (before?.host?.name ?? null)
+        ) {
+          const account = await accountForOrigin(services, changes.origin);
+          if (account) changes = { ...changes, forgeAccount: account };
+        }
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);
         if (
@@ -572,7 +587,18 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return services.repos.configure(repoId, changes);
+        const configured = services.repos.configure(repoId, changes);
+        // A task held behind the account the project used goes again, and waits anew only if its account still lacks.
+        const host = before?.host?.name;
+        if (
+          host &&
+          host === configured.host?.name &&
+          before?.forgeAccount !== configured.forgeAccount
+        )
+          void services.supervisor.resumeForgeSignInTasks(
+            accountWaitTarget(host, before?.forgeAccount),
+          );
+        return configured;
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({

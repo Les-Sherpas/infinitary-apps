@@ -5993,6 +5993,7 @@
         <item quantity="other">%1$s · %2$s wymaga logowania</item>
     </plurals>
     <string name="settingsAddProjectAccount">Konto</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary nie mógł sprawdzić, które z twoich kont w serwisie %1$s może otworzyć ten projekt. Spróbuj ponownie za chwilę.</string>
     <string name="settingsAddProjectAdd">Dodaj</string>
     <string name="settingsAddProjectAddFolder">Dodaj folder</string>
     <string name="settingsAddProjectAdded">Dodano projekt %1$s.</string>
@@ -6947,6 +6948,7 @@
     <string name="settingsFontReading">Czcionka do czytania</string>
     <string name="settingsFontReadingDescription">To, co załoga pisze na kartach.</string>
     <string name="settingsFontSameAsApp">Taka sama jak czcionka aplikacji</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary nie mógł potwierdzić, którego konta w serwisie %1$s używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.</string>
     <string name="settingsForgeBrowserGitlabAdd">Add new application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Application ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidential</string>

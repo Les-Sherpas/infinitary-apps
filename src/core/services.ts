@@ -679,6 +679,7 @@ export async function createServices(
     repos,
     forgeFor,
     accountForge: forges.accountForge,
+    accountOfSignIn: (key) => forges.signIns.userOf(key),
     directions: knowledge.directions,
     placed,
     paths,

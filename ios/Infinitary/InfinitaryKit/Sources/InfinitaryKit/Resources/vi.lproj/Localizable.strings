@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Ảnh";
 "sentPicturesViewerTitle" = "Ảnh bạn đã gửi";
 "settingsAddProjectAccount" = "Tài khoản";
+"settingsAddProjectAccountCheckFailed" = "Infinitary không kiểm tra được tài khoản %1$@ nào của bạn mở được dự án này. Hãy thử lại sau giây lát.";
 "settingsAddProjectAdd" = "Thêm";
 "settingsAddProjectAddFolder" = "Thêm thư mục";
 "settingsAddProjectAdded" = "Đã thêm %1$@.";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "Phông chữ đọc";
 "settingsFontReadingDescription" = "Nội dung thủy thủ đoàn viết trên các thẻ.";
 "settingsFontSameAsApp" = "Giống phông chữ ứng dụng";
+"settingsForgeAccountUnconfirmed" = "Infinitary không xác nhận được dự án của bạn đang dùng tài khoản %1$@ nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.";
 "settingsForgeBrowserGitlabAdd" = "Thêm ứng dụng mới";
 "settingsForgeBrowserGitlabApplicationId" = "ID ứng dụng";
 "settingsForgeBrowserGitlabConfidential" = "Bảo mật";

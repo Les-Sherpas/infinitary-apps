@@ -5784,6 +5784,7 @@
         <item quantity="other">%1$s · %2$s precisam de login</item>
     </plurals>
     <string name="settingsAddProjectAccount">Conta</string>
+    <string name="settingsAddProjectAccountCheckFailed">O Infinitary não conseguiu verificar qual das suas contas do %1$s pode abrir este projeto. Tente de novo em instantes.</string>
     <string name="settingsAddProjectAdd">Adicionar</string>
     <string name="settingsAddProjectAddFolder">Adicionar pasta</string>
     <string name="settingsAddProjectAdded">%1$s adicionado.</string>
@@ -6725,6 +6726,7 @@
     <string name="settingsFontReading">Fonte de leitura</string>
     <string name="settingsFontReadingDescription">O que a tripulação escreve nos cartões.</string>
     <string name="settingsFontSameAsApp">A mesma do app</string>
+    <string name="settingsForgeAccountUnconfirmed">O Infinitary não conseguiu confirmar qual conta do %1$s seus projetos usam agora, então nada mudou. Tente de novo em instantes.</string>
     <string name="settingsForgeBrowserGitlabAdd">Adicionar nova aplicação</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID do aplicativo</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidencial</string>

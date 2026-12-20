@@ -5575,6 +5575,7 @@
         <item quantity="other">%1$s · %2$s need a sign-in</item>
     </plurals>
     <string name="settingsAddProjectAccount">Account</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary could not check which of your %1$s accounts can open this project. Try again in a moment.</string>
     <string name="settingsAddProjectAdd">Add</string>
     <string name="settingsAddProjectAddFolder">Add folder</string>
     <string name="settingsAddProjectAdded">Added %1$s.</string>
@@ -6503,6 +6504,7 @@
     <string name="settingsFontReading">Reading font</string>
     <string name="settingsFontReadingDescription">What the crew writes on cards.</string>
     <string name="settingsFontSameAsApp">Same as the app font</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary could not confirm which %1$s account your projects use now, so nothing changed. Try again in a moment.</string>
     <string name="settingsForgeBrowserGitlabAdd">Add new application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Application ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidential</string>

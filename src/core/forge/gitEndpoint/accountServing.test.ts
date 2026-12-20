@@ -1,85 +1,133 @@
-import { firstAccountOn, type HeldAccount, signInServingProject } from "@shared/forgeAccounts";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { scratchDir } from "../../../../tests/helpers/scratchDirs";
+import { type ForgeServer, ForgeSignInStore, ForgeSignIns, type ForgeWhoAmI } from "../signIns";
 import { signInServing } from "./openGitRoute";
 
 /*
  * The rule (the task's brief, docs/forge.md "Several accounts on one host"):
  * a project's request is sent with that project's account or not sent.
- * A project that records its account is served by the sign-in holding that
- * account; one that records none, added while its host held one account,
- * by the account it used then: the host's only account, else its first.
+ * A project's account is the one it records, else the one it used before
+ * its host held a second account: while the host holds one account that
+ * one serves it, and none while it holds none.
  *
- * Bounded check: every set of up to three sign-ins drawn from three keys on
- * each of two hosts, each holding one of three accounts or none, against a
- * project on either host recording each account or none, run through the
- * git endpoint's own resolution.
+ * Bounded check: every sequence of up to five steps - sign in one of three
+ * accounts, sign one out, add a project - run through the app's own sign-in
+ * service, which stamps the projects as accounts come and go, and after
+ * every step each project's request resolved by the git endpoint, against
+ * the account the rule above names, worked out from the steps alone.
  */
-const HOSTS = ["github.com", "gitlab.com"] as const;
+const HOST = "github.corp.example";
 const USERS = ["583231", "9919", "1000001"] as const;
-const keysOn = (host: string) => [host, `${host}+a1b2c3d4e5f60718`, `${host}+0f1e2d3c4b5a6978`];
+const keyOf = (user: string) => `ghp_key_for_${user}_0123456789`;
+const userOfKey = (token: string) => USERS.find((user) => keyOf(user) === token);
 
-function* heldSets(): Generator<HeldAccount[]> {
-  const pool: HeldAccount[] = [];
-  let createdAt = 0;
-  for (const host of HOSTS)
-    for (const key of keysOn(host))
-      for (const user of [...USERS, undefined])
-        pool.push({ key, host, user, createdAt: createdAt++ });
-  const pick = function* (from: number, chosen: HeldAccount[]): Generator<HeldAccount[]> {
-    yield chosen;
-    if (chosen.length === 3) return;
-    for (let i = from; i < pool.length; i++) {
-      const next = pool[i] as HeldAccount;
-      if (chosen.some((held) => held.key === next.key)) continue;
-      yield* pick(i + 1, [...chosen, next]);
-    }
-  };
-  yield* pick(0, []);
+type Step = { kind: "in" | "out"; user: string } | { kind: "project" };
+const STEPS: Step[] = [
+  ...USERS.flatMap((user) => [
+    { kind: "in" as const, user },
+    { kind: "out" as const, user },
+  ]),
+  { kind: "project" },
+];
+
+function* sequences(length: number): Generator<Step[]> {
+  if (length === 0) {
+    yield [];
+    return;
+  }
+  for (const shorter of sequences(length - 1)) for (const step of STEPS) yield [...shorter, step];
 }
 
-/** A computer's sign-ins as the endpoint reads them: each key's token names its key. */
-function sourceOver(held: readonly HeldAccount[]) {
-  return {
-    keyServing: (project: { host: string; account?: string | null }) =>
-      signInServingProject(
-        project,
-        held.filter((one) => one.host === project.host),
-      ),
-    keyOn: (host: string) => firstAccountOn(host, held),
-    gitSignIn: async (key: string) =>
-      held.some((one) => one.key === key)
-        ? { user: "x-access-token", token: `token-of:${key}` }
-        : undefined,
-  };
+const server: ForgeServer = {
+  kind: "github",
+  name: "GitHub Enterprise",
+  gitUser: "x-access-token",
+  signIn: (host) => ({
+    host,
+    name: host,
+    server: { kind: "github", name: "GitHub Enterprise" },
+    whoAmI: async (token) => {
+      const user = userOfKey(token);
+      return {
+        state: "ok",
+        login: `login-${user}`,
+        status: 200,
+        scopes: ["repo"],
+        ...(user ? { user } : {}),
+      } as ForgeWhoAmI;
+    },
+  }),
+};
+
+/** The app's side: its sign-ins, and projects that record an account only when the service stamps one or Add project picks one. */
+function app() {
+  const projects: { account?: string }[] = [];
+  const signIns = new ForgeSignIns({
+    store: new ForgeSignInStore(join(scratchDir("infinitary-account-serving-"), "forges")),
+    providers: [],
+    servers: [server],
+    projectsOn: () => 0,
+    push: () => {},
+    now: () => 1_000,
+    onAccountAdded: (_host, account) => {
+      for (const project of projects) project.account ??= account;
+    },
+    onAccountRemoved: (_host, account) => {
+      for (const project of projects) project.account ??= account;
+    },
+  });
+  return { projects, signIns };
 }
 
 describe("the account serving a project's request", () => {
-  it("is the project's own account or none, for every set of up to three sign-ins", async () => {
+  it("is the project's own account or none, after every sequence of up to five sign-ins, sign-outs and added projects", async () => {
     let cases = 0;
-    for (const held of heldSets())
-      for (const host of HOSTS)
-        for (const account of [...USERS, undefined]) {
-          cases++;
-          const signIn = await signInServing(
-            sourceOver(held),
-            () => ({ account }),
-            { kind: "task", taskId: "t" } as never,
-            host,
-            "octo/field-notes",
-          );
-          const sentWith = signIn
-            ? held.find((one) => `token-of:${one.key}` === signIn.token)
-            : undefined;
-          const onHost = held.filter((one) => one.host === host);
-          const allowed = account
-            ? onHost.filter((one) => one.user === account)
-            : onHost.length === 1
-              ? onHost
-              : onHost.filter((one) => one.key === host);
-          const context = JSON.stringify({ held, host, account, sent: sentWith?.key });
-          if (sentWith) expect(allowed, context).toContain(sentWith);
-          else expect(allowed, context).toEqual([]);
+    for (let length = 1; length <= 5; length++)
+      for (const steps of sequences(length)) {
+        const { projects, signIns } = app();
+        // The rule's side, from the steps alone: who is signed in, in order, and each project's own account.
+        let held: string[] = [];
+        const own: (string | undefined)[] = [];
+        for (const step of steps) {
+          if (step.kind === "in") {
+            if (held.includes(step.user)) continue;
+            // A second account arriving fixes every project's account as the one serving it now.
+            if (held.length === 1) for (let i = 0; i < own.length; i++) own[i] ??= held[0];
+            held = [...held, step.user];
+            await signIns.signInWithKey({ kind: "github", address: HOST, key: keyOf(step.user) });
+          } else if (step.kind === "out") {
+            const key = signIns.keyOfUser(HOST, step.user);
+            if (!key) continue;
+            held = held.filter((user) => user !== step.user);
+            signIns.signOut(key);
+          } else {
+            // Add project records the account it picks while the host holds two or more.
+            const picked = held.length >= 2 ? held[0] : undefined;
+            own.push(picked);
+            projects.push(picked ? { account: picked } : {});
+          }
+          for (const [index, project] of projects.entries()) {
+            cases++;
+            const mine = own[index];
+            // Its own account while signed in, else nothing: never another account.
+            const expected = mine
+              ? held.find((user) => user === mine)
+              : held.length === 1
+                ? held[0]
+                : undefined;
+            const signIn = await signInServing(
+              signIns,
+              () => ({ account: project.account }),
+              { kind: "task", taskId: "t" } as never,
+              HOST,
+              "octo/field-notes",
+            );
+            const sentWith = signIn ? signIns.userOf(signIn.key) : undefined;
+            expect(sentWith, JSON.stringify({ steps, project: index })).toBe(expected);
+          }
         }
-    expect(cases).toBeGreaterThan(10_000);
-  });
+      }
+    expect(cases).toBeGreaterThan(20_000);
+  }, 120_000);
 });

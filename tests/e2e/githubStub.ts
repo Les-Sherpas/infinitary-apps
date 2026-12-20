@@ -584,14 +584,23 @@ export async function startGitHubStub(
         const [, owner, name, rest = ""] = repo as unknown as [string, string, string, string?];
         // A further account's project answers its own token alone, and that
         // token answers nothing else, as GitHub answers a private repository
-        // an account cannot see.
+        // an account cannot see; one it shares with the first account answers
+        // the first account's token too.
         const holder = [...accounts.values()].find((each) =>
           each.projects.some((project) => project.fullName === `${owner}/${name}`),
         );
-        if (holder !== account && (holder || account)) {
+        const held = holder?.projects.find((project) => project.fullName === `${owner}/${name}`);
+        const sharedWithFirst = !account && held?.sharedWithFirst !== undefined;
+        if (holder !== account && (holder || account) && !sharedWithFirst) {
           send(404, { message: "Not Found" });
           return;
         }
+        /** Whether this request's account may push here, as GitHub's `permissions.push` says. */
+        const canPush = account
+          ? (held?.push ?? true)
+          : sharedWithFirst
+            ? (held?.sharedWithFirst?.push ?? true)
+            : true;
         if (
           method === "GET" &&
           rest === "/actions/runs" &&
@@ -852,7 +861,7 @@ export async function startGitHubStub(
             default_branch: "main",
             private: project?.private ?? true,
             visibility: (project?.private ?? true) ? "private" : "public",
-            permissions: { push: true },
+            permissions: { push: canPush },
             allow_squash_merge: mergeButtons.squash,
             allow_merge_commit: mergeButtons.merge,
             allow_rebase_merge: mergeButtons.rebase,

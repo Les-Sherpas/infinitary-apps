@@ -238,7 +238,8 @@ export function AddProject({
       setError(m.settingsAddProjectWrongHost({ host: host.name }));
       return;
     }
-    void add({ kind: "clone", origin: link.trim(), ...forgeAccount }, "link");
+    // A pasted link names no account: the core picks the one that can open it.
+    void add({ kind: "clone", origin: link.trim() }, "link");
   };
   return (
     <section

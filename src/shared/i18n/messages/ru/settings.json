@@ -14,6 +14,7 @@
     "other": "{accounts} · {count} ждут входа"
   },
   "settingsAddProjectAccount": "Аккаунт",
+  "settingsAddProjectAccountCheckFailed": "Infinitary не удалось проверить, какой из ваших аккаунтов на {host} может открыть этот проект. Попробуйте снова через минуту.",
   "settingsAddProjectAdd": "Добавить",
   "settingsAddProjectAddFolder": "Добавить папку",
   "settingsAddProjectAdded": "Проект {name} добавлен.",
@@ -981,6 +982,7 @@
   "settingsFontReading": "Шрифт для чтения",
   "settingsFontReadingDescription": "То, что экипаж пишет в карточках.",
   "settingsFontSameAsApp": "Как шрифт приложения",
+  "settingsForgeAccountUnconfirmed": "Infinitary не удалось подтвердить, какой аккаунт на {host} сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.",
   "settingsForgeBrowserGitlabAdd": "Добавить новое приложение",
   "settingsForgeBrowserGitlabApplicationId": "ID приложения",
   "settingsForgeBrowserGitlabConfidential": "Конфиденциально",

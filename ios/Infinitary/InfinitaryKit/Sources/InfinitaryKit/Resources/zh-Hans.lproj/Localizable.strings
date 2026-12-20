@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "图片";
 "sentPicturesViewerTitle" = "你发送的图片";
 "settingsAddProjectAccount" = "账户";
+"settingsAddProjectAccountCheckFailed" = "Infinitary 无法确认你的哪个 %1$@ 账户可以打开这个项目。请稍后重试。";
 "settingsAddProjectAdd" = "添加";
 "settingsAddProjectAddFolder" = "添加文件夹";
 "settingsAddProjectAdded" = "已添加 %1$@。";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "阅读字体";
 "settingsFontReadingDescription" = "船员在卡片上写的内容。";
 "settingsFontSameAsApp" = "与应用字体相同";
+"settingsForgeAccountUnconfirmed" = "Infinitary 无法确认你的项目现在使用哪个 %1$@ 账户，所以没有做任何更改。请稍后重试。";
 "settingsForgeBrowserGitlabAdd" = "添加新应用";
 "settingsForgeBrowserGitlabApplicationId" = "应用程序 ID";
 "settingsForgeBrowserGitlabConfidential" = "机密";

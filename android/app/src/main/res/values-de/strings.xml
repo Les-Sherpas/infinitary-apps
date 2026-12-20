@@ -5575,6 +5575,7 @@
         <item quantity="other">%1$s · %2$s brauchen eine Anmeldung</item>
     </plurals>
     <string name="settingsAddProjectAccount">Konto</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary konnte nicht prüfen, welches deiner Konten auf %1$s dieses Projekt öffnen kann. Versuch es gleich noch einmal.</string>
     <string name="settingsAddProjectAdd">Hinzufügen</string>
     <string name="settingsAddProjectAddFolder">Ordner hinzufügen</string>
     <string name="settingsAddProjectAdded">%1$s hinzugefügt.</string>
@@ -6503,6 +6504,7 @@
     <string name="settingsFontReading">Leseschrift</string>
     <string name="settingsFontReadingDescription">Was die Crew auf Karten schreibt.</string>
     <string name="settingsFontSameAsApp">Wie die App-Schrift</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary konnte nicht bestätigen, welches Konto auf %1$s deine Projekte jetzt nutzen, deshalb hat sich nichts geändert. Versuch es gleich noch einmal.</string>
     <string name="settingsForgeBrowserGitlabAdd">Neue Anwendung hinzufügen</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Anwendungs-ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Vertraulich</string>

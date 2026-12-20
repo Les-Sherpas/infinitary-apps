@@ -230,6 +230,8 @@ export class GithubGatewayService {
       forgeFor: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
       /** The github.com sign-in's forge, for a task whose project has no API, or none at all. */
       accountForge?: (host?: string) => Forge;
+      /** The host's permanent number for the account a sign-in key holds, where it named one. */
+      accountOfSignIn?: (key: string) => string | undefined;
       /** The crewmate's check reading (`check_change` with no declaration). */
       readChecks: (taskId: string) => Promise<string>;
       now: () => number;
@@ -851,7 +853,9 @@ export class GithubGatewayService {
       if (
         target.via !== ask.via ||
         target.forge.kind !== ask.kind ||
-        (target.forge.host ?? GITHUB_HOST) !== ask.host
+        (target.forge.host ?? GITHUB_HOST) !== ask.host ||
+        // A key can come to hold another account after a sign-out: the write goes through its own account or not at all.
+        (ask.account !== undefined && this.accountOf(target) !== ask.account)
       ) {
         return done({
           kind: "refused",
@@ -1137,6 +1141,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: "account",
+      ...this.askAccount(target),
       method: "POST",
       path: route.path,
       body: write.body,
@@ -1163,6 +1168,7 @@ export class GithubGatewayService {
       ...(target.via === "account" && target.forge.host
         ? signInBeyondFirst(target.forge.signInKey?.(), target.forge.host)
         : {}),
+      ...(target.via === "account" ? this.askAccount(target) : {}),
       ...(route.own && target.via === "project" ? { own: true as const } : {}),
       method: route.method as ForgeWriteAsk["method"],
       path: route.path,
@@ -1254,6 +1260,16 @@ export class GithubGatewayService {
     const account = this.options.accountForge?.();
     if (account?.api) return { api: account.api, forge: account, via: "account" };
     throw new ForgeError("unsupported", "This project's host has no JSON API the app can reach.");
+  }
+
+  /** The permanent number of the account a target's sign-in holds, where its host named one. */
+  private accountOf(target: Target): string | undefined {
+    return this.options.accountOfSignIn?.(sendingSignIn(target));
+  }
+
+  private askAccount(target: Target): { account?: string } {
+    const account = this.accountOf(target);
+    return account ? { account } : {};
   }
 
   private accountTarget(host?: string): Target {

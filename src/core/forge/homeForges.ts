@@ -123,7 +123,9 @@ export function accountOpening(
 export type AccountToAdd =
   | { kind: "use"; account?: string }
   | { kind: "choose"; accounts: { user: string; login: string | null }[] }
-  | { kind: "none"; host: string };
+  | { kind: "none"; host: string }
+  /** An account's read failed for another reason than not finding the project: nothing is known. */
+  | { kind: "unknown"; host: string };
 
 export function startHomeForges(options: {
   host: Pick<HostCapabilities, "app">;
@@ -165,13 +167,9 @@ export function startHomeForges(options: {
     // A host now known: its projects stamped plain Git hosts are its kind's.
     onSignedIn: (known) => repos.stampKnownHosts([known]),
     // A second account arrives: each project there keeps the one it used.
-    onAccountAdded: (forgeHost, account) => {
-      if (account) repos.stampAccount(forgeHost, account);
-    },
+    onAccountAdded: (forgeHost, account) => repos.stampAccount(forgeHost, account),
     // Its account goes: each project that used it without recording it waits for it.
-    onAccountRemoved: (forgeHost, account) => {
-      if (account) repos.stampAccount(forgeHost, account);
-    },
+    onAccountRemoved: (forgeHost, account) => repos.stampAccount(forgeHost, account),
     projectsOn: (forgeHost) => projectsOnForge(forgeHost),
     push: (view) => {
       options.push(view);
@@ -438,16 +436,22 @@ export function startHomeForges(options: {
       // Nothing is written while a host holds one account: the project uses it.
       if (!forgeHost || held.length < 2 || !("owner" in where)) return { kind: "use" };
       const fullName = `${where.owner}/${where.name}`;
+      let unknown = false;
       const read = await Promise.all(
         held.map(async (account) => {
           const project = await forgeOnHost(account.key)
             ?.findProject?.(fullName)
-            .catch(() => null);
+            .catch((caught: unknown) => {
+              // A signed-out account cannot open it now; any other failure says nothing either way.
+              if (!isSignInForgeFailure(caught)) unknown = true;
+              return null;
+            });
           return project && account.user
             ? [{ user: account.user, login: forgeSignIns.loginOf(account.key), project }]
             : [];
         }),
       );
+      if (unknown) return { kind: "unknown", host: forgeHost };
       const picked = accountOpening(
         read.flat().map(({ user, login, project }) => ({ user, login, canPush: project.canPush })),
       );

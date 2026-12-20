@@ -8,6 +8,7 @@
     "other": "{accounts} · {count}件はサインインが必要"
   },
   "settingsAddProjectAccount": "アカウント",
+  "settingsAddProjectAccountCheckFailed": "Infinitary は、{host} のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。",
   "settingsAddProjectAdd": "追加",
   "settingsAddProjectAddFolder": "フォルダを追加",
   "settingsAddProjectAdded": "{name} を追加しました。",
@@ -936,6 +937,7 @@
   "settingsFontReading": "読むためのフォント",
   "settingsFontReadingDescription": "乗組員がカードに書く文章です。",
   "settingsFontSameAsApp": "アプリのフォントと同じ",
+  "settingsForgeAccountUnconfirmed": "Infinitary は、プロジェクトが今使っている {host} のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。",
   "settingsForgeBrowserGitlabAdd": "新しいアプリケーションを追加",
   "settingsForgeBrowserGitlabApplicationId": "アプリケーションID",
   "settingsForgeBrowserGitlabConfidential": "機密",

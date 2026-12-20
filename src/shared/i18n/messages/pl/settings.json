@@ -14,6 +14,7 @@
     "other": "{accounts} · {count} wymaga logowania"
   },
   "settingsAddProjectAccount": "Konto",
+  "settingsAddProjectAccountCheckFailed": "Infinitary nie mógł sprawdzić, które z twoich kont w serwisie {host} może otworzyć ten projekt. Spróbuj ponownie za chwilę.",
   "settingsAddProjectAdd": "Dodaj",
   "settingsAddProjectAddFolder": "Dodaj folder",
   "settingsAddProjectAdded": "Dodano projekt {name}.",
@@ -981,6 +982,7 @@
   "settingsFontReading": "Czcionka do czytania",
   "settingsFontReadingDescription": "To, co załoga pisze na kartach.",
   "settingsFontSameAsApp": "Taka sama jak czcionka aplikacji",
+  "settingsForgeAccountUnconfirmed": "Infinitary nie mógł potwierdzić, którego konta w serwisie {host} używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.",
   "settingsForgeBrowserGitlabAdd": "Add new application",
   "settingsForgeBrowserGitlabApplicationId": "Application ID",
   "settingsForgeBrowserGitlabConfidential": "Confidential",

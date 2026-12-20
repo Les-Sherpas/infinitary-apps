@@ -870,6 +870,7 @@ describe("a key sign-in to a host on the person's own server", () => {
   function serverHarness(options: {
     whoAmI?: (host: string, token: string) => Promise<ForgeWhoAmI>;
     projectHosts?: KnownForgeHost[];
+    onAccountAdded?: (host: string, account: string) => void;
   }) {
     const asked: { host: string; token: string }[] = [];
     const server: ForgeServer = {
@@ -901,6 +902,7 @@ describe("a key sign-in to a host on the person's own server", () => {
         servers: [server],
         projectHosts: () => options.projectHosts ?? [],
         onSignedIn: (entry) => known.push(entry),
+        ...(options.onAccountAdded ? { onAccountAdded: options.onAccountAdded } : {}),
         projectsOn: () => 1,
         push: (view) => pushed.push(view),
         onHealthChange: (change) => changes.push(change),
@@ -1071,6 +1073,35 @@ describe("a key sign-in to a host on the person's own server", () => {
     again.signOut("github.corp.example");
     expect(again.knownHosts()).toEqual([]);
     expect(h.store.hosts()).toEqual([]);
+  });
+
+  // Several accounts on one host (docs/forge.md): a second account must never arrive while the projects
+  // the first one serves cannot be given its number, or they would move to the second.
+  it("refuses a second account while the first account's number cannot be read, and keeps only the first", async () => {
+    const SECOND = "ghp_enterprise_key_second_0123456789";
+    const stamped: string[] = [];
+    const h = serverHarness({
+      whoAmI: async (_host, token) =>
+        token === SECOND
+          ? ({
+              state: "ok",
+              login: "hubot",
+              user: "2",
+              status: 200,
+              scopes: ["repo"],
+            } as ForgeWhoAmI)
+          : ({ state: "ok", login: "mona", status: 200, scopes: ["repo"] } as ForgeWhoAmI),
+      onAccountAdded: (_host, account) => stamped.push(account),
+    });
+    const signIns = h.service();
+    await signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: KEY });
+    await expect(
+      signIns.signInWithKey({ kind: "github", address: "github.corp.example", key: SECOND }),
+    ).rejects.toThrow(
+      "Infinitary could not confirm which github.corp.example account your projects use now, so nothing changed. Try again in a moment.",
+    );
+    expect(stamped).toEqual([]);
+    expect(signIns.view().signIns.map((signIn) => signIn.login)).toEqual(["mona"]);
   });
 });
 

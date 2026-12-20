@@ -5366,6 +5366,7 @@
         <item quantity="other">%1$s · %2$s cần đăng nhập</item>
     </plurals>
     <string name="settingsAddProjectAccount">Tài khoản</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary không kiểm tra được tài khoản %1$s nào của bạn mở được dự án này. Hãy thử lại sau giây lát.</string>
     <string name="settingsAddProjectAdd">Thêm</string>
     <string name="settingsAddProjectAddFolder">Thêm thư mục</string>
     <string name="settingsAddProjectAdded">Đã thêm %1$s.</string>
@@ -6281,6 +6282,7 @@
     <string name="settingsFontReading">Phông chữ đọc</string>
     <string name="settingsFontReadingDescription">Nội dung thủy thủ đoàn viết trên các thẻ.</string>
     <string name="settingsFontSameAsApp">Giống phông chữ ứng dụng</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary không xác nhận được dự án của bạn đang dùng tài khoản %1$s nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.</string>
     <string name="settingsForgeBrowserGitlabAdd">Thêm ứng dụng mới</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID ứng dụng</string>
     <string name="settingsForgeBrowserGitlabConfidential">Bảo mật</string>

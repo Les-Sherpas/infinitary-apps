@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Изображение";
 "sentPicturesViewerTitle" = "Отправленные вами изображения";
 "settingsAddProjectAccount" = "Аккаунт";
+"settingsAddProjectAccountCheckFailed" = "Infinitary не удалось проверить, какой из ваших аккаунтов на %1$@ может открыть этот проект. Попробуйте снова через минуту.";
 "settingsAddProjectAdd" = "Добавить";
 "settingsAddProjectAddFolder" = "Добавить папку";
 "settingsAddProjectAdded" = "Проект %1$@ добавлен.";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "Шрифт для чтения";
 "settingsFontReadingDescription" = "То, что экипаж пишет в карточках.";
 "settingsFontSameAsApp" = "Как шрифт приложения";
+"settingsForgeAccountUnconfirmed" = "Infinitary не удалось подтвердить, какой аккаунт на %1$@ сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.";
 "settingsForgeBrowserGitlabAdd" = "Добавить новое приложение";
 "settingsForgeBrowserGitlabApplicationId" = "ID приложения";
 "settingsForgeBrowserGitlabConfidential" = "Конфиденциально";

@@ -4736,6 +4736,7 @@
 "sentPictureUnnamed" = "Picture";
 "sentPicturesViewerTitle" = "Pictures you sent";
 "settingsAddProjectAccount" = "Account";
+"settingsAddProjectAccountCheckFailed" = "Infinitary could not check which of your %1$@ accounts can open this project. Try again in a moment.";
 "settingsAddProjectAdd" = "Add";
 "settingsAddProjectAddFolder" = "Add folder";
 "settingsAddProjectAdded" = "Added %1$@.";
@@ -5612,6 +5613,7 @@
 "settingsFontReading" = "Reading font";
 "settingsFontReadingDescription" = "What the crew writes on cards.";
 "settingsFontSameAsApp" = "Same as the app font";
+"settingsForgeAccountUnconfirmed" = "Infinitary could not confirm which %1$@ account your projects use now, so nothing changed. Try again in a moment.";
 "settingsForgeBrowserGitlabAdd" = "Add new application";
 "settingsForgeBrowserGitlabApplicationId" = "Application ID";
 "settingsForgeBrowserGitlabConfidential" = "Confidential";

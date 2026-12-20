@@ -819,8 +819,12 @@ export class RepoRegistry {
             // i18n-exempt: SQL, never shown
             .prepare("UPDATE repos SET decision_cards = ? WHERE id = ?")
             .run(changes.decisionCards, id);
-        // An account belongs to its host: a project that moves to another host leaves its own behind.
-        const account = where.host !== (repo.host?.name ?? null) ? null : changes.forgeAccount;
+        // An account belongs to its host: a project that moves to another host leaves its own
+        // behind and takes the one chosen for the new host with the move, if any.
+        const account =
+          where.host !== (repo.host?.name ?? null)
+            ? (changes.forgeAccount ?? null)
+            : changes.forgeAccount;
         if (account !== undefined) this.accounts.record(id, account);
         // As for scope and rigor: the app's saved branch stays beneath the file's.
         if (changes.workingBranch !== undefined && !fileManages(repo, "workingBranch"))
@@ -871,7 +875,12 @@ export class RepoRegistry {
       throw new Error(m.settingsProjectsWorkingBranchInvalid());
     const accountRefused =
       changes.forgeAccount &&
-      this.accounts.refusal(repo.host?.name, changes.forgeAccount, changes.origin !== undefined);
+      this.accounts.refusal(
+        changes.origin === undefined
+          ? repo.host?.name
+          : forgeOf(changes.origin, this.options.knownHosts?.()).host,
+        changes.forgeAccount,
+      );
     if (accountRefused) throw new Error(accountRefused);
     const fromFile = fileSettingsRefusal(repo, changes);
     if (fromFile) throw new Error(fromFile);
