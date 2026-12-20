@@ -35,7 +35,7 @@ Every start routes with it: a queued or spawned task's dispatch, Automatic's com
 A candidate whose def takes text only is then skipped with its reason on the routing record (`src/core/routing/capability.ts`), so the task starts on a model that reads pictures instead of failing when its first prompt refuses them.
 When that skip drops the task below the level it asked for, or finds nothing there, and every model placed at that level reads text only, whatever its allowance, the route says so (`RouteResult.picturesUnread`, set by the engine beside `emptyBucket`, also a line in the routing reasons).
 A model there that reads pictures but has spent its allowance comes back at its reset, and so does one no def describes, so then the words stay the allowance's.
-The feed's downgrade line then says none of that level's models can read the pictures the task carries, a premium ask or a stronger-model retry is held with `held: no <level> model reads pictures`, and the first mate's `reasoning-wait` wake says no quota reset starts it: it waits until a model that reads pictures is placed at that level, unless the first mate starts it lower.
+The feed's downgrade line then says none of that level's models can read the pictures the task carries, a premium ask or a stronger-model retry is held with a status line in the level's words, such as `held: none of your on demand models reads pictures`, and the first mate's `reasoning-wait` wake says no quota reset starts it: it waits until a model that reads pictures is placed at that level, unless the first mate starts it lower.
 That hold's gate carries its cause (`TaskGate.cause`: `pictures`, or `empty` when no model is placed at the level), so the task's record says the same in its attention box, its wait and its queue line rather than naming the level's allowance (`docs/task-record.md`, "A held task says why"); a hold whose cause changes sets the gate again.
 Whether a model reads pictures is the catalog's own label: its def lists `image` among its input, and a custom connection's model does only once its check proved **Reads pictures** (`docs/custom-api.md`).
 A model no runtime knows, such as Claude on its own client, is unknown rather than text only, so it stays a candidate.
@@ -91,7 +91,7 @@ Settings → Usage calls the saved kind “Lookups and explanations”, past loo
 
 The first mate may request `intelligence` on spawn or create, the same typed choice program parts carry.
 R11 reads that request before kind, below named models, premium asks and escalation.
-A level a started task was switched to, the shape's `level_ask` (`docs/task-record.md`, "Switching a started task to another model"), goes ahead of that request in R11, since it is the captain's or first mate's later word on the task; Premium is a premium ask instead.
+A level a started task was switched to, the shape's `level_ask` (`docs/task-record.md`, "Switching a started task to another model"), goes ahead of that request in R11, since it is the captain's or first mate's later word on the task; On demand is a premium ask instead.
 A premium hint is never premium consent; without the captain's premium ask it falls through to ordinary routing.
 `ongoing` declares that personal-workspace turns continue until explicitly finished, committing routine progress without a first-mate wake.
 The compatibility migration translates the retired `teach` kind into `ongoing: true`, `intelligence: high` and `kind: unclear` while keeping saved records and historical routing decisions.
@@ -181,11 +181,13 @@ The group and its answer are kept in memory: a restart withdraws the card it lef
 ## A level's words
 
 A level names how hard a task is, so a person never reads it as the reasoning, whose words are Low, Medium, High, Extra high and Max.
-The saved values stay premium, high, medium and low; a person reads Premium, Hard, Normal and Simple (`src/shared/levelWords.ts`).
-`levelWord` is the badge's word in the app's language, `levelList` names the work a model takes ("hard and normal tasks"), and `levelModel` and `levelModels` name a level's models in a sentence ("a model for hard tasks", "premium models").
-Premium names models, since the app sorts no work into it on its own.
+The saved values stay premium, high, medium and low; a person reads On demand, Hard, Normal and Simple (`src/shared/levelWords.ts`).
+`levelWord` is the badge's word in the app's language, and `levelWordInSentence` the same word inside a sentence, its first letter lowered and the rest kept, so German's Auf Abruf reads "auf Abruf".
+`levelList` names the work a model takes ("hard and normal tasks"), and `levelModel` and `levelModels` name a level's models in a sentence ("a model for hard tasks", "on demand models").
+On demand names the level a person asks for, since the app sorts no work into it on its own.
+A held task's wait and queue line name the level's models the same way ("Waiting for an on demand model with allowance"), never the saved value.
 The task record's Difficulty is the level the task's routing asked for, not the level that served it.
-The first mate's tools still take the saved values; its models list heads each level with both, such as `high (Hard)`, and spawn_crewmate's `intelligence` rule tells it to say the captain's word.
+The first mate's tools still take the saved values; its models list heads each level with both, such as `high (Hard)` and `premium (On demand)`, and spawn_crewmate's `intelligence` rule tells it to say the captain's word.
 
 ## Notes
 

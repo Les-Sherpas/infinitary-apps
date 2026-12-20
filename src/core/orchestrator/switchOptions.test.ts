@@ -76,7 +76,7 @@ describe("the record's model menu", () => {
       running: key(CODEX),
       chosen: {},
       levels: [
-        // Nothing is placed at Premium or Simple: the app's pick there is
+        // Nothing is placed at On demand or Simple: the app's pick there is
         // the nearest level's, as routing falls back.
         { level: "premium", auto: { key: key(CODEX), name: "GPT-6.1 Sol" }, models: [] },
         {

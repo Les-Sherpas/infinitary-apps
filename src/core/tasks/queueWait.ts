@@ -2,13 +2,14 @@ import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { saidPart, wordSaid } from "@shared/i18n/said";
+import { levelModel } from "@shared/levelWords";
 import { providerLabel } from "@shared/modelSlots";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
 import { savedStartNotice } from "./roomRetry";
 import type { ProjectShares } from "./tagProjects";
-import { type CrewFilingState, crewFilingWaitWords, waitedTaskWords } from "./taskWaits";
+import { type CrewFilingState, crewFilingWaitWords, gateLevel, waitedTaskWords } from "./taskWaits";
 
 /**
  * What an unstarted part's start waits for when it waits for an outside
@@ -193,13 +194,14 @@ export function queueWaitOf(
   const event = eventStartWait(record);
   if (event) return dated(m.taskQueueWaitEvent({ event }), stamps?.gate);
   if (gate) {
+    const level = gateLevel(gate.ref);
     const reason =
       gate.kind === "captain"
         ? "Waiting for your decision"
         : gate.kind === "at-time"
           ? "Waiting for its start time"
-          : gate.ref?.startsWith("bucket:")
-            ? `Waiting for a ${gate.ref.slice("bucket:".length)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
+          : level
+            ? `Waiting for ${levelModel(level)}${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
             : `Waiting for ${gate.ref ? providerLabel(gate.ref) : "a plan’s"} allowance`;
     return dated(reason, stamps?.gate);
   }

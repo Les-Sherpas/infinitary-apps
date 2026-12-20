@@ -21,7 +21,7 @@
   "placeOther": "另一台電腦",
   "placePickedAwayWait": "等待 {computer} 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",
   "placePickedRoomWait": "等待 {computer} 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",
-  "placePremiumModelWait": "等待中：為此任務指定的模型 {model} 現在位於頂級，但沒有要求頂級。現有的工作留在開始的地方。",
+  "placePremiumModelWait": "等待中：為此任務指定的模型 {model} 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。",
   "placeRunningAs": "以 {user} 身分執行",
   "placeSignInWait": "等待中：這台電腦上的 {provider} 登入已無法使用。恢復可用後會自動開始。",
   "placeSourceHomeWait": "等待 {task} 的工作從 {computer} 傳回。這項工作儲存後，它會自動開始。",

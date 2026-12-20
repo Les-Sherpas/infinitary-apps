@@ -359,7 +359,7 @@ internal fun FactDot(state: String) {
     }
 }
 
-/** The level - Premium, Hard, Normal, Simple - as four rising bars and its word, in the level's own color. */
+/** The level - On demand, Hard, Normal, Simple - as four rising bars and its word, in the level's own color. */
 @Composable
 internal fun SlotBadge(slot: String) {
     val palette = LocalPalette.current

@@ -86,7 +86,7 @@ test("Escape in a model's levels goes back to its pill, in its new lane once a l
   await expect.element(pill).toHaveFocus();
   expect(focusedLane()).toBe("off");
 
-  // Space turns on Premium, and the pill leaves Not in use for the Premium lane.
+  // Space turns on the On demand level, and the pill leaves Not in use for its lane.
   await userEvent.keyboard("{Enter}");
   await expect.element(premium).toHaveFocus();
   await userEvent.keyboard(" ");

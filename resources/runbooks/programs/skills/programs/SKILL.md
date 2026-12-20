@@ -31,7 +31,7 @@ The script runs in a fresh realm with only these names beyond the language: no r
   `model` runs the part on a model by its id or `provider/model`, never beside `intelligence`: name one only when the captain's words named it, and a model placed at premium needs the captain's premium request.
   A name with a slash is read as `provider/model`, so an id that itself holds a slash, such as `google/gemini-3-pro-image`, needs its provider in front: `openrouter/google/gemini-3-pro-image`.
   Medium suits narrowed work; high suits open or final work.
-  To the captain a level is how hard the part is: say high as Hard, medium as Normal and low as Simple; premium stays Premium, since high, medium and low are also reasoning words.
+  To the captain a level is how hard the part is: say high as Hard, medium as Normal, low as Simple and premium as On demand, since high, medium and low are also reasoning words.
 - `ask(prompt, schema)` is one tool-less typed question, answered as JSON that fits the schema, or `null`.
 - `log(text)` and `phase(name)` write a line on the program's own timeline; a phase also sets its plan dots.
 - `args` is the JSON you passed; a name `args` does not carry is not there.

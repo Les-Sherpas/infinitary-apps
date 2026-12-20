@@ -309,7 +309,7 @@ describe("models by intelligence bucket (only shown on change)", () => {
     await agent.converse("what can you route to?");
     const first = decodeContext(session.prompts[0] as string);
     expect(first.models_by_intelligence_bucket).toContain(
-      "premium (crew: never picked automatically):",
+      "premium (On demand) (crew: never picked automatically):",
     );
     expect(first.models_by_intelligence_bucket).toContain(
       '  - openai-codex/gpt-6-astra "GPT 6 Astra" (Codex)',

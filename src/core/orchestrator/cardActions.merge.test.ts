@@ -689,12 +689,12 @@ describe("the task graph (R1)", () => {
       body: "<p>The first attempt could not finish.</p>",
       actions: [
         { id: "retry", label: "Try again", default: true },
-        { id: "premium", label: "Try a premium model" },
+        { id: "premium", label: "Try an on demand model" },
       ],
     });
     await tick();
     expect(cards().find((card) => card.id === id)?.actions).toMatchObject([
-      { label: "Try a premium model" },
+      { label: "Try an on demand model" },
       { label: "Try again", default: true },
       { id: DECLINE_ACTION_ID },
     ]);
@@ -727,7 +727,7 @@ describe("the task graph (R1)", () => {
     expect(cards().find((card) => card.id === id)).toBeUndefined();
     expect(ops.slice(before)).toEqual([
       expect.stringContaining(
-        `[user]\nTry a premium model\nChoice on card "The build is blocked" (${id}) on task ${taskId}.`,
+        `[user]\nTry an on demand model\nChoice on card "The build is blocked" (${id}) on task ${taskId}.`,
       ),
     ]);
     expect(clicks).toContainEqual({ origin: "captain", ref: taskId });
@@ -736,12 +736,12 @@ describe("the task graph (R1)", () => {
       title: "The build is still blocked",
       body: "<p>Retry?</p>",
       taskId,
-      actions: [{ id: "premium", label: "Try a premium model", default: true }],
+      actions: [{ id: "premium", label: "Try an on demand model", default: true }],
     });
     supervisor.cardActions.act(scripted, "premium", "frame");
     await tick();
     expect(clicks.at(-1)).toEqual({ origin: "agent", ref: taskId });
-    expect(ops.at(-1)).toContain('[fm-op] a script chose "Try a premium model"');
+    expect(ops.at(-1)).toContain('[fm-op] a script chose "Try an on demand model"');
   });
 
   it("the sweep closes a decision row whose card is off the stack, and brings nothing back", async () => {

@@ -1097,10 +1097,10 @@ describe("FirstmateAgent", () => {
     });
     const id = supervisor.addFirstmateCard({
       title: "The work is blocked",
-      body: "<p>Retry the work or use a premium model.</p>",
+      body: "<p>Retry the work or use an on demand model.</p>",
       actions: [
         { id: "retry", label: "Try again", default: true },
-        { id: "premium", label: "Try a premium model" },
+        { id: "premium", label: "Try an on demand model" },
       ],
     });
     new InboxStore(db).enqueueWake(
@@ -1119,7 +1119,7 @@ describe("FirstmateAgent", () => {
     await change.run({
       action: "notifications",
       value: { enabled: false },
-      evidence: 'The captain chose "Try a premium model".',
+      evidence: 'The captain chose "Try an on demand model".',
     });
     expect(
       calls.filter((call) => (call as unknown[])[0] === "inf:settings:notifications:set"),
@@ -1138,7 +1138,7 @@ describe("FirstmateAgent", () => {
           kind: "user",
           origin: "captain",
           body: expect.stringContaining(
-            `Try a premium model\nChoice on card "The work is blocked" (${id})`,
+            `Try an on demand model\nChoice on card "The work is blocked" (${id})`,
           ),
         }),
       ]),
@@ -1202,7 +1202,7 @@ describe("FirstmateAgent", () => {
       supervisor.addFirstmateCard({
         title: "The work is blocked",
         body: "<p>Try another model?</p>",
-        actions: [{ id: "premium", label: "Try a premium model", default: true }],
+        actions: [{ id: "premium", label: "Try an on demand model", default: true }],
       });
     const first = card();
     supervisor.cardActions.act(first, "premium");
@@ -1246,11 +1246,11 @@ describe("FirstmateAgent", () => {
     });
     const id = supervisor.addFirstmateCard({
       title: "Meter is blocked",
-      body: "<p>Use a premium model?</p>",
+      body: "<p>Use an on demand model?</p>",
       taskId: "attempt",
       actions: [
         { id: "retry", label: "Try again", default: true },
-        { id: "premium", label: "Try a premium model" },
+        { id: "premium", label: "Try an on demand model" },
       ],
     });
     supervisor.cardActions.act(id, "premium");
@@ -1267,7 +1267,7 @@ describe("FirstmateAgent", () => {
       ?.execute("s1", {
         title: "Fix the meter",
         goal: "The meter must work",
-        user_words: "Try a premium model",
+        user_words: "Try an on demand model",
         shape: { escalate_from: "attempt", premium_ask: true },
       });
     // Recorded at once, started behind the answer (INF-3060).
@@ -1350,14 +1350,14 @@ describe("FirstmateAgent", () => {
       title: "Meter is blocked",
       body: "<p>Try again with premium?</p>",
       taskId: "attempt",
-      actions: [{ id: "premium", label: "Try a premium model", default: true }],
+      actions: [{ id: "premium", label: "Try an on demand model", default: true }],
     });
     expect(supervisor.facts.crewStatus("attempt")[0]?.premiumRetryEligible).toBe(true);
     supervisor.cardActions.act(id, "premium", "frame");
     await tick();
     expect(session.thinkingLevels.at(-1)).toBe("low");
-    expect(session.prompts[0]).toContain('[fm-op] a script chose "Try a premium model"');
-    expect(agent.buildContextBlock()).not.toContain('chose "Try a premium model"');
+    expect(session.prompts[0]).toContain('[fm-op] a script chose "Try an on demand model"');
+    expect(agent.buildContextBlock()).not.toContain('chose "Try an on demand model"');
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as Array<{
       name: string;
       execute: (
@@ -1370,7 +1370,7 @@ describe("FirstmateAgent", () => {
       ?.execute("s1", {
         title: "Fix the meter",
         goal: "The meter works",
-        user_words: "Try a premium model",
+        user_words: "Try an on demand model",
         shape: { escalate_from: "attempt", premium_ask: true },
       });
     expect(result?.content[0]?.text).toContain("Nothing was spawned");

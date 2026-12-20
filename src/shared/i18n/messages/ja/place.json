@@ -21,7 +21,7 @@
   "placeOther": "別のコンピューター",
   "placePickedAwayWait": "{computer} が戻るのを待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。",
   "placePickedRoomWait": "{computer} の余裕を待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。",
-  "placePremiumModelWait": "待機中: このタスクに指定されたモデル {model} が今はプレミアムに置かれていますが、プレミアムは頼まれていません。既存の作業は始まった場所に残ります。",
+  "placePremiumModelWait": "待機中: このタスクに指定されたモデル {model} が今はオンデマンドに置かれていますが、オンデマンドのモデルは頼まれていません。既存の作業は始まった場所に残ります。",
   "placeRunningAs": "{user} として実行",
   "placeSignInWait": "このコンピューターの {provider} のサインインが使えなくなったため待機中です。再び使えるようになると自動で始まります。",
   "placeSourceHomeWait": "{computer} から {task} の作業が戻るのを待っています。その作業が保存されると自動で始まります。",
