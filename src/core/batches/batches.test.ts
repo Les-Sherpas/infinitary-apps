@@ -241,6 +241,31 @@ describe("forming a batch", () => {
     expect(home.record().line).toEqual([]);
   });
 
+  // INF-16005's version, approved hours before, joined the line only after a batch formed, and
+  // the first mate's standing list, reading its approval time, called it passed over by that
+  // batch (INF-16077).
+  it("keeps when a version joined the line beside its approval: one approved earlier that joins while a batch combines joined after that batch formed, and a second put keeps that time", async () => {
+    const home = setup();
+    home.whileCombining(() => {
+      void home.approve(EXPORT);
+    });
+    void home.approve(PARSER);
+    await home.pass();
+    await home.pass();
+    expect(home.members()).toEqual(["t-parser"]);
+    const { formed, line } = home.record();
+    if (formed === undefined) throw new Error("no batch formed");
+    const joined = line.find((change) => change.taskId === "t-export");
+    expect(formed).toBeGreaterThan(EXPORT.at);
+    expect(joined?.at).toBe(EXPORT.at);
+    expect(joined?.admitted).toBeGreaterThan(formed);
+
+    // Its kept merge puts the same version in line again a minute later.
+    home.advance(60_000);
+    await home.batches.enqueue(REPO, EXPORT);
+    expect(home.record().line.find((change) => change.taskId === "t-export")).toEqual(joined);
+  });
+
   it("leaves out a change that no longer combines, tells its task why, and goes on with the rest", async () => {
     const home = setup();
     home.conflicting.add("t-export");

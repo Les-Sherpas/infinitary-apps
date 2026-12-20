@@ -418,18 +418,33 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
   if (heldMember) {
     return {
       ...bound,
-      line: [...bound.line.filter((entry) => entry.taskId !== approved.taskId), approved].sort(
-        (a, b) => a.at - b.at,
-      ),
+      line: [
+        ...bound.line.filter((entry) => entry.taskId !== approved.taskId),
+        withJoinTime(bound.line, approved),
+      ].sort((a, b) => a.at - b.at),
       leftOut: bound.leftOut.filter((entry) => entry.taskId !== approved.taskId),
     };
   }
   const without = withdraw(bound, approved.taskId);
   return {
     ...without,
-    line: [...without.line, approved].sort((a, b) => a.at - b.at),
+    line: [...without.line, withJoinTime(bound.line, approved)].sort((a, b) => a.at - b.at),
     leftOut: without.leftOut.filter((entry) => entry.taskId !== approved.taskId),
   };
+}
+
+/**
+ * The approved change as it takes its place in line: the same version already there never
+ * left, so it keeps when it joined, or that the time is unknown for an entry saved before
+ * that was kept (`BatchChange.admitted`); a new version, or one coming back, joins now.
+ */
+function withJoinTime(line: readonly BatchChange[], approved: BatchChange): BatchChange {
+  const same = line.find(
+    (entry) => entry.taskId === approved.taskId && entry.head === approved.head,
+  );
+  if (!same) return approved;
+  const { admitted: _now, ...change } = approved;
+  return same.admitted === undefined ? change : { ...change, admitted: same.admitted };
 }
 
 /**
