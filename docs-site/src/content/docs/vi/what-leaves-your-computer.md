@@ -12,8 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#whether-card-links-are-open":
-    "103701228aecdfc3"
+  "#a-card-you-share-as-a-link":
+    "de098abec6976c7a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+    "d43c69e1be589710"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -90,9 +90,15 @@ Thông tin đăng nhập bạn nhập cho một máy tính khác được gửi 
 Máy tính nơi thuyền phó của bạn ở không giữ bản sao nào.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
-## Liên kết thẻ có đang mở không {#whether-card-links-are-open}
+## Một thẻ bạn chia sẻ dưới dạng liên kết {#a-card-you-share-as-a-link}
 
-Menu **⋯** của thẻ có thể hỏi dịch vụ chia sẻ của chúng tôi xem nó có nhận liên kết thẻ không, mà không mang theo gì của thẻ.
+Khi bạn nhấn **Tạo liên kết** hoặc **Cập nhật liên kết** trong bảng Chia sẻ của một thẻ, thẻ đó được gửi đến dịch vụ chia sẻ của chúng tôi, được niêm phong trên máy tính của bạn bằng một khóa là một phần của liên kết, nên chúng tôi không đọc được.
+Nó chỉ mang theo những gì bảng đã hiện cho bạn: những gì bạn đã ẩn vẫn được ẩn, còn chuỗi trao đổi, tác vụ và tệp đính kèm ở lại trên máy tính của bạn.
+Các phiếu và ghi chú trên trang được niêm phong theo cùng cách, và máy tính của bạn đọc lại chúng để hiện trên thẻ.
+**Kết thúc liên kết** xóa tất cả.
+Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
+
+Menu **⋯** của thẻ cũng có thể hỏi dịch vụ chia sẻ của chúng tôi xem nó có nhận liên kết thẻ không, mà không mang theo gì của thẻ.
 Nó không bao giờ hỏi khi chính sách `disableCardSharing` của quản trị viên đang bật; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).
 
 ## Các tích hợp bạn kết nối {#integrations-you-connect}
@@ -183,7 +189,7 @@ Khóa Gemini ở lại trên máy tính của bạn, trong [Bí mật](/vi/secre
 ## Chẩn đoán, công tắc duy nhất gửi đến chúng tôi {#diagnostics-the-one-switch-that-sends-to-us}
 
 Cài đặt → **Chung** → **Chia sẻ** có công tắc **Chẩn đoán**.
-Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, câu hỏi của menu thẻ về việc liên kết thẻ có đang mở không (ở trên), cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
+Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, câu hỏi của menu thẻ về việc liên kết thẻ có đang mở không và một thẻ bạn chia sẻ dưới dạng liên kết (ở trên), cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
 Công tắc này bật trừ khi bạn tắt, và không có gì trong ứng dụng phụ thuộc vào nó.
 
 Ở lần khởi chạy đầu tiên, một thông báo dưới ô tin nhắn cho biết công tắc này gửi những gì, kèm **Tắt** và **OK**.

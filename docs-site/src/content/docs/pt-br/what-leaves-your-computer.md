@@ -12,8 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#whether-card-links-are-open":
-    "103701228aecdfc3"
+  "#a-card-you-share-as-a-link":
+    "de098abec6976c7a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+    "d43c69e1be589710"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -90,9 +90,15 @@ Um login que você digita para outro computador vai para esse computador uma vez
 O computador onde seu imediato mora não guarda nenhuma cópia.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
-## Se os links de cartões estão abertos {#whether-card-links-are-open}
+## Um cartão que você compartilha como link {#a-card-you-share-as-a-link}
 
-O menu **⋯** de um cartão pode perguntar ao nosso serviço de compartilhamento se ele aceita links de cartões, sem levar nada do cartão.
+Quando você pressiona **Criar link** ou **Atualizar link** no painel de compartilhamento de um cartão, esse cartão vai para o nosso serviço de compartilhamento, lacrado no seu computador com uma chave que faz parte do link, então não conseguimos lê-lo.
+Ele leva só o que o painel mostrou a você: o que você ocultou continua oculto, e a conversa, a tarefa e os arquivos anexados ficam no seu computador.
+Os votos e as notas na página são lacrados do mesmo jeito, e o seu computador os lê de volta para mostrá-los no cartão.
+**Encerrar link** apaga tudo isso.
+Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
+
+O menu **⋯** de um cartão também pode perguntar ao nosso serviço de compartilhamento se ele aceita links de cartões, sem levar nada do cartão.
 Ele nunca pergunta enquanto a política `disableCardSharing` de um administrador estiver ativa; veja [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/).
 
 ## Integrações que você conecta {#integrations-you-connect}
@@ -183,7 +189,7 @@ Uma chave do Gemini fica no seu computador, em [Segredos](/pt-br/secrets/), e o 
 ## Diagnóstico, o único botão que envia para nós {#diagnostics-the-one-switch-that-sends-to-us}
 
 Ajustes → **Geral** → **Compartilhamento** tem o botão **Diagnóstico**.
-É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, a pergunta do menu de um cartão sobre se os links de cartões estão abertos (acima) e uma denúncia que você envia do seu celular (abaixo).
+É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, a pergunta do menu de um cartão sobre se os links de cartões estão abertos e um cartão que você compartilha como link (acima) e uma denúncia que você envia do seu celular (abaixo).
 Ele fica ligado a menos que você o desligue, e nada no app depende dele.
 
 Na sua primeira abertura, um aviso abaixo da caixa de mensagem diz o que ele envia, com **Desativar** e **OK**.

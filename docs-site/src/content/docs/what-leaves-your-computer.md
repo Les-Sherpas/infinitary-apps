@@ -51,9 +51,15 @@ A sign-in you type for another computer goes to that computer once.
 The computer where your first mate lives keeps no copy.
 See [Your other computers](/your-other-computers/).
 
-## Whether card links are open
+## A card you share as a link
 
-A card's **⋯** menu can ask our share service whether it takes card links, carrying nothing of the card.
+When you press **Create link** or **Update link** in a card's Share panel, that card leaves for our share service, sealed on your computer with a key that is part of the link, so we cannot read it.
+It carries only what the panel showed you: what you hid stays hidden, and the thread, the task and attached files stay on your computer.
+Votes and notes on the page are sealed the same way, and your computer reads them back to show them on the card.
+**End link** deletes it all.
+See [Share a card as a link](/share-a-card/).
+
+A card's **⋯** menu can also ask our share service whether it takes card links, carrying nothing of the card.
 It never asks while an administrator's `disableCardSharing` policy is on; see [Manage Infinitary in your organization](/manage-in-your-organization/).
 
 ## Integrations you connect
@@ -144,7 +150,7 @@ A Gemini key stays on your computer in [Secrets](/secrets/), and Infinitary send
 ## Diagnostics, the one switch that sends to us
 
 Settings → **General** → **Sharing** has the **Diagnostics** switch.
-It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, a card menu's question whether card links are open (above), and a report you send from your phone (below) reach us.
+It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, a card menu's question whether card links are open and a card you share as a link (above), and a report you send from your phone (below) reach us.
 It is on unless you turn it off, and nothing in the app depends on it.
 
 On your first launch, a notice under the message box says what it sends, with **Turn off** and **OK**.
