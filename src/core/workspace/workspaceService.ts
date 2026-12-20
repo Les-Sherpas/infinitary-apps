@@ -51,6 +51,7 @@ import {
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
 import { clearOtherFormat, type ObjectFormat } from "./objectFormat";
 import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
+import { ProjectFilesHeads } from "./projectFilesHeads";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
@@ -307,6 +308,9 @@ export class WorkspaceService {
   private readonly managedCheckout: ManagedCheckout;
   /** One fetch from `origin` at a time per repository (`fetchDefaultBranch`). */
   private readonly fetchQueues = new Map<string, Promise<unknown>>();
+  private readonly projectHeads = new ProjectFilesHeads((repoDir, fetch) =>
+    this.dispatchBase(repoDir, "origin", { fetch, hostDefault: true }),
+  );
 
   constructor(
     private readonly paths: WorkspacePaths,
@@ -885,8 +889,8 @@ export class WorkspaceService {
    * default branch even while a working branch is set (docs/forge.md, "The
    * working branch").
    */
-  async projectFilesHead(repoDir: string, fetch: boolean): Promise<string> {
-    return (await this.dispatchBase(repoDir, "origin", { fetch, hostDefault: true })).sha;
+  projectFilesHead(repoDir: string, fetch: boolean): Promise<string> {
+    return this.projectHeads.head(repoDir, fetch);
   }
 
   /**
