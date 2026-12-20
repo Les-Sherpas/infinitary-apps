@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@ parts done · %2$@ stopped · %3$@";
 "feedProjectCloned" = "%2$@Project %1$@ · cloned";
 "feedProjectCreated" = "%2$@Project %1$@ · created";
+"feedProjectFolderBack" = "The project's folder is back: on %1$@, with no uncommitted edits.";
+"feedProjectFolderUpToDate" = "The project's folder is up to date: on %1$@, with no uncommitted edits.";
 "feedProjectLinked" = "%2$@Project %1$@ · linked";
 "feedProjectRemoved" = "%2$@Project %1$@ · removed";
 "feedProjectRepositoryAdded" = "%3$@Project %2$@ · added %1$@";

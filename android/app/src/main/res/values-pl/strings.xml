@@ -2661,6 +2661,8 @@
     <string name="feedProgramPartsStopped">Ukończone części: %1$s/%4$s · zatrzymane: %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sProjekt %1$s · sklonowano</string>
     <string name="feedProjectCreated">%2$sProjekt %1$s · utworzono</string>
+    <string name="feedProjectFolderBack">Folder projektu wrócił: na gałęzi %1$s, bez zmian niezapisanych w commicie.</string>
+    <string name="feedProjectFolderUpToDate">Folder projektu jest aktualny: na gałęzi %1$s, bez zmian niezapisanych w commicie.</string>
     <string name="feedProjectLinked">%2$sProjekt %1$s · połączono</string>
     <string name="feedProjectRemoved">%2$sProjekt %1$s · usunięto</string>
     <string name="feedProjectRepositoryAdded">%3$sProjekt %2$s · dodano repozytorium %1$s</string>

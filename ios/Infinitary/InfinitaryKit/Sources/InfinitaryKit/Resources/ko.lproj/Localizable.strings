@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@개 부분 완료 · %2$@개 중지 · %3$@";
 "feedProjectCloned" = "%2$@프로젝트 %1$@ · 복제됨";
 "feedProjectCreated" = "%2$@프로젝트 %1$@ · 만듦";
+"feedProjectFolderBack" = "프로젝트 폴더가 돌아왔어요. %1$@ 분기에 있고, 커밋하지 않은 변경이 없어요.";
+"feedProjectFolderUpToDate" = "프로젝트 폴더가 최신 상태예요. %1$@ 분기에 있고, 커밋하지 않은 변경이 없어요.";
 "feedProjectLinked" = "%2$@프로젝트 %1$@ · 연결됨";
 "feedProjectRemoved" = "%2$@프로젝트 %1$@ · 제거됨";
 "feedProjectRepositoryAdded" = "%3$@프로젝트 %2$@ · %1$@ 추가됨";

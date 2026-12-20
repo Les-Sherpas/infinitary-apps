@@ -2394,6 +2394,8 @@
     <string name="feedProgramPartsStopped">%1$s/%4$s パート完了 · %2$s件停止 · %3$s</string>
     <string name="feedProjectCloned">%2$sプロジェクト %1$s · クローン済み</string>
     <string name="feedProjectCreated">%2$sプロジェクト %1$s · 作成済み</string>
+    <string name="feedProjectFolderBack">プロジェクトのフォルダが戻りました。%1$s にあり、未コミットの変更はありません。</string>
+    <string name="feedProjectFolderUpToDate">プロジェクトのフォルダは最新です。%1$s にあり、未コミットの変更はありません。</string>
     <string name="feedProjectLinked">%2$sプロジェクト %1$s · リンク済み</string>
     <string name="feedProjectRemoved">%2$sプロジェクト %1$s · 削除済み</string>
     <string name="feedProjectRepositoryAdded">%3$sプロジェクト %2$s · %1$s を追加</string>

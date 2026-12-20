@@ -2572,6 +2572,8 @@
     <string name="feedProgramPartsStopped">%1$s/%4$s partes hechas · detenidas: %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sProyecto %1$s · clonado</string>
     <string name="feedProjectCreated">%2$sProyecto %1$s · creado</string>
+    <string name="feedProjectFolderBack">La carpeta del proyecto volvió: en %1$s, sin cambios sin confirmar.</string>
+    <string name="feedProjectFolderUpToDate">La carpeta del proyecto está al día: en %1$s, sin cambios sin confirmar.</string>
     <string name="feedProjectLinked">%2$sProyecto %1$s · vinculado</string>
     <string name="feedProjectRemoved">%2$sProyecto %1$s · quitado</string>
     <string name="feedProjectRepositoryAdded">%3$sProyecto %2$s · se agregó %1$s</string>

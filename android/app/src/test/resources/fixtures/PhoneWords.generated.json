@@ -2258,6 +2258,8 @@
   {"said":{"m":"feedProgramPartsStopped","a":{"done":"‹done›","stopped":"‹stopped›","title":"‹title›","total":"‹total›"}},"words":"‹done›/‹total› parts done · ‹stopped› stopped · ‹title›"},
   {"said":{"m":"feedProjectCloned","a":{"name":"‹name›","who":"‹who›"}},"words":"‹who›Project ‹name› · cloned"},
   {"said":{"m":"feedProjectCreated","a":{"name":"‹name›","who":"‹who›"}},"words":"‹who›Project ‹name› · created"},
+  {"said":{"m":"feedProjectFolderBack","a":{"branch":"‹branch›"}},"words":"The project's folder is back: on ‹branch›, with no uncommitted edits."},
+  {"said":{"m":"feedProjectFolderUpToDate","a":{"branch":"‹branch›"}},"words":"The project's folder is up to date: on ‹branch›, with no uncommitted edits."},
   {"said":{"m":"feedProjectLinked","a":{"name":"‹name›","who":"‹who›"}},"words":"‹who›Project ‹name› · linked"},
   {"said":{"m":"feedProjectRemoved","a":{"name":"‹name›","who":"‹who›"}},"words":"‹who›Project ‹name› · removed"},
   {"said":{"m":"feedProjectRepositoryAdded","a":{"name":"‹name›","project":"‹project›","who":"‹who›"}},"words":"‹who›Project ‹project› · added ‹name›"},

@@ -534,7 +534,7 @@ describe("a project kept only on this computer (#1854, #1978, real git)", {
     expect(h.tasks.get(repair.id)).toMatchObject({ status: "done", closedReason: "finished" });
     expect(h.tasks.timeline(repair.id)).toContainEqual(
       expect.objectContaining({
-        text: "The project's folder is back: clean and on main.",
+        text: "The project's folder is back: on main, with no uncommitted edits.",
         feed: true,
       }),
     );

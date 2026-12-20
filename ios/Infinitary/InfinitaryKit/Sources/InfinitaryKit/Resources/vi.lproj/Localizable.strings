@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@ phần xong · %2$@ đã dừng · %3$@";
 "feedProjectCloned" = "%2$@Dự án %1$@ · đã clone";
 "feedProjectCreated" = "%2$@Dự án %1$@ · đã tạo";
+"feedProjectFolderBack" = "Thư mục của dự án đã trở lại: trên nhánh %1$@, không có thay đổi chưa commit.";
+"feedProjectFolderUpToDate" = "Thư mục của dự án đã được cập nhật: trên nhánh %1$@, không có thay đổi chưa commit.";
 "feedProjectLinked" = "%2$@Dự án %1$@ · đã liên kết";
 "feedProjectRemoved" = "%2$@Dự án %1$@ · đã gỡ bỏ";
 "feedProjectRepositoryAdded" = "%3$@Dự án %2$@ · đã thêm %1$@";

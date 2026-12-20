@@ -2124,6 +2124,8 @@
 "feedProgramPartsStopped" = "%1$@/%4$@ partes concluídas · %2$@ paradas · %3$@";
 "feedProjectCloned" = "%2$@Projeto %1$@ · clonado";
 "feedProjectCreated" = "%2$@Projeto %1$@ · criado";
+"feedProjectFolderBack" = "A pasta do projeto voltou: no branch %1$@, sem alterações não confirmadas.";
+"feedProjectFolderUpToDate" = "A pasta do projeto está atualizada: no branch %1$@, sem alterações não confirmadas.";
 "feedProjectLinked" = "%2$@Projeto %1$@ · vinculado";
 "feedProjectRemoved" = "%2$@Projeto %1$@ · removido";
 "feedProjectRepositoryAdded" = "%3$@Projeto %2$@ · %1$@ adicionado";

@@ -5,6 +5,7 @@ import {
   type FolderRefreshRefusal,
   folderRefreshWords,
 } from "@shared/folderRefresh";
+import { type Said, said, saidLine } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import {
   type InPlaceFacts,
@@ -116,6 +117,7 @@ export class InPlaceWork {
       repair = this.fileRepairFor(
         repo,
         { cause: "missing", noticed, ...(by?.key ? { after: by.key } : {}) },
+        // i18n-exempt: served to the repair's crewmate
         `The folder ${repo.path} is now missing: bring it back instead. Find out why it is missing, and ${repo.origin ? "clone it again into the same path only if it was deleted; otherwise ask the captain on a card" : "ask the captain on a card what to do: this project is kept only on this computer, so there is nothing to clone it from"}.`,
       );
     } catch (caught) {
@@ -369,10 +371,10 @@ export class InPlaceWork {
         if (!now || TaskService.isClosed(now)) continue;
         const after = this.host.runtime(record.id)?.turn.busy;
         if (after) continue;
-        this.options.tasks.note(record.id, line, {
+        this.options.tasks.note(record.id, line.text, {
           news: true,
           feed: true,
-          data: { feedLine: true },
+          data: { feedLine: true, ...(line.said ? { said: line.said } : {}) },
         });
         await this.host.settling.closing.closeTask(record.id, {
           status: "done",
@@ -395,13 +397,15 @@ export class InPlaceWork {
   private async inPlaceDone(
     facts: InPlaceFacts | InPlacePull,
     repo: Pick<RepoView, "path" | "origin">,
-  ): Promise<string | undefined> {
+  ): Promise<{ text: string; said?: Said } | undefined> {
     if (isPullRepair(facts)) {
       const pull = await this.options
         .readPull?.(facts.after_id, facts.pull.number)
         .catch(() => undefined);
       if (pull?.state !== "closed") return undefined;
-      return `The pull request ${facts.pull.label} is ${pull.merged ? "merged" : "closed"} where the project lives.`;
+      return {
+        text: `The pull request ${facts.pull.label} is ${pull.merged ? "merged" : "closed"} where the project lives.`,
+      };
     }
     const folder = repo.path;
     // A repair that never read the branch work goes into - the folder was missing,
@@ -423,19 +427,25 @@ export class InPlaceWork {
     // merged version known, its folder is done once it is clean on its
     // branch, as a missing folder that came back is, and its line names no
     // origin (#1854, #1978).
-    const current = await (
-      !repo.origin && !facts.reach
-        ? this.options.workspace.folderClean(folder, branch)
-        : this.options.workspace.folderCurrent(folder, branch, facts.reach)
+    const local = !repo.origin && !facts.reach;
+    const current = await (local
+      ? this.options.workspace.folderClean(folder, branch)
+      : this.options.workspace.folderCurrent(folder, branch, facts.reach)
     ).catch(() => false);
     if (!current) return undefined;
-    if (!repo.origin) {
-      return `The project's folder is ${facts.cause === "missing" ? "back" : "up to date"}: ${facts.reach ? `clean, on ${branch} and at or past ${facts.reach.slice(0, 7)}` : `clean and on ${branch}`}.`;
+    if (local) {
+      return saidLine(
+        said(facts.cause === "missing" ? "feedProjectFolderBack" : "feedProjectFolderUpToDate", {
+          branch,
+        }),
+      );
     }
-    if (facts.cause === "missing") {
-      return `The project's folder is back: clean, on ${branch} and level with origin's ${branch}.`;
+    if (facts.cause === "missing" && repo.origin) {
+      return {
+        text: `The project's folder is back: clean, on ${branch} and level with origin's ${branch}.`,
+      };
     }
-    return folderUpToDateLine(branch, facts.reach);
+    return { text: folderUpToDateLine(branch, facts.reach) };
   }
 }
 

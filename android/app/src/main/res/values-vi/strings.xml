@@ -2394,6 +2394,8 @@
     <string name="feedProgramPartsStopped">%1$s/%4$s phần xong · %2$s đã dừng · %3$s</string>
     <string name="feedProjectCloned">%2$sDự án %1$s · đã clone</string>
     <string name="feedProjectCreated">%2$sDự án %1$s · đã tạo</string>
+    <string name="feedProjectFolderBack">Thư mục của dự án đã trở lại: trên nhánh %1$s, không có thay đổi chưa commit.</string>
+    <string name="feedProjectFolderUpToDate">Thư mục của dự án đã được cập nhật: trên nhánh %1$s, không có thay đổi chưa commit.</string>
     <string name="feedProjectLinked">%2$sDự án %1$s · đã liên kết</string>
     <string name="feedProjectRemoved">%2$sDự án %1$s · đã gỡ bỏ</string>
     <string name="feedProjectRepositoryAdded">%3$sDự án %2$s · đã thêm %1$s</string>

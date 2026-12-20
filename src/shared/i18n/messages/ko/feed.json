@@ -141,6 +141,8 @@
   "feedProgramPartsStopped": "{done}/{total}개 부분 완료 · {stopped}개 중지 · {title}",
   "feedProjectCloned": "{who}프로젝트 {name} · 복제됨",
   "feedProjectCreated": "{who}프로젝트 {name} · 만듦",
+  "feedProjectFolderBack": "프로젝트 폴더가 돌아왔어요. {branch} 분기에 있고, 커밋하지 않은 변경이 없어요.",
+  "feedProjectFolderUpToDate": "프로젝트 폴더가 최신 상태예요. {branch} 분기에 있고, 커밋하지 않은 변경이 없어요.",
   "feedProjectLinked": "{who}프로젝트 {name} · 연결됨",
   "feedProjectRemoved": "{who}프로젝트 {name} · 제거됨",
   "feedProjectRepositoryAdded": "{who}프로젝트 {project} · {name} 추가됨",

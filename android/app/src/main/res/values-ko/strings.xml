@@ -2394,6 +2394,8 @@
     <string name="feedProgramPartsStopped">%1$s/%4$s개 부분 완료 · %2$s개 중지 · %3$s</string>
     <string name="feedProjectCloned">%2$s프로젝트 %1$s · 복제됨</string>
     <string name="feedProjectCreated">%2$s프로젝트 %1$s · 만듦</string>
+    <string name="feedProjectFolderBack">프로젝트 폴더가 돌아왔어요. %1$s 분기에 있고, 커밋하지 않은 변경이 없어요.</string>
+    <string name="feedProjectFolderUpToDate">프로젝트 폴더가 최신 상태예요. %1$s 분기에 있고, 커밋하지 않은 변경이 없어요.</string>
     <string name="feedProjectLinked">%2$s프로젝트 %1$s · 연결됨</string>
     <string name="feedProjectRemoved">%2$s프로젝트 %1$s · 제거됨</string>
     <string name="feedProjectRepositoryAdded">%3$s프로젝트 %2$s · %1$s 추가됨</string>
