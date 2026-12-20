@@ -1089,6 +1089,7 @@ An older computer that runs work never asks, so its browsers keep the built-in e
 
 - Each browser outside the kept profile is its own Chrome or Edge with a fresh profile folder under the app's data (`task-browser-profiles/`), whose one proxy is the browser's connection guard (`--proxy-server`), so the browser's own managed policy reaches it whole, extensions and URL rules included.
   The folder is removed once that Chrome exits, and every folder left there is removed when the app starts.
+  The files command refuses `task-browser-profiles/`, under the app's data and in the `chromium/` folder of a computer that runs work, so no crewmate copies the cookies or site storage the captain's sign-ins there leave while the browser runs (`docs/files.md`, "What is refused").
   A kept profile started before the key was on restarts once no browser is open in it; while one is open, a browser that needs the key is refused.
 - Before it starts, the host reads that browser's own managed policy from where the browser reads it (`src/main/host/chrome/chromePolicy.ts`): its Mac configuration profiles, its Windows policy keys (with `reg`, or PowerShell where `reg` is blocked, as the app's own policy is read: `readRegistryKey`, `src/core/policy/readPolicy.ts`) or its Linux `policies/managed` folder.
   `ExtensionSettings` is read from a JSON file or profile, or from the registry's string value holding JSON, and an entry naming several ids separated by commas forces each.
