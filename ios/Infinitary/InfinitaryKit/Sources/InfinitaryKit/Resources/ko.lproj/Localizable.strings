@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "%2$@에서 %1$@의 검토를 요청했어요.";
 "mergeSetByFirstMate" = "일등항해사가 이 작업에 맞춰 정했어요.";
 "mergeSetInProject" = "이 프로젝트의 설정에서 정했어요.";
+"mergeStartHoldChanged" = "이 작업이 시작된 뒤 지침 %1$@이 바뀌거나 폐기되어 이 병합은 직접 확인을 요청합니다.";
+"mergeStartHoldRisk" = "이 변경의 위험도 등급이 지침 %1$@의 위험도 규칙을 충족하지 않아 이 병합은 직접 확인을 요청합니다.";
+"mergeStartHoldUnread" = "결정 모델이 지침 %1$@의 위험도 기준을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.";
+"mergeStartSet" = "이 작업이 시작될 때 지침 %1$@에 따라 일등항해사가 정했어요.";
+"mergeStartSetItem" = "이 작업이 시작될 때 지침 %1$@의 %2$@번 항목에 따라 일등항해사가 정했어요.";
 "mergeWaitsForReview" = "이 병합은 검토에 대한 답을 기다려요:";
 "mergedAt" = "%1$@에 병합됨";
 "mergedChangeNewerOn" = "%2$@에서 %1$@ 병합됨, 승인된 버전 이후의 푸시가 포함됨";

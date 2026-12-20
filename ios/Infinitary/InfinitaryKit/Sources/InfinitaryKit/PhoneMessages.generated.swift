@@ -2964,6 +2964,11 @@ public enum PhoneMessages {
     public static func `mergeSentForReviewUnnamed`(`change`: String, `place`: String) -> String { PhoneWords.format("mergeSentForReviewUnnamed", [`change`, `place`]) }
     public static func `mergeSetByFirstMate`() -> String { PhoneWords.format("mergeSetByFirstMate", []) }
     public static func `mergeSetInProject`() -> String { PhoneWords.format("mergeSetInProject", []) }
+    public static func `mergeStartHoldChanged`(`id`: String) -> String { PhoneWords.format("mergeStartHoldChanged", [`id`]) }
+    public static func `mergeStartHoldRisk`(`id`: String) -> String { PhoneWords.format("mergeStartHoldRisk", [`id`]) }
+    public static func `mergeStartHoldUnread`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnread", [`id`]) }
+    public static func `mergeStartSet`(`id`: String) -> String { PhoneWords.format("mergeStartSet", [`id`]) }
+    public static func `mergeStartSetItem`(`id`: String, `item`: String) -> String { PhoneWords.format("mergeStartSetItem", [`id`, `item`]) }
     public static func `mergeWaitsForReview`() -> String { PhoneWords.format("mergeWaitsForReview", []) }
     public static func `mergedAt`(`at`: String) -> String { PhoneWords.format("mergedAt", [`at`]) }
     public static func `mergedChangeNewerOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeNewerOn", [`change`, `place`]) }
@@ -11441,6 +11446,11 @@ extension PhoneWords {
         "mergeSentForReviewUnnamed": ["change", "place"],
         "mergeSetByFirstMate": [],
         "mergeSetInProject": [],
+        "mergeStartHoldChanged": ["id"],
+        "mergeStartHoldRisk": ["id"],
+        "mergeStartHoldUnread": ["id"],
+        "mergeStartSet": ["id"],
+        "mergeStartSetItem": ["id", "item"],
         "mergeWaitsForReview": [],
         "mergedAt": ["at"],
         "mergedChangeNewerOn": ["change", "place"],

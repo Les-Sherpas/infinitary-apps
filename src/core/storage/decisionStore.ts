@@ -84,6 +84,21 @@ const mergeReceiptSchema = z.object({
     .catch(undefined),
   /** The direction whose unclear or missing risk reading stopped the model's merge answer. */
   stoppedBy: z.string().optional().catch(undefined),
+  /**
+   * On a task set at its start to merge by itself: the direction and item the
+   * first mate cited, and why its merge waits for the person when it does
+   * (`startHold`). The setting merges it otherwise; `choice` stays the
+   * question's own answer.
+   */
+  start: z
+    .object({
+      id: z.string(),
+      revision: z.number(),
+      item: z.string().optional(),
+      hold: z.enum(["changed", "unread", "risk", "ask"]).optional(),
+    })
+    .optional()
+    .catch(undefined),
   /** Each fact the question read, digested apart, so a later reading can name what changed. */
   digest: z
     .object({

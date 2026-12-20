@@ -2958,6 +2958,11 @@ mergeSentForReview	change,place,who
 mergeSentForReviewUnnamed	change,place	
 mergeSetByFirstMate		
 mergeSetInProject		
+mergeStartHoldChanged	id	
+mergeStartHoldRisk	id	
+mergeStartHoldUnread	id	
+mergeStartSet	id	
+mergeStartSetItem	id,item	
 mergeWaitsForReview		
 mergedAt	at	
 mergedChangeNewerOn	change,place	

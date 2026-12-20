@@ -25,7 +25,7 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
-import { mergeQuestionDecides } from "@shared/taskPolicies";
+import { mergeQuestionDecides, startSetDirection } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,
   MERGE_NOT_NOW_WORDS,
@@ -1009,15 +1009,17 @@ export class CrewmateCards {
         this.appMergesFromCard(
           task.id,
           declaredMerge,
-          decision?.choice.startsWith("merge:") ? decision.row : undefined,
+          // A start-set task merges on its setting, never on a grant of the answer's.
+          decision?.choice.startsWith("merge:") && !decision.start ? decision.row : undefined,
         );
       // An unsure answer tells the captain nothing they can act on, so the
       // card says nothing about it; Activity still records it.
       const reason =
         !appMerges &&
         decision &&
-        !decision.choice.startsWith("merge:") &&
-        decision.choice !== "unsure"
+        (decision.start
+          ? decision.start.hold !== undefined
+          : !decision.choice.startsWith("merge:") && decision.choice !== "unsure")
           ? mergeAnswerWords(decision)
           : undefined;
       const withReason = reason
@@ -1123,7 +1125,7 @@ export class CrewmateCards {
         // the merge is never left with no one.
         const shownCard = this.host.cards.get(id);
         const grant =
-          decision?.choice.startsWith("merge:") && decision.direction
+          decision?.choice.startsWith("merge:") && decision.direction && !decision.start
             ? { ...decision.direction, cardId: id, head: decision.head, row: decision.row }
             : undefined;
         if (
@@ -1186,7 +1188,10 @@ export class CrewmateCards {
         !current ||
         !declaredMerge ||
         !owner ||
-        !mergeQuestionDecides(this.options.tasks.policiesOf(current), owner.enabled()) ||
+        !(
+          mergeQuestionDecides(this.options.tasks.policiesOf(current), owner.enabled()) ||
+          startSetDirection(this.options.tasks.policiesOf(current), owner.enabled())
+        ) ||
         declaredMerge.asksFirst ||
         (!declaredMerge.review && mergeHandoff(current.delivery)) ||
         mergeHold(current.delivery) ||
@@ -1266,11 +1271,11 @@ export class CrewmateCards {
   }
 
   private showMerging(taskId: string, card: Card, direction?: MergeReceipt["direction"]): void {
-    const source = this.options.tasks.policiesOf(this.options.tasks.get(taskId))?.autonomy.source;
+    const autonomy = this.options.tasks.policiesOf(this.options.tasks.get(taskId))?.autonomy;
     this.host.cards.put({
       ...card,
       actions: [],
-      body: `${pendingMergeLine(source ?? "project", direction)}${card.body}`,
+      body: `${pendingMergeLine(autonomy?.source ?? "project", direction, autonomy?.source === "task" ? autonomy.direction : undefined)}${card.body}`,
     });
   }
 

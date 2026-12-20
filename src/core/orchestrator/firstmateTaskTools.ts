@@ -6,6 +6,7 @@ import type { BacklogStart } from "@shared/taskQueue";
 import { cutText } from "@shared/textCut";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { TaskToolsDelegate } from "../pi/taskTools";
+import { START_DIRECTION_REFUSED, START_DIRECTION_STARTED } from "../prompts/startDirection";
 import type { TaskRecord } from "../storage/taskRecords";
 import { tagWaitWords } from "../tasks/planChain";
 import { eventStartWait } from "../tasks/queueWait";
@@ -246,7 +247,37 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         const text = await (async () => {
           const record = resolve(input.task);
           about = record.id;
-          if (input.policies?.autonomy !== undefined && supervisor.mergeDirections?.enabled()) {
+          const startSet =
+            input.policies?.autonomy === true &&
+            !!input.direction?.trim() &&
+            !!supervisor.mergeDirections?.enabled();
+          if (startSet && input.policies && input.direction) {
+            // INF-15301: a direction heard from the captain may set merging by
+            // itself as the task starts; its merge card is still read to hold.
+            if (record.status !== "open") throw new TaskGraphRefusal(START_DIRECTION_STARTED);
+            const cited = supervisor.overrides.startDirection(
+              {
+                taskId: record.id,
+                repoId: record.repoId ?? "",
+                handle: record.key || record.id,
+              },
+              input.direction,
+              START_DIRECTION_REFUSED,
+            );
+            if (!cited.ok) throw new TaskGraphRefusal(cited.text);
+            const item = input.directionItem?.trim();
+            input = {
+              ...input,
+              policies: {
+                ...input.policies,
+                autonomyDirection: { ...cited.direction, ...(item ? { item } : {}) },
+              },
+              direction: `d:${cited.direction.id}${item ? ` item ${item}` : ""}`,
+            };
+          } else if (
+            input.policies?.autonomy !== undefined &&
+            supervisor.mergeDirections?.enabled()
+          ) {
             const cited = captainWordsIn(host.authority(), input.from, (from) =>
               supervisor.overrides.citedCaptainWords(record.id, from, { partOf: true }),
             );
@@ -257,7 +288,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 : input.policies.autonomy !== false || input.from)
             )
               throw new TaskGraphRefusal(
-                "Not updated: the merge decision model applies standing directions at the merge offer. Enable autonomy only on the captain's explicit words for this task, from this turn or a cited task message.",
+                "Not updated: the merge decision model applies standing directions at the merge offer. Enable autonomy only on the captain's explicit words for this task, from this turn or a cited task message, or before it starts from a heard direction naming its kind with autonomy on.",
               );
           }
           // A task that combines others also waits for each listed task still

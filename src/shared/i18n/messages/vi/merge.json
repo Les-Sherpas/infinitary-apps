@@ -55,5 +55,10 @@
   "mergeSentForReviewUnnamed": "Đã gửi {change} đi rà soát trên {place}.",
   "mergeSetByFirstMate": "Do thuyền phó của bạn đặt cho tác vụ này.",
   "mergeSetInProject": "Được đặt trong cài đặt của dự án này.",
+  "mergeStartHoldChanged": "Chỉ dẫn {id} của bạn đã thay đổi hoặc bị rút lại sau khi tác vụ này bắt đầu, nên lần hợp nhất này hỏi bạn.",
+  "mergeStartHoldRisk": "Mức đánh giá rủi ro của thay đổi này không đáp ứng quy tắc rủi ro trong chỉ dẫn {id} của bạn, nên lần hợp nhất này hỏi bạn.",
+  "mergeStartHoldUnread": "Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn {id} của bạn, nên lần hợp nhất này hỏi bạn.",
+  "mergeStartSet": "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo chỉ dẫn {id} của bạn.",
+  "mergeStartSetItem": "Do thuyền phó của bạn đặt khi tác vụ này bắt đầu, theo mục {item} trong chỉ dẫn {id} của bạn.",
   "mergeWaitsForReview": "Lần gộp này đang chờ bạn trả lời lượt rà soát:"
 }

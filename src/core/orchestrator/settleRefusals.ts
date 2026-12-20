@@ -265,7 +265,15 @@ export function mergeGate(
       ? record.delivery?.mergeReviews?.find((item) => item.id === scope.review)?.headSha
       : (record.delivery?.headSha ?? record.delivery?.presentation?.completion?.head));
   const decision = read?.head === at ? read : undefined;
-  const ask = decision?.choice.startsWith("ask:") ? decision.direction?.id : undefined;
+  // A task set at start under a direction asks only when that direction's
+  // exception or risk rule holds it (`startHold`); the setting merges it otherwise.
+  const ask = decision?.start
+    ? decision.start.hold
+      ? decision.start.id
+      : undefined
+    : decision?.choice.startsWith("ask:")
+      ? decision.direction?.id
+      : undefined;
   const grant =
     actor === "app" &&
     decision?.direction &&

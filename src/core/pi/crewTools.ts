@@ -224,6 +224,8 @@ export type CrewDelegate = {
     /** The structured intent (spawn v2); the host renders the brief. */
     intent: SpawnIntent;
     direction?: string;
+    /** With `direction`: the numbered item of it that names this work's kind. */
+    directionItem?: string;
     repoId?: string;
     /**
      * The facts the Firstmate alone can see (contract v3.3): the task whose
@@ -690,8 +692,11 @@ export function createCrewTools(delegate: CrewDelegate) {
       direction: Type.Optional(
         Type.String({
           description:
-            "The standing direction behind autonomy_ask, if any. While the merge decision use is on, omit both: the app reads directions at the merge offer.",
+            "The standing direction behind autonomy_ask, if any. While the merge decision use is on, autonomy_ask true takes one only as update_task's direction says, with direction_item; else autonomy_ask is only for the captain's own words for this task.",
         }),
+      ),
+      direction_item: Type.Optional(
+        Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
       ),
       goal: Type.String({
         description:
@@ -853,6 +858,7 @@ export function createCrewTools(delegate: CrewDelegate) {
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
+        ...(params.direction_item?.trim() ? { directionItem: params.direction_item.trim() } : {}),
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),
         ...(startAfter ? { startAfter } : {}),
