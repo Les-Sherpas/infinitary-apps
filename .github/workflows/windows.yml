@@ -620,6 +620,14 @@ jobs:
       # account's own hive and deletes them.
       - name: Read a policy from the real registry
         run: pnpm exec vitest run src/core/policy/readPolicy.registry.integration.test.ts
+      # Windows' saved Path read while the app runs (docs/windows.md, "Programs
+      # installed while the app runs"): folders the runner account's own Path
+      # gains after the test starts, one named in a language a console's code
+      # page garbles and one through a variable saved with it, hold Claude
+      # Code and Antigravity stand-ins the locators find. It exports the
+      # account's Environment key first and imports it back afterwards.
+      - name: Find programs in folders the saved Path gains while the app runs
+        run: pnpm exec vitest run src/core/windowsSavedPath.integration.test.ts
       # A terminal step's PowerShell wrapper under the real Windows PowerShell
       # (docs/required-actions.md, "A step that runs in your terminal"): what
       # it shows before Return is what runs, in any language. It writes only
