@@ -716,11 +716,12 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
   "nothing-merged": [
     {
       // INF-7198's plan, part 3: a side-effect task whose every wait closed with nothing merged.
-      name: "its one wording",
+      name: "a merge moment",
       wake: {
         facts: {
           kind: "nothing-merged",
           task: { id: "b9299a73", key: "INF-2697", title: "Tell issue #78 how it ended" },
+          moment: "merge",
           waits: [
             { id: "c1d2e3f4", key: "INF-2695", title: "Reproduce issue #78", closed: "answered" },
             { ...TASK, key: "INF-2696", closed: "done" },
@@ -729,6 +730,22 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
       },
       words:
         '[fm-op] queued side-effect task b9299a73 INF-2697 "Tell issue #78 how it ended" stays unstarted: every task it waits on closed with nothing merged (INF-2695 "Reproduce issue #78" (answered), INF-2696 "Restructure the wakes file" (done)), so nothing has shipped for its outside action to tell. Read its goal and the person\'s standing directions first: they may already record the captain\'s word on what the outside item hears. When another task now carries the work it tells of, link it with link_tasks blocks from that task to INF-2697, so it waits on that work. When its goal says the outside item hears anyway, start it with update_task start_now. When nothing is left to tell, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Ask the captain on a card naming it in task_id only when neither its goal nor the directions say.',
+    },
+    {
+      // Review of INF-15889's part wait-owner: a tag-moment task with nothing merged refuses start_now.
+      name: "a tag moment",
+      wake: {
+        facts: {
+          kind: "nothing-merged",
+          task: { id: "b9299a73", key: "INF-2697", title: "Tell issue #78 how it ended" },
+          moment: "tag",
+          waits: [
+            { id: "c1d2e3f4", key: "INF-2695", title: "Reproduce issue #78", closed: "answered" },
+          ],
+        },
+      },
+      words:
+        '[fm-op] queued side-effect task b9299a73 INF-2697 "Tell issue #78 how it ended" stays unstarted: every task it waits on closed with nothing merged (INF-2695 "Reproduce issue #78" (answered)), so nothing has shipped for its outside action to tell. Read its goal and the person\'s standing directions first: they may already record the captain\'s word on what the outside item hears. When another task now carries the work it tells of, link it with link_tasks blocks from that task to INF-2697, so it waits on that work. Its moment is a tag, which work with nothing merged never reaches, so update_task start_now is refused. When nothing is left to tell, drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. Ask the captain on a card naming it in task_id only when neither its goal nor the directions say.',
     },
   ],
   "tag-projects": [

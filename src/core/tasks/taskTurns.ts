@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import type { CrewResponse } from "@shared/crewResponses";
+import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { reportSummary } from "@shared/feed";
 import type { KeptValidationInput } from "@shared/liveValidation";
 import { providerOutageFold, type TypedFailure } from "@shared/plainProblem";
 import type { DecisionRecord, InterruptEventData, SteerEventData } from "@shared/provenance";
 import type { IntelligenceBucket } from "@shared/quota";
 import { type KeptRecoveryWay, recoveryWay, type WorkWait } from "@shared/recovery";
-import type { CrewStopOwner } from "@shared/tasks";
 import type { HandoverFile } from "@shared/work";
 import { redactObserveText } from "../observe/redact";
 import type { ConversationLane } from "../orchestrator/repairLane";

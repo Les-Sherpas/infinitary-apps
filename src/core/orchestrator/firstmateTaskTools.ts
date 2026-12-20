@@ -1,4 +1,5 @@
 import { formatUsd } from "@shared/costLimit";
+import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { standingOverride } from "@shared/holds";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import type { BacklogStart } from "@shared/taskQueue";
@@ -52,6 +53,14 @@ export type FirstmateTaskToolsHost = {
     answers?: readonly string[],
     scope?: "turn" | "named",
   ): void;
+};
+
+/** Who a crew stop said ends its wait, for the words of a refused start. */
+// i18n-exempt: served to the first mate's start tool, never shown to a person
+const STOP_OWNER_WORDS: Record<Exclude<CrewStopOwner, "captain">, string> = {
+  task: "other work",
+  firstmate: "you",
+  outside: "someone outside the captain and crew",
 };
 
 /**
@@ -143,8 +152,14 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
     const turnWords = host.authority().asked.join("\n").trim();
     if (turnWords) return { words: turnWords };
     const who = stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate";
+    // A wait the captain does not own gets no card (INF-15889's plan, part wait-owner).
+    // i18n-exempt: served to the first mate's start tool, never shown to a person
+    const otherwise =
+      stop.owner === undefined || stop.owner === "captain"
+        ? "ask the captain on one card"
+        : `leave it waiting, since its stop said ${STOP_OWNER_WORDS[stop.owner]} ends the wait; when another task's close ends it, link it with ${seatTool("link_tasks")} blocks from that task`;
     return {
-      refused: `Not started: ${record.key || record.id} waits in the backlog on a stop ${who} declared: "${stop.why}", until ${stop.until}. Start it on the captain's words (this turn's, or cited with from), or pass reason naming how that wait cleared; if neither holds, ask the captain on one card.`,
+      refused: `Not started: ${record.key || record.id} waits in the backlog on a stop ${who} declared: "${stop.why}", until ${stop.until}. Start it on the captain's words (this turn's, or cited with from), or pass reason naming how that wait cleared; if neither holds, ${otherwise}.`,
     };
   };
   const asText = (run: () => string): string => {

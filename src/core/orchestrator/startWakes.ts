@@ -295,6 +295,11 @@ export type StartFacts =
        */
       kind: "nothing-merged";
       task: WakeKeyedTask;
+      /**
+       * Its moment: a tag-moment task with nothing merged never reaches a
+       * tag, so its start is refused and only a link or a drop moves it.
+       */
+      moment: "merge" | "tag";
       /** Each wait, with how it closed (its closed reason, or done). */
       waits: (WakeKeyedTask & { closed: string })[];
     }
@@ -621,7 +626,7 @@ export const START_WORDS: KindWords<StartFacts> = {
   "nothing-merged": (facts) => {
     const waits = facts.waits.map((wait) => `${wait.key} "${wait.title}" (${wait.closed})`);
     // i18n-exempt: a wake served to the first mate's model
-    return `[fm-op] queued side-effect task ${facts.task.id} ${facts.task.key} "${facts.task.title}" stays unstarted: every task it waits on closed with nothing merged (${waits.join(", ")}), so nothing has shipped for its outside action to tell. Read its goal and the person's standing directions first: they may already record the captain's word on what the outside item hears. When another task now carries the work it tells of, link it with ${seatTool("link_tasks")} blocks from that task to ${facts.task.key}, so it waits on that work. When its goal says the outside item hears anyway, start it with ${seatTool("update_task")} start_now. When nothing is left to tell, drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. Ask the captain on a card naming it in task_id only when neither its goal nor the directions say.`;
+    return `[fm-op] queued side-effect task ${facts.task.id} ${facts.task.key} "${facts.task.title}" stays unstarted: every task it waits on closed with nothing merged (${waits.join(", ")}), so nothing has shipped for its outside action to tell. Read its goal and the person's standing directions first: they may already record the captain's word on what the outside item hears. When another task now carries the work it tells of, link it with ${seatTool("link_tasks")} blocks from that task to ${facts.task.key}, so it waits on that work. ${facts.moment === "tag" ? `Its moment is a tag, which work with nothing merged never reaches, so ${seatTool("update_task")} start_now is refused.` : `When its goal says the outside item hears anyway, start it with ${seatTool("update_task")} start_now.`} When nothing is left to tell, drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. Ask the captain on a card naming it in task_id only when neither its goal nor the directions say.`;
   },
   "tag-projects": (facts) => {
     const shares = facts.projects.map(
@@ -693,7 +698,7 @@ export const START_WORDS: KindWords<StartFacts> = {
  * since is new information.
  */
 export function nothingMergedWake(
-  record: Pick<TaskRecord, "id" | "key" | "title">,
+  record: Pick<TaskRecord, "id" | "key" | "title" | "shape">,
   waits: readonly Pick<TaskRecord, "id" | "key" | "title" | "closedReason">[],
 ): TypedWake & { once: string } {
   const keyed = (task: Pick<TaskRecord, "id" | "key" | "title">) => ({
@@ -705,6 +710,7 @@ export function nothingMergedWake(
     facts: {
       kind: "nothing-merged",
       task: keyed(record),
+      moment: record.shape?.side_effect_moment === "tag" ? "tag" : "merge",
       waits: waits.map((wait) => ({ ...keyed(wait), closed: wait.closedReason ?? "done" })),
     },
     once: `nothing-merged:${waits

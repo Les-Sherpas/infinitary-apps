@@ -294444,6 +294444,7 @@ ${startersHtml()}`;
     at: number(),
     items: array(object({ name: string(), state: checkStateSchema }))
   });
+  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
   const recordDeliveryFactSchema = object({
     basis: _enum(["checked", "stated", "unread"]),
     text: string().min(1)
@@ -297055,7 +297056,6 @@ ${startersHtml()}`;
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);
-  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
   const crewStopViewSchema = strictObject({
     by: _enum(["crewmate", "review"]),
     /** The review's key, when the review stopped the change it reads. */
@@ -297064,12 +297064,7 @@ ${startersHtml()}`;
     until: string()
   });
   crewStopViewSchema.extend({
-    /**
-     * Who ends the wait (INF-15889's plan, part wait-owner): other work, named
-     * by the report's waits_on and kept as blocks links, never on the stop;
-     * the first mate; someone outside the captain and crew; or the captain.
-     * A stop saved before owners were typed has none.
-     */
+    /** A stop saved before owners were typed has none. */
     owner: _enum(CREW_STOP_OWNERS).optional()
   });
   const taskViewShape = {

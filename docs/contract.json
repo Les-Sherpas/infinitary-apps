@@ -155533,6 +155533,15 @@
                       },
                       "until": {
                         "type": "string"
+                      },
+                      "owner": {
+                        "type": "string",
+                        "enum": [
+                          "task",
+                          "firstmate",
+                          "outside",
+                          "captain"
+                        ]
                       }
                     },
                     "required": [

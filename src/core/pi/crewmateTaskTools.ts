@@ -1,3 +1,4 @@
+import { CREW_STOP_OWNERS } from "@shared/crewStopOwners";
 import { HOLD_KINDS, type HoldKind } from "@shared/holds";
 import {
   type LiveValidationInput,
@@ -5,7 +6,6 @@ import {
   observationEvidenceRefRefusal,
 } from "@shared/liveValidation";
 import { RECOVERY_APPROACHES, type RecoveryApproach } from "@shared/recovery";
-import { CREW_STOP_OWNERS } from "@shared/tasks";
 import type { WorkTool } from "@shared/workTools";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";

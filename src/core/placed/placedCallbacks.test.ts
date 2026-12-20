@@ -1255,6 +1255,34 @@ describe("a task that runs on a computer that runs work", () => {
     slow.open();
   });
 
+  // Intent: INF-15889's approved plan, part wait-owner: a crewmate on a computer that runs work
+  // names who ends its stop's wait as one on this Mac does, and the same refusal holds. The
+  // report goes through the computer's own tool, the connection and this Mac's request check.
+  it("keeps the owner of a stop a computer's crewmate reports, and refuses a task owner with no waits_on", async () => {
+    const at = await world();
+    const stop = {
+      why: "CONTRIBUTING.md says the review waits for the accepted label",
+      until: "pull request #519 carries the accepted label",
+    };
+    const text = "The review waits for the accepted label.";
+    model([
+      { tools: [{ name: "report", args: { text, stop: { ...stop, owner: "task" } } }] },
+      { tools: [{ name: "report", args: { text, stop: { ...stop, owner: "outside" } } }] },
+      { text: "Stopped." },
+    ]);
+    await at.start("t-stop");
+    const home = at.home();
+    await expect
+      .poll(() => {
+        const record = home.tasks.get("t-stop");
+        return record && home.tasks.starts.crewStopOf(record)?.owner;
+      })
+      .toBe("outside");
+    expect(JSON.stringify(api.requests.map((request) => request.body.messages))).toContain(
+      "stop owner task needs the task it waits on in waits_on",
+    );
+  });
+
   it("refuses what a computer asks about a task this Mac does not run there", async () => {
     const at = await world();
     const home = at.home();

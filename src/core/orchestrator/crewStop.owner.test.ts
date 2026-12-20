@@ -9,7 +9,7 @@
  * the record, the cards and what the first mate was served.
  */
 
-import type { CrewStopOwner } from "@shared/tasks";
+import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { describe, expect, it } from "vitest";
 import { endTurn, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { idleLadderHarness, minutes, settle } from "../../../tests/helpers/idleLadderHarness";
@@ -69,22 +69,12 @@ describe("a crew stop names its wait's owner (INF-15889, part wait-owner)", () =
     expect(h.card()).toBeUndefined();
   });
 
-  it("refuses a task-owned stop with no waits_on, and waits_on beside another owner, moving nothing", async () => {
+  it("refuses a task-owned stop with no waits_on, moving nothing", async () => {
     const h = await stopping();
     await expect(
       Promise.resolve().then(() => h.report({ stop: { why: WHY, until: UNTIL, owner: "task" } })),
     ).rejects.toThrow(
       "Report refused: stop owner task needs the task it waits on in waits_on, which records the wait.",
-    );
-    await expect(
-      Promise.resolve().then(() =>
-        h.report({
-          stop: { why: WHY, until: UNTIL, owner: "firstmate" },
-          waitsOn: [h.blocker.key],
-        }),
-      ),
-    ).rejects.toThrow(
-      "Report refused: waits_on names work your task waits on, so the stop's owner is task, not firstmate.",
     );
     expect(h.tasks.get(h.taskId)?.backlogSince ?? null).toBeNull();
     expect(h.tasks.graph.waitingOn(h.taskId)).toEqual([]);
@@ -140,7 +130,7 @@ describe("a crew stop names its wait's owner (INF-15889, part wait-owner)", () =
     expect(wake).toHaveLength(1);
     expect(wake[0]).toContain("Its stop said other work ends the wait, and that work closed.");
     expect(wake[0]).toContain(
-      `Work it waited on closed without finishing, so that wait never ends: ${h.blocker.key} "Send the accepted reply on #519".`,
+      `Work it waited on closed without finishing, so that wait never ends and its start is refused while the dead edge stands: ${h.blocker.key} "Send the accepted reply on #519". When another task carries that work, move the wait onto it with link_tasks replaced-by from the closed task to that task; otherwise remove the dead edge (blocks ${h.blocker.key} -> ${h.tasks.get(h.taskId)?.key}) with link_tasks remove, or close it.`,
     );
   });
 });

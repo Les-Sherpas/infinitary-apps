@@ -7,6 +7,7 @@ import {
   crewResponseSchema,
   type ResponseCard,
 } from "@shared/crewResponses";
+import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { STANDING_WORDS_FROM } from "@shared/holds";
 import {
   checkApproval,
@@ -23,7 +24,7 @@ import { fencedListReminder } from "@shared/outsideData";
 import { keptRecoveryWaySchema, workWaitSchema } from "@shared/recovery";
 import { deliveryFor } from "@shared/repos";
 import { type PlanItem, planCounts, planOf, readPlanItems } from "@shared/taskPlan";
-import type { CrewStop, CrewStopOwner } from "@shared/tasks";
+import type { CrewStop } from "@shared/tasks";
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
@@ -892,10 +893,6 @@ export class ReportIntake {
     if (owner === "task" && !waitsOn?.length)
       throw new Error(
         "Report refused: stop owner task needs the task it waits on in waits_on, which records the wait.",
-      );
-    if (owner !== undefined && owner !== "task" && waitsOn?.length)
-      throw new Error(
-        `Report refused: waits_on names work your task waits on, so the stop's owner is task, not ${owner}.`,
       );
     return { why, until, ...(owner ? { owner } : {}) };
   }

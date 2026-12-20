@@ -551,7 +551,8 @@ export class NextMove {
   /**
    * Work started work in the backlog waited on that closed without its wait
    * clearing (`TaskService.blockerCleared`): no close will end that wait,
-   * so the wake names it for a link to the work's carrier or a close.
+   * so the wake names it for moving the wait onto the work's carrier, the
+   * dead edge's removal or a close.
    */
   private droppedWaits(taskId: string): { id: string; key: string; title: string }[] {
     return this.host.tasks.graph
