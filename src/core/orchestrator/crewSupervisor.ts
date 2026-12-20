@@ -661,9 +661,6 @@ export class CrewSupervisor {
         ...(machines ? { placedStatus: (taskId: string) => machines.workStatus(taskId) } : {}),
         ...(machines?.retireMoved
           ? {
-              // Each ask is its own close: nothing saves this move between
-              // asks, and a conversation opened there since must close too,
-              // which an answer remembered from an earlier ask would skip.
               retireThere: (deviceId: string, taskId: string) =>
                 machines.retireMoved?.(deviceId, taskId, this.now()) ?? Promise.resolve(),
             }
