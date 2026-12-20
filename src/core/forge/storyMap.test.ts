@@ -76,8 +76,14 @@ describe("a story's packed map", () => {
     expect(inflated(older[1]?.map ?? "")).toEqual(block);
   });
 
-  it("refuses to unpack a map past 4 MB", () => {
+  it("refuses in words a map that unpacks past 4 MB or not at all", () => {
     const bomb = brotliCompressSync(Buffer.alloc(5 * 1024 * 1024, 32)).toString("base64");
-    expect(() => deflatedMap({ map: bomb, mapPacking: "brotli" })).toThrow(RangeError);
+    expect(() => deflatedMap({ map: bomb, mapPacking: "brotli" })).toThrow(
+      /^Story map refused: the packed map does not unpack to at most 4 MB of map data/,
+    );
+    const deflated = deflateRawSync(Buffer.from(JSON.stringify(MAP_DATA))).toString("base64");
+    expect(() => deflatedMap({ map: deflated, mapPacking: "brotli" })).toThrow(
+      /^Story map refused/,
+    );
   });
 });

@@ -142,7 +142,7 @@ describe("toolCallbacks", () => {
 
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["story-sections"] });
     await older.onPrepareChange?.(story);
-    await older.onShowMergeCard?.({ id: "merge-turn-links", story });
+    await older.onShowMergeCard?.({ story, card: { id: "merge-turn-links" } });
     const [prepared, shown] = asked.map(({ input }) =>
       "story" in (input as object) ? (input as { story: Sent }).story : (input as Sent),
     );

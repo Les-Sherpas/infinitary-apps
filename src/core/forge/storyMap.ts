@@ -39,9 +39,16 @@ export function packStoryMap(text: string): Required<StoryMap> {
  */
 export function deflatedMap(view: StoryMap): string {
   if (view.mapPacking === undefined) return view.map;
-  const text = brotliDecompressSync(Buffer.from(view.map, "base64"), {
-    maxOutputLength: UNPACKED_MAX,
-  });
+  let text: Buffer;
+  try {
+    text = brotliDecompressSync(Buffer.from(view.map, "base64"), {
+      maxOutputLength: UNPACKED_MAX,
+    });
+  } catch {
+    throw new Error(
+      "Story map refused: the packed map does not unpack to at most 4 MB of map data. Prepare the story again, with fewer map files if it is large.",
+    );
+  }
   return deflateRawSync(text).toString("base64");
 }
 
@@ -50,7 +57,9 @@ export function deflatedMap(view: StoryMap): string {
  * strict schema refuses `mapPacking`, so the map goes deflated as before, and
  * that home measures it against the story's limit as it always has.
  */
-export function viewsForOlderHome<View extends Partial<StoryMap>>(views: readonly View[]): View[] {
+export function viewsForOlderHome<View extends { id: string } & Partial<StoryMap>>(
+  views: readonly View[],
+): View[] {
   return views.map((view) => {
     if (view.map === undefined || view.mapPacking === undefined) return view;
     const { mapPacking, ...rest } = view;
