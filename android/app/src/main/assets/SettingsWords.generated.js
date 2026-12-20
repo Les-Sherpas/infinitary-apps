@@ -25838,6 +25838,12 @@ ${events}` : prompt;
       memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
     }).optional(),
     /**
+     * A waiting run its line holds because the disk holding its task's work reads
+     * under the disk floor: that disk's free bytes. It starts once the disk reads
+     * above the floor. Absent otherwise, and from an older computer (`load-disk-hold.md`).
+     */
+    diskFreeBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
+    /**
      * Milliseconds since the run joined the line, read on the computer that owns
      * the line from its own saved join time, so no two computers' clocks are compared.
      */

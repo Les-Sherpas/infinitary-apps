@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "heavy-runs-wait-for-disk-space",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Heavy runs take turns on a nearly full disk",
+      "body": "While the disk holding a task's work has less than 10 GiB free, its computer runs one install, build or check at a time on that disk, so a small disk still gets its work done. A run waiting its turn says it waits for disk space and shows the free space, and it starts by itself once the run ahead ends or the disk has more. Runs already going keep going.",
+      "noPicture": "The only change on screen is a few words in a task record's Run row.",
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

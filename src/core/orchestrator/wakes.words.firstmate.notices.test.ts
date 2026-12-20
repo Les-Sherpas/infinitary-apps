@@ -50,7 +50,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       name: "the approved disk watch routes owned growth to the crew and limits captain cards",
       wake: { facts: diskWarning },
       words: [
-        "[fm-op] Disk warning disk-warning:home:1796077244000. Nothing was stopped or deleted. Space returns only when nothing holds the file open. Work starts and places as usual.",
+        "[fm-op] Disk warning disk-warning:home:1796077244000. Nothing was stopped or deleted. Space returns only when nothing holds the file open. Work starts and places as usual, but while the disk holding a task's work reads under 10 GiB free, that computer's heavy-run line starts one heavy run at a time on that disk, never none; runs already going keep going, and a waiting run starts once the run going there ends or the disk reads more.",
         "For an open task's writer, use steer_crewmate at once. Name the task-relative file or measured folder, size, program and growth where known. Ask the crewmate to verify the writer, stop what writes it, and remove or empty the file unless the task needs it. Folder growth is a lead, not proof of a particular writer. Do not delete or stop anything yourself.",
         "Show at most one card for this warning ID, and only if the writer belongs to no task, the data is wanted, or no crewmate can act. For an unowned writer or a low disk with no identified writer, offer Computer cleanup's read-only disk look on this computer when the runbook is enabled; start it only on yes.",
         readerSavedAnswer(
@@ -414,6 +414,38 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         "[fm-op] On Mac mini, a heavy run of task INF-12185 has waited 30 minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.",
         "Each task in this line that could move is under kept: the captain already kept it on this computer. Show no card unless a run holding the line looks stuck; then name that run without stopping it.",
         'Facts: {"kind":"line-wait","computerId":"mac-mini","label":"Mac mini","run":{"id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","taskId":"479823ee","demand":{"cpu":4,"memoryBytes":8589934592},"state":"waiting","ahead":1,"reason":"line","ageMs":1800000,"key":"INF-12185","taskState":"open"},"running":[],"destinations":[{"computerId":null,"label":"This computer","room":{"cpu":8,"memoryBytes":16000000000}}],"kept":["INF-12185"]}',
+      ].join("\n"),
+    },
+    {
+      // The captain's pick on the Dec 17 audit: "Hold them only under 10 GiB, the pause
+      // floor you chose". Kun's Mac mini read 3.4 GB free that morning.
+      name: "a run waiting for disk space says so and offers the disk look once",
+      wake: {
+        facts: {
+          kind: "line-wait",
+          computerId: "mac-mini",
+          label: "Mac mini",
+          run: {
+            id: "6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10",
+            taskId: TASK.id,
+            demand: { cpu: 4, memoryBytes: 8_589_934_592 },
+            state: "waiting",
+            ahead: 0,
+            reason: "capacity",
+            diskFreeBytes: 3_650_722_201,
+            ageMs: 1_800_000,
+            key: "INF-12185",
+            taskState: "open",
+          },
+          running: [],
+          destinations: [],
+        },
+      },
+      words: [
+        "[fm-op] On Mac mini, a heavy run of task INF-12185 has waited 30 minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.",
+        "No computer with room is known to be able to take this task. Show no card unless a run holding the line looks stuck; then name that run without stopping it.",
+        "This run waits for disk space: run.diskFreeBytes is the free space on the disk holding its task's work, under the 10 GiB floor below which the line starts one heavy run at a time on that disk; it starts once the run going there ends or that disk reads more. Say so beside its wait. While Computer cleanup is enabled, this wait alone is reason for one card offering its read-only disk look on this computer, unless an offer or look for disk space there is already open.",
+        'Facts: {"kind":"line-wait","computerId":"mac-mini","label":"Mac mini","run":{"id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","taskId":"479823ee","demand":{"cpu":4,"memoryBytes":8589934592},"state":"waiting","ahead":0,"reason":"capacity","diskFreeBytes":3650722201,"ageMs":1800000,"key":"INF-12185","taskState":"open"},"running":[],"destinations":[]}',
       ].join("\n"),
     },
     {
