@@ -83,3 +83,29 @@ describe("the idle ladder's minute pass on a long record", () => {
     expect(many.toSorted()).toEqual(few.toSorted());
   });
 });
+
+describe("the idle ladder's first pass after a restart", () => {
+  const { clock, clockedSetup } = idleLadderHarness();
+
+  it("starts every idle clock the pass finds missing in one change to the record", () => {
+    const h = clockedSetup(fakeCrewmate());
+    const quiet = ["export", "upload", "secrets"];
+    for (const id of quiet)
+      seedTask(h.tasks, {
+        id,
+        title: `Fix the ${id} retry`,
+        status: "completed",
+        sessionFile: `/tmp/${id}.jsonl`,
+      });
+    const touched: string[][] = [];
+    h.tasks.onChange((change) => {
+      const ids = change.taskIds.filter((id) => quiet.includes(id));
+      if (ids.length > 0) touched.push(ids.toSorted());
+    });
+
+    h.supervisor.watch.reconcileIdle(clock.now);
+
+    expect(quiet.map((id) => h.tasks.get(id)?.idleSince)).toEqual(quiet.map(() => clock.now));
+    expect(touched).toEqual([quiet.toSorted()]);
+  });
+});
