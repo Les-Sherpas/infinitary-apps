@@ -116,6 +116,12 @@ export const liveVoiceViewSchema = z.strictObject({
   approvalVersion: z.number().int().positive(),
   /** The newest pick's test call, until the next write. */
   check: liveVoiceCheckSchema.optional(),
+  /**
+   * The model that test call tried, beside `check`: a failed one keeps the
+   * earlier pick, so `pick` never names it. A home from before it sends none
+   * (`src/shared/contract-changes/live-voice-check-tried.md`).
+   */
+  tried: liveVoicePickSchema.optional(),
 });
 export type LiveVoiceView = z.infer<typeof liveVoiceViewSchema>;
 

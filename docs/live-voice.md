@@ -50,7 +50,9 @@ A pick is kept only after two things:
    Google closes with 1007 for a missing or malformed token as well, which the token minted for that one session just before it opens is not.
    HTTP 401 or 403 reads as a sign-in problem and 402 or 429 as a limit; neither marks the model.
    A test call whose tries end or run out with neither, and a provider closing the connection during setup with any other code, mark nothing: a quota close or an expired token reads the same way, so they say nothing about the model.
-   The line under the row says what the newest test call came to and names the model it tried, never the earlier pick a failed one keeps, until Settings closes (`liveVoiceCheckLine`, `src/shared/liveVoice.ts`).
+   The line under the row says what the newest test call came to and names the model it tried, never the earlier pick a failed one keeps (`liveVoiceCheckLine`, `src/shared/liveVoice.ts`).
+   The first mate's computer keeps that check and the model it tried (the view's `tried`) until the next pick or Turn calls off, or until the app quits, so Settings closed and opened again, or opened in another window, still shows the line.
+   A view from before `tried` gets the list without it (`liveVoiceTriedFor`, `src/core/connection/liveVoiceTriedCompatibility.ts`), and a view of a first mate from before it names the model only while its Settings stays open.
 
 **Turn calls off** forgets the pick; approvals stay.
 

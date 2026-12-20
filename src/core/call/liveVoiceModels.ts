@@ -186,7 +186,8 @@ export class LiveVoiceModels {
   private geminiKey: LiveVoiceKeyState = "none";
   /** The Bedrock account Nova Sonic talks on, as its saved settings last read. */
   private bedrock: { accountId: string; place: BedrockVoicePlace } | undefined;
-  private lastCheck: LiveVoiceCheck | undefined;
+  /** The newest pick's test call and the model it tried, kept together until the next write. */
+  private lastCheck: { check: LiveVoiceCheck; tried: LiveVoicePick } | undefined;
   private writes = 0;
 
   constructor(private readonly options: LiveVoiceModelsOptions) {}
@@ -287,7 +288,7 @@ export class LiveVoiceModels {
       geminiKey: this.geminiKey,
       approvals: settings.approvals,
       approvalVersion: LIVE_VOICE_APPROVAL_VERSION,
-      ...(this.lastCheck ? { check: this.lastCheck } : {}),
+      ...(this.lastCheck ? { check: this.lastCheck.check, tried: this.lastCheck.tried } : {}),
     };
   }
 
@@ -317,7 +318,7 @@ export class LiveVoiceModels {
       if (!liveVoiceApproved(next, sent.pick.source)) throw new Error("approve this model first");
       const check = await this.testCall(sent.pick);
       if (write !== this.writes) return this.view();
-      this.lastCheck = check;
+      this.lastCheck = { check, tried: sent.pick };
       this.markRefusal(sent.pick, check.outcome === "refused");
       if (check.outcome !== "passed") return this.view();
     }

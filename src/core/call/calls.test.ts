@@ -976,6 +976,30 @@ describe("picking a live voice model", () => {
     expect(settings.getLiveVoiceRefusals()).toEqual([`xai/${GROK_VOICE_MODEL}`]);
   });
 
+  it("names the model a refused test call tried on every read until the next write, never the earlier pick it kept", async () => {
+    // Settings closed and opened again reads the view afresh, and its line names `tried`
+    // (docs/live-voice.md, "Settings").
+    const earlier = { source: "gemini" as const, model: "gemini-live-earlier" };
+    settings.setLiveVoice({
+      version: 1,
+      pick: earlier,
+      approvals: { gemini: LIVE_VOICE_APPROVAL_VERSION },
+    });
+    standIn.speaksWithoutWork = true;
+    await models.set({
+      pick: { source: "xai", model: GROK_VOICE_MODEL },
+      approve: LIVE_VOICE_APPROVAL_VERSION,
+    });
+    const reopened = models.view();
+    expect(reopened.pick).toEqual(earlier);
+    expect(reopened.check).toEqual({ outcome: "refused" });
+    expect(reopened.tried).toEqual({ source: "xai", model: GROK_VOICE_MODEL });
+
+    const afterWrite = await models.set({ pick: earlier });
+    expect(afterWrite.check).toBeUndefined();
+    expect(afterWrite.tried).toBeUndefined();
+  });
+
   it("opens no session for a new pick sent without its approval", async () => {
     await expect(models.set({ pick: { source: "xai", model: GROK_VOICE_MODEL } })).rejects.toThrow(
       "approve this model first",
