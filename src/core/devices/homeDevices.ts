@@ -77,7 +77,7 @@ import { restClock } from "../restClock";
 import type { StandIns } from "../standIns";
 import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { movingOffLine } from "../tasks/movingOffLine";
-import type { TaskService } from "../tasks/taskService";
+import { TaskService } from "../tasks/taskService";
 import { TEMP_DIR_NAME } from "../tasks/taskTemp";
 import { linuxUpdateCommand, readLinuxInstallation } from "../update/linuxInstall";
 import { findOnPath } from "../userBin";
@@ -267,6 +267,11 @@ export async function startHomeDevices(options: {
     moving: (taskId) => movingOffLine(tasks, RUNS_ON_THIS_MAC).includes(taskId),
     // Waiting runs start by their task's priority, then join time (docs/heavy-runs.md).
     priority: (taskId) => tasks.get(taskId)?.priority,
+    // A place an app restart ended goes when its task closes (docs/heavy-runs.md).
+    closed: (taskId) => {
+      const record = tasks.get(taskId);
+      return record !== undefined && TaskService.isClosed(record);
+    },
     changed: () => tasks.invalidatePresentation("load-line"),
     ...(options.step ? { step: options.step } : {}),
   });

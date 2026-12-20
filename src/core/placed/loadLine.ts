@@ -1,12 +1,5 @@
 import { randomUUID } from "node:crypto";
-import {
-  appendFileSync,
-  mkdirSync,
-  readFileSync,
-  renameSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
   LOAD_ORDER,
@@ -32,8 +25,16 @@ import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
 import { DiskHold, type LineDisk } from "./lineDisk";
 import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
-import { type LoadJobs, loadGroupExists, stopLoadGroup } from "./loadGroup";
-import { addReading, compareInLine, type InLine, taskHoldings } from "./loadOrder";
+import {
+  callerGone,
+  type LoadJobs,
+  loadGroupExists,
+  programExited,
+  stopLoadGroup,
+} from "./loadGroup";
+import { appendJournal, JOURNAL_FILE } from "./loadJournal";
+import { addReading, compareInLine, type InLine, round, shown, taskHoldings } from "./loadOrder";
+import { RESTART_PLACES_FILE, RestartPlaces, rejoinBehind } from "./loadRestartPlaces";
 import {
   CANCEL_GRACE_MS,
   CANCELLED_WHY,
@@ -53,10 +54,8 @@ import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./reso
 import type { CpuWindow, ProcessWindow } from "./resourceSampler";
 import { windowsJobs } from "./windowsProcesses";
 
-/** The journal keeps its newest lines within this size; the oldest half drops. */
-export const JOURNAL_MAX_BYTES = 1024 * 1024;
-/** The line's journal sits beside its saved holds. */
-export const JOURNAL_FILE = "journal.jsonl";
+export { JOURNAL_FILE, JOURNAL_MAX_BYTES } from "./loadJournal";
+
 /** The operating system's first process adopts a wrapper whose caller ended. */
 const ADOPTER_PID = 1;
 const CALLER_GONE = "The run's caller has ended, so the run left the line; nothing started.";
@@ -80,9 +79,10 @@ const MIB = 1024 ** 2;
  */
 export const PASSING_WINDOW_MS = 5 * 60_000;
 /**
- * How long a waiting run whose wrapper or caller ended keeps its place, so the
- * same task asking again with the same declaration rejoins where it was, such
- * as after its shell's time limit stopped the wait. In memory only.
+ * How long a waiting run whose wrapper or caller ended while the app ran keeps
+ * its place, so the same task asking again with the same declaration rejoins
+ * where it was, such as after its shell's time limit stopped the wait. In
+ * memory only; a run an app restart ended keeps a saved place (`RestartPlaces`).
  */
 export const KEPT_PLACE_MS = 2 * 60_000;
 /**
@@ -270,6 +270,10 @@ export class LoadLine {
    * order listed, kept or already taken, so an order sent again gives none twice.
    */
   private readonly placesSeen = new Set<string>();
+  /** Places of waiting runs an app restart ended, saved beside the holds (#2120). */
+  private readonly away: RestartPlaces;
+  /** Holds restored waiting that no claim since verified: the quit ended their wrappers. */
+  private readonly unclaimed = new Set<string>();
   /**
    * Holds whose wrapper may have been told to start: a claim answered running,
    * or a running hold restored after a restart, which may have been answered
@@ -371,6 +375,8 @@ export class LoadLine {
       journalFile?: string;
       /** Where the runs that left the line wait for the home to keep them (`ENDED_FILE` beside the holds). */
       endedFile?: string;
+      /** Whether the task has closed, so a place a restart ended goes; a work computer's order names none. */
+      closed?: (taskId: string) => boolean;
       /** How long a repeated claim waits for its run to change (`CLAIM_HOLD_MS`). */
       claimHoldMs?: number;
       /** Times each pass of its watch for the freeze recorder (`PassSteps.run`), tallied. */
@@ -398,6 +404,8 @@ export class LoadLine {
       this.held = [];
     }
     this.unkept = new EndedRuns(options.endedFile ?? join(dirname(options.stateFile), ENDED_FILE));
+    const places = join(dirname(options.stateFile), RESTART_PLACES_FILE);
+    this.away = new RestartPlaces(places, this.wallNow(), options.closed);
     this.runCalls = new LoadRunCalls({
       check: () => this.check(),
       now: () => this.now(),
@@ -416,6 +424,7 @@ export class LoadLine {
     for (const held of this.held) {
       this.track(held);
       if (held.launch) this.verified.set(held.id, this.now());
+      if (held.state === "waiting") this.unclaimed.add(held.id);
       if (held.state !== "running") continue;
       this.granted.add(held.id);
       this.restoredRunning.add(held.id);
@@ -558,7 +567,7 @@ export class LoadLine {
           }),
         );
         // A waiter whose caller ended would start a run nobody reads (INF-2570).
-        const orphaned = this.held.filter((held) => this.callerGone(held, byPid));
+        const orphaned = this.held.filter((held) => callerGone(held, byPid));
         for (const held of orphaned) this.left.set(`${held.pid}:${held.started}`, CALLER_GONE);
         if (orphaned.length)
           this.commit(
@@ -569,7 +578,7 @@ export class LoadLine {
           if (!byPid.has(Number(key.slice(0, key.indexOf(":"))))) this.left.delete(key);
         this.exited = new Map(
           this.held
-            .filter((held) => !predates(held) && this.programExited(held, byPid))
+            .filter((held) => !predates(held) && programExited(held, byPid))
             .map((held) => [held.id, living.get(held.pid) ?? 0]),
         );
         // Windows starts no receipt worker, so its runs' launches come from the table.
@@ -952,7 +961,7 @@ export class LoadLine {
         existing.demand.memoryBytes !== demand.memoryBytes
       )
         throw new Error("This process group already declared a different hold.");
-      if (this.callerGone(existing, byPid)) {
+      if (callerGone(existing, byPid)) {
         this.left.set(`${row.pid}:${row.started}`, CALLER_GONE);
         this.commit(
           this.held.filter((held) => held.id !== existing.id),
@@ -967,6 +976,7 @@ export class LoadLine {
         );
       // Its own wrapper, verified: this answer collects a running hold, and a lapsed one rejoins.
       this.admittedAt.delete(existing.id);
+      this.unclaimed.delete(existing.id);
       this.uncollected.delete(existing.id);
     } else {
       const place = this.keptPlace(taskId, demand);
@@ -1078,16 +1088,14 @@ export class LoadLine {
       this.placesSeen.add(place.id);
       const joined = Math.max(0, wall - place.waitedMs);
       const since = place.windowUsedMs === undefined ? undefined : now - place.windowUsedMs;
-      const behind = next.find(
-        (held) =>
-          held.taskId === place.taskId &&
-          held.state === "waiting" &&
-          !this.granted.has(held.id) &&
-          held.demand.cpu === place.demand.cpu &&
-          held.demand.memoryBytes === place.demand.memoryBytes &&
-          (held.joined ?? Number.POSITIVE_INFINITY) > joined,
+      const rejoined = rejoinBehind(
+        next,
+        { ...place, joined },
+        (held) => !this.granted.has(held.id),
       );
-      if (!behind) {
+      next = rejoined.next;
+      if (rejoined.taken && since !== undefined) this.used.set(rejoined.taken.id, now - since);
+      if (!rejoined.taken)
         this.kept.push({
           taskId: place.taskId,
           demand: place.demand,
@@ -1095,15 +1103,6 @@ export class LoadLine {
           ...(since === undefined ? {} : { since }),
           until: now + MOVED_PLACE_MS,
         });
-        continue;
-      }
-      const others = next.filter((held) => held !== behind);
-      const at = others.findIndex(
-        (other) => other.state === "waiting" && other.joined !== undefined && other.joined > joined,
-      );
-      const moved = { ...behind, joined };
-      next = at < 0 ? [...others, moved] : others.toSpliced(at, 0, moved);
-      if (since !== undefined) this.used.set(behind.id, now - since);
     }
     if (next !== this.held) {
       try {
@@ -1117,7 +1116,7 @@ export class LoadLine {
     return [...listed];
   }
 
-  /** Takes the oldest place kept for this task and declaration, if one is still kept. */
+  /** Takes the oldest place kept for this task and declaration, in memory or saved (`RestartPlaces`). */
   private keptPlace(
     taskId: string,
     demand: LoadDemand,
@@ -1131,8 +1130,47 @@ export class LoadLine {
         place.demand.memoryBytes === demand.memoryBytes,
     );
     const place = matching.sort((a, b) => (a.joined ?? Infinity) - (b.joined ?? Infinity))[0];
+    const away = this.away.oldest(taskId, demand, this.wallNow());
+    if (away && (place?.joined === undefined || away.joined < place.joined)) {
+      this.away.take(away);
+      return {
+        joined: away.joined,
+        ...(away.windowUsedMs === undefined ? {} : { since: now - away.windowUsedMs }),
+      };
+    }
     if (place) this.kept = this.kept.filter((each) => each !== place);
     return place;
+  }
+
+  /**
+   * Saves the place of each hold in `leaving` an app restart ended, unless a run
+   * that asked before the line saw its group end takes it at once (`rejoinBehind`).
+   */
+  private keepRestartPlaces(next: Held[], leaving: readonly Held[]): Held[] {
+    const wall = this.wallNow();
+    for (const held of leaving) {
+      const place = {
+        hold: held.id,
+        taskId: held.taskId,
+        demand: held.demand,
+        joined: held.joined ?? wall,
+      };
+      const windowUsedMs = this.windowUsed(held);
+      const free = (other: Held) => !this.granted.has(other.id) && !this.unclaimed.has(other.id);
+      const rejoined = rejoinBehind(next, place, free);
+      next = rejoined.next;
+      if (!rejoined.taken)
+        this.away.add({ ...place, ...(windowUsedMs === undefined ? {} : { windowUsedMs }) }, wall);
+      else if (windowUsedMs !== undefined) this.used.set(rejoined.taken.id, windowUsedMs);
+    }
+    return next;
+  }
+
+  /** The passing-window time a waiting run used; a window a restart spent reads as used up. */
+  private windowUsed(held: Held): number | undefined {
+    const used =
+      this.front?.id === held.id ? this.now() - this.front.since : this.used.get(held.id);
+    return used === undefined ? undefined : Math.min(Math.max(0, used), PASSING_WINDOW_MS);
   }
 
   private moveRefusal(): Error {
@@ -1531,6 +1569,8 @@ export class LoadLine {
   /**
    * `keep` holds a leaving waiter's place for `KEPT_PLACE_MS`: only a run whose
    * group or caller ended keeps one, never one that leaves for a move or can never fit.
+   * A waiter restored at boot that no claim since verified keeps a saved place
+   * instead (`keepRestartPlaces`), even if admitted uncollected before its group's end was seen.
    * `moving` names waiting runs that leave for their task's move: the home keeps
    * their place until the move ends, so each ended record carries it (`place`).
    */
@@ -1544,6 +1584,17 @@ export class LoadLine {
     if (JSON.stringify(next) === JSON.stringify(this.held)) return;
     const now = this.now();
     this.kept = this.kept.filter((place) => place.until > now);
+    const restarted = this.held.filter(
+      (held) =>
+        keep &&
+        this.unclaimed.has(held.id) &&
+        !this.granted.has(held.id) &&
+        !this.cancelling.has(held.id) &&
+        !moving?.has(held.id) &&
+        !next.some((row) => row.id === held.id),
+    );
+    // Saved before the holds, so a quit between the writes loses no place (`RestartPlaces.add`).
+    if (restarted.length) next = this.keepRestartPlaces(next, restarted);
     // Persist before a caller can receive a grant. A failed write grants nothing.
     mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
     const temporary = `${this.options.stateFile}.new`;
@@ -1569,7 +1620,9 @@ export class LoadLine {
       this.exited.delete(held.id);
       this.journaledExits.delete(held.id);
       this.baselines.delete(held.id);
-      if (keep && held.state === "waiting" && !this.cancelling.has(held.id)) {
+      this.unclaimed.delete(held.id);
+      const waiter = held.state === "waiting" && !restarted.includes(held);
+      if (keep && waiter && !this.cancelling.has(held.id)) {
         const usedBefore = this.used.get(held.id);
         const since =
           this.front?.id === held.id
@@ -1614,12 +1667,8 @@ export class LoadLine {
       });
       const record = lineEndedOf(held, how, ran, peak, this.wallNow());
       if (moving?.has(held.id)) {
-        const used = this.front?.id === held.id ? now - this.front.since : this.used.get(held.id);
-        // A window a restart spent reads as used up, a length the home can carry.
-        record.place =
-          used === undefined
-            ? {}
-            : { windowUsedMs: Math.round(Math.min(Math.max(0, used), PASSING_WINDOW_MS)) };
+        const used = this.windowUsed(held);
+        record.place = used === undefined ? {} : { windowUsedMs: Math.round(used) };
       }
       ended.push(record);
     }
@@ -1629,36 +1678,6 @@ export class LoadLine {
     for (const held of next) if (!this.roots.has(held.id)) this.track(held);
     this.options.changed?.();
     this.notify();
-  }
-
-  /**
-   * A waiter only: the recorded caller ended, or the wrapper now has another
-   * parent. A leader with no parent the system can name (Windows) keeps the
-   * caller its wrapper named, and leaves when that program ends.
-   */
-  private callerGone(held: Held, byPid: Map<number, ProcessReading>): boolean {
-    if (held.state !== "waiting" || !held.caller) return false;
-    const leader = byPid.get(held.pid);
-    if (!leader || leader.started !== held.started) return false;
-    const caller = byPid.get(held.caller.pid);
-    return (
-      (leader.parent !== 0 && leader.parent !== held.caller.pid) ||
-      !caller ||
-      caller.started !== held.caller.started ||
-      caller.exited === true
-    );
-  }
-
-  /** The admitted program ran in the group leader; the group outliving it is leftovers. */
-  private programExited(held: Held, byPid: Map<number, ProcessReading>): boolean {
-    if (held.state !== "running") return false;
-    const leader = byPid.get(held.pid);
-    return (
-      !leader ||
-      leader.group !== held.pid ||
-      leader.started !== held.started ||
-      leader.exited === true
-    );
   }
 
   /** A hold's peak for its journal entries and ended record, marked when a restart cut its count. */
@@ -1679,22 +1698,9 @@ export class LoadLine {
     this.unkept.kept(ids);
   }
 
-  /** Diagnostic only: a failed journal write never changes admission. */
   private journal(entry: Omit<LoadJournalEntry, "at">): void {
-    try {
-      const file = this.options.journalFile ?? join(dirname(this.options.stateFile), JOURNAL_FILE);
-      const at = new Date(this.wallNow()).toISOString();
-      mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
-      appendFileSync(file, `${JSON.stringify({ at, ...entry })}\n`, { mode: 0o600 });
-      if (statSync(file).size <= JOURNAL_MAX_BYTES) return;
-      const text = readFileSync(file);
-      const tail = text.subarray(text.length - JOURNAL_MAX_BYTES / 2);
-      const temporary = `${file}.new`;
-      writeFileSync(temporary, tail.subarray(tail.indexOf(10) + 1), { mode: 0o600 });
-      renameSync(temporary, file);
-    } catch {
-      // The journal is a record for reading later; the line's saved holds remain the truth.
-    }
+    const file = this.options.journalFile ?? join(dirname(this.options.stateFile), JOURNAL_FILE);
+    appendJournal(file, { at: new Date(this.wallNow()).toISOString(), ...entry });
   }
 
   private track(held: Held): void {
@@ -1741,15 +1747,6 @@ export class LoadLine {
   private wallNow(): number {
     return Math.floor((this.options.wallClock ?? Date.now)());
   }
-}
-
-/** What a waiting wrapper shows of its run, less the room, free disk and minutes that change with every reading. */
-function shown(run: Pick<LoadRun, "state" | "ahead" | "reason" | "diskFreeBytes">): string {
-  return `${run.state}:${run.ahead}:${run.reason ?? ""}:${run.diskFreeBytes === undefined ? "" : "disk"}`;
-}
-
-function round(value: number): number {
-  return Math.round(value * 100) / 100;
 }
 
 /**
