@@ -8,6 +8,7 @@ import com.getinfinitary.kit.AddressJoinSteps
 import com.getinfinitary.kit.AddressSignIn
 import com.getinfinitary.kit.ApprovalKeys
 import com.getinfinitary.kit.JoinLink
+import com.getinfinitary.kit.JoinText
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneAddresses
 import com.getinfinitary.kit.PhoneError
@@ -482,6 +483,11 @@ class PhoneHome(
         if (_screen.value is Screen.Joined) toFirstScreen()
         _problem.value = null
         _failedTailscaleJoin.value = null
+        // A pasted download address says where the joining link is; any other text keeps JoinLink's own words.
+        if (JoinText.read(text) == JoinText.Download) {
+            _problem.value = PhoneMessages.`phoneJoinPasteAppLink`()
+            return
+        }
         try {
             _offer.value = JoinLink.parse(text)
         } catch (error: PhoneError) {

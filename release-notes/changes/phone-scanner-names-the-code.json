@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-scanner-names-the-code",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your phone says what a code that does not join is",
+      "body": "On your iPhone, iPad and Android phone, Scan the code no longer calls a code that is not a join link damaged. The code Get the app shows says it gets the app and that the code to scan is under Join after you press I have the app on your computer; any other code says it does not join a computer. The scanner keeps looking until you point it at the right code. A pasted download link says to copy the link under Join instead.",
+      "picture": {
+        "dark": "phone-scanner-names-the-code-dark.webp",
+        "light": "phone-scanner-names-the-code-light.webp",
+        "alt": "Scan the code's square guide on an Android phone with words under it: this code gets the app; to join, press I have the app on your computer, then scan the code under Join"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

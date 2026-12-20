@@ -1,0 +1,65 @@
+{
+  "about": "What a scanned code or pasted text is (docs/ios.md, \"Joining and trust\"; docs/android.md, \"Joining\"). Both kits' JoinText tests read this list, so both phones sort every text alike. Each text is one a person can meet: the desktop's own join link (home.json's), the codes Get the app and the downloads page show, and codes that join nothing.",
+  "texts": [
+    {
+      "text": "infinitary://join?as=mac&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623",
+      "read": "link",
+      "is": "the link Join shows, as home.json records it"
+    },
+    {
+      "text": "  infinitary://join?as=mac&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623\n",
+      "read": "link",
+      "is": "the same link pasted with spaces and a line break"
+    },
+    {
+      "text": "infinitary://join?as=mac",
+      "read": "link",
+      "is": "a link cut short in copying, which JoinLink calls damaged"
+    },
+    {
+      "text": "INFINITARY://join?as=mac&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623",
+      "read": "link",
+      "is": "the link in capitals, which JoinLink calls damaged"
+    },
+    {
+      "text": "infinitary://join?as=work&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623",
+      "read": "link",
+      "is": "a link for a kind of computer this phone cannot join, which JoinLink calls unsupported"
+    },
+    {
+      "text": "https://apps.apple.com/app/infinitary/id6838484382",
+      "read": "download",
+      "is": "the code Get the app shows"
+    },
+    {
+      "text": "https://getinfinitary.com/downloads/",
+      "read": "download",
+      "is": "the downloads page"
+    },
+    {
+      "text": "https://getinfinitary.com/downloads",
+      "read": "download",
+      "is": "the downloads page without its last slash"
+    },
+    {
+      "text": "https://getinfinitary.com/",
+      "read": "other",
+      "is": "the site's front page"
+    },
+    {
+      "text": "https://join?as=mac&at=test-mac.local%3A47623&key=NVs213TzQW_dKdOOVW039h9Nu4bsdjR7LHCWjwZ3HrY&code=s_TBKlR3oVPw8KwRbm2AJVlPhSiVq1dnoY1C9hv1x7k&also=192.168.1.20%3A47623%2C%5Bfd00%3A%3A20%5D%3A47623",
+      "read": "other",
+      "is": "the join link's fields under a web address"
+    },
+    {
+      "text": "https://apps.apple.com/app/testflight/id899247664",
+      "read": "other",
+      "is": "another app's App Store page"
+    },
+    {
+      "text": "WIFI:T:WPA;S:Home;P:correct-horse-battery;;",
+      "read": "other",
+      "is": "a Wi-Fi network's code"
+    }
+  ]
+}

@@ -69,6 +69,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.getinfinitary.kit.JoinLink
+import com.getinfinitary.kit.JoinText
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneMessages
 import com.google.zxing.BarcodeFormat
@@ -277,7 +278,11 @@ private fun PasteSheet(onLink: (String) -> Unit, onClose: () -> Unit) {
     }
 }
 
-/** Scan the code: the camera full screen with a square guide; a refused camera says how to allow it, beside Paste its link. */
+/**
+ * Scan the code: the camera full screen with a square guide; a refused camera says how to allow it, beside Paste its
+ * link. Only an `infinitary:` code leaves the scanner; any other code swaps the line under the guide for what it is and
+ * the camera keeps looking (docs/android.md, "Joining").
+ */
 @Composable
 private fun ScanScreen(onCode: (String) -> Unit, onPaste: () -> Unit, onClose: () -> Unit) {
     val palette = LocalPalette.current
@@ -289,33 +294,57 @@ private fun ScanScreen(onCode: (String) -> Unit, onPaste: () -> Unit, onClose: (
         if (!allowed && !asked) ask.launch(Manifest.permission.CAMERA)
         onDispose {}
     }
+    var seen by remember { mutableStateOf<JoinText?>(null) }
+    var taken by remember { mutableStateOf(false) }
     androidx.activity.compose.BackHandler(onBack = onClose)
     Box(Modifier.fillMaxSize().background(palette.background)) {
-        if (allowed) CameraPreview(onCode)
-        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(PhoneTheme.space4), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(PhoneMessages.`phoneJoinScanTitle`(), style = PhoneFonts.headline, color = palette.text)
-            Spacer(Modifier.weight(1f))
-            if (allowed) {
-                Box(Modifier.size(240.dp).border(BorderStroke(2.dp, palette.accent), RoundedCornerShape(PhoneTheme.cardRadius)))
-                Spacer(Modifier.size(PhoneTheme.space4))
-                Text(PhoneMessages.`phoneJoinScanLine`(), style = PhoneFonts.callout, color = palette.text, textAlign = TextAlign.Center)
-            } else if (asked) {
-                Text(PhoneMessages.`phoneJoinCameraNotAllowed`(), style = PhoneFonts.callout, color = palette.warning, textAlign = TextAlign.Center)
-                Spacer(Modifier.size(PhoneTheme.space3))
-                PhoneButton(PhoneMessages.`phoneJoinPasteTitle`(), primary = true, onClick = onPaste)
+        if (allowed) CameraPreview { text ->
+            if (taken) return@CameraPreview
+            when (val read = JoinText.read(text)) {
+                JoinText.Link -> { taken = true; onCode(text) }
+                else -> seen = read
             }
-            Spacer(Modifier.weight(1f))
-            PhoneButton(PhoneMessages.`phoneCommonCancel`(), onClick = onClose)
         }
+        ScanFrame(allowed, asked, seen, onPaste, onClose)
     }
 }
 
+/**
+ * What the scanner draws over the camera: its title, the square guide and the line under it, which says how to scan or
+ * what the last code seen was when it joins nothing, or a refused camera's words beside Paste its link; Cancel last.
+ */
 @Composable
-private fun CameraPreview(onCode: (String) -> Unit) {
+internal fun ScanFrame(allowed: Boolean, asked: Boolean, seen: JoinText?, onPaste: () -> Unit, onClose: () -> Unit) {
+    val palette = LocalPalette.current
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(PhoneTheme.space4), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(PhoneMessages.`phoneJoinScanTitle`(), style = PhoneFonts.headline, color = palette.text)
+        Spacer(Modifier.weight(1f))
+        if (allowed) {
+            Box(Modifier.size(240.dp).border(BorderStroke(2.dp, palette.accent), RoundedCornerShape(PhoneTheme.cardRadius)))
+            Spacer(Modifier.size(PhoneTheme.space4))
+            val line = when (seen) {
+                JoinText.Download -> PhoneMessages.`phoneJoinScanAppCode`()
+                JoinText.Other -> PhoneMessages.`phoneJoinScanOtherCode`()
+                else -> PhoneMessages.`phoneJoinScanLine`()
+            }
+            val color = if (seen == JoinText.Download || seen == JoinText.Other) palette.warning else palette.text
+            Text(line, style = PhoneFonts.callout, color = color, textAlign = TextAlign.Center, modifier = Modifier.testTag("join-scan-line"))
+        } else if (asked) {
+            Text(PhoneMessages.`phoneJoinCameraNotAllowed`(), style = PhoneFonts.callout, color = palette.warning, textAlign = TextAlign.Center)
+            Spacer(Modifier.size(PhoneTheme.space3))
+            PhoneButton(PhoneMessages.`phoneJoinPasteTitle`(), primary = true, onClick = onPaste)
+        }
+        Spacer(Modifier.weight(1f))
+        PhoneButton(PhoneMessages.`phoneCommonCancel`(), onClick = onClose)
+    }
+}
+
+/** The back camera's preview; every QR code it reads goes to [onText], frame after frame, until the scanner leaves. */
+@Composable
+private fun CameraPreview(onText: (String) -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val analyzer = remember { Executors.newSingleThreadExecutor() }
-    var done by remember { mutableStateOf(false) }
     // The camera stays bound to the activity until it is unbound, so the scanner unbinds its own use cases when it
     // leaves; a provider that answers after that binds nothing.
     val bound = remember { arrayOfNulls<Pair<ProcessCameraProvider, Array<UseCase>>>(1) }
@@ -341,7 +370,7 @@ private fun CameraPreview(onCode: (String) -> Unit) {
                 analysis.setAnalyzer(analyzer) { image ->
                     val text = decode(reader, image)
                     image.close()
-                    if (text != null) ContextCompat.getMainExecutor(context).execute { if (!done) { done = true; onCode(text) } }
+                    if (text != null) ContextCompat.getMainExecutor(context).execute { if (!gone) onText(text) }
                 }
                 if (gone) return@addListener
                 runCatching {
