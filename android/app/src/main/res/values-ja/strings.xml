@@ -4534,7 +4534,7 @@
     <string name="placeOther">別のコンピューター</string>
     <string name="placePickedAwayWait">%1$s が戻るのを待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。</string>
     <string name="placePickedRoomWait">%1$s の余裕を待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。</string>
-    <string name="placePremiumModelWait">待機中: このタスクに指定されたモデル %1$s が今はプレミアムに置かれていますが、プレミアムは頼まれていません。既存の作業は始まった場所に残ります。</string>
+    <string name="placePremiumModelWait">待機中: このタスクに指定されたモデル %1$s が今はオンデマンドに置かれていますが、オンデマンドのモデルは頼まれていません。既存の作業は始まった場所に残ります。</string>
     <string name="placeRunningAs">%1$s として実行</string>
     <string name="placeSignInWait">このコンピューターの %1$s のサインインが使えなくなったため待機中です。再び使えるようになると自動で始まります。</string>
     <string name="placeSourceHomeWait">%1$s から %2$s の作業が戻るのを待っています。その作業が保存されると自動で始まります。</string>
@@ -6266,11 +6266,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">1週間</string>
     <string name="settingsGeneralKeptFilesYear">1年</string>
-    <string name="settingsGeneralModelAccountDescription">一等航海士自身が応答に使うモデルと、応答に使う %1$s のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。</string>
+    <string name="settingsGeneralModelAccountDescription">一等航海士自身が応答に使うモデルと、応答に使う %1$s のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。</string>
     <string name="settingsGeneralModelAuto">自動（サブスクリプションから）</string>
     <string name="settingsGeneralModelByName">ほかのモデルを名前で指定…</string>
     <string name="settingsGeneralModelByNameLabel">一等航海士のモデルを名前で指定</string>
-    <string name="settingsGeneralModelDescription">一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。</string>
+    <string name="settingsGeneralModelDescription">一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。</string>
     <string name="settingsGeneralModelStranded">%1$s — 一等航海士を実行できません</string>
     <string name="settingsGeneralNotify">一等航海士が呼んでいるときに通知</string>
     <string name="settingsGeneralNotifyDescription">ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。</string>
@@ -6680,7 +6680,7 @@
     <string name="settingsLevelsDropMove">%1$sに移動</string>
     <string name="settingsLevelsDropRemove">%1$sへの使用をやめる</string>
     <string name="settingsLevelsDropUse">%1$sに使う</string>
-    <string name="settingsLevelsEmptyPremium">空です。プレミアムを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。</string>
+    <string name="settingsLevelsEmptyPremium">空です。オンデマンドのモデルを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。</string>
     <string name="settingsLevelsEmptyRunsOnHigh">空です。通常のタスクは難しいタスク用モデルで実行されます。</string>
     <string name="settingsLevelsEmptyRunsOnMedium">空です。難しいタスクは通常のタスク用モデルで実行されます。</string>
     <string name="settingsLevelsEmptySimple">空です。簡単なタスクは通常のタスク用モデルで実行されます。</string>
@@ -8709,7 +8709,7 @@
     <string name="uiSlotHigh">難しい</string>
     <string name="uiSlotLow">簡単</string>
     <string name="uiSlotMedium">普通</string>
-    <string name="uiSlotPremium">プレミアム</string>
+    <string name="uiSlotPremium">オンデマンド</string>
     <string name="uiSubscriptionPinModel">モデルを固定</string>
     <string name="uiSubscriptionUnpinModel">モデルの固定を解除</string>
     <string name="uiTaskFactsAllDone">すべて完了</string>

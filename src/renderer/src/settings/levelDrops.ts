@@ -1,6 +1,6 @@
 import { formatList } from "../../../shared/i18n/format";
 import * as m from "../../../shared/i18n/messages.generated";
-import { levelWord } from "../../../shared/levelWords";
+import { levelWordInSentence } from "../../../shared/levelWords";
 import { SLOTS, type Slot, type SlotModelView } from "../../../shared/modelSlots";
 
 /**
@@ -24,9 +24,7 @@ export type DropPlan =
 
 /** The task difficulty wording in the selected language, in board order. */
 export function levelList(slots: readonly Slot[]): string {
-  const names = SLOTS.filter((slot) => slots.includes(slot)).map((slot) =>
-    levelWord(slot).toLocaleLowerCase(),
-  );
+  const names = SLOTS.filter((slot) => slots.includes(slot)).map(levelWordInSentence);
   return names.length === 0 ? "" : m.settingsLevelTasks({ levels: formatList(names) });
 }
 

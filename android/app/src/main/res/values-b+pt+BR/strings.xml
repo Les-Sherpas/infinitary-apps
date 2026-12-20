@@ -4852,7 +4852,7 @@
     <string name="placeOther">O outro computador</string>
     <string name="placePickedAwayWait">Aguardando %1$s voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
     <string name="placePickedRoomWait">Aguardando espaço em %1$s: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
-    <string name="placePremiumModelWait">Aguardando: %1$s, o modelo indicado para esta tarefa, agora está em Premium, e Premium não foi pedido. O trabalho existente fica onde começou.</string>
+    <string name="placePremiumModelWait">Aguardando: %1$s, o modelo indicado para esta tarefa, agora está em Sob demanda, e nenhum modelo sob demanda foi pedido. O trabalho existente fica onde começou.</string>
     <string name="placeRunningAs">Rodando como %1$s</string>
     <string name="placeSignInWait">Aguardando o login do %1$s neste computador, que não funciona mais. Ela começa sozinha assim que o login voltar a funcionar.</string>
     <string name="placeSourceHomeWait">Aguardando o trabalho de %2$s voltar de %1$s. Ela começa sozinha assim que esse trabalho for salvo.</string>
@@ -6716,11 +6716,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">Uma semana</string>
     <string name="settingsGeneralKeptFilesYear">Um ano</string>
-    <string name="settingsGeneralModelAccountDescription">O modelo com que o próprio imediato responde e a conta do %1$s em que ele responde; o trabalho da tripulação mantém a própria conta preferida. Automático tenta seus modelos para tarefas difíceis, depois normais, Premium e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.</string>
+    <string name="settingsGeneralModelAccountDescription">O modelo com que o próprio imediato responde e a conta do %1$s em que ele responde; o trabalho da tripulação mantém a própria conta preferida. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.</string>
     <string name="settingsGeneralModelAuto">Automático (pelas assinaturas)</string>
     <string name="settingsGeneralModelByName">Outro modelo pelo nome…</string>
     <string name="settingsGeneralModelByNameLabel">Modelo do imediato pelo nome</string>
-    <string name="settingsGeneralModelDescription">O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, Premium e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.</string>
+    <string name="settingsGeneralModelDescription">O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.</string>
     <string name="settingsGeneralModelStranded">%1$s — não consegue rodar seu imediato</string>
     <string name="settingsGeneralNotify">Avisar quando meu imediato precisar de mim</string>
     <string name="settingsGeneralNotifyDescription">Uma notificação discreta nos seus computadores para decisões e relatórios enquanto a janela está em segundo plano. Celulares e tablets seguem os próprios ajustes de notificação.</string>
@@ -7154,7 +7154,7 @@
     <string name="settingsLevelsDropMove">Mover para %1$s</string>
     <string name="settingsLevelsDropRemove">Parar de usar para %1$s</string>
     <string name="settingsLevelsDropUse">Usar para %1$s</string>
-    <string name="settingsLevelsEmptyPremium">Vazio. O trabalho que pede premium espera até você adicionar um modelo aqui ou escolher rodá-lo em um nível abaixo.</string>
+    <string name="settingsLevelsEmptyPremium">Vazio. O trabalho que pede um modelo sob demanda espera até você adicionar um modelo aqui ou escolher rodá-lo em um nível abaixo.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Vazio. Tarefas normais usam seus modelos para tarefas difíceis.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Vazio. Tarefas difíceis usam seus modelos para tarefas normais.</string>
     <string name="settingsLevelsEmptySimple">Vazio. Tarefas simples usam seus modelos para tarefas normais.</string>
@@ -9267,7 +9267,7 @@
     <string name="uiSlotHigh">Difícil</string>
     <string name="uiSlotLow">Simples</string>
     <string name="uiSlotMedium">Normal</string>
-    <string name="uiSlotPremium">Premium</string>
+    <string name="uiSlotPremium">Sob demanda</string>
     <string name="uiSubscriptionPinModel">Fixar modelo</string>
     <string name="uiSubscriptionUnpinModel">Desafixar modelo</string>
     <string name="uiTaskFactsAllDone">Tudo concluído</string>

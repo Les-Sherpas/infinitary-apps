@@ -4054,7 +4054,7 @@
 "placeOther" = "另一台电脑";
 "placePickedAwayWait" = "等待 %1$@ 恢复连接：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。";
 "placePickedRoomWait" = "等待 %1$@ 上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。";
-"placePremiumModelWait" = "等待中：为此任务指定的模型 %1$@ 现在位于顶级，但没有请求顶级。已有的工作留在开始的地方。";
+"placePremiumModelWait" = "等待中：为此任务指定的模型 %1$@ 现在位于按需级别，但没有请求按需模型。已有的工作留在开始的地方。";
 "placeRunningAs" = "以 %1$@ 身份运行";
 "placeSignInWait" = "等待中：这台电脑上的 %1$@ 登录已不再可用。恢复可用后会自动开始。";
 "placeSourceHomeWait" = "等待 %2$@ 的工作从 %1$@ 传回。这项工作保存后，它会自动开始。";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "删除并保存";
 "settingsGeneralKeptFilesWeek" = "一周";
 "settingsGeneralKeptFilesYear" = "一年";
-"settingsGeneralModelAccountDescription" = "你的大副自己回答时使用的模型，以及它所用的 %1$@ 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。";
+"settingsGeneralModelAccountDescription" = "你的大副自己回答时使用的模型，以及它所用的 %1$@ 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。";
 "settingsGeneralModelAuto" = "自动（根据订阅）";
 "settingsGeneralModelByName" = "按名称指定其他模型…";
 "settingsGeneralModelByNameLabel" = "按名称指定大副模型";
-"settingsGeneralModelDescription" = "你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。";
+"settingsGeneralModelDescription" = "你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。";
 "settingsGeneralModelStranded" = "%1$@——无法运行你的大副";
 "settingsGeneralNotify" = "大副需要我时通知我";
 "settingsGeneralNotifyDescription" = "窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "移至%1$@";
 "settingsLevelsDropRemove" = "停止用于%1$@";
 "settingsLevelsDropUse" = "用于%1$@";
-"settingsLevelsEmptyPremium" = "空。需要顶级的工作会等待，直到你在这里添加模型，或选择以更低级别运行。";
+"settingsLevelsEmptyPremium" = "空。需要按需模型的工作会等待，直到你在这里添加模型，或选择以更低级别运行。";
 "settingsLevelsEmptyRunsOnHigh" = "空。普通任务使用困难任务的模型运行。";
 "settingsLevelsEmptyRunsOnMedium" = "空。困难任务使用普通任务的模型运行。";
 "settingsLevelsEmptySimple" = "空。简单任务使用普通任务的模型运行。";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "困难";
 "uiSlotLow" = "简单";
 "uiSlotMedium" = "普通";
-"uiSlotPremium" = "顶级";
+"uiSlotPremium" = "按需";
 "uiSubscriptionPinModel" = "固定模型";
 "uiSubscriptionUnpinModel" = "取消固定模型";
 "uiTaskFactsAllDone" = "全部完成";

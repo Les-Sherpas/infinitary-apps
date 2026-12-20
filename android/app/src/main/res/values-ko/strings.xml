@@ -4534,7 +4534,7 @@
     <string name="placeOther">다른 컴퓨터</string>
     <string name="placePickedAwayWait">%1$s에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placePickedRoomWait">%1$s에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
-    <string name="placePremiumModelWait">대기 중: 이 작업에 지정된 모델 %1$s이(가) 지금 프리미엄에 있지만, 프리미엄은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placePremiumModelWait">대기 중: 이 작업에 지정된 모델 %1$s이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeRunningAs">%1$s(으)로 실행</string>
     <string name="placeSignInWait">이 컴퓨터의 %1$s 로그인이 더 이상 작동하지 않아 대기 중입니다. 다시 작동하면 저절로 시작됩니다.</string>
     <string name="placeSourceHomeWait">%1$s에서 %2$s의 작업이 돌아오기를 기다리는 중입니다. 그 작업이 저장되면 저절로 시작합니다.</string>
@@ -6266,11 +6266,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">1주</string>
     <string name="settingsGeneralKeptFilesYear">1년</string>
-    <string name="settingsGeneralModelAccountDescription">일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 %1$s 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.</string>
+    <string name="settingsGeneralModelAccountDescription">일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 %1$s 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.</string>
     <string name="settingsGeneralModelAuto">자동(구독에서 선택)</string>
     <string name="settingsGeneralModelByName">다른 모델을 이름으로 지정…</string>
     <string name="settingsGeneralModelByNameLabel">이름으로 지정한 일등항해사 모델</string>
-    <string name="settingsGeneralModelDescription">일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.</string>
+    <string name="settingsGeneralModelDescription">일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.</string>
     <string name="settingsGeneralModelStranded">%1$s — 일등항해사를 실행할 수 없어요</string>
     <string name="settingsGeneralNotify">일등항해사가 나를 필요로 할 때 알림</string>
     <string name="settingsGeneralNotifyDescription">창이 뒤에 있을 때 결정과 보고를 컴퓨터에서 조용히 알려 줘요. 휴대폰과 태블릿은 각자의 알림 설정을 따라요.</string>
@@ -6680,7 +6680,7 @@
     <string name="settingsLevelsDropMove">%1$s으로 이동</string>
     <string name="settingsLevelsDropRemove">%1$s에 사용 중지</string>
     <string name="settingsLevelsDropUse">%1$s에 사용</string>
-    <string name="settingsLevelsEmptyPremium">비어 있어요. 프리미엄을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.</string>
+    <string name="settingsLevelsEmptyPremium">비어 있어요. 온디맨드 모델을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">비어 있음. 일반 작업은 어려운 작업용 모델에서 실행됩니다.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">비어 있음. 어려운 작업은 일반 작업용 모델에서 실행됩니다.</string>
     <string name="settingsLevelsEmptySimple">비어 있음. 간단한 작업은 일반 작업용 모델에서 실행됩니다.</string>
@@ -8709,7 +8709,7 @@
     <string name="uiSlotHigh">어려움</string>
     <string name="uiSlotLow">간단</string>
     <string name="uiSlotMedium">보통</string>
-    <string name="uiSlotPremium">프리미엄</string>
+    <string name="uiSlotPremium">온디맨드</string>
     <string name="uiSubscriptionPinModel">모델 고정</string>
     <string name="uiSubscriptionUnpinModel">모델 고정 해제</string>
     <string name="uiTaskFactsAllDone">모두 완료</string>

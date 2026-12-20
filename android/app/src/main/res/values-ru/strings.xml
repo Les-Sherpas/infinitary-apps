@@ -5011,7 +5011,7 @@
     <string name="placeOther">Другой компьютер</string>
     <string name="placePickedAwayWait">Ожидание, пока компьютер %1$s снова станет доступен: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.</string>
     <string name="placePickedRoomWait">Ожидание места на компьютере %1$s: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.</string>
-    <string name="placePremiumModelWait">Ожидание: модель %1$s, указанная для этой задачи, теперь на уровне «Премиум», а премиум не запрашивался. Уже начатая работа остаётся там, где началась.</string>
+    <string name="placePremiumModelWait">Ожидание: модель %1$s, указанная для этой задачи, теперь на уровне «По запросу», а модель по запросу не просили. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeRunningAs">Работает как %1$s</string>
     <string name="placeSignInWait">Ожидание: вход в %1$s на этом компьютере больше не работает. Задача начнётся сама, как только он снова заработает.</string>
     <string name="placeSourceHomeWait">Ожидание: работа задачи %2$s возвращается с компьютера %1$s. Задача начнётся сама, как только эта работа будет сохранена.</string>
@@ -6941,11 +6941,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">Неделя</string>
     <string name="settingsGeneralKeptFilesYear">Год</string>
-    <string name="settingsGeneralModelAccountDescription">Модель, которой отвечает сам ваш старпом, и аккаунт %1$s, через который он отвечает; работа экипажа идёт через свой предпочтительный аккаунт. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем премиум-модели, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
+    <string name="settingsGeneralModelAccountDescription">Модель, которой отвечает сам ваш старпом, и аккаунт %1$s, через который он отвечает; работа экипажа идёт через свой предпочтительный аккаунт. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
     <string name="settingsGeneralModelAuto">Авто (по подпискам)</string>
     <string name="settingsGeneralModelByName">Другая модель по названию…</string>
     <string name="settingsGeneralModelByNameLabel">Модель старпома по названию</string>
-    <string name="settingsGeneralModelDescription">Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем премиум-модели, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
+    <string name="settingsGeneralModelDescription">Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
     <string name="settingsGeneralModelStranded">%1$s — не подходит для вашего старпома</string>
     <string name="settingsGeneralNotify">Уведомлять, когда я нужен моему старпому</string>
     <string name="settingsGeneralNotifyDescription">Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.</string>
@@ -7391,7 +7391,7 @@
     <string name="settingsLevelsDropMove">Перенести сюда — %1$s</string>
     <string name="settingsLevelsDropRemove">Больше не брать %1$s</string>
     <string name="settingsLevelsDropUse">Брать %1$s</string>
-    <string name="settingsLevelsEmptyPremium">Пусто. Работа, для которой просят премиум, ждёт, пока вы не добавите сюда модель или не решите запустить её уровнем ниже.</string>
+    <string name="settingsLevelsEmptyPremium">Пусто. Работа, для которой просят модель по запросу, ждёт, пока вы не добавите сюда модель или не решите запустить её уровнем ниже.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Пусто. Обычные задачи выполняются на ваших моделях для сложных задач.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Пусто. Сложные задачи выполняются на ваших моделях для обычных задач.</string>
     <string name="settingsLevelsEmptySimple">Пусто. Простые задачи выполняются на ваших моделях для обычных задач.</string>
@@ -9546,7 +9546,7 @@
     <string name="uiSlotHigh">Сложная</string>
     <string name="uiSlotLow">Простая</string>
     <string name="uiSlotMedium">Обычная</string>
-    <string name="uiSlotPremium">Премиум</string>
+    <string name="uiSlotPremium">По запросу</string>
     <string name="uiSubscriptionPinModel">Закрепить модель</string>
     <string name="uiSubscriptionUnpinModel">Открепить модель</string>
     <string name="uiTaskFactsAllDone">Всё готово</string>

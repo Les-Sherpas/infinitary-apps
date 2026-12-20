@@ -736,7 +736,7 @@ describe("programs (INF-799 piece 2)", () => {
       // language on the tile, in Activity and on the timeline.
       const fact = { m: "placePremiumModelWait", a: { model: "openrouter/meter-1" } };
       const german =
-        "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+        "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
       const held = h.tasks.get(part.id) as TaskRecord;
       expect(held.shape?.placement_wait?.said).toEqual(fact);
       const tile = inLanguage("de", () => queueWaitOf(held, [], []));

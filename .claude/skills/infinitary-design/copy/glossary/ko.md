@@ -157,6 +157,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Notifications (the phone's Settings row) | 알림 | Under This phone. |
 | Observe | 관찰 | |
 | offline, disconnected | (not used) | 연락 닿지 않음 instead |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | 온디맨드 / 어려움 / 보통 / 간단, 난이도 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 이번만 | Gives the secret to one run. |
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
 | Overruled (the Wrapped number) | 추천 변경 | |
@@ -175,7 +176,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | policy address | 정책 주소 | The HTTPS address an administrator serves a signed policy from; the catalog's own label. |
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit 인증 에이전트 | The technical name Linux guides use; never an AI agent. |
 | PR #N | PR #N | Kept as written, in mono |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | 프리미엄 / 어려움 / 보통 / 간단, 난이도 | How hard the task is, never a reasoning word. |
 | preset | 프리셋 | |
 | priority: urgent / high / normal / low (a task's) | 긴급 / 높음 / 보통 / 낮음 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | 프로젝트 | |

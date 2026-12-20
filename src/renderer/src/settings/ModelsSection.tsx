@@ -8,7 +8,7 @@ import {
 } from "@shared/decisions";
 import type { DecisionUseRequest } from "@shared/decisionUses";
 import * as m from "@shared/i18n/messages.generated";
-import { levelWord } from "@shared/levelWords";
+import { levelWordInSentence } from "@shared/levelWords";
 import { modelNames } from "@shared/modelDisplayName";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
@@ -33,7 +33,7 @@ import { useFocusThroughSave } from "./useFocusThroughSave";
  * lineage), the only way into premium without a pin or an ask.
  *
  * Since the Instruments relayout the section is a disclosure: the header
- * line carries the whole story ("premium 2 · high 4 · 31 not in use · 1
+ * line carries the whole story ("on demand 2 · hard 4 · 31 not in use · 1
  * pinned ✱") and the board opens on demand, or from a row's "Model
  * slots".
  *
@@ -163,7 +163,7 @@ export function ModelsSection({
     ? MODELS_WORDS.startingLevelsSummary
     : [
         ...SLOTS.map((slot) =>
-          inLevel(slot) > 0 ? `${levelWord(slot).toLocaleLowerCase()} ${inLevel(slot)}` : "",
+          inLevel(slot) > 0 ? `${levelWordInSentence(slot)} ${inLevel(slot)}` : "",
         ),
         notInUse > 0 ? m.settingsModelsSummaryNotInUse({ count: String(notInUse) }) : "",
         alwaysUse.length

@@ -21,7 +21,7 @@
   "placeOther": "La otra computadora",
   "placePickedAwayWait": "Esperando a que {computer} vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.",
   "placePickedRoomWait": "Esperando espacio en {computer}: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.",
-  "placePremiumModelWait": "Esperando: {model}, el modelo indicado para esta tarea, ahora está en Premium, y no se pidió Premium. El trabajo existente se queda donde empezó.",
+  "placePremiumModelWait": "Esperando: {model}, el modelo indicado para esta tarea, ahora está en Bajo demanda, y no se pidió un modelo bajo demanda. El trabajo existente se queda donde empezó.",
   "placeRunningAs": "Se ejecuta como {user}",
   "placeSignInWait": "Esperando el inicio de sesión de {provider} en esta computadora, que ya no funciona. Empieza sola en cuanto vuelva a funcionar.",
   "placeSourceHomeWait": "Esperando a que el trabajo de {task} vuelva desde {computer}. Empieza sola en cuanto ese trabajo quede guardado.",

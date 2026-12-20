@@ -446,7 +446,7 @@ struct PhoneFactDot: View {
     }
 }
 
-/// SlotBadge: the level - Premium, Hard, Normal, Simple - as four rising bars and its word, in the level's own color.
+/// SlotBadge: the level - On demand, Hard, Normal, Simple - as four rising bars and its word, in the level's own color.
 struct PhoneSlotBadge: View {
     let slot: String
 

@@ -433,13 +433,13 @@ const SHAPE_FIELD_RULES = {
   ongoing:
     "True for work continuing across turns until explicitly finished; routine personal-workspace turns commit without waking the first mate.",
   intelligence:
-    "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium Premium.",
+    "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
     "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
-    'True only when the user asked for premium or the best model in words, or clicked your "Try a premium model" action. Never your own judgment.',
+    'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
   override_speed: "As update_task.crew_speed.",
   override_reasoning: "As update_task.reasoning.",
   override_model_id:

@@ -4534,7 +4534,7 @@
     <string name="placeOther">另一台电脑</string>
     <string name="placePickedAwayWait">等待 %1$s 恢复连接：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。</string>
     <string name="placePickedRoomWait">等待 %1$s 上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。</string>
-    <string name="placePremiumModelWait">等待中：为此任务指定的模型 %1$s 现在位于顶级，但没有请求顶级。已有的工作留在开始的地方。</string>
+    <string name="placePremiumModelWait">等待中：为此任务指定的模型 %1$s 现在位于按需级别，但没有请求按需模型。已有的工作留在开始的地方。</string>
     <string name="placeRunningAs">以 %1$s 身份运行</string>
     <string name="placeSignInWait">等待中：这台电脑上的 %1$s 登录已不再可用。恢复可用后会自动开始。</string>
     <string name="placeSourceHomeWait">等待 %2$s 的工作从 %1$s 传回。这项工作保存后，它会自动开始。</string>
@@ -6266,11 +6266,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">一周</string>
     <string name="settingsGeneralKeptFilesYear">一年</string>
-    <string name="settingsGeneralModelAccountDescription">你的大副自己回答时使用的模型，以及它所用的 %1$s 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。</string>
+    <string name="settingsGeneralModelAccountDescription">你的大副自己回答时使用的模型，以及它所用的 %1$s 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。</string>
     <string name="settingsGeneralModelAuto">自动（根据订阅）</string>
     <string name="settingsGeneralModelByName">按名称指定其他模型…</string>
     <string name="settingsGeneralModelByNameLabel">按名称指定大副模型</string>
-    <string name="settingsGeneralModelDescription">你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。</string>
+    <string name="settingsGeneralModelDescription">你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。</string>
     <string name="settingsGeneralModelStranded">%1$s——无法运行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我时通知我</string>
     <string name="settingsGeneralNotifyDescription">窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。</string>
@@ -6680,7 +6680,7 @@
     <string name="settingsLevelsDropMove">移至%1$s</string>
     <string name="settingsLevelsDropRemove">停止用于%1$s</string>
     <string name="settingsLevelsDropUse">用于%1$s</string>
-    <string name="settingsLevelsEmptyPremium">空。需要顶级的工作会等待，直到你在这里添加模型，或选择以更低级别运行。</string>
+    <string name="settingsLevelsEmptyPremium">空。需要按需模型的工作会等待，直到你在这里添加模型，或选择以更低级别运行。</string>
     <string name="settingsLevelsEmptyRunsOnHigh">空。普通任务使用困难任务的模型运行。</string>
     <string name="settingsLevelsEmptyRunsOnMedium">空。困难任务使用普通任务的模型运行。</string>
     <string name="settingsLevelsEmptySimple">空。简单任务使用普通任务的模型运行。</string>
@@ -8709,7 +8709,7 @@
     <string name="uiSlotHigh">困难</string>
     <string name="uiSlotLow">简单</string>
     <string name="uiSlotMedium">普通</string>
-    <string name="uiSlotPremium">顶级</string>
+    <string name="uiSlotPremium">按需</string>
     <string name="uiSubscriptionPinModel">固定模型</string>
     <string name="uiSubscriptionUnpinModel">取消固定模型</string>
     <string name="uiTaskFactsAllDone">全部完成</string>

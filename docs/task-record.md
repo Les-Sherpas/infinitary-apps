@@ -921,8 +921,8 @@ That computer must be in reach, since its conversation reopens there: out of rea
 ### Switching a started task to another model
 
 A person's words say switch for a model and move for a computer.
-A switch names a model or a Difficulty level (`MoveAsk.model`, `MoveAsk.level`; `TaskMoves.planMove`): a level routes the task's own shape at that level, with the app's pick in it, as rule R11 does, and Premium as a premium ask (R1a).
-The switch keeps that choice on the task's shape in the same write as the record's model, so a later repair or reopen routes the same way: a named model as `override_model_id`, Premium as `premium_ask`, another level as `level_ask`, each clearing the other two (`TaskService.placement.recordMove`'s `choice`).
+A switch names a model or a Difficulty level (`MoveAsk.model`, `MoveAsk.level`; `TaskMoves.planMove`): a level routes the task's own shape at that level, with the app's pick in it, as rule R11 does, and On demand as a premium ask (R1a).
+The switch keeps that choice on the task's shape in the same write as the record's model, so a later repair or reopen routes the same way: a named model as `override_model_id`, On demand as `premium_ask`, another level as `level_ask`, each clearing the other two (`TaskService.placement.recordMove`'s `choice`).
 A move with neither, such as the sign-in card's Move, leaves the shape as it was.
 An escalation floor (R1b) still goes ahead of a `level_ask`, as it goes ahead of the first mate's intelligence.
 
@@ -958,15 +958,15 @@ The record's Model value opens a menu for started work that may switch (`RecordM
 The task view's `modelSwitchable` says which work that is: a task with a model whose switch `TaskMoves` would not refuse at once (`modelMoveSource`); other work shows the model as words.
 The menu is the record's alone: a card's model mention and the merge strip carry none.
 
-Its first panel lists the four Difficulty levels, Premium, Hard, Normal and Simple, each with the Difficulty badge's bars, and a check on the level chosen.
+Its first panel lists the four Difficulty levels, On demand, Hard, Normal and Simple, each with the Difficulty badge's bars, and a check on the level chosen.
 Each level opens a submenu beside it (design skill RowMenu, "A submenu", `MenuCascade`): Auto first, naming the model the app would pick at that level now, then each model placed at that level in Settings, the running one tagged Running and the chosen one checked.
 The models are the person's own placements (`ModelSlots.placements`), so a placed model whose provider is not signed in still shows, dimmed.
 A model that cannot take the task now stays listed, dimmed, with why: its provider is not signed in or serves no account, the person's settings keep it off this task (Use on, approval mode or a reader's limits, on this computer or the one the task runs on), it is not placed, its allowance is used up, it cannot read the pictures in the task's brief, or its context is too small for the task.
 The reasons are typed facts (`preferenceMissKind` in `src/core/routing/routingEngine.ts`, and `kept` from `Router.switchModels` for a served model its settings filter out), worded from the catalog in the reader's language.
 The renderer reads the lists when the menu opens (`inf:task:switch-options`, `TaskMoves.switchOptions`): each level's Auto is the switch's own plan for that level (`TaskMoves.preparedMove`), so the model it names is the one a pick would switch to.
-The choice checked is a waiting switch's ask, else the shape's kept choice: a named model, Premium as a premium ask, another level as `level_ask`; with none, Auto at the level the task runs at.
+The choice checked is a waiting switch's ask, else the shape's kept choice: a named model, On demand as a premium ask, another level as `level_ask`; with none, Auto at the level the task runs at.
 
-A pick asks the switch above as the captain: a model by name, Auto as that level, and Premium's Auto as a premium ask.
+A pick asks the switch above as the captain: a model by name, Auto as that level, and On demand's Auto as a premium ask.
 While it waits, the Model value reads `<running> → <pick>`, the Difficulty badge reads the running level's badge, dim, an arrow and the pick's level when the two differ, and the footer shows the waiting line with Switch now and Keep.
 A named model's level is the strongest it is placed at, the tier routing records for a named model (R0).
 Picking the item already checked only closes the menu.

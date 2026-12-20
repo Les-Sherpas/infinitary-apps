@@ -47,18 +47,18 @@ class PhoneWordsTest {
     }
 
     /**
-     * The captain's choice to translate a program part's Premium wait: the phone reads the wait's saved fact in its own
-     * language, whatever language the Mac wrote its line in, and an older wait as the Mac wrote it.
+     * The captain's choice to translate a program part's On demand wait: the phone reads the wait's saved fact in its
+     * own language, whatever language the Mac wrote its line in, and an older wait as the Mac wrote it.
      */
     @Test fun wordsAPremiumWaitFromItsFact() {
         val premium = mapOf("m" to "placePremiumModelWait", "a" to mapOf("model" to "openrouter/meter-1"))
-        val german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
+        val german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
         val waits = (json(listOf(
             mapOf("line" to "$german · Beginn der Wartezeit nicht erfasst", "said" to premium),
             mapOf("line" to "$german · seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
             mapOf("line" to "Waiting for a computer to start it · start of wait not recorded"),
         )) as JsonArray).map(PhoneTask.QueueWait::read)
-        val english = "Waiting: openrouter/meter-1, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started."
+        val english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
         assertEquals("$english · start of wait not recorded", waits[0].line)
         assertTrue(waits[1].line, waits[1].line.startsWith("$english · since "))
         assertEquals(1_795_975_200_000.0, waits[1].since!!, 0.0)

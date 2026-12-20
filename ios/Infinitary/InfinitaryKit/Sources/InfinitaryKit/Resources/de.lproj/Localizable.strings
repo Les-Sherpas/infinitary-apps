@@ -4054,7 +4054,7 @@
 "placeOther" = "Der andere Computer";
 "placePickedAwayWait" = "Wartet, bis %1$@ wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placePickedRoomWait" = "Wartet auf Platz auf %1$@: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
-"placePremiumModelWait" = "Wartet: %1$@, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placePremiumModelWait" = "Wartet: %1$@, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeRunningAs" = "Läuft als %1$@";
 "placeSignInWait" = "Wartet auf die %1$@-Anmeldung auf diesem Computer, die nicht mehr funktioniert. Sie startet von selbst, sobald die Anmeldung wieder funktioniert.";
 "placeSourceHomeWait" = "Wartet, bis die Arbeit von %2$@ von %1$@ zurückkommt. Sie startet von selbst, sobald diese Arbeit gesichert ist.";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "Löschen und sichern";
 "settingsGeneralKeptFilesWeek" = "Eine Woche";
 "settingsGeneralKeptFilesYear" = "Ein Jahr";
-"settingsGeneralModelAccountDescription" = "Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei %1$@, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.";
+"settingsGeneralModelAccountDescription" = "Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei %1$@, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.";
 "settingsGeneralModelAuto" = "Automatisch (aus den Abos)";
 "settingsGeneralModelByName" = "Anderes Modell nach Name …";
 "settingsGeneralModelByNameLabel" = "Modell des ersten Offiziers nach Name";
-"settingsGeneralModelDescription" = "Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.";
+"settingsGeneralModelDescription" = "Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.";
 "settingsGeneralModelStranded" = "%1$@ – kann deinen ersten Offizier nicht ausführen";
 "settingsGeneralNotify" = "Benachrichtigen, wenn mein erster Offizier mich braucht";
 "settingsGeneralNotifyDescription" = "Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "Zu %1$@ verschieben";
 "settingsLevelsDropRemove" = "Nicht mehr für %1$@ verwenden";
 "settingsLevelsDropUse" = "Für %1$@ verwenden";
-"settingsLevelsEmptyPremium" = "Leer. Arbeit, die Premium verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.";
+"settingsLevelsEmptyPremium" = "Leer. Arbeit, die ein Modell auf Abruf verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.";
 "settingsLevelsEmptyRunsOnHigh" = "Leer. Normale Aufgaben laufen auf deinen Modellen für schwierige Aufgaben.";
 "settingsLevelsEmptyRunsOnMedium" = "Leer. Schwierige Aufgaben laufen auf deinen Modellen für normale Aufgaben.";
 "settingsLevelsEmptySimple" = "Leer. Einfache Aufgaben laufen auf deinen Modellen für normale Aufgaben.";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "Schwer";
 "uiSlotLow" = "Einfach";
 "uiSlotMedium" = "Normal";
-"uiSlotPremium" = "Premium";
+"uiSlotPremium" = "Auf Abruf";
 "uiSubscriptionPinModel" = "Modell anheften";
 "uiSubscriptionUnpinModel" = "Modell lösen";
 "uiTaskFactsAllDone" = "Alles erledigt";

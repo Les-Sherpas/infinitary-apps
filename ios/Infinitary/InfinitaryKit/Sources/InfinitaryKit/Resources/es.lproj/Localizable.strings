@@ -4054,7 +4054,7 @@
 "placeOther" = "La otra computadora";
 "placePickedAwayWait" = "Esperando a que %1$@ vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.";
 "placePickedRoomWait" = "Esperando espacio en %1$@: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.";
-"placePremiumModelWait" = "Esperando: %1$@, el modelo indicado para esta tarea, ahora está en Premium, y no se pidió Premium. El trabajo existente se queda donde empezó.";
+"placePremiumModelWait" = "Esperando: %1$@, el modelo indicado para esta tarea, ahora está en Bajo demanda, y no se pidió un modelo bajo demanda. El trabajo existente se queda donde empezó.";
 "placeRunningAs" = "Se ejecuta como %1$@";
 "placeSignInWait" = "Esperando el inicio de sesión de %1$@ en esta computadora, que ya no funciona. Empieza sola en cuanto vuelva a funcionar.";
 "placeSourceHomeWait" = "Esperando a que el trabajo de %2$@ vuelva desde %1$@. Empieza sola en cuanto ese trabajo quede guardado.";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "Eliminar y guardar";
 "settingsGeneralKeptFilesWeek" = "Una semana";
 "settingsGeneralKeptFilesYear" = "Un año";
-"settingsGeneralModelAccountDescription" = "El modelo con el que responde tu primer oficial y la cuenta de %1$@ en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.";
+"settingsGeneralModelAccountDescription" = "El modelo con el que responde tu primer oficial y la cuenta de %1$@ en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.";
 "settingsGeneralModelAuto" = "Automático (según las suscripciones)";
 "settingsGeneralModelByName" = "Otro modelo por nombre…";
 "settingsGeneralModelByNameLabel" = "Modelo del primer oficial por nombre";
-"settingsGeneralModelDescription" = "El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.";
+"settingsGeneralModelDescription" = "El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.";
 "settingsGeneralModelStranded" = "%1$@ — no puede ejecutar a tu primer oficial";
 "settingsGeneralNotify" = "Avisarme cuando mi primer oficial me necesite";
 "settingsGeneralNotifyDescription" = "Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "Mover a %1$@";
 "settingsLevelsDropRemove" = "Dejar de usar para %1$@";
 "settingsLevelsDropUse" = "Usar para %1$@";
-"settingsLevelsEmptyPremium" = "Vacío. El trabajo que pide premium espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.";
+"settingsLevelsEmptyPremium" = "Vacío. El trabajo que pide un modelo bajo demanda espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.";
 "settingsLevelsEmptyRunsOnHigh" = "Vacío. Las tareas normales usan tus modelos para tareas difíciles.";
 "settingsLevelsEmptyRunsOnMedium" = "Vacío. Las tareas difíciles usan tus modelos para tareas normales.";
 "settingsLevelsEmptySimple" = "Vacío. Las tareas sencillas usan tus modelos para tareas normales.";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "Difícil";
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normal";
-"uiSlotPremium" = "Premium";
+"uiSlotPremium" = "Bajo demanda";
 "uiSubscriptionPinModel" = "Fijar modelo";
 "uiSubscriptionUnpinModel" = "Desfijar modelo";
 "uiTaskFactsAllDone" = "Todo hecho";

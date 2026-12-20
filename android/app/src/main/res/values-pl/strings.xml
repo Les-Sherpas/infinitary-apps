@@ -5011,7 +5011,7 @@
     <string name="placeOther">Drugi komputer</string>
     <string name="placePickedAwayWait">Oczekiwanie na powrót komputera %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placePickedRoomWait">Oczekiwanie na miejsce na komputerze %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
-    <string name="placePremiumModelWait">Oczekiwanie: %1$s, model wskazany dla tego zadania, ma teraz poziom Premium, a o premium nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placePremiumModelWait">Oczekiwanie: %1$s, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeRunningAs">Działa jako %1$s</string>
     <string name="placeSignInWait">Oczekiwanie na logowanie do dostawcy %1$s na tym komputerze, które przestało działać. Zadanie uruchomi się samo, gdy logowanie znów zacznie działać.</string>
     <string name="placeSourceHomeWait">Oczekiwanie, aż praca zadania %2$s wróci z komputera %1$s. Zadanie uruchomi się samo, gdy ta praca zostanie zapisana.</string>
@@ -6941,11 +6941,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">Tydzień</string>
     <string name="settingsGeneralKeptFilesYear">Rok</string>
-    <string name="settingsGeneralModelAccountDescription">Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy %1$s, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.</string>
+    <string name="settingsGeneralModelAccountDescription">Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy %1$s, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.</string>
     <string name="settingsGeneralModelAuto">Auto (z subskrypcji)</string>
     <string name="settingsGeneralModelByName">Inny model według nazwy…</string>
     <string name="settingsGeneralModelByNameLabel">Model pierwszego oficera według nazwy</string>
-    <string name="settingsGeneralModelDescription">Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.</string>
+    <string name="settingsGeneralModelDescription">Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.</string>
     <string name="settingsGeneralModelStranded">%1$s – nie może obsługiwać twojego pierwszego oficera</string>
     <string name="settingsGeneralNotify">Powiadamiaj mnie, gdy pierwszy oficer mnie potrzebuje</string>
     <string name="settingsGeneralNotifyDescription">Ciche powiadomienie na twoich komputerach o decyzjach i raportach, gdy okno jest w tle. Telefony i tablety korzystają z własnych ustawień powiadomień.</string>
@@ -7391,7 +7391,7 @@
     <string name="settingsLevelsDropMove">Przenieś do: %1$s</string>
     <string name="settingsLevelsDropRemove">Przestań używać do: %1$s</string>
     <string name="settingsLevelsDropUse">Używaj do: %1$s</string>
-    <string name="settingsLevelsEmptyPremium">Pusto. Praca wymagająca poziomu premium czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.</string>
+    <string name="settingsLevelsEmptyPremium">Pusto. Praca wymagająca modelu na żądanie czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Pusto. Zwykłe zadania działają na twoich modelach do trudnych zadań.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Pusto. Trudne zadania działają na twoich modelach do zwykłych zadań.</string>
     <string name="settingsLevelsEmptySimple">Pusto. Proste zadania działają na twoich modelach do zwykłych zadań.</string>
@@ -9546,7 +9546,7 @@
     <string name="uiSlotHigh">Trudne</string>
     <string name="uiSlotLow">Proste</string>
     <string name="uiSlotMedium">Zwykłe</string>
-    <string name="uiSlotPremium">Premium</string>
+    <string name="uiSlotPremium">Na żądanie</string>
     <string name="uiSubscriptionPinModel">Przypnij model</string>
     <string name="uiSubscriptionUnpinModel">Odepnij model</string>
     <string name="uiTaskFactsAllDone">Wszystko gotowe</string>

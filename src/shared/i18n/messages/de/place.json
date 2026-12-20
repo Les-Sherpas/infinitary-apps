@@ -21,7 +21,7 @@
   "placeOther": "Der andere Computer",
   "placePickedAwayWait": "Wartet, bis {computer} wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placePickedRoomWait": "Wartet auf Platz auf {computer}: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
-  "placePremiumModelWait": "Wartet: {model}, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
+  "placePremiumModelWait": "Wartet: {model}, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeRunningAs": "Läuft als {user}",
   "placeSignInWait": "Wartet auf die {provider}-Anmeldung auf diesem Computer, die nicht mehr funktioniert. Sie startet von selbst, sobald die Anmeldung wieder funktioniert.",
   "placeSourceHomeWait": "Wartet, bis die Arbeit von {task} von {computer} zurückkommt. Sie startet von selbst, sobald diese Arbeit gesichert ist.",

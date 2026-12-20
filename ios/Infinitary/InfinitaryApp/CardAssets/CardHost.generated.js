@@ -108396,35 +108396,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `في الانتظار: ${model}، النموذج المسمّى لهذه المهمة، صار الآن في مستوى ممتاز، ولم يُطلب ممتاز. يبقى العمل الحالي حيث بدأ.`;
+        return `في الانتظار: ${model}، النموذج المسمّى لهذه المهمة، صار الآن في مستوى «عند الطلب»، ولم يُطلب نموذج «عند الطلب». يبقى العمل الحالي حيث بدأ.`;
       case "de":
-        return `Wartet: ${model}, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+        return `Wartet: ${model}, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
       case "es":
-        return `Esperando: ${model}, el modelo indicado para esta tarea, ahora está en Premium, y no se pidió Premium. El trabajo existente se queda donde empezó.`;
+        return `Esperando: ${model}, el modelo indicado para esta tarea, ahora está en Bajo demanda, y no se pidió un modelo bajo demanda. El trabajo existente se queda donde empezó.`;
       case "fr":
-        return `En attente : ${model}, le modèle indiqué pour cette tâche, est désormais en Premium, et Premium n’a pas été demandé. Le travail existant reste là où il a commencé.`;
+        return `En attente : ${model}, le modèle indiqué pour cette tâche, est désormais au niveau « À la demande », alors qu’aucun modèle à la demande n’a été réclamé. Le travail existant reste là où il a commencé.`;
       case "ja":
-        return `待機中: このタスクに指定されたモデル ${model} が今はプレミアムに置かれていますが、プレミアムは頼まれていません。既存の作業は始まった場所に残ります。`;
+        return `待機中: このタスクに指定されたモデル ${model} が今はオンデマンドに置かれていますが、オンデマンドのモデルは頼まれていません。既存の作業は始まった場所に残ります。`;
       case "ko":
-        return `대기 중: 이 작업에 지정된 모델 ${model}이(가) 지금 프리미엄에 있지만, 프리미엄은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+        return `대기 중: 이 작업에 지정된 모델 ${model}이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
       case "pl":
-        return `Oczekiwanie: ${model}, model wskazany dla tego zadania, ma teraz poziom Premium, a o premium nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+        return `Oczekiwanie: ${model}, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
       case "pt-BR":
-        return `Aguardando: ${model}, o modelo indicado para esta tarefa, agora está em Premium, e Premium não foi pedido. O trabalho existente fica onde começou.`;
+        return `Aguardando: ${model}, o modelo indicado para esta tarefa, agora está em Sob demanda, e nenhum modelo sob demanda foi pedido. O trabalho existente fica onde começou.`;
       case "ru":
-        return `Ожидание: модель ${model}, указанная для этой задачи, теперь на уровне «Премиум», а премиум не запрашивался. Уже начатая работа остаётся там, где началась.`;
+        return `Ожидание: модель ${model}, указанная для этой задачи, теперь на уровне «По запросу», а модель по запросу не просили. Уже начатая работа остаётся там, где началась.`;
       case "vi":
-        return `Đang chờ: ${model}, mô hình được chỉ định cho tác vụ này, hiện ở mức Cao cấp trong khi mức Cao cấp chưa được yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+        return `Đang chờ: ${model}, mô hình được chỉ định cho tác vụ này, hiện ở mức Theo yêu cầu, nhưng tác vụ không đề nghị dùng mức này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
       case "zh-Hans":
-        return `等待中：为此任务指定的模型 ${model} 现在位于顶级，但没有请求顶级。已有的工作留在开始的地方。`;
+        return `等待中：为此任务指定的模型 ${model} 现在位于按需级别，但没有请求按需模型。已有的工作留在开始的地方。`;
       case "zh-Hant":
-        return `等待中：為此任務指定的模型 ${model} 現在位於頂級，但沒有要求頂級。現有的工作留在開始的地方。`;
+        return `等待中：為此任務指定的模型 ${model} 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ: ${model}, ţĥé ɱöðéļ ñáɱéð ƒöŕ ţĥîš ţášķ, îš ñöŵ áţ Þŕéɱîûɱ, áñð þŕéɱîûɱ ŵáš ñöţ ášķéð ƒöŕ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ: ${model}, ţĥé ɱöðéļ ñáɱéð ƒöŕ ţĥîš ţášķ, îš ñöŵ áţ Öñ ðéɱáñð, áñð áñ öñ ðéɱáñð ɱöðéļ ŵáš ñöţ ášķéð ƒöŕ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting: ‬${model}‮, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.‬`;
+        return `‮Waiting: ‬${model}‮, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.‬`;
     }
-    return `Waiting: ${model}, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.`;
+    return `Waiting: ${model}, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.`;
   }
   function placeRunningAs(input2) {
     const user = input2.user;
@@ -167641,35 +167641,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `النموذج الذي يجيب به نائب القبطان نفسه، وحساب ${provider} الذي يجيب عبره؛ ويحتفظ عمل الطاقم بحسابه المفضّل. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
+        return `النموذج الذي يجيب به نائب القبطان نفسه، وحساب ${provider} الذي يجيب عبره؛ ويحتفظ عمل الطاقم بحسابه المفضّل. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
       case "de":
-        return `Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei ${provider}, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
+        return `Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei ${provider}, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
       case "es":
-        return `El modelo con el que responde tu primer oficial y la cuenta de ${provider} en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
+        return `El modelo con el que responde tu primer oficial y la cuenta de ${provider} en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
       case "fr":
-        return `Le modèle avec lequel votre second répond lui-même, et le compte ${provider} sur lequel il répond ; le travail de l’équipage garde son propre compte préféré. Auto essaie vos modèles pour les tâches difficiles, puis normales, Premium, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
+        return `Le modèle avec lequel votre second répond lui-même, et le compte ${provider} sur lequel il répond ; le travail de l’équipage garde son propre compte préféré. Auto essaie vos modèles pour les tâches difficiles, puis normales, à la demande, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
       case "ja":
-        return `一等航海士自身が応答に使うモデルと、応答に使う ${provider} のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
+        return `一等航海士自身が応答に使うモデルと、応答に使う ${provider} のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
       case "ko":
-        return `일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 ${provider} 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
+        return `일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 ${provider} 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
       case "pl":
-        return `Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy ${provider}, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
+        return `Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy ${provider}, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
       case "pt-BR":
-        return `O modelo com que o próprio imediato responde e a conta do ${provider} em que ele responde; o trabalho da tripulação mantém a própria conta preferida. Automático tenta seus modelos para tarefas difíceis, depois normais, Premium e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
+        return `O modelo com que o próprio imediato responde e a conta do ${provider} em que ele responde; o trabalho da tripulação mantém a própria conta preferida. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
       case "ru":
-        return `Модель, которой отвечает сам ваш старпом, и аккаунт ${provider}, через который он отвечает; работа экипажа идёт через свой предпочтительный аккаунт. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем премиум-модели, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.`;
+        return `Модель, которой отвечает сам ваш старпом, и аккаунт ${provider}, через который он отвечает; работа экипажа идёт через свой предпочтительный аккаунт. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.`;
       case "vi":
-        return `Mô hình mà thuyền phó trực tiếp dùng để trả lời và tài khoản ${provider} mà thuyền phó sử dụng; công việc của thủy thủ đoàn vẫn dùng tài khoản ưu tiên riêng. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, cao cấp, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
+        return `Mô hình mà thuyền phó trực tiếp dùng để trả lời và tài khoản ${provider} mà thuyền phó sử dụng; công việc của thủy thủ đoàn vẫn dùng tài khoản ưu tiên riêng. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, theo yêu cầu, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
       case "zh-Hans":
-        return `你的大副自己回答时使用的模型，以及它所用的 ${provider} 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。`;
+        return `你的大副自己回答时使用的模型，以及它所用的 ${provider} 账户；船员的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。`;
       case "zh-Hant":
-        return `你的大副自己回覆時使用的模型，以及它使用的 ${provider} 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
+        return `你的大副自己回覆時使用的模型，以及它使用的 ${provider} 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; çŕéŵ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; çŕéŵ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, öñ ðéɱáñð, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your first mate itself answers with, and the ‬${provider}‮ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your first mate itself answers with, and the ‬${provider}‮ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
     }
-    return `The model your first mate itself answers with, and the ${provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your first mate itself answers with, and the ${provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.`;
   }
   function settingsGeneralModelAuto() {
     switch (currentLanguage()) {
@@ -167773,35 +167773,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralModelDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
+        return `النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
       case "de":
-        return `Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
+        return `Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
       case "es":
-        return `El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
+        return `El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
       case "fr":
-        return `Le modèle avec lequel votre second répond lui-même. Auto essaie vos modèles pour les tâches difficiles, puis normales, Premium, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
+        return `Le modèle avec lequel votre second répond lui-même. Auto essaie vos modèles pour les tâches difficiles, puis normales, à la demande, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
       case "ja":
-        return `一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
+        return `一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
       case "ko":
-        return `일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
+        return `일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
       case "pl":
-        return `Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
+        return `Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
       case "pt-BR":
-        return `O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, Premium e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
+        return `O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
       case "ru":
-        return `Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем премиум-модели, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.`;
+        return `Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.`;
       case "vi":
-        return `Mô hình mà thuyền phó trực tiếp dùng để trả lời. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, cao cấp, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
+        return `Mô hình mà thuyền phó trực tiếp dùng để trả lời. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, theo yêu cầu, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
       case "zh-Hans":
-        return `你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。`;
+        return `你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。`;
       case "zh-Hant":
-        return `你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
+        return `你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, öñ ðéɱáñð, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
     }
-    return `The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.`;
   }
   function settingsGeneralModelStranded(input2) {
     const model = input2.model;
@@ -181744,35 +181744,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLevelsEmptyPremium() {
     switch (currentLanguage()) {
       case "ar":
-        return `فارغ. العمل الذي يطلب الممتاز ينتظر حتى تضيف نموذجًا هنا أو تختار تشغيله بمستوى أدنى.`;
+        return `فارغ. العمل الذي يحتاج إلى نموذج «عند الطلب» ينتظر حتى تضيف نموذجًا هنا أو تختار تشغيله بمستوى أدنى.`;
       case "de":
-        return `Leer. Arbeit, die Premium verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.`;
+        return `Leer. Arbeit, die ein Modell auf Abruf verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.`;
       case "es":
-        return `Vacío. El trabajo que pide premium espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.`;
+        return `Vacío. El trabajo que pide un modelo bajo demanda espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.`;
       case "fr":
-        return `Vide. Le travail qui demande premium attend que vous ajoutiez un modèle ici ou choisissiez de l’exécuter à un niveau inférieur.`;
+        return `Vide. Le travail qui réclame un modèle à la demande attend que vous ajoutiez un modèle ici ou choisissiez de l’exécuter à un niveau inférieur.`;
       case "ja":
-        return `空です。プレミアムを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。`;
+        return `空です。オンデマンドのモデルを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。`;
       case "ko":
-        return `비어 있어요. 프리미엄을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.`;
+        return `비어 있어요. 온디맨드 모델을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.`;
       case "pl":
-        return `Pusto. Praca wymagająca poziomu premium czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.`;
+        return `Pusto. Praca wymagająca modelu na żądanie czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.`;
       case "pt-BR":
-        return `Vazio. O trabalho que pede premium espera até você adicionar um modelo aqui ou escolher rodá-lo em um nível abaixo.`;
+        return `Vazio. O trabalho que pede um modelo sob demanda espera até você adicionar um modelo aqui ou escolher rodá-lo em um nível abaixo.`;
       case "ru":
-        return `Пусто. Работа, для которой просят премиум, ждёт, пока вы не добавите сюда модель или не решите запустить её уровнем ниже.`;
+        return `Пусто. Работа, для которой просят модель по запросу, ждёт, пока вы не добавите сюда модель или не решите запустить её уровнем ниже.`;
       case "vi":
-        return `Trống. Công việc cần mức cao cấp sẽ chờ cho đến khi bạn thêm mô hình vào đây hoặc chọn chạy ở mức thấp hơn.`;
+        return `Trống. Công việc cần mô hình theo yêu cầu sẽ chờ cho đến khi bạn thêm mô hình vào đây hoặc chọn chạy ở mức thấp hơn.`;
       case "zh-Hans":
-        return `空。需要顶级的工作会等待，直到你在这里添加模型，或选择以更低级别运行。`;
+        return `空。需要按需模型的工作会等待，直到你在这里添加模型，或选择以更低级别运行。`;
       case "zh-Hant":
-        return `空白。需要頂級的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。`;
+        return `空白。需要隨需模型的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。`;
       case "en-XA":
-        return `[Éɱþţý. Ŵöŕķ ţĥáţ ášķš ƒöŕ þŕéɱîûɱ ŵáîţš ûñţîļ ýöû áðð á ɱöðéļ ĥéŕé öŕ çĥööšé ţö ŕûñ îţ ļöŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éɱþţý. Ŵöŕķ ţĥáţ ášķš ƒöŕ áñ öñ ðéɱáñð ɱöðéļ ŵáîţš ûñţîļ ýöû áðð á ɱöðéļ ĥéŕé öŕ çĥööšé ţö ŕûñ îţ ļöŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Empty. Work that asks for premium waits until you add a model here or choose to run it lower.‬`;
+        return `‮Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.‬`;
     }
-    return `Empty. Work that asks for premium waits until you add a model here or choose to run it lower.`;
+    return `Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.`;
   }
   function settingsLevelsEmptyRunsOnHigh() {
     switch (currentLanguage()) {
@@ -250245,35 +250245,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function uiSlotPremium() {
     switch (currentLanguage()) {
       case "ar":
-        return `ممتاز`;
+        return `عند الطلب`;
       case "de":
-        return `Premium`;
+        return `Auf Abruf`;
       case "es":
-        return `Premium`;
+        return `Bajo demanda`;
       case "fr":
-        return `Premium`;
+        return `À la demande`;
       case "ja":
-        return `プレミアム`;
+        return `オンデマンド`;
       case "ko":
-        return `프리미엄`;
+        return `온디맨드`;
       case "pl":
-        return `Premium`;
+        return `Na żądanie`;
       case "pt-BR":
-        return `Premium`;
+        return `Sob demanda`;
       case "ru":
-        return `Премиум`;
+        return `По запросу`;
       case "vi":
-        return `Cao cấp`;
+        return `Theo yêu cầu`;
       case "zh-Hans":
-        return `顶级`;
+        return `按需`;
       case "zh-Hant":
-        return `頂級`;
+        return `隨需`;
       case "en-XA":
-        return `[Þŕéɱîûɱ ~~~]`;
+        return `[Öñ ðéɱáñð ~~~]`;
       case "ar-XB":
-        return `‮Premium‬`;
+        return `‮On demand‬`;
     }
-    return `Premium`;
+    return `On demand`;
   }
   function uiSubscriptionPinModel() {
     switch (currentLanguage()) {

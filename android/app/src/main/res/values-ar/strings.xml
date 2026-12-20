@@ -5329,7 +5329,7 @@
     <string name="placeOther">الحاسوب الآخر</string>
     <string name="placePickedAwayWait">في انتظار عودة %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePickedRoomWait">في انتظار سعة على %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
-    <string name="placePremiumModelWait">في الانتظار: %1$s، النموذج المسمّى لهذه المهمة، صار الآن في مستوى ممتاز، ولم يُطلب ممتاز. يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placePremiumModelWait">في الانتظار: %1$s، النموذج المسمّى لهذه المهمة، صار الآن في مستوى «عند الطلب»، ولم يُطلب نموذج «عند الطلب». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeRunningAs">التشغيل باسم %1$s</string>
     <string name="placeSignInWait">في الانتظار: تسجيل الدخول إلى %1$s على هذا الحاسوب لم يعد يعمل. تبدأ تلقائيًا عندما يعمل مجددًا.</string>
     <string name="placeSourceHomeWait">في الانتظار: يعود عمل %2$s من %1$s. تبدأ من تلقاء نفسها بعد حفظ ذلك العمل.</string>
@@ -7391,11 +7391,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">أسبوع</string>
     <string name="settingsGeneralKeptFilesYear">سنة</string>
-    <string name="settingsGeneralModelAccountDescription">النموذج الذي يجيب به نائب القبطان نفسه، وحساب %1$s الذي يجيب عبره؛ ويحتفظ عمل الطاقم بحسابه المفضّل. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
+    <string name="settingsGeneralModelAccountDescription">النموذج الذي يجيب به نائب القبطان نفسه، وحساب %1$s الذي يجيب عبره؛ ويحتفظ عمل الطاقم بحسابه المفضّل. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
     <string name="settingsGeneralModelAuto">تلقائي (من الاشتراكات)</string>
     <string name="settingsGeneralModelByName">نموذج آخر بالاسم…</string>
     <string name="settingsGeneralModelByNameLabel">نموذج نائب القبطان بالاسم</string>
-    <string name="settingsGeneralModelDescription">النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
+    <string name="settingsGeneralModelDescription">النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
     <string name="settingsGeneralModelStranded">%1$s — لا يمكنه تشغيل نائب القبطان</string>
     <string name="settingsGeneralNotify">إشعاري عندما يحتاج إليّ نائب القبطان</string>
     <string name="settingsGeneralNotifyDescription">إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.</string>
@@ -7865,7 +7865,7 @@
     <string name="settingsLevelsDropMove">نقل إلى %1$s</string>
     <string name="settingsLevelsDropRemove">إيقاف الاستخدام لـ%1$s</string>
     <string name="settingsLevelsDropUse">استخدام لـ%1$s</string>
-    <string name="settingsLevelsEmptyPremium">فارغ. العمل الذي يطلب الممتاز ينتظر حتى تضيف نموذجًا هنا أو تختار تشغيله بمستوى أدنى.</string>
+    <string name="settingsLevelsEmptyPremium">فارغ. العمل الذي يحتاج إلى نموذج «عند الطلب» ينتظر حتى تضيف نموذجًا هنا أو تختار تشغيله بمستوى أدنى.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">فارغ. تعمل المهام العادية على نماذج المهام الصعبة.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">فارغ. تعمل المهام الصعبة على نماذج المهام العادية.</string>
     <string name="settingsLevelsEmptySimple">فارغ. تعمل المهام البسيطة على نماذج المهام العادية.</string>
@@ -10104,7 +10104,7 @@
     <string name="uiSlotHigh">صعبة</string>
     <string name="uiSlotLow">بسيطة</string>
     <string name="uiSlotMedium">عادية</string>
-    <string name="uiSlotPremium">ممتاز</string>
+    <string name="uiSlotPremium">عند الطلب</string>
     <string name="uiSubscriptionPinModel">تثبيت النموذج</string>
     <string name="uiSubscriptionUnpinModel">إلغاء تثبيت النموذج</string>
     <string name="uiTaskFactsAllDone">اكتمل كل شيء</string>

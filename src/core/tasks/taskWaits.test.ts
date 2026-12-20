@@ -168,6 +168,37 @@ describe("approved desktop task wait projection", () => {
   });
 });
 
+// The captain's ask to rename the premium level to on demand: the gate keeps its saved ref,
+// bucket:premium, and the record's wait names the level on demand.
+it("names a level gate's wait by the level's word, never its saved value", () => {
+  const db = openInMemoryDatabase();
+  try {
+    const tasks = new TaskService({ db, strict: true });
+    seedTask(tasks, {
+      id: "map",
+      title: "Redraw the harbour map",
+      status: "queued",
+      shape: { kind: "implement", premium_ask: true },
+      gate: { kind: "quota-reset", ref: "bucket:premium" },
+    });
+    const label = () =>
+      taskWaitsOf({ record: mustTask(tasks, "map"), holding: [], since: {}, decision: false }).find(
+        (wait) => wait.kind === "allowance",
+      )?.label;
+    expect(label()).toBe("on demand model allowance");
+    tasks.placement.setGate("map", {
+      kind: "quota-reset",
+      ref: "bucket:premium",
+      cause: "pictures",
+    });
+    expect(label()).toBe("on demand model that reads pictures");
+    tasks.placement.setGate("map", { kind: "quota-reset", ref: "bucket:high", cause: "empty" });
+    expect(label()).toBe("hard model");
+  } finally {
+    db.close();
+  }
+});
+
 // INF-2186 is the approved shared-read seam: adding waits must not introduce per-row reads.
 it("publishes fresh dependency waits from the cached graph and retains untouched row identities", () => {
   const db = openInMemoryDatabase();

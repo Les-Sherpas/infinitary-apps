@@ -4054,7 +4054,7 @@
 "placeOther" = "다른 컴퓨터";
 "placePickedAwayWait" = "%1$@에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.";
 "placePickedRoomWait" = "%1$@에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.";
-"placePremiumModelWait" = "대기 중: 이 작업에 지정된 모델 %1$@이(가) 지금 프리미엄에 있지만, 프리미엄은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.";
+"placePremiumModelWait" = "대기 중: 이 작업에 지정된 모델 %1$@이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.";
 "placeRunningAs" = "%1$@(으)로 실행";
 "placeSignInWait" = "이 컴퓨터의 %1$@ 로그인이 더 이상 작동하지 않아 대기 중입니다. 다시 작동하면 저절로 시작됩니다.";
 "placeSourceHomeWait" = "%1$@에서 %2$@의 작업이 돌아오기를 기다리는 중입니다. 그 작업이 저장되면 저절로 시작합니다.";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "삭제하고 저장";
 "settingsGeneralKeptFilesWeek" = "1주";
 "settingsGeneralKeptFilesYear" = "1년";
-"settingsGeneralModelAccountDescription" = "일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 %1$@ 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.";
+"settingsGeneralModelAccountDescription" = "일등항해사가 직접 답할 때 쓰는 모델과, 답할 때 쓰는 %1$@ 계정이에요. 선원들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.";
 "settingsGeneralModelAuto" = "자동(구독에서 선택)";
 "settingsGeneralModelByName" = "다른 모델을 이름으로 지정…";
 "settingsGeneralModelByNameLabel" = "이름으로 지정한 일등항해사 모델";
-"settingsGeneralModelDescription" = "일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.";
+"settingsGeneralModelDescription" = "일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.";
 "settingsGeneralModelStranded" = "%1$@ — 일등항해사를 실행할 수 없어요";
 "settingsGeneralNotify" = "일등항해사가 나를 필요로 할 때 알림";
 "settingsGeneralNotifyDescription" = "창이 뒤에 있을 때 결정과 보고를 컴퓨터에서 조용히 알려 줘요. 휴대폰과 태블릿은 각자의 알림 설정을 따라요.";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "%1$@으로 이동";
 "settingsLevelsDropRemove" = "%1$@에 사용 중지";
 "settingsLevelsDropUse" = "%1$@에 사용";
-"settingsLevelsEmptyPremium" = "비어 있어요. 프리미엄을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.";
+"settingsLevelsEmptyPremium" = "비어 있어요. 온디맨드 모델을 요구하는 작업은 여기에 모델을 추가하거나 더 낮은 수준에서 실행하기로 할 때까지 기다려요.";
 "settingsLevelsEmptyRunsOnHigh" = "비어 있음. 일반 작업은 어려운 작업용 모델에서 실행됩니다.";
 "settingsLevelsEmptyRunsOnMedium" = "비어 있음. 어려운 작업은 일반 작업용 모델에서 실행됩니다.";
 "settingsLevelsEmptySimple" = "비어 있음. 간단한 작업은 일반 작업용 모델에서 실행됩니다.";
@@ -7871,7 +7871,7 @@
 "uiSlotHigh" = "어려움";
 "uiSlotLow" = "간단";
 "uiSlotMedium" = "보통";
-"uiSlotPremium" = "프리미엄";
+"uiSlotPremium" = "온디맨드";
 "uiSubscriptionPinModel" = "모델 고정";
 "uiSubscriptionUnpinModel" = "모델 고정 해제";
 "uiTaskFactsAllDone" = "모두 완료";

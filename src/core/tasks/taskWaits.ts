@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
-import { providerLabel } from "@shared/modelSlots";
+import { levelName } from "@shared/levelWords";
+import { providerLabel, type Slot, slotSchema } from "@shared/modelSlots";
 import type { CrewStop } from "@shared/tasks";
 import type { TaskWait } from "@shared/taskWaits";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
@@ -31,6 +32,17 @@ export function waitedTaskWords(
   if (task.status === "open" && task.activity !== "starting")
     return m.taskWaitNotStarted({ task: key });
   return key;
+}
+
+/**
+ * The level a level gate waits for, read from its ref (`bucket:high`), so
+ * its wait names the level in the captain's words, never the saved value.
+ * A bucket ref no level reads, which intake refuses, names none.
+ */
+export function gateLevel(ref: string | undefined): Slot | undefined {
+  if (!ref?.startsWith("bucket:")) return undefined;
+  const level = slotSchema.safeParse(ref.slice("bucket:".length));
+  return level.success ? level.data : undefined;
 }
 
 /**
@@ -124,17 +136,19 @@ export function taskWaitsOf(input: {
         ? { next: { kind: "reset" as const, at: hold.resetsAt } }
         : {}),
     });
-  else if (gate?.kind === "quota-reset")
+  else if (gate?.kind === "quota-reset") {
+    const level = gateLevel(gate.ref);
     waits.push({
       id: "allowance",
       kind: "allowance",
-      label: gate.ref?.startsWith("bucket:")
-        ? `${gate.ref.slice(7)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " allowance"}`
+      label: level
+        ? `${levelName(level)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " allowance"}`
         : `${gate.ref ? providerLabel(gate.ref) : "Plan"} allowance`,
       ...(record.shape?.start_wait_since?.gate !== undefined
         ? { since: record.shape.start_wait_since.gate }
         : {}),
     });
+  }
   if (
     record.backlogSince == null &&
     gate?.kind === "at-time" &&

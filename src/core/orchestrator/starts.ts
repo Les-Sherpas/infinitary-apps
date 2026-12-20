@@ -129,7 +129,7 @@ export function downgradeLine(
   served: RouteResult["bucket"],
   routed: Pick<RouteResult, "bucket" | "withheld" | "picturesUnread">,
 ): string {
-  const lead = `"${title}" is a ${levelName(routed.bucket)} task on ${levelModel(served)}`;
+  const lead = `"${title}" is ${routed.bucket === "premium" ? "an" : "a"} ${levelName(routed.bucket)} task on ${levelModel(served)}`;
   const withheld = routed.withheld;
   if (!withheld && routed.picturesUnread) {
     return `${lead}. None of your ${levelModels(routed.bucket)} can read the pictures it carries.`;

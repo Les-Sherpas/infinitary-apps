@@ -4534,7 +4534,7 @@
     <string name="placeOther">另一台電腦</string>
     <string name="placePickedAwayWait">等待 %1$s 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
     <string name="placePickedRoomWait">等待 %1$s 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
-    <string name="placePremiumModelWait">等待中：為此任務指定的模型 %1$s 現在位於頂級，但沒有要求頂級。現有的工作留在開始的地方。</string>
+    <string name="placePremiumModelWait">等待中：為此任務指定的模型 %1$s 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。</string>
     <string name="placeRunningAs">以 %1$s 身分執行</string>
     <string name="placeSignInWait">等待中：這台電腦上的 %1$s 登入已無法使用。恢復可用後會自動開始。</string>
     <string name="placeSourceHomeWait">等待 %2$s 的工作從 %1$s 傳回。這項工作儲存後，它會自動開始。</string>
@@ -6266,11 +6266,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">一週</string>
     <string name="settingsGeneralKeptFilesYear">一年</string>
-    <string name="settingsGeneralModelAccountDescription">你的大副自己回覆時使用的模型，以及它使用的 %1$s 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。</string>
+    <string name="settingsGeneralModelAccountDescription">你的大副自己回覆時使用的模型，以及它使用的 %1$s 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。</string>
     <string name="settingsGeneralModelAuto">自動（依訂閱方案）</string>
     <string name="settingsGeneralModelByName">依名稱指定其他模型…</string>
     <string name="settingsGeneralModelByNameLabel">依名稱指定大副的模型</string>
-    <string name="settingsGeneralModelDescription">你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。</string>
+    <string name="settingsGeneralModelDescription">你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。</string>
     <string name="settingsGeneralModelStranded">%1$s：無法執行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我時通知我</string>
     <string name="settingsGeneralNotifyDescription">視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。</string>
@@ -6680,7 +6680,7 @@
     <string name="settingsLevelsDropMove">移至%1$s</string>
     <string name="settingsLevelsDropRemove">停止用於%1$s</string>
     <string name="settingsLevelsDropUse">用於%1$s</string>
-    <string name="settingsLevelsEmptyPremium">空白。需要頂級的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。</string>
+    <string name="settingsLevelsEmptyPremium">空白。需要隨需模型的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。</string>
     <string name="settingsLevelsEmptyRunsOnHigh">空。一般任務使用困難任務的模型執行。</string>
     <string name="settingsLevelsEmptyRunsOnMedium">空。困難任務使用一般任務的模型執行。</string>
     <string name="settingsLevelsEmptySimple">空。簡單任務使用一般任務的模型執行。</string>
@@ -8709,7 +8709,7 @@
     <string name="uiSlotHigh">困難</string>
     <string name="uiSlotLow">簡單</string>
     <string name="uiSlotMedium">普通</string>
-    <string name="uiSlotPremium">頂級</string>
+    <string name="uiSlotPremium">隨需</string>
     <string name="uiSubscriptionPinModel">釘選模型</string>
     <string name="uiSubscriptionUnpinModel">取消釘選模型</string>
     <string name="uiTaskFactsAllDone">全部完成</string>

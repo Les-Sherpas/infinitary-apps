@@ -4054,7 +4054,7 @@
 "placeOther" = "別のコンピューター";
 "placePickedAwayWait" = "%1$@ が戻るのを待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。";
 "placePickedRoomWait" = "%1$@ の余裕を待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。";
-"placePremiumModelWait" = "待機中: このタスクに指定されたモデル %1$@ が今はプレミアムに置かれていますが、プレミアムは頼まれていません。既存の作業は始まった場所に残ります。";
+"placePremiumModelWait" = "待機中: このタスクに指定されたモデル %1$@ が今はオンデマンドに置かれていますが、オンデマンドのモデルは頼まれていません。既存の作業は始まった場所に残ります。";
 "placeRunningAs" = "%1$@ として実行";
 "placeSignInWait" = "このコンピューターの %1$@ のサインインが使えなくなったため待機中です。再び使えるようになると自動で始まります。";
 "placeSourceHomeWait" = "%1$@ から %2$@ の作業が戻るのを待っています。その作業が保存されると自動で始まります。";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "削除して保存";
 "settingsGeneralKeptFilesWeek" = "1週間";
 "settingsGeneralKeptFilesYear" = "1年";
-"settingsGeneralModelAccountDescription" = "一等航海士自身が応答に使うモデルと、応答に使う %1$@ のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。";
+"settingsGeneralModelAccountDescription" = "一等航海士自身が応答に使うモデルと、応答に使う %1$@ のアカウントです。乗組員の作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。";
 "settingsGeneralModelAuto" = "自動（サブスクリプションから）";
 "settingsGeneralModelByName" = "ほかのモデルを名前で指定…";
 "settingsGeneralModelByNameLabel" = "一等航海士のモデルを名前で指定";
-"settingsGeneralModelDescription" = "一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、プレミアム、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。";
+"settingsGeneralModelDescription" = "一等航海士自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。";
 "settingsGeneralModelStranded" = "%1$@ — 一等航海士を実行できません";
 "settingsGeneralNotify" = "一等航海士が呼んでいるときに通知";
 "settingsGeneralNotifyDescription" = "ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "%1$@に移動";
 "settingsLevelsDropRemove" = "%1$@への使用をやめる";
 "settingsLevelsDropUse" = "%1$@に使う";
-"settingsLevelsEmptyPremium" = "空です。プレミアムを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。";
+"settingsLevelsEmptyPremium" = "空です。オンデマンドのモデルを求める作業は、ここにモデルを追加するか、低いレベルで実行することを選ぶまで待機します。";
 "settingsLevelsEmptyRunsOnHigh" = "空です。通常のタスクは難しいタスク用モデルで実行されます。";
 "settingsLevelsEmptyRunsOnMedium" = "空です。難しいタスクは通常のタスク用モデルで実行されます。";
 "settingsLevelsEmptySimple" = "空です。簡単なタスクは通常のタスク用モデルで実行されます。";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "難しい";
 "uiSlotLow" = "簡単";
 "uiSlotMedium" = "普通";
-"uiSlotPremium" = "プレミアム";
+"uiSlotPremium" = "オンデマンド";
 "uiSubscriptionPinModel" = "モデルを固定";
 "uiSubscriptionUnpinModel" = "モデルの固定を解除";
 "uiTaskFactsAllDone" = "すべて完了";

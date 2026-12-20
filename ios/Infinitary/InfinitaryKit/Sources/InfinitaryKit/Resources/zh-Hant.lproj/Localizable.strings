@@ -4054,7 +4054,7 @@
 "placeOther" = "另一台電腦";
 "placePickedAwayWait" = "等待 %1$@ 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。";
 "placePickedRoomWait" = "等待 %1$@ 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。";
-"placePremiumModelWait" = "等待中：為此任務指定的模型 %1$@ 現在位於頂級，但沒有要求頂級。現有的工作留在開始的地方。";
+"placePremiumModelWait" = "等待中：為此任務指定的模型 %1$@ 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。";
 "placeRunningAs" = "以 %1$@ 身分執行";
 "placeSignInWait" = "等待中：這台電腦上的 %1$@ 登入已無法使用。恢復可用後會自動開始。";
 "placeSourceHomeWait" = "等待 %2$@ 的工作從 %1$@ 傳回。這項工作儲存後，它會自動開始。";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "刪除並儲存";
 "settingsGeneralKeptFilesWeek" = "一週";
 "settingsGeneralKeptFilesYear" = "一年";
-"settingsGeneralModelAccountDescription" = "你的大副自己回覆時使用的模型，以及它使用的 %1$@ 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。";
+"settingsGeneralModelAccountDescription" = "你的大副自己回覆時使用的模型，以及它使用的 %1$@ 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。";
 "settingsGeneralModelAuto" = "自動（依訂閱方案）";
 "settingsGeneralModelByName" = "依名稱指定其他模型…";
 "settingsGeneralModelByNameLabel" = "依名稱指定大副的模型";
-"settingsGeneralModelDescription" = "你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。";
+"settingsGeneralModelDescription" = "你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。";
 "settingsGeneralModelStranded" = "%1$@：無法執行你的大副";
 "settingsGeneralNotify" = "大副需要我時通知我";
 "settingsGeneralNotifyDescription" = "視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "移至%1$@";
 "settingsLevelsDropRemove" = "停止用於%1$@";
 "settingsLevelsDropUse" = "用於%1$@";
-"settingsLevelsEmptyPremium" = "空白。需要頂級的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。";
+"settingsLevelsEmptyPremium" = "空白。需要隨需模型的工作會等待，直到你在這裡新增模型，或選擇以較低等級執行。";
 "settingsLevelsEmptyRunsOnHigh" = "空。一般任務使用困難任務的模型執行。";
 "settingsLevelsEmptyRunsOnMedium" = "空。困難任務使用一般任務的模型執行。";
 "settingsLevelsEmptySimple" = "空。簡單任務使用一般任務的模型執行。";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "困難";
 "uiSlotLow" = "簡單";
 "uiSlotMedium" = "普通";
-"uiSlotPremium" = "頂級";
+"uiSlotPremium" = "隨需";
 "uiSubscriptionPinModel" = "釘選模型";
 "uiSubscriptionUnpinModel" = "取消釘選模型";
 "uiTaskFactsAllDone" = "全部完成";

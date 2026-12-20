@@ -4054,7 +4054,7 @@
 "placeOther" = "The other computer";
 "placePickedAwayWait" = "Waiting for %1$@ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.";
 "placePickedRoomWait" = "Waiting for room on %1$@: the decision model picked it, reading your standing directions. Existing work stays where it started.";
-"placePremiumModelWait" = "Waiting: %1$@, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.";
+"placePremiumModelWait" = "Waiting: %1$@, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.";
 "placeRunningAs" = "Running as %1$@";
 "placeSignInWait" = "Waiting for the %1$@ sign-in on this computer, which no longer serves. It starts by itself once it serves again.";
 "placeSourceHomeWait" = "Waiting for %2$@'s work to come back from %1$@. It starts by itself once that work is saved.";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "Delete and save";
 "settingsGeneralKeptFilesWeek" = "A week";
 "settingsGeneralKeptFilesYear" = "A year";
-"settingsGeneralModelAccountDescription" = "The model your first mate itself answers with, and the %1$@ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.";
+"settingsGeneralModelAccountDescription" = "The model your first mate itself answers with, and the %1$@ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.";
 "settingsGeneralModelAuto" = "Auto (from subscriptions)";
 "settingsGeneralModelByName" = "Another model by name…";
 "settingsGeneralModelByNameLabel" = "First mate model by name";
-"settingsGeneralModelDescription" = "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.";
+"settingsGeneralModelDescription" = "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.";
 "settingsGeneralModelStranded" = "%1$@ — cannot run your first mate";
 "settingsGeneralNotify" = "Notify me when my first mate needs me";
 "settingsGeneralNotifyDescription" = "A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "Move to %1$@";
 "settingsLevelsDropRemove" = "Stop using for %1$@";
 "settingsLevelsDropUse" = "Use for %1$@";
-"settingsLevelsEmptyPremium" = "Empty. Work that asks for premium waits until you add a model here or choose to run it lower.";
+"settingsLevelsEmptyPremium" = "Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.";
 "settingsLevelsEmptyRunsOnHigh" = "Empty. Normal tasks run on your models for hard tasks.";
 "settingsLevelsEmptyRunsOnMedium" = "Empty. Hard tasks run on your models for normal tasks.";
 "settingsLevelsEmptySimple" = "Empty. Simple tasks run on your models for normal tasks.";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "Hard";
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normal";
-"uiSlotPremium" = "Premium";
+"uiSlotPremium" = "On demand";
 "uiSubscriptionPinModel" = "Pin model";
 "uiSubscriptionUnpinModel" = "Unpin model";
 "uiTaskFactsAllDone" = "All done";

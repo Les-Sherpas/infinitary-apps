@@ -14,7 +14,7 @@ describe("blocked crew decision ways", () => {
       const ways = crewHoldWays("attempt", task);
       expect(ways.map((way) => way.label)).toEqual([
         "Retry with the captain's guidance",
-        "Try a premium model",
+        "Try an on demand model",
         "Discard the work",
       ]);
       expect(ways[1]?.args).toEqual({ shape: { escalate_from: "attempt", premium_ask: true } });

@@ -4852,7 +4852,7 @@
     <string name="placeOther">La otra computadora</string>
     <string name="placePickedAwayWait">Esperando a que %1$s vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
     <string name="placePickedRoomWait">Esperando espacio en %1$s: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
-    <string name="placePremiumModelWait">Esperando: %1$s, el modelo indicado para esta tarea, ahora está en Premium, y no se pidió Premium. El trabajo existente se queda donde empezó.</string>
+    <string name="placePremiumModelWait">Esperando: %1$s, el modelo indicado para esta tarea, ahora está en Bajo demanda, y no se pidió un modelo bajo demanda. El trabajo existente se queda donde empezó.</string>
     <string name="placeRunningAs">Se ejecuta como %1$s</string>
     <string name="placeSignInWait">Esperando el inicio de sesión de %1$s en esta computadora, que ya no funciona. Empieza sola en cuanto vuelva a funcionar.</string>
     <string name="placeSourceHomeWait">Esperando a que el trabajo de %2$s vuelva desde %1$s. Empieza sola en cuanto ese trabajo quede guardado.</string>
@@ -6716,11 +6716,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">Una semana</string>
     <string name="settingsGeneralKeptFilesYear">Un año</string>
-    <string name="settingsGeneralModelAccountDescription">El modelo con el que responde tu primer oficial y la cuenta de %1$s en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.</string>
+    <string name="settingsGeneralModelAccountDescription">El modelo con el que responde tu primer oficial y la cuenta de %1$s en la que responde; el trabajo de la tripulación conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.</string>
     <string name="settingsGeneralModelAuto">Automático (según las suscripciones)</string>
     <string name="settingsGeneralModelByName">Otro modelo por nombre…</string>
     <string name="settingsGeneralModelByNameLabel">Modelo del primer oficial por nombre</string>
-    <string name="settingsGeneralModelDescription">El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.</string>
+    <string name="settingsGeneralModelDescription">El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.</string>
     <string name="settingsGeneralModelStranded">%1$s — no puede ejecutar a tu primer oficial</string>
     <string name="settingsGeneralNotify">Avisarme cuando mi primer oficial me necesite</string>
     <string name="settingsGeneralNotifyDescription">Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.</string>
@@ -7154,7 +7154,7 @@
     <string name="settingsLevelsDropMove">Mover a %1$s</string>
     <string name="settingsLevelsDropRemove">Dejar de usar para %1$s</string>
     <string name="settingsLevelsDropUse">Usar para %1$s</string>
-    <string name="settingsLevelsEmptyPremium">Vacío. El trabajo que pide premium espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.</string>
+    <string name="settingsLevelsEmptyPremium">Vacío. El trabajo que pide un modelo bajo demanda espera hasta que agregues un modelo aquí o decidas ejecutarlo en un nivel inferior.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Vacío. Las tareas normales usan tus modelos para tareas difíciles.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Vacío. Las tareas difíciles usan tus modelos para tareas normales.</string>
     <string name="settingsLevelsEmptySimple">Vacío. Las tareas sencillas usan tus modelos para tareas normales.</string>
@@ -9267,7 +9267,7 @@
     <string name="uiSlotHigh">Difícil</string>
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normal</string>
-    <string name="uiSlotPremium">Premium</string>
+    <string name="uiSlotPremium">Bajo demanda</string>
     <string name="uiSubscriptionPinModel">Fijar modelo</string>
     <string name="uiSubscriptionUnpinModel">Desfijar modelo</string>
     <string name="uiTaskFactsAllDone">Todo hecho</string>

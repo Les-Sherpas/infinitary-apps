@@ -67,7 +67,7 @@ export function switchOptionsOf(input: {
 
 /**
  * The choice the menu checks: a waiting switch's ask, else what the task's
- * shape keeps - a named model, Premium as a premium ask, another level as
+ * shape keeps - a named model, On demand as a premium ask, another level as
  * `level_ask` - else nothing, which is Auto at the level it runs at.
  */
 function chosenOf(
@@ -114,7 +114,7 @@ const LEVEL_WORDS = {
   low: "uiSlotLow",
 } as const satisfies Record<Slot, MessageName>;
 
-/** A level choice as its line names it: Premium for a premium ask, else its level. */
+/** A level choice as its line names it: On demand for a premium ask, else its level. */
 export function levelPart(choice: Choice): SaidPart {
   return saidPart(LEVEL_WORDS[choice.premium_ask ? "premium" : (choice.level_ask ?? "medium")]);
 }

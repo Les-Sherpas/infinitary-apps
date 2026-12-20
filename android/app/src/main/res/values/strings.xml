@@ -4693,7 +4693,7 @@
     <string name="placeOther">The other computer</string>
     <string name="placePickedAwayWait">Waiting for %1$s to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
     <string name="placePickedRoomWait">Waiting for room on %1$s: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
-    <string name="placePremiumModelWait">Waiting: %1$s, the model named for this task, is now at Premium, and premium was not asked for. Existing work stays where it started.</string>
+    <string name="placePremiumModelWait">Waiting: %1$s, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.</string>
     <string name="placeRunningAs">Running as %1$s</string>
     <string name="placeSignInWait">Waiting for the %1$s sign-in on this computer, which no longer serves. It starts by itself once it serves again.</string>
     <string name="placeSourceHomeWait">Waiting for %2$s\'s work to come back from %1$s. It starts by itself once that work is saved.</string>
@@ -6491,11 +6491,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">A week</string>
     <string name="settingsGeneralKeptFilesYear">A year</string>
-    <string name="settingsGeneralModelAccountDescription">The model your first mate itself answers with, and the %1$s account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.</string>
+    <string name="settingsGeneralModelAccountDescription">The model your first mate itself answers with, and the %1$s account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.</string>
     <string name="settingsGeneralModelAuto">Auto (from subscriptions)</string>
     <string name="settingsGeneralModelByName">Another model by name…</string>
     <string name="settingsGeneralModelByNameLabel">First mate model by name</string>
-    <string name="settingsGeneralModelDescription">The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.</string>
+    <string name="settingsGeneralModelDescription">The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.</string>
     <string name="settingsGeneralModelStranded">%1$s — cannot run your first mate</string>
     <string name="settingsGeneralNotify">Notify me when my first mate needs me</string>
     <string name="settingsGeneralNotifyDescription">A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.</string>
@@ -6917,7 +6917,7 @@
     <string name="settingsLevelsDropMove">Move to %1$s</string>
     <string name="settingsLevelsDropRemove">Stop using for %1$s</string>
     <string name="settingsLevelsDropUse">Use for %1$s</string>
-    <string name="settingsLevelsEmptyPremium">Empty. Work that asks for premium waits until you add a model here or choose to run it lower.</string>
+    <string name="settingsLevelsEmptyPremium">Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Empty. Normal tasks run on your models for hard tasks.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Empty. Hard tasks run on your models for normal tasks.</string>
     <string name="settingsLevelsEmptySimple">Empty. Simple tasks run on your models for normal tasks.</string>
@@ -8988,7 +8988,7 @@
     <string name="uiSlotHigh">Hard</string>
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normal</string>
-    <string name="uiSlotPremium">Premium</string>
+    <string name="uiSlotPremium">On demand</string>
     <string name="uiSubscriptionPinModel">Pin model</string>
     <string name="uiSubscriptionUnpinModel">Unpin model</string>
     <string name="uiTaskFactsAllDone">All done</string>

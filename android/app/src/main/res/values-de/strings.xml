@@ -4693,7 +4693,7 @@
     <string name="placeOther">Der andere Computer</string>
     <string name="placePickedAwayWait">Wartet, bis %1$s wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePickedRoomWait">Wartet auf Platz auf %1$s: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
-    <string name="placePremiumModelWait">Wartet: %1$s, das für diese Aufgabe genannte Modell, liegt jetzt auf Premium, und Premium wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placePremiumModelWait">Wartet: %1$s, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeRunningAs">Läuft als %1$s</string>
     <string name="placeSignInWait">Wartet auf die %1$s-Anmeldung auf diesem Computer, die nicht mehr funktioniert. Sie startet von selbst, sobald die Anmeldung wieder funktioniert.</string>
     <string name="placeSourceHomeWait">Wartet, bis die Arbeit von %2$s von %1$s zurückkommt. Sie startet von selbst, sobald diese Arbeit gesichert ist.</string>
@@ -6491,11 +6491,11 @@
     </plurals>
     <string name="settingsGeneralKeptFilesWeek">Eine Woche</string>
     <string name="settingsGeneralKeptFilesYear">Ein Jahr</string>
-    <string name="settingsGeneralModelAccountDescription">Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei %1$s, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.</string>
+    <string name="settingsGeneralModelAccountDescription">Das Modell, mit dem dein erster Offizier selbst antwortet, und das Konto bei %1$s, über das er antwortet; die Arbeit der Crew behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.</string>
     <string name="settingsGeneralModelAuto">Automatisch (aus den Abos)</string>
     <string name="settingsGeneralModelByName">Anderes Modell nach Name …</string>
     <string name="settingsGeneralModelByNameLabel">Modell des ersten Offiziers nach Name</string>
-    <string name="settingsGeneralModelDescription">Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.</string>
+    <string name="settingsGeneralModelDescription">Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.</string>
     <string name="settingsGeneralModelStranded">%1$s – kann deinen ersten Offizier nicht ausführen</string>
     <string name="settingsGeneralNotify">Benachrichtigen, wenn mein erster Offizier mich braucht</string>
     <string name="settingsGeneralNotifyDescription">Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.</string>
@@ -6917,7 +6917,7 @@
     <string name="settingsLevelsDropMove">Zu %1$s verschieben</string>
     <string name="settingsLevelsDropRemove">Nicht mehr für %1$s verwenden</string>
     <string name="settingsLevelsDropUse">Für %1$s verwenden</string>
-    <string name="settingsLevelsEmptyPremium">Leer. Arbeit, die Premium verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.</string>
+    <string name="settingsLevelsEmptyPremium">Leer. Arbeit, die ein Modell auf Abruf verlangt, wartet, bis du hier ein Modell hinzufügst oder sie niedriger laufen lässt.</string>
     <string name="settingsLevelsEmptyRunsOnHigh">Leer. Normale Aufgaben laufen auf deinen Modellen für schwierige Aufgaben.</string>
     <string name="settingsLevelsEmptyRunsOnMedium">Leer. Schwierige Aufgaben laufen auf deinen Modellen für normale Aufgaben.</string>
     <string name="settingsLevelsEmptySimple">Leer. Einfache Aufgaben laufen auf deinen Modellen für normale Aufgaben.</string>
@@ -8988,7 +8988,7 @@
     <string name="uiSlotHigh">Schwer</string>
     <string name="uiSlotLow">Einfach</string>
     <string name="uiSlotMedium">Normal</string>
-    <string name="uiSlotPremium">Premium</string>
+    <string name="uiSlotPremium">Auf Abruf</string>
     <string name="uiSubscriptionPinModel">Modell anheften</string>
     <string name="uiSubscriptionUnpinModel">Modell lösen</string>
     <string name="uiTaskFactsAllDone">Alles erledigt</string>

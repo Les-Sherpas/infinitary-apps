@@ -4054,7 +4054,7 @@
 "placeOther" = "Drugi komputer";
 "placePickedAwayWait" = "Oczekiwanie na powrót komputera %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placePickedRoomWait" = "Oczekiwanie na miejsce na komputerze %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
-"placePremiumModelWait" = "Oczekiwanie: %1$@, model wskazany dla tego zadania, ma teraz poziom Premium, a o premium nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placePremiumModelWait" = "Oczekiwanie: %1$@, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeRunningAs" = "Działa jako %1$@";
 "placeSignInWait" = "Oczekiwanie na logowanie do dostawcy %1$@ na tym komputerze, które przestało działać. Zadanie uruchomi się samo, gdy logowanie znów zacznie działać.";
 "placeSourceHomeWait" = "Oczekiwanie, aż praca zadania %2$@ wróci z komputera %1$@. Zadanie uruchomi się samo, gdy ta praca zostanie zapisana.";
@@ -5588,11 +5588,11 @@
 "settingsGeneralKeptFilesShorterConfirm" = "Usuń i zapisz";
 "settingsGeneralKeptFilesWeek" = "Tydzień";
 "settingsGeneralKeptFilesYear" = "Rok";
-"settingsGeneralModelAccountDescription" = "Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy %1$@, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.";
+"settingsGeneralModelAccountDescription" = "Model, którym odpowiada sam pierwszy oficer, oraz konto dostawcy %1$@, z którego odpowiada; praca załogi zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.";
 "settingsGeneralModelAuto" = "Auto (z subskrypcji)";
 "settingsGeneralModelByName" = "Inny model według nazwy…";
 "settingsGeneralModelByNameLabel" = "Model pierwszego oficera według nazwy";
-"settingsGeneralModelDescription" = "Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, premium i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.";
+"settingsGeneralModelDescription" = "Model, którym odpowiada sam pierwszy oficer. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.";
 "settingsGeneralModelStranded" = "%1$@ – nie może obsługiwać twojego pierwszego oficera";
 "settingsGeneralNotify" = "Powiadamiaj mnie, gdy pierwszy oficer mnie potrzebuje";
 "settingsGeneralNotifyDescription" = "Ciche powiadomienie na twoich komputerach o decyzjach i raportach, gdy okno jest w tle. Telefony i tablety korzystają z własnych ustawień powiadomień.";
@@ -5966,7 +5966,7 @@
 "settingsLevelsDropMove" = "Przenieś do: %1$@";
 "settingsLevelsDropRemove" = "Przestań używać do: %1$@";
 "settingsLevelsDropUse" = "Używaj do: %1$@";
-"settingsLevelsEmptyPremium" = "Pusto. Praca wymagająca poziomu premium czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.";
+"settingsLevelsEmptyPremium" = "Pusto. Praca wymagająca modelu na żądanie czeka, aż dodasz tu model albo zdecydujesz się uruchomić ją niżej.";
 "settingsLevelsEmptyRunsOnHigh" = "Pusto. Zwykłe zadania działają na twoich modelach do trudnych zadań.";
 "settingsLevelsEmptyRunsOnMedium" = "Pusto. Trudne zadania działają na twoich modelach do zwykłych zadań.";
 "settingsLevelsEmptySimple" = "Pusto. Proste zadania działają na twoich modelach do zwykłych zadań.";
@@ -7869,7 +7869,7 @@
 "uiSlotHigh" = "Trudne";
 "uiSlotLow" = "Proste";
 "uiSlotMedium" = "Zwykłe";
-"uiSlotPremium" = "Premium";
+"uiSlotPremium" = "Na żądanie";
 "uiSubscriptionPinModel" = "Przypnij model";
 "uiSubscriptionUnpinModel" = "Odepnij model";
 "uiTaskFactsAllDone" = "Wszystko gotowe";
