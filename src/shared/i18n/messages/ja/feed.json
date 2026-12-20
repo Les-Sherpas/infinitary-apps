@@ -141,6 +141,8 @@
   "feedProgramPartsStopped": "{done}/{total} パート完了 · {stopped}件停止 · {title}",
   "feedProjectCloned": "{who}プロジェクト {name} · クローン済み",
   "feedProjectCreated": "{who}プロジェクト {name} · 作成済み",
+  "feedProjectFolderBack": "プロジェクトのフォルダが戻りました。{branch} にあり、未コミットの変更はありません。",
+  "feedProjectFolderUpToDate": "プロジェクトのフォルダは最新です。{branch} にあり、未コミットの変更はありません。",
   "feedProjectLinked": "{who}プロジェクト {name} · リンク済み",
   "feedProjectRemoved": "{who}プロジェクト {name} · 削除済み",
   "feedProjectRepositoryAdded": "{who}プロジェクト {project} · {name} を追加",

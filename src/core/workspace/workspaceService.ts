@@ -1065,6 +1065,14 @@ export class WorkspaceService {
   }
 
   /**
+   * Whether a project's folder is checked out on `branch` with no
+   * uncommitted edits, read without changing it.
+   */
+  folderClean(repoDir: string, branch: string): Promise<boolean> {
+    return this.managedCheckout.folderClean(repoDir, branch);
+  }
+
+  /**
    * Whether a project's folder is up to date, read without changing it
    * (INF-549): clean, on `branch`, and at or past `reach` - or, with no
    * `reach` known, at or past origin's `branch` as last fetched.

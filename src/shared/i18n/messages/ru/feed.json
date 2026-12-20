@@ -150,6 +150,8 @@
   "feedProgramPartsStopped": "Готово частей: {done}/{total} · остановлено: {stopped} · {title}",
   "feedProjectCloned": "{who}Проект {name} · клонирован",
   "feedProjectCreated": "{who}Проект {name} · создан",
+  "feedProjectFolderBack": "Папка проекта вернулась: на ветке {branch}, без незафиксированных правок.",
+  "feedProjectFolderUpToDate": "Папка проекта актуальна: на ветке {branch}, без незафиксированных правок.",
   "feedProjectLinked": "{who}Проект {name} · подключён",
   "feedProjectRemoved": "{who}Проект {name} · удалён",
   "feedProjectRepositoryAdded": "{who}Проект {project} · добавлен репозиторий {name}",

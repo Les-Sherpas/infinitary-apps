@@ -156,6 +156,8 @@
   "feedProgramPartsStopped": "اكتمل {done}/{total} من الأجزاء · توقف {stopped} · {title}",
   "feedProjectCloned": "{who}المشروع {name} · استُنسخ",
   "feedProjectCreated": "{who}المشروع {name} · أُنشئ",
+  "feedProjectFolderBack": "عاد مجلد المشروع: على الفرع {branch}، بلا تعديلات غير مودَعة.",
+  "feedProjectFolderUpToDate": "مجلد المشروع محدَّث: على الفرع {branch}، بلا تعديلات غير مودَعة.",
   "feedProjectLinked": "{who}المشروع {name} · رُبط",
   "feedProjectRemoved": "{who}المشروع {name} · أُزيل",
   "feedProjectRepositoryAdded": "{who}المشروع {project} · أُضيف {name}",

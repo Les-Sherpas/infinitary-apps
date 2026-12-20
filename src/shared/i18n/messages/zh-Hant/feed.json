@@ -141,6 +141,8 @@
   "feedProgramPartsStopped": "已完成 {done}/{total} 個部分 · {stopped} 個已停止 · {title}",
   "feedProjectCloned": "{who}專案 {name} · 已複製",
   "feedProjectCreated": "{who}專案 {name} · 已建立",
+  "feedProjectFolderBack": "專案的資料夾已恢復：位於 {branch} 分支，沒有未提交的變更。",
+  "feedProjectFolderUpToDate": "專案的資料夾已是最新：位於 {branch} 分支，沒有未提交的變更。",
   "feedProjectLinked": "{who}專案 {name} · 已連結",
   "feedProjectRemoved": "{who}專案 {name} · 已移除",
   "feedProjectRepositoryAdded": "{who}專案 {project} · 已加入 {name}",

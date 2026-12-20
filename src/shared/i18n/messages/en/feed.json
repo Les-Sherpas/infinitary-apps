@@ -144,6 +144,8 @@
   "feedProgramPartsStopped": "{done}/{total} parts done · {stopped} stopped · {title}",
   "feedProjectCloned": "{who}Project {name} · cloned",
   "feedProjectCreated": "{who}Project {name} · created",
+  "feedProjectFolderBack": "The project's folder is back: on {branch}, with no uncommitted edits.",
+  "feedProjectFolderUpToDate": "The project's folder is up to date: on {branch}, with no uncommitted edits.",
   "feedProjectLinked": "{who}Project {name} · linked",
   "feedProjectRemoved": "{who}Project {name} · removed",
   "feedProjectRepositoryAdded": "{who}Project {project} · added {name}",
