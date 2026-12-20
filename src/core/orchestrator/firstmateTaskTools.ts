@@ -120,14 +120,19 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
    * What a first mate's start of a task its crew stopped rests on: the
    * captain's words it cites (`from`, else this turn's), or the reason the
    * stop's wait cleared. Neither refuses with what passes, as consent for
-   * the start; a task with no crew stop needs none.
+   * the start; a task with no crew stop needs none, and a reason given for
+   * one in the backlog, such as the close its next-move wake named, is kept
+   * on its line.
    */
   const crewStopBasis = (
     record: TaskRecord,
     input: { from?: string; reason?: string },
   ): BacklogStart | { refused: string } | undefined => {
     const stop = tasks.starts.crewStopOf(record);
-    if (!stop) return undefined;
+    if (!stop)
+      return record.status === "active" && record.backlogSince != null && input.reason?.trim()
+        ? { reason: input.reason }
+        : undefined;
     if (input.from) {
       const cited = captainWordsIn(host.authority(), input.from, (cite) =>
         supervisor.overrides.citedCaptainWords(record.id, cite, { partOf: true }),
