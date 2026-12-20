@@ -79,6 +79,13 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
       ? (await runner.import<{ evaluation: Eval.EvaluationModule }>(resolve(values.module)))
           .evaluation
       : undefined;
+    if (values.module && !evaluation) throw new Error("The evaluation module has no configured cases");
+    if (evaluation?.comparison) {
+      const main = execFileSync("git", ["ls-remote", "origin", "refs/heads/main"], {
+        cwd: REPO_ROOT, env: hostEnv(), encoding: "utf8", timeout: 30_000,
+      }).trim().split(/\s+/)[0];
+      if (main !== version) throw new Error("Compare from current origin/main, then regenerate the run sheet");
+    }
     const result = await module.runEvaluation(
       {
         out: resolve(values.out),

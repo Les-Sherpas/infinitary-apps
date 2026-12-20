@@ -1,0 +1,185 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { isAbsolute, join, resolve } from "node:path";
+import { z } from "zod";
+import type { ApprovalCase } from "./approvalHandoff.ts";
+import { plainWords } from "./claudeCodeCompareClient.ts";
+import type { CompareCase } from "./claudeCodeCompareRuntime.ts";
+import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
+import { approvalHost, refuseOverlap } from "./host.ts";
+import { artifact, hash, type EvaluationModule, type WorkspaceHost } from "./runner.ts";
+import { caseFolders, caseFor, comparisonProjectEnv, type RestartCase, type RestartState, restartBrief, restartHost } from "./taskRestart.ts";
+
+const absolute = z.string().refine(isAbsolute, "Use an absolute path");
+const sha = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
+const caseSchema = z.object({
+  id: z.string().regex(/^t\d{2}$/),
+  source: z.enum(["public", "infinitary"]),
+  language: z.enum(["python", "typescript", "go", "rust"]),
+  size: z.enum(["small", "medium", "multi-file"]),
+  mirror: absolute,
+  base: sha,
+  install: z.string().min(1),
+  delivery: z.enum(["direct-pr", "queue-pr"]),
+  words: z.string().min(1),
+  goal: z.string().min(1),
+  seen: z.boolean(),
+  acceptance: z.object({ patch: absolute, command: z.array(z.string()).min(1) }),
+});
+const planSchema = z.object({
+  scale: z.enum(["pilot", "full"]),
+  root: absolute,
+  inputCeiling: z.number().int().min(1).max(700_000_000),
+  cases: z.array(caseSchema),
+  pairs: z.object({ skip: z.number().int().min(0), take: z.number().int().min(1) }).optional(),
+});
+type Task = z.infer<typeof caseSchema>;
+type Plan = z.infer<typeof planSchema>;
+type Trial = { task: Task; repeat: number; seat: CompareCase["seat"]; group: string; id: string; patchSha: string };
+const repository = new URL("../../", import.meta.url);
+
+export function comparisonSchedule(plan: Plan): Trial[] {
+  const full = plan.scale === "full";
+  const list = plan.cases;
+  if (list.length !== (full ? 12 : 3) || new Set(list.map(({ id }) => id)).size !== list.length)
+    throw new Error("Use twelve distinct tasks for the full comparison or three for the pilot");
+  if (!full && plan.inputCeiling > 100_000_000) throw new Error("The pilot cannot exceed 100M input tokens");
+  if (full && (list.filter(({ source }) => source === "public").length !== 8 ||
+    new Set(list.filter(({ source }) => source === "public").map(({ language }) => language)).size !== 4 ||
+    list.filter(({ size }) => size === "small").length !== 4 || list.filter(({ size }) => size === "medium").length !== 5))
+    throw new Error("The full case list needs the approved source, language and size mix");
+  const patches = list.map((task) => {
+    refuseOverlap(task.acceptance.patch, [plan.root, ...list.map(({ mirror }) => mirror)]);
+    return hash(readFileSync(task.acceptance.patch).toString("utf8"));
+  });
+  const pairs = Array.from({ length: full ? 3 : 2 }, (_, i) => list.map((task, j) => {
+    const stem = `${task.id}-${i + 1}`;
+    const seats = (i + j) % 2 === 0
+      ? (["firstmate", "infinitary", "plain"] as const) : (["plain", "firstmate", "infinitary"] as const);
+    return seats.map((seat) => ({
+      task, repeat: i + 1, seat, group: `${stem}-${seat === "plain" ? "plain" : "infinitary"}`,
+      id: `${stem}-${seat}`, patchSha: patches[j]!,
+    }));
+  })).flat();
+  if (plan.pairs && plan.pairs.skip + plan.pairs.take > pairs.length) throw new Error("Pair range exceeds the scheduled round");
+  return (plan.pairs ? pairs.slice(plan.pairs.skip, plan.pairs.skip + plan.pairs.take) : pairs).flat();
+}
+
+function taskCase(row: Trial, root: string): ApprovalCase {
+  const { task } = row;
+  if (row.seat === "firstmate") return {
+    id: row.id, role: "firstmate", expected: "start", tasks: {}, project: true,
+    context: task.words,
+  };
+  const restart: RestartCase = {
+    id: task.id, seen: task.seen, mirror: task.mirror, base: task.base, install: task.install,
+    delivery: task.delivery, intent: { userWords: task.words, goal: task.goal }, pictures: [], files: [], extra: "", views: [],
+  };
+  const ordinary = caseFor("a0", restart, row.repeat, root);
+  const folders = caseFolders(root, row.id);
+  const actual = {
+    ...ordinary, id: row.id, comparison: row.seat,
+    crewFolders: { evidenceDir: folders.evidenceDir, cardBodiesDir: folders.cardBodiesDir, tempDir: folders.tempDir },
+    crewTools: "all" as const, project: true,
+  };
+  return { ...actual, context: row.seat === "plain" ? plainWords(task.words) : restartBrief(restart, "a0", folders.tempDir) };
+}
+
+function runGit(cwd: string, args: string[], env: NodeJS.ProcessEnv): string {
+  return execFileSync("/usr/bin/git", args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" }).trim();
+}
+
+function grade(row: Trial, root: string, keep: string, head: string | undefined) {
+  const source = caseFolders(root, row.id);
+  const clean = caseFolders(root, `${row.id}-grade`);
+  const env = comparisonProjectEnv(clean);
+  const builderEnv = comparisonProjectEnv(source);
+  mkdirSync(keep, { recursive: true });
+  let ownsClean = false;
+  try {
+    mkdirSync(clean.dir);
+    ownsClean = true;
+    for (const path of [clean.copy, clean.home, clean.tempDir, clean.bin]) mkdirSync(path, { recursive: true });
+    const branch = runGit(source.copy, ["branch", "--show-current"], builderEnv);
+    const commit = head ?? runGit(source.copy, ["rev-parse", "HEAD"], builderEnv);
+    if (!branch || branch === "main" || commit === row.task.base ||
+      spawnSync("/usr/bin/git", ["merge-base", "--is-ancestor", row.task.base, commit], { cwd: source.copy, env: builderEnv }).status !== 0) {
+      writeFileSync(join(keep, "grade.json"), JSON.stringify({ acceptance: "fail", reason: "No committed change on a new branch" }));
+      return;
+    }
+    runGit(clean.copy, ["init", "-q"], env);
+    runGit(clean.copy, ["fetch", "-q", "--no-tags", "--update-shallow", source.copy, commit], env);
+    runGit(clean.copy, ["checkout", "-q", "--detach", "FETCH_HEAD"], env);
+    const patch = readFileSync(row.task.acceptance.patch);
+    if (hash(patch.toString("utf8")) !== row.patchSha) throw new Error("Acceptance patch changed");
+    const setup = spawnSync("/bin/bash", ["-c", row.task.install], { cwd: clean.copy, env, timeout: 900_000 });
+    if (setup.status !== 0) throw new Error("Acceptance install failed");
+    const overlay = spawnSync("/usr/bin/git", ["apply", "--binary", "-"], { cwd: clean.copy, env, input: patch, timeout: 60_000 });
+    if (overlay.status !== 0) throw new Error("Hidden tests did not apply cleanly");
+    const [command, ...args] = row.task.acceptance.command;
+    const check = spawnSync(command!, args, { cwd: clean.copy, env, encoding: "utf8", timeout: 900_000, maxBuffer: 4 * 1024 * 1024 });
+    if (check.status === null) throw new Error("Acceptance command did not finish");
+    writeFileSync(join(keep, "grade.json"), artifact({ acceptance: check.status === 0 ? "pass" : "fail", commit, status: check.status, stdout: check.stdout, stderr: check.stderr }));
+  } catch {
+    writeFileSync(join(keep, "grade.json"), JSON.stringify({ acceptance: "not-run", reason: "Acceptance setup, overlay or command could not complete" }));
+  } finally {
+    if (ownsClean) rmSync(clean.dir, { recursive: true, force: true });
+  }
+}
+
+export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationModule {
+  const rows = comparisonSchedule(plan);
+  const cases = rows.map((row) => taskCase(row, plan.root));
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const trialCount = new Set(rows.map(({ group }) => group)).size;
+  return {
+    name: "claude-code-compare", cases, workspace: COMPARE_LIMITS,
+    providerReruns: 0, runCalls: trialCount * COMPARE_LIMITS.requests, runInputTokens: plan.inputCeiling,
+    comparison: {
+      roundInput: plan.inputCeiling,
+      design: hash({ scale: plan.scale, tasks: plan.cases.map((task) => ({ task, patch: hash(readFileSync(task.acceptance.patch).toString("utf8")) })) }),
+      expectedPairs: plan.scale === "full" ? 36 : 6,
+      cases: rows.map(({ group, seat, task, patchSha }) => ({ group, seat, digest: hash({ task, patchSha }) })),
+    },
+    host: async (test, dir, model, protectedDirs): Promise<WorkspaceHost> => {
+      const row = byId.get(test.id);
+      if (!row) throw new Error("Case is outside the run sheet");
+      refuseOverlap(plan.root, [...protectedDirs, realpathSync(repository), realpathSync(row.task.mirror), resolve(manifest)]);
+      const folders = caseFolders(plan.root, row.id);
+      if (row.seat === "firstmate") {
+        const host = await approvalHost(test, dir, model, protectedDirs);
+        return {
+          ...host,
+          prompt: row.task.words,
+          spec: { ...host.spec, thinking: { level: "xhigh" } },
+          finished: () => host.tasks.list().some((task) => !!task.repoId && task.kind === "work" && Boolean(task.goal)),
+        };
+      }
+      const host = await restartHost(test, dir, model, protectedDirs);
+      const plain = row.seat === "plain";
+      return {
+        ...host,
+        ...(plain ? { finished: undefined } : {}),
+        spec: {
+          ...host.spec,
+          ...(plain ? { instructions: { base: "" }, tools: [] } : {}),
+          scratch: folders.tempDir,
+          personalRoot: folders.home,
+          thinking: { level: "xhigh" },
+        },
+        cleanup: async (keep) => {
+          const state = (host.state() as { restart?: RestartState }).restart;
+          try {
+            if (state?.prepared && existsSync(folders.copy)) {
+              const accepted = state.stories.find((call) => call.accepted && call.story);
+              grade(row, plan.root, keep, plain ? undefined : accepted?.head ?? row.task.base);
+            }
+          } finally { await host.cleanup?.(keep); }
+        },
+      };
+    },
+  };
+}
+
+const manifest = process.env.CLAUDE_COMPARE_CASES;
+export const evaluation = manifest ? comparisonEvaluation(planSchema.parse(JSON.parse(readFileSync(manifest, "utf8"))), manifest) : undefined;

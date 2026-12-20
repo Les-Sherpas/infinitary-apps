@@ -1,0 +1,134 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { EvalCall, EvalRun } from "./approvalHandoff.ts";
+import { type ComparisonCall, type ComparisonTrial, COMPARE_LIMITS, groupBy } from "./claudeCodeCompareScore.ts";
+import type { GateRequest } from "./inputGate.ts";
+import type { Sheet } from "./runner.ts";
+
+type Interval = [number, number];
+type Frame = { type: string; at: number; request: number; callId?: string };
+type Receipt = { messageId?: string; at?: string; summary?: true };
+type CaseReading = { ending: string; reason?: string; endedAtStory?: boolean; wallMs: number; frames: Frame[] };
+type GateReading = { requests: GateRequest[]; trialMs: number; totals: { overBound: number; reserved: number; closedBy?: string } };
+const bounded = new Set(["case call limit", "model call limit", "input token limit", "round input limit", "trial time limit"]);
+
+function read<T>(path: string): T | undefined {
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) as T : undefined;
+}
+
+export function unionMs(intervals: Interval[]): number {
+  let end = -Infinity;
+  let total = 0;
+  for (const [start, stop] of intervals.toSorted((a, b) => a[0] - b[0])) {
+    total += Math.max(0, stop - Math.max(end, start));
+    end = Math.max(end, stop);
+  }
+  return total;
+}
+
+function toolsByRequest(frames: Frame[]) {
+  const starts = new Map<string, Frame>();
+  const spans: { request: number; interval: Interval }[] = [];
+  for (const frame of frames) {
+    if (!frame.callId || !Number.isFinite(frame.at)) continue;
+    if (frame.type === "tool_start") starts.set(frame.callId, frame);
+    if (frame.type === "tool_end") {
+      const start = starts.get(frame.callId);
+      if (start) spans.push({ request: start.request, interval: [start.at, frame.at] });
+      starts.delete(frame.callId);
+    }
+  }
+  return { spans, complete: starts.size === 0 };
+}
+
+function phase(reading: CaseReading, gate: GateReading, receipts: Receipt[], appCalls: EvalCall[], firstmate: boolean) {
+  const requests = gate.requests.filter(({ kind }) => kind === "metered");
+  const requestByMessage = new Map(requests.filter(({ messageId }) => messageId).map((request) => [request.messageId, request]));
+  const starts = reading.frames.filter(({ type }) => type === "request_started");
+  const knownMessages = [...new Set(receipts.flatMap(({ messageId }) => messageId ? [messageId] : []))];
+  const indexByMessage = new Map(knownMessages.map((id, i) => [id, starts[i]?.request]));
+  const tools = toolsByRequest(reading.frames);
+  const summaries = receipts.filter((receipt) => receipt.summary).flatMap(({ at }) => at ? [Date.parse(at)] : []);
+  const modelIntervals: Interval[] = [];
+  const calls = requests.map((request): ComparisonCall => {
+    const index = indexByMessage.get(request.messageId ?? "");
+    const start = request.startedAt;
+    const end = request.endedAt;
+    if (start !== undefined && end !== undefined) modelIntervals.push([start, end]);
+    const next = requests.find(({ startedAt }) => startedAt !== undefined && startedAt > (start ?? Infinity))?.startedAt ?? Infinity;
+    return {
+      seat: firstmate ? "firstmate" : "builder",
+      model: request.meter?.model ?? request.model ?? "unknown",
+      startedAt: start ?? 0, endedAt: end ?? null,
+      toolMs: index === undefined || !tools.complete ? null : unionMs(tools.spans.filter((span) => span.request === index).map(({ interval }) => interval)),
+      input: request.usage?.fresh ?? (request.settled === "upstream-error" ? 0 : null),
+      cacheRead: request.usage?.cacheRead ?? (request.settled === "upstream-error" ? 0 : null),
+      cacheWrite5m: request.meter?.cacheWrite5m ?? (request.usage?.cacheWrite === 0 || request.settled === "upstream-error" ? 0 : null),
+      cacheWrite1h: request.meter?.cacheWrite1h ?? (request.usage?.cacheWrite === 0 || request.settled === "upstream-error" ? 0 : null),
+      output: request.meter?.output ?? (request.settled === "upstream-error" ? 0 : null),
+      summaries: summaries.filter((at) => start !== undefined && start <= at && at < next).length,
+      commands: index === undefined ? [] : appCalls.filter((call) => call.request === index)
+        .map((call) => ({ name: call.name, refused: call.result !== "success" })),
+    };
+  });
+  const complete = requests.length > 0 && knownMessages.length > 0 &&
+    knownMessages.every((id) => requestByMessage.has(id)) && gate.totals.overBound === 0 &&
+    gate.totals.reserved === 0 && requests.every(({ settled }) => settled === "usage" || settled === "upstream-error");
+  const toolIntervals = tools.spans.map(({ interval }) => interval);
+  const modelMs = Math.max(0, unionMs(modelIntervals.concat(toolIntervals)) - unionMs(toolIntervals));
+  return { calls, complete, modelMs: tools.complete ? modelMs : null, toolMs: tools.complete ? unionMs(toolIntervals) : null,
+    counted: requests.reduce((sum, request) => sum + (request.counted ?? request.bound ?? 0), 0) };
+}
+
+export function readComparisonTrialFiles(folder: string) {
+  const sheet = read<Sheet>(join(folder, "run-sheet.json"));
+  if (!sheet?.comparison) throw new Error("This folder has no paired run sheet");
+  const registry = read<{ unchanged: boolean }>(join(folder, "registry-check.json"));
+  const budget = read<{ invalid: boolean; counted: number }>(join(folder, "comparison-budget.json"));
+  if (!registry?.unchanged || !budget || budget.invalid || budget.counted > sheet.maximumInputTokens)
+    throw new Error("The comparison has no intact budget and account record");
+  const responses = read<Record<string, EvalRun>>(join(folder, "responses.json")) ?? {};
+  const trials: ComparisonTrial[] = [...groupBy(sheet.comparison.cases.map((row, i) => ({ ...row, id: sheet.cases[i]!.id })), ({ group }) => group)]
+    .map(([group, seats]) => {
+      const [task, repeat, side] = group.split("-") as [string, string, ComparisonTrial["side"]];
+      const calls: ComparisonCall[] = [];
+      let usageComplete = true;
+      let ending: ComparisonTrial["ending"] = "complete";
+      let acceptance: ComparisonTrial["acceptance"] = "not-run";
+      let wallMs = 0;
+      let modelMs: number | null = 0;
+      let toolMs: number | null = 0;
+      let firstmateMs = 0;
+      let countedInput = 0;
+      let notStarted = false;
+      for (const seat of seats) {
+        const info = read<CaseReading>(join(folder, `${seat.id}.json`));
+        const gate = read<GateReading>(join(folder, seat.id, "meter.json"));
+        const receipts = read<Receipt[]>(join(folder, `${seat.id}.receipts.json`)) ?? [];
+        if (info?.reason && bounded.has(info.reason)) ending = "capped";
+        else if (ending === "complete" && (info?.ending !== "normal" || (seat.seat !== "plain" && !info.endedAtStory))) ending = "unfinished";
+        if (!info || !gate) {
+          usageComplete = false;
+          notStarted ||= (info?.reason === "round input limit" || !info);
+          continue;
+        }
+        const firstmate = seat.seat === "firstmate";
+        const reading = phase(info, gate, receipts, responses[seat.id]?.calls ?? [], firstmate);
+        calls.push(...reading.calls);
+        usageComplete &&= reading.complete;
+        countedInput += reading.counted;
+        wallMs += info.wallMs;
+        if (firstmate) firstmateMs += info.wallMs;
+        else {
+          modelMs = reading.modelMs;
+          toolMs = reading.toolMs;
+          acceptance = read<{ acceptance: ComparisonTrial["acceptance"] }>(join(folder, seat.id, "grade.json"))?.acceptance ?? "not-run";
+        }
+      }
+      if (countedInput >= COMPARE_LIMITS.inputTokens || wallMs >= COMPARE_LIMITS.caseMs) ending = "capped";
+      return { task, repeat: Number(repeat), side, ending, acceptance, usageComplete, calls, wallMs, modelMs, toolMs, firstmateMs, countedInput, notStarted: notStarted && calls.length === 0 };
+    });
+  return { trials, version: sheet.version, clientVersion: sheet.comparison.clientVersion,
+    design: sheet.comparison.design, expectedPairs: sheet.comparison.expectedPairs,
+    account: sheet.roles.builder.accountId, countedInput: budget.counted };
+}
