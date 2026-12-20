@@ -1350,3 +1350,10 @@ The Live voice row (`live-voice`) keeps the picked model's ID, and an earlier bu
 `SettingsStore.getLiveVoice` reads such a pick as `gpt-live-1.2`, so its call opens GPT-Live 1.2 and Settings shows it picked and ready, under the approval already saved and with no new test call.
 The read changes nothing saved: the row keeps `gpt-live-1.1` until the person picks a voice again, so an earlier build still finds the pick it offered.
 Once this build writes `gpt-live-1.2`, an earlier build reads that pick as one it does not list and shows the voice as unavailable until the person picks again there.
+
+## Merging set at start from a direction
+
+A task the first mate set to merge by itself at its start keeps the direction it cited, with its revision and item, as the optional `autonomyDirection` of its policy edits in `task_policies`, or, when it was set as the task was filed, as the shape's optional `autonomy_direction` beside `autonomy_ask`, kept in `task_routing_requests` (`docs/delivery-rigor.md`, "Merging set at start from a direction").
+Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them merges as its setting says with no direction named.
+An older build does not read either, so it still merges the task by its setting, shows no direction on its merge lines and holds nothing for that direction.
+The format revision therefore stays at 1.

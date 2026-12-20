@@ -2844,6 +2844,11 @@
 "mergeSentForReviewUnnamed" = "Wysłano %1$@ do recenzji – %2$@.";
 "mergeSetByFirstMate" = "Ustawione przez twojego pierwszego oficera dla tego zadania.";
 "mergeSetInProject" = "Ustawione w ustawieniach tego projektu.";
+"mergeStartHoldChanged" = "Twoja wytyczna %1$@ zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.";
+"mergeStartHoldRisk" = "Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej %1$@, więc to scalenie pyta ciebie.";
+"mergeStartHoldUnread" = "Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej %1$@, więc to scalenie pyta ciebie.";
+"mergeStartSet" = "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną %1$@.";
+"mergeStartSetItem" = "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem %2$@ twojej wytycznej %1$@.";
 "mergeWaitsForReview" = "To scalenie czeka, aż odpowiesz na recenzję:";
 "mergedAt" = "Scalono o %1$@";
 "mergedChangeNewerOn" = "Scalono %1$@ w serwisie %2$@, razem z wypchnięciem wykonanym po zatwierdzonej wersji";

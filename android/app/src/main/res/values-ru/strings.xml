@@ -3537,6 +3537,11 @@
     <string name="mergeSentForReviewUnnamed">%1$s отправлен на ревью на %2$s.</string>
     <string name="mergeSetByFirstMate">Задано вашим старпомом для этой задачи.</string>
     <string name="mergeSetInProject">Задано в настройках этого проекта.</string>
+    <string name="mergeStartHoldChanged">Ваше указание %1$s изменилось или было отозвано после запуска этой задачи, поэтому это слияние спрашивает вас.</string>
+    <string name="mergeStartHoldRisk">Оценки риска этого изменения не соответствуют правилу риска в вашем указании %1$s, поэтому это слияние спрашивает вас.</string>
+    <string name="mergeStartHoldUnread">У модели принятия решений нет ясной оценки риска в вашем указании %1$s, поэтому это слияние спрашивает вас.</string>
+    <string name="mergeStartSet">Задано вашим старпомом при запуске этой задачи по вашему указанию %1$s.</string>
+    <string name="mergeStartSetItem">Задано вашим старпомом при запуске этой задачи по пункту %2$s вашего указания %1$s.</string>
     <string name="mergeWaitsForReview">Это слияние ждёт, пока вы ответите на ревью:</string>
     <string name="mergedAt">Слито в %1$s</string>
     <string name="mergedChangeNewerOn">Слит %1$s на %2$s, вместе с отправкой, сделанной после одобренной версии</string>

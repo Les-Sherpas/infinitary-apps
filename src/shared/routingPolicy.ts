@@ -25,7 +25,7 @@ import {
 } from "./placement";
 import { repoDeliverySchema } from "./repos";
 import { rigorSchema } from "./rigor";
-import { taskPolicyStateSchema } from "./taskPolicies";
+import { startDirectionSchema, taskPolicyStateSchema } from "./taskPolicies";
 
 /**
  * The work shape and the tier policy over it (captain-approved design
@@ -233,6 +233,12 @@ export const workShapeSchema = z.object({
    * is read by presence, never by truthiness.
    */
   autonomy_ask: z.boolean().optional(),
+  /**
+   * The captain's heard standing direction, with its item, that the first
+   * mate cited for `autonomy_ask` true at the start (`startDirectionSchema`);
+   * the host sets it only after checking the direction, never from the ask.
+   */
+  autonomy_direction: startDirectionSchema.optional(),
   /**
    * The captain said in words where this task runs (docs/helper.md, "A
    * task's own Runs on"): a computer that runs work by its device id, or
@@ -567,6 +573,7 @@ export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "rigor_ask",
   "delivery_ask",
   "autonomy_ask",
+  "autonomy_direction",
   "runs_on_ask",
   "placement_requirements",
   "internal_step",
@@ -664,6 +671,7 @@ export const workShapeAskSchema = workShapeSchema
     rigor_ask: true,
     delivery_ask: true,
     autonomy_ask: true,
+    autonomy_direction: true,
     runs_on_ask: true,
     placement_requirements: true,
     internal_step: true,

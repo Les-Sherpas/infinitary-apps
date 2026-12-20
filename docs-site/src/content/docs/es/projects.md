@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "2bfb02b955a37ff1"
+    "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -241,6 +241,7 @@ Si una directriz permite el cambio, la aplicación fusiona la versión propuesta
 Si pediste decidir tú, la tarjeta espera tu clic.
 Cuando una reparación cambia trabajo que ya aprobaste, como el arreglo de un lote detenido reconstruido sobre trabajo más reciente, su nueva tarjeta de fusión se compara con tus directrices de la misma forma, así que un arreglo que cubren se fusiona sin tu clic.
 Si ninguna directriz decide, se aplica el ajuste del proyecto.
+Tu primer oficial también puede configurar una tarea para que se fusione sola al empezar, cuando una de tus directrices nombra ese tipo de trabajo, como el arreglo de un lote detenido; su tarjeta de fusión sigue esperando tu clic cuando esa directriz dice que se pregunte por el cambio, sus calificaciones de riesgo no cumplen esa directriz o el modelo de decisiones no tiene una lectura clara de esa directriz; una vez que la tarjeta aparece, un cambio posterior en esa directriz no detiene la fusión.
 Si añades o cambias una directriz mientras espera una fusión que otra de tus directrices aprobó, el modelo vuelve a leer esa misma versión: la fusión sigue si una directriz aún la permite y, si no, te espera, y la tarea indica qué directriz cambió.
 Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin preguntarte.
 

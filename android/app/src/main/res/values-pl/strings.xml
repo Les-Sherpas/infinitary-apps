@@ -3537,6 +3537,11 @@
     <string name="mergeSentForReviewUnnamed">Wysłano %1$s do recenzji – %2$s.</string>
     <string name="mergeSetByFirstMate">Ustawione przez twojego pierwszego oficera dla tego zadania.</string>
     <string name="mergeSetInProject">Ustawione w ustawieniach tego projektu.</string>
+    <string name="mergeStartHoldChanged">Twoja wytyczna %1$s zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.</string>
+    <string name="mergeStartHoldRisk">Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej %1$s, więc to scalenie pyta ciebie.</string>
+    <string name="mergeStartHoldUnread">Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej %1$s, więc to scalenie pyta ciebie.</string>
+    <string name="mergeStartSet">Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną %1$s.</string>
+    <string name="mergeStartSetItem">Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem %2$s twojej wytycznej %1$s.</string>
     <string name="mergeWaitsForReview">To scalenie czeka, aż odpowiesz na recenzję:</string>
     <string name="mergedAt">Scalono o %1$s</string>
     <string name="mergedChangeNewerOn">Scalono %1$s w serwisie %2$s, razem z wypchnięciem wykonanym po zatwierdzonej wersji</string>

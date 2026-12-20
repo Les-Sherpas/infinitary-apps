@@ -3307,6 +3307,11 @@
     <string name="mergeSentForReviewUnnamed">%1$s auf %2$s zum Review gesendet.</string>
     <string name="mergeSetByFirstMate">Von deinem ersten Offizier für diese Aufgabe festgelegt.</string>
     <string name="mergeSetInProject">In den Einstellungen dieses Projekts festgelegt.</string>
+    <string name="mergeStartHoldChanged">Deine Anweisung %1$s wurde nach dem Start dieser Aufgabe geändert oder zurückgezogen, daher fragt diese Zusammenführung dich.</string>
+    <string name="mergeStartHoldRisk">Die Risikobewertungen dieser Änderung erfüllen die Risikoregel deiner Anweisung %1$s nicht, daher fragt diese Zusammenführung dich.</string>
+    <string name="mergeStartHoldUnread">Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung %1$s, daher fragt diese Zusammenführung dich.</string>
+    <string name="mergeStartSet">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung %1$s.</string>
+    <string name="mergeStartSetItem">Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt %2$s deiner Anweisung %1$s.</string>
     <string name="mergeWaitsForReview">Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:</string>
     <string name="mergedAt">Um %1$s zusammengeführt</string>
     <string name="mergedChangeNewerOn">%1$s auf %2$s zusammengeführt, mit einem Push nach der freigegebenen Version</string>

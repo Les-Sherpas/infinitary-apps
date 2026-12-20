@@ -55,5 +55,10 @@
   "mergeSentForReviewUnnamed": "{change} auf {place} zum Review gesendet.",
   "mergeSetByFirstMate": "Von deinem ersten Offizier für diese Aufgabe festgelegt.",
   "mergeSetInProject": "In den Einstellungen dieses Projekts festgelegt.",
+  "mergeStartHoldChanged": "Deine Anweisung {id} wurde nach dem Start dieser Aufgabe geändert oder zurückgezogen, daher fragt diese Zusammenführung dich.",
+  "mergeStartHoldRisk": "Die Risikobewertungen dieser Änderung erfüllen die Risikoregel deiner Anweisung {id} nicht, daher fragt diese Zusammenführung dich.",
+  "mergeStartHoldUnread": "Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung {id}, daher fragt diese Zusammenführung dich.",
+  "mergeStartSet": "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß deiner Anweisung {id}.",
+  "mergeStartSetItem": "Von deinem ersten Offizier beim Start dieser Aufgabe festgelegt, gemäß Punkt {item} deiner Anweisung {id}.",
   "mergeWaitsForReview": "Das Zusammenführen wartet auf deine Antworten zu diesen Review-Fragen:"
 }

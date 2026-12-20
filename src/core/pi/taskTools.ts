@@ -14,6 +14,7 @@ import { type Static, Type } from "typebox";
 import { seatTool } from "../axi/appToolWords";
 import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
 import { CAPTAIN_WAIT_WORDS } from "../prompts/captainWait";
+import { START_DIRECTION_HOLDS } from "../prompts/startDirection";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   bindTool,
@@ -80,6 +81,8 @@ export type TaskToolsDelegate = {
     from?: string;
     /** The standing direction's id behind the model, runs_on and policy edits. */
     direction?: string;
+    /** With autonomy on from `direction`: the numbered item of it that names this task's kind. */
+    directionItem?: string;
     title?: string;
     shortTitle?: string;
     goal?: string;
@@ -585,8 +588,13 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       direction: Type.Optional(
         Type.String({
-          description:
-            "Record the standing direction id (d:...) behind this edit. When the merge decision use is on, do not set autonomy from directions; the app applies them at the merge offer.",
+          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, and only from a direction heard from the captain that lets a kind of work merge on its own, when this task is that kind from the start, such as a fix for a broken main or a held batch, or a file split. Leave a kind only the finished change can show, such as tests only, to the merge offer. ${START_DIRECTION_HOLDS}`,
+        }),
+      ),
+      direction_item: Type.Optional(
+        Type.String({
+          maxLength: 20,
+          description: "With direction: the number of its item naming this task's kind, such as 1.",
         }),
       ),
       // What start_again and start_now do is said once, in the description above.
@@ -911,6 +919,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           : {}),
         ...(Object.keys(policies).length ? { policies } : {}),
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
+        ...(params.direction_item?.trim() ? { directionItem: params.direction_item.trim() } : {}),
         ...(params.basis !== undefined ? { basis: params.basis } : {}),
         // An empty object clears the shape, as an empty branch_from clears it.
         ...(params.result_schema !== undefined
@@ -961,7 +970,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.blocked_by !== undefined ? { declaredBlockers: params.blocked_by } : {}),
         ...(params.verdict !== undefined ? { verdict: params.verdict } : {}),
       };
-      const hasEdits = Object.keys(edits).some((key) => key !== "task" && key !== "direction");
+      const hasEdits = Object.keys(edits).some(
+        (key) => key !== "task" && key !== "direction" && key !== "directionItem",
+      );
       const tagsAlone = params.tags !== undefined && !hasEdits && !params.start_now;
       const updated =
         !tagsAlone && (hasEdits || !params.start_now) ? await delegate.update(edits) : undefined;

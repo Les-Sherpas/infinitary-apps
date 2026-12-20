@@ -386,6 +386,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/settleOwners.keptMergeRepairs.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.8 s) |
 | `src/core/orchestrator/settleOwners.keptMergeUnknown.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default |
 | `src/core/orchestrator/settleOwners.keptMergeQuestion.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac case 1.1 s) |
+| `src/core/orchestrator/settleOwners.startSetMerge.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/settleOwners.keptMergeUnconfirmed.bounded.test.ts` | real git in the kept merge fixture's project folder for each of the bounded checks' 50 and 98 sequences, at the run's own priority | 40 s for the bounded check without GitHub's reference (Mac fastest 7.3 s, on a loaded host); 80 s for the one with it (Mac fastest 15.8 s, on a loaded host) |
 | `src/core/orchestrator/settleOwners.queuedWithoutApproval.bounded.test.ts` | real git in the kept merge fixture's project folder for each of the bounded check's 29 cases, at the run's own priority | 5 s default (Mac slowest case 0.9 s) |
 | `src/core/orchestrator/settleOwners.keptMergeReview.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default |

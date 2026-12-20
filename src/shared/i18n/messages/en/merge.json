@@ -55,5 +55,10 @@
   "mergeSentForReviewUnnamed": "Sent {change} for review on {place}.",
   "mergeSetByFirstMate": "Set by your first mate for this task.",
   "mergeSetInProject": "Set in this project's settings.",
+  "mergeStartHoldChanged": "Your direction {id} changed or was retired after this task started, so this merge asks you.",
+  "mergeStartHoldRisk": "This change's risk ratings do not meet the risk rule in your direction {id}, so this merge asks you.",
+  "mergeStartHoldUnread": "The decision model has no clear risk reading of your direction {id}, so this merge asks you.",
+  "mergeStartSet": "Set by your first mate at the start, from your direction {id}.",
+  "mergeStartSetItem": "Set by your first mate at the start, from item {item} of your direction {id}.",
   "mergeWaitsForReview": "This merge waits until you answer the review:"
 }

@@ -6,6 +6,7 @@ import { opensPullRequest } from "@shared/repos";
 import { MERGE_WORDS, mergeWordsFor } from "@shared/vocabulary";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { signInRefusal } from "../forge";
+import { answerAsks } from "../storage/decisionStore";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal, SettleWay } from "../tasks/taskGraph";
 import { draftMergeHoldWords, mergeHandoff } from "./draftHandoff";
@@ -265,7 +266,8 @@ export function mergeGate(
       ? record.delivery?.mergeReviews?.find((item) => item.id === scope.review)?.headSha
       : (record.delivery?.headSha ?? record.delivery?.presentation?.completion?.head));
   const decision = read?.head === at ? read : undefined;
-  const ask = decision?.choice.startsWith("ask:") ? decision.direction?.id : undefined;
+  const ask =
+    decision && answerAsks(decision) ? (decision.start?.id ?? decision.direction?.id) : undefined;
   const grant =
     actor === "app" &&
     decision?.direction &&

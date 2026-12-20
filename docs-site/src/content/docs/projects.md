@@ -214,6 +214,7 @@ If one of your directions permits this change, the app merges the offered versio
 If your directions say to ask, the merge waits for your click.
 When a repair changes work you already approved, such as a held batch's fix rebuilt on newer work, its new merge card is checked against your directions the same way, so a fix they cover still merges without your click.
 When no direction decides, the project setting applies.
+Your first mate can also set a task to merge on its own as it starts, when one of your directions names that kind of work, such as the fix for a held batch; its merge card still waits for your click when that direction says to ask about the change, its risk ratings do not meet that direction, or the decision model has no clear reading of that direction; once the card is up, a later change to that direction does not stop the merge.
 When you add or change a direction while a merge one of them approved still waits, the decision model reads that same version again: the merge goes on if a direction still permits it, and otherwise waits for you, with the task saying which direction changed.
 Turn it off, and work that passes the checks may merge without asking you.
 

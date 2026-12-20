@@ -3422,6 +3422,11 @@
     <string name="mergeSentForReviewUnnamed">Se envió %1$s a revisión en %2$s.</string>
     <string name="mergeSetByFirstMate">Lo configuró tu primer oficial para esta tarea.</string>
     <string name="mergeSetInProject">Se configura en los ajustes de este proyecto.</string>
+    <string name="mergeStartHoldChanged">Tu directriz %1$s cambió o se retiró después de empezar esta tarea, así que esta fusión te pregunta.</string>
+    <string name="mergeStartHoldRisk">Las calificaciones de riesgo de este cambio no cumplen la regla de riesgo de tu directriz %1$s, así que esta fusión te pregunta.</string>
+    <string name="mergeStartHoldUnread">El modelo de decisión no tiene una lectura de riesgo clara de tu directriz %1$s, así que esta fusión te pregunta.</string>
+    <string name="mergeStartSet">Lo configuró tu primer oficial al empezar esta tarea, según tu directriz %1$s.</string>
+    <string name="mergeStartSetItem">Lo configuró tu primer oficial al empezar esta tarea, según el punto %2$s de tu directriz %1$s.</string>
     <string name="mergeWaitsForReview">Esta fusión espera a que respondas a la revisión:</string>
     <string name="mergedAt">Se fusionó a las %1$s</string>
     <string name="mergedChangeNewerOn">Se fusionó %1$s en %2$s, con un envío posterior a la versión aprobada</string>

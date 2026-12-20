@@ -501,6 +501,7 @@
         "!src/core/orchestrator/settleOwners.keptMergeRepairs.test.ts",
         "!src/core/orchestrator/settleOwners.keptMergeUnknown.test.ts",
         "!src/core/orchestrator/settleOwners.keptMergeQuestion.test.ts",
+        "!src/core/orchestrator/settleOwners.startSetMerge.test.ts",
         "!src/core/orchestrator/settleOwners.keptMergeUnconfirmed.bounded.test.ts",
         "!src/core/orchestrator/settleOwners.queuedWithoutApproval.bounded.test.ts",
         "!src/core/orchestrator/settleOwners.keptMergeReview.test.ts",

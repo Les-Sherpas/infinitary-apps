@@ -39,6 +39,7 @@ import {
   createSupervisionLogTool,
 } from "../pi/supervisionTools";
 import { createTaskTools } from "../pi/taskTools";
+import { START_DIRECTION_NOT_SPAWNED } from "../prompts/startDirection";
 import { secretAskCardId } from "../secrets/askCard";
 import { pageToolAnswers } from "../session/answerPages";
 import type { WritingModel } from "../session/session";
@@ -254,14 +255,37 @@ export function buildFirstmateTools(
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
-    commission: async ({ direction, ...input }) => {
+    commission: async ({ direction, directionItem, ...given }) => {
+      let input = given;
       if (
+        input.shape?.autonomy_ask === true &&
+        direction &&
+        supervisor.mergeDirections?.enabled()
+      ) {
+        // INF-15301: a direction heard from the captain may set merging by
+        // itself as the work starts; its merge card is still read to hold.
+        const parent = input.parent ? host.options.tasks.resolve(input.parent.trim()) : undefined;
+        const cited = supervisor.overrides.startDirection(
+          { repoId: input.repoId ?? parent?.repoId ?? "", handle: "this new task" },
+          direction,
+          START_DIRECTION_NOT_SPAWNED,
+        );
+        if (!cited.ok) throw new Error(cited.text);
+        const item = directionItem?.trim();
+        input = {
+          ...input,
+          shape: {
+            ...input.shape,
+            autonomy_direction: { ...cited.direction, ...(item ? { item } : {}) },
+          },
+        };
+      } else if (
         input.shape?.autonomy_ask !== undefined &&
         supervisor.mergeDirections?.enabled() &&
         (direction || !host.authority().asked.some((words) => words.trim() !== ""))
       )
         throw new Error(
-          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task. Omit it: the app reads standing directions at the merge offer.",
+          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task, or true with a heard direction naming its kind. Omit it otherwise: the app reads standing directions at the merge offer.",
         );
       // The message's pictures ride the brief, which goes out before the
       // message attaches to the new task below.

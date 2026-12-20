@@ -3307,6 +3307,11 @@
     <string name="mergeSentForReviewUnnamed">Sent %1$s for review on %2$s.</string>
     <string name="mergeSetByFirstMate">Set by your first mate for this task.</string>
     <string name="mergeSetInProject">Set in this project\'s settings.</string>
+    <string name="mergeStartHoldChanged">Your direction %1$s changed or was retired after this task started, so this merge asks you.</string>
+    <string name="mergeStartHoldRisk">This change\'s risk ratings do not meet the risk rule in your direction %1$s, so this merge asks you.</string>
+    <string name="mergeStartHoldUnread">The decision model has no clear risk reading of your direction %1$s, so this merge asks you.</string>
+    <string name="mergeStartSet">Set by your first mate at the start, from your direction %1$s.</string>
+    <string name="mergeStartSetItem">Set by your first mate at the start, from item %2$s of your direction %1$s.</string>
     <string name="mergeWaitsForReview">This merge waits until you answer the review:</string>
     <string name="mergedAt">Merged at %1$s</string>
     <string name="mergedChangeNewerOn">Merged %1$s on %2$s, with a push made after the approved version</string>
