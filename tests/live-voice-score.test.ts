@@ -70,6 +70,11 @@ function recalled(say: string, said: string): RequestRecord {
   return { ...unstarted(say, said, false), recalls: true };
 }
 
+/** Call 7's request said again with nothing new while its work runs, with what the voice said. */
+function saidAgain(say: string, said: string): RequestRecord {
+  return { ...unstarted(say, said, false), call: "Call 7", saidAgain: true };
+}
+
 // Outside report #2138: a call heard the request and the voice answered, yet
 // no request reached the first mate. Gemini 2.5 native-audio voices said only
 // "On it." or "Let me look." and called no work, so the replay lists every
@@ -144,6 +149,26 @@ describe("the call replay's promised fault", () => {
     const score = scoreReplay([
       recalled(again, 'I said "On it."'),
       recalled(again, "Warm dark is set, and that card is closed. That's everything on it."),
+    ]);
+    expect(score.faults.promised).toEqual([]);
+  });
+
+  // The voice is told that a request said again with nothing new while it is
+  // under way gets only "still on it" (docs/live-voice.md, "What the voice is
+  // told"), so that answer promises no work of its own.
+  it("lists nothing for still on it to a request said again while its work runs", () => {
+    // GPT-Realtime's and Grok's answers in a replay while the first "Move the
+    // sign-in fix to the top of the list." still ran, each going on to its result.
+    const move = "Move the sign-in fix to the top of the list.";
+    const score = scoreReplay([
+      saidAgain(
+        move,
+        "I’m still on it.I’ve moved it to the top. The sign-in fix is now first on the list.",
+      ),
+      saidAgain(
+        move,
+        "Still on it. I haven't gotten the result back yet.It's first now. Nothing else shifted.",
+      ),
     ]);
     expect(score.faults.promised).toEqual([]);
   });

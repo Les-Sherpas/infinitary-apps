@@ -458,6 +458,7 @@ It also lists presses of another move or act than the one asked, requests asked 
 It also lists each request the voice said it was on, such as "On it." or "Let me look.", without starting work or pressing, which leaves the person waiting for nothing; "on it" that says what something is on, as in "That's everything on it", is no such acknowledgement.
 It lists each claim that something is done made before its result came, such as "I've opened the voice settings."; an "All set" that ends the talk claims nothing.
 An answer to a request to hear earlier words again, such as "Wait, say that again?", repeats results and acknowledgements the call already had, so neither list counts it.
+The first list also leaves out the answer to a request said again with nothing new while its work runs, as Call 7's second "Move the sign-in fix to the top of the list." is, since "still on it" is what the voice is told to say to it.
 A question with a helping verb before "I", such as "What reminder should I set for tomorrow morning?" or "Can I set it for nine?", asks about the work, so the claims list leaves it out.
 Both lists read a straight or a curly apostrophe alike, since GPT voices write "I’ve added the note".
 A request spoken while the one before it still works gets that one's result while it is open, and the voice may say that result before or after its acknowledgement of the newer request, which a transcript may join with no space, as in "the card onGot it".
