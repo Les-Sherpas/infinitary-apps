@@ -8,8 +8,8 @@ import {
 } from "@shared/cardAnswers";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "@shared/cardDrafts";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
-import { opensSettings, takesTaskBrowser } from "@shared/cardShellClicks";
 import { type QuestionForm, type QuestionOption, questionForms } from "@shared/cardQuestions";
+import { opensSettings, takesTaskBrowser } from "@shared/cardShellClicks";
 import type { Card, CardAction, ShellEffect } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { VoiceCardAct } from "@shared/voiceMoves";
