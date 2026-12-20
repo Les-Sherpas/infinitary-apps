@@ -450,16 +450,37 @@ function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
 }
 
 describe("repo checks and local Vitest runs in this computer's load line", () => {
+  // INF-16200: check:changed asked 2048 MiB for one lane while a full check of a 4-file change measured 3557 MiB,
+  // so the line admitted other runs into memory the check already used.
+  describe("check:changed's memory", () => {
+    // Peaks the line's end line named for bare `pnpm check:changed` runs in crew sessions on the Mac mini from 16 to
+    // 20 December 2026 (INF-16200): each place's median and 95th percentile.
+    const measured = [
+      { scope: "typecheck", lintFiles: 0, runs: 22, medianMib: 3541, p95Mib: 3899 },
+      { scope: "full", lintFiles: 4, runs: 373, medianMib: 3087, p95Mib: 3824 },
+      { scope: "full", lintFiles: 100, runs: 35, medianMib: 3973, p95Mib: 4398 },
+    ] as const;
+
+    it.each(measured)(
+      "a $scope check linting $lintFiles files asks what 19 in 20 of $runs such checks used, within half again their median",
+      ({ scope, lintFiles, medianMib, p95Mib }) => {
+        const needs = checkChangedNeeds(scope, lintFiles);
+        expect(needs?.memoryMib).toBeGreaterThanOrEqual(p95Mib);
+        expect(needs?.memoryMib).toBeLessThanOrEqual(medianMib * 1.5);
+      },
+    );
+  });
+
   it("sizes check:changed scopes within 4 processors and Vitest workers within 2", () => {
     expect(LOCAL_RUN_MAX_PROCESSORS).toBe(4);
     expect(checkChangedNeeds("none", 0)).toBeUndefined();
-    expect(checkChangedNeeds("typecheck", 0)).toEqual({ processors: 2, memoryMib: 2048 });
+    expect(checkChangedNeeds("typecheck", 0)).toEqual({ processors: 2, memoryMib: 4096 });
     // INF-10790 (INF-10719 fix 1): a full check linting few files asks one lane's place, so it
     // fits beside the runs a batch merge starts; a wide change keeps the 2-lane place.
     expect(FEW_LINT_FILES).toBe(40);
-    expect(checkChangedNeeds("full", 1)).toEqual({ processors: 2, memoryMib: 2048 });
-    expect(checkChangedNeeds("full", 40)).toEqual({ processors: 2, memoryMib: 2048 });
-    expect(checkChangedNeeds("full", 41)).toEqual({ processors: 4, memoryMib: 4096 });
+    expect(checkChangedNeeds("full", 1)).toEqual({ processors: 2, memoryMib: 4096 });
+    expect(checkChangedNeeds("full", 40)).toEqual({ processors: 2, memoryMib: 4096 });
+    expect(checkChangedNeeds("full", 41)).toEqual({ processors: 4, memoryMib: 5120 });
     expect(checkChangedLanes({ processors: 2, memoryMib: 2048 })).toBe(1);
     expect(checkChangedLanes({ processors: 4, memoryMib: 4096 })).toBe(2);
     expect(vitestRunNeeds(1)).toEqual({
@@ -601,7 +622,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     repo.commit("chore: main moves");
     repo.git("checkout", "-q", "work");
     repo.git("rebase", "-q", "main");
-    const needs = { processors: 2, memoryMib: 2048 };
+    const needs = checkChangedNeeds("typecheck", 0);
     const run = start(
       process.execPath,
       [join(repoRoot, "scripts", "check-changed.ts")],
@@ -659,8 +680,8 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
 
   // INF-10790 (INF-10719 fix 1): the place follows the files the check lints, counted by the script.
   it.each([
-    { branchFiles: 1, needs: { processors: 2, memoryMib: 2048 } },
-    { branchFiles: 41, needs: { processors: 4, memoryMib: 4096 } },
+    { branchFiles: 1, needs: checkChangedNeeds("full", 1) },
+    { branchFiles: 41, needs: checkChangedNeeds("full", 41) },
   ])(
     "check:changed --full linting $branchFiles file(s) asks $needs.processors processors and leaves the line when stopped",
     async ({ branchFiles, needs }) => {
@@ -980,7 +1001,7 @@ vitest.close();
         .split("\n")
         .filter((text) => text.includes("takes its own place"));
       expect(said).toEqual([
-        "pnpm check:changed takes its own place in this computer's load line (2 processors and 2048 MiB at most); " +
+        `pnpm check:changed takes its own place in this computer's load line (2 processors and ${checkChangedNeeds("typecheck", 0)?.memoryMib} MiB at most); ` +
           `run it directly, without ${LOAD_COMMAND} run, whose hold it rides now and which declares more than it needs.`,
       ]);
       expect(run.output()).not.toContain("Asking this computer's load line");
