@@ -450,6 +450,7 @@ export class TaskService {
       attributions: new Map(),
       originEvents: new Map(),
       stopLines: new Map(),
+      startGoes: new Map(),
       raisedOn: new Map(),
       lastReports: new Map(),
       restarts: new Map(),

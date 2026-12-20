@@ -311,7 +311,11 @@ export class NextMove {
    * link or a put-off until it closes - directly, or through open work that
    * is begun itself. Work the captain stopped is no reason, and a task that
    * delivers an answer is not building work and ends the walk, so ideas
-   * filed for later stay exempt. The part and its parents are already known
+   * filed for later stay exempt. A part whose first start already had a go
+   * (`TaskStarts.hadGo`) is begun before any walk, whatever its parents'
+   * state: a start that failed and went back on request is not an idea for
+   * later because the plan it came from closed (INF-16076, part
+   * failed-start-nets). The part and its parents are already known
    * not stopped and cached for the pass, so a part beside them costs one
    * stop read a pass, and a done part, which no stop can hold, is read as
    * one earliest start.
@@ -322,6 +326,8 @@ export class NextMove {
     seen: Set<string>,
   ): { begun: NextMoveBegun; at: number } | undefined {
     const tasks = this.host.tasks;
+    const go = tasks.starts.goAt(record.id);
+    if (go !== undefined) return { begun: { why: "started" }, at: go };
     const waited = (node: TaskRecord): { begun: NextMoveBegun; at: number } | undefined => {
       // A blocks link from this level, or a put-off of the captain's until
       // it closes, which begins its wait only when it was kept.

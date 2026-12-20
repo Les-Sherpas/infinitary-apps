@@ -26,6 +26,14 @@ import type { TaskServiceOptions } from "./taskService";
 import { compactTimeline } from "./timelineCompaction";
 
 /**
+ * The ref every go carries, so one indexed read finds it: the captain's
+ * queue's line, a requested start's line when it ended short of its claim,
+ * the start as is, and a claim's starting line, since a claim follows only
+ * a go (`TaskStarts.recordGo`).
+ */
+export const START_GO_REF = "start-go";
+
+/**
  * Who invalidated the presentation (`TaskService.invalidatePresentation`):
  * a computer's declared runs as the home reads them, this computer's own
  * heavy-run line, the card stack, or the projects the board names. The
@@ -177,6 +185,8 @@ export class TaskWriter {
         originEvents: Map<string, TaskEvent[]>;
         /** Each task's latest stop line, or none (`latestStopLine`). */
         stopLines: Map<string, TaskEvent | undefined>;
+        /** When each task's first start go was written, or none (`startGoAt`). */
+        startGoes: Map<string, number | undefined>;
         /** The task each card was raised on (`cardRaisedOn`). */
         raisedOn: Map<string, string | undefined>;
         /** Each task's last report time (`lastReportAt`), undefined for none. */
@@ -225,6 +235,18 @@ export class TaskWriter {
     const line = this.events.latestStopLine(id);
     lines?.set(id, line);
     return line;
+  }
+
+  /**
+   * When the task's first start go was written (`TaskStarts.recordGo`), if
+   * one was, read once a projection.
+   */
+  startGoAt(id: string): number | undefined {
+    const goes = this.projection?.startGoes;
+    if (goes?.has(id)) return goes.get(id);
+    const at = this.events.latestAtForRefEach([id], START_GO_REF).get(id);
+    goes?.set(id, at);
+    return at;
   }
 
   /** The task a card was raised on, if any, read once per synchronous projection. */
