@@ -54,7 +54,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
-import { withAskAttribution } from "./askAttribution";
+import { type HeldSources, withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
   cancelWhyRefusal,
@@ -102,6 +102,8 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
   unreadSteers(): readonly string[];
   /** Why an action naming no source is refused: a message of the captain's held beside another source. */
   besideSources(): string | undefined;
+  /** The captain's messages the running turn holds and the other sources it read, for an unknown origin's refusal. */
+  heldSources(): HeldSources;
   /** The app's catalog dispatch, once the window has bound it. */
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
@@ -1126,6 +1128,7 @@ export function buildFirstmateTools(
       (id) => host.options.supervisor.askEnding.nameRefusal(id),
       () => host.unreadSteers(),
       () => host.besideSources(),
+      () => host.heldSources(),
     );
     return {
       ...attributed,
