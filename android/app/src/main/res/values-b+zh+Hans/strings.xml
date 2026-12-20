@@ -4794,9 +4794,13 @@
     <string name="recordCareCareful">谨慎</string>
     <string name="recordCareDefault">默认</string>
     <string name="recordCareQuick">快速</string>
+    <string name="recordClosedBeforeStart">你在这个任务开始前关闭了它。</string>
     <string name="recordComparedComputers">开始时比较过的电脑</string>
     <string name="recordContinue">继续</string>
+    <string name="recordCreated">创建了任务“%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
+    <string name="recordCrewmateReplied">船员在“%1$s”下回复：%2$s</string>
+    <string name="recordCrewmateRepliedUntitled">船员在一张卡片下回复：%1$s</string>
     <string name="recordDeliveryBatched">批量拉取请求</string>
     <string name="recordDeliveryLocalMerge">本地合并</string>
     <string name="recordDeliveryPullRequest">拉取请求</string>
@@ -4815,10 +4819,17 @@
     <string name="recordFactResult">成果</string>
     <string name="recordFactRunsOn">运行于</string>
     <string name="recordFactTags">标签</string>
+    <string name="recordFirstmateReplied">大副在“%1$s”下回复：%2$s</string>
+    <string name="recordFirstmateRepliedUntitled">大副在一张卡片下回复：%1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="other">还有 %1$s 项</item>
     </plurals>
+    <string name="recordFromCommand">%2$s（来自 %1$s）</string>
+    <string name="recordFromCommandStop">%2$s（来自 %1$s）</string>
+    <string name="recordFromPanel">%2$s（来自 %1$s 面板）</string>
     <string name="recordFromTask">来自 %1$s</string>
+    <string name="recordFromVoice">%2$s（%1$s）</string>
+    <string name="recordFromVoiceStop">%2$s（%1$s）</string>
     <string name="recordGoCaptain">你按下开始，准许它开始</string>
     <string name="recordGoFirstmate">你的大副准许它开始</string>
     <string name="recordGoQueued">你把它放入队列，等待结束后即准许开始</string>
@@ -4846,6 +4857,7 @@
     <string name="recordLabelMore">更多</string>
     <string name="recordLandsCare">把关：%1$s</string>
     <string name="recordLandsMerged">已合并</string>
+    <string name="recordMergedPullRequest">已合并拉取请求 %1$s。</string>
     <string name="recordMergingAsksFirst">先询问</string>
     <string name="recordMergingOnItsOwn">自动合并</string>
     <string name="recordModeDirectPr">以拉取请求交付</string>
@@ -4882,7 +4894,11 @@
     <string name="recordMoveCancelling">正在取消移动：%1$s 确认后，它留在 %1$s。在此之前，发给它的消息会等待。</string>
     <string name="recordMoveKeepsWorking">在此之前，它会继续工作。</string>
     <string name="recordMoveMessagesWait">发给它的消息会等到它在那里打开后再送达。</string>
+    <string name="recordMovedAfterSafeguards">%1$s 的安全机制拦下了一条回复，已从 %1$s 换到 %2$s。</string>
+    <string name="recordMovedFromTo">已从 %1$s 换到 %2$s。</string>
+    <string name="recordMovedTo">已换到 %1$s。</string>
     <string name="recordOpenKeptEvidence">打开保存的证据</string>
+    <string name="recordOpenedPullRequest">已打开拉取请求 %1$s。</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="other">%1$s 个已关闭的部分</item>
     </plurals>
@@ -4929,7 +4945,12 @@
     <string name="recordPolicyParentTask">上级任务</string>
     <string name="recordPolicyProject">项目设置</string>
     <string name="recordPolicyThisTask">本任务</string>
+    <string name="recordPushedBranch">已推送分支 %1$s。</string>
     <string name="recordRecordedDetails">记录的详情</string>
+    <string name="recordReplied">你在“%1$s”下回复：%2$s</string>
+    <string name="recordRepliedNoWords">你在“%1$s”下回复了。</string>
+    <string name="recordRepliedNoWordsUntitled">你在一张卡片下回复了。</string>
+    <string name="recordRepliedUntitled">你在一张卡片下回复：%1$s</string>
     <string name="recordReviewCarried">此任务沿用 %2$s 在 %1$s 通过的审查：同一个提交。</string>
     <string name="recordReviewCarriedProof">此任务沿用 %2$s 在 %1$s 通过的审查，以及当时接受的证明：同一个提交。</string>
     <string name="recordReviewPassedIn">已在 %1$s 中通过</string>
@@ -4943,6 +4964,10 @@
     <string name="recordSourceGone">这个历史来源已不可用。</string>
     <string name="recordStart">开始</string>
     <string name="recordStartAgain">重新开始</string>
+    <string name="recordStarted">%1$s 已开始。</string>
+    <string name="recordStartedCrewmate">一位船员已开始。</string>
+    <string name="recordStartedCrewmateOn">一位船员已使用 %1$s 开始。</string>
+    <string name="recordStartedOn">%2$s 已使用 %1$s 开始。</string>
     <string name="recordStarting">正在开始</string>
     <string name="recordSwitchKeep">保留 %1$s</string>
     <string name="recordSwitchNow">立即切换</string>
@@ -4951,6 +4976,8 @@
     <string name="recordTagsEdit">编辑标签</string>
     <string name="recordTagsFailed">无法保存你对标签的更改。</string>
     <string name="recordTagsNone">没有标签</string>
+    <string name="recordToldCrewmate">你告诉船员：%1$s</string>
+    <string name="recordToldCrewmateSomething">你对船员说了些什么。</string>
     <string name="recordTryAgain">重试</string>
     <string name="recordUndated">无日期 · %1$s</string>
     <string name="recordUnreadable">无法读取此记录。</string>
@@ -8639,6 +8666,7 @@
     <string name="timelineActorFirstmate">由大副记录</string>
     <string name="timelineActorUnknown">作者未知</string>
     <string name="timelineBriefRevised">任务说明已修订。</string>
+    <string name="timelineCardChoiceRecommended">%1$s（推荐）</string>
     <string name="timelineCardEffectCompleted">其效果已完成</string>
     <string name="timelineCardEffectFailed">其效果失败</string>
     <string name="timelineCardEffectQueued">其效果正在排队</string>

@@ -117468,6 +117468,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Quick`;
   }
+  function recordClosedBeforeStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلقت هذه المهمة قبل أن تبدأ.`;
+      case "de":
+        return `Du hast diese Aufgabe geschlossen, bevor sie gestartet ist.`;
+      case "es":
+        return `Cerraste esta tarea antes de que se iniciara.`;
+      case "fr":
+        return `Vous avez fermé cette tâche avant son démarrage.`;
+      case "ja":
+        return `開始前にこのタスクを閉じました。`;
+      case "ko":
+        return `시작하기 전에 이 작업을 닫았어요.`;
+      case "pl":
+        return `Zadanie zamknięte przez ciebie przed uruchomieniem.`;
+      case "pt-BR":
+        return `Você fechou esta tarefa antes de ela começar.`;
+      case "ru":
+        return `Вы закрыли эту задачу до её запуска.`;
+      case "vi":
+        return `Bạn đã đóng tác vụ này trước khi nó bắt đầu.`;
+      case "zh-Hans":
+        return `你在这个任务开始前关闭了它。`;
+      case "zh-Hant":
+        return `你在這項任務開始前關閉了它。`;
+      case "en-XA":
+        return `[Ýöû çļöšéð ţĥîš ţášķ ƀéƒöŕé îţ šţáŕţéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You closed this task before it started.‬`;
+    }
+    return `You closed this task before it started.`;
+  }
   function recordComparedComputers() {
     switch (currentLanguage()) {
       case "ar":
@@ -117534,6 +117567,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continue`;
   }
+  function recordCreated(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت المهمة «${title}»`;
+      case "de":
+        return `Aufgabe „${title}“ angelegt`;
+      case "es":
+        return `Tarea creada: «${title}»`;
+      case "fr":
+        return `Tâche créée : « ${title} »`;
+      case "ja":
+        return `タスク「${title}」を作成しました`;
+      case "ko":
+        return `"${title}" 작업을 만들었어요`;
+      case "pl":
+        return `Utworzono zadanie „${title}”`;
+      case "pt-BR":
+        return `Tarefa criada: “${title}”`;
+      case "ru":
+        return `Создана задача «${title}»`;
+      case "vi":
+        return `Đã tạo tác vụ “${title}”`;
+      case "zh-Hans":
+        return `创建了任务“${title}”`;
+      case "zh-Hant":
+        return `建立了任務「${title}」`;
+      case "en-XA":
+        return `[çŕéáţéð "${title}" ~~~~]`;
+      case "ar-XB":
+        return `‮created "‬${title}‮"‬`;
+    }
+    return `created "${title}"`;
+  }
   function recordCrewmateOnModel(input2) {
     const crewmate = input2.crewmate;
     const model = input2.model;
@@ -117568,6 +117635,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${crewmate}‮ on ‬${model}`;
     }
     return `${crewmate} on ${model}`;
+  }
+  function recordCrewmateReplied(input2) {
+    const title = input2.title;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ فرد الطاقم في «${title}»: ${words2}`;
+      case "de":
+        return `Das Crewmitglied hat unter „${title}“ geantwortet: ${words2}`;
+      case "es":
+        return `El tripulante respondió en «${title}»: ${words2}`;
+      case "fr":
+        return `L’équipier a répondu sous « ${title} » : ${words2}`;
+      case "ja":
+        return `乗組員が「${title}」で返信しました：${words2}`;
+      case "ko":
+        return `선원이 "${title}"에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Odpowiedź członka załogi na karcie „${title}”: ${words2}`;
+      case "pt-BR":
+        return `O tripulante respondeu em “${title}”: ${words2}`;
+      case "ru":
+        return `Член экипажа ответил в карточке «${title}»: ${words2}`;
+      case "vi":
+        return `Thủy thủ đã trả lời trên “${title}”: ${words2}`;
+      case "zh-Hans":
+        return `船员在“${title}”下回复：${words2}`;
+      case "zh-Hant":
+        return `船員在「${title}」下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate replied under "‬${title}‮": ‬${words2}`;
+    }
+    return `The crewmate replied under "${title}": ${words2}`;
+  }
+  function recordCrewmateRepliedUntitled(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ فرد الطاقم في بطاقة: ${words2}`;
+      case "de":
+        return `Das Crewmitglied hat unter einer Karte geantwortet: ${words2}`;
+      case "es":
+        return `El tripulante respondió en una tarjeta: ${words2}`;
+      case "fr":
+        return `L’équipier a répondu sous une carte : ${words2}`;
+      case "ja":
+        return `乗組員がカードで返信しました：${words2}`;
+      case "ko":
+        return `선원이 카드에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Odpowiedź członka załogi na karcie: ${words2}`;
+      case "pt-BR":
+        return `O tripulante respondeu em um cartão: ${words2}`;
+      case "ru":
+        return `Член экипажа ответил в карточке: ${words2}`;
+      case "vi":
+        return `Thủy thủ đã trả lời trên một thẻ: ${words2}`;
+      case "zh-Hans":
+        return `船员在一张卡片下回复：${words2}`;
+      case "zh-Hant":
+        return `船員在一張卡片下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate replied under a card: ‬${words2}`;
+    }
+    return `The crewmate replied under a card: ${words2}`;
   }
   function recordDeliveryBatched() {
     switch (currentLanguage()) {
@@ -118163,6 +118299,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tags`;
   }
+  function recordFirstmateReplied(input2) {
+    const title = input2.title;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ نائب القبطان في «${title}»: ${words2}`;
+      case "de":
+        return `Der erste Offizier hat unter „${title}“ geantwortet: ${words2}`;
+      case "es":
+        return `El primer oficial respondió en «${title}»: ${words2}`;
+      case "fr":
+        return `Le second a répondu sous « ${title} » : ${words2}`;
+      case "ja":
+        return `一等航海士が「${title}」で返信しました：${words2}`;
+      case "ko":
+        return `일등항해사가 "${title}"에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Odpowiedź pierwszego oficera na karcie „${title}”: ${words2}`;
+      case "pt-BR":
+        return `O imediato respondeu em “${title}”: ${words2}`;
+      case "ru":
+        return `Старпом ответил в карточке «${title}»: ${words2}`;
+      case "vi":
+        return `Thuyền phó đã trả lời trên “${title}”: ${words2}`;
+      case "zh-Hans":
+        return `大副在“${title}”下回复：${words2}`;
+      case "zh-Hant":
+        return `大副在「${title}」下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate replied under "‬${title}‮": ‬${words2}`;
+    }
+    return `The first mate replied under "${title}": ${words2}`;
+  }
+  function recordFirstmateRepliedUntitled(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ نائب القبطان في بطاقة: ${words2}`;
+      case "de":
+        return `Der erste Offizier hat unter einer Karte geantwortet: ${words2}`;
+      case "es":
+        return `El primer oficial respondió en una tarjeta: ${words2}`;
+      case "fr":
+        return `Le second a répondu sous une carte : ${words2}`;
+      case "ja":
+        return `一等航海士がカードで返信しました：${words2}`;
+      case "ko":
+        return `일등항해사가 카드에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Odpowiedź pierwszego oficera na karcie: ${words2}`;
+      case "pt-BR":
+        return `O imediato respondeu em um cartão: ${words2}`;
+      case "ru":
+        return `Старпом ответил в карточке: ${words2}`;
+      case "vi":
+        return `Thuyền phó đã trả lời trên một thẻ: ${words2}`;
+      case "zh-Hans":
+        return `大副在一张卡片下回复：${words2}`;
+      case "zh-Hant":
+        return `大副在一張卡片下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate replied under a card: ‬${words2}`;
+    }
+    return `The first mate replied under a card: ${words2}`;
+  }
   function recordFoldedMore(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -118284,6 +118489,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} more`;
     }
   }
+  function recordFromCommand(input2) {
+    const command = input2.command;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2} عبر ${command}.`;
+      case "de":
+        return `${words2} Über ${command}.`;
+      case "es":
+        return `${words2} Desde ${command}.`;
+      case "fr":
+        return `${words2} Depuis ${command}.`;
+      case "ja":
+        return `${words2}（${command} から）`;
+      case "ko":
+        return `${words2} (${command}에서)`;
+      case "pl":
+        return `${words2} Przez polecenie ${command}.`;
+      case "pt-BR":
+        return `${words2} Pelo ${command}.`;
+      case "ru":
+        return `${words2} Через команду ${command}.`;
+      case "vi":
+        return `${words2} Từ ${command}.`;
+      case "zh-Hans":
+        return `${words2}（来自 ${command}）`;
+      case "zh-Hant":
+        return `${words2}（來自 ${command}）`;
+      case "en-XA":
+        return `[${words2} Ƒŕöɱ ${command}. ~~~]`;
+      case "ar-XB":
+        return `${words2}‮ From ‬${command}‮.‬`;
+    }
+    return `${words2} From ${command}.`;
+  }
+  function recordFromCommandStop(input2) {
+    const command = input2.command;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2}. عبر ${command}.`;
+      case "de":
+        return `${words2}. Über ${command}.`;
+      case "es":
+        return `${words2}. Desde ${command}.`;
+      case "fr":
+        return `${words2}. Depuis ${command}.`;
+      case "ja":
+        return `${words2}（${command} から）`;
+      case "ko":
+        return `${words2}. (${command}에서)`;
+      case "pl":
+        return `${words2}. Przez polecenie ${command}.`;
+      case "pt-BR":
+        return `${words2}. Pelo ${command}.`;
+      case "ru":
+        return `${words2}. Через команду ${command}.`;
+      case "vi":
+        return `${words2}. Từ ${command}.`;
+      case "zh-Hans":
+        return `${words2}（来自 ${command}）`;
+      case "zh-Hant":
+        return `${words2}（來自 ${command}）`;
+      case "en-XA":
+        return `[${words2}. Ƒŕöɱ ${command}. ~~~]`;
+      case "ar-XB":
+        return `${words2}‮. From ‬${command}‮.‬`;
+    }
+    return `${words2}. From ${command}.`;
+  }
+  function recordFromPanel(input2) {
+    const panel = input2.panel;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2} من لوحة ${panel}.`;
+      case "de":
+        return `${words2} Aus dem Panel ${panel}.`;
+      case "es":
+        return `${words2} Desde el panel ${panel}.`;
+      case "fr":
+        return `${words2} Depuis le panneau ${panel}.`;
+      case "ja":
+        return `${words2}（${panel} パネルから）`;
+      case "ko":
+        return `${words2} (${panel} 패널에서)`;
+      case "pl":
+        return `${words2} Z panelu ${panel}.`;
+      case "pt-BR":
+        return `${words2} Pelo painel ${panel}.`;
+      case "ru":
+        return `${words2} С панели ${panel}.`;
+      case "vi":
+        return `${words2} Từ bảng ${panel}.`;
+      case "zh-Hans":
+        return `${words2}（来自 ${panel} 面板）`;
+      case "zh-Hant":
+        return `${words2}（來自 ${panel} 面板）`;
+      case "en-XA":
+        return `[${words2} Ƒŕöɱ ţĥé ${panel} þáñéļ. ~~~~~~]`;
+      case "ar-XB":
+        return `${words2}‮ From the ‬${panel}‮ panel.‬`;
+    }
+    return `${words2} From the ${panel} panel.`;
+  }
   function recordFromTask(input2) {
     const key = input2.key;
     switch (currentLanguage()) {
@@ -118317,6 +118627,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮from ‬${key}`;
     }
     return `from ${key}`;
+  }
+  function recordFromVoice(input2) {
+    const spoken = input2.spoken;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2} ${spoken}.`;
+      case "de":
+        return `${words2} ${spoken}.`;
+      case "es":
+        return `${words2} ${spoken}.`;
+      case "fr":
+        return `${words2} ${spoken}.`;
+      case "ja":
+        return `${words2}（${spoken}）`;
+      case "ko":
+        return `${words2} (${spoken})`;
+      case "pl":
+        return `${words2} ${spoken}.`;
+      case "pt-BR":
+        return `${words2} ${spoken}.`;
+      case "ru":
+        return `${words2} ${spoken}.`;
+      case "vi":
+        return `${words2} ${spoken}.`;
+      case "zh-Hans":
+        return `${words2}（${spoken}）`;
+      case "zh-Hant":
+        return `${words2}（${spoken}）`;
+      case "en-XA":
+        return `[${words2} ${spoken}. ~]`;
+      case "ar-XB":
+        return `${words2}‮ ‬${spoken}‮.‬`;
+    }
+    return `${words2} ${spoken}.`;
+  }
+  function recordFromVoiceStop(input2) {
+    const spoken = input2.spoken;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2}. ${spoken}.`;
+      case "de":
+        return `${words2}. ${spoken}.`;
+      case "es":
+        return `${words2}. ${spoken}.`;
+      case "fr":
+        return `${words2}. ${spoken}.`;
+      case "ja":
+        return `${words2}（${spoken}）`;
+      case "ko":
+        return `${words2}. (${spoken})`;
+      case "pl":
+        return `${words2}. ${spoken}.`;
+      case "pt-BR":
+        return `${words2}. ${spoken}.`;
+      case "ru":
+        return `${words2}. ${spoken}.`;
+      case "vi":
+        return `${words2}. ${spoken}.`;
+      case "zh-Hans":
+        return `${words2}（${spoken}）`;
+      case "zh-Hant":
+        return `${words2}（${spoken}）`;
+      case "en-XA":
+        return `[${words2}. ${spoken}. ~]`;
+      case "ar-XB":
+        return `${words2}‮. ‬${spoken}‮.‬`;
+    }
+    return `${words2}. ${spoken}.`;
   }
   function recordGoCaptain() {
     switch (currentLanguage()) {
@@ -119274,6 +119654,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮merged‬`;
     }
     return `merged`;
+  }
+  function recordMergedPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب ${change}.`;
+      case "de":
+        return `Pull Request ${change} zusammengeführt.`;
+      case "es":
+        return `Solicitud de incorporación de cambios ${change} fusionada.`;
+      case "fr":
+        return `Demande de tirage ${change} fusionnée.`;
+      case "ja":
+        return `プルリクエスト ${change} をマージしました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}을(를) 병합했어요.`;
+      case "pl":
+        return `Scalono pull request ${change}.`;
+      case "pt-BR":
+        return `Solicitação de pull ${change} mesclada.`;
+      case "ru":
+        return `Пул-реквест ${change} слит.`;
+      case "vi":
+        return `Đã gộp pull request ${change}.`;
+      case "zh-Hans":
+        return `已合并拉取请求 ${change}。`;
+      case "zh-Hant":
+        return `已合併 pull request ${change}。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð þûļļ ŕéǫûéšţ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged pull request ‬${change}‮.‬`;
+    }
+    return `Merged pull request ${change}.`;
   }
   function recordMergingAsksFirst() {
     switch (currentLanguage()) {
@@ -120494,6 +120908,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Messages to it wait until it is open there.`;
   }
+  function recordMovedAfterSafeguards(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل من ${from} إلى ${to} بعد أن أوقفت ضوابط الأمان في ${from} ردًا.`;
+      case "de":
+        return `Von ${from} zu ${to} gewechselt, nachdem die Schutzmechanismen von ${from} eine Antwort gestoppt hatten.`;
+      case "es":
+        return `Cambio de ${from} a ${to} después de que las salvaguardas de ${from} detuvieran una respuesta.`;
+      case "fr":
+        return `Passage de ${from} à ${to} après que les garde-fous de ${from} ont arrêté une réponse.`;
+      case "ja":
+        return `${from} の安全機能が返信を止めたため、${from} から ${to} に切り替えました。`;
+      case "ko":
+        return `${from}의 안전장치가 답장을 막아 ${from}에서 ${to}(으)로 바꿨어요.`;
+      case "pl":
+        return `Zmiana z modelu ${from} na model ${to}, bo zabezpieczenia modelu ${from} zatrzymały odpowiedź.`;
+      case "pt-BR":
+        return `Mudou de ${from} para ${to} depois que as salvaguardas de ${from} interromperam uma resposta.`;
+      case "ru":
+        return `Переход с модели ${from} на модель ${to}: защитные механизмы модели ${from} остановили ответ.`;
+      case "vi":
+        return `Đã chuyển từ ${from} sang ${to} sau khi cơ chế bảo vệ của ${from} chặn một câu trả lời.`;
+      case "zh-Hans":
+        return `${from} 的安全机制拦下了一条回复，已从 ${from} 换到 ${to}。`;
+      case "zh-Hant":
+        return `${from} 的安全機制擋下了一則回覆，已從 ${from} 換到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéð ƒŕöɱ ${from} ţö ${to} áƒţéŕ ${from}'š šáƒéĝûáŕðš šţöþþéð á ŕéþļý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved from ‬${from}‮ to ‬${to}‮ after ‬${from}‮'s safeguards stopped a reply.‬`;
+    }
+    return `Moved from ${from} to ${to} after ${from}'s safeguards stopped a reply.`;
+  }
+  function recordMovedFromTo(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل من ${from} إلى ${to}.`;
+      case "de":
+        return `Von ${from} zu ${to} gewechselt.`;
+      case "es":
+        return `Cambio de ${from} a ${to}.`;
+      case "fr":
+        return `Passage de ${from} à ${to}.`;
+      case "ja":
+        return `${from} から ${to} に切り替えました。`;
+      case "ko":
+        return `${from}에서 ${to}(으)로 바꿨어요.`;
+      case "pl":
+        return `Zmiana z modelu ${from} na model ${to}.`;
+      case "pt-BR":
+        return `Mudou de ${from} para ${to}.`;
+      case "ru":
+        return `Переход с модели ${from} на модель ${to}.`;
+      case "vi":
+        return `Đã chuyển từ ${from} sang ${to}.`;
+      case "zh-Hans":
+        return `已从 ${from} 换到 ${to}。`;
+      case "zh-Hant":
+        return `已從 ${from} 換到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéð ƒŕöɱ ${from} ţö ${to}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved from ‬${from}‮ to ‬${to}‮.‬`;
+    }
+    return `Moved from ${from} to ${to}.`;
+  }
+  function recordMovedTo(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل إلى ${to}.`;
+      case "de":
+        return `Zu ${to} gewechselt.`;
+      case "es":
+        return `Cambio a ${to}.`;
+      case "fr":
+        return `Passage à ${to}.`;
+      case "ja":
+        return `${to} に切り替えました。`;
+      case "ko":
+        return `${to}(으)로 바꿨어요.`;
+      case "pl":
+        return `Zmiana na model ${to}.`;
+      case "pt-BR":
+        return `Mudou para ${to}.`;
+      case "ru":
+        return `Переход на модель ${to}.`;
+      case "vi":
+        return `Đã chuyển sang ${to}.`;
+      case "zh-Hans":
+        return `已换到 ${to}。`;
+      case "zh-Hant":
+        return `已換到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéð ţö ${to}. ~~~~]`;
+      case "ar-XB":
+        return `‮Moved to ‬${to}‮.‬`;
+    }
+    return `Moved to ${to}.`;
+  }
   function recordOpenKeptEvidence() {
     switch (currentLanguage()) {
       case "ar":
@@ -120526,6 +121044,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Open kept evidence‬`;
     }
     return `Open kept evidence`;
+  }
+  function recordOpenedPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فُتح طلب السحب ${change}.`;
+      case "de":
+        return `Pull Request ${change} geöffnet.`;
+      case "es":
+        return `Solicitud de incorporación de cambios ${change} abierta.`;
+      case "fr":
+        return `Demande de tirage ${change} ouverte.`;
+      case "ja":
+        return `プルリクエスト ${change} を開きました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}을(를) 열었어요.`;
+      case "pl":
+        return `Otwarto pull request ${change}.`;
+      case "pt-BR":
+        return `Solicitação de pull ${change} aberta.`;
+      case "ru":
+        return `Открыт пул-реквест ${change}.`;
+      case "vi":
+        return `Đã mở pull request ${change}.`;
+      case "zh-Hans":
+        return `已打开拉取请求 ${change}。`;
+      case "zh-Hant":
+        return `已開啟 pull request ${change}。`;
+      case "en-XA":
+        return `[Öþéñéð þûļļ ŕéǫûéšţ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Opened pull request ‬${change}‮.‬`;
+    }
+    return `Opened pull request ${change}.`;
   }
   function recordPartsClosedFold(input2) {
     const count = formatNumber(input2.count);
@@ -122259,6 +122811,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task`;
   }
+  function recordPushedBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُفع الفرع ${change}.`;
+      case "de":
+        return `Branch ${change} gepusht.`;
+      case "es":
+        return `Rama ${change} enviada.`;
+      case "fr":
+        return `Branche ${change} poussée.`;
+      case "ja":
+        return `ブランチ ${change} をプッシュしました。`;
+      case "ko":
+        return `분기 ${change}을(를) 푸시했어요.`;
+      case "pl":
+        return `Wypchnięto gałąź ${change}.`;
+      case "pt-BR":
+        return `Branch ${change} enviado.`;
+      case "ru":
+        return `Отправлена ветка ${change}.`;
+      case "vi":
+        return `Đã đẩy nhánh ${change}.`;
+      case "zh-Hans":
+        return `已推送分支 ${change}。`;
+      case "zh-Hant":
+        return `已推送分支 ${change}。`;
+      case "en-XA":
+        return `[Þûšĥéð ţĥé ƀŕáñçĥ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pushed the branch ‬${change}‮.‬`;
+    }
+    return `Pushed the branch ${change}.`;
+  }
   function recordRecordedDetails() {
     switch (currentLanguage()) {
       case "ar":
@@ -122291,6 +122877,142 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Recorded details‬`;
     }
     return `Recorded details`;
+  }
+  function recordReplied(input2) {
+    const title = input2.title;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رددت في «${title}»: ${words2}`;
+      case "de":
+        return `Du hast unter „${title}“ geantwortet: ${words2}`;
+      case "es":
+        return `Respondiste en «${title}»: ${words2}`;
+      case "fr":
+        return `Vous avez répondu sous « ${title} » : ${words2}`;
+      case "ja":
+        return `「${title}」で返信しました：${words2}`;
+      case "ko":
+        return `"${title}"에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Twoja odpowiedź na karcie „${title}”: ${words2}`;
+      case "pt-BR":
+        return `Você respondeu em “${title}”: ${words2}`;
+      case "ru":
+        return `Вы ответили в карточке «${title}»: ${words2}`;
+      case "vi":
+        return `Bạn đã trả lời trên “${title}”: ${words2}`;
+      case "zh-Hans":
+        return `你在“${title}”下回复：${words2}`;
+      case "zh-Hant":
+        return `你在「${title}」下回覆：${words2}`;
+      case "en-XA":
+        return `[Ýöû ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You replied under "‬${title}‮": ‬${words2}`;
+    }
+    return `You replied under "${title}": ${words2}`;
+  }
+  function recordRepliedNoWords(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رددت في «${title}».`;
+      case "de":
+        return `Du hast unter „${title}“ geantwortet.`;
+      case "es":
+        return `Respondiste en «${title}».`;
+      case "fr":
+        return `Vous avez répondu sous « ${title} ».`;
+      case "ja":
+        return `「${title}」で返信しました。`;
+      case "ko":
+        return `"${title}"에서 답장했어요.`;
+      case "pl":
+        return `Twoja odpowiedź na karcie „${title}”.`;
+      case "pt-BR":
+        return `Você respondeu em “${title}”.`;
+      case "ru":
+        return `Вы ответили в карточке «${title}».`;
+      case "vi":
+        return `Bạn đã trả lời trên “${title}”.`;
+      case "zh-Hans":
+        return `你在“${title}”下回复了。`;
+      case "zh-Hant":
+        return `你在「${title}」下回覆了。`;
+      case "en-XA":
+        return `[Ýöû ŕéþļîéð ûñðéŕ "${title}". ~~~~~~~]`;
+      case "ar-XB":
+        return `‮You replied under "‬${title}‮".‬`;
+    }
+    return `You replied under "${title}".`;
+  }
+  function recordRepliedNoWordsUntitled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رددت في بطاقة.`;
+      case "de":
+        return `Du hast unter einer Karte geantwortet.`;
+      case "es":
+        return `Respondiste en una tarjeta.`;
+      case "fr":
+        return `Vous avez répondu sous une carte.`;
+      case "ja":
+        return `カードで返信しました。`;
+      case "ko":
+        return `카드에서 답장했어요.`;
+      case "pl":
+        return `Twoja odpowiedź na karcie.`;
+      case "pt-BR":
+        return `Você respondeu em um cartão.`;
+      case "ru":
+        return `Вы ответили в карточке.`;
+      case "vi":
+        return `Bạn đã trả lời trên một thẻ.`;
+      case "zh-Hans":
+        return `你在一张卡片下回复了。`;
+      case "zh-Hant":
+        return `你在一張卡片下回覆了。`;
+      case "en-XA":
+        return `[Ýöû ŕéþļîéð ûñðéŕ á çáŕð. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You replied under a card.‬`;
+    }
+    return `You replied under a card.`;
+  }
+  function recordRepliedUntitled(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رددت في بطاقة: ${words2}`;
+      case "de":
+        return `Du hast unter einer Karte geantwortet: ${words2}`;
+      case "es":
+        return `Respondiste en una tarjeta: ${words2}`;
+      case "fr":
+        return `Vous avez répondu sous une carte : ${words2}`;
+      case "ja":
+        return `カードで返信しました：${words2}`;
+      case "ko":
+        return `카드에서 답장했어요: ${words2}`;
+      case "pl":
+        return `Twoja odpowiedź na karcie: ${words2}`;
+      case "pt-BR":
+        return `Você respondeu em um cartão: ${words2}`;
+      case "ru":
+        return `Вы ответили в карточке: ${words2}`;
+      case "vi":
+        return `Bạn đã trả lời trên một thẻ: ${words2}`;
+      case "zh-Hans":
+        return `你在一张卡片下回复：${words2}`;
+      case "zh-Hant":
+        return `你在一張卡片下回覆：${words2}`;
+      case "en-XA":
+        return `[Ýöû ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You replied under a card: ‬${words2}`;
+    }
+    return `You replied under a card: ${words2}`;
   }
   function recordReviewCarried(input2) {
     const head2 = input2.head;
@@ -122749,6 +123471,142 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start again`;
   }
+  function recordStarted(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ ${who}.`;
+      case "de":
+        return `${who} hat gestartet.`;
+      case "es":
+        return `${who} empezó.`;
+      case "fr":
+        return `${who} a démarré.`;
+      case "ja":
+        return `${who} が開始しました。`;
+      case "ko":
+        return `${who}이(가) 시작했어요.`;
+      case "pl":
+        return `${who} rozpoczął pracę.`;
+      case "pt-BR":
+        return `${who} começou.`;
+      case "ru":
+        return `${who} начал работу.`;
+      case "vi":
+        return `${who} đã bắt đầu.`;
+      case "zh-Hans":
+        return `${who} 已开始。`;
+      case "zh-Hant":
+        return `${who} 已開始。`;
+      case "en-XA":
+        return `[${who} šţáŕţéð. ~~~]`;
+      case "ar-XB":
+        return `${who}‮ started.‬`;
+    }
+    return `${who} started.`;
+  }
+  function recordStartedCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ فرد من الطاقم.`;
+      case "de":
+        return `Ein Crewmitglied hat gestartet.`;
+      case "es":
+        return `Un tripulante empezó.`;
+      case "fr":
+        return `Un équipier a démarré.`;
+      case "ja":
+        return `乗組員が開始しました。`;
+      case "ko":
+        return `선원이 시작했어요.`;
+      case "pl":
+        return `Członek załogi rozpoczął pracę.`;
+      case "pt-BR":
+        return `Um tripulante começou.`;
+      case "ru":
+        return `Член экипажа начал работу.`;
+      case "vi":
+        return `Một thủy thủ đã bắt đầu.`;
+      case "zh-Hans":
+        return `一位船员已开始。`;
+      case "zh-Hant":
+        return `一位船員已開始。`;
+      case "en-XA":
+        return `[Å çŕéŵɱáţé šţáŕţéð. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A crewmate started.‬`;
+    }
+    return `A crewmate started.`;
+  }
+  function recordStartedCrewmateOn(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ فرد من الطاقم باستخدام ${model}.`;
+      case "de":
+        return `Ein Crewmitglied hat mit ${model} gestartet.`;
+      case "es":
+        return `Un tripulante empezó con ${model}.`;
+      case "fr":
+        return `Un équipier a démarré avec ${model}.`;
+      case "ja":
+        return `乗組員が ${model} で開始しました。`;
+      case "ko":
+        return `선원이 ${model}(으)로 시작했어요.`;
+      case "pl":
+        return `Członek załogi rozpoczął pracę na modelu ${model}.`;
+      case "pt-BR":
+        return `Um tripulante começou com ${model}.`;
+      case "ru":
+        return `Член экипажа начал работу на модели ${model}.`;
+      case "vi":
+        return `Một thủy thủ đã bắt đầu trên ${model}.`;
+      case "zh-Hans":
+        return `一位船员已使用 ${model} 开始。`;
+      case "zh-Hant":
+        return `一位船員已使用 ${model} 開始。`;
+      case "en-XA":
+        return `[Å çŕéŵɱáţé šţáŕţéð öñ ${model}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A crewmate started on ‬${model}‮.‬`;
+    }
+    return `A crewmate started on ${model}.`;
+  }
+  function recordStartedOn(input2) {
+    const model = input2.model;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ ${who} باستخدام ${model}.`;
+      case "de":
+        return `${who} hat mit ${model} gestartet.`;
+      case "es":
+        return `${who} empezó con ${model}.`;
+      case "fr":
+        return `${who} a démarré avec ${model}.`;
+      case "ja":
+        return `${who} が ${model} で開始しました。`;
+      case "ko":
+        return `${who}이(가) ${model}(으)로 시작했어요.`;
+      case "pl":
+        return `${who} rozpoczął pracę na modelu ${model}.`;
+      case "pt-BR":
+        return `${who} começou com ${model}.`;
+      case "ru":
+        return `${who} начал работу на модели ${model}.`;
+      case "vi":
+        return `${who} đã bắt đầu trên ${model}.`;
+      case "zh-Hans":
+        return `${who} 已使用 ${model} 开始。`;
+      case "zh-Hant":
+        return `${who} 已使用 ${model} 開始。`;
+      case "en-XA":
+        return `[${who} šţáŕţéð öñ ${model}. ~~~~~]`;
+      case "ar-XB":
+        return `${who}‮ started on ‬${model}‮.‬`;
+    }
+    return `${who} started on ${model}.`;
+  }
   function recordStarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -123016,6 +123874,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No tags‬`;
     }
     return `No tags`;
+  }
+  function recordToldCrewmate(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت لفرد الطاقم: ${words2}`;
+      case "de":
+        return `Du hast dem Crewmitglied gesagt: ${words2}`;
+      case "es":
+        return `Le dijiste al tripulante: ${words2}`;
+      case "fr":
+        return `Vous avez dit à l’équipier : ${words2}`;
+      case "ja":
+        return `乗組員に伝えました：${words2}`;
+      case "ko":
+        return `선원에게 말했어요: ${words2}`;
+      case "pl":
+        return `Twoja wiadomość do członka załogi: ${words2}`;
+      case "pt-BR":
+        return `Você disse ao tripulante: ${words2}`;
+      case "ru":
+        return `Вы сказали члену экипажа: ${words2}`;
+      case "vi":
+        return `Bạn đã nói với thủy thủ: ${words2}`;
+      case "zh-Hans":
+        return `你告诉船员：${words2}`;
+      case "zh-Hant":
+        return `你告訴船員：${words2}`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé çŕéŵɱáţé: ${words2} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You told the crewmate: ‬${words2}`;
+    }
+    return `You told the crewmate: ${words2}`;
+  }
+  function recordToldCrewmateSomething() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت شيئًا لفرد الطاقم.`;
+      case "de":
+        return `Du hast dem Crewmitglied etwas gesagt.`;
+      case "es":
+        return `Le dijiste algo al tripulante.`;
+      case "fr":
+        return `Vous avez dit quelque chose à l’équipier.`;
+      case "ja":
+        return `乗組員に何かを伝えました。`;
+      case "ko":
+        return `선원에게 무언가를 말했어요.`;
+      case "pl":
+        return `Twoja wiadomość do członka załogi.`;
+      case "pt-BR":
+        return `Você disse algo ao tripulante.`;
+      case "ru":
+        return `Вы что-то сказали члену экипажа.`;
+      case "vi":
+        return `Bạn đã nói gì đó với thủy thủ.`;
+      case "zh-Hans":
+        return `你对船员说了些什么。`;
+      case "zh-Hant":
+        return `你對船員說了些什麼。`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé çŕéŵɱáţé šöɱéţĥîñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You told the crewmate something.‬`;
+    }
+    return `You told the crewmate something.`;
   }
   function recordTryAgain() {
     switch (currentLanguage()) {
@@ -247780,6 +248705,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The brief was revised.`;
   }
+  function timelineCardChoiceRecommended(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${label} (موصى به)`;
+      case "de":
+        return `${label} (empfohlen)`;
+      case "es":
+        return `${label} (recomendada)`;
+      case "fr":
+        return `${label} (recommandé)`;
+      case "ja":
+        return `${label}（推奨）`;
+      case "ko":
+        return `${label} (추천)`;
+      case "pl":
+        return `${label} (polecana)`;
+      case "pt-BR":
+        return `${label} (recomendada)`;
+      case "ru":
+        return `${label} (рекомендуется)`;
+      case "vi":
+        return `${label} (đề xuất)`;
+      case "zh-Hans":
+        return `${label}（推荐）`;
+      case "zh-Hant":
+        return `${label}（建議）`;
+      case "en-XA":
+        return `[${label} (ŕéçöɱɱéñðéð) ~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ (recommended)‬`;
+    }
+    return `${label} (recommended)`;
+  }
   function timelineCardEffectCompleted() {
     switch (currentLanguage()) {
       case "ar":
@@ -263864,9 +264823,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCareCareful,
     recordCareDefault,
     recordCareQuick,
+    recordClosedBeforeStart,
     recordComparedComputers,
     recordContinue,
+    recordCreated,
     recordCrewmateOnModel,
+    recordCrewmateReplied,
+    recordCrewmateRepliedUntitled,
     recordDeliveryBatched,
     recordDeliveryLocalMerge,
     recordDeliveryPullRequest,
@@ -263885,8 +264848,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordFactResult,
     recordFactRunsOn,
     recordFactTags,
+    recordFirstmateReplied,
+    recordFirstmateRepliedUntitled,
     recordFoldedMore,
+    recordFromCommand,
+    recordFromCommandStop,
+    recordFromPanel,
     recordFromTask,
+    recordFromVoice,
+    recordFromVoiceStop,
     recordGoCaptain,
     recordGoFirstmate,
     recordGoQueued,
@@ -263910,6 +264880,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordLabelMore,
     recordLandsCare,
     recordLandsMerged,
+    recordMergedPullRequest,
     recordMergingAsksFirst,
     recordMergingOnItsOwn,
     recordModeDirectPr,
@@ -263944,7 +264915,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordMoveCancelling,
     recordMoveKeepsWorking,
     recordMoveMessagesWait,
+    recordMovedAfterSafeguards,
+    recordMovedFromTo,
+    recordMovedTo,
     recordOpenKeptEvidence,
+    recordOpenedPullRequest,
     recordPartsClosedFold,
     recordPartsCountBacklog,
     recordPartsCountIdle,
@@ -263973,7 +264948,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordPolicyParentTask,
     recordPolicyProject,
     recordPolicyThisTask,
+    recordPushedBranch,
     recordRecordedDetails,
+    recordReplied,
+    recordRepliedNoWords,
+    recordRepliedNoWordsUntitled,
+    recordRepliedUntitled,
     recordReviewCarried,
     recordReviewCarriedProof,
     recordReviewPassedIn,
@@ -263985,6 +264965,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordSourceGone,
     recordStart,
     recordStartAgain,
+    recordStarted,
+    recordStartedCrewmate,
+    recordStartedCrewmateOn,
+    recordStartedOn,
     recordStarting,
     recordSwitchKeep,
     recordSwitchNow,
@@ -263993,6 +264977,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordTagsEdit,
     recordTagsFailed,
     recordTagsNone,
+    recordToldCrewmate,
+    recordToldCrewmateSomething,
     recordTryAgain,
     recordUndated,
     recordUnreadable,
@@ -267515,6 +268501,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     timelineActorFirstmate,
     timelineActorUnknown,
     timelineBriefRevised,
+    timelineCardChoiceRecommended,
     timelineCardEffectCompleted,
     timelineCardEffectFailed,
     timelineCardEffectQueued,
@@ -270918,9 +271905,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCareCareful": [],
     "recordCareDefault": [],
     "recordCareQuick": [],
+    "recordClosedBeforeStart": [],
     "recordComparedComputers": [],
     "recordContinue": [],
+    "recordCreated": ["title"],
     "recordCrewmateOnModel": ["crewmate", "model"],
+    "recordCrewmateReplied": ["title", "words"],
+    "recordCrewmateRepliedUntitled": ["words"],
     "recordDeliveryBatched": [],
     "recordDeliveryLocalMerge": [],
     "recordDeliveryPullRequest": [],
@@ -270939,8 +271930,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordFactResult": [],
     "recordFactRunsOn": [],
     "recordFactTags": [],
+    "recordFirstmateReplied": ["title", "words"],
+    "recordFirstmateRepliedUntitled": ["words"],
     "recordFoldedMore": ["count"],
+    "recordFromCommand": ["command", "words"],
+    "recordFromCommandStop": ["command", "words"],
+    "recordFromPanel": ["panel", "words"],
     "recordFromTask": ["key"],
+    "recordFromVoice": ["spoken", "words"],
+    "recordFromVoiceStop": ["spoken", "words"],
     "recordGoCaptain": [],
     "recordGoFirstmate": [],
     "recordGoQueued": [],
@@ -270964,6 +271962,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordLabelMore": [],
     "recordLandsCare": ["care"],
     "recordLandsMerged": [],
+    "recordMergedPullRequest": ["change"],
     "recordMergingAsksFirst": [],
     "recordMergingOnItsOwn": [],
     "recordModeDirectPr": [],
@@ -270998,7 +271997,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordMoveCancelling": ["computer"],
     "recordMoveKeepsWorking": [],
     "recordMoveMessagesWait": [],
+    "recordMovedAfterSafeguards": ["from", "to"],
+    "recordMovedFromTo": ["from", "to"],
+    "recordMovedTo": ["to"],
     "recordOpenKeptEvidence": [],
+    "recordOpenedPullRequest": ["change"],
     "recordPartsClosedFold": ["count"],
     "recordPartsCountBacklog": ["count"],
     "recordPartsCountIdle": ["count"],
@@ -271027,7 +272030,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordPolicyParentTask": [],
     "recordPolicyProject": [],
     "recordPolicyThisTask": [],
+    "recordPushedBranch": ["change"],
     "recordRecordedDetails": [],
+    "recordReplied": ["title", "words"],
+    "recordRepliedNoWords": ["title"],
+    "recordRepliedNoWordsUntitled": [],
+    "recordRepliedUntitled": ["words"],
     "recordReviewCarried": ["head", "key"],
     "recordReviewCarriedProof": ["head", "key"],
     "recordReviewPassedIn": ["key"],
@@ -271039,6 +272047,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordSourceGone": [],
     "recordStart": [],
     "recordStartAgain": [],
+    "recordStarted": ["who"],
+    "recordStartedCrewmate": [],
+    "recordStartedCrewmateOn": ["model"],
+    "recordStartedOn": ["model", "who"],
     "recordStarting": [],
     "recordSwitchKeep": ["running"],
     "recordSwitchNow": [],
@@ -271047,6 +272059,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordTagsEdit": [],
     "recordTagsFailed": [],
     "recordTagsNone": [],
+    "recordToldCrewmate": ["words"],
+    "recordToldCrewmateSomething": [],
     "recordTryAgain": [],
     "recordUndated": ["summary"],
     "recordUnreadable": [],
@@ -274569,6 +275583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "timelineActorFirstmate": [],
     "timelineActorUnknown": [],
     "timelineBriefRevised": [],
+    "timelineCardChoiceRecommended": ["label"],
     "timelineCardEffectCompleted": [],
     "timelineCardEffectFailed": [],
     "timelineCardEffectQueued": [],
@@ -298556,6 +299571,15 @@ ${startersHtml()}`;
      * an older home.
      */
     textSaid: saidSchema.optional(),
+    /**
+     * The facts of an offer's choices, which `text` lists last, one line each
+     * (docs/i18n.md, "Saved facts"): a line's fact is the app's own words in
+     * it, such as the recommended mark or the app's Decline, and its English
+     * is the whole line; null on a line of the card's author's words alone. A
+     * window words each line in its own language. Absent where no line holds
+     * the app's words, and from an older home.
+     */
+    choicesSaid: array(saidSchema.nullable()).optional(),
     /** Exact retained raw text, disclosed beneath the plain reading when present. */
     details: string().optional()
   });

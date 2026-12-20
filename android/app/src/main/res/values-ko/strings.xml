@@ -4794,9 +4794,13 @@
     <string name="recordCareCareful">신중하게</string>
     <string name="recordCareDefault">기본</string>
     <string name="recordCareQuick">빠르게</string>
+    <string name="recordClosedBeforeStart">시작하기 전에 이 작업을 닫았어요.</string>
     <string name="recordComparedComputers">시작할 때 비교한 컴퓨터</string>
     <string name="recordContinue">이어서 하기</string>
+    <string name="recordCreated">\"%1$s\" 작업을 만들었어요</string>
     <string name="recordCrewmateOnModel">%1$s, %2$s 사용</string>
+    <string name="recordCrewmateReplied">선원이 \"%1$s\"에서 답장했어요: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">선원이 카드에서 답장했어요: %1$s</string>
     <string name="recordDeliveryBatched">일괄 끌어오기 요청</string>
     <string name="recordDeliveryLocalMerge">로컬 병합</string>
     <string name="recordDeliveryPullRequest">끌어오기 요청</string>
@@ -4815,10 +4819,17 @@
     <string name="recordFactResult">결과물</string>
     <string name="recordFactRunsOn">실행 위치</string>
     <string name="recordFactTags">태그</string>
+    <string name="recordFirstmateReplied">일등항해사가 \"%1$s\"에서 답장했어요: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">일등항해사가 카드에서 답장했어요: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="other">%1$s개 더</item>
     </plurals>
+    <string name="recordFromCommand">%2$s (%1$s에서)</string>
+    <string name="recordFromCommandStop">%2$s. (%1$s에서)</string>
+    <string name="recordFromPanel">%2$s (%1$s 패널에서)</string>
     <string name="recordFromTask">%1$s에서</string>
+    <string name="recordFromVoice">%2$s (%1$s)</string>
+    <string name="recordFromVoiceStop">%2$s. (%1$s)</string>
     <string name="recordGoCaptain">내가 누른 시작으로 시작이 허용됐어요</string>
     <string name="recordGoFirstmate">일등항해사가 시작을 허용했어요</string>
     <string name="recordGoQueued">대기열에 넣었으므로 기다리는 일이 끝나면 시작이 허용돼요</string>
@@ -4846,6 +4857,7 @@
     <string name="recordLabelMore">더 보기</string>
     <string name="recordLandsCare">주의 수준: %1$s</string>
     <string name="recordLandsMerged">병합됨</string>
+    <string name="recordMergedPullRequest">끌어오기 요청 %1$s을(를) 병합했어요.</string>
     <string name="recordMergingAsksFirst">먼저 물어봄</string>
     <string name="recordMergingOnItsOwn">알아서 병합</string>
     <string name="recordModeDirectPr">끌어오기 요청으로</string>
@@ -4882,7 +4894,11 @@
     <string name="recordMoveCancelling">이동을 취소하는 중입니다. %1$s이(가) 확인하면 %1$s에 남습니다. 그때까지 메시지는 대기합니다.</string>
     <string name="recordMoveKeepsWorking">그때까지 계속 작업합니다.</string>
     <string name="recordMoveMessagesWait">메시지는 그곳에서 열릴 때까지 대기합니다.</string>
+    <string name="recordMovedAfterSafeguards">%1$s의 안전장치가 답장을 막아 %1$s에서 %2$s(으)로 바꿨어요.</string>
+    <string name="recordMovedFromTo">%1$s에서 %2$s(으)로 바꿨어요.</string>
+    <string name="recordMovedTo">%1$s(으)로 바꿨어요.</string>
     <string name="recordOpenKeptEvidence">보관된 증거 열기</string>
+    <string name="recordOpenedPullRequest">끌어오기 요청 %1$s을(를) 열었어요.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="other">닫힌 부분 %1$s개</item>
     </plurals>
@@ -4929,7 +4945,12 @@
     <string name="recordPolicyParentTask">상위 작업</string>
     <string name="recordPolicyProject">프로젝트 설정</string>
     <string name="recordPolicyThisTask">이 작업</string>
+    <string name="recordPushedBranch">분기 %1$s을(를) 푸시했어요.</string>
     <string name="recordRecordedDetails">기록된 세부 정보</string>
+    <string name="recordReplied">\"%1$s\"에서 답장했어요: %2$s</string>
+    <string name="recordRepliedNoWords">\"%1$s\"에서 답장했어요.</string>
+    <string name="recordRepliedNoWordsUntitled">카드에서 답장했어요.</string>
+    <string name="recordRepliedUntitled">카드에서 답장했어요: %1$s</string>
     <string name="recordReviewCarried">이 작업은 %2$s이(가) %1$s에서 통과한 검토를 이어받습니다. 같은 커밋입니다.</string>
     <string name="recordReviewCarriedProof">이 작업은 %2$s이(가) %1$s에서 통과한 검토와 그때 받아들여진 증거를 이어받습니다. 같은 커밋입니다.</string>
     <string name="recordReviewPassedIn">%1$s에서 통과</string>
@@ -4943,6 +4964,10 @@
     <string name="recordSourceGone">이 이전 출처는 더 이상 볼 수 없어요.</string>
     <string name="recordStart">시작</string>
     <string name="recordStartAgain">다시 시작</string>
+    <string name="recordStarted">%1$s이(가) 시작했어요.</string>
+    <string name="recordStartedCrewmate">선원이 시작했어요.</string>
+    <string name="recordStartedCrewmateOn">선원이 %1$s(으)로 시작했어요.</string>
+    <string name="recordStartedOn">%2$s이(가) %1$s(으)로 시작했어요.</string>
     <string name="recordStarting">시작하는 중</string>
     <string name="recordSwitchKeep">%1$s 유지</string>
     <string name="recordSwitchNow">지금 전환</string>
@@ -4951,6 +4976,8 @@
     <string name="recordTagsEdit">태그 편집</string>
     <string name="recordTagsFailed">태그 변경 사항을 저장하지 못했어요.</string>
     <string name="recordTagsNone">태그 없음</string>
+    <string name="recordToldCrewmate">선원에게 말했어요: %1$s</string>
+    <string name="recordToldCrewmateSomething">선원에게 무언가를 말했어요.</string>
     <string name="recordTryAgain">다시 시도</string>
     <string name="recordUndated">날짜 없음 · %1$s</string>
     <string name="recordUnreadable">이 기록을 읽을 수 없었어요.</string>
@@ -8639,6 +8666,7 @@
     <string name="timelineActorFirstmate">일등항해사가 기록함</string>
     <string name="timelineActorUnknown">작성자 알 수 없음</string>
     <string name="timelineBriefRevised">지시서가 수정됐어요.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (추천)</string>
     <string name="timelineCardEffectCompleted">효과가 완료됨</string>
     <string name="timelineCardEffectFailed">효과가 실패함</string>
     <string name="timelineCardEffectQueued">효과가 대기열에 있음</string>

@@ -5154,9 +5154,13 @@
     <string name="recordCareCareful">Cuidadoso</string>
     <string name="recordCareDefault">Padrão</string>
     <string name="recordCareQuick">Rápido</string>
+    <string name="recordClosedBeforeStart">Você fechou esta tarefa antes de ela começar.</string>
     <string name="recordComparedComputers">Computadores comparados no início</string>
     <string name="recordContinue">Continuar</string>
+    <string name="recordCreated">Tarefa criada: “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
+    <string name="recordCrewmateReplied">O tripulante respondeu em “%1$s”: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">O tripulante respondeu em um cartão: %1$s</string>
     <string name="recordDeliveryBatched">Solicitação de pull em lote</string>
     <string name="recordDeliveryLocalMerge">Mesclagem local</string>
     <string name="recordDeliveryPullRequest">Solicitação de pull</string>
@@ -5175,12 +5179,19 @@
     <string name="recordFactResult">Resultado</string>
     <string name="recordFactRunsOn">Roda em</string>
     <string name="recordFactTags">Etiquetas</string>
+    <string name="recordFirstmateReplied">O imediato respondeu em “%1$s”: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">O imediato respondeu em um cartão: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="one">mais %1$s</item>
         <item quantity="many">mais %1$s</item>
         <item quantity="other">mais %1$s</item>
     </plurals>
+    <string name="recordFromCommand">%2$s Pelo %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. Pelo %1$s.</string>
+    <string name="recordFromPanel">%2$s Pelo painel %1$s.</string>
     <string name="recordFromTask">de %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">seu Iniciar deu sinal verde</string>
     <string name="recordGoFirstmate">seu imediato deu sinal verde</string>
     <string name="recordGoQueued">você a colocou na fila, o que dá sinal verde quando as esperas terminarem</string>
@@ -5212,6 +5223,7 @@
     <string name="recordLabelMore">Mais</string>
     <string name="recordLandsCare">cuidado: %1$s</string>
     <string name="recordLandsMerged">mesclada</string>
+    <string name="recordMergedPullRequest">Solicitação de pull %1$s mesclada.</string>
     <string name="recordMergingAsksFirst">Pergunta antes</string>
     <string name="recordMergingOnItsOwn">Mescla por conta própria</string>
     <string name="recordModeDirectPr">Como solicitação de pull</string>
@@ -5250,7 +5262,11 @@
     <string name="recordMoveCancelling">Cancelando a mudança: ela fica em %1$s quando %1$s confirmar. As mensagens para ela esperam até lá.</string>
     <string name="recordMoveKeepsWorking">Até lá, ela continua trabalhando.</string>
     <string name="recordMoveMessagesWait">As mensagens para ela esperam até que ela esteja aberta lá.</string>
+    <string name="recordMovedAfterSafeguards">Mudou de %1$s para %2$s depois que as salvaguardas de %1$s interromperam uma resposta.</string>
+    <string name="recordMovedFromTo">Mudou de %1$s para %2$s.</string>
+    <string name="recordMovedTo">Mudou para %1$s.</string>
     <string name="recordOpenKeptEvidence">Abrir a evidência guardada</string>
+    <string name="recordOpenedPullRequest">Solicitação de pull %1$s aberta.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="one">%1$s parte encerrada</item>
         <item quantity="many">%1$s partes encerradas</item>
@@ -5315,7 +5331,12 @@
     <string name="recordPolicyParentTask">Tarefa principal</string>
     <string name="recordPolicyProject">Configuração do projeto</string>
     <string name="recordPolicyThisTask">Esta tarefa</string>
+    <string name="recordPushedBranch">Branch %1$s enviado.</string>
     <string name="recordRecordedDetails">Detalhes registrados</string>
+    <string name="recordReplied">Você respondeu em “%1$s”: %2$s</string>
+    <string name="recordRepliedNoWords">Você respondeu em “%1$s”.</string>
+    <string name="recordRepliedNoWordsUntitled">Você respondeu em um cartão.</string>
+    <string name="recordRepliedUntitled">Você respondeu em um cartão: %1$s</string>
     <string name="recordReviewCarried">Esta tarefa herda a revisão aprovada em %2$s no commit %1$s: o mesmo commit.</string>
     <string name="recordReviewCarriedProof">Esta tarefa herda a revisão aprovada em %2$s no commit %1$s e a prova aceita ali: o mesmo commit.</string>
     <string name="recordReviewPassedIn">aprovada em %1$s</string>
@@ -5331,6 +5352,10 @@
     <string name="recordSourceGone">Esta fonte histórica não está mais disponível.</string>
     <string name="recordStart">Iniciar</string>
     <string name="recordStartAgain">Iniciar de novo</string>
+    <string name="recordStarted">%1$s começou.</string>
+    <string name="recordStartedCrewmate">Um tripulante começou.</string>
+    <string name="recordStartedCrewmateOn">Um tripulante começou com %1$s.</string>
+    <string name="recordStartedOn">%2$s começou com %1$s.</string>
     <string name="recordStarting">Iniciando</string>
     <string name="recordSwitchKeep">Manter %1$s</string>
     <string name="recordSwitchNow">Trocar agora</string>
@@ -5339,6 +5364,8 @@
     <string name="recordTagsEdit">Editar etiquetas</string>
     <string name="recordTagsFailed">Não foi possível salvar sua mudança nas etiquetas.</string>
     <string name="recordTagsNone">Sem etiquetas</string>
+    <string name="recordToldCrewmate">Você disse ao tripulante: %1$s</string>
+    <string name="recordToldCrewmateSomething">Você disse algo ao tripulante.</string>
     <string name="recordTryAgain">Tentar de novo</string>
     <string name="recordUndated">Sem data · %1$s</string>
     <string name="recordUnreadable">Não foi possível ler este registro.</string>
@@ -9193,6 +9220,7 @@
     <string name="timelineActorFirstmate">Registrado pelo imediato</string>
     <string name="timelineActorUnknown">Autor desconhecido</string>
     <string name="timelineBriefRevised">O briefing foi revisado.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (recomendada)</string>
     <string name="timelineCardEffectCompleted">O efeito dele foi concluído</string>
     <string name="timelineCardEffectFailed">O efeito dele falhou</string>
     <string name="timelineCardEffectQueued">O efeito dele está na fila</string>

@@ -5694,9 +5694,13 @@
     <string name="recordCareCareful">متأنٍّ</string>
     <string name="recordCareDefault">افتراضي</string>
     <string name="recordCareQuick">سريع</string>
+    <string name="recordClosedBeforeStart">أغلقت هذه المهمة قبل أن تبدأ.</string>
     <string name="recordComparedComputers">الحواسيب التي قورنت عند البدء</string>
     <string name="recordContinue">متابعة</string>
+    <string name="recordCreated">أُنشئت المهمة «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s باستخدام %2$s</string>
+    <string name="recordCrewmateReplied">ردّ فرد الطاقم في «%1$s»: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">ردّ فرد الطاقم في بطاقة: %1$s</string>
     <string name="recordDeliveryBatched">طلب سحب مجمّع</string>
     <string name="recordDeliveryLocalMerge">دمج محلي</string>
     <string name="recordDeliveryPullRequest">طلب سحب</string>
@@ -5715,6 +5719,8 @@
     <string name="recordFactResult">الناتج</string>
     <string name="recordFactRunsOn">تعمل على</string>
     <string name="recordFactTags">الوسوم</string>
+    <string name="recordFirstmateReplied">ردّ نائب القبطان في «%1$s»: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">ردّ نائب القبطان في بطاقة: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="zero">%1$s أخرى</item>
         <item quantity="one">%1$s أخرى</item>
@@ -5723,7 +5729,12 @@
         <item quantity="many">%1$s أخرى</item>
         <item quantity="other">%1$s أخرى</item>
     </plurals>
+    <string name="recordFromCommand">%2$s عبر %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. عبر %1$s.</string>
+    <string name="recordFromPanel">%2$s من لوحة %1$s.</string>
     <string name="recordFromTask">من %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">أعطاه ضغطك على بدء الإذن بالبدء</string>
     <string name="recordGoFirstmate">أعطاه نائب القبطان الإذن بالبدء</string>
     <string name="recordGoQueued">وضعته في قائمة الانتظار، وهذا يمنحه الإذن بالبدء عند انتهاء ما ينتظره</string>
@@ -5761,6 +5772,7 @@
     <string name="recordLabelMore">المزيد</string>
     <string name="recordLandsCare">العناية: %1$s</string>
     <string name="recordLandsMerged">دُمج</string>
+    <string name="recordMergedPullRequest">دُمج طلب السحب %1$s.</string>
     <string name="recordMergingAsksFirst">يسأل أولًا</string>
     <string name="recordMergingOnItsOwn">يدمج تلقائيًا</string>
     <string name="recordModeDirectPr">كطلب سحب</string>
@@ -5802,7 +5814,11 @@
     <string name="recordMoveCancelling">جارٍ إلغاء النقل: تبقى على %1$s حالما يؤكد %1$s ذلك. تنتظر الرسائل الموجهة إليها حتى ذلك الحين.</string>
     <string name="recordMoveKeepsWorking">وتواصل العمل حتى ذلك الحين.</string>
     <string name="recordMoveMessagesWait">تنتظر الرسائل الموجهة إليها حتى تُفتح هناك.</string>
+    <string name="recordMovedAfterSafeguards">انتقل من %1$s إلى %2$s بعد أن أوقفت ضوابط الأمان في %1$s ردًا.</string>
+    <string name="recordMovedFromTo">انتقل من %1$s إلى %2$s.</string>
+    <string name="recordMovedTo">انتقل إلى %1$s.</string>
     <string name="recordOpenKeptEvidence">فتح الدليل المحفوظ</string>
+    <string name="recordOpenedPullRequest">فُتح طلب السحب %1$s.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="zero">%1$s جزء مغلق</item>
         <item quantity="one">%1$s جزء مغلق</item>
@@ -5894,7 +5910,12 @@
     <string name="recordPolicyParentTask">المهمة الأم</string>
     <string name="recordPolicyProject">إعداد المشروع</string>
     <string name="recordPolicyThisTask">هذه المهمة</string>
+    <string name="recordPushedBranch">دُفع الفرع %1$s.</string>
     <string name="recordRecordedDetails">التفاصيل المسجّلة</string>
+    <string name="recordReplied">رددت في «%1$s»: %2$s</string>
+    <string name="recordRepliedNoWords">رددت في «%1$s».</string>
+    <string name="recordRepliedNoWordsUntitled">رددت في بطاقة.</string>
+    <string name="recordRepliedUntitled">رددت في بطاقة: %1$s</string>
     <string name="recordReviewCarried">تحمل هذه المهمة المراجعة التي اجتازتها %2$s عند %1$s: الإيداع نفسه.</string>
     <string name="recordReviewCarriedProof">تحمل هذه المهمة المراجعة التي اجتازتها %2$s عند %1$s، والإثبات المقبول هناك: الإيداع نفسه.</string>
     <string name="recordReviewPassedIn">اجتازت في %1$s</string>
@@ -5913,6 +5934,10 @@
     <string name="recordSourceGone">لم يعد هذا المصدر التاريخي متاحًا.</string>
     <string name="recordStart">بدء</string>
     <string name="recordStartAgain">بدء من جديد</string>
+    <string name="recordStarted">بدأ %1$s.</string>
+    <string name="recordStartedCrewmate">بدأ فرد من الطاقم.</string>
+    <string name="recordStartedCrewmateOn">بدأ فرد من الطاقم باستخدام %1$s.</string>
+    <string name="recordStartedOn">بدأ %2$s باستخدام %1$s.</string>
     <string name="recordStarting">جارٍ البدء</string>
     <string name="recordSwitchKeep">الإبقاء على %1$s</string>
     <string name="recordSwitchNow">التبديل الآن</string>
@@ -5921,6 +5946,8 @@
     <string name="recordTagsEdit">تعديل الوسوم</string>
     <string name="recordTagsFailed">تعذّر حفظ تغييرك على الوسوم.</string>
     <string name="recordTagsNone">لا وسوم</string>
+    <string name="recordToldCrewmate">قلت لفرد الطاقم: %1$s</string>
+    <string name="recordToldCrewmateSomething">قلت شيئًا لفرد الطاقم.</string>
     <string name="recordTryAgain">إعادة المحاولة</string>
     <string name="recordUndated">بلا تاريخ · %1$s</string>
     <string name="recordUnreadable">تعذّرت قراءة هذا السجل.</string>
@@ -10024,6 +10051,7 @@
     <string name="timelineActorFirstmate">سجّله نائب القبطان</string>
     <string name="timelineActorUnknown">الكاتب غير معروف</string>
     <string name="timelineBriefRevised">عُدّل التكليف.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (موصى به)</string>
     <string name="timelineCardEffectCompleted">اكتمل أثرها</string>
     <string name="timelineCardEffectFailed">فشل أثرها</string>
     <string name="timelineCardEffectQueued">أثرها في قائمة الانتظار</string>

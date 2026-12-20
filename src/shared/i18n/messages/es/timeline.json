@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Registrado por el primer oficial",
   "timelineActorUnknown": "Autor desconocido",
   "timelineBriefRevised": "El encargo se revisó.",
+  "timelineCardChoiceRecommended": "{label} (recomendada)",
   "timelineCardEffectCompleted": "Su efecto se completó",
   "timelineCardEffectFailed": "Su efecto falló",
   "timelineCardEffectQueued": "Su efecto está en cola",

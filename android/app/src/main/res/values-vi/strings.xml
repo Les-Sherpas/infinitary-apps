@@ -4794,9 +4794,13 @@
     <string name="recordCareCareful">Cẩn thận</string>
     <string name="recordCareDefault">Mặc định</string>
     <string name="recordCareQuick">Nhanh</string>
+    <string name="recordClosedBeforeStart">Bạn đã đóng tác vụ này trước khi nó bắt đầu.</string>
     <string name="recordComparedComputers">Đã so sánh máy tính lúc bắt đầu</string>
     <string name="recordContinue">Tiếp tục</string>
+    <string name="recordCreated">Đã tạo tác vụ “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s trên %2$s</string>
+    <string name="recordCrewmateReplied">Thủy thủ đã trả lời trên “%1$s”: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">Thủy thủ đã trả lời trên một thẻ: %1$s</string>
     <string name="recordDeliveryBatched">Pull request theo lô</string>
     <string name="recordDeliveryLocalMerge">Gộp cục bộ</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
@@ -4815,10 +4819,17 @@
     <string name="recordFactResult">Kết quả</string>
     <string name="recordFactRunsOn">Chạy trên</string>
     <string name="recordFactTags">Nhãn</string>
+    <string name="recordFirstmateReplied">Thuyền phó đã trả lời trên “%1$s”: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">Thuyền phó đã trả lời trên một thẻ: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="other">Còn %1$s mục nữa</item>
     </plurals>
+    <string name="recordFromCommand">%2$s Từ %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. Từ %1$s.</string>
+    <string name="recordFromPanel">%2$s Từ bảng %1$s.</string>
     <string name="recordFromTask">từ %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">lệnh Bắt đầu của bạn đã cho phép chạy</string>
     <string name="recordGoFirstmate">thuyền phó của bạn đã cho phép chạy</string>
     <string name="recordGoQueued">bạn đã đưa vào hàng chờ, nên tác vụ sẽ chạy ngay khi hết các mục đang chờ</string>
@@ -4846,6 +4857,7 @@
     <string name="recordLabelMore">Thêm</string>
     <string name="recordLandsCare">độ kỹ lưỡng: %1$s</string>
     <string name="recordLandsMerged">đã gộp</string>
+    <string name="recordMergedPullRequest">Đã gộp pull request %1$s.</string>
     <string name="recordMergingAsksFirst">Hỏi trước</string>
     <string name="recordMergingOnItsOwn">Tự động gộp</string>
     <string name="recordModeDirectPr">Dưới dạng pull request</string>
@@ -4882,7 +4894,11 @@
     <string name="recordMoveCancelling">Đang hủy việc di chuyển: tác vụ sẽ ở lại trên %1$s sau khi %1$s xác nhận. Tin nhắn gửi cho nó sẽ chờ đến lúc đó.</string>
     <string name="recordMoveKeepsWorking">Tác vụ vẫn tiếp tục làm việc cho đến lúc đó.</string>
     <string name="recordMoveMessagesWait">Tin nhắn gửi cho tác vụ sẽ chờ cho đến khi nó mở ở đó.</string>
+    <string name="recordMovedAfterSafeguards">Đã chuyển từ %1$s sang %2$s sau khi cơ chế bảo vệ của %1$s chặn một câu trả lời.</string>
+    <string name="recordMovedFromTo">Đã chuyển từ %1$s sang %2$s.</string>
+    <string name="recordMovedTo">Đã chuyển sang %1$s.</string>
     <string name="recordOpenKeptEvidence">Mở bằng chứng đã lưu</string>
+    <string name="recordOpenedPullRequest">Đã mở pull request %1$s.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="other">%1$s phần đã đóng</item>
     </plurals>
@@ -4929,7 +4945,12 @@
     <string name="recordPolicyParentTask">Tác vụ cha</string>
     <string name="recordPolicyProject">Cài đặt dự án</string>
     <string name="recordPolicyThisTask">Tác vụ này</string>
+    <string name="recordPushedBranch">Đã đẩy nhánh %1$s.</string>
     <string name="recordRecordedDetails">Chi tiết đã ghi nhận</string>
+    <string name="recordReplied">Bạn đã trả lời trên “%1$s”: %2$s</string>
+    <string name="recordRepliedNoWords">Bạn đã trả lời trên “%1$s”.</string>
+    <string name="recordRepliedNoWordsUntitled">Bạn đã trả lời trên một thẻ.</string>
+    <string name="recordRepliedUntitled">Bạn đã trả lời trên một thẻ: %1$s</string>
     <string name="recordReviewCarried">Tác vụ này kế thừa lượt rà soát mà %2$s đã vượt qua tại %1$s: cùng một commit.</string>
     <string name="recordReviewCarriedProof">Tác vụ này kế thừa lượt rà soát mà %2$s đã vượt qua tại %1$s, cùng bằng chứng đã được chấp nhận ở đó: cùng một commit.</string>
     <string name="recordReviewPassedIn">đã qua trong %1$s</string>
@@ -4943,6 +4964,10 @@
     <string name="recordSourceGone">Nguồn lịch sử này không còn khả dụng.</string>
     <string name="recordStart">Bắt đầu</string>
     <string name="recordStartAgain">Bắt đầu lại</string>
+    <string name="recordStarted">%1$s đã bắt đầu.</string>
+    <string name="recordStartedCrewmate">Một thủy thủ đã bắt đầu.</string>
+    <string name="recordStartedCrewmateOn">Một thủy thủ đã bắt đầu trên %1$s.</string>
+    <string name="recordStartedOn">%2$s đã bắt đầu trên %1$s.</string>
     <string name="recordStarting">Đang khởi chạy</string>
     <string name="recordSwitchKeep">Giữ %1$s</string>
     <string name="recordSwitchNow">Chuyển ngay</string>
@@ -4951,6 +4976,8 @@
     <string name="recordTagsEdit">Sửa nhãn</string>
     <string name="recordTagsFailed">Không thể lưu thay đổi đối với các nhãn.</string>
     <string name="recordTagsNone">Chưa gắn nhãn</string>
+    <string name="recordToldCrewmate">Bạn đã nói với thủy thủ: %1$s</string>
+    <string name="recordToldCrewmateSomething">Bạn đã nói gì đó với thủy thủ.</string>
     <string name="recordTryAgain">Thử lại</string>
     <string name="recordUndated">Không ghi ngày · %1$s</string>
     <string name="recordUnreadable">Không thể đọc hồ sơ này.</string>
@@ -8639,6 +8666,7 @@
     <string name="timelineActorFirstmate">Thuyền phó đã ghi lại</string>
     <string name="timelineActorUnknown">Không rõ người tạo</string>
     <string name="timelineBriefRevised">Bản giao việc đã được sửa đổi.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (đề xuất)</string>
     <string name="timelineCardEffectCompleted">Tác động của thẻ đã hoàn tất</string>
     <string name="timelineCardEffectFailed">Tác động của thẻ đã thất bại</string>
     <string name="timelineCardEffectQueued">Tác động của thẻ đang xếp hàng</string>

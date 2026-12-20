@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "由大副記錄",
   "timelineActorUnknown": "作者不明",
   "timelineBriefRevised": "任務說明已修訂。",
+  "timelineCardChoiceRecommended": "{label}（建議）",
   "timelineCardEffectCompleted": "它的效果已完成",
   "timelineCardEffectFailed": "它的效果失敗了",
   "timelineCardEffectQueued": "它的效果正在排隊",

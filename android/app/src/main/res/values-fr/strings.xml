@@ -5154,9 +5154,13 @@
     <string name="recordCareCareful">Minutieux</string>
     <string name="recordCareDefault">Par défaut</string>
     <string name="recordCareQuick">Rapide</string>
+    <string name="recordClosedBeforeStart">Vous avez fermé cette tâche avant son démarrage.</string>
     <string name="recordComparedComputers">Ordinateurs comparés au démarrage</string>
     <string name="recordContinue">Poursuivre</string>
+    <string name="recordCreated">Tâche créée : « %1$s »</string>
     <string name="recordCrewmateOnModel">%1$s avec %2$s</string>
+    <string name="recordCrewmateReplied">L’équipier a répondu sous « %1$s » : %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">L’équipier a répondu sous une carte : %1$s</string>
     <string name="recordDeliveryBatched">Demande de tirage groupée</string>
     <string name="recordDeliveryLocalMerge">Fusion locale</string>
     <string name="recordDeliveryPullRequest">Demande de tirage</string>
@@ -5175,12 +5179,19 @@
     <string name="recordFactResult">Résultat</string>
     <string name="recordFactRunsOn">S’exécute sur</string>
     <string name="recordFactTags">Étiquettes</string>
+    <string name="recordFirstmateReplied">Le second a répondu sous « %1$s » : %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">Le second a répondu sous une carte : %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="one">%1$s de plus</item>
         <item quantity="many">%1$s de plus</item>
         <item quantity="other">%1$s de plus</item>
     </plurals>
+    <string name="recordFromCommand">%2$s Depuis %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. Depuis %1$s.</string>
+    <string name="recordFromPanel">%2$s Depuis le panneau %1$s.</string>
     <string name="recordFromTask">de %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">votre Démarrer lui a donné le feu vert</string>
     <string name="recordGoFirstmate">votre second lui a donné le feu vert</string>
     <string name="recordGoQueued">vous l\'avez mise en attente, ce qui lui donne le feu vert quand ses attentes prennent fin</string>
@@ -5212,6 +5223,7 @@
     <string name="recordLabelMore">Plus</string>
     <string name="recordLandsCare">soin : %1$s</string>
     <string name="recordLandsMerged">fusionnée</string>
+    <string name="recordMergedPullRequest">Demande de tirage %1$s fusionnée.</string>
     <string name="recordMergingAsksFirst">Demande d’abord</string>
     <string name="recordMergingOnItsOwn">Fusionne seul</string>
     <string name="recordModeDirectPr">En demande de tirage</string>
@@ -5250,7 +5262,11 @@
     <string name="recordMoveCancelling">Annulation du déplacement : elle reste sur %1$s dès que %1$s le confirme. Les messages qui lui sont adressés attendent jusque-là.</string>
     <string name="recordMoveKeepsWorking">D\'ici là, elle continue de travailler.</string>
     <string name="recordMoveMessagesWait">Les messages qui lui sont adressés attendent qu\'elle soit ouverte là-bas.</string>
+    <string name="recordMovedAfterSafeguards">Passage de %1$s à %2$s après que les garde-fous de %1$s ont arrêté une réponse.</string>
+    <string name="recordMovedFromTo">Passage de %1$s à %2$s.</string>
+    <string name="recordMovedTo">Passage à %1$s.</string>
     <string name="recordOpenKeptEvidence">Ouvrir la preuve conservée</string>
+    <string name="recordOpenedPullRequest">Demande de tirage %1$s ouverte.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="one">%1$s partie close</item>
         <item quantity="many">%1$s parties closes</item>
@@ -5315,7 +5331,12 @@
     <string name="recordPolicyParentTask">Tâche parente</string>
     <string name="recordPolicyProject">Réglage du projet</string>
     <string name="recordPolicyThisTask">Cette tâche</string>
+    <string name="recordPushedBranch">Branche %1$s poussée.</string>
     <string name="recordRecordedDetails">Détails enregistrés</string>
+    <string name="recordReplied">Vous avez répondu sous « %1$s » : %2$s</string>
+    <string name="recordRepliedNoWords">Vous avez répondu sous « %1$s ».</string>
+    <string name="recordRepliedNoWordsUntitled">Vous avez répondu sous une carte.</string>
+    <string name="recordRepliedUntitled">Vous avez répondu sous une carte : %1$s</string>
     <string name="recordReviewCarried">Cette tâche reprend la revue que %2$s a réussie à %1$s : le même commit.</string>
     <string name="recordReviewCarriedProof">Cette tâche reprend la revue que %2$s a réussie à %1$s, et la preuve acceptée là : le même commit.</string>
     <string name="recordReviewPassedIn">réussie dans %1$s</string>
@@ -5331,6 +5352,10 @@
     <string name="recordSourceGone">Cette source historique n’est plus disponible.</string>
     <string name="recordStart">Démarrer</string>
     <string name="recordStartAgain">Redémarrer</string>
+    <string name="recordStarted">%1$s a démarré.</string>
+    <string name="recordStartedCrewmate">Un équipier a démarré.</string>
+    <string name="recordStartedCrewmateOn">Un équipier a démarré avec %1$s.</string>
+    <string name="recordStartedOn">%2$s a démarré avec %1$s.</string>
     <string name="recordStarting">Démarrage</string>
     <string name="recordSwitchKeep">Garder %1$s</string>
     <string name="recordSwitchNow">Changer maintenant</string>
@@ -5339,6 +5364,8 @@
     <string name="recordTagsEdit">Modifier les étiquettes</string>
     <string name="recordTagsFailed">Votre modification des étiquettes n’a pas pu être enregistrée.</string>
     <string name="recordTagsNone">Aucune étiquette</string>
+    <string name="recordToldCrewmate">Vous avez dit à l’équipier : %1$s</string>
+    <string name="recordToldCrewmateSomething">Vous avez dit quelque chose à l’équipier.</string>
     <string name="recordTryAgain">Réessayer</string>
     <string name="recordUndated">Sans date · %1$s</string>
     <string name="recordUnreadable">Cette fiche n’a pas pu être lue.</string>
@@ -9193,6 +9220,7 @@
     <string name="timelineActorFirstmate">Enregistré par le second</string>
     <string name="timelineActorUnknown">Auteur inconnu</string>
     <string name="timelineBriefRevised">La consigne a été révisée.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (recommandé)</string>
     <string name="timelineCardEffectCompleted">Son effet a abouti</string>
     <string name="timelineCardEffectFailed">Son effet a échoué</string>
     <string name="timelineCardEffectQueued">Son effet est en file d’attente</string>

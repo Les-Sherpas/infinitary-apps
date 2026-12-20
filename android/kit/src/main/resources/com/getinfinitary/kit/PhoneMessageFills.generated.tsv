@@ -4430,9 +4430,13 @@ recordCardPutAside
 recordCareCareful		
 recordCareDefault		
 recordCareQuick		
+recordClosedBeforeStart		
 recordComparedComputers		
 recordContinue		
+recordCreated	title	
 recordCrewmateOnModel	crewmate,model	
+recordCrewmateReplied	title,words	
+recordCrewmateRepliedUntitled	words	
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
@@ -4451,8 +4455,15 @@ recordFactPersonal
 recordFactResult		
 recordFactRunsOn		
 recordFactTags		
+recordFirstmateReplied	title,words	
+recordFirstmateRepliedUntitled	words	
 recordFoldedMore	count	count
+recordFromCommand	command,words	
+recordFromCommandStop	command,words	
+recordFromPanel	panel,words	
 recordFromTask	key	
+recordFromVoice	spoken,words	
+recordFromVoiceStop	spoken,words	
 recordGoCaptain		
 recordGoFirstmate		
 recordGoQueued		
@@ -4476,6 +4487,7 @@ recordLabelLiveValidation
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordMergedPullRequest	change	
 recordMergingAsksFirst		
 recordMergingOnItsOwn		
 recordModeDirectPr		
@@ -4510,7 +4522,11 @@ recordMoreValidation
 recordMoveCancelling	computer	
 recordMoveKeepsWorking		
 recordMoveMessagesWait		
+recordMovedAfterSafeguards	from,to	
+recordMovedFromTo	from,to	
+recordMovedTo	to	
 recordOpenKeptEvidence		
+recordOpenedPullRequest	change	
 recordPartsClosedFold	count	count
 recordPartsCountBacklog	count	count
 recordPartsCountIdle	count	count
@@ -4539,7 +4555,12 @@ recordPersonalVersion	computer,version,when
 recordPolicyParentTask		
 recordPolicyProject		
 recordPolicyThisTask		
+recordPushedBranch	change	
 recordRecordedDetails		
+recordReplied	title,words	
+recordRepliedNoWords	title	
+recordRepliedNoWordsUntitled		
+recordRepliedUntitled	words	
 recordReviewCarried	head,key	
 recordReviewCarriedProof	head,key	
 recordReviewPassedIn	key	
@@ -4551,6 +4572,10 @@ recordShowEarlier	count	count
 recordSourceGone		
 recordStart		
 recordStartAgain		
+recordStarted	who	
+recordStartedCrewmate		
+recordStartedCrewmateOn	model	
+recordStartedOn	model,who	
 recordStarting		
 recordSwitchKeep	running	
 recordSwitchNow		
@@ -4559,6 +4584,8 @@ recordSwitchWaiting	running,to
 recordTagsEdit		
 recordTagsFailed		
 recordTagsNone		
+recordToldCrewmate	words	
+recordToldCrewmateSomething		
 recordTryAgain		
 recordUndated	summary	
 recordUnreadable		
@@ -8081,6 +8108,7 @@ timelineActorCrewmate
 timelineActorFirstmate		
 timelineActorUnknown		
 timelineBriefRevised		
+timelineCardChoiceRecommended	label	
 timelineCardEffectCompleted		
 timelineCardEffectFailed		
 timelineCardEffectQueued		

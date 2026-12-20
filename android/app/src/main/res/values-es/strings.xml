@@ -5154,9 +5154,13 @@
     <string name="recordCareCareful">Cuidadoso</string>
     <string name="recordCareDefault">Predeterminado</string>
     <string name="recordCareQuick">Rápido</string>
+    <string name="recordClosedBeforeStart">Cerraste esta tarea antes de que se iniciara.</string>
     <string name="recordComparedComputers">Computadoras comparadas al inicio</string>
     <string name="recordContinue">Continuar</string>
+    <string name="recordCreated">Tarea creada: «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s con %2$s</string>
+    <string name="recordCrewmateReplied">El tripulante respondió en «%1$s»: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">El tripulante respondió en una tarjeta: %1$s</string>
     <string name="recordDeliveryBatched">Solicitud de incorporación de cambios por lotes</string>
     <string name="recordDeliveryLocalMerge">Fusión local</string>
     <string name="recordDeliveryPullRequest">Solicitud de incorporación de cambios</string>
@@ -5175,12 +5179,19 @@
     <string name="recordFactResult">Resultado</string>
     <string name="recordFactRunsOn">Se ejecuta en</string>
     <string name="recordFactTags">Etiquetas</string>
+    <string name="recordFirstmateReplied">El primer oficial respondió en «%1$s»: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">El primer oficial respondió en una tarjeta: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="one">%1$s más</item>
         <item quantity="many">%1$s más</item>
         <item quantity="other">%1$s más</item>
     </plurals>
+    <string name="recordFromCommand">%2$s Desde %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. Desde %1$s.</string>
+    <string name="recordFromPanel">%2$s Desde el panel %1$s.</string>
     <string name="recordFromTask">de %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">tu Iniciar le dio luz verde</string>
     <string name="recordGoFirstmate">tu primer oficial le dio luz verde</string>
     <string name="recordGoQueued">lo pusiste en cola, lo que le da luz verde cuando terminen sus esperas</string>
@@ -5212,6 +5223,7 @@
     <string name="recordLabelMore">Más</string>
     <string name="recordLandsCare">cuidado: %1$s</string>
     <string name="recordLandsMerged">fusionada</string>
+    <string name="recordMergedPullRequest">Solicitud de incorporación de cambios %1$s fusionada.</string>
     <string name="recordMergingAsksFirst">Pregunta antes</string>
     <string name="recordMergingOnItsOwn">Fusiona por su cuenta</string>
     <string name="recordModeDirectPr">Como solicitud de incorporación de cambios</string>
@@ -5250,7 +5262,11 @@
     <string name="recordMoveCancelling">Cancelando la mudanza: se queda en %1$s cuando %1$s lo confirme. Los mensajes para ella esperan hasta entonces.</string>
     <string name="recordMoveKeepsWorking">Hasta entonces sigue trabajando.</string>
     <string name="recordMoveMessagesWait">Los mensajes para ella esperan hasta que esté abierta allí.</string>
+    <string name="recordMovedAfterSafeguards">Cambio de %1$s a %2$s después de que las salvaguardas de %1$s detuvieran una respuesta.</string>
+    <string name="recordMovedFromTo">Cambio de %1$s a %2$s.</string>
+    <string name="recordMovedTo">Cambio a %1$s.</string>
     <string name="recordOpenKeptEvidence">Abrir la evidencia guardada</string>
+    <string name="recordOpenedPullRequest">Solicitud de incorporación de cambios %1$s abierta.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="one">%1$s parte cerrada</item>
         <item quantity="many">%1$s de partes cerradas</item>
@@ -5315,7 +5331,12 @@
     <string name="recordPolicyParentTask">Tarea principal</string>
     <string name="recordPolicyProject">Configuración del proyecto</string>
     <string name="recordPolicyThisTask">Esta tarea</string>
+    <string name="recordPushedBranch">Rama %1$s enviada.</string>
     <string name="recordRecordedDetails">Detalles registrados</string>
+    <string name="recordReplied">Respondiste en «%1$s»: %2$s</string>
+    <string name="recordRepliedNoWords">Respondiste en «%1$s».</string>
+    <string name="recordRepliedNoWordsUntitled">Respondiste en una tarjeta.</string>
+    <string name="recordRepliedUntitled">Respondiste en una tarjeta: %1$s</string>
     <string name="recordReviewCarried">Esta tarea conserva la revisión que %2$s superó en %1$s: el mismo commit.</string>
     <string name="recordReviewCarriedProof">Esta tarea conserva la revisión que %2$s superó en %1$s y la prueba aceptada allí: el mismo commit.</string>
     <string name="recordReviewPassedIn">superada en %1$s</string>
@@ -5331,6 +5352,10 @@
     <string name="recordSourceGone">Esta fuente histórica ya no está disponible.</string>
     <string name="recordStart">Iniciar</string>
     <string name="recordStartAgain">Volver a iniciar</string>
+    <string name="recordStarted">%1$s empezó.</string>
+    <string name="recordStartedCrewmate">Un tripulante empezó.</string>
+    <string name="recordStartedCrewmateOn">Un tripulante empezó con %1$s.</string>
+    <string name="recordStartedOn">%2$s empezó con %1$s.</string>
     <string name="recordStarting">Iniciando</string>
     <string name="recordSwitchKeep">Mantener %1$s</string>
     <string name="recordSwitchNow">Cambiar ahora</string>
@@ -5339,6 +5364,8 @@
     <string name="recordTagsEdit">Editar etiquetas</string>
     <string name="recordTagsFailed">No se pudo guardar tu cambio en las etiquetas.</string>
     <string name="recordTagsNone">Sin etiquetas</string>
+    <string name="recordToldCrewmate">Le dijiste al tripulante: %1$s</string>
+    <string name="recordToldCrewmateSomething">Le dijiste algo al tripulante.</string>
     <string name="recordTryAgain">Volver a intentar</string>
     <string name="recordUndated">Sin fecha · %1$s</string>
     <string name="recordUnreadable">No se pudo leer este registro.</string>
@@ -9193,6 +9220,7 @@
     <string name="timelineActorFirstmate">Registrado por el primer oficial</string>
     <string name="timelineActorUnknown">Autor desconocido</string>
     <string name="timelineBriefRevised">El encargo se revisó.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (recomendada)</string>
     <string name="timelineCardEffectCompleted">Su efecto se completó</string>
     <string name="timelineCardEffectFailed">Su efecto falló</string>
     <string name="timelineCardEffectQueued">Su efecto está en cola</string>

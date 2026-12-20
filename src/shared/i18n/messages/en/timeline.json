@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Recorded by the first mate",
   "timelineActorUnknown": "Author unknown",
   "timelineBriefRevised": "The brief was revised.",
+  "timelineCardChoiceRecommended": "{label} (recommended)",
   "timelineCardEffectCompleted": "Its effect completed",
   "timelineCardEffectFailed": "Its effect failed",
   "timelineCardEffectQueued": "Its effect is queued",

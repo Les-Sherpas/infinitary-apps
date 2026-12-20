@@ -4794,9 +4794,13 @@
     <string name="recordCareCareful">慎重</string>
     <string name="recordCareDefault">標準</string>
     <string name="recordCareQuick">クイック</string>
+    <string name="recordClosedBeforeStart">開始前にこのタスクを閉じました。</string>
     <string name="recordComparedComputers">開始時に比較したコンピューター</string>
     <string name="recordContinue">続行</string>
+    <string name="recordCreated">タスク「%1$s」を作成しました</string>
     <string name="recordCrewmateOnModel">%1$s（%2$s）</string>
+    <string name="recordCrewmateReplied">乗組員が「%1$s」で返信しました：%2$s</string>
+    <string name="recordCrewmateRepliedUntitled">乗組員がカードで返信しました：%1$s</string>
     <string name="recordDeliveryBatched">一括プルリクエスト</string>
     <string name="recordDeliveryLocalMerge">ローカルマージ</string>
     <string name="recordDeliveryPullRequest">プルリクエスト</string>
@@ -4815,10 +4819,17 @@
     <string name="recordFactResult">成果</string>
     <string name="recordFactRunsOn">実行先</string>
     <string name="recordFactTags">タグ</string>
+    <string name="recordFirstmateReplied">一等航海士が「%1$s」で返信しました：%2$s</string>
+    <string name="recordFirstmateRepliedUntitled">一等航海士がカードで返信しました：%1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="other">ほか%1$s件</item>
     </plurals>
+    <string name="recordFromCommand">%2$s（%1$s から）</string>
+    <string name="recordFromCommandStop">%2$s（%1$s から）</string>
+    <string name="recordFromPanel">%2$s（%1$s パネルから）</string>
     <string name="recordFromTask">%1$s から</string>
+    <string name="recordFromVoice">%2$s（%1$s）</string>
+    <string name="recordFromVoiceStop">%2$s（%1$s）</string>
     <string name="recordGoCaptain">あなたの開始で開始が許可されました</string>
     <string name="recordGoFirstmate">一等航海士が開始を許可しました</string>
     <string name="recordGoQueued">あなたが待機に入れたため、待っているものが終わると開始が許可されます</string>
@@ -4846,6 +4857,7 @@
     <string name="recordLabelMore">その他</string>
     <string name="recordLandsCare">慎重さ：%1$s</string>
     <string name="recordLandsMerged">マージ済み</string>
+    <string name="recordMergedPullRequest">プルリクエスト %1$s をマージしました。</string>
     <string name="recordMergingAsksFirst">先に確認</string>
     <string name="recordMergingOnItsOwn">自動でマージ</string>
     <string name="recordModeDirectPr">プルリクエストとして</string>
@@ -4882,7 +4894,11 @@
     <string name="recordMoveCancelling">移動を取り消しています。%1$s が確認すると %1$s に残ります。それまでメッセージは待機します。</string>
     <string name="recordMoveKeepsWorking">それまでは作業を続けます。</string>
     <string name="recordMoveMessagesWait">メッセージは移動先で開かれるまで待機します。</string>
+    <string name="recordMovedAfterSafeguards">%1$s の安全機能が返信を止めたため、%1$s から %2$s に切り替えました。</string>
+    <string name="recordMovedFromTo">%1$s から %2$s に切り替えました。</string>
+    <string name="recordMovedTo">%1$s に切り替えました。</string>
     <string name="recordOpenKeptEvidence">保存された証拠を開く</string>
+    <string name="recordOpenedPullRequest">プルリクエスト %1$s を開きました。</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="other">終了したパート%1$s件</item>
     </plurals>
@@ -4929,7 +4945,12 @@
     <string name="recordPolicyParentTask">親タスク</string>
     <string name="recordPolicyProject">プロジェクトの設定</string>
     <string name="recordPolicyThisTask">このタスク</string>
+    <string name="recordPushedBranch">ブランチ %1$s をプッシュしました。</string>
     <string name="recordRecordedDetails">記録された詳細</string>
+    <string name="recordReplied">「%1$s」で返信しました：%2$s</string>
+    <string name="recordRepliedNoWords">「%1$s」で返信しました。</string>
+    <string name="recordRepliedNoWordsUntitled">カードで返信しました。</string>
+    <string name="recordRepliedUntitled">カードで返信しました：%1$s</string>
     <string name="recordReviewCarried">このタスクは、%2$s が %1$s で合格したレビューを引き継ぎます。同じコミットです。</string>
     <string name="recordReviewCarriedProof">このタスクは、%2$s が %1$s で合格したレビューと、そこで受け入れられた証拠を引き継ぎます。同じコミットです。</string>
     <string name="recordReviewPassedIn">%1$s で合格</string>
@@ -4943,6 +4964,10 @@
     <string name="recordSourceGone">この過去の出典はもう利用できません。</string>
     <string name="recordStart">開始</string>
     <string name="recordStartAgain">もう一度開始</string>
+    <string name="recordStarted">%1$s が開始しました。</string>
+    <string name="recordStartedCrewmate">乗組員が開始しました。</string>
+    <string name="recordStartedCrewmateOn">乗組員が %1$s で開始しました。</string>
+    <string name="recordStartedOn">%2$s が %1$s で開始しました。</string>
     <string name="recordStarting">開始中</string>
     <string name="recordSwitchKeep">%1$s のままにする</string>
     <string name="recordSwitchNow">今すぐ切り替える</string>
@@ -4951,6 +4976,8 @@
     <string name="recordTagsEdit">タグを編集</string>
     <string name="recordTagsFailed">タグの変更を保存できませんでした。</string>
     <string name="recordTagsNone">タグなし</string>
+    <string name="recordToldCrewmate">乗組員に伝えました：%1$s</string>
+    <string name="recordToldCrewmateSomething">乗組員に何かを伝えました。</string>
     <string name="recordTryAgain">もう一度試す</string>
     <string name="recordUndated">日付なし · %1$s</string>
     <string name="recordUnreadable">この記録を読み取れませんでした。</string>
@@ -8639,6 +8666,7 @@
     <string name="timelineActorFirstmate">一等航海士が記録</string>
     <string name="timelineActorUnknown">記録者不明</string>
     <string name="timelineBriefRevised">依頼内容が改訂されました。</string>
+    <string name="timelineCardChoiceRecommended">%1$s（推奨）</string>
     <string name="timelineCardEffectCompleted">効果が完了しました</string>
     <string name="timelineCardEffectFailed">効果が失敗しました</string>
     <string name="timelineCardEffectQueued">効果は順番待ちです</string>

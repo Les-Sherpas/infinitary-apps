@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Enregistré par le second",
   "timelineActorUnknown": "Auteur inconnu",
   "timelineBriefRevised": "La consigne a été révisée.",
+  "timelineCardChoiceRecommended": "{label} (recommandé)",
   "timelineCardEffectCompleted": "Son effet a abouti",
   "timelineCardEffectFailed": "Son effet a échoué",
   "timelineCardEffectQueued": "Son effet est en file d’attente",

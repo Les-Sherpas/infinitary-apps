@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Zapisane przez pierwszego oficera",
   "timelineActorUnknown": "Autor nieznany",
   "timelineBriefRevised": "Opis zadania został zmieniony.",
+  "timelineCardChoiceRecommended": "{label} (polecana)",
   "timelineCardEffectCompleted": "Jej efekt się zakończył",
   "timelineCardEffectFailed": "Jej efekt się nie powiódł",
   "timelineCardEffectQueued": "Jej efekt czeka w kolejce",

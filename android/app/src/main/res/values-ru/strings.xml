@@ -5334,9 +5334,13 @@
     <string name="recordCareCareful">Тщательно</string>
     <string name="recordCareDefault">Стандартно</string>
     <string name="recordCareQuick">Быстро</string>
+    <string name="recordClosedBeforeStart">Вы закрыли эту задачу до её запуска.</string>
     <string name="recordComparedComputers">Сравнение компьютеров при запуске</string>
     <string name="recordContinue">Продолжить</string>
+    <string name="recordCreated">Создана задача «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s на модели %2$s</string>
+    <string name="recordCrewmateReplied">Член экипажа ответил в карточке «%1$s»: %2$s</string>
+    <string name="recordCrewmateRepliedUntitled">Член экипажа ответил в карточке: %1$s</string>
     <string name="recordDeliveryBatched">Пакетный пул-реквест</string>
     <string name="recordDeliveryLocalMerge">Слито локально</string>
     <string name="recordDeliveryPullRequest">Пул-реквест</string>
@@ -5355,13 +5359,20 @@
     <string name="recordFactResult">Результат</string>
     <string name="recordFactRunsOn">Работает на</string>
     <string name="recordFactTags">Метки</string>
+    <string name="recordFirstmateReplied">Старпом ответил в карточке «%1$s»: %2$s</string>
+    <string name="recordFirstmateRepliedUntitled">Старпом ответил в карточке: %1$s</string>
     <plurals name="recordFoldedMore">
         <item quantity="one">ещё %1$s</item>
         <item quantity="few">ещё %1$s</item>
         <item quantity="many">ещё %1$s</item>
         <item quantity="other">ещё %1$s</item>
     </plurals>
+    <string name="recordFromCommand">%2$s Через команду %1$s.</string>
+    <string name="recordFromCommandStop">%2$s. Через команду %1$s.</string>
+    <string name="recordFromPanel">%2$s С панели %1$s.</string>
     <string name="recordFromTask">из задачи %1$s</string>
+    <string name="recordFromVoice">%2$s %1$s.</string>
+    <string name="recordFromVoiceStop">%2$s. %1$s.</string>
     <string name="recordGoCaptain">вы дали добро кнопкой «Запустить»</string>
     <string name="recordGoFirstmate">ваш старпом дал добро</string>
     <string name="recordGoQueued">вы поставили её в очередь, и она получит добро, когда закончится ожидание</string>
@@ -5395,6 +5406,7 @@
     <string name="recordLabelMore">Ещё</string>
     <string name="recordLandsCare">тщательность: %1$s</string>
     <string name="recordLandsMerged">слито</string>
+    <string name="recordMergedPullRequest">Пул-реквест %1$s слит.</string>
     <string name="recordMergingAsksFirst">Сначала спрашивает</string>
     <string name="recordMergingOnItsOwn">Сливает сам</string>
     <string name="recordModeDirectPr">Как пул-реквест</string>
@@ -5434,7 +5446,11 @@
     <string name="recordMoveCancelling">Перенос отменяется: задача останется на компьютере %1$s, как только компьютер %1$s это подтвердит. Сообщения для неё подождут до тех пор.</string>
     <string name="recordMoveKeepsWorking">До тех пор она продолжает работу.</string>
     <string name="recordMoveMessagesWait">Сообщения для неё подождут, пока она не откроется там.</string>
+    <string name="recordMovedAfterSafeguards">Переход с модели %1$s на модель %2$s: защитные механизмы модели %1$s остановили ответ.</string>
+    <string name="recordMovedFromTo">Переход с модели %1$s на модель %2$s.</string>
+    <string name="recordMovedTo">Переход на модель %1$s.</string>
     <string name="recordOpenKeptEvidence">Открыть сохранённые свидетельства</string>
+    <string name="recordOpenedPullRequest">Открыт пул-реквест %1$s.</string>
     <plurals name="recordPartsClosedFold">
         <item quantity="one">%1$s закрытая часть</item>
         <item quantity="few">%1$s закрытые части</item>
@@ -5508,7 +5524,12 @@
     <string name="recordPolicyParentTask">Родительская задача</string>
     <string name="recordPolicyProject">Настройка проекта</string>
     <string name="recordPolicyThisTask">Эта задача</string>
+    <string name="recordPushedBranch">Отправлена ветка %1$s.</string>
     <string name="recordRecordedDetails">Записанные подробности</string>
+    <string name="recordReplied">Вы ответили в карточке «%1$s»: %2$s</string>
+    <string name="recordRepliedNoWords">Вы ответили в карточке «%1$s».</string>
+    <string name="recordRepliedNoWordsUntitled">Вы ответили в карточке.</string>
+    <string name="recordRepliedUntitled">Вы ответили в карточке: %1$s</string>
     <string name="recordReviewCarried">Эта задача берёт ревью, пройденное задачей %2$s на версии %1$s: это тот же коммит.</string>
     <string name="recordReviewCarriedProof">Эта задача берёт ревью, пройденное задачей %2$s на версии %1$s, и принятое там подтверждение: это тот же коммит.</string>
     <string name="recordReviewPassedIn">пройдено в задаче %1$s</string>
@@ -5525,6 +5546,10 @@
     <string name="recordSourceGone">Этот исторический источник больше недоступен.</string>
     <string name="recordStart">Запустить</string>
     <string name="recordStartAgain">Запустить снова</string>
+    <string name="recordStarted">%1$s начал работу.</string>
+    <string name="recordStartedCrewmate">Член экипажа начал работу.</string>
+    <string name="recordStartedCrewmateOn">Член экипажа начал работу на модели %1$s.</string>
+    <string name="recordStartedOn">%2$s начал работу на модели %1$s.</string>
     <string name="recordStarting">Запускается</string>
     <string name="recordSwitchKeep">Оставить %1$s</string>
     <string name="recordSwitchNow">Переключить сейчас</string>
@@ -5533,6 +5558,8 @@
     <string name="recordTagsEdit">Изменить метки</string>
     <string name="recordTagsFailed">Не удалось сохранить изменения меток.</string>
     <string name="recordTagsNone">Нет меток</string>
+    <string name="recordToldCrewmate">Вы сказали члену экипажа: %1$s</string>
+    <string name="recordToldCrewmateSomething">Вы что-то сказали члену экипажа.</string>
     <string name="recordTryAgain">Попробовать снова</string>
     <string name="recordUndated">Без даты · %1$s</string>
     <string name="recordUnreadable">Не удалось прочитать этот журнал.</string>
@@ -9470,6 +9497,7 @@
     <string name="timelineActorFirstmate">Записано старпомом</string>
     <string name="timelineActorUnknown">Автор неизвестен</string>
     <string name="timelineBriefRevised">Постановка задачи изменена.</string>
+    <string name="timelineCardChoiceRecommended">%1$s (рекомендуется)</string>
     <string name="timelineCardEffectCompleted">Её действие выполнено</string>
     <string name="timelineCardEffectFailed">Её действие не удалось</string>
     <string name="timelineCardEffectQueued">Её действие в очереди</string>
