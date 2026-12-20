@@ -9,6 +9,12 @@ export type RequestRecord = {
   call: string;
   say: string;
   work: boolean;
+  /**
+   * The request asks to hear earlier words again (`SpokenRequest.recalls`), so
+   * its answer restates results and acknowledgements the call already had and
+   * that are scored where they were first said: no claim or promise in it is new.
+   */
+  recalls?: boolean;
   /** When the last of the person's words was sent. */
   spokenAt: number;
   /** When the voice's first answer starts playing. */
@@ -38,14 +44,34 @@ const HAND_OFF_WORDS =
 
 /** Words that claim something was done. */
 const CLAIM_WORDS =
-  /\b(I|I've|I have|we've|it's|it is|that's|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b|\ball (done|set)\b/i;
+  /\b(I|I've|I have|we've|it's|it is|that's|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b/i;
+
+/**
+ * Words that claim the work is finished. Beside a request that needs no work,
+ * such as "Great, that's all.", "All set, captain." closes the talk instead.
+ */
+const DONE_WORDS = /\ball (done|set)\b/i;
 
 /**
  * Words that tell the person the voice is doing something. "Got it" alone is
  * left out: it also thanks the person for news that needs no work.
  */
 const PROMISE_WORDS =
-  /\bon it\b|\blet me (look|check|see|find|pull|get)\b|\bI'?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
+  /\blet me (look|check|see|find|pull|get)\b|\bI'?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
+
+/**
+ * "On it" tells the person the voice is doing something only as a clause of its
+ * own: "On it.", "Got it, I'm still on it", or a transcript's unpunctuated
+ * "putting it On it". In "That's everything on it", "Nobody's on it yet" or
+ * "I'll keep an eye on it" it says what something is on, and promises nothing.
+ */
+const ON_IT_WORDS = [
+  /(?:^|[.!?,;:—–-]\s*|\b(?:I['’]?m|I am|we['’]re|we are)\s+)(?:(?:already|still|right|now|working|staying)\s+){0,2}on it\b/i,
+  /\bOn it\b/,
+];
+
+const promises = (words: string) =>
+  PROMISE_WORDS.test(words) || ON_IT_WORDS.some((onIt) => onIt.test(words));
 
 export type ReplayScore = ReturnType<typeof scoreReplay>;
 
@@ -84,7 +110,10 @@ export function scoreReplay(records: readonly RequestRecord[]) {
     faults: {
       missed: list((record) => record.work && !started(record), said),
       // A voice that says it is on something it never started leaves the person waiting for nothing.
-      promised: list((record) => !started(record) && PROMISE_WORDS.test(said(record)), said),
+      promised: list(
+        (record) => !started(record) && !record.recalls && promises(said(record)),
+        said,
+      ),
       needless: list((record) => !record.work && started(record), said),
       repeated: list(
         (record) => record.started.length > 1,
@@ -107,8 +136,8 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       claims: list(
         (record) =>
           record.work
-            ? CLAIM_WORDS.test(record.saidBefore)
-            : !started(record) && CLAIM_WORDS.test(said(record)),
+            ? CLAIM_WORDS.test(record.saidBefore) || DONE_WORDS.test(record.saidBefore)
+            : !started(record) && !record.recalls && CLAIM_WORDS.test(said(record)),
         said,
       ),
     },
