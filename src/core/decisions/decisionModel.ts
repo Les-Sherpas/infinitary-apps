@@ -121,6 +121,19 @@ export function abstentionOf(question: DecisionQuestion): string {
 }
 
 /**
+ * How an adapter's word is recorded. A question that offers its abstention
+ * as an option of its own (`explicitAbstention`) takes that word as an
+ * answer, as a native model's confident choice of it is: unclear evidence is
+ * then a finding, not a model declining. Otherwise the word is an abstention.
+ */
+export function adaptedOutcome(
+  question: DecisionQuestion,
+  value: string,
+): DecisionAnswer["outcome"] {
+  return value === question.abstain && !question.explicitAbstention ? "abstained" : "answered";
+}
+
+/**
  * The words the ADAPTER may answer with: the declared options plus the
  * abstention. A native model never sees the abstention - so its own
  * distribution is over the real options - but a chat model has no
@@ -485,7 +498,7 @@ export class AdaptedDecisionModel implements DecisionModel {
       answers[id] = value
         ? {
             value,
-            outcome: value === question.abstain ? "abstained" : "answered",
+            outcome: adaptedOutcome(question, value),
             source: turn.source,
             version,
           }
@@ -525,7 +538,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     return {
       answer: {
         value,
-        outcome: value === question.abstain ? "abstained" : "answered",
+        outcome: adaptedOutcome(question, value),
         source: turn.source,
         version,
       },

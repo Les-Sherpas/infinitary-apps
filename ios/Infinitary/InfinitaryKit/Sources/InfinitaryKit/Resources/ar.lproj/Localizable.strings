@@ -417,6 +417,8 @@
 "automationRunFound" = "ما وُجد: %1$@";
 "automationRunSkippedState" = "متخطّى";
 "automationScreenedNote" = "لم تُرسل إلى نائب القبطان: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.";
+"automationStartedTask" = "بدأت أثناء الرد على الأتمتة «%1$@»";
+"automationStartedTaskUnnamed" = "بدأت أثناء الرد على أتمتة";
 "automationStateCompleted" = "تمت";
 "automationStateDraft" = "مسودة";
 "automationStateEnabled" = "قيد التشغيل";
@@ -2798,8 +2800,10 @@
 "mergeDirectionInvalidated" = "لم يعد التوجيه يسمح بدمج هذا الإصدار";
 "mergeDirectionNone" = "لا ينطبق أي توجيه دائم على هذا الدمج.";
 "mergeDirectionPermit" = "يسمح توجيهك %1$@ بهذا الدمج.";
+"mergeDirectionReadingStopped" = "يغطي توجيهك %1$@ هذا الدمج، لكن نموذج القرار لم يتمكن من قراءة تقييم للمخاطر في كلماته، لذلك يسألك هذا الدمج.";
 "mergeDirectionSource" = "وفق توجيهك %1$@: «%2$@»";
 "mergeDirectionStale" = "يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.";
+"mergeDirectionUnread" = "لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك %1$@، لذلك يسألك هذا الدمج.";
 "mergeDirectionUnsure" = "لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.";
 "mergeDirectionUseOff" = "تم إيقاف «الدمج وفق توجيهاتك»";
 "mergeHeldCommitted" = "أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة. يعود الدمج عندما تعرض البطاقة الإيداع الأحدث.";
@@ -2813,6 +2817,7 @@
 "mergeReadingAskNotAllLow" = "يترك التوجيه لك قرار التغيير ما لم تكن كل المخاطر منخفضة.";
 "mergeReadingNoHigh" = "يدمج التوجيه التغيير فقط عندما لا يكون أي خطر عاليًا.";
 "mergeReadingNone" = "لا يذكر التوجيه أي تقييم للمخاطر.";
+"mergeReadingUnclear" = "لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك %1$@ («%2$@»). كل دمج وفقه يسألك أولًا.";
 "mergeRecheckAsk" = "%1$@، وعند إعادة قراءتها لهذا الإصدار يترك توجيهك %2$@ قرار هذا الدمج لك";
 "mergeRecheckDirectionAdded" = "أُضيف التوجيه %1$@";
 "mergeRecheckDirectionChanged" = "تغيّر التوجيه %1$@";
