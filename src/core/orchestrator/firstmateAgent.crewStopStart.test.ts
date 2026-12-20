@@ -72,7 +72,7 @@ describe("the first mate's start of a change its crew stopped", () => {
     expect(text).not.toContain("ask the captain");
   });
 
-  // Review finding F10: no one else ends a wait the first mate owns, so its refusal names the first mate's own move.
+  // INF-15889's plan, part wait-owner: no one else ends a wait the first mate owns, so its refusal names the first mate's own move.
   it("refuses with the first mate's own move when the stop said the first mate ends the wait", async () => {
     const f = stopped("firstmate");
     await wakeTurn(f);
