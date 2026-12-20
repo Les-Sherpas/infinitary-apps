@@ -74,6 +74,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer command is listed as Not run, shown cut; the person moves it into a script the command names",
     ),
   },
+  // Test counts are read from both versions of each changed test file inside
+  // the merge question's 20-second deadline (docs/decision-models.md, "merge").
+  "src/core/workspace/changeFileStats.ts": {
+    MAX_TEST_FILE_BYTES: physical(
+      "a test file over 2 MiB in either version carries no test counts; the merge question reads its status and line counts as before",
+    ),
+    MAX_TEST_FILES: physical(
+      "a change touching more than 100 test files carries no test counts for any of them; the merge question reads their status and line counts as before",
+    ),
+  },
   // One read or search answer is one tool result in the first mate's context
   // (docs/axi-commands.md, "The first mate's reads"); each answer says where it
   // stopped and how to narrow or read on.
