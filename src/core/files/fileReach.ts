@@ -14,7 +14,7 @@ import { PHONE_DOOR_FOLDER } from "@shared/phoneLink";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
 import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import { ARRIVING_FILES, HOME_ARRIVING_DIR, MOVED_AWAY_DIR } from "../homeMove/record";
-import type { HostChildSpawner } from "../host";
+import { FRESH_PROFILES_FOLDER, type HostChildSpawner } from "../host";
 import { KEPT_PROFILE_FOLDERS } from "../keptProfiles";
 import { hostPlatform } from "../platform";
 import { STANDBY_DIR, STANDBY_LAID_OUT, STANDBY_UNPLACED } from "../standby/keeper";
@@ -75,6 +75,9 @@ const APP_SECRET_PLACES = [
   "devices",
   "sign-in",
   "web-sign-ins",
+  // Under the organization's policy each browser's own profile keeps the sites
+  // the captain signs in to there until that browser stops.
+  FRESH_PROFILES_FOLDER,
   "task-channel",
   PHONE_DOOR_FOLDER,
   "pi-agent",

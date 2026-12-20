@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { GUARD_SIGN_IN_HOST } from "@core/browser/connectionGuard";
 import {
   FORM_RESEND,
+  FRESH_PROFILES_FOLDER,
   type HostBrowserCookies,
   type HostBrowserOpen,
   type HostBrowserPage,
@@ -1004,7 +1005,7 @@ function keptBrowserProfile(browser: InstalledBrowser): string {
 
 /** Where each browser's own profile under the managed key is made, under the app's data. */
 function freshProfiles(): string {
-  return join(app.getPath("userData"), "task-browser-profiles");
+  return join(app.getPath("userData"), FRESH_PROFILES_FOLDER);
 }
 
 /**
