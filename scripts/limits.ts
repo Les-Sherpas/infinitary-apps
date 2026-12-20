@@ -823,7 +823,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/placed/computerChoice.ts": {
     DIRECTIONS_BUDGET_CHARS: outside("whole directions past it are left out and counted on the question"),
   },
-  "src/core/placed/loadLine.ts": {
+  "src/core/placed/loadJournal.ts": {
     JOURNAL_MAX_BYTES: physical(
       "the oldest lines drop so the file on disk stays small; the newest half is kept",
     ),
