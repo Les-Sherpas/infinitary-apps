@@ -293,18 +293,33 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const mergeCard = shownCard(page, FREEZE_MERGE_TITLE);
     step("while a change with a required action merged");
     await mergeCard.getByRole("button", { name: MERGE_WORDS.land, exact: true }).click();
-    const board = () => page.evaluate(() => window.infinitary.tasks.board());
-    const gaugeId = (await board()).tasks.find((row) => row.key === gaugeKey)?.id;
+    // Each read hands the journey only what it checks. Chromium's DevTools
+    // layer parses whatever an evaluate returns as JSON on the main thread
+    // this journey grades, and a whole board of a long-running record held
+    // it about 270 ms on Linux, work the app never does for the window.
+    const gaugeId = await page.evaluate(
+      async (key) =>
+        (await window.infinitary.tasks.board()).tasks.find((row) => row.key === key)?.id ?? null,
+      gaugeKey,
+    );
     if (!gaugeId) throw new Error("The gauge task never reached the board.");
     await expect
-      .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), gaugeId), {
-        timeout: 30_000,
-      })
-      .toMatchObject({ status: "done" });
+      .poll(
+        () =>
+          page.evaluate(async (id) => (await window.infinitary.tasks.detail(id)).status, gaugeId),
+        { timeout: 30_000 },
+      )
+      .toBe("done");
     // The close filed the captain's action as a task of its own.
     const filed = shortTaskTitle(FREEZE_MERGE_ACTION.title);
     await expect
-      .poll(async () => (await board()).tasks.some((row) => row.title === filed))
+      .poll(() =>
+        page.evaluate(
+          async (title) =>
+            (await window.infinitary.tasks.board()).tasks.some((row) => row.title === title),
+          filed,
+        ),
+      )
       .toBe(true);
     step("while the task board opened");
     await openBoardButton(page).click();
