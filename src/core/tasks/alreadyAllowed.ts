@@ -48,11 +48,7 @@ function filingPlan(tasks: AllowedReaderTasks, record: TaskRecord): TaskRecord |
   return filed?.parts.some((part) => filed.tasks[part.id] === record.id) ? plan : undefined;
 }
 
-function lineage(
-  tasks: AllowedReaderTasks,
-  record: TaskRecord,
-  planParts: boolean,
-): TaskRecord[] {
+function lineage(tasks: AllowedReaderTasks, record: TaskRecord, planParts: boolean): TaskRecord[] {
   const seen = new Set<string>();
   const found: TaskRecord[] = [];
   const pending: TaskRecord[] = [record];

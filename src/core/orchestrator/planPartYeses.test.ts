@@ -56,7 +56,9 @@ describe("a yes on a plan", () => {
       expect(served(h, id)).toEqual([{ card: CARD, from: planKey }]);
       const record = h.tasks.get(id);
       if (!record) throw new Error(`no part ${id}`);
-      expect(alreadyAllowedWords(alreadyAllowed(h.tasks, record), "crewmate", "github_write")).toContain(
+      expect(
+        alreadyAllowedWords(alreadyAllowed(h.tasks, record), "crewmate", "github_write"),
+      ).toContain(
         `- The captain's yes on ${planKey} "Plan the Gemini sign-in", whose approved plan filed this task (${CARD}): "${WORDS}". What it covers, as its card said it: "${COVERS}".`,
       );
       expect(keptYeses(h.tasks, record).map((yes) => yes.card)).toContain(CARD);

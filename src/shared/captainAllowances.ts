@@ -83,6 +83,7 @@ export function alreadyAllowedOpening(reader: AllowedReader): string {
 
 /** One yes, with its card, which a check request names to take its approval from it (INF-4446). */
 function allowanceLine(entry: ServedAllowance): string {
+  // i18n-exempt: served to the model, never shown.
   const where = entry.from
     ? ` on ${entry.from.key} "${entry.from.title}", ${entry.from.plan ? "whose approved plan filed this task" : "whose work this is"}`
     : "";

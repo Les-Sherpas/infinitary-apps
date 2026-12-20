@@ -46,7 +46,8 @@ function world(hops: readonly Hop[]) {
     const [later, earlier] = hop.readerSide
       ? [ids[n] as string, ids[n + 1] as string]
       : [ids[n + 1] as string, ids[n] as string];
-    const add = (map: Map<string, string[]>) => map.set(later, [...(map.get(later) ?? []), earlier]);
+    const add = (map: Map<string, string[]>) =>
+      map.set(later, [...(map.get(later) ?? []), earlier]);
     if (hop.kind === "replaced-by" || hop.kind === "retry-of") add(handed);
     if (hop.kind === "escalated") add(escalated);
     if (BASIS.includes(hop.kind)) basis.set(later, earlier);
@@ -66,7 +67,11 @@ function world(hops: readonly Hop[]) {
         shape: basis.has(id) ? { basis: basis.get(id) } : null,
         delivery: {
           ...(id === holder
-            ? { captainAllowances: [{ words: "Yes", covers: "One lab copy", card: "card-yes", at: 1 }] }
+            ? {
+                captainAllowances: [
+                  { words: "Yes", covers: "One lab copy", card: "card-yes", at: 1 },
+                ],
+              }
             : {}),
           ...(tasks
             ? {
@@ -126,14 +131,19 @@ describe("the tasks a yes reaches", () => {
     expect(cases.length).toBe(12 + 12 * 12 - 3 * 3);
   });
 
-  it.each(cases.map((hops) => [hops.map((hop) => `${hop.kind}${hop.readerSide ? "" : " (reversed)"}`).join(" then "), hops] as const))(
-    "%s",
-    (_, hops) => {
-      const { reader, reading } = world(hops);
-      const reaches = hops.every((hop) => hop.readerSide && RELATIONS[hop.kind]);
-      expect(alreadyAllowed(reader, reading).allowances.map((entry) => entry.card)).toEqual(
-        reaches ? ["card-yes"] : [],
-      );
-    },
-  );
+  it.each(
+    cases.map(
+      (hops) =>
+        [
+          hops.map((hop) => `${hop.kind}${hop.readerSide ? "" : " (reversed)"}`).join(" then "),
+          hops,
+        ] as const,
+    ),
+  )("%s", (_, hops) => {
+    const { reader, reading } = world(hops);
+    const reaches = hops.every((hop) => hop.readerSide && RELATIONS[hop.kind]);
+    expect(alreadyAllowed(reader, reading).allowances.map((entry) => entry.card)).toEqual(
+      reaches ? ["card-yes"] : [],
+    );
+  });
 });
