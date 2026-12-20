@@ -33,7 +33,8 @@ describe("the note box's height", () => {
   // The field at a computer: --text-sm (12.5px) at --leading-body (1.55) is a 19.375px line, between two --space-2
   // (8px) paddings and a 1px border on each side.
   const field = { line: 19.375, padding: 16, border: 2 };
-  const lines = (count: number) => ({ ...field, scrollHeight: count * 19.375 + 16 });
+  // scrollHeight is a whole number of pixels; Chromium and WebKit round it.
+  const lines = (count: number) => ({ ...field, scrollHeight: Math.round(count * 19.375 + 16) });
 
   it("is one line at rest, the reply field's pill", () => {
     expect(noteFieldHeight(lines(1))).toEqual({ height: 37.375, scrolls: false });
@@ -46,5 +47,17 @@ describe("the note box's height", () => {
 
   it("stops at five lines and scrolls past them", () => {
     expect(noteFieldHeight(lines(7))).toEqual({ height: 114.875, scrolls: true });
+  });
+
+  it("reaches its five-line cap in Firefox, which rounds scrollHeight down", () => {
+    // Firefox's readings in the branch check on Linux: a 19.3833px line, and five lines read as 112, not 112.92.
+    const firefox = { line: 19.3833, padding: 16, border: 2 };
+    const five = noteFieldHeight({ ...firefox, scrollHeight: 112 });
+    expect(five.height).toBeCloseTo(114.9165, 4);
+    expect(five.scrolls).toBe(false);
+    expect(noteFieldHeight({ ...firefox, scrollHeight: 151 })).toEqual({
+      height: five.height,
+      scrolls: true,
+    });
   });
 });

@@ -30,14 +30,16 @@ export type NoteFieldMetrics = {
   scrollHeight: number;
 };
 
-/** The field's border-box height: its words' lines from one up to `NOTE_LINE_CAP`, and whether it scrolls past them. */
+/**
+ * The field's border-box height: its words' lines from one up to `NOTE_LINE_CAP`, and whether it scrolls past them.
+ * It counts whole lines, since engines round `scrollHeight` to a pixel differently: Firefox rounds down, so five
+ * lines read short of five and the box would stop under its cap with the last line cut.
+ */
 export function noteFieldHeight(metrics: NoteFieldMetrics): { height: number; scrolls: boolean } {
   const { line, padding, border, scrollHeight } = metrics;
-  const content = scrollHeight - padding;
-  const cap = NOTE_LINE_CAP * line;
+  const lines = Math.max(1, Math.round((scrollHeight - padding) / line));
   return {
-    height: Math.max(line, Math.min(content, cap)) + padding + border,
-    // A pixel of rounding is no line: scrolling begins only past the cap.
-    scrolls: content > cap + 1,
+    height: Math.min(lines, NOTE_LINE_CAP) * line + padding + border,
+    scrolls: lines > NOTE_LINE_CAP,
   };
 }

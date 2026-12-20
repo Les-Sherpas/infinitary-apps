@@ -1125,12 +1125,9 @@ class SharedPage {
         border:
           Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.borderBottomWidth),
         // An empty field is as tall as its placeholder's lines, so the placeholder, which says who sees a note, is
-        // never cut off; engines differ on whether the placeholder counts in scrollHeight, so it is measured apart
-        // and rounded to whole pixels as scrollHeight is, or the same words would jump a fraction once typed.
+        // never cut off; engines differ on whether the placeholder counts in scrollHeight, so it is measured apart.
         scrollHeight:
-          field.value === ""
-            ? Math.round(this.placeholderHeight(field, style) + padding)
-            : field.scrollHeight,
+          field.value === "" ? this.placeholderHeight(field, style) + padding : field.scrollHeight,
       });
       field.style.height = `${height}px`;
       field.style.overflowY = scrolls ? "auto" : "hidden";
