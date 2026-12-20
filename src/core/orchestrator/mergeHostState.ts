@@ -117,6 +117,16 @@ export function sentReadBack(
 }
 
 /**
+ * The version the approval handed to the host's own merge queue, the merge
+ * request the app sent, while no read has found the host took it out: the
+ * queue's merge of it is the app's own (`sentReadBack`). After a removal
+ * the app sends nothing unasked, so a merge then is someone else's.
+ */
+export function queuedVersion(guard: MergeGuard | undefined): string | undefined {
+  return guard?.handed?.()?.removed === false ? guard.head : undefined;
+}
+
+/**
  * The merge facts a pull request's merge records on its task: its commit
  * when the host named it; and for a merge the app sent where the host put in
  * the version sent, that the app made it (`TaskDelivery.mergedByApp`) and the

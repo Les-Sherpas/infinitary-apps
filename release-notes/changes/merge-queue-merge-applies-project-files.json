@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "merge-queue-merge-applies-project-files",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge your host's merge queue makes takes effect without Apply",
+      "body": "A change to a project's .infinitary folder that Infinitary handed to the host's own merge queue now takes effect at once when the queue merges it at the version handed over. Before, it waited for you to choose Apply, as a merge someone else made on the host does.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; such a merge now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change Infinitary merged takes effect once it is on the default branch; this fix makes that hold when the host's merge queue makes the merge.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

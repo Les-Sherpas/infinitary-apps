@@ -25,8 +25,9 @@ export type PrOutcome = {
   stop?: MergeStop;
   /**
    * The merge the host confirmed, at the head it merged. `already` when the
-   * app found it merged rather than sending it, unless it sent that version
-   * and the answer never came (`sentReadBack`); `newer` when the app sent
+   * app found it merged rather than sending it, unless it sent that version,
+   * whose answer never came or which the host's merge queue took
+   * (`sentReadBack`, `queuedVersion`); `newer` when the app sent
    * it and the host, whose merge names no version, put in a later push
    * instead of the version sent (`otherMergedFacts`).
    */
@@ -141,11 +142,12 @@ export type MergeGuard = {
   held?: () => string | undefined;
   /**
    * This version already went to the host's own merge queue under this
-   * approval: its place there is read before anything is sent. `answered`
-   * is its crewmate's answer to the host removing it, which sends that
-   * version once more; without one only the captain's own click does.
+   * approval: its place there is read before anything is sent. `removed`
+   * says a read found the host took it out of the queue; `answered` is its
+   * crewmate's answer to that removal, which sends that version once more;
+   * without one only the captain's own click does.
    */
-  handed?: () => { answered: boolean } | undefined;
+  handed?: () => { answered: boolean; removed: boolean } | undefined;
   /**
    * A merge of this pull request sent earlier, from this task or another,
    * whose outcome was never read back: nothing is sent until it is, and the

@@ -1177,3 +1177,97 @@ describe("a merge whose answer never came, read back merged (INF-15296)", () => 
     },
   );
 });
+
+// Intent: INF-15371, filed from INF-15296: a pull request "the host's merge
+// queue merged after the app handed it over" was read as found already made,
+// "so the change's .infinitary edit waits for Apply although the app sent the
+// merge". A merge the app handed to the host's own merge queue under a kept
+// approval counts as the captain's for project files when the queue merges it
+// at the version handed over; one merged at a later push, or merged after the
+// app read that the host removed it from the queue, waits for Apply.
+// Bounded check: every state the queue's merge is read in - before the next
+// run reads the checks, or between its read of the queue and of the pull
+// request - for the task's own and a numbered pull request, at each of those
+// three versions, through the real merge, kept approval, change record and
+// captainMergeCommits. A merge of a later push is read on a host whose merge
+// names no version, the one kind whose queue can put one in.
+describe("a merge the host's merge queue made after the app handed it over (INF-15371)", () => {
+  const LATER = "laterpush004";
+  const timings = ["before the run reads its checks", "as the run reads the queue"] as const;
+  const kinds = ["the task's own pull request", "a numbered pull request"] as const;
+  const versions = [
+    "the version handed over",
+    "a later push",
+    "the version handed over, after its removal was read",
+  ] as const;
+  const cases = timings.flatMap((timing) =>
+    kinds.flatMap((kind) => versions.map((found) => ({ timing, kind, found }))),
+  );
+
+  it("covers every timing, pull request and version read", () => {
+    expect(cases).toHaveLength(12);
+  });
+
+  it.each(cases)(
+    "$kind merged $timing at $found: counts only at the version handed over",
+    async ({ timing, kind, found }) => {
+      const expected = found === "the version handed over" ? "counts" : "waits";
+      const h = await approved({ referenced: kind === "a numbered pull request" });
+      const idle = async () => {
+        h.crewmate.finishPrompt();
+        await tick();
+      };
+      h.forge.hostQueue = true;
+      // Only a host whose merge names no version can put in a push made after
+      // the version its queue took: GitHub takes a pushed pull request out.
+      if (found === "a later push") h.forge.mergeNamesNoVersion = true;
+      h.supervisor.cardActions.act(h.card.id, "merge");
+      await vi.waitFor(() =>
+        expect(h.authorization()).toMatchObject({
+          waiting: { on: "host-queue", head: APPROVED },
+          handed: { head: APPROVED },
+        }),
+      );
+      await idle();
+      if (found === "the version handed over, after its removal was read") {
+        h.forge.inQueue = false;
+        await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
+        await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("host-removed"));
+        await idle();
+      }
+      // The queue merges, or for a removed version a person merges it by hand.
+      const merge = () => {
+        if (found === "a later push") h.forge.headSha = LATER;
+        h.forge.queueMerges();
+      };
+      if (timing === "before the run reads its checks") merge();
+      else {
+        const read = h.forge.inHostQueue.bind(h.forge);
+        h.forge.inHostQueue = async () => {
+          await read();
+          merge();
+          return false;
+        };
+      }
+      await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
+      await vi.waitFor(() => {
+        expect(h.authorization()?.status).not.toBe("standing");
+        expect(h.supervisor.settling.locks.holder(h.taskId)).toBeUndefined();
+      });
+
+      const repoId = h.tasks.get(h.taskId)?.repoId ?? "";
+      const changes = new ChangeStore(h.db).list().filter((one) => one.taskId === h.taskId);
+      const counted = captainMergeCommits(changes, repoId);
+      expect({
+        sends: h.forge.sends,
+        result:
+          JSON.stringify(counted) === JSON.stringify([{ sha: `squash-${APPROVED}` }])
+            ? "counts"
+            : counted.length
+              ? JSON.stringify(counted)
+              : "waits",
+      }).toEqual({ sends: 1, result: expected });
+      await h.supervisor.disposeAll();
+    },
+  );
+});

@@ -960,6 +960,7 @@ export class KeptApproval {
         const handed = now?.id === authorization.id ? now.handed : undefined;
         if (handed?.head !== head) return undefined;
         return {
+          removed: handed.removed !== undefined,
           answered:
             handed.removed !== undefined &&
             removalAnswer(delivery, head, handed.removed) !== undefined,

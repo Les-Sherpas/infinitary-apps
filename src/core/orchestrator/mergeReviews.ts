@@ -55,6 +55,7 @@ import {
   UNDECIDED_REREAD_MS,
 } from "./changeMerge";
 import { MERGE_CHECKS_HOLD_REASON, standingAuthorization } from "./mergeAuthorization";
+import { queuedVersion } from "./mergeHostState";
 import { approvalOwner } from "./mergeIssuerWords";
 import { mergedPastRulesLine } from "./settleWords";
 import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
@@ -910,19 +911,22 @@ export class MergeReviews {
               pull.headSha,
               candidate.headSha,
             );
+            // The version this approval handed to the host's merge queue,
+            // merged there, is the app's own merge (`queuedVersion`).
+            const own = pull.headSha === queuedVersion(guard);
             const receipt = this.storeReviewReceipt(
               taskId,
               review.id,
               pull.headSha,
               pull.mergedSha,
-              undefined,
+              own ? (guard?.unattended ? "app" : "captain") : undefined,
               pull.mergedFrom,
             );
             return {
               ok: true,
               text: `${label} is already merged${located.forge.place ? ` on ${located.forge.place}` : ""}.${other.told}`,
               ...other.line,
-              receipt: { ...receipt, already: true },
+              receipt: own ? receipt : { ...receipt, already: true },
             };
           }
         }

@@ -892,7 +892,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(taken.text).toContain("It is queued, not merged");
     expect(sends()).toBe(1);
     // The approval now stands on that wait: a later run reads the queue and sends nothing.
-    const handed = { handed: () => ({ answered: false }) };
+    const handed = { handed: () => ({ answered: false, removed: false }) };
     expect(await service.merges.merge("ab12cd34", guard(handed))).toMatchObject({
       ok: false,
       stop: "host-queue",
@@ -906,7 +906,10 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(sends()).toBe(1);
     // Its crewmate answered the removal: that version goes to the queue once more.
     expect(
-      await service.merges.merge("ab12cd34", guard({ handed: () => ({ answered: true }) })),
+      await service.merges.merge(
+        "ab12cd34",
+        guard({ handed: () => ({ answered: true, removed: true }) }),
+      ),
     ).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sends()).toBe(2);
     // Removed again, the captain's own click sends it too.
@@ -915,13 +918,14 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       await service.merges.merge("ab12cd34", guard({ ...handed, unattended: false })),
     ).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sends()).toBe(3);
-    // GitHub merged it between the read of its checks and the read of its queue.
+    // GitHub merged it between the read of its checks and the read of its
+    // queue: the queue's merge of the version handed over is the app's own,
+    // not one found made (INF-15371).
     forge.queued = false;
     forge.merged = true;
-    expect(await service.merges.merge("ab12cd34", guard(handed))).toMatchObject({
-      ok: true,
-      receipt: { head: "feedbeef", sha: "squash01", already: true },
-    });
+    const merged = await service.merges.merge("ab12cd34", guard(handed));
+    expect(merged).toMatchObject({ ok: true, receipt: { head: "feedbeef", sha: "squash01" } });
+    expect(merged.receipt?.already).toBeUndefined();
     expect(sends()).toBe(3);
   });
 
