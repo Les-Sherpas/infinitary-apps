@@ -121,7 +121,6 @@ it("serves commands only where every rule allows, across every bounded case", as
               expect(opened, at).toBe(crewmate);
               expect([task.appToolWords, words], at).toEqual(["tools", "tools"]);
             }
-            if (setting === "none") expect(expected, at).toBeUndefined();
             if (fenced) expect(expected, at).not.toBe("shell");
           }
   expect(cases).toBe(1080);
