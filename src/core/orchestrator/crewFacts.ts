@@ -49,6 +49,7 @@ import { candidateFrameBytes, overFrame, type Remark } from "./promptContext";
 import { type LaneRest, longChecksWake, quietRow, restingNotedLine } from "./restingBuilder";
 import { reviewCoversHead, reviewPassesUnpushed } from "./reviewCarry";
 import { grownFromRecord } from "./reviewHistory";
+import { describeStatus } from "./settleService";
 import {
   type GuidanceUnfit,
   guidanceMarkOf,
@@ -954,7 +955,7 @@ export class CrewFacts {
               ? "idle"
               : "running"
             : record.status === "open"
-              ? "queued"
+              ? describeStatus(record)
               : (record.activity ?? "idle"),
         ...(runtime ? { crewmate: runtime.crewmate } : {}),
         repoName: repo?.name ?? "default workspace",

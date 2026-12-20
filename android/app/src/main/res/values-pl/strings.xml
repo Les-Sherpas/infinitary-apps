@@ -9407,7 +9407,9 @@
     <string name="taskPostureReview">Czeka na recenzję: %1$s</string>
     <string name="taskPostureReviewUnnamed">Czeka na wymaganą recenzję</string>
     <string name="taskPostureWaitingFor">Czeka na: %1$s</string>
+    <string name="taskQueueWaitCouldNotStartAlso">Nie udało się uruchomić. %1$s Ponadto: %2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Nie udało się uruchomić. %1$s Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas.</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">Nie udało się uruchomić. %1$s Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas. Ponadto: %2$s</string>
     <string name="taskQueueWaitEvent">Czeka na: %1$s</string>
     <string name="taskQueueWaitFilingUnread">Twój pierwszy oficer jeszcze się mu nie przyjrzał</string>
     <string name="taskQueueWaitFilingYours">Czeka, aż klikniesz „Uruchom”</string>

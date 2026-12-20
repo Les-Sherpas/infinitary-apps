@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Wartet auf das Review von %1$@";
 "taskPostureReviewUnnamed" = "Wartet auf ein erforderliches Review";
 "taskPostureWaitingFor" = "Wartet auf %1$@";
+"taskQueueWaitCouldNotStartAlso" = "Konnte nicht starten. %1$@ Außerdem: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "Konnte nicht starten. %1$@ Sie startet von selbst neu, sobald ein Abo dort Platz hat.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "Konnte nicht starten. %1$@ Sie startet von selbst neu, sobald ein Abo dort Platz hat. Außerdem: %2$@";
 "taskQueueWaitEvent" = "Wartet auf %1$@";
 "taskQueueWaitFilingUnread" = "Dein erster Offizier hat sie sich noch nicht angesehen";
 "taskQueueWaitFilingYours" = "Wartet auf dein Starten";

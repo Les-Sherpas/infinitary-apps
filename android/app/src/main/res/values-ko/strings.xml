@@ -8576,7 +8576,9 @@
     <string name="taskPostureReview">%1$s님의 검토 기다리는 중</string>
     <string name="taskPostureReviewUnnamed">필수 검토 기다리는 중</string>
     <string name="taskPostureWaitingFor">%1$s 기다리는 중</string>
+    <string name="taskQueueWaitCouldNotStartAlso">시작하지 못했어요. %1$s 또한: %2$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">시작하지 못했어요. %1$s 그곳의 구독에 여유가 생기면 저절로 다시 시작해요.</string>
+    <string name="taskQueueWaitCouldNotStartRetriesAlso">시작하지 못했어요. %1$s 그곳의 구독에 여유가 생기면 저절로 다시 시작해요. 또한: %2$s</string>
     <string name="taskQueueWaitEvent">%1$s 대기 중</string>
     <string name="taskQueueWaitFilingUnread">일등항해사가 아직 살펴보지 않았어요</string>
     <string name="taskQueueWaitFilingYours">시작을 누르기를 기다려요</string>

@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Czeka na recenzję: %1$@";
 "taskPostureReviewUnnamed" = "Czeka na wymaganą recenzję";
 "taskPostureWaitingFor" = "Czeka na: %1$@";
+"taskQueueWaitCouldNotStartAlso" = "Nie udało się uruchomić. %1$@ Ponadto: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "Nie udało się uruchomić. %1$@ Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "Nie udało się uruchomić. %1$@ Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas. Ponadto: %2$@";
 "taskQueueWaitEvent" = "Czeka na: %1$@";
 "taskQueueWaitFilingUnread" = "Twój pierwszy oficer jeszcze się mu nie przyjrzał";
 "taskQueueWaitFilingYours" = "Czeka, aż klikniesz „Uruchom”";

@@ -7742,7 +7742,9 @@
 "taskPostureReview" = "Esperando la revisión de %1$@";
 "taskPostureReviewUnnamed" = "Esperando una revisión obligatoria";
 "taskPostureWaitingFor" = "Esperando a %1$@";
+"taskQueueWaitCouldNotStartAlso" = "No se pudo iniciar. %1$@ Además: %2$@";
 "taskQueueWaitCouldNotStartRetries" = "No se pudo iniciar. %1$@ Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen.";
+"taskQueueWaitCouldNotStartRetriesAlso" = "No se pudo iniciar. %1$@ Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen. Además: %2$@";
 "taskQueueWaitEvent" = "Esperando %1$@";
 "taskQueueWaitFilingUnread" = "Tu primer oficial aún no la ha revisado";
 "taskQueueWaitFilingYours" = "Espera a que pulses Iniciar";
