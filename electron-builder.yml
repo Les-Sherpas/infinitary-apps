@@ -210,11 +210,13 @@ mac:
   entitlements: packaging/entitlements.plist
   entitlementsInherit: packaging/entitlements.plist
   # The sentence macOS shows when it first asks for the microphone
-  # (docs/composer.md, "Voice"). electron-builder.dev.yml's own extendInfo
-  # merges over this one, so the local app carries it too, as it does the
-  # local network's below.
+  # (docs/composer.md, "Voice"). macOS asks once, for dictation or a call,
+  # whichever comes first, so the sentence names both: a call sends speech
+  # to the live voice model the person picked (docs/live-voice.md).
+  # electron-builder.dev.yml's own extendInfo merges over this one, so the
+  # local app carries it too, as it does the local network's below.
   extendInfo:
-    NSMicrophoneUsageDescription: Infinitary hears you only while you talk to it. What you say becomes text on this computer and is never stored.
+    NSMicrophoneUsageDescription: Infinitary hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. Infinitary never keeps the sound.
     # The sentence macOS shows if it asks about the local network
     # (docs/devices.md, "Macs nearby"). It adds no permission: listing Macs
     # nearby needs no entitlement and no Bonjour service list on macOS.
