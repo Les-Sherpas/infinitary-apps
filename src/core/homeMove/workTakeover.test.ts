@@ -3,6 +3,7 @@ import {
   chmodSync,
   copyFileSync,
   existsSync,
+  linkSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -243,6 +244,49 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(readFileSync(join(own, "sessions", "conv-1.jsonl"), "utf8")).toBe(
         '{"type":"session"}\n',
       );
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "keeps the part files a display's start left beside its key in the work folder, where the files command refuses them",
+    async () => {
+      // INF-15970: a start writes its key whole beside the display key and
+      // links it into place; one that ended before removing that part file
+      // left the live key under the part's name, and one that ended before
+      // linking it left a key of its own.
+      const at = await world();
+      // An X authority entry as a start writes it: any display here, one MIT-MAGIC-COOKIE-1.
+      const authority = () =>
+        Buffer.concat([
+          Buffer.from([0xff, 0xff, 0, 0, 0, 0, 0, 18]),
+          Buffer.from("MIT-MAGIC-COOKIE-1"),
+          Buffer.from([0, 16]),
+          randomBytes(16),
+        ]);
+      const live = authority();
+      writeFileSync(join(at.workDir, "display.auth.4101.part"), live, { mode: 0o600 });
+      linkSync(join(at.workDir, "display.auth.4101.part"), join(at.workDir, "display.auth"));
+      const own = authority();
+      writeFileSync(join(at.workDir, "display.auth.4187.part"), own, { mode: 0o600 });
+      await handOver(at);
+      expect(readFileSync(join(at.workDir, "display.auth.4101.part"))).toEqual(live);
+      expect(readFileSync(join(at.workDir, "display.auth.4187.part"))).toEqual(own);
+      expect(
+        readdirSync(join(at.homeData, "moved-away", MOVE, "work")).filter((name) =>
+          name.endsWith(".part"),
+        ),
+      ).toEqual([]);
+      const files = new FileReach({
+        home: at.root,
+        protectedPlaces: protectedPlaces({ userData: at.homeData, home: at.root }),
+        stagingDir: join(at.root, "file-reach"),
+      });
+      const work = await files.answer("inf:files:list", [{ path: at.workDir }]);
+      expect(work.entries.filter((entry) => entry.name.endsWith(".part"))).toEqual([
+        { name: "display.auth.4101.part", kind: "protected" },
+        { name: "display.auth.4187.part", kind: "protected" },
+      ]);
     },
     TIMEOUT_MS,
   );
