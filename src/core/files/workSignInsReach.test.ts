@@ -43,15 +43,22 @@ const CODEX = "openai-codex";
 /** The field each file of the computer carries naming where it was written, by which it is found wherever it went. */
 const MARK = "writtenAt";
 
+/** How a file made again before the next start marks itself, before the place it was made at. */
+const AGAIN = "made again at ";
+
 /** One home for every computer, so each case starts from the same files. */
 const HOME_CERT = createKeyIdentity("Home").cert;
 
 type Left = ReturnType<typeof leftComputer>;
 
-/** Writes a file at `path` holding `value` and its mark. */
-function place(at: Left, path: string, value: Record<string, unknown> = {}): void {
+/** Writes a file at `path` holding `value` and its mark, which is where it was written unless named. */
+function place(
+  at: Left,
+  path: string,
+  value: Record<string, unknown> = {},
+  mark = relative(at.homeData, path).split(sep).join("/"),
+): void {
   mkdirSync(dirname(path), { recursive: true });
-  const mark = relative(at.homeData, path).split(sep).join("/");
   writeFileSync(path, `${JSON.stringify({ ...value, [MARK]: mark }, null, 2)}\n`);
 }
 
@@ -131,7 +138,10 @@ function whereNow(homeData: string): Map<string, string> {
     } catch {
       continue;
     }
-    if (typeof mark === "string") found.set(mark, path);
+    if (typeof mark !== "string") continue;
+    // Two files of one mark would leave one unchecked.
+    if (found.has(mark)) throw new Error(`${mark} marks both ${found.get(mark)} and ${path}.`);
+    found.set(mark, path);
   }
   return found;
 }
@@ -168,7 +178,8 @@ async function wentAndCopied(at: Computer, before: ReadonlySet<string>) {
   const copied: string[] = [];
   for (const [mark, path] of whereNow(at.homeData)) {
     const named = relative(at.homeData, path).split(sep).join("/");
-    if (!before.has(mark) || named === mark || named.startsWith(`${MOVED_AWAY_DIR}/`)) continue;
+    const was = mark.startsWith(AGAIN) ? mark.slice(AGAIN.length) : mark;
+    if (!before.has(mark) || named === was || named.startsWith(`${MOVED_AWAY_DIR}/`)) continue;
     went.push(named);
     if (!(await refused(at.reach, path)) || !(await isProtectedFile(path, at.places)))
       copied.push(`${mark} -> ${named}`);
@@ -178,8 +189,9 @@ async function wentAndCopied(at: Computer, before: ReadonlySet<string>) {
 
 /**
  * Signs in again at every place a step the journal noted emptied, as the
- * app may before the next start, each a file with its own mark: a store's
- * folder gets a file inside it, a site record is written again.
+ * app may before the next start, each a file marked apart from the one the
+ * step moved: a store's folder gets a file inside it, a site record is
+ * written again.
  */
 function signInAgain(at: Computer): void {
   const journal = join(at.workDir, SIGN_INS_LEFT_FILE);
@@ -189,7 +201,8 @@ function signInAgain(at: Computer): void {
     .parse((JSON.parse(readFileSync(journal, "utf8")) as { steps: unknown }).steps);
   for (const step of steps) {
     if (step.kind !== "rename" || existsSync(step.from) || !existsSync(step.to)) continue;
-    place(at, statSync(step.to).isDirectory() ? join(step.from, "made-again.json") : step.from);
+    const file = statSync(step.to).isDirectory() ? join(step.from, "made-again.json") : step.from;
+    place(at, file, {}, `${AGAIN}${relative(at.homeData, file).split(sep).join("/")}`);
   }
 }
 
