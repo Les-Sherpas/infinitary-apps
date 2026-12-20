@@ -125,9 +125,12 @@ it("sends a second of silence after a mute, so the voice answers words said just
   expect(stage.computer.spoken).toEqual(Array(10).fill(btoa("\0".repeat(3_200))));
 });
 
-// The captain's pick on the INF-15074 answer: a steady 30 Hz hum at -40 dB
-// from call start to call end keeps USB speakers and adapters awake, so
-// each reply keeps its first word.
+// The captain's pick on the INF-15074 answer: a steady 30 Hz hum from call
+// start to call end keeps USB speakers and adapters awake, so each reply
+// keeps its first word. INF-15944 measured its level on a MacBook's built-in
+// microphone: at -40 dB peak the echo canceller dropped the person's first
+// words in the call's first seconds; at -60 dB the sentence stayed whole and
+// the USB speakers stayed awake.
 describe("the hum that keeps the sound device awake", () => {
   const speakers = (): StageContext | undefined =>
     stage.contexts.find((ctx) => ctx.sampleRate === CALL_AUDIO_OUT_RATE);
@@ -150,7 +153,7 @@ describe("the hum that keeps the sound device awake", () => {
     expect(hum).toHaveLength(1);
     expect(hum[0]).toMatchObject({ type: "sine", frequency: { value: 30 }, started: true });
     const level = hum[0]?.to[0];
-    expect(level).toMatchObject({ kind: "gain", gain: { value: 0.01 } });
+    expect(level).toMatchObject({ kind: "gain", gain: { value: 10 ** (-60 / 20) } });
     expect(level && reaches(level, ctx.destination)).toBe(true);
 
     endCall();
