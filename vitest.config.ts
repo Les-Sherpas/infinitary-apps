@@ -62,6 +62,9 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Reads as Windows by mocking ../platform, which a shared worker may
+  // already hold through another file's import.
+  "src/core/claude/claudeCli.windowsHome.test.ts",
   // Counts the resolver's walks by mocking ../claude/claudeTranscript, which a
   // shared worker may already hold through the resolver's other importers.
   "src/core/observe/transcriptSource.test.ts",

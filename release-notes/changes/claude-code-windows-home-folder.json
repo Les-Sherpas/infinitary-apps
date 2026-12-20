@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "claude-code-windows-home-folder",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "On Windows, Infinitary finds Claude Code when HOME names another folder",
+      "body": "If your Windows computer's HOME environment variable names a folder other than your user folder, Settings → Intelligence now finds Claude Code installed with Anthropic's own installer, within ten seconds and without quitting Infinitary. Before, Claude said to install Claude Code first unless Claude Code's folder was on your Path when Infinitary started.",
+      "noPicture": "The Claude button looks the same as before; on such a Windows computer it is now enabled instead of saying to install Claude Code first.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

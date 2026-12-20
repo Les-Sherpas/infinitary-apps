@@ -3,7 +3,7 @@ import { accessSync, constants, statSync } from "node:fs";
 import { access, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { delimiter, join, posix, win32 } from "node:path";
-import { hostPlatformProfile } from "./platform";
+import { hostPlatform, hostPlatformProfile } from "./platform";
 
 /**
  * Finding a tool the person installed, from an app macOS opened from the
@@ -188,15 +188,33 @@ export function pathWithDir(dir: string, env: NodeJS.ProcessEnv): string {
 }
 
 /**
+ * The person's home folders, in the order worth looking in. On Windows the
+ * profile (`%USERPROFILE%`) comes first, since Windows' installers, Anthropic's
+ * for Claude Code among them, and Node's `homedir()` use it whatever HOME
+ * says; HOME follows when it names another folder, as Git for Windows, MSYS2
+ * and Cygwin users often set it. Elsewhere HOME is the home.
+ */
+export function homeFolders(env: NodeJS.ProcessEnv = process.env): string[] {
+  const home = env.HOME?.trim();
+  if (hostPlatform() !== "win32") return [home || homedir()];
+  const profile = env.USERPROFILE?.trim() || homedir();
+  return home && home.toLowerCase() !== profile.toLowerCase() ? [profile, home] : [profile];
+}
+
+/**
  * Where the installers put command-line programs on a Mac, worth a look
  * after PATH misses: Homebrew on Apple silicon, Homebrew and the official
- * installers on Intel, a hand install under the home directory, then
- * MacPorts. Generic on purpose - any locator and the host environment
- * (`hostEnv.ts`) read the same list.
+ * installers on Intel, a hand install under each home folder
+ * (`homeFolders`), then MacPorts. Generic on purpose - any locator and the
+ * host environment (`hostEnv.ts`) read the same list.
  */
 export function installerDirs(env: NodeJS.ProcessEnv = process.env): string[] {
-  const home = env.HOME?.trim() || homedir();
-  return ["/opt/homebrew/bin", "/usr/local/bin", join(home, ".local", "bin"), "/opt/local/bin"];
+  return [
+    "/opt/homebrew/bin",
+    "/usr/local/bin",
+    ...homeFolders(env).map((home) => join(home, ".local", "bin")),
+    "/opt/local/bin",
+  ];
 }
 
 /** How a login shell is asked: `-ilc` also reads the interactive startup files. */

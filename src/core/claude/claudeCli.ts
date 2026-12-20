@@ -1,7 +1,6 @@
 import { execFile, spawn } from "node:child_process";
 import { accessSync, constants, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { withoutAwsEnvironment } from "@shared/awsEnvironment";
 import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/claudeClient";
@@ -10,6 +9,7 @@ import { returnsToLoopback } from "@shared/signIns";
 import { hostEnv, loginPathCapture } from "../hostEnv";
 import { unpackedAsarPath } from "../plainFs";
 import { hostPlatform, hostPlatformProfile } from "../platform";
+import { homeFolders } from "../userBin";
 import { isDefaultClaudeConfigDir } from "./claudeQuota";
 
 /**
@@ -85,23 +85,25 @@ export function resetClaudeClientCache(): void {
  * `~/.local/share/claude/versions/<v>` that the client's own updater keeps
  * pointing at the current build), the older local installer's shim,
  * Homebrew on Apple silicon and on Intel, then the Node version managers'
- * global bins. A Finder-launched app sees the login PATH - on a stock Mac
+ * global bins, each under every home folder (`homeFolders`: on Windows the
+ * profile, where Anthropic's installer puts claude.exe, even when HOME names
+ * another folder). A Finder-launched app sees the login PATH - on a stock Mac
  * just /usr/bin:/bin:/usr/sbin:/sbin - so these are checked before PATH.
  */
 export function knownClaudeHomes(env: NodeJS.ProcessEnv = process.env): string[] {
-  const home = env.HOME?.trim() || homedir();
+  const folders = homeFolders(env);
   const homes = [
-    join(home, ".local", "bin"),
-    join(home, ".claude", "local"),
+    ...folders.flatMap((home) => [join(home, ".local", "bin"), join(home, ".claude", "local")]),
     "/opt/homebrew/bin",
     "/usr/local/bin",
-    join(home, ".volta", "bin"),
-    join(home, ".npm-global", "bin"),
+    ...folders.flatMap((home) => [join(home, ".volta", "bin"), join(home, ".npm-global", "bin")]),
   ];
   // npm's global folder on Windows, for an app started before PATH named it.
   if (env.APPDATA?.trim()) homes.push(join(env.APPDATA.trim(), "npm"));
-  for (const version of nodeVersionDirs(join(home, ".nvm", "versions", "node"))) {
-    homes.push(join(version, "bin"));
+  for (const home of folders) {
+    for (const version of nodeVersionDirs(join(home, ".nvm", "versions", "node"))) {
+      homes.push(join(version, "bin"));
+    }
   }
   return homes;
 }
