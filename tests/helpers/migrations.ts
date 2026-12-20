@@ -186,8 +186,10 @@ export const REVERSE_MIGRATION_70 = `${REVERSE_MIGRATION_77}ALTER TABLE cards DR
 export const REVERSE_MIGRATION_69 = "ALTER TABLE cards DROP COLUMN risk_json;\n";
 /** Migration 67's card place, undone: the `cards` column. */
 export const REVERSE_MIGRATION_67 = "ALTER TABLE cards DROP COLUMN place;\n";
-/** What the quiet look reads (docs/saved-data-compatibility.md, "A request's cache lifetime and start"), undone first. */
-export const REVERSE_QUIET_LOOK_FACTS = `
+/** The decision question a ledger row answered (docs/saved-data-compatibility.md, "A decision question's ledger rows"), undone first. */
+export const REVERSE_LEDGER_QUESTION = "ALTER TABLE usage_events DROP COLUMN question;\n";
+/** What the quiet look reads (docs/saved-data-compatibility.md, "A request's cache lifetime and start"), undone after the ledger's question. */
+export const REVERSE_QUIET_LOOK_FACTS = `${REVERSE_LEDGER_QUESTION}
   ALTER TABLE usage_events DROP COLUMN quiet_look;
   ALTER TABLE usage_events DROP COLUMN request_started_at;
   ALTER TABLE usage_events DROP COLUMN cache_lifetime;
