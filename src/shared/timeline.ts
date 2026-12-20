@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { saidSchema } from "./i18n/said";
 
 /**
  * One task's durable entries in one reading shape (INF-1296 piece 1,
@@ -167,6 +168,14 @@ export const timelineReadingSchema = z.object({
   /** A folded Activity parent, for presentation only, never a claimed cause. */
   activityRowId: z.number().int().optional(),
   text: z.string().nullable(),
+  /**
+   * The fact the plain reading opens with (docs/i18n.md, "Saved facts"): its
+   * English is `text`'s opening, such as a card's ending before its author's
+   * note, which a window words in its own language, the rest kept as written.
+   * Absent where the reading opens with no words of the app's own, and from
+   * an older home.
+   */
+  textSaid: saidSchema.optional(),
   /** Exact retained raw text, disclosed beneath the plain reading when present. */
   details: z.string().optional(),
 });

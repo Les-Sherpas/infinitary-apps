@@ -421,6 +421,7 @@ The earlier `events`, `activityLog`, reports, decisions and sessions fields rema
 Activity keeps the existing condensed event rows, interleaves card evidence, thread lines, brief receipts and retained conversation actions, and exposes folded sources through native keyboard disclosures.
 The displayed author distinguishes the captain, agents, the app and a card script; an unknown time says Undated.
 A historical offer opens its retained words, never the latest card body, and historical actions have no live controls.
+A card that left the stage reads how it ended, as its past card's line says it, then its author's note; the reading carries that ending's fact beside its English (`textSaid`), which the window words in its own language while agents read the typed exit (docs/i18n.md, "Saved facts").
 Revised briefs, conversation observations and script choices lead with plain text; where the source carries raw data, `TimelineReading.details` keeps it in a further keyboard-reachable disclosure.
 A closing question answer or operation result takes precedence over its status source's shorter text when no report already carries that outcome.
 An unavailable source is explicit; opening history grants nothing, changes no permission and repeats no effect.

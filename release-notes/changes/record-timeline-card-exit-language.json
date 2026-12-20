@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "record-timeline-card-exit-language",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Activity says how a card left in your language",
+      "body": "On a task's Activity tab, the line for a card that ended without a choice now says how it ended in the app's language, in the same words as the past card itself, such as Retirée par son auteur. Before, it always read in English, such as Withdrawn by its author. The author's own note under it stays as they wrote it.",
+      "picture": {
+        "dark": "record-timeline-card-exit-language-dark.webp",
+        "light": "record-timeline-card-exit-language-light.webp",
+        "alt": "A task on its Activité tab in a French window, a withdrawn card's line open and saying Retirée par son auteur above its crewmate's note"
+      },
+      "noDocsSite": "The docs site does not describe the lines a task's Activity tab shows for a card; only the language of that line changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

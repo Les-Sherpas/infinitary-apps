@@ -1,6 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
+import { inLanguage } from "@shared/i18n/current";
+import { wordedActivity } from "@shared/i18n/wordedActivity";
+import type { TaskDetail } from "@shared/tasks";
 import { TIMELINE_CONTENT_KINDS, timelineEntrySchema } from "@shared/timeline";
 import { TIMELINE_BRIEF_REVISED, timelineConversationWords } from "@shared/timelineWords";
 import { describe, expect, it, vi } from "vitest";
@@ -11,6 +14,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { timelineEventIdentity } from "../storage/taskEventStore";
 import { CrewActions } from "./crewActions";
 import { seedTask } from "./seedTask";
+import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 import { EVENT_CONTENT, OBSERVATION_CONTENT, TaskTimeline } from "./taskTimeline";
 
@@ -452,5 +456,42 @@ it("keeps exact raw brief, conversation and script contents beneath the captain-
   expect(
     world.timeline.sources("plain").find((source) => source.entry.id === choice?.entry.id)?.record,
   ).toMatchObject({ source: "card-observation", observation: { payload: { frameValue } } });
+  world.db.close();
+});
+
+// Intent: INF-15163's goal - a task's Timeline entry for a card that left the
+// stage says how it ended in the window's language, as the past card's line
+// does. The record serves the ending's English with the fact beside it, and
+// the window words it, keeping the author's note as written.
+it("words a withdrawn card's ending in the window's language, its author's note as written", () => {
+  const world = setup();
+  seedTask(world.tasks, {
+    id: "withdrawn",
+    title: "Check the practice release on both computers",
+    status: "idle",
+    intent: { goal: "The practice release passes.", userWords: "check the practice release" },
+  });
+  const cardId = world.cards.emitCrewmateCard("withdrawn", decision, "Practice", "GPT-6 Sol");
+  const note = "The Linux check settled it: the flush passes there too.";
+  world.cards.close(cardId, { kind: "crewmate", taskId: "withdrawn" }, note);
+  const record = new TaskProtocol({
+    tasks: world.tasks,
+    repos: { get: () => undefined },
+    cards: { listOpen: () => [], snapshot: () => [] },
+    broadcastEvent: () => {},
+    emit: () => {},
+    now: world.clock,
+    coalesceMs: 0,
+    timeline: world.timeline,
+  }).detail("withdrawn");
+  const exit = (detail: TaskDetail) =>
+    detail.timeline?.find((reading) => reading.entry.content.kind === "card-exit")?.text;
+  expect(exit(record)).toBe(`Withdrawn by its author\n\n${note}`);
+  expect(exit(inLanguage("fr", () => wordedActivity(record)))).toBe(
+    `Retirée par son auteur\n\n${note}`,
+  );
+  expect(exit(inLanguage("de", () => wordedActivity(record)))).toBe(
+    `Vom Verfasser zurückgezogen\n\n${note}`,
+  );
   world.db.close();
 });
