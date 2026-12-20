@@ -88,7 +88,9 @@ const mergeReceiptSchema = z.object({
    * On a task set at its start to merge by itself: the direction and item the
    * first mate cited, and why its merge waits for the person when it does
    * (`startHold`). The setting merges it otherwise; `choice` stays the
-   * question's own answer.
+   * question's own answer. The hold is read when the merge card goes up: a
+   * later revision or retirement of the direction, or a missing receipt, does
+   * not end the setting's approval.
    */
   start: z
     .object({
