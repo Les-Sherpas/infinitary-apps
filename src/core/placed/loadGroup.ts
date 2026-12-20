@@ -1,4 +1,6 @@
 import { hostPlatform } from "../platform";
+import type { Held } from "./loadRunCalls";
+import type { ProcessReading } from "./processResources";
 import { windowsJobs } from "./windowsProcesses";
 
 /**
@@ -51,4 +53,34 @@ export function stopLoadGroup(
       if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
     }
   };
+}
+
+/**
+ * A waiter only: the recorded caller ended, or the wrapper now has another
+ * parent. A leader with no parent the system can name (Windows) keeps the
+ * caller its wrapper named, and leaves when that program ends.
+ */
+export function callerGone(held: Held, byPid: Map<number, ProcessReading>): boolean {
+  if (held.state !== "waiting" || !held.caller) return false;
+  const leader = byPid.get(held.pid);
+  if (!leader || leader.started !== held.started) return false;
+  const caller = byPid.get(held.caller.pid);
+  return (
+    (leader.parent !== 0 && leader.parent !== held.caller.pid) ||
+    !caller ||
+    caller.started !== held.caller.started ||
+    caller.exited === true
+  );
+}
+
+/** The admitted program ran in the group leader; the group outliving it is leftovers. */
+export function programExited(held: Held, byPid: Map<number, ProcessReading>): boolean {
+  if (held.state !== "running") return false;
+  const leader = byPid.get(held.pid);
+  return (
+    !leader ||
+    leader.group !== held.pid ||
+    leader.started !== held.started ||
+    leader.exited === true
+  );
 }

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "heavy-runs-keep-place-across-restart",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Heavy runs keep their place in line across a restart",
+      "body": "When Infinitary restarted, the crew's heavy runs waiting in a computer's line lost their place, and runs that asked first after the restart went ahead of them. A waiting run now keeps its place until its crewmate runs it again with the same processors and memory, and its wait counts on from when it first joined.",
+      "noPicture": "The change is in the order runs wait after a restart; no view looks different.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
