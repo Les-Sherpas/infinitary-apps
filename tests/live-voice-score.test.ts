@@ -8,6 +8,7 @@ function heard(say: string, saidBefore: string, saidAfter = ""): RequestRecord {
     say,
     work: true,
     spokenAt: 1_000,
+    quietUntil: 1_800,
     answeredAt: 1_800,
     started: [{ request: say, at: 1_200 }],
     heard: say,
@@ -214,6 +215,7 @@ function finishedLater(started: string[], saidBefore: string): RequestRecord {
     rest: "important card.",
     work: true,
     spokenAt: 1_000,
+    quietUntil: 1_800,
     answeredAt: 1_800,
     started: started.map((request, index) => ({ request, at: 1_200 + index * 2_000 })),
     heard: "Show me the next important card.",
@@ -269,6 +271,7 @@ function answeredAt(at: number): RequestRecord {
       { request: "Show me the next important card.", at: 5_326 },
     ],
     restAt: 3_600,
+    quietUntil: at,
     answeredAt: at,
   };
 }

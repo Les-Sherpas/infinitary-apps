@@ -327,7 +327,11 @@ async function holdCall(
   const startedAt = Date.now();
   let lastVoiceAt = 0;
   let ended: string | undefined;
-  /** The record whose result the voice was given last, until it speaks. */
+  /**
+   * The record whose result the voice was given last, until any audio follows.
+   * It only paces the next request: whose result the voice said is read from
+   * its words, since that audio may answer another request.
+   */
   let toSay: RequestRecord | undefined;
   const line = (who: string, text: string) =>
     transcript.push(`${((Date.now() - startedAt) / 1_000).toFixed(1).padStart(6)}s ${who} ${text}`);
@@ -396,14 +400,9 @@ async function holdCall(
       onGone: () => {},
       hear: (live) => {
         if (live.kind === "audio") {
-          const playsAt = speaker.add(Buffer.from(live.pcm, "base64"));
-          const record = records.at(-1);
-          if (record && record.spokenAt > 0) record.answeredAt ??= playsAt;
-          if (toSay) {
-            toSay.resultSpokenAt ??= playsAt;
-            toSay = undefined;
-          }
           lastVoiceAt = Date.now();
+          said.audio(speaker.add(Buffer.from(live.pcm, "base64")), lastVoiceAt);
+          toSay = undefined;
         } else if (live.kind === "cut") {
           speaker.cut();
           said.end();
@@ -424,7 +423,7 @@ async function holdCall(
   );
   const finished = (record: RequestRecord) => {
     const now = Date.now();
-    if (record.answeredAt === undefined || open.size > 0) return false;
+    if (record.quietUntil === undefined || open.size > 0) return false;
     if (toSay) return now - (toSay.resultAt ?? now) > RESULT_MS;
     return now - Math.max(lastVoiceAt, speaker.playingUntil) > QUIET_MS;
   };
@@ -458,7 +457,7 @@ async function holdCall(
           !ended &&
           Date.now() < until &&
           record.started.length === 0 &&
-          !(record.answeredAt && Date.now() - Math.max(lastVoiceAt, speaker.playingUntil) > QUIET_MS)
+          !(record.quietUntil && Date.now() - Math.max(lastVoiceAt, speaker.playingUntil) > QUIET_MS)
         )
           await wait(50);
         line("SAYS", request.rest);
@@ -467,7 +466,7 @@ async function holdCall(
       }
       const until = Date.now() + REQUEST_MS;
       while (!ended && Date.now() < until && !(finished(record) && lastVoiceAt > restAt)) {
-        if (request.overlap && record.started.length > 0 && record.answeredAt) break;
+        if (request.overlap && record.started.length > 0 && record.quietUntil) break;
         await wait(50);
       }
     }

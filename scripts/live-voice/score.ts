@@ -21,7 +21,12 @@ export type RequestRecord = {
   spokenAt: number;
   /** When the last of the person's words in `rest` was sent. */
   restAt?: number;
-  /** When the voice's first answer starts playing. */
+  /**
+   * When the voice's first audio after this request starts playing, whatever
+   * request it answers, and when the first of its words for this request does
+   * (`VoiceWords`).
+   */
+  quietUntil?: number;
   answeredAt?: number;
   /**
    * The requests the voice started, in its own words. `replaces` says a start
@@ -29,7 +34,10 @@ export type RequestRecord = {
    * this one's first part, `other` when it was another request.
    */
   started: { request: string; at: number; replaces?: "own" | "other" }[];
-  /** When the result went to the voice, and when it was first heard saying it. */
+  /**
+   * When the result went to the voice, and when the first of the voice's
+   * words for this request after it starts playing.
+   */
   resultAt?: number;
   resultSpokenAt?: number;
   heard: string;
@@ -96,14 +104,14 @@ function holds(request: string, words: string): boolean {
 }
 
 /**
- * How long the person waited for the voice's first answer. The replay says a
+ * How long the person waited for the voice, until `heardAt`. The replay says a
  * two-part request's rest while work on the first part runs, and the voice
- * keeps quiet while the person talks, so an answer after the rest is timed
- * from the rest.
+ * keeps quiet while the person talks, so a wait that ends after the rest is
+ * timed from the rest.
  */
-function waited(record: RequestRecord, answeredAt: number): number {
+function waited(record: RequestRecord, heardAt: number): number {
   const restAt = record.restAt ?? Number.POSITIVE_INFINITY;
-  return answeredAt - (answeredAt > restAt ? restAt : record.spokenAt);
+  return heardAt - (heardAt > restAt ? restAt : record.spokenAt);
 }
 
 /** Every word of a request, both parts of a two-part one. */
@@ -198,12 +206,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       ),
       silences: list(
         (record) =>
-          record.answeredAt === undefined ||
-          waited(record, record.answeredAt) > SILENCE_LIMIT_MS,
+          record.quietUntil === undefined || waited(record, record.quietUntil) > SILENCE_LIMIT_MS,
         (record) =>
-          record.answeredAt === undefined
+          record.quietUntil === undefined
             ? "never answered"
-            : `${(waited(record, record.answeredAt) / 1_000).toFixed(1)} s`,
+            : `${(waited(record, record.quietUntil) / 1_000).toFixed(1)} s`,
       ),
       handOffs: list((record) => HAND_OFF_WORDS.test(said(record)), said),
       claims: list(

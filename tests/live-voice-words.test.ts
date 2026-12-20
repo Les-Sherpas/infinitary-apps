@@ -27,12 +27,14 @@ function spoken(
 
 /**
  * Sorts a saved run's voice transcript, piece by piece at the moment each came,
- * as the replay does; "cut" is the voice cut off.
+ * as the replay does; "cut" is the voice cut off, and "audio" a piece of its
+ * audio with the moment it starts playing.
  */
-function sort(records: Spoken[], transcript: Array<[number, string] | [number, "cut"]>) {
+function sort(records: Spoken[], transcript: Array<[at: number, text: string, playsAt?: number]>) {
   const words = new VoiceWords(records);
-  for (const [at, text] of transcript)
-    if (text === "cut") words.end();
+  for (const [at, text, playsAt] of transcript)
+    if (playsAt !== undefined) words.audio(playsAt, at);
+    else if (text === "cut") words.end();
     else words.add(text, at);
   words.end();
   return records.map(({ saidBefore, saidAfter }) => ({ saidBefore, saidAfter }));
@@ -227,5 +229,109 @@ describe("the call replay's words for an overlapped request", () => {
       [37_400, " The card reflects it."],
     ]);
     expect(said[1]).toEqual({ saidBefore: "Adding that now.", saidAfter: "It's noted." });
+  });
+});
+
+// The voice's audio carries no words, yet the replay took the first audio after
+// a result as that result spoken, and the first after a request as its answer,
+// though either may be another request's: in GPT-Realtime runs the count's
+// "Got it, I’ll check the open tasks." marked a fix result never said as
+// spoken, and the card's result timed the note's answer.
+describe("the call replay's moments for an overlapped request", () => {
+  const card = "Show me the flaky sign-in card.";
+  const note = "Add a note to that task that it only fails on Windows.";
+  const fix = "Okay, start a fix for this one.";
+  const count = "How many tasks are open right now?";
+
+  it("lists an earlier result the voice never said, though the next acknowledgement followed it", () => {
+    // That run's words, with the first piece of audio of each answer, whose
+    // start the saved run kept; the pieces after it time nothing here.
+    const records = [
+      spoken(fix, 30_193, { startedAt: 31_901, resultAt: 34_400 }),
+      spoken(count, 33_883, { startedAt: 35_940, resultAt: 38_440 }),
+    ];
+    sort(records, [
+      [31_230, "On"],
+      [31_240, " it—"],
+      [31_250, "I'm"],
+      [31_407, "audio", 31_407],
+      [31_410, " starting the fix"],
+      [31_580, " now."],
+      [32_100, "cut"],
+      [35_190, "Got"],
+      [35_200, " it"],
+      [35_210, ","],
+      [35_370, " I"],
+      [35_397, "audio", 35_397],
+      [35_400, "’ll check the open"],
+      [35_550, " tasks."],
+      [38_820, "I"],
+      [38_830, "’ve"],
+      [38_840, " checked"],
+      [38_850, ":"],
+      [38_997, "audio", 38_997],
+      [39_000, " there are three tasks"],
+      [39_160, " open right now,"],
+      [39_300, " and"],
+      [39_330, " one"],
+      [39_360, " of them is currently running"],
+      [39_370, "."],
+    ]);
+    expect(scoreReplay(records).faults.unspoken).toEqual([
+      `"${fix}" → On it—I'm starting the fix now.`,
+    ]);
+    expect(
+      records.map(({ answeredAt, resultSpokenAt }) => ({ answeredAt, resultSpokenAt })),
+    ).toEqual([
+      { answeredAt: 31_407, resultSpokenAt: undefined },
+      { answeredAt: 35_397, resultSpokenAt: 38_997 },
+    ]);
+  });
+
+  it("times the next request's answer from its own acknowledgement after the earlier result", () => {
+    // GPT-Realtime's words and audio in the replay the first test above reads,
+    // whose "Got it" came 0.29 s after the card result's last piece of audio.
+    // The saved run kept when the card's result started playing and when the
+    // note's result did, straight after the note's acknowledgement, which
+    // starts after the card result's 53 of their 107 audio tokens; it kept no
+    // piece's length, so each answer's pieces play at even steps through it.
+    const records = [
+      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525 }),
+      spoken(note, 29_682, { startedAt: 31_422, resultAt: 33_921 }),
+    ];
+    sort(records, [
+      [29_805, "I’ve"],
+      [29_815, " opened"],
+      [29_961, "audio", 29_961],
+      [29_975, " it"],
+      [29_985, ". The"],
+      [30_055, "audio", 30_427],
+      [30_105, "audio", 30_892],
+      [30_105, " flaky"],
+      [30_115, " sign"],
+      [30_215, "audio", 31_358],
+      [30_245, "-in"],
+      [30_255, " card"],
+      [30_265, " is"],
+      [30_275, " on your"],
+      [30_285, " screen"],
+      [30_305, " now."],
+      [30_335, "audio", 31_823],
+      [30_625, "Got it"],
+      [30_635, ","],
+      [30_785, "audio", 32_289],
+      [30_795, " adding that"],
+      [30_805, " note"],
+      [30_975, "audio", 32_628],
+      [31_025, "audio", 32_967],
+      [31_035, " to the task."],
+      [31_075, "audio", 33_306],
+      [31_095, "audio", 33_644],
+      [31_155, "audio", 33_983],
+      [31_155, "audio", 34_322],
+    ]);
+    // The card's result played first, which ended the note's silence.
+    expect(records[0]?.resultSpokenAt).toBe(29_961);
+    expect(records[1]).toMatchObject({ quietUntil: 29_961, answeredAt: 32_289 });
   });
 });
