@@ -384,7 +384,10 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
         status: "running",
       });
       await env.specs[1]?.onReport?.("The review waits for the accepted reply.", undefined, {
-        validation: typedReview(env.tasks, env.reviewId, { code: "findings", findings: [F1] }),
+        validation: typedReview(env.tasks, env.reviewId, {
+          code: "findings",
+          findings: [{ ...F1, id: "F1.wait" }],
+        }),
         stop: { ...STOP, owner: "task" },
         waitsOn: [send.key],
       });

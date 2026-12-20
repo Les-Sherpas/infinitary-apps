@@ -193,7 +193,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
       status: "queued",
       startPolicy: "when-ready",
       blockedBy: ["repro"],
-      shape: { kind: "work", side_effect: true, side_effect_moment: "tag" },
+      shape: { kind: "implement", side_effect: true, side_effect_moment: "tag" },
     });
     f.tasks.close("repro", { status: "done", reason: "answered", actor: "host" });
     const wakes: string[] = [];

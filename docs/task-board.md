@@ -179,7 +179,9 @@ The board lists it under Backlog, its status "Started", with how long it has wai
 
 A crewmate whose project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on reports with `stop`, why and until (#357; INF-10347's plan, part crew-stop).
 The stop names its owner, who ends the wait (INF-15889's plan, part wait-owner): `task`, `firstmate`, `outside` (someone outside the captain and crew) or `captain`; until stays as words for the record.
-A `task` owner names the work in the same report's `waits_on`, the one way a task wait is named, and `ReportIntake` records it as `blocks` links, so a stop owned by `task` without `waits_on` is refused; `waits_on` beside another owner is kept too, for a wait on a task's close that ends in someone else's move. A reviewer's stop links that work onto the change it reads. A crewmate on a computer that runs work sends the owner with its report (`src/shared/contract-changes/crew-stop-owner.md`).
+A `task` owner names the work in the same report's `waits_on`, the one way a task wait is named, and `ReportIntake` records it as `blocks` links, so a stop owned by `task` without `waits_on` is refused; `waits_on` beside another owner is kept too, for a wait on a task's close that ends in someone else's move.
+A reviewer's stop links that work onto the change it reads.
+A crewmate on a computer that runs work sends the owner with its report (`src/shared/contract-changes/crew-stop-owner.md`).
 The first mate's refused start of a crew stop names the captain's card only when the captain owns the wait or no owner is saved; otherwise it says to leave the task waiting or link it.
 While the linked work is open, the next-move check reads the link as the wait's owner and asks nobody (`docs/report-sort.md`, "The next-move check").
 A stop saved before owners were typed has none and reads as before, and its wake lists every move.
