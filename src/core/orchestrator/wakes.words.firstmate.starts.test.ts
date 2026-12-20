@@ -695,7 +695,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), which has closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true.',
+        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), which has closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.',
     },
     {
       name: "several tasks it waited on",
@@ -710,7 +710,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), INF-11510 "Read the gate" (answered), which have all closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true.',
+        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), INF-11510 "Read the gate" (answered), which have all closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.',
     },
   ],
   "nothing-merged": [

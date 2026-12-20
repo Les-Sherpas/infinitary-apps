@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "not-now-is-no-pause",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Not now on a card no longer pauses begun work for good",
+      "body": "When you pressed Not now on your first mate's card about work that had begun, without writing anything, your first mate could take it as your asking that work to wait, and nothing about it reached you again. Not now with no words is now no pause: your first mate gives the work its next move, or the card saying it is standing still comes up. To hold work, tell your first mate in words, or choose an answer on the card that says to keep it waiting.",
+      "noPicture": "The change is in what the first mate is told; the standing-still card that now comes up looks as it did.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
