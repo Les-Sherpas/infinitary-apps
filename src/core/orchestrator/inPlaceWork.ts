@@ -116,7 +116,7 @@ export class InPlaceWork {
       repair = this.fileRepairFor(
         repo,
         { cause: "missing", noticed, ...(by?.key ? { after: by.key } : {}) },
-        `The folder ${repo.path} is now missing: bring it back instead. Find out why it is missing, and clone it again into the same path only if it was deleted; otherwise ask the captain on a card.`,
+        `The folder ${repo.path} is now missing: bring it back instead. Find out why it is missing, and ${repo.origin ? "clone it again into the same path only if it was deleted; otherwise ask the captain on a card" : "ask the captain on a card what to do: this project is kept only on this computer, so there is nothing to clone it from"}.`,
       );
     } catch (caught) {
       console.warn("[crew] the folder repair could not be filed:", caught);
@@ -419,10 +419,19 @@ export class InPlaceWork {
       branch = await this.options.workspace.folderCheckedOut(folder).catch(() => "");
     }
     if (!branch) return undefined;
-    const current = await this.options.workspace
-      .folderCurrent(folder, branch, facts.reach)
-      .catch(() => false);
+    // Such a project has no remote branch to be level with either: with no
+    // merged version known, its folder is done once it is clean on its
+    // branch, as a missing folder that came back is, and its line names no
+    // origin (#1854, #1978).
+    const current = await (
+      !repo.origin && !facts.reach
+        ? this.options.workspace.folderClean(folder, branch)
+        : this.options.workspace.folderCurrent(folder, branch, facts.reach)
+    ).catch(() => false);
     if (!current) return undefined;
+    if (!repo.origin) {
+      return `The project's folder is ${facts.cause === "missing" ? "back" : "up to date"}: ${facts.reach ? `clean, on ${branch} and at or past ${facts.reach.slice(0, 7)}` : `clean and on ${branch}`}.`;
+    }
     if (facts.cause === "missing") {
       return `The project's folder is back: clean, on ${branch} and level with origin's ${branch}.`;
     }

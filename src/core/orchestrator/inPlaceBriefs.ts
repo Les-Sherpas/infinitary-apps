@@ -16,8 +16,9 @@ export const IN_PLACE_OPENING = "You work in place";
  * brief without its delivery line. It names no delivery, no pull request and
  * no completion decision, because the task ships nothing. A missing folder's
  * brief has the crewmate find out why, from the folder above it, and clone
- * it again only when it was deleted. A project with no address gets a brief
- * that adds no remote and asks only that its folder holds the merged version.
+ * it again only when it was deleted. A project with no address gets briefs
+ * that add no remote: a missing folder's has nothing to clone it from, and
+ * any other asks only that its folder holds the merged version.
  */
 export function renderFolderRepairBrief(
   facts: InPlaceFacts & {
@@ -37,9 +38,12 @@ export function renderFolderRepairBrief(
     `- Project: ${facts.project}`,
     `- Folder: ${facts.folder}`,
     `- Where the project lives: ${facts.origin || "nowhere; it is kept only on this computer"}`,
-    `- Default branch: ${facts.branch ?? "not named by where the project lives"}`,
+    `- Default branch: ${facts.branch ?? (facts.origin ? "not named by where the project lives" : "none named")}`,
     `- Merged version: ${facts.reach ?? "not known"}`,
-    `- ${branch} where the project lives, as last read: ${facts.remote ?? "not read"}`,
+    // i18n-exempt: served to the repair's crewmate
+    ...(facts.origin
+      ? [`- ${branch} where the project lives, as last read: ${facts.remote ?? "not read"}`]
+      : []),
     `- Why it was not brought up to date: ${folderRefreshWords(facts.cause)}`,
     // i18n-exempt: served to the repair's crewmate
     ...(facts.fetch ? [`- How the fetch failed: ${fetchFailureWords(facts.fetch)}`] : []),
@@ -52,6 +56,25 @@ export function renderFolderRepairBrief(
     const workdir = facts.workdir
       ? `${facts.workdir}, the nearest folder above the missing one that exists`
       : `${facts.folder}, the project's folder itself, which is there now`;
+    // A project with no address has nowhere to clone it from and no remote
+    // branch to be level with: the host closes this task once the folder is
+    // back and clean on its branch (#1854, #1978).
+    if (!facts.origin) {
+      // i18n-exempt: served to the repair's crewmate
+      return [
+        `Goal: bring back the folder of ${facts.project} at ${facts.folder}: there again, checked out on the branch work goes into, with no uncommitted edits.`,
+        "",
+        `Infinitary filed this task itself. ${found}, the project's folder was not there: ${folderRefreshWords(facts.cause)}. Work that needs the folder cannot run until it is back.`,
+        "",
+        ...factLines,
+        "",
+        `${IN_PLACE_OPENING}: your working directory is ${workdir}, not a working copy of your own. This task has no branch, no pull request and no merge card, and it ships nothing.`,
+        "Find out why the folder is missing first: whether it was deleted, moved or renamed elsewhere, or sits on a drive that is not connected.",
+        `This project is kept only on this computer, so there is nothing to clone it from: never create, initialize or clone a folder at ${facts.folder}, and add no remote.`,
+        "Change nothing and ask the captain on a card what to do, saying what you found, such as a drive to connect, a folder that moved, or a deleted folder to restore from a backup. Never move, rename or delete another folder.",
+        "Once the folder is back, clean and on the branch work goes into, report what you found and why it was missing in a few sentences. Infinitary reads that branch from the project's working branch, or with none set, from the branch the folder has checked out; it sees the folder back and closes this task itself.",
+      ].join("\n");
+    }
     return [
       `Goal: bring back the folder of ${facts.project} at ${facts.folder}: there again, checked out on the branch work goes into, with no uncommitted edits, and level with where the project lives.`,
       "",
