@@ -170,6 +170,7 @@ A device never joins because a page or a document opened a link.
 ## Joining
 
 1. The device reads the link with `parsePairingLink` and refuses one it cannot read or whose `as` it cannot be: Infinitary at its first launch takes a link for a Mac (or an older home's `view`), and the work mode a link for a Mac or for another user.
+   A phone first sorts a scanned code or a pasted text (`JoinText` in each phone kit): any `infinitary:` text is read as a link, Infinitary's own download address says it gets the app and points to Join, and anything else says it joins no computer, so a phone never calls Get the app's code a damaged link (`docs/ios.md`, "Joining and trust").
 2. It makes its own key, opens TLS 1.3 to each address in turn, `at` then each of `also`, and sends no request until the home's public key hashes to `key`.
    It keeps the address that answered.
    A link with `via` is dialed only through the private socket this Mac's SSH connection forwards there, never at `at` (`docs/connection.md`, "Where a device dials").

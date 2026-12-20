@@ -4532,13 +4532,16 @@
     <string name="phoneJoinNearbyScanLabel">مسح الرمز على %1$s</string>
     <string name="phoneJoinNeedsComputer">يعمل هذا التطبيق مع Infinitary على حاسوبك.</string>
     <string name="phoneJoinNoCamera">لا تتوفر كاميرا على هذا الجهاز. الصق رابط حاسوبك بدلًا من ذلك.</string>
+    <string name="phoneJoinPasteAppLink">هذا الرابط لتنزيل التطبيق. للانضمام، اضغط «لدي التطبيق» على حاسوبك، ثم انسخ الرابط الظاهر تحت «الانضمام».</string>
     <string name="phoneJoinPasteField">رابط حاسوبك</string>
     <string name="phoneJoinPasteHelp">على حاسوبك، افتح الإعدادات ← الأجهزة ← هاتف، ثم انسخ رابطه.</string>
     <string name="phoneJoinPasteLine">انسخ الرابط الظاهر تحت «هاتف» في «الأجهزة»، ثم الصقه هنا.</string>
     <string name="phoneJoinPasteTitle">لصق رابطه</string>
     <string name="phoneJoinRemovedLine">لم يعد هذا الجهاز يعرض حاسوبك. أنشئ رابطًا جديدًا في «الأجهزة» على حاسوبك للانضمام مجددًا.</string>
     <string name="phoneJoinRemovedTitle">أُزيل من حاسوبك</string>
+    <string name="phoneJoinScanAppCode">هذا الرمز لتنزيل التطبيق. للانضمام، اضغط «لدي التطبيق» على حاسوبك، ثم امسح الرمز الظاهر تحت «الانضمام».</string>
     <string name="phoneJoinScanLine">وجّه الكاميرا نحو الرمز الظاهر تحت «هاتف» في «الأجهزة».</string>
+    <string name="phoneJoinScanOtherCode">هذا الرمز ليس للانضمام إلى حاسوب. وجّه الكاميرا نحو الرمز الظاهر تحت «هاتف» في «الأجهزة».</string>
     <string name="phoneJoinScanTitle">مسح الرمز</string>
     <string name="phoneJoinUnavailable">حاسوبك خارج المتناول. تحقق من أن Infinitary مفتوح وأن الجهازين على الشبكة نفسها.</string>
     <string name="phoneJoinUnconfirmed">تعذّر تأكيد التغيير. تحقق من حاسوبك قبل إرساله مجددًا.</string>

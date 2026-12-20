@@ -3862,13 +3862,16 @@
     <string name="phoneJoinNearbyScanLabel">%1$s のコードをスキャン</string>
     <string name="phoneJoinNeedsComputer">このアプリは、コンピューター上の Infinitary と一緒に使います。</string>
     <string name="phoneJoinNoCamera">このデバイスでは使用できるカメラがありません。代わりにコンピューターのリンクを貼り付けてください。</string>
+    <string name="phoneJoinPasteAppLink">このリンクはアプリを入手するためのものです。接続するには、コンピューターで「アプリを入手済み」を押してから、「接続」の下にあるリンクをコピーしてください。</string>
     <string name="phoneJoinPasteField">コンピューターのリンク</string>
     <string name="phoneJoinPasteHelp">コンピューターで「設定」→「デバイス」→「スマートフォン」を開き、そのリンクをコピーしてください。</string>
     <string name="phoneJoinPasteLine">「デバイス」の「スマートフォン」の下にあるリンクをコピーして、ここに貼り付けてください。</string>
     <string name="phoneJoinPasteTitle">リンクを貼り付け</string>
     <string name="phoneJoinRemovedLine">このデバイスにはもうコンピューターが表示されません。もう一度接続するには、コンピューターの「デバイス」で新しいリンクを作成してください。</string>
     <string name="phoneJoinRemovedTitle">コンピューターから削除されました</string>
+    <string name="phoneJoinScanAppCode">このコードはアプリを入手するためのものです。接続するには、コンピューターで「アプリを入手済み」を押してから、「接続」の下にあるコードをスキャンしてください。</string>
     <string name="phoneJoinScanLine">「デバイス」の「スマートフォン」の下にあるコードにカメラを向けてください。</string>
+    <string name="phoneJoinScanOtherCode">このコードはコンピューターへの接続には使えません。「デバイス」の「スマートフォン」の下にあるコードにカメラを向けてください。</string>
     <string name="phoneJoinScanTitle">コードをスキャン</string>
     <string name="phoneJoinUnavailable">コンピューターと連絡がつきません。Infinitary が開いていて、両方のデバイスが同じネットワークにあることを確認してください。</string>
     <string name="phoneJoinUnconfirmed">変更を確認できませんでした。もう一度送信する前に、コンピューターを確認してください。</string>
