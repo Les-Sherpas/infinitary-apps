@@ -266,7 +266,7 @@ export function loadAxi(
       run: {
         usage: "run --processors <number> --memory-mib <number> -- <program> [arguments]",
         description:
-          "Wait in this computer's line, which this task shows, then run the program with its original input, output, environment and exit status. Processors stay reserved until a complete reading covers verified launch, then measured load counts instead; memory growth stays reserved until the group exits. When the program ends, the wrapper's last line on standard error names the run's peak memory as the line measured it beside the declaration; a later declaration of the same work may use it.",
+          "Wait in this computer's line, which this task shows, then run the program with its original input, output, environment and exit status. Processors stay reserved until a complete reading covers verified launch, then measured load counts instead; memory growth stays reserved until the group exits. An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was. When the program ends, the wrapper's last line on standard error names the run's peak memory as the line measured it beside the declaration; a later declaration of the same work may use it.",
         flags: { "--processors": "value", "--memory-mib": "value" },
         run: async () => {
           throw new AxiError(

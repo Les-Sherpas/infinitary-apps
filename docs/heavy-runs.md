@@ -54,6 +54,7 @@ A Pi crewmate's background commands have no time limit.
 A Claude crewmate's client counts a command's own limit from its start and stops the whole process tree when it passes, so every Claude coding session raises the longest limit a command may ask for to 3 days ([Claude client](claude-client.md), "The crewmate on Claude").
 A lost claim reply may finish on the host later, but neither that reply nor a remembered admission starts the program: the wrapper still requires its own fresh successful admission answer.
 Admission recovery applies only before payload creation, never to a payload launch or another command's effects; invalid requests, revoked keys, lost channels and owner refusals still end the waiting wrapper.
+An app quit ends every waiting wrapper this way: the quit stops the crewmate's command, and each open gives the task channel new keys and a new port, so a run that waited keeps only its place ("A whole group's lifetime").
 If a later process-table reading is unavailable, a previously verified caller with the same task, group and declaration keeps waiting in its existing place instead of treating the missing reading as proof it ended.
 The reply grants no execution until a fresh reading verifies the caller, even if capacity has already admitted its saved hold; that reservation remains counted in the meantime, for at most `UNCOLLECTED_MS` (below).
 Any other claim on an unavailable reading, a first claim, a changed declaration or a nested claim, answers a wait with no hold and the reading cadence: the reading proves nothing about the caller, so the wrapper asks again and nothing is held or started until a readable table checks it.
@@ -71,7 +72,7 @@ A nested wrapper carries `INFINITARY_LOAD_HOLD` and reuses the outer declaration
 A nested demand larger than the outer declaration refuses before starting its program, naming both declarations and the processors and MiB the outer run must declare at least.
 A command that takes its own place in the line, as some projects' checks do, therefore rides any outer declaration around it, so the wrapper starts one its project lists at once, with no hold ("A listed command").
 A disconnected or revoked command cannot start a new program; a living, already admitted group keeps its memory growth reservation and any unconfirmed processor startup charge.
-An app restart refuses the old command keys, but restores the reservations of living groups before admitting new work.
+An app restart refuses the old command keys, but restores the reservations of living groups before admitting new work, and keeps the place of each waiting run whose wrapper the restart ended ("A whole group's lifetime").
 
 ## A listed command
 
@@ -328,12 +329,24 @@ At its first claim the line records the waiting wrapper's parent process and bir
 When a readable table shows that parent ended, changed birth stamp, or the wrapper now has another parent, the line removes the waiting hold and refuses that wrapper's next claim, which ends it.
 A running group keeps its hold whatever becomes of its caller, and a hold saved without a caller learns it from the next claim of a wrapper whose parent is still alive.
 
-A waiting run that leaves because its group or its caller ended keeps its place for `KEPT_PLACE_MS` (2 minutes), such as when a shell's time limit stopped its wrapper (INF-8949).
+A waiting run that leaves because its group or its caller ended while the app ran keeps its place for `KEPT_PLACE_MS` (2 minutes), such as when a shell's time limit stopped its wrapper (INF-8949).
 The next new claim from the same task with the same processors and memory within that time takes the kept place back: it rejoins ahead of every run that joined after it, keeps its first join time, so its wait counts on, and keeps its passing window's start if it was first in line.
-A run that leaves for a task's move keeps its place until the move ends instead ("A task that moves"); one that can never fit keeps no place, and the kept places live in memory, so a restart drops them.
+A run that leaves for a task's move keeps its place until the move ends instead ("A task that moves"); one that can never fit or that its task cancelled keeps no place, and these 2-minute places live in memory.
+
+A waiting run whose wrapper an app restart ended keeps its place until its task asks again (#2120).
+That is a hold restored waiting at boot that no claim since has verified: the quit ended its wrapper ("Asking and running"), and when the line sees its group or caller end, it saves the place in `load/restart-places.json` beside `holds.json` (`RestartPlaces`, `src/core/placed/loadRestartPlaces.ts`).
+`holds.json` keeps its shape, so older code still reads it and leaves the places file alone.
+The task's next claim with the same processors and memory takes the place back, however long after: it rejoins ahead of every waiting run that joined after it, keeps its first join time, and keeps the passing window it had used, which a restart spends for a run that could have been first in line ("Capacity and pressure").
+Each new claim first lets go the restored holds whose groups have ended, so a claim that comes before the line's first pass still takes its place; a run of that task and declaration already waiting behind the place's join, as when its group outlived that claim, takes it as the group's end is seen.
+While away a place reserves nothing, ranks ahead of nothing and shows in no listing; another declaration or another task never takes it.
+It survives further restarts and goes when its task closes, or `RESTART_PLACE_MS` (a day) after the app last opened.
+A computer that runs work hears of no closed task in its home's order, so there a place goes only after that day.
+A restored hold whose wrapper outlived the restart and asked again is an ordinary waiting run, whose end keeps the 2-minute place.
+The crew's load words say a restart ends a waiting run but keeps its place, so the crewmate runs the same command with the same declaration again.
 `ProcessRoots` registers group ownership separately from process roots, so an unrelated process that reuses the departed leader's PID cannot inherit its task attribution.
 
 The line persists only the task id, request id, declaration, group id, birth stamp, waiting/running state, when the run joined the line, when it was admitted if known, optional verified payload identity and optional caller identity in its own `load/holds.json`, under the home or work data folder.
+Beside it, `load/restart-places.json` keeps each place a restart ended: its task id, hold id, declaration, join time, the passing window it had used and when it goes.
 The join time is that computer's own wall clock in milliseconds, so a run's wait survives a restart.
 It is additive: a hold saved without one takes the time the line first reads it after an update, saved once, and older code ignores the field.
 Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line as before.
