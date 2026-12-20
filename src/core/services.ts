@@ -1581,8 +1581,9 @@ export async function createServices(
   });
   // Boot recovery's idle sweep runs on a turn of its own, after the rest of
   // the start above: the services return, and the window opens, once it has
-  // run.
+  // run, and the start's presentation pass waits from then.
   await recovered;
+  presentation.startEnded();
   startTimings.mark("firstmate-wiring");
   startTimings.finish();
   return {
