@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hand-over-display-key-parts",
+      "reason": "Hardening a person does not notice: on Linux, a first mate taking over a computer's work keeps any part file a start of the work's display left beside its key in the work folder, where the files command refuses it, instead of setting it aside where the files command could copy it."
+    }
+  ]
+}
