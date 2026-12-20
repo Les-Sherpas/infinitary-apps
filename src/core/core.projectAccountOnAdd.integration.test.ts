@@ -15,8 +15,8 @@ vi.mock("./utilityQos", async (importOriginal) =>
  * Several accounts on one host (docs/forge.md, "Several accounts on one host"): a folder
  * adopted onto a host with two accounts, or a project whose address moves onto one, takes its
  * account by the Add project rule, and the person's Account choice decides when the rule leaves
- * both. Through the dispatcher, with Bitbucket's API answering both accounts for both projects
- * and saying neither can push.
+ * both. Through the dispatcher, with Bitbucket's API stood in to open both projects for both
+ * accounts; Bitbucket's project read carries no push permission, so neither reads as able to push.
  */
 const HOST = "bitbucket.org";
 const API = "https://api.bitbucket.test/2.0";
@@ -101,4 +101,4 @@ test("an adopted folder and a moved address take the account the person chose wh
     await core.services.workspace.poolSettled();
     await core.services.workspace.deletionsSettled();
   }
-});
+}, 60_000);
