@@ -253,6 +253,32 @@ describe("a watch on a GitHub path (outside request #422)", () => {
     ]);
   });
 
+  it("looks every minute on GitLab and every 5 minutes on Bitbucket, which counts every read", () => {
+    const watchEvery = (kind: "gitlab" | "bitbucket", host: string) =>
+      githubIntegration(
+        {
+          signIns: {
+            stateOf: () => "ok",
+            loginOf: () => "octocat",
+            checkNow: async () => {},
+            signOut: () => {},
+          },
+          gateway: {
+            read: async () => "",
+            write: async () => "",
+            readAsSeat: async () => "",
+            writeAsSeat: async () => "",
+            readForLook: async () => "",
+          },
+        },
+        { host, id: kind, name: kind, label: kind, kind },
+      )
+        .connections()[0]
+        ?.events?.find((event) => event.name === "answer_changed")?.every;
+    expect(watchEvery("gitlab", "gitlab.com")).toBe(1);
+    expect(watchEvery("bitbucket", "bitbucket.org")).toBe(5);
+  });
+
   it("refuses a rule whose tell or burst is not one it takes", async () => {
     const h = await setup();
     expect(() => h.rule({ tell: "sometimes" })).toThrow(/tell is any or new/);
