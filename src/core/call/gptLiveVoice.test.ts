@@ -194,6 +194,25 @@ it("leaves out small talk the voice has answered", () => {
   expect(heard.take(6_200)).toBe("Approve this.");
 });
 
+// INF-15982: in the call replay's Call 7 GPT-Live said only "Mm." 1.6 s into
+// the captain's pause and marked nothing, and the request it marked after the
+// rest of their words held only the rest.
+it("keeps the captain's words before a listening sound made later in their pause", () => {
+  const heard = conversation(
+    ["voice", " The sign-in fix is now first on the list.", 36_200, 38_000],
+    ["captain", " Remind", 42_000, 42_200],
+    ["captain", " me", 42_200, 42_400],
+    ["captain", " tomorrow", 42_600, 42_800],
+    ["captain", " morning", 43_000, 43_200],
+    ["voice", " Mm.", 44_800, 45_000],
+    ["captain", " to", 48_200, 48_400],
+    ["captain", " check the", 48_400, 48_600],
+    ["captain", " release", 48_800, 49_000],
+    ["captain", " notes", 49_400, 49_600],
+  );
+  expect(heard.take(49_600)).toBe("Remind me tomorrow morning to check the release notes");
+});
+
 it("keeps words said right after a request for the next one", () => {
   const heard = conversation(["captain", "Merge the footer fix.", 0, 1_000]);
   expect(heard.take(1_000)).toBe("Merge the footer fix.");
@@ -204,8 +223,9 @@ it("keeps words said right after a request for the next one", () => {
 /**
  * The rule: no word the captain said is ever in two requests, so no request
  * starts twice. Every order of up to six events runs on the real code: the
- * captain speaks on, after a pause or later, the voice answers, asks or listens,
- * and it marks now or a moment late.
+ * captain speaks on, after a pause or later, the voice answers, asks, replies
+ * as they stop or listens later in their pause, and it marks now or a moment
+ * late.
  */
 it("puts no word of the captain's in two requests, whatever the order of speech and marks", () => {
   const EVENTS = [
@@ -214,6 +234,7 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
     "later",
     "answers",
     "asks",
+    "replies",
     "listens",
     "mark",
     "late mark",
@@ -230,12 +251,14 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
         if (request) taken.push(...request.split(/\s+/));
         continue;
       }
-      const start = at + (event === "on" ? 100 : event === "later" ? 3_000 : 1_500);
+      const start =
+        at + (event === "on" || event === "replies" ? 100 : event === "later" ? 3_000 : 1_500);
       at = start + 400;
       if (event === "on" || event === "pause" || event === "later")
         heard.add("captain", ` w${words++}`, start, at);
       else if (event === "answers") heard.add("voice", "It is on your screen now.", start, at);
       else if (event === "asks") heard.add("voice", "Which of the two cards?", start, at);
+      else if (event === "replies") heard.add("voice", "Sure.", start, at);
       else heard.add("voice", "Mm-hmm.", start, at);
     }
     orders += 1;
@@ -247,7 +270,7 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
     if (events.length < 6) for (const event of EVENTS) every([...events, event]);
   };
   every([]);
-  expect(orders).toBe((8 ** 7 - 1) / 7);
+  expect(orders).toBe((9 ** 7 - 1) / 8);
 });
 
 /**
