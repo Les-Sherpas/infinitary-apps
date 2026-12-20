@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { type ManagedPolicy, type PolicySource, UNMANAGED } from "@shared/managedPolicy";
 import { afterEach, expect, it, vi } from "vitest";
 import { TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
@@ -264,7 +265,7 @@ it(`applies a silent source's last reading no more than ${POLICY_HOLD_MS / 1000}
       const policy = published.filter((each) => each.at <= at).at(-1)?.policy ?? UNMANAGED;
       const expected = expectedAt(reads, at);
       const actual = policy.sources.map(without);
-      if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+      if (!isDeepStrictEqual(actual, expected)) {
         wrong.push({ run, reads, at: new Date(at).toISOString(), expected, actual });
         break;
       }

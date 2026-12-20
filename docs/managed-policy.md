@@ -114,6 +114,14 @@ A profile `plutil` opens but cannot convert is `not-policy`.
 The owner stamps each unreadable source with when it turned unreadable (`unreadableSince`), kept across reads while it stays unreadable; the stamp lives in memory, so it restarts with the app.
 An older computer's source carries none of these, and an older side reads a newer one's as before (`src/shared/contract-changes/policy-read-reason.md`).
 
+Each computer keeps `logs/policy-changes.jsonl` in its data folder, newest 1,000 lines, never sent (`src/core/policy/policyChangeRecord.ts`, `docs/sharing.md`, "What the app reads and never sends").
+It gets one line each time a source's state or reason changes, and one for each source the first read of a run finds: when, the source's location and kind, from and to (`start`, `absent`, `read`, `held` or `unreadable`), the reason, and each program the read started, with its outcome and milliseconds.
+It holds no policy value.
+Only the owner that keeps the data folder's policy address copies writes it, so each data folder has one writer, on the home and on every computer that runs work; an owner that only loads them, such as an update command's, writes nothing.
+
+On Windows, `C:\ProgramData\Infinitary` is always read; when `ProgramData` names another folder, that folder's `Infinitary` is read beside it, so a changed environment can only add a source.
+`C:\ProgramData` lets every account make a folder in it, and the account that makes a folder owns it and can delete what is put there, so the administrator creates `Infinitary` and its `managed-policy.d` themselves, with standard users allowed only to read.
+
 ### When a read gets no answer
 
 A registry key or a Mac profile whose read gets no answer (`no-answer`) keeps the reading its last answered read gave, for 60 seconds from the end of the first read that got none (`POLICY_HOLD_MS`, `ManagedPolicyOwner`, `src/core/policy/managedPolicy.ts`; outside issue #2124).
@@ -126,14 +134,6 @@ Policy files, and every source on Linux, are read with no time limit, so they ne
 The hold lives in the owner, not in `readRegistryKey`, which an installed browser's own policy read shares.
 An older side reads a held source as a read source with the same values (`src/shared/contract-changes/policy-read-hold.md`).
 `src/core/policy/policyReadHold.bounded.test.ts` checks the rule on the real owner and reader with a stand-in clock, `reg` and Windows PowerShell, over every run of up to four reads, each an answer, no answer, a refusal or a value that is not a policy.
-
-Each computer keeps `logs/policy-changes.jsonl` in its data folder, newest 1,000 lines, never sent (`src/core/policy/policyChangeRecord.ts`, `docs/sharing.md`, "What the app reads and never sends").
-It gets one line each time a source's state or reason changes, and one for each source the first read of a run finds: when, the source's location and kind, from and to (`start`, `absent`, `read`, `held` or `unreadable`), the reason, and each program the read started, with its outcome and milliseconds.
-It holds no policy value.
-Only the owner that keeps the data folder's policy address copies writes it, so each data folder has one writer, on the home and on every computer that runs work; an owner that only loads them, such as an update command's, writes nothing.
-
-On Windows, `C:\ProgramData\Infinitary` is always read; when `ProgramData` names another folder, that folder's `Infinitary` is read beside it, so a changed environment can only add a source.
-`C:\ProgramData` lets every account make a folder in it, and the account that makes a folder owns it and can delete what is put there, so the administrator creates `Infinitary` and its `managed-policy.d` themselves, with standard users allowed only to read.
 
 ## The strictest value wins
 
