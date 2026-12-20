@@ -156333,6 +156333,10 @@
                           "type": "string",
                           "pattern": "^[A-Za-z0-9+/]+={0,2}$"
                         },
+                        "mapPacking": {
+                          "type": "string",
+                          "const": "brotli"
+                        },
                         "before": {
                           "type": "array",
                           "items": {
@@ -157762,6 +157766,10 @@
                             "map": {
                               "type": "string",
                               "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+                            },
+                            "mapPacking": {
+                              "type": "string",
+                              "const": "brotli"
                             },
                             "before": {
                               "type": "array",

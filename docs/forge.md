@@ -2573,10 +2573,14 @@ A merge the override passes squashes under the description's own words around th
 ### A map view
 
 A story may carry one map view: the change view of the Advanced architecture runbook's map part (`docs/runbooks.md`), which its skill has a crewmate in a mapped project add when its change moves something on the map.
-The view's `map` names a JSON file in the working copy or the evidence folder holding the part's filled data block, with at least one comparison; preparation reads it, refuses a file that is not such a block, such as a single map file, and saves it packed, deflated raw and in base64, as the part reads a packed block.
+The view's `map` names a JSON file in the working copy or the evidence folder holding the part's filled data block, with at least one comparison; preparation reads it, refuses a file that is not such a block, such as a single map file, and saves it packed with brotli and in base64, marked `mapPacking: "brotli"` (`src/core/forge/storyMap.ts`).
+The block carries each changed map file twice, at the head in `maps` and at the base in the comparison's `was`; deflate's 32 KB window never reaches back to the first copy of a large map file, while brotli's 16 MB window does, so the second copy costs about what the change moved.
+A map file of about 74,000 characters, the size of this project's core map, packs with the top map at both versions into about 21,000 characters, where deflate takes about 47,000.
 The packed map counts toward the story's 60,000-character limit.
+A story saved before this packing keeps its map deflated raw, with no `mapPacking`.
+A computer that runs work sends a home that does not list `story-map-packing` the map deflated raw with no `mapPacking`, which that home measures against the limit as before (`src/shared/contract-changes/story-map-packing.md`).
 A map view is kind changed with no Before and one After picture, the drawing as a page with the app's colors photographed (`parts/map-page.html`), and it stands beside the story's other views, or beside its no-picture reason, since it draws the project's parts rather than a screen.
-On the merge card the host fills the part the runbook ships with the packed block under the view's caption, so the captain goes in and out of each part, turns the comparison on and off, steps through each change with the arrows under the drawing and opens the map full screen, live on the picture viewer's surface at the place, comparison and choice the card shows, which the card takes back when it closes; the runbook's switch does not matter, and a card whose part cannot be read shows the picture.
+On the merge card the host fills the part the runbook ships with the block packed again deflated raw and in base64, as every window's and phone's part reads a packed block, under the view's caption, so the captain goes in and out of each part, turns the comparison on and off, steps through each change with the arrows under the drawing and opens the map full screen, live on the picture viewer's surface at the place, comparison and choice the card shows, which the card takes back when it closes; the runbook's switch does not matter, and a card whose part cannot be read shows the picture.
 In the pull request, which cannot run the part, the view's heading is its caption and its picture follows it.
 
 ### A free-form part
