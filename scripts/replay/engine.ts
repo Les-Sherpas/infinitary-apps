@@ -1354,10 +1354,15 @@ class Replay {
     }
   }
 
-  /** The supervisor's shared tick, on recorded time. */
+  /**
+   * The supervisor's shared tick, on recorded time. The idle ladder's
+   * reconcile, whose last step is the next-move check, runs before the gate
+   * sweep, in the order `CrewWatch.startWatchdog` registers them.
+   */
   private async tick(): Promise<void> {
     const now = Date.now();
     await this.supervisor.watch.sweepInbox(now).catch(() => {});
+    this.supervisor.watch.reconcileIdle(now);
     await this.supervisor.watch.sweepGates(now).catch(() => {});
     this.firstmate.pokeInbox();
   }

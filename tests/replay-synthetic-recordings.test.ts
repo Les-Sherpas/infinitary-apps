@@ -632,6 +632,71 @@ describe("crewmate turns", () => {
 });
 
 /**
+ * The idle ladder on the replay's tick (INF-15681): the app's ticker runs the
+ * idle reconcile, whose last step is the next-move check
+ * (docs/report-sort.md, "The next-move check"), so a part of begun work left
+ * standing reaches the replayed first mate as a next-move wake.
+ */
+describe("the idle ladder on recorded time", () => {
+  const BUILDER = "c0ffee06";
+  const PART = "c0ffee07";
+  const PART_TITLE = "Check the card stack's contrast";
+
+  it("serves a standing part's next-move wake to the first mate", async () => {
+    const root = recording(
+      ["firstmate", "sessions"],
+      [
+        user(at(1, 0), captain("Check the contrast before the restyle merges.")),
+        call(at(1, 1), "f1", "link_tasks", { from: PART, to: BUILDER, type: "blocks" }),
+        result(at(1, 2), "f1", "link_tasks", `Linked ${PART} blocks ${BUILDER}.`),
+        said(at(1, 3), "The restyle waits on the contrast check."),
+        // Past STALL_WAKE_MS since the part began standing: the tick at this
+        // turn raises the wake, and the turn carries it.
+        user(at(12, 0), captain("How is the restyle going?")),
+        said(at(12, 1), "It is still being built."),
+      ],
+      {
+        tasks: [
+          {
+            id: BUILDER,
+            title: "Restyle the card stack",
+            kind: "work",
+            status: "active",
+            activity: "idle",
+            created_at: at(0, 0),
+            started_at: at(0, 0),
+          },
+          {
+            id: PART,
+            title: PART_TITLE,
+            kind: "work",
+            status: "open",
+            start_policy: "on-request",
+            created_at: at(0, 0),
+          },
+        ],
+        cards: [],
+      },
+    );
+    try {
+      const report = await replaySession(discoverSources({ name: "next-move", root }));
+      expect(report.fidelity).toMatchObject({ recorded_captain_turns: 2, replayed_captain_turns: 2 });
+      // The next-move check sorts the wake as the captain's, so the report
+      // lists it among the escalations, scored on the turn that carried it.
+      expect(report.details.escalations).toEqual([
+        {
+          handled: false,
+          scored: true,
+          wake: expect.stringContaining(`"${PART_TITLE}" is begun work`),
+        },
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
+});
+
+/**
  * The action catalog (FI3-515). The replay binds no app dispatcher, so
  * `app_state` and `app_change` answer from the recording, as the repo tools
  * they replaced still do for a recording from before them. A recorded
