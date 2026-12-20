@@ -250,7 +250,9 @@ export function taskDetailOf(
     ...(reasoning ? { reasoning } : {}),
     cards,
     events,
-    ...(options.timeline ? { timeline: options.timeline.history(id, evidence) } : {}),
+    ...(options.timeline
+      ? { timeline: options.timeline.history(id, evidence, { own: timeline, concerning }) }
+      : {}),
     ...(time ? { time } : {}),
     activityLog: condenseActivity(events, modelLabel, {
       cardTitle,

@@ -109,7 +109,9 @@ export function startHomeTaskProtocol({
   tasks.keepTimeAtClose((record) => timeOf(record));
   const taskProtocol = new TaskProtocol({
     tasks,
-    timeline: { history: (id, evidence) => timeline.history(id, evidence) },
+    timeline: {
+      history: (id, evidence, events) => timeline.history(id, evidence, events),
+    },
     validationEvidence: (taskId, evidence) =>
       readKeptValidationEvidence(evidence, crewmateCardPicturesDir(paths, taskId), taskId),
     repos,
