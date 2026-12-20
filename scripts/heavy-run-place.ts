@@ -253,7 +253,7 @@ export function phoneRunNeeds(simulators: number) {
 
 /**
  * `pnpm typecheck` (`scripts/typecheck.ts`): the same warm incremental `tsrs -b` that
- * `check:changed` asks 2 processors and 2 GiB for (measured 1.38 avg processors on the Mac mini).
+ * `check:changed` asks 2 processors for (measured 1.38 avg processors on the Mac mini).
  * A wrapper declaring 4 waited a median 7.7 minutes in the line for a run of 0.1 minutes.
  */
 export const TYPECHECK_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: 2048 };
