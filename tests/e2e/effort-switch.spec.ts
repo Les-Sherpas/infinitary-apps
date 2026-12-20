@@ -12,11 +12,6 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
-import {
-  effortAskedLine,
-  effortChangedLine,
-  effortKeptLine,
-} from "../../src/core/orchestrator/effortSwitches";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { reasoningWord } from "../../src/shared/reasoning";
@@ -250,9 +245,15 @@ test("a change of effort asked mid-turn waits on the record's footer, ends with 
   // The Activity tab names each step: asked, kept, asked again, and changed.
   await pressKey(recordTab(page, "activity"), "Enter");
   const activity = recordFrame(page).locator('[data-record][data-view="activity"]');
-  await expect(activity).toContainText(effortAskedLine("firstmate", to).text);
-  await expect(activity).toContainText(effortKeptLine("captain", running.level, to).text);
-  await expect(activity).toContainText(effortChangedLine("firstmate", running.level, to).text);
+  const toWord = reasoningWord({ level: to });
+  const runningWord = reasoningWord({ level: running.level });
+  await expect(activity).toContainText(m.crewmateEffortAskedFirstmate({ to: toWord }));
+  await expect(activity).toContainText(
+    m.crewmateEffortKeptCaptain({ running: runningWord, to: toWord }),
+  );
+  await expect(activity).toContainText(
+    m.crewmateEffortChangedFirstmate({ from: runningWord, to: toWord }),
+  );
 });
 
 test("a change of effort asked mid-turn reopens the same conversation at the new effort once the turn ends", async () => {

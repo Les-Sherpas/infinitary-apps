@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "あなたが今の推論のままにしました。%1$@ への変更は終わりました";
 "crewmateEffortKeptCurrentFirstmate" = "一等航海士が今の推論のままにしました。%1$@ への変更は終わりました";
 "crewmateEffortKeptFirstmate" = "一等航海士が推論を %1$@ のままにしました。%2$@ への変更は終わりました";
+"crewmateEffortReopenFailed" = "推論の変更で再び開けませんでした: %1$@";
 "crewmateEmpty" = "表示できる会話の行はまだありません。";
 "crewmateFailed" = "ターンが失敗しました：";
 "crewmateField" = "乗組員へのメッセージ";

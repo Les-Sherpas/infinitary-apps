@@ -72,6 +72,8 @@ export const effortSwitchSchema = z.object({
   by: z.enum(["captain", "firstmate"]),
   running: reasoningSchema.shape.level.optional(),
   before: reasoningChoiceSchema.optional(),
+  /** Asked while a reopen opened the conversation, after that open read the record. */
+  opening: z.literal(true).optional(),
 });
 export type EffortSwitch = z.infer<typeof effortSwitchSchema>;
 

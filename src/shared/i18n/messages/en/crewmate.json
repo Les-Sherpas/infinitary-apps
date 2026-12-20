@@ -30,6 +30,7 @@
   "crewmateEffortKeptCurrentCaptain": "you kept its current reasoning; the change to {to} ended",
   "crewmateEffortKeptCurrentFirstmate": "your first mate kept its current reasoning; the change to {to} ended",
   "crewmateEffortKeptFirstmate": "your first mate kept {running} reasoning; the change to {to} ended",
+  "crewmateEffortReopenFailed": "its change of reasoning could not reopen it: {message}",
   "crewmateEmpty": "No session lines to show yet.",
   "crewmateFailed": "Its turn failed:",
   "crewmateField": "Message to the crewmate",

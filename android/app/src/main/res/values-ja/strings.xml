@@ -1790,6 +1790,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">あなたが今の推論のままにしました。%1$s への変更は終わりました</string>
     <string name="crewmateEffortKeptCurrentFirstmate">一等航海士が今の推論のままにしました。%1$s への変更は終わりました</string>
     <string name="crewmateEffortKeptFirstmate">一等航海士が推論を %1$s のままにしました。%2$s への変更は終わりました</string>
+    <string name="crewmateEffortReopenFailed">推論の変更で再び開けませんでした: %1$s</string>
     <string name="crewmateEmpty">表示できる会話の行はまだありません。</string>
     <string name="crewmateFailed">ターンが失敗しました：</string>
     <string name="crewmateField">乗組員へのメッセージ</string>

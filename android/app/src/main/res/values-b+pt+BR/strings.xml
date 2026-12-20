@@ -1946,6 +1946,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">você manteve o raciocínio atual dele; a mudança para %1$s terminou</string>
     <string name="crewmateEffortKeptCurrentFirstmate">seu imediato manteve o raciocínio atual dele; a mudança para %1$s terminou</string>
     <string name="crewmateEffortKeptFirstmate">seu imediato manteve o raciocínio %1$s; a mudança para %2$s terminou</string>
+    <string name="crewmateEffortReopenFailed">a mudança de raciocínio não conseguiu reabri-la: %1$s</string>
     <string name="crewmateEmpty">Ainda não há linhas da sessão para mostrar.</string>
     <string name="crewmateFailed">O turno dele falhou:</string>
     <string name="crewmateField">Mensagem ao tripulante</string>

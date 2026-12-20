@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "you kept its current reasoning; the change to %1$@ ended";
 "crewmateEffortKeptCurrentFirstmate" = "your first mate kept its current reasoning; the change to %1$@ ended";
 "crewmateEffortKeptFirstmate" = "your first mate kept %1$@ reasoning; the change to %2$@ ended";
+"crewmateEffortReopenFailed" = "its change of reasoning could not reopen it: %1$@";
 "crewmateEmpty" = "No session lines to show yet.";
 "crewmateFailed" = "Its turn failed:";
 "crewmateField" = "Message to the crewmate";

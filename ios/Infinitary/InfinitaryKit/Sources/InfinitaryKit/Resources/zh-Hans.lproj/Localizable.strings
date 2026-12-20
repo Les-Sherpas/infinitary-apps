@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "你保留了它当前的推理；改为 %1$@ 的更改已结束";
 "crewmateEffortKeptCurrentFirstmate" = "你的大副保留了它当前的推理；改为 %1$@ 的更改已结束";
 "crewmateEffortKeptFirstmate" = "你的大副保留了 %1$@ 推理；改为 %2$@ 的更改已结束";
+"crewmateEffortReopenFailed" = "推理的更改未能重新打开它：%1$@";
 "crewmateEmpty" = "暂无可显示的对话内容。";
 "crewmateFailed" = "它的这一轮失败了：";
 "crewmateField" = "发给船员的消息";

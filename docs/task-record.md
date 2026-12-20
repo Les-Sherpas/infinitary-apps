@@ -979,14 +979,17 @@ At the turn's end the crew lets the session go and reopens the same conversation
 Any open that opens at the new effort spends a change still waiting, with one Activity and feed line naming who changed the effort from which level to which (`EffortSwitches.opened`), so a change beside a model switch or a computer move costs one reopen, never two.
 That line carries the level the reopen opened at, which the record's reasoning reads.
 A quit leaves the change on the record; the first open after it reads the new effort and spends it.
+An ask that lands while a reopen opens the conversation, after that open read the record, waits too (the switch's `opening` mark) and reopens at the next turn's end unless the open already serves it; the change that open serves is not the one it replaces, so Keep puts back the effort the open began at.
 A computer that runs work reopens the conversation it holds at the new effort, since the reopen names the model and effort as a move does.
 Each change of effort costs one request that reads the conversation without its prompt cache.
 A rested builder's kept level (`repairLane.ts`) takes the task's own effort too (`reopenedOn`).
 
-The record's footer shows a waiting change on its own line under a model switch's (`EffortSwitchLine` in `src/renderer/src/cards/RecordModelSwitch.tsx`, from the task view's `effortSwitch`): "Changing reasoning to <to> when this turn ends. It works at <running> until then."
+The record's footer shows a waiting change on its own line under a model switch's (`EffortSwitchLine` in `src/renderer/src/cards/RecordModelSwitch.tsx`, from the task view's `effortSwitch`): "Changing reasoning to <to> when this turn ends.
+It works at <running> until then."
 Change now (`inf:task:switch-effort` with "now") ends the turn as Switch now does, keeping a merge approval the captain gave, and the work carries on at the new effort once the conversation reopens; with no turn running it reopens at once.
 Keep <running> (`inf:task:switch-effort` with null) ends the change, puts back the task's own effort from before it, and writes an Activity line naming who kept which effort.
-While the conversation reopens, the line reads "Changing reasoning to <to> now. It picks up where the last turn stopped." and the buttons go.
+While the conversation reopens, the line reads "Changing reasoning to <to> now.
+It picks up where the last turn stopped." and the buttons go.
 The first mate ends a waiting change by naming the effort the conversation runs at.
 A stronger-model retry still drops a named effort, as the captain chose on its own card.
 

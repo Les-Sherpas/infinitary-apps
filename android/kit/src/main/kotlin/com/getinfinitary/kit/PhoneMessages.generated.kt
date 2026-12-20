@@ -1636,6 +1636,7 @@ object PhoneMessages {
     fun `crewmateEffortKeptCurrentCaptain`(`to`: String): String = PhoneWords.format("crewmateEffortKeptCurrentCaptain", listOf(`to`))
     fun `crewmateEffortKeptCurrentFirstmate`(`to`: String): String = PhoneWords.format("crewmateEffortKeptCurrentFirstmate", listOf(`to`))
     fun `crewmateEffortKeptFirstmate`(`running`: String, `to`: String): String = PhoneWords.format("crewmateEffortKeptFirstmate", listOf(`running`, `to`))
+    fun `crewmateEffortReopenFailed`(`message`: String): String = PhoneWords.format("crewmateEffortReopenFailed", listOf(`message`))
     fun `crewmateEmpty`(): String = PhoneWords.format("crewmateEmpty", listOf())
     fun `crewmateFailed`(): String = PhoneWords.format("crewmateFailed", listOf())
     fun `crewmateField`(): String = PhoneWords.format("crewmateField", listOf())

@@ -1790,6 +1790,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">你保留了它当前的推理；改为 %1$s 的更改已结束</string>
     <string name="crewmateEffortKeptCurrentFirstmate">你的大副保留了它当前的推理；改为 %1$s 的更改已结束</string>
     <string name="crewmateEffortKeptFirstmate">你的大副保留了 %1$s 推理；改为 %2$s 的更改已结束</string>
+    <string name="crewmateEffortReopenFailed">推理的更改未能重新打开它：%1$s</string>
     <string name="crewmateEmpty">暂无可显示的对话内容。</string>
     <string name="crewmateFailed">它的这一轮失败了：</string>
     <string name="crewmateField">发给船员的消息</string>

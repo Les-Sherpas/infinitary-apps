@@ -2024,6 +2024,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">вы оставили текущие рассуждения; смена на %1$s отменена</string>
     <string name="crewmateEffortKeptCurrentFirstmate">ваш старпом оставил текущие рассуждения; смена на %1$s отменена</string>
     <string name="crewmateEffortKeptFirstmate">ваш старпом оставил рассуждения %1$s; смена на %2$s отменена</string>
+    <string name="crewmateEffortReopenFailed">смена рассуждений не смогла снова открыть её: %1$s</string>
     <string name="crewmateEmpty">Строк разговора пока нет.</string>
     <string name="crewmateFailed">Его ход завершился ошибкой:</string>
     <string name="crewmateField">Сообщение члену экипажа</string>

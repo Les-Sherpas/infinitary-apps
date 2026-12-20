@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "أبقيتَ على استدلاله الحالي؛ انتهى التغيير إلى %1$@";
 "crewmateEffortKeptCurrentFirstmate" = "أبقى نائب القبطان على استدلاله الحالي؛ انتهى التغيير إلى %1$@";
 "crewmateEffortKeptFirstmate" = "أبقى نائب القبطان على الاستدلال %1$@؛ انتهى التغيير إلى %2$@";
+"crewmateEffortReopenFailed" = "تعذّر على تغيير الاستدلال إعادة فتحها: %1$@";
 "crewmateEmpty" = "لا توجد أسطر من المحادثة لعرضها بعد.";
 "crewmateFailed" = "تعذّر إكمال دوره:";
 "crewmateField" = "رسالة إلى فرد الطاقم";

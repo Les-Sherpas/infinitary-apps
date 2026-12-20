@@ -1630,6 +1630,7 @@ crewmateEffortKeptCaptain	running,to
 crewmateEffortKeptCurrentCaptain	to	
 crewmateEffortKeptCurrentFirstmate	to	
 crewmateEffortKeptFirstmate	running,to	
+crewmateEffortReopenFailed	message	
 crewmateEmpty		
 crewmateFailed		
 crewmateField		

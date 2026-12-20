@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "du hast den aktuellen Denkaufwand behalten; der Wechsel zu %1$@ ist beendet";
 "crewmateEffortKeptCurrentFirstmate" = "dein erster Offizier hat den aktuellen Denkaufwand behalten; der Wechsel zu %1$@ ist beendet";
 "crewmateEffortKeptFirstmate" = "dein erster Offizier hat Denkaufwand %1$@ behalten; der Wechsel zu %2$@ ist beendet";
+"crewmateEffortReopenFailed" = "die Änderung des Denkaufwands konnte es nicht wieder öffnen: %1$@";
 "crewmateEmpty" = "Noch keine Zeilen der Unterhaltung zu zeigen.";
 "crewmateFailed" = "Sein Durchgang ist fehlgeschlagen:";
 "crewmateField" = "Nachricht an das Crewmitglied";

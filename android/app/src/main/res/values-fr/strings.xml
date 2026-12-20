@@ -1946,6 +1946,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">vous avez gardé son raisonnement actuel ; le passage à %1$s a pris fin</string>
     <string name="crewmateEffortKeptCurrentFirstmate">votre second a gardé son raisonnement actuel ; le passage à %1$s a pris fin</string>
     <string name="crewmateEffortKeptFirstmate">votre second a gardé le raisonnement %1$s ; le passage à %2$s a pris fin</string>
+    <string name="crewmateEffortReopenFailed">le changement de raisonnement n’a pas pu la rouvrir : %1$s</string>
     <string name="crewmateEmpty">Aucune ligne de conversation à afficher pour l’instant.</string>
     <string name="crewmateFailed">Son tour a échoué :</string>
     <string name="crewmateField">Message à l’équipier</string>

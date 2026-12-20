@@ -2180,6 +2180,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">أبقيتَ على استدلاله الحالي؛ انتهى التغيير إلى %1$s</string>
     <string name="crewmateEffortKeptCurrentFirstmate">أبقى نائب القبطان على استدلاله الحالي؛ انتهى التغيير إلى %1$s</string>
     <string name="crewmateEffortKeptFirstmate">أبقى نائب القبطان على الاستدلال %1$s؛ انتهى التغيير إلى %2$s</string>
+    <string name="crewmateEffortReopenFailed">تعذّر على تغيير الاستدلال إعادة فتحها: %1$s</string>
     <string name="crewmateEmpty">لا توجد أسطر من المحادثة لعرضها بعد.</string>
     <string name="crewmateFailed">تعذّر إكمال دوره:</string>
     <string name="crewmateField">رسالة إلى فرد الطاقم</string>

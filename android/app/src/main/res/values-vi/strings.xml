@@ -1790,6 +1790,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">bạn đã giữ suy luận hiện tại của nó; việc đổi sang %1$s đã kết thúc</string>
     <string name="crewmateEffortKeptCurrentFirstmate">thuyền phó của bạn đã giữ suy luận hiện tại của nó; việc đổi sang %1$s đã kết thúc</string>
     <string name="crewmateEffortKeptFirstmate">thuyền phó của bạn đã giữ suy luận %1$s; việc đổi sang %2$s đã kết thúc</string>
+    <string name="crewmateEffortReopenFailed">việc đổi mức suy luận không mở lại được: %1$s</string>
     <string name="crewmateEmpty">Chưa có dòng cuộc trò chuyện nào để hiển thị.</string>
     <string name="crewmateFailed">Lượt của nó không thành công:</string>
     <string name="crewmateField">Tin nhắn cho thủy thủ</string>

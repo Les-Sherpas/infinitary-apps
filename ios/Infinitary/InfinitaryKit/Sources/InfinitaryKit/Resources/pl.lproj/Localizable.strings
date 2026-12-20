@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "obecne rozumowanie zostawione przez ciebie; zmiana na %1$@ zakończona";
 "crewmateEffortKeptCurrentFirstmate" = "obecne rozumowanie zostawione przez twojego pierwszego oficera; zmiana na %1$@ zakończona";
 "crewmateEffortKeptFirstmate" = "rozumowanie %1$@ zostawione przez twojego pierwszego oficera; zmiana na %2$@ zakończona";
+"crewmateEffortReopenFailed" = "zmiana rozumowania nie mogła go ponownie otworzyć: %1$@";
 "crewmateEmpty" = "Nie ma jeszcze wierszy rozmowy do pokazania.";
 "crewmateFailed" = "Jego tura się nie powiodła:";
 "crewmateField" = "Wiadomość do członka załogi";

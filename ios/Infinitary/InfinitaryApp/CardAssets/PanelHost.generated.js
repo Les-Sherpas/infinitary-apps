@@ -60900,6 +60900,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your first mate kept ${running} reasoning; the change to ${to} ended`;
   }
+  function crewmateEffortReopenFailed(input2) {
+    const message = input2.message;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على تغيير الاستدلال إعادة فتحها: ${message}`;
+      case "de":
+        return `die Änderung des Denkaufwands konnte es nicht wieder öffnen: ${message}`;
+      case "es":
+        return `el cambio de razonamiento no pudo reabrirla: ${message}`;
+      case "fr":
+        return `le changement de raisonnement n’a pas pu la rouvrir : ${message}`;
+      case "ja":
+        return `推論の変更で再び開けませんでした: ${message}`;
+      case "ko":
+        return `추론 변경으로 다시 열지 못했어요: ${message}`;
+      case "pl":
+        return `zmiana rozumowania nie mogła go ponownie otworzyć: ${message}`;
+      case "pt-BR":
+        return `a mudança de raciocínio não conseguiu reabri-la: ${message}`;
+      case "ru":
+        return `смена рассуждений не смогла снова открыть её: ${message}`;
+      case "vi":
+        return `việc đổi mức suy luận không mở lại được: ${message}`;
+      case "zh-Hans":
+        return `推理的更改未能重新打开它：${message}`;
+      case "zh-Hant":
+        return `推理的變更未能重新開啟它：${message}`;
+      case "en-XA":
+        return `[îţš çĥáñĝé öƒ ŕéášöñîñĝ çöûļð ñöţ ŕéöþéñ îţ: ${message} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its change of reasoning could not reopen it: ‬${message}`;
+    }
+    return `its change of reasoning could not reopen it: ${message}`;
+  }
   function crewmateEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -264361,6 +264395,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateEffortKeptCurrentCaptain,
     crewmateEffortKeptCurrentFirstmate,
     crewmateEffortKeptFirstmate,
+    crewmateEffortReopenFailed,
     crewmateEmpty,
     crewmateFailed,
     crewmateField,
@@ -271468,6 +271503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateEffortKeptCurrentCaptain": ["to"],
     "crewmateEffortKeptCurrentFirstmate": ["to"],
     "crewmateEffortKeptFirstmate": ["running", "to"],
+    "crewmateEffortReopenFailed": ["message"],
     "crewmateEmpty": [],
     "crewmateFailed": [],
     "crewmateField": [],
@@ -293813,7 +293849,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     at: number(),
     by: _enum(["captain", "firstmate"]),
     running: reasoningSchema.shape.level.optional(),
-    before: reasoningChoiceSchema.optional()
+    before: reasoningChoiceSchema.optional(),
+    /** Asked while a reopen opened the conversation, after that open read the record. */
+    opening: literal(true).optional()
   });
   const effortSwitchViewSchema = object({
     to: reasoningSchema.shape.level,

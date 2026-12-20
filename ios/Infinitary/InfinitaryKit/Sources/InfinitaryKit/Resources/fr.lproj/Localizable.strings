@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "vous avez gardé son raisonnement actuel ; le passage à %1$@ a pris fin";
 "crewmateEffortKeptCurrentFirstmate" = "votre second a gardé son raisonnement actuel ; le passage à %1$@ a pris fin";
 "crewmateEffortKeptFirstmate" = "votre second a gardé le raisonnement %1$@ ; le passage à %2$@ a pris fin";
+"crewmateEffortReopenFailed" = "le changement de raisonnement n’a pas pu la rouvrir : %1$@";
 "crewmateEmpty" = "Aucune ligne de conversation à afficher pour l’instant.";
 "crewmateFailed" = "Son tour a échoué :";
 "crewmateField" = "Message à l’équipier";

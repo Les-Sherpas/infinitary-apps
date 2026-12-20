@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "você manteve o raciocínio atual dele; a mudança para %1$@ terminou";
 "crewmateEffortKeptCurrentFirstmate" = "seu imediato manteve o raciocínio atual dele; a mudança para %1$@ terminou";
 "crewmateEffortKeptFirstmate" = "seu imediato manteve o raciocínio %1$@; a mudança para %2$@ terminou";
+"crewmateEffortReopenFailed" = "a mudança de raciocínio não conseguiu reabri-la: %1$@";
 "crewmateEmpty" = "Ainda não há linhas da sessão para mostrar.";
 "crewmateFailed" = "O turno dele falhou:";
 "crewmateField" = "Mensagem ao tripulante";

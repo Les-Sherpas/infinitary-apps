@@ -1868,6 +1868,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">du hast den aktuellen Denkaufwand behalten; der Wechsel zu %1$s ist beendet</string>
     <string name="crewmateEffortKeptCurrentFirstmate">dein erster Offizier hat den aktuellen Denkaufwand behalten; der Wechsel zu %1$s ist beendet</string>
     <string name="crewmateEffortKeptFirstmate">dein erster Offizier hat Denkaufwand %1$s behalten; der Wechsel zu %2$s ist beendet</string>
+    <string name="crewmateEffortReopenFailed">die Änderung des Denkaufwands konnte es nicht wieder öffnen: %1$s</string>
     <string name="crewmateEmpty">Noch keine Zeilen der Unterhaltung zu zeigen.</string>
     <string name="crewmateFailed">Sein Durchgang ist fehlgeschlagen:</string>
     <string name="crewmateField">Nachricht an das Crewmitglied</string>

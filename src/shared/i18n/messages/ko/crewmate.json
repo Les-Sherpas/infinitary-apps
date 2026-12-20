@@ -28,6 +28,7 @@
   "crewmateEffortKeptCurrentCaptain": "내가 현재 추론을 유지했어요. {to}(으)로의 변경은 끝났어요",
   "crewmateEffortKeptCurrentFirstmate": "일등항해사가 현재 추론을 유지했어요. {to}(으)로의 변경은 끝났어요",
   "crewmateEffortKeptFirstmate": "일등항해사가 {running} 추론을 유지했어요. {to}(으)로의 변경은 끝났어요",
+  "crewmateEffortReopenFailed": "추론 변경으로 다시 열지 못했어요: {message}",
   "crewmateEmpty": "아직 보여 줄 대화 내용이 없어요.",
   "crewmateFailed": "이번 차례가 실패했어요:",
   "crewmateField": "선원에게 보낼 메시지",

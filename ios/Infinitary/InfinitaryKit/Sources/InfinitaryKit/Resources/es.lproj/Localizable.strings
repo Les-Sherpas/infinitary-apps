@@ -1553,6 +1553,7 @@
 "crewmateEffortKeptCurrentCaptain" = "mantuviste su razonamiento actual; el cambio a %1$@ terminó";
 "crewmateEffortKeptCurrentFirstmate" = "tu primer oficial mantuvo su razonamiento actual; el cambio a %1$@ terminó";
 "crewmateEffortKeptFirstmate" = "tu primer oficial mantuvo el razonamiento %1$@; el cambio a %2$@ terminó";
+"crewmateEffortReopenFailed" = "el cambio de razonamiento no pudo reabrirla: %1$@";
 "crewmateEmpty" = "Aún no hay líneas de notas que mostrar.";
 "crewmateFailed" = "Su turno falló:";
 "crewmateField" = "Mensaje para el tripulante";

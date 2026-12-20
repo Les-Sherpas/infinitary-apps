@@ -1946,6 +1946,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">mantuviste su razonamiento actual; el cambio a %1$s terminó</string>
     <string name="crewmateEffortKeptCurrentFirstmate">tu primer oficial mantuvo su razonamiento actual; el cambio a %1$s terminó</string>
     <string name="crewmateEffortKeptFirstmate">tu primer oficial mantuvo el razonamiento %1$s; el cambio a %2$s terminó</string>
+    <string name="crewmateEffortReopenFailed">el cambio de razonamiento no pudo reabrirla: %1$s</string>
     <string name="crewmateEmpty">Aún no hay líneas de notas que mostrar.</string>
     <string name="crewmateFailed">Su turno falló:</string>
     <string name="crewmateField">Mensaje para el tripulante</string>

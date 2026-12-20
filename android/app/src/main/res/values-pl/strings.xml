@@ -2024,6 +2024,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">obecne rozumowanie zostawione przez ciebie; zmiana na %1$s zakończona</string>
     <string name="crewmateEffortKeptCurrentFirstmate">obecne rozumowanie zostawione przez twojego pierwszego oficera; zmiana na %1$s zakończona</string>
     <string name="crewmateEffortKeptFirstmate">rozumowanie %1$s zostawione przez twojego pierwszego oficera; zmiana na %2$s zakończona</string>
+    <string name="crewmateEffortReopenFailed">zmiana rozumowania nie mogła go ponownie otworzyć: %1$s</string>
     <string name="crewmateEmpty">Nie ma jeszcze wierszy rozmowy do pokazania.</string>
     <string name="crewmateFailed">Jego tura się nie powiodła:</string>
     <string name="crewmateField">Wiadomość do członka załogi</string>

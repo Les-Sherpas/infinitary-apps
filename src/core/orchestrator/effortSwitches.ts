@@ -105,17 +105,34 @@ export class EffortSwitches {
     const record = this.deps.options.tasks.get(taskId);
     if (record?.kind !== "work" || record.status !== "active") return undefined;
     const runtime = this.deps.host.runtime(taskId);
-    if (!runtime) return undefined;
+    // A reopen opening the conversation now holds no runtime; the ask still
+    // waits, since the open began at the effort named before it.
+    const opening = !runtime?.session && this.deps.otherMove(taskId);
+    if (!runtime && !opening) return undefined;
     const handle = this.handle(record);
-    const waiting = record.shape?.effort_switch;
-    const running = this.running(runtime) ?? waiting?.running;
+    const saved = record.shape?.effort_switch;
+    // A change saved before the open began is the one that open serves.
+    const waiting = opening && !saved?.opening ? undefined : saved;
+    const running = opening
+      ? this.target({
+          ...record,
+          shape: { ...record.shape, override_reasoning: before },
+        } as TaskRecord)
+      : (this.running(runtime) ?? waiting?.running);
     const wanted = this.wanted(record);
-    if (runtime.session && wanted !== undefined && running === wanted) {
-      if (waiting && !this.runs.has(taskId))
+    if ((runtime?.session || opening) && wanted !== undefined && running === wanted) {
+      if (waiting) {
+        // The change it ends went to the effort named before this ask.
+        const ended = this.target({
+          ...record,
+          shape: { ...record.shape, override_reasoning: before },
+        } as TaskRecord);
         this.deps.options.tasks.placement.setEffortSwitch(taskId, null, {
           actor: by,
-          ...keptLine(by, running, wanted),
+          ...keptLine(by, running, ended),
         });
+      }
+      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
       return { ok: true, text: `${handle} already runs at ${word(running)} effort.` };
     }
     const next: EffortSwitch = {
@@ -124,6 +141,7 @@ export class EffortSwitches {
       ...(running ? { running } : {}),
       // A new ask keeps the effort before the first one still waiting, which Keep puts back.
       ...(waiting ? (waiting.before ? { before: waiting.before } : {}) : before ? { before } : {}),
+      ...(opening ? { opening: true as const } : {}),
     };
     const to = this.target(record);
     this.deps.options.tasks.placement.setEffortSwitch(
@@ -131,12 +149,14 @@ export class EffortSwitches {
       next,
       to ? { actor: by, ...askedLine(by, to) } : undefined,
     );
-    if (runtime.turn.busy || !runtime.session || this.deps.otherMove(taskId))
+    if (!runtime || runtime.turn.busy || !runtime.session || this.deps.otherMove(taskId))
       return {
         ok: true,
+        // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
         text: `${handle} reopens at ${to ? word(to) : "its new"} effort once its crewmate's turn ends.`,
       };
     void this.run(taskId);
+    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
     return { ok: true, text: `${handle} reopens at ${to ? word(to) : "its new"} effort now.` };
   }
 
@@ -191,10 +211,12 @@ export class EffortSwitches {
    */
   async now(taskId: string): Promise<Answer> {
     const record = this.deps.options.tasks.get(taskId);
+    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = this.handle(record);
     const ok = {
       ok: true as const,
+      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
       text: `${handle} reopens at its new effort once its turn ends.`,
     };
     if (this.runs.has(taskId)) return ok;
@@ -217,6 +239,7 @@ export class EffortSwitches {
    */
   keep(taskId: string, by: By): Answer {
     const record = this.deps.options.tasks.get(taskId);
+    // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = this.handle(record);
     const waiting = record.shape?.effort_switch;
@@ -232,6 +255,7 @@ export class EffortSwitches {
     );
     return {
       ok: true,
+      // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
       text: `${handle} keeps ${running ? word(running) : "its"} effort; its change of effort ended.`,
     };
   }
@@ -319,7 +343,15 @@ export class EffortSwitches {
       );
       const opened = resumed.session?.reasoning();
       const model = asked.model ? offeringKey(asked.model) : record.model;
-      options.tasks.placement.setEffortSwitch(taskId, null, {
+      // An ask that landed while the conversation opened keeps waiting unless
+      // this open already serves it: the first mate was told it applies.
+      const now = options.tasks.get(taskId);
+      const newer = now?.shape?.effort_switch;
+      const kept =
+        now && newer && newer.at !== waiting.at && opened?.level !== this.wanted(now)
+          ? newer
+          : null;
+      options.tasks.placement.setEffortSwitch(taskId, kept, {
         actor: waiting.by,
         ...changedLine(waiting.by, waiting.running, opened?.level ?? this.target(record)),
         feed: true,
@@ -329,11 +361,11 @@ export class EffortSwitches {
       else host.deliverPendingToTask(resumed);
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
-      options.tasks.note(taskId, `its change of effort could not reopen it: ${message}`, {
-        news: true,
-      });
+      const failed = saidLine(said("crewmateEffortReopenFailed", { message }));
+      options.tasks.note(taskId, failed.text, { news: true, data: { said: failed.said } });
       options.broadcastEvent({
         type: "firstmate_note",
+        // i18n-exempt: served to the first mate, whose words stay English (docs/i18n.md)
         text: `Task ${record.title} could not change its effort: ${message}`,
         taskId,
       });
@@ -406,5 +438,6 @@ export function effortChangedLine(by: By, from: Level | undefined, to: Level | u
 const changedLine = effortChangedLine;
 
 export function noEffortWaiting(handle: string): string {
+  // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
   return `${handle} has no change of effort still waiting.`;
 }

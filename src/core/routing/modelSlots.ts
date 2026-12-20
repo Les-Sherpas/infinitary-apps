@@ -451,18 +451,7 @@ export class ModelSlots {
     quick: boolean,
   ): Reasoning | undefined {
     const capabilities = this.options.reasoningCapabilities?.(ref);
-    if (!capabilities) return undefined;
-    if (capabilities.fixed) return { level: capabilities.fixed };
-    return (
-      openingReasoning(
-        ["low", "medium", "high", "xhigh", "max"],
-        capabilities.levels,
-        requested,
-        quick,
-      ) ?? {
-        level: "default",
-      }
-    );
+    return capabilities ? effectiveReasoning(capabilities, requested, quick) : undefined;
   }
 
   speed(ref: PiModelRef): CrewSpeed {
@@ -767,11 +756,13 @@ function listedKeysIn(models: readonly PiModelRef[], kept: ReadonlySet<string>):
 /**
  * The reasoning a level's row shows a model running at for the level it
  * asks for: the model's fixed entry, else the asked level or the nearest
- * below it the model offers, as a session opening on it sends.
+ * below it the model offers, one rung lower for Quick care, as a session
+ * opening on it sends.
  */
 export function effectiveReasoning(
   capabilities: ReasoningCapabilities,
   requested: ReasoningChoice,
+  quick = false,
 ): Reasoning {
   if (capabilities.fixed) return { level: capabilities.fixed };
   return (
@@ -779,7 +770,7 @@ export function effectiveReasoning(
       ["low", "medium", "high", "xhigh", "max"],
       capabilities.levels,
       requested,
-      false,
+      quick,
     ) ?? {
       level: "default",
     }

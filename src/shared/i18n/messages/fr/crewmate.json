@@ -32,6 +32,7 @@
   "crewmateEffortKeptCurrentCaptain": "vous avez gardé son raisonnement actuel ; le passage à {to} a pris fin",
   "crewmateEffortKeptCurrentFirstmate": "votre second a gardé son raisonnement actuel ; le passage à {to} a pris fin",
   "crewmateEffortKeptFirstmate": "votre second a gardé le raisonnement {running} ; le passage à {to} a pris fin",
+  "crewmateEffortReopenFailed": "le changement de raisonnement n’a pas pu la rouvrir : {message}",
   "crewmateEmpty": "Aucune ligne de conversation à afficher pour l’instant.",
   "crewmateFailed": "Son tour a échoué :",
   "crewmateField": "Message à l’équipier",

@@ -1643,6 +1643,7 @@
   {"said":{"m":"crewmateEffortKeptCurrentCaptain","a":{"to":"‹to›"}},"words":"you kept its current reasoning; the change to ‹to› ended"},
   {"said":{"m":"crewmateEffortKeptCurrentFirstmate","a":{"to":"‹to›"}},"words":"your first mate kept its current reasoning; the change to ‹to› ended"},
   {"said":{"m":"crewmateEffortKeptFirstmate","a":{"running":"‹running›","to":"‹to›"}},"words":"your first mate kept ‹running› reasoning; the change to ‹to› ended"},
+  {"said":{"m":"crewmateEffortReopenFailed","a":{"message":"‹message›"}},"words":"its change of reasoning could not reopen it: ‹message›"},
   {"said":{"m":"crewmateEmpty"},"words":"No session lines to show yet."},
   {"said":{"m":"crewmateFailed"},"words":"Its turn failed:"},
   {"said":{"m":"crewmateField"},"words":"Message to the crewmate"},

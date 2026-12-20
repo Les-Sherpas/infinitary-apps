@@ -1868,6 +1868,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">you kept its current reasoning; the change to %1$s ended</string>
     <string name="crewmateEffortKeptCurrentFirstmate">your first mate kept its current reasoning; the change to %1$s ended</string>
     <string name="crewmateEffortKeptFirstmate">your first mate kept %1$s reasoning; the change to %2$s ended</string>
+    <string name="crewmateEffortReopenFailed">its change of reasoning could not reopen it: %1$s</string>
     <string name="crewmateEmpty">No session lines to show yet.</string>
     <string name="crewmateFailed">Its turn failed:</string>
     <string name="crewmateField">Message to the crewmate</string>

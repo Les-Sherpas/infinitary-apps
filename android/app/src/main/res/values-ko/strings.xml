@@ -1790,6 +1790,7 @@
     <string name="crewmateEffortKeptCurrentCaptain">내가 현재 추론을 유지했어요. %1$s(으)로의 변경은 끝났어요</string>
     <string name="crewmateEffortKeptCurrentFirstmate">일등항해사가 현재 추론을 유지했어요. %1$s(으)로의 변경은 끝났어요</string>
     <string name="crewmateEffortKeptFirstmate">일등항해사가 %1$s 추론을 유지했어요. %2$s(으)로의 변경은 끝났어요</string>
+    <string name="crewmateEffortReopenFailed">추론 변경으로 다시 열지 못했어요: %1$s</string>
     <string name="crewmateEmpty">아직 보여 줄 대화 내용이 없어요.</string>
     <string name="crewmateFailed">이번 차례가 실패했어요:</string>
     <string name="crewmateField">선원에게 보낼 메시지</string>

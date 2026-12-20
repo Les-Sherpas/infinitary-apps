@@ -277,6 +277,8 @@ export type SetupExtras = {
   /** Whether Automatic follows a direction's hours now; absent, not. */
   automaticReadsHours?: () => boolean;
   reasoningChoice?: import("@core/routing/router").Router["reasoningChoice"];
+  /** The level a session opens at for an asked one; absent, the stand-in router cannot say. */
+  servedReasoning?: import("@core/routing/router").Router["servedReasoning"];
   accounts?: AccountAttachment;
   routedModel?: { provider: string; id: string };
   routeResult?: import("@core/routing/router").RouteResult;
@@ -614,6 +616,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     (extras.routedModel || extras.routeResult
       ? {
           reasoningChoice: extras.reasoningChoice ?? (() => undefined),
+          ...(extras.servedReasoning ? { servedReasoning: extras.servedReasoning } : {}),
           prepare: preparePolicyOnlyRoute,
           inOrder: orderPolicyOnlyRoute,
           decide: (
