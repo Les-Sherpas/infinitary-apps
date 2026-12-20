@@ -54,6 +54,7 @@ import {
   servedInArm,
   type ToolArm,
 } from "./toolArm.ts";
+import type { ComparisonReceipt } from "./claudeCodeCompareRecords.ts";
 import { type CompareCase, type MeteredPhase, checkCompareRoles, comparisonMeter } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
 import { plainClaudeQuery, refusePlainAccount } from "./claudeCodeCompareClient.ts";
@@ -1356,7 +1357,7 @@ export async function runEvaluation(
             responses[test.id]!.endedNormally = false;
           }
           if (comparison && record && existsSync(record)) {
-            const receipts = readFileSync(record, "utf8").split("\n").flatMap((line) => {
+            const receipts = readFileSync(record, "utf8").split("\n").flatMap<ComparisonReceipt>((line) => {
               try {
                 const row = JSON.parse(line) as { type?: string; subtype?: string; timestamp?: string; message?: { id?: string; model?: string; content?: { type?: string; id?: string }[] } };
                 if (row.type === "assistant" && row.message?.id && row.message.model && !row.message.model.startsWith("<"))

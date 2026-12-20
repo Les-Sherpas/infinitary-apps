@@ -93,6 +93,10 @@ function canonicalPatchPath(path: string): boolean {
   return !isAbsolute(path) && path.split("/").every((part) => part && part !== "." && part !== ".." && part.toLowerCase() !== ".git");
 }
 
+function processErrorCode(error: Error | undefined) {
+  return error && "code" in error ? error.code : undefined;
+}
+
 function grade(row: Trial, root: string, keep: string, head: string | undefined) {
   const source = caseFolders(root, row.id);
   const clean = caseFolders(root, `${row.id}-grade`);
@@ -128,7 +132,7 @@ function grade(row: Trial, root: string, keep: string, head: string | undefined)
     }
     const setup = spawnSync("/bin/bash", ["-c", row.task.install], { cwd: clean.copy, env, stdio: "ignore", timeout: 900_000 });
     if (setup.status !== 0) {
-      if (setup.error && setup.error.code !== "ETIMEDOUT") throw new Error("Acceptance install did not start");
+      if (setup.error && processErrorCode(setup.error) !== "ETIMEDOUT") throw new Error("Acceptance install did not start");
       writeFileSync(join(keep, "grade.json"), artifact({ acceptance: "fail", commit, reason: "Candidate install did not complete" }));
       return;
     }
@@ -136,7 +140,8 @@ function grade(row: Trial, root: string, keep: string, head: string | undefined)
     if (overlay.status !== 0) throw new Error("Hidden tests did not apply cleanly");
     const [command, ...args] = row.task.acceptance.command;
     const check = spawnSync(command!, args, { cwd: clean.copy, env, encoding: "utf8", timeout: 900_000, maxBuffer: 4 * 1024 * 1024 });
-    const interrupted = check.error?.code === "ETIMEDOUT" || check.error?.code === "ENOBUFS" || check.signal !== null;
+    const code = processErrorCode(check.error);
+    const interrupted = code === "ETIMEDOUT" || code === "ENOBUFS" || check.signal !== null;
     if (check.status === null && !interrupted) throw new Error("Acceptance command did not start");
     writeFileSync(join(keep, "grade.json"), artifact({ acceptance: check.status === 0 ? "pass" : "fail", commit, status: check.status,
       ...(interrupted ? { reason: "Candidate acceptance exceeded a process limit" } : {}), stdout: check.stdout, stderr: check.stderr }));

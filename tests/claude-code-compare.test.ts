@@ -424,12 +424,10 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         seat,
         ending: raw.ending,
         reason: raw.reason,
-        results: raw.results
-          ?.slice(-4)
-          .map(({ name, text }: { name: string; text: string }) => ({
-            name,
-            text: text.slice(0, 400),
-          })),
+        results: raw.results?.slice(-4).map(({ name, text }: { name: string; text: string }) => ({
+          name,
+          text: text.slice(0, 400),
+        })),
       };
     });
     expect(score, JSON.stringify(seatResults)).toMatchObject({

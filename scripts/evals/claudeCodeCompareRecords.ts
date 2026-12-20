@@ -7,7 +7,7 @@ import type { Sheet } from "./runner.ts";
 
 type Interval = [number, number];
 type Frame = { type: string; at: number; request: number; callId?: string; toolName?: string };
-type Receipt = { messageId?: string; at?: string; summary?: true; tools?: string[] };
+export type ComparisonReceipt = { messageId?: string; at?: string; summary?: true; tools?: (string | undefined)[] };
 type CaseReading = { ending: string; reason?: string; endedAtStory?: boolean; wallMs: number; frames: Frame[] };
 type GateReading = { requests: GateRequest[]; trialMs: number; totals: { overBound: number; reserved: number; closedBy?: string } };
 const interrupted = new Set([
@@ -45,7 +45,7 @@ function toolsByRequest(frames: Frame[]) {
   return { spans, complete: starts.size === 0 };
 }
 
-function phase(reading: CaseReading, gate: GateReading, receipts: Receipt[], appCalls: EvalCall[], firstmate: boolean) {
+function phase(reading: CaseReading, gate: GateReading, receipts: ComparisonReceipt[], appCalls: EvalCall[], firstmate: boolean) {
   const requests = gate.requests.filter(({ kind }) => kind === "metered");
   const requestByMessage = new Map(requests.filter(({ messageId }) => messageId).map((request) => [request.messageId, request]));
   const knownMessages = [...new Set(receipts.flatMap(({ messageId }) => messageId ? [messageId] : []))];
@@ -118,7 +118,7 @@ export function readComparisonTrialFiles(folder: string) {
       for (const seat of seats) {
         const info = read<CaseReading>(join(folder, `${seat.id}.json`));
         const gate = read<GateReading>(join(folder, seat.id, "meter.json"));
-        const receipts = read<Receipt[]>(join(folder, `${seat.id}.receipts.json`)) ?? [];
+        const receipts = read<ComparisonReceipt[]>(join(folder, `${seat.id}.receipts.json`)) ?? [];
         const phaseCalls = responses[seat.id]?.calls ?? [];
         const phaseCommands = phaseCalls.map(({ name, result }) => ({ name, refused: result !== "success" }));
         commands.push(...phaseCommands);
