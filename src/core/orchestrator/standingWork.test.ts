@@ -14,12 +14,15 @@ import { declareFirstmateSteps, RULE_STEP } from "../../../tests/helpers/firstma
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { merged } from "../batches/line";
+import { CardStore } from "../storage/cardStore";
 import { InboxStore } from "../storage/inboxStore";
 import type { MergeAuthorization, TaskDelivery } from "../storage/taskRecords";
 import { liveFirstmateTasks } from "../tasks/firstmateTasks";
 import { startPlan } from "../tasks/planChain";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { AskEnding } from "./askEnding";
+import { heartbeatInventory } from "./heartbeatHandoffs";
 import { IdleLadder, type IdleLadderHost } from "./idleLadder";
 import { IDLE_ROW_MS, standingWork, standingWorkText } from "./standingWork";
 
@@ -1246,6 +1249,26 @@ describe("the standing list", () => {
       expect(text).toContain(CANCELLED);
       expect(text).toContain(`waits_behind: ${key("inf-11625")}`);
       expect(text).toContain("behind_merge_stopped_on: checks");
+    });
+
+    it("groups the five passed-over changes with their common out-of-line approval in one heartbeat cause", () => {
+      const f = dec11();
+      const cards = new CardStore(f.db);
+      const ending = new AskEnding({
+        tasks: f.tasks,
+        openCards: () => cards.listOpen(),
+        storedCard: (id) => cards.get(id),
+        shownAt: (card) => card.createdAt,
+        seenCards: (id) => cards.seenCards(id),
+      });
+      const text = heartbeatInventory(
+        { ...f, ending, repos: { list: () => f.projects } },
+        BATCH_1235 + HOUR,
+      ).text();
+      expect(text).toContain("rows[1]");
+      expect(text).toContain(`shared_blocker: ${f.front.key}`);
+      for (const id of ["inf-11628", "inf-11629", "inf-11630", "inf-11632", "inf-11633"])
+        expect(text).toContain(f.tasks.get(id)?.key);
     });
 
     it("leaves out a kept approval resting on clean checks still running, as after an accepted repair, and one that merges alone, and lists the first once its checks fail", () => {

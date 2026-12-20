@@ -140,7 +140,7 @@ export type StandingRow =
              * The task out of the line it waits behind, by key (`lineBehind`), with the changes
              * in line between and where that task's own kept merge stopped.
              */
-            behind?: { key: string; via?: string[]; stop?: KeptMergeStop };
+            behind?: { taskId: string; key: string; via?: string[]; stop?: KeptMergeStop };
           }
         | {
             /** Its kept approval stands with no change in the line or the open batch. */
@@ -407,9 +407,10 @@ function passedOver(
     project: line.project,
     place: "line",
     ...(line.change.admitted !== undefined ? { inLineSince: line.change.admitted } : {}),
-    ...(chain && behindKey
+    ...(chain && behindId && behindKey
       ? {
           behind: {
+            taskId: behindId,
             key: behindKey,
             ...(chain.length > 1 ? { via: chain.slice(0, -1) } : {}),
             ...(behindStop ? { stop: behindStop } : {}),

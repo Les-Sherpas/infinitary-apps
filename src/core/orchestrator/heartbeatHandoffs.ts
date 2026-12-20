@@ -104,10 +104,14 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         (row.kind !== "passed-over" || wait.at > row.since)
       )
         continue;
-      const root =
-        row.kind === "linked-wait" && row.waits.length === 1 ? row.waits[0]!.taskId : task.id;
-      const c = cause(root, task, row.since);
-      if (row.kind === "linked-wait" && row.waits.length === 1) c.sharedBlocker = row.waits[0]!.key;
+      const blocker =
+        row.kind === "linked-wait" && row.waits.length === 1
+          ? row.waits[0]
+          : row.kind === "passed-over" && row.place === "line"
+            ? row.behind
+            : undefined;
+      const c = cause(blocker?.taskId ?? task.id, task, row.since);
+      if (blocker) c.sharedBlocker = blocker.key;
       if (
         row.kind === "parked-part" &&
         row.prerequisitesClosed &&
