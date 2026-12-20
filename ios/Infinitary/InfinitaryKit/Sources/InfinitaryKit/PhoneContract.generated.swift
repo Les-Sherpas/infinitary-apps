@@ -32,6 +32,7 @@ public enum PhoneContract {
     public static let privacyPolicyPage = "https://getinfinitary.com/privacy/"
     public static let downloadsPage = "https://getinfinitary.com/downloads/"
     public static let appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
+    public static let googlePlayPage: String? = nil
     public static let messagesWhileReading = "messages-while-reading"
     public static let homeUpdate = "home-update"
     public static let homeUpdateFolded = 17

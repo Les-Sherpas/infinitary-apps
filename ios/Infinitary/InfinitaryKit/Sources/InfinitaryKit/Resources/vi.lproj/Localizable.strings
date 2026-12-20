@@ -3457,13 +3457,16 @@
 "phoneJoinNearbyScanLabel" = "Quét mã trên %1$@";
 "phoneJoinNeedsComputer" = "Ứng dụng này hoạt động cùng Infinitary trên máy tính của bạn.";
 "phoneJoinNoCamera" = "Thiết bị này không có máy ảnh khả dụng. Hãy dán liên kết máy tính của bạn để thay thế.";
+"phoneJoinPasteAppLink" = "Liên kết này dùng để tải ứng dụng. Để tham gia, hãy nhấn Tôi đã có ứng dụng trên máy tính, rồi sao chép liên kết trong mục Tham gia.";
 "phoneJoinPasteField" = "Liên kết máy tính của bạn";
 "phoneJoinPasteHelp" = "Trên máy tính của bạn, mở Cài đặt → Thiết bị → Một điện thoại, rồi sao chép liên kết.";
 "phoneJoinPasteLine" = "Sao chép liên kết trong mục Một điện thoại ở phần Thiết bị, rồi dán vào đây.";
 "phoneJoinPasteTitle" = "Dán liên kết";
 "phoneJoinRemovedLine" = "Thiết bị này không còn hiển thị máy tính của bạn nữa. Tạo liên kết mới trong mục Thiết bị trên máy tính để tham gia lại.";
 "phoneJoinRemovedTitle" = "Đã gỡ khỏi máy tính của bạn";
+"phoneJoinScanAppCode" = "Mã này dùng để tải ứng dụng. Để tham gia, hãy nhấn Tôi đã có ứng dụng trên máy tính, rồi quét mã trong mục Tham gia.";
 "phoneJoinScanLine" = "Hướng máy ảnh vào mã trong mục Một điện thoại ở phần Thiết bị.";
+"phoneJoinScanOtherCode" = "Mã này không dùng để tham gia máy tính. Hướng máy ảnh vào mã trong mục Một điện thoại ở phần Thiết bị.";
 "phoneJoinScanTitle" = "Quét mã";
 "phoneJoinUnavailable" = "Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.";
 "phoneJoinUnconfirmed" = "Không thể xác nhận thay đổi. Hãy kiểm tra trên máy tính trước khi gửi lại.";

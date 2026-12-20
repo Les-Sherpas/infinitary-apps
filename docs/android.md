@@ -67,6 +67,7 @@ The app is native Kotlin with Jetpack Compose screens and Material 3 components 
 ### Joining
 
 A phone joins a computer five ways, each ending in the same join link: scanning the code under A phone in the computer's Devices with the camera (CameraX frames read by ZXing), pasting that link, opening an `infinitary://join` link, picking a computer that announces `_infinitary._tcp` on the network (Android's network service discovery), which then asks for its link, or joining by its address (below).
+The scanner and the pasted link read the text with the kit's `JoinText` before `JoinLink`, as the iPhone does (`docs/ios.md`, "Joining and trust"): only an `infinitary:` code leaves the scanner, Infinitary's own download code swaps the line under the guide for words naming it and the code under Join, any other code for words saying it joins no computer, and the camera keeps looking; a pasted download address puts the matching words on the first screen's problem line.
 The join keeps the iPhone's order: a pinned `GET /connection` that must answer 426, then one `POST /pair` that is never retried, so a pairing the computer may already have taken is never sent twice.
 Every request rides TLS 1.3 through OkHttp with the app's own trust manager, which accepts only the computer key pinned in the link, and its own key manager, which presents the phone's certificate.
 The phone's P-256 key is made once in Android Keystore, in StrongBox where the phone has it and its trusted environment otherwise, and the phone names its system `android` when it joins.

@@ -252,6 +252,8 @@ struct AddressJoin: Equatable {
     /// INF-5265: a link proposes another computer while one is shown too; joining it keeps the one shown.
     func propose(_ text: String) {
         guard !busy else { return }
+        // A pasted download address says where the joining link is; any other text keeps JoinLink's own words.
+        if JoinText(text) == .download { problem = PhoneMessages.phoneJoinPasteAppLink(); return }
         do { proposal = try JoinLink(text); problem = nil }
         catch { problem = error.localizedDescription }
     }

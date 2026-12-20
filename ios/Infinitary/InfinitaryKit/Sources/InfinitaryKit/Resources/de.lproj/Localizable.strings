@@ -3457,13 +3457,16 @@
 "phoneJoinNearbyScanLabel" = "Code auf %1$@ scannen";
 "phoneJoinNeedsComputer" = "Diese App arbeitet mit Infinitary auf deinem Computer.";
 "phoneJoinNoCamera" = "Auf diesem Gerät ist keine Kamera verfügbar. Füge stattdessen den Link deines Computers ein.";
+"phoneJoinPasteAppLink" = "Über diesen Link bekommst du die App. Zum Verbinden drücke auf deinem Computer „Ich habe die App“ und kopiere dann den Link unter „Verbinden“.";
 "phoneJoinPasteField" = "Link deines Computers";
 "phoneJoinPasteHelp" = "Öffne auf deinem Computer Einstellungen → Geräte → Ein Telefon und kopiere dort den Link.";
 "phoneJoinPasteLine" = "Kopiere den Link unter „Ein Telefon“ in „Geräte“ und füge ihn hier ein.";
 "phoneJoinPasteTitle" = "Link einfügen";
 "phoneJoinRemovedLine" = "Dieses Gerät zeigt deinen Computer nicht mehr. Erstelle auf deinem Computer unter „Geräte“ einen neuen Link, um dich erneut zu verbinden.";
 "phoneJoinRemovedTitle" = "Von deinem Computer entfernt";
+"phoneJoinScanAppCode" = "Über diesen Code bekommst du die App. Zum Verbinden drücke auf deinem Computer „Ich habe die App“ und scanne dann den Code unter „Verbinden“.";
 "phoneJoinScanLine" = "Richte deine Kamera auf den Code unter „Ein Telefon“ in „Geräte“.";
+"phoneJoinScanOtherCode" = "Dieser Code verbindet keinen Computer. Richte deine Kamera auf den Code unter „Ein Telefon“ in „Geräte“.";
 "phoneJoinScanTitle" = "Code scannen";
 "phoneJoinUnavailable" = "Dein Computer ist außer Reichweite. Prüfe, ob Infinitary geöffnet ist und beide Geräte im selben Netzwerk sind.";
 "phoneJoinUnconfirmed" = "Die Änderung konnte nicht bestätigt werden. Sieh auf deinem Computer nach, bevor du sie erneut sendest.";
