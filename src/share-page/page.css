@@ -46,6 +46,7 @@ button:hover {
   background: var(--bg-3);
 }
 
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
@@ -476,6 +477,15 @@ button.link:hover {
 
 .foot p {
   margin: 0;
+}
+
+/* Quiet as Report beside it, not the accent every other link takes. */
+.made a {
+  color: var(--fg-2);
+}
+
+.made a:hover {
+  text-decoration: underline;
 }
 
 /* A whole-page state: ended, paused, incomplete. */
