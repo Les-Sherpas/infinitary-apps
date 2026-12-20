@@ -125,7 +125,8 @@ export const BOARD_PAGE_ROWS = 200;
  * a time, what joins them (their edges, counts, replacements and graph),
  * and the rows' views in order, a page at a time. Each pause answers the
  * records in hand, so a part run on a later turn reads them as the parts
- * before it did.
+ * before it did. `views` fills as the rows are viewed, so the caller can
+ * tell which rows the parts so far have viewed.
  */
 export function* rebuildParts(
   reads: BoardReads,
@@ -133,6 +134,7 @@ export function* rebuildParts(
   minimized: ReadonlySet<string>,
   cards: readonly Card[],
   page = BOARD_PAGE_ROWS,
+  views = new Map<string, CachedView>(),
 ): Generator<ReadonlyMap<string, TaskRecord>, BoardCache, void> {
   const { tasks } = reads.options;
   const records = new Map<string, TaskRecord>();
@@ -169,7 +171,6 @@ export function* rebuildParts(
   );
   const tiers = tiersOf(reads.options, rows);
   yield records;
-  const views = new Map<string, CachedView>();
   for (let at = 0; at < rows.length; at += page) {
     if (at > 0) yield records;
     for (const record of rows.slice(at, at + page))
