@@ -1,4 +1,4 @@
-import { BOARD_RECENT_MS } from "@shared/tasks";
+import { BOARD_RECENT_MS, type TaskDetail } from "@shared/tasks";
 import type { WorkPosture } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
 import { rowsRead } from "../../../tests/helpers/database";
@@ -325,6 +325,73 @@ describe("the task protocol (task-system P3)", () => {
     expect(long.found).toEqual(short.found);
     expect(long.rows.search).toBeGreaterThan(0);
     expect(long.rows).toEqual(short.rows);
+  });
+
+  // A long-running task's record held the main thread 50 to 100 ms on each
+  // read, and its window reads it again on every push while it is open. Its
+  // brief was read back on each read, and each report the brief keeps by
+  // reference read the whole history of the task that wrote it.
+  it("reads a brief's reports back without reading the rest of their task's history", () => {
+    const spec = `The agreed spec. ${"A clause kept word for word. ".repeat(40)}`;
+    const lead = "Goal: build it\n\nIts report - the final answer it recorded:\n";
+    const read = (history: number) => {
+      const f = taskProtocolFixture({ timeline: true });
+      try {
+        f.tasks.create({ id: "plan", title: "Plan the meter", prompt: "p", repoId: "r1" });
+        f.tasks.turns.recordReport("plan", { text: spec });
+        for (let i = 0; i < history; i++) f.tasks.noteProgress("plan", `checkpoint ${i}`);
+        const report = f.tasks.timeline("plan").find((event) => event.kind === "report");
+        f.tasks.create({ id: "build", title: "Build the meter", prompt: "p", repoId: "r1" });
+        f.tasks.recordBrief("build", [
+          lead,
+          { taskId: "plan", eventId: report?.id ?? 0, text: spec },
+        ]);
+        let detail: TaskDetail | undefined;
+        const rows = rowsRead(f.db, () => {
+          detail = f.protocol.detail("build");
+        });
+        const briefed = detail?.events.find((event) => event.kind === "briefed");
+        const reading = detail?.timeline?.find(
+          (each) =>
+            each.entry.content.ref.source === "task-event" &&
+            each.entry.content.ref.eventId === briefed?.id,
+        );
+        return { rows, brief: briefed?.text, timeline: reading?.text };
+      } finally {
+        f.protocol.dispose();
+        f.db.close();
+      }
+    };
+    const short = read(0);
+    const long = read(200);
+    expect(long.brief).toBe(`${lead}${spec}`);
+    expect(long.timeline).toBe(`${lead}${spec}`);
+    expect(long.rows).toBe(short.rows);
+  });
+
+  // The same record read its own events twice on each read: once for its
+  // Activity and once more for its timeline.
+  it("reads a record's own events once on each read, timeline included", () => {
+    const added = 200;
+    const read = (history: number) => {
+      const f = taskProtocolFixture({ timeline: true });
+      try {
+        f.tasks.create({ id: "build", title: "Build the meter", prompt: "p", repoId: "r1" });
+        for (let i = 0; i < history; i++) f.tasks.noteProgress("build", `checkpoint ${i}`);
+        let detail: TaskDetail | undefined;
+        const rows = rowsRead(f.db, () => {
+          detail = f.protocol.detail("build");
+        });
+        return { rows, timeline: detail?.timeline?.length ?? 0 };
+      } finally {
+        f.protocol.dispose();
+        f.db.close();
+      }
+    };
+    const short = read(0);
+    const long = read(added);
+    expect(long.timeline - short.timeline).toBe(added);
+    expect(long.rows - short.rows).toBe(added);
   });
 
   // INF-2070: the board names what replaced each dropped row it shows, and

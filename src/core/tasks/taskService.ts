@@ -876,13 +876,23 @@ export class TaskService {
   servedBrief(receipt: TaskEvent): string {
     const reports = new Map<string, TaskEvent[]>();
     return expandBrief(receipt.text, receipt.data, (ref) => {
+      // The named event alone, by its id: a brief can name dozens of reports
+      // of a task whose whole history runs to megabytes, and the record
+      // reads its brief back on every read of the record.
+      const named = this.writer.events.get(ref.event);
+      if (
+        named?.taskId === ref.task &&
+        named.kind === "report" &&
+        reportHash(named.text) === ref.sha256
+      )
+        return named.text;
+      // Ids are local to one database: once a reload renumbers them, the
+      // task's report whose text hashes the same.
       let own = reports.get(ref.task);
       if (!own) {
         own = this.writer.events.listFor(ref.task).filter((event) => event.kind === "report");
         reports.set(ref.task, own);
       }
-      const named = own.find((event) => event.id === ref.event);
-      if (named && reportHash(named.text) === ref.sha256) return named.text;
       return own.find((event) => reportHash(event.text) === ref.sha256)?.text;
     });
   }
