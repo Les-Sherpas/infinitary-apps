@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "gpt-live-call-keeps-words-before-mm",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "On a GPT-Live call, words you say before a pause stay in your request",
+      "body": "When you paused partway through a request and GPT-Live only said \"Mm.\", such as \"Remind me tomorrow morning\", a pause, then \"to check the release notes\", your first mate got only the words after the pause. It now gets your whole request.",
+      "picture": {
+        "dark": "gpt-live-call-keeps-words-before-mm-dark.webp",
+        "light": "gpt-live-call-keeps-words-before-mm-light.webp",
+        "alt": "The conversation after a GPT-Live call: the spoken request reads \"Remind me tomorrow morning to check the release notes\", and the first mate answers that a reminder to check the release notes is set for tomorrow morning."
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

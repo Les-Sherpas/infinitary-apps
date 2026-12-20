@@ -72,7 +72,8 @@ GPT-Realtime speaks the same realtime protocol as Grok Voice, with its own setup
 GPT-Live speaks OpenAI's Live protocol (`src/core/call/gptLiveVoice.ts`).
 It calls no tool: it marks the moment it needs work done, and what was asked is read from its own transcript of the person, once the words have settled (`HeardTurns`, `src/core/call/heardTurns.ts`).
 A word heard goes into one request and never a second, so a mark with nothing new said is told its work is already under way.
-A listening sound joins what the person said on either side of it only when they go on within two seconds (`MID_REQUEST_MS`).
+What the person says on either side of a short reply the voice begins as they stop, such as "Sure." after "Hang on a second.", is one request only when they go on within two seconds (`MID_REQUEST_MS`).
+A listening sound the voice makes later in their pause, such as "Mm." a second or more after they stopped (`REPLY_MS`), invites them to go on, so their words on either side of it are one request whatever the pause, as with a question it asks.
 A result longer than one append takes goes in pieces that join back to it exactly (`appendPieces`).
 Each result the voice says carries a note that it is the whole result (`wholeResult`): without one, GPT-Live makes up details to go with it.
 A result that comes while the person asks for something else waits until the voice has answered or marked those words, because GPT-Live drops the words a result lands on.
