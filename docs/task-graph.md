@@ -116,7 +116,7 @@ A name that is not one of the part's waits, or the one its start mark names, is 
 `start_at_approval` names which wait the start follows when several could; it is one of the part's own `blocked_by`, set on `create_task` or, before the part starts, on `update_task` (a wait the same call adds counts), and an empty name clears it.
 It chooses only while it names an unfinished wait; once that work merged or the wait was removed, the part follows the rule above among its other waits.
 Without the mark the start follows the unfinished wait in the part's own project whose recorded base carries the most of the others.
-Removing a wait takes its task out of `needs_merge` in the same write, and moving a wait to a replacement or a carrier moves the name with it (`TaskGraph.unlink`, `TaskGraph.moveWait`).
+Removing a wait takes its task out of `needs_merge` in the same write, and moving a wait to a replacement or a carrier moves the name with it (`TaskGraph.unlink`, `TaskLinkWrites.moveWait`).
 The tasks reader shows `start_at_approval` and `needs_merge` in the part's row and in its by-key read.
 `TaskGraph.listReady` adds to the ready query each part whose unfinished waits are that prerequisite and the parts its recorded base carries, while the prerequisite is live and its merge approval is standing or spent by the merge closing it (`TaskGraph.approvedBase`, `TaskStore.listAwaitingApproval`).
 A part the prerequisite was started on (its `built_on`), the part that one was started on, and so on down, are carried while each is live, approved to merge and not named in `needs_merge` (`TaskGraph.carriedBy`): the prerequisite's branch holds their work and the batch line merges each one ahead of it.

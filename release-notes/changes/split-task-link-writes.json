@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-task-link-writes",
+      "reason": "Internal: taskGraph.ts moves its link writes into taskLinkWrites.ts unchanged and TaskGraph keeps each public method, and the test selector's rows for split-out owners move into their own file; nothing a person sees changes."
+    }
+  ]
+}

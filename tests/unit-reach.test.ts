@@ -470,6 +470,30 @@ describe("local direct unit reach", () => {
     }
   });
 
+  // docs/testing.md, "What a task branch requests" and "The split tasks": an owner split out of a
+  // file selects every test an edit to that file selects, though only that file imports it.
+  it.each([
+    // It removes waits through `tasks.graph.unlink`, reaching the link writes only through the graph.
+    [
+      "src/core/tasks/taskGraph.ts",
+      "src/core/tasks/taskLinkWrites.ts",
+      "src/core/orchestrator/starts.queued.test.ts",
+    ],
+    // It pins the tests a change selects, which the split owners' rows help decide.
+    [
+      "scripts/unit-reach-links.ts",
+      "scripts/unit-reach-split-links.ts",
+      "tests/unit-repeats.test.ts",
+    ],
+  ])("keeps the readers of %s selected for %s split out of it", (original, owner, reader) => {
+    const readers = directUnitReach([original], unitFiles(root), root);
+    expect(readers).toContain(reader);
+    expect(directUnitReach([owner], readers, root)).toEqual(readers);
+    const { run, elsewhere } = selectLinuxReach([owner], root);
+    expect([...run, ...elsewhere.map(({ file }) => file)]).toEqual(expect.arrayContaining(readers));
+    expect(directUnitReach(["src/shared/voice.ts"], [reader], root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the owners split out of TaskDeliveries
   // keep the tests their code selected while it lived there, and select its after-merge tests.
   it("keeps the delivery records' readers selected for the owners split out of them", () => {
