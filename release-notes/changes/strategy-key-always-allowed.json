@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "strategy-key-always-allowed",
+      "reason": "Names an always-allowed key as a standing grant in the repository strategy without changing app behavior."
+    }
+  ]
+}
