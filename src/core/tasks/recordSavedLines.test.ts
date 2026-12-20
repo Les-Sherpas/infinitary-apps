@@ -8,6 +8,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
+import { TaskTimeline } from "./taskTimeline";
 
 /** French typography's no-break space, inside « » and before a colon. */
 const NBSP = " ";
@@ -31,13 +32,36 @@ function setup() {
     emit: () => {},
     now: () => now,
     coalesceMs: 0,
+    timeline: new TaskTimeline({ tasks }),
   });
   return { tasks, detail: (id: string): TaskDetail => protocol.detail(id), at: () => now };
 }
 
-/** Every line of the record's Activity, folded ones after their row. */
+/**
+ * The summary of each event's timeline reading, which the record draws as
+ * that event's Activity line (`record.frame.js`, `source.entry.summary`).
+ */
+const summaries = (detail: TaskDetail): Map<number, string> =>
+  new Map(
+    (detail.timeline ?? []).flatMap(({ entry }) =>
+      [
+        ...(entry.content.ref.source === "task-event" ? [entry.content.ref.eventId] : []),
+        ...entry.aliases
+          .filter((id) => /^task-event:\d+$/.test(id))
+          .map((id) => Number(id.slice("task-event:".length))),
+      ].map((id) => [id, entry.summary] as const),
+    ),
+  );
+
+/**
+ * Every line of the record's Activity in time order, folded ones included,
+ * but the task's own creation and start, which INF-15271 words.
+ */
 const lines = (detail: TaskDetail): TaskActivityLine[] =>
-  detail.activityLog.flatMap((row) => [row, ...(row.folded ?? [])]);
+  detail.activityLog
+    .flatMap((row) => [row, ...(row.folded ?? [])])
+    .filter((line) => line.from || (line.kind !== "created" && line.kind !== "dispatched"))
+    .sort((a, b) => a.at - b.at || a.id - b.id);
 
 describe("a record's saved Activity lines in the window's language (INF-15288)", () => {
   it("words a task's links, interrupt, problem, hold and drop, and the lines about the tasks it links to", () => {
@@ -98,9 +122,7 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
     });
 
     const record = detail(task.id);
-    const saved = lines(record).filter(
-      (line) => line.kind !== "dispatched" && line.kind !== "created",
-    );
+    const saved = lines(record);
     const linux = blocker.key;
     const installer = followUp.key;
     // What agents read: the English each writer saved before it saved facts.
@@ -120,9 +142,8 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
       "dropped - The release moved to next week.",
     ]);
     for (const line of saved) expect(line.said && englishOf(line.said)).toBe(line.text);
-    const french = inLanguage("fr", () => lines(wordedActivity(record)))
-      .filter((line) => line.kind !== "dispatched" && line.kind !== "created")
-      .map((line) => line.text);
+    const worded = inLanguage("fr", () => wordedActivity(record));
+    const french = lines(worded).map((line) => line.text);
     expect(french).toEqual([
       `tâche de suivi classée${NBSP}: «${NBSP}Sign the Windows installer${NBSP}» (${installer})`,
       `attend «${NBSP}Fix the Linux build${NBSP}» (${linux})`,
@@ -138,5 +159,8 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
       `${installer}, classée par cette tâche, est terminée.`,
       "écartée – The release moved to next week.",
     ]);
+    // The record draws each line from its event's timeline reading, worded the same way.
+    const drawn = summaries(worded);
+    expect(lines(worded).map((line) => drawn.get(line.id))).toEqual(french);
   });
 });
