@@ -631,6 +631,13 @@ internal fun CardPage(
     val bodyRead: (JsonElement) -> Unit = { reading = it }
     val inputMode = LocalInputModeManager.current
     val scroll = rememberScrollState()
+    val callArmed = session.call.shown.collectAsState().value.armed
+    val voiceScroll = rememberCoroutineScope()
+    // A call's voice scrolls the shown card most of a screen, as the Mac's scroll keys do (docs/live-voice.md, "From a phone").
+    CardScrollKeys.Register(shown) { way ->
+        val to = (scroll.value + way * scroll.viewportSize * 0.8f).toInt().coerceIn(0, scroll.maxValue)
+        (to != scroll.value).also { if (it) voiceScroll.launch { scroll.animateScrollTo(to) } }
+    }
     // Where the body starts in the scroller's content, in pixels, as last placed.
     val bodyTop = remember { floatArrayOf(0f) }
     // Where the body's place, the body or what holds its place, starts and ends in the scroller's content, in pixels.
@@ -1197,6 +1204,7 @@ internal fun CardPage(
                 } else null,
                 onStep = if (drawsBody) { step, unpicked -> stepQuestion(step, unpicked, keyboard = false) } else null,
                 omitted = { back && ((ask != null && PhoneSecretAsk.isKeep(it)) || (bring != null && PhoneSecretBring.isBring(it))) },
+                armed = callArmed?.takeIf { it.card == card.id }?.action,
             )
         }
     }
@@ -1499,6 +1507,8 @@ internal fun CardChoices(
     onStep: ((step: Int, unpicked: Boolean) -> Unit)? = null,
     /** Choices this side leaves out, such as Save secret on the card's back, which stays with its masked fields on the face. */
     omitted: (JsonElement) -> Boolean = { false },
+    /** The button a call's voice got ready, by its id, lit while it waits for the captain's yes (docs/live-voice.md). */
+    armed: String? = null,
 ) {
     val actions = card.actions.filterNot(omitted)
     val noteLabel = card.noteDoneLabel.takeIf { card.actions.isEmpty() && !card.isPast }
@@ -1524,6 +1534,7 @@ internal fun CardChoices(
                 primary = default, danger = action["danger"].flag, muted = quiet || (default && waits),
                 enabled = enabled && !card.isPast && action["id"].text !in waiting, tag = "card-action-${action["id"].text}",
                 chosen = chosen != null && action["id"].text == chosen,
+                armed = armed != null && !card.isPast && action["id"].text == armed,
             ) { onChoose(action) }
         }
     }

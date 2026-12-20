@@ -197,7 +197,7 @@ Every move but putting aside and bringing back changes only what the window show
 Putting a card aside and bringing cards back go through the same path as the card's minus and Put every card aside or bring them back, which saves `minimized` on the card (`CardService.setMinimized`) for every Mac and phone; it decides nothing and wakes no one.
 The voice never puts every card aside: `cards.minimize-all` from the voice only brings cards back.
 
-`Calls` sends a move only to a window whose connection lists `call-voice-moves`, as the live push `inf:call:live` of kind `move`; a phone lists no such change, so its call is offered `work` alone.
+`Calls` sends a move only to a window or phone whose connection lists `call-voice-moves`, as the live push `inf:call:live` of kind `move`; a phone runs it on its own stack ("From a phone").
 A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
 The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
 With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
@@ -229,7 +229,7 @@ A press acts only on the card in front, at the version its note named; a card re
 A button is held for the click when it carries an effect, a care level, `passes`, `critique`, `until` or `sendDraft`, when a marked yes rides on it, when the card is one a live validation request waits on (every button there answers the request), or when it is the app's Decline on a step only the person can do, which would drop the step (`heldForVoice`, from `cardClickHolds` in `src/core/orchestrator/automaticChoice.ts`); the voice presses one only after the person's spoken yes, and never one that stays the click (`voiceHoldOf`); the note and the press read this one rule.
 As in the window, the card's recommended button waits while a required question has no answer, and the voice hears which question; a question the body opens answered (a checked option, a select's opening value, a prefilled field) counts as answered until the person changes it.
 A press sends each question the person left untouched as a click does (`docs/card-authoring.md`): its opening answer, unchanged, or for a question the person may skip, its Default, marked skipped.
-A phone call is offered `work` alone, so anything about a card from a phone still goes to the first mate.
+On a phone's call the voice also leaves to the computer the buttons the phone's own tap leaves there, whatever the read-back: a Settings door, a task's browser hand-off and a Secrets decision (`leftToTheComputer`, `voiceCardActs.ts`); the card note marks them as the person's click, and a press is refused with words naming the computer (`onTheComputer`).
 Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceCall.ts`).
 
 ### Buttons held for the click
@@ -244,7 +244,7 @@ A window whose connection does not list `call-voice-held-presses` cannot light t
 
 Some buttons stay the person's own click even after a spoken yes, and the voice's press is refused at once (`clickOnlyForVoice`, `src/core/orchestrator/voiceClickOnly.ts`): Always allow, on an integration's ask or a Secrets use, Yes, make it standing, and a press with a reader row's From now on ticked, which grant beyond this card; a merge past the branch rules; a Run in Terminal step; Keep and Bring into Secrets, which take typed values; and any open other than a task's browser, since no window would receive it.
 `CardActions.act` refuses the same list for source `voice`, whatever path the press took.
-A browser hand-off the voice pressed opens in the window holding the call (`browser` on `inf:call:live`).
+A browser hand-off the voice pressed opens in the window holding the call (`browser` on `inf:call:live`); a phone hears none, since its voice leaves the hand-off to the computer.
 A Secrets Allow still asks for the computer's own confirmation (Touch ID or the password) after the spoken yes, as after a click.
 
 ### The card in front
@@ -392,7 +392,18 @@ A call that ended without End, or could not start, leaves one line under the mes
 While the message box is out of sight a small chip stands for the row.
 A message said on a call wears a voice mark before its bubble.
 
+**Cards.**
+A phone's hello lists `call-voice-moves` and `call-voice-held-presses`, so its call's voice moves through the phone's own cards and answers the card in front ("Moving through the cards", "Answering the card in front").
+`PhoneCall` runs each move it hears, one at a time, through the app's `mover`, and answers on `inf:call:moved`, unless the call ended meanwhile; with no Home drawn it answers that no card is in front.
+Each app runs a move as the person's own chevron, New, minus, card turn, scroll or record tab does (`PhoneVoiceMoves.swift` on iOS, `PhoneVoiceMover` in `PhoneVoiceMoves.kt` on Android), and brings Home forward first.
+Go to a card matches titles as the window does (`PhoneVoiceMoves.goTo` in each kit), brings back a card put aside and lets through one the project focus holds back.
+A card's tabs open the task's record at that tab; the phone has no Browser tab, maximizing needs the window's size control, and a turn needs a thread, so those moves are refused in the phone's own English words (`PHONE_VOICE_MOVE_REFUSALS`, `src/shared/voiceMoves.ts`, generated into both kits as `PhoneVoiceMoveRefusal`).
+An answer that waits for a card to reach or leave the front waits up to two seconds, as the window's does.
+The button the voice got ready shows the chosen accent edge and says it waits for the person's yes (`armed` in `PhoneCall`), until the home puts it out or the call ends.
+Picks and words the voice made show through the card's draft, as another screen's do.
+
 `PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, one that offers calls, one that answers it offers none and one from before calls, and check that a call is offered only while the one in reach offers calls.
+`PhoneCallTests` and `PhoneCallTest` check that the voice's moves run in order and each is answered in the shape the home reads, that a move on a call that ended is not answered, that the lit button goes out with the call, and that Go to a card picks the title holding most of the spoken words; `CallScreensTest` (Android) runs a move on the phone's stack and pictures the lit button.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage

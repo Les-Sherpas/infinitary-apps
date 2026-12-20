@@ -78,6 +78,13 @@ extension PhoneCardPane {
     /// height. A note asks nothing in its body, so one whose body stopped is not left waiting for a Retry to work.
     var footReady: Bool { host.revealed || (card.actions.isEmpty && host.failure != nil) }
 
+    /// The button a call's voice got ready on this card, lit with a ring while it waits for the captain's yes
+    /// to its read-back, as the Mac's window lights it (docs/live-voice.md, "Buttons held for the click").
+    func armed(_ action: PhoneJSON) -> Bool {
+        guard let armed = session.call.armed, !card.isPast else { return false }
+        return armed.card == card.id && armed.action == action["id"].text
+    }
+
     @ViewBuilder var choiceRow: some View {
             // INF-2794: every live note's one button, Done or Got it, where a decision's default sits.
             if card.actions.isEmpty, !card.isPast, let noteDone = card.noteDone {
@@ -110,15 +117,16 @@ extension PhoneCardPane {
                         answersCount(Int(count)).layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
                     }
                     ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
+                        let lit = armed(action)
                         Button { if !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                             }
                         }
-                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"]))
+                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action))
-                        .accessibilityValue(chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
+                        .accessibilityValue(lit ? PhoneMessages.uiCallArmed() : chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
                     }
                 }

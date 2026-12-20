@@ -1611,6 +1611,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         onGone: (listener) => viewer.onGone(listener),
         moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
         held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
+        phone: viewer.phone === true,
       });
     }
     if (channel === "inf:call:audio") {

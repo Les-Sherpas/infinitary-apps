@@ -95,11 +95,12 @@ let heard: CallLive[];
 let cards: Map<string, Card>;
 let pressed: { cardId: string; actionId: string; through?: string; input?: string }[];
 
-const listener = (held: boolean) => ({
+const listener = (held: boolean, phone = false) => ({
   hear: (live: CallLive) => heard.push(live),
   onGone: () => {},
   moves: true,
   ...(held ? { held: true } : {}),
+  ...(phone ? { phone: true } : {}),
 });
 
 beforeEach(async () => {
@@ -181,8 +182,8 @@ afterEach(async () => {
   await standIn.stop();
 });
 
-async function startOn(cardId: string, held = true): Promise<string> {
-  const started = await calls.start({ cardId }, listener(held));
+async function startOn(cardId: string, held = true, phone = false): Promise<string> {
+  const started = await calls.start({ cardId }, listener(held, phone));
   if (!started.started) throw new Error(`call did not start: ${started.reason}`);
   await until(() => standIn.instructions()?.includes("Version: "), "the card note");
   return started.callId;
@@ -366,6 +367,29 @@ describe("a call's voice pressing a button held for the captain's click", () => 
       cardActRefusedResult(CARD_ACT_REFUSALS.clickOnly("Ask me Monday")),
     );
     expect(lights()).toEqual([]);
+  });
+
+  // INF-15533's plan, part voice-phone-calls: on a phone's call the voice does
+  // what the phone's own tap could, which leaves Settings and a task's browser
+  // to the computer (docs/live-voice.md, "From a phone").
+  it("on a phone's call, leaves to the computer what the phone's tap leaves there and still arms a held button", async () => {
+    await startOn("card-footer", true, true);
+    expect(standIn.instructions()).toContain(
+      'monday "Ask me Monday" (needs the captain\'s yes); merge "Merge" (needs the captain\'s yes); settings "Open Settings" (stays the captain\'s click); browser "Open browser and sign in" (stays the captain\'s click)',
+    );
+    expect(await pressOf("browser")).toBe(
+      cardActRefusedResult(CARD_ACT_REFUSALS.onTheComputer("Open browser and sign in")),
+    );
+    expect(await pressOf("settings")).toBe(
+      cardActRefusedResult(CARD_ACT_REFUSALS.onTheComputer("Open Settings")),
+    );
+    expect(await pressOf("monday")).toBe(cardArmedResult("Ask me Monday", "Merge the footer fix?"));
+    await readBackAndYes("turn-yes");
+    expect(await confirmOf("monday")).toBe(cardPressedResult("Ask me Monday"));
+    expect(pressed).toEqual([
+      { cardId: "card-footer", actionId: "monday", through: "voice", input: "voice" },
+    ]);
+    expect(heard.filter((live) => live.kind === "browser")).toEqual([]);
   });
 
   it("hands the window holding the call the task's browser a confirmed hand-off opens", async () => {

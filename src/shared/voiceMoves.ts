@@ -92,3 +92,28 @@ export const VOICE_MOVE_REFUSALS = {
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" could not be brought forward`,
 } as const;
+
+/**
+ * A phone's own refusals of a voice move it has no view or nothing for
+ * (docs/live-voice.md, "From a phone"), served to the voice and so in
+ * English; the phone's other refusals are `VOICE_MOVE_REFUSALS`. Both phone
+ * kits read them from the generated contract.
+ */
+export const PHONE_VOICE_MOVE_REFUSALS = {
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noCard: "No card is in front",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noOtherCard: "No other card is on the stack",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noNewCard: "No card is new",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  fullSize: "This screen shows the card at its full size already",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noThread: "The card in front has no thread to turn to",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noTask: "The card in front belongs to no task, so it has no tabs",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noTab: "The card's task has no such tab on the phone",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noBrowserTab: "The phone has no Browser tab; the task's browser shows on the computer",
+} as const;

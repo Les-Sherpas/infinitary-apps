@@ -56,6 +56,8 @@ export type CallListener = {
   moves?: boolean;
   /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
   held?: boolean;
+  /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
+  phone?: boolean;
 };
 
 /** What a call asks of the first mate. */
@@ -317,7 +319,9 @@ export class Calls {
       ? acts
         ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
             const action = card.actions.find((one) => one.id === actionId);
-            const hold = action ? voiceHoldOf(action, acts.holds(card)) : undefined;
+            const hold = action
+              ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
+              : undefined;
             return hold === "yes" && !canArm(call) ? "click" : hold;
           })
         : cardNoteOf(card)
@@ -498,7 +502,9 @@ export class Calls {
       );
       return;
     }
-    const result = asTheVoice(() => voiceCardAct(acts, call.cardId, act, args));
+    const result = asTheVoice(() =>
+      voiceCardAct(acts, call.cardId, act, args, false, call.listener.phone === true),
+    );
     if (call.ended) return;
     if ("armed" in result) {
       this.arm(call, id, result.armed);
@@ -514,7 +520,13 @@ export class Calls {
     result: Exclude<VoiceCardActResult, { armed: unknown }>,
   ): void {
     this.show(call, call.cardId);
-    if ("pressed" in result && result.effect?.target === "browser" && result.effect.browser)
+    // A phone shows no task's browser; the saved sign-in it may press needs none.
+    if (
+      "pressed" in result &&
+      !call.listener.phone &&
+      result.effect?.target === "browser" &&
+      result.effect.browser
+    )
       call.listener.hear({ kind: "browser", callId: call.id, browser: result.effect.browser });
     const words =
       "refused" in result
@@ -600,6 +612,7 @@ export class Calls {
         "card.press",
         { button: arm.button, version: arm.version },
         true,
+        call.listener.phone === true,
       ),
     );
     if (call.ended) return;

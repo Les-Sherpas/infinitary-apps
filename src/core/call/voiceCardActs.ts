@@ -9,6 +9,7 @@ import {
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "@shared/cardDrafts";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import { type QuestionForm, type QuestionOption, questionForms } from "@shared/cardQuestions";
+import { opensSettings, takesTaskBrowser } from "@shared/cardShellClicks";
 import type { Card, CardAction, ShellEffect } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { VoiceCardAct } from "@shared/voiceMoves";
@@ -114,9 +115,29 @@ export function voiceHoldOf(
   action: CardAction,
   holds: CardClickHolds,
   answers?: readonly CardAnswer[],
+  fromPhone = false,
 ): VoiceHold | undefined {
   if (clickOnlyForVoice(action, holds.skippingReviews, answers)) return "click";
+  if (fromPhone && leftToTheComputer(action)) return "click";
   return heldForVoice(action, holds) ? "yes" : undefined;
+}
+
+/**
+ * A button a phone's own tap leaves to the first mate's computer, so a call
+ * from a phone leaves it there too (docs/live-voice.md, "From a phone"):
+ * Settings and the other doors that open on the computer, a task's browser
+ * the captain takes over there, and a Secrets decision, which asks for the
+ * computer's own confirmation. A phone's tap sends a few Secrets choices
+ * that hand nothing out, such as a bring's Don't bring; the voice leaves
+ * those to the tap as well.
+ */
+export function leftToTheComputer(action: Pick<CardAction, "effect">): boolean {
+  const effect = action.effect;
+  return (
+    opensSettings(action) ||
+    takesTaskBrowser(action) ||
+    (effect?.kind === "host" && effect.op === "secrets-decision")
+  );
 }
 
 function refused(refusal: string): VoiceCardActResult {
@@ -313,6 +334,7 @@ function press(
   draft: CardDraft,
   args: VoicePressArgs,
   confirmed: boolean,
+  fromPhone: boolean,
 ): VoiceCardActResult {
   if ((args.version ?? "") !== (cardVersionOf(card) ?? ""))
     return refused(CARD_ACT_REFUSALS.changed);
@@ -350,8 +372,13 @@ function press(
     return went.refusal ? refused(went.refusal) : { pressed: button.label };
   }
   if (!action) return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
-  const hold = voiceHoldOf(action, host.holds(card), answers);
-  if (hold === "click") return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
+  const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone);
+  if (hold === "click")
+    return refused(
+      fromPhone && leftToTheComputer(action)
+        ? CARD_ACT_REFUSALS.onTheComputer(button.label)
+        : CARD_ACT_REFUSALS.clickOnly(button.label),
+    );
   if (hold === "yes" && !confirmed) return { armed: { button: action.id, label: button.label } };
   const went = host.press(card.id, action.id, answers, submission);
   if (went.refusal) return refused(went.refusal);
@@ -362,7 +389,9 @@ function press(
  * Runs one act of a call's voice on the card in front (`front`, the card
  * the window holding the call shows), or says why nothing happened.
  * `confirmed` is the call's own word that this press of a held button
- * follows its arm, its read-back and the captain's next words (`Calls`).
+ * follows its arm, its read-back and the captain's next words (`Calls`);
+ * `fromPhone`, that the call is a phone's, which leaves to the computer what
+ * its own tap leaves there (`leftToTheComputer`).
  */
 export function voiceCardAct(
   host: VoiceCardHost,
@@ -370,13 +399,14 @@ export function voiceCardAct(
   act: Exclude<VoiceCardAct, "card.confirm">,
   args: VoicePressArgs,
   confirmed = false,
+  fromPhone = false,
 ): VoiceCardActResult {
   const card = front ? host.card(front) : undefined;
   if (!card) return refused(CARD_ACT_REFUSALS.noCard);
   const draft = host.draft(card.id);
   if (act === "card.pick") return pick(host, card, draft, args);
   if (act === "card.type") return type(host, card, draft, args);
-  if (act === "card.press") return press(host, card, draft, args, confirmed);
+  if (act === "card.press") return press(host, card, draft, args, confirmed, fromPhone);
   const words = args.words?.trim() ?? "";
   if (!words) return refused(CARD_ACT_REFUSALS.noWords);
   const went = host.reply(card.id, words);

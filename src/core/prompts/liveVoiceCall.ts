@@ -197,6 +197,8 @@ export const CARD_ACT_REFUSALS = {
   noButton: (id: string) => `the card in front has no button "${id}"`,
   clickOnly: (label: string) =>
     `"${label}" stays the captain's own click on the screen, even with a spoken yes`,
+  onTheComputer: (label: string) =>
+    `"${label}" is done on the computer itself, not from the phone; the captain does it there`,
   notArmed:
     "no button waits for the captain's yes. Press it with card.press first, read it back and wait for their answer",
   otherButton:

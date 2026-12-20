@@ -185,6 +185,18 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
 
     val tabs = task?.let { PhoneRecord.tabs(it, files = PhoneTaskFiles.list(it.cards.orEmpty()).count) }.orEmpty()
     val shown = if (tabs.any { it.id == tab }) tab else "info"
+    // A call's voice opens a tab of the record in front, as the Mac's record tab keys do (`RecordVoiceTabs`).
+    val voiceTab by RecordVoiceTabs.asked.collectAsState()
+    LaunchedEffect(voiceTab, opened, tabs) {
+        val (task, wanted) = voiceTab ?: return@LaunchedEffect
+        if (task == opened && (wanted == "info" || tabs.any { it.id == wanted })) { RecordVoiceTabs.asked.value = null; tab = wanted }
+    }
+    val tabIds = tabs.map { it.id }.ifEmpty { listOf("info") }
+    DisposableEffect(opened, tabIds, shown) {
+        val record = RecordVoiceTabs.Shown(opened, tabIds, shown)
+        RecordVoiceTabs.shown = record
+        onDispose { if (RecordVoiceTabs.shown === record) RecordVoiceTabs.shown = null }
+    }
     // The transcript as the computer last read it, with the person's steers it does not carry yet at its end. The read
     // names `crew` itself, never this, since the computer's revision speaks of the lines it wrote.
     val transcript = crew?.let { PhoneIntentFold.crew(it, intents) }
