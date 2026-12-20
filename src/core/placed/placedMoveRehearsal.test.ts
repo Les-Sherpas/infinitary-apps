@@ -151,9 +151,8 @@ describe("a move's rehearsal on the computer a task moves to", () => {
   });
 
   it("moves once that computer is back when its pause held the move while it was out of reach", async () => {
-    // The bug this fixes: the rehearsal's answer can come back after that computer
-    // reconnects, so the safe pause finds it not in reach and holds the move; once it is
-    // back and caught up the move goes on, not at the shared tick a minute later.
+    // A computer that drops, or is still reconnecting, at the safe pause holds the move;
+    // once it is back and caught up the move goes on, not at the shared tick a minute later.
     // No task of its own runs there, so nothing of its own is released when it is back.
     const { at, home, tip } = await startedHere({}, { other: false });
     await home.drop();
