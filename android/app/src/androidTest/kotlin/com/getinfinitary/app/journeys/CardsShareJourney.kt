@@ -32,6 +32,9 @@ import java.util.regex.Pattern
  */
 @RunWith(AndroidJUnit4::class)
 class CardsShareJourney : CardBodyJourney() {
+    /** The ids of the windows on the screen just before the last night mode change. */
+    private var beforeNight: Set<Int> = emptySet()
+
     @Test fun cardShare() {
         launchFresh()
         join()
@@ -138,11 +141,12 @@ class CardsShareJourney : CardBodyJourney() {
         // half the screen until the page reports the height it drew, then shrinks and lifts Hide words. A tap on its way
         // lands where the field was, and Enter goes to the sheet itself, which leaves the word in the field; a swipe
         // toward Hide words while the sheet still reaches past the screen's foot starts inside Android's home gesture,
-        // which takes it and closes the sheet. The old activity's sheet stays among the windows for a moment after a
-        // night mode change, already drawn, so only a sheet in a window of its own answers, once it stands still.
+        // which takes it and closes the sheet. After a night mode change the old activity's sheet can stay among the
+        // windows, already drawn, for a moment after the new activity is resumed and before the new sheet shows, so only
+        // a sheet alone in a window that came after the change answers, once it stands still.
         var last: Rect? = null
         if (!CardNodes.waitUntil(WAIT_MS) { drawnSheet().let { now -> (now != null && now == last).also { last = now } } }) {
-            fail("The Share sheet never stood still alone with its preview drawn\n${dump()}")
+            fail("The Share sheet never stood still alone in a new window with its preview drawn\n${dump()}")
         }
         val field = inSheet("share-sheet", By.res("share-hide-field"), "Hide words")
         field.click()
@@ -169,25 +173,28 @@ class CardsShareJourney : CardBodyJourney() {
      * had not yet noted while the field held the focus and the keyboard was up. Compose clears a focused node's focus
      * when this node is asked to (`ACTION_CLEAR_FOCUS`).
      */
-    private fun hideField(): AccessibilityNodeInfo? = roots().firstNotNullOfOrNull { find(it, "share-hide-field") }
+    private fun hideField(): AccessibilityNodeInfo? = windows().values.firstNotNullOfOrNull { find(it, "share-hide-field") }
 
     /**
-     * Where the Share sheet stands while one window alone holds it and its preview reported the height it drew, or null.
-     * `share-preview-drawn` stands only once the computer's preview and choices came in, so Hide words is in the sheet
-     * by then.
+     * Where the Share sheet stands while one window alone holds it, a window not on the screen before the last night mode
+     * change, and its preview reported the height it drew, or null. `share-preview-drawn` stands only once the computer's
+     * preview and choices came in, so Hide words is in the sheet by then.
      */
     private fun drawnSheet(): Rect? {
-        val sheets = roots().mapNotNull { root -> find(root, "share-sheet")?.let { root to it } }
-        val (root, sheet) = sheets.singleOrNull() ?: return null
-        if (find(root, "share-preview-drawn") == null) return null
+        val sheets = windows().mapNotNull { (id, root) -> find(root, "share-sheet")?.let { Triple(id, root, it) } }
+        val (id, root, sheet) = sheets.singleOrNull() ?: return null
+        if (id in beforeNight || find(root, "share-preview-drawn") == null) return null
         return Rect().also(sheet::getBoundsInScreen)
     }
 
-    /** The root of every window, read past the accessibility cache. */
-    private fun roots(): List<AccessibilityNodeInfo> {
+    /**
+     * The root of every window by the window's id, read past the accessibility cache. The system gives each window an id
+     * of its own while it is on the screen, and a sheet made again with its activity opens in a new window.
+     */
+    private fun windows(): Map<Int, AccessibilityNodeInfo> {
         val automation = instrumentation.uiAutomation
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automation.clearCache()
-        return automation.windows.mapNotNull { it.root }
+        return automation.windows.mapNotNull { window -> window.root?.let { window.id to it } }.toMap()
     }
 
     private fun find(node: AccessibilityNodeInfo?, id: String, depth: Int = 0): AccessibilityNodeInfo? {
@@ -209,9 +216,11 @@ class CardsShareJourney : CardBodyJourney() {
     /** The light and dark pictures of what `showing` holds, as the iPhone's `appearances`. */
     private fun appearances(name: String, showing: BySelector, why: String) {
         picture("$name-light")
+        beforeNight = windows().keys
         night(true)
         requireVisible(showing, "$why, in dark")
         picture("$name-dark")
+        beforeNight = windows().keys
         night(false)
         requireVisible(showing, "$why, back in light")
     }
