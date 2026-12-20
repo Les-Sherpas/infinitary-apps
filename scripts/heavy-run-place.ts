@@ -40,9 +40,21 @@ export const LOCAL_RUN_MAX_PROCESSORS = 4;
 /** INF-10863 captain choice (`vitest-two`): a busy shared load line starts 2-processor asks far sooner than 4. */
 export const VITEST_RUN_MAX_PROCESSORS = 2;
 
-/** Measured on the 14-core Mac mini: a 1-file Vitest run took 1.04 avg processors and 1.76 GiB RSS. */
+/**
+ * What `pnpm test` (`scripts/vitest-run.ts`) measured on the 14-core Mac mini, as the line counts it (summed resident
+ * memory of the run's processes, INF-16170): 5.2 and 5.4 GiB for one file on one worker, 6.5 GiB for 8 files on two and
+ * 7.2 to 9.3 GiB for 32 or 33 files on two. Vitest's own process and the esbuild service its projects' Vite servers
+ * share hold most of it before any worker; the workers' figures below carry the runner's growth with the files too,
+ * leaning to the high end, since a run past its declaration lets the line admit other runs beside it. One Vitest run is
+ * flatter than a `pnpm test:repeats` place (`unitRepeatsNeeds`), which holds the highest of several rounds.
+ */
+const VITEST_RUNNER_MIB = 4608;
+/** A worker's share after one file, */
 const VITEST_WORKER_MIB = 1024;
-const VITEST_RUNNER_MIB = 1024;
+/** what each doubling of the files it runs adds, */
+const VITEST_WORKER_DOUBLING_MIB = 384;
+/** and the most it reaches, which keeps the widest run within what a 16 GiB computer gives one run. */
+const VITEST_WORKER_MOST_MIB = 4096;
 
 /**
  * The most files a full `check:changed` lints and still asks the small place.
@@ -75,8 +87,8 @@ export function checkChangedLanes(needs: HeavyRunNeeds): number {
 }
 
 /**
- * Worker count and load-line needs for a local Vitest or `unit-repeats --run` run,
- * bounded to the file count, any caller limit, and `VITEST_RUN_MAX_PROCESSORS`.
+ * Worker count and load-line needs for a local Vitest run of `files` test files: its workers bounded to the file
+ * count, any caller limit and `VITEST_RUN_MAX_PROCESSORS`, and memory close to what such a run measured.
  */
 export function vitestRunNeeds(
   files: number,
@@ -87,10 +99,11 @@ export function vitestRunNeeds(
       ? Math.min(maxWorkers, VITEST_RUN_MAX_PROCESSORS)
       : VITEST_RUN_MAX_PROCESSORS;
   const workers = Math.max(1, Math.min(Math.max(1, files), limit));
-  return {
-    workers,
-    needs: { processors: workers, memoryMib: workers * VITEST_WORKER_MIB + VITEST_RUNNER_MIB },
-  };
+  const doublings = Math.log2(Math.max(1, files / workers));
+  const worker = Math.min(VITEST_WORKER_MOST_MIB, VITEST_WORKER_MIB + VITEST_WORKER_DOUBLING_MIB * doublings);
+  // Whole 256 MiB steps, so the line's words name a round figure.
+  const memoryMib = Math.ceil((VITEST_RUNNER_MIB + workers * worker) / 256) * 256;
+  return { workers, needs: { processors: workers, memoryMib } };
 }
 
 /**

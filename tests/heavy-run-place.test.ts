@@ -22,6 +22,7 @@ import { vitestArgsSize } from "../scripts/vitest-run";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../src/core/axi/channel";
 import { hostEnv } from "../src/core/hostEnv";
 import { loadGroupExists } from "../src/core/placed/loadLine";
+import { emptyCapacity } from "../src/core/placed/resourceCapacity";
 import { LOAD_COMMAND } from "../src/shared/load";
 import type { ResourceObservation } from "../src/shared/resources";
 import { E2E_MAX_WORKERS } from "./e2e/lanes";
@@ -461,27 +462,73 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     expect(checkChangedLanes({ processors: 4, memoryMib: 4096 })).toBe(2);
     expect(vitestRunNeeds(1)).toEqual({
       workers: 1,
-      needs: { processors: 1, memoryMib: 2048 },
+      needs: { processors: 1, memoryMib: 5632 },
     });
     expect(vitestRunNeeds(2)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 3072 },
+      needs: { processors: 2, memoryMib: 6656 },
     });
     expect(vitestRunNeeds(3)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 3072 },
+      needs: { processors: 2, memoryMib: 7168 },
     });
     expect(vitestRunNeeds(12)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 3072 },
+      needs: { processors: 2, memoryMib: 8704 },
     });
     expect(vitestRunNeeds(12, 1)).toEqual({
       workers: 1,
-      needs: { processors: 1, memoryMib: 2048 },
+      needs: { processors: 1, memoryMib: 7168 },
     });
     expect(vitestRunNeeds(12, 8)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 3072 },
+      needs: { processors: 2, memoryMib: 8704 },
+    });
+  });
+
+  // INF-16170: pnpm test declared 1 GiB per worker and 1 GiB more, 3 GiB for two workers, while a run of
+  // 33 files on two measured 7850 MiB as the line counts it, so the line admitted other runs beside it.
+  describe("a local Vitest run's memory", () => {
+    // Peaks on the Mac mini as the line's end line named them: `node scripts/vitest-run.ts` over files drawn at
+    // random from the unit, integration and browser files, wrapped in a larger declaration (INF-16170), and
+    // INF-16166's run of 33 files it split.
+    const measured = [
+      { files: 1, workers: 1, peakMib: 5317 },
+      { files: 1, workers: 1, peakMib: 5487 },
+      { files: 8, workers: 2, peakMib: 6663 },
+      { files: 32, workers: 2, peakMib: 7327 },
+      { files: 32, workers: 2, peakMib: 9477 },
+      { files: 33, workers: 2, peakMib: 7850 },
+    ];
+
+    it.each(measured)(
+      "declares close to the $peakMib MiB a run of $files files on $workers workers measured",
+      ({ files, workers, peakMib }) => {
+        const { needs } = vitestRunNeeds(files, workers);
+        expect(needs.processors).toBe(workers);
+        // The line reads memory every 2 seconds, so a reading may miss a short peak.
+        expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.9);
+        expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.5);
+      },
+    );
+
+    it("grows with the files, within 2 processors and what a 16 GiB computer gives one run", () => {
+      const most = vitestRunNeeds(Number.POSITIVE_INFINITY).needs;
+      expect(most.processors).toBe(2);
+      for (const workers of [1, 2, 8]) {
+        let last = 0;
+        for (let count = 1; count <= 2000; count++) {
+          const { needs } = vitestRunNeeds(count, workers);
+          expect(needs.memoryMib).toBeGreaterThanOrEqual(last);
+          expect(needs.processors).toBeLessThanOrEqual(most.processors);
+          expect(needs.memoryMib).toBeLessThanOrEqual(most.memoryMib);
+          last = needs.memoryMib;
+        }
+      }
+      // The line refuses a declaration past installed memory less its margin, so pnpm test would never start there.
+      expect(most.memoryMib * 1024 ** 2).toBeLessThanOrEqual(
+        emptyCapacity(8, 16 * 1024 ** 3).memoryBytes,
+      );
     });
   });
 
