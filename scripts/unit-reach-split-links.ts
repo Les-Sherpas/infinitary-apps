@@ -309,6 +309,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
       "src/core/orchestrator/taskMoves.hours.test.ts",
       "src/core/orchestrator/taskMoves.quiet.test.ts",
+      "src/core/orchestrator/taskMoves.rehearsal.test.ts",
       "src/core/orchestrator/taskMoves.unfinished.test.ts",
       "src/core/placed/placedAccounts.test.ts",
       "src/core/placed/placedClaudeCost.integration.test.ts",

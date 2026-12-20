@@ -531,6 +531,10 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
       branch: `fm/task-${taskId}`,
       repoDir: paths.defaultWorkspaceDir,
     })),
+    // A move's rehearsal here refuses nothing, as the stand-in above makes every working copy it is asked for.
+    rehearseMovingWorktree: vi.fn(
+      async () => ({}) as import("@core/workspace/workspaceService").WorktreeRehearsal,
+    ),
     // The branch a computer that runs work is sent, as the stand-in above names it.
     taskBranchName: vi.fn(async (taskId: string) => `fm/task-${taskId}`),
     removeTaskWorktree: vi.fn(async () => {}),

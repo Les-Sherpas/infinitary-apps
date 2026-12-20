@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-move-rehearsal-test-fixtures",
+      "reason": "Only the tests change: the crew test harness's stand-in workspace answers a move's landing rehearsal, and the split crew supervisor's reach row selects the move rehearsal test, so the move rehearsal change passes beside the whole-move check and the split row test that main gained after it was checked; nothing a person sees changes."
+    }
+  ]
+}
