@@ -1015,11 +1015,8 @@ export class BesideWindow {
     if (starter && this.unansweredRun !== null && this.window.inReach()) this.ownerLater();
     const run = status.run;
     const now = this.options.now();
-    const start =
-      run &&
-      sameRun(run, this.unansweredRun) &&
-      !this.window.connection() &&
-      (run.progress?.step !== "connected" || sameRun(run, this.window.refusedRun()))
+    const reading =
+      run && sameRun(run, this.unansweredRun) && !this.window.connection()
         ? startReading(
             run,
             now,
@@ -1028,6 +1025,11 @@ export class BesideWindow {
             this.restarts,
           )
         : undefined;
+    // Opening the door starts a fresh wait. Silence after it is not evidence of a refused dial.
+    const start =
+      reading?.phase === "unreachable" && !sameRun(run, this.window.refusedRun())
+        ? undefined
+        : reading;
     if (start && (start.phase === "moving" || start.phase === "connecting"))
       return { state: "waiting", ending: "not-answering", start };
     if (
@@ -1425,7 +1427,7 @@ export class BesideWindow {
       const showRun =
         status.running === true &&
         since !== null &&
-        ((!open && status.run?.progress && status.run.progress.step !== "connected") ||
+        ((!open && status.run?.progress && !sameRun(status.run, this.welcomedOn?.run)) ||
           now() - since >= this.answerWaitMs()) &&
         (!open || (sameRun(this.unansweredRun, open.run) && sameRun(open.run, joinedRun(status))));
       if (showRun) this.restarting = false;

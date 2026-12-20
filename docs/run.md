@@ -376,7 +376,8 @@ While the first mate is out of reach the window reads the command's own records 
   While startup advances the notice names the step and shows time on it and in all.
   Quit remains available.
   It offers recovery after 30 seconds on one step or three minutes of startup, whichever comes first.
-  After the door opens, the window waits quietly for up to thirty seconds to connect or reconnect.
+  When the door opens, the window shows that it is waiting for a first reply, with thirty seconds from the later of opening the door and starting to wait.
+  A window that already joined that run waits quietly while reconnecting for up to thirty seconds.
   Only a refused dial (`ECONNREFUSED`) at that run’s own door brings advice to check security software.
   A listener that accepts the connection without answering gets the ordinary not-answering notice, without startup times.
   This is not a diagnosis of a firewall.

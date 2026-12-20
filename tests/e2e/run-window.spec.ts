@@ -11,6 +11,7 @@ import {
   RUN_MARKER,
   RUN_UPDATED_EXIT,
   RUN_WORDS,
+  RunMarkerSchema,
   RunStopSchema,
   WINDOW_PROFILE_FOLDER,
 } from "../../src/main/runCommand";
@@ -362,8 +363,8 @@ test("a slow start shows the current step until the window connects", async () =
  * window opened beside a command that is alive and does not answer still
  * draws, says over itself that the first mate is not answering, and offers
  * Start it here; once the command answers, the notice goes and the window
- * shows its card. Data: a command frozen with SIGSTOP, the stand-in for one
- * stuck on its way to opening its door, and a one-second answer wait.
+ * shows its card. Freeze the command only after its listener is open: a
+ * silent listener must not be mistaken for a refused connection.
  * Completion: the notice in its own words, then the card with no notice.
  */
 test("a window opened beside a command that does not answer draws under a notice, which goes once it answers", async () => {
@@ -374,6 +375,14 @@ test("a window opened beside a command that does not answer draws under a notice
     const userDataDir = seededDataDir(provider);
     const ran = run(await runEnv(userDataDir));
     await ran.started();
+    await expect
+      .poll(
+        () =>
+          RunMarkerSchema.parse(JSON.parse(readFileSync(join(userDataDir, RUN_MARKER), "utf8")))
+            .progress?.step,
+        { timeout: 30_000 },
+      )
+      .toBe("connected");
     ran.child.kill("SIGSTOP");
     const opened = await launchApp({
       userDataDir,

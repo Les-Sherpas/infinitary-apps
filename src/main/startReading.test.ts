@@ -1,6 +1,6 @@
 import type { HomeLink } from "@core/devices/homeLink";
 import { START_STEPS } from "@shared/startStep";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { besideShell, commandRun, JOINED, silentRun } from "../../tests/helpers/besideShell";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { stopEachTest } from "../../tests/helpers/shellStandIns";
@@ -110,6 +110,49 @@ it("checks the live step before restarting and recognizes the same stall in a di
         start: { phase: "stalled", restarts: 1, repeat: true },
       },
     });
+});
+
+// The per-step wait protects a first connection even if earlier steps took longer in all.
+it("keeps waiting when the door opens after a slow start until the first reply is overdue", async () => {
+  const now = Date.now();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+  try {
+    const since = new Date(now).toISOString();
+    const run = { pid: process.pid, startedAt: since, agent: true, recovers: true };
+    const at = besideShell(scratchDir("first-connection-"), {
+      records: {
+        running: true,
+        lastStop: null,
+        run: { ...run, progress: { step: "door", since } },
+      },
+      starts: true,
+      ownedRun: ownedRunOf,
+      readyMs: 1,
+    });
+    await at.start();
+    expect(at.shell.thisMac()).toMatchObject({ command: { start: { phase: "moving" } } });
+    clock.mockReturnValue(now + 31_000);
+    at.command.records.run = {
+      ...run,
+      progress: { step: "connected", since: new Date(now + 31_000).toISOString() },
+    };
+    await expect
+      .poll(() => at.shell.thisMac(), { timeout: 5000 })
+      .toMatchObject({
+        command: { state: "waiting", start: { phase: "connecting", onStep: 0 } },
+      });
+    expect(at.shell.restartCommand()).toBe(false);
+    expect(at.shell.startHere()).toBe(false);
+    clock.mockReturnValue(now + 61_000);
+    await expect
+      .poll(() => at.shell.thisMac(), { timeout: 5000 })
+      .toMatchObject({
+        command: { state: "stopped", ending: "not-answering" },
+      });
+    expect(at.shell.thisMac().command).not.toHaveProperty("start");
+  } finally {
+    clock.mockRestore();
+  }
 });
 
 // A short interruption after a welcome must not interrupt work or restart the window.
