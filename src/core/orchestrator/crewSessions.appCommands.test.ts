@@ -6,6 +6,7 @@ import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
+  type SetupExtras,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
@@ -15,6 +16,7 @@ import { agyFieldGuide, agyListTokens, agyServedTool } from "../antigravity/tool
 import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { DISTINCTIVE_BRIDGED_APP_TOOLS } from "../axi/appToolWords";
+import { sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { compactionNow } from "../session/compaction";
 import type { SessionBinding } from "../session/session";
 import type { BoundTool } from "../session/tools";
@@ -38,11 +40,13 @@ async function opened(
   summaryPoint?: () => SummaryPoint,
   crewmates: FakeCrewmate[] = [],
   channel = true,
+  extras: Pick<SetupExtras, "programProcess"> = {},
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
   const h = setup(crewmate, {
     crewmates,
+    ...extras,
     alsoServes: ["claude", "antigravity"],
     bind: async (accountId): Promise<SessionBinding> =>
       backend === "pi" ? fakeBinding(accountId) : { backend, accountId: accountId ?? "acct" },
@@ -289,6 +293,42 @@ it("runs a channel-less crewmate's command line through the tool it names", asyn
   );
   expect(ran).toEqual([{ text: "Reading the saved meter files" }]);
   expect(JSON.stringify(answer)).not.toContain("error:");
+});
+
+// Intent: INF-15680's goal: a crewmate on its command tool with no task channel, under a Claude
+// Code policy whose sandbox lets no command out, is refused infinitary-task-axi program as the
+// channel's command tool refuses it, and no program starts; without the policy it starts one.
+it("refuses a channel-less Claude crewmate's program through its command tool under a sandbox policy", async () => {
+  const { spec } = await opened("claude", true, false, undefined, [], false, {
+    programProcess: {
+      spawn: () => {
+        throw new Error("a program's script started");
+      },
+    },
+  });
+  const start = spec.appCommands?.find((each) => each.name === "start_program");
+  if (!start) throw new Error("no start_program");
+  const started: unknown[] = [];
+  (start as { run: BoundTool["run"] }).run = async (params) => {
+    started.push(params);
+    return { text: "INF-8 started." };
+  };
+  const line = `infinitary-task-axi program --title 'Two parts' --script 'await task({goal:"a"})'`;
+  const answer = async (tools: readonly BoundTool[]) => {
+    const tool = tools.find((each) => each.name === "app_command");
+    if (!tool) throw new Error("no command tool");
+    try {
+      return (await tool.run({ command: line }, new AbortController().signal)).text;
+    } catch (error) {
+      return (error as Error).message;
+    }
+  };
+  expect(await answer(sandboxedCrewSpec(spec).tools)).toContain(
+    "so infinitary-task-axi program takes nothing here",
+  );
+  expect(started).toEqual([]);
+  expect(await answer(spec.tools)).toContain("INF-8 started.");
+  expect(started).toEqual([{ title: "Two parts", script: 'await task({goal:"a"})' }]);
 });
 
 // Review finding on part 6: a wake the host sends a crewmate later, outside

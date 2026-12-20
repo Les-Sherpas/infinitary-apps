@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "claude-sandbox-holds-every-program",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A Claude Code sandbox that lets no command out stops every Claude crewmate from starting a program",
+      "body": "Where an organization's Claude Code policy requires every command to run in its sandbox with no way out, Infinitary refuses a Claude crewmate's request to start a program, since the program's script would run outside that sandbox. A crewmate whose commands could not reach Infinitary the usual way could still start one; now every Claude crewmate is refused and does the program's parts itself.",
+      "noPicture": "Nothing on screen changes: the crewmate's report says it did the parts itself.",
+      "noDocsSite": "Manage in your organization already says Infinitary refuses each command that would have it start a program outside such a sandbox; this makes that hold for every Claude crewmate.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
