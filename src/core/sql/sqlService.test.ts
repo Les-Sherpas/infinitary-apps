@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { performance } from "node:perf_hooks";
 import type { SqlAnswer } from "@shared/personal/contracts";
 import type { SqlRequest } from "@shared/sql";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -64,6 +65,12 @@ function alive(pid: number | undefined): boolean {
   }
 }
 
+/** The core's main thread held by one long piece of work, as a long pass or read holds it. */
+function holdMainThread(ms: number): void {
+  const until = performance.now() + ms;
+  while (performance.now() < until) {}
+}
+
 async function exitOf(pid: number | undefined): Promise<void> {
   await expect.poll(() => alive(pid), { timeout: 5_000 }).toBe(false);
 }
@@ -91,6 +98,32 @@ describe("the query process", () => {
     expect(next).toMatchObject({ rows: [{ n: 1 }] });
     expect(service.processesStarted).toBe(2);
     expect(service.pid).not.toBe(runawayPid);
+  });
+
+  // #2134: a panel's quick query was refused sql_timeout and its process killed
+  // because the core's main thread was busy when the 250 ms timer came due.
+  it("answers a quick query whole when the main thread stalls past the cap after hand-over", async () => {
+    await service.query(request("SELECT 1 AS warm", []));
+    const pid = service.pid;
+
+    const pending = service.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"));
+    holdMainThread(1_000);
+
+    expect(await pending).toMatchObject({ rows: [{ n: 1 }] });
+    expect(service.processesStarted).toBe(1);
+    expect(service.pid).toBe(pid);
+    expect(logs.some((line) => line.includes("was stopped"))).toBe(false);
+  });
+
+  it("still kills a runaway statement when the main thread stalls past the cap after hand-over", async () => {
+    await service.query(request("SELECT 1 AS warm", []));
+    const runawayPid = service.pid;
+
+    const pending = service.query(request(RUNAWAY, []));
+    holdMainThread(1_000);
+
+    expect(await pending).toMatchObject({ refused: "sql_timeout" });
+    await exitOf(runawayPid);
   });
 
   it("holds queries behind a runaway and answers them after it is stopped", async () => {
