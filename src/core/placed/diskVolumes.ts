@@ -12,7 +12,16 @@ export type VolumeSpace = {
   totalBytes: number;
   location: DiskLocation;
 };
-export type VolumeRead = { volumes: VolumeSpace[]; incomplete: boolean };
+export type VolumeRead = {
+  volumes: VolumeSpace[];
+  incomplete: boolean;
+  /**
+   * Where each listed folder that answered this round sits, by its volume's mount, so a
+   * reader can find the volume holding one task's working copy (`lineDiskOf`); a volume
+   * keeps only its first folder's location.
+   */
+  placed?: { location: DiskLocation; mountIdentity: string }[];
+};
 export type DiskPath = { path: string; location: DiskLocation };
 const DISK_READ_BUDGET_MS = 150;
 
@@ -396,6 +405,7 @@ export class DiskVolumeReader {
     }
 
     const volumes = new Map<string, VolumeSpace>();
+    const placed: { location: DiskLocation; mountIdentity: string }[] = [];
     let incomplete = false;
     for (const { path, location } of ordered) {
       let result = this.completed.get(path)?.result;
@@ -406,10 +416,13 @@ export class DiskVolumeReader {
         else if (this.missing.has(path)) result = null;
       }
       if (result === undefined) incomplete = true;
-      else if (result && !volumes.has(result.mountIdentity))
-        volumes.set(result.mountIdentity, { ...result, location });
+      else if (result) {
+        placed.push({ location, mountIdentity: result.mountIdentity });
+        if (!volumes.has(result.mountIdentity))
+          volumes.set(result.mountIdentity, { ...result, location });
+      }
     }
     for (const { path } of ordered) this.completed.delete(path);
-    return { incomplete: incomplete || !volumes.size, volumes: [...volumes.values()] };
+    return { incomplete: incomplete || !volumes.size, volumes: [...volumes.values()], placed };
   }
 }

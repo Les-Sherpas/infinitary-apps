@@ -19,6 +19,7 @@ import { DiskBrake } from "./diskBrake";
 import type { DiskTaskFolders } from "./diskFolders";
 import type { VolumeRead } from "./diskVolumes";
 import { DiskWatch, type DiskWatchOptions } from "./diskWatch";
+import { type LineDisk, lineDiskOf } from "./lineDisk";
 import { readMachinePrograms } from "./machinePrograms";
 import { tiedMachines } from "./machineTies";
 import { machineHoldings } from "./machineTrees";
@@ -64,6 +65,8 @@ export type ResourceSamplerOptions = {
     window?: ProcessWindow,
     cpuWindow?: CpuWindow,
   ) => void;
+  /** Each disk reading, full or disk-only, for the heavy-run line's disk hold (`LoadLine.observeDisk`). */
+  diskObserved?: (disk: LineDisk) => void;
 };
 
 /** Shared resource windows and disk history for the home and work mode. */
@@ -159,6 +162,7 @@ export class ResourceSampler {
     const space = this.diskReading;
     this.diskReading = undefined;
     if (!space) return null;
+    this.options.diskObserved?.(lineDiskOf(space));
     const sequence = ++this.sequence;
     const at = (this.options.now ?? (() => performance.now()))();
     const disk = this.disk.observe(space, tasks, at, sequence, async () => {
@@ -363,6 +367,7 @@ export class ResourceSampler {
       if (!memory || !validResourceMemory(memory)) return unknown("unavailable");
       const space = this.diskReading;
       this.diskReading = undefined;
+      if (space) this.options.diskObserved?.(lineDiskOf(space));
       const disk =
         space &&
         this.disk?.observe(space, diskTasks, now(), stamp.sequence, {

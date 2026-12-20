@@ -135,7 +135,15 @@ it("reports work locations on the same real filesystem once, in bytes", async ()
         freeBytes: expect.any(Number),
       },
     ],
+    placed: [
+      { location: { kind: "app-data" }, mountIdentity: expect.any(String) },
+      { location: { kind: "work-area" }, mountIdentity: expect.any(String) },
+    ],
   });
+  // Both folders are placed on the one volume, so a task's working copy finds its disk.
+  expect(new Set(actual.placed?.map(({ mountIdentity }) => mountIdentity))).toEqual(
+    new Set([actual.volumes[0]?.mountIdentity]),
+  );
   const free = [before, after].map(({ bavail, bsize }) => Number(bavail * bsize));
   // Other work can allocate blocks between the two native observations.
   const tolerance = 16 * 1024 * 1024;
