@@ -578,6 +578,62 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
+  // INF-15928: a window's first read as the app started finished the parts
+  // at once, and on a long record that one read held the main thread 340 ms
+  // on hosted Linux.
+  it("answers a window's read once every part ran on a turn of its own", async () => {
+    const f = turnByTurn({ boardPage: 2 });
+    for (const id of ["notes", "changes", "summary", "review", "send"])
+      f.tasks.create({ id, title: `Draft the ${id}`, prompt: "Draft it", repoId: "r1" });
+    let answer: TaskBoard | undefined;
+    const read = f.protocol.boardRead().then((board) => {
+      answer = board;
+    });
+    // The push the writes asked for comes due while the read waits.
+    await f.settle();
+    let turns = 0;
+    let pushedBeforeAnswer = 0;
+    while (answer === undefined && turns < 50) {
+      expect(f.turns).toHaveLength(1);
+      pushedBeforeAnswer = f.boards().length;
+      f.next();
+      turns += 1;
+      await f.settle();
+    }
+    await read;
+    // Pages read, the join, pages viewed, then the answer.
+    expect(turns).toBeGreaterThan(3);
+    // The last part's turn pushed the board; the answer came on a turn after it.
+    expect(pushedBeforeAnswer).toBe(1);
+    expect(answer).toEqual(f.fresh());
+    expect(f.boards()).toEqual([f.fresh()]);
+    f.protocol.dispose();
+    f.db.close();
+  });
+
+  it("answers a read whose board the rows vanishing called off with the board built again", async () => {
+    const f = turnByTurn({ boardPage: 2 });
+    for (const id of ["notes", "changes", "summary"])
+      f.tasks.create({ id, title: `Draft the ${id}`, prompt: "Draft it", repoId: "r1" });
+    let answer: TaskBoard | undefined;
+    const read = f.protocol.boardRead().then((board) => {
+      answer = board;
+    });
+    f.next();
+    f.tasks.archive.purge();
+    f.tasks.create({ id: "late", title: "Send the notes", prompt: "Send them", repoId: "r1" });
+    for (let turn = 0; turn < 50 && answer === undefined; turn += 1) {
+      await Promise.resolve();
+      if (f.turns.length > 0) f.next();
+      else await f.settle();
+    }
+    await read;
+    expect(answer).toEqual(f.fresh());
+    expect(answer?.tasks.map((task) => task.id)).toEqual(["late"]);
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   // INF-9305: on a slow Mac the part that read the week's rows, and the one
   // that viewed them, were each still past the freeze line on a long
   // record, so a turn takes at most a page of rows.

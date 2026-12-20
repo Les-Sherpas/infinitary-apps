@@ -318,6 +318,29 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.db.close();
     }
   });
+
+  it("words a wait's start in the time zone the computer is in when it is read", async () => {
+    const f = fixture();
+    const zone = process.env.TZ;
+    try {
+      f.create("plan");
+      f.create("build", "when-ready");
+      // At 08:00 UTC: 5 PM in Tokyo, midnight in Los Angeles.
+      f.tasks.graph.link("plan", "build", "blocks", "firstmate");
+      const lineIn = async (timeZone: string) => {
+        process.env.TZ = timeZone;
+        await Promise.resolve();
+        return f.view("build").queueWait?.line;
+      };
+      expect(await lineIn("Asia/Tokyo")).toMatch(/5:00/);
+      expect(await lineIn("America/Los_Angeles")).toMatch(/12:00/);
+    } finally {
+      if (zone === undefined) delete process.env.TZ;
+      else process.env.TZ = zone;
+      f.protocol.dispose();
+      f.db.close();
+    }
+  });
   // Outside request #690, its approved plan's part backlog-filing-reason: a
   // follow-up a crewmate filed says, wherever its wait is read, whether the
   // first mate has looked at it, and once it has, that it waits for the
