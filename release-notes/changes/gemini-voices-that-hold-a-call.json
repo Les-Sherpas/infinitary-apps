@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "gemini-voices-that-hold-a-call",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Live voice lists only Gemini models that can hold a call",
+      "body": "With a Gemini key in Settings → Intelligence → Models → Live voice, the list of models also showed Google's transcription, translation and robotics models and Gemini 3.8 Live Extended Thinking. None of them can hold a call, and picking one ended in a test call that said the model could not be reached. Now the list shows only Gemini's conversation models, such as Gemini 4 Live and Gemini 3.8 Live.",
+      "picture": {
+        "dark": "gemini-voices-that-hold-a-call-dark.webp",
+        "light": "gemini-voices-that-hold-a-call-light.webp",
+        "alt": "The Live voice group in Settings with a Gemini key kept, listing Grok Voice and six Gemini live models, from Gemini 2.5 Flash Native Audio Latest to Gemini 4 Live"
+      },
+      "noDocsSite": "The docs site's Live voice list says a Gemini key brings Gemini's live models and names none of them, so it stays true.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
