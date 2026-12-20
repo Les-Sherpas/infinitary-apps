@@ -172,10 +172,14 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 The voice opens with the served call instructions and the tool `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk, asks about how it speaks and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up, and for a wish or a preference for how things go from now on.
 A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and every answer on the card in front, and `work` for everything else, to say in a few words what moved and where a card brought forward was, to say a button's words as it presses it, never to call `work` beside a press, even when it says "Got it." as it presses, and to ask first when unsure which button, option or question the person means.
 GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work, so on a GPT-Live call the voice only talks and every move goes to work.
-A voice with the `work` tool calls it in the same reply it hears the request in, and says a short first-person acknowledgement in that same reply, never one alone for a new request (a request already under way gets only "still on it"): a voice told only to acknowledge while work runs may say "On it." and never call `work`, and one told to call `work` first stays silent until the result where the work call waits for it, as on GPT-Realtime.
+A voice with the `work` tool calls it in the same reply it hears the request in, and says a short first-person acknowledgement in that same reply, never one alone for a new request (a request said again with nothing new while it is under way gets only "still on it"): a voice told only to acknowledge while work runs may say "On it." and never call `work`, and one told to call `work` first stays silent until the result where the work call waits for it, as on GPT-Realtime.
 GPT-Live's marking wording still has it acknowledge while work runs.
 Every voice says a result as its own.
 Calling `work` is its own doing, so it never says it hands, passes or notes anything for anyone, itself included, never waits aloud to see what comes back, and never speaks of itself in the third person or of a copy of itself.
+It starts each request once, but words that add to, finish or correct a request still under way go to `work` again as the whole request, the earlier words included, since work under way has only the words it was sent; when that is the last request it sent, it sets the tool's `finishes_last` flag (`FINISHES_LAST`, `src/core/prompts/liveVoiceCall.ts`), which the realtime, Gemini and Nova Sonic voices all declare.
+A provider can end a turn at a pause mid-sentence, so the rest of a sentence can arrive after its start became a request; words that make sense joined to the end of the last request finish it, even one that sounded whole.
+Only a request said again with nothing new gets "still on it".
+GPT-Live's marks carry no words or flag, so for it the app sends the words said since its last mark (`HeardTurns`, `src/core/call/heardTurns.ts`) as a message of their own, and the first mate reads them right after the earlier request.
 
 ### Moving through the cards
 
@@ -238,9 +242,16 @@ A spoken message is saved like a typed one, with `captain_asks.spoken = 1`, and 
 A spoken message keeps no captain text (`captainAskText`), so the correction detector and a retry never read it as typed input, and its authority is marked spoken (`ActionAuthority.spoken`), so a direction cannot cite it as heard from `turn` (docs/knowledge.md, "Heard from the captain").
 It still passes the holds an ask passes, such as the card-question hold, and the actions that need the person's own typed words and every merge stay on cards.
 
+A request with `finishes_last` goes as the replacement of the message the voice's last request opened (`replaces`, `docs/task-capture.md`, "Taking back a message"), so the first mate acts on the whole request once: that message is taken back, withdrawn if no turn read it yet, stopped if a turn is reading it, or undone if a turn already acted on it.
+The whole request is what the captain said, so the message it replaced shows nowhere: the last turn and the conversation leave it out (`shownAsk`, `src/core/storage/askStore.ts`), and the whole request carries no Edited mark (`docs/composer.md`, "Taking back"); the phones read both from the computer and draw the same.
+No undo turn runs for that message when nothing came of it but the voice's spoken reply (`queueTakenBackWake`, `src/core/orchestrator/takeBack.ts`), since its line would stand beside a message that shows nowhere; when something did, such as a task filed, the undo turn still runs and its line is kept on that message.
+The flag replaces nothing on a call's first request, once the last request's message has its answer, after a press, which opens no message, once another message, such as a typed one, is the newest, or past the minute a message may be taken back (`TAKE_BACK_WINDOW_MS`), since a call shows no draft to mark; the request then goes as a message of its own.
+A request with its answer is no longer under way, and after a press the voice's last request opened no message, so neither leaves a request the flag could finish; real voices do set the flag on a new request said after an answer, which would otherwise take back the answered message and undo what it did.
+
 `CallBridge` (`src/core/call/callBridge.ts`) matches the first mate's replies to the voice's requests:
 
 - A reply answers every open request whose message opened no later than the message it answers; the newest of them is spoken, and the rest are added without a reply of their own, so the voice speaks once.
+  So the reply to a replacement answers the request it replaced too, and the typed line of a message withdrawn unread answers none.
 - A request whose message never opened is answered at once with the failed result.
 - A request still open after `WORK_WAIT_MS` is answered with the slow result, in which the voice says it will put the answer in the conversation, where the first mate's later reply lands.
 - A failed first mate turn answers every open request with the failed result.
@@ -399,8 +410,10 @@ A stand-in proves what the app sends and does, never what a real voice model say
 
 ## The call replay
 
-`scripts/live-voice-replay.ts` holds thirty-four spoken requests (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service; only the first mate's turn is written down in advance.
-It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, results never spoken, long silences, and words that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`tests/live-voice-score.test.ts`).
+`scripts/live-voice-replay.ts` holds thirty-nine spoken requests (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service; only the first mate's turn is written down in advance.
+Some are said in two parts, "Show me the next" and then, once the voice started work on it, "important card.", as when a provider ends a turn at a pause mid-sentence.
+Its first mate takes a replacement as the app does, answering the whole request and not the message it replaced.
+It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, two-part requests that never reached work whole, two-part requests whose whole request did not replace the first part, first parts replaced by only part of the request, requests that replaced another request, results never spoken, long silences, and words that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`tests/live-voice-score.test.ts`).
 It also lists each request the voice said it was on, such as "On it." or "Let me look.", without starting work, which leaves the person waiting for nothing; "on it" that says what something is on, as in "That's everything on it", is no such acknowledgement.
 It lists each claim that something is done made before its result came, such as "I've opened the voice settings."; an "All set" that ends the talk claims nothing.
 An answer to a request to hear earlier words again, such as "Wait, say that again?", repeats results and acknowledgements the call already had, so neither list counts it.
@@ -409,5 +422,5 @@ A request spoken while the one before it still works gets that one's result whil
 So the replay sorts the voice's words a sentence at a time (`scripts/live-voice/words.ts`, `tests/live-voice-words.test.ts`): a sentence goes to the newest request fully spoken when it began, or, beside an overlapped request, to whichever of the two shares more of its words, a word with another ending counting as the same, as "noted" does for "note".
 A sentence that names neither goes to the newest request, as "Let me look." does, unless it claims something done: "I’ve opened it." goes with the next sentence of its answer, "The flaky sign-in card is on your screen now."
 Its voices include Gemini's, opened as a call opens them: the app's own key broker asks Google for a one-session token from the key in the environment, and the session opens on that token.
-`--muted` mutes the caller between requests, as Mute does.
+`--muted` mutes the caller between requests, as Mute does, and `--only 7` holds Call 7 alone.
 Run it by hand when a voice, its adapter or the call instructions change: it spends money on the key in its environment, so nothing runs it in CI.

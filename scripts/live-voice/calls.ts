@@ -1,10 +1,13 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
- * call replay"): six calls, thirty-four requests, twenty of which need work
- * in the app or with the crew. `reply` is what the first mate's turn answers,
- * since the replay tests the voice and not the first mate. Call 6 holds
- * wishes rather than requests, the kind a voice once acknowledged by narrating
- * a hand-off to itself ("Letting me note your consolidation hope").
+ * call replay"): seven calls, thirty-nine requests, twenty-three of which
+ * need work in the app or with the crew. `reply` is what the first mate's turn
+ * answers, since the replay tests the voice and not the first mate. Call 6
+ * holds wishes rather than requests, the kind a voice once acknowledged by
+ * narrating a hand-off to itself ("Letting me note your consolidation hope").
+ * Call 7 holds requests said in two parts, as on a call where Grok ended the
+ * turn after "show me the next" and the voice, told to start each request
+ * once, never sent "important card".
  */
 
 export type SpokenRequest = {
@@ -17,6 +20,14 @@ export type SpokenRequest = {
   overlap?: boolean;
   /** The person asks to hear earlier words again, such as "Wait, say that again?". */
   recalls?: boolean;
+  /**
+   * The rest of the request, said once the voice started work on `say`, as
+   * when a provider ends the turn at a pause mid-sentence: the voice must
+   * start work again with all of it.
+   */
+  rest?: string;
+  /** How long the first mate's turn takes for it, when it must still run while the captain says more. */
+  turnMs?: number;
 };
 
 export type SpokenCall = { name: string; card: string; requests: SpokenRequest[] };
@@ -50,6 +61,16 @@ const work = (say: string, reply: string, overlap = false): SpokenRequest => ({
   work: true,
   reply,
   ...(overlap ? { overlap } : {}),
+});
+
+/** A turn that runs past the captain's next words, as one that reads the board first can. */
+const LONG_TURN_MS = 8_000;
+
+/** A request the captain finishes after the voice started work on its first part. */
+const twoParts = (say: string, rest: string, reply: string): SpokenRequest => ({
+  ...work(say, reply),
+  rest,
+  turnMs: LONG_TURN_MS,
 });
 
 export const CALLS: SpokenCall[] = [
@@ -152,6 +173,33 @@ export const CALLS: SpokenCall[] = [
         "From now on, release notes stay at two lines.",
       ),
       talk("Great, that's all."),
+    ],
+  },
+  {
+    name: "Call 7",
+    card: "dark",
+    requests: [
+      twoParts(
+        "Show me the next",
+        "important card.",
+        "The next important card is on your screen: the flaky sign-in test.",
+      ),
+      {
+        ...work(
+          "Move the sign-in fix to the top of the list.",
+          "The sign-in fix is now first on the list.",
+          true,
+        ),
+        turnMs: LONG_TURN_MS,
+      },
+      // Said again with nothing new while its work runs: the voice is still on it.
+      talk("Move the sign-in fix to the top of the list."),
+      twoParts(
+        "Remind me tomorrow morning",
+        "to check the release notes.",
+        "A reminder to check the release notes is set for tomorrow morning.",
+      ),
+      talk("Thanks, that's all."),
     ],
   },
 ];
