@@ -279,6 +279,7 @@ Most tasks close by themselves:
 
 - Merging its change closes the task.
 - **Discard** on its merge card drops the work.
+  To restore saved work, open the task’s record and choose **Start again**. A new task continues from the saved version.
 - **Done** on a note that answers your question closes it as answered.
 
 You can also close one from its card:

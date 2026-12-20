@@ -194,6 +194,7 @@
   "recordRepliedNoWords": "\"{title}\"에서 답장했어요.",
   "recordRepliedNoWordsUntitled": "카드에서 답장했어요.",
   "recordRepliedUntitled": "카드에서 답장했어요: {words}",
+  "recordRestoreDiscarded": "작업이 저장되었습니다. ‘다시 시작’을 선택하면 복원됩니다.",
   "recordReviewCarried": "이 작업은 {key}이(가) {head}에서 통과한 검토를 이어받습니다. 같은 커밋입니다.",
   "recordReviewCarriedProof": "이 작업은 {key}이(가) {head}에서 통과한 검토와 그때 받아들여진 증거를 이어받습니다. 같은 커밋입니다.",
   "recordReviewPassedIn": "{key}에서 통과",

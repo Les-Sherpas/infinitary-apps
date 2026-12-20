@@ -98,6 +98,15 @@ extension PhoneJourney {
         XCTAssertTrue(chart.waitForPresence(timeout: 10), app.debugDescription)
         waitForSteadyTarget(chart)
         picture("discarded-activity")
+        // Like all Activity lines, the single-line preview opens the whole message on a tap.
+        let discardedLine = try XCTUnwrap(app.staticTexts.matching(identifier: "activity-text").allElementsBoundByIndex.last)
+        tapOnPhone(discardedLine)
+        XCTAssertTrue(summaryText.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(summaryText.label.contains("Start again"), summaryText.label)
+        waitForSteadyTarget(summaryText)
+        picture("discarded-summary")
+        tapOnPhone(app.buttons["close-activity-summary"])
+        XCTAssertTrue(summaryText.waitForAbsence(timeout: 10))
         tapOnPhone(chart)
         XCTAssertTrue(app.staticTexts["task-record-closed"].waitForPresence(timeout: 10), app.debugDescription)
         let again = app.buttons["start-again"]

@@ -1430,8 +1430,8 @@ describe("the task graph (R1)", () => {
     expect(tasks.graph.blockers(closed.id).map((row) => row.id)).toEqual([old.id]);
     expect(crewmate.promptCalls[0]).toContain(`starts dropped work ${old.key}`);
     expect(crewmate.promptCalls[0]).toContain("refs/infinitary/kept/dropped-chart");
-    expect(crewmate.promptCalls[0]).toContain("start from it");
-    expect(crewmate.promptCalls[0]).toContain("not preloaded");
+    expect(crewmate.promptCalls[0]).toContain("already on your branch");
+    expect(crewmate.promptCalls[0]).not.toContain("not preloaded");
     expect(sessions.open).toHaveBeenCalledTimes(1);
     expect(ops).toEqual([]);
     expect(tasks.taskCardClicksSince(0)).toEqual([

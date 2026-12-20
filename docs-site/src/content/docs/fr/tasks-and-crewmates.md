@@ -312,6 +312,7 @@ La plupart des tâches se ferment d’elles-mêmes :
 
 - Fusionner son changement ferme la tâche.
 - **Abandonner** sur sa carte de fusion écarte le travail.
+  Pour récupérer le travail enregistré, ouvrez la fiche de la tâche et choisissez **Redémarrer**. Une nouvelle tâche reprend le travail à partir de la version enregistrée.
 - **Terminé** sur une note qui répond à votre question la ferme comme traitée.
 
 Vous pouvez aussi en fermer une depuis sa carte :

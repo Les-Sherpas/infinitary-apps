@@ -110,6 +110,7 @@
   "feedDeliveryPull": "пул-реквест",
   "feedDirectionRetiredAtClose": "Указание, действовавшее до завершения этой задачи, отозвано: {text}",
   "feedDiscarded": "Отброшена",
+  "feedDiscardedSaved": "Отброшена. Работа сохранена. Чтобы восстановить её, выберите «Запустить снова» в журнале задачи.",
   "feedDiskFilling": "Диск заполняется · {computer}",
   "feedDiskLow": "Мало места на диске · {computer}",
   "feedDiskWriterPaused": "Приостановлена программа {program}: мало места на диске",

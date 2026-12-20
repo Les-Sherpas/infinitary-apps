@@ -312,6 +312,7 @@ La mayoría de las tareas se cierran solas:
 
 - Fusionar su cambio cierra la tarea.
 - **Descartar** en su tarjeta de fusión abandona el trabajo.
+  Para recuperar el trabajo guardado, abre la ficha de la tarea y elige **Volver a iniciar**. Una tarea nueva continúa desde la versión guardada.
 - **Hecho** en una nota que responde tu pregunta la cierra como respondida.
 
 También puedes cerrar una desde su tarjeta:

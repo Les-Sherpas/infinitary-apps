@@ -226,6 +226,7 @@
   "recordRepliedNoWords": "Vous avez répondu sous « {title} ».",
   "recordRepliedNoWordsUntitled": "Vous avez répondu sous une carte.",
   "recordRepliedUntitled": "Vous avez répondu sous une carte : {words}",
+  "recordRestoreDiscarded": "Votre travail est enregistré. Choisissez « Redémarrer » pour le récupérer.",
   "recordReviewCarried": "Cette tâche reprend la revue que {key} a réussie à {head} : le même commit.",
   "recordReviewCarriedProof": "Cette tâche reprend la revue que {key} a réussie à {head}, et la preuve acceptée là : le même commit.",
   "recordReviewPassedIn": "réussie dans {key}",

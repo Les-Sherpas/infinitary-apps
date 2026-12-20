@@ -194,6 +194,7 @@
   "recordRepliedNoWords": "Bạn đã trả lời trên “{title}”.",
   "recordRepliedNoWordsUntitled": "Bạn đã trả lời trên một thẻ.",
   "recordRepliedUntitled": "Bạn đã trả lời trên một thẻ: {words}",
+  "recordRestoreDiscarded": "Công việc đã được lưu. Chọn “Bắt đầu lại” để khôi phục.",
   "recordReviewCarried": "Tác vụ này kế thừa lượt rà soát mà {key} đã vượt qua tại {head}: cùng một commit.",
   "recordReviewCarriedProof": "Tác vụ này kế thừa lượt rà soát mà {key} đã vượt qua tại {head}, cùng bằng chứng đã được chấp nhận ở đó: cùng một commit.",
   "recordReviewPassedIn": "đã qua trong {key}",

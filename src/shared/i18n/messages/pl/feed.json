@@ -110,6 +110,7 @@
   "feedDeliveryPull": "pull request",
   "feedDirectionRetiredAtClose": "Wytyczna obowiązująca do ukończenia tego zadania została wycofana: {text}",
   "feedDiscarded": "Odrzucone",
+  "feedDiscardedSaved": "Odrzucone. Praca została zapisana. Wybierz „Uruchom ponownie” w karcie zadania, aby ją przywrócić.",
   "feedDiskFilling": "Dysk się zapełnia · {computer}",
   "feedDiskLow": "Mało miejsca na dysku · {computer}",
   "feedDiskWriterPaused": "Zapauzowano {program}: mało miejsca na dysku",

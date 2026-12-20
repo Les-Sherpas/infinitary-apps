@@ -312,6 +312,7 @@ Hầu hết các tác vụ tự đóng:
 
 - Gộp thay đổi của tác vụ sẽ đóng tác vụ.
 - **Hủy bỏ** trên thẻ gộp sẽ bỏ đi công việc.
+  Để khôi phục công việc đã lưu, hãy mở hồ sơ tác vụ và chọn **Bắt đầu lại**. Tác vụ mới sẽ tiếp tục từ phiên bản đã lưu.
 - **Xong** trên một ghi chú trả lời câu hỏi của bạn sẽ đóng tác vụ là đã được trả lời.
 
 Bạn cũng có thể đóng một tác vụ từ thẻ của nó:

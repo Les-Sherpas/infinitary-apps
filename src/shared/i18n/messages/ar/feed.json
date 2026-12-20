@@ -116,6 +116,7 @@
   "feedDeliveryPull": "طلب سحب",
   "feedDirectionRetiredAtClose": "أُوقف التوجيه الذي بقي حتى اكتمال هذه المهمة: {text}",
   "feedDiscarded": "تم التجاهل",
+  "feedDiscardedSaved": "تم التجاهل. حُفظ العمل. اختر «بدء من جديد» في سجل المهمة لاستعادته.",
   "feedDiskFilling": "القرص يمتلئ · {computer}",
   "feedDiskLow": "مساحة القرص منخفضة · {computer}",
   "feedDiskWriterPaused": "تم إيقاف {program} مؤقتًا: مساحة القرص منخفضة",

@@ -104,6 +104,7 @@
   "feedDeliveryPull": "Pull Request",
   "feedDirectionRetiredAtClose": "Die Vorgabe, die galt, bis diese Aufgabe erledigt war, ist beendet: {text}",
   "feedDiscarded": "Verworfen",
+  "feedDiscardedSaved": "Verworfen. Arbeit gespeichert. Wähle im Aufgabenprotokoll „Erneut starten“, um sie wiederherzustellen.",
   "feedDiskFilling": "Datenträger füllt sich · {computer}",
   "feedDiskLow": "Wenig freier Speicherplatz · {computer}",
   "feedDiskWriterPaused": "{program} pausiert: wenig Speicherplatz",

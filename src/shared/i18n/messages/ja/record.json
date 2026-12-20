@@ -194,6 +194,7 @@
   "recordRepliedNoWords": "「{title}」で返信しました。",
   "recordRepliedNoWordsUntitled": "カードで返信しました。",
   "recordRepliedUntitled": "カードで返信しました：{words}",
+  "recordRestoreDiscarded": "作業は保存されています。「もう一度開始」を選ぶと復元できます。",
   "recordReviewCarried": "このタスクは、{key} が {head} で合格したレビューを引き継ぎます。同じコミットです。",
   "recordReviewCarriedProof": "このタスクは、{key} が {head} で合格したレビューと、そこで受け入れられた証拠を引き継ぎます。同じコミットです。",
   "recordReviewPassedIn": "{key} で合格",

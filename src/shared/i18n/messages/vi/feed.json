@@ -101,6 +101,7 @@
   "feedDeliveryPull": "pull request",
   "feedDirectionRetiredAtClose": "Đã ngừng dùng chỉ dẫn được giữ đến khi việc này xong: {text}",
   "feedDiscarded": "Đã hủy bỏ",
+  "feedDiscardedSaved": "Đã hủy bỏ. Đã lưu công việc. Chọn “Bắt đầu lại” trong hồ sơ tác vụ để khôi phục.",
   "feedDiskFilling": "Ổ đĩa sắp đầy · {computer}",
   "feedDiskLow": "Ổ đĩa gần hết dung lượng · {computer}",
   "feedDiskWriterPaused": "Đã tạm dừng {program}: ổ đĩa gần hết dung lượng",

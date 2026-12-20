@@ -107,6 +107,7 @@
   "feedDeliveryPull": "solicitação de pull",
   "feedDirectionRetiredAtClose": "A diretriz mantida até esta tarefa terminar foi retirada: {text}",
   "feedDiscarded": "Descartada",
+  "feedDiscardedSaved": "Descartada. Trabalho salvo. Escolha “Iniciar de novo” no registro da tarefa para recuperá-lo.",
   "feedDiskFilling": "O disco está enchendo · {computer}",
   "feedDiskLow": "Pouco espaço em disco · {computer}",
   "feedDiskWriterPaused": "{program} em pausa: pouco espaço em disco",

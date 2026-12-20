@@ -107,6 +107,7 @@
   "feedDeliveryPull": "solicitud de incorporación de cambios",
   "feedDirectionRetiredAtClose": "La directriz que regía hasta terminar esta tarea queda retirada: {text}",
   "feedDiscarded": "Descartada",
+  "feedDiscardedSaved": "Descartada. Trabajo guardado. Elige «Volver a iniciar» en la ficha de la tarea para recuperarlo.",
   "feedDiskFilling": "El disco se está llenando · {computer}",
   "feedDiskLow": "Poco espacio en disco · {computer}",
   "feedDiskWriterPaused": "{program} en pausa: poco espacio en disco",

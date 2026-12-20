@@ -10386,7 +10386,7 @@
       },
       "crew": "closed",
       "attention": null,
-      "closed": "Discarded 2m ago.",
+      "closed": "Discarded 2m ago: Your work is saved. Choose Start again to restore it.",
       "fold": "Your 1 message",
       "asks": [],
       "drop": null

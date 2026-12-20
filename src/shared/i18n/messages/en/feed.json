@@ -104,6 +104,7 @@
   "feedDeliveryPull": "pull request",
   "feedDirectionRetiredAtClose": "The direction kept until this task was done is retired: {text}",
   "feedDiscarded": "Discarded",
+  "feedDiscardedSaved": "Discarded. Work saved. Choose Start again on the task record to restore it.",
   "feedDiskFilling": "Disk filling · {computer}",
   "feedDiskLow": "Disk low · {computer}",
   "feedDiskWriterPaused": "Paused {program}: disk space low",

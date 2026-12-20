@@ -274,6 +274,7 @@
   "recordRepliedNoWords": "رددت في «{title}».",
   "recordRepliedNoWordsUntitled": "رددت في بطاقة.",
   "recordRepliedUntitled": "رددت في بطاقة: {words}",
+  "recordRestoreDiscarded": "حُفظ عملك. اختر «بدء من جديد» لاستعادته.",
   "recordReviewCarried": "تحمل هذه المهمة المراجعة التي اجتازتها {key} عند {head}: الإيداع نفسه.",
   "recordReviewCarriedProof": "تحمل هذه المهمة المراجعة التي اجتازتها {key} عند {head}، والإثبات المقبول هناك: الإيداع نفسه.",
   "recordReviewPassedIn": "اجتازت في {key}",

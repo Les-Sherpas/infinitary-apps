@@ -242,6 +242,7 @@
   "recordRepliedNoWords": "Twoja odpowiedź na karcie „{title}”.",
   "recordRepliedNoWordsUntitled": "Twoja odpowiedź na karcie.",
   "recordRepliedUntitled": "Twoja odpowiedź na karcie: {words}",
+  "recordRestoreDiscarded": "Twoja praca została zapisana. Wybierz „Uruchom ponownie”, aby ją przywrócić.",
   "recordReviewCarried": "To zadanie przejmuje recenzję, którą zadanie {key} przeszło w wersji {head}: to ten sam commit.",
   "recordReviewCarriedProof": "To zadanie przejmuje recenzję, którą zadanie {key} przeszło w wersji {head}, oraz przyjęte tam potwierdzenie: to ten sam commit.",
   "recordReviewPassedIn": "zaliczona w zadaniu {key}",

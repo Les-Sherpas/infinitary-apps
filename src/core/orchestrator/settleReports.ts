@@ -131,7 +131,7 @@ export class SettleReports {
     // The click's line on the task's record gives way to its outcome
     // (`SETTLE_FOLD`, INF-1845). A merge that closed the task already has
     // its line: the close's own ("Merged #709 on GitHub"), and so has a
-    // discard that closed it with nothing more to say ("Discarded").
+    // discard whose close already explains how to recover the work.
     const record = this.host.tasks.get(taskId);
     const merged =
       (result.ok && result.continued) ||

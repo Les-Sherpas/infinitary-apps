@@ -71,6 +71,7 @@ import {
   classifyShape,
   deliverableOf,
   mergeFromSources,
+  restartWork,
   withBasisVerdict,
   withDeliverable,
   workShape,
@@ -263,9 +264,16 @@ export class CrewStarts {
   private async branchFromBase(
     record: TaskRecord | undefined,
     repoDir: string | undefined,
+    restartRef?: string,
   ): Promise<{ base?: DispatchBase; fromSource: boolean }> {
     if (!record) return { fromSource: false };
     const repo = async () => repoDir ?? (await this.core.options.workspace.ensureDefaultRepo());
+    // The saved commit already contains any work the original task branched from.
+    if (restartRef)
+      return {
+        base: await this.core.options.workspace.baseAt(await repo(), restartRef),
+        fromSource: false,
+      };
     // A part that starts at an earlier part's approval begins on the version
     // the captain approved, before it merges (docs/task-graph.md).
     const approved = this.core.options.tasks.graph.approvedBase(record);
@@ -475,6 +483,7 @@ export class CrewStarts {
     let step: StartStep = "checks";
     // Whether the working copy begins at its branch_from source (the brief says so).
     let fromSource = false;
+    let restart: { id: string; ref: string } | undefined;
     const exact =
       !record?.branch && !live && !inPlace && !readerFolder ? record?.shape?.branch : undefined;
     const claim = exact && `${spec.repoId ?? ""}\0${exact}`;
@@ -512,6 +521,11 @@ export class CrewStarts {
       // and nothing is made there for it.
       if (placed && spec.routed && !spec.routed.choice)
         throw noModelThere(spec.routed, machine, this.core.options.machines?.placeOf(machine).who);
+      if (record && !live && !inPlace && !readerFolder && !this.core.reviewBuilderOf(record)) {
+        const work = restartWork(this.core.options.tasks, record);
+        if (work?.ref) restart = { id: work.task.id, ref: work.ref };
+        else if (work) stopForSourceHome(this.core, record);
+      }
       if (placed) {
         const machines = this.core.options.machines;
         if (!machines?.folders(machine, taskId))
@@ -535,12 +549,13 @@ export class CrewStarts {
         const headSha = builder ? record?.delivery?.headSha : undefined;
         // A part starting at an earlier part's approval begins on the approved
         // commit in that part's own working copy, so both run on one computer.
-        const approved = record && !builder ? this.placedApprovedBase(record, machine) : undefined;
+        const approved =
+          record && !builder && !restart ? this.placedApprovedBase(record, machine) : undefined;
         // A task that branches from work kept here starts there all the
         // same: its brief carries that work across (INF-5142 part 5). One
         // whose source has nothing to branch from is refused as here. A
         // review's version or an approved base wins, as it does here.
-        fromSource = !!record?.shape?.branch_from && !(builder && headSha) && !approved;
+        fromSource = !restart && !!record?.shape?.branch_from && !(builder && headSha) && !approved;
         if (fromSource && record?.shape?.branch_from) {
           stopForSourceHome(this.core, record);
           const source = branchFromSource(
@@ -557,7 +572,7 @@ export class CrewStarts {
         }
         // A part that combines others starts there at the branch work goes
         // into, and its brief carries each listed part's work across.
-        if (record?.shape?.merge_from?.length && !(builder && headSha) && !approved) {
+        if (!restart && record?.shape?.merge_from?.length && !(builder && headSha) && !approved) {
           this.checkMergeSources(record);
           if (!machines.sourceRef)
             throw new Error(
@@ -629,7 +644,7 @@ export class CrewStarts {
         // A task that branches from another starts at that task's last commit (INF-799).
         const branchFrom = headSha
           ? { fromSource: false }
-          : await this.branchFromBase(record, repoDir);
+          : await this.branchFromBase(record, repoDir, restart?.ref);
         fromSource = branchFrom.fromSource;
         this.core.options.tasks.placement.beginPlacementPreparation(taskId);
         step = "working-copy";
@@ -798,6 +813,7 @@ export class CrewStarts {
         spec.repoId,
         pictures.section,
         fromSource,
+        restart,
       );
       if (this.core.tasks.get(taskId) !== task)
         throw new Error("The task closed while its source work was being copied.");
