@@ -700,13 +700,15 @@ export async function approvalHost(
     "to",
     "blocked_by",
     "needs_merge",
-    "origin",
     "branch_from",
     "files_from",
     "repo_id",
     "related",
     "waits_on",
   ]);
+  // Only a live source turn needs the native report ID. Other turns must refuse an unread
+  // origin by the name the caller supplied.
+  if (sourceSeat) refs.add("origin");
   const actualArgs = (raw: unknown): Record<string, unknown> =>
     Object.fromEntries(
       Object.entries(raw as Record<string, unknown>).map(([key, value]) => [
