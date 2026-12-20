@@ -858,9 +858,10 @@ describe("a job the captain asked to keep", () => {
     const merged = await placedLeftovers(tasks)("task-kept-there", { keeps: "keep" });
     const job = merged.kept?.[0];
     expect(
-      await runKeptJobHere([join(root, "work", "kept")], [
-        { action: "remove", label: job?.label, command: job?.remove, folder: job?.folder },
-      ]),
+      await runKeptJobHere(
+        [join(root, "work", "kept")],
+        [{ action: "remove", label: job?.label, command: job?.remove, folder: job?.folder }],
+      ),
     ).toEqual({ outcome: "ran" });
 
     expect(readFileSync(where, "utf8").trim().split("\n")).toEqual([
