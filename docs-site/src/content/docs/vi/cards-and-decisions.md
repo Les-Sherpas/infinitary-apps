@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -269,6 +271,12 @@ Nhấp hoặc chạm vào **Sao chép**, hoặc dùng Tab để đến đó rồ
 Nút hiện **Đã sao chép** trong chốc lát.
 Không có gì được gửi đi: bạn dán văn bản vào nơi bạn muốn.
 **Sao chép** hoạt động giống nhau trên máy tính của bạn, trong cửa sổ trên một máy tính khác, trên iPhone, iPad và điện thoại Android, và trên một thẻ đã qua.
+
+## Chia sẻ thẻ {#sharing-a-card}
+
+Chọn **Chia sẻ…** trong menu **⋯** của thẻ, hoặc nhấn ⇧⌘S (Ctrl+Shift+S trên Linux và Windows), để gửi thẻ dưới dạng một trang web mà bất kỳ ai có liên kết đều có thể đọc, bình chọn và để lại ghi chú.
+Một thẻ đã chia sẻ hiện số phiếu và ghi chú đã đến, ngay trước menu **⋯** của thẻ.
+Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
 
 ## Thẻ gộp {#merge-cards}
 

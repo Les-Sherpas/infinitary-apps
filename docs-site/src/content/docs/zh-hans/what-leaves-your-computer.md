@@ -12,8 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#whether-card-links-are-open":
-    "103701228aecdfc3"
+  "#a-card-you-share-as-a-link":
+    "de098abec6976c7a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+    "d43c69e1be589710"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -90,10 +90,17 @@ Infinitary 在你的电脑上运行，使用的是你已有的订阅。
 大副所在的电脑不保留任何副本。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)。
 
-## 卡片链接是否开放 {#whether-card-links-are-open}
+## 你以链接分享的卡片 {#a-card-you-share-as-a-link}
 
-卡片的“**⋯**”菜单可能会询问我们的分享服务是否接受卡片链接，不携带卡片的任何内容。
-管理员的 `disableCardSharing` 策略开启时从不询问。请参阅[在你的组织中管理 Infinitary](/zh-hans/manage-in-your-organization/)。
+当你在卡片的分享面板中按下“**创建链接**”或“**更新链接**”时，这张卡片会发往我们的分享服务；它在你的电脑上用一把作为链接一部分的密钥密封，所以我们无法读取。
+它只携带面板向你展示的内容：你隐藏的内容保持隐藏，讨论、任务和附件都留在你的电脑上。
+页面上的投票和批注也以同样的方式密封，你的电脑会把它们读回来，显示在卡片上。
+“**结束链接**”会删除这一切。
+请参阅[以链接分享卡片](/zh-hans/share-a-card/)。
+
+卡片的“**⋯**”菜单还可能会询问我们的分享服务是否接受卡片链接，不携带卡片的任何内容。
+管理员的 `disableCardSharing` 策略开启时从不询问。
+请参阅[在你的组织中管理 Infinitary](/zh-hans/manage-in-your-organization/)。
 
 ## 你连接的集成 {#integrations-you-connect}
 
@@ -183,7 +190,7 @@ Gemini 密钥留在你电脑上的[机密](/zh-hans/secrets/)中，Infinitary �
 ## 诊断，唯一向我们发送内容的开关 {#diagnostics-the-one-switch-that-sends-to-us}
 
 设置 → “**通用**” → “**共享**”中有“**诊断**”开关。
-它是唯一会向我们发送内容的开关；不经过它就会到达我们这里的，只有上文所说的检查更新时每天第一次和每月第一次的说明（“**共享**”中也有对它的描述）、卡片菜单关于卡片链接是否开放的询问（见上文），以及你从手机发送的举报（见下文）。
+它是唯一会向我们发送内容的开关；不经过它就会到达我们这里的，只有上文所说的检查更新时每天第一次和每月第一次的说明（“**共享**”中也有对它的描述）、卡片菜单关于卡片链接是否开放的询问和你以链接分享的卡片（见上文），以及你从手机发送的举报（见下文）。
 除非你把它关闭，否则它是开启的，应用中的任何功能都不依赖它。
 
 首次启动时，消息框下方的通知会说明它发送什么，并有“**关闭**”和“**好**”两个按钮。
