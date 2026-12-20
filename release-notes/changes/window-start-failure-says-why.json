@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "window-start-failure-says-why",
+      "kind": "fix",
+      "area": "other",
+      "title": "Infinitary says why when it cannot start, instead of staying open with no window",
+      "body": "When Infinitary failed early in its start, for example because part of its install was missing or it could not make its own folder, it could stay open with no window and say nothing, and opening it again only reached that stuck copy. It now shows why in a box and quits, so the next time you open it, it starts afresh.",
+      "noPicture": "The reason shows in the system's own error box, which the hero picture recipe's window capture cannot photograph.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

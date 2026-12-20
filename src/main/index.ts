@@ -14,6 +14,7 @@ import { askLoginShellEarly, RUN_WORDS, runCommand } from "./runCommand";
 import { takeRunAgentMark } from "./runEnvironment";
 import { statusCommand } from "./runStatus";
 import { helpCommand, startAtBootCommand } from "./startAtBoot";
+import { windowStartFailed } from "./startFailed";
 import { workCommand } from "./workCommand";
 
 /**
@@ -236,7 +237,16 @@ if (word) {
   // The window cannot open with no screen: say what to do instead, with no crash.
   process.stderr.write(`${NO_SCREEN_WORDS.join("\n")}\n`);
   process.exit(1);
-} else if (await finishAskedReset()) {
-  const { startApp } = await import("./app");
-  await startApp(dirname(fileURLToPath(import.meta.url)));
+} else {
+  // A start that throws before the app is ready - loading the app's code, or making and keeping
+  // the data folder private on Windows - says why and ends with 1 (./startFailed.ts), instead of
+  // staying up with no window and, past the folder's lock, taking every later launch.
+  try {
+    if (await finishAskedReset()) {
+      const { startApp } = await import("./app");
+      await startApp(dirname(fileURLToPath(import.meta.url)));
+    }
+  } catch (error) {
+    await windowStartFailed(error, commandDataChoice);
+  }
 }
