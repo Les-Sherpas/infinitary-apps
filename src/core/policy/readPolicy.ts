@@ -30,6 +30,7 @@ import {
   type PolicyRules,
   type PolicySourceKind,
   type PolicySourceOf,
+  type PolicySourceProblem,
   type PolicyUnknownValue,
   policyHookSchema,
 } from "@shared/managedPolicy";
@@ -282,14 +283,13 @@ export function signingKeyOf(text: string): KeyObject | null {
 }
 
 /**
- * A source's policy address keys, or "unreadable" when any is not of its
- * form: an https address with no user name or password in it, one to four
+ * A source's policy address keys, or the first key not of its form: an https address with no user name or password in it, one to four
  * signing keys, and a refresh of whole minutes from 15 to 1440. An address
  * named without keys is unreadable too, since nothing could verify it.
  */
 function addressConfigOf(
   values: Partial<Record<string, unknown>>,
-): PolicyAddressConfig | null | "unreadable" {
+): PolicyAddressConfig | null | { fault: string } {
   const address = values[POLICY_ADDRESS_KEY];
   const keys = values[POLICY_SIGNING_KEYS_KEY];
   const refresh = values[POLICY_REFRESH_KEY];
@@ -301,7 +301,7 @@ function addressConfigOf(
       (refresh as number) <= POLICY_REFRESH_MINUTES_MAX
     )
   )
-    return "unreadable";
+    return { fault: POLICY_REFRESH_KEY };
   let pinned: KeyObject[] | undefined;
   // An empty list pins no key, as a list left out does: the Windows
   // template's Disabled deletes the address and empties the keys' own
@@ -314,24 +314,25 @@ function addressConfigOf(
       keys.length > POLICY_SIGNING_KEYS_MAX ||
       !keys.every((key) => typeof key === "string")
     )
-      return "unreadable";
+      return { fault: POLICY_SIGNING_KEYS_KEY };
     pinned = [];
     for (const key of keys) {
       const read = signingKeyOf(key);
-      if (!read) return "unreadable";
+      if (!read) return { fault: POLICY_SIGNING_KEYS_KEY };
       pinned.push(read);
     }
   }
   if (address === undefined) return null;
   if (typeof address !== "string" || address.length > POLICY_ADDRESS_LENGTH_MAX || !pinned)
-    return "unreadable";
+    return { fault: pinned ? POLICY_ADDRESS_KEY : POLICY_SIGNING_KEYS_KEY };
   let url: URL;
   try {
     url = new URL(address.trim());
   } catch {
-    return "unreadable";
+    return { fault: POLICY_ADDRESS_KEY };
   }
-  if (url.protocol !== "https:" || url.username !== "" || url.password !== "") return "unreadable";
+  if (url.protocol !== "https:" || url.username !== "" || url.password !== "")
+    return { fault: POLICY_ADDRESS_KEY };
   url.hash = "";
   return {
     address: url.href,
@@ -369,15 +370,9 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   rules: T = POLICY_KEY_RULES as unknown as T,
   local = true,
 ): PolicySourceOf<T> {
-  const unreadable: PolicySourceOf<T> = {
-    kind,
-    location,
-    state: "unreadable",
-    values: {},
-    unknownKeys: [],
-    unknownValues: [],
-  };
-  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return unreadable;
+  const unreadable = (key?: string) =>
+    unreadableSource<T>(kind, location, "not-policy", key?.slice(0, POLICY_KEY_LENGTH_MAX));
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return unreadable();
   const values: Record<
     string,
     boolean | string | string[] | Record<string, string[]> | PolicyLocks | PolicyHooks
@@ -406,7 +401,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
       continue;
     }
     if (rule.kind === "switch") {
-      if (typeof value !== "boolean") return unreadable;
+      if (typeof value !== "boolean") return unreadable(key);
       values[key] = value;
       continue;
     }
@@ -418,18 +413,19 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
           ? jsonText(value)
           : value,
       );
-      if (!hooks) return unreadable;
+      if (!hooks) return unreadable(key);
       values[key] = hooks;
       continue;
     }
     if (rule.kind === "lists") {
       // Named lists: an object (a profile's dictionary, a registry subkey of
       // multi-strings) whose every list is read as any list is.
-      if (typeof value !== "object" || value === null || Array.isArray(value)) return unreadable;
+      if (typeof value !== "object" || value === null || Array.isArray(value))
+        return unreadable(key);
       const lists: Record<string, string[]> = {};
       for (const [name, list] of Object.entries(value)) {
         const items = listItems(list);
-        if (!items) return unreadable;
+        if (!items) return unreadable(key);
         if (!rule.lists.includes(name)) {
           unknown(key, name);
           continue;
@@ -443,7 +439,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     }
     if (rule.kind === "choice") {
       if (typeof value !== "string" || value.length > POLICY_LIST_ITEM_LENGTH_MAX)
-        return unreadable;
+        return unreadable(key);
       const choice = value.trim();
       if (rule.choices.includes(choice)) values[key] = choice;
       else {
@@ -454,7 +450,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     }
     if (rule.kind === "locks") {
       const locks = lockEntries(value);
-      if (!locks) return unreadable;
+      if (!locks) return unreadable(key);
       const known: PolicyLocks = {};
       for (const [item, on] of locks)
         if (rule.item.safeParse(item).success) known[item] = on;
@@ -466,7 +462,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
       // Each rule as written: an object, or its JSON text; a Windows string
       // holds the whole list as JSON text, as Chrome's own policies hold one.
       const items = listItems(recordTexts(value));
-      if (!items?.every((item) => rule.item.safeParse(item).success)) return unreadable;
+      if (!items?.every((item) => rule.item.safeParse(item).success)) return unreadable(key);
       values[key] = items.flatMap((item) => {
         const read = rule.unread?.(item) ?? { item, parts: [] };
         for (const part of read.parts) unknown(key, part);
@@ -479,11 +475,11 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     const items = listItems(
       entry && Array.isArray(value) ? value.map((item) => entry(item) ?? item) : value,
     );
-    if (!items) return unreadable;
+    if (!items) return unreadable(key);
     values[key] = items.filter((item) => rule.item.safeParse(item).success || unknown(key, item));
   }
   const address = addressConfigOf(localValues);
-  if (address === "unreadable") return unreadable;
+  if (address && "fault" in address) return unreadable(address.fault);
   const source: PolicySourceOf<T> = {
     kind,
     location,
@@ -494,6 +490,25 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   };
   if (address) namedAddresses.set(source, address);
   return source;
+}
+
+/** A source that is there and could not be read whole, and why. */
+export function unreadableSource<T extends PolicyRules = typeof POLICY_KEY_RULES>(
+  kind: PolicySourceKind,
+  location: string,
+  problem: PolicySourceProblem,
+  problemKey?: string,
+): PolicySourceOf<T> {
+  return {
+    kind,
+    location,
+    state: "unreadable",
+    values: {},
+    unknownKeys: [],
+    unknownValues: [],
+    problem,
+    ...(problemKey !== undefined ? { problemKey } : {}),
+  };
 }
 
 function jsonText(text: string): unknown {
@@ -630,13 +645,13 @@ async function jsonSource<T extends PolicyRules>(
   try {
     text = await io.readText(path);
   } catch {
-    return sourceOf(kind, path, undefined, rules);
+    return unreadableSource(kind, path, "refused");
   }
   if (text === null) return null;
   try {
     return sourceOf(kind, path, JSON.parse(text), rules);
   } catch {
-    return sourceOf(kind, path, undefined, rules);
+    return unreadableSource(kind, path, "not-policy");
   }
 }
 
@@ -655,15 +670,22 @@ async function profileSource<T extends PolicyRules>(
     // Present at all? Its bytes are binary or XML, so only plutil reads them.
     if ((await io.readText(path)) === null) return null;
   } catch {
-    return sourceOf(kind, path, undefined, rules);
+    return unreadableSource(kind, path, "refused");
   }
   // A profile's array is a JSON array here, so a list reads as any JSON source's.
-  const { code, stdout } = await io.run(io.plutil, ["-convert", "json", "-o", "-", "--", path]);
-  if (code !== 0) return sourceOf(kind, path, undefined, rules);
+  const answer = await io.run(io.plutil, ["-convert", "json", "-o", "-", "--", path]);
+  // The file opened above, so plutil exiting with its own code means it could
+  // not convert what the file holds; a code below 0 is plutil not starting.
+  if (answer.code !== 0)
+    return unreadableSource(
+      kind,
+      path,
+      answer.timedOut ? "no-answer" : answer.code > 0 ? "not-policy" : "refused",
+    );
   try {
-    return sourceOf(kind, path, JSON.parse(stdout), rules);
+    return sourceOf(kind, path, JSON.parse(answer.stdout), rules);
   } catch {
-    return sourceOf(kind, path, undefined, rules);
+    return unreadableSource(kind, path, "not-policy");
   }
 }
 
@@ -825,12 +847,12 @@ export type RegistryValues = Record<string, unknown> | null | undefined;
 
 /**
  * What `reg` gave for one hive's key: what it read, none, or that it did not
- * read it, because it refused or could not start, or because it was stopped
- * at its time limit.
+ * read it, because it refused or could not start, because it was stopped
+ * at its time limit, or because an earlier refusal left it unasked.
  */
 type RegAnswer =
   | { hive: PolicyHive; read: Record<string, unknown> | null }
-  | { hive: PolicyHive; unread: "refused" | "timed-out" };
+  | { hive: PolicyHive; unread: "refused" | "timed-out" | "not-asked" };
 
 /**
  * The readers that `reg` refused or could not start for, so a later read goes
@@ -896,8 +918,30 @@ export async function readRegistryKey(
   hives: readonly PolicyHive[],
   key: string,
 ): Promise<Map<PolicyHive, RegistryValues>> {
+  const read = await readRegistryKeyOrWhy(io, hives, key);
+  return new Map([...read].map(([hive, values]) => [hive, isUnread(values) ? undefined : values]));
+}
+
+/** Why neither `reg` nor PowerShell read a hive's key (`PolicySourceProblem`). */
+type RegistryUnread = { unread: "no-answer" | "refused" };
+
+const isUnread = (read: unknown): read is RegistryUnread =>
+  typeof read === "object" && read !== null && Object.hasOwn(read, "unread");
+
+/**
+ * `readRegistryKey`, saying for each hive neither reader read why: no
+ * answer only when every program asked for it - `reg`, unless an earlier
+ * refusal skips it, and PowerShell - was stopped at its time limit, and
+ * refused when either refused, could not start or gave an answer that is not
+ * one.
+ */
+async function readRegistryKeyOrWhy(
+  io: PolicyIo,
+  hives: readonly PolicyHive[],
+  key: string,
+): Promise<Map<PolicyHive, Record<string, unknown> | null | RegistryUnread>> {
   const answers: RegAnswer[] = regRefused.has(io)
-    ? hives.map((hive) => ({ hive, unread: "refused" }))
+    ? hives.map((hive) => ({ hive, unread: "not-asked" }))
     : await Promise.all(hives.map((hive) => regSource(io, hive, key)));
   const unread = answers.filter((answer) => "unread" in answer).map(({ hive }) => hive);
   if (answers.some((answer) => "unread" in answer && answer.unread === "refused"))
@@ -905,12 +949,15 @@ export async function readRegistryKey(
   const powershell =
     unread.length > 0
       ? await powershellReads(io, unread, key)
-      : new Map<PolicyHive, RegistryValues>();
+      : { reads: new Map<PolicyHive, RegistryValues>(), timedOut: false };
   return new Map(
-    answers.map((answer) => [
-      answer.hive,
-      "unread" in answer ? powershell.get(answer.hive) : answer.read,
-    ]),
+    answers.map((answer) => {
+      if (!("unread" in answer)) return [answer.hive, answer.read];
+      const read = powershell.reads.get(answer.hive);
+      if (read !== undefined) return [answer.hive, read];
+      const silent = answer.unread !== "refused" && powershell.timedOut;
+      return [answer.hive, { unread: silent ? "no-answer" : "refused" }];
+    }),
   );
 }
 
@@ -921,11 +968,14 @@ async function registrySources<T extends PolicyRules>(
   key: string,
   rules: T,
 ): Promise<(PolicySourceOf<T> | null)[]> {
-  const read = await readRegistryKey(io, hives, key);
+  const read = await readRegistryKeyOrWhy(io, hives, key);
   return hives.map((hive) => {
     const values = read.get(hive);
+    const location = `${hiveName(hive)}\\${key}`;
     if (values === null) return null;
-    return sourceOf(hiveKind(hive), `${hiveName(hive)}\\${key}`, values, rules);
+    if (values === undefined || isUnread(values))
+      return unreadableSource(hiveKind(hive), location, values?.unread ?? "refused");
+    return sourceOf(hiveKind(hive), location, values, rules);
   });
 }
 
@@ -1010,14 +1060,18 @@ function powershellRead(hives: readonly PolicyHive[], key: string): string {
 /**
  * The policy keys `reg` could not answer, read through PowerShell in one
  * start, into what `registryObject` gives from `reg`: null where the key is
- * absent and undefined where PowerShell could not answer for the hive.
+ * absent and undefined where PowerShell could not answer for the hive, and
+ * whether it was stopped at its time limit.
  */
 async function powershellReads(
   io: PolicyIo,
   hives: readonly PolicyHive[],
   key: string,
-): Promise<Map<PolicyHive, Record<string, unknown> | null | undefined>> {
-  const { code, stdout } = await io.run(io.powershell, [
+): Promise<{
+  reads: Map<PolicyHive, Record<string, unknown> | null | undefined>;
+  timedOut: boolean;
+}> {
+  const { code, stdout, timedOut } = await io.run(io.powershell, [
     "-NoProfile",
     "-NonInteractive",
     "-Command",
@@ -1054,7 +1108,7 @@ async function powershellReads(
       }),
     );
   }
-  return reads;
+  return { reads, timedOut: timedOut === true };
 }
 
 /** One policy folder's file, then its drop-in folder's `.json` files by name. */
@@ -1069,7 +1123,7 @@ async function folderSources<T extends PolicyRules>(
     io.list(dropIn).catch(() => undefined),
   ]);
   // A drop-in folder that is there but cannot be listed is itself unreadable.
-  if (names === undefined) return [file, sourceOf("drop-in", dropIn, undefined, rules)];
+  if (names === undefined) return [file, unreadableSource("drop-in", dropIn, "refused")];
   const dropIns = await Promise.all(
     (names ?? [])
       .filter((entry) => entry.endsWith(".json"))

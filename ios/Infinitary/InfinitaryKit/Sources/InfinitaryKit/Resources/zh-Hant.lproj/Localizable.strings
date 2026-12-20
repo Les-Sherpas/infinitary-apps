@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@。此版本的 Infinitary 不會因它們允許或封鎖任何內容。";
 "settingsPolicyUnreadable" = "無法讀取的原則";
 "settingsPolicyUnreadableDescription" = "Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器，船員只在「先問過你」下工作，更新保持在穩定版。";
+"settingsPolicyUnreadableNoAnswer" = "Infinitary 要求讀取時，電腦在 10 秒內沒有回應。";
+"settingsPolicyUnreadableNotPolicy" = "它不是 Infinitary 能讀取的原則。";
+"settingsPolicyUnreadableNotPolicyKey" = "它的 %1$@ 值不是 Infinitary 能讀取的值。";
+"settingsPolicyUnreadableRefused" = "電腦拒絕讓 Infinitary 讀取它。";
+"settingsPolicyUnreadableSince" = "自 %1$@ 起無法讀取。";
 "settingsPolicyUpdateChannel" = "更新管道";
 "settingsPolicyUpdateChannelAlpha" = "這台電腦也會更新到早期版本。";
 "settingsPolicyUpdateChannelStable" = "這台電腦只更新到穩定版，並等待下一個穩定版，而不會退回到更舊的版本。";
