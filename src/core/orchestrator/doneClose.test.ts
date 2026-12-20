@@ -1074,13 +1074,6 @@ it("refuses settle_task done on a step before consulting captain words", async (
 describe("a close refusal names a wait's own owner and the first mate's way first", () => {
   it.each([
     {
-      gate: "an allowance reset",
-      arrange: (world: SettleWorld) =>
-        world.tasks.placement.setGate(TASK, { kind: "quota-reset", ref: "bucket:high" }),
-      owner:
-        "it waits until a high model has allowance again. The captain owns no part of this wait: its crewmate goes on by itself then, so leave it waiting and close it once that turn reports.",
-    },
-    {
       gate: "a running job's check-back",
       arrange: (world: SettleWorld) => {
         const until = Date.UTC(2026, 11, 19, 23, 0);
@@ -1124,6 +1117,22 @@ describe("a close refusal names a wait's own owner and the first mate's way firs
       expect(closed).toMatchObject({ ok: true });
     },
   );
+
+  // INF-16161: only open work's start sweep ends an allowance gate
+  // (`IdleLadder.sweepGates`), so on started work nothing ends it: a refusal
+  // to wait on it would never end, and only the captain's words would pass it.
+  it("lets the first mate close started work an allowance gate holds, since nothing ends that gate there", async () => {
+    const world = settleWorld();
+    world.live.pull = merged(PR);
+    world.tasks.placement.setGate(TASK, { kind: "quota-reset", ref: "bucket:high" });
+    expect(world.tasks.get(TASK)?.status).toBe("active");
+
+    const closed = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
+
+    expect(closed, closed.text).toMatchObject({ ok: true });
+    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "finished" });
+    expect(recorded(world).data).not.toHaveProperty("captainWords");
+  });
 
   it("still names a parked decision as the captain's", async () => {
     const world = settleWorld();
