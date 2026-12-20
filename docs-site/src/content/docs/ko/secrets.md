@@ -33,7 +33,7 @@ source:
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "536ce36cb46210dd"
+    "29256653bbb56725"
 title: 비밀 정보
 description: 선원들에게 필요한 암호와 키를 보관하고, 카드에서 사용을 하나씩 허용하고, 무엇이 사용했는지 확인하세요.
 ---

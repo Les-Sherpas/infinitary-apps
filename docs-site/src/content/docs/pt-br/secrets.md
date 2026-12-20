@@ -33,7 +33,7 @@ source:
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "536ce36cb46210dd"
+    "29256653bbb56725"
 title: Segredos
 description: Guarde as senhas e chaves de que sua tripulação precisa, permita cada uso em um cartão e veja o que as usou.
 ---

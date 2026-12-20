@@ -3,7 +3,6 @@ import type { Reason } from "./second-copies.ts";
 export const PARTS = [
   "lasting-yeses",
   "secrets-upkeep",
-  "move-from-any-window",
   "dictation-everywhere",
   "prompts-reach-you",
   "admin-steps",
@@ -31,7 +30,13 @@ const policy: Entry[] = [
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
 const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
 const lastingYeses: Entry[] = [{ count: 1, kind: "opens", part: "lasting-yeses" }];
-const move: Entry[] = [{ count: 1, kind: "opens", part: "move-from-any-window" }];
+const olderHandover: Entry[] = [
+  {
+    count: 1,
+    kind: "older",
+    why: "A pairing without move-from-a-view still needs the original window for moves, copies and choosing one first mate.",
+  },
+];
 
 export const LEDGER: Ledger = {
   "inf:observe:enabled": observe,
@@ -90,14 +95,14 @@ export const LEDGER: Ledger = {
   "secret:cancel-phone": secrets,
   "secret:always-on": lastingYeses,
 
-  "arrival:home-move": move,
-  "arrival:standby-keep": move,
-  "arrival:keep-home": move,
+  "arrival:home-move": olderHandover,
+  "arrival:standby-keep": olderHandover,
+  "arrival:keep-home": olderHandover,
   "arrival:secrets-page": secrets,
 
   "settings/DevicesTabView.tsx": [
-    { count: 4, kind: "opens", part: "move-from-any-window" },
-    { count: 5, kind: "window" },
+    ...olderHandover,
+    { count: 6, kind: "window" },
   ],
   "settings/ownComputerNames.ts": [{ count: 2, kind: "window" }],
 };

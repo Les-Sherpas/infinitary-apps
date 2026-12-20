@@ -33,7 +33,7 @@ source:
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "536ce36cb46210dd"
+    "29256653bbb56725"
 title: シークレット
 description: 乗組員に必要なパスワードやキーを保管し、使うたびにカードで許可し、何がそれを使ったかを確認できます。
 ---

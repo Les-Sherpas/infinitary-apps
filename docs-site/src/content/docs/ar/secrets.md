@@ -33,7 +33,7 @@ source:
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
-    "536ce36cb46210dd"
+    "29256653bbb56725"
 title: الأسرار
 description: الاحتفاظ بكلمات المرور والمفاتيح التي يحتاجها طاقمك، والسماح بكل استخدام في بطاقة، ومعرفة ما استخدمها.
 ---
