@@ -9,6 +9,7 @@ import { HandOverJournal, type HandOverStep, undoHandOver } from "../homeMove/ha
 import { JoinCutShort, joinWorkHere } from "../homeMove/joinHere";
 import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
 import {
+  HOME_ARRIVING_DIR,
   HOME_MOVING,
   MOVED_AWAY_DIR,
   restoreAside,
@@ -195,7 +196,11 @@ describe("the files command after something is set aside under moved-away", () =
     const at = computer();
     const empty = at.places
       .filter((place) => place.startsWith(`${at.homeData}${sep}`))
-      .filter((place) => !relative(at.homeData, place).startsWith(MOVED_AWAY_DIR))
+      .filter((place) =>
+        [MOVED_AWAY_DIR, join("work", HOME_ARRIVING_DIR)].every(
+          (eachMove) => !relative(at.homeData, place).startsWith(eachMove),
+        ),
+      )
       .filter((place) =>
         [...filesUnder(at.homeData).values()].every((file) => !inside(file, place)),
       );

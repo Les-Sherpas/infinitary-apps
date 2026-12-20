@@ -13,7 +13,7 @@ import {
 import { PHONE_DOOR_FOLDER } from "@shared/phoneLink";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
 import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
-import { MOVED_AWAY_DIR } from "../homeMove/record";
+import { ARRIVING_FILES, HOME_ARRIVING_DIR, MOVED_AWAY_DIR } from "../homeMove/record";
 import type { HostChildSpawner } from "../host";
 import { hostPlatform } from "../platform";
 import { sha256OfFile } from "../tasks/handoverFiles";
@@ -102,9 +102,9 @@ const WORK_SECRET_PLACES = [
 
 /**
  * A place's folder name standing for every folder at that place now: each
- * move's own folder under `moved-away/`, named as moves happen, so a move
- * made after the first look is refused too. No file name holds a NUL, so it
- * names no folder of its own.
+ * move's own folder under `moved-away/` or `home-arriving/`, named as moves
+ * happen, so a move made after the first look is refused too. No file name
+ * holds a NUL, so it names no folder of its own.
  */
 const EACH_MOVE = "\u0000move";
 
@@ -156,11 +156,11 @@ export function privateFolders(home: string): string[] {
  * The places the files command never reads on this computer: the app's own
  * sign-ins and keys, in its data folder of either flavor and in the folder
  * it runs work from, the same set aside in each move's folder under that
- * data folder's `moved-away/`, Pi's own folder, and the system's saved
- * passwords. A display key among them (`DISPLAY_KEY_FILE`) refuses the part
- * files beside it too (`isDisplayKeyPart`). `userData` is the app's data
- * folder here; `workDir`, the folder it runs work from when it is not
- * `userData/work`.
+ * data folder's `moved-away/` and in each move's record waiting in a work
+ * folder, Pi's own folder, and the system's saved passwords. A display key
+ * among them (`DISPLAY_KEY_FILE`) refuses the part files beside it too
+ * (`isDisplayKeyPart`). `userData` is the app's data folder here; `workDir`,
+ * the folder it runs work from when it is not `userData/work`.
  */
 export function protectedPlaces(input: {
   userData: string;
@@ -183,16 +183,33 @@ export function protectedPlaces(input: {
         WORK_SECRET_PLACES.map((name) => join(move, under, name)),
       ),
       ...ASIDE_WHOLE.map((under) => join(move, under)),
+      ...arrivingPlaces(join(folder, "work")),
     ];
   });
   const { workDir } = input;
-  if (workDir) places.push(...WORK_SECRET_PLACES.map((name) => join(workDir, name)));
+  if (workDir)
+    places.push(
+      ...WORK_SECRET_PLACES.map((name) => join(workDir, name)),
+      ...arrivingPlaces(workDir),
+    );
   places.push(
     join(input.home, ".pi"),
     join(input.home, "Library", "Keychains"),
     join(input.home, ".local", "share", "keyrings"),
   );
   return [...new Set(places)];
+}
+
+/**
+ * The app data folder's places in each move's record waiting in the work
+ * folder `work` (`HOME_ARRIVING_DIR`): a move copies the record there,
+ * the home's key and the integrations among it, and one that failed before
+ * the stop leaves it for the next.
+ */
+function arrivingPlaces(work: string): string[] {
+  return APP_SECRET_PLACES.map((name) =>
+    join(work, HOME_ARRIVING_DIR, EACH_MOVE, ARRIVING_FILES, name),
+  );
 }
 
 export type FileReachOptions = {
