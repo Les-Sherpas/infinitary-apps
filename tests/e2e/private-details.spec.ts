@@ -134,6 +134,20 @@ async function clickWordsIn(holder: Locator, words: string): Promise<void> {
   }, words);
 }
 
+/**
+ * A key pressed in a card's page. `clickWordsIn` leaves the focus where it was, and a locator press on the page's body
+ * cannot focus it, so the key would go to the window; the body takes the focus first, which moves the window's focus to
+ * the page's frame.
+ */
+async function pressInPage(body: Locator, key: string): Promise<void> {
+  await body.evaluate((element) => {
+    element.tabIndex = -1;
+    element.focus();
+  });
+  await expect.poll(() => body.evaluate((element) => element.ownerDocument.hasFocus())).toBe(true);
+  await body.page().keyboard.press(key);
+}
+
 /** Starts counting the Escape presses that reach the page's document after the hiding pass let them through. */
 const hearEscape = (body: Locator) =>
   body.evaluate((element) => {
@@ -273,7 +287,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     const body = cardBody(page, TITLE).locator("body");
     await clickWordsIn(body, EMAIL);
     await expect.poll(async () => (await pageBars(page)).open).toEqual([EMAIL]);
-    await body.press("Escape");
+    await pressInPage(body, "Escape");
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
 
     // Enter on a control holding a detail shows it before the control acts; a click on its bar shows it and runs
@@ -314,7 +328,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       "data-inf-private-shown",
       "",
     );
-    await body.press("Escape");
+    await pressInPage(body, "Escape");
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
 
     // Once a shown detail has left the page, Esc goes on to the page's own keys.
@@ -333,7 +347,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       "data-inf-private-shown",
     );
     await hearEscape(body);
-    await body.press("Escape");
+    await pressInPage(body, "Escape");
     await expect.poll(() => escapesHeard(body)).toBe(1);
 
     // A shown detail a page draws again while the window holds focus, whose word the window does not take then, is
@@ -361,7 +375,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     // Showing and hiding details leaves a card's theme listeners alone, since the theme did not change
     // (docs/card-authoring.md: inf.onTheme fires when it changes).
     await body.evaluate((element) => {
-      const page = element.ownerDocument.defaultView as Window & {
+      const page = element.ownerDocument.defaultView as unknown as Window & {
         inf: { onTheme: (listener: () => void) => void };
         themeHeard?: number;
       };
