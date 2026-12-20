@@ -857,7 +857,7 @@ describe("an answer carried on by the task the captain's reply under its card st
         });
         return answer;
       },
-      refusal: "it still waits on the captain's decision",
+      refusal: "its crewmate's last report waits on the captain's decision",
     },
     {
       hold: "his reply was under the first mate's card, not its answer",
@@ -1064,4 +1064,96 @@ it("refuses settle_task done on a step before consulting captain words", async (
     await supervisor.settling.done.close(step.id, { captainWords: "Take that step card down." }),
   ).toMatchObject({ ok: false, text: expect.stringContaining("update_task drop") });
   expect(tasks.get(step.id)).toEqual(step);
+});
+
+// INF-15889's approved plan, part refusal-ways: "settle done answers any
+// gate with 'it still waits on the captain's decision', though a time,
+// quota, computer or job gate has its own owner; name that owner and the
+// way", and "let carried_on name the blocker that carries it". Each refusal
+// says what passes without the captain before the captain's words.
+describe("a close refusal names a wait's own owner and the first mate's way first", () => {
+  it.each([
+    {
+      gate: "an allowance reset",
+      arrange: (world: SettleWorld) =>
+        world.tasks.placement.setGate(TASK, { kind: "quota-reset", ref: "bucket:high" }),
+      owner:
+        "it waits until a high model has allowance again. The captain owns no part of this wait: its crewmate goes on by itself then, so leave it waiting and close it once that turn reports.",
+    },
+    {
+      gate: "a running job's check-back",
+      arrange: (world: SettleWorld) => {
+        const until = Date.UTC(2026, 11, 19, 23, 0);
+        seedDelivery(world.tasks, TASK, {
+          checkBack: { at: until - 3_600_000, until, waitingFor: "the nightly build" },
+        });
+        world.tasks.placement.setGate(TASK, { kind: "at-time", until });
+      },
+      owner:
+        "waiting for the nightly build. The captain owns no part of this wait: the job's end or that time wakes its crewmate, so wait for its report, then close it.",
+    },
+    {
+      gate: "an app update on a computer that runs work",
+      arrange: (world: SettleWorld) =>
+        world.tasks.placement.setGate(TASK, {
+          kind: "at-time",
+          until: Date.UTC(2026, 11, 20, 17, 0),
+          update: { device: "mac-studio", version: "0.8.21" },
+        }),
+      owner:
+        "it waits until Infinitary is updated on the computer it runs on to 0.8.21 or later, or until ",
+    },
+  ])(
+    "names $gate as a wait the captain does not own, which their words still pass",
+    async ({ arrange, owner }) => {
+      const world = settleWorld();
+      world.live.pull = merged(PR);
+      arrange(world);
+      const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
+      expect(held).toMatchObject({ ok: false });
+      expect(held.text).toContain(owner);
+      expect(held.text).not.toContain("the captain's decision");
+      // The owner's way comes before the captain's words.
+      expect(held.text.indexOf(owner)).toBeLessThan(held.text.indexOf("Soft hold waits"));
+
+      const closed = await world.done.close(TASK, {
+        why: "finished",
+        evidence: EVIDENCE,
+        captainWords: WORDS,
+      });
+      expect(closed).toMatchObject({ ok: true });
+    },
+  );
+
+  it("still names a parked decision as the captain's", async () => {
+    const world = settleWorld();
+    world.live.pull = merged(PR);
+    world.tasks.placement.setGate(TASK, { kind: "captain", ref: "card-meter-park" });
+    const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
+    expect(held.text).toContain("it still waits on the captain's decision.");
+    expect(held.text).toContain("Soft hold decisions");
+  });
+
+  it("names leaving a task waiting and the carried-on close by its blocker first, and that close goes through", async () => {
+    const world = settleWorld();
+    world.live.pull = merged(PR);
+    seedTask(world.tasks, { id: "meter-reply", title: "Send the meter reply", status: "idle" });
+    world.tasks.graph.link("meter-reply", TASK, "blocks", "firstmate");
+    const task = world.tasks.get(TASK);
+    const blocker = world.tasks.get("meter-reply");
+    const held = await world.done.close(TASK, { why: "finished", evidence: EVIDENCE });
+    expect(held).toMatchObject({ ok: false });
+    expect(held.text).toContain(
+      `Cannot close ${task?.key} while it waits on: ${blocker?.key} "Send the meter reply". Leaving it waiting needs no one: the link already holds ${task?.key} until that task closes. When that task does ${task?.key}'s work itself, close ${task?.key} with settle_task done, why carried_on, carried_by ${blocker?.key}.`,
+    );
+    expect(held.refusal?.ways[0]).toEqual({
+      label: `Close ${task?.key} as carried on by ${blocker?.key}`,
+      tool: "settle_task",
+      args: { task_id: TASK, mode: "done", why: "carried_on", carried_by: "meter-reply" },
+    });
+
+    const carried = await world.done.close(TASK, { why: "carried_on", carriedBy: "meter-reply" });
+    expect(carried, carried.text).toMatchObject({ ok: true });
+    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "superseded" });
+  });
 });

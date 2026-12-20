@@ -833,7 +833,7 @@ Which level a hold takes is a judgment by the four questions above, made by its 
 |---|---|---|---|---|
 | `asks-first` | soft | consent | a first mate merge while autonomy is off | the captain's click on the merge card, or the override |
 | `decisions` | soft | record | a first mate merge, or its own close as done, while another decision on the task is open | the override, or the captain's words on the close; for an answer the captain has not read, also a close carried on by the work the captain's reply under its card started, or, once no card of its is up, its crewmate's finished report (`docs/task-record.md`, "One close as done") |
-| `waits` | soft | record | a close or merge card while a wait on other work stands | the override, or the captain's words on the close |
+| `waits` | soft | record | a close or merge card while a wait on other work stands, and the first mate's own close as done while a gate the captain does not own holds the task | the override, or the captain's words on the close |
 | `parts` | soft | record | a close while the task's planned parts are open | `proceed_with_open`, the override, or the captain's words on the close |
 | `checks` | soft | record | a merge card or merge while the checks failed or are running | Merge anyway on the merge card, or the override |
 | `proof` | soft | record | the first mate's own close as done while its crewmate has not reported, its own pull request is open, or its unmerged work goes nowhere the close names; and the merge card while the live proof at its version is not accepted | the override, or the captain's words on the close |

@@ -1433,43 +1433,41 @@ export class TaskGraph {
 
   /**
    * The blocks rule at close time: a task that waits on another does not
-   * close until that work has closed (INF-3167): what `file_followup`'s
-   * `blocks_me` promises ("your task cannot land until this one closes"), and
-   * what every other recorded wait means too, since a wait on part of a
-   * task's work is reshaped into its own task rather than held as a wait
-   * that holds nothing. Returns the refusal naming the blockers and the
-   * ways out: the blocker's close (its merge, or `settle_task` done, why
-   * `answered`, when it is a step whose report was all the waiter needed), dropping
-   * work that is not wanted, removing a wait that names the wrong task,
-   * or the captain's override.
+   * close until that work has closed (INF-3167). The refusal names the ways
+   * that need no one first (INF-15889's plan), and the caller adds the
+   * captain's override. A wait on `carrierId`, the task a carried-on close
+   * hands the work to, holds nothing.
    */
-  blockerRefusal(id: string): SettleRefusal | undefined {
+  blockerRefusal(id: string, options: { carrierId?: string } = {}): SettleRefusal | undefined {
     // The captain's override passes a wait on live work (`waits`).
-    const holding = this.holdingClose(id);
+    const holding = this.holdingClose(id).filter((blocker) => blocker.id !== options.carrierId);
     if (holding.length === 0) return undefined;
     const task = settleRef(this.writer.store.get(id), id);
     const blockers = holding.map((blocker) => settleRef(blocker, blocker.id));
     const names = blockers.map(refName).join(", ");
     const one = holding.length === 1;
     const them = one ? "it" : "them";
-    // No `proceed_with_open`: the wait ends when the other task closes. The
-    // ways close a step whose report was all the waiter needed, or remove a
-    // wait that names the wrong task; a merge or a drop of the blocker is
-    // its own settle, and the captain's override passes the hold.
-    const ways: SettleWay[] = [];
-    for (const blocker of blockers) {
-      ways.push({
+    // No `proceed_with_open`: the wait ends when the other task closes.
+    // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+    const ways: SettleWay[] = blockers.flatMap((blocker) => [
+      {
+        label: `Close ${task.key} as carried on by ${blocker.key}`,
+        tool: "settle_task",
+        args: { task_id: task.id, mode: "done", why: "carried_on", carried_by: blocker.id },
+      },
+      {
         label: `Close ${blocker.key} as answered`,
         tool: "settle_task",
         args: { task_id: blocker.id, mode: "done", why: "answered" },
-      });
-      ways.push({
+      },
+      {
         label: `Remove the wait on ${blocker.key}`,
         tool: "link_tasks",
         args: { from: blocker.key, to: task.key, type: "blocks", remove: true },
-      });
-    }
-    const text = `Cannot close ${task.key} while ${one ? "it waits on" : `it waits on ${holding.length} tasks`}: ${names}. The wait ends when ${one ? "that task closes" : "they close"}: merge ${them}, close ${one ? "it" : "one"} with ${seatTool("settle_task")} done, why answered, when it is a step whose report was all ${task.key} needed, or drop ${them} if the work is not wanted; remove ${one ? "the" : "a"} wait with ${seatTool("link_tasks")} remove only when it names the wrong task.`;
+      },
+    ]);
+    // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+    const text = `Cannot close ${task.key} while ${one ? "it waits on" : `it waits on ${holding.length} tasks`}: ${names}. Leaving it waiting needs no one: the link already holds ${task.key} until ${one ? "that task closes" : "they close"}. When ${one ? "that task" : "one of them"} does ${task.key}'s work itself, close ${task.key} with ${seatTool("settle_task")} done, why carried_on, carried_by ${one ? blockers[0]?.key : "that task"}. The wait also ends when ${one ? "that task closes" : "they close"}: merge ${them}, close ${one ? "it" : "one"} with ${seatTool("settle_task")} done, why answered, when it is a step whose report was all ${task.key} needed, or drop ${them} if the work is not wanted; remove ${one ? "the" : "a"} wait with ${seatTool("link_tasks")} remove only when it names the wrong task.`;
     return { refused: "waits-on", task, tasks: blockers, ways, text };
   }
 

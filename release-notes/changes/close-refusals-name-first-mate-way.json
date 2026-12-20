@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "close-refusals-name-first-mate-way",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate settles more waiting work without asking you",
+      "body": "Your first mate can now close a task that started on an earlier part's approved version once its own work is done. Before, it counted that earlier part's commits as the task's own and kept the task open. When work waits on an allowance, a set time, an app update or a running job, your first mate is now told who ends that wait, not that it waits on your decision. When a task waits on another task, your first mate is told to leave it waiting on that link, or to close it as carried on by that task, before it would discard it or ask you.",
+      "noPicture": "No screen changes: fewer questions about waiting work reach you.",
+      "noDocsSite": "The docs site does not describe how your first mate closes or drops tasks; this fix changes what it is told, not anything you do.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

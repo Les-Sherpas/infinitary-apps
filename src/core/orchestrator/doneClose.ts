@@ -14,7 +14,8 @@ import { carriedOnClose, TaskService } from "../tasks/taskService";
 import { holdsUnmergedWork, type UnmergedWork } from "../workspace/unmergedWork";
 import { cardEmitter } from "./cardEmit";
 import type { DeclaredCloses } from "./declaredCloses";
-import { reviewOwnWork } from "./reviewCopy";
+import { gateOwnerWords } from "./gateOwner";
+import { ownWork } from "./reviewCopy";
 import type { SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
 import { describeStatus, type SettleService } from "./settleService";
@@ -257,8 +258,9 @@ export class DoneClose {
 
   /**
    * The soft hold the record places on the first mate's own close, before
-   * the delivery is read: an open decision, an open part, a wait, or a
-   * crewmate that has not reported. Each passes on the captain's recorded
+   * the delivery is read: an open decision, an open part, a wait on another
+   * task or on a gate the captain does not own, or a crewmate that has not
+   * reported. Each passes on the captain's recorded
    * override that names it. A refusal with ways out carries them.
    */
   private heldOnRecord(
@@ -288,11 +290,20 @@ export class DoneClose {
       const text = `${parts.text} ${seatWords(softHoldWords("parts", "firstmate"))}`;
       return { ok: false, text, refusal: { ...parts, text } };
     }
-    const waits = passes("waits") ? undefined : this.host.tasks.graph.blockerRefusal(record.id);
+    const waits = passes("waits")
+      ? undefined
+      : this.host.tasks.graph.blockerRefusal(record.id, {
+          carrierId: why === "carried_on" ? carrier?.id : undefined,
+        });
     if (waits) {
       const text = `${waits.text} ${seatWords(softHoldWords("waits", "firstmate"))}`;
       return { ok: false, text, refusal: { ...waits, text } };
     }
+    // A gate the captain does not own is a wait with an owner of its own
+    // (`gateOwnerWords`), never a decision of theirs.
+    const gate = passes("waits") ? undefined : gateOwnerWords(record);
+    if (gate?.owner === "other")
+      return { ok: false, text: `${gate.text} ${seatWords(softHoldWords("waits", "firstmate"))}` };
     const unreported = passes("proof") ? undefined : this.unreported(record, why, dropping);
     if (unreported)
       return { ok: false, text: `${unreported} ${seatWords(softHoldWords("proof", "firstmate"))}` };
@@ -301,7 +312,7 @@ export class DoneClose {
 
   /**
    * The open decision that holds the first mate's own close: a card on the
-   * task that still asks the captain something, a wait on him, or an answer
+   * task that still asks the captain something, a wait he owns, or an answer
    * he asked for and has not read - its crewmate's card is still up, or he
    * has neither chosen on it nor seen it finished nor had it handed on.
    * An answer carried on by the task the captain's own reply under its
@@ -312,8 +323,8 @@ export class DoneClose {
     const cards = this.host.cards.snapshot().filter((card) => card.taskId === record.id);
     const asking = cards.find((card) => card.actions.length > 0);
     if (asking) return `its card "${asking.title}" still asks the captain.`;
-    if (record.gate || record.delivery?.captainWait)
-      return "it still waits on the captain's decision.";
+    const gate = gateOwnerWords(record);
+    if (gate?.owner === "captain") return gate.text;
     if (this.host.deliverableOf(record) !== "answer") return undefined;
     const startedFromItsCard =
       carrier !== undefined &&
@@ -489,7 +500,7 @@ export class DoneClose {
                 strict: true,
               }))().catch(() => null);
       read.work = work;
-      read.held = work ? await reviewOwnWork(record, work, this.host.placed) : work;
+      read.held = work ? await ownWork(record, work, this.host.placed) : work;
       // No copy there now (undefined) says nothing: no save, and no reading to call clean.
       if (work === null)
         facts.push({ kind: "work", basis: "unread", text: "Its working copy could not be read" });
@@ -833,6 +844,6 @@ type ReadFacts = {
   merged: { pull: ForgePull } | { commit: string } | undefined;
   /** Its working copy, which the close saves; null when it could not be read, undefined when it has none. */
   work: UnmergedWork | null | undefined;
-  /** What of `work` is its own, which the proof hold reads: a review's leaves out its builder's version. */
+  /** What of `work` is its own, which the proof hold reads: it leaves out the version it started on (`ownWork`). */
   held: UnmergedWork | null | undefined;
 };

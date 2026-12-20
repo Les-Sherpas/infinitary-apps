@@ -1520,11 +1520,17 @@ describe("the task graph (task-system P2)", () => {
         tasks: [{ key: "NIA-3", title: "Unblock" }],
       });
       expect(waitsOn?.text).toBe(
-        'Cannot close NIA-1 while it waits on: NIA-3 "Unblock". The wait ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all NIA-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task.',
+        'Cannot close NIA-1 while it waits on: NIA-3 "Unblock". Leaving it waiting needs no one: the link already holds NIA-1 until that task closes. When that task does NIA-1\'s work itself, close NIA-1 with settle_task done, why carried_on, carried_by NIA-3. The wait also ends when that task closes: merge it, close it with settle_task done, why answered, when it is a step whose report was all NIA-1 needed, or drop it if the work is not wanted; remove the wait with link_tasks remove only when it names the wrong task.',
       );
-      // No proceed override on a wait: the ways close an answered step or
-      // remove a wait that names the wrong task (INF-3167).
+      // No proceed override on a wait (INF-3167): the ways close the origin
+      // carried on by its blocker, close an answered step or remove a wait
+      // that names the wrong task.
       expect(waitsOn?.ways).toEqual([
+        {
+          label: "Close NIA-1 as carried on by NIA-3",
+          tool: "settle_task",
+          args: { task_id: "origin", mode: "done", why: "carried_on", carried_by: blocking.id },
+        },
         {
           label: "Close NIA-3 as answered",
           tool: "settle_task",

@@ -12,7 +12,7 @@ import { DeviceOutOfReachError } from "../connection/connection";
 import { ComputerBehindError } from "../connection/contractChanges";
 import type { TaskRecord } from "../storage/taskRecords";
 import { holdsUnmergedWork } from "../workspace/unmergedWork";
-import { reviewOwnWork } from "./reviewCopy";
+import { ownWork } from "./reviewCopy";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
 import { closeGateRefusal, unlandedWorkRefusal, unreadableWorkRefusal } from "./settleRefusals";
@@ -140,7 +140,7 @@ export class TaskDrop {
           const refusal = unreadableWorkRefusal(record);
           return { ok: false, text: refusal.text, refusal };
         }
-        const held = work ? await reviewOwnWork(record, work, this.host.placed) : work;
+        const held = work ? await ownWork(record, work, this.host.placed) : work;
         if (held && holdsUnmergedWork(held)) {
           const refusal = unlandedWorkRefusal(this.host, record, held);
           return { ok: false, text: refusal.text, refusal };
