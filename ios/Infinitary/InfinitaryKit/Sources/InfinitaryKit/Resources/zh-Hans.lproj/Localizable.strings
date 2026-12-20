@@ -1018,7 +1018,7 @@
 "cardRequiredActionCrewBrowser" = "在船员的浏览器中完成";
 "cardRequiredActionMergedApart" = "%3$@ 合并到了 %1$@，其余工作合并到了 %2$@，因此不会有一个标签包含全部工作。";
 "cardRequiredActionNothingMerged" = "%1$@ 未合并就已关闭，因此不会有标签包含它的工作。";
-"cardRequiredActionSshOpen" = "此步骤已在 %1$@ 上通过 SSH 运行。";
+"cardRequiredActionSshOpen" = "此步骤正在 %1$@ 上通过 SSH 运行。";
 "cardRequiredActionSshRan" = "命令已在 %1$@ 上通过 SSH 运行，退出状态为 %2$@。";
 "cardRequiredActionSshResult" = "已通过 SSH 运行";
 "cardRequiredActionTagFound" = "标签 %1$@ 已包含此步骤等待的工作。";

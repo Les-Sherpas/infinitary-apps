@@ -1204,7 +1204,7 @@
     <string name="cardRequiredActionCrewBrowser">在船员的浏览器中完成</string>
     <string name="cardRequiredActionMergedApart">%3$s 合并到了 %1$s，其余工作合并到了 %2$s，因此不会有一个标签包含全部工作。</string>
     <string name="cardRequiredActionNothingMerged">%1$s 未合并就已关闭，因此不会有标签包含它的工作。</string>
-    <string name="cardRequiredActionSshOpen">此步骤已在 %1$s 上通过 SSH 运行。</string>
+    <string name="cardRequiredActionSshOpen">此步骤正在 %1$s 上通过 SSH 运行。</string>
     <string name="cardRequiredActionSshRan">命令已在 %1$s 上通过 SSH 运行，退出状态为 %2$s。</string>
     <string name="cardRequiredActionSshResult">已通过 SSH 运行</string>
     <string name="cardRequiredActionTagFound">标签 %1$s 已包含此步骤等待的工作。</string>

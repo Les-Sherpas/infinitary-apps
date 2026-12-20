@@ -221,7 +221,7 @@ The wrapper is one function called on its last line, so the shell has read all o
 It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before asking anything, prints the command and runs exactly that text in the person's login shell only after Return.
 End of input, a closed window or anything typed before Return runs nothing.
 The thread hears that it opened, then how it ended: the exit status and the last 200 lines of output, or why nothing ran; the private folder goes once the result is read.
-Exit 0 completes a step with completion `terminal`, as "Ran in your terminal" (`TaskDeliveries.completeCaptainAction`); a card shown again during the run, by Show the card or once a wait set and cleared during it, comes down with it, as an observed completion's does.
+Exit 0 in a local terminal completes a step with completion `terminal` as “Ran in your terminal” (`TaskDeliveries.completeCaptainAction`); a card shown again during the run, by Show the card or once a wait set and cleared during it, comes down with it, as an observed completion's does.
 Any other outcome offers the step again, as It failed does; a non-zero exit and a folder that was not ready also wake the first mate once with the outcome (the `terminal-step` wake), while the captain's own no, a closed window or typed text, wakes no one.
 A terminal that ends with no word of its own, such as a killed one or a window closed without a hang-up signal, reads as a closed window before Return and as unknown once the command started; the wrapper's process number and a mark it leaves before the command tell the two apart.
 A run whose result can no longer arrive, because the app restarted while it waited, is offered again at the next start with an unknown outcome.
@@ -236,7 +236,8 @@ A wait the first mate puts on the step while its run is out, such as work it nee
 `CardService` presents the first confirmation card and records its presented generation in one transaction.
 Its host button records manual completion of that generation in the closing interaction's transaction.
 A submitted stale or remounted offer refuses confirmation, a step's Decline or consequential merging before anything closes.
-The captain's own completion reads “Confirmed by you”, a terminal step's included; only a run's exit 0 reads “Ran in your terminal”.
+The captain's own confirmation reads “Confirmed by you”, even for a terminal step.
+When exit 0 completes a terminal step, the record reads “Ran in your terminal” for a local run and “Ran over SSH” for an SSH run.
 Instructions are inert text; a confirmation runs nothing.
 Not now, the close control, navigation, replies and opening Devices do not complete the action.
 Deferred actions stay under Waiting on you in Tasks, with Show the card on the record.
