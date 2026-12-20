@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "Le faire dans le navigateur de l’équipage";
 "cardRequiredActionMergedApart" = "%3$@ a été fusionnée dans %1$@ et le reste du travail dans %2$@, donc aucun tag ne contiendra tout.";
 "cardRequiredActionNothingMerged" = "%1$@ s'est fermée sans fusion, donc aucun tag ne contiendra son travail.";
+"cardRequiredActionSshOpen" = "Cette étape est déjà en cours via SSH sur %1$@.";
+"cardRequiredActionSshRan" = "La commande a été exécutée via SSH sur %1$@ et s’est terminée avec le code %2$@.";
+"cardRequiredActionSshResult" = "Exécution via SSH";
 "cardRequiredActionTagFound" = "Le tag %1$@ contient le travail qu'attendait cette étape.";
 "cardRequiredActionTerminalClosed" = "Rien ne s’est exécuté : le terminal s’est fermé avant que vous appuyiez sur Retour.";
 "cardRequiredActionTerminalCompletes" = "L’étape est terminée quand la commande se termine avec le statut 0, ou quand vous choisissez Je l’ai exécutée moi-même.";

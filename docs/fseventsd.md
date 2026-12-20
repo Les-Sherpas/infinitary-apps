@@ -17,6 +17,7 @@ Choose Restart file change service on the affected Mac to open the macOS adminis
 That local prompt belongs to macOS; Infinitary receives no password from it.
 If that Mac runs the first mate, Restart file change service in a paired computer's window reviews the same one-time command over SSH (`docs/required-actions.md`, "Running from another computer").
 The current incident must still name that Mac and process; the first mate records the pending restart before allowing the command and waits for a replacement reading afterwards.
+During the SSH run the card in every window says Running over SSH instead of asking for approval in a macOS prompt.
 The SSH choice does not install the separate automatic restart job.
 Restart from Terminal on the card still gives the manual command for the affected Mac.
 All paths check the daemon’s identity and footprint, save a ten-second diagnostic, then recheck identity and ensure the footprint still exceeds 1 GB before signaling it.

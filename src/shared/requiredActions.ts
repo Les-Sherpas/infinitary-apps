@@ -185,6 +185,14 @@ export const requiredActionRevisionInputSchema = z.object({
 });
 export type RequiredActionRevisionInput = z.infer<typeof requiredActionRevisionInputSchema>;
 
+/** An absent route is a local run, including receipts saved before SSH reviews. */
+const stepReceipt = z.object({
+  runId: z.string(),
+  computer: z.string(),
+  ssh: z.literal(true).optional(),
+});
+export type StepReceipt = z.infer<typeof stepReceipt>;
+
 export const captainActionSchema = z.object({
   requirements: z.array(
     z.object({
@@ -215,12 +223,12 @@ export const captainActionSchema = z.object({
    */
   tag: z.object({ name: z.string(), inputs: z.string() }).optional(),
   /** A terminal step the captain ran: which run exited 0, and on which computer. */
-  ran: z.object({ runId: z.string(), computer: z.string() }).optional(),
+  ran: stepReceipt.optional(),
   /**
-   * A Run in Terminal whose result the home still waits for. One left at a
+   * A local or SSH run whose result the home still waits for. One left at a
    * start can no longer arrive, so that start offers the step again.
    */
-  opened: z.object({ runId: z.string(), computer: z.string() }).optional(),
+  opened: stepReceipt.optional(),
 });
 export type CaptainAction = z.infer<typeof captainActionSchema>;
 export type RequiredActionOffer = {
@@ -235,8 +243,9 @@ export type RequiredActionOffer = {
 export function captainActionResult(action: CaptainAction): string {
   return action.state === "confirmed"
     ? action.ran
-      ? // i18n-exempt: the task record's result line, as the other states' are
-        "Ran in your terminal"
+      ? action.ran.ssh
+        ? m.cardRequiredActionSshResult()
+        : "Ran in your terminal" // i18n-exempt: the existing task record wording
       : "Confirmed by you"
     : action.state === "checked"
       ? "Checked by your first mate"

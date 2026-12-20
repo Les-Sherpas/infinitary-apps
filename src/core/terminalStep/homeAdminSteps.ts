@@ -96,6 +96,15 @@ export class HomeAdminSteps {
       if (run.kind === "updates") await this.options.updateChecker.readPasswordFree?.();
       return { kind: "finished" };
     }
+    // An owner unable to verify an offer has not granted anything. A lost
+    // reply, in contrast, leaves the window unable to confirm the outcome.
+    return this.offer(request, view).catch(() => changed);
+  }
+
+  private async offer(
+    request: Exclude<AdminRequest, { kind: "finish" }>,
+    view: string,
+  ): Promise<AdminAnswer> {
     const { host, standIns } = this.options;
     const platform = host.app.platform;
     if (platform !== "darwin" && platform !== "linux" && platform !== "win32") return changed;

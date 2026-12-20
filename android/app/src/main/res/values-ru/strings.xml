@@ -1387,6 +1387,9 @@
     <string name="cardRequiredActionCrewBrowser">Сделать в браузере экипажа</string>
     <string name="cardRequiredActionMergedApart">Задача «%3$s» слита в %1$s, а остальная работа — в %2$s, поэтому ни один тег не будет содержать её целиком.</string>
     <string name="cardRequiredActionNothingMerged">Задача «%1$s» закрыта без слияния, поэтому её работа не войдёт ни в один тег.</string>
+    <string name="cardRequiredActionSshOpen">Этот шаг уже выполняется по SSH на компьютере %1$s.</string>
+    <string name="cardRequiredActionSshRan">Команда выполнена по SSH на компьютере %1$s и завершилась с кодом %2$s.</string>
+    <string name="cardRequiredActionSshResult">Выполнено по SSH</string>
     <string name="cardRequiredActionTagFound">Тег %1$s содержит работу, которой ждал этот шаг.</string>
     <string name="cardRequiredActionTerminalClosed">Ничего не выполнено: терминал закрылся до того, как вы нажали Return.</string>
     <string name="cardRequiredActionTerminalCompletes">Шаг выполнен, когда команда завершится с кодом 0 или когда вы выберете «Команда выполнена вручную».</string>

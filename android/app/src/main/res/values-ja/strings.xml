@@ -1204,6 +1204,9 @@
     <string name="cardRequiredActionCrewBrowser">乗組員のブラウザーで行う</string>
     <string name="cardRequiredActionMergedApart">%3$s は %1$s に、残りの作業は %2$s にマージされたため、すべてを含むタグはできません。</string>
     <string name="cardRequiredActionNothingMerged">%1$s はマージされずに閉じたため、その作業を含むタグはできません。</string>
+    <string name="cardRequiredActionSshOpen">この手順はすでに %1$s で SSH 経由で実行中です。</string>
+    <string name="cardRequiredActionSshRan">%1$s で SSH 経由で実行し、終了ステータス %2$s で終了しました。</string>
+    <string name="cardRequiredActionSshResult">SSH 経由で実行済み</string>
     <string name="cardRequiredActionTagFound">タグ %1$s に、このステップが待っていた作業が含まれています。</string>
     <string name="cardRequiredActionTerminalClosed">何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。</string>
     <string name="cardRequiredActionTerminalCompletes">コマンドが終了ステータス 0 で終わるか、「自分で実行しました」を選ぶと、このステップは完了します。</string>

@@ -1084,6 +1084,9 @@ public enum PhoneMessages {
     public static func `cardRequiredActionCrewBrowser`() -> String { PhoneWords.format("cardRequiredActionCrewBrowser", []) }
     public static func `cardRequiredActionMergedApart`(`project`: String, `rest`: String, `task`: String) -> String { PhoneWords.format("cardRequiredActionMergedApart", [`project`, `rest`, `task`]) }
     public static func `cardRequiredActionNothingMerged`(`task`: String) -> String { PhoneWords.format("cardRequiredActionNothingMerged", [`task`]) }
+    public static func `cardRequiredActionSshOpen`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionSshOpen", [`computer`]) }
+    public static func `cardRequiredActionSshRan`(`computer`: String, `exit`: String) -> String { PhoneWords.format("cardRequiredActionSshRan", [`computer`, `exit`]) }
+    public static func `cardRequiredActionSshResult`() -> String { PhoneWords.format("cardRequiredActionSshResult", []) }
     public static func `cardRequiredActionTagFound`(`tag`: String) -> String { PhoneWords.format("cardRequiredActionTagFound", [`tag`]) }
     public static func `cardRequiredActionTerminalClosed`() -> String { PhoneWords.format("cardRequiredActionTerminalClosed", []) }
     public static func `cardRequiredActionTerminalCompletes`() -> String { PhoneWords.format("cardRequiredActionTerminalCompletes", []) }
@@ -9898,6 +9901,9 @@ extension PhoneWords {
         "cardRequiredActionCrewBrowser": [],
         "cardRequiredActionMergedApart": ["project", "rest", "task"],
         "cardRequiredActionNothingMerged": ["task"],
+        "cardRequiredActionSshOpen": ["computer"],
+        "cardRequiredActionSshRan": ["computer", "exit"],
+        "cardRequiredActionSshResult": [],
         "cardRequiredActionTagFound": ["tag"],
         "cardRequiredActionTerminalClosed": [],
         "cardRequiredActionTerminalCompletes": [],

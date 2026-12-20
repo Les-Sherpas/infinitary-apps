@@ -1265,6 +1265,9 @@
     <string name="cardRequiredActionCrewBrowser">Im Browser der Crew erledigen</string>
     <string name="cardRequiredActionMergedApart">%3$s wurde in %1$s zusammengeführt und der Rest der Arbeit in %2$s, daher wird kein einzelnes Tag alles enthalten.</string>
     <string name="cardRequiredActionNothingMerged">%1$s wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.</string>
+    <string name="cardRequiredActionSshOpen">Dieser Schritt läuft bereits über SSH auf %1$s.</string>
+    <string name="cardRequiredActionSshRan">Der Befehl lief über SSH auf %1$s und endete mit Status %2$s.</string>
+    <string name="cardRequiredActionSshResult">Über SSH ausgeführt</string>
     <string name="cardRequiredActionTagFound">Das Tag %1$s enthält die Arbeit, auf die dieser Schritt gewartet hat.</string>
     <string name="cardRequiredActionTerminalClosed">Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.</string>
     <string name="cardRequiredActionTerminalCompletes">Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet oder wenn du „Ich habe ihn selbst ausgeführt“ wählst.</string>

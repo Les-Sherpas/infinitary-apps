@@ -1204,6 +1204,9 @@
     <string name="cardRequiredActionCrewBrowser">Làm trong trình duyệt của thủy thủ đoàn</string>
     <string name="cardRequiredActionMergedApart">%3$s đã được gộp ở %1$s và phần công việc còn lại ở %2$s, nên sẽ không có tag nào chứa tất cả.</string>
     <string name="cardRequiredActionNothingMerged">%1$s đã đóng mà không được hợp nhất, nên sẽ không có tag nào chứa công việc của nó.</string>
+    <string name="cardRequiredActionSshOpen">Bước này đang chạy qua SSH trên %1$s.</string>
+    <string name="cardRequiredActionSshRan">Lệnh đã chạy qua SSH trên %1$s và kết thúc với mã %2$s.</string>
+    <string name="cardRequiredActionSshResult">Đã chạy qua SSH</string>
     <string name="cardRequiredActionTagFound">Tag %1$s đã chứa công việc mà bước này chờ.</string>
     <string name="cardRequiredActionTerminalClosed">Không có gì chạy: terminal đã đóng trước khi bạn nhấn Return.</string>
     <string name="cardRequiredActionTerminalCompletes">Bước này hoàn tất khi lệnh kết thúc với mã trạng thái 0, hoặc khi bạn chọn Tôi đã tự chạy.</string>

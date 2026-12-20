@@ -32,6 +32,7 @@ import {
   type RequiredActionOffer,
   type RequiredActionText,
   requiredActionSchema,
+  type StepReceipt,
   stepWayBackWords,
 } from "@shared/requiredActions";
 import { shortTaskTitle } from "@shared/taskTitle";
@@ -1070,7 +1071,7 @@ export class TaskDeliveries {
         cardId: `card-fm-required-action-${id}`,
         presentedGeneration: prior?.presentedGeneration ?? 0,
         activatedAt: prior?.activatedAt ?? this.writer.now(),
-        // A re-filing leaves a Run in Terminal still out on the step (`dropTerminalRun`).
+        // A re-filing leaves an outstanding local or SSH run on the step (`dropTerminalRun`).
         ...(prior?.opened ? { opened: prior.opened } : {}),
       };
       this.writer.writeDeliveryRecords(id, { captainAction: state });
@@ -1444,7 +1445,7 @@ export class TaskDeliveries {
     id: string,
     generation: number,
     mode: "confirmed" | "checked" | "ran",
-    ran?: { runId: string; computer: string },
+    ran?: StepReceipt,
   ): boolean {
     return this.writer.write(() => {
       const action = this.tasks.get(id)?.delivery?.captainAction;

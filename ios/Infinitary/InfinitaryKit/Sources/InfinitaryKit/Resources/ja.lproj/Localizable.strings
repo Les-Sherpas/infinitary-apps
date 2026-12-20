@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "乗組員のブラウザーで行う";
 "cardRequiredActionMergedApart" = "%3$@ は %1$@ に、残りの作業は %2$@ にマージされたため、すべてを含むタグはできません。";
 "cardRequiredActionNothingMerged" = "%1$@ はマージされずに閉じたため、その作業を含むタグはできません。";
+"cardRequiredActionSshOpen" = "この手順はすでに %1$@ で SSH 経由で実行中です。";
+"cardRequiredActionSshRan" = "%1$@ で SSH 経由で実行し、終了ステータス %2$@ で終了しました。";
+"cardRequiredActionSshResult" = "SSH 経由で実行済み";
 "cardRequiredActionTagFound" = "タグ %1$@ に、このステップが待っていた作業が含まれています。";
 "cardRequiredActionTerminalClosed" = "何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。";
 "cardRequiredActionTerminalCompletes" = "コマンドが終了ステータス 0 で終わるか、「自分で実行しました」を選ぶと、このステップは完了します。";

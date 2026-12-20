@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "Zrób to w przeglądarce załogi";
 "cardRequiredActionMergedApart" = "Zadanie %3$@ scalono w %1$@, a resztę pracy w %2$@, więc żaden pojedynczy tag nie obejmie całości.";
 "cardRequiredActionNothingMerged" = "Zadanie %1$@ zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.";
+"cardRequiredActionSshOpen" = "Ten krok jest już wykonywany przez SSH na komputerze %1$@.";
+"cardRequiredActionSshRan" = "Polecenie wykonane przez SSH na komputerze %1$@ zakończyło się kodem %2$@.";
+"cardRequiredActionSshResult" = "Wykonano przez SSH";
 "cardRequiredActionTagFound" = "Tag %1$@ obejmuje pracę, na którą czekał ten krok.";
 "cardRequiredActionTerminalClosed" = "Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.";
 "cardRequiredActionTerminalCompletes" = "Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0 albo gdy wybierzesz „Polecenie uruchomione samodzielnie”.";

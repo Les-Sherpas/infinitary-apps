@@ -1326,6 +1326,9 @@
     <string name="cardRequiredActionCrewBrowser">Hacerlo en el navegador de la tripulación</string>
     <string name="cardRequiredActionMergedApart">%3$s se fusionó en %1$s y el resto del trabajo en %2$s, así que ningún tag contendrá todo.</string>
     <string name="cardRequiredActionNothingMerged">%1$s se cerró sin fusionarse, así que ningún tag contendrá su trabajo.</string>
+    <string name="cardRequiredActionSshOpen">Este paso ya se está ejecutando por SSH en %1$s.</string>
+    <string name="cardRequiredActionSshRan">El comando se ejecutó por SSH en %1$s y terminó con el código %2$s.</string>
+    <string name="cardRequiredActionSshResult">Ejecutado por SSH</string>
     <string name="cardRequiredActionTagFound">El tag %1$s contiene el trabajo que esperaba este paso.</string>
     <string name="cardRequiredActionTerminalClosed">No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.</string>
     <string name="cardRequiredActionTerminalCompletes">El paso se completa cuando el comando termina con estado 0, o cuando eliges Lo ejecuté por mi cuenta.</string>

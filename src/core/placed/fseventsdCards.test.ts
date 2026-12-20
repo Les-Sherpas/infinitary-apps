@@ -51,9 +51,13 @@ describe("file change service restart card", () => {
   // docs/fseventsd.md: the SSH choice is for the current home process only.
   it("binds a one-time remote restart to the measured home process and retires it on replacement", () => {
     const offers: string[] = [];
+    const bodies = new Map<string, string>();
     const pending: (string | undefined)[] = [];
     const cards = new FseventsdCards({
-      raise: (card) => offers.push(card.id),
+      raise: (card) => {
+        offers.push(card.id);
+        bodies.set(card.id, card.body);
+      },
       chosen: () => undefined,
       inFrontOf: () => false,
       keepPending: (_computer, id) => pending.push(id),
@@ -75,10 +79,12 @@ describe("file change service restart card", () => {
     expect(restart?.command).toBe(`/usr/bin/sudo ${fseventsdRestartCommand(before)}`);
     const finish = restart!.start();
     expect(pending).toEqual([id]);
-    expect(() => cards.remote(id)).toThrow();
+    expect(bodies.get(id)).toContain("Running over SSH");
+    expect(bodies.get(id)).not.toMatch(/macOS prompt|macOS asks/);
+    expect(cards.remote(id)).toBeUndefined();
     finish(0);
     observe(after);
-    expect(() => cards.remote(id)).toThrow();
+    expect(cards.remote(id)).toBeUndefined();
     expect(pending.at(-1)).toBeUndefined();
   });
 

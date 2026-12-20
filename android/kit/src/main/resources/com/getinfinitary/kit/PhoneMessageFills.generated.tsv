@@ -1078,6 +1078,9 @@ cardReplyHint
 cardRequiredActionCrewBrowser		
 cardRequiredActionMergedApart	project,rest,task	
 cardRequiredActionNothingMerged	task	
+cardRequiredActionSshOpen	computer	
+cardRequiredActionSshRan	computer,exit	
+cardRequiredActionSshResult		
 cardRequiredActionTagFound	tag	
 cardRequiredActionTerminalClosed		
 cardRequiredActionTerminalCompletes		

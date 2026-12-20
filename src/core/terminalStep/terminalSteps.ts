@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { AdminSource } from "@shared/adminStep";
 import * as m from "@shared/i18n/messages.generated";
-import type { CaptainAction } from "@shared/requiredActions";
+import type { CaptainAction, StepReceipt } from "@shared/requiredActions";
 import {
   TERMINAL_HOME_ID,
   type TerminalStepPress,
@@ -28,9 +28,9 @@ export type TerminalStepsHost = {
     id: string,
   ) => { key: string; status: string; action: CaptainAction | undefined } | undefined;
   ready: (id: string) => boolean;
-  complete: (id: string, generation: number, ran: { runId: string; computer: string }) => boolean;
+  complete: (id: string, generation: number, ran: StepReceipt) => boolean;
   /** Keeps the run still out on the step, or drops it once heard (`CaptainAction.opened`). */
-  opened: (id: string, run: { runId: string; computer: string } | undefined) => void;
+  opened: (id: string, run: StepReceipt | undefined) => void;
   /** Offers the step's card again, as It failed does. */
   offerAgain: (id: string) => void;
   /** A host line in the card's thread. */
@@ -54,8 +54,8 @@ export type TerminalStepsHost = {
 export class TerminalSteps {
   /** The computer each pressed step opens on, from its click's check to its start. */
   private readonly chosen = new Map<string, string>();
-  /** Steps open in a terminal now, by task, with the computer. */
-  private readonly running = new Map<string, string>();
+  /** A local terminal and a paired window cannot claim the same step. */
+  private readonly running = new Map<string, StepReceipt>();
 
   constructor(private readonly host: TerminalStepsHost) {}
 
@@ -78,7 +78,7 @@ export class TerminalSteps {
    * Refuses a press before its card closes: `changed` for a press that is not
    * the step the card shows now, or the words to show for a window in front
    * of none of its computers (naming where to press), a computer that cannot
-   * open it, or a step already open in a terminal.
+   * open it, or a step already running locally or over SSH.
    */
   check(arg: string | undefined, cardTaskId: string | undefined): TerminalStepRefusal | undefined {
     const press = this.press(arg);
@@ -100,7 +100,9 @@ export class TerminalSteps {
     if (open)
       return {
         refused: "words",
-        words: m.cardRequiredActionTerminalOpen({ computer: this.name(open) }),
+        words: (open.ssh ? m.cardRequiredActionSshOpen : m.cardRequiredActionTerminalOpen)({
+          computer: this.name(open.computer),
+        }),
       };
     const here = terminal.on.find((id) => this.host.inFrontOf(id));
     if (!here)
@@ -141,8 +143,9 @@ export class TerminalSteps {
     return {
       terminal,
       start: (runId: string) => {
-        this.running.set(task, TERMINAL_HOME_ID);
-        this.host.opened(task, { runId, computer: TERMINAL_HOME_ID });
+        const receipt = { runId, computer: TERMINAL_HOME_ID, ssh: true } as const;
+        this.running.set(task, receipt);
+        this.host.opened(task, receipt);
         return (exit: number | null) => {
           this.running.delete(task);
           const current = this.host.task(task)?.action;
@@ -154,8 +157,8 @@ export class TerminalSteps {
           this.heard(
             task,
             action,
-            { runId, generation },
-            TERMINAL_HOME_ID,
+            generation,
+            receipt,
             exit === null ? { status: "unknown" } : { status: "ran", exit, output: "" },
           );
         };
@@ -184,8 +187,9 @@ export class TerminalSteps {
       ...(terminal.version ? { version: terminal.version } : {}),
     };
     const computer = this.name(computerId);
-    this.running.set(press.task, computerId);
-    this.host.opened(press.task, { runId: run.runId, computer: computerId });
+    const receipt = { runId: run.runId, computer: computerId };
+    this.running.set(press.task, receipt);
+    this.host.opened(press.task, receipt);
     this.host.say(action.cardId, m.cardRequiredActionTerminalOpened({ computer }));
     let result: TerminalStepResult;
     try {
@@ -195,7 +199,7 @@ export class TerminalSteps {
     } finally {
       this.running.delete(press.task);
     }
-    this.heard(press.task, action, run, computerId, result);
+    this.heard(press.task, action, run.generation, receipt, result);
   }
 
   /**
@@ -205,21 +209,18 @@ export class TerminalSteps {
   lost(taskId: string): void {
     const action = this.host.task(taskId)?.action;
     if (!action?.opened) return;
-    const { runId, computer } = action.opened;
-    this.heard(taskId, action, { runId, generation: action.generation }, computer, {
-      status: "unknown",
-    });
+    this.heard(taskId, action, action.generation, action.opened, { status: "unknown" });
   }
 
   private heard(
     taskId: string,
     action: CaptainAction,
-    run: Pick<TerminalStepRun, "runId" | "generation">,
-    computerId: string,
+    generation: number,
+    run: StepReceipt,
     result: TerminalStepResult,
   ): void {
     this.host.opened(taskId, undefined);
-    const computer = this.name(computerId);
+    const computer = this.name(run.computer);
     const say = (text: string) => this.host.say(action.cardId, text);
     const completes = action.requirements.every(
       (entry) => entry.action.completion.kind === "terminal",
@@ -230,18 +231,21 @@ export class TerminalSteps {
     const state = this.host.task(taskId)?.action?.state;
     const finished = state === "confirmed" || state === "checked";
     if (result.status === "ran") {
-      const line = m.cardRequiredActionTerminalRan({ computer, exit: String(result.exit) });
+      const line = (run.ssh ? m.cardRequiredActionSshRan : m.cardRequiredActionTerminalRan)({
+        computer,
+        exit: String(result.exit),
+      });
       say(result.output ? `${line}\n\n${result.output}` : line);
       if (finished) return;
-      if (
-        result.exit === 0 &&
-        completes &&
-        this.host.complete(taskId, run.generation, { runId: run.runId, computer: computerId })
-      )
-        return;
+      if (result.exit === 0 && completes && this.host.complete(taskId, generation, run)) return;
       this.host.offerAgain(taskId);
       if (result.exit !== 0)
-        this.tellFailed(taskId, action, computer, { exit: result.exit, output: result.output });
+        this.tellFailed(
+          taskId,
+          action,
+          computer,
+          run.ssh ? { exit: result.exit, ssh: true } : { exit: result.exit, output: result.output },
+        );
       return;
     }
     if (result.status === "not-run") {
@@ -277,7 +281,10 @@ export class TerminalSteps {
     taskId: string,
     action: CaptainAction,
     computer: string,
-    outcome: { exit: number; output: string } | { refused: string; head?: string },
+    outcome:
+      | { exit: number; ssh: true }
+      | { exit: number; output: string }
+      | { refused: string; head?: string },
   ): void {
     const task = this.host.task(taskId);
     this.host.tell({

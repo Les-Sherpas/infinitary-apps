@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "Do it in the crew's browser";
 "cardRequiredActionMergedApart" = "%3$@ merged in %1$@ and the rest of the work in %2$@, so no one tag will hold all of it.";
 "cardRequiredActionNothingMerged" = "%1$@ closed without merging, so no tag will hold its work.";
+"cardRequiredActionSshOpen" = "This step is already running over SSH on %1$@.";
+"cardRequiredActionSshRan" = "It ran over SSH on %1$@ and exited with status %2$@.";
+"cardRequiredActionSshResult" = "Ran over SSH";
 "cardRequiredActionTagFound" = "%1$@ holds the work this step waited for.";
 "cardRequiredActionTerminalClosed" = "Nothing ran: the terminal closed before you pressed Return.";
 "cardRequiredActionTerminalCompletes" = "The step completes when the command exits with status 0, or when you choose I ran it myself.";

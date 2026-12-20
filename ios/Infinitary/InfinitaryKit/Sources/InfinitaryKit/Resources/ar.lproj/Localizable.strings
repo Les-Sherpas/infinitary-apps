@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "نفّذها في متصفح الطاقم";
 "cardRequiredActionMergedApart" = "دُمجت %3$@ في %1$@ ودُمج باقي العمل في %2$@، لذا لن يتضمن وسم واحد العمل كله.";
 "cardRequiredActionNothingMerged" = "أُغلقت %1$@ دون دمج، لذا لن يتضمن أي وسم عملها.";
+"cardRequiredActionSshOpen" = "تُنفَّذ هذه الخطوة بالفعل عبر SSH على %1$@.";
+"cardRequiredActionSshRan" = "نُفِّذ الأمر عبر SSH على %1$@ وانتهى بالحالة %2$@.";
+"cardRequiredActionSshResult" = "نُفِّذ عبر SSH";
 "cardRequiredActionTagFound" = "يتضمن الوسم %1$@ العمل الذي انتظرته هذه الخطوة.";
 "cardRequiredActionTerminalClosed" = "لم يعمل شيء: أُغلقت الطرفية قبل أن تضغط Return.";
 "cardRequiredActionTerminalCompletes" = "تكتمل الخطوة عندما ينتهي الأمر بالحالة 0، أو عندما تختار ‏«شغّلته بنفسي».";

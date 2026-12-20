@@ -1387,6 +1387,9 @@
     <string name="cardRequiredActionCrewBrowser">Zrób to w przeglądarce załogi</string>
     <string name="cardRequiredActionMergedApart">Zadanie %3$s scalono w %1$s, a resztę pracy w %2$s, więc żaden pojedynczy tag nie obejmie całości.</string>
     <string name="cardRequiredActionNothingMerged">Zadanie %1$s zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.</string>
+    <string name="cardRequiredActionSshOpen">Ten krok jest już wykonywany przez SSH na komputerze %1$s.</string>
+    <string name="cardRequiredActionSshRan">Polecenie wykonane przez SSH na komputerze %1$s zakończyło się kodem %2$s.</string>
+    <string name="cardRequiredActionSshResult">Wykonano przez SSH</string>
     <string name="cardRequiredActionTagFound">Tag %1$s obejmuje pracę, na którą czekał ten krok.</string>
     <string name="cardRequiredActionTerminalClosed">Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.</string>
     <string name="cardRequiredActionTerminalCompletes">Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0 albo gdy wybierzesz „Polecenie uruchomione samodzielnie”.</string>

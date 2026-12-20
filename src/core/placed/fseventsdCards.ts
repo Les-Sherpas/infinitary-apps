@@ -28,6 +28,7 @@ type Incident = {
   deadline?: number;
   /** The captain chose to turn the automatic restart on with this restart. */
   automatic?: boolean;
+  ssh?: boolean;
 };
 
 /** A day: an automatic restart older than this when first seen is history, not news. */
@@ -217,7 +218,7 @@ export class FseventsdCards {
     }
   }
 
-  private current(id: string | undefined, automatic = false): Incident {
+  private current(id: string | undefined, automatic = false): Incident | undefined {
     const incident = this.lookup(id);
     if (
       this.options.watched?.() === false ||
@@ -227,13 +228,14 @@ export class FseventsdCards {
       incident.state === "unknown" ||
       (automatic && !offersAutomatic(incident))
     )
-      throw new Error(m.fseventsdReadingChanged());
+      return undefined;
     return incident;
   }
 
   /** Refuse before the card closes if its button cannot show the prompt where it was pressed. */
   check(id: string | undefined, automatic = false): void {
     const incident = this.current(id, automatic);
+    if (!incident) throw new Error(m.fseventsdReadingChanged());
     if (!this.options.inFrontOf(incident.computerId))
       throw new Error(
         automatic
@@ -256,11 +258,11 @@ export class FseventsdCards {
   /** SSH runs only the one-time restart, never the separate automatic-restart opt-in. */
   remote(id: string) {
     const incident = this.current(id);
-    if (incident.computerId !== null || this.options.chosen(id) === "later") return undefined;
+    if (incident?.computerId !== null || this.options.chosen(id) === "later") return undefined;
     return {
       command: restartLine(incident.before),
       start: () => {
-        this.begin(incident, false);
+        this.begin(incident, false, true);
         return (exit: number | null) =>
           this.ended(
             incident,
@@ -276,9 +278,10 @@ export class FseventsdCards {
     };
   }
 
-  private begin(incident: Incident, automatic: boolean): void {
+  private begin(incident: Incident, automatic: boolean, ssh = false): void {
+    incident.ssh = ssh;
     incident.automatic = automatic;
-    // Persist before opening a prompt: a disconnect or relaunch cannot replay consent.
+    // Persist before either run starts: a disconnect or relaunch cannot replay consent.
     this.options.keepPending?.(incident.computerId, incident.id);
     incident.state = "asking";
     incident.deadline = this.now() + 3 * 60_000;
@@ -323,7 +326,9 @@ export class FseventsdCards {
     ];
     const status =
       state === "asking"
-        ? m.fseventsdAsking()
+        ? incident.ssh
+          ? m.devicesAdminBusy()
+          : m.fseventsdAsking()
         : state === "requested"
           ? m.fseventsdChecking()
           : state === "cancelled"
@@ -347,7 +352,8 @@ export class FseventsdCards {
       : offersAuto
         ? `<section class="inf-panel" style="margin-block-start:var(--space-3)"><p><strong>${text(m.fseventsdAutomaticHeading())}</strong></p><p>${text(m.fseventsdAutomaticOffer({ computer: name, size: limit }))}</p></section>`
         : "";
-    const body = `<section class="inf-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="inf-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="inf-muted">${facts.map(text).join(" · ")}</p></section><p>${text(m.fseventsdOffer())}</p>${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
+    const offer = pending && incident.ssh ? "" : `<p>${text(m.fseventsdOffer())}</p>`;
+    const body = `<section class="inf-panel" style="margin-block-end:var(--space-3)"><p><strong><mark class="inf-mono" style="font-size:var(--text-xl)">${text(size)}</mark></strong> ${text(m.fseventsdHeld())}</p><p class="inf-muted">${facts.map(text).join(" · ")}</p></section>${offer}${automatic}${status ? `<p role="status">${text(status)}</p>` : ""}${terminal}`;
     this.options.raise(
       {
         id,

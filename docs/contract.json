@@ -88656,6 +88656,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -88671,6 +88675,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -91129,6 +91137,10 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "ssh": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -91144,6 +91156,10 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "ssh": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -93506,6 +93522,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -93521,6 +93541,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -95859,6 +95883,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -95874,6 +95902,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -103845,6 +103877,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -103860,6 +103896,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -106220,6 +106260,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -106235,6 +106279,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -182288,6 +182336,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -182303,6 +182355,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -184712,6 +184768,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -184727,6 +184787,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [

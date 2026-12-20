@@ -1,4 +1,4 @@
-import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
+import type { CaptainAction, RequiredAction, StepReceipt } from "@shared/requiredActions";
 import { type TerminalComputer, unknownComputersRefusal } from "@shared/terminalStep";
 
 /**
@@ -40,7 +40,7 @@ export function completionAllowed(
   action: CaptainAction,
   generation: number,
   mode: "confirmed" | "checked" | "ran",
-  ran: { runId: string; computer: string } | undefined,
+  ran: StepReceipt | undefined,
 ): boolean {
   const kinds = action.requirements.map((requirement) => requirement.action);
   if (mode === "ran")

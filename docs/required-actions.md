@@ -200,6 +200,8 @@ The first mate checks the presenting card, generation, named computers and waits
 The shell checks the account and any folder, commit and clean worktree before running the displayed command.
 Only the exit status comes back, never SSH output; zero completes a terminal step, while manual completion still needs I ran it myself.
 A lost result never counts as success or starts another run.
+The outstanding and completed receipts mark an SSH run with `ssh: true`; a receipt without that marker is a local terminal run.
+The thread and completion record name SSH, and a nonzero exit tells the first mate that output is not returned, not that the command was silent.
 The one-time Mac file service restart, Linux boot permission and password-free update permission use the same review, each with its own current offer (`docs/fseventsd.md`, `docs/run.md`, `docs/linux-packages.md`).
 
 ### Opening it
@@ -273,7 +275,7 @@ The refusal names what passes: record one of the three waits, after which the ca
 A close while a wait holds goes through and leaves the step waiting as blocked, so the sweep shows the same card once the wait clears.
 The captain's Not now and Decline are never refused.
 
-A wait recorded after Not now ends the deferral, a link as a tag or an event already does (`holdRequiredAction`), so the line below never names a wait that would not bring the card back; a Run in Terminal still out keeps its deferral until its result.
+A wait recorded after Not now ends the deferral, a link as a tag or an event already does (`holdRequiredAction`), so the line below never names a wait that would not bring the card back; an outstanding local or SSH run keeps its deferral until its result.
 After Not now, the step's timeline gets the app's own line saying what brings its card back, or that nothing is set to and Show the card puts it up again (`TaskDeliveries.deferCaptainAction`).
 The task's row says the same beside Waiting on you (`requiredAction.wayBack`, `taskStatusOf`), on the desktop and both phone apps: "Its card comes up once a tag matching … holds its work", "… after …" an event, "… once this work is done: …", or "Put off · nothing is set to bring its card back"; an older home sends no way back and keeps "Waiting for prerequisites".
 The wait clears to the same card: no second step and no automation rule.

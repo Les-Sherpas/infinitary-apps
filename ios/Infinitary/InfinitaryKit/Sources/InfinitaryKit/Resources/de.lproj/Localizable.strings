@@ -1018,6 +1018,9 @@
 "cardRequiredActionCrewBrowser" = "Im Browser der Crew erledigen";
 "cardRequiredActionMergedApart" = "%3$@ wurde in %1$@ zusammengeführt und der Rest der Arbeit in %2$@, daher wird kein einzelnes Tag alles enthalten.";
 "cardRequiredActionNothingMerged" = "%1$@ wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.";
+"cardRequiredActionSshOpen" = "Dieser Schritt läuft bereits über SSH auf %1$@.";
+"cardRequiredActionSshRan" = "Der Befehl lief über SSH auf %1$@ und endete mit Status %2$@.";
+"cardRequiredActionSshResult" = "Über SSH ausgeführt";
 "cardRequiredActionTagFound" = "Das Tag %1$@ enthält die Arbeit, auf die dieser Schritt gewartet hat.";
 "cardRequiredActionTerminalClosed" = "Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.";
 "cardRequiredActionTerminalCompletes" = "Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet oder wenn du „Ich habe ihn selbst ausgeführt“ wählst.";
