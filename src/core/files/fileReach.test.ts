@@ -230,6 +230,38 @@ describe("one computer's files", () => {
     expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
   });
 
+  // The follow-up filed from INF-15884: the work folder keeps its own signed-in sites, and those a
+  // work half takes from a first mate that left, in web-sign-ins/, and an undone take keeps what it
+  // found made again at the app data folder's sign-in places in sign-ins-made-since/ (docs/devices.md).
+  it("refuses the work folder's signed-in sites and what an undone take found made again", async () => {
+    const { userData, reach, stagingDir } = computer();
+    const work = join(userData, "work");
+    mkdirSync(join(work, "web-sign-ins"), { recursive: true });
+    writeFileSync(
+      join(work, "web-sign-ins", "docs.example.com.json"),
+      JSON.stringify({ version: 2, site: "docs.example.com", savedAt: 1, id: "site-1" }),
+    );
+    mkdirSync(join(work, "sign-ins-made-since", "7-gitlab.com"), { recursive: true });
+    writeFileSync(join(work, "sign-ins-made-since", "7-gitlab.com", "sign-in.json"), "{}");
+    writeFileSync(join(work, "work.log"), "a note");
+    for (const name of [
+      "web-sign-ins/docs.example.com.json",
+      "sign-ins-made-since/7-gitlab.com/sign-in.json",
+    ])
+      await expect(
+        reach.answer("inf:files:snapshot", [{ path: join(work, name) }]),
+      ).rejects.toThrow(
+        "holds the app's own sign-ins or keys, which the files command never copies.",
+      );
+    expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
+    const listing = await reach.answer("inf:files:list", [{ path: work }]);
+    expect(listing.entries.map(({ name, kind }) => ({ name, kind }))).toEqual([
+      { name: "sign-ins-made-since", kind: "protected" },
+      { name: "web-sign-ins", kind: "protected" },
+      { name: "work.log", kind: "file" },
+    ]);
+  });
+
   it("refuses a sign-in reached by another name for the same file, by its device and inode", async () => {
     const { home, userData, reach, stagingDir } = computer();
     mkdirSync(join(userData, "work"));

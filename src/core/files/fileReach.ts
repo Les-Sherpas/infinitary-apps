@@ -78,13 +78,21 @@ const APP_SECRET_PLACES = [
   DISPLAY_KEY_FILE,
 ];
 
-/** The same inside the folder a computer that runs work keeps (docs/helper.md, "Where it keeps its data"). */
+/**
+ * The same inside the folder a computer that runs work keeps (docs/helper.md,
+ * "Where it keeps its data"). Its signed-in sites are its own and those it
+ * takes from a first mate that left; what an undone take found made again at
+ * the app data folder's sign-in places (`takeSignInsLeftHere`) is named by
+ * step rather than place, so its folder is refused whole.
+ */
 const WORK_SECRET_PLACES = [
   "home.json",
   "accounts",
   "claude-login.json",
   "claude-accounts",
   "forges",
+  "web-sign-ins",
+  "sign-ins-made-since",
   "pi-agent",
   "task-channel",
   DISPLAY_KEY_FILE,
