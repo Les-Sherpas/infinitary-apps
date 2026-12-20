@@ -325,7 +325,7 @@ describe.runIf(process.platform === "darwin")("a Mac configuration profile", () 
   it.each([
     ["holds a date", DATED_PROFILE],
     ["is not a property list", "not a plist"],
-  ])("reads a profile that %s as unreadable", async (_, text) => {
+  ])("reads a profile that %s as unreadable, not policy", async (_, text) => {
     const folder = scratchDir("policy-bad-profile-");
     writeFileSync(join(folder, FILE), text);
     expect(
@@ -338,6 +338,7 @@ describe.runIf(process.platform === "darwin")("a Mac configuration profile", () 
         values: {},
         unknownKeys: [],
         unknownValues: [],
+        problem: "not-policy",
       },
     ]);
   });

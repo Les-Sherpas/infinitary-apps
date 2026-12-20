@@ -276,12 +276,26 @@ export const policyUnknownValueSchema = z.object({
 export type PolicyUnknownValue = z.infer<typeof policyUnknownValueSchema>;
 
 /**
+ * Why a source on the computer is unreadable, so Settings can say what to
+ * look at: `no-answer` when every program asked for it was stopped at its
+ * time limit, `refused` when a program refused or could not start or a file
+ * or folder could not be opened, and `not-policy` when its text is not JSON,
+ * a known key holds a value of the wrong kind or a list is past its caps.
+ */
+export const policySourceProblemSchema = z.enum(["no-answer", "refused", "not-policy"]);
+export type PolicySourceProblem = z.infer<typeof policySourceProblemSchema>;
+
+/**
  * One source that is present. `unreadable` is a source that is there but
  * could not be read whole - not its format, a known key of the wrong type or
  * a list past its caps - and it turns every switch on, empties every allow
  * list and locks the update channel at Stable (the captain's answer
  * "unreadable", fail closed), naming itself
- * so Settings can say which.
+ * so Settings can say which. An unreadable source says why (`problem`), the
+ * first key at fault where there is one (`problemKey`), and since when it
+ * has been unreadable while its computer kept reading it (`unreadableSince`,
+ * ISO time); a source from an older computer says none of them
+ * (`policy-read-reason.md`).
  */
 export type PolicySourceOf<T extends PolicyRules> = {
   kind: PolicySourceKind;
@@ -291,6 +305,9 @@ export type PolicySourceOf<T extends PolicyRules> = {
   values: PolicyValuesOf<T>;
   unknownKeys: string[];
   unknownValues: PolicyUnknownValue[];
+  problem?: PolicySourceProblem;
+  problemKey?: string;
+  unreadableSince?: string;
 };
 
 /**
@@ -339,7 +356,10 @@ export type PolicyAddressProblem = z.infer<typeof policyAddressProblemSchema>;
  * copy is refused. `serial` is the last accepted copy's, which an unreadable address still names, `answeredAt` when the
  * address last answered at all (ISO time), each null before either.
  */
-export type PolicyAddressSourceOf<T extends PolicyRules> = Omit<PolicySourceOf<T>, "kind"> & {
+export type PolicyAddressSourceOf<T extends PolicyRules> = Omit<
+  PolicySourceOf<T>,
+  "kind" | "problem" | "problemKey" | "unreadableSince"
+> & {
   kind: "address";
   serial: number | null;
   answeredAt: string | null;
@@ -424,6 +444,10 @@ export function policySchemasFor<T extends PolicyRules>(rules: T) {
     unknownKeys: z.array(z.string().max(POLICY_KEY_LENGTH_MAX)).max(POLICY_UNKNOWN_KEYS_MAX),
     // An older computer's source lists none.
     unknownValues: z.array(policyUnknownValueSchema).max(POLICY_UNKNOWN_VALUES_MAX).default([]),
+    // An older computer's source says none of these.
+    problem: policySourceProblemSchema.optional(),
+    problemKey: z.string().max(POLICY_KEY_LENGTH_MAX).optional(),
+    unreadableSince: z.string().max(64).optional(),
   }) as unknown as z.ZodType<PolicySourceOf<T>>;
   const addressSchema = z.object({
     kind: z.literal("address"),

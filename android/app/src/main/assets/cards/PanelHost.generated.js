@@ -191888,6 +191888,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.`;
   }
+  function settingsPolicyUnreadableNoAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب الكمبيوتر خلال 10 ثوانٍ عندما طلبها Infinitary.`;
+      case "de":
+        return `Der Computer hat nicht innerhalb von 10 Sekunden geantwortet, als Infinitary sie abfragte.`;
+      case "es":
+        return `El equipo no respondió en 10 segundos cuando Infinitary la pidió.`;
+      case "fr":
+        return `L’ordinateur n’a pas répondu en 10 secondes quand Infinitary l’a demandée.`;
+      case "ja":
+        return `Infinitary が問い合わせたとき、コンピューターは 10 秒以内に応答しませんでした。`;
+      case "ko":
+        return `Infinitary가 요청했을 때 컴퓨터가 10초 안에 응답하지 않았어요.`;
+      case "pl":
+        return `Komputer nie odpowiedział w ciągu 10 sekund, gdy Infinitary o nie poprosił.`;
+      case "pt-BR":
+        return `O computador não respondeu em 10 segundos quando o Infinitary a pediu.`;
+      case "ru":
+        return `Компьютер не ответил за 10 секунд, когда Infinitary запросил политику.`;
+      case "vi":
+        return `Máy tính không trả lời trong 10 giây khi Infinitary hỏi đến nó.`;
+      case "zh-Hans":
+        return `Infinitary 请求读取时，电脑在 10 秒内没有回应。`;
+      case "zh-Hant":
+        return `Infinitary 要求讀取時，電腦在 10 秒內沒有回應。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ ĝáṽé ñö áñšŵéŕ ŵîţĥîñ 10 šéçöñðš ŵĥéñ Îñƒîñîţáŕý ášķéð ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer gave no answer within 10 seconds when Infinitary asked for it.‬`;
+    }
+    return `The computer gave no answer within 10 seconds when Infinitary asked for it.`;
+  }
+  function settingsPolicyUnreadableNotPolicy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليست سياسة يستطيع Infinitary قراءتها.`;
+      case "de":
+        return `Sie ist keine Richtlinie, die Infinitary lesen kann.`;
+      case "es":
+        return `No es una directiva que Infinitary pueda leer.`;
+      case "fr":
+        return `Ce n’est pas une stratégie qu’Infinitary sait lire.`;
+      case "ja":
+        return `Infinitary が読み取れるポリシーではありません。`;
+      case "ko":
+        return `Infinitary가 읽을 수 있는 정책이 아니에요.`;
+      case "pl":
+        return `To nie są zasady, które Infinitary potrafi odczytać.`;
+      case "pt-BR":
+        return `Não é uma política que o Infinitary consiga ler.`;
+      case "ru":
+        return `Это не политика, которую Infinitary может прочитать.`;
+      case "vi":
+        return `Đây không phải là chính sách Infinitary đọc được.`;
+      case "zh-Hans":
+        return `它不是 Infinitary 能读取的策略。`;
+      case "zh-Hant":
+        return `它不是 Infinitary 能讀取的原則。`;
+      case "en-XA":
+        return `[Îţ îš ñöţ á þöļîçý Îñƒîñîţáŕý çáñ ŕéáð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is not a policy Infinitary can read.‬`;
+    }
+    return `It is not a policy Infinitary can read.`;
+  }
+  function settingsPolicyUnreadableNotPolicyKey(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيمتها ${key} ليست قيمة يستطيع Infinitary قراءتها.`;
+      case "de":
+        return `Ihr Wert ${key} ist keiner, den Infinitary lesen kann.`;
+      case "es":
+        return `Su valor ${key} no es uno que Infinitary pueda leer.`;
+      case "fr":
+        return `Sa valeur ${key} n’est pas une valeur qu’Infinitary sait lire.`;
+      case "ja":
+        return `${key} の値が Infinitary の読み取れる値ではありません。`;
+      case "ko":
+        return `${key} 값이 Infinitary가 읽을 수 있는 값이 아니에요.`;
+      case "pl":
+        return `Ich wartość ${key} nie jest taką, którą Infinitary potrafi odczytać.`;
+      case "pt-BR":
+        return `O valor ${key} dela não é um que o Infinitary consiga ler.`;
+      case "ru":
+        return `Её значение ${key} Infinitary прочитать не может.`;
+      case "vi":
+        return `Giá trị ${key} của nó không phải là giá trị Infinitary đọc được.`;
+      case "zh-Hans":
+        return `它的 ${key} 值不是 Infinitary 能读取的值。`;
+      case "zh-Hant":
+        return `它的 ${key} 值不是 Infinitary 能讀取的值。`;
+      case "en-XA":
+        return `[Îţš ${key} ṽáļûé îš ñöţ öñé Îñƒîñîţáŕý çáñ ŕéáð. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its ‬${key}‮ value is not one Infinitary can read.‬`;
+    }
+    return `Its ${key} value is not one Infinitary can read.`;
+  }
+  function settingsPolicyUnreadableRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض الكمبيوتر أن يقرأها Infinitary.`;
+      case "de":
+        return `Der Computer hat Infinitary das Lesen verweigert.`;
+      case "es":
+        return `El equipo no dejó que Infinitary la leyera.`;
+      case "fr":
+        return `L’ordinateur a refusé qu’Infinitary la lise.`;
+      case "ja":
+        return `コンピューターが Infinitary による読み取りを拒否しました。`;
+      case "ko":
+        return `컴퓨터가 Infinitary의 읽기를 거부했어요.`;
+      case "pl":
+        return `Komputer nie pozwolił Infinitary ich odczytać.`;
+      case "pt-BR":
+        return `O computador não deixou o Infinitary lê-la.`;
+      case "ru":
+        return `Компьютер не позволил Infinitary прочитать политику.`;
+      case "vi":
+        return `Máy tính đã từ chối cho Infinitary đọc nó.`;
+      case "zh-Hans":
+        return `电脑拒绝让 Infinitary 读取它。`;
+      case "zh-Hant":
+        return `電腦拒絕讓 Infinitary 讀取它。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ ŕéƒûšéð ţö ļéţ Îñƒîñîţáŕý ŕéáð îţ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer refused to let Infinitary read it.‬`;
+    }
+    return `The computer refused to let Infinitary read it.`;
+  }
+  function settingsPolicyUnreadableSince(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتعذّر قراءتها منذ ${when}.`;
+      case "de":
+        return `Nicht lesbar seit ${when}.`;
+      case "es":
+        return `Ilegible desde ${when}.`;
+      case "fr":
+        return `Illisible depuis ${when}.`;
+      case "ja":
+        return `${when} から読み取れていません。`;
+      case "ko":
+        return `${when}부터 읽지 못했어요.`;
+      case "pl":
+        return `Nieczytelne od ${when}.`;
+      case "pt-BR":
+        return `Ilegível desde ${when}.`;
+      case "ru":
+        return `Не читается с ${when}.`;
+      case "vi":
+        return `Không đọc được từ ${when}.`;
+      case "zh-Hans":
+        return `自 ${when} 起无法读取。`;
+      case "zh-Hant":
+        return `自 ${when} 起無法讀取。`;
+      case "en-XA":
+        return `[Ûñŕéáðáƀļé šîñçé ${when}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Unreadable since ‬${when}‮.‬`;
+    }
+    return `Unreadable since ${when}.`;
+  }
   function settingsPolicyUpdateChannel() {
     switch (currentLanguage()) {
       case "ar":
@@ -263908,6 +264075,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyUnknownValuesDescription,
     settingsPolicyUnreadable,
     settingsPolicyUnreadableDescription,
+    settingsPolicyUnreadableNoAnswer,
+    settingsPolicyUnreadableNotPolicy,
+    settingsPolicyUnreadableNotPolicyKey,
+    settingsPolicyUnreadableRefused,
+    settingsPolicyUnreadableSince,
     settingsPolicyUpdateChannel,
     settingsPolicyUpdateChannelAlpha,
     settingsPolicyUpdateChannelStable,
@@ -270902,6 +271074,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyUnknownValuesDescription": ["values"],
     "settingsPolicyUnreadable": [],
     "settingsPolicyUnreadableDescription": [],
+    "settingsPolicyUnreadableNoAnswer": [],
+    "settingsPolicyUnreadableNotPolicy": [],
+    "settingsPolicyUnreadableNotPolicyKey": ["key"],
+    "settingsPolicyUnreadableRefused": [],
+    "settingsPolicyUnreadableSince": ["when"],
     "settingsPolicyUpdateChannel": [],
     "settingsPolicyUpdateChannelAlpha": [],
     "settingsPolicyUpdateChannelStable": [],

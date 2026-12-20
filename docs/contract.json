@@ -20852,6 +20852,22 @@
                           "value"
                         ]
                       }
+                    },
+                    "problem": {
+                      "type": "string",
+                      "enum": [
+                        "no-answer",
+                        "refused",
+                        "not-policy"
+                      ]
+                    },
+                    "problemKey": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "unreadableSince": {
+                      "type": "string",
+                      "maxLength": 64
                     }
                   },
                   "required": [
@@ -106779,6 +106795,22 @@
                       "value"
                     ]
                   }
+                },
+                "problem": {
+                  "type": "string",
+                  "enum": [
+                    "no-answer",
+                    "refused",
+                    "not-policy"
+                  ]
+                },
+                "problemKey": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "unreadableSince": {
+                  "type": "string",
+                  "maxLength": 64
                 }
               },
               "required": [
@@ -190521,6 +190553,22 @@
                       "value"
                     ]
                   }
+                },
+                "problem": {
+                  "type": "string",
+                  "enum": [
+                    "no-answer",
+                    "refused",
+                    "not-policy"
+                  ]
+                },
+                "problemKey": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "unreadableSince": {
+                  "type": "string",
+                  "maxLength": 64
                 }
               },
               "required": [

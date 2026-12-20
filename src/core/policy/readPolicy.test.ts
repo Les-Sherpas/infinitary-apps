@@ -120,26 +120,39 @@ describe("the policy file and its drop-in folder", () => {
   });
 
   it.each([
-    ["not JSON", "{ disableBrowser: true"],
-    ["not an object", "[true]"],
-    ["a known key that is a string", '{"disableBrowser": "true"}'],
-    ["a known key that is a number", '{"disableRemoteAccess": 1}'],
-  ])("reads a file that is %s as unreadable, with nothing taken from it", async (_, text) => {
-    const folder = scratchDir("policy-broken-");
-    writeFileSync(join(folder, "managed-policy.json"), text);
-    expect(await readPolicySources({ folders: [folder] }, systemPolicyIo())).toEqual([
-      {
-        kind: "file",
-        location: join(folder, "managed-policy.json"),
-        state: "unreadable",
-        values: {},
-        unknownKeys: [],
-        unknownValues: [],
-      },
-    ]);
-  });
+    ["not JSON", "{ disableBrowser: true", {}],
+    ["not an object", "[true]", {}],
+    [
+      "a known key that is a string",
+      '{"disableBrowser": "true"}',
+      { problemKey: "disableBrowser" },
+    ],
+    [
+      "a known key that is a number",
+      '{"disableRemoteAccess": 1}',
+      { problemKey: "disableRemoteAccess" },
+    ],
+  ])(
+    "reads a file that is %s as unreadable, not policy, with nothing taken from it",
+    async (_, text, fault) => {
+      const folder = scratchDir("policy-broken-");
+      writeFileSync(join(folder, "managed-policy.json"), text);
+      expect(await readPolicySources({ folders: [folder] }, systemPolicyIo())).toEqual([
+        {
+          kind: "file",
+          location: join(folder, "managed-policy.json"),
+          state: "unreadable",
+          values: {},
+          unknownKeys: [],
+          unknownValues: [],
+          problem: "not-policy",
+          ...fault,
+        },
+      ]);
+    },
+  );
 
-  it("reads a policy file it cannot open as unreadable", async () => {
+  it("reads a policy file it cannot open as unreadable, refused", async () => {
     const folder = scratchDir("policy-folder-");
     // A folder where the file should be: present, and no read gives its text.
     mkdirSync(join(folder, "managed-policy.json"));
@@ -151,6 +164,7 @@ describe("the policy file and its drop-in folder", () => {
         values: {},
         unknownKeys: [],
         unknownValues: [],
+        problem: "refused",
       },
     ]);
   });
@@ -176,20 +190,25 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
     ]);
   });
 
-  it.each(['"true"', "1", "null"])("reads a file setting it to %s as unreadable", async (text) => {
-    const folder = scratchDir("policy-key-broken-");
-    writeFileSync(join(folder, "managed-policy.json"), `{"${key}": ${text}}`);
-    expect(await readPolicySources({ folders: [folder] }, systemPolicyIo())).toEqual([
-      {
-        kind: "file",
-        location: join(folder, "managed-policy.json"),
-        state: "unreadable",
-        values: {},
-        unknownKeys: [],
-        unknownValues: [],
-      },
-    ]);
-  });
+  it.each(['"true"', "1", "null"])(
+    "reads a file setting it to %s as unreadable at that key",
+    async (text) => {
+      const folder = scratchDir("policy-key-broken-");
+      writeFileSync(join(folder, "managed-policy.json"), `{"${key}": ${text}}`);
+      expect(await readPolicySources({ folders: [folder] }, systemPolicyIo())).toEqual([
+        {
+          kind: "file",
+          location: join(folder, "managed-policy.json"),
+          state: "unreadable",
+          values: {},
+          unknownKeys: [],
+          unknownValues: [],
+          problem: "not-policy",
+          problemKey: key,
+        },
+      ]);
+    },
+  );
 
   it.each([
     ["0x1", true],
@@ -215,7 +234,7 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
     ]);
   });
 
-  it("reads a REG_DWORD of 2 as unreadable", async () => {
+  it("reads a REG_DWORD of 2 as unreadable at that key", async () => {
     const io = registryIo({
       [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Infinitary"),
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
@@ -232,6 +251,8 @@ describe.each(["disableDiagnostics", "disableUsageConnection"] as const)("the ke
         values: {},
         unknownKeys: [],
         unknownValues: [],
+        problem: "not-policy",
+        problemKey: key,
       },
     ]);
   });
@@ -300,7 +321,7 @@ describe("the Windows policy keys", () => {
     expect(io.asked.map((asked) => asked[2])).toEqual([MACHINE_POLICIES, USER_POLICIES]);
   });
 
-  it("reads a hive whose Policies neither reg nor PowerShell can list as unreadable", async () => {
+  it("reads a hive whose Policies neither reg nor PowerShell can list as unreadable, refused", async () => {
     const io = registryIo({
       [USER_POLICIES]: policies("HKEY_CURRENT_USER"),
     });
@@ -312,11 +333,12 @@ describe("the Windows policy keys", () => {
         values: {},
         unknownKeys: [],
         unknownValues: [],
+        problem: "refused",
       },
     ]);
   });
 
-  it("reads a key Policies lists but neither reg nor PowerShell could read as unreadable", async () => {
+  it("reads a key Policies lists but neither reg nor PowerShell could read as unreadable, refused", async () => {
     const io = registryIo({
       "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies": policies(
         "HKEY_LOCAL_MACHINE",
@@ -333,6 +355,7 @@ describe("the Windows policy keys", () => {
         values: {},
         unknownKeys: [],
         unknownValues: [],
+        problem: "refused",
       },
     ]);
   });
@@ -534,13 +557,16 @@ describe("a reg that gives no answer in time", () => {
     unknownKeys: [],
     unknownValues: [],
   };
-  const unreadable = (kind: string, location: string) => ({
+  // No answer only where every program asked for the key was stopped at its
+  // time limit (INF-15837's plan, part policy-read-reason).
+  const unreadable = (kind: string, location: string, problem: "no-answer" | "refused") => ({
     kind,
     location,
     state: "unreadable",
     values: {},
     unknownKeys: [],
     unknownValues: [],
+    problem,
   });
 
   /** A stand-in reg and Windows PowerShell answering each read as its plan says. */
@@ -573,7 +599,7 @@ describe("a reg that gives no answer in time", () => {
     return io;
   }
 
-  it(`asks reg again after it timed out and reads unreadable only a key neither answered, in every run of ${READS} reads`, async () => {
+  it(`asks reg again after it timed out and reads unreadable only a key neither answered, saying why, in every run of ${READS} reads`, async () => {
     let runs: ReadPlan[][] = [[]];
     for (let read = 0; read < READS; read++)
       runs = runs.flatMap((run) => PLANS.map((plan) => [...run, plan]));
@@ -588,12 +614,16 @@ describe("a reg that gives no answer in time", () => {
         const regAsked = !regRefusedBefore;
         const regRead = (hive: "HKLM" | "HKCU") => regAsked && plan.reg[hive] === "answers";
         const keyRead = (hive: "HKLM" | "HKCU") => regRead(hive) || plan.powershell === "answers";
+        const why = (hive: "HKLM" | "HKCU") =>
+          (!regAsked || plan.reg[hive] === "times out") && plan.powershell === "times out"
+            ? "no-answer"
+            : "refused";
         const expected = {
           regAsked,
           powershellStarted: HIVES.some((hive) => !regRead(hive)),
           sources: [
-            keyRead("HKLM") ? MACHINE_READ : unreadable("windows-machine", MACHINE),
-            ...(keyRead("HKCU") ? [] : [unreadable("windows-user", USER)]),
+            keyRead("HKLM") ? MACHINE_READ : unreadable("windows-machine", MACHINE, why("HKLM")),
+            ...(keyRead("HKCU") ? [] : [unreadable("windows-user", USER, why("HKCU"))]),
           ],
         };
         const actual = {
