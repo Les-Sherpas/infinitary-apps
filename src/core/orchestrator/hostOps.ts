@@ -925,7 +925,11 @@ export class HostOps {
     const blockers = this.core.options.tasks.graph
       .blockers(record.id)
       .filter((blocker) => !TaskService.blockerCleared(blocker));
-    if (blockers.length > 0) return startWaitRefusal(record, handle, blockers, audience);
+    // The ready query starts a part whose only waits are its approved prerequisite and what that
+    // base carries (`approvedBase`). Refused here, the ready-start wake's start_now could not
+    // start it, and the turn's end started it without the captain's directions (INF-16076).
+    if (blockers.length > 0 && !this.core.options.tasks.graph.approvedBase(record))
+      return startWaitRefusal(record, handle, blockers, audience);
     if (!this.core.options.tasks.graph.tagStartable(record))
       return tagWaitRefusal(handle, audience);
     return undefined;
