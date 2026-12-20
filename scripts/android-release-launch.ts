@@ -1,10 +1,11 @@
 /**
  * The release launch check (docs/android-build.md, "The release launch check"), plain Node with no install.
  *
- *   node scripts/android-release-launch.ts <app-release.aab> <output-folder>
+ *   node scripts/android-release-launch.ts <app-release.aab> <bundletool.jar> <output-folder>
  *
- * On the connected emulator, bundletool makes the APKs Play would serve that device from the release bundle and installs
- * them, signed with the app's public debug key, since Play signs what it serves with its own. The app then starts, and
+ * On the connected emulator, bundletool (its release jar, which android-release-launch.yml pins) makes the APKs Play
+ * would serve that device from the release bundle and installs them, signed with the app's public debug key, since Play
+ * signs what it serves with its own. The app then starts, and
  * the check walks a person's first steps through the sample, pressing what the app tags with adb: Look around a sample,
  * Home, the next card and Tasks. The first screen draws before Home, the cards, Tasks and the sample's data are read, so
  * a shrinker fault in any of them shows only on the way. Then the check asks WorkManager for its diagnostics, which runs
@@ -114,8 +115,8 @@ export function cardInMiddle(xml: string): string | undefined {
   return nodes.find((node) => node.tag.startsWith(SAMPLE_CARD) && node.bounds[0] < x && x < node.bounds[2])?.tag.slice(SAMPLE_CARD.length);
 }
 
-function run(program: string, args: string[], options: { cwd?: string; allowFailure?: boolean } = {}) {
-  const result = spawnSync(program, args, { cwd: options.cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+function run(program: string, args: string[], options: { allowFailure?: boolean } = {}) {
+  const result = spawnSync(program, args, { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
   const said = `${result.stdout ?? ""}${result.stderr ?? ""}`;
   if (result.status !== 0 && !options.allowFailure) throw new Error(`${program} ${args.join(" ")} exited with ${result.status}:\n${said}`);
   return said;
@@ -134,10 +135,12 @@ function frontWindow(): { xml: string; said: string } {
   return { xml: read.status === 0 && read.stdout.includes("<hierarchy") ? read.stdout : "", said };
 }
 
-function bundletool(out: string, name: string, args: string[]) {
-  // The Gradle task's --args is one argument that Gradle splits at spaces, so no path here may hold one.
-  if (args.some((arg) => /\s/.test(arg))) throw new Error(`A bundletool argument holds a space: ${args.join(" ")}`);
-  writeFileSync(join(out, `${name}.txt`), run("./gradlew", ["-q", ":app:bundletool", `--args=${args.join(" ")}`], { cwd: join(REPO, "android") }));
+/** Runs one bundletool command, keeping what it printed in the output folder whether or not it passed. */
+function bundletool(jar: string, out: string, args: [string, ...string[]]) {
+  const result = spawnSync("java", ["-jar", jar, ...args], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+  const said = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  writeFileSync(join(out, `${args[0]}.txt`), said);
+  if (result.status !== 0) throw new Error(`bundletool ${args[0]} exited with ${result.status}:\n${said}`);
 }
 
 /** Walks the sample's first steps, each waiting for what its press should show; the first that never shows ends the walk. */
@@ -193,18 +196,19 @@ async function walk(out: string): Promise<StepReading[]> {
 }
 
 async function main() {
-  const [bundle, folder] = process.argv.slice(2);
-  if (!bundle || !folder) throw new Error("usage: node scripts/android-release-launch.ts <app-release.aab> <output-folder>");
+  const [bundle, jar, folder] = process.argv.slice(2);
+  if (!bundle || !jar || !folder)
+    throw new Error("usage: node scripts/android-release-launch.ts <app-release.aab> <bundletool.jar> <output-folder>");
   const out = resolve(folder);
   mkdirSync(out, { recursive: true });
   const adbPath = run("sh", ["-c", "command -v adb"]).trim();
   const apks = join(out, "app.apks");
   const keystore = join(REPO, "android/app/debug.keystore");
-  bundletool(out, "build-apks", [
+  bundletool(resolve(jar), out, [
     "build-apks", `--bundle=${resolve(bundle)}`, `--output=${apks}`, "--overwrite", "--connected-device", `--adb=${adbPath}`,
     `--ks=${keystore}`, "--ks-pass=pass:android", "--ks-key-alias=androiddebugkey", "--key-pass=pass:android",
   ]);
-  bundletool(out, "install-apks", ["install-apks", `--apks=${apks}`, `--adb=${adbPath}`]);
+  bundletool(resolve(jar), out, ["install-apks", `--apks=${apks}`, `--adb=${adbPath}`]);
   rmSync(apks);
   writeFileSync(join(out, "installed.txt"), adb("shell", "pm", "path", PACKAGE));
 

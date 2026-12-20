@@ -43,8 +43,7 @@ jobs:
         with:
           cache-read-only: true
       # The same patience as android.yml's Gradle jobs, for the same reason (android.yml, the checks job).
-      - &retries
-        name: Give a refused download minutes to recover
+      - name: Give a refused download minutes to recover
         env:
           MAX_TENTATIVES: 7
           INITIAL_BACKOFF_MS: 5000
@@ -71,6 +70,12 @@ jobs:
     name: ${{ inputs.trigger }} · Launch the release bundle (emulator)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      # bundletool's own release jar, the version the pinned AGP builds bundles with. Its Maven artifact leaves out the
+      # Kotlin library its device reader needs and aapt2, and resolving it would have Gradle configure the whole build
+      # here; this jar carries both and needs only Java. The SHA-256 is the digest GitHub keeps for the release's asset.
+      BUNDLETOOL: https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+      BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -79,15 +84,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      # Gradle runs bundletool, the version the catalog pins, from main's cache.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
-        with:
-          cache-read-only: true
-      - *retries
+      - name: Download bundletool
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --output "$RUNNER_TEMP/bundletool.jar" "$BUNDLETOOL"
+          echo "$BUNDLETOOL_SHA256  $RUNNER_TEMP/bundletool.jar" | sha256sum --check
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: ${{ inputs.bundle || 'android-release-bundle' }}
@@ -109,7 +113,7 @@ jobs:
           avd-name: test
           force-avd-creation: true
           disable-animations: true
-          script: node scripts/android-release-launch.ts "$RUNNER_TEMP/release-bundle/app-release.aab" "$RUNNER_TEMP/release-launch"; launch=$?; node scripts/android-emulator-stop.ts; exit $launch
+          script: node scripts/android-release-launch.ts "$RUNNER_TEMP/release-bundle/app-release.aab" "$RUNNER_TEMP/bundletool.jar" "$RUNNER_TEMP/release-launch"; launch=$?; node scripts/android-emulator-stop.ts; exit $launch
       - name: Keep what the launch showed and logged
         if: ${{ always() && (steps.emulator.outcome == 'success' || steps.emulator.outcome == 'failure') }}
         timeout-minutes: 5

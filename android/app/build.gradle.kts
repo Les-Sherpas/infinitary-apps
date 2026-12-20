@@ -105,26 +105,6 @@ tasks.register("fetchJourneyInputs") {
     doLast { logger.lifecycle("Fetched ${journeyInputs.files.size} files the emulator journeys read") }
 }
 
-// bundletool makes the APKs Play would serve the connected device from the release bundle and installs them, for the
-// release launch check (docs/android-build.md, "The release launch check"), which names the command in --args. The
-// attributes pick each library's plain JVM jar: Guava publishes an Android variant beside it, and nothing here asks
-// Gradle to choose between them.
-val bundletool: Configuration = configurations.create("bundletool") {
-    isCanBeConsumed = false
-    attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
-        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
-        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
-        attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment.STANDARD_JVM))
-    }
-}
-dependencies { bundletool(libs.bundletool) }
-tasks.register<JavaExec>("bundletool") {
-    description = "Runs bundletool with the arguments given in --args."
-    classpath = bundletool
-    mainClass.set("com.android.tools.build.bundletool.BundleToolMain")
-}
-
 // The Tailscale device (android/tailscale) is a Go library the NDK links for each ABI; the script keeps a folder already
 // built from the same sources, so a build with android.yml's restored copy needs neither Go nor the NDK
 // (docs/android-build.md, "Tailscale").

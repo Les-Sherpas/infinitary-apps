@@ -41,9 +41,6 @@ biometric = "1.4.0"
 glance = "1.2.0"
 # Folds and hinges for the tablet and foldable layouts (docs/android.md, "Tablets and foldables").
 window = "1.5.1"
-# Makes the APKs Play would serve a device from the release bundle, for the release launch check
-# (docs/android-build.md, "The release launch check"): the version the pinned AGP builds bundles with.
-bundletool = "1.18.3"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
@@ -93,7 +90,6 @@ biometric = { module = "androidx.biometric:biometric", version.ref = "biometric"
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 glance-appwidget-testing = { module = "androidx.glance:glance-appwidget-testing", version.ref = "glance" }
 window = { module = "androidx.window:window", version.ref = "window" }
-bundletool = { module = "com.android.tools.build:bundletool", version.ref = "bundletool" }
 
 [plugins]
 android-test = { id = "com.android.test", version.ref = "agp" }
