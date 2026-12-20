@@ -302,7 +302,7 @@ type LinkWatch = { stop: () => Promise<{ lists: DeviceList[]; endedAt?: number }
 function watchLink(): LinkWatch {
   const child = spawn("adb", ["track-devices"], { stdio: ["ignore", "pipe", "inherit"] });
   const lists: DeviceList[] = [];
-  let rest = Buffer.alloc(0);
+  let rest: Buffer = Buffer.alloc(0);
   let stopping = false;
   let endedAt: number | undefined;
   child.stdout!.on("data", (chunk: Buffer) => {
