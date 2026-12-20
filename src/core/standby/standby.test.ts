@@ -28,6 +28,7 @@ import {
 } from "@shared/standby";
 import Database from "better-sqlite3";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { destination, move, oldHome, sh } from "../../../tests/helpers/homeMoveHarness";
 import { recordDigest } from "../../../tests/helpers/recordDigest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { DeviceOutOfReachError } from "../connection/connection";
@@ -37,6 +38,7 @@ import { listRecord } from "../homeMove/record";
 import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { clearManagedOriginPush, setManagedOriginPush } from "../workspace/git";
 import { readStandbyState, STANDBY_COPY, STANDBY_DIR, StandbyKeeper } from "./keeper";
 import { StandbyPeers } from "./peers";
 import { STANDBY_TIMES_FILE, StandbyStream, type StandbyStreamHost } from "./stream";
@@ -58,6 +60,11 @@ import { TAKE_OVER_WORDS } from "./words";
  * database and files, and two computers' copies, the orders crossing as
  * JSON as they do over the connection.
  */
+
+// A takeover's clone runs real git at this run's own priority (tests/helpers/unclampedQos.ts).
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
 
 /**
  * While `silent` names a folder, every watch watches that empty folder
@@ -1243,6 +1250,66 @@ describe("taking over from a copy", () => {
     expect(manifest.name).toBe("MacBook Pro");
     // The copy itself stays as it was.
     expect(existsSync(join(copyOf(one), "devices", "take-over.json"))).toBe(false);
+  });
+
+  // INF-16274: the copy kept only each remote's fetch address, so a project set to push to the
+  // person's fork pushed to the original project from the computer that took over.
+  it("a project the takeover clones again pushes where it pushed on the old home, the contribution push the app set included", async () => {
+    const old = oldHome();
+    // Where the project lives, which the takeover clones it again from.
+    const lives = join(scratchDir("infinitary-standby-lives-"), "website.git");
+    sh(old.project, "clone", "-q", "--bare", old.project, lives);
+    sh(old.project, "remote", "set-url", "origin", lives);
+    // As choosing to send changes upstream from the person's fork leaves the folder (`chooseOnce`).
+    await setManagedOriginPush(old.project, "https://example.com/sam/website.git");
+    sh(old.project, "remote", "add", "upstream", "https://example.com/acme/website.git");
+    sh(old.project, "remote", "set-url", "--push", "upstream", "git@example.com:sam/website.git");
+    const to = destination();
+    const { outgoing } = move(old, to);
+    const at = home();
+    const one = computer("one");
+    const { s, state } = stream(at, [one], {
+      speaksTakeOver: () => true,
+      homeFacts: () => outgoing.takeOverFacts(),
+    });
+    s.start();
+    s.name("one", true);
+    await until(() => state("one")?.state === "in-sync", "in sync");
+    await until(() => existsSync(join(one.workDir, STANDBY_DIR, "home.json")), "told the home");
+
+    // The home is gone; the captain takes over on the copy, as its work wires it.
+    const here = new TakeOverHere({
+      workDir: one.workDir,
+      own: async () => ({ deviceId: "one", name: "Mac mini" }),
+      homeNumber: () => 1,
+      inReach: () => false,
+      firstMateHere: () => to.incoming.firstMateRunning(),
+      filesOf: (move) => to.incoming.filesOf(move),
+      arrive: (order) => to.incoming.takeOver(order),
+      started: () => {},
+      log: () => {},
+    });
+    opened.push({ close: () => here.dispose() });
+    writeTakeOverAsk(one.workDir, { version: 1, id: randomUUID(), at: Date.now() });
+    here.start();
+    await until(
+      () => ["started", "refused"].includes(readTakeOverAnswer(one.workDir)?.state ?? ""),
+      "the takeover's answer",
+    );
+    expect(readTakeOverAnswer(one.workDir)).toMatchObject({ state: "started" });
+
+    const landed = join(to.homeData, "fleet", "website");
+    // Cloned again from where it lives, not begun empty.
+    expect(sh(landed, "log", "--format=%s", "origin/main")).toBe("first");
+    expect(sh(landed, "remote", "get-url", "--push", "origin")).toBe(
+      "https://example.com/sam/website.git",
+    );
+    expect(sh(landed, "remote", "get-url", "--push", "upstream")).toBe(
+      "git@example.com:sam/website.git",
+    );
+    // Settings can still release it there, as on the old home: origin pushes where it fetches.
+    await clearManagedOriginPush(landed);
+    expect(sh(landed, "remote", "get-url", "--push", "origin")).toBe(lives);
   });
 
   // Intent: INF-4207 piece 9, the phone takes over: what the copy tells a phone, and the phone's
