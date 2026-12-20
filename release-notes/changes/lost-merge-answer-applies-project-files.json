@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "lost-merge-answer-applies-project-files",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge whose answer was lost takes effect without Apply",
+      "body": "A change to a project's .infinitary folder that Infinitary merged now takes effect at once even when the host's answer to the merge never arrived, once Infinitary reads it merged at the version it sent. Before, it waited for you to choose Apply, as a merge someone else made on the host does.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; such a merge now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change Infinitary merged takes effect once it is on the default branch; this fix makes that hold when the host's answer to the merge was lost.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
