@@ -394,7 +394,7 @@
     {
       "from": "design",
       "to": "shared",
-      "why": "reads card shapes and risk words"
+      "why": "reads card shapes, risk words and keys"
     },
     {
       "from": "devices",

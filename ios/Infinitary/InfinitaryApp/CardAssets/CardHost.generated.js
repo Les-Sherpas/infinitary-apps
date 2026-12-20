@@ -231303,72 +231303,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The project address changed. Show a new merge card.`;
   }
-  function shareAddNote() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة ملاحظة`;
-      case "de":
-        return `Notiz hinzufügen`;
-      case "es":
-        return `Añadir una nota`;
-      case "fr":
-        return `Ajouter une note`;
-      case "ja":
-        return `メモを追加`;
-      case "ko":
-        return `메모 추가`;
-      case "pl":
-        return `Dodaj uwagę`;
-      case "pt-BR":
-        return `Adicionar uma nota`;
-      case "ru":
-        return `Добавить пометку`;
-      case "vi":
-        return `Thêm ghi chú`;
-      case "zh-Hans":
-        return `添加批注`;
-      case "zh-Hant":
-        return `新增筆記`;
-      case "en-XA":
-        return `[Åðð á ñöţé ~~~~]`;
-      case "ar-XB":
-        return `‮Add a note‬`;
-    }
-    return `Add a note`;
-  }
-  function shareAddNoteOnWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة ملاحظة`;
-      case "de":
-        return `Notiz hinzufügen`;
-      case "es":
-        return `Añadir una nota`;
-      case "fr":
-        return `Ajouter une note`;
-      case "ja":
-        return `メモを追加`;
-      case "ko":
-        return `메모 추가`;
-      case "pl":
-        return `Dodaj uwagę`;
-      case "pt-BR":
-        return `Adicionar uma nota`;
-      case "ru":
-        return `Добавить пометку`;
-      case "vi":
-        return `Thêm ghi chú`;
-      case "zh-Hans":
-        return `添加批注`;
-      case "zh-Hant":
-        return `新增筆記`;
-      case "en-XA":
-        return `[Åðð á ñöţé ~~~~]`;
-      case "ar-XB":
-        return `‮Add a note‬`;
-    }
-    return `Add a note`;
-  }
   function shareAddYourName() {
     switch (currentLanguage()) {
       case "ar":
@@ -231468,6 +231402,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cancel‬`;
     }
     return `Cancel`;
+  }
+  function shareCardView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البطاقة`;
+      case "de":
+        return `Karte`;
+      case "es":
+        return `Tarjeta`;
+      case "fr":
+        return `Carte`;
+      case "ja":
+        return `カード`;
+      case "ko":
+        return `카드`;
+      case "pl":
+        return `Karta`;
+      case "pt-BR":
+        return `Cartão`;
+      case "ru":
+        return `Карточка`;
+      case "vi":
+        return `Thẻ`;
+      case "zh-Hans":
+        return `卡片`;
+      case "zh-Hant":
+        return `卡片`;
+      case "en-XA":
+        return `[Çáŕð ~~]`;
+      case "ar-XB":
+        return `‮Card‬`;
+    }
+    return `Card`;
   }
   function shareClearAnchor() {
     switch (currentLanguage()) {
@@ -232600,39 +232567,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} (name not checked)`;
   }
-  function shareNoNotes() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.`;
-      case "de":
-        return `Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.`;
-      case "es":
-        return `Aún no hay notas. Selecciona palabras de la tarjeta o señala una parte para dejar una.`;
-      case "fr":
-        return `Aucune note pour l’instant. Sélectionnez des mots dans la carte ou désignez une partie pour en laisser une.`;
-      case "ja":
-        return `メモはまだありません。カード内の語句を選ぶか、部分を指し示してメモを残してください。`;
-      case "ko":
-        return `아직 메모가 없어요. 카드에서 단어를 선택하거나 한 부분을 가리켜 메모를 남기세요.`;
-      case "pl":
-        return `Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.`;
-      case "pt-BR":
-        return `Ainda não há notas. Selecione palavras no cartão ou aponte para uma parte para deixar uma.`;
-      case "ru":
-        return `Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.`;
-      case "vi":
-        return `Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.`;
-      case "zh-Hans":
-        return `还没有批注。选中卡片中的文字或指向某个部分，即可留下批注。`;
-      case "zh-Hant":
-        return `還沒有筆記。選取卡片中的文字或指向某個部分，就能留下筆記。`;
-      case "en-XA":
-        return `[Ñö ñöţéš ýéţ. Šéļéçţ ŵöŕðš îñ ţĥé çáŕð öŕ þöîñţ áţ á þáŕţ ţö ļéáṽé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No notes yet. Select words in the card or point at a part to leave one.‬`;
-    }
-    return `No notes yet. Select words in the card or point at a part to leave one.`;
-  }
   function shareNotSent() {
     switch (currentLanguage()) {
       case "ar":
@@ -232732,6 +232666,160 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your note. Everyone with the link sees it.`;
   }
+  function shareNotesCollapse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طي الملاحظات`;
+      case "de":
+        return `Notizen einklappen`;
+      case "es":
+        return `Contraer las notas`;
+      case "fr":
+        return `Replier les notes`;
+      case "ja":
+        return `メモを折りたたむ`;
+      case "ko":
+        return `메모 접기`;
+      case "pl":
+        return `Zwiń uwagi`;
+      case "pt-BR":
+        return `Recolher as notas`;
+      case "ru":
+        return `Свернуть пометки`;
+      case "vi":
+        return `Thu gọn ghi chú`;
+      case "zh-Hans":
+        return `收起批注`;
+      case "zh-Hant":
+        return `收合筆記`;
+      case "en-XA":
+        return `[Çöļļáþšé ñöţéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Collapse notes‬`;
+    }
+    return `Collapse notes`;
+  }
+  function shareNotesCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} ملاحظة`;
+          case "one":
+            return `${count} ملاحظة`;
+          case "two":
+            return `${count} ملاحظتان`;
+          case "few":
+            return `${count} ملاحظات`;
+          case "many":
+            return `${count} ملاحظةً`;
+          default:
+            return `${count} ملاحظة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Notiz`;
+          default:
+            return `${count} Notizen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nota`;
+          case "many":
+            return `${count} de notas`;
+          default:
+            return `${count} notas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} note`;
+          case "many":
+            return `${count} notes`;
+          default:
+            return `${count} notes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件のメモ`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `메모 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} uwaga`;
+          case "few":
+            return `${count} uwagi`;
+          case "many":
+            return `${count} uwag`;
+          default:
+            return `${count} uwagi`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nota`;
+          case "many":
+            return `${count} notas`;
+          default:
+            return `${count} notas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} пометка`;
+          case "few":
+            return `${count} пометки`;
+          case "many":
+            return `${count} пометок`;
+          default:
+            return `${count} пометки`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} ghi chú`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 条批注`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 則筆記`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñöţé ~~]`;
+          default:
+            return `[${count} ñöţéš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ note‬`;
+          default:
+            return `${count}‮ notes‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} note`;
+      default:
+        return `${count} notes`;
+    }
+  }
   function shareNotesFull() {
     switch (currentLanguage()) {
       case "ar":
@@ -232797,6 +232885,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Notes‬`;
     }
     return `Notes`;
+  }
+  function shareNotesShow(input2) {
+    const notes2 = input2.notes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الملاحظات، ${notes2}`;
+      case "de":
+        return `Notizen anzeigen, ${notes2}`;
+      case "es":
+        return `Mostrar notas, ${notes2}`;
+      case "fr":
+        return `Afficher les notes, ${notes2}`;
+      case "ja":
+        return `メモを表示、${notes2}`;
+      case "ko":
+        return `메모 보기, ${notes2}`;
+      case "pl":
+        return `Pokaż uwagi, ${notes2}`;
+      case "pt-BR":
+        return `Mostrar notas, ${notes2}`;
+      case "ru":
+        return `Показать пометки, ${notes2}`;
+      case "vi":
+        return `Hiện ghi chú, ${notes2}`;
+      case "zh-Hans":
+        return `显示批注，${notes2}`;
+      case "zh-Hant":
+        return `顯示筆記，${notes2}`;
+      case "en-XA":
+        return `[Šĥöŵ ñöţéš, ${notes2} ~~~~]`;
+      case "ar-XB":
+        return `‮Show notes, ‬${notes2}`;
+    }
+    return `Show notes, ${notes2}`;
   }
   function shareNotesTab(input2) {
     const count = formatNumber(input2.count);
@@ -233117,39 +233239,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Point at‬`;
     }
     return `Point at`;
-  }
-  function sharePointing() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الإشارة: اختر جزءًا`;
-      case "de":
-        return `Zeigen: Wähl einen Teil`;
-      case "es":
-        return `Señalando: elige una parte`;
-      case "fr":
-        return `Désignation : choisissez une partie`;
-      case "ja":
-        return `指し示し中：部分を選んでください`;
-      case "ko":
-        return `가리키는 중: 부분을 선택하세요`;
-      case "pl":
-        return `Wskazywanie: wybierz część`;
-      case "pt-BR":
-        return `Apontando: escolha uma parte`;
-      case "ru":
-        return `Указание: выберите часть`;
-      case "vi":
-        return `Đang chỉ: chọn một phần`;
-      case "zh-Hans":
-        return `指向中：选择一个部分`;
-      case "zh-Hant":
-        return `指向中：選擇一個部分`;
-      case "en-XA":
-        return `[Þöîñţîñĝ: þîçķ á þáŕţ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Pointing: pick a part‬`;
-    }
-    return `Pointing: pick a part`;
   }
   function sharePost() {
     switch (currentLanguage()) {
@@ -266419,11 +266508,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingChange,
     settleMergingChangeAfterTurn,
     settleProjectAddressChanged,
-    shareAddNote,
-    shareAddNoteOnWords,
     shareAddYourName,
     shareAuthorNote,
     shareCancel,
+    shareCardView,
     shareClearAnchor,
     shareClearAnchorLabel,
     shareClose,
@@ -266458,12 +266546,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shareNameLabel,
     shareNamePlaceholder,
     shareNameUnchecked,
-    shareNoNotes,
     shareNotSent,
     shareNoteLabel,
     shareNotePlaceholder,
+    shareNotesCollapse,
+    shareNotesCount,
     shareNotesFull,
     shareNotesHeading,
+    shareNotesShow,
     shareNotesTab,
     shareOpenLink,
     sharePausedHeading,
@@ -266471,7 +266561,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sharePicture,
     sharePlaceIn,
     sharePointAt,
-    sharePointing,
     sharePost,
     shareQuestionsFull,
     shareReasonCopyright,
@@ -273457,11 +273546,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
     "settleProjectAddressChanged": [],
-    "shareAddNote": [],
-    "shareAddNoteOnWords": [],
     "shareAddYourName": [],
     "shareAuthorNote": ["name"],
     "shareCancel": [],
+    "shareCardView": [],
     "shareClearAnchor": [],
     "shareClearAnchorLabel": [],
     "shareClose": [],
@@ -273496,12 +273584,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shareNameLabel": [],
     "shareNamePlaceholder": [],
     "shareNameUnchecked": ["name"],
-    "shareNoNotes": [],
     "shareNotSent": [],
     "shareNoteLabel": [],
     "shareNotePlaceholder": [],
+    "shareNotesCollapse": [],
+    "shareNotesCount": ["count"],
     "shareNotesFull": [],
     "shareNotesHeading": [],
+    "shareNotesShow": ["notes"],
     "shareNotesTab": ["count"],
     "shareOpenLink": [],
     "sharePausedHeading": [],
@@ -273509,7 +273599,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "sharePicture": [],
     "sharePlaceIn": ["excerpt"],
     "sharePointAt": [],
-    "sharePointing": [],
     "sharePost": [],
     "shareQuestionsFull": [],
     "shareReasonCopyright": [],

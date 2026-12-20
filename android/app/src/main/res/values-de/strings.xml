@@ -8419,11 +8419,10 @@
     <string name="settleMergingChange">%1$s wird zusammengeführt</string>
     <string name="settleMergingChangeAfterTurn">%1$s wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
     <string name="settleProjectAddressChanged">Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.</string>
-    <string name="shareAddNote">Notiz hinzufügen</string>
-    <string name="shareAddNoteOnWords">Notiz hinzufügen</string>
     <string name="shareAddYourName">Deinen Namen hinzufügen</string>
     <string name="shareAuthorNote">%1$s (hat diese Karte geteilt)</string>
     <string name="shareCancel">Abbrechen</string>
+    <string name="shareCardView">Karte</string>
     <string name="shareClearAnchor">Entfernen</string>
     <string name="shareClearAnchorLabel">Diese Notiz nicht mehr darauf zeigen lassen</string>
     <string name="shareClose">Schließen</string>
@@ -8458,12 +8457,17 @@
     <string name="shareNameLabel">Dein Name</string>
     <string name="shareNamePlaceholder">Dein Name (optional)</string>
     <string name="shareNameUnchecked">%1$s (Name nicht geprüft)</string>
-    <string name="shareNoNotes">Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.</string>
     <string name="shareNotSent">Das hat nicht geklappt. Versuch es in einer Minute noch einmal.</string>
     <string name="shareNoteLabel">Deine Notiz</string>
     <string name="shareNotePlaceholder">Deine Notiz. Alle mit dem Link sehen sie.</string>
+    <string name="shareNotesCollapse">Notizen einklappen</string>
+    <plurals name="shareNotesCount">
+        <item quantity="one">%1$s Notiz</item>
+        <item quantity="other">%1$s Notizen</item>
+    </plurals>
     <string name="shareNotesFull">Diese Karte fasst so viele Notizen, wie sie kann.</string>
     <string name="shareNotesHeading">Notizen</string>
+    <string name="shareNotesShow">Notizen anzeigen, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="one">Notizen · %1$s</item>
         <item quantity="other">Notizen · %1$s</item>
@@ -8474,7 +8478,6 @@
     <string name="sharePicture">Bild</string>
     <string name="sharePlaceIn">Eine Stelle in: %1$s</string>
     <string name="sharePointAt">Zeigen auf</string>
-    <string name="sharePointing">Zeigen: Wähl einen Teil</string>
     <string name="sharePost">Senden</string>
     <string name="shareQuestionsFull">Diese Karte nimmt zu weiteren Fragen keine Stimmen an.</string>
     <string name="shareReasonCopyright">Sie kopiert die Arbeit anderer</string>

@@ -7608,11 +7608,10 @@ settleMergingAfterTurn
 settleMergingChange	change	
 settleMergingChangeAfterTurn	change	
 settleProjectAddressChanged		
-shareAddNote		
-shareAddNoteOnWords		
 shareAddYourName		
 shareAuthorNote	name	
 shareCancel		
+shareCardView		
 shareClearAnchor		
 shareClearAnchorLabel		
 shareClose		
@@ -7647,12 +7646,14 @@ shareMadeWith
 shareNameLabel		
 shareNamePlaceholder		
 shareNameUnchecked	name	
-shareNoNotes		
 shareNotSent		
 shareNoteLabel		
 shareNotePlaceholder		
+shareNotesCollapse		
+shareNotesCount	count	count
 shareNotesFull		
 shareNotesHeading		
+shareNotesShow	notes	
 shareNotesTab	count	count
 shareOpenLink		
 sharePausedHeading		
@@ -7660,7 +7661,6 @@ sharePausedSaid
 sharePicture		
 sharePlaceIn	excerpt	
 sharePointAt		
-sharePointing		
 sharePost		
 shareQuestionsFull		
 shareReasonCopyright		

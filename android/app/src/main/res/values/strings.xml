@@ -8419,11 +8419,10 @@
     <string name="settleMergingChange">Merging %1$s</string>
     <string name="settleMergingChangeAfterTurn">Merging %1$s once its crewmate finishes what it is doing</string>
     <string name="settleProjectAddressChanged">The project address changed. Show a new merge card.</string>
-    <string name="shareAddNote">Add a note</string>
-    <string name="shareAddNoteOnWords">Add a note</string>
     <string name="shareAddYourName">Add your name</string>
     <string name="shareAuthorNote">%1$s (shared this card)</string>
     <string name="shareCancel">Cancel</string>
+    <string name="shareCardView">Card</string>
     <string name="shareClearAnchor">Remove</string>
     <string name="shareClearAnchorLabel">Stop pointing this note at it</string>
     <string name="shareClose">Close</string>
@@ -8458,12 +8457,17 @@
     <string name="shareNameLabel">Your name</string>
     <string name="shareNamePlaceholder">Your name (optional)</string>
     <string name="shareNameUnchecked">%1$s (name not checked)</string>
-    <string name="shareNoNotes">No notes yet. Select words in the card or point at a part to leave one.</string>
     <string name="shareNotSent">That did not go through. Try again in a minute.</string>
     <string name="shareNoteLabel">Your note</string>
     <string name="shareNotePlaceholder">Your note. Everyone with the link sees it.</string>
+    <string name="shareNotesCollapse">Collapse notes</string>
+    <plurals name="shareNotesCount">
+        <item quantity="one">%1$s note</item>
+        <item quantity="other">%1$s notes</item>
+    </plurals>
     <string name="shareNotesFull">This card holds as many notes as it can.</string>
     <string name="shareNotesHeading">Notes</string>
+    <string name="shareNotesShow">Show notes, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="one">Notes · %1$s</item>
         <item quantity="other">Notes · %1$s</item>
@@ -8474,7 +8478,6 @@
     <string name="sharePicture">Picture</string>
     <string name="sharePlaceIn">A place in: %1$s</string>
     <string name="sharePointAt">Point at</string>
-    <string name="sharePointing">Pointing: pick a part</string>
     <string name="sharePost">Post</string>
     <string name="shareQuestionsFull">This card takes no votes on more questions.</string>
     <string name="shareReasonCopyright">It copies someone\'s work</string>

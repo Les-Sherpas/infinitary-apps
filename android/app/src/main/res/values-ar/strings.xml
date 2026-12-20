@@ -9495,11 +9495,10 @@
     <string name="settleMergingChange">جارٍ دمج %1$s</string>
     <string name="settleMergingChangeAfterTurn">سيُدمج %1$s بعد أن ينهي فرد الطاقم ما يفعله</string>
     <string name="settleProjectAddressChanged">تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.</string>
-    <string name="shareAddNote">إضافة ملاحظة</string>
-    <string name="shareAddNoteOnWords">إضافة ملاحظة</string>
     <string name="shareAddYourName">إضافة اسمك</string>
     <string name="shareAuthorNote">%1$s (شارك هذه البطاقة)</string>
     <string name="shareCancel">إلغاء</string>
+    <string name="shareCardView">البطاقة</string>
     <string name="shareClearAnchor">إزالة</string>
     <string name="shareClearAnchorLabel">إيقاف إشارة هذه الملاحظة إليه</string>
     <string name="shareClose">إغلاق</string>
@@ -9534,12 +9533,21 @@
     <string name="shareNameLabel">اسمك</string>
     <string name="shareNamePlaceholder">اسمك (اختياري)</string>
     <string name="shareNameUnchecked">%1$s (لم يُتحقق من الاسم)</string>
-    <string name="shareNoNotes">لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.</string>
     <string name="shareNotSent">لم يُرسَل ذلك. أعد المحاولة بعد دقيقة.</string>
     <string name="shareNoteLabel">ملاحظتك</string>
     <string name="shareNotePlaceholder">ملاحظتك. يراها كل من لديه الرابط.</string>
+    <string name="shareNotesCollapse">طي الملاحظات</string>
+    <plurals name="shareNotesCount">
+        <item quantity="zero">%1$s ملاحظة</item>
+        <item quantity="one">%1$s ملاحظة</item>
+        <item quantity="two">%1$s ملاحظتان</item>
+        <item quantity="few">%1$s ملاحظات</item>
+        <item quantity="many">%1$s ملاحظةً</item>
+        <item quantity="other">%1$s ملاحظة</item>
+    </plurals>
     <string name="shareNotesFull">بلغت هذه البطاقة الحد الأقصى من الملاحظات.</string>
     <string name="shareNotesHeading">الملاحظات</string>
+    <string name="shareNotesShow">عرض الملاحظات، %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="zero">الملاحظات · %1$s</item>
         <item quantity="one">الملاحظات · %1$s</item>
@@ -9554,7 +9562,6 @@
     <string name="sharePicture">صورة</string>
     <string name="sharePlaceIn">موضع في: %1$s</string>
     <string name="sharePointAt">الإشارة إلى</string>
-    <string name="sharePointing">الإشارة: اختر جزءًا</string>
     <string name="sharePost">نشر</string>
     <string name="shareQuestionsFull">لا تقبل هذه البطاقة أصواتًا على أسئلة أخرى.</string>
     <string name="shareReasonCopyright">تنسخ عمل شخص آخر</string>

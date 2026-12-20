@@ -12,7 +12,7 @@ How it looks is the design skill's `components/voice/VoiceInput.prompt.md`; this
 | The field both inputs share: growth, keys, IME guard, paste; the count | `src/renderer/src/design/core/ComposerField.tsx` (`ComposerField`, `ComposerCount`, `ComposerCountAnnouncer`) |
 | The prompt's rows, chips, hint | `src/renderer/src/design/voice/VoiceInput.tsx` |
 | The card reply row | `ReplyRow` in `src/renderer/src/cards/CardThread.tsx` |
-| The key model, the shell keys and the code-block test | `src/renderer/src/design/core/composerKeys.ts` (`enterAction`, `messageKey`, `killRange`, `joinKill`, `isInsideOpenFence`); the shell keys' and recall's keys are keyboard commands (`docs/keyboard.md`) |
+| The key model, the shell keys and the code-block test | `src/renderer/src/design/core/composerKeys.ts` (`messageKey`, `killRange`, `joinKill`); the Enter table and the code-block test in `src/shared/enterKeys.ts` (`enterAction`, `isInsideOpenFence`), which the note box on a shared card's page reads too (`docs/card-links.md`, "Notes"); the shell keys' and recall's keys are keyboard commands (`docs/keyboard.md`) |
 | Trim, long-paste threshold, limit band, limits' words | `src/shared/composer.ts` (`composeTurnText`, `shouldChip`, `limitBand`, `COMPOSER_HINTS`, `PASTED_TEXT_WORDS`) |
 | The send limits | `src/shared/cards.ts` (`CONVERSE_TEXT_MAX_CHARS`, `TURN_IMAGES_MAX`) |
 | Compose state, send, recall, transcript | `src/renderer/src/app/composer.ts` (`inputText`, `pastes`, `attachments`, `inputCaret`, `lastSent`, `submit`) |

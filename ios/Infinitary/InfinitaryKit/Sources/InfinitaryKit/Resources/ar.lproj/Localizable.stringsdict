@@ -6459,6 +6459,30 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
     </dict>
   </dict>
+  <key>shareNotesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld ملاحظة</string>
+      <key>one</key>
+      <string>%1$ld ملاحظة</string>
+      <key>two</key>
+      <string>%1$ld ملاحظتان</string>
+      <key>few</key>
+      <string>%1$ld ملاحظات</string>
+      <key>many</key>
+      <string>%1$ld ملاحظةً</string>
+      <key>other</key>
+      <string>%1$ld ملاحظة</string>
+    </dict>
+  </dict>
   <key>shareNotesTab</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

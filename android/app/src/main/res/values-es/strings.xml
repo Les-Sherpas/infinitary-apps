@@ -8688,11 +8688,10 @@
     <string name="settleMergingChange">Fusionando %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusionando %1$s cuando su tripulante termine lo que está haciendo</string>
     <string name="settleProjectAddressChanged">La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.</string>
-    <string name="shareAddNote">Añadir una nota</string>
-    <string name="shareAddNoteOnWords">Añadir una nota</string>
     <string name="shareAddYourName">Añade tu nombre</string>
     <string name="shareAuthorNote">%1$s (compartió esta tarjeta)</string>
     <string name="shareCancel">Cancelar</string>
+    <string name="shareCardView">Tarjeta</string>
     <string name="shareClearAnchor">Quitar</string>
     <string name="shareClearAnchorLabel">Dejar de señalarlo con esta nota</string>
     <string name="shareClose">Cerrar</string>
@@ -8727,12 +8726,18 @@
     <string name="shareNameLabel">Tu nombre</string>
     <string name="shareNamePlaceholder">Tu nombre (opcional)</string>
     <string name="shareNameUnchecked">%1$s (nombre sin comprobar)</string>
-    <string name="shareNoNotes">Aún no hay notas. Selecciona palabras de la tarjeta o señala una parte para dejar una.</string>
     <string name="shareNotSent">No se pudo enviar. Vuelve a intentarlo en un minuto.</string>
     <string name="shareNoteLabel">Tu nota</string>
     <string name="shareNotePlaceholder">Tu nota. La ve cualquiera que tenga el enlace.</string>
+    <string name="shareNotesCollapse">Contraer las notas</string>
+    <plurals name="shareNotesCount">
+        <item quantity="one">%1$s nota</item>
+        <item quantity="many">%1$s de notas</item>
+        <item quantity="other">%1$s notas</item>
+    </plurals>
     <string name="shareNotesFull">Esta tarjeta ya tiene todas las notas que admite.</string>
     <string name="shareNotesHeading">Notas</string>
+    <string name="shareNotesShow">Mostrar notas, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="one">Notas · %1$s</item>
         <item quantity="many">Notas · %1$s</item>
@@ -8744,7 +8749,6 @@
     <string name="sharePicture">Imagen</string>
     <string name="sharePlaceIn">Un lugar en: %1$s</string>
     <string name="sharePointAt">Señalar</string>
-    <string name="sharePointing">Señalando: elige una parte</string>
     <string name="sharePost">Publicar</string>
     <string name="shareQuestionsFull">Esta tarjeta no admite votos en más preguntas.</string>
     <string name="shareReasonCopyright">Copia el trabajo de otra persona</string>

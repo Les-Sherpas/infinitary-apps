@@ -8957,11 +8957,10 @@
     <string name="settleMergingChange">Идёт слияние %1$s</string>
     <string name="settleMergingChangeAfterTurn">Слияние %1$s выполнится, когда член экипажа закончит текущую работу</string>
     <string name="settleProjectAddressChanged">Адрес проекта изменился. Покажите новую карточку слияния.</string>
-    <string name="shareAddNote">Добавить пометку</string>
-    <string name="shareAddNoteOnWords">Добавить пометку</string>
     <string name="shareAddYourName">Добавить своё имя</string>
     <string name="shareAuthorNote">%1$s (поделился этой карточкой)</string>
     <string name="shareCancel">Отменить</string>
+    <string name="shareCardView">Карточка</string>
     <string name="shareClearAnchor">Убрать</string>
     <string name="shareClearAnchorLabel">Больше не указывать на это пометкой</string>
     <string name="shareClose">Закрыть</string>
@@ -8996,12 +8995,19 @@
     <string name="shareNameLabel">Ваше имя</string>
     <string name="shareNamePlaceholder">Ваше имя (необязательно)</string>
     <string name="shareNameUnchecked">%1$s (имя не проверено)</string>
-    <string name="shareNoNotes">Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.</string>
     <string name="shareNotSent">Не получилось отправить. Повторите попытку через минуту.</string>
     <string name="shareNoteLabel">Ваша пометка</string>
     <string name="shareNotePlaceholder">Ваша пометка. Её увидят все, у кого есть ссылка.</string>
+    <string name="shareNotesCollapse">Свернуть пометки</string>
+    <plurals name="shareNotesCount">
+        <item quantity="one">%1$s пометка</item>
+        <item quantity="few">%1$s пометки</item>
+        <item quantity="many">%1$s пометок</item>
+        <item quantity="other">%1$s пометки</item>
+    </plurals>
     <string name="shareNotesFull">В этой карточке уже столько пометок, сколько она вмещает.</string>
     <string name="shareNotesHeading">Пометки</string>
+    <string name="shareNotesShow">Показать пометки, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="one">Пометки · %1$s</item>
         <item quantity="few">Пометки · %1$s</item>
@@ -9014,7 +9020,6 @@
     <string name="sharePicture">Изображение</string>
     <string name="sharePlaceIn">Место в: %1$s</string>
     <string name="sharePointAt">Указать</string>
-    <string name="sharePointing">Указание: выберите часть</string>
     <string name="sharePost">Опубликовать</string>
     <string name="shareQuestionsFull">Эта карточка не принимает голоса по новым вопросам.</string>
     <string name="shareReasonCopyright">Копирует чужую работу</string>

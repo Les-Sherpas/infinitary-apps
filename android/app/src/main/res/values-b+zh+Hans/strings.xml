@@ -8150,11 +8150,10 @@
     <string name="settleMergingChange">正在合并 %1$s</string>
     <string name="settleMergingChangeAfterTurn">等它的船员做完手头的事，就合并 %1$s</string>
     <string name="settleProjectAddressChanged">项目地址已更改。请显示一张新的合并卡片。</string>
-    <string name="shareAddNote">添加批注</string>
-    <string name="shareAddNoteOnWords">添加批注</string>
     <string name="shareAddYourName">添加你的名字</string>
     <string name="shareAuthorNote">%1$s（分享了这张卡片）</string>
     <string name="shareCancel">取消</string>
+    <string name="shareCardView">卡片</string>
     <string name="shareClearAnchor">移除</string>
     <string name="shareClearAnchorLabel">让这条批注不再指向它</string>
     <string name="shareClose">关闭</string>
@@ -8189,12 +8188,16 @@
     <string name="shareNameLabel">你的名字</string>
     <string name="shareNamePlaceholder">你的名字（可选）</string>
     <string name="shareNameUnchecked">%1$s（名字未经核实）</string>
-    <string name="shareNoNotes">还没有批注。选中卡片中的文字或指向某个部分，即可留下批注。</string>
     <string name="shareNotSent">没有发送成功。请一分钟后再试。</string>
     <string name="shareNoteLabel">你的批注</string>
     <string name="shareNotePlaceholder">你的批注。所有拥有链接的人都能看到。</string>
+    <string name="shareNotesCollapse">收起批注</string>
+    <plurals name="shareNotesCount">
+        <item quantity="other">%1$s 条批注</item>
+    </plurals>
     <string name="shareNotesFull">这张卡片的批注已达上限。</string>
     <string name="shareNotesHeading">批注</string>
+    <string name="shareNotesShow">显示批注，%1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="other">批注 · %1$s</item>
     </plurals>
@@ -8204,7 +8207,6 @@
     <string name="sharePicture">图片</string>
     <string name="sharePlaceIn">所在位置：%1$s</string>
     <string name="sharePointAt">指向</string>
-    <string name="sharePointing">指向中：选择一个部分</string>
     <string name="sharePost">发布</string>
     <string name="shareQuestionsFull">这张卡片不再接受更多问题的投票。</string>
     <string name="shareReasonCopyright">抄袭他人的作品</string>

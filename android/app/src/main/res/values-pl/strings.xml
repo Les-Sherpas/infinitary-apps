@@ -8957,11 +8957,10 @@
     <string name="settleMergingChange">Scalanie: %1$s</string>
     <string name="settleMergingChangeAfterTurn">Scalenie (%1$s) nastąpi, gdy członek załogi skończy to, co teraz robi</string>
     <string name="settleProjectAddressChanged">Adres projektu się zmienił. Pokaż nową kartę scalenia.</string>
-    <string name="shareAddNote">Dodaj uwagę</string>
-    <string name="shareAddNoteOnWords">Dodaj uwagę</string>
     <string name="shareAddYourName">Dodaj swoje imię</string>
     <string name="shareAuthorNote">%1$s (udostępnia tę kartę)</string>
     <string name="shareCancel">Anuluj</string>
+    <string name="shareCardView">Karta</string>
     <string name="shareClearAnchor">Usuń</string>
     <string name="shareClearAnchorLabel">Przestań to wskazywać tą uwagą</string>
     <string name="shareClose">Zamknij</string>
@@ -8996,12 +8995,19 @@
     <string name="shareNameLabel">Twoje imię</string>
     <string name="shareNamePlaceholder">Twoje imię (opcjonalnie)</string>
     <string name="shareNameUnchecked">%1$s (imię niesprawdzone)</string>
-    <string name="shareNoNotes">Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.</string>
     <string name="shareNotSent">Nie udało się wysłać. Spróbuj ponownie za minutę.</string>
     <string name="shareNoteLabel">Twoja uwaga</string>
     <string name="shareNotePlaceholder">Twoja uwaga. Widzi ją każdy, kto ma link.</string>
+    <string name="shareNotesCollapse">Zwiń uwagi</string>
+    <plurals name="shareNotesCount">
+        <item quantity="one">%1$s uwaga</item>
+        <item quantity="few">%1$s uwagi</item>
+        <item quantity="many">%1$s uwag</item>
+        <item quantity="other">%1$s uwagi</item>
+    </plurals>
     <string name="shareNotesFull">Ta karta mieści już tyle uwag, ile może.</string>
     <string name="shareNotesHeading">Uwagi</string>
+    <string name="shareNotesShow">Pokaż uwagi, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="one">Uwagi · %1$s</item>
         <item quantity="few">Uwagi · %1$s</item>
@@ -9014,7 +9020,6 @@
     <string name="sharePicture">Obraz</string>
     <string name="sharePlaceIn">Miejsce w: %1$s</string>
     <string name="sharePointAt">Wskaż</string>
-    <string name="sharePointing">Wskazywanie: wybierz część</string>
     <string name="sharePost">Opublikuj</string>
     <string name="shareQuestionsFull">Ta karta nie przyjmuje głosów w kolejnych pytaniach.</string>
     <string name="shareReasonCopyright">Kopiuje czyjąś pracę</string>

@@ -8150,11 +8150,10 @@
     <string name="settleMergingChange">Đang gộp %1$s</string>
     <string name="settleMergingChangeAfterTurn">Sẽ gộp %1$s ngay khi thủy thủ hoàn tất việc đang làm</string>
     <string name="settleProjectAddressChanged">Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.</string>
-    <string name="shareAddNote">Thêm ghi chú</string>
-    <string name="shareAddNoteOnWords">Thêm ghi chú</string>
     <string name="shareAddYourName">Thêm tên của bạn</string>
     <string name="shareAuthorNote">%1$s (người chia sẻ thẻ này)</string>
     <string name="shareCancel">Hủy</string>
+    <string name="shareCardView">Thẻ</string>
     <string name="shareClearAnchor">Gỡ</string>
     <string name="shareClearAnchorLabel">Ngừng để ghi chú này chỉ vào đó</string>
     <string name="shareClose">Đóng</string>
@@ -8189,12 +8188,16 @@
     <string name="shareNameLabel">Tên của bạn</string>
     <string name="shareNamePlaceholder">Tên của bạn (không bắt buộc)</string>
     <string name="shareNameUnchecked">%1$s (tên chưa được kiểm tra)</string>
-    <string name="shareNoNotes">Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.</string>
     <string name="shareNotSent">Chưa gửi được. Hãy thử lại sau một phút.</string>
     <string name="shareNoteLabel">Ghi chú của bạn</string>
     <string name="shareNotePlaceholder">Ghi chú của bạn. Mọi người có liên kết đều thấy.</string>
+    <string name="shareNotesCollapse">Thu gọn ghi chú</string>
+    <plurals name="shareNotesCount">
+        <item quantity="other">%1$s ghi chú</item>
+    </plurals>
     <string name="shareNotesFull">Thẻ này đã chứa tối đa số ghi chú.</string>
     <string name="shareNotesHeading">Ghi chú</string>
+    <string name="shareNotesShow">Hiện ghi chú, %1$s</string>
     <plurals name="shareNotesTab">
         <item quantity="other">Ghi chú · %1$s</item>
     </plurals>
@@ -8204,7 +8207,6 @@
     <string name="sharePicture">Ảnh</string>
     <string name="sharePlaceIn">Một vị trí trong: %1$s</string>
     <string name="sharePointAt">Chỉ vào</string>
-    <string name="sharePointing">Đang chỉ: chọn một phần</string>
     <string name="sharePost">Đăng</string>
     <string name="shareQuestionsFull">Thẻ này không nhận phiếu cho thêm câu hỏi nào.</string>
     <string name="shareReasonCopyright">Sao chép tác phẩm của người khác</string>
