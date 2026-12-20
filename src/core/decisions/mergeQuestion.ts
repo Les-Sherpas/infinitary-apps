@@ -8,7 +8,7 @@ import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 import type { MergeReadings } from "./mergeReadings";
 
-export const MERGE_QUESTION_VERSION = "merge9";
+export const MERGE_QUESTION_VERSION = "merge10";
 export const MERGE_DECISION_DEADLINE_MS = 20_000;
 
 export type MergeDirection = Pick<
@@ -45,7 +45,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
   const criteria: Record<string, string> = {
     none: "No applicable direction addresses this change or whether it must ask.",
     unsure:
-      "A direction addresses this change, but the evidence is missing, contradictory, ambiguous or insufficient to decide whether it covers the entire change.",
+      "The evidence is missing, contradictory, ambiguous or insufficient to decide whether one direction covers the entire change.",
   };
   for (const d of directions) {
     // i18n-exempt: the options and instructions served to the decision model
@@ -71,7 +71,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
       // i18n-exempt: an instruction served to the decision model
       "A changed test file may carry tests: how many tests the change added, removed and newly skipped in that file, counted from both versions of it, never the assistant's account. They are facts: a removed or skipped count above zero means the change deletes or skips tests there, even when the card does not say so. A test renamed or moved counts as removed where it was and added where it is now.",
       // i18n-exempt: an instruction served to the decision model
-      "A change of one kind may also carry the files its project asks of every change, such as a release note or changelog entry, docs it makes stale, such as the paths a split moves, and the translated words for text it adds. These do not change its kind unless a direction names them; any other file does.",
+      "A change of one kind may also carry the files its project asks of every change, such as a release note or changelog entry, docs it makes stale, such as the paths a split moves, and the translated words for text it adds. These do not change its kind unless a direction names them. A direction for one kind of change covers a change only when every other changed file is of that kind; a single file of another kind puts the change outside it.",
       "Use only the conditions the direction actually sets. The file list can establish names, the set of files, and additions or deletions; it cannot establish the contents of an edit. An empty task instruction or review does not cancel a standing direction that requires neither. If the person reserved this kind of change for their own decision, choose its ask option, not a merge option or abstention.",
       // i18n-exempt: an instruction served to the decision model
       "A direction may name a risk radar rating, such as a change rated high on Sensitivity or low on every dimension. Its risk_condition states that rating, already compared with the ratings declared for this version: risk_condition_met says whether this change meets it. Use risk_condition_met and never compare ratings yourself; judge only the direction's other conditions. A direction limited to some changes, such as fixes from one automation, neither permits nor requires asking about a change outside them, whatever its ratings. risk_radar lists the declared ratings, never the card's words.",
@@ -168,7 +168,7 @@ export function riskRadarFact(risk: RiskDeclaration | undefined): string {
   );
 }
 
-export const READING_QUESTION_VERSION = "reading10";
+export const READING_QUESTION_VERSION = "reading11";
 
 /**
  * The risk radar reading one direction's words name as its condition, as the
@@ -209,7 +209,7 @@ export function readingQuestion(d: Pick<MergeDirection, "id">): DecisionQuestion
       "Most standing directions name no risk rating at all, and their answer is none.",
       "Step 1. If the words name no risk rating, level or dimension, answer none. Words about files, kinds of change, reviews, comments or anything else name none, even when they say to merge or to ask.",
       "Step 2. If the words themselves say that some change merges on its own, may merge, or needs no approval, answer a merge option: merge-all-low when every dimension must be low, merge-no-high when no dimension may be high. Do this even when they also say what asks first, or cover only some changes.",
-      "Step 3. If the words only say which changes wait, ask first or need approval, and never say that any change may merge, answer the ask option for the ratings that need asking, never a merge option.",
+      "Step 3. If the words only say which changes wait, ask first, need approval or are the person's own decision or call, and never say that any change may merge, answer the ask option for the ratings that need asking, never a merge option.",
       "If no option states the words' rule exactly, answer unsure. A risk word with no level, such as risky, safe or looks fine, states no option's rule: answer unsure. A level named for a change's risk without a dimension rates each dimension: high risk means some dimension rated high, and low risk means every dimension rated low.",
     ].join("\n"),
     criteria: {
