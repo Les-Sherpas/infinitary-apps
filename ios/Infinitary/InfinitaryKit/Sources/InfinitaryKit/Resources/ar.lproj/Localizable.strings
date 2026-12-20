@@ -3467,6 +3467,7 @@
 "phoneJoinScanTitle" = "مسح الرمز";
 "phoneJoinUnavailable" = "حاسوبك خارج المتناول. تحقق من أن Infinitary مفتوح وأن الجهازين على الشبكة نفسها.";
 "phoneJoinUnconfirmed" = "تعذّر تأكيد التغيير. تحقق من حاسوبك قبل إرساله مجددًا.";
+"phoneJoinUnfinished" = "تعذّر على هذا الهاتف إكمال الانضمام. حاول مجددًا برابط جديد من «الأجهزة» على حاسوبك.";
 "phoneJoinWelcomeLine" = "يقيم نائب القبطان على حاسوب Mac الخاص بك. انضم إليه لتقرأ بطاقاتك ونشاطك هنا.";
 "phoneJoinWelcomeTitle" = "مرحبًا بك على متن Infinitary";
 "phoneJoinWrongComputer" = "ليس هذا هو الحاسوب الذي يذكره رابطك. لم يُرسَل شيء.";

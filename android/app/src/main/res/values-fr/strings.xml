@@ -4130,6 +4130,7 @@
     <string name="phoneJoinScanTitle">Scanner le code</string>
     <string name="phoneJoinUnavailable">Votre ordinateur est hors de portée. Vérifiez qu’Infinitary est ouvert et que les deux appareils partagent un réseau.</string>
     <string name="phoneJoinUnconfirmed">Impossible de confirmer la modification. Vérifiez votre ordinateur avant de l’envoyer de nouveau.</string>
+    <string name="phoneJoinUnfinished">Ce téléphone n’a pas pu terminer de rejoindre votre ordinateur. Réessayez avec un nouveau lien depuis Appareils sur votre ordinateur.</string>
     <string name="phoneJoinWelcomeLine">Votre second vit sur votre Mac. Rejoignez-le pour lire ici vos cartes et votre Activité.</string>
     <string name="phoneJoinWelcomeTitle">Bienvenue à bord d’Infinitary</string>
     <string name="phoneJoinWrongComputer">Ce n’est pas l’ordinateur que nomme votre lien. Rien n’a été envoyé.</string>

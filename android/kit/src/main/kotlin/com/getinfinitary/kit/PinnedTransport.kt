@@ -35,6 +35,7 @@ import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import javax.net.SocketFactory
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLEngine
@@ -60,6 +61,19 @@ class PinnedTransport(
 
     private val rejectedPin = AtomicBoolean(false)
     private val answeredPreflight = AtomicBoolean(false)
+
+    /**
+     * The phone's own key or certificate failing while a handshake asks for it, such as the Android keystore refusing.
+     * TLS reports it as a failed connection, which would read as a computer out of reach, so a join throws it instead.
+     */
+    private val ownKeyFailure = AtomicReference<Exception?>(null)
+
+    private fun <T> own(read: () -> T): T = try {
+        read()
+    } catch (error: Exception) {
+        ownKeyFailure.compareAndSet(null, error)
+        throw error
+    }
 
     /** True once a route answered the pinned preflight, so the pairing request may have been sent on it. */
     val preflightAnswered: Boolean get() = answeredPreflight.get()
@@ -90,8 +104,8 @@ class PinnedTransport(
             chooseClientAlias(keyType, issuers, null)
 
         override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?) = arrayOf(ALIAS)
-        override fun getCertificateChain(alias: String?): Array<X509Certificate>? = if (alias == ALIAS) arrayOf(phone.certificate) else null
-        override fun getPrivateKey(alias: String?): PrivateKey? = if (alias == ALIAS) phone.privateKey else null
+        override fun getCertificateChain(alias: String?): Array<X509Certificate>? = if (alias == ALIAS) arrayOf(own { phone.certificate }) else null
+        override fun getPrivateKey(alias: String?): PrivateKey? = if (alias == ALIAS) own { phone.privateKey } else null
         override fun getServerAliases(keyType: String?, issuers: Array<out Principal>?): Array<String>? = null
         override fun chooseServerAlias(keyType: String?, issuers: Array<out Principal>?, socket: Socket?): String? = null
     }
@@ -170,6 +184,7 @@ class PinnedTransport(
             } catch (error: Exception) {
                 if (rejectedPin.get()) throw PhoneError.WrongMac
                 if (error is kotlinx.coroutines.CancellationException) throw error
+                ownKeyFailure.get()?.let { throw it }
                 continue
             }
             try {
@@ -177,6 +192,7 @@ class PinnedTransport(
             } catch (error: Exception) {
                 if (rejectedPin.get()) throw PhoneError.WrongMac
                 if (error is PhoneError || error is kotlinx.coroutines.CancellationException) throw error
+                ownKeyFailure.get()?.let { throw it }
                 throw PhoneError.Unavailable
             }
         }

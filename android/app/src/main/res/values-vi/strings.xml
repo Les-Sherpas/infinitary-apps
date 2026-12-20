@@ -3866,6 +3866,7 @@
     <string name="phoneJoinScanTitle">Quét mã</string>
     <string name="phoneJoinUnavailable">Máy tính của bạn đang ngoài tầm với. Hãy kiểm tra xem Infinitary có đang mở và cả hai thiết bị có dùng chung mạng không.</string>
     <string name="phoneJoinUnconfirmed">Không thể xác nhận thay đổi. Hãy kiểm tra trên máy tính trước khi gửi lại.</string>
+    <string name="phoneJoinUnfinished">Điện thoại này không thể hoàn tất việc tham gia. Hãy thử lại bằng liên kết mới từ mục Thiết bị trên máy tính của bạn.</string>
     <string name="phoneJoinWelcomeLine">Thuyền phó của bạn ở trên máy Mac. Hãy tham gia để xem các thẻ và Hoạt động của bạn tại đây.</string>
     <string name="phoneJoinWelcomeTitle">Chào mừng đến với Infinitary</string>
     <string name="phoneJoinWrongComputer">Đây không phải máy tính được nêu trong liên kết của bạn. Không có gì được gửi.</string>

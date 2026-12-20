@@ -3467,6 +3467,7 @@
 "phoneJoinScanTitle" = "Escanea el código";
 "phoneJoinUnavailable" = "Tu computadora está fuera de alcance. Comprueba que Infinitary esté abierto y que ambos dispositivos compartan una red.";
 "phoneJoinUnconfirmed" = "No se pudo confirmar el cambio. Revisa tu computadora antes de volver a enviarlo.";
+"phoneJoinUnfinished" = "Este teléfono no pudo terminar de unirse. Vuelve a intentarlo con un enlace nuevo desde Dispositivos en tu computadora.";
 "phoneJoinWelcomeLine" = "Tu primer oficial vive en tu Mac. Únete a ella para leer aquí tus tarjetas y tu Actividad.";
 "phoneJoinWelcomeTitle" = "Te damos la bienvenida a bordo de Infinitary";
 "phoneJoinWrongComputer" = "Esta no es la computadora que nombra tu enlace. No se envió nada.";
