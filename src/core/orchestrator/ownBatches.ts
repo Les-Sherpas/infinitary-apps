@@ -204,6 +204,8 @@ export function createOwnBatches(owners: {
       const record = tasks.get(taskId);
       return record !== undefined && !TaskService.isClosed(record);
     },
+    branchTask: (repo, branch) =>
+      tasks.listLive().find((record) => record.repoId === repo.id && record.branch === branch)?.id,
     merged: (taskId) => {
       const record = tasks.get(taskId);
       return record ? TaskGraph.mergedAt(record) : undefined;

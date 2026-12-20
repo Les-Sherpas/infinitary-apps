@@ -79,6 +79,8 @@ function practiceAt(
   /** The approved version each task's work merged at, where it merged. */
   merged?: (taskId: string) => string | undefined,
   approved?: (taskId: string, head: string) => boolean,
+  /** The open task whose own branch each branch is, where one is. */
+  branchTask?: (branch: string) => string | undefined,
 ) {
   let record: BatchRecord = { ...EMPTY_BATCH_RECORD, ...start };
   const told: Told[] = [];
@@ -96,6 +98,7 @@ function practiceAt(
       // A task closes once its work merged.
       live: (taskId) => merged?.(taskId) === undefined,
       ...(merged ? { merged } : {}),
+      ...(branchTask ? { branchTask: (_repo, branch) => branchTask(branch) } : {}),
       now: () => AT,
       rebuild: ({ change: c, reason, told: t, carries }) =>
         told.push({ taskId: c.taskId, reason, told: t, carries: carries.map((x) => x.title) }),
@@ -612,6 +615,45 @@ describe("a practice combine of the changes waiting in line", () => {
         { taskId: base.taskId, head: base.head, state: "waiting-base", ahead: "task-sent-back" },
       ]);
     });
+  });
+
+  // Intent: INF-15998, the follow-up to the captain's "what is this guy that's not checked?": a
+  // pull request stacked on the branch of a task with no change in the line or the open batch,
+  // such as one not approved yet, had no practice result, so the panel counted it as not checked
+  // yet. It now reads as waiting for that task; one stacked on a branch no open task has still
+  // has no result.
+  it("reads a stacked pull request whose branch is an open task's with no change in line as waiting for that task", async () => {
+    const at = host();
+    // That task pushed its branch and is not approved yet, so nothing in line has its branch.
+    const unapproved = change(at, {
+      taskId: "task-dates",
+      title: "feat(parser): read dates written with month names",
+      files: { "src/dates.ts": "export const monthNames = true;\n" },
+      approvedAt: 2_000,
+    });
+    const stack: BatchChange = {
+      ...change(at, {
+        taskId: "task-units",
+        title: "feat(parser): read the units beside each date",
+        files: { "src/units.ts": "export const units = true;\n" },
+        approvedAt: 1_000,
+        from: unapproved.head,
+      }),
+      base: unapproved.branch,
+    };
+    const owned = practiceAt(at, { line: [stack] }, [], undefined, undefined, (branch) =>
+      branch === unapproved.branch ? unapproved.taskId : undefined,
+    );
+
+    await owned.run();
+
+    expect(owned.snapshot()?.entries).toEqual([
+      { taskId: stack.taskId, head: stack.head, state: "waiting-base", ahead: unapproved.taskId },
+    ]);
+
+    const unowned = practiceAt(at, { line: [stack] }, [], undefined, undefined, () => undefined);
+    await unowned.run();
+    expect(unowned.snapshot()?.entries).toEqual([]);
   });
 
   // Intent: INF-10344: a rebuild instruction names one base. A version rebuilt on a batch that

@@ -37,7 +37,9 @@ const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
 /**
  * `waiting-base`: practice skipped it because of another change it is built on, named by
  * `ahead`, which has not merged: held back while that change is out of line, waiting for it to
- * combine, or left out until it is brought onto that change's version in line.
+ * combine, or left out until it is brought onto that change's version in line; for a pull
+ * request stacked on a branch no change in the line or the open batch has, `ahead` names the
+ * open task whose branch that is.
  * `clashes`: it clashes on a held batch's early run, where practice tells no rebuild until
  * that run's commit becomes the batch's version.
  */
@@ -69,6 +71,7 @@ export type PracticeOwner = {
     | "stackReplay"
     | "combine"
     | "forgeFor"
+    | "branchTask"
     | "live"
     | "merged"
     | "mergedBase"
@@ -337,6 +340,12 @@ export class BatchPractice {
     // Where a stacked change's branch may belong to another change: the open batch and the line
     // (INF-15989).
     const owners = [...(open?.members ?? []), ...record.line];
+    // A stacked change skipped because the batch so far does not hold its branch waits for the
+    // change whose branch that is, or, with no such change in the line or the open batch, for the
+    // open task whose branch it is, such as one not approved yet (INF-15998).
+    const stackedBehind = (change: BatchChange) =>
+      goesBehind(change, owners) ??
+      (change.base === undefined ? undefined : this.host.options.branchTask?.(repo, change.base));
     const openMembers = (open?.members ?? []).map(({ taskId, head, title }) => ({
       taskId,
       head,
@@ -368,7 +377,11 @@ export class BatchPractice {
         stackKey = currentKey();
       }
       if (!left?.clash) {
-        const behind = left?.behind || left?.stacked ? goesBehind(change, owners) : undefined;
+        const behind = left?.stacked
+          ? stackedBehind(change)
+          : left?.behind
+            ? goesBehind(change, owners)
+            : undefined;
         if (behind !== undefined && !baseMerged(behind)) waitsBase(change, behind);
         continue;
       }
