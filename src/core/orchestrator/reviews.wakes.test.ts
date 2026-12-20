@@ -808,13 +808,24 @@ describe("a review of plan-built work", () => {
         "F1 error src/prices.ts:12 a catalog price of zero counts as free - auto-fix",
       );
       expect(received()).not.toContain("F2 warning");
+      const settled = [
+        { ...save, action: "auto-fix" as const },
+        { ...save, id: "F3", line: 40, text: "a renamed model loses its price" },
+      ];
+      // #2120: F1 already went to the builder at this head, so a record
+      // keeping it is refused, and the settled record leaves it out.
+      await expect(
+        (specs[1] as CrewmateSpec).onReport?.("The plan settles F2.", undefined, {
+          validation: typedReview(tasks, reviewId, {
+            code: "findings",
+            findings: [zero, ...settled],
+            risk: { level: "medium", why: "Save changes." },
+          }),
+        }),
+      ).rejects.toThrow("Finding F1 already went to the builder as auto-fix");
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "The plan settles F2.", {
         code: "findings",
-        findings: [
-          zero,
-          { ...save, action: "auto-fix" },
-          { ...save, id: "F3", line: 40, text: "a renamed model loses its price" },
-        ],
+        findings: settled,
         risk: { level: "medium", why: "Save changes." },
       });
       expect(received()).toContain(
