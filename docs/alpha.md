@@ -759,7 +759,8 @@ If a post succeeded but its marker could not be written, the run says so with th
 
 ### X
 
-The X job uses the same stable, highlight and What's new checks as Discord, but a release card it cannot draw, a failed GitHub read included, stops it red as `invalid` before anything is claimed. It has its own claim `refs/announcements/x/v<version>` and posted marker `refs/announcements/x-posted/v<version>`.
+The X job uses the same stable, highlight and What's new checks as Discord, but a release card it cannot draw, a failed GitHub read included, stops it red as `invalid` before anything is claimed.
+It has its own claim `refs/announcements/x/v<version>` and posted marker `refs/announcements/x-posted/v<version>`.
 The first line and the first image both show every merged change since the previous stable, counted as the files added under `release-notes/changes/`, exclusions included.
 The post lists the picked highlight titles, lead first, and links the version's full notes.
 To fit X's 280 weight limit, it drops the link's lead-in, then shortens the first line, then drops titles from the end without dropping their pictures.
@@ -767,7 +768,8 @@ The release card comes first, followed by the available dark hero pictures at th
 
 ### The release card
 
-Both jobs draw the same card with `scripts/release-card.ts`: it reads only work and thank-yous dated by the stable's publication, so the Discord and X jobs of one run draw the same card. A later preview or replay can differ where a person changed their picture, login or permission.
+Both jobs draw the same card with `scripts/release-card.ts`: it reads only work and thank-yous dated by the stable's publication, so the Discord and X jobs of one run draw the same card.
+A later preview or replay can differ where a person changed their picture, login or permission.
 It is a 1600 × 900 PNG in the project fonts, drawn by headless Chrome from a page holding every font and picture inline, so Chrome loads nothing; its words stay inside the middle 800 × 900, which X's two- and three-picture crops keep.
 It shows the version, the changes shipped since the previous stable (counted as above), and `N days since <previous stable>` (`1 day` for one), counted in calendar days on Pacific time between the two stables' release records' publication dates; it names no date.
 
@@ -782,7 +784,8 @@ For stable S with previous stable P, the card credits:
 - each issue whose first thank-you from the crew, a comment carrying the `released` triage mark (`docs/outside-intake.md`) by an account with write or admin permission, names a release S holds and came no later than S's publication, unless P holds that release and the thank-you came before P's publication, by the issue's own author, never words from a comment.
   A thank-you posted after its stable came out goes on the next stable's card; a thank-you on a pull request credits nothing, since its merge does.
 
-Only outside accounts count: not a bot or dependency updater and without write or admin permission from GitHub's collaborator permission answer. The card shares the bot test and the write permissions with intake's list (`scripts/intake/outside.mjs`) but judges by permission alone, where intake's writer test also asks for an owner, member or collaborator association.
+Only outside accounts count: not a bot or dependency updater and without write or admin permission from GitHub's collaborator permission answer.
+The card shares the bot test and the write permissions with intake's list (`scripts/intake/outside.mjs`) but judges by permission alone, where intake's writer test also asks for an owner, member or collaborator association.
 People are ranked by items, then by merged pull requests, then by login A to Z, and an item counts once.
 The reads start a day before the commit P's tag names, since work P does not hold came after it.
 
