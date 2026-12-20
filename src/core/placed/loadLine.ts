@@ -979,10 +979,6 @@ export class LoadLine {
       this.unclaimed.delete(existing.id);
       this.uncollected.delete(existing.id);
     } else {
-      // Restored holds whose groups ended leave first, so this claim can take their places.
-      const exists = this.options.groupExists ?? loadGroupExists;
-      const ended = this.held.filter((held) => this.unclaimed.has(held.id) && !exists(held.pid));
-      if (ended.length) this.commit(this.held.filter((held) => !ended.includes(held)));
       const place = this.keptPlace(taskId, demand);
       const held: Held = {
         id: randomUUID(),
@@ -1153,7 +1149,12 @@ export class LoadLine {
   private keepRestartPlaces(next: Held[], leaving: readonly Held[]): Held[] {
     const wall = this.wallNow();
     for (const held of leaving) {
-      const place = { ...held, hold: held.id, joined: held.joined ?? wall };
+      const place = {
+        hold: held.id,
+        taskId: held.taskId,
+        demand: held.demand,
+        joined: held.joined ?? wall,
+      };
       const windowUsedMs = this.windowUsed(held);
       const free = (other: Held) => !this.granted.has(other.id) && !this.unclaimed.has(other.id);
       const rejoined = rejoinBehind(next, place, free);

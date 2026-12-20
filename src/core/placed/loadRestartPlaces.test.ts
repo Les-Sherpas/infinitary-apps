@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { LoadDemand } from "@shared/load";
 import type { ResourceObservation } from "@shared/resources";
@@ -98,7 +98,10 @@ async function restarted(closed?: (taskId: string) => boolean, readAtOpen = true
     current().dispose();
     line = open();
   };
-  const saved = () => JSON.parse(readFileSync(join(folder, RESTART_PLACES_FILE), "utf8"));
+  const saved = () => {
+    const file = join(folder, RESTART_PLACES_FILE);
+    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+  };
   return { line: current, claim, pass, restart, joined, clock, saved, folder };
 }
 
@@ -128,17 +131,31 @@ it("keeps a first-in-line run's spent passing window when it takes its place bac
 it("hands its place back to a claim that comes before the app's first reading", async () => {
   // The hold A's ended wrapper left is restored waiting; no pass has ended it yet.
   const f = await restarted(undefined, false);
-  expect(await f.claim("A", 4405, a)).toMatchObject({
-    state: "waiting",
-    ahead: 0,
-    ageMs: f.clock.wall - f.joined,
-  });
+  expect(await f.claim("A", 4405, a)).toMatchObject({ state: "waiting" });
+  f.pass(2_000);
+  expect(
+    f
+      .line()
+      .snapshot()
+      .runs.filter((run) => run.state === "waiting")
+      .map((run) => [run.taskId, run.ahead, run.ageMs]),
+  ).toEqual([["A", 0, f.clock.wall - f.joined]]);
   expect(f.saved()).toEqual([]);
 });
 
 it("survives further restarts and goes a day after the app last opened", async () => {
   const f = await restarted();
-  expect(f.saved()).toMatchObject([{ taskId: "A", demand: a, joined: f.joined }]);
+  // The file keeps no process identity of the ended run (docs/heavy-runs.md).
+  expect(f.saved()).toEqual([
+    {
+      hold: expect.any(String),
+      taskId: "A",
+      demand: a,
+      joined: f.joined,
+      windowUsedMs: expect.any(Number),
+      until: expect.any(Number),
+    },
+  ]);
   f.pass(23 * hour);
   f.restart();
   f.pass(23 * hour);

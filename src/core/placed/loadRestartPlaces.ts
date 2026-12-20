@@ -85,11 +85,6 @@ export class RestartPlaces {
     this.save();
   }
 
-  list(wall: number): readonly RestartPlace[] {
-    if (this.prune(wall)) this.save();
-    return this.places;
-  }
-
   /** Drops places past their day or of a closed task; answers whether any went. */
   private prune(wall: number): boolean {
     const before = this.places.length;

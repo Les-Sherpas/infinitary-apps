@@ -16,7 +16,9 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // first declaration or another one, a newcomer task asking, task A's oldest waiting wrapper
 // ending while the app runs, and 3 minutes passing, run on the real line after R runs and A then
 // B wait. After every event the waiting runs must read in the order and with the waits worked
-// out by the plain rule below.
+// out by the plain rule below, and after the sequence a reading with room for one more run must
+// start the first of them, so no place away holds room. The spent passing window is the example
+// test's claim (loadRestartPlaces.test.ts), not this one's.
 
 const reading: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
@@ -30,6 +32,13 @@ const reading: Extract<ResourceObservation, { status: "sampled" }> = {
     availableBytes: 16 * 1024 ** 3,
     memoryPressure: "normal",
   },
+};
+// 80 percent of 10.5 idle processors is 8.4, and R's 4 reserved processors leave 4.4 to give:
+// one run of either declaration fits, and never two whose first is the larger.
+const roomForOne: typeof reading = {
+  ...reading,
+  sequence: 2,
+  cpu: { logicalCpus: 14, idleFraction: 10.5 / 14 },
 };
 // Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
 const leader = (pid: number): ProcessReading[] =>
@@ -173,6 +182,19 @@ async function play(events: readonly Event[]): Promise<void> {
     if (event === "restart") continue;
     expect(waiting, `${seen}`).toEqual(want);
   }
+
+  // A place away reserves nothing: with room for one more run, the first waiting run starts.
+  line.observe(reading, rows(), clock.now);
+  step(2_000);
+  line.observe(roomForOne, rows(), clock.now);
+  const front = expected.waiting()[0];
+  const started = line
+    .snapshot()
+    .runs.filter((run) => run.state === "running" && run.taskId !== "R")
+    .map((run) => `${run.taskId} ${run.demand.cpu}`);
+  if (front)
+    expect(started, `${seen}, then room for one`).toContain(`${front.task} ${front.demand.cpu}`);
+  else expect(started, `${seen}, then room for one`).toEqual([]);
 }
 
 describe("a waiting run an app restart ended", () => {

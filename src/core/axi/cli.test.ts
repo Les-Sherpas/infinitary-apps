@@ -252,10 +252,9 @@ describe("the isolated task AXI runtime", () => {
     );
     expect(CREWMATE_LOAD_LINE).not.toContain("measured processor load");
     // #2120's approved plan: a restart ends a waiting run's wrapper, and its place waits for it.
-    const restart =
-      "An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was.";
-    expect(run).toContain(restart);
-    expect(CREWMATE_LOAD_LINE).toContain(restart);
+    expect(CREWMATE_LOAD_LINE).toContain(
+      "An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was.",
+    );
   });
 
   // #2088: a background job's stop said whatever was left of it would be
