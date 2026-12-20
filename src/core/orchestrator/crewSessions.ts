@@ -6,6 +6,7 @@ import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
 import { catalogEntry, isComingSoonProvider, isProviderOff } from "@shared/providers";
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
@@ -761,6 +762,14 @@ export class CrewSessions {
             changed: "computer",
             to: this.core.moves.computerName(this.core.moves.computerOf(record)),
             ...(moved?.joined ? { joined: true as const } : {}),
+            ...(moved && !moved.away && !moved.joined
+              ? {
+                  left: {
+                    on: this.core.moves.computerName(moved.from),
+                    ...(moved.from === RUNS_ON_THIS_MAC ? { home: true as const } : {}),
+                  },
+                }
+              : {}),
             ...(moved?.away
               ? {
                   leftBehind: {
