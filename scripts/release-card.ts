@@ -9,8 +9,9 @@ import { readMark } from "./triage-mark.mjs";
 /**
  * The stable release card both announcement channels post (docs/alpha.md, "Announcing a stable"):
  * the version, the changes shipped since the previous stable, the days since it, and a row of the
- * outside people whose work the stable holds. Every input is fixed once the stable is published,
- * so the Discord and X jobs, their previews and replays draw the same picture.
+ * outside people whose work the stable holds. It reads only work and thank-yous dated by the stable's
+ * publication, so the Discord and X jobs of one run draw the same picture; a later run can differ where
+ * a person changed their picture, login or permission.
  */
 
 export type StableChanges = { previous: string; total: number };
@@ -173,7 +174,9 @@ export async function readCredits(
   for (let page = 1; ; page++) {
     const pulls = await read<Pull[]>(`/pulls?state=closed&sort=updated&direction=desc&per_page=${PAGE}&page=${page}`);
     for (const pull of pulls)
-      if (pull.user && pull.merged_at && pull.merge_commit_sha && creditsPull(pull.merge_commit_sha, stable, before))
+      // A merge commit the full clone lacks, such as one merged after its checkout, is in no tag it holds.
+      if (pull.user && pull.merged_at && pull.merge_commit_sha && git.has(pull.merge_commit_sha) &&
+        creditsPull(pull.merge_commit_sha, stable, before))
         items.push({ kind: "pull", number: pull.number, user: pull.user });
     if (pulls.length < PAGE || pulls.some((pull) => Date.parse(pull.updated_at) < Date.parse(since))) break;
   }
@@ -226,7 +229,7 @@ export async function readCredits(
 
   const credits: Credit[] = [];
   for (const { kind, number, user } of items)
-    if (isOutside({ user }, await permission(user.login))) credits.push({ kind, number, login: user.login, avatarUrl: user.avatar_url ?? "" });
+    if (!isAutomation({ user }) && isOutside({ user }, await permission(user.login))) credits.push({ kind, number, login: user.login, avatarUrl: user.avatar_url ?? "" });
   return credits;
 }
 

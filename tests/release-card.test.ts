@@ -53,8 +53,9 @@ const PUBLISHED: Record<string, string> = {
   "0.8.19": "2026-12-14T23:07:08Z",
 };
 
-function recorded(version: string) {
+function recorded(version: string, change: (f: Fixture) => void = () => {}) {
   const f = fixture(version);
+  change(f);
   const read: Read = async <T>(path: string) => {
     if (!(path in f.reads)) throw new Error(`no recorded answer for ${path}`);
     return f.reads[path] as T;
@@ -125,6 +126,54 @@ describe("who a stable credits", () => {
       ["Watts-Blake", 1, 0],
       ["yahiaelmasry", 1, 0],
     ]);
+  });
+
+  // Worked out by hand from 0.8.19's answers: one outside pull request, and eight issues whose first released
+  // thank-you names a 0.8.19 alpha. Issue #1160's thank-you names 0.8.18-alpha.167, which 0.8.18 holds, but was
+  // posted on 2026-12-14, after 0.8.18's publication, so it lands on 0.8.19's card.
+  it("credits 0.8.19's outside items, a late thank-you for 0.8.18's work included", async () => {
+    const credits = await recorded("0.8.19")();
+    expect(credits.map(({ kind, number, login }) => [kind, number, login])).toEqual([
+      ["pull", 1206, "mielientiev"],
+      ["issue", 1144, "Arobotmaster"],
+      ["issue", 1145, "Arobotmaster"],
+      ["issue", 1148, "lakshyads"],
+      ["issue", 1160, "Kuljeet1309"],
+      ["issue", 1162, "Kuljeet1309"],
+      ["issue", 1168, "danielperezecon"],
+      ["issue", 1171, "sahilsingh-infra"],
+      ["issue", 1377, "markgray-ui"],
+      ["issue", 1379, "ysgdepaula"],
+    ]);
+  });
+
+  // A pull request merged after the job's checkout has a merge commit the clone lacks, and a bot's has no
+  // permission answer worth reading; neither can be credited, so neither may stop the card.
+  it("skips a merge commit the clone lacks and a bot's pull request without stopping", async () => {
+    const people = await recorded("0.8.18")();
+    const merged = { merged_at: "2026-12-11T00:00:00Z", updated_at: "2026-12-11T00:00:00Z" };
+    const more = await recorded("0.8.18", (f) => {
+      const first = f.reads[
+        "/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1"
+      ] as object[];
+      first.unshift(
+        {
+          ...merged,
+          number: 9001,
+          merge_commit_sha: "f".repeat(40),
+          user: { login: "late-merger", type: "User" },
+        },
+        {
+          ...merged,
+          number: 9002,
+          merge_commit_sha: f.holds["0.8.18"]!.find(
+            (ref) => !ref.startsWith("refs/") && !f.holds["0.8.17"]!.includes(ref),
+          ),
+          user: { login: "renovate[bot]", type: "Bot" },
+        },
+      );
+    })();
+    expect(more).toEqual(people);
   });
 
   it("puts each item of 0.8.18 and 0.8.19 on one card only", async () => {

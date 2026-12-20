@@ -502,6 +502,22 @@ describe("the X announcement", () => {
     expect(postBodies).toHaveLength(1);
   });
 
+  it("claims, uploads and posts nothing when a GitHub read for the card fails", async () => {
+    const { deps, refs, opts, traffic, postBodies } = xNetwork();
+    const card: Options["card"] = async (_version, _at, _releasedAt, read) => {
+      await read("/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1");
+      throw new Error("the card read no pull requests");
+    };
+    expect(await announce({ ...opts(), card }, deps)).toMatchObject({
+      exit: 1,
+      result: "invalid",
+      message: expect.stringContaining("Could not build the X draft"),
+    });
+    expect(traffic).not.toContain("upload");
+    expect(postBodies).toEqual([]);
+    expect(refs.size).toBe(0);
+  });
+
   it("does not claim or send media or a post if the grant write fails", async () => {
     const { deps, refs, opts, traffic } = xNetwork({ save: false });
     expect((await announce(opts(), deps)).result).toBe("grant_not_saved");
