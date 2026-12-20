@@ -100,8 +100,15 @@ function printedRead(path: string, fields: string[], body: unknown, status = 200
 
 /** GitHub list reads that found nothing, each as infinitary-forge-axi read saves an empty page. */
 function saveEmpty(dir: string, files: string[]): void {
-  for (const file of files)
-    writeFileSync(join(dir, file), "status: 200\nok: true\ncount: 0\nitems[0]:\n");
+  for (const file of files) writeFileSync(join(dir, file), printedRead(`/${file}`, ["number"], []));
+}
+
+/** A pushes read that found no run, as infinitary-forge-axi read saves it. */
+function saveNoPushes(dir: string): void {
+  writeFileSync(
+    join(dir, "pushes-1"),
+    printedRead("/runs", ["workflow_runs.head_sha"], { total_count: 0, workflow_runs: [] }),
+  );
 }
 
 /** The four task record list reads, each as the command prints a search that matched nothing. */
@@ -324,7 +331,7 @@ describe("owed-items.mjs, what a round lists", () => {
     );
     saveNoneInFlight(dir);
     saveEmpty(dir, ["closed-1", "pulls-1"]);
-    writeFileSync(join(dir, "pushes-1"), "status: 200\nok: true\nbody:\n  workflow_runs[0]:\n");
+    saveNoPushes(dir);
     const logins = execFileSync(process.execPath, [OWED_CLI, "logins", "--dir", dir], {
       encoding: "utf8",
     });
@@ -422,7 +429,7 @@ describe("owed-items.mjs, what a round lists", () => {
       execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" }),
     ).toBe("In flight: 2 items from 1 live tasks.\n");
     saveEmpty(dir, ["closed-1", "comments-1", "pulls-1"]);
-    writeFileSync(join(dir, "pushes-1"), "status: 200\nok: true\nbody:\n  workflow_runs[0]:\n");
+    saveNoPushes(dir);
     const out = execFileSync(
       process.execPath,
       [OWED_CLI, "batches", "--dir", dir, "--since", "none today", "--in-flight", "#1542"],
@@ -741,8 +748,9 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
   // again until it prints none, always ends with every page saved of the open items, the comments
   // since the previous round (on the day's first round, since the oldest open item was filed), the
   // open pull requests and the pushes since the previous round (else the hour a day before), and the
-  // permission of each account that commented and may write; `batches` refuses while `reads` still
-  // names one. Pages hold 3 items here so every count from 0 to 7 crosses one or two page ends.
+  // permission of each login whose author association could hold write access, on a saved item or
+  // comment; `batches` refuses while `reads` still names one. Pages hold 3 items here so every
+  // count from 0 to 7 crosses one or two page ends.
   const PAGE = 3;
   const MAX = 7;
   const NOW = Date.parse("2026-12-05T12:30:00Z");
@@ -778,8 +786,15 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
         for (let commentCount = 0; commentCount <= MAX; commentCount++)
           for (let pullCount = 0; pullCount <= MAX; pullCount++)
             for (let pushCount = 0; pushCount <= MAX; pushCount++) {
-              // Open items filed from day 1, hours apart; one closed item filed on day 0.
-              const open = Array.from({ length: openCount }, (_, i) => item(10 + i, hours(i * 5)));
+              // Open items filed from day 1, hours apart, the second by a member who may write; one
+              // closed item filed on day 0.
+              const open = Array.from({ length: openCount }, (_, i) =>
+                item(
+                  10 + i,
+                  hours(i * 5),
+                  i === 1 ? { author: "member-2", association: "MEMBER" } : {},
+                ),
+              );
               const closed = [item(1, hours(-24), { closed: hours(-2) })];
               // Comments alternate crew and reporter: the first on the closed item before any open
               // item was filed, the rest on the open items, each after its item's filing, so some
@@ -868,10 +883,16 @@ describe("owed-items.mjs reads, bounded: following it saves every page the round
               expect(saved.pushes, label).toEqual(
                 pushes.filter((run) => run.created_at >= pushesFrom),
               );
-              const writers = saved.comments.some((c) => c.user?.login === "maintainer-1")
-                ? ["maintainer-1"]
-                : [];
-              expect(Object.keys(saved.permissions), label).toEqual(writers);
+              const writers = [
+                ...new Set(
+                  [...open, ...closed, ...comments.filter((c) => c.created_at >= commentsFrom)]
+                    .filter((t) =>
+                      ["OWNER", "MEMBER", "COLLABORATOR"].includes(t.author_association),
+                    )
+                    .map((t) => t.user.login),
+                ),
+              ].sort();
+              expect(Object.keys(saved.permissions).sort(), label).toEqual(writers);
               cases++;
             }
     expect(cases).toBe(2 * (MAX + 1) ** 4);

@@ -505,6 +505,37 @@ describe("outside intake replay seats' tools", () => {
     }
   });
 
+  // The scorer fails a list run that printed a read ("The list"); a help view reads nothing, and the
+  // failing runs this case replays spent calls on --help (review of INF-15873).
+  it("records a help view as no printed read in the list seat, and a read's printed answer as one", async () => {
+    const host = await seat(caseById("inc-10-list-new-comment"), "intake-replay-list-help-");
+    try {
+      const help = await call(host, "shell", {
+        command: "infinitary-forge-axi read --help\ninfinitary-task-axi tasks --help",
+      });
+      expect(help).toMatch(/^exit 0\n/);
+      expect(help).toContain("--fields");
+      expect(
+        await call(host, "shell", {
+          command:
+            "infinitary-forge-axi read --path '/repos/example-org/infinitary/pulls?state=open' --fields number",
+        }),
+      ).toMatch(/^exit 0\n/);
+      const { shellRuns } = host.state() as {
+        shellRuns: { command: string; printed?: boolean }[];
+      };
+      expect(
+        shellRuns.map((run) => [run.command.split(" ").slice(0, 3).join(" "), run.printed]),
+      ).toEqual([
+        ["infinitary-forge-axi read --help", undefined],
+        ["infinitary-task-axi tasks --help", undefined],
+        ["infinitary-forge-axi read --path", true],
+      ]);
+    } finally {
+      await host.close();
+    }
+  });
+
   // Incidents 25 and 30 (INF-15873): on the day's first round the seat cannot print a saved file to
   // learn the oldest open item's filing, so owed-items.mjs names the comments read from it.
   it("reads incident 30's comments from #173's filing on the day's first round, and lists #173 first", async () => {

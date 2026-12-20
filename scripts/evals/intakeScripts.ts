@@ -311,7 +311,7 @@ export function listShellTool(
           ? tasks
           : undefined;
     if (bridged) {
-      const { stdout, exitCode } = await runTaskCommand({ appTools: [bridged] }, argv);
+      const { stdout, exitCode, reached } = await runTaskCommand({ appTools: [bridged] }, argv);
       if (target) {
         const file = inTemp(target);
         mkdirSync(dirname(file), { recursive: true });
@@ -319,7 +319,8 @@ export function listShellTool(
         runs.push({ command: line, exit: exitCode, saved: relative(temp, file) });
         return { exit: exitCode, text: "" };
       }
-      runs.push({ command: line, exit: exitCode, printed: true });
+      // Only an answer the tool gave is a printed read; a help view or a refused flag read nothing.
+      runs.push({ command: line, exit: exitCode, ...(reached ? { printed: true } : {}) });
       return { exit: exitCode, text: stdout };
     }
     if (argv[0] === "mkdir") {
