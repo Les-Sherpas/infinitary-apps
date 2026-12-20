@@ -145,6 +145,7 @@ import {
   folderSpellingFor,
   packagedFlavor,
   readPackageJsonAt,
+  windowStaysHidden,
 } from "./userDataDir";
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
@@ -389,10 +390,11 @@ export async function startApp(
       },
     });
   };
-  // The e2e that launches from source without an isolated dir still keeps
-  // its window hidden (captain directive: e2e runs are windowless).
-  const hideWindow =
-    Boolean(isolatedUserDataDir) || (isDev && settingFrom(process.env, "HIDE_WINDOW") === "1");
+  const hideWindow = windowStaysHidden({
+    packaged: app.isPackaged,
+    env: process.env,
+    choice: userDataChoice,
+  });
 
   const desktopScreen = sessionScreen(process.env); // Before a run's own display, which no one sees.
   let ownDisplay = false;
