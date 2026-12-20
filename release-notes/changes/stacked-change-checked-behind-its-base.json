@@ -9,7 +9,7 @@
       "picture": {
         "dark": "stacked-change-checked-behind-its-base-dark.webp",
         "light": "stacked-change-checked-behind-its-base-light.webp",
-        "alt": "The Batches panel with four changes waiting, all four counted as fitting the next batch and none as not checked yet"
+        "alt": "The Batches panel, paused, with 4 changes waiting and its counts line reading 4 fit, above Start now and Resume"
       },
       "noDocsSite": "The docs site's Batches section already says a change built on another waits for it by key; it says nothing about the order in line.",
       "provenance": { "origin": "change" }
