@@ -320045,6 +320045,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        * "Changing settings").
        */
       panelSettings: literal(true).optional(),
+      /** The first mate targets this window for a panel's dictation changes (`window-dictation`). */
+      windowDictation: literal(true).optional(),
       /**
        * The first mate takes >25 MB file references in one message (the
        * `message-file-references` contract change), so a computer that runs work
