@@ -46,6 +46,14 @@ import { createClaudeSessionFactory } from "./session";
 // fastest Linux check run at 3.523 s; five times, rounded up to 5 s.
 vi.setConfig({ testTimeout: 20_000 });
 
+// Only the app's own choices read as Windows; the boxed client still runs
+// this machine's shell.
+const on = vi.hoisted(() => ({ platform: process.platform as NodeJS.Platform }));
+vi.mock("../platform", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../platform")>()),
+  hostPlatform: () => on.platform,
+}));
+
 /**
  * What a Claude crewmate's coding session carries of its working copy
  * (FI3-789), on the SDK's own client, boxed (`tests/e2e/mockClaudeClient.ts`
@@ -82,6 +90,7 @@ afterAll(async () => {
 const stores: SessionRecordStore[] = [];
 
 afterEach(async () => {
+  on.platform = process.platform;
   resetStoreLeasesForTest();
   await Promise.all(stores.splice(0).map((store) => store.flushed()));
 });
@@ -98,8 +107,12 @@ function plantSkill(root: string, name: string, frontmatter = ""): void {
   );
 }
 
-/** A box with a working copy in it, planted where the client's project source would look. */
-function box(client?: string) {
+/**
+ * A box with a working copy in it, planted where the client's project source
+ * would look. `profile` stands for a Windows profile (USERPROFILE) beside the
+ * box's HOME.
+ */
+function box(client?: string, profile?: string) {
   const home = scratchDir("infinitary-claude-project-home-");
   const stub = writeMockClaudeClient(home, {
     turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0, client },
@@ -138,7 +151,12 @@ function box(client?: string) {
   put(join(home, ".claude", "CLAUDE.md"), "Planted in HOME's Claude folder.\n");
   plantSkill(join(home, ".claude", "skills"), "home-skill");
   const recordDir = scratchDir("infinitary-claude-project-record-");
-  const env = { PATH: process.env.PATH ?? "", HOME: home, INFINITARY_CLAUDE_CLI: stub };
+  const env = {
+    PATH: process.env.PATH ?? "",
+    HOME: home,
+    ...(profile ? { USERPROFILE: profile } : {}),
+    INFINITARY_CLAUDE_CLI: stub,
+  };
   const logs: string[] = [];
   const factory = createClaudeSessionFactory({
     configDir: join(home, ".claude"),
@@ -683,4 +701,78 @@ it("renews a reopened conversation when opting in, changing the file or opting o
       againOff: againOff.id,
     }),
   );
+});
+
+// INF-15885: Claude Code keeps the person's Claude folder under the folder
+// Node's os.homedir() names, which on Windows is the profile whatever HOME
+// says (Git for Windows, MSYS2 and Cygwin users often set HOME elsewhere), so
+// a crewmate is served the person's instructions, skills and plugins from
+// there, and a reopened conversation reads the same folder.
+it("on Windows with HOME naming another folder, serves the profile's personal instructions, skills and plugins, and resumes them unchanged", async () => {
+  const profile = scratchDir("infinitary-claude-windows-profile-");
+  const crewmate = box(undefined, profile);
+  // The box's HOME already holds a .claude/CLAUDE.md and a home-skill of its own.
+  plantSkill(join(crewmate.home, ".agents", "skills"), "home-rivets");
+  const homePlugin = installClaudePlugin(crewmate.home, { name: "home-tools" });
+  put(join(profile, ".claude", "CLAUDE.md"), "Personal tone: from the Windows profile.");
+  plantSkill(join(profile, ".claude", "skills"), "profile-rivets");
+  const profilePlugin = installClaudePlugin(profile, { name: "profile-tools" });
+  // The client library's settings reader runs in the app's own process, where
+  // os.homedir() on Windows names the profile. Both plugins are turned on, so
+  // only where each is installed decides.
+  vi.stubEnv("HOME", profile);
+  vi.stubEnv("CLAUDE_CONFIG_DIR", join(profile, ".claude"));
+  put(
+    join(profile, ".claude", "settings.json"),
+    JSON.stringify({ enabledPlugins: { [profilePlugin.id]: true, [homePlugin.id]: true } }),
+  );
+  crewmate.spec.personalResources = true;
+  const prompt = async () => {
+    api.answer((request, res) => answerText(request, res, "Counted."));
+    const first = api.requests.length;
+    on.platform = "win32";
+    const session = await crewmate.factory.open(crewmate.spec);
+    try {
+      await session.prompt("Count rivets with my skills.");
+    } finally {
+      on.platform = process.platform;
+      session.dispose();
+      await session.closed();
+    }
+    await Promise.all(stores.map((store) => store.flushed()));
+    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+    crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
+    const opening = api.requests[first];
+    return {
+      id: session.sessionId,
+      renewal: session.takeRenewal(),
+      system: JSON.stringify(opening?.body.system ?? ""),
+      raw: opening?.raw ?? "",
+    };
+  };
+  try {
+    const first = await prompt();
+    expect(first.system).toContain("Personal tone: from the Windows profile.");
+    expect(first.system).not.toContain("Planted in HOME's Claude folder.");
+    expect(first.raw).toContain("personal:profile-rivets");
+    expect(first.raw).toContain("profile-tools:profile-tools");
+    for (const fromHome of ["personal:home-skill", "personal:home-rivets", "home-tools:home-tools"])
+      expect(first.raw, fromHome).not.toContain(fromHome);
+    // The reopen's check reads the folder the attach staged from: nothing changed, nothing renews.
+    const reopened = await prompt();
+    expect(reopened.id).toBe(first.id);
+    expect(reopened.renewal).toBeUndefined();
+    console.info(
+      "Claude personal resources on Windows with HOME elsewhere:",
+      JSON.stringify({
+        HOME: crewmate.home,
+        USERPROFILE: profile,
+        instructions: first.system.slice(first.system.indexOf("Personal instructions from")),
+        listed: first.raw.match(/(?:personal|[a-z]+-tools):[a-z-]+/g),
+        reopened: { same: reopened.id === first.id, renewal: reopened.renewal ?? null },
+      }),
+    );
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

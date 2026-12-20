@@ -10,7 +10,8 @@ An administrator's `disablePersonalResources` key turns the switch off and read-
 ## The home's files
 
 The shared reader `src/core/session/personalResources.ts` runs inside each backend on the computer that holds the session.
-On the home it reads the home folder of that macOS user; on a computer that runs work it reads the home's set kept there (below), never that computer's own home folder.
+On the home it reads the home folder of the user the app runs as; on a computer that runs work it reads the home's set kept there (below), never that computer's own home folder.
+On Windows that home folder is the profile (`%USERPROFILE%`), the folder Node's `os.homedir()` names and Claude Code keeps its own folder in, even when `HOME` names another folder, as Git for Windows, MSYS2 and Cygwin users often set it; a Claude coding session reads it from the environment it starts its client with (`claudePersonalHome`, `src/core/claude/claudeProjectResources.ts`).
 The first readable instruction file wins: `~/AGENTS.md`, `~/.claude/CLAUDE.md`, then `~/.codex/AGENTS.md`.
 An absent, unreadable, non-file or oversized candidate falls through to the next.
 The maximum is 128 KiB per instruction file or SKILL.md.
@@ -103,6 +104,7 @@ Its first prompt says why and points the crewmate at its task's record and earli
 It also covers plugins in disposable homes with a version 2 install record and a stand-in settings reader: on, off, unset with each default, blocked by the organization, an update's new folder with an unchanged digest, a plugin folder under `~/.claude/skills` and name precedence (`tests/helpers/claudePluginHome.ts` lays a plugin out as claude-security is).
 The Pi coding resource tests and Claude boxed-client integration tests inspect actual provider requests and skill loading, with personal hooks, environment and MCP kept out.
 They also serve a turned-on plugin read through the real settings reader: Pi lists its skill by its bare name with its folder named, and the boxed Claude client lists `<plugin>:<skill>`, loads it with `${CLAUDE_PLUGIN_ROOT}` naming a script that exists, and runs none of the plugin's hooks or MCP servers.
+On a Windows PC whose `HOME` names another folder, the boxed Claude client is served the profile's instruction file, skill and plugin skill and none of `HOME`'s, and a reopened conversation resumes with them unchanged (`claudeProjectResources.integration.test.ts`).
 `tests/e2e/personal-resources.spec.ts` turns on the switch by keyboard, checks a crewmate's served prompt and verifies the saved choice across a restart.
 Placed-session tests hold the flag's production sender and receiver to the same contract.
 `personalCopy.test.ts` covers keeping, replacing and refusing a set on a computer, and a plugin's files kept under its id with its other parts left out and one fingerprint on both sides.
