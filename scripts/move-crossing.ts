@@ -44,6 +44,13 @@ const MAP = "src/core/orchestrator/moveCrossing.ts";
 
 export type Found = { name: string; kind: "task folder" | "computer"; where: string };
 
+/**
+ * Each source the check reads, with how many names it found there. A source
+ * that finds none was renamed or moved, as a file split does, so the check
+ * fails instead of passing on fewer stores.
+ */
+export type Sources = Record<string, number>;
+
 function sources(dir: string, root: string): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
@@ -58,15 +65,27 @@ function matches(text: string, pattern: RegExp): string[] {
   return [...text.matchAll(pattern)].map((match) => match[1] ?? "");
 }
 
-/** Every per-task store name the code declares, with where it was found. */
-export function findStores(root: string = ROOT): Found[] {
+/** Every per-task store name the code declares, with where it was found, and each source's count. */
+export function findStores(root: string = ROOT): { found: Found[]; sources: Sources } {
   const found: Found[] = [];
+  const counted: Sources = {
+    "src/shared/work.ts placedTaskFolders": 0,
+    "crewmatesDir joins in src/core": 0,
+    "*_KEPT_PARTS sets in src/core": 0,
+    "src/core/helper/placedTasks.ts": 0,
+    "src/core/helper/sessionHost.ts": 0,
+    "file constants in src/core/tasks and src/core/browser": 0,
+    "src/core/helper/cleanUp.ts ALWAYS": 0,
+    "src/core/helper/cleanUp.ts CLONES": 0,
+  };
   const read = (path: string) => readFileSync(join(root, path), "utf8");
-  const add = (names: string[], kind: Found["kind"], where: string) => {
+  const add = (names: string[], kind: Found["kind"], where: string, source: string = where) => {
     for (const name of names) found.push({ name, kind, where });
+    counted[source] = (counted[source] ?? 0) + names.length;
   };
   const work = read("src/shared/work.ts");
-  const folders = work.slice(work.indexOf("export function placedTaskFolders"));
+  const anchor = work.indexOf("export function placedTaskFolders");
+  const folders = anchor < 0 ? "" : work.slice(anchor);
   add(
     matches(folders.slice(0, folders.indexOf("\n}\n")), /\$\{root\}\/([a-z][\w.-]*)/g),
     "task folder",
@@ -74,9 +93,9 @@ export function findStores(root: string = ROOT): Found[] {
   );
   for (const path of sources("src/core", root)) {
     const text = read(path);
-    add(matches(text, /crewmatesDir, [\w.]+, "([^"]+)"/g), "task folder", path);
+    add(matches(text, /crewmatesDir, [\w.]+, "([^"]+)"/g), "task folder", path, "crewmatesDir joins in src/core");
     for (const set of matches(text, /_KEPT_PARTS[^=\n]*= new Set\(\[([\s\S]*?)\]\)/g))
-      add(matches(set, /"([^"]+)"/g), "task folder", path);
+      add(matches(set, /"([^"]+)"/g), "task folder", path, "*_KEPT_PARTS sets in src/core");
     if (/src\/core\/helper\/(placedTasks|sessionHost)\.ts$/.test(path))
       add(
         matches(text, /join\((?:\w+\.)?(?:folders\(\w+\)\.root|folders\.root|root), "([^"]+)"/g),
@@ -88,6 +107,7 @@ export function findStores(root: string = ROOT): Found[] {
         matches(text, /export const [A-Z_]+(?:_FILE|_FILE_NAME|_DIR_NAME|_DIR) = "([^"]+)"/g),
         "task folder",
         path,
+        "file constants in src/core/tasks and src/core/browser",
       );
   }
   // A name the list gives by its constant is read where that constant is declared.
@@ -96,7 +116,8 @@ export function findStores(root: string = ROOT): Found[] {
     for (const [, name, value] of read(path).matchAll(/export const ([A-Z_]+) = "([^"]+)"/g))
       if (name && value) constants.set(name, value);
   const cleanUp = read("src/core/helper/cleanUp.ts");
-  for (const list of matches(cleanUp, /const (?:ALWAYS|CLONES) = \[([\s\S]*?)\] as const/g)) {
+  for (const [, which = "", list = ""] of cleanUp.matchAll(/const (ALWAYS|CLONES) = \[([\s\S]*?)\] as const/g)) {
+    const source = `src/core/helper/cleanUp.ts ${which}`;
     const entries = list
       .split("\n")
       .map((line) => line.replace(/\/\/.*$/, ""))
@@ -106,11 +127,11 @@ export function findStores(root: string = ROOT): Found[] {
       .filter(Boolean);
     for (const entry of entries) {
       const name = /^"([^"]+)"$/.exec(entry)?.[1] ?? constants.get(entry);
-      if (name) add([name], "computer", "src/core/helper/cleanUp.ts");
+      if (name) add([name], "computer", "src/core/helper/cleanUp.ts", source);
       else found.push({ name: entry, kind: "computer", where: "src/core/helper/cleanUp.ts (unread)" });
     }
   }
-  return found;
+  return { found, sources: counted };
 }
 
 /** The names the map's rows and its list of non-stores hold, by kind. */
@@ -180,7 +201,13 @@ export function drawn(docs: string): string | undefined {
 
 export function problems(root: string = ROOT): string[] {
   const out: string[] = [];
-  for (const store of unmapped(findStores(root)))
+  const { found, sources: read } = findStores(root);
+  for (const [source, count] of Object.entries(read))
+    if (count === 0)
+      out.push(
+        `${source}: the crossing check found no per-task store names here; it was renamed or moved, so point scripts/move-crossing.ts at where they are now`,
+      );
+  for (const store of unmapped(found))
     out.push(
       `${store.where}: the ${store.kind === "computer" ? "computer folder" : "task folder name"} "${store.name}" holds per-task state no row of the crossing map names; add it to a row's where.${store.kind === "computer" ? "computerFolders" : "taskFolder"} in ${MAP}, or to NOT_A_TASK_STORE with why it holds none`,
     );

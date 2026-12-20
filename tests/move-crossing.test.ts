@@ -60,10 +60,7 @@ describe("the crossing map's build check", () => {
     const cleanUp = join(root, "src/core/helper/cleanUp.ts");
     writeFileSync(
       cleanUp,
-      readFileSync(cleanUp, "utf8").replace(
-        'const ALWAYS = [\n  "accounts",',
-        'const ALWAYS = [\n  "accounts",\n  "drafts",',
-      ),
+      readFileSync(cleanUp, "utf8").replace("const ALWAYS = [", 'const ALWAYS = [\n  "drafts",'),
     );
 
     const found = problems(root);
@@ -81,6 +78,24 @@ describe("the crossing map's build check", () => {
     );
 
     expect(problems(root)).toEqual([expect.stringContaining('task folder name "drafts"')]);
+  });
+
+  it("fails when a place it reads store names from is renamed, rather than passing on fewer stores", () => {
+    const root = copyOfTheProject();
+    const work = join(root, "src/shared/work.ts");
+    writeFileSync(
+      work,
+      readFileSync(work, "utf8").replace(
+        "export function placedTaskFolders",
+        "export function taskFoldersThere",
+      ),
+    );
+
+    expect(problems(root)).toEqual([
+      expect.stringContaining(
+        "src/shared/work.ts placedTaskFolders: the crossing check found no per-task store names here",
+      ),
+    ]);
   });
 
   it("fails when the docs table differs from the map, and --write's drawing makes it pass", () => {

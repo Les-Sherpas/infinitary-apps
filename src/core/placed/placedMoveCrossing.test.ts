@@ -24,9 +24,8 @@ import { crewmateEvidenceDir, crewmateTempDir } from "../paths";
 // stayed behind and what ended. One case per outcome the list can name, each on a real home
 // and computer, each asserting the list's own row beside what the move did.
 
-// Integration budget (docs/test-cohorts.md, "Budgets"): real git on both sides of one move,
-// as placedMoveLetGo.test.ts, whose budget this takes.
-vi.setConfig({ testTimeout: 25_000 });
+// Integration budget (docs/test-cohorts.md, "Budgets"): real git on both sides of one move.
+vi.setConfig({ testTimeout: 20_000 });
 
 // As placedWorkingCopies.test.ts: git here runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -57,9 +56,7 @@ async function moved(
   taskId: string,
   to: string,
 ) {
-  await expect
-    .poll(() => home.tasks.get(taskId)?.shape?.computer_move, { timeout: 20_000 })
-    .toBeUndefined();
+  await expect.poll(() => home.tasks.get(taskId)?.shape?.computer_move).toBeUndefined();
   expect(
     home.tasks.timeline(taskId).filter((event) => event.text.includes("did not finish")),
   ).toEqual([]);
@@ -147,7 +144,7 @@ it("leaves the temporary folder on the first mate's computer and names it to the
   expect(readFileSync(join(temp, "notes.txt"), "utf8")).toBe("half a footer\n");
   expect(existsSync(join(at.folders("t-stays").temp, "notes.txt"))).toBe(false);
   const first = await firstMessageAfter(from);
-  expect(first).toContain(`What stays on `);
+  expect(first).toContain("What stays on the computer where your first mate lives: ");
   expect(first).toContain(crossingTold("home").stayed.join("; "));
 });
 

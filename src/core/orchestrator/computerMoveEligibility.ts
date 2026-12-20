@@ -520,8 +520,9 @@ export class ComputerMoveEligibility {
       blockers.push(turn);
     // A switch to another model goes first at a turn's end, in place; the
     // move to another computer waits for the pause after it.
-    if (!away && (record.shape?.model_switch || this.host.switchingModel(taskId)))
-      blockers.push("its switch to another model ends");
+    const modelSwitch = waitsFor("modelSwitch", path);
+    if (modelSwitch && (record.shape?.model_switch || this.host.switchingModel(taskId)))
+      blockers.push(modelSwitch);
     const commands = waitsFor("runningCommands", path);
     if (
       commands &&

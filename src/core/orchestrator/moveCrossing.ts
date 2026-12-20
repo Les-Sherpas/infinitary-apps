@@ -69,7 +69,19 @@ export type CrossingRow = {
   readonly where: StoreWhere;
 } & { readonly [P in MovePath]: Outcome };
 
-// i18n-exempt: the outcomes are the build's and the crewmate's words, never shown to a person
+/**
+ * What a move waits for: a person reads these in the task's record ("Moves to
+ * Mac mini once its crewmate's current turn ends"), so they stay counted as
+ * words typed in, apart from the map's other words.
+ */
+const WAITS = {
+  turn: "its crewmate's current turn ends",
+  commands: "the commands it started finish",
+  page: "its browser is closed",
+  modelSwitch: "its switch to another model ends",
+} as const;
+
+// i18n-exempt: the outcomes other than WAITS are the build's and the crewmate's words, never shown to a person
 export const MOVE_CROSSING = {
   workingCopy: {
     store: "Working copy: commits, staged and unstaged edits, files git does not ignore",
@@ -148,7 +160,7 @@ export const MOVE_CROSSING = {
     home: {
       staysBehind:
         "the task's folder on the first mate's computer stays as its record's folder; its temporary folder goes at the task's close",
-      told: "the files in your temporary folder and anything else you wrote in your task's folder outside the folders that moved; ask the first mate if you need one",
+      told: "the files in your temporary folder and anything else you wrote in your task's folder outside the folders that moved, which the first mate can hand you if you need one",
     },
     away: {
       staysBehind: "they stay in the task's folder kept there",
@@ -218,8 +230,8 @@ export const MOVE_CROSSING = {
   crewTurn: {
     store: "The crewmate's turn under way",
     where: { held: "the task's runtime" },
-    computer: { waits: "its crewmate's current turn ends" },
-    home: { waits: "its crewmate's current turn ends" },
+    computer: { waits: WAITS.turn },
+    home: { waits: WAITS.turn },
     away: {
       ends: "nothing on a computer out of reach can be waited for; a turn still running there ends when its conversation closes once that computer is back",
       told: "a turn of yours still running there, which ends once that computer is back",
@@ -231,8 +243,8 @@ export const MOVE_CROSSING = {
       taskFolder: ["jobs.json"],
       held: "the job manager, the client's background tasks and the line's running places",
     },
-    computer: { waits: "the commands it started finish" },
-    home: { waits: "the commands it started finish" },
+    computer: { waits: WAITS.commands },
+    home: { waits: WAITS.commands },
     away: {
       ends: "nothing on a computer out of reach can be waited for; what still runs there ends when its conversation closes once that computer is back",
       told: "commands you started there that were still running, which end once that computer is back",
@@ -325,8 +337,8 @@ export const MOVE_CROSSING = {
   browserPage: {
     store: "The task browser's page",
     where: { held: "the browser of the computer the task runs on" },
-    computer: { waits: "its browser is closed" },
-    home: { waits: "its browser is closed" },
+    computer: { waits: WAITS.page },
+    home: { waits: WAITS.page },
     away: {
       ends: "nothing on a computer out of reach can be waited for; its page closes there once that computer is back",
       told: "your task browser's page there, which closes once that computer is back",
@@ -411,9 +423,19 @@ export const MOVE_CROSSING = {
     home: { staysBehind: "each stays listed until the task moves back to that computer or closes" },
     away: { crosses: "the commit adds the copy it leaves there" },
   },
+  modelSwitch: {
+    store: "A switch to another model waiting for the turn's end",
+    where: { record: ["model_switch"] },
+    computer: { waits: WAITS.modelSwitch },
+    home: { waits: WAITS.modelSwitch },
+    away: {
+      crosses:
+        "nothing on a computer out of reach can be waited for; the switch waits on the task's record and goes on where the task lands",
+    },
+  },
   computerChoice: {
     store: "The captain's keep in line, and the hours a direction gives the computer",
-    where: { record: ["line_kept", "hours_watch", "model_switch"] },
+    where: { record: ["line_kept", "hours_watch"] },
     computer: {
       staysBehind:
         "each names the computer it was given for, so it no longer applies where the task lands; a move asked for the hours keeps its watch",
