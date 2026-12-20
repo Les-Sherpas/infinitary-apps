@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -219,6 +219,8 @@ Escape를 누르면 선택에서 커서로 돌아오고 한 번 더 누르면 �
 - **모든 카드 치워 두기 또는 다시 꺼내기**: ⌥⇧⌘M(Linux와 Windows에서는 Ctrl+Alt+Shift+M).
 
 카드를 다시 꺼내려면 작업에서 그 작업을 클릭하세요.
+일등항해사는 선장님이 요청할 때만 카드를 치워 두고, 카드 하나나 모든 카드를 다시 꺼낼 수 있어요.
+자동화 카드 안에 보이는 카드는 그 카드와 함께 움직여요.
 
 ## 카드 최대화하기 {#maximizing-a-card}
 

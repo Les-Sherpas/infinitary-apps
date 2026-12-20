@@ -133,14 +133,15 @@ function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
     if (call.over) return;
     if (shownCardArriving() && Date.now() - started < ARRIVAL_WAIT_MS)
       setTimeout(when, TARGET_POLL_MS);
-    else ranMove(call, live);
+    else void ranMove(call, live);
   };
   when();
 }
 
-function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
+async function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): Promise<void> {
   const api = window.infinitary.voice;
-  const run = runVoiceMove(live.move, live.card);
+  const run = await runVoiceMove(live.move, live.card);
+  if (call.over) return;
   if (!run.ran) {
     void api
       .callMoved(live.callId, live.moveId, { ran: false, refusal: run.refusal })

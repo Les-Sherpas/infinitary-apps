@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -219,6 +219,8 @@ En una decisión, el trabajo que espera esa decisión sigue detenido hasta que r
 - **Apartar todas las tarjetas o traerlas de vuelta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows).
 
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
+Tu primer oficial aparta una tarjeta solo cuando se lo pides, y puede traer de vuelta una tarjeta o todas.
+Una tarjeta que se muestra dentro de la tarjeta de una automatización se mueve con esa tarjeta.
 
 ## Maximizar una tarjeta {#maximizing-a-card}
 

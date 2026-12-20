@@ -462,7 +462,7 @@ export class CardService {
    * action, reads no note, receipts no answer and ends no work.
    */
   dismiss(card: Card): void {
-    this.setMinimized(card.id, true);
+    this.saveAside(card.id, true);
   }
 
   /**
@@ -1050,9 +1050,9 @@ export class CardService {
         : undefined;
     const answered = question !== undefined && answersMessage === question.id;
     const settles = answered || (!interim && !asking);
-    if (who === "firstmate" && settles && !contributed) this.setMinimized(cardId, false);
+    if (who === "firstmate" && settles && !contributed) this.saveAside(cardId, false);
     if (who === "crewmate" && settles && !contributed) this.backAtTurnEnd(cardId);
-    if (answered && contributed) this.setMinimized(cardId, false);
+    if (answered && contributed) this.saveAside(cardId, false);
     const card = this.cards.get(cardId);
     // The captain writes about the version the stage shows him; an author,
     // or the host's line for its revision, about the newest one it wrote.
@@ -1209,11 +1209,25 @@ export class CardService {
   }
 
   /**
+   * The captain's put aside (`aside` true) or bring back (`aside` false),
+   * from the window's minus, a phone, the call's voice, the first mate's
+   * `card-aside` or `infinitary-axi card aside` and `card forward --all`
+   * (docs/card-threads.md, "Moving a card"): every surface's move goes
+   * through here. A row of an automation card moves that card, since the
+   * views draw the row only inside it; a card waiting off the stack keeps
+   * its wait and arrives as saved here, unless its author's answer brings it
+   * back first (`appendMessage`).
+   */
+  setMinimized(cardId: string, aside: boolean): void {
+    this.saveAside(this.moveTarget(cardId), aside);
+  }
+
+  /**
    * INF-476: saved presentation only, not a close, reply, gate or ladder
    * interaction. It reads and moves what the stage shows, so bringing a card
    * back also ends a wait for its author's turn end (`StageHold.aside`).
    */
-  setMinimized(cardId: string, minimized: boolean): void {
+  private saveAside(cardId: string, minimized: boolean): void {
     const card = this.cards.get(cardId);
     if (!card || Boolean(card.minimized || this.stage.of(card).aside) === minimized) return;
     this.stage.release(card, "aside");
@@ -1224,6 +1238,13 @@ export class CardService {
     }
     this.scheduleBroadcast();
     this.flushBroadcast();
+  }
+
+  /** The card a move on `cardId` changes: the automation card drawing it as a row, else itself. */
+  private moveTarget(cardId: string): string {
+    // The rows run cards list are brought in step first, as the stack draws them.
+    this.runCardRows();
+    return this.runs.showing(cardId) ?? cardId;
   }
 
   /**
@@ -1248,13 +1269,17 @@ export class CardService {
     this.releases.shown(cardId);
   }
 
-  /** Publish a newly reopened card before asking either the local or paired view to focus it. */
+  /**
+   * Bring a card forward (`inf:cards:show`): to the front of the stack, from
+   * aside too, and a crewmate's card held for its close-out now. A row
+   * brings its automation card; a card waiting for a merge or its author's
+   * answer stays off the stack, keeping its wait, and only loses a saved
+   * put aside. The card is published before any view is asked to focus it.
+   */
   showOpenCard(shown: string): void {
-    // A card a run card lists is shown as it, the run cards brought in step first.
-    this.runCardRows();
-    const cardId = this.runs.showing(shown) ?? shown;
+    const cardId = this.moveTarget(shown);
     this.releases.shown(cardId);
-    this.setMinimized(cardId, false);
+    this.saveAside(cardId, false);
     this.broadcastSnapshot();
     this.host.broadcastEvent({ type: "open_card_shown", cardId });
   }

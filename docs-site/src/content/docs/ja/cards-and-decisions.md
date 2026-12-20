@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -219,6 +219,8 @@ Escape で選択からカーソルへ戻り、もう一度 Escape でカーソ�
 - **すべてのカードを脇に置く、または戻す**：⌥⇧⌘M （Linux と Windows では Ctrl+Alt+Shift+M ）。
 
 カードを戻すには、タスクでそのタスクをクリックします。
+一等航海士がカードを脇に置くのは、あなたが頼んだときだけです。カードを1枚、またはすべて戻すこともできます。
+オートメーションのカードの中に表示されるカードは、そのカードと一緒に動きます。
 
 ## カードを最大化する {#maximizing-a-card}
 

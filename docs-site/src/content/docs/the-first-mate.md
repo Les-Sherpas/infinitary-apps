@@ -83,6 +83,7 @@ On a call you talk with your first mate out loud, and it answers out loud.
 It knows which card is in front of you and does what you ask, as it would for a typed message.
 On a call from your computer, it also moves through your cards the moment you ask: the next, previous or next new card, a card by its title, scrolling the card in front, maximizing it, its thread and a task card's tabs, and putting the card in front aside or bringing every card back.
 It also answers the card in front for you: it picks options, types into its fields and reply box, replies in its thread, and presses a button, saying the button's words as it does; a button that waits for your click, such as a merge, stays yours to press.
+A card you name by its title comes to the front wherever it is, even when you put it aside or it is shown inside an automation's card.
 This works with every live voice model but GPT-Live, which only talks.
 
 First pick a live voice model in Settings → **Intelligence** → **Models** → **Live voice**.
