@@ -2,10 +2,12 @@
  * Which outside items an intake round owes a look, in batches (docs/outside-intake.md, "The list").
  * It reads only metadata the list step saved with `infinitary-forge-axi read --fields ... > file`:
  * numbers, times, logins, author associations, labels and comment counts, never an item's words;
- * and the items already in flight from the task record answers it saved (in-flight.mjs).
+ * and the items already in flight from the task record answers it saved (in-flight.mjs). It names
+ * each GitHub read still to save as a whole command, since the list step never prints a saved file
+ * and so cannot learn a time such as the oldest open item's filing to write a read's path itself.
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -13,6 +15,24 @@ import { decode } from "@toon-format/toon";
 import { inFlightFrom, readTaskAnswers } from "./in-flight.mjs";
 
 export const BATCH_SIZE = 20;
+/** GitHub's largest page; a saved page holding fewer items is a list's last. */
+export const PAGE_SIZE = 100;
+
+const ITEM_FIELDS = [
+  "number",
+  "created_at",
+  "updated_at",
+  "comments",
+  "user.login",
+  "user.type",
+  "author_association",
+  "labels.name",
+  "pull_request.url",
+];
+const COMMENT_FIELDS = ["issue_url", "created_at", "user.login", "user.type", "author_association"];
+const PULL_FIELDS = ["number", "head.sha"];
+const PUSH_FIELDS = ["workflow_runs.head_sha", "workflow_runs.created_at"];
+const HOUR = 3_600_000;
 
 /** GitHub's author associations that may hold write access; any other cannot write. */
 const MAY_WRITE = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
@@ -142,51 +162,169 @@ export function parseSaved(text, file = "answer") {
   return value;
 }
 
+/** How `infinitary-forge-axi read` prints an empty list in place of `[]`: `0 items`, `0 workflow_runs`. */
+const NO_ITEMS = /^0 \w+$/;
+const asList = (inner) => (Array.isArray(inner) ? inner : typeof inner === "string" && NO_ITEMS.test(inner) ? [] : undefined);
+
 /** The list a saved read holds: a plain list, or a workflow runs answer's `workflow_runs`. */
 function listOf(value, file) {
   if (Array.isArray(value)) return value;
   for (const key of ["items", "workflow_runs", "body"]) {
     const inner = value?.[key];
-    if (Array.isArray(inner)) return inner;
-    if (inner && typeof inner === "object" && Array.isArray(inner.workflow_runs)) return inner.workflow_runs;
+    const list = asList(inner) ?? (inner && typeof inner === "object" ? asList(inner.workflow_runs) : undefined);
+    if (list) return list;
   }
   // Fields that matched nothing leave no list, as a runs read picked by head_sha does.
   const note = typeof value?.note === "string" ? ` (${value.note})` : "";
   throw new Error(`${file} holds no list${note}: read it again with the fields "The list" names`);
 }
 
-/** Reads every saved answer in `dir`, sorted into what `owedItems` takes, by file name. */
-export function readSaved(dir) {
-  const saved = { open: [], closed: [], comments: [], permissions: {}, pulls: [], pushes: [] };
+/**
+ * Reads every saved answer in `dir`, sorted into what `owedItems` takes, by file name, with how
+ * many items each saved page holds (`pages`). Given `refused`, a file that holds a refused read
+ * or no list is named there and left unread instead of stopping the reading.
+ */
+export function readSaved(dir, refused) {
+  const saved = { open: [], closed: [], comments: [], permissions: {}, pulls: [], pushes: [], pages: {} };
   for (const name of readdirSync(dir).sort()) {
     const kind = name.match(/^(open|closed|comments|pulls|pushes|permission)-(.+?)(?:\.\w+)?$/);
     if (!kind) continue;
-    const value = parseSaved(readFileSync(join(dir, name), "utf8"), name);
-    if (kind[1] === "permission") saved.permissions[kind[2]] = value.permission ?? value.body?.permission ?? "none";
-    else saved[kind[1]].push(...listOf(value, name));
+    const file = `${kind[1]}-${kind[2]}`;
+    try {
+      const value = parseSaved(readFileSync(join(dir, name), "utf8"), name);
+      if (kind[1] === "permission") {
+        saved.permissions[kind[2]] = value.permission ?? value.body?.permission ?? "none";
+        saved.pages[file] = 1;
+      } else {
+        const list = listOf(value, name);
+        saved[kind[1]].push(...list);
+        saved.pages[file] = list.length;
+      }
+    } catch (error) {
+      if (!refused) throw error;
+      refused.push({ file, reason: error.message });
+    }
   }
   return saved;
+}
+
+/** A time as GitHub's query takes it, in UTC to the second, so no `+` offset reads as a space. */
+const utc = (time) => new Date(time).toISOString().replace(/\.\d{3}Z$/, "Z");
+
+/**
+ * The GitHub reads "The list" saves that `dir` does not hold yet, in order, each with its file,
+ * path and fields. `since` is when the previous round started, or null on the day's first round,
+ * when comments are read from the oldest open item's filing, so that round sees every open item's
+ * comments, and pushes from the hour a day before `now`. A list's next page is owed while its last
+ * saved page is full; comments wait for the first open page on the day's first round, and the
+ * permission reads wait for every item and comment page, since those name the logins.
+ */
+export function readsToSave(saved, { repo, since = null, now = Date.now(), pageSize = PAGE_SIZE }) {
+  const pages = saved.pages ?? {};
+  const base = `/repos/${repo}`;
+  const reads = [];
+  const want = (file, path, fields) => {
+    if (!(file in pages)) reads.push({ file, path, fields });
+  };
+  /** Whether every page of a list is saved; the first page still to save is wanted. */
+  const paged = (kind, pathOf, fields) => {
+    for (let page = 1; ; page++) {
+      const file = `${kind}-${page}`;
+      if (!(file in pages)) {
+        want(file, pathOf(page), fields);
+        return false;
+      }
+      if (pages[file] < pageSize) return true;
+    }
+  };
+  const openDone = paged(
+    "open",
+    (page) => `${base}/issues?state=open&sort=created&direction=asc&per_page=${pageSize}&page=${page}`,
+    ITEM_FIELDS,
+  );
+  want("closed-1", `${base}/issues?state=closed&sort=updated&direction=desc&per_page=${pageSize}`, [
+    ...ITEM_FIELDS,
+    "closed_at",
+  ]);
+  const dayBefore = utc(Math.floor((now - 24 * HOUR) / HOUR) * HOUR);
+  let commentsFrom = since === null ? undefined : utc(since);
+  if (commentsFrom === undefined && "open-1" in pages) {
+    const filed = (saved.open ?? []).map((item) => at(item.created_at)).filter((time) => !Number.isNaN(time));
+    commentsFrom = filed.length ? utc(Math.min(...filed)) : dayBefore;
+  }
+  const commentsDone =
+    commentsFrom !== undefined &&
+    paged(
+      "comments",
+      (page) =>
+        `${base}/issues/comments?since=${commentsFrom}&sort=created&direction=asc&per_page=${pageSize}&page=${page}`,
+      COMMENT_FIELDS,
+    );
+  paged("pulls", (page) => `${base}/pulls?state=open&per_page=${pageSize}&page=${page}`, PULL_FIELDS);
+  const pushesFrom = since === null ? dayBefore : utc(since);
+  paged(
+    "pushes",
+    (page) =>
+      `${base}/actions/workflows/check-file-flag.yml/runs?created=%3E%3D${pushesFrom}&per_page=${pageSize}&page=${page}`,
+    PUSH_FIELDS,
+  );
+  if (openDone && "closed-1" in pages && commentsDone) {
+    for (const login of loginsToRead(saved)) {
+      want(`permission-${login}`, `${base}/collaborators/${login}/permission`, ["permission"]);
+    }
+  }
+  return reads;
 }
 
 /** A path as one shell word, quoted only when it holds more than path characters. */
 const shellWord = (text) => (/^[\w@%+=:,./-]+$/.test(text) ? text : `'${text.replaceAll("'", "'\\''")}'`);
 
+const USAGE = [
+  "Usage: owed-items.mjs reads --dir DIR --repo OWNER/REPO --since <ISO time|none today>",
+  "       owed-items.mjs in-flight --dir DIR",
+  "       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--in-flight 12,34] [--json]",
+  "       owed-items.mjs logins --dir DIR",
+].join("\n");
+
+/** The brief's "Previous round started:" value: null for "none today", else a time. */
+function sinceOf(value) {
+  if (!value) throw new Error("--since takes the brief's Previous round started time, or none today");
+  if (/^none today$/i.test(value.trim())) return null;
+  const since = value.trim();
+  if (Number.isNaN(at(since))) throw new Error(`--since ${since} is not a time`);
+  return since;
+}
+
+const readCommand = (read, dir) =>
+  `infinitary-forge-axi read --path ${shellWord(read.path)} ${read.fields.map((field) => `--fields ${field}`).join(" ")} > ${shellWord(join(dir, read.file))}`;
+
 function main() {
-  const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    options: {
-      dir: { type: "string" },
-      since: { type: "string" },
-      "in-flight": { type: "string", default: "" },
-      "batch-size": { type: "string", default: String(BATCH_SIZE) },
-      json: { type: "boolean", default: false },
-    },
-  });
+  let parsed;
+  try {
+    parsed = parseArgs({
+      allowPositionals: true,
+      options: {
+        dir: { type: "string" },
+        repo: { type: "string" },
+        since: { type: "string" },
+        "in-flight": { type: "string", default: "" },
+        "batch-size": { type: "string", default: String(BATCH_SIZE) },
+        json: { type: "boolean", default: false },
+        help: { type: "boolean", short: "h", default: false },
+      },
+    });
+  } catch (error) {
+    console.error(`${error.message}\n${USAGE}`);
+    process.exit(2);
+  }
+  const { values, positionals } = parsed;
+  if (values.help) {
+    console.log(USAGE);
+    return;
+  }
   const command = positionals[0] ?? "batches";
-  if (!values.dir || !["batches", "logins", "in-flight"].includes(command)) {
-    console.error(
-      "Usage: owed-items.mjs logins --dir DIR\n       owed-items.mjs in-flight --dir DIR\n       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--in-flight 12,34] [--json]",
-    );
+  if (!values.dir || !["batches", "reads", "logins", "in-flight"].includes(command)) {
+    console.error(USAGE);
     process.exit(2);
   }
   try {
@@ -200,21 +338,45 @@ function main() {
       if (flight.handCheck.length) console.log(`No Items line, read by hand: ${flight.handCheck.map((t) => t.key).join(", ")}`);
       return;
     }
+    if (command === "reads") {
+      if (!/^[\w.-]+\/[\w.-]+$/.test(values.repo ?? "")) {
+        throw new Error("--repo takes OWNER/REPO, the GitHub repository the project lives in");
+      }
+      const since = sinceOf(values.since);
+      // The commands it prints save into DIR, and a shell's `> FILE` makes no folder.
+      mkdirSync(values.dir, { recursive: true });
+      const refused = [];
+      const saved = readSaved(values.dir, refused);
+      const reads = readsToSave(saved, { repo: values.repo, since });
+      for (const { reason } of refused) console.log(`${reason.replace(/: read it again.*$/, "")}, so it counts as not saved.`);
+      if (reads.length) {
+        for (const read of reads) console.log(readCommand(read, values.dir));
+        return;
+      }
+      console.log(`All ${Object.keys(saved.pages).length} GitHub reads are saved.`);
+      return;
+    }
     const saved = readSaved(values.dir);
     if (command === "logins") {
       const logins = loginsToRead(saved);
       console.log(logins.length ? logins.join("\n") : "No permission left to read.");
       return;
     }
-    if (!values.since) throw new Error("--since takes the brief's Previous round started time, or none today");
-    const since = /^none today$/i.test(values.since.trim()) ? null : values.since.trim();
-    if (since !== null && Number.isNaN(at(since))) throw new Error(`--since ${since} is not a time`);
+    const since = sinceOf(values.since);
     const flight = inFlightFrom(readTaskAnswers(values.dir));
+    const unsaved = readsToSave(saved, { repo: "OWNER/REPO", since });
+    const missing = [];
     if (flight.reads.length) {
-      throw new Error(
+      missing.push(
         `${flight.reads.length} task record reads are not saved, such as ${flight.reads[0].file}: run owed-items.mjs in-flight --dir DIR and save each read it prints`,
       );
     }
+    if (unsaved.length) {
+      missing.push(
+        `${unsaved.length} GitHub ${unsaved.length === 1 ? "read is" : "reads are"} not saved, such as ${unsaved[0].file}: run owed-items.mjs reads --dir DIR --repo OWNER/REPO --since "${values.since.trim()}" and save each read it prints`,
+      );
+    }
+    if (missing.length) throw new Error(missing.join("\n"));
     const byHand = values["in-flight"].split(/[\s,#]+/).filter(Boolean).map(Number);
     const inFlight = [...flight.items, ...byHand];
     const result = owedItems({ ...saved, since, inFlight, batchSize: Number(values["batch-size"]) });
