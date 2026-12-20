@@ -312,6 +312,8 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 
 ## What the window asks
 
+Design every captain control to work from a view without waiting for a prompt or dialog on the first mate's own screen (`docs/principles.md`, "A first mate's computer may be one nobody visits").
+
 `ViewBackend.dispatch` answers each core channel the window asks:
 
 - A channel whose `reach` is `views` goes to the other Mac, as the captain at another Mac (`docs/connection.md`, "Requests").
