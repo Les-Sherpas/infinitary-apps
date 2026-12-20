@@ -70,6 +70,8 @@ A phone joins a computer five ways, each ending in the same join link: scanning 
 The join keeps the iPhone's order: a pinned `GET /connection` that must answer 426, then one `POST /pair` that is never retried, so a pairing the computer may already have taken is never sent twice.
 Every request rides TLS 1.3 through OkHttp with the app's own trust manager, which accepts only the computer key pinned in the link, and its own key manager, which presents the phone's certificate.
 The phone's P-256 key is made once in Android Keystore, in StrongBox where the phone has it and its trusted environment otherwise, and the phone names its system `android` when it joins.
+A join that fails says why in the words `PhoneJoinFailure` gives, as on the iPhone (`docs/ios.md`, "Joining and trust"): each `PhoneError` keeps its own words, so no route answering reads as the computer out of reach, and any other failure reads the catalog's `phoneJoinUnfinished`, which says the phone could not finish joining and to try again with a new link from Devices on the computer, since it happened inside the phone, such as saving the kept list or the phone's own key failing; a cancelled join shows nothing.
+`PinnedTransport` keeps a key failure during a handshake apart from the failed connection TLS reports for it, so the phone's own key failing never reads as out of reach; `PhoneJoinFailureTest` checks both over a real pinned join.
 The joined computers are saved in the app's no-backup folder, so a backup or a move to a new phone never carries one along.
 
 ### Several computers
