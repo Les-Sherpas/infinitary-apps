@@ -5453,7 +5453,7 @@
         <item quantity="other">Cho phép %1$s chương trình đang hiển thị trong Infinitary dùng bí mật của chúng cho đến hết tác vụ của mỗi chương trình.</item>
     </plurals>
     <string name="secretsRowsDeny">Từ chối mọi dòng; từng thành viên tổ lái đều được báo</string>
-    <string name="secretsRowsEachTask">Chương trình của mỗi dòng được chọn cùng các bí mật của nó, chạy bất kỳ tập lệnh nào, trong tác vụ của dòng đó</string>
+    <string name="secretsRowsEachTask">Mọi chương trình trong tác vụ của mỗi dòng được chọn cùng các bí mật của dòng đó, cho đến khi tác vụ đóng</string>
     <string name="secretsRowsJoined">Thêm vào khi thẻ này đang chờ</string>
     <string name="secretsRowsLead">Đang chờ trên máy tính này, cũ nhất trước. Mỗi dòng đều được chọn sẵn; bỏ chọn Cho phép ở dòng bạn không muốn chạy.</string>
     <string name="secretsRowsNoneTicked">Không có dòng nào được chọn nên chưa cho phép gì. Hãy chọn một dòng hoặc chọn Để sau.</string>

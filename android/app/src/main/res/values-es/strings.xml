@@ -5867,7 +5867,7 @@
         <item quantity="other">Permitir que los %1$s programas que muestra Infinitary usen sus secretos el resto de sus tareas.</item>
     </plurals>
     <string name="secretsRowsDeny">Rechaza todas las filas; cada tripulante lo sabrá</string>
-    <string name="secretsRowsEachTask">El programa de cada fila marcada con sus secretos, con cualquier script, para la tarea de esa fila</string>
+    <string name="secretsRowsEachTask">Cualquier programa de la tarea de cada fila marcada con los secretos de esa fila, hasta que la tarea se cierre</string>
     <string name="secretsRowsJoined">Se unió mientras esta tarjeta esperaba</string>
     <string name="secretsRowsLead">Esperan en este ordenador, del más antiguo al más reciente. Cada fila viene marcada; desmarca Permitir en las que no quieras ejecutar.</string>
     <string name="secretsRowsNoneTicked">No hay ninguna fila marcada, así que no se permitió nada. Marca una fila o elige Ahora no.</string>

@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Uma confirmação com sua impressão digital ou senha permite todas as linhas marcadas. Um uso que chegar depois que você olhar pergunta de novo.";
 "secretsRowsConfirmElsewhere" = "Este computador não consegue confirmar que é você, então permita em %1$@: um único toque lá permite todas as linhas marcadas.";
 "secretsRowsDeny" = "Recusa todas as linhas; cada tripulante fica sabendo";
-"secretsRowsEachTask" = "O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha";
+"secretsRowsEachTask" = "Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada";
 "secretsRowsJoined" = "Entrou enquanto este cartão esperava";
 "secretsRowsLead" = "Esperando neste computador, do mais antigo ao mais novo. Cada linha vem marcada; desmarque Permitir nas que você não quer executar.";
 "secretsRowsNoneTicked" = "Nenhuma linha está marcada, então nada foi permitido. Marque uma linha ou escolha Agora não.";

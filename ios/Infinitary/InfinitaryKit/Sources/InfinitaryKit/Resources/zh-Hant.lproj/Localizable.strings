@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "用指紋或密碼確認一次，即允許所有已勾選的列。你查看之後才到的使用會再次詢問。";
 "secretsRowsConfirmElsewhere" = "這台電腦無法確認是你本人，請在 %1$@ 上允許：在那裡按一次，允許所有已勾選的列。";
 "secretsRowsDeny" = "拒絕每一列；每位船員都會收到通知";
-"secretsRowsEachTask" = "每個已勾選列的程式及其機密，可執行任何指令碼，限該列的任務";
+"secretsRowsEachTask" = "每個已勾選列的任務中的任何程式都可使用該列的機密，直到任務關閉";
 "secretsRowsJoined" = "在此卡片等待時加入";
 "secretsRowsLead" = "在這台電腦上等待，最早的在前。每一列都已勾選；不想執行的，取消勾選「允許」。";
 "secretsRowsNoneTicked" = "沒有勾選任何列，因此沒有允許任何使用。請勾選一列，或選擇「暫時不要」。";

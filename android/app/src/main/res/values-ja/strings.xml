@@ -5453,7 +5453,7 @@
         <item quantity="other">Infinitary に表示された %1$s 個のプログラムが、それぞれのタスクが終わるまでそのシークレットを使えるようにします。</item>
     </plurals>
     <string name="secretsRowsDeny">すべての行を断ります。各クルーに伝わります</string>
-    <string name="secretsRowsEachTask">チェックした各行のプログラムとそのシークレット。どのスクリプトでも、その行のタスクで</string>
+    <string name="secretsRowsEachTask">チェックした各行のタスク内のどのプログラムでも、その行のシークレットを使えます。タスクが閉じるまで</string>
     <string name="secretsRowsJoined">このカードの待機中に追加</string>
     <string name="secretsRowsLead">このコンピュータで待機中です。古い順に並んでいます。どの行もチェック済みです。実行したくない行は「許可」のチェックを外してください。</string>
     <string name="secretsRowsNoneTicked">チェックした行がないため、何も許可していません。行にチェックを入れるか、「今はしない」を選んでください。</string>

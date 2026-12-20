@@ -5867,7 +5867,7 @@
         <item quantity="other">Permitir que os %1$s programas mostrados no Infinitary usem seus segredos pelo resto das tarefas.</item>
     </plurals>
     <string name="secretsRowsDeny">Recusa todas as linhas; cada tripulante fica sabendo</string>
-    <string name="secretsRowsEachTask">O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha</string>
+    <string name="secretsRowsEachTask">Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada</string>
     <string name="secretsRowsJoined">Entrou enquanto este cartão esperava</string>
     <string name="secretsRowsLead">Esperando neste computador, do mais antigo ao mais novo. Cada linha vem marcada; desmarque Permitir nas que você não quer executar.</string>
     <string name="secretsRowsNoneTicked">Nenhuma linha está marcada, então nada foi permitido. Marque uma linha ou escolha Agora não.</string>

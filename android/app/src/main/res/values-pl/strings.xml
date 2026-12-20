@@ -6074,7 +6074,7 @@
         <item quantity="other">Zezwól %1$s programu pokazanego w Infinitary na używanie ich sekretów do końca ich zadań.</item>
     </plurals>
     <string name="secretsRowsDeny">Odmawia w każdym wierszu; każdy członek załogi się o tym dowie</string>
-    <string name="secretsRowsEachTask">Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza</string>
+    <string name="secretsRowsEachTask">Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania</string>
     <string name="secretsRowsJoined">Dołączyło, gdy ta karta czekała</string>
     <string name="secretsRowsLead">Czekają na tym komputerze, od najstarszego. Każdy wiersz jest od razu zaznaczony; odznacz „Zezwól” przy tych, których nie chcesz uruchamiać.</string>
     <string name="secretsRowsNoneTicked">Żaden wiersz nie jest zaznaczony, więc na nic nie zezwolono. Zaznacz wiersz albo wybierz „Nie teraz”.</string>

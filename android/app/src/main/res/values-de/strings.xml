@@ -5660,7 +5660,7 @@
         <item quantity="other">Den %1$s in Infinitary gezeigten Programmen erlauben, ihre Geheimnisse für den Rest ihrer Aufgaben zu nutzen.</item>
     </plurals>
     <string name="secretsRowsDeny">Lehnt jede Zeile ab; jedes Crewmitglied erfährt es</string>
-    <string name="secretsRowsEachTask">Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile</string>
+    <string name="secretsRowsEachTask">Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet</string>
     <string name="secretsRowsJoined">Kam hinzu, während diese Karte wartete</string>
     <string name="secretsRowsLead">Warten auf diesem Computer, älteste zuerst. Jede Zeile ist angehakt; entferne den Haken bei Erlauben, wenn etwas nicht laufen soll.</string>
     <string name="secretsRowsNoneTicked">Keine Zeile ist angehakt, also wurde nichts erlaubt. Hake eine Zeile an oder wähle Nicht jetzt.</string>

@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Jedno potwierdzenie odciskiem palca lub hasłem zezwala na każdy zaznaczony wiersz. Użycie, które pojawi się, gdy już to obejrzysz, wymaga osobnej zgody.";
 "secretsRowsConfirmElsewhere" = "Ten komputer nie może potwierdzić, że to ty, więc zezwól stąd: %1$@ – jedno naciśnięcie tam zezwala na każdy zaznaczony wiersz.";
 "secretsRowsDeny" = "Odmawia w każdym wierszu; każdy członek załogi się o tym dowie";
-"secretsRowsEachTask" = "Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza";
+"secretsRowsEachTask" = "Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania";
 "secretsRowsJoined" = "Dołączyło, gdy ta karta czekała";
 "secretsRowsLead" = "Czekają na tym komputerze, od najstarszego. Każdy wiersz jest od razu zaznaczony; odznacz „Zezwól” przy tych, których nie chcesz uruchamiać.";
 "secretsRowsNoneTicked" = "Żaden wiersz nie jest zaznaczony, więc na nic nie zezwolono. Zaznacz wiersz albo wybierz „Nie teraz”.";

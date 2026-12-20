@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Une seule confirmation par votre empreinte digitale ou votre mot de passe autorise chaque ligne cochée. Une utilisation qui arrive ensuite redemande.";
 "secretsRowsConfirmElsewhere" = "Cet ordinateur ne peut pas confirmer que c’est vous : autorisez depuis %1$@, où une seule pression autorise toutes les lignes cochées.";
 "secretsRowsDeny" = "Refuse chaque ligne ; chaque membre d’équipage en est informé";
-"secretsRowsEachTask" = "Le programme de chaque ligne cochée avec ses secrets, quel que soit le script, pour la tâche de cette ligne";
+"secretsRowsEachTask" = "N’importe quel programme de la tâche de chaque ligne cochée avec les secrets de cette ligne, jusqu’à la fin de la tâche";
 "secretsRowsJoined" = "Ajoutée pendant que cette carte attendait";
 "secretsRowsLead" = "En attente sur cet ordinateur, de la plus ancienne à la plus récente. Chaque ligne est cochée ; décochez Autoriser pour celles que vous ne voulez pas exécuter.";
 "secretsRowsNoneTicked" = "Aucune ligne n’est cochée, donc rien n’a été autorisé. Cochez une ligne ou choisissez Pas maintenant.";

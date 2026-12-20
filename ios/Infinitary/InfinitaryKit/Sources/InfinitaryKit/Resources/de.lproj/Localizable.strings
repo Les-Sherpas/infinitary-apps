@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Eine Bestätigung mit deinem Fingerabdruck oder Passwort erlaubt jede angehakte Zeile. Was danach ankommt, fragt erneut.";
 "secretsRowsConfirmElsewhere" = "Dieser Computer kann nicht bestätigen, dass du es bist. Erlaube es darum auf %1$@: Ein Druck dort erlaubt jede angehakte Zeile.";
 "secretsRowsDeny" = "Lehnt jede Zeile ab; jedes Crewmitglied erfährt es";
-"secretsRowsEachTask" = "Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile";
+"secretsRowsEachTask" = "Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet";
 "secretsRowsJoined" = "Kam hinzu, während diese Karte wartete";
 "secretsRowsLead" = "Warten auf diesem Computer, älteste zuerst. Jede Zeile ist angehakt; entferne den Haken bei Erlauben, wenn etwas nicht laufen soll.";
 "secretsRowsNoneTicked" = "Keine Zeile ist angehakt, also wurde nichts erlaubt. Hake eine Zeile an oder wähle Nicht jetzt.";

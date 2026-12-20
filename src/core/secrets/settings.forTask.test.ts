@@ -308,6 +308,37 @@ describe("Allow for this task", () => {
     ]);
   });
 
+  // INF-15946 part 2: each run still passes every saved rule first, so a rule
+  // saved after the press wins over the task's allowance on this computer.
+  it("meets every saved rule first: an Ask saved later raises a card, a Never refuses", async () => {
+    for (const effect of ["ask", "never"] as const) {
+      const f = fixture();
+      await f.put("release-key");
+      const w = await work();
+      const first = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh"), "--beta"]);
+      await f.click(SECRETS_WORDS.task);
+      await f.settled(first.request);
+      const owner = await f.settings.ready();
+      if (!owner) throw new Error("Secrets did not open.");
+      const proposal = owner.protected.proposeAuthority({
+        rules: [{ id: `${effect}-release`, effect, secret: "release-key" }],
+        devices: owner.protected.authority()?.devices ?? [],
+      });
+      if (!proposal) throw new Error("No proposal.");
+      const proof = await owner.protected.confirmAuthority(
+        proposal.digest,
+        SECRET_REQUEST_LIFETIME_MS * 10,
+        `Save the ${effect} rule`,
+      );
+      expect(await owner.protected.saveAuthority(proposal.authority, proof)).toBe("stored");
+      const cards = f.cards.length;
+      const after = await run(f, w, "after-rule", ["/bin/sh", w.script("check.sh"), "--after"]);
+      expect(after.state).toBe(effect === "ask" ? "waiting" : "denied");
+      expect(f.cards.length).toBe(effect === "ask" ? cards + 1 : cards);
+      expect(await w.ran()).toEqual(["--beta"]);
+    }
+  });
+
   // Intent: INF-7917's approved plan, part 1, the captain's choice "Allow
   // for this task in place, and native programs where they are": the run on
   // the card starts where it is too, so a script that loads a file beside it

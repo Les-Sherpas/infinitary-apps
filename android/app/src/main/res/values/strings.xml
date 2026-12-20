@@ -5660,7 +5660,7 @@
         <item quantity="other">Allow the %1$s programs shown in Infinitary to use their secrets for the rest of their tasks.</item>
     </plurals>
     <string name="secretsRowsDeny">Refuses every row; each crewmate hears it</string>
-    <string name="secretsRowsEachTask">Each ticked row\'s program with its secrets, running any script, for that row\'s task</string>
+    <string name="secretsRowsEachTask">Any program in each ticked row\'s task with that row\'s secrets, until the task closes</string>
     <string name="secretsRowsJoined">Joined while this card waited</string>
     <string name="secretsRowsLead">Waiting on this computer, oldest first. Every row comes ticked; untick Allow on any you do not want to run.</string>
     <string name="secretsRowsNoneTicked">No row is ticked, so nothing was allowed. Tick a row, or choose Not now.</string>

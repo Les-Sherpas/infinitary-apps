@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "One confirmation with your fingerprint or password allows every ticked row. A use that arrives after you look asks again.";
 "secretsRowsConfirmElsewhere" = "This computer cannot confirm it is you, so allow from %1$@: one press there allows every ticked row.";
 "secretsRowsDeny" = "Refuses every row; each crewmate hears it";
-"secretsRowsEachTask" = "Each ticked row's program with its secrets, running any script, for that row's task";
+"secretsRowsEachTask" = "Any program in each ticked row's task with that row's secrets, until the task closes";
 "secretsRowsJoined" = "Joined while this card waited";
 "secretsRowsLead" = "Waiting on this computer, oldest first. Every row comes ticked; untick Allow on any you do not want to run.";
 "secretsRowsNoneTicked" = "No row is ticked, so nothing was allowed. Tick a row, or choose Not now.";

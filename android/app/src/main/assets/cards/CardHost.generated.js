@@ -148312,37 +148312,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsRowsEachTask() {
     switch (currentLanguage()) {
       case "ar":
-        return `برنامج كل صف محدد مع أسراره، مهما كان البرنامج النصي، لمهمة ذلك الصف`;
+        return `أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة`;
       case "cs":
         return `Program každého zaškrtnutého řádku s jeho tajnými údaji, s libovolným skriptem, pro úkol daného řádku`;
       case "de":
-        return `Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile`;
+        return `Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet`;
       case "es":
-        return `El programa de cada fila marcada con sus secretos, con cualquier script, para la tarea de esa fila`;
+        return `Cualquier programa de la tarea de cada fila marcada con los secretos de esa fila, hasta que la tarea se cierre`;
       case "fr":
-        return `Le programme de chaque ligne cochée avec ses secrets, quel que soit le script, pour la tâche de cette ligne`;
+        return `N’importe quel programme de la tâche de chaque ligne cochée avec les secrets de cette ligne, jusqu’à la fin de la tâche`;
       case "ja":
-        return `チェックした各行のプログラムとそのシークレット。どのスクリプトでも、その行のタスクで`;
+        return `チェックした各行のタスク内のどのプログラムでも、その行のシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `선택한 각 줄의 프로그램과 그 비밀 정보, 어떤 스크립트든, 그 줄의 작업에서`;
+        return `선택한 각 줄의 작업에 있는 어떤 프로그램이든 그 줄의 비밀 정보를 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza`;
+        return `Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania`;
       case "pt-BR":
-        return `O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha`;
+        return `Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа каждой отмеченной строки с её секретами, выполняющая любой скрипт, для задачи этой строки`;
+        return `Любая программа в задаче каждой отмеченной строки с секретами этой строки, пока задача не закроется`;
       case "vi":
-        return `Chương trình của mỗi dòng được chọn cùng các bí mật của nó, chạy bất kỳ tập lệnh nào, trong tác vụ của dòng đó`;
+        return `Mọi chương trình trong tác vụ của mỗi dòng được chọn cùng các bí mật của dòng đó, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务`;
+        return `每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭`;
       case "zh-Hant":
-        return `每個已勾選列的程式及其機密，可執行任何指令碼，限該列的任務`;
+        return `每個已勾選列的任務中的任何程式都可使用該列的機密，直到任務關閉`;
       case "en-XA":
-        return `[Éáçĥ ţîçķéð ŕöŵ'š þŕöĝŕáɱ ŵîţĥ îţš šéçŕéţš, ŕûññîñĝ áñý šçŕîþţ, ƒöŕ ţĥáţ ŕöŵ'š ţášķ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ éáçĥ ţîçķéð ŕöŵ'š ţášķ ŵîţĥ ţĥáţ ŕöŵ'š šéçŕéţš, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each ticked row's program with its secrets, running any script, for that row's task‬`;
+        return `‮Any program in each ticked row's task with that row's secrets, until the task closes‬`;
     }
-    return `Each ticked row's program with its secrets, running any script, for that row's task`;
+    return `Any program in each ticked row's task with that row's secrets, until the task closes`;
   }
   function secretsRowsJoined() {
     switch (currentLanguage()) {

@@ -8,9 +8,14 @@ The first mate's fixed context is unchanged: every line is served to crewmates o
 
 The altered served sentences, from `node scripts/served-sentences.ts`:
 
-Crewmate, removed or altered sentences: 1, in `RIGOR_SAFETY`, kept with its meaning widened by the new clause.
+Crewmate, removed or altered sentences: 2, both in `RIGOR_SAFETY`.
 
-- Before: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
-- After: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, and when it answers that this task's allowance covers the run, that allowance is the same yes inside this task, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
+1. Kept, narrowed so it no longer contradicts the next sentence: it now names only a plain allow, the answer that names no reason, so a run a saved decision allows still asks the check's yes on the crewmate's own card.
+   - Before: When Secrets' check answers that no card goes up, because a saved decision or the task's allowance already covers the key, ask the check's yes on your own card before the request.
+   - After: When Secrets' check answers a plain allow that names neither Always allowed nor this task's allowance, ask the check's yes on your own card before the request.
+2. Kept, with its meaning widened by the new clause.
+
+   - Before: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
+   - After: When it answers that every key is Always allowed, the captain's setting is the yes for those keys' own use and spending, and when it answers that this task's allowance covers the run, that allowance is the same yes inside this task, so no card asks for that; a send, deploy, publication, real data or anything others can see keeps its own consent.
 
 First mate, removed or altered sentences: 0.

@@ -5453,7 +5453,7 @@
         <item quantity="other">允许 Infinitary 中显示的 %1$s 个程序在各自任务的剩余时间里使用其机密。</item>
     </plurals>
     <string name="secretsRowsDeny">拒绝每一行；每位船员都会收到通知</string>
-    <string name="secretsRowsEachTask">每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务</string>
+    <string name="secretsRowsEachTask">每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭</string>
     <string name="secretsRowsJoined">在此卡片等待时加入</string>
     <string name="secretsRowsLead">在这台电脑上等待，最早的在前。每一行都已勾选；不想运行的，取消勾选“允许”。</string>
     <string name="secretsRowsNoneTicked">没有勾选任何行，因此没有允许任何使用。请勾选一行，或选择“暂不”。</string>

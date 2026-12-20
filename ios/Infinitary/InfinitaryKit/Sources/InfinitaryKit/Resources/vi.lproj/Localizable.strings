@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Một lần xác nhận bằng dấu vân tay hoặc mật khẩu cho phép mọi dòng được chọn. Lần dùng đến sau khi bạn xem sẽ hỏi lại.";
 "secretsRowsConfirmElsewhere" = "Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từ %1$@: một lần nhấn ở đó cho phép mọi dòng được chọn.";
 "secretsRowsDeny" = "Từ chối mọi dòng; từng thành viên tổ lái đều được báo";
-"secretsRowsEachTask" = "Chương trình của mỗi dòng được chọn cùng các bí mật của nó, chạy bất kỳ tập lệnh nào, trong tác vụ của dòng đó";
+"secretsRowsEachTask" = "Mọi chương trình trong tác vụ của mỗi dòng được chọn cùng các bí mật của dòng đó, cho đến khi tác vụ đóng";
 "secretsRowsJoined" = "Thêm vào khi thẻ này đang chờ";
 "secretsRowsLead" = "Đang chờ trên máy tính này, cũ nhất trước. Mỗi dòng đều được chọn sẵn; bỏ chọn Cho phép ở dòng bạn không muốn chạy.";
 "secretsRowsNoneTicked" = "Không có dòng nào được chọn nên chưa cho phép gì. Hãy chọn một dòng hoặc chọn Để sau.";

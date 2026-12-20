@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "用指纹或密码确认一次，即允许所有已勾选的行。你查看之后才到的使用会再次询问。";
 "secretsRowsConfirmElsewhere" = "这台电脑无法确认是你本人，请在 %1$@ 上允许：在那里按一次，允许所有已勾选的行。";
 "secretsRowsDeny" = "拒绝每一行；每位船员都会收到通知";
-"secretsRowsEachTask" = "每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务";
+"secretsRowsEachTask" = "每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭";
 "secretsRowsJoined" = "在此卡片等待时加入";
 "secretsRowsLead" = "在这台电脑上等待，最早的在前。每一行都已勾选；不想运行的，取消勾选“允许”。";
 "secretsRowsNoneTicked" = "没有勾选任何行，因此没有允许任何使用。请勾选一行，或选择“暂不”。";
