@@ -73,11 +73,13 @@ fun PhoneButton(
     enabled: Boolean = true,
     tag: String? = null,
     chosen: Boolean = false,
+    /** The button a call's voice got ready, lit with the chosen edge while it waits for the captain's yes. */
+    armed: Boolean = false,
     onClick: () -> Unit,
 ) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(PhoneTheme.controlRadius)
-    val chosenWords = if (chosen) PhoneMessages.`phoneCardsChosen`() else null
+    val chosenWords = if (armed) PhoneMessages.`uiCallArmed`() else if (chosen) PhoneMessages.`phoneCardsChosen`() else null
     Box(
         Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
@@ -90,7 +92,7 @@ fun PhoneButton(
             primary -> Modifier.background(palette.accent, shape)
             danger -> Modifier.border(1.dp, palette.danger, shape)
             else -> Modifier.border(1.dp, palette.lineStrong, shape)
-        }.then(if (chosen) Modifier.border(1.5.dp, palette.accent, shape) else Modifier)
+        }.then(if (chosen || armed) Modifier.border(1.5.dp, palette.accent, shape) else Modifier)
         // A label wider than the row wraps inside a taller button, as the iPhone's choice does, instead of being cut.
         Box(
             face.heightIn(min = 37.dp).alpha(if (enabled || chosen) 1f else 0.45f).padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2),
