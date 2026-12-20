@@ -135,6 +135,51 @@ it("waits for the captain to finish a long request before it starts that work it
   ]);
 }, 15_000);
 
+/** One piece of a Live transcript as OpenAI sends it, at its place on the session's timeline. */
+const piece = (side: "input" | "output", delta: string, start_ms: number, end_ms: number) => ({
+  type: `session.${side}_transcript.delta`,
+  delta,
+  start_ms,
+  end_ms,
+});
+
+// INF-15956: in a call replay GPT-Live marked "Remind me tomorrow morning" and
+// its "Sure, setting … that now." ran on over the captain's "to check the
+// release notes", which never reached work. These are that session's own messages.
+it("starts work on words the captain adds while the voice finishes what it was saying", async () => {
+  standIn.replays([
+    piece("input", " Remind", 45_800, 46_000),
+    piece("input", " me", 46_000, 46_200),
+    piece("input", " tomorrow", 46_400, 46_600),
+    piece("input", " morning", 46_800, 47_000),
+    {
+      type: "session.delegation.created",
+      offset_ms: 47_000,
+      delegation: { id: "item_Ewzd7gBg4ypC01lDqNIkM", type: "delegation", target: "client" },
+    },
+    piece("output", " Sure,", 47_200, 47_400),
+    piece("output", " setting", 47_600, 47_800),
+  ]);
+  await vi.waitFor(() => expect(requests()).toEqual(["Remind me tomorrow morning"]), {
+    timeout: 4_000,
+  });
+  standIn.replays([
+    piece("input", " to", 48_400, 48_600),
+    piece("input", " check", 48_600, 48_800),
+    piece("input", " the", 48_800, 49_000),
+    piece("input", " release", 49_200, 49_400),
+    piece("input", " notes", 49_600, 49_800),
+    piece("output", " that now", 49_800, 50_000),
+    piece("output", ".", 50_000, 50_200),
+  ]);
+  await vi.waitFor(() => expect(heardFrom).toContain(" notes"), { timeout: 4_000 });
+  session.sendResult(work[0]?.id ?? "", "Your reminder is set for tomorrow morning.", true);
+  await vi.waitFor(
+    () => expect(requests()).toEqual(["Remind me tomorrow morning", "to check the release notes"]),
+    { timeout: 6_000 },
+  );
+}, 15_000);
+
 it("keeps the session moving before the microphone starts, and takes none of its silence for speech", async () => {
   // The stand-in answers each piece of audio with silence, as OpenAI does.
   await vi.waitFor(
@@ -211,6 +256,52 @@ it("keeps the captain's words before a listening sound made later in their pause
     ["captain", " notes", 49_400, 49_600],
   );
   expect(heard.take(49_600)).toBe("Remind me tomorrow morning to check the release notes");
+});
+
+// GPT-Live began "I picked warm dark …" while the captain was still saying
+// "Wait, say that again?", a replay's own pieces: that answers them.
+it("counts a sentence the voice began over the captain's words as its answer to them", () => {
+  const heard = conversation(
+    ["voice", " Warm", 12_200, 12_400],
+    ["voice", " dark's", 12_600, 12_800],
+    ["voice", " picked,", 13_000, 13_200],
+    ["voice", " and", 13_400, 13_600],
+    ["voice", " I've", 13_800, 14_000],
+    ["voice", " closed", 14_000, 14_200],
+    ["voice", " that", 14_400, 14_600],
+    ["voice", " card.", 14_600, 14_800],
+    ["captain", " Wait, say", 19_400, 19_600],
+    ["captain", " that", 19_600, 19_800],
+    ["voice", " I picked", 19_600, 19_800],
+    ["captain", " again", 19_800, 20_000],
+    ["captain", "?", 20_000, 20_200],
+    ["voice", " warm", 20_000, 20_200],
+    ["voice", " dark", 20_200, 20_400],
+  );
+  expect(heard.answered(20_200)).toBe(true);
+});
+
+// GPT-Live was cut off at "Got it, putting it" by the captain saying a
+// request again, and answered "On it." with no mark, a replay's own pieces.
+it("begins a sentence at a capital letter after one the captain cut off", () => {
+  const heard = conversation([
+    "captain",
+    " Important card, move the sign-in fix to the top of the list",
+    6_400,
+    9_200,
+  ]);
+  heard.take(9_200);
+  for (const [who, text, start, end] of [
+    ["voice", " Got", 9_400, 9_600],
+    ["voice", " it,", 9_600, 9_800],
+    ["voice", " putting", 10_000, 10_200],
+    ["voice", " it", 10_200, 10_400],
+    ["captain", " Move the sign-in fix to the top of the list", 10_800, 13_000],
+    ["voice", " On it", 13_000, 13_200],
+    ["voice", ".", 13_200, 13_400],
+  ] as const)
+    heard.add(who, text, start, end);
+  expect(heard.answered(13_000)).toBe(true);
 });
 
 it("keeps words said right after a request for the next one", () => {

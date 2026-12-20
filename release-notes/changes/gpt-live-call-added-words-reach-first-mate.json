@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "gpt-live-call-added-words-reach-first-mate",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "On a GPT-Live call, words you add while it answers reach your first mate",
+      "body": "When you added to a request while GPT-Live was still answering, such as \"Remind me tomorrow morning\" and then \"to check the release notes\", GPT-Live could finish its sentence over your words, and your first mate never got them. Those words now reach your first mate as a message of their own.",
+      "picture": {
+        "dark": "gpt-live-call-added-words-reach-first-mate-dark.webp",
+        "light": "gpt-live-call-added-words-reach-first-mate-light.webp",
+        "alt": "The conversation after a GPT-Live call: the spoken request Remind me tomorrow morning and its answer, then the added words to check the release notes as their own spoken request, answered by the first mate"
+      },
+      "noDocsSite": "The first mate page's call section says your first mate does what you ask on a call; words that now reach it need no new words on that page.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

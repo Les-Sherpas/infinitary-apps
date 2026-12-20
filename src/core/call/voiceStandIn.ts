@@ -138,6 +138,14 @@ export class VoiceStandIn {
     this.speak([this.transcript("input", words)]);
   }
 
+  /** Sends a Live session's messages as OpenAI sent them on a real call, at their own places on its timeline. */
+  replays(messages: readonly StandInMessage[]): void {
+    for (const { end_ms, offset_ms } of messages)
+      for (const at of [end_ms, offset_ms])
+        if (typeof at === "number") this.at = Math.max(this.at, at);
+    this.speak([...messages]);
+  }
+
   /** A Live voice marks that it needs work, with nothing new said. */
   markAgain(): string {
     const callId = `call-${++this.calls}`;

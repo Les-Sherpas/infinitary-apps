@@ -81,6 +81,8 @@ Each result the voice says carries a note that it is the whole result (`wholeRes
 A result that comes while the person asks for something else waits until the voice has answered or marked those words, because GPT-Live drops the words a result lands on.
 That wait ends after four seconds (`ANSWER_MS`), or once the person has paused for two (`MID_REQUEST_MS`) when they are still talking then.
 Words it still let pass by then become a request of their own, so the first mate answers them rather than the voice guessing.
+Only a sentence the voice begins after those words began answers them (`HeardTurns.answered`): GPT-Live can pause mid-sentence while the person speaks and finish it after, as in "Sure, setting … that now.", and the rest of that sentence answers nothing.
+A sentence begins after one ends, or at a capital letter, since a sentence the person cut off ends with no mark.
 The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts and whenever it sends nothing, as during a mute; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
 The test call's typed words go in as the session opens, since GPT-Live reads a later typed note without starting work.
 
@@ -386,7 +388,7 @@ A stable build writes no trace (`buildCallTraces`).
 
 ## Stand-ins
 
-`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`), say words of its own, press a move on the cards (`press`) or read the tools the session offered (`tools`).
+`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`), say words of its own, press a move on the cards (`press`), read the tools the session offered (`tools`) or send a real Live session's messages again (`replays`).
 On the Live protocol it speaks only once audio reaches it, and answers that audio with silence, as OpenAI does.
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
 `GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length, which a test shortens; a test can also make it close each session with a code and reason of its own, at the setup or at the first message after it, as Google closes one on a model that refuses it (`closes`).

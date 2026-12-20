@@ -178,9 +178,8 @@ export async function openGptLiveVoice(input: {
 
   const results: { id: string; result: string; speak: boolean; until: number }[] = [];
   let telling: NodeJS.Timeout | undefined;
-  // Where the captain's words, the voice's and its marks end on the session's timeline.
+  // Where the captain's words and the voice's marks end on the session's timeline.
   let captainEnd = 0;
-  let voiceEnd = 0;
   let markedAt = 0;
   let lastVoice = 0;
   const tellResults = () => {
@@ -188,7 +187,7 @@ export async function openGptLiveVoice(input: {
     for (let next = results[0]; next && !closed; next = results[0]) {
       const now = Date.now();
       const answered =
-        markedAt >= captainEnd || (voiceEnd > captainEnd && now - lastVoice >= ANSWERED_MS);
+        markedAt >= captainEnd || (heard.answered(captainEnd) && now - lastVoice >= ANSWERED_MS);
       if (!answered && now < Math.max(next.until, lastWords + MID_REQUEST_MS)) {
         telling = setTimeout(tellResults, 100);
         return;
@@ -245,7 +244,6 @@ export async function openGptLiveVoice(input: {
       answerMarks();
     } else {
       lastVoice = Date.now();
-      voiceEnd = Math.max(voiceEnd, end);
       events.said(message.delta);
     }
   };
