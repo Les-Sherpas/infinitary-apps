@@ -6,6 +6,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -1098,8 +1099,24 @@ describe("a task that runs on a computer that runs work", () => {
     const { repo } = await adoptHere(home.repos, project.home);
     model([{ text: "Started on the footer." }]);
     await at.start("t-gone", "Make the footer blue.", repo.id);
-    const there = at.folders("t-gone").work;
     await expect.poll(() => home.tasks.get("t-gone")?.activity).toBe("idle");
+    const settled = async () => {
+      await expect
+        .poll(() => home.tasks.get("t-gone")?.shape?.computer_move, { timeout: 15_000 })
+        .toBeUndefined();
+    };
+    // Home and back in reach: the project's origin is a folder of this Mac, so
+    // a move there lands in the repository that began empty there
+    // (`local-<repo>`), the one the move back reads, not the clone it started in.
+    for (const to of [RUNS_ON_THIS_MAC, at.deviceId]) {
+      expect(
+        await home.supervisor.moves.requestComputerMove("t-gone", to, "captain"),
+      ).toMatchObject({ ok: true });
+      await settled();
+    }
+    const there = at.folders("t-gone").work;
+    const clone = await git(there, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+    expect(clone).toBe(realpathSync(join(at.dataDir, "repos", `local-${repo.id}`)));
     writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(there, "feat: a blue footer");
     await home.placed.bringBranchHome("t-gone");
@@ -1118,17 +1135,14 @@ describe("a task that runs on a computer that runs work", () => {
         true,
       ),
     ).toMatchObject({ ok: true });
-    await expect
-      .poll(() => home.tasks.get("t-gone")?.shape?.computer_move, { timeout: 15_000 })
-      .toBeUndefined();
+    await settled();
     await home.listen();
     await expect
-      .poll(() => home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept, { timeout: 15_000 })
+      .poll(() => home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept, { timeout: 15_000 })
       .toBeDefined();
-    const kept = home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept;
+    const kept = home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept;
     const branch = home.tasks.get("t-gone")?.branch ?? "";
     // The folder went and its branch stayed, as an interrupted removal leaves it.
-    const clone = await git(there, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
     rmSync(there, { recursive: true, force: true });
     await git(clone, ["worktree", "prune"]);
     expect(existsSync(there)).toBe(false);
@@ -1137,12 +1151,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(
       await home.supervisor.moves.requestComputerMove("t-gone", at.deviceId, "captain"),
     ).toMatchObject({ ok: true });
-    await expect
-      .poll(() => home.tasks.get("t-gone")?.shape?.computer_move, { timeout: 15_000 })
-      .toBeUndefined();
+    await settled();
     expect(home.tasks.get("t-gone")?.deviceId).toBe(at.deviceId);
     expect(await git(at.folders("t-gone").work, ["rev-parse", "HEAD"])).toBe(tip);
-    expect(home.tasks.get("t-gone")?.shape?.away_copies?.[0]?.kept?.removed).toBeDefined();
+    expect(home.tasks.get("t-gone")?.shape?.away_copies?.at(-1)?.kept?.removed).toBeDefined();
     expect(await git(project.home, ["show", `${kept?.ref}:header.html`])).toBe("<header></header>");
   });
 
