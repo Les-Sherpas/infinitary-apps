@@ -224,18 +224,20 @@ function moveText(from: State, to: State): string {
  */
 function run(dir: string, args: string[], input?: string): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn(
-      "git",
-      ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
-      { stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"] },
-    );
+    const argv = ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args];
+    const child =
+      input === undefined
+        ? spawn("git", argv, { stdio: ["ignore", "pipe", "pipe"] })
+        : spawn("git", argv, { stdio: ["pipe", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
     child.stdout.setEncoding("utf8").on("data", (chunk: string) => (stdout += chunk));
     child.stderr.setEncoding("utf8").on("data", (chunk: string) => (stderr += chunk));
     child.on("error", reject);
     child.on("close", (code) =>
-      code === 0 ? resolve(stdout.trim()) : reject(new Error(`git ${args[0]} exited ${code}: ${stderr}`)),
+      code === 0
+        ? resolve(stdout.trim())
+        : reject(new Error(`git ${args[0]} exited ${code}: ${stderr}`)),
     );
     child.stdin?.end(input);
   });
