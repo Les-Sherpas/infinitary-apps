@@ -14,6 +14,7 @@ import {
   type PolicyKeyRule,
   type PolicyLocks,
   type PolicyRules,
+  type PolicySource,
   setBy,
 } from "@shared/managedPolicy";
 import { allowedWords, entryWords } from "@shared/mcpPolicy";
@@ -430,7 +431,9 @@ export function PolicySourceRows<T extends PolicyRules>({
             key={`unreadable-${source.location}`}
             id="policy-unreadable"
             title={m.settingsPolicyUnreadable()}
-            description={m.settingsPolicyUnreadableDescription()}
+            description={[...unreadableWords(source), m.settingsPolicyUnreadableDescription()].join(
+              " ",
+            )}
             detail={<Detail mono>{source.location}</Detail>}
             control={null}
           />
@@ -479,6 +482,29 @@ export function PolicySourceRows<T extends PolicyRules>({
         ))}
     </>
   );
+}
+
+/**
+ * Why a source on the computer is unreadable and since when, in words its
+ * administrator can act on; none for a source from an older computer, which
+ * says neither.
+ */
+function unreadableWords(
+  source: Pick<PolicySource, "problem" | "problemKey" | "unreadableSince">,
+): string[] {
+  const words: string[] = [];
+  if (source.problem === "no-answer") words.push(m.settingsPolicyUnreadableNoAnswer());
+  else if (source.problem === "refused") words.push(m.settingsPolicyUnreadableRefused());
+  else if (source.problem === "not-policy")
+    words.push(
+      source.problemKey
+        ? m.settingsPolicyUnreadableNotPolicyKey({ key: source.problemKey })
+        : m.settingsPolicyUnreadableNotPolicy(),
+    );
+  const since = source.unreadableSince ? Date.parse(source.unreadableSince) : Number.NaN;
+  if (!Number.isNaN(since))
+    words.push(m.settingsPolicyUnreadableSince({ when: formatDateTime(since) }));
+  return words;
 }
 
 /** Why a policy address is unreadable, in words its administrator can act on. */

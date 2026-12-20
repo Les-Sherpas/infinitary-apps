@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "0b5335b5ec2b7cf1"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -510,6 +510,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 只有在你管理的電腦上，設定 → **一般** 才會顯示 **由你的組織設定**，你設定的每個鍵各佔一列，並標出它來自哪個位置。
 這裡的任何內容都無法在 App 中更改。
 無法讀取的位置，以及這個版本不認識的鍵或值，都會各自佔一列。
+無法讀取的位置所在的列還會說明原因，例如 10 秒內沒有回應，或某個鍵的值類型不對，以及從何時開始。
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="設定的「一般」，「由你的組織設定」位於「重設 Infinitary」和「分享」之間：「任務瀏覽器」和「來自其他裝置的連線」都顯示「關閉」，來自設定描述檔。" width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="設定的「一般」，「由你的組織設定」位於「重設 Infinitary」和「分享」之間：「任務瀏覽器」和「來自其他裝置的連線」都顯示「關閉」，來自設定描述檔。" width="984" height="492" />

@@ -6252,6 +6252,11 @@
 "settingsPolicyUnknownValuesDescription" = "%1$@. This version of Infinitary allows and blocks nothing for them.";
 "settingsPolicyUnreadable" = "Policy that could not be read";
 "settingsPolicyUnreadableDescription" = "Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.";
+"settingsPolicyUnreadableNoAnswer" = "The computer gave no answer within 10 seconds when Infinitary asked for it.";
+"settingsPolicyUnreadableNotPolicy" = "It is not a policy Infinitary can read.";
+"settingsPolicyUnreadableNotPolicyKey" = "Its %1$@ value is not one Infinitary can read.";
+"settingsPolicyUnreadableRefused" = "The computer refused to let Infinitary read it.";
+"settingsPolicyUnreadableSince" = "Unreadable since %1$@.";
 "settingsPolicyUpdateChannel" = "Update channel";
 "settingsPolicyUpdateChannelAlpha" = "This computer also updates to early releases.";
 "settingsPolicyUpdateChannelStable" = "This computer updates only to stable releases, and waits for the next one rather than going back to an older version.";

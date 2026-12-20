@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "df6635a9fe5bc014"
+    "0b5335b5ec2b7cf1"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -510,6 +510,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 تعرض الإعدادات ← **عام** قسم **مضبوط من مؤسستك**، على حاسوب تديره فقط، مع صف لكل مفتاح تضبطه والمكان الذي يأتي منه.
 لا شيء هناك يمكن تغييره في التطبيق.
 والمكان الذي تتعذّر قراءته، والمفاتيح أو القيم التي لا يعرفها هذا الإصدار، لكل منها صف خاص به.
+ويذكر صف المكان الذي تتعذّر قراءته السبب أيضًا، مثل عدم الرد خلال 10 ثوانٍ أو مفتاح قيمته من نوع خاطئ، ومنذ متى.
 
 <img class="picture-dark" src="/pictures/organization-policy-dark.webp" alt="الإعدادات، عام، وفيها «مضبوط من مؤسستك» بين «إعادة تعيين Infinitary» و«المشاركة»: «متصفحات المهام» و«الاتصالات من الأجهزة الأخرى» كلاهما «متوقف»، من ملف تعريف التهيئة." width="984" height="492" />
 <img class="picture-light" src="/pictures/organization-policy-light.webp" alt="الإعدادات، عام، وفيها «مضبوط من مؤسستك» بين «إعادة تعيين Infinitary» و«المشاركة»: «متصفحات المهام» و«الاتصالات من الأجهزة الأخرى» كلاهما «متوقف»، من ملف تعريف التهيئة." width="984" height="492" />
