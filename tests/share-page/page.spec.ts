@@ -374,18 +374,20 @@ test("a typed name draws in its own direction wherever the page names it", async
   await page.getByPlaceholder("Your name (optional)").fill(name);
   await page.getByPlaceholder("Your note. Everyone with the link sees it.").fill("Seen.");
   await page.getByRole("button", { name: "Post" }).click();
+  const top = page.locator(".top p");
+  await expect(top).toContainText(name);
+  const atTop = await drawn(top, { letters, stop: ".", name });
+  expect(atTop.stop.right).toBeLessThanOrEqual(atTop.letters.left + 1);
   for (const [where, next] of [
-    [page.locator(".top p"), undefined],
     [page.locator(".foot p").first(), "decides"],
     [page.locator(".note header b"), "(name"],
   ] as const) {
     await expect(where).toContainText(name);
-    const at = await drawn(where, { letters, stop: ".", name });
+    // The name and the word after it come from one reading: the posted note can land between two readings and move
+    // the page's foot, so their places would disagree.
+    const at = await drawn(where, { letters, stop: ".", name, after: next });
     expect(at.stop.right).toBeLessThanOrEqual(at.letters.left + 1);
-    if (next) {
-      const { after } = await drawn(where, { after: next });
-      expect(["after", "on a later line"]).toContain(reading(at.name, after));
-    }
+    expect(["after", "on a later line"]).toContain(reading(at.name, at.after));
   }
 });
 
