@@ -81,7 +81,7 @@ describe("local signing material never reaches the repository", () => {
   });
 
   it("tracks no certificate, key, keychain, or password file", () => {
-    const tracked = execFileSync("git", ["ls-files"], { cwd: repoRoot, encoding: "utf8" })
+    const tracked = execFileSync("git", ["ls-files"], { cwd: repoRoot, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
       .split("\n")
       .filter((path) => /\.(p12|pfx|cer|pem|key|keychain-db|mobileprovision)$/.test(path));
     expect(tracked).toEqual([]);

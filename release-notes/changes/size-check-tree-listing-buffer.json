@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "size-check-tree-listing-buffer",
+      "reason": "Check and test change: the project's list of tracked paths passed the 1 MiB a child's output buffers by default, so the size check and two tests that read every tracked path now read it with the larger buffer the project's other whole-tree listings use; the app is unchanged."
+    }
+  ]
+}
