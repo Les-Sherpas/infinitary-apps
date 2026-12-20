@@ -118,7 +118,7 @@ it("keeps waiting when the door opens after a slow start until the first reply i
   const clock = vi.spyOn(Date, "now").mockReturnValue(now);
   try {
     const since = new Date(now).toISOString();
-    const run = { pid: process.pid, startedAt: since, agent: true, recovers: true };
+    const run = { pid: process.pid, startedAt: since, agent: true, recovers: true } as const;
     const at = besideShell(scratchDir("first-connection-"), {
       records: {
         running: true,
@@ -138,9 +138,10 @@ it("keeps waiting when the door opens after a slow start until the first reply i
     };
     await expect
       .poll(() => at.shell.thisMac(), { timeout: 5000 })
-      .toMatchObject({
-        command: { state: "waiting", start: { phase: "connecting", onStep: 0 } },
-      });
+      .not.toHaveProperty("command.start.step", "door");
+    expect(at.shell.thisMac()).toMatchObject({
+      command: { state: "waiting", start: { phase: "connecting", onStep: 0 } },
+    });
     expect(at.shell.restartCommand()).toBe(false);
     expect(at.shell.startHere()).toBe(false);
     clock.mockReturnValue(now + 61_000);
@@ -149,7 +150,7 @@ it("keeps waiting when the door opens after a slow start until the first reply i
       .toMatchObject({
         command: { state: "stopped", ending: "not-answering" },
       });
-    expect(at.shell.thisMac().command).not.toHaveProperty("start");
+    expect(at.shell.thisMac()).not.toHaveProperty("command.start");
   } finally {
     clock.mockRestore();
   }
