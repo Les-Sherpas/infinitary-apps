@@ -52,6 +52,11 @@ export function LiveVoiceGroup() {
   const [view, setView] = useState<LiveVoiceView | null>(null);
   const [picking, setPicking] = useState(false);
   const [checking, setChecking] = useState<LiveVoiceModel | null>(null);
+  /**
+   * The model the newest test call tried. A failed test call keeps the earlier
+   * pick, so the line names this model, never the pick.
+   */
+  const [checked, setChecked] = useState<LiveVoiceModel | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** The key as it is typed, cleared once sent or the dialog closes. */
   const [keyDraft, setKeyDraft] = useState("");
@@ -89,6 +94,7 @@ export function LiveVoiceGroup() {
 
   const choose = (model: LiveVoiceModel, approve: boolean) => {
     setChecking(model);
+    setChecked(model);
     setProblem(null);
     void modelsApi()
       .setLiveVoice({
@@ -157,11 +163,9 @@ export function LiveVoiceGroup() {
   const checkLine =
     checking !== null
       ? m.settingsLiveVoiceChecking({ model: checking.name })
-      : view.check && pickRow
-        ? liveVoiceCheckLine(view.check, pickRow)
-        : view.check && view.pick
-          ? liveVoiceCheckLine(view.check, { name: view.pick.model })
-          : undefined;
+      : view.check && checked
+        ? liveVoiceCheckLine(view.check, checked)
+        : undefined;
 
   return (
     <div
