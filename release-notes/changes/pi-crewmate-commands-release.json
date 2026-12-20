@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "pi-crewmate-commands-release",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Pi crewmates reach the app's tools as short commands",
+      "body": "Crewmates on Pi now reach the app's own tools, such as reports, cards and task reads, as short commands in their shell instead of full tool descriptions, as Claude and Antigravity crewmates and alpha builds already do. Every crewmate now uses the same commands. The first mate keeps the tools it had. A hook that reads shell commands now sees a Pi crewmate's calls to the app too.",
+      "noPicture": "Nothing on screen changes: crewmates show the same cards, reports and tasks.",
+      "docsSite": [
+        "manage-in-your-organization"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

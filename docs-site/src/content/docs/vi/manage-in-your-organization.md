@@ -207,7 +207,7 @@ Chúng chạy trước hook riêng của mỗi người, ở mọi thao tác ch�
 ```
 
 Mỗi sự kiện chứa các nhóm hook, và `matcher` của mỗi nhóm nêu các thao tác nhóm đó bao quát trên mọi mô hình, chẳng hạn `Bash` cho lệnh shell hoặc `Edit|Write` cho chỉnh sửa và tệp mới.
-Một thủy thủ trên Claude hoặc Antigravity gọi các công cụ riêng của Infinitary, chẳng hạn báo cáo và thẻ, dưới dạng lệnh shell như `infinitary-task-axi report`, nên một hook `Bash` cũng thấy các lệnh gọi đó; một trình chặn từ chối lệnh lạ phải cho chúng đi qua, nếu không thủy thủ đoàn không thể báo cáo.
+Mọi thủy thủ đều gọi các công cụ riêng của Infinitary, chẳng hạn báo cáo và thẻ, dưới dạng lệnh shell như `infinitary-task-axi report`, nên một hook `Bash` cũng thấy các lệnh gọi đó; một trình chặn từ chối lệnh lạ phải cho chúng đi qua, nếu không thủy thủ đoàn không thể báo cáo.
 Infinitary chạy hook `command` ở `PreToolUse`, trước một thao tác, và ở `PostToolUse`, sau thao tác đó; Cài đặt liệt kê hook của bất kỳ sự kiện hay loại nào khác là không chạy.
 Hook trả lời giống như trong Claude Code: trước một thao tác, mã thoát 2 hoặc `deny` dừng thao tác, và `ask` giữ thao tác chờ người đó đồng ý; sau một thao tác, mã thoát 2 hoặc `block` làm kết quả của nó thất bại.
 Hook không khởi động được, hoặc chạy quá `timeout` của nó tính bằng giây (60 khi bỏ trống), sẽ dừng thao tác, hoặc làm kết quả thất bại khi đã chạy xong.
