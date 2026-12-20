@@ -160,7 +160,12 @@ describe("reading free space once per volume", () => {
         expect(reading).toEqual({
           incomplete: false,
           volumes: [expect.objectContaining({ location: { kind: "app-data" } })],
+          placed: expect.any(Array),
         });
+        // Every folder is placed on its volume, so the heavy-run line can find each task's disk.
+        expect(reading.placed?.map(({ location }) => location)).toEqual(
+          paths.map(({ location }) => location),
+        );
       }
       // One read per round for the one volume.
       expect(sent).toHaveBeenCalledTimes(5);

@@ -925,6 +925,97 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
+  // The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
+  // floor you chose", with one heavy run at a time on such a disk. A real sampler reads the
+  // real volume of a real task folder, with the development stand-in for its free space
+  // (`INFINITARY_DISK_FREE_GIB`): the first run starts, and the wrapper tells the second's
+  // crewmate it waits for disk space until a reading above the floor starts it.
+  it("holds a second run while its task's disk reads under 10 GiB and starts it once the disk reads more", async () => {
+    const dir = scratchDir("infinitary-load-disk-");
+    const work = join(dir, "work");
+    const task = join(dir, "task");
+    for (const folder of [work, task, join(task, "temp"), join(task, "evidence")])
+      mkdirSync(folder, { recursive: true });
+    const line = new LoadLine({ stateFile: join(dir, "load.json"), now: stillClock });
+    lines.push(line);
+    line.observe(reading, null);
+    // The free space the line last read for task A: a folder's volume may answer a round late.
+    let seen: number | undefined;
+    const sampler = (freeGib: number) =>
+      new ResourceSampler({
+        disk: {
+          roots: [{ path: dir, location: { kind: "work-area" } }],
+          tasks: () => [
+            {
+              taskId: "A",
+              root: task,
+              temp: join(task, "temp"),
+              evidence: join(task, "evidence"),
+              work,
+            },
+          ],
+          freeBytes: freeGib * 1024 ** 3,
+        },
+        diskObserved: (disk) => {
+          seen = disk.volumes.find((volume) => volume.tasks.includes("A"))?.freeBytes;
+          line.observeDisk(disk);
+        },
+      });
+    const low = sampler(6);
+    await expect
+      .poll(async () => {
+        await low.readDisk();
+        return seen;
+      })
+      .toBe(6 * 1024 ** 3);
+    const channel = await AxiChannel.open({
+      spawner: forkChildProcess(entry),
+      binDir: bin,
+      version: "9.9.9-test",
+      keysDir: join(dir, "keys"),
+    });
+    channels.push(channel);
+    const program = `console.log('started');process.stdin.resume();process.stdin.on('end',()=>{})`;
+    const first = run(
+      channel.grant("A", { load: line.forTask("A") }),
+      dir,
+      [process.execPath, "-e", program],
+      { processors: "1", memoryMiB: "64" },
+    );
+    await expect.poll(first.output).toContain("started");
+    const a = run(
+      channel.grant("A", { load: line.forTask("A") }),
+      dir,
+      [process.execPath, "-e", program],
+      {
+        processors: "1",
+        memoryMiB: "64",
+      },
+    );
+    try {
+      await expect.poll(a.errors).toContain("diskFreeGiB: 6\n");
+      expect(a.errors()).toContain("state: waiting");
+      expect(a.errors()).toContain(
+        `disk: "The disk holding this task's work has under 10 GiB free`,
+      );
+      expect(a.output()).toBe("");
+      const roomy = sampler(12);
+      await expect
+        .poll(async () => {
+          await roomy.readDisk();
+          return seen;
+        })
+        .toBe(12 * 1024 ** 3);
+      await expect.poll(a.output).toContain("started");
+      expect(a.errors()).toContain("state: running after less than a minute in line");
+    } finally {
+      a.child.stdin.end();
+      first.child.stdin.end();
+      channel.close();
+      await Promise.all([a.ended, first.ended]);
+    }
+  });
+
   // INF-10863, the captain's pick: "the line warns a run whose ask fits only a nearly
   // empty computer, so its crewmate can ask less". On the recorded 10-processor reading an
   // empty computer gives one run 8 processors, so an ask of 6 is warned and one of 4 is not.

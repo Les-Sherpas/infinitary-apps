@@ -187,6 +187,8 @@ A Linux computer whose desktop offers no way to hold off sleep, and that has no 
 Activity warns once when a disk is filling fast enough to run out within two hours or has less than 20 GiB free, even while the crew is idle.
 Your first mate contacts the crewmate whose task is writing the file, or asks you when the crew cannot handle it.
 A warning does not prevent new tasks from starting.
+While the disk holding a task's work has less than 10 GiB free, its computer runs one heavy run at a time on that disk, such as an install, build or check, so a small disk still gets its work done; runs already going keep going.
+The task record shows a run waiting its turn as waiting for disk space, with the free space, and it starts by itself once the run ahead ends or the disk has more.
 If free space drops below 10 GiB on a Mac, Infinitary can pause one task program whose file keeps growing and would fill the disk within 30 minutes.
 Activity and the task record tell you which program paused. Other tasks keep running, and a disk that is low but steady does not pause anything.
 The crewmate can end or continue the paused program. Infinitary never resumes it automatically.
