@@ -40,7 +40,8 @@ const TABLE_NAMED = /^\s*[\])`}]*\s*(?:as\s+const\s*)?\)\s*\(\s*(["'`])((?:\\.|(
 const SCRIPT_GROUP =
   /^\s*(x?)(?:test\.)?(describe|suite|context)((?:\.[A-Za-z]+)*)\s*\(\s*(["'`])((?:\\.|(?!\4)[^\\])*)\4/;
 // Modifiers that make a call something other than one test, such as a group or a hook.
-const NOT_A_TEST = /\.(describe|step|use|extend|info|beforeEach|beforeAll|afterEach|afterAll|setTimeout|slow)\b/;
+const NOT_A_TEST =
+  /\.(describe|step|use|extend|info|beforeEach|beforeAll|afterEach|afterAll|setTimeout|slow)\b/;
 const SKIPPING = /\.(skip|todo|fixme)\b/;
 
 function count(map: Map<string, number>, key: string) {

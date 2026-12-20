@@ -59,7 +59,10 @@ describe("testCounts on a script test file", () => {
   });
 
   it("names a test whose name sits on the line after a run-time condition, and counts that condition as no skip", () => {
-    const after = before.replace('"opens the shell keys on a Mac"', '"opens the shell keys on a Mac or Linux"');
+    const after = before.replace(
+      '"opens the shell keys on a Mac"',
+      '"opens the shell keys on a Mac or Linux"',
+    );
     expect(testCounts("tests/e2e/shell-keys.spec.ts", before, after)).toEqual({
       added: 1,
       removed: 1,
@@ -72,12 +75,24 @@ describe("testCounts on a script test file", () => {
   ["src/core/tasks/taskGraph.ts", "src/core/tasks/taskLinkWrites.ts"],
 ])("selects every test an edit to %s selects", (from, to) => {});
 `;
-    expect(testCounts("tests/unit-reach.test.ts", "", table)).toEqual({ added: 1, removed: 0, skipped: 0 });
+    expect(testCounts("tests/unit-reach.test.ts", "", table)).toEqual({
+      added: 1,
+      removed: 0,
+      skipped: 0,
+    });
   });
 
   it("counts every test of an added file as added and of a deleted file as removed", () => {
-    expect(testCounts("src/core/a.test.ts", null, before)).toEqual({ added: 3, removed: 0, skipped: 0 });
-    expect(testCounts("src/core/a.test.ts", before, null)).toEqual({ added: 0, removed: 3, skipped: 0 });
+    expect(testCounts("src/core/a.test.ts", null, before)).toEqual({
+      added: 3,
+      removed: 0,
+      skipped: 0,
+    });
+    expect(testCounts("src/core/a.test.ts", before, null)).toEqual({
+      added: 0,
+      removed: 3,
+      skipped: 0,
+    });
   });
 
   it("counts a skipped group as one newly skipped", () => {
@@ -98,7 +113,11 @@ describe("testCounts in other languages", () => {
 }
 `;
     expect(
-      testCounts("ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhonePushTests.swift", "struct PhonePushTests {}\n", swift),
+      testCounts(
+        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhonePushTests.swift",
+        "struct PhonePushTests {}\n",
+        swift,
+      ),
     ).toEqual({ added: 1, removed: 0, skipped: 0 });
   });
 
@@ -120,8 +139,15 @@ describe("testCounts in other languages", () => {
     const py = "def test_reads_rows():\n    pass\n\ndef test_writes_rows():\n    pass\n";
     const after = py
       .replace("def test_reads_rows", '@pytest.mark.skip(reason="flaky")\ndef test_reads_rows')
-      .replace("def test_writes_rows", '@pytest.mark.skipif(sys.platform == "win32", reason="posix")\ndef test_writes_rows');
-    expect(testCounts("tests/test_rows.py", py, after)).toEqual({ added: 0, removed: 0, skipped: 1 });
+      .replace(
+        "def test_writes_rows",
+        '@pytest.mark.skipif(sys.platform == "win32", reason="posix")\ndef test_writes_rows',
+      );
+    expect(testCounts("tests/test_rows.py", py, after)).toEqual({
+      added: 0,
+      removed: 0,
+      skipped: 1,
+    });
   });
 
   it("counts a Go test removed and a Rust test ignored", () => {
@@ -143,6 +169,8 @@ describe("testCounts in other languages", () => {
 describe("testCounts on files that are not tests", () => {
   it("gives no counts for source files or test helpers that declare no test", () => {
     expect(testCounts("src/core/workspace/git.ts", null, before)).toBeUndefined();
-    expect(testCounts("tests/helpers/gitHttpHost.ts", "export const a = 1;\n", "export const a = 2;\n")).toBeUndefined();
+    expect(
+      testCounts("tests/helpers/gitHttpHost.ts", "export const a = 1;\n", "export const a = 2;\n"),
+    ).toBeUndefined();
   });
 });
