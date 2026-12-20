@@ -12,8 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#whether-card-links-are-open":
-    "103701228aecdfc3"
+  "#a-card-you-share-as-a-link":
+    "de098abec6976c7a"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "485c88a310d6adaf"
+    "d43c69e1be589710"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -90,9 +90,15 @@ Une connexion que vous saisissez pour un autre ordinateur va une fois à cet ord
 L’ordinateur où vit votre second n’en garde aucune copie.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
-## Si les liens de cartes sont ouverts {#whether-card-links-are-open}
+## Une carte que vous partagez sous forme de lien {#a-card-you-share-as-a-link}
 
-Le menu **⋯** d’une carte peut demander à notre service de partage s’il accepte des liens de cartes, sans rien transporter de la carte.
+Quand vous appuyez sur **Créer le lien** ou **Mettre à jour le lien** dans le panneau de partage d’une carte, cette carte part vers notre service de partage, scellée sur votre ordinateur avec une clé qui fait partie du lien, si bien que nous ne pouvons pas la lire.
+Elle ne contient que ce que le panneau vous a montré : ce que vous avez masqué reste masqué, et le fil, la tâche et les fichiers joints restent sur votre ordinateur.
+Les votes et les notes laissés sur la page sont scellés de la même façon, et votre ordinateur les relit pour les afficher sur la carte.
+**Mettre fin au lien** supprime le tout.
+Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
+
+Le menu **⋯** d’une carte peut aussi demander à notre service de partage s’il accepte des liens de cartes, sans rien transporter de la carte.
 Il ne le demande jamais tant que la règle `disableCardSharing` d’un administrateur est active ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
 
 ## Les intégrations que vous connectez {#integrations-you-connect}
@@ -183,7 +189,7 @@ Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et Inf
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
 Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, la question du menu d’une carte pour savoir si les liens de cartes sont ouverts (ci-dessus), et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
+C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, la question du menu d’une carte pour savoir si les liens de cartes sont ouverts et une carte que vous partagez sous forme de lien (ci-dessus), et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
 Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
 
 À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.

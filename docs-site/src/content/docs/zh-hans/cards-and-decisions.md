@@ -34,6 +34,8 @@ source:
     "385e226415cbfc72"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -270,6 +272,12 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 按钮会短暂显示**已复制**。
 不会发送任何内容：你把文字粘贴到需要的地方即可。
 **拷贝**在你的电脑上、另一台电脑的窗口里、iPhone、iPad 和 Android 手机上，以及过去的卡片里都一样可用。
+
+## 分享卡片 {#sharing-a-card}
+
+在卡片的 **⋯** 菜单中选择 **分享…**，或按 ⇧⌘S（Linux 和 Windows 上为 Ctrl+Shift+S），即可把卡片作为网页发出去，拿到链接的任何人都能阅读、投票和留下批注。
+分享过的卡片会在它的 **⋯** 菜单前显示收到了多少票和多少条批注。
+请参阅[以链接分享卡片](/zh-hans/share-a-card/)。
 
 ## 合并卡片 {#merge-cards}
 
