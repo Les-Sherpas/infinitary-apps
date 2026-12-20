@@ -161,7 +161,8 @@ extension PhoneJourney {
     }
 
     /// Opens Link lasts, finds 14 and 30 days held off as opening after the first week, photographs the menu and closes it
-    /// with a tap above it.
+    /// by picking the 7 days already chosen. A tap at a fixed share of the window's height lands in the iPhone's status
+    /// bar, which never reaches the menu.
     private func showLaterDays() {
         let days = app.buttons["share-days"]
         XCTAssertTrue(days.waitForPresence(timeout: 20), "The Share sheet has no Link lasts\n\(app.debugDescription)")
@@ -172,8 +173,10 @@ extension PhoneJourney {
             XCTAssertFalse(length.isEnabled, "Link lasts lets \(length.label) be picked in the first week")
         }
         picture("share-days")
-        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)))
-        XCTAssertTrue(later[0].waitForAbsence(timeout: 10), app.debugDescription)
+        let chosen = app.buttons.matching(NSPredicate(format: "label == %@ AND selected == true", "7 days")).firstMatch
+        XCTAssertTrue(chosen.waitForPresence(timeout: 10), "Link lasts does not mark 7 days chosen\n\(app.debugDescription)")
+        tapOnPhone(chosen)
+        XCTAssertTrue(later[0].waitForAbsence(timeout: 10), "Link lasts stayed open after 7 days was picked\n\(app.debugDescription)")
     }
 
     /// The card's menu, then Share once the computer says the card can be shared.
