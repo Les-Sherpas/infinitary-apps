@@ -999,7 +999,8 @@ export class WorkingCopies {
    * repository, branch, folder or file is made or moved. A repository it
    * would clone must answer where the project lives; one it would make
    * empty refuses nothing. A folder of the task already here passes only as
-   * a working copy at `head`, the one `moveIn` unpacks into.
+   * a working copy at `head`, the one `moveIn` unpacks into, unless `leftGoes`:
+   * the copy the task left here, folder or branch alone, is removed before `moveIn`.
    */
   rehearseMoveIn(
     request: WorkOrderRequest<"inf:working-copy:move-check">[0],
@@ -1041,7 +1042,8 @@ export class WorkingCopies {
         repoDir = existsSync(local) ? local : undefined;
       }
       // The copy it left goes with its folder and branch (`retire`) before `moveIn`.
-      if (leftGoes && this.has(task)) return { outcome: "takes" as const };
+      if (leftGoes && (this.has(task) || (await this.leftoverOf(task))))
+        return { outcome: "takes" as const };
       if (this.has(task)) {
         // `moveIn` unpacks only into a working copy at the moved commit.
         const at = await git(this.dir(task), ["rev-parse", "HEAD"]).catch(() => undefined);

@@ -216,7 +216,7 @@ export class ComputerMoveEligibility {
    * that computer: whether it is in reach and on a build that takes moves,
    * whether an account there serves the task's model with allowance left,
    * and the facts a start reads of it. `fresh` asks that computer again for
-   * what it serves, as a move's rehearsal does.
+   * what it serves, as a move's rehearsal at the safe pause does.
    */
   async destinationRefusal(
     record: TaskRecord,
