@@ -7,12 +7,15 @@ extension PhoneJourney {
     /// Data: a first mate's decision whose body names a file path and asks how often a reading group meets
     /// (tests/helpers/phoneShareCard.ts); the test home's share service stand-in takes the copy, and a viewer, Ana, votes
     /// Every week and leaves a note through the link page's own protocol.
+    /// INF-15953, the captain's answer that a sharer's first week keeps 7 days and lists 14 and 30 days unavailable with
+    /// when they open: the test home has made no link yet, so its week has not started.
     /// Completion: the card's menu opens Share, whose sheet shows the finished page and the path among the private details;
-    /// a word typed in Hide words is listed as hidden; Create link hands the link to the system's share sheet and the
-    /// computer holds one open link; after the vote the card's count reads "1 vote · 1 note" and its body draws 1 beside
-    /// Every week; From the link names Ana as not checked with her note, and Use in my reply puts the quote in the card's
-    /// reply field, unsent; Remove takes the note away and the count reads "1 vote · 0 notes"; hiding another word on the
-    /// shared card and pressing Update link sends the computer's link a second version; End link leaves no link open.
+    /// a word typed in Hide words is listed as hidden; Link lasts lists 14 and 30 days, held off, as opening after the
+    /// first week; Create link hands the link to the system's share sheet and the computer holds one open link; after the
+    /// vote the card's count reads "1 vote · 1 note" and its body draws 1 beside Every week; From the link names Ana as
+    /// not checked with her note, and Use in my reply puts the quote in the card's reply field, unsent; Remove takes the
+    /// note away and the count reads "1 vote · 0 notes"; hiding another word on the shared card and pressing Update link
+    /// sends the computer's link a second version; End link leaves no link open.
     func testCardShare() async throws {
         try await launchJoined()
         let fixture = try await home("share-card")
@@ -37,6 +40,9 @@ extension PhoneJourney {
 
         // A word typed in Hide words and sent with Return is listed among the hidden words.
         hideWord("group")
+
+        // Link lasts lists the lengths past the first week's 7 days, held off and saying when they open.
+        showLaterDays()
 
         // Create link hands the link to the system's share sheet, a popover from the button on the iPad.
         let create = app.buttons["share-create"]
@@ -152,6 +158,25 @@ extension PhoneJourney {
         field.typeText("\(word)\n")
         let hidden = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "share-hidden-word", word)).firstMatch
         XCTAssertTrue(hidden.waitForPresence(timeout: 20), "Hide words did not list \(word)\n\(app.debugDescription)")
+    }
+
+    /// Opens Link lasts, finds 14 and 30 days held off as opening after the first week, photographs the menu and closes it
+    /// by picking the 7 days already chosen. A tap at a fixed share of the window's height lands in the iPhone's status
+    /// bar, which never reaches the menu.
+    private func showLaterDays() {
+        let days = app.buttons["share-days"]
+        XCTAssertTrue(days.waitForPresence(timeout: 20), "The Share sheet has no Link lasts\n\(app.debugDescription)")
+        tapOnPhone(days)
+        let later = [14, 30].map { app.buttons["\($0) days, after your first week"] }
+        for length in later {
+            XCTAssertTrue(length.waitForPresence(timeout: 10), "Link lasts does not list \(length)\n\(app.debugDescription)")
+            XCTAssertFalse(length.isEnabled, "Link lasts lets \(length.label) be picked in the first week")
+        }
+        picture("share-days")
+        let chosen = app.buttons.matching(NSPredicate(format: "label == %@ AND selected == true", "7 days")).firstMatch
+        XCTAssertTrue(chosen.waitForPresence(timeout: 10), "Link lasts does not mark 7 days chosen\n\(app.debugDescription)")
+        tapOnPhone(chosen)
+        XCTAssertTrue(later[0].waitForAbsence(timeout: 10), "Link lasts stayed open after 7 days was picked\n\(app.debugDescription)")
     }
 
     /// The card's menu, then Share once the computer says the card can be shared.

@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -368,16 +369,7 @@ internal fun ShareSheetBody(
                 if (preview.files.isNotEmpty()) Quiet(PhoneMessages.`cardShareStaysFiles`(`names` = preview.files.joinToString(", ")))
                 if (preview.recordings) Quiet(PhoneMessages.`cardShareStaysRecordings`())
             }
-            if (link == null) Column(Modifier.testTag("share-days"), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-                Text(PhoneMessages.`cardShareDays`(), style = PhoneFonts.headline, color = palette.text)
-                val most = allowance?.days ?: PhoneContract.shareDays
-                val picked = minOf(choices.days, most)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-                    for (days in PhoneCardLinks.dayChoices(most)) DayChip(PhoneMessages.`cardShareDayCount`(`count` = days), days == picked, "share-day-$days") {
-                        actions.change(choices.copy(days = days))
-                    }
-                }
-            }
+            if (link == null) ShareDays(allowance ?: preview.allowance, choices.days) { actions.change(choices.copy(days = it)) }
             allowance?.let {
                 Text(PhoneCardLinks.allowanceWords(it), style = PhoneFonts.subheadline, color = palette.secondary, modifier = Modifier.testTag("share-allowance"))
             }
@@ -471,18 +463,38 @@ private fun ShareSwitch(on: Boolean) {
     )
 }
 
-/** One length the link may last, drawn as Report's reason rows are: the picked one in the accent. */
+/** Link lasts: every length a link may last, the ones past the allowance held off with the day they open. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DayChip(words: String, picked: Boolean, tag: String, pick: () -> Unit) {
+internal fun ShareDays(allowance: PhoneCardLinks.Allowance, days: Int, pick: (Int) -> Unit) {
+    val picked = minOf(days, allowance.days)
+    Column(Modifier.testTag("share-days"), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        Text(PhoneMessages.`cardShareDays`(), style = PhoneFonts.headline, color = LocalPalette.current.text)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+            for (length in PhoneCardLinks.dayLengths(allowance)) {
+                DayChip(length.words, length.days == picked, length.open, "share-day-${length.days}") { pick(length.days) }
+            }
+        }
+    }
+}
+
+/**
+ * One length the link may last, drawn as Report's reason rows are: the picked one in the accent, and one past the
+ * allowance held off as a button is, with the day it opens in its words.
+ */
+@Composable
+private fun DayChip(words: String, picked: Boolean, open: Boolean, tag: String, pick: () -> Unit) {
     val palette = LocalPalette.current
     val shape = RoundedCornerShape(PhoneTheme.controlRadius)
+    // The 4 points above and below keep wrapped rows apart once large text makes a chip taller than its 48-point touch height.
     Box(
-        Modifier.heightIn(min = 48.dp).clickable(role = Role.RadioButton, onClick = pick).semantics { selected = picked }.testTag(tag),
+        Modifier.heightIn(min = 48.dp).clickable(enabled = open, role = Role.RadioButton, onClick = pick).padding(vertical = 4.dp)
+            .semantics { selected = picked }.testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             words, style = PhoneFonts.callout, color = if (picked) palette.accent else palette.text,
-            modifier = Modifier.background(if (picked) palette.accentDim else palette.raised, shape)
+            modifier = Modifier.alpha(if (open) 1f else 0.45f).background(if (picked) palette.accentDim else palette.raised, shape)
                 .border(1.dp, if (picked) palette.accent else palette.line, shape)
                 .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2),
         )
