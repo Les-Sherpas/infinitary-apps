@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "mac-microphone-prompt-names-calls",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The Mac's microphone question says where a call sends your voice",
+      "body": "When macOS asks whether Infinitary may use the microphone, its question now says that dictation turns what you say into text on your Mac, and that a call with your first mate sends it to the live voice model you picked. Before, it said only that what you say becomes text on your Mac and is never stored, which held for dictation alone.",
+      "noPicture": "macOS draws this question itself, once per installed copy of the app, so no view of the app shows the new sentence.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
