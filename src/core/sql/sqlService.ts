@@ -15,6 +15,12 @@ import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
  * own caller and nobody else. The timer starts when the query is handed to
  * a process that is open, never while one is starting.
  *
+ * The timer runs on the core's main thread, so a stall there makes it fire
+ * late with the process's answer already waiting unread (#2134): Node runs
+ * expired timers before it reads process messages. A fired timer therefore
+ * waits one more timer turn before its verdict, which lets an answer already
+ * sent be read first; only a query still running is refused and killed.
+ *
  * The process is started on the first query, not at boot: an app with no
  * query-reading panel never pays for it.
  */
@@ -91,7 +97,7 @@ export class SqlService {
     if (!child?.ready) return;
     const pending = this.queue.shift() as Pending;
     const id = this.nextId++;
-    const timer = setTimeout(() => this.timedOut(id), this.timeMs);
+    const timer = setTimeout(() => this.timerFired(id), this.timeMs);
     this.inFlight = { id, pending, timer };
     const message: SqlParentMessage = { type: "query", id, request: pending.request };
     child.process.postMessage(message);
@@ -166,6 +172,15 @@ export class SqlService {
     const waiting = [...this.queue];
     this.queue.length = 0;
     for (const pending of waiting) pending.reject(new Error(reason));
+  }
+
+  private timerFired(id: number): void {
+    if (!this.inFlight || this.inFlight.id !== id) return;
+    // A timer, not setImmediate: in Electron a utility process's message is a
+    // task queued outside libuv, and setImmediate would still run inside this
+    // libuv pass, ahead of it. A new timer runs in a later pass, after both
+    // that task and Node's own IPC read in this pass's poll phase.
+    this.inFlight.timer = setTimeout(() => this.timedOut(id), 0);
   }
 
   private timedOut(id: number): void {

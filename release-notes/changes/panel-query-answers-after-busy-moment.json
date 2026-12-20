@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "panel-query-answers-after-busy-moment",
+      "kind": "fix",
+      "area": "other",
+      "title": "A panel's quick query answers when the app is briefly busy",
+      "body": "A panel that reads your record with a query now shows its rows when the app was busy for a moment as the query finished. Before, it could show that the query ran past 250 ms, even when the query itself took a few milliseconds, and the next query started more slowly. A query that really runs past 250 ms is still stopped.",
+      "noPicture": "The panel shows its rows as it does on a quiet app; no screen changes.",
+      "noDocsSite": "No docs site page covers the 250 ms limit on panel queries.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
