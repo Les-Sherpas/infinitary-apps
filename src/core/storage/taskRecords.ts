@@ -2,6 +2,7 @@ import { type HoldOverride, type OverridableHold, overridePasses } from "@shared
 import type { CommittedPlacement } from "@shared/placement";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import { presentationRead } from "./presentationReads";
 import type {
   PartCounts,
   PendingSettleIntent,
@@ -1094,6 +1095,12 @@ export class TaskStore {
    * trimmed of what JavaScript's `trim` takes and upper-cased for the key.
    */
   heldByLiveWork(): Set<string> {
+    return new Set(this.retentionHolds().map(({ id }) => id));
+  }
+
+  /** Only the paths that protect these candidates, or all paths for a census. */
+  retentionHolds(candidates?: readonly string[]): { id: string; holder: string | null }[] {
+    if (candidates?.length === 0) return [];
     const named = (ref: string) =>
       `(SELECT COALESCE(
          (SELECT n.id FROM tasks n WHERE n.id = name.ref),
@@ -1110,26 +1117,34 @@ export class TaskStore {
     // task: 475 ms on a record of 2,946 held tasks and 462 escalations,
     // against 8.6 ms through this index (INF-15578's closed-task part).
     const escalations = indexedBy(this.db, "task_events_escalated");
-    const ids = prepared(
+    // Walk back through reached edges only: a closed cycle cannot witness
+    // its own hold. Keep every path so either of two live holders suffices.
+    const result = candidates
+      ? `, paths(id, holder) AS (
+           SELECT id, holder FROM held WHERE id IN (SELECT value FROM json_each(?))
+           UNION SELECT h.id, h.holder FROM paths p JOIN held h ON h.id = p.holder
+         ) SELECT id, holder FROM paths`
+      : `SELECT id, holder FROM held WHERE id IS NOT NULL`;
+    return prepared(
       this.db,
-      `WITH RECURSIVE held(id) AS (
-         SELECT id FROM tasks WHERE status IN ('open', 'active')
-         UNION SELECT ${named("l.to_id")} FROM held JOIN task_links l
+      `WITH RECURSIVE held(id, holder) AS (
+         SELECT id, NULL FROM tasks WHERE status IN ('open', 'active')
+         UNION SELECT ${named("l.to_id")}, held.id FROM held JOIN task_links l
            ON l.from_id = held.id AND l.type = 'discovered-from'
-         UNION SELECT ${named("l.from_id")} FROM held JOIN task_links l
+         UNION SELECT ${named("l.from_id")}, held.id FROM held JOIN task_links l
            ON l.to_id = held.id AND l.type IN ('blocks', 'replaced-by')
-         UNION SELECT ${named("r.ref")} FROM held JOIN task_references r
+         UNION SELECT ${named("r.ref")}, held.id FROM held JOIN task_references r
            ON r.task_id = held.id AND r.kind IN ('basis', 'retry-of') AND ${shaped}
-         UNION SELECT ${named("e.ref")} FROM held JOIN task_events e ${escalations}
+         UNION SELECT ${named("e.ref")}, held.id FROM held JOIN task_events e ${escalations}
            ON e.task_id = held.id AND e.kind = 'escalated' AND e.ref <> ''
            AND CASE WHEN json_valid(e.data_json)
              THEN json_type(e.data_json, '$.escalated_from') END = 'text'
        )
-       SELECT id FROM held WHERE id IS NOT NULL`,
-    )
-      .pluck()
-      .all() as string[];
-    return new Set(ids);
+       ${result}`,
+    ).all(...(candidates ? [JSON.stringify(candidates)] : [])) as {
+      id: string;
+      holder: string | null;
+    }[];
   }
 
   private retentionRows(where: string, ...params: unknown[]): TaskRetentionFields[] {
@@ -1548,13 +1563,15 @@ export class TaskStore {
     const records = oldestFirst(
       kept
         ? this.readIds(
-            prepared(
-              this.db,
-              // i18n-exempt: SQL, never shown to a person
-              "SELECT id FROM tasks WHERE parent_id = ? AND status IN ('open', 'active')",
-            )
-              .pluck()
-              .all(parentId) as string[],
+            presentationRead(this.db, "tasks", parentId, "children", () =>
+              prepared(
+                this.db,
+                // i18n-exempt: SQL, never shown to a person
+                "SELECT id FROM tasks WHERE parent_id = ? AND status IN ('open', 'active')",
+              )
+                .pluck()
+                .all(parentId),
+            ) as string[],
             kept,
           )
         : this.read(
@@ -1730,7 +1747,8 @@ export class TaskStore {
   }
 
   rankRow(id: string): { priority: number; parentId: string | null } | undefined {
-    return rankRow(this.db, id);
+    const record = this.projection?.records.get(id) ?? (this.projection && this.keeping()?.get(id));
+    return record ? { priority: record.priority, parentId: record.parentId } : rankRow(this.db, id);
   }
 
   /**

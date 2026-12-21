@@ -50,6 +50,7 @@ import {
 } from "./cardRowReaders";
 import { CardThreadStore, type ThreadSummary } from "./cardThreadStore";
 import type { AppDatabase } from "./db";
+import { presentationRead } from "./presentationReads";
 import { QuietUpdates } from "./quietUpdates";
 import { prepared } from "./statements";
 
@@ -435,10 +436,12 @@ export class CardStore {
 
   /** Every closed card with a kept put-off, oldest first, as `PutOffs` reads them by task. */
   listPutOff(): { card: Card; putOff: KeptPutOff }[] {
-    const rows = prepared(
-      this.db,
-      "SELECT * FROM cards WHERE put_off_json IS NOT NULL ORDER BY created_at",
-    ).all() as Row[];
+    const rows = presentationRead(this.db, "cards", "", "putOff", () =>
+      prepared(
+        this.db,
+        "SELECT * FROM cards WHERE put_off_json IS NOT NULL ORDER BY created_at",
+      ).all(),
+    ) as Row[];
     return rows.flatMap((row) => {
       if (row.resolved_at === null) return [];
       const card = fromRow(row);
@@ -1109,10 +1112,11 @@ export class CardStore {
   awaitingAuthor(cardId: string): boolean {
     // Posture reads it for each crewmate card of every active task on each
     // presentation pass: compiling it each time cost more than running it.
-    const row = prepared(
-      this.db,
-      "SELECT awaiting FROM cards WHERE id = ? AND resolved_at IS NULL",
-    ).get(cardId) as { awaiting: string | null } | undefined;
+    const row = presentationRead(this.db, "cards", cardId, "awaiting", () =>
+      prepared(this.db, "SELECT awaiting FROM cards WHERE id = ? AND resolved_at IS NULL").get(
+        cardId,
+      ),
+    ) as { awaiting: string | null } | undefined;
     return row?.awaiting === "answer";
   }
 

@@ -1,4 +1,5 @@
 import type { AppDatabase } from "./db";
+import { presentationRead } from "./presentationReads";
 import { prepared } from "./statements";
 import type { TaskEventActor } from "./taskEventStore";
 
@@ -178,10 +179,12 @@ export class TaskLinkStore {
             this.db,
             "SELECT * FROM task_links WHERE to_id = ? AND type = ? ORDER BY created_at, type, rowid",
           ).all(toId, type)
-        : prepared(
-            this.db,
-            "SELECT * FROM task_links WHERE to_id = ? ORDER BY created_at, type, rowid",
-          ).all(toId)
+        : presentationRead(this.db, "task_links", toId, "incoming", () =>
+            prepared(
+              this.db,
+              "SELECT * FROM task_links WHERE to_id = ? ORDER BY created_at, type, rowid",
+            ).all(toId),
+          )
     ) as Row[];
     return rows.map(fromRow);
   }

@@ -251,7 +251,8 @@ export class TaskProtocol {
     const seq = this.options.tasks.boardSeq();
     const records = this.presentationRecords();
     return this.options.tasks.readProjection(
-      () => this.readPresentationRows(records, seq, read),
+      () =>
+        this.options.tasks.presentationReads(() => this.readPresentationRows(records, seq, read)),
       records,
     );
   }
