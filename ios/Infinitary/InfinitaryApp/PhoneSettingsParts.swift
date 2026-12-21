@@ -164,7 +164,7 @@ struct PhoneFacts: View {
     }
 }
 
-/// A short set of choices in Apple's segmented control, as Appearance draws Theme: the computer's pills on a phone.
+/// A short set of choices in Apple's segmented control (`PhoneSegmentedControl`): the computer's pills on a phone.
 struct PhonePills: View {
     let name: String
     let choices: [PhoneChoice]
@@ -173,10 +173,10 @@ struct PhonePills: View {
     let choose: (String) -> Void
 
     var body: some View {
-        Picker(name, selection: Binding(get: { value }, set: { if $0 != value { choose($0) } })) {
-            ForEach(choices) { choice in Text(choice.label).tag(choice.value) }
+        PhoneSegmentedControl(name: name, choices: choices.map(\.label), selected: choices.firstIndex { $0.value == value },
+                              enabled: enabled) { index in
+            if choices[index].value != value { choose(choices[index].value) }
         }
-        .pickerStyle(.segmented).labelsHidden().disabled(!enabled)
     }
 
     /// The choice one step along, for the left and right arrows; the ends hold.
@@ -186,52 +186,123 @@ struct PhonePills: View {
     }
 }
 
-/// Apple's segmented control drawn through UIKit, for a choice whose press must hold while the window redraws.
-/// SwiftUI's segmented Picker reports a press a moment after the finger lifts, and a redraw anywhere in the window in
-/// that moment, such as a computer's cards arriving behind Settings, makes it report its old choice instead, so the press
-/// is lost (INF-15275). This control writes its choice only when the choice it is given changes, so a redraw leaves a
-/// press alone until UIKit reports it.
+/// One segment of `PhoneSegmentedControl`: words, or an SF Symbol drawn in their place.
+enum PhoneSegment: Equatable {
+    case words(String)
+    /// VoiceOver reads the segment by `title`, and the journeys find it by `identifier`.
+    case symbol(String, title: String, identifier: String)
+}
+
+/// Apple's segmented control drawn through UIKit, for every segmented choice on the phone. SwiftUI's segmented Picker
+/// reports a press a moment after the finger lifts, and a redraw anywhere in the window in that moment, such as a
+/// computer's cards arriving, makes it report its old choice instead, so the press is lost (INF-15275, INF-16280). This
+/// control writes its choice only when the choice it is given changes, so a redraw leaves a press alone until UIKit
+/// reports it.
 struct PhoneSegmentedControl: UIViewRepresentable {
     let name: String
-    let choices: [String]
-    let selected: Int
+    let segments: [PhoneSegment]
+    /// The lit segment, or none when the choice it is given is not among them.
+    let selected: Int?
+    var enabled = true
     let choose: (Int) -> Void
+
+    init(name: String, segments: [PhoneSegment], selected: Int?, enabled: Bool = true, choose: @escaping (Int) -> Void) {
+        self.name = name; self.segments = segments; self.selected = selected; self.enabled = enabled; self.choose = choose
+    }
+
+    init(name: String, choices: [String], selected: Int?, enabled: Bool = true, choose: @escaping (Int) -> Void) {
+        self.init(name: name, segments: choices.map(PhoneSegment.words), selected: selected, enabled: enabled, choose: choose)
+    }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    func makeUIView(context: Context) -> UISegmentedControl {
-        let control = UISegmentedControl(items: choices)
-        control.selectedSegmentIndex = selected
-        context.coordinator.drawn = selected
+    func makeUIView(context: Context) -> PhoneSegmentedUIControl {
+        let control = PhoneSegmentedUIControl()
         control.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
+        updateUIView(control, context: context)
         return control
     }
 
     /// The width it is offered, as the Picker it stands in for fills its row, at the control's own height.
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UISegmentedControl, context: Context) -> CGSize? {
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PhoneSegmentedUIControl, context: Context) -> CGSize? {
         let own = uiView.intrinsicContentSize
         guard let width = proposal.width, width.isFinite else { return own }
         return CGSize(width: width, height: own.height)
     }
 
-    func updateUIView(_ control: UISegmentedControl, context: Context) {
-        context.coordinator.choose = choose
+    func updateUIView(_ control: PhoneSegmentedUIControl, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.choose = choose
         control.accessibilityLabel = name
-        for (index, choice) in choices.enumerated() where control.titleForSegment(at: index) != choice {
-            control.setTitle(choice, forSegmentAt: index)
+        control.isEnabled = enabled && context.environment.isEnabled
+        if coordinator.segments != segments {
+            // Segments come and go, as Panels does with the computer's panels; rebuilt, the control shows no choice
+            // until the one it is given is written below.
+            coordinator.segments = segments
+            control.removeAllSegments()
+            control.symbolTitles = [:]
+            for (index, segment) in segments.enumerated() {
+                switch segment {
+                case .words(let title): control.insertSegment(withTitle: title, at: index, animated: false)
+                case .symbol(let symbol, let title, let identifier):
+                    control.insertSegment(with: Self.image(symbol, title: title, identifier: identifier), at: index, animated: false)
+                    control.symbolTitles[identifier] = title
+                }
+            }
+            control.setNeedsLayout()
+            coordinator.drawn = nil
         }
-        if context.coordinator.drawn != selected {
-            context.coordinator.drawn = selected
-            control.selectedSegmentIndex = selected
+        let shown = selected ?? UISegmentedControl.noSegment
+        if coordinator.drawn != shown {
+            coordinator.drawn = shown
+            control.selectedSegmentIndex = shown
         }
     }
 
+    /// A symbol segment's image at the size SwiftUI's segmented Picker drew it: the system's own for the default
+    /// type size, whatever the person's, so the tab strip's icons keep their size (INF-1334). It is made for this
+    /// segment alone, since the words and identifier it carries must not reach another view drawing the same symbol.
+    private static func image(_ symbol: String, title: String, identifier: String) -> UIImage? {
+        guard let image = UIImage(systemName: symbol, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
+        else { return nil }
+        image.accessibilityLabel = title
+        image.accessibilityIdentifier = identifier
+        return image
+    }
+
     @MainActor final class Coordinator: NSObject {
-        /// The choice last given to the control, rather than the one it shows, which a press may already have moved.
-        var drawn = UISegmentedControl.noSegment
+        var segments: [PhoneSegment] = []
+        /// The choice last given to the control, rather than the one it shows, which a press may already have moved;
+        /// none after the segments are rebuilt.
+        var drawn: Int?
         var choose: (Int) -> Void = { _ in }
         @objc func changed(_ control: UISegmentedControl) {
             if control.selectedSegmentIndex != UISegmentedControl.noSegment { choose(control.selectedSegmentIndex) }
+        }
+    }
+}
+
+/// The segmented control `PhoneSegmentedControl` draws. VoiceOver and the journeys read each segment's own view, which
+/// UIKit makes and never names after a symbol segment's image, so once laid out each such view takes the words and the
+/// identifier of the image it shows, as SwiftUI's segmented Picker named it.
+final class PhoneSegmentedUIControl: UISegmentedControl {
+    /// Each symbol segment's words, by its identifier.
+    var symbolTitles: [String: String] = [:]
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if !symbolTitles.isEmpty { name(in: self) }
+    }
+
+    private func name(in view: UIView) {
+        for child in view.subviews where !(child is UIImageView) {
+            let shown = child.subviews.lazy.compactMap { ($0 as? UIImageView)?.image?.accessibilityIdentifier }.first
+            if let shown, let title = symbolTitles[shown] {
+                child.accessibilityIdentifier = shown
+                child.accessibilityLabel = title
+            } else {
+                name(in: child)
+            }
         }
     }
 }
