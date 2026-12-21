@@ -3,7 +3,7 @@
 The captain asked that Allow for this task cover anything within the task, not only the program that first ran (`docs/secrets.md`, "Allow for this task").
 A task's allowance now binds the task, the computer and each secret's exact record, and no program.
 The crew's validation rule (`RIGOR_SAFETY`) now says what that allowance covers: when Secrets' check answers that this task's allowance covers the run, that allowance is the same yes as the Always allowed setting's, for those keys' own use and spending, inside this task, so the crewmate raises no card for that, while a send, deploy, publication, real data or anything others can see keeps its own consent.
-Its homes: the rule in `RIGOR_SAFETY`; Secrets' check answer names the allowance and the same limit (`allowedBy: "task"`, `SECRETS_CHECK_WORDS.allowedByTask`). A crewmate on a computer that runs work hears a plain allow, as before, and asks the check's yes on its own card.
+Its homes: the rule in `RIGOR_SAFETY`; Secrets' check answer names the allowance and the same limit (`allowedBy: "task"`, `SECRETS_CHECK_WORDS.allowedByTask`). A crewmate on a computer that runs work hears the same `allowedBy: "task"` where its build lists `secret-task-any-program`; an older computer's crew hears a plain allow and asks the check's yes on its own card.
 The first mate's fixed context is unchanged: every line is served to crewmates only.
 
 The altered served sentences, from `node scripts/served-sentences.ts`:

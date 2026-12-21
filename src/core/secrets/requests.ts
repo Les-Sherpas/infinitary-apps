@@ -152,8 +152,12 @@ export type ElsewhereCheck =
       decision: "never" | "ask" | "allow";
       inPlace?: true;
       firstInPlace?: true;
-      /** Every secret it names is set to Always allowed, so it runs with no card. */
-      allowedBy?: "setting";
+      /**
+       * Why it runs with no card: every secret it names is set to Always
+       * allowed, or the asking task's allowance covers it (docs/secrets.md,
+       * "Allow for this task").
+       */
+      allowedBy?: "setting" | "task";
     };
 
 export type EndedUseReceipt = UseReceipt & {
