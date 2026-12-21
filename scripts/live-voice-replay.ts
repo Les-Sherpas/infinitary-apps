@@ -383,27 +383,18 @@ function signInsFor(voice: Voice, log: ProtocolLog): ReturnType<typeof signIns.s
     };
   const named = kind === "grok" ? args["grok-account"] : args["bedrock-account"];
   if (!named) throw new Error(`Name the sign-in with ${signIns.SIGN_IN_FLAGS[kind]} <id>; --accounts lists them`);
-  const reach = signIns.signInReach(signIns.accountStore(userData), { [kind]: named }, connect);
-  return {
-    ...reach,
-    // The sign-in's token leaves its runtime only for the session's header; keep it out of what is written.
-    bindGrok: async (accountId) => {
-      const runtime = await reach.bindGrok(accountId);
-      return {
-        isUsingOAuth: (provider) => runtime.isUsingOAuth(provider),
-        getAuth: async (provider) => {
-          const got = await runtime.getAuth(provider);
-          if (typeof got?.auth.apiKey === "string" && got.auth.apiKey) secrets.add(got.auth.apiKey);
-          return got;
-        },
-      };
-    },
-  };
+  return signIns.signInReach(
+    signIns.accountStore(userData),
+    { [kind]: named },
+    connect,
+    (token) => secrets.add(token),
+  );
 }
 
 function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceModels {
-  const key = voice.key ? (keys[voice.key] ?? (args.url ? "stand-in" : undefined)) : "";
-  if (voice.key && !key) throw new Error(`Set ${voice.key} first`);
+  const found = voice.key ? (keys[voice.key] ?? (args.url ? "stand-in" : undefined)) : "";
+  if (found === undefined) throw new Error(`Set ${voice.key} first`);
+  const key = found;
   let settings: LiveVoiceSettings = { version: 1, pick: null, approvals: {} };
   let refusals: string[] = [];
   const account = { id: "replay", enabled: true, kind: "api_key" };

@@ -84,12 +84,14 @@ export function namedSignIn(store: SignInStore, kind: SignInKind, id: string): V
 /**
  * What `LiveVoiceModels` reaches Grok Voice and Nova Sonic through, limited
  * to the named accounts: an unnamed kind lists no account, so its voices
- * cannot open.
+ * cannot open. `kept` hears the Grok sign-in's token before the session
+ * sends it, so the replay can keep it out of what it writes.
  */
 export function signInReach(
   store: SignInStore,
   named: Partial<Record<SignInKind, string>>,
   connect: (place: BedrockVoicePlace, model: string) => ConnectNova,
+  kept: (token: string) => void = () => {},
 ): Pick<LiveVoiceModelsOptions, "grokAccounts" | "bindGrok" | "bedrock"> {
   const grok = named.grok ? namedSignIn(store, "grok", named.grok) : undefined;
   const bedrock = named.bedrock ? namedSignIn(store, "bedrock", named.bedrock) : undefined;
@@ -99,7 +101,12 @@ export function signInReach(
   };
   return {
     grokAccounts: () => (grok ? [grok] : []),
-    bindGrok: (accountId) => runtime(grok, accountId),
+    bindGrok: async (accountId) => {
+      const bound = await runtime(grok, accountId);
+      const token = (await bound.getAuth(LIVE_VOICE_GROK_PROVIDER))?.auth.apiKey;
+      if (typeof token === "string" && token) kept(token);
+      return bound;
+    },
     bedrock: {
       accounts: () => (bedrock ? [bedrock] : []),
       place: async (accountId) =>

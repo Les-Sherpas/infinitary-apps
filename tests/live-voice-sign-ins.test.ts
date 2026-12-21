@@ -181,14 +181,17 @@ describe("the replay's sign-ins", () => {
 
   it("holds Grok Voice's test call on the named Grok subscription sign-in", async () => {
     const accounts = store();
-    const { rows, view } = await testCall(signInReach(accounts, { grok: "grok-plan" }, connect), {
-      source: "xai",
-      model: GROK_VOICE_MODEL,
-    });
+    const kept: string[] = [];
+    const reach = signInReach(accounts, { grok: "grok-plan" }, connect, (token) =>
+      kept.push(token),
+    );
+    const { rows, view } = await testCall(reach, { source: "xai", model: GROK_VOICE_MODEL });
     expect(rows).toEqual([GROK_VOICE_MODEL]);
     expect(view.check).toEqual({ outcome: "passed" });
     expect(voice.urls.at(-1)).toBe(`/v1/realtime?model=${GROK_VOICE_MODEL}`);
     expect(voice.headers.at(-1)?.authorization).toBe("Bearer grok-plan-token");
+    // The replay keeps the token it hears here out of every file it writes.
+    expect(new Set(kept)).toEqual(new Set(["grok-plan-token"]));
     expect(new Set(accounts.bound)).toEqual(new Set(["grok-plan"]));
   });
 
