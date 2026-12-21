@@ -56,6 +56,7 @@ import {
   standingYes,
 } from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
+import { accountAskFields, accountField } from "./githubAskAccount";
 import { askThrough, auditSentOnWords, type KeptWriteHand } from "./keptWriteThrough";
 import {
   gateYesWords,
@@ -185,11 +186,6 @@ const GITHUB_HOST = "github.com";
  */
 function sendingSignIn(target: Target): string {
   return forgeSignInKey(target.forge.signInKey?.() ?? target.forge.host ?? GITHUB_HOST);
-}
-
-/** The sign-in an account's kept write names, where it is not its host's first account. */
-function signInBeyondFirst(key: string | undefined, host: string): { signIn?: string } {
-  return key && key !== host ? { signIn: key } : {};
 }
 
 /** What the captain's click on a kept write did (`GithubGatewayService.sendAsk`). */
@@ -1141,7 +1137,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: "account",
-      ...this.askAccount(target),
+      ...accountField(this.accountOf(target)),
       method: "POST",
       path: route.path,
       body: write.body,
@@ -1165,10 +1161,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: target.via,
-      ...(target.via === "account" && target.forge.host
-        ? signInBeyondFirst(target.forge.signInKey?.(), target.forge.host)
-        : {}),
-      ...(target.via === "account" ? this.askAccount(target) : {}),
+      ...(target.via === "account" ? accountAskFields(target.forge, this.accountOf(target)) : {}),
       ...(route.own && target.via === "project" ? { own: true as const } : {}),
       method: route.method as ForgeWriteAsk["method"],
       path: route.path,
@@ -1265,11 +1258,6 @@ export class GithubGatewayService {
   /** The permanent number of the account a target's sign-in holds, where its host named one. */
   private accountOf(target: Target): string | undefined {
     return this.options.accountOfSignIn?.(sendingSignIn(target));
-  }
-
-  private askAccount(target: Target): { account?: string } {
-    const account = this.accountOf(target);
-    return account ? { account } : {};
   }
 
   private accountTarget(host?: string): Target {

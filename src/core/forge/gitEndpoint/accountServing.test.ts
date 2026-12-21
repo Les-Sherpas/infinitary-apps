@@ -124,7 +124,7 @@ describe("the account serving a project's request", () => {
               HOST,
               "octo/field-notes",
             );
-            const sentWith = signIn ? signIns.userOf(signIn.key) : undefined;
+            const sentWith = signIn?.key ? signIns.userOf(signIn.key) : undefined;
             expect(sentWith, JSON.stringify({ steps, project: index })).toBe(expected);
           }
         }

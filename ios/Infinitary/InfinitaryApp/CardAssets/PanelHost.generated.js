@@ -137257,6 +137257,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Account`;
   }
+  function settingsAddProjectAccountAutomatic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب الذي يستطيع فتحه`;
+      case "de":
+        return `Das Konto, das es öffnen kann`;
+      case "es":
+        return `La que pueda abrirlo`;
+      case "fr":
+        return `Celui qui peut l’ouvrir`;
+      case "ja":
+        return `開けるアカウント`;
+      case "ko":
+        return `열 수 있는 계정`;
+      case "pl":
+        return `To, które może go otworzyć`;
+      case "pt-BR":
+        return `A que consegue abri-lo`;
+      case "ru":
+        return `Тот, который может его открыть`;
+      case "vi":
+        return `Tài khoản mở được dự án`;
+      case "zh-Hans":
+        return `能打开它的账户`;
+      case "zh-Hant":
+        return `能開啟它的帳號`;
+      case "en-XA":
+        return `[Ţĥé öñé ţĥáţ çáñ öþéñ îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The one that can open it‬`;
+    }
+    return `The one that can open it`;
+  }
+  function settingsAddProjectAccountCheckFailed(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary التحقق من أي حساباتك على ${host} يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.`;
+      case "de":
+        return `Infinitary konnte nicht prüfen, welches deiner Konten auf ${host} dieses Projekt öffnen kann. Versuch es gleich noch einmal.`;
+      case "es":
+        return `Infinitary no pudo comprobar cuál de tus cuentas de ${host} puede abrir este proyecto. Vuelve a intentarlo en un momento.`;
+      case "fr":
+        return `Infinitary n’a pas pu vérifier lequel de vos comptes ${host} peut ouvrir ce projet. Réessayez dans un instant.`;
+      case "ja":
+        return `Infinitary は、${host} のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 이 프로젝트를 열 수 있는 ${host} 계정을 확인하지 못했어요. 잠시 후 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł sprawdzić, które z twoich kont w serwisie ${host} może otworzyć ten projekt. Spróbuj ponownie za chwilę.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu verificar qual das suas contas do ${host} pode abrir este projeto. Tente de novo em instantes.`;
+      case "ru":
+        return `Infinitary не удалось проверить, какой из ваших аккаунтов на ${host} может открыть этот проект. Попробуйте снова через минуту.`;
+      case "vi":
+        return `Infinitary không kiểm tra được tài khoản ${host} nào của bạn mở được dự án này. Hãy thử lại sau giây lát.`;
+      case "zh-Hans":
+        return `Infinitary 无法确认你的哪个 ${host} 账户可以打开这个项目。请稍后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法確認你的哪個 ${host} 帳號可以開啟這個專案。請稍後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çĥéçķ ŵĥîçĥ öƒ ýöûŕ ${host} áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not check which of your ‬${host}‮ accounts can open this project. Try again in a moment.‬`;
+    }
+    return `Infinitary could not check which of your ${host} accounts can open this project. Try again in a moment.`;
+  }
   function settingsAddProjectAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -137529,35 +137596,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const accounts = input2.accounts;
     switch (currentLanguage()) {
       case "ar":
-        return `يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: ${accounts}. اختره من قائمة حساب واحد لإضافته بذلك الحساب.`;
+        return `يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: ${accounts}. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.`;
       case "de":
-        return `Mehr als eines deiner Konten kann dieses Projekt öffnen: ${accounts}. Wähl es aus der Liste eines Kontos, um es mit diesem Konto hinzuzufügen.`;
+        return `Mehr als eines deiner Konten kann dieses Projekt öffnen: ${accounts}. Wähl eines unter Konto und füg es dann noch einmal hinzu.`;
       case "es":
-        return `Más de una de tus cuentas puede abrir este proyecto: ${accounts}. Elígelo en la lista de una cuenta para agregarlo con esa cuenta.`;
+        return `Más de una de tus cuentas puede abrir este proyecto: ${accounts}. Elige una en Cuenta y vuelve a agregarlo.`;
       case "fr":
-        return `Plusieurs de vos comptes peuvent ouvrir ce projet : ${accounts}. Choisissez-le dans la liste d’un compte pour l’ajouter avec ce compte.`;
+        return `Plusieurs de vos comptes peuvent ouvrir ce projet : ${accounts}. Choisissez-en un dans Compte, puis ajoutez-le à nouveau.`;
       case "ja":
-        return `このプロジェクトを開けるアカウントが複数あります：${accounts}。追加に使うアカウントのリストから選ぶと、そのアカウントで追加されます。`;
+        return `このプロジェクトを開けるアカウントが複数あります：${accounts}。「アカウント」で1つ選んでから、もう一度追加してください。`;
       case "ko":
-        return `이 프로젝트를 열 수 있는 계정이 여러 개예요: ${accounts}. 추가할 계정의 목록에서 골라 그 계정으로 추가하세요.`;
+        return `이 프로젝트를 열 수 있는 계정이 여러 개예요: ${accounts}. 계정에서 하나를 고른 뒤 다시 추가하세요.`;
       case "pl":
-        return `Ten projekt może otworzyć więcej niż jedno z twoich kont: ${accounts}. Wybierz go z listy jednego konta, aby dodać go przez to konto.`;
+        return `Ten projekt może otworzyć więcej niż jedno z twoich kont: ${accounts}. Wybierz jedno w polu Konto i dodaj go ponownie.`;
       case "pt-BR":
-        return `Mais de uma das suas contas pode abrir este projeto: ${accounts}. Escolha-o na lista de uma conta para adicioná-lo com essa conta.`;
+        return `Mais de uma das suas contas pode abrir este projeto: ${accounts}. Escolha uma em Conta e adicione-o de novo.`;
       case "ru":
-        return `Этот проект могут открыть несколько ваших аккаунтов: ${accounts}. Выберите его в списке одного аккаунта, чтобы добавить через этот аккаунт.`;
+        return `Этот проект могут открыть несколько ваших аккаунтов: ${accounts}. Выберите один в поле «Аккаунт» и добавьте проект ещё раз.`;
       case "vi":
-        return `Có hơn một tài khoản của bạn mở được dự án này: ${accounts}. Hãy chọn dự án trong danh sách của một tài khoản để thêm bằng tài khoản đó.`;
+        return `Có hơn một tài khoản của bạn mở được dự án này: ${accounts}. Hãy chọn một tài khoản ở mục Tài khoản rồi thêm lại.`;
       case "zh-Hans":
-        return `你有多个账户可以打开这个项目：${accounts}。从其中一个账户的列表里选择它，就会用那个账户添加。`;
+        return `你有多个账户可以打开这个项目：${accounts}。请在“账户”中选择一个，然后再添加一次。`;
       case "zh-Hant":
-        return `你有多個帳號可以開啟這個專案：${accounts}。從其中一個帳號的清單裡選擇它，就會用那個帳號加入。`;
+        return `你有多個帳號可以開啟這個專案：${accounts}。請在「帳號」中選擇一個，然後再加入一次。`;
       case "en-XA":
-        return `[Ṁöŕé ţĥáñ öñé öƒ ýöûŕ áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ: ${accounts}. Þîçķ îţ ƒŕöɱ öñé áççöûñţ'š ļîšţ ţö áðð îţ ŵîţĥ ţĥáţ áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöŕé ţĥáñ öñé öƒ ýöûŕ áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ: ${accounts}. Çĥööšé öñé ûñðéŕ Åççöûñţ, ţĥéñ áðð îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮More than one of your accounts can open this project: ‬${accounts}‮. Pick it from one account's list to add it with that account.‬`;
+        return `‮More than one of your accounts can open this project: ‬${accounts}‮. Choose one under Account, then add it again.‬`;
     }
-    return `More than one of your accounts can open this project: ${accounts}. Pick it from one account's list to add it with that account.`;
+    return `More than one of your accounts can open this project: ${accounts}. Choose one under Account, then add it again.`;
   }
   function settingsAddProjectClose() {
     switch (currentLanguage()) {
@@ -168082,6 +168149,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Same as the app font‬`;
     }
     return `Same as the app font`;
+  }
+  function settingsForgeAccountSignInAgain(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary قراءة تسجيل الدخول إلى ${host} الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.`;
+      case "de":
+        return `Infinitary konnte die Anmeldung bei ${host}, die deine Projekte nutzen, nicht lesen und weiß daher nicht, welches Konto sie nutzen. Melde dich bei diesem Konto erneut an und versuch es dann noch einmal.`;
+      case "es":
+        return `Infinitary no pudo leer el inicio de sesión de ${host} que usan tus proyectos, así que no sabe qué cuenta usan. Vuelve a iniciar sesión en esa cuenta e inténtalo de nuevo.`;
+      case "fr":
+        return `Infinitary n’a pas pu lire la connexion ${host} qu’utilisent vos projets, il ne sait donc pas quel compte ils utilisent. Reconnectez-vous à ce compte, puis réessayez.`;
+      case "ja":
+        return `Infinitary は、プロジェクトが使っている ${host} のサインインを読み取れなかったため、どのアカウントを使っているか分かりません。そのアカウントにもう一度サインインしてからお試しください。`;
+      case "ko":
+        return `Infinitary가 프로젝트에서 쓰는 ${host} 로그인을 읽지 못해 어떤 계정을 쓰는지 알 수 없어요. 그 계정에 다시 로그인한 뒤 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł odczytać logowania do serwisu ${host}, którego używają twoje projekty, więc nie wie, którego konta używają. Zaloguj się ponownie na to konto i spróbuj jeszcze raz.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu ler o login do ${host} que seus projetos usam, então não sabe qual conta eles usam. Entre nessa conta de novo e tente outra vez.`;
+      case "ru":
+        return `Infinitary не удалось прочитать вход на ${host}, который используют ваши проекты, поэтому неизвестно, какой аккаунт они используют. Войдите в этот аккаунт снова и повторите попытку.`;
+      case "vi":
+        return `Infinitary không đọc được lần đăng nhập ${host} mà dự án của bạn dùng, nên không biết chúng dùng tài khoản nào. Hãy đăng nhập lại tài khoản đó rồi thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法读取你的项目所用的 ${host} 登录，因此不知道它们使用哪个账户。请重新登录那个账户，然后再试。`;
+      case "zh-Hant":
+        return `Infinitary 無法讀取你的專案所用的 ${host} 登入，因此不知道它們使用哪個帳號。請重新登入那個帳號，然後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥé ${host} šîĝñ-îñ ýöûŕ þŕöĵéçţš ûšé, šö îţ çáññöţ ţéļļ ŵĥîçĥ áççöûñţ ţĥéý ûšé. Šîĝñ îñ ţö ţĥáţ áççöûñţ áĝáîñ, ţĥéñ ţŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not read the ‬${host}‮ sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.‬`;
+    }
+    return `Infinitary could not read the ${host} sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.`;
+  }
+  function settingsForgeAccountUnconfirmed(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary التأكد من حساب ${host} الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.`;
+      case "de":
+        return `Infinitary konnte nicht bestätigen, welches Konto auf ${host} deine Projekte jetzt nutzen, deshalb hat sich nichts geändert. Versuch es gleich noch einmal.`;
+      case "es":
+        return `Infinitary no pudo confirmar qué cuenta de ${host} usan ahora tus proyectos, así que no cambió nada. Vuelve a intentarlo en un momento.`;
+      case "fr":
+        return `Infinitary n’a pas pu confirmer quel compte ${host} vos projets utilisent actuellement, donc rien n’a changé. Réessayez dans un instant.`;
+      case "ja":
+        return `Infinitary は、プロジェクトが今使っている ${host} のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 프로젝트에서 지금 쓰는 ${host} 계정을 확인하지 못해 아무것도 바꾸지 않았어요. 잠시 후 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł potwierdzić, którego konta w serwisie ${host} używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu confirmar qual conta do ${host} seus projetos usam agora, então nada mudou. Tente de novo em instantes.`;
+      case "ru":
+        return `Infinitary не удалось подтвердить, какой аккаунт на ${host} сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.`;
+      case "vi":
+        return `Infinitary không xác nhận được dự án của bạn đang dùng tài khoản ${host} nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.`;
+      case "zh-Hans":
+        return `Infinitary 无法确认你的项目现在使用哪个 ${host} 账户，所以没有做任何更改。请稍后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法確認你的專案現在使用哪個 ${host} 帳號，所以沒有做任何變更。請稍後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ŵĥîçĥ ${host} áççöûñţ ýöûŕ þŕöĵéçţš ûšé ñöŵ, šö ñöţĥîñĝ çĥáñĝéð. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not confirm which ‬${host}‮ account your projects use now, so nothing changed. Try again in a moment.‬`;
+    }
+    return `Infinitary could not confirm which ${host} account your projects use now, so nothing changed. Try again in a moment.`;
   }
   function settingsForgeBrowserGitlabAdd() {
     switch (currentLanguage()) {
@@ -268130,6 +268265,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAccountsCount,
     settingsAccountsWaiting,
     settingsAddProjectAccount,
+    settingsAddProjectAccountAutomatic,
+    settingsAddProjectAccountCheckFailed,
     settingsAddProjectAdd,
     settingsAddProjectAddFolder,
     settingsAddProjectAdded,
@@ -269019,6 +269156,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsFontReading,
     settingsFontReadingDescription,
     settingsFontSameAsApp,
+    settingsForgeAccountSignInAgain,
+    settingsForgeAccountUnconfirmed,
     settingsForgeBrowserGitlabAdd,
     settingsForgeBrowserGitlabApplicationId,
     settingsForgeBrowserGitlabConfidential,
@@ -275287,6 +275426,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAccountsCount": ["count"],
     "settingsAccountsWaiting": ["accounts", "count"],
     "settingsAddProjectAccount": [],
+    "settingsAddProjectAccountAutomatic": [],
+    "settingsAddProjectAccountCheckFailed": ["host"],
     "settingsAddProjectAdd": [],
     "settingsAddProjectAddFolder": [],
     "settingsAddProjectAdded": ["name"],
@@ -276176,6 +276317,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsFontReading": [],
     "settingsFontReadingDescription": [],
     "settingsFontSameAsApp": [],
+    "settingsForgeAccountSignInAgain": ["host"],
+    "settingsForgeAccountUnconfirmed": ["host"],
     "settingsForgeBrowserGitlabAdd": [],
     "settingsForgeBrowserGitlabApplicationId": [],
     "settingsForgeBrowserGitlabConfidential": [],
@@ -293707,7 +293850,9 @@ ${FRAME_KEYBOARD_SCRIPT}
        * project when the host holds several (`forge-accounts`); absent, the
        * app picks the one that can open it.
        */
-      forgeAccount: string().min(1).max(100).optional()
+      forgeAccount: string().min(1).max(100).optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     }),
     strictObject({
       kind: literal("init"),
@@ -293720,7 +293865,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       path: string().trim().min(1),
       name: string().optional(),
       key: projectKeyChoiceSchema.optional(),
-      project: projectJoinSchema.optional()
+      project: projectJoinSchema.optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -293784,7 +293931,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The project page's Account, shown once its host holds two accounts
      * (docs/forge.md, "Several accounts on one host"): the host's permanent
      * number for the account the project uses there. Null takes it back to
-     * the host's only account, or its first.
+     * the host's only account, or its first. Sent with an address on another
+     * host, it is the person's Account choice instead: the Add project rule
+     * picks the account, and this decides only when that rule leaves several.
      */
     forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {

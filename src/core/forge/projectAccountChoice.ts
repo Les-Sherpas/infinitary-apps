@@ -1,6 +1,7 @@
 import { forgeOf } from "@shared/forge";
+import { accountWaitTarget } from "@shared/forgeAccounts";
 import * as m from "@shared/i18n/messages.generated";
-import type { RepoSetupSpec } from "@shared/repos";
+import type { RepoPolicyPatch, RepoSetupSpec, RepoView } from "@shared/repos";
 import type { CoreServices } from "../coreServices";
 import { SignInRequiredError, signInRefusal } from "./signInRefusal";
 
@@ -66,4 +67,34 @@ export async function adoptingAccount(
   const checked = await services.repos.check(spec);
   if ("existing" in checked || !checked.origin) return undefined;
   return accountForOrigin(services, checked.origin, spec.accountChoice);
+}
+
+/**
+ * A project moved onto another host takes that host's account by the Add
+ * project rule; an account sent with the address decides only when the rule
+ * leaves several. Changes that keep the host pass unchanged.
+ */
+export async function withMovedAccount(
+  services: Pick<CoreServices, "forgeAccountToAdd" | "forges">,
+  before: RepoView | undefined,
+  changes: RepoPolicyPatch,
+): Promise<RepoPolicyPatch> {
+  if (!changes.origin) return changes;
+  if (forgeOf(changes.origin, services.forges.knownHosts()).host === (before?.host?.name ?? null))
+    return changes;
+  const { forgeAccount: chosen, ...rest } = changes;
+  const account = await accountForOrigin(services, changes.origin, chosen ?? undefined);
+  return account ? { ...rest, forgeAccount: account } : rest;
+}
+
+/** A task held behind the account the project used goes again, and waits anew only if its account still lacks. */
+export function resumeAfterAccountChange(
+  services: Pick<CoreServices, "supervisor">,
+  before: RepoView | undefined,
+  configured: RepoView,
+): void {
+  const host = before?.host?.name;
+  if (!host || host !== configured.host?.name || before?.forgeAccount === configured.forgeAccount)
+    return;
+  void services.supervisor.resumeForgeSignInTasks(accountWaitTarget(host, before?.forgeAccount));
 }

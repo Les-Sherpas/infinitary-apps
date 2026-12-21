@@ -7,7 +7,6 @@ import { computerPresenceOf } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
-import { accountWaitTarget } from "@shared/forgeAccounts";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -67,7 +66,12 @@ import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
-import { accountForOrigin, adoptingAccount, withForgeAccount } from "./forge/projectAccountChoice";
+import {
+  adoptingAccount,
+  resumeAfterAccountChange,
+  withForgeAccount,
+  withMovedAccount,
+} from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -561,17 +565,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         );
       try {
         const before = services.repos.get(repoId);
-        // A project moved onto another host takes that host's account by the Add project rule; an
-        // account sent with the address decides only when the rule leaves several.
-        if (
-          changes.origin &&
-          forgeOf(changes.origin, services.forges.knownHosts()).host !==
-            (before?.host?.name ?? null)
-        ) {
-          const { forgeAccount: chosen, ...rest } = changes;
-          const account = await accountForOrigin(services, changes.origin, chosen ?? undefined);
-          changes = account ? { ...rest, forgeAccount: account } : rest;
-        }
+        changes = await withMovedAccount(services, before, changes);
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);
         if (
@@ -589,16 +583,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
         const configured = services.repos.configure(repoId, changes);
-        // A task held behind the account the project used goes again, and waits anew only if its account still lacks.
-        const host = before?.host?.name;
-        if (
-          host &&
-          host === configured.host?.name &&
-          before?.forgeAccount !== configured.forgeAccount
-        )
-          void services.supervisor.resumeForgeSignInTasks(
-            accountWaitTarget(host, before?.forgeAccount),
-          );
+        resumeAfterAccountChange(services, before, configured);
         return configured;
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
