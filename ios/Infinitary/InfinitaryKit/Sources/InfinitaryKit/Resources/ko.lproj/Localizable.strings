@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "같은 버전이에요.";
 "settingsHomeFollowerWaiting" = "%1$@이(가) 있고, 아무도 쓰지 않을 때 다시 시작해요.";
 "settingsHomeFollowerWaitingHere" = "%1$@이(가) 있고, 이 컴퓨터를 떠나면 다시 시작해요.";
+"settingsHomeLogin" = "%1$@에 로그인할 때 일등항해사를 시작해요.";
+"settingsHomeLoginLinux" = "로그인하기 전에 시작하려면 해당 Linux 계정에서 linger를 켜세요.";
+"settingsHomeLoginMac" = "재시동 후 아무도 없어도 시작하려면 해당 Mac에서 자동 로그인을 켜세요.";
 "settingsHomeUpdateCheckFailed" = "%1$@에서 업데이트를 확인하지 못했어요.";
 "settingsHomeUpdateChecksLater" = "%1$@이(가) 더 새로운 Infinitary를 실행하면 여기서 확인할 수 있어요.";
 "settingsHomeUpdateFirstMate" = "일등항해사";
@@ -6618,6 +6621,10 @@
 "settingsRunbooksExampleCopy" = "%1$@을 복사해서 항상 구현하기 전에 계획하게 해 줘.";
 "settingsRunbooksExampleShort" = "내가 짧은 답을 좋아한다고 일등항해사에게 알려 주는 런북을 만들어 줘.";
 "settingsRunbooksExampleSkill" = "모든 선원에게 릴리스 노트를 쉬운 말로 쓰는 스킬을 줘.";
+"settingsRunbooksFileFailed" = "파일을 읽을 수 없어요. 폴더를 다시 열고 시도해 보세요.";
+"settingsRunbooksFilesClose" = "파일 닫기";
+"settingsRunbooksFilesEmpty" = "폴더가 비어 있어요.";
+"settingsRunbooksFilesOn" = "%1$@의 파일 · 읽기 전용";
 "settingsRunbooksFolder" = "내 런북 폴더";
 "settingsRunbooksFolderHere" = "일등항해사가 만들거나 복사해 준 런북이 여기에 있어요.";
 "settingsRunbooksFolderRemote" = "런북 폴더는 %1$@에 있어요. 런북은 그곳에서 열어 보세요.";

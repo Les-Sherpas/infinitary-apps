@@ -6394,6 +6394,9 @@
     <string name="settingsHomeFollowerSame">같은 버전이에요.</string>
     <string name="settingsHomeFollowerWaiting">%1$s이(가) 있고, 아무도 쓰지 않을 때 다시 시작해요.</string>
     <string name="settingsHomeFollowerWaitingHere">%1$s이(가) 있고, 이 컴퓨터를 떠나면 다시 시작해요.</string>
+    <string name="settingsHomeLogin">%1$s에 로그인할 때 일등항해사를 시작해요.</string>
+    <string name="settingsHomeLoginLinux">로그인하기 전에 시작하려면 해당 Linux 계정에서 linger를 켜세요.</string>
+    <string name="settingsHomeLoginMac">재시동 후 아무도 없어도 시작하려면 해당 Mac에서 자동 로그인을 켜세요.</string>
     <string name="settingsHomeUpdateCheckFailed">%1$s에서 업데이트를 확인하지 못했어요.</string>
     <string name="settingsHomeUpdateChecksLater">%1$s이(가) 더 새로운 Infinitary를 실행하면 여기서 확인할 수 있어요.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7384,6 +7387,10 @@
     <string name="settingsRunbooksExampleCopy">%1$s을 복사해서 항상 구현하기 전에 계획하게 해 줘.</string>
     <string name="settingsRunbooksExampleShort">내가 짧은 답을 좋아한다고 일등항해사에게 알려 주는 런북을 만들어 줘.</string>
     <string name="settingsRunbooksExampleSkill">모든 선원에게 릴리스 노트를 쉬운 말로 쓰는 스킬을 줘.</string>
+    <string name="settingsRunbooksFileFailed">파일을 읽을 수 없어요. 폴더를 다시 열고 시도해 보세요.</string>
+    <string name="settingsRunbooksFilesClose">파일 닫기</string>
+    <string name="settingsRunbooksFilesEmpty">폴더가 비어 있어요.</string>
+    <string name="settingsRunbooksFilesOn">%1$s의 파일 · 읽기 전용</string>
     <string name="settingsRunbooksFolder">내 런북 폴더</string>
     <string name="settingsRunbooksFolderHere">일등항해사가 만들거나 복사해 준 런북이 여기에 있어요.</string>
     <string name="settingsRunbooksFolderRemote">런북 폴더는 %1$s에 있어요. 런북은 그곳에서 열어 보세요.</string>

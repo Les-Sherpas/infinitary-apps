@@ -7534,6 +7534,9 @@
     <string name="settingsHomeFollowerSame">النسخة نفسها.</string>
     <string name="settingsHomeFollowerWaiting">لديه %1$s، ويُعاد تشغيله عليها حين لا يستخدمه أحد.</string>
     <string name="settingsHomeFollowerWaitingHere">لديه %1$s، ويُعاد تشغيله عليها حين تتركه.</string>
+    <string name="settingsHomeLogin">ابدأ نائب القبطان عند تسجيل الدخول إلى %1$s.</string>
+    <string name="settingsHomeLoginLinux">للبدء قبل تسجيل دخول أي شخص، فعّل linger لحساب Linux ذاك.</string>
+    <string name="settingsHomeLoginMac">للبدء بعد إعادة التشغيل من دون وجود أحد، فعّل تسجيل الدخول التلقائي على جهاز Mac ذاك.</string>
     <string name="settingsHomeUpdateCheckFailed">تعذّر التحقق من التحديثات على %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">يعمل التحقق من هنا حين يشغّل %1$s نسخة أحدث من Infinitary.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -8659,6 +8662,10 @@
     <string name="settingsRunbooksExampleCopy">انسخ %1$s واجعله يخطط دائمًا قبل البناء.</string>
     <string name="settingsRunbooksExampleShort">اصنع دليل تشغيل يخبر نائب القبطان بأنني أفضّل الإجابات القصيرة.</string>
     <string name="settingsRunbooksExampleSkill">امنح كل فرد في الطاقم مهارة لكتابة ملاحظات الإصدار بكلمات بسيطة.</string>
+    <string name="settingsRunbooksFileFailed">تعذّرت قراءة هذا الملف. افتح المجلد من جديد وحاول مرة أخرى.</string>
+    <string name="settingsRunbooksFilesClose">إغلاق الملفات</string>
+    <string name="settingsRunbooksFilesEmpty">هذا المجلد فارغ.</string>
+    <string name="settingsRunbooksFilesOn">ملفات على %1$s · للقراءة فقط</string>
     <string name="settingsRunbooksFolder">مجلد أدلة التشغيل الخاص بك</string>
     <string name="settingsRunbooksFolderHere">هنا توجد أدلة التشغيل التي يصنعها لك نائب القبطان أو ينسخها لك.</string>
     <string name="settingsRunbooksFolderRemote">مجلد أدلة التشغيل الخاص بك موجود على %1$s. افتح أدلة التشغيل واعرضها هناك.</string>

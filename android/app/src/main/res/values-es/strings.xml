@@ -6850,6 +6850,9 @@
     <string name="settingsHomeFollowerSame">Misma versión.</string>
     <string name="settingsHomeFollowerWaiting">Tiene %1$s y se reinicia con ella cuando nadie la use.</string>
     <string name="settingsHomeFollowerWaitingHere">Tiene %1$s y se reinicia con ella cuando dejes de usarla.</string>
+    <string name="settingsHomeLogin">Iniciar a tu primer oficial cuando inicies sesión en %1$s.</string>
+    <string name="settingsHomeLoginLinux">Para que se inicie antes de que alguien inicie sesión, activa linger para esa cuenta de Linux.</string>
+    <string name="settingsHomeLoginMac">Para que se inicie tras un reinicio sin que haya nadie, activa el inicio de sesión automático en ese Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">No se pudieron buscar actualizaciones en %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Buscar desde aquí funcionará cuando %1$s ejecute un Infinitary más nuevo.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7894,6 +7897,10 @@
     <string name="settingsRunbooksExampleCopy">Copia %1$s y haz que siempre planifique antes de construir.</string>
     <string name="settingsRunbooksExampleShort">Haz un manual que le diga al primer oficial que prefiero respuestas cortas.</string>
     <string name="settingsRunbooksExampleSkill">Da a cada tripulante una habilidad para escribir notas de versión con palabras sencillas.</string>
+    <string name="settingsRunbooksFileFailed">No se pudo leer este archivo. Vuelve a abrir la carpeta e inténtalo de nuevo.</string>
+    <string name="settingsRunbooksFilesClose">Cerrar archivos</string>
+    <string name="settingsRunbooksFilesEmpty">Esta carpeta está vacía.</string>
+    <string name="settingsRunbooksFilesOn">Archivos en %1$s · Solo lectura</string>
     <string name="settingsRunbooksFolder">Tu carpeta de manuales</string>
     <string name="settingsRunbooksFolderHere">Aquí se guardan los manuales que el primer oficial crea o copia para ti.</string>
     <string name="settingsRunbooksFolderRemote">Tu carpeta de manuales está en %1$s. Abre y consulta los manuales allí.</string>

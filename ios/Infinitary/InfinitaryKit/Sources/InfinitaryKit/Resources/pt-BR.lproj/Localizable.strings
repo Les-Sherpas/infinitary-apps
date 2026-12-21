@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Mesma versão.";
 "settingsHomeFollowerWaiting" = "Tem a %1$@ e reinicia nela quando ninguém o estiver usando.";
 "settingsHomeFollowerWaitingHere" = "Tem a %1$@ e reinicia nela quando você parar de usá-lo.";
+"settingsHomeLogin" = "Iniciar seu imediato quando você fizer login em %1$@.";
+"settingsHomeLoginLinux" = "Para iniciar antes que alguém faça login, ative o linger nessa conta do Linux.";
+"settingsHomeLoginMac" = "Para iniciar após uma reinicialização sem ninguém por perto, ative o login automático nesse Mac.";
 "settingsHomeUpdateCheckFailed" = "Não foi possível verificar atualizações em %1$@.";
 "settingsHomeUpdateChecksLater" = "Verificar daqui funciona quando %1$@ executar um Infinitary mais novo.";
 "settingsHomeUpdateFirstMate" = "Imediato";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Copie %1$@ e faça com que sempre planeje antes de construir.";
 "settingsRunbooksExampleShort" = "Crie um manual que diga ao imediato que prefiro respostas curtas.";
 "settingsRunbooksExampleSkill" = "Dê a cada tripulante uma habilidade para escrever notas de versão em palavras simples.";
+"settingsRunbooksFileFailed" = "Não foi possível ler este arquivo. Abra a pasta novamente e tente de novo.";
+"settingsRunbooksFilesClose" = "Fechar arquivos";
+"settingsRunbooksFilesEmpty" = "Esta pasta está vazia.";
+"settingsRunbooksFilesOn" = "Arquivos em %1$@ · Somente leitura";
 "settingsRunbooksFolder" = "Sua pasta de manuais";
 "settingsRunbooksFolderHere" = "Os manuais que o imediato cria ou copia para você ficam aqui.";
 "settingsRunbooksFolderRemote" = "Sua pasta de manuais está em %1$@. Abra e veja os manuais lá.";

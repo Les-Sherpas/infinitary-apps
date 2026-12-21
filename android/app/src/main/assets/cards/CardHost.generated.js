@@ -171714,6 +171714,106 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Has ${version2} and restarts on it once you leave it.`;
   }
+  function settingsHomeLogin(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ نائب القبطان عند تسجيل الدخول إلى ${computer}.`;
+      case "de":
+        return `Deinen ersten Offizier starten, wenn du dich an ${computer} anmeldest.`;
+      case "es":
+        return `Iniciar a tu primer oficial cuando inicies sesión en ${computer}.`;
+      case "fr":
+        return `Démarrer votre second quand vous vous connectez à ${computer}.`;
+      case "ja":
+        return `${computer} にサインインすると一等航海士が起動します。`;
+      case "ko":
+        return `${computer}에 로그인할 때 일등항해사를 시작해요.`;
+      case "pl":
+        return `Uruchamiaj pierwszego oficera przy logowaniu na komputerze ${computer}.`;
+      case "pt-BR":
+        return `Iniciar seu imediato quando você fizer login em ${computer}.`;
+      case "ru":
+        return `Запускать старпома при входе в систему на компьютере ${computer}.`;
+      case "vi":
+        return `Khởi chạy thuyền phó khi bạn đăng nhập vào ${computer}.`;
+      case "zh-Hans":
+        return `登录 ${computer} 时启动你的大副。`;
+      case "zh-Hant":
+        return `登入 ${computer} 時啟動你的大副。`;
+      case "en-XA":
+        return `[Šţáŕţ ýöûŕ ƒîŕšţ ɱáţé ŵĥéñ ýöû šîĝñ îñ ţö ${computer}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start your first mate when you sign in to ‬${computer}‮.‬`;
+    }
+    return `Start your first mate when you sign in to ${computer}.`;
+  }
+  function settingsHomeLoginLinux() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للبدء قبل تسجيل دخول أي شخص، فعّل linger لحساب Linux ذاك.`;
+      case "de":
+        return `Für den Start vor der ersten Anmeldung aktiviere Linger für dieses Linux-Konto.`;
+      case "es":
+        return `Para que se inicie antes de que alguien inicie sesión, activa linger para esa cuenta de Linux.`;
+      case "fr":
+        return `Pour qu’il démarre avant toute connexion, activez linger pour ce compte Linux.`;
+      case "ja":
+        return `誰もサインインする前に起動するには、その Linux アカウントで linger を有効にしてください。`;
+      case "ko":
+        return `로그인하기 전에 시작하려면 해당 Linux 계정에서 linger를 켜세요.`;
+      case "pl":
+        return `Aby uruchamiał się przed zalogowaniem kogokolwiek, włącz linger dla tego konta w systemie Linux.`;
+      case "pt-BR":
+        return `Para iniciar antes que alguém faça login, ative o linger nessa conta do Linux.`;
+      case "ru":
+        return `Для запуска до входа в систему включите linger для этой учётной записи Linux.`;
+      case "vi":
+        return `Để chạy trước khi có người đăng nhập, hãy bật linger cho tài khoản Linux đó.`;
+      case "zh-Hans":
+        return `若要在有人登录前启动，请为该 Linux 账户启用 linger。`;
+      case "zh-Hant":
+        return `若要在有人登入前啟動，請為該 Linux 帳號啟用 linger。`;
+      case "en-XA":
+        return `[Ţö šţáŕţ ƀéƒöŕé áñýöñé šîĝñš îñ, éñáƀļé ļîñĝéŕ ƒöŕ ţĥáţ Ļîñûẋ áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To start before anyone signs in, enable linger for that Linux account.‬`;
+    }
+    return `To start before anyone signs in, enable linger for that Linux account.`;
+  }
+  function settingsHomeLoginMac() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للبدء بعد إعادة التشغيل من دون وجود أحد، فعّل تسجيل الدخول التلقائي على جهاز Mac ذاك.`;
+      case "de":
+        return `Damit er nach einem Neustart ohne dich startet, aktiviere auf dem Mac die automatische Anmeldung.`;
+      case "es":
+        return `Para que se inicie tras un reinicio sin que haya nadie, activa el inicio de sesión automático en ese Mac.`;
+      case "fr":
+        return `Pour qu’il démarre après un redémarrage sans personne sur place, activez l’ouverture de session automatique sur ce Mac.`;
+      case "ja":
+        return `再起動後に無人で起動するには、その Mac で自動ログインを有効にしてください。`;
+      case "ko":
+        return `재시동 후 아무도 없어도 시작하려면 해당 Mac에서 자동 로그인을 켜세요.`;
+      case "pl":
+        return `Aby uruchamiał się bez twojej obecności po ponownym uruchomieniu Maca, włącz na nim automatyczne logowanie.`;
+      case "pt-BR":
+        return `Para iniciar após uma reinicialização sem ninguém por perto, ative o login automático nesse Mac.`;
+      case "ru":
+        return `Чтобы старпом запускался после перезагрузки без вашего участия, включите автоматический вход на этом Mac.`;
+      case "vi":
+        return `Để tự chạy sau khi máy khởi động lại mà không có ai ở đó, hãy bật đăng nhập tự động trên máy Mac đó.`;
+      case "zh-Hans":
+        return `若要在这台 Mac 重新启动后无人操作时也能启动大副，请在该 Mac 上开启自动登录。`;
+      case "zh-Hant":
+        return `若要在這台 Mac 重新啟動後無人操作時也能啟動大副，請在該 Mac 上開啟自動登入。`;
+      case "en-XA":
+        return `[Ţö šţáŕţ áƒţéŕ á ŕéšţáŕţ ŵîţĥöûţ áñýöñé ţĥéŕé, ţûŕñ öñ áûţöɱáţîç ļöĝîñ öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To start after a restart without anyone there, turn on automatic login on that Mac.‬`;
+    }
+    return `To start after a restart without anyone there, turn on automatic login on that Mac.`;
+  }
   function settingsHomeUpdateCheckFailed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -205310,6 +205410,139 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Give every crewmate a skill for writing release notes in plain words.‬`;
     }
     return `Give every crewmate a skill for writing release notes in plain words.`;
+  }
+  function settingsRunbooksFileFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة هذا الملف. افتح المجلد من جديد وحاول مرة أخرى.`;
+      case "de":
+        return `Die Datei ließ sich nicht lesen. Öffne den Ordner erneut und versuche es noch einmal.`;
+      case "es":
+        return `No se pudo leer este archivo. Vuelve a abrir la carpeta e inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de lire ce fichier. Rouvrez le dossier et réessayez.`;
+      case "ja":
+        return `ファイルを読み取れませんでした。フォルダを開き直して、もう一度お試しください。`;
+      case "ko":
+        return `파일을 읽을 수 없어요. 폴더를 다시 열고 시도해 보세요.`;
+      case "pl":
+        return `Nie można odczytać tego pliku. Otwórz folder ponownie i spróbuj jeszcze raz.`;
+      case "pt-BR":
+        return `Não foi possível ler este arquivo. Abra a pasta novamente e tente de novo.`;
+      case "ru":
+        return `Не удалось прочитать файл. Заново откройте папку и повторите попытку.`;
+      case "vi":
+        return `Không đọc được tệp này. Hãy mở lại thư mục rồi thử lại.`;
+      case "zh-Hans":
+        return `无法读取此文件。请重新打开文件夹后再试。`;
+      case "zh-Hant":
+        return `無法讀取此檔案。請重新開啟資料夾後再試。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáð ţĥîš ƒîļé. Öþéñ ţĥé ƒöļðéŕ áĝáîñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not read this file. Open the folder again and try again.‬`;
+    }
+    return `Could not read this file. Open the folder again and try again.`;
+  }
+  function settingsRunbooksFilesClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق الملفات`;
+      case "de":
+        return `Dateien schließen`;
+      case "es":
+        return `Cerrar archivos`;
+      case "fr":
+        return `Fermer les fichiers`;
+      case "ja":
+        return `ファイルを閉じる`;
+      case "ko":
+        return `파일 닫기`;
+      case "pl":
+        return `Zamknij pliki`;
+      case "pt-BR":
+        return `Fechar arquivos`;
+      case "ru":
+        return `Закрыть файлы`;
+      case "vi":
+        return `Đóng tệp`;
+      case "zh-Hans":
+        return `关闭文件`;
+      case "zh-Hant":
+        return `關閉檔案`;
+      case "en-XA":
+        return `[Çļöšé ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Close files‬`;
+    }
+    return `Close files`;
+  }
+  function settingsRunbooksFilesEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا المجلد فارغ.`;
+      case "de":
+        return `Dieser Ordner ist leer.`;
+      case "es":
+        return `Esta carpeta está vacía.`;
+      case "fr":
+        return `Ce dossier est vide.`;
+      case "ja":
+        return `このフォルダは空です。`;
+      case "ko":
+        return `폴더가 비어 있어요.`;
+      case "pl":
+        return `Ten folder jest pusty.`;
+      case "pt-BR":
+        return `Esta pasta está vazia.`;
+      case "ru":
+        return `Папка пуста.`;
+      case "vi":
+        return `Thư mục này trống.`;
+      case "zh-Hans":
+        return `此文件夹为空。`;
+      case "zh-Hant":
+        return `此資料夾是空的。`;
+      case "en-XA":
+        return `[Ţĥîš ƒöļðéŕ îš éɱþţý. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This folder is empty.‬`;
+    }
+    return `This folder is empty.`;
+  }
+  function settingsRunbooksFilesOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملفات على ${computer} · للقراءة فقط`;
+      case "de":
+        return `Dateien auf ${computer} · Nur lesen`;
+      case "es":
+        return `Archivos en ${computer} · Solo lectura`;
+      case "fr":
+        return `Fichiers sur ${computer} · Lecture seule`;
+      case "ja":
+        return `${computer} のファイル · 読み取り専用`;
+      case "ko":
+        return `${computer}의 파일 · 읽기 전용`;
+      case "pl":
+        return `Pliki na komputerze ${computer} · Tylko do odczytu`;
+      case "pt-BR":
+        return `Arquivos em ${computer} · Somente leitura`;
+      case "ru":
+        return `Файлы на компьютере ${computer} · Только чтение`;
+      case "vi":
+        return `Tệp trên ${computer} · Chỉ đọc`;
+      case "zh-Hans":
+        return `${computer} 上的文件 · 只读`;
+      case "zh-Hant":
+        return `${computer} 上的檔案 · 唯讀`;
+      case "en-XA":
+        return `[Ƒîļéš öñ ${computer} · Ŕéáð öñļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Files on ‬${computer}‮ · Read only‬`;
+    }
+    return `Files on ${computer} · Read only`;
   }
   function settingsRunbooksFolder() {
     switch (currentLanguage()) {
@@ -267241,6 +267474,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsHomeFollowerSame,
     settingsHomeFollowerWaiting,
     settingsHomeFollowerWaitingHere,
+    settingsHomeLogin,
+    settingsHomeLoginLinux,
+    settingsHomeLoginMac,
     settingsHomeUpdateCheckFailed,
     settingsHomeUpdateChecksLater,
     settingsHomeUpdateConfirmFollowers,
@@ -268177,6 +268413,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbooksExampleCopy,
     settingsRunbooksExampleShort,
     settingsRunbooksExampleSkill,
+    settingsRunbooksFileFailed,
+    settingsRunbooksFilesClose,
+    settingsRunbooksFilesEmpty,
+    settingsRunbooksFilesOn,
     settingsRunbooksFolder,
     settingsRunbooksFolderHere,
     settingsRunbooksFolderRemote,
@@ -274350,6 +274590,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsHomeFollowerSame": [],
     "settingsHomeFollowerWaiting": ["version"],
     "settingsHomeFollowerWaitingHere": ["version"],
+    "settingsHomeLogin": ["computer"],
+    "settingsHomeLoginLinux": [],
+    "settingsHomeLoginMac": [],
     "settingsHomeUpdateCheckFailed": ["name"],
     "settingsHomeUpdateChecksLater": ["name"],
     "settingsHomeUpdateConfirmFollowers": ["count", "names"],
@@ -275286,6 +275529,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbooksExampleCopy": ["name"],
     "settingsRunbooksExampleShort": [],
     "settingsRunbooksExampleSkill": [],
+    "settingsRunbooksFileFailed": [],
+    "settingsRunbooksFilesClose": [],
+    "settingsRunbooksFilesEmpty": [],
+    "settingsRunbooksFilesOn": ["computer"],
     "settingsRunbooksFolder": [],
     "settingsRunbooksFolderHere": [],
     "settingsRunbooksFolderRemote": ["computer"],
@@ -292137,6 +292384,8 @@ ${startersHtml()}`;
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
+      /** Login, panel recovery and runbook files on the first mate's computer. */
+      homeSettings: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may

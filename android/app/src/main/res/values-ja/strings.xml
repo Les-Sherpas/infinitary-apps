@@ -6394,6 +6394,9 @@
     <string name="settingsHomeFollowerSame">同じバージョンです。</string>
     <string name="settingsHomeFollowerWaiting">%1$s があり、誰も使っていないときに再起動します。</string>
     <string name="settingsHomeFollowerWaitingHere">%1$s があり、このコンピューターを離れたときに再起動します。</string>
+    <string name="settingsHomeLogin">%1$s にサインインすると一等航海士が起動します。</string>
+    <string name="settingsHomeLoginLinux">誰もサインインする前に起動するには、その Linux アカウントで linger を有効にしてください。</string>
+    <string name="settingsHomeLoginMac">再起動後に無人で起動するには、その Mac で自動ログインを有効にしてください。</string>
     <string name="settingsHomeUpdateCheckFailed">%1$s でアップデートを確認できませんでした。</string>
     <string name="settingsHomeUpdateChecksLater">%1$s が新しい Infinitary を実行すると、ここから確認できるようになります。</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7384,6 +7387,10 @@
     <string name="settingsRunbooksExampleCopy">%1$sをコピーして、いつも構築の前に計画するようにして。</string>
     <string name="settingsRunbooksExampleShort">一等航海士に、私は短い答えが好きだと伝えるランブックを作って。</string>
     <string name="settingsRunbooksExampleSkill">すべての乗組員に、リリースノートを平易な言葉で書くスキルを持たせて。</string>
+    <string name="settingsRunbooksFileFailed">ファイルを読み取れませんでした。フォルダを開き直して、もう一度お試しください。</string>
+    <string name="settingsRunbooksFilesClose">ファイルを閉じる</string>
+    <string name="settingsRunbooksFilesEmpty">このフォルダは空です。</string>
+    <string name="settingsRunbooksFilesOn">%1$s のファイル · 読み取り専用</string>
     <string name="settingsRunbooksFolder">ランブックのフォルダ</string>
     <string name="settingsRunbooksFolderHere">一等航海士が作成またはコピーしたランブックはここに保存されます。</string>
     <string name="settingsRunbooksFolderRemote">ランブックのフォルダは %1$s にあります。ランブックはそちらで開いて表示してください。</string>

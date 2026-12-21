@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Та же версия.";
 "settingsHomeFollowerWaiting" = "Подготовил версию %1$@ и перезапустится на ней, как только им никто не будет пользоваться.";
 "settingsHomeFollowerWaitingHere" = "Подготовил версию %1$@ и перезапустится на ней, как только вы перестанете им пользоваться.";
+"settingsHomeLogin" = "Запускать старпома при входе в систему на компьютере %1$@.";
+"settingsHomeLoginLinux" = "Для запуска до входа в систему включите linger для этой учётной записи Linux.";
+"settingsHomeLoginMac" = "Чтобы старпом запускался после перезагрузки без вашего участия, включите автоматический вход на этом Mac.";
 "settingsHomeUpdateCheckFailed" = "Не удалось проверить обновления на компьютере %1$@.";
 "settingsHomeUpdateChecksLater" = "Проверка отсюда заработает, когда на компьютере %1$@ будет более новый Infinitary.";
 "settingsHomeUpdateFirstMate" = "Старпом";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Скопируй руководство «%1$@» и сделай так, чтобы копия всегда составляла план до начала разработки.";
 "settingsRunbooksExampleShort" = "Создай руководство, которое сообщает старпому, что я предпочитаю короткие ответы.";
 "settingsRunbooksExampleSkill" = "Дай каждому члену экипажа навык писать заметки о выпуске простыми словами.";
+"settingsRunbooksFileFailed" = "Не удалось прочитать файл. Заново откройте папку и повторите попытку.";
+"settingsRunbooksFilesClose" = "Закрыть файлы";
+"settingsRunbooksFilesEmpty" = "Папка пуста.";
+"settingsRunbooksFilesOn" = "Файлы на компьютере %1$@ · Только чтение";
 "settingsRunbooksFolder" = "Ваша папка руководств";
 "settingsRunbooksFolderHere" = "Здесь хранятся руководства, которые старпом создаёт или копирует для вас.";
 "settingsRunbooksFolderRemote" = "Ваша папка руководств находится на компьютере %1$@. Открывайте и просматривайте руководства там.";

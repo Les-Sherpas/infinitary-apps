@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "0b527c3fb40bd1dd"
+    "ef468c456f3982f6"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -60,7 +60,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## General {#general}
 
-- **Abrir al iniciar sesión** abre Infinitary cuando inicias sesión en tu computadora.
+- **Abrir al iniciar sesión** inicia a tu primer oficial cuando inicias sesión en la computadora donde vive.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
   Solo cubre tus computadoras: los teléfonos y las tabletas siguen su propia configuración de notificaciones.

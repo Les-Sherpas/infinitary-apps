@@ -5934,6 +5934,9 @@ settingsHomeFollowerRestarting	version
 settingsHomeFollowerSame		
 settingsHomeFollowerWaiting	version	
 settingsHomeFollowerWaitingHere	version	
+settingsHomeLogin	computer	
+settingsHomeLoginLinux		
+settingsHomeLoginMac		
 settingsHomeUpdateCheckFailed	name	
 settingsHomeUpdateChecksLater	name	
 settingsHomeUpdateConfirmFollowers	count,names	count
@@ -6870,6 +6873,10 @@ settingsRunbooksExampleAdd
 settingsRunbooksExampleCopy	name	
 settingsRunbooksExampleShort		
 settingsRunbooksExampleSkill		
+settingsRunbooksFileFailed		
+settingsRunbooksFilesClose		
+settingsRunbooksFilesEmpty		
+settingsRunbooksFilesOn	computer	
 settingsRunbooksFolder		
 settingsRunbooksFolderHere		
 settingsRunbooksFolderRemote	computer	

@@ -1734,8 +1734,13 @@
     },
     {
       "from": "runbooks",
+      "to": "runbook files",
+      "why": "lists a built-in runbook and reads its files for a controlling window"
+    },
+    {
+      "from": "runbooks",
       "to": "shared",
-      "why": "reads runbook manifests"
+      "why": "reads runbook manifests and the size of a file piece"
     },
     {
       "from": "runbooks",

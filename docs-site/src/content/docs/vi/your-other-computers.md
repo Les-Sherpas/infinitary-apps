@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "a13a3db7be571d91"
+    "acfc0f8b5d81ea1e"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -27,7 +27,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "b4262d55b97ef36c"
+    "5a33c6740f8ffcfa"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -112,7 +112,7 @@ Các chủ đề và phong cách nhạc riêng của bạn là ngoại lệ: m�
 Khi bạn nhờ thuyền phó đổi một trong các cài đặt đó từ một máy tính, thuyền phó đọc và đổi cài đặt trên chính máy tính đó, trừ khi bạn nêu tên máy khác.
 Các mục Cài đặt khác được đọc và thay đổi trên máy tính nơi thuyền phó của bạn sống.
 Một bảng thay đổi cài đặt, như **Lô**, cũng hoạt động ở đó: cài đặt của thuyền phó thay đổi trên máy tính nơi thuyền phó sống, còn giao diện của máy tính bạn đang dùng thay đổi trên chính máy đó.
-Những cài đặt chỉ máy tính nơi thuyền phó sống mới có, như mở khi đăng nhập, không có ở đó.
+Trong Cài đặt → **Chung**, bạn có thể đổi **Khởi chạy khi đăng nhập** hoặc bật lại **Bảng của bạn** sau sự cố ngay cả khi không có cửa sổ nào mở trên máy tính đó.
 
 Để dừng, mở Cài đặt → **Thiết bị** trên máy tính đó và nhấn **Rời khỏi**.
 Để cắt một máy tính khỏi máy tính nơi thuyền phó của bạn sống, mở menu của nó, ba dấu chấm trên hàng của nó, và chọn **Gỡ bỏ**.
@@ -259,7 +259,7 @@ Nếu máy tính mới phản hồi tại địa chỉ đó, các thiết bị c
 Trên máy Mac mà macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn, danh sách nói điều đó và chỉ nơi cho phép: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.
 Các máy tính, cửa sổ và điện thoại khác đang kết nối của bạn cũng gọi tới đó, mỗi thiết bị qua Tailscale tích hợp của chính nó khi đang bật, và danh sách nêu tên những thiết bị đã tới được; thiết bị không tới được hiện dưới dạng cảnh báo kèm từng địa chỉ nó đã thử, và **Chuyển ngay** vẫn dùng được, vì sau khi chuyển bạn có thể tới thuyền phó bằng đường khác.
 Danh sách cũng có **Khởi chạy thuyền phó khi đăng nhập vào Mac mini**, với tên của máy tính đó, và mục này bật sẵn trừ khi bạn bỏ chọn.
-Khi thuyền phó đến nơi, Hoạt động cho biết nó có khởi chạy khi đăng nhập ở đó hay không; bạn có thể đổi sau bằng **Khởi chạy khi đăng nhập** trong Cài đặt → **Chung** trên máy tính đó.
+Khi thuyền phó đến nơi, Hoạt động cho biết nó có khởi chạy khi đăng nhập ở đó hay không; bạn có thể đổi sau bằng **Khởi chạy khi đăng nhập** trong Cài đặt → **Chung** trong bất kỳ cửa sổ nào điều khiển thuyền phó.
 Khi thuyền phó đã chạy ở đó, máy tính đó có thể điều khiển và chạy thuyền phó của bạn.
 Máy tính mà thuyền phó rời đi vẫn tiếp tục nhận công việc, và vẫn bật **Có thể điều khiển thuyền phó của bạn** và **Có thể chạy thuyền phó của bạn**, trừ khi bạn đã tắt một trong hai để bắt đầu việc chuyển.
 Máy đó giữ các gói đăng ký và các lần đăng nhập khác mà thuyền phó đã có ở đó, nên nó nhận công việc mà không cần bạn đăng nhập lại.

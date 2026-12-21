@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "0b527c3fb40bd1dd"
+    "ef468c456f3982f6"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -60,7 +60,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Chung {#general}
 
-- **Khởi chạy khi đăng nhập** mở Infinitary khi bạn đăng nhập vào máy tính.
+- **Khởi chạy khi đăng nhập** khởi chạy thuyền phó khi bạn đăng nhập vào máy tính nơi thuyền phó sống.
 - **Hiện trên Dock**, trên máy Mac, ẩn biểu tượng trên Dock khi tắt, còn cửa sổ vẫn giữ nguyên.
 - **Thông báo khi thuyền phó cần tôi** gửi một thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở chế độ nền.
   Tùy chọn này chỉ áp dụng cho máy tính của bạn: điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.

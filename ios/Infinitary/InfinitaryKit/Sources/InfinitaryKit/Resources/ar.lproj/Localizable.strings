@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "النسخة نفسها.";
 "settingsHomeFollowerWaiting" = "لديه %1$@، ويُعاد تشغيله عليها حين لا يستخدمه أحد.";
 "settingsHomeFollowerWaitingHere" = "لديه %1$@، ويُعاد تشغيله عليها حين تتركه.";
+"settingsHomeLogin" = "ابدأ نائب القبطان عند تسجيل الدخول إلى %1$@.";
+"settingsHomeLoginLinux" = "للبدء قبل تسجيل دخول أي شخص، فعّل linger لحساب Linux ذاك.";
+"settingsHomeLoginMac" = "للبدء بعد إعادة التشغيل من دون وجود أحد، فعّل تسجيل الدخول التلقائي على جهاز Mac ذاك.";
 "settingsHomeUpdateCheckFailed" = "تعذّر التحقق من التحديثات على %1$@.";
 "settingsHomeUpdateChecksLater" = "يعمل التحقق من هنا حين يشغّل %1$@ نسخة أحدث من Infinitary.";
 "settingsHomeUpdateFirstMate" = "نائب القبطان";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "انسخ %1$@ واجعله يخطط دائمًا قبل البناء.";
 "settingsRunbooksExampleShort" = "اصنع دليل تشغيل يخبر نائب القبطان بأنني أفضّل الإجابات القصيرة.";
 "settingsRunbooksExampleSkill" = "امنح كل فرد في الطاقم مهارة لكتابة ملاحظات الإصدار بكلمات بسيطة.";
+"settingsRunbooksFileFailed" = "تعذّرت قراءة هذا الملف. افتح المجلد من جديد وحاول مرة أخرى.";
+"settingsRunbooksFilesClose" = "إغلاق الملفات";
+"settingsRunbooksFilesEmpty" = "هذا المجلد فارغ.";
+"settingsRunbooksFilesOn" = "ملفات على %1$@ · للقراءة فقط";
 "settingsRunbooksFolder" = "مجلد أدلة التشغيل الخاص بك";
 "settingsRunbooksFolderHere" = "هنا توجد أدلة التشغيل التي يصنعها لك نائب القبطان أو ينسخها لك.";
 "settingsRunbooksFolderRemote" = "مجلد أدلة التشغيل الخاص بك موجود على %1$@. افتح أدلة التشغيل واعرضها هناك.";

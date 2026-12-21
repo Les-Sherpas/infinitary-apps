@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Misma versión.";
 "settingsHomeFollowerWaiting" = "Tiene %1$@ y se reinicia con ella cuando nadie la use.";
 "settingsHomeFollowerWaitingHere" = "Tiene %1$@ y se reinicia con ella cuando dejes de usarla.";
+"settingsHomeLogin" = "Iniciar a tu primer oficial cuando inicies sesión en %1$@.";
+"settingsHomeLoginLinux" = "Para que se inicie antes de que alguien inicie sesión, activa linger para esa cuenta de Linux.";
+"settingsHomeLoginMac" = "Para que se inicie tras un reinicio sin que haya nadie, activa el inicio de sesión automático en ese Mac.";
 "settingsHomeUpdateCheckFailed" = "No se pudieron buscar actualizaciones en %1$@.";
 "settingsHomeUpdateChecksLater" = "Buscar desde aquí funcionará cuando %1$@ ejecute un Infinitary más nuevo.";
 "settingsHomeUpdateFirstMate" = "Primer oficial";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Copia %1$@ y haz que siempre planifique antes de construir.";
 "settingsRunbooksExampleShort" = "Haz un manual que le diga al primer oficial que prefiero respuestas cortas.";
 "settingsRunbooksExampleSkill" = "Da a cada tripulante una habilidad para escribir notas de versión con palabras sencillas.";
+"settingsRunbooksFileFailed" = "No se pudo leer este archivo. Vuelve a abrir la carpeta e inténtalo de nuevo.";
+"settingsRunbooksFilesClose" = "Cerrar archivos";
+"settingsRunbooksFilesEmpty" = "Esta carpeta está vacía.";
+"settingsRunbooksFilesOn" = "Archivos en %1$@ · Solo lectura";
 "settingsRunbooksFolder" = "Tu carpeta de manuales";
 "settingsRunbooksFolderHere" = "Aquí se guardan los manuales que el primer oficial crea o copia para ti.";
 "settingsRunbooksFolderRemote" = "Tu carpeta de manuales está en %1$@. Abre y consulta los manuales allí.";

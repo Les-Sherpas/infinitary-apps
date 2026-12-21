@@ -165,6 +165,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * change), so Settings → General offers that row (docs/reset.md).
      */
     homeResets: z.literal(true).optional(),
+    /** Login, panel recovery and runbook files on the first mate's computer. */
+    homeSettings: z.literal(true).optional(),
     /**
      * The first mate takes a whole set of pictures in one message (the
      * `message-picture-sets` contract change), so a message from this Mac may

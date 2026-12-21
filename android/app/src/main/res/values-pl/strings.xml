@@ -7078,6 +7078,9 @@
     <string name="settingsHomeFollowerSame">Ta sama wersja.</string>
     <string name="settingsHomeFollowerWaiting">Ma wersję %1$s i uruchomi się z nią ponownie, gdy nikt nie będzie go używać.</string>
     <string name="settingsHomeFollowerWaitingHere">Ma wersję %1$s i uruchomi się z nią ponownie, gdy przestaniesz go używać.</string>
+    <string name="settingsHomeLogin">Uruchamiaj pierwszego oficera przy logowaniu na komputerze %1$s.</string>
+    <string name="settingsHomeLoginLinux">Aby uruchamiał się przed zalogowaniem kogokolwiek, włącz linger dla tego konta w systemie Linux.</string>
+    <string name="settingsHomeLoginMac">Aby uruchamiał się bez twojej obecności po ponownym uruchomieniu Maca, włącz na nim automatyczne logowanie.</string>
     <string name="settingsHomeUpdateCheckFailed">Nie udało się sprawdzić aktualizacji na komputerze %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Sprawdzanie stąd zadziała, gdy na komputerze %1$s będzie działać nowsze Infinitary.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -8149,6 +8152,10 @@
     <string name="settingsRunbooksExampleCopy">Skopiuj procedurę %1$s i spraw, żeby zawsze planowała przed budowaniem.</string>
     <string name="settingsRunbooksExampleShort">Utwórz procedurę, która mówi pierwszemu oficerowi, że wolę krótkie odpowiedzi.</string>
     <string name="settingsRunbooksExampleSkill">Daj każdemu członkowi załogi umiejętność pisania informacji o wydaniu prostymi słowami.</string>
+    <string name="settingsRunbooksFileFailed">Nie można odczytać tego pliku. Otwórz folder ponownie i spróbuj jeszcze raz.</string>
+    <string name="settingsRunbooksFilesClose">Zamknij pliki</string>
+    <string name="settingsRunbooksFilesEmpty">Ten folder jest pusty.</string>
+    <string name="settingsRunbooksFilesOn">Pliki na komputerze %1$s · Tylko do odczytu</string>
     <string name="settingsRunbooksFolder">Twój folder procedur</string>
     <string name="settingsRunbooksFolderHere">Tu trafiają procedury, które pierwszy oficer tworzy lub kopiuje dla ciebie.</string>
     <string name="settingsRunbooksFolderRemote">Twój folder procedur jest na komputerze %1$s. Tam otwieraj i przeglądaj procedury.</string>

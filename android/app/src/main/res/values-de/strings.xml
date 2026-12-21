@@ -6622,6 +6622,9 @@
     <string name="settingsHomeFollowerSame">Gleiche Version.</string>
     <string name="settingsHomeFollowerWaiting">Hat %1$s und startet damit neu, sobald niemand ihn benutzt.</string>
     <string name="settingsHomeFollowerWaitingHere">Hat %1$s und startet damit neu, sobald du ihn nicht mehr benutzt.</string>
+    <string name="settingsHomeLogin">Deinen ersten Offizier starten, wenn du dich an %1$s anmeldest.</string>
+    <string name="settingsHomeLoginLinux">Für den Start vor der ersten Anmeldung aktiviere Linger für dieses Linux-Konto.</string>
+    <string name="settingsHomeLoginMac">Damit er nach einem Neustart ohne dich startet, aktiviere auf dem Mac die automatische Anmeldung.</string>
     <string name="settingsHomeUpdateCheckFailed">Auf %1$s konnte nicht nach Updates gesucht werden.</string>
     <string name="settingsHomeUpdateChecksLater">Die Suche von hier aus funktioniert, sobald %1$s ein neueres Infinitary ausführt.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7639,6 +7642,10 @@
     <string name="settingsRunbooksExampleCopy">Kopiere %1$s und sorge dafür, dass immer vor dem Bauen geplant wird.</string>
     <string name="settingsRunbooksExampleShort">Erstelle einen Leitfaden, der dem ersten Offizier sagt, dass ich kurze Antworten mag.</string>
     <string name="settingsRunbooksExampleSkill">Gib jedem Crewmitglied einen Skill, Release Notes in einfachen Worten zu schreiben.</string>
+    <string name="settingsRunbooksFileFailed">Die Datei ließ sich nicht lesen. Öffne den Ordner erneut und versuche es noch einmal.</string>
+    <string name="settingsRunbooksFilesClose">Dateien schließen</string>
+    <string name="settingsRunbooksFilesEmpty">Dieser Ordner ist leer.</string>
+    <string name="settingsRunbooksFilesOn">Dateien auf %1$s · Nur lesen</string>
     <string name="settingsRunbooksFolder">Dein Leitfäden-Ordner</string>
     <string name="settingsRunbooksFolderHere">Hier liegen die Leitfäden, die dein erster Offizier für dich erstellt oder kopiert.</string>
     <string name="settingsRunbooksFolderRemote">Dein Leitfäden-Ordner liegt auf %1$s. Öffne und lies die Leitfäden dort.</string>

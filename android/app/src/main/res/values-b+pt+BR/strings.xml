@@ -6850,6 +6850,9 @@
     <string name="settingsHomeFollowerSame">Mesma versão.</string>
     <string name="settingsHomeFollowerWaiting">Tem a %1$s e reinicia nela quando ninguém o estiver usando.</string>
     <string name="settingsHomeFollowerWaitingHere">Tem a %1$s e reinicia nela quando você parar de usá-lo.</string>
+    <string name="settingsHomeLogin">Iniciar seu imediato quando você fizer login em %1$s.</string>
+    <string name="settingsHomeLoginLinux">Para iniciar antes que alguém faça login, ative o linger nessa conta do Linux.</string>
+    <string name="settingsHomeLoginMac">Para iniciar após uma reinicialização sem ninguém por perto, ative o login automático nesse Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Não foi possível verificar atualizações em %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Verificar daqui funciona quando %1$s executar um Infinitary mais novo.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7894,6 +7897,10 @@
     <string name="settingsRunbooksExampleCopy">Copie %1$s e faça com que sempre planeje antes de construir.</string>
     <string name="settingsRunbooksExampleShort">Crie um manual que diga ao imediato que prefiro respostas curtas.</string>
     <string name="settingsRunbooksExampleSkill">Dê a cada tripulante uma habilidade para escrever notas de versão em palavras simples.</string>
+    <string name="settingsRunbooksFileFailed">Não foi possível ler este arquivo. Abra a pasta novamente e tente de novo.</string>
+    <string name="settingsRunbooksFilesClose">Fechar arquivos</string>
+    <string name="settingsRunbooksFilesEmpty">Esta pasta está vazia.</string>
+    <string name="settingsRunbooksFilesOn">Arquivos em %1$s · Somente leitura</string>
     <string name="settingsRunbooksFolder">Sua pasta de manuais</string>
     <string name="settingsRunbooksFolderHere">Os manuais que o imediato cria ou copia para você ficam aqui.</string>
     <string name="settingsRunbooksFolderRemote">Sua pasta de manuais está em %1$s. Abra e veja os manuais lá.</string>

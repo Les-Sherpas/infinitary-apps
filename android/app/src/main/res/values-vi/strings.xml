@@ -6394,6 +6394,9 @@
     <string name="settingsHomeFollowerSame">Cùng phiên bản.</string>
     <string name="settingsHomeFollowerWaiting">Đã có %1$s và sẽ khởi động lại khi không còn ai sử dụng.</string>
     <string name="settingsHomeFollowerWaitingHere">Đã có %1$s và sẽ khởi động lại khi bạn rời khỏi máy này.</string>
+    <string name="settingsHomeLogin">Khởi chạy thuyền phó khi bạn đăng nhập vào %1$s.</string>
+    <string name="settingsHomeLoginLinux">Để chạy trước khi có người đăng nhập, hãy bật linger cho tài khoản Linux đó.</string>
+    <string name="settingsHomeLoginMac">Để tự chạy sau khi máy khởi động lại mà không có ai ở đó, hãy bật đăng nhập tự động trên máy Mac đó.</string>
     <string name="settingsHomeUpdateCheckFailed">Không kiểm tra được bản cập nhật trên %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Có thể kiểm tra từ đây khi %1$s chạy Infinitary mới hơn.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7384,6 +7387,10 @@
     <string name="settingsRunbooksExampleCopy">Sao chép %1$s và chỉnh để luôn lập kế hoạch trước khi xây dựng.</string>
     <string name="settingsRunbooksExampleShort">Tạo một quy trình báo với thuyền phó rằng tôi thích câu trả lời ngắn gọn.</string>
     <string name="settingsRunbooksExampleSkill">Cấp cho mọi thủy thủ kỹ năng viết ghi chú phát hành bằng lời lẽ dễ hiểu.</string>
+    <string name="settingsRunbooksFileFailed">Không đọc được tệp này. Hãy mở lại thư mục rồi thử lại.</string>
+    <string name="settingsRunbooksFilesClose">Đóng tệp</string>
+    <string name="settingsRunbooksFilesEmpty">Thư mục này trống.</string>
+    <string name="settingsRunbooksFilesOn">Tệp trên %1$s · Chỉ đọc</string>
     <string name="settingsRunbooksFolder">Thư mục quy trình của bạn</string>
     <string name="settingsRunbooksFolderHere">Các quy trình mà thuyền phó tạo hoặc sao chép cho bạn được lưu ở đây.</string>
     <string name="settingsRunbooksFolderRemote">Thư mục quy trình của bạn nằm trên %1$s. Hãy mở và xem các quy trình tại đó.</string>

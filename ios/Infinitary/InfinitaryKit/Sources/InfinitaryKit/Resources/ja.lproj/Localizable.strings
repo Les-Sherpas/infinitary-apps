@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "同じバージョンです。";
 "settingsHomeFollowerWaiting" = "%1$@ があり、誰も使っていないときに再起動します。";
 "settingsHomeFollowerWaitingHere" = "%1$@ があり、このコンピューターを離れたときに再起動します。";
+"settingsHomeLogin" = "%1$@ にサインインすると一等航海士が起動します。";
+"settingsHomeLoginLinux" = "誰もサインインする前に起動するには、その Linux アカウントで linger を有効にしてください。";
+"settingsHomeLoginMac" = "再起動後に無人で起動するには、その Mac で自動ログインを有効にしてください。";
 "settingsHomeUpdateCheckFailed" = "%1$@ でアップデートを確認できませんでした。";
 "settingsHomeUpdateChecksLater" = "%1$@ が新しい Infinitary を実行すると、ここから確認できるようになります。";
 "settingsHomeUpdateFirstMate" = "一等航海士";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "%1$@をコピーして、いつも構築の前に計画するようにして。";
 "settingsRunbooksExampleShort" = "一等航海士に、私は短い答えが好きだと伝えるランブックを作って。";
 "settingsRunbooksExampleSkill" = "すべての乗組員に、リリースノートを平易な言葉で書くスキルを持たせて。";
+"settingsRunbooksFileFailed" = "ファイルを読み取れませんでした。フォルダを開き直して、もう一度お試しください。";
+"settingsRunbooksFilesClose" = "ファイルを閉じる";
+"settingsRunbooksFilesEmpty" = "このフォルダは空です。";
+"settingsRunbooksFilesOn" = "%1$@ のファイル · 読み取り専用";
 "settingsRunbooksFolder" = "ランブックのフォルダ";
 "settingsRunbooksFolderHere" = "一等航海士が作成またはコピーしたランブックはここに保存されます。";
 "settingsRunbooksFolderRemote" = "ランブックのフォルダは %1$@ にあります。ランブックはそちらで開いて表示してください。";

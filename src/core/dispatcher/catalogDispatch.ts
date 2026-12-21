@@ -91,7 +91,10 @@ export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): Ac
   return ACTION_NAMES.filter(
     (name) =>
       (ACTIONS[name].change === channel ||
-        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel))) &&
+        // Login writes directly. Forwarders such as crew grouping must enter the queue
+        // only through their inner setter, or that setter waits behind its own caller.
+        ((ACTIONS[name].alwaysTrail || name === "start-at-login") &&
+          ACTIONS[name].channels?.includes(channel))) &&
       (actor.kind === "firstmate" || !FIRST_MATE_TRAILS.has(name)),
   );
 }

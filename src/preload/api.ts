@@ -615,6 +615,18 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("inf:settings:dictation:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
+      runbookFiles: (id) =>
+        invoke(
+          "inf:runbooks:files",
+          id === undefined ? { kind: "personal" } : { kind: "builtin", id },
+        ),
+      readRunbook: (id, file, offset) =>
+        invoke(
+          "inf:runbooks:read",
+          id === undefined ? { kind: "personal" } : { kind: "builtin", id },
+          file,
+          offset,
+        ),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
       viewRunbook: (id) => invoke("inf:app:open-runbook-folder", { kind: "builtin", id }),
       setRunbook: (id, enabled) =>
@@ -808,6 +820,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     presence: {
       get: () => invoke("inf:presence:get"),
+      homeLogin: () => invoke("inf:home-login:get"),
+      setHomeLogin: (enabled) => invoke("inf:home-login:set", enabled),
       set: (settings) =>
         readableRequest("inf:presence:set", () => invoke("inf:presence:set", settings)),
     },

@@ -6394,6 +6394,9 @@
     <string name="settingsHomeFollowerSame">版本相同。</string>
     <string name="settingsHomeFollowerWaiting">已有 %1$s，等沒人使用時就會以它重新啟動。</string>
     <string name="settingsHomeFollowerWaitingHere">已有 %1$s，等你離開這台電腦時就會以它重新啟動。</string>
+    <string name="settingsHomeLogin">登入 %1$s 時啟動你的大副。</string>
+    <string name="settingsHomeLoginLinux">若要在有人登入前啟動，請為該 Linux 帳號啟用 linger。</string>
+    <string name="settingsHomeLoginMac">若要在這台 Mac 重新啟動後無人操作時也能啟動大副，請在該 Mac 上開啟自動登入。</string>
     <string name="settingsHomeUpdateCheckFailed">無法在 %1$s 上檢查更新。</string>
     <string name="settingsHomeUpdateChecksLater">等 %1$s 執行較新的 Infinitary 後，就能從這裡檢查。</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7384,6 +7387,10 @@
     <string name="settingsRunbooksExampleCopy">複製%1$s，讓它總是先規劃再建置。</string>
     <string name="settingsRunbooksExampleShort">做一本作業手冊，告訴大副我喜歡簡短的回答。</string>
     <string name="settingsRunbooksExampleSkill">給每位船員一項用平實語言寫發行說明的技能。</string>
+    <string name="settingsRunbooksFileFailed">無法讀取此檔案。請重新開啟資料夾後再試。</string>
+    <string name="settingsRunbooksFilesClose">關閉檔案</string>
+    <string name="settingsRunbooksFilesEmpty">此資料夾是空的。</string>
+    <string name="settingsRunbooksFilesOn">%1$s 上的檔案 · 唯讀</string>
     <string name="settingsRunbooksFolder">你的作業手冊資料夾</string>
     <string name="settingsRunbooksFolderHere">大副為你製作或複製的作業手冊都放在這裡。</string>
     <string name="settingsRunbooksFolderRemote">你的作業手冊資料夾在 %1$s 上。請在那裡開啟和檢視作業手冊。</string>

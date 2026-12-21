@@ -7078,6 +7078,9 @@
     <string name="settingsHomeFollowerSame">Та же версия.</string>
     <string name="settingsHomeFollowerWaiting">Подготовил версию %1$s и перезапустится на ней, как только им никто не будет пользоваться.</string>
     <string name="settingsHomeFollowerWaitingHere">Подготовил версию %1$s и перезапустится на ней, как только вы перестанете им пользоваться.</string>
+    <string name="settingsHomeLogin">Запускать старпома при входе в систему на компьютере %1$s.</string>
+    <string name="settingsHomeLoginLinux">Для запуска до входа в систему включите linger для этой учётной записи Linux.</string>
+    <string name="settingsHomeLoginMac">Чтобы старпом запускался после перезагрузки без вашего участия, включите автоматический вход на этом Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Не удалось проверить обновления на компьютере %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Проверка отсюда заработает, когда на компьютере %1$s будет более новый Infinitary.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -8149,6 +8152,10 @@
     <string name="settingsRunbooksExampleCopy">Скопируй руководство «%1$s» и сделай так, чтобы копия всегда составляла план до начала разработки.</string>
     <string name="settingsRunbooksExampleShort">Создай руководство, которое сообщает старпому, что я предпочитаю короткие ответы.</string>
     <string name="settingsRunbooksExampleSkill">Дай каждому члену экипажа навык писать заметки о выпуске простыми словами.</string>
+    <string name="settingsRunbooksFileFailed">Не удалось прочитать файл. Заново откройте папку и повторите попытку.</string>
+    <string name="settingsRunbooksFilesClose">Закрыть файлы</string>
+    <string name="settingsRunbooksFilesEmpty">Папка пуста.</string>
+    <string name="settingsRunbooksFilesOn">Файлы на компьютере %1$s · Только чтение</string>
     <string name="settingsRunbooksFolder">Ваша папка руководств</string>
     <string name="settingsRunbooksFolderHere">Здесь хранятся руководства, которые старпом создаёт или копирует для вас.</string>
     <string name="settingsRunbooksFolderRemote">Ваша папка руководств находится на компьютере %1$s. Открывайте и просматривайте руководства там.</string>

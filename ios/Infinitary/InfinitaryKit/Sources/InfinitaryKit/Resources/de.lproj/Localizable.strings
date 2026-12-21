@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Gleiche Version.";
 "settingsHomeFollowerWaiting" = "Hat %1$@ und startet damit neu, sobald niemand ihn benutzt.";
 "settingsHomeFollowerWaitingHere" = "Hat %1$@ und startet damit neu, sobald du ihn nicht mehr benutzt.";
+"settingsHomeLogin" = "Deinen ersten Offizier starten, wenn du dich an %1$@ anmeldest.";
+"settingsHomeLoginLinux" = "Für den Start vor der ersten Anmeldung aktiviere Linger für dieses Linux-Konto.";
+"settingsHomeLoginMac" = "Damit er nach einem Neustart ohne dich startet, aktiviere auf dem Mac die automatische Anmeldung.";
 "settingsHomeUpdateCheckFailed" = "Auf %1$@ konnte nicht nach Updates gesucht werden.";
 "settingsHomeUpdateChecksLater" = "Die Suche von hier aus funktioniert, sobald %1$@ ein neueres Infinitary ausführt.";
 "settingsHomeUpdateFirstMate" = "Erster Offizier";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Kopiere %1$@ und sorge dafür, dass immer vor dem Bauen geplant wird.";
 "settingsRunbooksExampleShort" = "Erstelle einen Leitfaden, der dem ersten Offizier sagt, dass ich kurze Antworten mag.";
 "settingsRunbooksExampleSkill" = "Gib jedem Crewmitglied einen Skill, Release Notes in einfachen Worten zu schreiben.";
+"settingsRunbooksFileFailed" = "Die Datei ließ sich nicht lesen. Öffne den Ordner erneut und versuche es noch einmal.";
+"settingsRunbooksFilesClose" = "Dateien schließen";
+"settingsRunbooksFilesEmpty" = "Dieser Ordner ist leer.";
+"settingsRunbooksFilesOn" = "Dateien auf %1$@ · Nur lesen";
 "settingsRunbooksFolder" = "Dein Leitfäden-Ordner";
 "settingsRunbooksFolderHere" = "Hier liegen die Leitfäden, die dein erster Offizier für dich erstellt oder kopiert.";
 "settingsRunbooksFolderRemote" = "Dein Leitfäden-Ordner liegt auf %1$@. Öffne und lies die Leitfäden dort.";

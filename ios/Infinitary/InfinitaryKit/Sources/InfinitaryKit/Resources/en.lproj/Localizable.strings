@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Same version.";
 "settingsHomeFollowerWaiting" = "Has %1$@ and restarts on it once nobody uses it.";
 "settingsHomeFollowerWaitingHere" = "Has %1$@ and restarts on it once you leave it.";
+"settingsHomeLogin" = "Start your first mate when you sign in to %1$@.";
+"settingsHomeLoginLinux" = "To start before anyone signs in, enable linger for that Linux account.";
+"settingsHomeLoginMac" = "To start after a restart without anyone there, turn on automatic login on that Mac.";
 "settingsHomeUpdateCheckFailed" = "Updates could not be checked on %1$@.";
 "settingsHomeUpdateChecksLater" = "Checking from here works once %1$@ runs a newer Infinitary.";
 "settingsHomeUpdateFirstMate" = "First mate";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Copy %1$@ and make it always plan before building.";
 "settingsRunbooksExampleShort" = "Make a runbook that tells the first mate I prefer short answers.";
 "settingsRunbooksExampleSkill" = "Give every crewmate a skill for writing release notes in plain words.";
+"settingsRunbooksFileFailed" = "Could not read this file. Open the folder again and try again.";
+"settingsRunbooksFilesClose" = "Close files";
+"settingsRunbooksFilesEmpty" = "This folder is empty.";
+"settingsRunbooksFilesOn" = "Files on %1$@ · Read only";
 "settingsRunbooksFolder" = "Your runbooks folder";
 "settingsRunbooksFolderHere" = "Runbooks the first mate makes or copies for you live here.";
 "settingsRunbooksFolderRemote" = "Your runbooks folder is on %1$@. Open and view runbooks there.";

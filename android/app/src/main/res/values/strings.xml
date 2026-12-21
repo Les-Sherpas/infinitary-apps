@@ -6622,6 +6622,9 @@
     <string name="settingsHomeFollowerSame">Same version.</string>
     <string name="settingsHomeFollowerWaiting">Has %1$s and restarts on it once nobody uses it.</string>
     <string name="settingsHomeFollowerWaitingHere">Has %1$s and restarts on it once you leave it.</string>
+    <string name="settingsHomeLogin">Start your first mate when you sign in to %1$s.</string>
+    <string name="settingsHomeLoginLinux">To start before anyone signs in, enable linger for that Linux account.</string>
+    <string name="settingsHomeLoginMac">To start after a restart without anyone there, turn on automatic login on that Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Updates could not be checked on %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">Checking from here works once %1$s runs a newer Infinitary.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7639,6 +7642,10 @@
     <string name="settingsRunbooksExampleCopy">Copy %1$s and make it always plan before building.</string>
     <string name="settingsRunbooksExampleShort">Make a runbook that tells the first mate I prefer short answers.</string>
     <string name="settingsRunbooksExampleSkill">Give every crewmate a skill for writing release notes in plain words.</string>
+    <string name="settingsRunbooksFileFailed">Could not read this file. Open the folder again and try again.</string>
+    <string name="settingsRunbooksFilesClose">Close files</string>
+    <string name="settingsRunbooksFilesEmpty">This folder is empty.</string>
+    <string name="settingsRunbooksFilesOn">Files on %1$s · Read only</string>
     <string name="settingsRunbooksFolder">Your runbooks folder</string>
     <string name="settingsRunbooksFolderHere">Runbooks the first mate makes or copies for you live here.</string>
     <string name="settingsRunbooksFolderRemote">Your runbooks folder is on %1$s. Open and view runbooks there.</string>

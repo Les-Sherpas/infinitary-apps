@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "版本相同。";
 "settingsHomeFollowerWaiting" = "已有 %1$@，等没人使用时就会以它重新启动。";
 "settingsHomeFollowerWaitingHere" = "已有 %1$@，等你离开这台电脑时就会以它重新启动。";
+"settingsHomeLogin" = "登录 %1$@ 时启动你的大副。";
+"settingsHomeLoginLinux" = "若要在有人登录前启动，请为该 Linux 账户启用 linger。";
+"settingsHomeLoginMac" = "若要在这台 Mac 重新启动后无人操作时也能启动大副，请在该 Mac 上开启自动登录。";
 "settingsHomeUpdateCheckFailed" = "未能在 %1$@ 上检查更新。";
 "settingsHomeUpdateChecksLater" = "等 %1$@ 运行更新的 Infinitary 后，就能从这里检查。";
 "settingsHomeUpdateFirstMate" = "大副";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "复制%1$@，让它总是先规划再构建。";
 "settingsRunbooksExampleShort" = "做一本操作手册，告诉大副我喜欢简短的回答。";
 "settingsRunbooksExampleSkill" = "给每位船员一项用平实语言写发布说明的技能。";
+"settingsRunbooksFileFailed" = "无法读取此文件。请重新打开文件夹后再试。";
+"settingsRunbooksFilesClose" = "关闭文件";
+"settingsRunbooksFilesEmpty" = "此文件夹为空。";
+"settingsRunbooksFilesOn" = "%1$@ 上的文件 · 只读";
 "settingsRunbooksFolder" = "你的操作手册文件夹";
 "settingsRunbooksFolderHere" = "大副为你制作或复制的操作手册存放在这里。";
 "settingsRunbooksFolderRemote" = "你的操作手册文件夹在 %1$@ 上。请在那里打开和查看操作手册。";

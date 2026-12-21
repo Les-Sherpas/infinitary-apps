@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Ta sama wersja.";
 "settingsHomeFollowerWaiting" = "Ma wersję %1$@ i uruchomi się z nią ponownie, gdy nikt nie będzie go używać.";
 "settingsHomeFollowerWaitingHere" = "Ma wersję %1$@ i uruchomi się z nią ponownie, gdy przestaniesz go używać.";
+"settingsHomeLogin" = "Uruchamiaj pierwszego oficera przy logowaniu na komputerze %1$@.";
+"settingsHomeLoginLinux" = "Aby uruchamiał się przed zalogowaniem kogokolwiek, włącz linger dla tego konta w systemie Linux.";
+"settingsHomeLoginMac" = "Aby uruchamiał się bez twojej obecności po ponownym uruchomieniu Maca, włącz na nim automatyczne logowanie.";
 "settingsHomeUpdateCheckFailed" = "Nie udało się sprawdzić aktualizacji na komputerze %1$@.";
 "settingsHomeUpdateChecksLater" = "Sprawdzanie stąd zadziała, gdy na komputerze %1$@ będzie działać nowsze Infinitary.";
 "settingsHomeUpdateFirstMate" = "Pierwszy oficer";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Skopiuj procedurę %1$@ i spraw, żeby zawsze planowała przed budowaniem.";
 "settingsRunbooksExampleShort" = "Utwórz procedurę, która mówi pierwszemu oficerowi, że wolę krótkie odpowiedzi.";
 "settingsRunbooksExampleSkill" = "Daj każdemu członkowi załogi umiejętność pisania informacji o wydaniu prostymi słowami.";
+"settingsRunbooksFileFailed" = "Nie można odczytać tego pliku. Otwórz folder ponownie i spróbuj jeszcze raz.";
+"settingsRunbooksFilesClose" = "Zamknij pliki";
+"settingsRunbooksFilesEmpty" = "Ten folder jest pusty.";
+"settingsRunbooksFilesOn" = "Pliki na komputerze %1$@ · Tylko do odczytu";
 "settingsRunbooksFolder" = "Twój folder procedur";
 "settingsRunbooksFolderHere" = "Tu trafiają procedury, które pierwszy oficer tworzy lub kopiuje dla ciebie.";
 "settingsRunbooksFolderRemote" = "Twój folder procedur jest na komputerze %1$@. Tam otwieraj i przeglądaj procedury.";

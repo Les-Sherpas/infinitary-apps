@@ -6850,6 +6850,9 @@
     <string name="settingsHomeFollowerSame">Même version.</string>
     <string name="settingsHomeFollowerWaiting">A %1$s et redémarre dessus dès que personne ne l’utilise.</string>
     <string name="settingsHomeFollowerWaitingHere">A %1$s et redémarre dessus dès que vous le quittez.</string>
+    <string name="settingsHomeLogin">Démarrer votre second quand vous vous connectez à %1$s.</string>
+    <string name="settingsHomeLoginLinux">Pour qu’il démarre avant toute connexion, activez linger pour ce compte Linux.</string>
+    <string name="settingsHomeLoginMac">Pour qu’il démarre après un redémarrage sans personne sur place, activez l’ouverture de session automatique sur ce Mac.</string>
     <string name="settingsHomeUpdateCheckFailed">Impossible de rechercher les mises à jour sur %1$s.</string>
     <string name="settingsHomeUpdateChecksLater">La recherche depuis ici fonctionnera dès que %1$s exécutera un Infinitary plus récent.</string>
     <plurals name="settingsHomeUpdateConfirmFollowers">
@@ -7894,6 +7897,10 @@
     <string name="settingsRunbooksExampleCopy">Copie %1$s et fais en sorte qu’on planifie toujours avant de construire.</string>
     <string name="settingsRunbooksExampleShort">Crée une procédure qui dit au second que je préfère les réponses courtes.</string>
     <string name="settingsRunbooksExampleSkill">Donne à chaque équipier une compétence pour rédiger des notes de version en mots simples.</string>
+    <string name="settingsRunbooksFileFailed">Impossible de lire ce fichier. Rouvrez le dossier et réessayez.</string>
+    <string name="settingsRunbooksFilesClose">Fermer les fichiers</string>
+    <string name="settingsRunbooksFilesEmpty">Ce dossier est vide.</string>
+    <string name="settingsRunbooksFilesOn">Fichiers sur %1$s · Lecture seule</string>
     <string name="settingsRunbooksFolder">Votre dossier de procédures</string>
     <string name="settingsRunbooksFolderHere">Les procédures que le second crée ou copie pour vous se trouvent ici.</string>
     <string name="settingsRunbooksFolderRemote">Votre dossier de procédures est sur %1$s. Ouvrez et consultez les procédures là-bas.</string>

@@ -5707,6 +5707,9 @@
 "settingsHomeFollowerSame" = "Cùng phiên bản.";
 "settingsHomeFollowerWaiting" = "Đã có %1$@ và sẽ khởi động lại khi không còn ai sử dụng.";
 "settingsHomeFollowerWaitingHere" = "Đã có %1$@ và sẽ khởi động lại khi bạn rời khỏi máy này.";
+"settingsHomeLogin" = "Khởi chạy thuyền phó khi bạn đăng nhập vào %1$@.";
+"settingsHomeLoginLinux" = "Để chạy trước khi có người đăng nhập, hãy bật linger cho tài khoản Linux đó.";
+"settingsHomeLoginMac" = "Để tự chạy sau khi máy khởi động lại mà không có ai ở đó, hãy bật đăng nhập tự động trên máy Mac đó.";
 "settingsHomeUpdateCheckFailed" = "Không kiểm tra được bản cập nhật trên %1$@.";
 "settingsHomeUpdateChecksLater" = "Có thể kiểm tra từ đây khi %1$@ chạy Infinitary mới hơn.";
 "settingsHomeUpdateFirstMate" = "Thuyền phó";
@@ -6616,6 +6619,10 @@
 "settingsRunbooksExampleCopy" = "Sao chép %1$@ và chỉnh để luôn lập kế hoạch trước khi xây dựng.";
 "settingsRunbooksExampleShort" = "Tạo một quy trình báo với thuyền phó rằng tôi thích câu trả lời ngắn gọn.";
 "settingsRunbooksExampleSkill" = "Cấp cho mọi thủy thủ kỹ năng viết ghi chú phát hành bằng lời lẽ dễ hiểu.";
+"settingsRunbooksFileFailed" = "Không đọc được tệp này. Hãy mở lại thư mục rồi thử lại.";
+"settingsRunbooksFilesClose" = "Đóng tệp";
+"settingsRunbooksFilesEmpty" = "Thư mục này trống.";
+"settingsRunbooksFilesOn" = "Tệp trên %1$@ · Chỉ đọc";
 "settingsRunbooksFolder" = "Thư mục quy trình của bạn";
 "settingsRunbooksFolderHere" = "Các quy trình mà thuyền phó tạo hoặc sao chép cho bạn được lưu ở đây.";
 "settingsRunbooksFolderRemote" = "Thư mục quy trình của bạn nằm trên %1$@. Hãy mở và xem các quy trình tại đó.";
