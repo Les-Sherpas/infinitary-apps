@@ -481,7 +481,7 @@ export class Shell {
         dictationHandlers(
           mode.dictation,
           host?.voice,
-          host?.packaged ?? true,
+          host ?? { packaged: true },
           this.options.broadcast,
         ),
         channel,
