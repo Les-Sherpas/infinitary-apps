@@ -102,7 +102,9 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
  * and queued work with no blocked_by. Update shows the title that makes an unstarted task an
  * approved plan's piece: shown only its start fields, a first mate filed a new first piece beside
  * the plan's waiting build where, after update's help, it retitled that build. Shown its start
- * policy too, it queued the build with --start-now and no blocked_by, which is refused.
+ * policy too, it queued the build with --start-now and no blocked_by, which is refused. Emit
+ * shows the title, which only a reply alone leaves out, so a card's first call writes it as it did
+ * while the field was required.
  */
 // i18n-exempt: a description's opening words that find its rule, never shown to a person
 const TITLE_RULES: readonly SeatRule[] = [
@@ -120,7 +122,7 @@ export const SEAT_COMMANDS = [
   seatCommand(CARD_AXI_COMMAND, {
     emit: {
       tool: "emit_card",
-      shows: ["body", "id"],
+      shows: ["title", "body", "id"],
       showsWhenNeeded: [
         "reply",
         "answering",
