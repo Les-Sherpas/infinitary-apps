@@ -589,13 +589,13 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       direction: Type.Optional(
         Type.String({
-          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, and only from a direction heard from the captain that lets a kind of work merge on its own, when this task is that kind from the start, such as a fix for a broken main or a held batch, or a file split. Leave a kind only the finished change can show, such as tests only, to the merge offer. ${START_DIRECTION_HOLDS}`,
+          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the captain that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`,
         }),
       ),
       direction_item: Type.Optional(
         Type.String({
           maxLength: 20,
-          description: "With direction: the number of its item naming this task's kind, such as 1.",
+          description: "The number of direction's item naming this task's kind.",
         }),
       ),
       // What start_again and start_now do is said once, in the description above.
@@ -1053,8 +1053,6 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
   "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
   "Resolution is facts; HANDOFF governs authorization.",
   "A key read is an overview: long fields are named with their length, one field read away; card_words is the newest card's words, card its markup.",
-  "Identical card bodies appear once.",
-  "card alone reads one card.",
 ].join(" ");
 
 /**
