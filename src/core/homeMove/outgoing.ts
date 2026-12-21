@@ -1281,10 +1281,14 @@ export class OutgoingHomeMove {
       if (bundled)
         await git(project.path, ["bundle", "create", file, "--all"], { timeoutMs: 30 * 60_000 });
       if (bundled) await this.record.sendOrTake(running, path, file);
+      const format = bundled
+        ? undefined
+        : await git(project.path, ["rev-parse", "--show-object-format"]);
       projects.push({
         id: project.id,
         path: project.path,
         ...(bundled ? { bundle: path } : {}),
+        ...(format === "sha1" || format === "sha256" ? { objectFormat: format } : {}),
         remotes,
       });
     }

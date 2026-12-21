@@ -52,6 +52,7 @@ import type { SecretCustody } from "../secrets/custody";
 import { keepHalf, readStandbyLock } from "../standby/lock";
 import { makeLock } from "../standby/sealedSecrets";
 import { git, placeMovedPushes } from "../workspace/git";
+import { initRepository } from "../workspace/objectFormat";
 import {
   finishHandOver,
   HANDED_OVER_FILE,
@@ -1353,26 +1354,20 @@ export class IncomingHomeMove {
     if (project.bundle) {
       const bundle = join(files, ...project.bundle.split("/"));
       await git(dirname(to), ["clone", bundle, to], { timeoutMs: 30 * 60_000 });
-      // Every branch and tag as the old home kept it, not only the one checked out, and every
-      // ref the app keeps under its own names: a closed task's saved work is only there, so a
-      // task built on it could not start here without it.
-      await git(to, [
-        "fetch",
-        "--update-head-ok",
-        bundle,
-        "+refs/heads/*:refs/heads/*",
-        "+refs/tags/*:refs/tags/*",
-        "+refs/infinitary/*:refs/infinitary/*",
-        "+refs/fm3000/*:refs/fm3000/*", // Firstmate 3000's names, still read
-      ]);
-      await git(to, ["remote", "remove", "origin"]).catch(() => "");
+      // Remove the clone's synthetic origin before restoring refs/remotes/origin/*.
+      // Otherwise remote removal deletes the very tracking refs we just fetched.
+      await git(to, ["remote", "remove", "origin"]);
+      await git(to, ["fetch", "--update-head-ok", bundle, "+refs/*:refs/*"], {
+        timeoutMs: 30 * 60_000,
+      });
     } else if (fromRemotes && project.remotes[0] && (await cloned(project.remotes[0], to))) {
       // Taking over: cloned again from where it lives, with this computer's own sign-in.
     } else {
       if (fromRemotes && project.remotes.length)
         this.options.log(`could not clone ${project.path} again; it starts empty`);
       mkdirSync(to, { recursive: true });
-      if (project.remotes.length) await git(to, ["init"]);
+      if (project.objectFormat || project.remotes.length)
+        await initRepository(to, project.objectFormat, "project");
     }
     for (const remote of project.remotes)
       await git(to, ["remote", "add", remote.name, remote.url]).catch(() =>
@@ -1380,13 +1375,6 @@ export class IncomingHomeMove {
       );
     // Where each remote pushes, so a project set to push to a fork still does here.
     await placeMovedPushes(to, project.remotes);
-    // What the old home last fetched from each remote, so its branches compare as they did there.
-    if (project.bundle && project.remotes.length)
-      await git(to, [
-        "fetch",
-        join(files, ...project.bundle.split("/")),
-        "+refs/remotes/*:refs/remotes/*",
-      ]).catch(() => "");
     // A bundle carries each remote's HEAD as the commit it named, never as the branch:
     // name the branch again, as the old home had it, or the new home reads no default branch.
     if (project.bundle)
