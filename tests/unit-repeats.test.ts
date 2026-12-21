@@ -353,6 +353,7 @@ describe("the pull request's direct-reader round", () => {
     expect(selectLinuxReach([mac])).toEqual({
       run: [mac, "tests/mac-unit-gates.test.ts"],
       elsewhere: [],
+      windows: [],
     });
   });
 
@@ -383,7 +384,24 @@ describe("the pull request's direct-reader round", () => {
     expect(selectLinuxReach([["docs", "unread-page.md"].join("/")])).toEqual({
       run: [],
       elsewhere: [],
+      windows: [],
     });
+  });
+
+  // INF-16142's fix 3: bf9c0f3b05 changed the policy reader and broke
+  // readPolicy.registry.integration.test.ts, which only windows.yml's tests job runs, and
+  // its branch check passed with that file's Windows cases skipped on Linux.
+  it("names a reached Windows-only test for the branch check's Windows job, and still runs it here", () => {
+    const registry = "src/core/policy/readPolicy.registry.integration.test.ts";
+    const { run, windows } = selectLinuxReach(["src/core/policy/readPolicy.ts"]);
+    expect(windows).toContain(registry);
+    expect(run).toContain(registry);
+    expect(windows).not.toContain("src/core/policy/readPolicy.test.ts");
+  });
+
+  it("names a Windows-only test the change edits for the Windows job", () => {
+    const edited = "src/main/awakeHold.windows.integration.test.ts";
+    expect(selectLinuxReach([edited]).windows).toEqual([edited]);
   });
 
   it("runs once in the in-memory, integration and browser cohorts, with no retry and a report of what ran", () => {
