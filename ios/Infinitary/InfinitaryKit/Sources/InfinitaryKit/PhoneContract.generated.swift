@@ -42,6 +42,7 @@ public enum PhoneContract {
     public static let liveVoiceSources = "live-voice-sources"
     public static let callVoiceMoves = "call-voice-moves"
     public static let callVoiceHeldPresses = "call-voice-held-presses"
+    public static let callOutput = "call-output"
     public static let callLive = "inf:call:live"
     public static let callAudioInRate = 16000
     public static let callAudioOutRate = 24000
@@ -196,6 +197,7 @@ public enum PhoneRequest: String, Sendable {
     case callCard = "inf:call:card"
     case callEnd = "inf:call:end"
     case callMoved = "inf:call:moved"
+    case callOutput = "inf:call:output"
     case crewGrouping = "inf:settings:crew-grouping:get"
     case ownThemes = "inf:settings:own-themes:get"
     case sentPicture = "inf:pictures:sent"
@@ -215,7 +217,7 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .callOutput, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }
 }
 

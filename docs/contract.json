@@ -82719,6 +82719,45 @@
         ]
       }
     },
+    "inf:call:output": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "enum": [
+              "loudspeaker",
+              "earpiece",
+              "wired",
+              "bluetooth",
+              "other"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:call:moved": {
       "effect": "change",
       "reach": "views",

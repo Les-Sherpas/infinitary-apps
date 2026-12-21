@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.getinfinitary.kit.PhoneCall
 import com.getinfinitary.kit.PhoneCallAudio
+import com.getinfinitary.kit.PhoneCallOutput
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneRequest
@@ -192,7 +193,7 @@ class CallScreensTest : PhoneScreenFixture() {
 
     private object Silence : PhoneCallAudio {
         override suspend fun allowed() = true
-        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit) {}
+        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {}
         override fun play(pcm: ByteArray) {}
         override fun cut() {}
         override fun stop() {}

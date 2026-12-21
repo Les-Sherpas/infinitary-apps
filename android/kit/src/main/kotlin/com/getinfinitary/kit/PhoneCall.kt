@@ -121,6 +121,14 @@ object PhoneVoiceMoves {
         Regex("[\\p{L}\\p{N}]+").findAll(text.lowercase()).map { it.value }.toList()
 }
 
+/**
+ * Where the phone plays the first mate's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
+ * a device's name, which the home keeps in the call-start trace.
+ */
+enum class PhoneCallOutput(val wire: String) {
+    Loudspeaker("loudspeaker"), Earpiece("earpiece"), Wired("wired"), Bluetooth("bluetooth"), Other("other"),
+}
+
 /** The home's answer to a call's start. */
 data class PhoneCallStarted(val started: Boolean, val callId: String? = null, val reason: String? = null)
 
@@ -131,6 +139,8 @@ interface PhoneCallLink {
     suspend fun startCall(card: String?): PhoneCallStarted
     suspend fun sendSpeech(callId: String, pcm: ByteArray)
     suspend fun showOnCall(callId: String, card: String?)
+    /** Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing. */
+    suspend fun tellOutput(callId: String, output: PhoneCallOutput)
     /** What the phone's run of the voice's move came to (`inf:call:moved`). */
     suspend fun answerMove(callId: String, moveId: String, moved: PhoneVoiceMoved)
     suspend fun endCall(callId: String)
@@ -145,9 +155,9 @@ interface PhoneCallAudio {
     suspend fun allowed(): Boolean
     /**
      * `hear` gets 16 kHz mono samples in order on the session's thread; `lost` runs when the phone takes the sound away,
-     * as a phone call does.
+     * as a phone call does; `played` gets where the voice plays once the sound opens and again on each change.
      */
-    suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit)
+    suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit)
     fun play(pcm: ByteArray)
     fun cut()
     fun stop()
@@ -307,6 +317,8 @@ class PhoneCall internal constructor(
         val early = mutableListOf<ByteArray>()
         /** Pieces of speech sent that the home has not answered. */
         var unanswered = 0
+        /** Where the voice played as the home was last told. */
+        var output: PhoneCallOutput? = null
         /** The newest move's run: moves run one after another, in the order the voice made them. */
         var moving: Job? = null
     }
@@ -365,7 +377,7 @@ class PhoneCall internal constructor(
 
     private suspend fun openSound(call: Attempt, audio: PhoneCallAudio) {
         if (call.over || call.id == null) return
-        if (answered { audio.start({ hear(call, it) }, { lost(call) }) } == null) {
+        if (answered { audio.start({ hear(call, it) }, { lost(call) }, { played(call, it) }) } == null) {
             if (!call.over) endAndFinish(call, Problem.NotStarted)
             return
         }
@@ -462,6 +474,13 @@ class PhoneCall internal constructor(
 
     private fun lost(call: Attempt) { if (!call.over) endAndFinish(call, Problem.Dropped) }
 
+    private fun played(call: Attempt, output: PhoneCallOutput) {
+        val id = call.id
+        if (call.over || id == null || call.output == output) return
+        call.output = output
+        scope.launch { answered { link.tellOutput(id, output) } }
+    }
+
     private fun tellCard(call: Attempt) {
         val id = call.id ?: return
         val card = call.card
@@ -518,7 +537,11 @@ class PhoneCall internal constructor(
  * The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but one piece the
  * home is slow to answer, or a voice slow to open, is never a home that stopped answering.
  */
-internal class PhoneSessionCallLink(private val ask: suspend (PhoneRequest, List<JsonElement>, Boolean) -> JsonElement) : PhoneCallLink {
+internal class PhoneSessionCallLink(
+    private val ask: suspend (PhoneRequest, List<JsonElement>, Boolean) -> JsonElement,
+    /** The home's welcome lists `call-output`. */
+    private val takesOutput: () -> Boolean,
+) : PhoneCallLink {
     override suspend fun liveVoiceState(): String = ask(PhoneRequest.`liveVoice`, emptyList(), true)["state"].text ?: throw PhoneError.InvalidReply
     override suspend fun startCall(card: String?): PhoneCallStarted {
         val asked = if (card == null) PhoneJson.obj() else PhoneJson.obj("cardId" to JsonPrimitive(card))
@@ -530,6 +553,9 @@ internal class PhoneSessionCallLink(private val ask: suspend (PhoneRequest, List
     }
     override suspend fun showOnCall(callId: String, card: String?) {
         ask(PhoneRequest.`callCard`, listOf(JsonPrimitive(callId), card?.let(::JsonPrimitive) ?: JsonNull), true)
+    }
+    override suspend fun tellOutput(callId: String, output: PhoneCallOutput) {
+        if (takesOutput()) ask(PhoneRequest.`callOutput`, listOf(JsonPrimitive(callId), JsonPrimitive(output.wire)), true)
     }
     override suspend fun answerMove(callId: String, moveId: String, moved: PhoneVoiceMoved) {
         ask(PhoneRequest.`callMoved`, listOf(JsonPrimitive(callId), JsonPrimitive(moveId), moved.payload), true)

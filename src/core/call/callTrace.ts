@@ -1,6 +1,7 @@
 import { createWriteStream, type WriteStream } from "node:fs";
 import { mkdir, readdir, stat, unlink } from "node:fs/promises";
 import { join } from "node:path";
+import type { CallOutput } from "@shared/liveVoice";
 import { isAlphaVersion } from "@shared/semver";
 import { VOICE_INPUT_RATE } from "./voiceSession";
 
@@ -10,7 +11,9 @@ import { VOICE_INPUT_RATE } from "./voiceSession";
  * one JSON line per event in a file of its own under the logs folder on the
  * first mate's computer. It keeps how loud each piece of the person's audio
  * was, what the speech detector read, the provider's events by type and time,
- * how many words were heard and said, and how long the card note was. It never
+ * how many words were heard and said, how long the card note was, and where
+ * a phone played the voice (loudspeaker, earpiece, wired, Bluetooth or other,
+ * never a device's name). It never
  * keeps words or audio and is never sent anywhere; files go after
  * `TRACE_KEEP_MS`.
  */
@@ -55,6 +58,8 @@ export type CallTrace = {
   /** The first mate's computer told the window the call is live. */
   live(): void;
   card(note: { chars: number; sent: number }): void;
+  /** Where the phone that started the call plays the voice, as it said at the start and on each change. */
+  output(kind: CallOutput): void;
   /** A piece of the person's audio as it reached the first mate's computer. */
   piece(pcm: Buffer): void;
   /** The speech detector's highest score in the next piece it read. */
@@ -80,6 +85,7 @@ export const NO_TRACES: CallTraces = {
     voice() {},
     live() {},
     card() {},
+    output() {},
     piece() {},
     score() {},
     provider() {},
@@ -155,6 +161,7 @@ export function callTraces(dir: string, clock: () => number = Date.now): CallTra
       return {
         voice: (model) => write("voice", { provider: model.provider, model: model.id }),
         live: () => write("live"),
+        output: (kind) => write("output", { kind }),
         card: (note) =>
           write("card", { chars: note.chars, sent: note.sent, cut: note.sent < note.chars }),
         piece(pcm) {

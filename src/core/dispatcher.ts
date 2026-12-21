@@ -191,6 +191,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:audio",
   "inf:call:card",
   "inf:call:moved",
+  "inf:call:output",
   "inf:call:end",
 ]);
 
@@ -1006,6 +1007,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:audio": refuse(CALL_WINDOW_ONLY),
     "inf:call:card": refuse(CALL_WINDOW_ONLY),
     "inf:call:moved": refuse(CALL_WINDOW_ONLY),
+    "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
     ...localYesHandlers(services),
 
@@ -1649,6 +1651,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     if (channel === "inf:call:moved") {
       const [callId, moveId, moved] = parseInvokeRequest("inf:call:moved", rawArgs);
       services.calls.moved(callId, moveId, moved);
+      return { ok: true };
+    }
+    if (channel === "inf:call:output") {
+      const [callId, output] = parseInvokeRequest("inf:call:output", rawArgs);
+      services.calls.output(callId, output);
       return { ok: true };
     }
     if (channel === "inf:call:end") {
