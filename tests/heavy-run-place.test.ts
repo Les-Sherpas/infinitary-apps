@@ -470,35 +470,42 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     });
     expect(vitestRunNeeds(3)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 7168 },
+      needs: { processors: 2, memoryMib: 7424 },
     });
     expect(vitestRunNeeds(12)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 8704 },
+      needs: { processors: 2, memoryMib: 9472 },
     });
     expect(vitestRunNeeds(12, 1)).toEqual({
       workers: 1,
-      needs: { processors: 1, memoryMib: 7168 },
+      needs: { processors: 1, memoryMib: 7680 },
     });
     expect(vitestRunNeeds(12, 8)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 8704 },
+      needs: { processors: 2, memoryMib: 9472 },
     });
   });
 
   // INF-16170: pnpm test declared 1 GiB per worker and 1 GiB more, 3 GiB for two workers, while a run of
   // 33 files on two measured 7850 MiB as the line counts it, so the line admitted other runs beside it.
   describe("a local Vitest run's memory", () => {
-    // Peaks on the Mac mini as the line's end line named them: `node scripts/vitest-run.ts` over files drawn at
-    // random from the unit, integration and browser files, wrapped in a larger declaration (INF-16170), and
-    // INF-16166's run of 33 files it split.
+    // Peaks on the Mac mini as the line's end line named them for `node scripts/vitest-run.ts`: over files drawn at
+    // random from the unit, integration and browser files (INF-16170), over INF-15404's selections of its readers,
+    // and INF-16166's run of 33 files it split.
     const measured = [
+      { files: 1, workers: 1, peakMib: 4323 },
+      { files: 1, workers: 1, peakMib: 5110 },
       { files: 1, workers: 1, peakMib: 5317 },
       { files: 1, workers: 1, peakMib: 5487 },
+      { files: 7, workers: 2, peakMib: 7723 },
       { files: 8, workers: 2, peakMib: 6663 },
       { files: 32, workers: 2, peakMib: 7327 },
       { files: 32, workers: 2, peakMib: 9477 },
       { files: 33, workers: 2, peakMib: 7850 },
+      { files: 64, workers: 2, peakMib: 12593 },
+      { files: 100, workers: 2, peakMib: 10131 },
+      { files: 300, workers: 2, peakMib: 7153 },
+      { files: 323, workers: 2, peakMib: 12898 },
     ];
 
     it.each(measured)(
@@ -508,7 +515,8 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
         expect(needs.processors).toBe(workers);
         // The line reads memory every 2 seconds, so a reading may miss a short peak.
         expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.9);
-        expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.5);
+        // Runs of 64 to 323 files spread from 7 to 12.6 GiB by which files ran; the declaration follows the heavier.
+        expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.8);
       },
     );
 
