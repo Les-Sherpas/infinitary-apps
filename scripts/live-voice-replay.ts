@@ -719,6 +719,7 @@ async function holdCall(
         route: routeFor(voice, request),
         ...(request.press && routeFor(voice, request) === "press" ? { press: request.press } : {}),
         recalls: request.recalls,
+        saidAgain: request.saidAgain,
         spokenAt: 0,
         started: [],
         presses: [],

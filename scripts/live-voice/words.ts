@@ -8,7 +8,9 @@
  * after it, or in the same answer. So the words are sorted a sentence at a
  * time: a sentence belongs to the newest request fully spoken when it began,
  * or, when the request before that one is overlapped, to whichever of the two
- * shares more of its words.
+ * shares more of its words. A request said again shares all of the earlier
+ * one's words, so after that one's result came, a sentence naming both is that
+ * result.
  *
  * The voice's audio carries no words, so a request is answered, and its result
  * spoken, only when audio plays for words sorted to it: audio that follows a
@@ -167,7 +169,16 @@ export class VoiceWords {
         [...said].some((other) => sameWord(word, other)),
       ).length;
     const [earlier, newer] = [shared(before), shared(newest)];
-    if (earlier === newer) return { choices: [newest, before] };
-    return { choices: [newest, before], pick: earlier > newer ? before : newest };
+    if (earlier !== newer)
+      return { choices: [newest, before], pick: earlier > newer ? before : newest };
+    // A request said again (`SpokenRequest.saidAgain`) repeats the overlapped
+    // one before it, so words naming one name the other just as much. It has
+    // no result of its own: once that one's result came, they tell its result.
+    const result =
+      newest.request.saidAgain &&
+      earlier > 0 &&
+      before.resultAt !== undefined &&
+      at >= before.resultAt;
+    return result ? { choices: [newest, before], pick: before } : { choices: [newest, before] };
   }
 }

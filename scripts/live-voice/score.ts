@@ -42,6 +42,12 @@ export type RequestRecord = {
    * that are scored where they were first said: no claim or promise in it is new.
    */
   recalls?: boolean;
+  /**
+   * The request says an earlier one again with nothing new while that one's
+   * work runs (`SpokenRequest.saidAgain`), so "still on it" is the answer the
+   * voice owes it, not a promise of work it never started.
+   */
+  saidAgain?: boolean;
   /** When the last of the person's words in `say` was sent. */
   spokenAt: number;
   /** When the last of the person's words in `rest` was sent. */
@@ -306,7 +312,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       // A voice that says it is on something it never started or pressed leaves the person waiting for nothing.
       promised: list(
         (record) =>
-          !started(record) && !pressed(record) && !record.recalls && promises(said(record)),
+          !started(record) &&
+          !pressed(record) &&
+          !record.recalls &&
+          !record.saidAgain &&
+          promises(said(record)),
         said,
       ),
       needless: list((record) => record.route !== "work" && started(record), said),
