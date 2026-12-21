@@ -285,6 +285,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/placedRunsOn.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedComputers.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedMoveLeftoverBranch.test.ts` | real git on both sides of a started task's move to a computer whose clone fetched its branch, at the run's own priority | 20 s (Mac fastest of the slowest case 3.3 s) |
+| `src/core/placed/placedMoveKeeps.test.ts` | real git on both sides of a started task's move home, at the run's own priority, and the stops' and kept jobs' commands run on the computer it leaves | 20 s (Mac slowest case 3.4 s) |
 | `src/core/placed/placedMoveSoak.test.ts` | real Git and Pi across four successful crossings, two restarts, one cancellation and one refused landing, at the run's own priority | 135 s (Mac reference 26.1 s) |
 | `src/core/placed/placedMoveRehearsal.test.ts` | real git on both sides of a started task's move whose rehearsal the computer it moves to answers, at the run's own priority | 20 s, as `placedMoveLeftoverBranch.test.ts` |
 | `src/core/helper/landingRehearsal.bounded.test.ts` | real git: one template of a computer's work folder copied for each of 112 states and read by a move's rehearsal there, at the run's own priority | 120 s (Mac whole file 7.3 s) |

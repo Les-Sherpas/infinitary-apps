@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "Fuso horário";
 "settingsAutomationKeptCheck" = "Verificar";
 "settingsAutomationKeptCheckUnfinished" = "A verificação não terminou · %1$@";
-"settingsAutomationKeptDescription" = "Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.";
+"settingsAutomationKeptDescription" = "Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada ou foi para outro computador. Elas rodam no computador delas mesmo com o Infinitary fechado.";
 "settingsAutomationKeptForget" = "Esquecer (pode continuar rodando em %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · configurada por %3$@";
 "settingsAutomationKeptList" = "Rotinas que continuam rodando";

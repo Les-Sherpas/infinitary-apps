@@ -150,7 +150,7 @@
   "settingsAutomationInsertTimeZone": "時區",
   "settingsAutomationKeptCheck": "檢查",
   "settingsAutomationKeptCheckUnfinished": "檢查沒有完成 · {time}",
-  "settingsAutomationKeptDescription": "船員依你的要求設定、在任務關閉後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。",
+  "settingsAutomationKeptDescription": "船員依你的要求設定、在任務關閉或移到另一台電腦後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。",
   "settingsAutomationKeptForget": "忘記（它可能仍在 {computer} 上執行）",
   "settingsAutomationKeptFrom": "{computer} · {account} · 由 {key} 設定",
   "settingsAutomationKeptList": "持續執行的工作",

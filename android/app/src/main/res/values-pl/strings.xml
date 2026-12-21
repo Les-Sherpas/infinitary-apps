@@ -6117,7 +6117,7 @@
     <string name="settingsAutomationInsertTimeZone">Strefa czasowa</string>
     <string name="settingsAutomationKeptCheck">Sprawdź</string>
     <string name="settingsAutomationKeptCheckUnfinished">Sprawdzanie nie zostało ukończone · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.</string>
+    <string name="settingsAutomationKeptDescription">Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania lub przeniesieniu tego zadania na inny komputer. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.</string>
     <string name="settingsAutomationKeptForget">Zapomnij (może nadal działać na komputerze %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · skonfigurowano w zadaniu %3$s</string>
     <string name="settingsAutomationKeptList">Procesy, które nadal działają</string>

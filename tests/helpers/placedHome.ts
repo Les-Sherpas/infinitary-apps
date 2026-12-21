@@ -67,6 +67,8 @@ import { type AppDatabase, openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { InboxStore } from "../../src/core/storage/inboxStore";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { keptJobId, keptRunningAt } from "../../src/core/tasks/keptRunning";
+import { LeftoverPrograms } from "../../src/core/tasks/leftoverPrograms";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { TaskTimeline } from "../../src/core/tasks/taskTimeline";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
@@ -271,6 +273,14 @@ export function startPlacedHome(options: {
    * accounts as it last said them. Absent, no crewmate is served `generate_image`.
    */
   pictures?: boolean;
+  /**
+   * A closed task's leftovers are swept here as `createServices` composes
+   * it (docs/leftover-programs.md): the stops kept in its folder here run,
+   * and the jobs it left running on a computer it moved off are removed
+   * there through Kept running when its close removes them. Absent, a close
+   * sweeps nothing here.
+   */
+  leftovers?: boolean;
   log?: (line: string) => void;
 }): PlacedHome {
   const { now } = options;
@@ -552,7 +562,23 @@ export function startPlacedHome(options: {
         crew: (): CrewSupervisor => supervisor,
       })
     : undefined;
+  const keptRunning = keptRunningAt(
+    placed.keptJobs,
+    devices,
+    { list: () => options.pairing().list() },
+    () => "MacBook Pro",
+  );
+  const leftovers = options.leftovers
+    ? new LeftoverPrograms({
+        crewmatesDir: paths.crewmatesDir,
+        keptJobs: placed.keptJobs,
+        removeKept: (job, say) => keptRunning.remove(keptJobId(job), { say }),
+        tasks,
+        ...(options.log ? { log: options.log } : {}),
+      })
+    : undefined;
   const supervisor = new CrewSupervisor({
+    ...(leftovers ? { leftovers } : {}),
     ...(options.scheduleRequestLimit ? { scheduleRequestLimit: options.scheduleRequestLimit } : {}),
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
     summaryPoint: () => settings.getSummaryPoint(),
@@ -719,6 +745,9 @@ export function startPlacedHome(options: {
     letGo: (taskId, now) =>
       now ? supervisor.placedLetGo(taskId, undefined, now) : supervisor.placedLetGo(taskId),
     awayCopyKept: (taskId) => supervisor.moves.tellAwayCopies(taskId),
+    leftComputer: (taskId, deviceId, report, order) =>
+      supervisor.moves.tellLeftComputer(taskId, deviceId, report, order),
+    ...(leftovers ? { decideKept: (taskId: string) => leftovers.decideKept(taskId) } : {}),
     workHome: () => supervisor.placedWorkHome(),
     letGoUpdate: (deviceId) =>
       supervisor.updates.letGoReturned(deviceId, saveThereFor(devices, deviceId)),

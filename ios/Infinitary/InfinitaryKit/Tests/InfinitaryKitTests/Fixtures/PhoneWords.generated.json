@@ -4069,7 +4069,7 @@
   {"said":{"m":"settingsAutomationInsertTimeZone"},"words":"Time zone"},
   {"said":{"m":"settingsAutomationKeptCheck"},"words":"Check"},
   {"said":{"m":"settingsAutomationKeptCheckUnfinished","a":{"time":"‹time›"}},"words":"The check did not finish · ‹time›"},
-  {"said":{"m":"settingsAutomationKeptDescription"},"words":"Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed."},
+  {"said":{"m":"settingsAutomationKeptDescription"},"words":"Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed."},
   {"said":{"m":"settingsAutomationKeptForget","a":{"computer":"‹computer›"}},"words":"Forget (it may still run on ‹computer›)"},
   {"said":{"m":"settingsAutomationKeptFrom","a":{"account":"‹account›","computer":"‹computer›","key":"‹key›"}},"words":"‹computer› · ‹account› · set up by ‹key›"},
   {"said":{"m":"settingsAutomationKeptList"},"words":"Kept running jobs"},

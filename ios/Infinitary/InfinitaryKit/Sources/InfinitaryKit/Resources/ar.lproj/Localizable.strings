@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "المنطقة الزمنية";
 "settingsAutomationKeptCheck" = "تحقّق";
 "settingsAutomationKeptCheckUnfinished" = "لم يكتمل الفحص · %1$@";
-"settingsAutomationKeptDescription" = "مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.";
+"settingsAutomationKeptDescription" = "مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها أو نقلها إلى حاسوب آخر. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.";
 "settingsAutomationKeptForget" = "نسيان (قد يبقى قيد التشغيل على %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · أعدّتها %3$@";
 "settingsAutomationKeptList" = "مهام مجدولة مستمرة في العمل";

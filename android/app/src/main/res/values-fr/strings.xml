@@ -5908,7 +5908,7 @@
     <string name="settingsAutomationInsertTimeZone">Fuseau horaire</string>
     <string name="settingsAutomationKeptCheck">Vérifier</string>
     <string name="settingsAutomationKeptCheckUnfinished">La vérification n’a pas abouti · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.</string>
+    <string name="settingsAutomationKeptDescription">Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche ou son passage sur un autre ordinateur. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.</string>
     <string name="settingsAutomationKeptForget">Oublier (il peut encore tourner sur %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · mise en place par %3$s</string>
     <string name="settingsAutomationKeptList">Programmes toujours en marche</string>

@@ -662,7 +662,7 @@ export class CrewSupervisor {
         ...(machines?.retireMoved
           ? {
               retireThere: (deviceId: string, taskId: string) =>
-                machines.retireMoved?.(deviceId, taskId) ?? Promise.resolve(),
+                machines.retireMoved?.(deviceId, taskId, this.now()) ?? Promise.resolve(),
             }
           : {}),
         moving: (taskId) => this.moves.isMoving(taskId),

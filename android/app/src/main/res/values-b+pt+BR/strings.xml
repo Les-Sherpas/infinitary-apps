@@ -5908,7 +5908,7 @@
     <string name="settingsAutomationInsertTimeZone">Fuso horário</string>
     <string name="settingsAutomationKeptCheck">Verificar</string>
     <string name="settingsAutomationKeptCheckUnfinished">A verificação não terminou · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.</string>
+    <string name="settingsAutomationKeptDescription">Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada ou foi para outro computador. Elas rodam no computador delas mesmo com o Infinitary fechado.</string>
     <string name="settingsAutomationKeptForget">Esquecer (pode continuar rodando em %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · configurada por %3$s</string>
     <string name="settingsAutomationKeptList">Rotinas que continuam rodando</string>

@@ -5699,7 +5699,7 @@
     <string name="settingsAutomationInsertTimeZone">Zeitzone</string>
     <string name="settingsAutomationKeptCheck">Prüfen</string>
     <string name="settingsAutomationKeptCheckUnfinished">Die Prüfung wurde nicht fertig · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.</string>
+    <string name="settingsAutomationKeptDescription">Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die weiterlaufen, wenn ihre Aufgabe endet oder auf einen anderen Computer wechselt. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.</string>
     <string name="settingsAutomationKeptForget">Vergessen (läuft auf %1$s eventuell weiter)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · eingerichtet von %3$s</string>
     <string name="settingsAutomationKeptList">Weiterlaufende Jobs</string>

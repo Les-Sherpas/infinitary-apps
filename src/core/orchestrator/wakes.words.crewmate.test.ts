@@ -306,6 +306,88 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there, if any, stays there. It held nothing that never merged beyond what your working copy started from. Keep working without restarting; this notice changes nothing else.",
     },
   ],
+  // INF-15290: a started task moved off a computer that runs work, and the close there ran its stops.
+  "left-computer-leftovers": [
+    {
+      name: "a stop ran and the job the captain asked to keep stayed running",
+      wake: {
+        facts: {
+          kind: "left-computer-leftovers",
+          computer: "Mac mini",
+          leftovers: {
+            stops: [{ label: "the dev server", outcome: "ran" }],
+            programs: [],
+            holders: "checked",
+            kept: [
+              {
+                id: "s2",
+                label: "the nightly backup",
+                check: "launchctl print gui/501/com.example.nightly-backup",
+                remove: "launchctl bootout gui/501/com.example.nightly-backup",
+                folder:
+                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s2",
+                account: "builder",
+              },
+            ],
+          },
+        },
+      },
+      words:
+        'Your task no longer runs on Mac mini, and the app closed its conversation there: job "the nightly backup" keeps running; stop "the dev server" ran. Nothing that stopped there starts again for you: if your work still needs it, such as a server, start it where your task runs now and register its stop there. The job the captain asked you to keep keeps running on Mac mini and is listed under Kept running, so do not set it up again; your task\'s close decides it as it decides any job you keep. Keep working without restarting; this notice changes nothing else.',
+    },
+    {
+      name: "a stop failed and a program survived the end request and the kill",
+      wake: {
+        facts: {
+          kind: "left-computer-leftovers",
+          computer: "Mac mini",
+          leftovers: {
+            stops: [{ label: "the preview server", outcome: "failed", exitCode: 1 }],
+            programs: [{ pid: 48211, name: "node", outcome: "survived" }],
+            holders: "checked",
+          },
+        },
+      },
+      words:
+        'Your task no longer runs on Mac mini, and the app closed its conversation there: stop "the preview server" failed (exit 1); node (48211) is still running. What did not stop may still run on Mac mini, and no cleanup look there will find it, since the task\'s folder there goes: name it in your report so the captain can stop it. Keep working without restarting; this notice changes nothing else.',
+    },
+    {
+      name: "two kept jobs and nothing else",
+      wake: {
+        facts: {
+          kind: "left-computer-leftovers",
+          computer: "Mac mini",
+          leftovers: {
+            stops: [],
+            programs: [],
+            holders: "checked",
+            kept: [
+              {
+                id: "s1",
+                label: "the nightly backup",
+                check: "launchctl print gui/501/com.example.nightly-backup",
+                remove: "launchctl bootout gui/501/com.example.nightly-backup",
+                folder:
+                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s1",
+                account: "builder",
+              },
+              {
+                id: "s3",
+                label: "the status page",
+                check: "curl -fsS http://127.0.0.1:8080/health",
+                remove: "launchctl bootout gui/501/com.example.status-page",
+                folder:
+                  "/Users/builder/Library/Application Support/infinitary/work/kept/479823ee-s3",
+                account: "builder",
+              },
+            ],
+          },
+        },
+      },
+      words:
+        'Your task no longer runs on Mac mini, and the app closed its conversation there: job "the nightly backup" keeps running; job "the status page" keeps running. The jobs the captain asked you to keep keep running on Mac mini and are listed under Kept running, so do not set them up again; your task\'s close decides them as it decides any job you keep. Keep working without restarting; this notice changes nothing else.',
+    },
+  ],
   // INF-13042: the first mate arriving on the computer whose work service ran the task.
   "work-handed-over": [
     {

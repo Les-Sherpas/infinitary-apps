@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "Zona horaria";
 "settingsAutomationKeptCheck" = "Comprobar";
 "settingsAutomationKeptCheckUnfinished" = "La comprobación no terminó · %1$@";
-"settingsAutomationKeptDescription" = "Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de cerrarse su tarea. Se ejecutan en su computadora aunque Infinitary esté cerrado.";
+"settingsAutomationKeptDescription" = "Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cierre o pase a otra computadora. Se ejecutan en su computadora aunque Infinitary esté cerrado.";
 "settingsAutomationKeptForget" = "Olvidar (puede seguir ejecutándose en %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · configurado por %3$@";
 "settingsAutomationKeptList" = "Trabajos que siguen en marcha";

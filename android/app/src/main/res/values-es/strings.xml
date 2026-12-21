@@ -5908,7 +5908,7 @@
     <string name="settingsAutomationInsertTimeZone">Zona horaria</string>
     <string name="settingsAutomationKeptCheck">Comprobar</string>
     <string name="settingsAutomationKeptCheckUnfinished">La comprobación no terminó · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de cerrarse su tarea. Se ejecutan en su computadora aunque Infinitary esté cerrado.</string>
+    <string name="settingsAutomationKeptDescription">Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cierre o pase a otra computadora. Se ejecutan en su computadora aunque Infinitary esté cerrado.</string>
     <string name="settingsAutomationKeptForget">Olvidar (puede seguir ejecutándose en %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · configurado por %3$s</string>
     <string name="settingsAutomationKeptList">Trabajos que siguen en marcha</string>

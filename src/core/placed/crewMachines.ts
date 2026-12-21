@@ -1,5 +1,6 @@
 import type { CutOffClass } from "@shared/authFailure";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import type { BrowserRuleValues } from "@shared/managedPolicy";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
@@ -200,6 +201,19 @@ export type PlacedHost = {
    * of reach"): the task's crewmate is told where, once.
    */
   awayCopyKept?(taskId: string): void;
+  /**
+   * The close of a still-open task's conversation on a computer it left
+   * did something there - ran its stops, ended programs, kept a job
+   * running (`PlacedCloses.closeThere`): its crewmate is told what, once
+   * per close order.
+   */
+  leftComputer?(taskId: string, deviceId: string, report: LeftoversReport, order: string): void;
+  /**
+   * Decides the jobs a closed task left running on computers it moved off
+   * (`LeftoverPrograms.decideKept`), once a close order there answered after
+   * the task closed recorded them.
+   */
+  decideKept?(taskId: string): unknown;
   /**
    * A closed task's work there is saved home and its working copy there is
    * gone (`PlacedCopies.retire`): a task waiting to branch from it can start.
@@ -478,8 +492,8 @@ export type CrewMachines = {
   ): Promise<LandingCheck> | undefined;
   /** Removes the copy a move off that computer left there while it was out of reach (`PlacedCopies.removeAwayCopy`). */
   removeAwayCopy?(machine: string, taskId: string): Promise<void>;
-  /** Removes a working copy a move left there (`PlacedCopies.retireMoved`). */
-  retireMoved?(machine: string, taskId: string): Promise<void>;
+  /** Removes a working copy a move left there (`PlacedCopies.retireMoved`); `stay` names the move on each try. */
+  retireMoved?(machine: string, taskId: string, stay: number): Promise<void>;
   /**
    * A moved task's conversation starts over where it runs now: what this Mac
    * kept of an earlier conversation on a computer that runs work - the newest

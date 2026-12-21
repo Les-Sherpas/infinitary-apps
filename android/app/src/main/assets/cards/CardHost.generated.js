@@ -141114,35 +141114,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationKeptDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.`;
+        return `مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها أو نقلها إلى حاسوب آخر. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.`;
       case "de":
-        return `Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.`;
+        return `Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die weiterlaufen, wenn ihre Aufgabe endet oder auf einen anderen Computer wechselt. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.`;
       case "es":
-        return `Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de cerrarse su tarea. Se ejecutan en su computadora aunque Infinitary esté cerrado.`;
+        return `Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cierre o pase a otra computadora. Se ejecutan en su computadora aunque Infinitary esté cerrado.`;
       case "fr":
-        return `Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.`;
+        return `Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche ou son passage sur un autre ordinateur. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.`;
       case "ja":
-        return `あなたの依頼で乗組員が設定し、タスクが閉じたあとも動き続けるジョブです。Infinitary を閉じていても、そのコンピューター上で動きます。`;
+        return `あなたの依頼で乗組員が設定し、タスクが閉じたあとや別のコンピューターへ移ったあとも動き続けるジョブです。Infinitary を閉じていても、そのコンピューター上で動きます。`;
       case "ko":
-        return `요청에 따라 선원이 설정했고, 작업이 닫힌 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.`;
+        return `요청에 따라 선원이 설정했고, 작업이 닫히거나 다른 컴퓨터로 옮겨진 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.`;
       case "pl":
-        return `Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.`;
+        return `Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania lub przeniesieniu tego zadania na inny komputer. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.`;
       case "pt-BR":
-        return `Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.`;
+        return `Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada ou foi para outro computador. Elas rodam no computador delas mesmo com o Infinitary fechado.`;
       case "ru":
-        return `Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.`;
+        return `Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи или её переноса на другой компьютер. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.`;
       case "vi":
-        return `Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.`;
+        return `Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại hoặc chuyển sang máy tính khác. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.`;
       case "zh-Hans":
-        return `船员按你的要求设置、在任务关闭后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。`;
+        return `船员按你的要求设置、在任务关闭或移到另一台电脑后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。`;
       case "zh-Hant":
-        return `船員依你的要求設定、在任務關閉後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。`;
+        return `船員依你的要求設定、在任務關閉或移到另一台電腦後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。`;
       case "en-XA":
-        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Îñƒîñîţáŕý îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð öŕ ɱöṽéð ţö áñöţĥéŕ çöɱþûţéŕ. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Îñƒîñîţáŕý îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.‬`;
+        return `‮Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.‬`;
     }
-    return `Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.`;
+    return `Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.`;
   }
   function settingsAutomationKeptForget(input2) {
     const computer = input2.computer;
@@ -294387,7 +294387,11 @@ ${startersHtml()}`;
      * (`leftBehindSchema`), so the computer's list says when it is cleared.
      */
     keptInFile: literal(true).optional(),
-    /** The keeps a merged or answered close left running, which the home records (`KeptJobs`). */
+    /**
+     * The keeps a close left running, which the home records (`KeptJobs`):
+     * a merged or answered close's, or a still-open task's, as after a move
+     * off that computer.
+     */
     kept: array(taskKeepSchema.omit({ cwd: true, at: true })).optional(),
     /** How each keep's remove went at a discard, cancel or failure close, after the stops. */
     removed: array(stopOutcomeSchema).optional(),
@@ -294401,7 +294405,8 @@ ${startersHtml()}`;
       startedAt: number().int().nonnegative().optional(),
       /**
        * What the close does with the task's keeps (`kept-jobs.md`): a merged or
-       * answered close keeps them running, any other runs their removes.
+       * answered close, or one of a task still open, as after a move off that
+       * computer, keeps them running; any other runs their removes.
        * Absent, as from a home without the change, they are removed.
        */
       keeps: _enum(["keep", "remove"]).optional()

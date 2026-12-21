@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "Strefa czasowa";
 "settingsAutomationKeptCheck" = "Sprawdź";
 "settingsAutomationKeptCheckUnfinished" = "Sprawdzanie nie zostało ukończone · %1$@";
-"settingsAutomationKeptDescription" = "Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.";
+"settingsAutomationKeptDescription" = "Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania lub przeniesieniu tego zadania na inny komputer. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.";
 "settingsAutomationKeptForget" = "Zapomnij (może nadal działać na komputerze %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · skonfigurowano w zadaniu %3$@";
 "settingsAutomationKeptList" = "Procesy, które nadal działają";

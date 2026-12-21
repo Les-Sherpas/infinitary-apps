@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "시간대";
 "settingsAutomationKeptCheck" = "확인";
 "settingsAutomationKeptCheckUnfinished" = "확인이 끝나지 않았어요 · %1$@";
-"settingsAutomationKeptDescription" = "요청에 따라 선원이 설정했고, 작업이 닫힌 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.";
+"settingsAutomationKeptDescription" = "요청에 따라 선원이 설정했고, 작업이 닫히거나 다른 컴퓨터로 옮겨진 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.";
 "settingsAutomationKeptForget" = "잊기 (%1$@에서 계속 실행 중일 수 있음)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · %3$@에서 설정";
 "settingsAutomationKeptList" = "계속 실행 중인 백그라운드 작업";

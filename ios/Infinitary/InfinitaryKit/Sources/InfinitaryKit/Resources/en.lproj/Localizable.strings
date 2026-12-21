@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "Time zone";
 "settingsAutomationKeptCheck" = "Check";
 "settingsAutomationKeptCheckUnfinished" = "The check did not finish · %1$@";
-"settingsAutomationKeptDescription" = "Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.";
+"settingsAutomationKeptDescription" = "Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.";
 "settingsAutomationKeptForget" = "Forget (it may still run on %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · set up by %3$@";
 "settingsAutomationKeptList" = "Kept running jobs";

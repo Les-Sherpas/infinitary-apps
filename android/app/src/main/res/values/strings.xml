@@ -5699,7 +5699,7 @@
     <string name="settingsAutomationInsertTimeZone">Time zone</string>
     <string name="settingsAutomationKeptCheck">Check</string>
     <string name="settingsAutomationKeptCheckUnfinished">The check did not finish · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.</string>
+    <string name="settingsAutomationKeptDescription">Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.</string>
     <string name="settingsAutomationKeptForget">Forget (it may still run on %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · set up by %3$s</string>
     <string name="settingsAutomationKeptList">Kept running jobs</string>

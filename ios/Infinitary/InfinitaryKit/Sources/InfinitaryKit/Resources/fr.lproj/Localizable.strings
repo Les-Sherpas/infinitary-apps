@@ -4860,7 +4860,7 @@
 "settingsAutomationInsertTimeZone" = "Fuseau horaire";
 "settingsAutomationKeptCheck" = "Vérifier";
 "settingsAutomationKeptCheckUnfinished" = "La vérification n’a pas abouti · %1$@";
-"settingsAutomationKeptDescription" = "Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.";
+"settingsAutomationKeptDescription" = "Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche ou son passage sur un autre ordinateur. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.";
 "settingsAutomationKeptForget" = "Oublier (il peut encore tourner sur %1$@)";
 "settingsAutomationKeptFrom" = "%2$@ · %1$@ · mise en place par %3$@";
 "settingsAutomationKeptList" = "Programmes toujours en marche";

@@ -5490,7 +5490,7 @@
     <string name="settingsAutomationInsertTimeZone">时区</string>
     <string name="settingsAutomationKeptCheck">检查</string>
     <string name="settingsAutomationKeptCheckUnfinished">检查没有完成 · %1$s</string>
-    <string name="settingsAutomationKeptDescription">船员按你的要求设置、在任务关闭后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。</string>
+    <string name="settingsAutomationKeptDescription">船员按你的要求设置、在任务关闭或移到另一台电脑后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。</string>
     <string name="settingsAutomationKeptForget">忘记（它可能仍在 %1$s 上运行）</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · 由 %3$s 设置</string>
     <string name="settingsAutomationKeptList">持续运行的作业</string>

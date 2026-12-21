@@ -5490,7 +5490,7 @@
     <string name="settingsAutomationInsertTimeZone">Múi giờ</string>
     <string name="settingsAutomationKeptCheck">Kiểm tra</string>
     <string name="settingsAutomationKeptCheckUnfinished">Kiểm tra chưa hoàn tất · %1$s</string>
-    <string name="settingsAutomationKeptDescription">Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.</string>
+    <string name="settingsAutomationKeptDescription">Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại hoặc chuyển sang máy tính khác. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.</string>
     <string name="settingsAutomationKeptForget">Quên (công việc vẫn có thể đang chạy trên %1$s)</string>
     <string name="settingsAutomationKeptFrom">%2$s · %1$s · do %3$s thiết lập</string>
     <string name="settingsAutomationKeptList">Các công việc vẫn đang chạy</string>

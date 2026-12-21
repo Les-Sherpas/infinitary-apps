@@ -4,6 +4,7 @@ import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import { englishOf, said, saidLine } from "@shared/i18n/said";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
 import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -32,7 +33,7 @@ import type { DependencyInstall } from "../workspace/workspaceService";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { ModelWaitError } from "./moveErrors";
-import { tellAwayCopies, tellHandedOver } from "./moveTellings";
+import { tellAwayCopies, tellHandedOver, tellLeftComputer } from "./moveTellings";
 import { SourceConfirmations } from "./sourceConfirmations";
 import { whoAsked } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
@@ -469,6 +470,10 @@ export class ComputerMoves {
 
   tellAwayCopies(taskId: string): void {
     tellAwayCopies(this.options, this, taskId);
+  }
+
+  tellLeftComputer(taskId: string, deviceId: string, report: LeftoversReport, order: string): void {
+    tellLeftComputer(this.options, this, taskId, deviceId, report, order);
   }
 
   /**
@@ -1024,7 +1029,7 @@ export class ComputerMoves {
             { keepBranch: move.from !== RUNS_ON_THIS_MAC },
           );
       } else {
-        await this.options.machines?.retireMoved?.(move.to, taskId);
+        await this.options.machines?.retireMoved?.(move.to, taskId, move.at);
       }
       if (this.sameMove(taskId, move)) this.options.tasks.placement.setComputerMove(taskId, null);
     } catch (caught) {
@@ -1075,7 +1080,7 @@ export class ComputerMoves {
       } else {
         if (!this.options.machines?.retireMoved)
           throw new Error(`${this.computerName(move.from)} cannot remove it`);
-        await this.options.machines.retireMoved(move.from, taskId);
+        await this.options.machines.retireMoved(move.from, taskId, move.at);
       }
       if (this.sameMove(taskId, move))
         this.options.tasks.placement.setComputerMove(taskId, null, {
