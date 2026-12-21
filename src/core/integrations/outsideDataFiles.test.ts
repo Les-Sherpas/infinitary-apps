@@ -4,7 +4,7 @@ import { fencedAnswer } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { encodeClaudeProjectDir, locateClaudeTranscript } from "../claude/claudeTranscript";
+import { encodeClaudeProjectDir, locateClaudeTranscriptAsync } from "../claude/claudeTranscript";
 import { ClaudeFiles, rewrite } from "./outsideDataFiles";
 
 const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
@@ -80,7 +80,7 @@ describe("the Claude client's files of a session", () => {
         const found = listed.filesOf(id);
         expect(found.sort(), `layout ${layout}, ${id}`).toEqual(placed.get(id)?.sort());
         for (const configDir of folders) {
-          const searched = locateClaudeTranscript({ configDir, cwd, sessionId: id });
+          const searched = await locateClaudeTranscriptAsync({ configDir, cwd, sessionId: id });
           if (searched) expect(found, `layout ${layout}, ${id}`).toContain(searched);
         }
       }
