@@ -408,8 +408,15 @@ export function StackedCard({
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
+  const [discardOffer, askDiscard] = useState<string | null>(null);
+  const offer = JSON.stringify([card.id, card.lifecycleId, card.offerId, card.currentUpdateId]);
+  const discard =
+    active && discardOffer === offer ? card.actions.find((a) => a.confirmDiscard) : undefined;
+  useLayoutEffect(() => {
+    if (!discard && discardOffer !== null) askDiscard(null);
+  }, [discard, discardOffer]);
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
-  const lift = useFooterLift(bodyElement, reply !== undefined && !choicesIn && !bare);
+  const lift = useFooterLift(bodyElement, reply !== undefined && !choicesIn && !bare && !discard);
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
@@ -551,12 +558,18 @@ export function StackedCard({
                 }
                 // A press that closed an open note's editor only queued it (INF-3786).
                 if (pressQueuedNote()) return;
+                if (action.confirmDiscard) {
+                  askDiscard(offer);
+                  return;
+                }
                 // What pressed it rides the click, read now (./pressInput).
                 const input = pressInputOf(event.nativeEvent, event.currentTarget);
                 void onAction(action.id, "chrome", undefined, collect, card, input);
               }}
             >
-              {wordedCardText(action.label, card.body)}
+              {action.confirmDiscard
+                ? m.cardMergeDiscard()
+                : wordedCardText(action.label, card.body)}
               <LinkButtonVotes cardId={card.id} actionId={action.id} />
             </Button>
           );
@@ -621,10 +634,54 @@ export function StackedCard({
         .map((group) => drawGroup(group, 0, groups))}
     </span>
   ) : undefined;
+  // Neither confirmation button is a numbered choice: repeating a shortcut cannot send it.
+  const question = discard ? (
+    <>
+      <span
+        role="status"
+        style={{
+          fontSize: "var(--text-sm)",
+          color: "var(--fg-2)",
+          marginInlineEnd: "auto",
+          alignSelf: "center",
+        }}
+      >
+        {m.cardMergeDiscardConfirm()}
+      </span>
+      <div style={FOOTER_GROUP_ROW}>
+        <Button key="cancel-discard" variant="secondary" autoFocus onClick={() => askDiscard(null)}>
+          {m.recordDropCancel()}
+        </Button>
+        <Button
+          variant="danger"
+          disabled={Boolean(pending)}
+          off={offWords !== null || filesFirst}
+          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }}
+          onClick={(event) => {
+            askDiscard(null);
+            if (pressQueuedNote()) return;
+            void onAction(
+              discard.id,
+              "chrome",
+              undefined,
+              collect,
+              card,
+              pressInputOf(event.nativeEvent, event.currentTarget),
+            );
+          }}
+        >
+          {m.cardMergeDiscard()}
+        </Button>
+      </div>
+    </>
+  ) : undefined;
   const footer =
     card.actions.length > 0 || chat || noteDone || notesFirst ? (
       <>
-        {foot?.words && (
+        {!discard && foot?.words && (
           <span
             {...{ [MERGE_CLOSES_MARK]: "" }}
             style={{
@@ -644,7 +701,7 @@ export function StackedCard({
             {queuedNotesWords(noteCount)}
           </span>
         )}
-        {!lift && queueNode}
+        {!discard && !lift && queueNode}
         {filesFirst && (card.actions.length > 0 || noteDone) && (
           <span
             data-card-files-first=""
@@ -673,9 +730,10 @@ export function StackedCard({
             {carriedLine}
           </span>
         )}
-        {(groups.length > 0 ? groups : [{ key: "choices", actions: [] }])
-          .filter((group) => !(lift && group.key === "quiet"))
-          .map(drawGroup)}
+        {question ??
+          (groups.length > 0 ? groups : [{ key: "choices", actions: [] }])
+            .filter((group) => !(lift && group.key === "quiet"))
+            .map(drawGroup)}
       </>
     ) : undefined;
   return (

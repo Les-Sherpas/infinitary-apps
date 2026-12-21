@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "59de266b96e346e0"
+    "ca9b40f4c0f82ef9"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -307,7 +307,8 @@ Ein PDF, eine Aufnahme, ein Bild oder ein Ton hat außerdem **Ansehen**, das die
 Eine Datei in der Änderung stammt aus der angebotenen Version, und die Zeile sagt, wenn eine Datei aus einer früheren Version erstellt wurde.
 
 **Die Schaltflächen.**
-**Pull Request zusammenführen** führt ihn zusammen, **Sorgfältig prüfen** bittet zuerst um ein unabhängiges Review, und **Verwerfen** gibt die Arbeit auf.
+**Pull Request zusammenführen** führt ihn zusammen, **Sorgfältig prüfen** bittet zuerst um ein unabhängiges Review, und **Verwerfen** bittet um Bestätigung, bevor die Aufgabe ohne Zusammenführen endet.
+Deine Arbeit bleibt gespeichert.
 **Sorgfältig prüfen** erscheint auch in einem Projekt, das von selbst zusammenführt, wenn das Crewmitglied dir diese Zusammenführung nach einer deiner Vorgaben überlässt.
 Wenn der Host des Projekts noch das Review einer Person braucht, heißt die Schaltfläche **Zusammenführen, sobald genehmigt**: Dein Klick bleibt bestehen, die Aufgabe wartet auf die genannten Reviewer, und die Änderung wird zusammengeführt, sobald sie zustimmen. Wenn GitHub deiner Anmeldung erlaubt, ohne das Review zusammenzuführen, bleibt die Schaltfläche **Pull Request zusammenführen**, die Zeile **Genehmigung** sagt, dass deine Anmeldung ohne sie zusammenführen darf, und dein Klick führt sofort zusammen.
 Wenn das Zusammenführen in einem Projekt ein Review braucht, öffnet sich sein Pull Request als Entwurf, und die Schaltfläche lautet **Zum Review senden**: Dein Klick markiert ihn als bereit für die Reviewer, die die Karte nennt, oder die Karte sagt, wer zustimmen darf, wenn der Host niemanden fragt, und die Änderung wird zusammengeführt, sobald sie genehmigt ist.

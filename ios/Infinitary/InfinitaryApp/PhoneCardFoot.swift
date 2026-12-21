@@ -67,7 +67,7 @@ extension PhoneCardPane {
                 secretFields(ask).modifier(PhoneFaceOnly(angle: turnAngle))
             }
             if pick == nil { PhoneCarryLine(carry: carry).modifier(PhoneFaceOnly(angle: turnAngle)) }
-            if pick == nil { choiceRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
+            if pick == nil { choiceRow(back: false).modifier(PhoneFaceOnly(angle: turnAngle)) }
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -85,7 +85,18 @@ extension PhoneCardPane {
         return armed.card == card.id && armed.action == action["id"].text
     }
 
-    @ViewBuilder var choiceRow: some View {
+    @ViewBuilder func choiceRow(back: Bool) -> some View {
+        if shown, back == showsBack, !card.isPast, discardOffer == PhoneSwipeCardVersion(card), let discard = card.actions.first(where: { $0["confirmDiscard"].flag }) {
+            DiscardQuestion(enabled: !host.changing && session.canChange && footReady && !carry.holds) { confirm in
+                discardOffer = nil
+                if confirm { sendChoice(discard) }
+            }
+        } else {
+            ordinaryChoices
+        }
+    }
+
+    @ViewBuilder var ordinaryChoices: some View {
             // INF-2794: every live note's one button, Done or Got it, where a decision's default sits.
             if card.actions.isEmpty, !card.isPast, let noteDone = card.noteDone {
                 PhoneChoiceRow {
@@ -350,5 +361,28 @@ extension PhoneCardPane {
     }
     func onMac(_ action: PhoneJSON) -> Bool {
         PhoneSwipeDecision.onMac(action, on: card)
+    }
+}
+
+private struct DiscardQuestion: View {
+    let enabled: Bool
+    let answer: (Bool) -> Void
+    @FocusState private var cancelling: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            Text(PhoneMessages.cardMergeDiscardConfirm()).foregroundStyle(PhoneTheme.secondary)
+            PhoneChoiceRow {
+                Button(PhoneMessages.recordDropCancel()) { answer(false) }
+                    .buttonStyle(PhoneChoiceStyle(.secondary))
+                    .focusable().focused($cancelling)
+                    .accessibilityIdentifier("card-discard-cancel")
+                Button(PhoneMessages.cardMergeDiscard()) { answer(true) }
+                    .buttonStyle(PhoneChoiceStyle(.danger))
+                    .disabled(!enabled)
+                    .onKeyPress(.return) { .handled }
+                    .accessibilityIdentifier("card-discard-confirm")
+            }
+        }.onAppear { cancelling = true }
     }
 }

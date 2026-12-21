@@ -1119,6 +1119,8 @@
         <item quantity="one">%1$s Stimme über den Link</item>
         <item quantity="other">%1$s Stimmen über den Link</item>
     </plurals>
+    <string name="cardMergeDiscard">Verwerfen</string>
+    <string name="cardMergeDiscardConfirm">Die Aufgabe endet ohne Zusammenführen, aber deine Arbeit bleibt gespeichert.</string>
     <string name="cardModelAndEffort">%2$s · Denkaufwand: %1$s</string>
     <string name="cardModelCreditsMove">Deinen ersten Offizier bis dahin zu %1$s wechseln?</string>
     <string name="cardModelCreditsOthers">Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.</string>

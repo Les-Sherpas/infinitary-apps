@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "88d0bc7b75c516d4"
+    "ca2df79640bb1c66"
 title: Aufgaben und Crewmitglieder
 description: Was eine Aufgabe ist, wie sie vom Backlog bis zu „Fertig“ wandert, wo du sie verfolgst und wie du das Crewmitglied lenkst, das sie bearbeitet.
 ---
@@ -311,7 +311,8 @@ Infinitary fügt einer zusammengeführten Änderung keine Worte hinzu, die ein I
 Die meisten Aufgaben schließen sich von selbst:
 
 - Das Zusammenführen ihrer Änderung schließt die Aufgabe.
-- **Verwerfen** auf ihrer Karte zum Zusammenführen gibt die Arbeit auf.
+- **Verwerfen** auf ihrer Karte zum Zusammenführen bittet um Bestätigung, bevor die Aufgabe ohne Zusammenführen endet.
+  Deine Arbeit bleibt gespeichert.
   Um die gespeicherte Arbeit wiederherzustellen, öffne das Aufgabenprotokoll und wähle **Erneut starten**. Eine neue Aufgabe setzt die Arbeit ab der gespeicherten Version fort.
 - **Fertig** auf einer Notiz, die deine Frage beantwortet, schließt sie als beantwortet.
 

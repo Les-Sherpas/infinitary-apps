@@ -383,6 +383,8 @@
     "plural": "count",
     "other": "リンクからの投票 {count}票"
   },
+  "cardMergeDiscard": "破棄",
+  "cardMergeDiscardConfirm": "マージせずにタスクを終了しますが、作業内容は保存されます。",
   "cardModelAndEffort": "{model} · 推論：{level}",
   "cardModelCreditsMove": "それまで一等航海士を {model} に移動しますか？",
   "cardModelCreditsOthers": "ほかのモデルにはまだ利用枠があり、メッセージは保存されています。",

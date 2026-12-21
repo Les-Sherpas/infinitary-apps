@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "59de266b96e346e0"
+    "ca9b40f4c0f82ef9"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -307,7 +307,8 @@ Un PDF, un enregistrement, une image ou un son a aussi **Voir**, qui l’ouvre d
 Un fichier de la modification vient de la version proposée, et la ligne indique quand un fichier a été créé à partir d’une version précédente.
 
 **Les boutons.**
-**Fusionner la demande de tirage** la fusionne, **Revoir minutieusement** demande d’abord une revue indépendante, et **Abandonner** écarte le travail.
+**Fusionner la demande de tirage** la fusionne, **Revoir minutieusement** demande d’abord une revue indépendante, et **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
+Votre travail reste enregistré.
 **Revoir minutieusement** apparaît aussi sur un projet qui fusionne de lui-même quand l’équipier, suivant l’une de vos consignes, vous laisse cette fusion.
 Quand l’hébergeur du projet attend encore la revue d’une personne, le bouton indique **Fusionner une fois approuvée** : votre clic est conservé, la tâche attend les relecteurs qu’il nomme, et la modification est fusionnée dès qu’ils l’approuvent. Si GitHub laisse votre connexion fusionner sans la revue, le bouton reste **Fusionner la demande de tirage**, la ligne **Approbation** indique que votre connexion peut fusionner sans elle, et votre clic fusionne aussitôt.
 Quand les fusions d’un projet demandent une revue, sa demande de tirage s’ouvre en brouillon, et le bouton indique **Envoyer en revue** : votre clic la marque comme prête pour les personnes que la carte nomme, ou la carte indique qui peut l’approuver quand l’hébergeur ne sollicite personne, et la modification est fusionnée une fois approuvée.

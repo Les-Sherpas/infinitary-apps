@@ -281,6 +281,8 @@ A throw alone never presses a danger choice, one that must happen on the compute
 Before the card's body draws, a throw toward its choices or a note's one button resists with still loading in the pill, as their taps wait ("Home").
 The card that comes up is the one drawn underneath when the throw began, and a card arriving while the menu is open waits behind it.
 A thrown choice or a menu row waits 4 seconds with an Undo capsule in the count's place (the undo mark, the choice and a draining ring), which Undo or Ctrl+Z takes back; leaving the app, the next throw, a button's tap or turning the switch off sends it at once, and a changed or closed card or losing reach drops it unsent, the card coming back with a line saying why.
+The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
+Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 The card follows the finger in a right-to-left language: it moves by its physical offset, a throw to the right is toward the main choice only where the main choice sits on the right, and the bookmark and menu are placed by the screen's left and right, unlike the iPhone, whose card moves the other way there (INF-10796).
 A drag that starts inside Android's edge Back gesture strip on either side stays the system's (`WindowInsets.systemGestures`), so a throw never takes Back.
 With animations removed in the system's settings the card stays put and darkens while a chip names the choice or the reason, and each change is a cut.

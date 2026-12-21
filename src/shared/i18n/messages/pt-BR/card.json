@@ -433,6 +433,8 @@
     "many": "{count} de votos pelo link",
     "other": "{count} votos pelo link"
   },
+  "cardMergeDiscard": "Descartar",
+  "cardMergeDiscardConfirm": "A tarefa termina sem mesclar as alterações, mas seu trabalho fica salvo.",
   "cardModelAndEffort": "{model} · Raciocínio: {level}",
   "cardModelCreditsMove": "Mudar seu imediato para {model} até lá?",
   "cardModelCreditsOthers": "Os outros modelos ainda têm franquia, e suas mensagens ficam guardadas.",

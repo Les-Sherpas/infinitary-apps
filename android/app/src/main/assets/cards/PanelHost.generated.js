@@ -36035,6 +36035,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} votes from the link`;
     }
   }
+  function cardMergeDiscard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاهل`;
+      case "de":
+        return `Verwerfen`;
+      case "es":
+        return `Descartar`;
+      case "fr":
+        return `Abandonner`;
+      case "ja":
+        return `破棄`;
+      case "ko":
+        return `폐기`;
+      case "pl":
+        return `Odrzuć`;
+      case "pt-BR":
+        return `Descartar`;
+      case "ru":
+        return `Отбросить`;
+      case "vi":
+        return `Hủy bỏ`;
+      case "zh-Hans":
+        return `丢弃`;
+      case "zh-Hant":
+        return `捨棄`;
+      case "en-XA":
+        return `[Ðîšçáŕð ~~~]`;
+      case "ar-XB":
+        return `‮Discard‬`;
+    }
+    return `Discard`;
+  }
+  function cardMergeDiscardConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنتهي المهمة من دون دمج، لكن عملك سيبقى محفوظًا.`;
+      case "de":
+        return `Die Aufgabe endet ohne Zusammenführen, aber deine Arbeit bleibt gespeichert.`;
+      case "es":
+        return `La tarea termina sin fusionar los cambios, pero tu trabajo queda guardado.`;
+      case "fr":
+        return `La tâche se termine sans fusion, mais votre travail reste enregistré.`;
+      case "ja":
+        return `マージせずにタスクを終了しますが、作業内容は保存されます。`;
+      case "ko":
+        return `병합하지 않고 작업을 종료하지만 작업 내용은 저장됩니다.`;
+      case "pl":
+        return `Zadanie zakończy się bez scalania, ale Twoja praca pozostanie zapisana.`;
+      case "pt-BR":
+        return `A tarefa termina sem mesclar as alterações, mas seu trabalho fica salvo.`;
+      case "ru":
+        return `Задача завершится без слияния, но ваша работа сохранится.`;
+      case "vi":
+        return `Tác vụ kết thúc mà không gộp, nhưng công việc của bạn vẫn được lưu.`;
+      case "zh-Hans":
+        return `任务将结束，不会合并，但工作成果会保留。`;
+      case "zh-Hant":
+        return `任務將結束，不會合併，但工作成果會保留。`;
+      case "en-XA":
+        return `[Ţĥîš éñðš ţĥé ţášķ ŵîţĥöûţ ɱéŕĝîñĝ, ƀûţ ķééþš ýöûŕ ŵöŕķ šáṽéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This ends the task without merging, but keeps your work saved.‬`;
+    }
+    return `This ends the task without merging, but keeps your work saved.`;
+  }
   function cardModelAndEffort(input2) {
     const level = input2.level;
     const model = input2.model;
@@ -263670,6 +263736,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLinkRefusedDismiss,
     cardLinkVoteCount,
     cardLinkVotesFromLink,
+    cardMergeDiscard,
+    cardMergeDiscardConfirm,
     cardModelAndEffort,
     cardModelCreditsMove,
     cardModelCreditsOthers,
@@ -270777,6 +270845,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLinkRefusedDismiss": [],
     "cardLinkVoteCount": ["count"],
     "cardLinkVotesFromLink": ["count"],
+    "cardMergeDiscard": [],
+    "cardMergeDiscardConfirm": [],
     "cardModelAndEffort": ["level", "model"],
     "cardModelCreditsMove": ["model"],
     "cardModelCreditsOthers": [],
@@ -280561,6 +280631,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * card it words; no agent declares it, and a body's script cannot press it.
      */
     care: rigorSchema.optional(),
+    /** Only the host marks its merge card’s Discard for inline confirmation. */
+    confirmDiscard: literal(true).optional(),
     /**
      * The soft hold the captain's click passes at the card's version before
      * its merge runs (INF-1137 friction 6, docs/delivery-rigor.md "Its

@@ -31,7 +31,7 @@ source:
   "#a-step-that-waits-on-work":
     "0b054ac81962355a"
   "#closing-a-task":
-    "88d0bc7b75c516d4"
+    "ca2df79640bb1c66"
 title: Tarefas e tripulantes
 description: O que é uma tarefa, como ela vai do backlog até concluída, onde acompanhá-la e como orientar o tripulante que a faz.
 ---
@@ -311,7 +311,8 @@ O Infinitary não adiciona a uma mudança mesclada palavras que fechem uma issue
 A maioria das tarefas se fecha sozinha:
 
 - Mesclar a mudança dela fecha a tarefa.
-- **Descartar** no cartão de mesclagem dela abandona o trabalho.
+- **Descartar** no cartão de mesclagem dela pede confirmação antes de encerrar a tarefa sem mesclar as alterações.
+  Seu trabalho fica salvo.
   Para recuperar o trabalho salvo, abra o registro da tarefa e escolha **Iniciar de novo**. Uma nova tarefa continua a partir da versão salva.
 - **Concluído** em uma nota que responde à sua pergunta fecha a tarefa como respondida.
 

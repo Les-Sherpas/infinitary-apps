@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "In meiner Antwort verwenden";
 "cardLinkRefused" = "Infinitary hat diese Adresse nicht geöffnet";
 "cardLinkRefusedDismiss" = "Ausblenden";
+"cardMergeDiscard" = "Verwerfen";
+"cardMergeDiscardConfirm" = "Die Aufgabe endet ohne Zusammenführen, aber deine Arbeit bleibt gespeichert.";
 "cardModelAndEffort" = "%2$@ · Denkaufwand: %1$@";
 "cardModelCreditsMove" = "Deinen ersten Offizier bis dahin zu %1$@ wechseln?";
 "cardModelCreditsOthers" = "Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.";

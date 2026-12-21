@@ -278,7 +278,8 @@ Infinitary adds no closing words to a merged change, so an issue closes through 
 Most tasks close by themselves:
 
 - Merging its change closes the task.
-- **Discard** on its merge card drops the work.
+- **Discard** on its merge card asks for confirmation before ending the task without merging.
+  Your work stays saved.
   To restore saved work, open the task’s record and choose **Start again**. A new task continues from the saved version.
 - **Done** on a note that answers your question closes it as answered.
 

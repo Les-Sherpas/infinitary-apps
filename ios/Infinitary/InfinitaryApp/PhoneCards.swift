@@ -876,6 +876,7 @@ struct PhoneCardPane: View {
     @State var retry = 0
     /// INF-1524: the choice pressed and still on its way, which shows its pending mark.
     @State var pending: String?
+    @State var discardOffer: PhoneSwipeCardVersion?
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
     @State var look = PhonePhotoLook()
@@ -1157,6 +1158,8 @@ struct PhoneCardPane: View {
         .onDisappear { CardSound.shared.stop(card: card.id) }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
+        .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil }
+        .onChange(of: showsBack) { _, _ in discardOffer = nil }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
         .onChange(of: card.isPast || session.threads[card.id] != nil, initial: true) { _, read in
             if read && readCount == nil { readCount = messages.count }
@@ -1481,7 +1484,7 @@ struct PhoneCardPane: View {
             if let problem { Text(problem).foregroundStyle(PhoneTheme.warning) }
             if takesReply { replyField(.back) }
             PhoneCarryLine(carry: carry)
-            choiceRow
+            choiceRow(back: true)
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)

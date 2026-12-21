@@ -1175,6 +1175,8 @@
         <item quantity="many">%1$s de votes depuis le lien</item>
         <item quantity="other">%1$s votes depuis le lien</item>
     </plurals>
+    <string name="cardMergeDiscard">Abandonner</string>
+    <string name="cardMergeDiscardConfirm">La tâche se termine sans fusion, mais votre travail reste enregistré.</string>
     <string name="cardModelAndEffort">%2$s · Raisonnement : %1$s</string>
     <string name="cardModelCreditsMove">Passer votre second à %1$s d’ici là ?</string>
     <string name="cardModelCreditsOthers">Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.</string>

@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Usar na minha resposta";
 "cardLinkRefused" = "O Infinitary não abriu este endereço";
 "cardLinkRefusedDismiss" = "Dispensar";
+"cardMergeDiscard" = "Descartar";
+"cardMergeDiscardConfirm" = "A tarefa termina sem mesclar as alterações, mas seu trabalho fica salvo.";
 "cardModelAndEffort" = "%2$@ · Raciocínio: %1$@";
 "cardModelCreditsMove" = "Mudar seu imediato para %1$@ até lá?";
 "cardModelCreditsOthers" = "Os outros modelos ainda têm franquia, e suas mensagens ficam guardadas.";

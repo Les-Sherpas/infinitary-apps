@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "내 답장에 사용";
 "cardLinkRefused" = "Infinitary가 이 주소를 열지 않았어요";
 "cardLinkRefusedDismiss" = "닫기";
+"cardMergeDiscard" = "폐기";
+"cardMergeDiscardConfirm" = "병합하지 않고 작업을 종료하지만 작업 내용은 저장됩니다.";
 "cardModelAndEffort" = "%2$@ · 추론: %1$@";
 "cardModelCreditsMove" = "그때까지 일등항해사를 %1$@(으)로 옮길까요?";
 "cardModelCreditsOthers" = "다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.";

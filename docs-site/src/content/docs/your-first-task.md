@@ -65,7 +65,8 @@ Read the card, then choose:
   For a project kept only on the computer where your first mate lives, the button reads **Merge the branch**.
 - **Review carefully**, on a pull request, asks for an independent review first.
   A new merge card comes back once the review passes.
-- **Discard** drops the work.
+- **Discard** asks for confirmation before ending the task without merging.
+  Your work stays saved.
 
 If the checks are still running, the button reads **Merge when checks pass**.
 Click it, and Infinitary merges as soon as they pass.

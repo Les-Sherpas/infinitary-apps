@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "Добавить в мой ответ";
 "cardLinkRefused" = "Infinitary не открыл этот адрес";
 "cardLinkRefusedDismiss" = "Закрыть";
+"cardMergeDiscard" = "Отбросить";
+"cardMergeDiscardConfirm" = "Задача завершится без слияния, но ваша работа сохранится.";
 "cardModelAndEffort" = "%2$@ · Рассуждение: %1$@";
 "cardModelCreditsMove" = "Перевести вашего старпома на модель %1$@ до тех пор?";
 "cardModelCreditsOthers" = "У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.";

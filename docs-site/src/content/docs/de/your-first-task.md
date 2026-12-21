@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "4535876858be7b50"
+    "a002dae10d49ad94"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -82,7 +82,8 @@ Lies die Karte und wähl dann:
   Bei einem Projekt, das nur auf dem Computer liegt, auf dem dein erster Offizier lebt, heißt die Schaltfläche **Branch zusammenführen**.
 - **Sorgfältig prüfen**, bei einem Pull Request, bittet zuerst um ein unabhängiges Review.
   Sobald das Review bestanden ist, kommt eine neue Karte zum Zusammenführen.
-- **Verwerfen** gibt die Arbeit auf.
+- **Verwerfen** bittet um Bestätigung, bevor die Aufgabe ohne Zusammenführen endet.
+  Deine Arbeit bleibt gespeichert.
 
 Wenn die Überprüfungen noch laufen, heißt die Schaltfläche **Zusammenführen, sobald die Überprüfungen erfolgreich sind**.
 Klick darauf, und Infinitary führt zusammen, sobald sie erfolgreich sind.

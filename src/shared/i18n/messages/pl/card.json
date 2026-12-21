@@ -458,6 +458,8 @@
     "many": "{count} głosów z linku",
     "other": "{count} głosu z linku"
   },
+  "cardMergeDiscard": "Odrzuć",
+  "cardMergeDiscardConfirm": "Zadanie zakończy się bez scalania, ale Twoja praca pozostanie zapisana.",
   "cardModelAndEffort": "{model} · Rozumowanie: {level}",
   "cardModelCreditsMove": "Przenieść do tego czasu twojego pierwszego oficera na model {model}?",
   "cardModelCreditsOthers": "Pozostałe modele tego konta nadal mają limit, a twoje wiadomości są zachowane.",

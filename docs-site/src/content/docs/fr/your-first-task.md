@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "4535876858be7b50"
+    "a002dae10d49ad94"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -82,7 +82,8 @@ Lisez la carte, puis choisissez :
   Pour un projet conservé uniquement sur l’ordinateur où vit votre second, le bouton indique **Fusionner la branche**.
 - **Revoir minutieusement**, sur une demande de tirage, demande d’abord une revue indépendante.
   Une nouvelle carte de fusion revient une fois la revue réussie.
-- **Abandonner** écarte le travail.
+- **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
+  Votre travail reste enregistré.
 
 Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**.
 Cliquez dessus, et Infinitary fusionne dès qu’elles réussissent.

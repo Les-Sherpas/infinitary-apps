@@ -1063,6 +1063,8 @@
     <plurals name="cardLinkVotesFromLink">
         <item quantity="other">%1$s phiếu từ liên kết</item>
     </plurals>
+    <string name="cardMergeDiscard">Hủy bỏ</string>
+    <string name="cardMergeDiscardConfirm">Tác vụ kết thúc mà không gộp, nhưng công việc của bạn vẫn được lưu.</string>
     <string name="cardModelAndEffort">%2$s · Suy luận: %1$s</string>
     <string name="cardModelCreditsMove">Chuyển thuyền phó của bạn sang %1$s cho đến lúc đó?</string>
     <string name="cardModelCreditsOthers">Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.</string>

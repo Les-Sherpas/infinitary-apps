@@ -892,6 +892,8 @@
 "cardLinkNoteUse" = "用在我的回覆裡";
 "cardLinkRefused" = "Infinitary 沒有開啟此位址";
 "cardLinkRefusedDismiss" = "關閉";
+"cardMergeDiscard" = "捨棄";
+"cardMergeDiscardConfirm" = "任務將結束，不會合併，但工作成果會保留。";
 "cardModelAndEffort" = "%2$@ · 推理：%1$@";
 "cardModelCreditsMove" = "在那之前把你的大副改用 %1$@ 嗎？";
 "cardModelCreditsOthers" = "它的其他模型仍有額度，你的訊息也已儲存。";

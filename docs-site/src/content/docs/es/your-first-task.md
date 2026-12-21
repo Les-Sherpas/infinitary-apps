@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "4535876858be7b50"
+    "a002dae10d49ad94"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -82,7 +82,8 @@ Lee la tarjeta y luego elige:
   Para un proyecto que se guarda solo en la computadora donde vive tu primer oficial, el botón dice **Fusionar la rama**.
 - **Revisar con cuidado**, en una solicitud de incorporación de cambios, pide primero una revisión independiente.
   Cuando la revisión se supera, vuelve una nueva tarjeta de fusión.
-- **Descartar** abandona el trabajo.
+- **Descartar** pide confirmación antes de terminar la tarea sin fusionar los cambios.
+  Tu trabajo queda guardado.
 
 Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando se superen las comprobaciones**.
 Haz clic en él, e Infinitary fusiona en cuanto se superen.

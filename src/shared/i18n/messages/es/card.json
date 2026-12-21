@@ -433,6 +433,8 @@
     "many": "{count} de votos desde el enlace",
     "other": "{count} votos desde el enlace"
   },
+  "cardMergeDiscard": "Descartar",
+  "cardMergeDiscardConfirm": "La tarea termina sin fusionar los cambios, pero tu trabajo queda guardado.",
   "cardModelAndEffort": "{model} · Razonamiento: {level}",
   "cardModelCreditsMove": "¿Pasar a tu primer oficial a {model} hasta entonces?",
   "cardModelCreditsOthers": "Sus otros modelos aún tienen asignación, y tus mensajes se guardan.",

@@ -1063,6 +1063,8 @@
     <plurals name="cardLinkVotesFromLink">
         <item quantity="other">링크에서 온 투표 %1$s개</item>
     </plurals>
+    <string name="cardMergeDiscard">폐기</string>
+    <string name="cardMergeDiscardConfirm">병합하지 않고 작업을 종료하지만 작업 내용은 저장됩니다.</string>
     <string name="cardModelAndEffort">%2$s · 추론: %1$s</string>
     <string name="cardModelCreditsMove">그때까지 일등항해사를 %1$s(으)로 옮길까요?</string>
     <string name="cardModelCreditsOthers">다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.</string>

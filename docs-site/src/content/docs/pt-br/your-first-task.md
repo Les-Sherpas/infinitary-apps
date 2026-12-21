@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "4535876858be7b50"
+    "a002dae10d49ad94"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -82,7 +82,8 @@ Leia o cartão e escolha:
   Em um projeto guardado só no computador onde seu imediato mora, o botão diz **Mesclar o branch**.
 - **Revisar com cuidado**, em uma solicitação de pull, pede antes uma revisão independente.
   Um novo cartão de mesclagem volta quando a revisão é aprovada.
-- **Descartar** abandona o trabalho.
+- **Descartar** pede confirmação antes de encerrar a tarefa sem mesclar as alterações.
+  Seu trabalho fica salvo.
 
 Se as verificações ainda estiverem em execução, o botão diz **Mesclar quando as verificações passarem**.
 Clique nele, e o Infinitary mescla assim que elas passarem.
