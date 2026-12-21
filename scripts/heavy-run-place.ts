@@ -449,10 +449,36 @@ export async function takeHeavyRunPlace(
           : HEAVY_RUN_NEEDS[kind]);
     // A payload its line started with no hold, as a listed command, keeps a place beside
     // itself rather than start itself again.
-    if (options.rerun && !env[OWN_HOLD_ENV])
+    if (options.rerun && !env[OWN_HOLD_ENV]) {
+      if (!options.env && process.execve) await waitLean(command, kind, needs, options.rerun);
       process.exit(await runAsHold(command, kind, needs, options.rerun, env, log));
+    }
     return takeLine(command, kind, needs, env, log);
   }
   log(heavyRunWords.noLine);
   return { close() {} };
+}
+
+const WAIT_AS_HOLD = "--wait-as-hold";
+
+/**
+ * Replaces this process, keeping its process number, with a bare Node running only `runAsHold`, so a
+ * run waiting in line holds none of the memory its sizing took: a test selection, or a Vitest runner and
+ * its esbuild service (INF-16298 measured 1.4 to 1.7 GB and 1 to 2.8 GB held while waiting). Each child process
+ * this one started ends with the pipes it reads, which close on exec. Windows has no `process.execve`,
+ * so a run there still waits in the process that sized it.
+ */
+async function waitLean(command: string, kind: HeavyRunKind, needs: HeavyRunNeeds, payload: string[]) {
+  // Output to a pipe is asynchronous on macOS; what is not yet written would be lost with the process image.
+  for (const stream of [process.stdout, process.stderr])
+    await new Promise<void>((done) => stream.write("", () => done()));
+  const self = fileURLToPath(import.meta.url);
+  const args = [WAIT_AS_HOLD, command, kind, `${needs.processors}`, `${needs.memoryMib}`, ...payload];
+  process.execve?.(process.execPath, [process.execPath, self, ...args], process.env as Record<string, string>);
+}
+
+if (process.argv[2] === WAIT_AS_HOLD && process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [command, kind, processors, memoryMib, ...payload] = process.argv.slice(3) as [string, HeavyRunKind, string, string];
+  const needs = { processors: Number(processors), memoryMib: Number(memoryMib) };
+  process.exit(await runAsHold(command, kind, needs, payload, process.env, (line) => console.error(line)));
 }

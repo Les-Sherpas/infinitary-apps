@@ -407,6 +407,35 @@ function checkChangedRepo() {
 // ask the load line themselves within 4 processors, Vitest runs within 2 (INF-10863,
 // captain choice `vitest-two`), ride an outer hold without asking,
 // and leave CI, BORROWED_PLACE and no-line shells unchanged.
+/** Whether the process `pid` is now the bare waiter `takeHeavyRunPlace` becomes, and whether an esbuild service runs under it. */
+function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
+  const rows = execFileSync("ps", ["-axo", "pid=,ppid=,command="], { encoding: "utf8" })
+    .split("\n")
+    .map((row) => row.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/))
+    .filter((row) => row !== null)
+    .map(([, id, parent, command]) => ({
+      id: Number(id),
+      parent: Number(parent),
+      command: command as string,
+    }));
+  const tree = new Set([pid]);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const row of rows)
+      if (tree.has(row.parent) && !tree.has(row.id)) {
+        tree.add(row.id);
+        grew = true;
+      }
+  }
+  const own = rows.find((row) => row.id === pid)?.command ?? "";
+  return {
+    waiter: own.includes(join("scripts", "heavy-run-place.ts")) && own.includes("--wait-as-hold"),
+    esbuild: rows.some(
+      (row) => tree.has(row.id) && /[/\\]esbuild(\.exe)? --service/.test(row.command),
+    ),
+  };
+}
+
 describe("repo checks and local Vitest runs in this computer's load line", () => {
   it("sizes check:changed scopes within 4 processors and Vitest workers within 2", () => {
     expect(LOCAL_RUN_MAX_PROCESSORS).toBe(4);
@@ -581,6 +610,10 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       await expect
         .poll(runs)
         .toEqual([{ taskId: "vitest-one", state: "waiting", demand: declared("vitest", needs) }]);
+      // INF-16298: waiting, the run holds no Vitest runner or esbuild service, only the bare waiter.
+      await expect
+        .poll(() => waitingProcess(run.child.pid as number))
+        .toEqual({ waiter: true, esbuild: false });
       line.observe(reading, null);
       expect(await run.exited).toBe(0);
       await expect.poll(runs).toEqual([]);
@@ -627,6 +660,42 @@ process.stdin.resume();
       run.child.kill("SIGKILL");
       await run.exited;
       await expect.poll(runs).toEqual([]);
+    } finally {
+      run.child.kill("SIGKILL");
+    }
+  });
+
+  // INF-16298: unit-repeats waited in line holding the 1.69 GB its test selection took, so with
+  // over 100 runs waiting that memory kept the line held for pressure while nothing ran.
+  it("a self-placing run waiting in line holds none of the memory it sized itself with", async () => {
+    const { line, shell, runs } = await computerLine();
+    const needs = { processors: 2, memoryMib: 15_360 };
+    const sizingMib = 512;
+    const program = `
+import { takeHeavyRunPlace, thisRun } from ${JSON.stringify(module)};
+const selection = Buffer.alloc(${sizingMib} * 1024 ** 2, 1);
+await takeHeavyRunPlace("unit-repeats", { needs: ${JSON.stringify(needs)}, rerun: thisRun() });
+console.log("ran with", selection.length);
+`;
+    const run = start(process.execPath, ["--input-type=module", "-e", program], shell("lean-wait"));
+    try {
+      await expect
+        .poll(runs)
+        .toEqual([
+          { taskId: "lean-wait", state: "waiting", demand: declared("unit-repeats", needs) },
+        ]);
+      const pid = run.child.pid as number;
+      expect(waitingProcess(pid).waiter).toBe(true);
+      const rssMib =
+        Number(execFileSync("ps", ["-o", "rss=", "-p", String(pid)], { encoding: "utf8" })) / 1024;
+      expect(rssMib).toBeLessThan(sizingMib / 2);
+      // Admitted, the run starts again inside its hold with the same program and declaration.
+      line.observe(reading, null);
+      expect(await run.exited).toBe(0);
+      await expect.poll(runs).toEqual([]);
+      expect(run.output()).toContain(`ran with ${sizingMib * 1024 ** 2}`);
+      expect(run.output().split(heavyRunWords.asking("unit-repeats", needs)).length).toBe(2);
+      expect(run.output()).toContain(heavyRunWords.admitted("unit-repeats", needs));
     } finally {
       run.child.kill("SIGKILL");
     }
