@@ -1229,7 +1229,7 @@ It runs inside the arrive, after the record is placed and before the first mate 
 6. Runs on choices naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
 7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, what the running service still uses until it ends, its display's key on Linux among them, which the files command refuses there and would read under `moved-away/` (`docs/files.md`, "What is refused"), and a takeover's ask, answer and copy.
 
-Step 7 also keeps, on Linux, any part file a start of the work's display left beside its key (`display.auth.<process>.part`, `isDisplayKeyPart`), since it may hold that very key: the files command refuses it there and could copy it under `moved-away/`.
+Step 7 sets aside any part file a start of the work display left beside its key. The files command refuses the whole set-aside folder, including a part that holds the live key.
 
 Every change on disk is noted before it is made, as one more line of the move's step log, `hand-over-undo.jsonl` in the move's folder (`HandOverJournal` and `HandOverStepLog`, `src/core/homeMove/handOverJournal.ts`), so a failure before the first mate starts takes all of it back, even after a restart, and the service loads its own work again.
 A hand-over of thousands of tasks notes over a hundred thousand steps, so no step rewrites the ones before it, and `arriving.json` only says that a hand-over began.
@@ -1357,7 +1357,7 @@ An order whose answer is lost may or may not have been applied, so until the com
 
 The copy lives in `standby/copy/` in that computer's work folder, never in the app's own data folder, and nothing there opens it as a first mate.
 Each batch of changes is written first to `standby/redo.json` and applied whole, so a restart finishes it; the copy on disk is always as of one change of the home's, and a home that stops in the middle of a change leaves a copy that opens.
-The files command refuses the sign-ins and keys in the copy, in a full copy being built and in the copy one replaces, as it refuses them in the data folder, and refuses `blobs/` and `redo.json` whole (`docs/files.md`, "What is refused").
+The files command refuses the entire standby folder, including partial and replaced copies (`docs/files.md`, "What is refused").
 The work mode's `status` command says when the copy is from.
 Once it deleted its copy, the computer refuses a full copy's pieces, packs and parts until the home's next hello, so a home from before, which goes on sending a copy turned off, cannot fill the emptied folder again.
 Windows refuses to rename or remove a file or folder another reader holds open, so the keeper's writes and the reads of another copy gathering this one never overlap: a write waits until every read under way has closed its file, and a read waits while a write runs (`CopyAccess`, `src/core/standby/copyAccess.ts`).

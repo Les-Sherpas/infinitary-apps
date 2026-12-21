@@ -269,12 +269,12 @@ describe("files for the captain on a card", () => {
     };
     await expect(
       keepCardFiles([join(userData, "accounts", "claude-1", "auth.json")], root),
-    ).rejects.toThrow("holds the app's own sign-ins or keys");
+    ).rejects.toThrow("is protected, like the app's own sign-ins or keys");
     await expect(keepCardFiles(["my accounts/claude-1/auth.json"], root)).rejects.toThrow(
-      "holds the app's own sign-ins or keys",
+      "is protected, like the app's own sign-ins or keys",
     );
     await expect(keepCardFiles([".credentials.json"], root)).rejects.toThrow(
-      "holds the app's own sign-ins or keys",
+      "is protected, like the app's own sign-ins or keys",
     );
     expect(existsSync(root.dir) ? readdirSync(root.dir) : []).toEqual([]);
   });
