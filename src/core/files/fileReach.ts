@@ -318,18 +318,32 @@ export class FileReach {
     const resolved = await this.resolve(path);
     if (!resolved.checked.isDirectory())
       throw new FileRefusal(`${path} is a file, not a folder: name the project's folder.`);
-    this.protectedReal ??= this.keysOf(this.options.protectedPlaces);
+    const places = this.options.protectedPlaces;
+    this.protectedReal ??= resolvedRoots(places);
     const folder = this.key(resolved.real);
-    if ((await this.protectedReal).some((place) => isWithin(place, folder)))
-      throw holdsProtectedRefusal(path);
+    const roots = [...places, ...(await this.protectedReal)].map((place) =>
+      this.key(rootOf(place)),
+    );
+    if (roots.some((root) => isWithin(root, folder))) throw holdsProtectedRefusal(path);
     return resolved;
   }
 
-  /** Whether a path inside a folder being bundled, relative to it, is one of the app's sign-ins or keys. */
+  /**
+   * Whether a path inside a folder being bundled, relative to it, is one of
+   * the app's sign-ins or keys, held to `isProtected`'s rules. The places'
+   * identities are read once and each folder above is looked at once, since
+   * a folder can hold tens of thousands of files.
+   */
   private async bundlesProtected(folder: string, inside: readonly string[]): Promise<boolean> {
+    const places = this.options.protectedPlaces;
+    this.protectedReal ??= resolvedRoots(places);
+    const resolved = await this.protectedReal;
+    const ids = await placeIdentities(places);
+    const looked = new Map<string, Promise<Stats | undefined>>();
     for (const relative of inside) {
       const full = join(folder, relative);
-      if (SIGN_IN_FILE_NAMES.has(basename(full)) || (await this.isProtected(full))) return true;
+      if (closedByName(full, places, resolved, this.caseInsensitive)) return true;
+      if (await reachesIdentities(full, ids, places, looked)) return true;
     }
     return false;
   }
@@ -541,6 +555,16 @@ async function closed(
   resolved: ProtectedPlaces,
   insensitive: boolean,
 ): Promise<boolean> {
+  return closedByName(path, places, resolved, insensitive) || reachesPlace(path, places);
+}
+
+/** `closed`'s rules a path's own name and folders settle, with no look at the disk. */
+function closedByName(
+  path: string,
+  places: ProtectedPlaces,
+  resolved: ProtectedPlaces,
+  insensitive: boolean,
+): boolean {
   const key = insensitive ? path.toLowerCase() : path;
   if (SIGN_IN_FILE_NAMES.has(basename(key))) return true;
   for (const place of [...places, ...resolved]) {
@@ -551,7 +575,7 @@ async function closed(
     )
       return true;
   }
-  return reachesPlace(path, places);
+  return false;
 }
 
 function protectedRefusal(path: string): FileRefusal {
@@ -583,6 +607,11 @@ function privateRefusal(path: string): FileRefusal {
  * it is now, so one made since is found too.
  */
 async function reachesPlace(path: string, places: ProtectedPlaces): Promise<boolean> {
+  return reachesIdentities(path, await placeIdentities(places), places, new Map());
+}
+
+/** Each place there now, by its device and inode. */
+async function placeIdentities(places: ProtectedPlaces): Promise<Map<string, Place[]>> {
   const ids = new Map<string, Place[]>();
   await Promise.all(
     places.map(async (place) => {
@@ -592,9 +621,24 @@ async function reachesPlace(path: string, places: ProtectedPlaces): Promise<bool
       ids.set(id, [...(ids.get(id) ?? []), place]);
     }),
   );
+  return ids;
+}
+
+/** `reachesPlace` against identities read once; each path is looked at once in `looked`. */
+async function reachesIdentities(
+  path: string,
+  ids: ReadonlyMap<string, Place[]>,
+  places: ProtectedPlaces,
+  looked: Map<string, Promise<Stats | undefined>>,
+): Promise<boolean> {
   if (!ids.size) return false;
   for (let at = path; ; at = dirname(at)) {
-    const facts = await stat(at).catch(() => undefined);
+    let pending = looked.get(at);
+    if (!pending) {
+      pending = stat(at).catch(() => undefined);
+      looked.set(at, pending);
+    }
+    const facts = await pending;
     if (facts) {
       const matches = ids.get(identityOf(facts));
       if (matches?.some((place) => refuses(place, path.slice(at.length + 1)))) return true;

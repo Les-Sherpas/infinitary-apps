@@ -7,6 +7,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { Computer } from "../computers/computers";
 import { deviceFolders, FOLDER_BUNDLE_CHANGE, folderComputersOf } from "../computers/folders";
 import { FileReach } from "../files/fileReach";
+import { readCopy } from "../files/fileRouter";
 import { openInMemoryDatabase } from "../storage/db";
 import { git } from "./git";
 import { RepoRegistry } from "./repoRegistry";
@@ -33,12 +34,15 @@ const AUTHOR = ["-c", "user.name=Sam Rivera", "-c", "user.email=sam@example.com"
 
 type Standing = { reach: ReturnType<Computer["reach"]>; lists: boolean };
 
-/** The other computer and the home's registry, its projects in the fleet root. */
-function world(standing: Standing = { reach: "in-reach", lists: true }) {
+/**
+ * The other computer and the home's registry, its projects in the fleet
+ * root. `signIns` names that computer's own sign-in folder, under its home.
+ */
+function world(standing: Standing = { reach: "in-reach", lists: true }, signIns?: string) {
   const home = scratchDir("infinitary-elsewhere-mini-home-");
   const reach = new FileReach({
     home,
-    protectedPlaces: [],
+    protectedPlaces: signIns ? [join(home, signIns)] : [],
     stagingDir: join(scratchDir("infinitary-elsewhere-mini-staging-"), "set-aside"),
   });
   const folders = deviceFolders(async (channel, args) => {
@@ -58,7 +62,15 @@ function world(standing: Standing = { reach: "in-reach", lists: true }) {
   const registry = new RepoRegistry(openInMemoryDatabase(), fleetRoot, {
     appDataDir: scratchDir("infinitary-elsewhere-app-data-"),
   });
-  registry.bindFolders(folderComputersOf(port, () => [MINI]));
+  const landing = scratchDir("infinitary-elsewhere-landing-");
+  registry.bindFolders(
+    folderComputersOf(port, () => [MINI]),
+    async (read, copy, from, again) => {
+      const file = join(landing, String(copy.sha256));
+      await readCopy(read, copy, file, from, again);
+      return file;
+    },
+  );
   closes.push(() => reach.close());
   return { home, registry, fleetRoot, standing };
 }
@@ -139,14 +151,60 @@ describe("adding a folder on another computer as a project", () => {
     expect(await registry.setup(spec)).toEqual({ repo: added.repo, created: false });
   });
 
+  // The captain's answer on this change's review (path-remote): a remote that
+  // is a folder on that computer stays as a second remote, and the project
+  // starts with Local merge.
+  it("keeps an origin that is a folder on that computer as a second remote, and starts the project with Local merge", async () => {
+    const { home, registry } = world();
+    const folder = await bakery(home);
+    const bare = join(home, "backups", "bakery.git");
+    await git(home, ["init", "-q", "--bare", bare]);
+    await git(folder, ["remote", "add", "origin", bare]);
+    const spec = { kind: "adopt" as const, path: folder, computer: MINI.id };
+
+    expect(await registry.check(spec)).toMatchObject({
+      origin: null,
+      from: { folderOrigin: { name: "origin-on-mac-mini", url: bare } },
+    });
+    const added = await registry.setup(spec);
+
+    expect(added.repo).toMatchObject({ origin: null, delivery: "local-only" });
+    expect(await git(added.repo.path, ["remote"])).toBe("origin-on-mac-mini");
+    expect(await git(added.repo.path, ["remote", "get-url", "origin-on-mac-mini"])).toBe(bare);
+  });
+
+  it("refuses a path that is a file there, and makes nothing", async () => {
+    const { home, registry, fleetRoot } = world();
+    await bakery(home);
+    await expect(
+      registry.setup({ kind: "adopt", path: "~/code/bakery/index.html", computer: MINI.id }),
+    ).rejects.toThrow(
+      "~/code/bakery/index.html is a file, not a folder: name the project's folder.",
+    );
+    expect(readdirSync(fleetRoot)).toEqual([]);
+  });
+
+  it("refuses a folder that holds that computer's own sign-ins, or a sign-in file among its changes, and makes nothing", async () => {
+    const { home, registry, fleetRoot } = world(undefined, ".claude");
+    mkdirSync(join(home, ".claude"));
+    writeFileSync(join(home, ".claude", "settings.json"), "{}\n");
+    await expect(registry.setup({ kind: "adopt", path: "~", computer: MINI.id })).rejects.toThrow(
+      "~ holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.",
+    );
+    const folder = await bakery(home);
+    writeFileSync(join(folder, ".credentials.json"), '{"token":"kept-there"}\n');
+    await expect(
+      registry.setup({ kind: "adopt", path: "~/code/bakery", computer: MINI.id }),
+    ).rejects.toThrow("holds the app's own sign-ins or keys");
+    expect(readdirSync(fleetRoot)).toEqual([]);
+  });
+
   it("refuses a computer out of reach or on an older Infinitary in words that say what passes, and makes nothing", async () => {
     const out = world({ reach: "out-of-reach", lists: true });
     await bakery(out.home);
     await expect(
       out.registry.setup({ kind: "adopt", path: "~/code/bakery", computer: MINI.id }),
-    ).rejects.toThrow(
-      "Mac mini is out of reach now; add its folder once it is back in reach.",
-    );
+    ).rejects.toThrow("Mac mini is out of reach now; add its folder once it is back in reach.");
     const older = world({ reach: "in-reach", lists: false });
     await bakery(older.home);
     await expect(

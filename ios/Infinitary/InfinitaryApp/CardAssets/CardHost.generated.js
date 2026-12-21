@@ -125045,6 +125045,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Adding it copies the folder from ${computer} into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on ${computer} stays as it is and gets none of the crew's work.`;
   }
+  function projectsSetupFolderElsewherePlain(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنسخ إضافتُه المجلد من ${computer} إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على ${computer} كما هو ولا يصله شيء من عمل الطاقم.`;
+      case "de":
+        return `Beim Hinzufügen wird der Ordner von ${computer} in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf ${computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.`;
+      case "es":
+        return `Al agregarlo se copia la carpeta de ${computer} a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en ${computer} queda como está y no recibe nada del trabajo de la tripulación.`;
+      case "fr":
+        return `L’ajouter copie le dossier de ${computer} dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur ${computer} reste tel quel et ne reçoit rien du travail de l’équipage.`;
+      case "ja":
+        return `追加すると、${computer} のフォルダをプロジェクトのフォルダにコピーし、そのファイルがコピーの最初のコミットになります。そちらに残るのは、そのフォルダの .gitignore が指定するファイルだけです。${computer} のフォルダはそのまま残り、クルーの作業は届きません。`;
+      case "ko":
+        return `추가하면 ${computer}의 폴더를 프로젝트 폴더로 복사하고, 그 파일이 복사본의 첫 커밋이 돼요. 그 폴더의 .gitignore가 지정한 파일만 그곳에 남아요. ${computer}의 폴더는 그대로 있고 크루의 작업은 하나도 가지 않아요.`;
+      case "pl":
+        return `Dodanie go kopiuje folder z ${computer} do twojego folderu projektów, a jego pliki stają się pierwszym commitem kopii. Tam zostają tylko pliki wymienione w jego .gitignore. Folder na ${computer} zostaje taki, jaki jest, i nie dostaje nic z pracy załogi.`;
+      case "pt-BR":
+        return `Adicioná-lo copia a pasta de ${computer} para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em ${computer} fica como está e não recebe nada do trabalho da tripulação.`;
+      case "ru":
+        return `При добавлении папка с ${computer} копируется в вашу папку проектов, а её файлы становятся первым коммитом копии. Там остаются только файлы, названные в её .gitignore. Папка на ${computer} остаётся как есть и не получает ничего из работы команды.`;
+      case "vi":
+        return `Khi thêm, thư mục trên ${computer} được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên ${computer} giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.`;
+      case "zh-Hans":
+        return `添加时会把 ${computer} 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。${computer} 上的文件夹保持原样，船员们的工作不会写入其中。`;
+      case "zh-Hant":
+        return `加入時會把 ${computer} 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。${computer} 上的資料夾保持原樣，船員的工作不會寫入其中。`;
+      case "en-XA":
+        return `[Åððîñĝ îţ çöþîéš ţĥé ƒöļðéŕ ƒŕöɱ ${computer} îñţö ýöûŕ þŕöĵéçţš ƒöļðéŕ, îţš ƒîļéš áš ţĥé çöþý'š ƒîŕšţ çöɱɱîţ. Öñļý ƒîļéš îţš .ĝîţîĝñöŕé ñáɱéš šţáý ţĥéŕé. Ţĥé ƒöļðéŕ öñ ${computer} šţáýš áš îţ îš áñð ĝéţš ñöñé öƒ ţĥé çŕéŵ'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding it copies the folder from ‬${computer}‮ into your projects folder, its files as the copy's first commit. Only files its .gitignore names stay there. The folder on ‬${computer}‮ stays as it is and gets none of the crew's work.‬`;
+    }
+    return `Adding it copies the folder from ${computer} into your projects folder, its files as the copy's first commit. Only files its .gitignore names stay there. The folder on ${computer} stays as it is and gets none of the crew's work.`;
+  }
+  function projectsSetupFolderOrigin(input2) {
+    const address = input2.address;
+    const computer = input2.computer;
+    const remote = input2.remote;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إن origin الخاص به، ${address}، مجلد على ${computer}، لذا تحتفظ به النسخة باسم المستودع البعيد ${remote} وتبدأ بوضع دمج محلي.`;
+      case "de":
+        return `Sein origin, ${address}, ist ein Ordner auf ${computer}. Die Kopie behält es deshalb als Remote ${remote} und beginnt mit „Lokal zusammengeführt“.`;
+      case "es":
+        return `Su origin, ${address}, es una carpeta en ${computer}, así que la copia lo conserva como el remoto ${remote} y empieza con Fusión local.`;
+      case "fr":
+        return `Son origin, ${address}, est un dossier sur ${computer} : la copie le garde donc comme dépôt distant ${remote} et commence en Fusion locale.`;
+      case "ja":
+        return `origin の ${address} は ${computer} 上のフォルダなので、コピーはそれをリモート ${remote} として残し、ローカルマージで始めます。`;
+      case "ko":
+        return `origin인 ${address}은(는) ${computer}의 폴더라서, 복사본은 이를 원격 ${remote}(으)로 남기고 로컬 병합으로 시작해요.`;
+      case "pl":
+        return `Jego origin, ${address}, to folder na ${computer}, więc kopia zachowuje go jako zdalne repozytorium ${remote} i zaczyna od trybu Scalenie lokalne.`;
+      case "pt-BR":
+        return `A origin dele, ${address}, é uma pasta em ${computer}, então a cópia a mantém como o remoto ${remote} e começa com Mesclagem local.`;
+      case "ru":
+        return `Его origin, ${address}, — это папка на ${computer}, поэтому копия сохраняет его как удалённый репозиторий ${remote} и начинает с режима «Локальное слияние».`;
+      case "vi":
+        return `origin của nó, ${address}, là một thư mục trên ${computer}, nên bản sao giữ nó làm remote ${remote} và bắt đầu với Gộp cục bộ.`;
+      case "zh-Hans":
+        return `它的 origin ${address} 是 ${computer} 上的文件夹，所以副本把它保留为远程 ${remote}，并以本地合并开始。`;
+      case "zh-Hant":
+        return `它的 origin ${address} 是 ${computer} 上的資料夾，所以副本把它保留為遠端 ${remote}，並以本機合併開始。`;
+      case "en-XA":
+        return `[Îţš öŕîĝîñ, ${address}, îš á ƒöļðéŕ öñ ${computer}, šö ţĥé çöþý ķééþš îţ áš ţĥé ŕéɱöţé ${remote} áñð šţáŕţš ŵîţĥ Ļöçáļ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its origin, ‬${address}‮, is a folder on ‬${computer}‮, so the copy keeps it as the remote ‬${remote}‮ and starts with Local merge.‬`;
+    }
+    return `Its origin, ${address}, is a folder on ${computer}, so the copy keeps it as the remote ${remote} and starts with Local merge.`;
+  }
   function projectsSetupLeftFolder() {
     switch (currentLanguage()) {
       case "ar":
@@ -293953,6 +294023,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsSetupDeliveryLocalOnly,
     projectsSetupDeliveryQueuePr,
     projectsSetupFolderElsewhere,
+    projectsSetupFolderElsewherePlain,
+    projectsSetupFolderOrigin,
     projectsSetupLeftFolder,
     projectsSetupPanels,
     projectsSetupRunbooks,
@@ -301355,6 +301427,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsSetupDeliveryLocalOnly": [],
     "projectsSetupDeliveryQueuePr": [],
     "projectsSetupFolderElsewhere": ["computer"],
+    "projectsSetupFolderElsewherePlain": ["computer"],
+    "projectsSetupFolderOrigin": ["address", "computer", "remote"],
     "projectsSetupLeftFolder": [],
     "projectsSetupPanels": ["count"],
     "projectsSetupRunbooks": ["count"],

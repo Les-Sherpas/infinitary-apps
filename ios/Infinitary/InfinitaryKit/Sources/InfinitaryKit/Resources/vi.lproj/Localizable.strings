@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "Gộp cục bộ";
 "projectsSetupDeliveryQueuePr" = "Pull request theo lô";
 "projectsSetupFolderElsewhere" = "Khi thêm, thư mục trên %1$@ được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên %1$@ vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.";
+"projectsSetupFolderElsewherePlain" = "Khi thêm, thư mục trên %1$@ được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên %1$@ giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.";
+"projectsSetupFolderOrigin" = "origin của nó, %1$@, là một thư mục trên %2$@, nên bản sao giữ nó làm remote %3$@ và bắt đầu với Gộp cục bộ.";
 "projectsSetupLeftFolder" = "Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.";
 "projectsSetupWorkLead" = "Bắt đầu sẽ thêm %1$@ vào các dự án của bạn và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.";
 "projectsSetupWorkLeadInto" = "Bắt đầu sẽ thêm kho lưu trữ %2$@ vào %3$@ (mã %1$@) và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.";

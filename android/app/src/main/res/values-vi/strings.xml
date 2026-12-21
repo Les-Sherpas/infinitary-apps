@@ -4822,6 +4822,8 @@
     <string name="projectsSetupDeliveryLocalOnly">Gộp cục bộ</string>
     <string name="projectsSetupDeliveryQueuePr">Pull request theo lô</string>
     <string name="projectsSetupFolderElsewhere">Khi thêm, thư mục trên %1$s được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên %1$s vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.</string>
+    <string name="projectsSetupFolderElsewherePlain">Khi thêm, thư mục trên %1$s được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên %1$s giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.</string>
+    <string name="projectsSetupFolderOrigin">origin của nó, %1$s, là một thư mục trên %2$s, nên bản sao giữ nó làm remote %3$s và bắt đầu với Gộp cục bộ.</string>
     <string name="projectsSetupLeftFolder">Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">Các tệp của nó có %1$s bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</item>

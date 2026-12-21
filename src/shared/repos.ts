@@ -716,7 +716,16 @@ export type RepoSetupCheck =
        * The computer that runs work the folder is on, by name, and the folder
        * as it resolved it there: the setup copies it into the projects folder.
        */
-      from?: { computer: string; folder: string; git: boolean };
+      from?: {
+        computer: string;
+        folder: string;
+        git: boolean;
+        /**
+         * The folder's origin when it is a folder on that computer: the copy
+         * keeps it under this name instead, never as its origin (`remotesForCopy`).
+         */
+        folderOrigin?: { name: string; url: string };
+      };
     };
 
 /**

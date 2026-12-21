@@ -4822,6 +4822,8 @@
     <string name="projectsSetupDeliveryLocalOnly">本機合併</string>
     <string name="projectsSetupDeliveryQueuePr">批次 pull request</string>
     <string name="projectsSetupFolderElsewhere">加入時會把 %1$s 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。%1$s 上的資料夾保持原樣，船員的工作不會寫入其中。</string>
+    <string name="projectsSetupFolderElsewherePlain">加入時會把 %1$s 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。%1$s 上的資料夾保持原樣，船員的工作不會寫入其中。</string>
+    <string name="projectsSetupFolderOrigin">它的 origin %1$s 是 %2$s 上的資料夾，所以副本把它保留為遠端 %3$s，並以本機合併開始。</string>
     <string name="projectsSetupLeftFolder">它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">它的檔案帶有 %1$s 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。</item>

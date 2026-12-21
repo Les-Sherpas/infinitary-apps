@@ -108,6 +108,8 @@
   "projectsSetupDeliveryLocalOnly": "Mesclagem local",
   "projectsSetupDeliveryQueuePr": "Solicitações de pull em lote",
   "projectsSetupFolderElsewhere": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em {computer} continua como está e não recebe nada do trabalho da tripulação.",
+  "projectsSetupFolderElsewherePlain": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em {computer} fica como está e não recebe nada do trabalho da tripulação.",
+  "projectsSetupFolderOrigin": "A origin dele, {address}, é uma pasta em {computer}, então a cópia a mantém como o remoto {remote} e começa com Mesclagem local.",
   "projectsSetupLeftFolder": "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.",
   "projectsSetupPanels": {
     "plural": "count",

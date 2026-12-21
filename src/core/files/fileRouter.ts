@@ -14,6 +14,7 @@ import {
 } from "@shared/files";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { FileReach } from "./fileReach";
+import type { FilePiece } from "./pieces";
 import type { TaskFiles } from "./taskFiles";
 
 /**
@@ -79,6 +80,47 @@ type Reader = { machine: string; path: string; asAnotherUser: boolean };
 
 /** Words a crewmate reads as the command's refusal. */
 class Refused extends Error {}
+
+/** A copy set aside on another computer: its size and sha256. */
+export type CopyToRead = { size: number; sha256: string };
+
+/**
+ * Reads `copy` piece by piece through `read` into `file`, a new file, and
+ * checks it whole against its sha256; removes `file` again when it stops
+ * short or does not match, refusing in `refuse`'s error.
+ */
+export async function readCopy(
+  read: (offset: number) => Promise<FilePiece>,
+  copy: CopyToRead,
+  file: string,
+  from: string,
+  again: string,
+  refuse: (words: string) => Error = (words) => new Error(words),
+): Promise<void> {
+  const handle = await open(file, "wx", 0o600);
+  const hash = createHash("sha256");
+  let offset = 0;
+  try {
+    while (offset < copy.size) {
+      const piece = await read(offset);
+      const bytes = Buffer.from(piece.data, "base64");
+      if (piece.offset !== offset || bytes.length === 0)
+        throw refuse(`The copy from ${from} stopped short; ${again}.`);
+      await handle.write(bytes, 0, bytes.length, offset);
+      hash.update(bytes);
+      offset += bytes.length;
+    }
+  } catch (error) {
+    await handle.close();
+    await rm(file, { force: true });
+    throw error;
+  }
+  await handle.close();
+  if (offset !== copy.size || hash.digest("hex") !== copy.sha256) {
+    await rm(file, { force: true });
+    throw refuse(`The copy from ${from} did not arrive whole; ${again}.`);
+  }
+}
 
 const HOME_ALIAS = "home";
 
@@ -310,7 +352,30 @@ export class FileRouter {
   }
 
   /** Reads a copy set aside on another computer into the home's own folder, checked against its sha256. */
-  private async fetch(source: Source, snapshot: FileSnapshot): Promise<string> {
+  private fetch(source: Source, snapshot: FileSnapshot): Promise<string> {
+    return this.fetchCopy(
+      async (offset) =>
+        fileOrders["inf:files:read"].response.parse(
+          await this.options.ask(source.id, "inf:files:read", [{ id: snapshot.id, offset }]),
+        ),
+      snapshot,
+      source.name,
+      "ask for it again",
+    );
+  }
+
+  /**
+   * Reads a copy set aside on another computer, piece by piece through
+   * `read`, into a new file in the home's staging folder, and answers its
+   * path; the caller removes it once used. `again` ends each refusal with
+   * what to do, such as "ask for it again".
+   */
+  async fetchCopy(
+    read: (offset: number) => Promise<FilePiece>,
+    copy: CopyToRead,
+    from: string,
+    again: string,
+  ): Promise<string> {
     // A copy left by an app that stopped mid-read goes before the first new one.
     this.emptied ??= (async () => {
       await rm(this.options.stagingDir, { recursive: true, force: true });
@@ -318,31 +383,7 @@ export class FileRouter {
     })();
     await this.emptied;
     const file = join(this.options.stagingDir, randomUUID());
-    const handle = await open(file, "wx", 0o600);
-    const hash = createHash("sha256");
-    let offset = 0;
-    try {
-      while (offset < snapshot.size) {
-        const piece = fileOrders["inf:files:read"].response.parse(
-          await this.options.ask(source.id, "inf:files:read", [{ id: snapshot.id, offset }]),
-        );
-        const bytes = Buffer.from(piece.data, "base64");
-        if (piece.offset !== offset || bytes.length === 0)
-          throw new Refused(`The copy from ${source.name} stopped short; ask for it again.`);
-        await handle.write(bytes, 0, bytes.length, offset);
-        hash.update(bytes);
-        offset += bytes.length;
-      }
-    } catch (error) {
-      await handle.close();
-      await rm(file, { force: true });
-      throw error;
-    }
-    await handle.close();
-    if (offset !== snapshot.size || hash.digest("hex") !== snapshot.sha256) {
-      await rm(file, { force: true });
-      throw new Refused(`The copy from ${source.name} did not arrive whole; ask for it again.`);
-    }
+    await readCopy(read, copy, file, from, again, (words) => new Refused(words));
     return file;
   }
 

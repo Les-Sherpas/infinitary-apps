@@ -54,7 +54,7 @@ async function bringOver(folder: string, root: string, target: string) {
   const file = join(root, "folder.bundle");
   const made = await bundleFolder(folder, join(root, "work"), file);
   const { bundled, ...rest } = made;
-  await landFolder(target, rest, bundled ? file : undefined);
+  await landFolder(target, rest, bundled ? file : undefined, rest.facts.remotes);
   return made;
 }
 
@@ -192,7 +192,9 @@ describe("bringing a folder over from the computer it is on", () => {
     const file = join(root, "folder.bundle");
     const { bundled: _bundled, ...made } = await bundleFolder(folder, join(root, "work"), file);
     const target = join(root, "copy");
-    await expect(landFolder(target, made, join(root, "no-such.bundle"))).rejects.toThrow();
+    await expect(
+      landFolder(target, made, join(root, "no-such.bundle"), made.facts.remotes),
+    ).rejects.toThrow();
     expect(existsSync(target)).toBe(false);
   });
 });

@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "Lokal zusammengeführt";
 "projectsSetupDeliveryQueuePr" = "Gebündelte Pull Requests";
 "projectsSetupFolderElsewhere" = "Beim Hinzufügen wird der Ordner von %1$@ in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf %1$@ bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.";
+"projectsSetupFolderElsewherePlain" = "Beim Hinzufügen wird der Ordner von %1$@ in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf %1$@ bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.";
+"projectsSetupFolderOrigin" = "Sein origin, %1$@, ist ein Ordner auf %2$@. Die Kopie behält es deshalb als Remote %3$@ und beginnt mit „Lokal zusammengeführt“.";
 "projectsSetupLeftFolder" = "Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.";
 "projectsSetupWorkLead" = "„Starten“ fügt %1$@ zu deinen Projekten hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.";
 "projectsSetupWorkLeadInto" = "„Starten“ fügt das Repository %2$@ zu %3$@ (Kürzel %1$@) hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.";

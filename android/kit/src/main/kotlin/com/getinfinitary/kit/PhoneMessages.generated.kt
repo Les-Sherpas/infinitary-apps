@@ -4474,6 +4474,8 @@ object PhoneMessages {
     fun `projectsSetupDeliveryLocalOnly`(): String = PhoneWords.format("projectsSetupDeliveryLocalOnly", listOf())
     fun `projectsSetupDeliveryQueuePr`(): String = PhoneWords.format("projectsSetupDeliveryQueuePr", listOf())
     fun `projectsSetupFolderElsewhere`(`computer`: String): String = PhoneWords.format("projectsSetupFolderElsewhere", listOf(`computer`))
+    fun `projectsSetupFolderElsewherePlain`(`computer`: String): String = PhoneWords.format("projectsSetupFolderElsewherePlain", listOf(`computer`))
+    fun `projectsSetupFolderOrigin`(`address`: String, `computer`: String, `remote`: String): String = PhoneWords.format("projectsSetupFolderOrigin", listOf(`address`, `computer`, `remote`))
     fun `projectsSetupLeftFolder`(): String = PhoneWords.format("projectsSetupLeftFolder", listOf())
     fun `projectsSetupPanels`(`count`: Int): String = PhoneWords.format("projectsSetupPanels", listOf(`count`), count = `count`)
     fun `projectsSetupRunbooks`(`count`: Int): String = PhoneWords.format("projectsSetupRunbooks", listOf(`count`), count = `count`)

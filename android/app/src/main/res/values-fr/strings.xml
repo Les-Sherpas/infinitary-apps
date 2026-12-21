@@ -5172,6 +5172,8 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusion locale</string>
     <string name="projectsSetupDeliveryQueuePr">Demandes de tirage groupées</string>
     <string name="projectsSetupFolderElsewhere">L’ajouter copie le dossier de %1$s dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur %1$s reste tel quel et ne reçoit rien du travail de l’équipage.</string>
+    <string name="projectsSetupFolderElsewherePlain">L’ajouter copie le dossier de %1$s dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur %1$s reste tel quel et ne reçoit rien du travail de l’équipage.</string>
+    <string name="projectsSetupFolderOrigin">Son origin, %1$s, est un dossier sur %2$s : la copie le garde donc comme dépôt distant %3$s et commence en Fusion locale.</string>
     <string name="projectsSetupLeftFolder">Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Ses fichiers apportent %1$s panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.</item>

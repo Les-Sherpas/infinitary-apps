@@ -5697,6 +5697,8 @@
     <string name="projectsSetupDeliveryLocalOnly">دمج محلي</string>
     <string name="projectsSetupDeliveryQueuePr">طلبات سحب مجمّعة</string>
     <string name="projectsSetupFolderElsewhere">تنسخ إضافتُه المجلد من %1$s إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على %1$s كما هو ولا يصله شيء من عمل الطاقم.</string>
+    <string name="projectsSetupFolderElsewherePlain">تنسخ إضافتُه المجلد من %1$s إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على %1$s كما هو ولا يصله شيء من عمل الطاقم.</string>
+    <string name="projectsSetupFolderOrigin">إن origin الخاص به، %1$s، مجلد على %2$s، لذا تحتفظ به النسخة باسم المستودع البعيد %3$s وتبدأ بوضع دمج محلي.</string>
     <string name="projectsSetupLeftFolder">مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="zero">تجلب ملفاته %1$s لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>

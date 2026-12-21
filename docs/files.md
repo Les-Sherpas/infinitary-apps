@@ -70,7 +70,7 @@ A computer whose `FileReach` lists the `folder-bundle` contract change also answ
 - `inf:files:find` names up to 16 folders there named like a project, as `locate_project` finds them.
 
 Each checks the folder as a listing is. A folder that is, or holds, one of the app's own sign-ins or keys is refused, since its bundle would carry them, and so is a folder inside another git repository.
-The home's side is `deviceFolders` over the work link and `homeFolders` on the home (`src/core/computers/folders.ts`), behind the computer port's `folders`; `fetchBundle` reads the copy into the home and checks its sha256.
+The home's side is `deviceFolders` over the work link and `homeFolders` on the home (`src/core/computers/folders.ts`), behind the computer port's `folders`; `FileRouter.fetchCopy` reads the copy into the home's staging folder, emptied at each start, and checks its sha256 with the same loop a copied file uses (`readCopy`, `src/core/files/fileRouter.ts`).
 
 ## Files on a card
 

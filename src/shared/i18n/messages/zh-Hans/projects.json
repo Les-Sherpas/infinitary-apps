@@ -84,6 +84,8 @@
   "projectsSetupDeliveryLocalOnly": "本地合并",
   "projectsSetupDeliveryQueuePr": "批量拉取请求",
   "projectsSetupFolderElsewhere": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。{computer} 上的文件夹保持原样，船员们的工作不会写入其中。",
+  "projectsSetupFolderElsewherePlain": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。{computer} 上的文件夹保持原样，船员们的工作不会写入其中。",
+  "projectsSetupFolderOrigin": "它的 origin {address} 是 {computer} 上的文件夹，所以副本把它保留为远程 {remote}，并以本地合并开始。",
   "projectsSetupLeftFolder": "它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。",
   "projectsSetupPanels": {
     "plural": "count",

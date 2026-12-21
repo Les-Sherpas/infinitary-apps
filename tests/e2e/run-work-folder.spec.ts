@@ -88,6 +88,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
     now: Date.now,
     binding: { backend: "claude", accountId: "claude" },
     profiles: { pi: PI_CONTROL_PROFILE, claude: CLAUDE_CONTROL_PROFILE },
+    files: { home: scratchDir("infinitary-run-work-folder-home-folder-"), name: "Studio" },
   });
   homes.push(home);
   await home.listen();
@@ -111,11 +112,16 @@ test("a folder on a computer that runs work is copied into the home's projects f
   await expect.poll(running.lines).toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.devices.inReach(deviceId)).toBe(true);
   // The home's port answers this computer's folders with these orders over the link (`folderComputersOf`).
-  home.repos.bindFolders((id) => ({
-    id,
-    name: "Studio Mac",
-    folders: deviceFolders((channel, args) => home.devices.ask(id, channel, args)),
-  }));
+  const files = home.files;
+  if (!files) throw new Error("the home has no files command");
+  home.repos.bindFolders(
+    (id) => ({
+      id,
+      name: "Studio Mac",
+      folders: deviceFolders((channel, args) => home.devices.ask(id, channel, args)),
+    }),
+    (...args) => files.fetchCopy(...args),
+  );
 
   await test.step("a git folder arrives with every branch and tag, its changes uncommitted, and its ignored file left there", async () => {
     const spec = { kind: "adopt" as const, path: "~/code/bakery", computer: deviceId };

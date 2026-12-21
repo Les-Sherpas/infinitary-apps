@@ -144,6 +144,8 @@
   "projectsSetupDeliveryLocalOnly": "دمج محلي",
   "projectsSetupDeliveryQueuePr": "طلبات سحب مجمّعة",
   "projectsSetupFolderElsewhere": "تنسخ إضافتُه المجلد من {computer} إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على {computer} كما هو ولا يصله شيء من عمل الطاقم.",
+  "projectsSetupFolderElsewherePlain": "تنسخ إضافتُه المجلد من {computer} إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على {computer} كما هو ولا يصله شيء من عمل الطاقم.",
+  "projectsSetupFolderOrigin": "إن origin الخاص به، {address}، مجلد على {computer}، لذا تحتفظ به النسخة باسم المستودع البعيد {remote} وتبدأ بوضع دمج محلي.",
   "projectsSetupLeftFolder": "مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.",
   "projectsSetupPanels": {
     "plural": "count",

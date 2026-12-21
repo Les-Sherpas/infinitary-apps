@@ -4468,6 +4468,8 @@ projectsSetupDeliveryDirectPr
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
 projectsSetupFolderElsewhere	computer	
+projectsSetupFolderElsewherePlain	computer	
+projectsSetupFolderOrigin	address,computer,remote	
 projectsSetupLeftFolder		
 projectsSetupPanels	count	count
 projectsSetupRunbooks	count	count

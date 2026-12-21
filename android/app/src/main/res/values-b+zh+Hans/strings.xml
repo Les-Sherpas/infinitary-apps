@@ -4822,6 +4822,8 @@
     <string name="projectsSetupDeliveryLocalOnly">本地合并</string>
     <string name="projectsSetupDeliveryQueuePr">批量拉取请求</string>
     <string name="projectsSetupFolderElsewhere">添加时会把 %1$s 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。%1$s 上的文件夹保持原样，船员们的工作不会写入其中。</string>
+    <string name="projectsSetupFolderElsewherePlain">添加时会把 %1$s 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。%1$s 上的文件夹保持原样，船员们的工作不会写入其中。</string>
+    <string name="projectsSetupFolderOrigin">它的 origin %1$s 是 %2$s 上的文件夹，所以副本把它保留为远程 %3$s，并以本地合并开始。</string>
     <string name="projectsSetupLeftFolder">它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">它的文件带有 %1$s 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。</item>

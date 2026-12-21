@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "Mesclagem local";
 "projectsSetupDeliveryQueuePr" = "Solicitações de pull em lote";
 "projectsSetupFolderElsewhere" = "Adicioná-lo copia a pasta de %1$@ para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em %1$@ continua como está e não recebe nada do trabalho da tripulação.";
+"projectsSetupFolderElsewherePlain" = "Adicioná-lo copia a pasta de %1$@ para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em %1$@ fica como está e não recebe nada do trabalho da tripulação.";
+"projectsSetupFolderOrigin" = "A origin dele, %1$@, é uma pasta em %2$@, então a cópia a mantém como o remoto %3$@ e começa com Mesclagem local.";
 "projectsSetupLeftFolder" = "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.";
 "projectsSetupWorkLead" = "“Iniciar” adiciona %1$@ aos seus projetos e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.";
 "projectsSetupWorkLeadInto" = "“Iniciar” adiciona o repositório %2$@ a %3$@ (chave %1$@) e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.";

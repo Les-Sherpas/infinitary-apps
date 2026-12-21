@@ -253,6 +253,14 @@ export function sameRequestLink(
   return key !== undefined && key === requestIdentity(b);
 }
 
+/**
+ * Whether a remote's address names no host: a folder path, absolute,
+ * relative or `file://`, which reaches only the computer it was set on.
+ */
+export function isFolderRemote(address: string): boolean {
+  return locate(address.trim()) === undefined;
+}
+
 function locate(raw: string): { host: string; path: string; ssh: boolean } | undefined {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) {
     let url: URL;

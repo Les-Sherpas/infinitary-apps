@@ -1457,7 +1457,7 @@ export async function createServices(
   });
   // A folder on a computer that runs work, added as a project (docs/fleet.md, "A folder on another computer").
   const folderComputers = folderComputersOf(computerPort, () => files.computers());
-  repos.bindFolders(folderComputers);
+  repos.bindFolders(folderComputers, (...args) => files.fetchCopy(...args));
   projectSetups.bindFolders({
     at: folderComputers,
     reachable: () =>

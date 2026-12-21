@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "本機合併";
 "projectsSetupDeliveryQueuePr" = "批次 pull request";
 "projectsSetupFolderElsewhere" = "加入時會把 %1$@ 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。%1$@ 上的資料夾保持原樣，船員的工作不會寫入其中。";
+"projectsSetupFolderElsewherePlain" = "加入時會把 %1$@ 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。%1$@ 上的資料夾保持原樣，船員的工作不會寫入其中。";
+"projectsSetupFolderOrigin" = "它的 origin %1$@ 是 %2$@ 上的資料夾，所以副本把它保留為遠端 %3$@，並以本機合併開始。";
 "projectsSetupLeftFolder" = "它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。";
 "projectsSetupWorkLead" = "按下「開始」會將 %1$@ 新增到你的專案，並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。";
 "projectsSetupWorkLeadInto" = "按下「開始」會將存放庫 %2$@ 新增到 %3$@（代號 %1$@），並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。";

@@ -18,12 +18,13 @@ import {
   type RepoSetupSpec,
   type RepoView,
 } from "@shared/repos";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { CoreDispatch } from "../dispatcher";
 import { SignInRequiredError, signInRefusal } from "../forge";
 import {
   batchSetupCardId,
+  FIND_ELSEWHERE_MS,
   type ProjectSetupFacts,
   ProjectSetups,
   setupRowToken,
@@ -111,7 +112,14 @@ describe("a proposed folder", () => {
 describe("a proposed folder on another computer", () => {
   const MINI = { id: "mini-1", kind: "work" as const, name: "Mac mini", pairedAt: 1 };
   const FOUND = "/Users/sam/code/bakery";
-  const proposer = (home: string) => {
+  const proposer = (
+    home: string,
+    there: {
+      git?: boolean;
+      find?: (name: string) => Promise<string[]>;
+      folderOrigin?: { name: string; url: string };
+    } = {},
+  ) => {
     const checked: RepoSetupSpec[] = [];
     const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const asked: string[] = [];
@@ -121,11 +129,18 @@ describe("a proposed folder on another computer", () => {
           checked.push(spec);
           return {
             name: "bakery",
-            origin: "https://github.com/bakery/site.git",
-            host: "github" as RepoHost,
+            origin: there.folderOrigin ? null : "https://github.com/bakery/site.git",
+            host: there.folderOrigin ? null : ("github" as RepoHost),
             startsGit: false,
             ...(spec.kind === "adopt" && spec.computer
-              ? { from: { computer: "Mac mini", folder: FOUND, git: true } }
+              ? {
+                  from: {
+                    computer: "Mac mini",
+                    folder: FOUND,
+                    git: there.git ?? true,
+                    ...(there.folderOrigin ? { folderOrigin: there.folderOrigin } : {}),
+                  },
+                }
               : {}),
           };
         },
@@ -145,6 +160,7 @@ describe("a proposed folder on another computer", () => {
         folders: {
           find: async (name) => {
             asked.push(name);
+            if (there.find) return there.find(name);
             return name === "bakery" ? [FOUND] : [];
           },
         } as never,
@@ -201,6 +217,72 @@ describe("a proposed folder on another computer", () => {
       "Propose one of those with project-setup adopt, its path and its computer by name",
     );
     expect(checked).toEqual([]);
+  });
+
+  it("says a folder without git arrives as one first commit and keeps only what its .gitignore names", async () => {
+    const { setups, cards } = proposer(scratchDir("infinitary-setup-home-"), { git: false });
+    await setups.propose({ kind: "adopt", path: "~/notes", computer: "Mac mini" });
+    const body = cards[0]?.body ?? "";
+    expect(body).toContain("its files as the copy's first commit");
+    expect(body).toContain("Only files its .gitignore names stay there.");
+    expect(body).not.toContain("every branch and tag");
+  });
+
+  it("says an origin that is a folder on that computer is kept as another remote and the project starts with Local merge", async () => {
+    const { setups, cards } = proposer(scratchDir("infinitary-setup-home-"), {
+      folderOrigin: { name: "origin-on-mac-mini", url: "/Users/sam/backups/bakery.git" },
+    });
+    await setups.propose({ kind: "adopt", path: "~/code/bakery", computer: "Mac mini" });
+    expect(cards[0]?.body ?? "").toContain(
+      "Its origin, /Users/sam/backups/bakery.git, is a folder on Mac mini, so the copy keeps it as the remote origin-on-mac-mini and starts with Local merge.",
+    );
+  });
+
+  it("still refuses a folder not on the home when a computer's search never answers, naming no folders there", async () => {
+    vi.useFakeTimers();
+    try {
+      const home = scratchDir("infinitary-setup-home-");
+      const { setups } = proposer(home, { find: () => new Promise<string[]>(() => {}) });
+      const refused = setups.propose({ kind: "adopt", path: "~/code/bakery" }).then(
+        () => "",
+        (error: Error) => error.message,
+      );
+      await vi.advanceTimersByTimeAsync(FIND_ELSEWHERE_MS);
+      const refusal = await refused;
+      expect(refusal).toContain(`No folder exists at ${join(home, "code", "bakery")}.`);
+      expect(refusal).not.toContain("On Mac mini");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("puts a folder on another computer on a batch card beside a home folder, its setup naming the computer", async () => {
+    const home = scratchDir("infinitary-setup-home-");
+    mkdirSync(join(home, "site"));
+    const { setups, checked, cards } = proposer(home);
+    await setups.propose({
+      kind: "batch",
+      projects: [
+        { kind: "adopt", path: "~/code/bakery", computer: "Mac mini" },
+        { kind: "adopt", path: "~/site" },
+      ],
+    });
+    expect(checked).toEqual([
+      { kind: "adopt", path: "~/code/bakery", computer: MINI.id },
+      { kind: "adopt", path: join(home, "site") },
+    ]);
+    expect(cards).toHaveLength(1);
+    const body = cards[0]?.body ?? "";
+    expect(body).toContain(`Mac mini: ${FOUND}`);
+    expect(body).toContain(
+      "The folder on Mac mini stays as it is and gets none of the crew's work.",
+    );
+    const effect = cards[0]?.actions?.[0]?.effect;
+    const offer = JSON.parse(effect?.kind === "host" ? (effect.arg ?? "") : "");
+    expect(offer.items.map((item: { setup: RepoSetupSpec }) => item.setup)).toEqual([
+      { kind: "adopt", path: "~/code/bakery", computer: MINI.id },
+      { kind: "adopt", path: join(home, "site") },
+    ]);
   });
 
   it("refuses a computer no computer that runs work is named", async () => {

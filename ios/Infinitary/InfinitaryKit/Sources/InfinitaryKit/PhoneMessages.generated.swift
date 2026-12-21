@@ -4474,6 +4474,8 @@ public enum PhoneMessages {
     public static func `projectsSetupDeliveryLocalOnly`() -> String { PhoneWords.format("projectsSetupDeliveryLocalOnly", []) }
     public static func `projectsSetupDeliveryQueuePr`() -> String { PhoneWords.format("projectsSetupDeliveryQueuePr", []) }
     public static func `projectsSetupFolderElsewhere`(`computer`: String) -> String { PhoneWords.format("projectsSetupFolderElsewhere", [`computer`]) }
+    public static func `projectsSetupFolderElsewherePlain`(`computer`: String) -> String { PhoneWords.format("projectsSetupFolderElsewherePlain", [`computer`]) }
+    public static func `projectsSetupFolderOrigin`(`address`: String, `computer`: String, `remote`: String) -> String { PhoneWords.format("projectsSetupFolderOrigin", [`address`, `computer`, `remote`]) }
     public static func `projectsSetupLeftFolder`() -> String { PhoneWords.format("projectsSetupLeftFolder", []) }
     public static func `projectsSetupPanels`(`count`: Int) -> String { PhoneWords.format("projectsSetupPanels", [`count`]) }
     public static func `projectsSetupRunbooks`(`count`: Int) -> String { PhoneWords.format("projectsSetupRunbooks", [`count`]) }
@@ -13278,6 +13280,8 @@ extension PhoneWords {
         "projectsSetupDeliveryLocalOnly": [],
         "projectsSetupDeliveryQueuePr": [],
         "projectsSetupFolderElsewhere": ["computer"],
+        "projectsSetupFolderElsewherePlain": ["computer"],
+        "projectsSetupFolderOrigin": ["address", "computer", "remote"],
         "projectsSetupLeftFolder": [],
         "projectsSetupPanels": ["count"],
         "projectsSetupRunbooks": ["count"],

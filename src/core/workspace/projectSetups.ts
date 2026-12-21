@@ -111,6 +111,14 @@ export type SetupFolderComputers = {
   homeName: () => string | undefined;
 };
 
+/**
+ * How long the missing-folder refusal waits for each computer's search. A
+ * computer nobody sits at can hold a search on a privacy prompt for its
+ * Documents folder, and the refusal must still come; a late answer names
+ * no folders there.
+ */
+export const FIND_ELSEWHERE_MS = 5_000;
+
 /** A folder with a similar name on a computer that runs work, for the missing-folder refusal. */
 type FoundElsewhere = { computer: string; path: string };
 
@@ -238,11 +246,17 @@ export class ProjectSetups {
     if (!at || !name) return [];
     const found = await Promise.all(
       computers.map(async (computer) => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
         try {
-          const folders = await at(computer.id).folders.find(name);
+          const late = new Promise<string[]>((settle) => {
+            timer = setTimeout(() => settle([]), FIND_ELSEWHERE_MS);
+          });
+          const folders = await Promise.race([at(computer.id).folders.find(name), late]);
           return folders.map((path) => ({ computer: computer.name, path }));
         } catch {
           return [];
+        } finally {
+          clearTimeout(timer);
         }
       }),
     );
@@ -452,7 +466,10 @@ export class ProjectSetups {
       // removed project back").
       // A folder on another computer is copied whole, its changes not yet
       // committed included, so it offers no clone that would leave them there.
-      ...(spec.kind === "adopt" && spec.computer === undefined && checked.origin && !checked.leftFolder
+      ...(spec.kind === "adopt" &&
+      spec.computer === undefined &&
+      checked.origin &&
+      !checked.leftFolder
         ? // A clone picked instead keeps the name and task key the card shows.
           {
             clone: {
@@ -1229,9 +1246,21 @@ export function setupCard(
  * every surface the card is drawn on: the folder there stays as it is.
  */
 function elsewhereLine(checked: CheckedProjectSetup): string {
-  return checked.from
-    ? saidMark(said("projectsSetupFolderElsewhere", { computer: checked.from.computer }), "p")
-    : "";
+  if (!checked.from) return "";
+  const { computer, git, folderOrigin } = checked.from;
+  const copied = saidMark(
+    said(git ? "projectsSetupFolderElsewhere" : "projectsSetupFolderElsewherePlain", { computer }),
+    "p",
+  );
+  if (!folderOrigin) return copied;
+  return `${copied}${saidMark(
+    said("projectsSetupFolderOrigin", {
+      computer,
+      address: folderOrigin.url,
+      remote: folderOrigin.name,
+    }),
+    "p",
+  )}`;
 }
 
 /** One compact source string shown beside a row on the batch setup card. */

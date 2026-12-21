@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "Fusión local";
 "projectsSetupDeliveryQueuePr" = "Solicitudes de incorporación de cambios por lotes";
 "projectsSetupFolderElsewhere" = "Al agregarlo se copia la carpeta de %1$@ a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en %1$@ se queda como está y no recibe nada del trabajo de la tripulación.";
+"projectsSetupFolderElsewherePlain" = "Al agregarlo se copia la carpeta de %1$@ a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en %1$@ queda como está y no recibe nada del trabajo de la tripulación.";
+"projectsSetupFolderOrigin" = "Su origin, %1$@, es una carpeta en %2$@, así que la copia lo conserva como el remoto %3$@ y empieza con Fusión local.";
 "projectsSetupLeftFolder" = "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.";
 "projectsSetupWorkLead" = "«Empezar» añade %1$@ a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";
 "projectsSetupWorkLeadInto" = "«Empezar» añade el repositorio %2$@ a %3$@ (clave %1$@) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";

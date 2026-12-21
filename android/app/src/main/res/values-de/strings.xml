@@ -4997,6 +4997,8 @@
     <string name="projectsSetupDeliveryLocalOnly">Lokal zusammengeführt</string>
     <string name="projectsSetupDeliveryQueuePr">Gebündelte Pull Requests</string>
     <string name="projectsSetupFolderElsewhere">Beim Hinzufügen wird der Ordner von %1$s in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf %1$s bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.</string>
+    <string name="projectsSetupFolderElsewherePlain">Beim Hinzufügen wird der Ordner von %1$s in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf %1$s bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.</string>
+    <string name="projectsSetupFolderOrigin">Sein origin, %1$s, ist ein Ordner auf %2$s. Die Kopie behält es deshalb als Remote %3$s und beginnt mit „Lokal zusammengeführt“.</string>
     <string name="projectsSetupLeftFolder">Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Seine Dateien bringen %1$s Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</item>

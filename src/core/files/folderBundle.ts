@@ -1,10 +1,7 @@
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
-import {
-  FOLDER_WORKTREE_REF,
-  type FolderBundle,
-  type FolderFacts,
-} from "@shared/files";
+import { FOLDER_WORKTREE_REF, type FolderBundle, type FolderFacts } from "@shared/files";
+import { isFolderRemote } from "@shared/forge";
 import { withoutSignIn } from "../placed/placedCopies";
 import { git, isGitRepo } from "../workspace/git";
 
@@ -104,9 +101,10 @@ export async function bundleFolder(
         "refs/heads/*:refs/heads/*",
         "refs/tags/*:refs/tags/*",
       ]);
-      head = (await git(folder, ["rev-parse", "--quiet", "--verify", "HEAD^{commit}"]).catch(
-        () => "",
-      )) || null;
+      head =
+        (await git(folder, ["rev-parse", "--quiet", "--verify", "HEAD^{commit}"]).catch(
+          () => "",
+        )) || null;
       // A detached checkout keeps its commit, which no branch may hold.
       if (head && !branch) await inside(["update-ref", "--no-deref", "HEAD", head]);
       else await inside(["symbolic-ref", "HEAD", `refs/heads/${branch ?? PLAIN_FOLDER_BRANCH}`]);
@@ -183,17 +181,39 @@ async function hasEntries(gitDir: string, tree: string): Promise<boolean> {
 }
 
 /**
+ * The remotes a folder's copy at the home gets. A remote that is a folder
+ * on `computer` names nothing at the home, or an unrelated folder at the
+ * same path, so it is kept under `<name>-on-<computer>`: never the copy's
+ * origin, and the project starts with Local merge.
+ */
+export function remotesForCopy(
+  remotes: FolderFacts["remotes"],
+  computer: string,
+): FolderFacts["remotes"] {
+  const slug =
+    computer
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "computer";
+  return remotes.map((remote) =>
+    isFolderRemote(remote.url) ? { name: `${remote.name}-on-${slug}`, url: remote.url } : remote,
+  );
+}
+
+/**
  * Makes `target`, a new folder, as the copy of a bundled folder: git init,
  * its branches and tags fetched from the bundle (never a clone, which would
  * keep the bundle as its origin and its other branches only as origin's),
  * its branch checked out, its changed files laid on as files that are not
- * committed, and its remotes added. `file` is the bundle, absent when the
- * folder held nothing. Removes `target` again when any step fails.
+ * committed, and `remotes` added (`remotesForCopy`). `file` is the bundle,
+ * absent when the folder held nothing. Removes `target` again when any step
+ * fails.
  */
 export async function landFolder(
   target: string,
   made: Omit<FolderBundle, "copy">,
   file: string | undefined,
+  remotes: FolderFacts["remotes"],
 ): Promise<void> {
   try {
     await git(join(target, ".."), [
@@ -217,7 +237,14 @@ export async function landFolder(
       ]);
       if (made.head && made.branch) await git(target, ["reset", "--quiet", "--hard"]);
       else if (made.head)
-        await git(target, ["-c", "advice.detachedHead=false", "checkout", "--quiet", "--detach", made.head]);
+        await git(target, [
+          "-c",
+          "advice.detachedHead=false",
+          "checkout",
+          "--quiet",
+          "--detach",
+          made.head,
+        ]);
       if (made.worktree) {
         if (made.head) {
           // The index goes back to the checkout, so the files read as changed, not staged.
@@ -230,7 +257,7 @@ export async function landFolder(
         await git(target, ["update-ref", "-d", FOLDER_WORKTREE_REF]);
       }
     }
-    for (const remote of made.facts.remotes)
+    for (const remote of remotes)
       await git(target, ["remote", "add", "--", remote.name, remote.url]);
   } catch (error) {
     await rm(target, { recursive: true, force: true });

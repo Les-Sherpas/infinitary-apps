@@ -84,7 +84,10 @@ const CASES: { head: Head; changes: Change[] }[] = [
   ...(["branch", "detached"] as const).flatMap((head) =>
     subsets(CHANGES).map((changes) => ({ head, changes })),
   ),
-  ...subsets<Change>(["untracked", "staged"]).map((changes) => ({ head: "unborn" as const, changes })),
+  ...subsets<Change>(["untracked", "staged"]).map((changes) => ({
+    head: "unborn" as const,
+    changes,
+  })),
   ...subsets<Change>(["untracked"]).map((changes) => ({ head: "plain" as const, changes })),
 ];
 
@@ -104,19 +107,14 @@ it(`copies every folder shape back exactly and writes nothing into the folder ($
         head === "plain"
           ? null
           : await git(folder, ["rev-parse", "--verify", "-q", "HEAD"]).catch(() => ""),
-      branch:
-        head === "branch" || head === "unborn"
-          ? "main"
-          : head === "plain"
-            ? "main"
-            : "",
+      branch: head === "branch" || head === "unborn" ? "main" : head === "plain" ? "main" : "",
       files: files(folder, ["secret.env"]),
     };
 
     const file = join(root, "folder.bundle");
     const { bundled, ...made } = await bundleFolder(folder, join(root, "work"), file);
     const copy = join(root, "copy");
-    await landFolder(copy, made, bundled ? file : undefined);
+    await landFolder(copy, made, bundled ? file : undefined, made.facts.remotes);
 
     expect(folderDigest(folder), label).toEqual(before);
     expect(files(copy, []), label).toEqual(expected.files);
@@ -126,10 +124,9 @@ it(`copies every folder shape back exactly and writes nothing into the folder ($
     ).toBe(expected.branch);
     if (expected.refs !== null) {
       expect(await refsOf(copy), label).toBe(expected.refs);
-      expect(
-        await git(copy, ["rev-parse", "--verify", "-q", "HEAD"]).catch(() => ""),
-        label,
-      ).toBe(expected.head);
+      expect(await git(copy, ["rev-parse", "--verify", "-q", "HEAD"]).catch(() => ""), label).toBe(
+        expected.head,
+      );
       // Nothing staged: the index is the checkout's own.
       expect(await git(copy, ["diff", "--cached", "--name-only"]), label).toBe("");
     } else {

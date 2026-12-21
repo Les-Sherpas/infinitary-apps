@@ -4997,6 +4997,8 @@
     <string name="projectsSetupDeliveryLocalOnly">Local merge</string>
     <string name="projectsSetupDeliveryQueuePr">Batched pull requests</string>
     <string name="projectsSetupFolderElsewhere">Adding it copies the folder from %1$s into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on %1$s stays as it is and gets none of the crew\'s work.</string>
+    <string name="projectsSetupFolderElsewherePlain">Adding it copies the folder from %1$s into your projects folder, its files as the copy\'s first commit. Only files its .gitignore names stay there. The folder on %1$s stays as it is and gets none of the crew\'s work.</string>
+    <string name="projectsSetupFolderOrigin">Its origin, %1$s, is a folder on %2$s, so the copy keeps it as the remote %3$s and starts with Local merge.</string>
     <string name="projectsSetupLeftFolder">Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Its files bring %1$s panel, which arrives off; Settings, Panels turns it on.</item>

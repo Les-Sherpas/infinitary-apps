@@ -11,7 +11,7 @@ import { type AccountBackend, statusFromHealth } from "../../src/core/accounts/a
 import { CUT_OFF_REFUSED } from "../../src/core/accounts/credentialHealth";
 import { heldBySignIn, withheldModelsOf } from "../../src/core/computers/accountChoice";
 import type { Computer } from "../../src/core/computers/computers";
-import { fetchBundle } from "../../src/core/computers/folders";
+import { readCopy } from "../../src/core/files/fileRouter";
 import { quotaGateWhere } from "../../src/core/computers/quotaGateWhere";
 import { landFolder } from "../../src/core/files/folderBundle";
 import { createAccountStore } from "../../src/core/models/accountStore";
@@ -850,10 +850,17 @@ export function computerContract(
       const landing = scratchDir("infinitary-computer-port-folder-landing-");
       const file = join(landing, "bakery.bundle");
       if (!made.copy) throw new Error("the folder's bundle has no copy to read");
-      await fetchBundle(w.computer.folders, made.copy, file, "that computer");
+      const { copy } = made;
+      await readCopy(
+        (offset) => w.computer.folders.read(copy.id, offset),
+        copy,
+        file,
+        "that computer",
+        "add it again",
+      );
       await w.computer.folders.release(made.copy.id);
       const target = join(landing, "bakery");
-      await landFolder(target, made, file);
+      await landFolder(target, made, file, made.facts.remotes);
 
       expect(folderDigest(folder)).toEqual(before);
       expect(await git(target, ["for-each-ref", "--format=%(refname)"])).toBe(

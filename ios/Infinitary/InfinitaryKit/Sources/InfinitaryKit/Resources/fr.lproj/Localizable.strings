@@ -4294,6 +4294,8 @@
 "projectsSetupDeliveryLocalOnly" = "Fusion locale";
 "projectsSetupDeliveryQueuePr" = "Demandes de tirage groupées";
 "projectsSetupFolderElsewhere" = "L’ajouter copie le dossier de %1$@ dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur %1$@ reste tel quel et ne reçoit rien du travail de l’équipage.";
+"projectsSetupFolderElsewherePlain" = "L’ajouter copie le dossier de %1$@ dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur %1$@ reste tel quel et ne reçoit rien du travail de l’équipage.";
+"projectsSetupFolderOrigin" = "Son origin, %1$@, est un dossier sur %2$@ : la copie le garde donc comme dépôt distant %3$@ et commence en Fusion locale.";
 "projectsSetupLeftFolder" = "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.";
 "projectsSetupWorkLead" = "« Démarrer » ajoute %1$@ à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";
 "projectsSetupWorkLeadInto" = "« Démarrer » ajoute le dépôt %2$@ à %3$@ (clé %1$@) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";

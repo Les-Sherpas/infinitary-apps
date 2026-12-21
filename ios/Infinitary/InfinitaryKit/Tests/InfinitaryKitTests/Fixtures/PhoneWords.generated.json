@@ -3364,6 +3364,8 @@
   {"said":{"m":"projectsSetupDeliveryLocalOnly"},"words":"Local merge"},
   {"said":{"m":"projectsSetupDeliveryQueuePr"},"words":"Batched pull requests"},
   {"said":{"m":"projectsSetupFolderElsewhere","a":{"computer":"‹computer›"}},"words":"Adding it copies the folder from ‹computer› into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on ‹computer› stays as it is and gets none of the crew's work."},
+  {"said":{"m":"projectsSetupFolderElsewherePlain","a":{"computer":"‹computer›"}},"words":"Adding it copies the folder from ‹computer› into your projects folder, its files as the copy's first commit. Only files its .gitignore names stay there. The folder on ‹computer› stays as it is and gets none of the crew's work."},
+  {"said":{"m":"projectsSetupFolderOrigin","a":{"address":"‹address›","computer":"‹computer›","remote":"‹remote›"}},"words":"Its origin, ‹address›, is a folder on ‹computer›, so the copy keeps it as the remote ‹remote› and starts with Local merge."},
   {"said":{"m":"projectsSetupLeftFolder"},"words":"Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy."},
   {"said":{"m":"projectsSetupPanels","a":{"count":0}},"words":"Its files bring 0 panels, which arrive off; Settings, Panels turns each on."},
   {"said":{"m":"projectsSetupPanels","a":{"count":1}},"words":"Its files bring 1 panel, which arrives off; Settings, Panels turns it on."},

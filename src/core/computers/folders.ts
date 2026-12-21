@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-import { rm } from "node:fs/promises";
 import {
   type FileOrderChannel,
   type FolderBundle,
@@ -8,7 +6,7 @@ import {
 } from "@shared/files";
 import { contractChange } from "../connection/contractChanges";
 import type { FileReach } from "../files/fileReach";
-import { type FilePiece, writePiece } from "../files/pieces";
+import type { FilePiece } from "../files/pieces";
 import type { ComputerPort } from "./computers";
 
 /**
@@ -53,48 +51,13 @@ export function deviceFolders(
     bundle: async (path) =>
       fileOrders["inf:files:bundle"].response.parse(await ask("inf:files:bundle", [{ path }])),
     read: async (id, offset) =>
-      fileOrders["inf:files:read"].response.parse(
-        await ask("inf:files:read", [{ id, offset }]),
-      ),
+      fileOrders["inf:files:read"].response.parse(await ask("inf:files:read", [{ id, offset }])),
     release: async (id) => {
       await ask("inf:files:release", [{ id }]);
     },
     find: async (name) =>
-      fileOrders["inf:files:find"].response.parse(await ask("inf:files:find", [{ name }]))
-        .folders,
+      fileOrders["inf:files:find"].response.parse(await ask("inf:files:find", [{ name }])).folders,
   };
-}
-
-/**
- * Reads a folder's bundle set aside on a computer into `file`, a new file on
- * the home, piece by piece, and checks it whole against its sha256. Removes
- * `file` again when it stops short or does not match; `from` names the
- * computer in the refusal.
- */
-export async function fetchBundle(
-  folders: Pick<ComputerFoldersSide, "read">,
-  copy: NonNullable<FolderBundle["copy"]>,
-  file: string,
-  from: string,
-): Promise<void> {
-  const hash = createHash("sha256");
-  let offset = 0;
-  try {
-    while (offset < copy.size) {
-      const piece = await folders.read(copy.id, offset);
-      const bytes = Buffer.from(piece.data, "base64");
-      if (piece.offset !== offset || piece.size !== copy.size || bytes.length === 0)
-        throw new Error(`The folder's copy from ${from} stopped short; add it again.`);
-      await writePiece(file, piece, "folder's copy");
-      hash.update(bytes);
-      offset += bytes.length;
-    }
-    if (hash.digest("hex") !== copy.sha256)
-      throw new Error(`The folder's copy from ${from} did not arrive whole; add it again.`);
-  } catch (error) {
-    await rm(file, { force: true });
-    throw error;
-  }
 }
 
 /** A computer that runs work a folder is added from, named as the person reads it. */

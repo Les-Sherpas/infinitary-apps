@@ -5,7 +5,6 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
-  mkdtempSync,
   readlinkSync,
   realpathSync,
   rmSync,
@@ -13,7 +12,6 @@ import {
   symlinkSync,
   unlinkSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { type BatchRecord, batchRecordSchema, normalizeBatchRecord } from "@shared/batches";
 import {
@@ -62,8 +60,9 @@ import {
 } from "@shared/repos";
 import { workingBranchSchema } from "@shared/workingBranch";
 import { seatTool } from "../axi/appToolWords";
-import { type FolderComputer, type FolderComputers, fetchBundle } from "../computers/folders";
-import { landFolder } from "../files/folderBundle";
+import type { FolderComputer, FolderComputers } from "../computers/folders";
+import type { FileRouter } from "../files/fileRouter";
+import { landFolder, remotesForCopy } from "../files/folderBundle";
 import { PERSONAL_WORKSPACE_NAME } from "../paths";
 import { folderLinkType } from "../platform";
 import { CostLimitStore } from "../storage/costLimitStore";
@@ -171,6 +170,8 @@ export class RepoRegistry {
   private readonly costLimits: CostLimitStore;
   private readonly accounts: RepoAccounts;
   private folderComputers: FolderComputers | undefined;
+  /** Reads a copy set aside on another computer into the home's staging folder, emptied at each start. */
+  private fetchCopy: FileRouter["fetchCopy"] | undefined;
   /** Who hears a project's Runs on change (`onRunsOn`). */
   private readonly runsOnListeners = new Set<(repo: RepoView) => void>();
   private readonly addressListeners = new Set<(former: RepoView, origin: string | null) => void>();
@@ -541,8 +542,9 @@ export class RepoRegistry {
    * Reads the computers that runs work a folder may be added from, set once
    * the computer port is up; until then, an adopt naming a computer is refused.
    */
-  bindFolders(computers: FolderComputers): void {
+  bindFolders(computers: FolderComputers, fetchCopy: FileRouter["fetchCopy"]): void {
     this.folderComputers = computers;
+    this.fetchCopy = fetchCopy;
   }
 
   private folderComputer(id: string): FolderComputer {
@@ -577,7 +579,8 @@ export class RepoRegistry {
   ): Promise<RepoSetupResult> {
     const source = this.folderComputer(computerId);
     const facts = await source.folders.look(pathRaw.trim());
-    const origin = originOf(facts);
+    const remotes = remotesForCopy(facts.remotes, source.name);
+    const origin = originOf(remotes);
     const existing = this.sameOrigin(origin);
     if (existing) return { repo: existing, created: false };
     const place = this.placeOf(into);
@@ -585,18 +588,23 @@ export class RepoRegistry {
     const repoName = this.uniqueName(name ?? facts.name, parent);
     const target = join(parent, repoName);
     const made = await source.folders.bundle(facts.folder);
-    const landing = mkdtempSync(join(this.options.appDataDir ?? tmpdir(), "folder-bundle-"));
+    let file: string | undefined;
     try {
-      const file = join(landing, "folder.bundle");
-      if (made.copy) {
-        const { copy } = made;
-        await fetchBundle(source.folders, copy, file, source.name).finally(() =>
-          source.folders.release(copy.id).catch(() => undefined),
-        );
+      const { copy } = made;
+      if (copy) {
+        const fetchCopy = this.fetchCopy;
+        if (!fetchCopy)
+          throw new Error("Folders on other computers cannot be added yet; try again in a moment.");
+        file = await fetchCopy(
+          (offset) => source.folders.read(copy.id, offset),
+          copy,
+          source.name,
+          "add it again",
+        ).finally(() => source.folders.release(copy.id).catch(() => undefined));
       }
-      await landFolder(target, made, made.copy ? file : undefined);
+      await landFolder(target, made, file, remotesForCopy(made.facts.remotes, source.name));
     } finally {
-      rmSync(landing, { recursive: true, force: true });
+      if (file) rmSync(file, { force: true });
     }
     this.linkFromFleetRoot(parent, repoName);
     const createdInitialCommit = await this.ensureInitialCommit(target);
@@ -624,15 +632,23 @@ export class RepoRegistry {
   ): Promise<RepoSetupCheck> {
     const source = this.folderComputer(computerId);
     const facts = await source.folders.look(spec.path.trim());
-    const origin = originOf(facts);
+    const remotes = remotesForCopy(facts.remotes, source.name);
+    const origin = originOf(remotes);
     const existing = this.sameOrigin(origin);
     if (existing) return { existing };
+    const there = facts.remotes.find((remote) => remote.name === "origin");
+    const keptAs = there && !origin ? remotes[facts.remotes.indexOf(there)] : undefined;
     return {
       name: this.uniqueName(spec.name ?? facts.name, this.newProjectParent()),
       origin,
       host: await lives(origin),
       startsGit: false,
-      from: { computer: source.name, folder: facts.folder, git: facts.git },
+      from: {
+        computer: source.name,
+        folder: facts.folder,
+        git: facts.git,
+        ...(keptAs ? { folderOrigin: keptAs } : {}),
+      },
       ...this.chosenPlace(spec),
     };
   }
@@ -1722,8 +1738,8 @@ function sameProject(a: string, b: string, known: readonly KnownForgeHost[]): bo
 }
 
 /** The origin a folder on another computer keeps: its remote named origin, its address without a sign-in. */
-function originOf(facts: FolderFacts): string | null {
-  return facts.remotes.find((remote) => remote.name === "origin")?.url ?? null;
+function originOf(remotes: FolderFacts["remotes"]): string | null {
+  return remotes.find((remote) => remote.name === "origin")?.url ?? null;
 }
 
 function realPath(path: string): string {

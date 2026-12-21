@@ -4822,6 +4822,8 @@
     <string name="projectsSetupDeliveryLocalOnly">ローカルマージ</string>
     <string name="projectsSetupDeliveryQueuePr">一括プルリクエスト</string>
     <string name="projectsSetupFolderElsewhere">追加すると、%1$s のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。%1$s のフォルダはそのまま残り、乗組員の作業は一切入りません。</string>
+    <string name="projectsSetupFolderElsewherePlain">追加すると、%1$s のフォルダをプロジェクトのフォルダにコピーし、そのファイルがコピーの最初のコミットになります。そちらに残るのは、そのフォルダの .gitignore が指定するファイルだけです。%1$s のフォルダはそのまま残り、クルーの作業は届きません。</string>
+    <string name="projectsSetupFolderOrigin">origin の %1$s は %2$s 上のフォルダなので、コピーはそれをリモート %3$s として残し、ローカルマージで始めます。</string>
     <string name="projectsSetupLeftFolder">フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">このファイルからパネルが%1$s件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</item>
