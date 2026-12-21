@@ -240,13 +240,13 @@ struct PhoneSegmentedControl: UIViewRepresentable {
             // until the one it is given is written below.
             coordinator.segments = segments
             control.removeAllSegments()
-            control.symbolTitles = [:]
+            control.symbolIdentifiers = [:]
             for (index, segment) in segments.enumerated() {
                 switch segment {
                 case .words(let title): control.insertSegment(withTitle: title, at: index, animated: false)
                 case .symbol(let symbol, let title, let identifier):
-                    control.insertSegment(with: Self.image(symbol, title: title, identifier: identifier), at: index, animated: false)
-                    control.symbolTitles[identifier] = title
+                    control.insertSegment(with: Self.image(symbol, title: title), at: index, animated: false)
+                    control.symbolIdentifiers[title] = identifier
                 }
             }
             control.setNeedsLayout()
@@ -260,13 +260,12 @@ struct PhoneSegmentedControl: UIViewRepresentable {
     }
 
     /// A symbol segment's image at the size SwiftUI's segmented Picker drew it: the system's own for the default
-    /// type size, whatever the person's, so the tab strip's icons keep their size (INF-1334). It is made for this
-    /// segment alone, since the words and identifier it carries must not reach another view drawing the same symbol.
-    private static func image(_ symbol: String, title: String, identifier: String) -> UIImage? {
+    /// type size, whatever the person's, so the tab strip's icons keep their size (INF-1334). UIKit reads the
+    /// segment's words from the image, so it is made for this segment alone and must not reach another view.
+    private static func image(_ symbol: String, title: String) -> UIImage? {
         guard let image = UIImage(systemName: symbol, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
         else { return nil }
         image.accessibilityLabel = title
-        image.accessibilityIdentifier = identifier
         return image
     }
 
@@ -282,24 +281,24 @@ struct PhoneSegmentedControl: UIViewRepresentable {
     }
 }
 
-/// The segmented control `PhoneSegmentedControl` draws. VoiceOver and the journeys read each segment's own view, which
-/// UIKit makes and never names after a symbol segment's image, so once laid out each such view takes the words and the
-/// identifier of the image it shows, as SwiftUI's segmented Picker named it.
+/// The segmented control `PhoneSegmentedControl` draws. VoiceOver and the journeys read each segment's own view, a
+/// button UIKit labels with its image's words but gives no identifier; so once laid out, each such view takes the
+/// identifier its words stand for, as SwiftUI's segmented Picker named it. An identifier on the image names another
+/// element instead, which the journeys find but never see lit.
 final class PhoneSegmentedUIControl: UISegmentedControl {
-    /// Each symbol segment's words, by its identifier.
-    var symbolTitles: [String: String] = [:]
+    /// Each symbol segment's identifier, by its words.
+    var symbolIdentifiers: [String: String] = [:]
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        if !symbolTitles.isEmpty { name(in: self) }
+        if !symbolIdentifiers.isEmpty { name(in: self) }
     }
 
     private func name(in view: UIView) {
-        for child in view.subviews where !(child is UIImageView) {
-            let shown = child.subviews.lazy.compactMap { ($0 as? UIImageView)?.image?.accessibilityIdentifier }.first
-            if let shown, let title = symbolTitles[shown] {
-                child.accessibilityIdentifier = shown
-                child.accessibilityLabel = title
+        for child in view.subviews {
+            if child.accessibilityTraits.contains(.button), let words = child.accessibilityLabel,
+               let identifier = symbolIdentifiers[words] {
+                if child.accessibilityIdentifier != identifier { child.accessibilityIdentifier = identifier }
             } else {
                 name(in: child)
             }

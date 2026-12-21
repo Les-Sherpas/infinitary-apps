@@ -848,7 +848,6 @@ struct PhoneTabStrip: View {
     }
 
     var body: some View {
-        // One segmented control: a second one bound to the same selection can write a stale tab back after a press.
         // The icons keep their size at every type setting, so the round width always fits between the side buttons.
         picker.frame(width: roundWidth)
         .dynamicTypeSize(...DynamicTypeSize.large)
