@@ -93,7 +93,10 @@ type Door = (c: Case, tool: BoundTool) => Promise<string>;
 
 type PiTool = {
   prepareArguments: (args: unknown) => Record<string, unknown>;
-  execute: (id: string, params: Record<string, unknown>) => Promise<{ content: { text: string }[] }>;
+  execute: (
+    id: string,
+    params: Record<string, unknown>,
+  ) => Promise<{ content: { text: string }[] }>;
 };
 
 const DOORS: Record<string, Door> = {
@@ -109,7 +112,8 @@ const DOORS: Record<string, Door> = {
     const output = await pi.execute("call", pi.prepareArguments(argsOf(c)));
     return output.content.map((part) => part.text).join("");
   },
-  commands: async (c, tool) => (await seatCommandTool([tool]).run({ command: lineOf(c) })).text ?? "",
+  commands: async (c, tool) =>
+    (await seatCommandTool([tool]).run({ command: lineOf(c) })).text ?? "",
 };
 
 async function outcome(door: Door, c: Case) {
