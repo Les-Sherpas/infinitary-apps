@@ -65,6 +65,7 @@ import {
   taskBranches,
   taskOfBranch,
 } from "./taskBranches";
+import { trackedIntegrationRefs } from "./trackedIntegrationRefs";
 import {
   assertCheckoutRoot,
   countCommits,
@@ -73,6 +74,13 @@ import {
   workTips,
   worktreeTree,
 } from "./unmergedWork";
+import {
+  type KeptWork,
+  keptRefFor,
+  keptRefsFor,
+  OLDER_SEEDED_REF,
+  SEEDED_REF,
+} from "./workspaceRefs";
 import {
   copyToTakeBack,
   dropHandoverMark,
@@ -192,96 +200,21 @@ const FETCH_ATTEMPTS = 3;
 const INSTALL_TIMEOUT_MS = 10 * 60 * 1000;
 
 export { TASK_BRANCH_PREFIX } from "./taskBranches";
-
-/**
- * Where a computer that runs work keeps the home's default workspace in its
- * own (docs/helper.md, "Its working copies"): the commit a task with no
- * project there starts from.
- */
-export const SEEDED_REF = "refs/infinitary/home-main";
-/** Where Firstmate 3000 kept it, read beside `SEEDED_REF` (the Infinitary rename). */
-export const OLDER_SEEDED_REF = "refs/fm3000/home-main";
-
-/**
- * Where a closed task's unlanded work is kept once its worktree and branch
- * are gone: a ref outside `refs/heads`, `refs/tags` and `refs/remotes`, so
- * no branch listing, no branch picker and no push of branches or tags ever
- * shows it. `git log refs/infinitary/kept/<id>` reads it back; nothing
- * expires it yet.
- */
-export const KEPT_REF_PREFIX = "refs/infinitary/kept/";
-/**
- * Where Firstmate 3000 kept that work before the Infinitary rename: still
- * read, so work kept before an update is found after it, here and on a
- * computer that runs work.
- */
-export const OLDER_KEPT_REF_PREFIX = "refs/fm3000/kept/";
-
-export function keptRefFor(taskId: string): string {
-  return `${KEPT_REF_PREFIX}${taskId}`;
-}
-
-/**
- * Where the home keeps the other branch a placed task's crewmate checked
- * out on the computer that runs it, to deliver it (INF-2490): one ref of
- * the task's own, so a branch of the same name here is never moved.
- */
-export function checkedOutRefFor(taskId: string): string {
-  return `refs/infinitary/checked-out/${taskId}`;
-}
-
-/** Where the copies a task left on computers it moved off are kept, each on its own ref (`awayCopyRefFor`). */
-export const AWAY_COPY_REF_PREFIX = "refs/infinitary/away-copy/";
-
-/**
- * Where the home keeps what a task's copy left on a computer it moved off
- * while that computer was out of reach held that never merged, once that
- * computer is back (docs/helper.md, "Moving a task off a computer that is
- * out of reach"): one ref per move, so the task's own kept ref is never
- * written over.
- */
-export function awayCopyRefFor(taskId: string, movedAt: number): string {
-  return `${AWAY_COPY_REF_PREFIX}${taskId}/${movedAt}`;
-}
-
-/** Every name a task's kept work may be under, Infinitary's first. */
-export function keptRefsFor(taskId: string): string[] {
-  return [keptRefFor(taskId), `${OLDER_KEPT_REF_PREFIX}${taskId}`];
-}
-
-/**
- * The private ref a destination computer fetches a task's starting work
- * into (docs/helper.md, "Starting from a source task"): Infinitary's name
- * for a computer that takes it (`speaksInfinitaryNames`), Firstmate 3000's
- * for an older one, which takes no other.
- */
-export function sourceRefFor(taskId: string, sourceId: string, infinitary: boolean): string {
-  return `refs/${infinitary ? "infinitary" : "fm3000"}/sources/${taskId}-${sourceId}`;
-}
-
-/** The refs a destination computer may keep a task's starting work under, in either name. */
-export function sourceRefPatterns(taskId: string): string[] {
-  return [`refs/infinitary/sources/${taskId}-*`, `refs/fm3000/sources/${taskId}-*`];
-}
-
-/** The one commit a retired worktree's unlanded work was saved as. */
-export type KeptWork = {
-  ref: string;
-  sha: string;
-  dirty: boolean;
-  unlandedCommits: number;
-};
-
-/** What a save held, in the timeline's words: "its 2 commits not in yet and uncommitted edits". */
-export function keptWorkWords(kept: KeptWork): string {
-  const commits =
-    kept.unlandedCommits > 0
-      ? `${kept.unlandedCommits} ${kept.unlandedCommits === 1 ? "commit" : "commits"} not in yet`
-      : "";
-  const edits = kept.dirty ? "uncommitted edits" : "";
-  const held = [commits, edits].filter(Boolean).join(" and ");
-  return held ? `its ${held}` : "its work";
-}
+export {
+  AWAY_COPY_REF_PREFIX,
+  awayCopyRefFor,
+  checkedOutRefFor,
+  KEPT_REF_PREFIX,
+  type KeptWork,
+  keptRefFor,
+  keptRefsFor,
+  keptWorkWords,
+  OLDER_KEPT_REF_PREFIX,
+  OLDER_SEEDED_REF,
+  SEEDED_REF,
+  sourceRefFor,
+  sourceRefPatterns,
+} from "./workspaceRefs";
 
 /**
  * A retired worktree: removed, with the work it held saved first when any
@@ -1741,81 +1674,6 @@ async function branchExists(repo: string, branch: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/**
- * Destinations that can prove task commits were integrated: the local
- * default branch a local merge lands in, and, without a local pull, the
- * checked-out branch's upstream and each remote's declared default branch,
- * and with a working branch set, that branch locally and on each remote.
- * The task branch's own tracking ref is never a destination.
- * Every optional ref is discovered and verified independently so one stale
- * remote does not hide work or invalidate the final reachability count.
- */
-async function trackedIntegrationRefs(
-  workspace: TaskWorkspace,
-  workingBranch?: string | null,
-): Promise<string[]> {
-  const { repoDir, branch } = workspace;
-  const taskRemoteRefs = new Set<string>();
-  const candidates = new Set<string>();
-  // What the home sent this computer's default workspace is where its tasks
-  // started, so it is merged work, not the task's.
-  candidates.add(SEEDED_REF);
-  candidates.add(OLDER_SEEDED_REF);
-  // The local default branch is where a local merge lands (`landTaskWork`),
-  // whichever branch the folder has checked out.
-  candidates.add(`refs/heads/${await defaultBranchName(repoDir)}`);
-  const into = workingBranch?.trim();
-  if (into) candidates.add(`refs/heads/${into}`);
-
-  try {
-    const remotes = (await git(repoDir, ["remote"]))
-      .split("\n")
-      .map((remote) => remote.trim())
-      .filter(Boolean);
-    for (const remote of remotes) {
-      taskRemoteRefs.add(`refs/remotes/${remote}/${branch}`);
-      if (into) candidates.add(`refs/remotes/${remote}/${into}`);
-    }
-  } catch {
-    // No configured remotes.
-  }
-
-  try {
-    const head = await git(repoDir, ["symbolic-ref", "--quiet", "HEAD"]);
-    const upstream = await git(repoDir, ["for-each-ref", "--format=%(upstream)", head]);
-    if (upstream) candidates.add(upstream);
-  } catch {
-    // Detached HEAD or no upstream.
-  }
-
-  try {
-    const refs = await git(repoDir, ["for-each-ref", "--format=%(refname)", "refs/remotes"]);
-    for (const ref of refs.split("\n")) {
-      if (ref.endsWith("/HEAD")) candidates.add(ref);
-    }
-  } catch {
-    // No remote-tracking refs.
-  }
-
-  const integrationRefs: string[] = [];
-  for (const candidate of candidates) {
-    let destination = candidate;
-    try {
-      destination = await git(repoDir, ["symbolic-ref", "--quiet", candidate]);
-    } catch {
-      // A direct remote-tracking ref is expected to be non-symbolic.
-    }
-    if (taskRemoteRefs.has(candidate) || taskRemoteRefs.has(destination)) continue;
-    try {
-      await git(repoDir, ["rev-parse", "--verify", "--quiet", `${candidate}^{commit}`]);
-      integrationRefs.push(candidate);
-    } catch {
-      // A stale optional ref must not poison the valid destinations.
-    }
-  }
-  return integrationRefs;
 }
 
 /** The last meaningful line of a failed install, for a timeline-sized reason. */

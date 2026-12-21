@@ -589,6 +589,7 @@
         "!src/core/placed/placedJobs.test.ts",
         "!src/core/placed/placedPictures.test.ts",
         "!src/core/placed/placedWorkingCopies.test.ts",
+        "!src/core/placed/placedWorkingCopies.moves.test.ts",
         "!src/core/placed/placedRebuild.test.ts",
         "!src/core/placed/placedCopyShape.test.ts",
         "!src/core/placed/placedStuckStop.test.ts",
