@@ -30,9 +30,10 @@ function script({ terminal, user }: AdminStep, password: boolean, id: string): s
       ? [
           // NixOS installs its setuid wrapper outside /usr/bin. Never search the login PATH for the password reader.
           "if test -x /usr/bin/sudo; then verifier=/usr/bin/sudo; else verifier=/run/wrappers/bin/sudo; fi",
+          `printf '%s\\n' verifying:${id}`,
           `"$verifier" -k </dev/null || exit 1`,
           `trap '"$verifier" -k </dev/null' EXIT`,
-          `"$verifier" -S -p 'password:'${shellQuote(id)} -v || exit 1`,
+          `LC_ALL=C "$verifier" -S -p 'password:'${shellQuote(id)} -v || exit 1`,
         ]
       : []),
     `printf '%s\\n' ready:${id}`,
@@ -74,6 +75,7 @@ export async function sshStep(
     const id = randomUUID();
     const prompt = `password:${id}`;
     let sink: Writable | undefined;
+    let verifying = false;
     let sent = false;
     let ready = false;
     let running = false;
@@ -93,6 +95,7 @@ export async function sshStep(
         ...hostTrustSshOptions(file, address, key),
       ],
       command: ["/bin/sh", "-c", script(step, !!secret.length, id)],
+      idleTimeoutMs: 30_000,
       timeoutMs: step.source.kind === "terminal" ? REMOTE_LOGIN_TIME_LIMIT_MS : 150_000,
       stdin: (input) =>
         new Promise<void>((resolve) => {
@@ -101,18 +104,25 @@ export async function sshStep(
           input.once("close", resolve);
         }),
       onStderr: (text) => {
-        if (!sink || ready || !secret.length || !text.endsWith(prompt)) return;
+        if (!sink || ready || !secret.length) return;
         if (sent) {
           if (text.indexOf(prompt) !== text.lastIndexOf(prompt)) close();
           return;
         }
+        // sudo-rs keeps PAM's question. Matching just the nonce could answer a
+        // different challenge if the stream split immediately before the bracket.
+        const line = text.slice(text.lastIndexOf("\n") + 1);
+        // i18n-exempt: sudo-rs's C-locale password prompt, never displayed
+        if (line !== prompt && line !== `[sudo: ${prompt}] Password: `) return;
         sent = true;
         void writeSecret(secret, sink).catch(close);
         secret.fill(0);
       },
-      onLine: (line) => {
+      onLine: (line, activity) => {
+        if (line === `verifying:${id}`) verifying = true;
         if (line === `running:${id}` && permitted) running = true;
         if (!ready && line === `ready:${id}`) {
+          activity.end();
           ready = true;
           secret.fill(0);
           void authorize()
@@ -132,10 +142,15 @@ export async function sshStep(
       },
     });
     if (changed) return { result: "changed", exit: null };
+    if (verifying && !ready && ran.stopped === "inactive")
+      return { result: "password", exit: null };
     if (ran.stopped || ran.code === null || ran.code === SSH_FAILED)
       return { result: permitted ? "unknown" : "unreachable", exit: null };
     if (!running)
-      return { result: ready ? "changed" : sent ? "password" : "unreachable", exit: null };
+      return {
+        result: ready ? "changed" : verifying || sent ? "password" : "unreachable",
+        exit: null,
+      };
     return { result: ran.code === 0 ? "done" : "failed", exit: ran.code };
   } catch {
     return { result: permitted ? "unknown" : "unreachable", exit: null };

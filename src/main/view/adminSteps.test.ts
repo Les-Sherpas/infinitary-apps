@@ -362,9 +362,41 @@ describe("the window's administrator step", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
+  it("bounds the wait for sudo and distinguishes an unsupported prompt from a stalled SSH sign-in", async () => {
+    vi.spyOn(hostKey, "readOwnHostKey").mockResolvedValue(key);
+    for (const signedIn of [false, true]) {
+      const f = pair();
+      const bytes = Buffer.from(randomUUID());
+      const sink = new Writable({ write: (_chunk, _encoding, done) => done() });
+      const write = vi.spyOn(sink, "write");
+      const activity = Object.assign(() => {}, { end: vi.fn() });
+      run.mockImplementationOnce(async (options) => {
+        const line = options.command?.at(-1) ?? "";
+        const marker = /verifying:([a-f0-9-]+)/.exec(line)?.[1];
+        const end = options.stdin?.(sink, activity);
+        if (signedIn && marker) {
+          options.onLine?.(`verifying:${marker}`, activity);
+          options.onStderr?.(`[sudo: password:${marker}] Verification code: `);
+        }
+        sink.destroy();
+        await end;
+        return { code: null, stopped: "inactive", stdout: "", stderr: "" };
+      });
+      const result = await runAdminStep(f.connection, program, await f.read(), bytes);
+      expect(result).toBe(signedIn ? "password" : "unreachable");
+      expect(write).not.toHaveBeenCalled();
+      expect(activity.end).not.toHaveBeenCalled();
+      expect(f.requests.every((request) => request.kind === "read")).toBe(true);
+      expect(bytes.every((byte) => byte === 0)).toBe(true);
+    }
+    for (const [options] of run.mock.calls) expect(options.idleTimeoutMs).toBe(30_000);
+  });
+
   it("delivers only one password to the session prompt, then only the current command's permit, and erases both byte buffers", async () => {
     vi.spyOn(hostKey, "readOwnHostKey").mockResolvedValue(key);
     for (const event of [
+      "sudo-rs",
+      "sudo-rs-split",
       "closed",
       "rejected",
       "changed",
@@ -387,7 +419,7 @@ describe("the window's administrator step", () => {
           cb();
         },
       });
-      const activity = Object.assign(() => {}, { end: () => {} });
+      const activity = Object.assign(() => {}, { end: vi.fn() });
       let marker: string | undefined;
       run.mockImplementationOnce(async (options) => {
         const line = options.command?.at(-1) ?? "";
@@ -409,10 +441,21 @@ describe("the window's administrator step", () => {
           await end;
           return { ...answer, code: 255 };
         }
-        const prompt = `password:${marker}`;
-        options.onStderr?.(prompt.slice(0, -1));
-        expect(writes).toEqual([]);
+        const token = `password:${marker}`;
+        // Ubuntu 26.04's sudo-rs keeps PAM's question after the custom prompt.
+        const prompt = event.startsWith("sudo-rs") ? `[sudo: ${token}] Password: ` : token;
+        if (event !== "sudo-rs") {
+          for (let i = 1; i < prompt.length; i++) {
+            options.onStderr?.(prompt.slice(0, i));
+            expect(writes).toHaveLength(0);
+          }
+        }
         options.onStderr?.(prompt);
+        if (!writes.length) {
+          sink.destroy();
+          await end;
+          return { ...answer, code: null, stopped: "inactive" };
+        }
         if (event === "rejected") {
           options.onStderr?.(`${prompt}\nSorry, try again.\n${prompt}`);
           await end;
@@ -447,11 +490,14 @@ describe("the window's administrator step", () => {
           changed: "changed",
           switch: "changed",
           success: "done",
+          "sudo-rs": "done",
+          "sudo-rs-split": "done",
           failure: "failed",
           lost: "unknown",
         }[event],
       );
-      const permit = ["success", "failure", "lost"].includes(event);
+      const success = event === "success" || event.startsWith("sudo-rs");
+      const permit = success || ["failure", "lost"].includes(event);
       expect(writes).toEqual(
         event === "closed" ? [] : [`${value}\n`, ...(permit ? [`run:${marker}\n`] : [])],
       );
@@ -459,7 +505,8 @@ describe("the window's administrator step", () => {
         [bytes, ...held.slice(0, 1)].every((buffer) => buffer.every((byte) => byte === 0)),
       ).toBe(true);
       expect(JSON.stringify([f.requests, f.messages])).not.toContain(value);
-      expect(f.completed).toEqual(event === "success" ? [source.task] : []);
+      expect(f.completed).toEqual(success ? [source.task] : []);
+      expect(activity.end).toHaveBeenCalledTimes(["closed", "rejected"].includes(event) ? 0 : 1);
     }
   });
 });
