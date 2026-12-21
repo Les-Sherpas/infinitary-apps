@@ -397,6 +397,7 @@ The card lint refuses an agent's own card that holds a password field and points
 ### Bringing secrets from another tool
 
 A captain who keeps secrets in another tool, such as Automic Vault, a `.env` file or the macOS Keychain, brings them into Secrets without any agent holding a value (INF-4718's plan): the reverse of `inject`.
+A value the crew can make itself, such as a random token, is kept the same way from a generator such as `openssl rand -hex 32`, never asked of the captain; the `ask` and `bring` help both say so.
 A crewmate runs `infinitary-secrets-axi bring --from '<JSON>' --reason '<why>' --id <bring>`, where `--from` names the tool in its own word, the source, how its output holds secrets and the names it wants (`SecretBringRequest`, `bring.ts`).
 The source is a program to run, `{"run": [argv], "folder"?}`, or a file to read, `{"file": "<absolute path>"}`.
 `reads` says how the output holds them: `value` is one secret (exactly one named), `lines` is `NAME=value` lines as a `.env` file writes them, and `env0` is entries ended by a zero byte, as `/usr/bin/env -0` prints; `trim: "newline"` drops one line end from a `value`.
