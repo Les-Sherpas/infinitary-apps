@@ -80,7 +80,6 @@ export const liveDebt: Record<string, Debt> = {
   "task close": { owner: "INF-16318", rows: 3563, runs: 987 },
   "merged close with a required action": { owner: "INF-16318", rows: 3616, runs: 1098 },
   "task board update": { owner: "INF-16319", rows: 12134 },
-  "git start hosts": { owner: "INF-16320", rows: 62 },
   "idle minute": { owner: "INF-16321", rows: 8009 },
 };
 
