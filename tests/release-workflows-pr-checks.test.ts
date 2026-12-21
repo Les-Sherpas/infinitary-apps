@@ -459,8 +459,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           ? [
               count?.run,
               `bash scripts/languages-on-main.sh ${from}`,
-              // A pushed task branch posts the status its journeys pass; a pull request has no request route.
-              ...(eventName === "push" ? [journeyStatus?.run] : []),
+              // A pushed task branch posts the status its journeys pass and lists its Windows-only tests; a pull request has neither.
+              ...(eventName === "push" ? [journeyStatus?.run, windowsTests?.run] : []),
               // Each part that starts at once counts the parts, and a change
               // of one part runs nothing more there.
               ...AT_ONCE.map((part) => partCount?.run?.replace('"$PART"', String(part))),
