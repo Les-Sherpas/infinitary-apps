@@ -273,14 +273,18 @@ The check sees only the statements the tests prepare, and it reads no time: a wa
 ## The scale check
 
 The statement check reads plans; a read that seeks through an index can still read more rows every time the record grows, as the task board did before INF-703, the minute pass before INF-1348 and a read every two seconds before INF-1956.
-`tests/scale-check.test.ts` counts that work for the reads the app repeats on its main thread: a first mate turn's context build, the answer-delivery sweep, one minute pass (the crew's watchdog checks and the work presentation refresh, registered as `services.ts` registers them), a task board update (INF-2061, built as INF-2069), the first launch's crew facts, read on a first-run record that lacks them as each such launch reads them (INF-2338), a running task's close with the passes over closed tasks' files watching (INF-3032), a merged close whose change declared a required action, which files the captain's action task and must not read every task to match it (INF-4224), a work computer's contact, whose roster is read against the record (INF-3040), and the round of the automation run that started a task, which each filing on a standing answer counts (`RuleNotes.roundOf`, INF-8306 part 1).
-It seeds a record sized from the captain's readings: 3,400 closed tasks with about 47 events each (160,094 events in INF-2059's reading), their cards, threads and answered messages, beside running work with 33 open messages in 13 chains.
-It runs each read once, then counts each statement the read runs and the rows it returns, reads again to show the counts repeat, adds three times the closed history and counts again.
+Each read the app repeats on its main thread joins `tests/scale-check.test.ts` under the trigger that pays for it, including a cache refill and any follow-on reads.
+The check compares fresh records independently: 3,400 closed tasks with about 47 events each, four times that history, and the original history beside 1,487 live tasks (79 started), 3,202 tasks held by live work including itself, about 43 events per live task and 40 open cards.
+It also grows projects, a saved MCP server's actions and scratch Claude login folders, without connecting to a server or using a real sign-in.
 A count ends only once the work its read set off in later event-loop turns has finished, each part awaited by its own promise (the minute pass's passes through the ticker's steps, the closed-task file passes, the presentation refresh and a contact's roster read), never by a number of turns.
-It fails when any statement's runs or rows moved, naming the statement, both counts and the app code that ran it.
+It fails on growth in rows returned, statement runs and prepares, card evidence schema checks or catalog builds per shown row, not on a change to any one statement.
+It reports payload bytes and JSON parses alongside those counts: keys gain digits as history grows, and a process’s first read can parse module metadata too.
+For a pass without a list, its unit is the work it serves, such as one close or the roster a computer reports.
+The failure names the trigger, both counts and the statements that grew.
+Only the live-work comparison has exceptions (`liveDebt` in `tests/helpers/scaleWork.ts`), each with its repair task and the count main already reached.
+The list only shrinks: a higher count fails, and a read back within its limit fails until its owner removes the exception.
 The answer is a read that seeks only the rows it needs, never a bigger number in the test.
 It counts work, never time (captain's B1), and a walk that returns no rows is the statement check's to catch.
-It sees only the reads it drives; a new read the app repeats on its main thread joins it.
 The fixture seeds through `outsideCensus` (`tests/helpers/statementCheck.ts`), so the statement check does not read a stack for each of the seeding's prepares; the reads it measures are still recorded and planned.
 
 ## A failed check says why

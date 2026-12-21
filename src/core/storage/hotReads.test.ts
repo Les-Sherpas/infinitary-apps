@@ -1,6 +1,7 @@
 import type Database from "better-sqlite3";
-import { expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import { automationRulesOf } from "../automationViews";
 import { Scheduler } from "../orchestrator/scheduler";
 import { seedTask } from "../tasks/seedTask";
@@ -9,38 +10,15 @@ import { ScheduleStore } from "./scheduleStore";
 import { TaskEventStore } from "./taskEventStore";
 
 function seekPlans<T>(db: Database.Database, table: string, read: () => T) {
-  const prototype = Object.getPrototypeOf(db.prepare("SELECT 1")) as {
-    get(this: { source: string }, ...args: unknown[]): unknown;
-    all(this: { source: string }, ...args: unknown[]): unknown[];
-  };
-  const queries: { sql: string; args: unknown[] }[] = [];
-  const { get, all } = prototype;
-  const getSpy = vi.spyOn(prototype, "get").mockImplementation(function (
-    this: { source: string },
-    ...args
-  ) {
-    queries.push({ sql: this.source, args });
-    return get.apply(this, args);
-  });
-  const allSpy = vi.spyOn(prototype, "all").mockImplementation(function (
-    this: { source: string },
-    ...args
-  ) {
-    queries.push({ sql: this.source, args });
-    return all.apply(this, args);
-  });
-  let result: T;
-  try {
-    result = read();
-  } finally {
-    getSpy.mockRestore();
-    allSpy.mockRestore();
-  }
+  const { result, runs } = statementsDuring(db, read);
   return {
     result,
-    plans: queries
-      .filter(({ sql }) => sql.includes(`FROM ${table} `))
-      .map(({ sql, args }) =>
+    plans: runs
+      .filter(
+        ({ source, method }) =>
+          (method === "get" || method === "all") && source.includes(`FROM ${table} `),
+      )
+      .map(({ source: sql, args }) =>
         (db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args) as { detail: string }[]).map(
           ({ detail }) => detail,
         ),
