@@ -214,28 +214,37 @@ function seatCommandArgs(argv: readonly string[]): Record<string, unknown> | und
 }
 
 /**
- * A call as the calls it runs: a call of the first mate's command tool whose
- * line names its commands reads as each command's tool call, a help read as
- * none, and a line holding another program or JSON that does not parse as
- * none at all, since the command tool then runs nothing of it; a line
- * naming none of them, or that is not plain commands, and every other call
- * stay as they were made.
+ * A call as the calls it runs: a call of the first mate's command tool reads
+ * as the calls its line runs (`seatLineCalls`); a line naming no first mate
+ * command, or that is not plain commands, and every other call stay as they
+ * were made.
  */
 function asSeatCalls(call: ProviderToolCall): ProviderToolCall[] {
   if (!SEAT_COMMAND_TOOL_NAMES.includes(call.name) || typeof call.args.command !== "string")
     return [call];
+  return seatLineCalls(call.args.command) ?? [call];
+}
+
+/**
+ * The tool calls a first mate's command line runs, the one reading of a line
+ * every reader here counts from: each command's call, a help read as none,
+ * and a line holding another program or JSON that does not parse as none at
+ * all, since the command tool then runs nothing of it. Undefined for a line
+ * that is not plain commands or names no first mate command.
+ */
+function seatLineCalls(line: string): ProviderToolCall[] | undefined {
   let commands: PlainCommand[];
   try {
-    commands = shellCommands(call.args.command);
+    commands = shellCommands(line);
   } catch (error) {
-    if (error instanceof NotPlainCommand) return [call];
+    if (error instanceof NotPlainCommand) return undefined;
     throw error;
   }
   const seat = commands.flatMap(({ words: [command, verb, ...rest] }) => {
     const tool = SEAT_TOOL_BY_WORDS.get(`${command} ${verb}`);
     return tool ? [{ tool, rest }] : [];
   });
-  if (seat.length === 0) return [call];
+  if (seat.length === 0) return undefined;
   if (seat.length < commands.length) return [];
   const calls: ProviderToolCall[] = [];
   for (const { tool, rest } of seat) {
@@ -674,25 +683,6 @@ function seatCommandLines(body: string): string[] {
 }
 
 /**
- * How many of a line's commands call the tool that `words` runs. A help read
- * calls no tool, and neither does a line that is not plain commands, which
- * the command tool refuses whole.
- */
-function commandCalls(line: string, words: string): number {
-  let commands: PlainCommand[];
-  try {
-    commands = shellCommands(line);
-  } catch (error) {
-    if (error instanceof NotPlainCommand) return 0;
-    throw error;
-  }
-  return commands.filter(({ words: [command, verb, ...rest] }) => {
-    const flags = rest.includes("--") ? rest.slice(0, rest.indexOf("--")) : rest;
-    return `${command} ${verb}` === words && !flags.includes("--help");
-  }).length;
-}
-
-/**
  * How many CALLs of the named tool the conversation so far carries (not its
  * definition), under the app's own name or the prefixed one Claude's client
  * serves an in-process tool under (`CLAUDE_SEAT_TOOL_PREFIX`). It reads text,
@@ -709,9 +699,11 @@ export function toolCallCount(body: string, name: string): number {
   for (const served of [name, `${CLAUDE_SEAT_TOOL_PREFIX}${name}`]) {
     count += body.match(new RegExp(callOpening(served), "g"))?.length ?? 0;
   }
-  const words = seatCommandWords(name);
-  if (words === undefined) return count;
-  return seatCommandLines(body).reduce((sum, line) => sum + commandCalls(line, words), count);
+  if (seatCommandWords(name) === undefined) return count;
+  return seatCommandLines(body).reduce(
+    (sum, line) => sum + (seatLineCalls(line) ?? []).filter((call) => call.name === name).length,
+    count,
+  );
 }
 
 function contextCrew(body: string) {

@@ -302,6 +302,26 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
     expect(providerToolCalls(body)).toEqual([]);
   });
 
+  // Intent: docs/architecture.md's one owner every reader calls: calledTool and providerToolCalls
+  // read each line the same way, so neither counts a call the other misses.
+  it("agrees with calledTool and toolCallCount on every line, run or refused", () => {
+    const lines: [command: string, closes: number][] = [
+      ["infinitary-card-axi close --card-id card-1", 1],
+      ["infinitary-card-axi close --card-id card-1; infinitary-card-axi close --card-id card-2", 2],
+      ["infinitary-card-axi close --help", 0],
+      ["infinitary-card-axi close --card-id card-1 && rm -rf crew", 0],
+      ["infinitary-card-axi close --card-id card-1 && infinitary-card-axi emit --input '{'", 0],
+      ["infinitary-card-axi close --card-id card-1 | tee card.txt", 0],
+    ];
+    for (const [command, closes] of lines) {
+      const body = JSON.stringify({ messages: [ask, ...line(command, "call_1")] });
+      const read = providerToolCalls(body).filter((call) => call.name === "close_card").length;
+      expect(read, command).toBe(closes);
+      expect(toolCallCount(body, "close_card"), command).toBe(closes);
+      expect(calledTool(body, "close_card"), command).toBe(closes > 0);
+    }
+  });
+
   it("keeps a line that names no first mate command, and a typed call, as they were made", () => {
     const report = "infinitary-task-axi report --text 'Counted the bolts.'";
     const body = JSON.stringify({
