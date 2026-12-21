@@ -509,7 +509,16 @@ export class SecretsSettings {
    */
   async resumeUses(): Promise<void> {
     const owner = await this.ready().catch(() => undefined);
-    if (owner && owner.protected.availability !== "available" && this.owner === owner)
+    if (owner) this.letGoUnopened(owner);
+  }
+
+  /**
+   * An owner that opened without its store keeps that opening's reading
+   * (`ProtectedSecrets.status`), so it is let go once read: the next read
+   * opens the store again and sees a keyring unlocked elsewhere meanwhile.
+   */
+  private letGoUnopened(owner: Owner): void {
+    if (owner.protected.availability !== "available" && this.owner === owner)
       this.owner = undefined;
   }
 
@@ -552,8 +561,7 @@ export class SecretsSettings {
     if (!owner) return false;
     const availability = await owner.protected.status().catch(() => "unavailable" as const);
     const off = secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) });
-    if (owner.protected.availability !== "available" && this.owner === owner)
-      this.owner = undefined;
+    this.letGoUnopened(owner);
     return off;
   }
 
@@ -677,7 +685,9 @@ export class SecretsSettings {
     };
     // Recovery can replace the owner; other changes can invalidate its snapshot
     // while native status or metadata is being read.
-    return this.owner === owner && this.viewEpoch === epoch ? snapshot : this.view();
+    if (this.owner !== owner || this.viewEpoch !== epoch) return this.view();
+    this.letGoUnopened(owner);
+    return snapshot;
   }
 
   /**
