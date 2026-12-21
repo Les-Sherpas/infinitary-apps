@@ -1,5 +1,6 @@
 import InfinitaryKit
 import SwiftUI
+import UIKit
 
 /// One keyboard stop of a Settings page (docs/ios.md, "Settings pages in the computer's words"): a row or a control
 /// the ring rests on. Return or Space presses it; the left and right arrows step it where it holds a choice.
@@ -182,6 +183,56 @@ struct PhonePills: View {
     static func step(_ choices: [PhoneChoice], from value: String, by offset: Int) -> String? {
         guard let index = choices.firstIndex(where: { $0.value == value }), choices.indices.contains(index + offset) else { return nil }
         return choices[index + offset].value
+    }
+}
+
+/// Apple's segmented control drawn through UIKit, for a choice whose press must hold while the window redraws.
+/// SwiftUI's segmented Picker reports a press a moment after the finger lifts, and a redraw anywhere in the window in
+/// that moment, such as a computer's cards arriving behind Settings, makes it report its old choice instead, so the press
+/// is lost (INF-15275). This control writes its choice only when the choice it is given changes, so a redraw leaves a
+/// press alone until UIKit reports it.
+struct PhoneSegmentedControl: UIViewRepresentable {
+    let name: String
+    let choices: [String]
+    let selected: Int
+    let choose: (Int) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> UISegmentedControl {
+        let control = UISegmentedControl(items: choices)
+        control.selectedSegmentIndex = selected
+        context.coordinator.drawn = selected
+        control.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
+        return control
+    }
+
+    /// The width it is offered, as the Picker it stands in for fills its row, at the control's own height.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UISegmentedControl, context: Context) -> CGSize? {
+        let own = uiView.intrinsicContentSize
+        guard let width = proposal.width, width.isFinite else { return own }
+        return CGSize(width: width, height: own.height)
+    }
+
+    func updateUIView(_ control: UISegmentedControl, context: Context) {
+        context.coordinator.choose = choose
+        control.accessibilityLabel = name
+        for (index, choice) in choices.enumerated() where control.titleForSegment(at: index) != choice {
+            control.setTitle(choice, forSegmentAt: index)
+        }
+        if context.coordinator.drawn != selected {
+            context.coordinator.drawn = selected
+            control.selectedSegmentIndex = selected
+        }
+    }
+
+    @MainActor final class Coordinator: NSObject {
+        /// The choice last given to the control, rather than the one it shows, which a press may already have moved.
+        var drawn = UISegmentedControl.noSegment
+        var choose: (Int) -> Void = { _ in }
+        @objc func changed(_ control: UISegmentedControl) {
+            if control.selectedSegmentIndex != UISegmentedControl.noSegment { choose(control.selectedSegmentIndex) }
+        }
     }
 }
 
