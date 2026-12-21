@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "batch-move-rehearsal-test-fixtures",
-      "reason": "Only the tests change: the crew test harness's stand-in workspace answers a move's landing rehearsal, and the split crew supervisor's reach row selects the move rehearsal test, so the move rehearsal change passes beside the whole-move check and the split row test that main gained after it was checked; nothing a person sees changes."
+      "reason": "Only the tests and the Windows check's description change: the crew test harness's stand-in workspace answers a move's landing rehearsal, the split crew supervisor's reach row selects the move rehearsal test, and the installed Windows check waits for the app to start again after a window beside the command is removed from a home, then closes it; nothing a person sees changes."
     }
   ]
 }
