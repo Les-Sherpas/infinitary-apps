@@ -177,12 +177,15 @@ const SEAT_TOOL_BY_WORDS = new Map<string, string>(
 );
 
 /**
- * A command's arguments as its call's: `--input`'s inline JSON whole, and each
- * other `--flag value` as its field in snake case, its value as written. The
- * schema that would type a flag's value lives in the app, not the request, so
- * a number or switch passed as a flag reads as its text.
+ * A command's arguments as its call's: `--input`'s JSON whole, a list's
+ * `--<field>-json` as that field's JSON, and each other `--flag value` as its
+ * field in snake case, its value as written. The schema that would type a
+ * flag's value lives in the app, not the request, so a number or switch
+ * passed as a flag reads as its text. Undefined where JSON does not parse:
+ * the command tool reads no file, so it refuses such a command and, with it,
+ * its whole line.
  */
-function seatCommandArgs(argv: readonly string[]): Record<string, unknown> {
+function seatCommandArgs(argv: readonly string[]): Record<string, unknown> | undefined {
   const args: Record<string, unknown> = {};
   for (let at = 0; at < argv.length; at++) {
     const word = argv[at] ?? "";
@@ -191,8 +194,21 @@ function seatCommandArgs(argv: readonly string[]): Record<string, unknown> {
     const next = argv[at + 1];
     const value = inline ?? (next !== undefined && !next.startsWith("--") ? next : undefined);
     if (inline === undefined && value !== undefined) at++;
-    if (flag === "input" && value !== undefined) Object.assign(args, JSON.parse(value));
-    else args[flag.replaceAll("-", "_")] = value ?? true;
+    const json = flag === "input" || flag.endsWith("-json");
+    if (!json) {
+      args[flag.replaceAll("-", "_")] = value ?? true;
+      continue;
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(value ?? "");
+    } catch {
+      return undefined;
+    }
+    if (flag === "input") {
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return undefined;
+      Object.assign(args, parsed);
+    } else args[flag.slice(0, -"-json".length).replaceAll("-", "_")] = parsed;
   }
   return args;
 }
@@ -200,8 +216,10 @@ function seatCommandArgs(argv: readonly string[]): Record<string, unknown> {
 /**
  * A call as the calls it runs: a call of the first mate's command tool whose
  * line names its commands reads as each command's tool call, a help read as
- * none; a line naming none of them, or that is not plain commands, and every
- * other call stay as they were made.
+ * none, and a line holding another program or JSON that does not parse as
+ * none at all, since the command tool then runs nothing of it; a line
+ * naming none of them, or that is not plain commands, and every other call
+ * stay as they were made.
  */
 function asSeatCalls(call: ProviderToolCall): ProviderToolCall[] {
   if (!SEAT_COMMAND_TOOL_NAMES.includes(call.name) || typeof call.args.command !== "string")
@@ -218,10 +236,16 @@ function asSeatCalls(call: ProviderToolCall): ProviderToolCall[] {
     return tool ? [{ tool, rest }] : [];
   });
   if (seat.length === 0) return [call];
-  return seat.flatMap(({ tool, rest }) => {
+  if (seat.length < commands.length) return [];
+  const calls: ProviderToolCall[] = [];
+  for (const { tool, rest } of seat) {
     const argv = rest.includes("--") ? rest.slice(0, rest.indexOf("--")) : rest;
-    return argv.includes("--help") ? [] : [{ name: tool, args: seatCommandArgs(argv) }];
-  });
+    if (argv.includes("--help")) continue;
+    const args = seatCommandArgs(argv);
+    if (!args) return [];
+    calls.push({ name: tool, args });
+  }
+  return calls;
 }
 
 /**

@@ -167,9 +167,11 @@ test("a Claude first mate in a release build answers through its commands", asyn
   await expect.poll(answered, { timeout: 30_000 }).toEqual([MOCK_ANSWER_TITLE]);
   const requests = claudeSeatRequests(seat);
   for (const body of requests) {
-    const names = requestToolNames(body);
-    expect(names).toContain(`${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`);
-    expect(names).not.toContain(`${CLAUDE_SEAT_TOOL_PREFIX}emit_card`);
+    const names = requestToolNames(body).filter((name) => name.startsWith(CLAUDE_SEAT_TOOL_PREFIX));
+    expect(names.sort()).toEqual([
+      `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
+      `${CLAUDE_SEAT_TOOL_PREFIX}read_more`,
+    ]);
     expect(servedInstructions(body)).toContain("infinitary-card-axi emit");
   }
 });

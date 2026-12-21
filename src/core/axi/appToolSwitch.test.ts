@@ -49,15 +49,16 @@ describe("appToolCommandsOn", () => {
   // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
   // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
   // turned Claude crewmates on in release builds, INF-15568's answer "Start the release change"
-  // Antigravity crewmates and INF-15109's answer `release` Pi crewmates: every crewmate, and no
-  // first mate.
-  it("serves commands on every runtime in an alpha build, and in a release build to every crewmate only", () => {
+  // Antigravity crewmates and INF-15109's answer `release` Pi crewmates; INF-15553's answer
+  // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude first mate:
+  // every crewmate, and a first mate on Claude alone.
+  it("serves commands on every runtime in an alpha build, and in a release build to every crewmate and a Claude first mate", () => {
     for (const seat of ["crewmate", "firstmate"] as const)
       for (const runtime of ["claude", "pi", "antigravity"]) {
         const at = `${seat} ${runtime}`;
         expect(appToolCommandsOn(seat, runtime, { version: ALPHA, env: NO_ENV }), at).toBe(true);
         expect(appToolCommandsOn(seat, runtime, { version: RELEASE, env: NO_ENV }), at).toBe(
-          seat === "crewmate",
+          seat === "crewmate" || runtime === "claude",
         );
       }
   });
