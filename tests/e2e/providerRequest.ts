@@ -8,7 +8,7 @@ import {
 import { decode } from "@toon-format/toon";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "../../src/core/axi/commandLine";
 import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands";
-import { seatCommandWords } from "../../src/core/axi/seatRegistry";
+import { SEAT_COMMANDS, seatCommandWords } from "../../src/core/axi/seatRegistry";
 import type { WakeChoice } from "../../src/core/orchestrator/captainWakes";
 import { CHECK_OBSERVATIONS_LEAD } from "../../src/core/orchestrator/deliveryWakes";
 import {
@@ -138,29 +138,89 @@ function parsedArgs(text: string | undefined): Record<string, unknown> {
  * dialect carried them: chat completions put them on an assistant message's
  * `tool_calls`, Anthropic's messages as `tool_use` parts, the Responses API
  * as `function_call` items. Read from the calls themselves, never from the
- * request's text, where an answer may repeat a command's words.
+ * request's text, where an answer may repeat a command's words. A first mate
+ * served commands (docs/axi-commands.md, "The first mate's commands") calls a
+ * tool by running its command through the command tool, so each such command
+ * reads as the call it runs (`asSeatCalls`).
  */
 export function providerToolCalls(body: string): ProviderToolCall[] {
   if (!body.trimStart().startsWith("{")) return [];
   const request = JSON.parse(body) as { messages?: CallItem[]; input?: CallItem[] | string };
   const items = request.messages ?? (Array.isArray(request.input) ? request.input : []);
-  return items.flatMap((item): ProviderToolCall[] => {
-    if (item.type === "function_call") {
-      return [{ name: item.name ?? "", args: parsedArgs(item.arguments) }];
-    }
-    if (item.role !== "assistant") return [];
-    const chat = (item.tool_calls ?? []).map((call) => ({
-      name: call.function?.name ?? "",
-      args: parsedArgs(call.function?.arguments),
-    }));
-    const parts = Array.isArray(item.content) ? (item.content as CallItem[]) : [];
-    const uses = parts
-      .filter((part) => part.type === "tool_use")
-      .map((part) => ({
-        name: part.name ?? "",
-        args: (part.input ?? {}) as Record<string, unknown>,
+  return items
+    .flatMap((item): ProviderToolCall[] => {
+      if (item.type === "function_call") {
+        return [{ name: item.name ?? "", args: parsedArgs(item.arguments) }];
+      }
+      if (item.role !== "assistant") return [];
+      const chat = (item.tool_calls ?? []).map((call) => ({
+        name: call.function?.name ?? "",
+        args: parsedArgs(call.function?.arguments),
       }));
-    return [...chat, ...uses];
+      const parts = Array.isArray(item.content) ? (item.content as CallItem[]) : [];
+      const uses = parts
+        .filter((part) => part.type === "tool_use")
+        .map((part) => ({
+          name: part.name ?? "",
+          args: (part.input ?? {}) as Record<string, unknown>,
+        }));
+      return [...chat, ...uses];
+    })
+    .flatMap(asSeatCalls);
+}
+
+/** Each first mate command, `command verb`, and the tool it runs (`SEAT_COMMANDS`). */
+const SEAT_TOOL_BY_WORDS = new Map<string, string>(
+  SEAT_COMMANDS.flatMap((entry) =>
+    entry.verbs.map(({ verb, tool }) => [`${entry.command} ${verb}`, tool] as const),
+  ),
+);
+
+/**
+ * A command's arguments as its call's: `--input`'s inline JSON whole, and each
+ * other `--flag value` as its field in snake case, its value as written. The
+ * schema that would type a flag's value lives in the app, not the request, so
+ * a number or switch passed as a flag reads as its text.
+ */
+function seatCommandArgs(argv: readonly string[]): Record<string, unknown> {
+  const args: Record<string, unknown> = {};
+  for (let at = 0; at < argv.length; at++) {
+    const word = argv[at] ?? "";
+    if (!word.startsWith("--")) continue;
+    const [flag = "", inline] = word.slice(2).split(/=(.*)/s);
+    const next = argv[at + 1];
+    const value = inline ?? (next !== undefined && !next.startsWith("--") ? next : undefined);
+    if (inline === undefined && value !== undefined) at++;
+    if (flag === "input" && value !== undefined) Object.assign(args, JSON.parse(value));
+    else args[flag.replaceAll("-", "_")] = value ?? true;
+  }
+  return args;
+}
+
+/**
+ * A call as the calls it runs: a call of the first mate's command tool whose
+ * line names its commands reads as each command's tool call, a help read as
+ * none; a line naming none of them, or that is not plain commands, and every
+ * other call stay as they were made.
+ */
+function asSeatCalls(call: ProviderToolCall): ProviderToolCall[] {
+  if (!SEAT_COMMAND_TOOL_NAMES.includes(call.name) || typeof call.args.command !== "string")
+    return [call];
+  let commands: PlainCommand[];
+  try {
+    commands = shellCommands(call.args.command);
+  } catch (error) {
+    if (error instanceof NotPlainCommand) return [call];
+    throw error;
+  }
+  const seat = commands.flatMap(({ words: [command, verb, ...rest] }) => {
+    const tool = SEAT_TOOL_BY_WORDS.get(`${command} ${verb}`);
+    return tool ? [{ tool, rest }] : [];
+  });
+  if (seat.length === 0) return [call];
+  return seat.flatMap(({ tool, rest }) => {
+    const argv = rest.includes("--") ? rest.slice(0, rest.indexOf("--")) : rest;
+    return argv.includes("--help") ? [] : [{ name: tool, args: seatCommandArgs(argv) }];
   });
 }
 

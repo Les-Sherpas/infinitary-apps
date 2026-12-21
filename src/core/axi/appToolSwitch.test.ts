@@ -92,8 +92,10 @@ describe("appToolCommandsOn", () => {
   // Intent: INF-9584's approved plan, part 9 (`switch-on`): "turn on everything in alpha";
   // INF-14533's answer `claude-release`: Claude crewmates get commands in release builds;
   // INF-15568's answer: Antigravity crewmates too; INF-15109's answer `release`: Pi crewmates
-  // too; INF-9709's seat answer `first-mate-stays`: the first mate keeps alpha on and release off. A bounded check of the shipped table over every seat,
-  // runtime, build kind and environment setting below (2 x 3 x 3 x 7 = 126 cases).
+  // too; INF-15553's answer `switch-now`: "Switch Claude now; Pi after its title fix passes a
+  // rerun", so a release build serves the first mate commands on Claude alone. A bounded check of
+  // the shipped table over every seat, runtime, build kind and environment setting below
+  // (2 x 3 x 3 x 7 = 126 cases).
   it("serves commands by the shipped table over every seat, runtime, build and setting", () => {
     const builds = [
       { version: ALPHA, alpha: true },
@@ -113,7 +115,11 @@ describe("appToolCommandsOn", () => {
               .map((word) => word.trim());
             const expected = named.includes("none")
               ? false
-              : named.includes("all") || named.includes(runtime) || alpha || seat === "crewmate";
+              : named.includes("all") ||
+                named.includes(runtime) ||
+                alpha ||
+                seat === "crewmate" ||
+                runtime === "claude";
             const at = `${seat} ${runtime} ${version} ${JSON.stringify(setting)}`;
             expect(appToolCommandsOn(seat, runtime, { version, env }), at).toBe(expected);
             cases++;
