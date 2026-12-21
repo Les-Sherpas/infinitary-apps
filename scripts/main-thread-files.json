@@ -274,7 +274,7 @@
   "src/core/workspace/taskBranches.ts": 5,
   "src/core/workspace/unmergedWork.ts": 3,
   "src/core/workspace/workMove.ts": 9,
-  "src/core/workspace/workspaceService.ts": 18,
+  "src/core/workspace/workspaceService.ts": 16,
   "src/core/workspace/worktreePool.ts": 10,
   "src/core/workspace/worktreeSeeds.ts": 4,
   "src/main/app.ts": 5,
