@@ -1441,7 +1441,7 @@ export class ProtectedSecrets implements SecretsBackend {
       computer.inPlace &&
       this.allowanceFor(ready, asker, entries, { facts, operations }, computer.id)
     )
-      return { decision: "allow", inPlace: true };
+      return { decision: "allow", inPlace: true, allowedBy: "task" };
     // The card offers Allow for this task as `offerUse` decides it.
     return decision === "ask" && evaluated.matched.length === 0 && asker && computer.inPlace
       ? { decision, firstInPlace: true }

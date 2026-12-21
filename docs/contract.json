@@ -163630,7 +163630,10 @@
                       },
                       "allowedBy": {
                         "type": "string",
-                        "const": "setting"
+                        "enum": [
+                          "setting",
+                          "task"
+                        ]
                       }
                     },
                     "required": [

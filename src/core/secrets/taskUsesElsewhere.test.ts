@@ -1,5 +1,5 @@
 import { realpathSync } from "node:fs";
-import { chmod, copyFile, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import {
@@ -140,6 +140,8 @@ function workComputer(
     withoutFailure?: boolean;
     /** Lists no `secret-always-allowed`, as a computer on an older build. */
     withoutAlwaysAllowed?: boolean;
+    /** Lists no `secret-task-any-program`, as a computer on an older build. */
+    withoutTaskAnyProgram?: boolean;
     /** False where the home lists no `secret-use-failure`, so it refuses a typed reason. */
     homeReadsFailure?: boolean;
     /** Each take answer as it crosses the work route, before that computer parses it. */
@@ -163,7 +165,8 @@ function workComputer(
       (!options.withoutRunFiles || name !== "secret-run-files") &&
       (!options.withoutFirstInPlace || name !== "secret-first-run-in-place") &&
       (!options.withoutFailure || name !== "secret-use-failure") &&
-      (!options.withoutAlwaysAllowed || name !== "secret-always-allowed"),
+      (!options.withoutAlwaysAllowed || name !== "secret-always-allowed") &&
+      (!options.withoutTaskAnyProgram || name !== "secret-task-any-program"),
   );
   const uses = usesForComputer(
     {
@@ -324,8 +327,13 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
+  // Intent: the captain's answer on the review of INF-15946's part 2, "Make it
+  // count there too, in this change": the covered run's check there names the
+  // task's allowance, as it does on the first mate's computer, so the crew
+  // there needs no card of its own; a computer without the change hears a
+  // plain allow.
   it(
-    "is answered allow by the crew's pre-check there for a covered run, and ask otherwise",
+    "is answered allow by the task's allowance in the crew's pre-check there for a covered run, and ask otherwise",
     BUDGET,
     async () => {
       const h = home();
@@ -333,15 +341,26 @@ describe("Allow for this task on a computer that runs work", () => {
       const there = workComputer(h, BUILD_MAC);
       const f = await folder();
       const { cwd, argv, env } = f.use("check", ["/bin/sh", "check.sh"]);
-      expect(await there.check({ cwd, argv, env })).toMatchObject({ decision: "ask" });
+      const asked = await there.check({ cwd, argv, env });
+      expect(asked).toMatchObject({ decision: "ask" });
+      expect(asked).not.toHaveProperty("allowedBy");
       await allowForTask(h, there, f);
-      expect(await there.check({ cwd, argv, env })).toMatchObject({ decision: "allow" });
+      expect(await there.check({ cwd, argv, env })).toMatchObject({
+        decision: "allow",
+        allowedBy: "task",
+      });
       const other = f.use("env", ["/usr/bin/env", "true"]);
       expect(await there.check({ cwd, argv: other.argv, env })).toMatchObject({
         decision: "allow",
+        allowedBy: "task",
       });
       const elsewhere = workComputer(h, BUILD_MAC, OTHER_TASK);
       expect(await elsewhere.check({ cwd, argv, env })).toMatchObject({ decision: "ask" });
+
+      const older = workComputer(h, BUILD_MAC, TASK, { withoutTaskAnyProgram: true });
+      const plain = await older.check({ cwd, argv, env });
+      expect(plain).toMatchObject({ decision: "allow" });
+      expect(plain).not.toHaveProperty("allowedBy");
     },
   );
 
@@ -471,10 +490,10 @@ describe("Allow for this task on a computer that runs work", () => {
       const h = home();
       await h.settings.put(secret("deploy-key", "Deploy key"));
       const f = await folder();
-      // A program the task's own folder holds, so it is the program that runs; a script, since a
-      // copied system binary loses its signature and macOS kills it.
+      // A native program the task's own folder holds, so its own content is what changes;
+      // `false` exits 1, so the covered run ends failed, which shows it started.
       const program = join(f.cwd, "tool");
-      await writeFile(program, "#!/bin/sh\nexit 0\n");
+      await copyFile(realpathSync("/usr/bin/true"), program);
       await chmod(program, 0o755);
       const there = workComputer(h, BUILD_MAC);
       const asked = await there.inject(f.use("first", [program]));
@@ -483,10 +502,13 @@ describe("Allow for this task on a computer that runs work", () => {
       expect(
         await there.check({ cwd: f.cwd, argv: [program], env: { KEY: "deploy-key" } }),
       ).toMatchObject({ decision: "allow" });
-      await writeFile(program, "#!/bin/sh\n: other content\nexit 0\n");
+      // A new file, not one rewritten in place, which macOS would kill for its cached signature.
+      await rm(program);
+      await copyFile(realpathSync("/usr/bin/false"), program);
+      await chmod(program, 0o755);
       const cards = h.cards.length;
       const other = await there.inject(f.use("other-content", [program]));
-      await h.settled(other.request);
+      await vi.waitFor(async () => expect(await h.state(other.request)).toBe("failed"), BUDGET);
       expect(h.cards).toHaveLength(cards);
       expect(h.confirms()).toBe(1);
     },
