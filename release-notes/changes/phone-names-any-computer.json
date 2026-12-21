@@ -9,7 +9,7 @@
       "picture": {
         "dark": "phone-names-any-computer-dark.webp",
         "light": "phone-names-any-computer-light.webp",
-        "alt": "The question an Android phone asks after joining a computer named xps, Get a notification for each card, saying xps sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and Infinitary Labs and Google can tell a notification arrived but never what it says, with Not now and Turn on buttons"
+        "alt": "An Android phone's question after joining a computer named xps, Get a notification for each card: xps sends this phone a notification for each new card and reply, end-to-end encrypted so only this phone can read them, and Infinitary Labs and Google never see what it says. Buttons: Not now, Turn on"
       },
       "docsSite": [
         "iphone-and-ipad"
