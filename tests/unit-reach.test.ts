@@ -1447,17 +1447,20 @@ describe("local direct unit reach", () => {
   // branch check never selected the replay test. The changed lists are that commit's own
   // intake script, and the seat's deepest module: draft-check.mjs imports triage-mark.mjs,
   // which imports intake-labels.mjs.
-  it.each([["scripts/intake/owed-items.mjs"], ["scripts/intake-labels.mjs"], ["scripts/intake/removed-by-this-change.mjs"]])(
-    "selects the intake replay test for %s, a module the replay seat copies",
-    (changed) => {
-      expect(directUnitReach([changed], ["tests/intake-replay-set.test.ts"], root)).toEqual([
-        "tests/intake-replay-set.test.ts",
-      ]);
-    },
-  );
+  it.each([
+    ["scripts/intake/owed-items.mjs"],
+    ["scripts/intake-labels.mjs"],
+    ["scripts/intake/removed-by-this-change.mjs"],
+  ])("selects the intake replay test for %s, a module the replay seat copies", (changed) => {
+    expect(directUnitReach([changed], ["tests/intake-replay-set.test.ts"], root)).toEqual([
+      "tests/intake-replay-set.test.ts",
+    ]);
+  });
 
   it("leaves the intake replay test for a script outside the replay seat", () => {
-    expect(directUnitReach(["scripts/release-notes.ts"], ["tests/intake-replay-set.test.ts"], root)).toEqual([]);
+    expect(
+      directUnitReach(["scripts/release-notes.ts"], ["tests/intake-replay-set.test.ts"], root),
+    ).toEqual([]);
   });
 
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {

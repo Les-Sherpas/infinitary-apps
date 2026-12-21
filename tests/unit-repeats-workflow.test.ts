@@ -61,8 +61,19 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
 // file's Windows cases skipped on Linux. A pushed branch's check now runs the
 // Windows-only tests its change reaches through that job alone.
 describe("the branch check's Windows-only tests", () => {
-  type Step = { id?: string; name?: string; if?: string; run?: string; env?: Record<string, string> };
-  type CallJob = Job & { needs?: string; uses?: string; with?: Record<string, string>; steps?: Step[] };
+  type Step = {
+    id?: string;
+    name?: string;
+    if?: string;
+    run?: string;
+    env?: Record<string, string>;
+  };
+  type CallJob = Job & {
+    needs?: string;
+    uses?: string;
+    with?: Record<string, string>;
+    steps?: Step[];
+  };
   const ci = jobs as Record<string, CallJob>;
   const windows = loadYamlFile(".github/workflows/windows.yml").jobs as Record<string, CallJob>;
   const listed = (result: string, tests: string) => ({
