@@ -91,6 +91,7 @@ export const MOVE_CROSSING = {
         "repos",
         "default-workspace",
         "worktree-pool",
+        "worktree-seeds",
         "worktree-trash",
         "bundles",
         "artifacts",
