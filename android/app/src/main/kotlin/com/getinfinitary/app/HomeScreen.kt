@@ -608,8 +608,8 @@ internal fun CardPage(
     // ending or marks build the body again; the drafts' fill carries the answers already given across.
     val bodyKey = listOf(card.id, card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation, linkRevision != null)
     // A replacement starts waiting in the same composition, before the old view's release, even at a kept height.
-    var drewBody by remember(bodyKey, retries, keepsBody) { mutableStateOf<CardBody?>(null) }
-    val draw = PhoneCardDraw.of(CardBody.supported, drewBody != null, stopped)
+    var drewBody by remember(bodyKey, retries, keepsBody) { mutableStateOf(false) }
+    val draw = PhoneCardDraw.of(CardBody.supported, drewBody, stopped)
     // The choices row keeps the press it was given while its own inputs stay the same, and a stop changes none of them, so a
     // press reads whether the body stopped now; otherwise it sends a stopped card's saved answers as a fresh reading.
     val drawNow by rememberUpdatedState(draw)
@@ -1325,10 +1325,8 @@ internal fun CardPage(
                     factory = { viewContext ->
                         // A past card's body shows the answers its closing choice sent.
                         val fill = if (card.isPast) card.value["answers"] ?: JsonArray(emptyList()) else drafts.fill(card.id)
-                        // The body this page draws, a parked one taken back included, so its drawn signal names it.
-                        var made: CardBody? = null
                         val events = object : CardBody.Events {
-                            override fun drawn(height: Int) { bodyDrawn(height); drewBody = made }
+                            override fun drawn(height: Int) { bodyDrawn(height); drewBody = true }
                             override fun answers(reading: JsonElement) {
                                 bodyRead(reading)
                                 if (!card.isPast) reading["answers"]?.let { drafts.read(card.id, it) }
@@ -1357,14 +1355,12 @@ internal fun CardPage(
                             override fun pointExit() { notes.pointAt = false }
                         }
                         // A body parked while another tab showed comes back as it was; its draft stayed attached while it waited.
-                        // Its rebind hands over what it drew at once, so `made` names it first and the card counts it as drawn.
                         val parked = keeper?.take(card.id, bodyKey)
                         val body = parked
                             ?: CardBody(viewContext, card, dark, colorTheme, fill, events, scope, CardBody.assets(viewContext, session), session, shared = linkRevision != null).also { body ->
                                 // Every body of a live card writes its answers to the card's draft and takes another screen's picks.
                                 if (!card.isPast) body.detach = drafts.attach(card.id) { body.fill(it) }
                             }
-                        made = body
                         parked?.rebind(events, scope)
                         keeper?.drawing(card.id, body)
                         drawnBody.set(body)
@@ -1378,7 +1374,6 @@ internal fun CardPage(
                         linkInput?.let(it::votes)
                     },
                     onRelease = { body ->
-                        if (drewBody === body) drewBody = null
                         drawnBody.compareAndSet(body, null)
                         if (keeper?.park(card.id, bodyKey, body, wanted = keeps) != true) { body.detach?.invoke(); body.close() }
                         bodyFocused(null)

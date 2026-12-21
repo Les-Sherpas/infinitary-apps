@@ -33,7 +33,7 @@ import kotlinx.serialization.json.JsonPrimitive
  * computer builds the copy with comes from this page too (`phoneCard.stylesheet`), so the copy matches what it draws.
  */
 @SuppressLint("ViewConstructor")
-internal class SharePreview(context: Context, private val assets: PhoneCardAssets) : PressWebView(context) {
+internal class SharePreview(context: Context, private val assets: PhoneCardAssets) : PressWebView(context, scrollsInside = true) {
     /** The page's height as it last drew, in dp. */
     var onDrawn: (Int) -> Unit = {}
     /** The words selected in the page, or empty once the selection clears. */

@@ -25,7 +25,8 @@ import java.util.regex.Pattern
  * moves the slider, one straight up from it scrolls the card and leaves the slider as it was, and an upward drag leaves
  * the card where it is; a held press on a choice's words picks it; the answers and the staged value given before
  * paging away and back leave together with the choice; and a card's choices and a note's button take no press until
- * its body has drawn, then light, and the default still waits for the body's required answer.
+ * its body has drawn, then light, and the default still waits for the body's required answer. Revising the same
+ * decision keeps its height but withholds the signal and the default until the replacement draws.
  *
  * Data: the disposable test home's cards fixture: the harbour choice with its required question, slider and staged
  * chart, the chart card and the tide note; then a crewmate's decision and note whose bodies wait for their project
@@ -192,6 +193,24 @@ class CardsFormJourney : Journey() {
         reveal(By.res("card-action-send"), "the drawn decision's default").click()
         seeText("Answer each required question first.")
         assertEquals("A refused default sent a change", emptyList<String>(), sentFor(lateCards))
+
+        toTop()
+        // A new offer replaces the WebView but keeps its place. A first mount alone cannot catch a stale draw.
+        val original = shownCard()?.resourceName ?: throw AssertionError("Missing survey frame")
+        home("hold-card-action", body = """{"channel":"inf:cards:typeface"}""")
+        val revision = home("late-font-revision")
+        home("card-action-held")
+        showCard(revision.getString("decision"))
+        assertEquals("The survey must be revised in place", original, shownCard()?.resourceName)
+        val bodyHeight = eventually("The revised survey lost the previous body's place") {
+            shownColumn()?.findObject(By.clazz("android.webkit.WebView"))?.visibleBounds?.height()?.takeIf { it > dp(48) }
+        }
+        assertTrue("The revision inherited readiness at $bodyHeight px", !device.hasObject(By.res("frame-drawn")))
+        assertTrue("The revised default lit while its font was held", !reveal(By.res("card-action-send"), "the revised default").isEnabled)
+        home("release-card-action")
+        reveal(By.text(revision.getString("survey")), "the revised survey once its font loaded", WAIT_MS)
+        reveal(By.res("card-action-send"), "the revised default after release")
+        requireVisible(By.res("frame-drawn").hasDescendant(By.res("card-action-send").enabled(true)), "the ready revised decision")
     }
 
     /** The ids of the cards with these titles on the computer's stack. */

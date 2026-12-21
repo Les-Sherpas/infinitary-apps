@@ -23,7 +23,7 @@ import androidx.compose.ui.input.InputModeManager
  * actions.
  */
 @SuppressLint("SetJavaScriptEnabled", "ViewConstructor")
-open class PressWebView(context: Context, ownLayer: Boolean = false) : WebView(context) {
+open class PressWebView(context: Context, ownLayer: Boolean = false, scrollsInside: Boolean = false) : WebView(context) {
     init {
         settings.apply {
             javaScriptEnabled = true
@@ -41,8 +41,10 @@ open class PressWebView(context: Context, ownLayer: Boolean = false) : WebView(c
             safeBrowsingEnabled = false
         }
         setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        isVerticalScrollBarEnabled = false
-        isHorizontalScrollBarEnabled = false
+        if (!scrollsInside) {
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+        }
         overScrollMode = OVER_SCROLL_NEVER
         // Frost can crash the GL renderer on an empty panel intersection. Copy the panel from its own layer,
         // never an unbounded body: a body taller than the GPU's largest texture fits no layer (PhoneGpu).
