@@ -1089,6 +1089,8 @@ struct PhoneCardPane: View {
             front.modifier(PhoneCardTurn(angle: turnAngle, back: false))
             if backMounted && hasBack { back.modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(shown && host.cardReady ? "frame-drawn" : "frame-waiting")
         // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in
             if messageContext.keyboardUp && value.translation.height > 30
@@ -1715,7 +1717,7 @@ struct PhoneCardPane: View {
                         } catch {}
                     }
                 }.buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("answer-done")
-                    .disabled(host.changing || !session.canChange || !footReady)
+                    .disabled(host.changing || !session.canChange || !host.cardReady)
             }
         }
     }

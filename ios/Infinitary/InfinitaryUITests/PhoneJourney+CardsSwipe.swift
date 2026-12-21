@@ -425,6 +425,8 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(note).waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(gotIt.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(body.descendants(matching: .any).firstMatch.exists, "The held typeface must keep the note's body undrawn")
+        let drawn = app.descendants(matching: .any).matching(identifier: "frame-drawn").firstMatch
+        XCTAssertFalse(drawn.exists, "The held body cannot report readiness")
         picture("swipe-note-undrawn")
         let lit = gotIt.isEnabled
         tapOnPhone(gotIt.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), steady: gotIt)
@@ -443,6 +445,7 @@ extension PhoneJourney {
         _ = try await home("release-card-action")
         waitForShownBodyRevealed()
         waitUntilEnabled(gotIt)
+        XCTAssertTrue(drawn.waitForPresence(timeout: 10), "The revealed note must report readiness")
         picture("swipe-note-drawn")
         tapOnPhone(gotIt)
         XCTAssertTrue(cardHeading(decision).waitForPresence(timeout: 10), "The note's tap must bring up the card left besides it")
@@ -454,6 +457,7 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(stopped).waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.buttons["retry-card"].waitForPresence(timeout: 20), "A looping body must offer Retry: \(app.debugDescription)")
         waitUntilEnabled(gotIt)
+        XCTAssertTrue(drawn.waitForPresence(timeout: 10), "A stopped note still accepts its button")
         picture("swipe-note-stopped")
         let beforeThrow = try await swipeHomeState()
         XCTAssertTrue(beforeThrow.openIds.contains("swipe-stopped-note"), "\(beforeThrow.openIds)")

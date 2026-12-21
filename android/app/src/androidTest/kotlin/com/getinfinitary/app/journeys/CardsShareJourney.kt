@@ -187,13 +187,13 @@ class CardsShareJourney : CardBodyJourney() {
 
     /**
      * Where the Share sheet stands while one window alone holds it, a window not on the screen before the last night mode
-     * change, and its preview reported the height it drew, or null. `share-preview-drawn` stands only once the computer's
+     * change, and its preview reported the height it drew, or null. `frame-drawn` stands only once the computer's
      * preview and choices came in, so Hide words is in the sheet by then.
      */
     private fun drawnSheet(): Rect? {
         val sheets = windows().mapNotNull { (id, root) -> find(root, "share-sheet")?.let { Triple(id, root, it) } }
         val (id, root, sheet) = sheets.singleOrNull() ?: return null
-        if (id in beforeNight || find(root, "share-preview-drawn") == null) return null
+        if (id in beforeNight || find(root, "frame-drawn") == null) return null
         return Rect().also(sheet::getBoundsInScreen)
     }
 

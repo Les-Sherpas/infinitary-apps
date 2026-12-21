@@ -166,12 +166,14 @@ class CardsFormJourney : Journey() {
         home("card-action-held")
         val send = requireVisible(By.res("card-action-send"), "the undrawn decision's default")
         val wait = requireVisible(By.res("card-action-wait"), "the undrawn decision's Not now")
+        assertTrue("The held decision reported readiness", !device.hasObject(By.res("frame-drawn")))
         picture("card-form-undrawn-decision")
         assertTrue("The default takes a press before its body drew\n${dump()}", !send.isEnabled)
         assertTrue("Not now takes a press before its body drew\n${dump()}", !wait.isEnabled)
         wait.click()
         showCard(note)
         val gotIt = requireVisible(By.res("note-done"), "the undrawn note's button")
+        assertTrue("The held note reported readiness", !device.hasObject(By.res("frame-drawn")))
         picture("card-form-undrawn-note")
         assertTrue("The note's button takes a press before its body drew\n${dump()}", !gotIt.isEnabled)
         gotIt.click()
@@ -180,9 +182,11 @@ class CardsFormJourney : Journey() {
         home("release-card-action")
 
         reveal(By.text(late.getString("line")), "the note's words once its font loaded")
+        requireVisible(By.res("frame-drawn").hasDescendant(By.res("note-done")), "the ready note")
         eventually("The note's button never lit once its body drew") { device.findObject(By.res("note-done"))?.isEnabled }
         showCard(decision)
         eventually("The default never lit once its body drew") { device.findObject(By.res("card-action-send"))?.isEnabled }
+        requireVisible(By.res("frame-drawn").hasDescendant(By.res("card-action-send")), "the ready decision")
         picture("card-form-drawn-decision")
         // A press once the body drew reads its first answers, so the required reader still stops the default.
         reveal(By.res("card-action-send"), "the drawn decision's default").click()
