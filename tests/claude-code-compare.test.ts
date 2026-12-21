@@ -1,11 +1,22 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
-import { plainClaudeQuery, plainWords } from "../scripts/evals/claudeCodeCompareClient.ts";
+import {
+  plainClaudeQuery,
+  plainWords,
+  refusePlainAccount,
+} from "../scripts/evals/claudeCodeCompareClient.ts";
 import { type ComparisonTrial, scoreComparison } from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
 import {
@@ -146,6 +157,161 @@ it("sends the project instructions and exact plain task through the native Claud
     await new Promise<void>((resolve) => api.close(() => resolve()));
   }
 }, 35_000);
+
+/**
+ * The entries real Claude account folders hold under Claude Code 2.1.346, the crew's and a person's
+ * own `~/.claude`, with account ids and personal names replaced. `refusedAt` is the path a refusal
+ * names; the client's own entries have none.
+ */
+type AccountEntry = { path: string; kind: "file" | "folder" | "link"; refusedAt?: string };
+const SYNCED = "synced/3f6c1e2a-8d4b-4c7e-9a15-2b7d0e6f4c81_9e2b7c4d-1a3f-4e6b-8c5d-7f0a2e9b3d16";
+const ACCOUNT_ENTRIES: AccountEntry[] = [
+  { path: ".claude.json", kind: "file" },
+  { path: "projects", kind: "folder" },
+  { path: "sessions", kind: "folder" },
+  { path: "shell-snapshots", kind: "folder" },
+  { path: "plugins/plugin-directory-cache-v2.json", kind: "file" },
+  { path: "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json", kind: "file" },
+  {
+    path: "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json.tmp.00ff467b",
+    kind: "file",
+  },
+  { path: "CLAUDE.md", kind: "file", refusedAt: "CLAUDE.md" },
+  { path: "CLAUDE.local.md", kind: "file", refusedAt: "CLAUDE.local.md" },
+  { path: "AGENTS.md", kind: "file", refusedAt: "AGENTS.md" },
+  { path: "rules/personal.md", kind: "file", refusedAt: "rules" },
+  { path: "settings.json", kind: "file", refusedAt: "settings.json" },
+  { path: "settings.local.json", kind: "file", refusedAt: "settings.local.json" },
+  { path: "agents/reviewer.md", kind: "file", refusedAt: "agents" },
+  { path: `skills/${SYNCED}/release-notes/SKILL.md`, kind: "file", refusedAt: "skills" },
+  { path: "commands/ship.md", kind: "file", refusedAt: "commands" },
+  {
+    path: "plugins/installed_plugins.json",
+    kind: "file",
+    refusedAt: "plugins/installed_plugins.json",
+  },
+  {
+    path: "plugins/known_marketplaces.json",
+    kind: "file",
+    refusedAt: "plugins/known_marketplaces.json",
+  },
+  { path: "plugins/blocklist.json", kind: "file", refusedAt: "plugins/blocklist.json" },
+  {
+    path: "plugins/marketplaces/claude-plugins-official/README.md",
+    kind: "file",
+    refusedAt: "plugins/marketplaces",
+  },
+  {
+    path: "plugins/cache/claude-plugins-official/rust-analyzer-lsp",
+    kind: "folder",
+    refusedAt: "plugins/cache",
+  },
+  {
+    path: "plugins/data/rust-analyzer-lsp-claude-plugins-official",
+    kind: "folder",
+    refusedAt: "plugins/data",
+  },
+  { path: `plugins/${SYNCED}/.marketplaces.json`, kind: "file", refusedAt: "plugins/synced" },
+  {
+    path: "plugins/store/code-review_claude-plugins-official-201e43768f31.json",
+    kind: "file",
+    refusedAt: "plugins/store/code-review_claude-plugins-official-201e43768f31.json",
+  },
+  {
+    path: "plugins/store/cc-plugin-agents-md_builtin-c41d0e92a7b5.json",
+    kind: "link",
+    refusedAt: "plugins/store/cc-plugin-agents-md_builtin-c41d0e92a7b5.json",
+  },
+];
+
+function accountFolder(at: string, entries: AccountEntry[]): void {
+  mkdirSync(at);
+  for (const { path, kind } of entries) {
+    const full = join(at, path);
+    if (kind === "folder") {
+      mkdirSync(full, { recursive: true });
+      continue;
+    }
+    mkdirSync(dirname(full), { recursive: true });
+    if (kind === "link") symlinkSync(join(at, ".claude.json"), full);
+    else writeFileSync(full, "{}\n");
+  }
+}
+
+// A live comparison runs in the Claude crewmate's own account folder, where the client keeps its plugin
+// catalog and its AGENTS.md loader's record by itself; the plain side still refuses everything the
+// client would load as the person's own. Bounded check: every layout of up to three of these entries,
+// alone and beside every one of the client's own.
+it("passes an account folder holding only the client's own entries and refuses every personal one", () => {
+  const root = scratchDir("plain-account-");
+  const own = ACCOUNT_ENTRIES.filter(({ refusedAt }) => !refusedAt);
+  const picks: number[][] = [[]];
+  for (let size = 1; size <= 3; size++)
+    for (const smaller of picks.filter((pick) => pick.length === size - 1))
+      for (let next = (smaller.at(-1) ?? -1) + 1; next < ACCOUNT_ENTRIES.length; next++)
+        picks.push([...smaller, next]);
+  let index = 0;
+  for (const pick of picks) {
+    const layout = ACCOUNT_ENTRIES.filter((_, at) => pick.includes(at));
+    for (const entries of [layout, [...new Set([...own, ...layout])]]) {
+      const folder = join(root, String(index++));
+      accountFolder(folder, entries);
+      const refused = entries.flatMap(({ refusedAt }) =>
+        refusedAt ? [join(folder, refusedAt)] : [],
+      );
+      let message: string | undefined;
+      try {
+        refusePlainAccount(folder);
+      } catch (error) {
+        message = (error as Error).message;
+      }
+      const named = refused.some(
+        (path) => message?.endsWith(`found ${path}`) || message?.includes(`found ${path},`),
+      );
+      expect(
+        { refused: message !== undefined, named },
+        JSON.stringify(entries.map(({ path }) => path)),
+      ).toEqual({ refused: refused.length > 0, named: refused.length > 0 });
+    }
+  }
+  expect(index).toBe(2 * (1 + 25 + 300 + 2300));
+});
+
+// Claude Code 2.1.346 loads each of these from any folder above the working copy (the AGENTS.md ones
+// when the working copy has no CLAUDE.md), so the plain side starts under none of them.
+it("refuses a plain working copy below any folder holding Claude instructions", () => {
+  const instructions = [
+    "CLAUDE.md",
+    "CLAUDE.local.md",
+    "AGENTS.md",
+    ".claude/CLAUDE.md",
+    ".claude/AGENTS.md",
+    ".claude/rules/house.md",
+  ];
+  for (const name of instructions)
+    for (const above of ["outer", "outer/inner"]) {
+      const root = scratchDir("plain-ancestors-");
+      const project = join(root, "outer", "inner", "project");
+      const person = join(root, ".claude");
+      mkdirSync(project, { recursive: true });
+      mkdirSync(person);
+      const file = join(root, above, name);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, "Ask before changing the planning calendar.\n");
+      const refusedAt = join(root, above, name.replace("/house.md", ""));
+      expect(() =>
+        plainClaudeQuery({
+          prompt: (async function* () {})(),
+          options: {
+            cwd: project,
+            // Should the guard let it through, no client exists there to start.
+            pathToClaudeCodeExecutable: join(root, "no-client"),
+            env: hostEnv({ HOME: root, CLAUDE_CONFIG_DIR: person }),
+          },
+        }),
+      ).toThrow(`without personal configuration; found ${refusedAt}`);
+    }
+});
 
 // These counts are the real cache-lifetime fixture described in claudeCallUsage.test.ts.
 // The paired plan owns the transformation of a recorded request, not claims about which arm wins.
