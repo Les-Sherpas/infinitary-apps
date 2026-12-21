@@ -20,9 +20,23 @@
  * for the journeys that fold the emulator. The last lines name the build's milliseconds and each class's; a class's are
  * the times `scripts/android-part-times.json` keeps. A run with a failed class then names the failed classes and prints
  * each failed test's words from its JUnit report, so the job's log keeps them once the reports' artifact expires.
+ * While a class runs on the device, the runner follows the adb server's device list (`watchLink`). A class whose run saw
+ * the device leave that list, or whose test run ended before every test reported, keeps the device's and the adb
+ * server's own record of that moment beside its results (`keepLinkRecord`), and the failure lines name what happened.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  closeSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -116,9 +130,12 @@ function stopHome(child: ChildProcess): Promise<void> {
   });
 }
 
+/** Where the workflow keeps each class's results, as the job's `android-journeys-job-<n>` artifact. */
+const RESULTS = join(REPO, "android/app/build/journey-results");
+
 /** Gradle rewrites its results for each class, so each class's are copied where the workflow keeps them. */
 function keepResults(testClass: string, kit = false): string {
-  const kept = join(REPO, "android/app/build/journey-results", testClass.split(".").at(-1)!);
+  const kept = join(RESULTS, testClass.split(".").at(-1)!);
   const build = join(REPO, kit ? "android/kit/build" : "android/app/build");
   mkdirSync(kept, { recursive: true });
   for (const folder of kit ? ["reports/tests", "test-results/test"] : ["reports/androidTests", "outputs/androidTest-results"])
@@ -184,6 +201,166 @@ function keptReports(kept: string): string[] {
   return readdirSync(kept, { recursive: true, encoding: "utf8" })
     .filter((path) => /(^|\/)TEST-[^/]*\.xml$/.test(path))
     .map((path) => readFileSync(join(kept, path), "utf8"));
+}
+
+/** One device list the adb server sent, as each device's serial and state, and when the runner read it. */
+export type DeviceList = { at: number; devices: Record<string, string> };
+
+/**
+ * Each whole device list in what `adb track-devices` has printed so far, and the bytes of a list not yet whole. The adb
+ * server sends the whole list again each time a device's state changes, as four hex digits giving its length in bytes
+ * and then one `serial\tstate` line per device, so a link that drops and comes back within a second still shows as
+ * lists of their own.
+ */
+export function deviceLists(stream: Buffer): { lists: Record<string, string>[]; rest: Buffer } {
+  const lists: Record<string, string>[] = [];
+  let at = 0;
+  while (stream.length - at >= 4) {
+    const prefix = stream.subarray(at, at + 4).toString("latin1");
+    if (!/^[0-9a-f]{4}$/i.test(prefix))
+      throw new Error(`adb track-devices printed ${JSON.stringify(prefix)} where a list's length belongs`);
+    const length = Number.parseInt(prefix, 16);
+    if (stream.length - at - 4 < length) break;
+    const text = stream.subarray(at + 4, at + 4 + length).toString("utf8");
+    lists.push(Object.fromEntries(text.split("\n").filter(Boolean).map((line) => line.split("\t") as [string, string])));
+    at += 4 + length;
+  }
+  return { lists, rest: stream.subarray(at) };
+}
+
+/** A device that left the adb server's list or went from `device` to another state while a class ran. */
+export type LinkDrop = { serial: string; lostAt: number; state: string; backAt?: number };
+
+/**
+ * The first drop in `lists`: a device the first list holds online that a later list holds in another state or leaves
+ * out (`gone`), and when a list holds it online again.
+ */
+export function linkDrop(lists: readonly DeviceList[]): LinkDrop | undefined {
+  const online = Object.keys(lists[0]?.devices ?? {}).filter((serial) => lists[0]!.devices[serial] === "device");
+  for (const [index, { at, devices }] of lists.entries()) {
+    const serial = online.find((each) => devices[each] !== "device");
+    if (serial === undefined) continue;
+    const back = lists.slice(index + 1).find((later) => later.devices[serial] === "device");
+    return { serial, lostAt: at, state: devices[serial] ?? "gone", backAt: back?.at };
+  }
+  return undefined;
+}
+
+/** The lines `device-lists.txt` keeps: each list's time and each device in it, or that the list was empty. */
+export function deviceListLines(lists: readonly DeviceList[]): string[] {
+  return lists.map(({ at, devices }) => {
+    const named = Object.entries(devices).map(([serial, state]) => `${serial} ${state}`);
+    return `${new Date(at).toISOString()} ${named.length > 0 ? named.join(", ") : "no device"}`;
+  });
+}
+
+/**
+ * Whether a report of the class holds the Android plugin's own `testRunFailed` test, which it adds when the
+ * instrumentation's stream ended before every test reported, as it does when the device's adb link drops mid-test. A
+ * report Gradle left from another class names none of this one's tests, so its `testRunFailed` is that class's.
+ */
+export function runUnfinished(testClass: string, reports: readonly string[]): boolean {
+  return reports.map(testCases).some((cases) =>
+    cases.some((each) => each.className === testClass) &&
+    cases.some((each) => each.className === "android-test" && each.name === "testRunFailed"));
+}
+
+/**
+ * The line that says what happened to a class's adb link and where its record is kept, or none for a class whose link
+ * held, whose watch the adb server kept open and whose tests all reported.
+ */
+export function linkLines(
+  testClass: string,
+  watched: { lists: readonly DeviceList[]; endedAt?: number },
+  unfinished: boolean,
+  record: string,
+): string[] {
+  const drop = linkDrop(watched.lists);
+  const happened: string[] = [];
+  if (drop) {
+    const back =
+      drop.backAt === undefined ? "did not come back while the class ran"
+      : `came back ${drop.backAt - drop.lostAt} ms later`;
+    const lost = new Date(drop.lostAt).toISOString();
+    happened.push(`the adb link to ${drop.serial} dropped at ${lost} (${drop.state}) and ${back}`);
+  }
+  if (watched.endedAt !== undefined)
+    happened.push(`the adb server ended its device list at ${new Date(watched.endedAt).toISOString()}`);
+  if (happened.length === 0 && !unfinished) return [];
+  if (happened.length === 0)
+    happened.push("its test run ended before every test reported, while adb listed the device online throughout");
+  const kept = `the device's log and the adb server's log are kept at ${record} in the job's journey results`;
+  return [`${testClass}: ${happened.join("; ")}; ${kept}`];
+}
+
+type LinkWatch = { stop: () => Promise<{ lists: DeviceList[]; endedAt?: number }> };
+
+/**
+ * Follows the adb server's device list until `stop`. The server pushes each change as it happens, so no drop between two
+ * readings is missed, and a watch the server ended on its own (`endedAt`) means the server itself went away.
+ */
+function watchLink(): LinkWatch {
+  const child = spawn("adb", ["track-devices"], { stdio: ["ignore", "pipe", "inherit"] });
+  const lists: DeviceList[] = [];
+  let rest: Buffer = Buffer.alloc(0);
+  let stopping = false;
+  let endedAt: number | undefined;
+  child.stdout!.on("data", (chunk: Buffer) => {
+    const at = Date.now();
+    const read = deviceLists(Buffer.concat([rest, chunk]));
+    rest = read.rest;
+    for (const devices of read.lists) lists.push({ at, devices });
+  });
+  const closed = new Promise<void>((done) => {
+    child.once("error", () => done());
+    child.once("close", () => {
+      if (!stopping) endedAt = Date.now();
+      done();
+    });
+  });
+  return {
+    stop: async () => {
+      stopping = true;
+      if (child.exitCode === null && child.signalCode === null) child.kill("SIGTERM");
+      await closed;
+      return { lists, endedAt };
+    },
+  };
+}
+
+/** The folder beside a class's results that keeps its adb link record. */
+const LINK_RECORD = "adb-link";
+
+/** The adb server's own log, where the server's `GetLogFilePath` writes it on Linux and macOS. */
+const adbServerLog = () =>
+  process.env.ANDROID_ADB_LOG_PATH ?? join(process.env.TMPDIR ?? "/tmp", `adb.${process.getuid?.() ?? 0}.log`);
+
+/**
+ * Keeps a class's adb link record in `adb-link` beside its results, so the next drop shows its cause: the device lists
+ * the watch read, the adb server's log, which names a transport it closed and why, and the device's whole log since boot
+ * with its kernel lines. The emulator's log buffers hold a whole job, so this read after the class still holds the moment
+ * of the drop. `adb wait-for-device` returns once the server lists the device again; a device not back within three
+ * minutes is named as such instead of holding the job.
+ */
+function keepLinkRecord(kept: string, watched: { lists: readonly DeviceList[]; endedAt?: number }) {
+  const record = join(kept, LINK_RECORD);
+  mkdirSync(record, { recursive: true });
+  const lines = deviceListLines(watched.lists);
+  if (watched.endedAt !== undefined)
+    lines.push(`${new Date(watched.endedAt).toISOString()} the adb server ended the device watch`);
+  writeFileSync(join(record, "device-lists.txt"), `${lines.join("\n")}\n`);
+  const back = spawnSync("adb", ["wait-for-device"], { encoding: "utf8", timeout: 180_000 });
+  if (existsSync(adbServerLog())) cpSync(adbServerLog(), join(record, "adb-server.log"));
+  if (back.status !== 0) {
+    writeFileSync(join(record, "device-log.txt"), `The device was not back within 3 minutes: ${back.error ?? back.stderr}\n`);
+    return;
+  }
+  const log = openSync(join(record, "device-log.txt"), "w");
+  try {
+    spawnSync("adb", ["logcat", "-d", "-b", "all", "-v", "threadtime"], { stdio: ["ignore", log, log], timeout: 180_000 });
+  } finally {
+    closeSync(log);
+  }
 }
 
 function gradle(args: string[], env: NodeJS.ProcessEnv = process.env): Promise<number> {
@@ -296,9 +473,9 @@ async function main() {
   const times: Record<string, number> = {};
   const failed: string[] = [];
   const failureWords: string[] = [];
-  const fail = (testClass: string, kept: string) => {
+  const fail = (testClass: string, kept: string, linkWords: readonly string[] = []) => {
     failed.push(testClass);
-    failureWords.push(...failureLines(testClass, keptReports(kept)));
+    failureWords.push(...linkWords, ...failureLines(testClass, keptReports(kept)));
   };
   const passRecord = process.env.ANDROID_JOURNEY_PASSES;
   const passed = passRecord ? readAndroidJourneyPasses(passRecord) : new Set<string>();
@@ -310,6 +487,7 @@ async function main() {
     const row = rowOf(testClass);
     const starts = [...(row?.settings ? ["--settings"] : []), ...(row?.call ? ["--call"] : [])];
     const { child, control } = await startHome(scratch, row?.live === true, starts);
+    let watch: LinkWatch | undefined;
     try {
       if (row?.kit) {
         const code = await runKitClass(testClass, control);
@@ -336,16 +514,25 @@ async function main() {
       }
       ports.push(deviceControl.port);
       for (const port of new Set(ports)) adb("reverse", `tcp:${port}`, `tcp:${port}`);
+      watch = watchLink();
       // An app still joined to an earlier home opens that home out of reach and never asks to join.
       spawnSync("adb", ["uninstall", PACKAGE], { encoding: "utf8" });
       const running = runClass(testClass, link, control, shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`));
       const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
       await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
       const code = await running;
+      const watched = await watch.stop();
       recordPass(testClass, code);
       const kept = keepResults(testClass);
-      if (code !== 0) fail(testClass, kept);
+      const unfinished = runUnfinished(testClass, keptReports(kept));
+      const linkWords = linkLines(testClass, watched, unfinished, join(kept.slice(RESULTS.length + 1), LINK_RECORD));
+      if (linkWords.length > 0) {
+        keepLinkRecord(kept, watched);
+        for (const line of linkWords) console.error(line);
+      }
+      if (code !== 0) fail(testClass, kept, linkWords);
     } finally {
+      await watch?.stop();
       await stopHome(child);
       spawnSync("adb", ["reverse", "--remove-all"], { encoding: "utf8" });
     }
