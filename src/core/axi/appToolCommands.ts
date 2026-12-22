@@ -1127,7 +1127,8 @@ export function verbCallTemplate(
     } else if (shown && field.kind === "json") {
       const shape = shapeText(field.schema);
       // A shape past the cap, such as a story's or a card action's, is help's to give whole.
-      // Past the cap the field's own flag with the JSON placeholder, as usage writes a JSON field.
+      // Past the cap the field's own flag with the JSON placeholder, as usage writes a JSON field,
+      // unless the entry names some of the object's fields: then its JSON flag with those and `...`.
       const some =
         shape.length > TEMPLATE_SHAPE_MAX ? someFieldsShape(field.schema, keys) : undefined;
       flags.push(

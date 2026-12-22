@@ -206,12 +206,15 @@ describe("the first mate's commands", () => {
     );
     // The guessed names stay refused, running nothing: no verb takes a second name for a field.
     const { ran, run } = await recording();
-    for (const guessed of [
-      "infinitary-task-axi update --task-id INF-12 --repo-id r1",
-      "infinitary-project-axi search --project meterlab --pattern litres",
-      `infinitary-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
-    ])
-      await expect(run(guessed), guessed).rejects.toThrow();
+    for (const [guessed, flag] of [
+      ["infinitary-task-axi update --task INF-12 --repo-id r1", "--repo-id"],
+      ["infinitary-project-axi search --project meterlab --pattern litres", "--pattern"],
+      [
+        `infinitary-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
+        "--review-of",
+      ],
+    ] as const)
+      await expect(run(guessed), guessed).rejects.toThrow(`Unknown flag: ${flag}`);
     expect(ran).toEqual([]);
   });
 

@@ -122,7 +122,8 @@ const BLOCKED_BY_RULE: SeatRule = { field: "blocked_by", opens: "Required for wh
 /**
  * A work call's source fields, which the host refuses a call without when its turn read several
  * sources: on a day of the first mate on commands, 30 of 106 refusals were origin or ask_id left
- * out. Each verb's field rules stay in its tool's description (`withAskAttribution`).
+ * out. Their rule stays in the first mate's core and in the refusal that states it
+ * (`withAskAttribution`).
  */
 const SOURCE_FIELDS = ["origin", "ask_id"] as const;
 
