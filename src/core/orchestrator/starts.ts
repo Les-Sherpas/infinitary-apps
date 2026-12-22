@@ -1376,7 +1376,12 @@ export class CrewStarts {
         // No computer serves the level it asked for: held on that level's
         // reset with one wake, as a This computer start is (P7 + R1).
         if (waiting?.held) {
-          this.reasoning.holdForReasoning(taskId, record.title, gate, waiting.held);
+          this.reasoning.holdForReasoning(
+            taskId,
+            record.title,
+            gateFacts(gate).allowance,
+            waiting.held,
+          );
           this.core.facts.broadcastCrewCounts();
         }
         // Only a sign-in where its project lives ends it: held on it and asked for (INF-9012).
@@ -1464,7 +1469,7 @@ export class CrewStarts {
         // instead of quietly starting lower (P7) - the commission-time
         // protection, applied at dispatch too. update_task start_now passes
         // ignoreAsk.
-        this.reasoning.holdForReasoning(taskId, record.title, gate, routed);
+        this.reasoning.holdForReasoning(taskId, record.title, gateFacts(gate).allowance, routed);
         this.core.facts.broadcastCrewCounts();
         return;
       }

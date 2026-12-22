@@ -450,7 +450,18 @@ export const LEDGER: Ledger = {
       shape: "taskHolds in src/core/tasks/taskHolds.ts",
       stores: {},
       reads: {
-        "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate in its columns", 3)],
+        "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate and its update in their columns", 5)],
+        "src/core/orchestrator/intake.ts": [
+          stands("hold wording", "describe a proposed start wait before the row exists", 3),
+          stands("hold writer", "carry the proposed start gate into the new row and its event", 3),
+        ],
+        "src/core/orchestrator/starts.ts": [stands("hold wording", "describe the gate being cleared at dispatch", 2)],
+        "src/core/orchestrator/idleLadder.ts": [
+          stands("hold wording", "name the expired timer in the wake", 1),
+          stands("hold writer", "compare the proposed captain gate before replacing the saved one", 1),
+        ],
+        "src/core/tasks/taskService.ts": [stands("hold writer", "stamp a new row’s proposed start wait", 1)],
+        "src/core/tasks/taskTurns.ts": [stands("hold storage", "match the saved timeline gate to its timer", 1)],
         "src/core/tasks/taskWriter.ts": [stands("hold writer", "compare the old and new gate before stamping a change", 1)],
       },
     },

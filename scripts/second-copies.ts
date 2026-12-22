@@ -48,7 +48,7 @@ import { baseRef } from "./check-changed.ts";
 
 /** The seven reasons a difference between the home and another computer may stand (docs/principles.md). */
 export const REASONS = ["owns", "one record", "link", "older", "nobody there", "platform", "captain"] as const;
-const HOLD_REASONS = ["hold storage", "hold writer"] as const;
+const HOLD_REASONS = ["hold storage", "hold writer", "hold wording"] as const;
 export type Reason = (typeof REASONS)[number] | (typeof HOLD_REASONS)[number];
 
 /** The parts of INF-8661's plan that merge what is written twice, by the ids its card gave them. */

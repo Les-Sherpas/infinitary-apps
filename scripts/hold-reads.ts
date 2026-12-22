@@ -2,7 +2,7 @@ import ts from "typescript";
 
 /** Alias tracking stays local: a name used for a gate in one function can mean something else in another. */
 export function holdReadsIn(text: string, path = ""): { line: number; store: string }[] {
-  if (!/\b(gate|TaskGate|isGate|gateKind)\b/.test(text)) return [];
+  if (!/\b(gate|TaskGate)\b/.test(text)) return [];
   const source = ts.createSourceFile("holds.ts", text, ts.ScriptTarget.Latest, true);
   const lines = new Map<number, string>();
   const count = (node: ts.Node, store: string) =>
@@ -10,53 +10,67 @@ export function holdReadsIn(text: string, path = ""): { line: number; store: str
   const key = (node: ts.Node) => ts.isPropertyAccessExpression(node) ? node.name.text
     : ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) ? node.argumentExpression.text : undefined;
   let aliases = new Set<string>();
-  let helpers = new Set(["isGate", "gateKind"]);
+  let answers = new Set<string>();
+  function ownerAnswer(node: ts.Node): boolean {
+    if (ts.isIdentifier(node)) return answers.has(node.text);
+    return ts.isCallExpression(node) && node.expression.getText(source) === "taskHolds";
+  }
   function raw(node: ts.Node): boolean {
     if (ts.isAsExpression(node) || ts.isNonNullExpression(node) || ts.isParenthesizedExpression(node)) return raw(node.expression);
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) return raw(node.left);
     if (ts.isIdentifier(node)) return aliases.has(node.text);
     if (!(ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) || key(node) !== "gate") return false;
-    return true;
+    if (ownerAnswer(node.expression)) return false;
+    // These fields hold timestamps, panel switches, consent keys, sign-in IDs or refusals, not task gates.
+    const field = node.getText(source);
+    return !(
+      (path.endsWith("/captainAllowances.ts") && field === "entry.gate") ||
+      ((path.endsWith("/surfaces.ts") || path.endsWith("/plugins/builtin/manifest.ts")) && field === "folder.gate") ||
+      (path.endsWith("/queueWait.ts") && field === "stamps?.gate") ||
+      (path.endsWith("/taskWaits.ts") && field === "record.shape?.start_wait_since?.gate") ||
+      (path.endsWith("/cardYeses.ts") && field === "input.allows?.gate") ||
+      (path.endsWith("/forgeSignInWaits.ts") && field === "stands.gate") ||
+      (path.endsWith("/outsideYeses.ts") && (field === "yes.gate" || field === "entry.gate")) ||
+      (path.endsWith("/settleService.ts") && field === "looked.gate") ||
+      (path.endsWith("/firstmateContext.ts") && field === "entry?.gate") ||
+      (path.endsWith("/cardActions.ts") && field === "allowanceOffer.gate")
+    );
   }
-  function bind(name: ts.BindingName, fromGate: boolean) {
+  function bind(name: ts.BindingName, fromGate: boolean, answer = false) {
     if (ts.isIdentifier(name)) {
+      if (answer) answers.add(name.text);
+      else answers.delete(name.text);
       if (fromGate) aliases.add(name.text);
       else aliases.delete(name.text);
     } else if (ts.isObjectBindingPattern(name)) {
       for (const element of name.elements) {
         const property = (element.propertyName ?? element.name).getText(source);
         if (fromGate && property === "kind") count(element, "gate kind");
-        bind(element.name, property === "gate");
+        bind(element.name, !answer && property === "gate");
       }
     }
   }
   function visit(node: ts.Node) {
     const outer = aliases;
-    const outerHelpers = helpers;
+    const outerAnswers = answers;
     if (ts.isFunctionLike(node) || ts.isBlock(node)) {
       aliases = new Set(outer);
-      helpers = new Set(outerHelpers);
+      answers = new Set(outerAnswers);
     }
-    if (ts.isImportSpecifier(node) && helpers.has(node.propertyName?.text ?? node.name.text)) helpers.add(node.name.text);
     if (ts.isVariableDeclaration(node) || ts.isParameter(node)) {
-      const fromOwner = node.initializer && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === "taskHolds";
-      if (!fromOwner) bind(node.name, Boolean(node.initializer && raw(node.initializer)) || Boolean(node.type && /^TaskGate\b/.test(node.type.getText(source))));
-      if (ts.isIdentifier(node.name) && node.initializer && helpers.has(node.initializer.getText(source))) helpers.add(node.name.text);
+      if (node.type?.getText(source) === "AppPanelFolder") return;
+      const value = node.initializer;
+      bind(node.name, Boolean(value && raw(value)) || Boolean(node.type && /^TaskGate\b/.test(node.type.getText(source))), Boolean(value && ownerAnswer(value)));
     }
-    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left) && raw(node.right)) aliases.add(node.left.text);
-    if (ts.isCallExpression(node) && helpers.has(key(node.expression) ?? node.expression.getText(source))) count(node, "gate helper");
-    if ((ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) && key(node) === "kind" && (raw(node.expression) || node.expression.getText(source) === "gate")) count(node, "gate kind");
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
+      bind(node.left, raw(node.right), ownerAnswer(node.right));
+    }
+    if (ts.isCallExpression(node) && !["taskHolds", "liveGate", "liveGates", "Boolean"].includes(node.expression.getText(source))) {
+      for (const arg of node.arguments) if (raw(arg)) count(arg, "gate helper");
+    }
+    if ((ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) && key(node) === "kind" && raw(node.expression)) count(node, "gate kind");
     if (ts.isExpression(node) && raw(node)) {
       const parent = node.parent;
-      // A proposed gate being copied to a new row, a consent key and a settlement refusal
-      // are not persisted task gates. Never exempt an alias or a read of kind.
-      if (ts.isPropertyAccessExpression(node) && (
-        (path.endsWith("/intake.ts") && /^(input|wait)\.gate$/.test(node.getText(source))) ||
-        (path.endsWith("/firstmateContext.ts") && node.getText(source) === "entry?.gate") ||
-        (path.endsWith("/cardActions.ts") && node.getText(source) === "allowanceOffer.gate") ||
-        (path.endsWith("/outsideYeses.ts") && node.getText(source) === "yes.gate") ||
-        (path.endsWith("/settleService.ts") && node.getText(source) === "looked.gate")
-      )) return;
       if (((ts.isIfStatement(parent) || ts.isWhileStatement(parent)) && parent.expression === node)
         || (ts.isConditionalExpression(parent) && parent.condition === node)
         || (ts.isPrefixUnaryExpression(parent) && parent.operator === ts.SyntaxKind.ExclamationToken)
@@ -65,7 +79,7 @@ export function holdReadsIn(text: string, path = ""): { line: number; store: str
     }
     ts.forEachChild(node, visit);
     aliases = outer;
-    helpers = outerHelpers;
+    answers = outerAnswers;
   }
   visit(source);
   return Array.from(lines, ([line, store]) => ({ line, store }));

@@ -1212,7 +1212,7 @@ export class TaskGraph {
       tagStartable: () => this.tagStartable(record, read.kept),
     });
     return (
-      !result.holds.some((hold) => hold.reason === "gate") &&
+      !result.gate &&
       (result.holds.length === 0 ||
         (read.untaggedClears === true && this.untaggedWaits(record) !== undefined))
     );
@@ -1244,9 +1244,7 @@ export class TaskGraph {
    * outside event's wait.
    */
   static gateHolds(record: Pick<TaskRecord, "status" | "gate" | "kind" | "delivery">): boolean {
-    return taskHolds(record, "start", { restingGate: gateAfterEventWait(record) }).holds.some(
-      (hold) => hold.reason === "gate",
-    );
+    return taskHolds(record, "start", { restingGate: gateAfterEventWait(record) }).gate !== null;
   }
 
   /**

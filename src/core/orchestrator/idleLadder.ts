@@ -308,7 +308,7 @@ export class IdleLadder {
    */
   witnesses(taskId: string, now: number, reportingWait?: boolean): Witnesses {
     const record = this.host.tasks.get(taskId);
-    const gate = liveGate(record);
+    const { decision, continuation } = liveGates(record);
     const finished = record?.delivery?.finishedAt !== undefined;
     const waitingOnCaptain = reportingWait ?? Boolean(record?.delivery?.captainWait);
     const screen = idleCardFacts(
@@ -316,7 +316,7 @@ export class IdleLadder {
       (id) => this.placeOf(id),
       this.host.tasks,
       taskId,
-      gate,
+      decision?.ref,
       waitingOnCaptain,
       finished,
     );
@@ -347,8 +347,7 @@ export class IdleLadder {
       finishedNoCard: finished && !finishedCardUp,
       browserWithCaptain,
       askedFirstmate: record ? this.unansweredAsk(record) !== undefined : false,
-      captainGateOwed:
-        gateFacts(gate).decision !== null && !screen.decision && !captainWait && !answerReady,
+      captainGateOwed: decision !== null && !screen.decision && !captainWait && !answerReady,
       deliverable:
         this.host.runtime(taskId)?.turn.stage !== "stopped" && this.host.servesTurn(taskId, now),
       jobsRunning: this.jobInBound(taskId, now),
@@ -356,8 +355,7 @@ export class IdleLadder {
       // A due one is the sweep's, on this same tick: counting it until then
       // keeps the nudge and the wait's own steer from both going out. A
       // check-back with nothing running counts only inside its bound.
-      timedWait:
-        gateFacts(gate).continuation !== null && !(record && this.timerPastBound(record, now)),
+      timedWait: continuation !== null && !(record && this.timerPastBound(record, now)),
       checksWatched: record ? this.host.checksWatched?.(record) === true : false,
       mergeInLine: record ? keptMergeRestsNow(record, this.host.tasks.graph) : false,
       accountHeld: record ? this.cutOffHolds(record) : false,

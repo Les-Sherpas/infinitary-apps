@@ -10,10 +10,16 @@ const {kind: saved} = parked;
 if (record.kind === "work" && record.gate?.kind === "captain") return;
 if (record.gate) return;
 if (!parked) return;
-if (isGate(parked, "captain")) return;
-const kindOf = gateKind;
+if (gateFacts(record.gate).allowance) return;
+const kindOf = gateFacts;
 if (kindOf(have)) return;
 if (liveGate(record)) return;
+const result = taskHolds(record, "start");
+if (!result.gate) return;
+if (taskHolds(record, "start").gate !== null) return;
+const { gate: answer } = result;
+if (answer) return;
+if (anotherReader(parked)) return;
 const example = "gate.kind";
 // A gate.kind example is not a read.`);
   expect(reads).toEqual([
@@ -24,5 +30,6 @@ const example = "gate.kind";
     { line: 7, store: "gate presence" },
     { line: 8, store: "gate helper" },
     { line: 10, store: "gate helper" },
+    { line: 17, store: "gate helper" },
   ]);
 });

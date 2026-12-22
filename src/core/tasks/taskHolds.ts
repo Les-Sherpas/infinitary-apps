@@ -59,7 +59,6 @@ export function gateFacts(gate: TaskGate | null | undefined) {
     decision,
     continuation,
     allowance,
-    endedBy: decision ? ("captain" as const) : ("outside" as const),
   };
 }
 
@@ -118,7 +117,7 @@ export function taskHolds(record: Subject, action: Action, facts: Facts = {}) {
     });
   let gate = gateFor(record, action, facts);
   if (gate) {
-    const { endedBy } = gateFacts(gate);
+    const endedBy = gateFacts(gate).decision ? "captain" : "outside";
     const decision = endedBy === "captain" || action === "merge";
     if (decision ? decisionsPassed : waitsPassed) gate = null;
     else

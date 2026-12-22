@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "tasks",
       "title": "Started tasks no longer show an old allowance wait",
-      "body": "A task that already started no longer says it is paused for access just because it once waited for a model’s allowance. A current account limit still shows up.",
+      "body": "A task that already started no longer says it is paused for access just because it once waited for a model’s allowance. A current account limit still shows up. When a plan part can start from an approved change, the board, task record, task list and crew status no longer list that change as a blocker.",
       "picture": {
         "dark": "task-allowance-owner-dark.webp",
         "light": "task-allowance-owner-light.webp",
