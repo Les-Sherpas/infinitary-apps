@@ -270,7 +270,7 @@ export class RecordCopy {
     if (names.size === 0) return { any: false, short: false };
     const copied = await this.copyWhole([...names]);
     for (const name of copied.absent)
-      rewriteOutsideData(join(recordDir, ...name.split("/")), rule, legacy);
+      await rewriteOutsideData(join(recordDir, ...name.split("/")), rule, legacy);
     return { any: true, short: copied.short.length > 0 };
   }
 

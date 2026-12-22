@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
 import { fencedAnswer, fencedSpans, GOOGLE_DATA_FENCE } from "@shared/outsideData";
@@ -187,6 +187,8 @@ async function world(options: { logins?: number } = {}) {
   };
   // The live conversations' owners, as the supervisor and the first mate answer.
   const busy = new Set<string>();
+  /** Conversations a turn holds open now. */
+  const holding = new Set<string>();
   const released: string[] = [];
   /** What a conversation writes as it lets go, such as its last turn's closing lines. */
   const lettingGo: (() => void)[] = [];
@@ -209,12 +211,12 @@ async function world(options: { logins?: number } = {}) {
     conversations: {
       busy: (reader) => busy.has(reader),
       release: async (reader) => {
-        if (busy.has(reader)) return false;
+        if (busy.has(reader) || holding.has(reader)) return false;
         lettingGo.shift()?.();
         released.push(reader);
         return true;
       },
-      held: () => false,
+      held: (reader) => holding.has(reader),
     },
     // No computer runs work for this Mac, unless a test names one.
     placed: (record, due, files) => placed.visit(record.id, due, files),
@@ -316,6 +318,7 @@ async function world(options: { logins?: number } = {}) {
     store,
     inbox,
     busy,
+    holding,
     released,
     lettingGo,
     saved,
@@ -691,6 +694,144 @@ describe("words from outside in saved conversations", () => {
     expect(readFileSync(transcript, "utf8")).not.toContain(LENA.subject);
     expect(readFileSync(transcript, "utf8")).toContain(NOTE);
   });
+
+  // INF-16246: on alpha 0.8.20-alpha.235 the pass held the main thread 7
+  // times, up to 835 ms, writing whole due files inside the stretch that
+  // never yields. A first mate's largest conversation runs to about 64 MB
+  // (`KEPT_WRITES_MAX_BYTES` keeps two), here of mail it read this month,
+  // and its last lines are written as it lets go, so the pass reads it
+  // again after letting go.
+  it("keep the app answering while the pass writes a long first mate conversation again", async () => {
+    const w = await world();
+    const firstmateFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const old = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    w.clock.now += 25 * DAY;
+    const thread = `${LENA.text}\n\n${"> On Oct 2, Ada wrote: the shoot list and call sheet follow.\n".repeat(500)}`;
+    const recent = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver({ ...LENA, text: thread }) },
+      CALL_REASON,
+    );
+    const lines = [w.piTurn("call-0", old.text)];
+    const answers = 2_400;
+    for (let call = 1; call <= answers; call += 1)
+      lines.push(w.piTurn(`call-${call}`, recent.text));
+    mkdirSync(dirname(firstmateFile), { recursive: true });
+    writeFileSync(firstmateFile, `${lines.join("\n")}\n`);
+    expect(readFileSync(firstmateFile).length).toBeGreaterThan(60 * 1024 * 1024);
+    const closing = w.piTurn(
+      "call-9999",
+      "exit 0\nInvoices/October/2214.pdf",
+      "ls Invoices/October",
+    );
+    w.lettingGo.push(() => appendFileSync(firstmateFile, `${closing}\n`));
+
+    w.clock.now += 6 * DAY;
+    // The freeze watchdog's own measure: the longest the main thread went without a turn.
+    let longest = 0;
+    let last = performance.now();
+    const beat = setInterval(() => {
+      const now = performance.now();
+      longest = Math.max(longest, now - last);
+      last = now;
+    }, 10);
+    try {
+      last = performance.now();
+      await w.saved.sweep();
+      longest = Math.max(longest, performance.now() - last);
+    } finally {
+      clearInterval(beat);
+    }
+
+    const text = readFileSync(firstmateFile, "utf8");
+    expect(text.split(NOTE)).toHaveLength(2);
+    // Each recent answer keeps its own, as many times as Gmail's answer holds it.
+    const perAnswer = recent.text.split("Payment is due by Nov 4").length - 1;
+    expect(text.split("Payment is due by Nov 4")).toHaveLength(answers * perAnswer + 1);
+    expect(text.trimEnd().endsWith(closing)).toBe(true);
+    expect(longest).toBeLessThan(150);
+  }, 120_000);
+
+  // INF-16246: the pass writes each replacement beside its file, letting the
+  // app's other work run, before the stretch that checks and renames. Its
+  // rules, from that ask and docs/task-retention.md ("A conversation in a
+  // turn is never rewritten under its writer"; "keeping every other line"):
+  // 1. while a turn holds a conversation, the pass changes none of its files;
+  // 2. a line written to a conversation's file at any moment of a pass is still there after it;
+  // 3. words due when a pass starts are gone after it, or after the next sweep with nothing in the way.
+  // A bounded check: a turn opening, a line written, or both, in either of
+  // the conversation's two files, at each main-thread turn the pass takes.
+  it("never write over a turn or a line that comes at any moment of the pass, and still replace what is due", async () => {
+    const w = await world();
+    const answer = await w.crewReads("task-1");
+    const earlier = join(
+      crewmateSessionsDir(w.paths, "task-1"),
+      "2026-09-18T09-12-00-000Z_7d2e41aa.jsonl",
+    );
+    const files = [w.piFile, earlier];
+    const comings = ["a turn opens", "a line is written", "a turn opens and writes a line"];
+    let cases = 0;
+    for (const coming of comings)
+      for (const target of files)
+        for (let at = 0; ; at += 1) {
+          const name = `${coming} in ${target === earlier ? "the earlier record" : "the record"} at turn ${at}`;
+          for (const [call, file] of files.entries()) {
+            mkdirSync(dirname(file), { recursive: true });
+            writeFileSync(file, `${w.piTurn(`call-${call}`, answer)}\n`);
+          }
+          w.clock.now += 60_000;
+          const opens = coming !== "a line is written";
+          const writes = coming !== "a turn opens";
+          const line = w.piTurn(
+            `call-${100 + at}`,
+            "exit 0\nInvoices/October/2214.pdf",
+            "ls Invoices/October",
+          );
+          const seen: { came: boolean; held?: string[] } = { came: false };
+          let turn = 0;
+          const tick = () => {
+            if (turn < at) {
+              turn += 1;
+              next = setImmediate(tick);
+              return;
+            }
+            seen.came = true;
+            if (writes) w.append(target, line);
+            if (opens) {
+              w.holding.add("task-1");
+              seen.held = files.map((file) => readFileSync(file, "utf8"));
+            }
+          };
+          let next = setImmediate(tick);
+          await w.saved.deleteNow();
+          clearImmediate(next);
+          const after = files.map((file) => readFileSync(file, "utf8"));
+          if (seen.held) expect(after, `rule 1: ${name}`).toEqual(seen.held);
+          w.holding.delete("task-1");
+          await w.saved.sweep();
+          for (const file of files) {
+            const text = readFileSync(file, "utf8");
+            const wrote = seen.came && writes && file === target;
+            expect(text, `rule 3: ${name}`).not.toContain("Payment is due by Nov 4");
+            expect(text, `rule 3: ${name}`).toContain(NOTE);
+            // A turn is two lines, the call and its result.
+            expect(text.trimEnd().split("\n"), `rule 2: ${name}`).toHaveLength(wrote ? 4 : 2);
+            if (wrote) expect(text.trimEnd().endsWith(line), `rule 2: ${name}`).toBe(true);
+          }
+          cases += 1;
+          if (!seen.came) break;
+        }
+    // The pass takes several turns, so each coming lands at several of its moments.
+    expect(cases).toBeGreaterThan(comings.length * files.length * 4);
+  }, 60_000);
 
   // INF-14728: a busy first mate is visited again each minute, so the pass
   // asks whether its conversation is working before it lists anything.
