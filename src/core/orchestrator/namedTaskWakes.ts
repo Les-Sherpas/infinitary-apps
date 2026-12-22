@@ -70,7 +70,9 @@ const MOVE_CHANGE: Record<StartMove["move"], NamedTaskChange> = {
  * start (`startedAt`, which a later dispatch keeps), each of its typed start
  * moves (`moves`: a started task paused into the backlog or started out of
  * it, a task queued to start by itself or moved to wait for a Start), and
- * its close by status and reason.
+ * its close by status and reason. Oldest first: a task queued and moved
+ * back before its first start is told in that order, so its author never
+ * reads an older move as the newest.
  */
 export function recordedChanges(
   record: Pick<TaskRecord, "status" | "closedReason" | "startedAt" | "closedAt">,
@@ -88,7 +90,7 @@ export function recordedChanges(
           : "done";
     changes.push({ change, at: record.closedAt });
   }
-  return changes;
+  return changes.sort((a, b) => a.at - b.at);
 }
 
 /** The lane a card's author hears on: its crewmate's task, or the first mate. */
