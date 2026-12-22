@@ -5,6 +5,7 @@ import {
   drained,
   fakeClockEachTest,
   setup,
+  toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
 import { seedTask } from "../tasks/seedTask";
 
@@ -91,6 +92,41 @@ describe("a wait a step's thread reveals", () => {
     ).toThrow(
       "To change the step's words, such as naming a wait its thread revealed, use update_task revise_required_action; record that wait itself with link_tasks blocks from the task that does or watches the work, or update_task hold with on_event for an outside event still to come.",
     );
+    await closeFixture(f);
+  });
+});
+
+// INF-16311: the captain asked under a step's card for new words, and the
+// first mate sent the step's card a new body beside its reply. The host wrote
+// the reply, kept the old body and answered "Card shown", so the reply told
+// the captain the card said what it did not.
+describe("a new body a first mate sends a step's card beside its reply", () => {
+  it("is refused whole, writing no line and naming revise_required_action and the reply alone", async () => {
+    const f = setup();
+    const { step, card } = stepCard(f);
+    f.supervisor.cardActions.replyToCard(card.id, "The draft is 2.4.1 now, put that on the card.");
+    await drained(f.session, 1);
+    const asked = f.supervisor.cards.thread(card.id).messages.at(-1)?.id;
+    await expect(
+      toolsOf(f.specs)
+        .get("emit_card")
+        ?.execute("c1", {
+          id: card.id,
+          task_id: step.id,
+          title: "Publish the 2.4.1 release on GitHub",
+          body: "<p>Open the 2.4.1 draft release and press Publish release.</p>",
+          reply: "The card now names the 2.4.1 draft.",
+          answers_message: asked,
+        }),
+    ).rejects.toThrow(
+      /Nothing was written, your reply included\. To answer here, emit_card with this same id and reply, leaving body out; the host writes only the thread line\. To change the step's words, .*use update_task revise_required_action/,
+    );
+    expect(f.supervisor.cards.thread(card.id).messages.map((line) => line.who)).toEqual([
+      "captain",
+    ]);
+    const shown = f.supervisor.cards.snapshot().find((entry) => entry.id === card.id);
+    expect(shown?.body).toBe(card.body);
+    expect(shown?.body).toContain("2.4.0");
     await closeFixture(f);
   });
 });
