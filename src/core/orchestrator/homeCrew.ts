@@ -21,6 +21,7 @@ import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
 import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
+import { projectCommitAs } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
@@ -308,15 +309,12 @@ export function startHomeCrew({
       if (isFolderRepair(facts) && facts.started_in === cwd) return resolveCommitName(cwd);
       // At first open the record holds no branch name yet; the task id finds the marked branch.
       const branch = task?.branch;
-      // "Commits as" is each account's own: the task's project's account names its commits.
       const project = task?.repoId ? repos.get(task.repoId) : undefined;
-      return sessionCommitName(cwd, branch ? { branch } : { taskId }, (host) => {
-        const key =
-          project?.host?.name === host
-            ? forgeSignIns.keyServing({ host, account: project.forgeAccount })
-            : forgeSignIns.keyOn(host);
-        return key ? forgeSignIns.commitIdentity(key) : null;
-      });
+      return sessionCommitName(
+        cwd,
+        branch ? { branch } : { taskId },
+        projectCommitAs(forgeSignIns, project),
+      );
     },
     mergeDecision: {
       models: decisions,

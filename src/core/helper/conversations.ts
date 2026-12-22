@@ -5,7 +5,6 @@ import { dirname, join } from "node:path";
 import { UseOnLeftOut, usedOn } from "@shared/accountUseOn";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { HERE } from "@shared/deviceNames";
-import { signInServingProject } from "@shared/forgeAccounts";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
@@ -23,6 +22,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
+import { accountCommitAs } from "../forge/commitAs";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { PlanRefusals } from "../image/imageService";
 import { JobManager } from "../jobs/jobManager";
@@ -415,14 +415,12 @@ export async function startConversations(options: {
   host = new SessionHost({
     tasks,
     copies,
-    // "Commits as" is each account's own: the task's project's account names its commits.
-    commitName: async (cwd, taskId) => {
-      const account = await copies.accountOfTask(taskId);
-      return sessionCommitName(cwd, { taskId }, (host) => {
-        const key = signInServingProject({ host, account }, forgeStore.accounts(host));
-        return key ? forgeStore.commitIdentity(key) : null;
-      });
-    },
+    commitName: async (cwd, taskId) =>
+      sessionCommitName(
+        cwd,
+        { taskId },
+        accountCommitAs(forgeStore, await copies.accountOfTask(taskId)),
+      ),
     secretRunsDir,
     ...(options.commandFolders ? { commandFolders: options.commandFolders } : {}),
     personal: new PersonalCopy(join(options.dataDir, "personal")),
