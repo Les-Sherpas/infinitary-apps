@@ -403,13 +403,23 @@ function checkChangedRepo() {
   return { dir, git, write, commit };
 }
 
+function processTable(columns: string): string {
+  // The whole table grows with the computer's process count: one with a few thousand
+  // processes printed about 1.1 MB, past execFileSync's default 1 MiB maxBuffer, and the
+  // read failed with ENOBUFS.
+  return execFileSync("ps", ["-axo", columns], {
+    encoding: "utf8",
+    maxBuffer: Number.POSITIVE_INFINITY,
+  });
+}
+
 // INF-9271 part 1 (captain choice `run_size = up-to-four`): repo check and test commands
 // ask the load line themselves within 4 processors, Vitest runs within 2 (INF-10863,
 // captain choice `vitest-two`), ride an outer hold without asking,
 // and leave CI, BORROWED_PLACE and no-line shells unchanged.
 /** Whether the process `pid` is now the bare waiter `takeHeavyRunPlace` becomes, and whether an esbuild service runs under it. */
 function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
-  const rows = execFileSync("ps", ["-axo", "pid=,ppid=,command="], { encoding: "utf8" })
+  const rows = processTable("pid=,ppid=,command=")
     .split("\n")
     .map((row) => row.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/))
     .filter((row) => row !== null)
@@ -712,7 +722,7 @@ console.log("ran with", selection.length);
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
-      execFileSync("ps", ["-axo", "pgid=,command="], { encoding: "utf8" })
+      processTable("pgid=,command=")
         .split("\n")
         .map((row) => row.trim().split(/\s+(.*)/s))
         .some(
