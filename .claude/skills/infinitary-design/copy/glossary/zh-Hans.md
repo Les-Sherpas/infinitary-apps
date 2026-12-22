@@ -22,7 +22,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | administrative template (Windows) | 管理模板 | Microsoft's own Simplified Chinese name, as Group Policy's “管理模板” node shows it. |
 | agent plugins | 智能体插件 | Only the plugins turned on in the person's coding agent; a panel stays 面板. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI 智能体 | The same 智能体 as agent plugins. |
-| Allow for this task (secrets approval button) | 在此任务中允许 | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | 在此任务中允许 | Lets any program in one task use the secret until the task closes. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | 额度读取器 | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | 读数 | “没有读数”, as the spent-allowance card says. |
 | Always allow (secrets approval button) | 始终允许 | Sets the secrets its run names to Always allowed. |

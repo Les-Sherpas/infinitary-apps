@@ -25,7 +25,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent oparty na AI | "Agenci AI" for AI agents in general; AI stays AI, never SI. |
 | alias (another name a knowledge entry is found by) | inna nazwa | "Inne nazwy: …" for "Also found as"; "alias" reads as a shell word. |
 | Allow (secrets approval button) | „Zezwól” | |
-| Allow for this task (secrets approval button) | Zezwól dla tego zadania | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | Zezwól dla tego zadania | Lets any program in one task use the secret until the task closes. |
 | allowance reader | odczyt limitu | The command that reads an account's allowance; the menu item and title are „Odczyt limitu”, its tag „Odczyt”. |
 | allowance reading, as of | stan sprzed | "Stan sprzed 5 min", "dane nieaktualne"; an allowance not read is "limit nieodczytany". |
 | Always allow (secrets approval button) | Zawsze zezwalaj | Sets the secrets its run names to Always allowed. |
