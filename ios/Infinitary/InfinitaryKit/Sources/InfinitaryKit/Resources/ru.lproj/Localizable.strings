@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "Репозитории";
 "projectsAddressDiffers" = "Приложение нашло в папке этого проекта адрес, отличный от сохранённого.";
 "projectsAddressKept" = "Пока вы не примените изменение, у проекта остаётся сохранённый адрес.";
+"projectsForgeAccountUpdate" = "Компьютер %1$@ нужно обновить, прежде чем он сможет работать над проектом, который использует один из нескольких аккаунтов на своём хостинге кода.";
 "projectsHost" = "хостинг проекта";
 "projectsMoveAfterNew" = "Отдельный проект (%1$@)";
 "projectsMoveAfterRevive" = "Снова отдельный проект (%1$@)";
@@ -4734,6 +4735,9 @@
 "sentPictureGone" = "Сохранённой копии больше нет";
 "sentPictureUnnamed" = "Изображение";
 "sentPicturesViewerTitle" = "Отправленные вами изображения";
+"settingsAddProjectAccount" = "Аккаунт";
+"settingsAddProjectAccountAutomatic" = "Тот, который может его открыть";
+"settingsAddProjectAccountCheckFailed" = "Infinitary не удалось проверить, какой из ваших аккаунтов на %1$@ может открыть этот проект. Попробуйте снова через минуту.";
 "settingsAddProjectAdd" = "Добавить";
 "settingsAddProjectAddFolder" = "Добавить папку";
 "settingsAddProjectAdded" = "Проект %1$@ добавлен.";
@@ -4742,6 +4746,7 @@
 "settingsAddProjectAddedMark" = "добавлен";
 "settingsAddProjectAdding" = "Добавление…";
 "settingsAddProjectAlreadyAdded" = "Проект %1$@ уже добавлен. Его строка открыта.";
+"settingsAddProjectChooseAccount" = "Этот проект могут открыть несколько ваших аккаунтов: %1$@. Выберите один в поле «Аккаунт» и добавьте проект ещё раз.";
 "settingsAddProjectClose" = "Закрыть";
 "settingsAddProjectFind" = "Найти репозиторий";
 "settingsAddProjectFirstmate" = "Перенести настройку kunchenguid/firstmate";
@@ -4755,6 +4760,7 @@
 "settingsAddProjectName" = "Название";
 "settingsAddProjectNew" = "Новый проект";
 "settingsAddProjectNewProject" = "Пустой проект в папке %1$@. Компьютер, где сливаются его изменения: %2$@. Это можно поменять в строке проекта.";
+"settingsAddProjectNoAccountOpens" = "Ни один из ваших аккаунтов на %1$@ не может открыть этот проект. Войдите в тот, который может, и попробуйте снова.";
 "settingsAddProjectNotAllListed" = "Проверены не все репозитории на %1$@, поэтому некоторых здесь может не быть. Чтобы добавить такой репозиторий, вставьте ссылку на него ниже.";
 "settingsAddProjectOrPasteLink" = "Или вставьте ссылку с %1$@";
 "settingsAddProjectOtherHost" = "Если проект на другом хостинге, обратитесь к старпому.";
@@ -5608,6 +5614,8 @@
 "settingsFontReading" = "Шрифт для чтения";
 "settingsFontReadingDescription" = "То, что экипаж пишет в карточках.";
 "settingsFontSameAsApp" = "Как шрифт приложения";
+"settingsForgeAccountSignInAgain" = "Infinitary не удалось прочитать вход на %1$@, который используют ваши проекты, поэтому неизвестно, какой аккаунт они используют. Войдите в этот аккаунт снова и повторите попытку.";
+"settingsForgeAccountUnconfirmed" = "Infinitary не удалось подтвердить, какой аккаунт на %1$@ сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.";
 "settingsForgeBrowserGitlabAdd" = "Добавить новое приложение";
 "settingsForgeBrowserGitlabApplicationId" = "ID приложения";
 "settingsForgeBrowserGitlabConfidential" = "Конфиденциально";
@@ -5637,6 +5645,7 @@
 "settingsForgeCommitsAs" = "Автор коммитов";
 "settingsForgeConnecting" = "Подключение…";
 "settingsForgeDeviceRole" = "клонирует и отправляет";
+"settingsForgeGithubCliTooOld" = "GitHub CLI старше версии %1$@, первой, которая умеет входить в один из нескольких аккаунтов. Обновите GitHub CLI и попробуйте снова.";
 "settingsForgeKeyDataCenterScopes" = "Дайте токену права «Project read» и «Repository write».";
 "settingsForgeKeyNotDataCenter" = "Сервер %1$@ ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.";
 "settingsForgeMakeKey" = "Создать ключ на %1$@";
@@ -5828,6 +5837,8 @@
 "settingsImageGenerationHeading" = "Создание изображений";
 "settingsImageGenerationIntro" = "Члены экипажа создают с их помощью изображения, когда работе нужно, например, значок, спрайт или иллюстрация.";
 "settingsImageGenerationSaveFailed" = "Не удалось сохранить список создания изображений. Попробуйте ещё раз.";
+"settingsIntegrationsAccountProjects" = "Проекты, которые используют аккаунт %1$@: %2$@. Перенесите их на другой аккаунт или оставьте их задачи ждать, пока вы снова не войдёте в аккаунт %1$@.";
+"settingsIntegrationsAccountRemoval" = "Удалить аккаунт %1$@";
 "settingsIntegrationsActionsLabel" = "Действия %1$@";
 "settingsIntegrationsAs" = "как %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ спрашивает: Infinitary не спрашивает; %1$@ спрашивает, прежде чем читать или изменять то, чем владеют или что видят другие.";
@@ -5862,7 +5873,10 @@
 "settingsIntegrationsGroupSends" = "Отправка";
 "settingsIntegrationsHomeLineNone" = "Компьютер старпома.";
 "settingsIntegrationsIntro" = "Что ваш старпом и экипаж используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.";
+"settingsIntegrationsKeepAccount" = "Оставить аккаунт";
+"settingsIntegrationsLeaveProjectsWaiting" = "Оставить ждать и удалить";
 "settingsIntegrationsMcpAdd" = "Сервер MCP";
+"settingsIntegrationsMoveProjects" = "Перенести на аккаунт %1$@ и удалить";
 "settingsIntegrationsPauseDetail" = "Никто не обращается к ней, пока вы её не возобновите";
 "settingsIntegrationsPaused" = "на паузе";
 "settingsIntegrationsPlace" = "Всегда разрешено здесь";
@@ -6476,6 +6490,9 @@
 "settingsProjectsFolderPickerFailed" = "Не удалось открыть окно выбора папки. Попробуйте снова.";
 "settingsProjectsFolderSave" = "Сохранить";
 "settingsProjectsFolderUseDefault" = "Использовать по умолчанию";
+"settingsProjectsForgeAccount" = "Аккаунт";
+"settingsProjectsForgeAccountDescription" = "Аккаунт на хостинге кода этого проекта, который получает изменения, отправляет их, открывает пул-реквесты и чьё имя стоит в коммитах.";
+"settingsProjectsForgeAccountSignedOut" = "Выход выполнен (задачи ждут его)";
 "settingsProjectsGroupNameDescription" = "Ваш проект сохраняет префикс задач %1$@ и свою историю. Каждый репозиторий сохраняет своё имя.";
 "settingsProjectsIntegrations" = "Интеграции";
 "settingsProjectsIntegrationsDescription" = "Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».";

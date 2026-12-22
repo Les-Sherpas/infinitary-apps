@@ -61,6 +61,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | claim (recorded claim) | ادعاء | "ادعاء مسجّل". |
 | clipboard | الحافظة | Where Copy value puts a secret's value. |
 | clone | استنساخ | "استُنسخ" for "cloned", never "نُسخ" (copied). |
+| code host (where a project's repositories live, such as GitHub) | مستضيف الشيفرة | Masculine; like "مستضيف المشروع", with الشيفرة as the catalog already says code. |
 | collection | مجموعة | |
 | collector (an organization's OpenTelemetry collector) | مُجمِّع | "مُجمِّع OpenTelemetry"; the product's own name "OpenTelemetry Collector" stays as written. |
 | command search | البحث في الأوامر | |

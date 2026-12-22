@@ -1304,3 +1304,41 @@ it("sends an operation's own-project write but holds an outside write", async ()
   ).toContain("Not sent");
   expect(seen).toHaveLength(before);
 });
+
+// Several accounts on one host (docs/forge.md, "Several accounts on one host"): a write kept for
+// the captain's click goes through the account it was asked through, or is not sent.
+describe("a kept write through a host's sign-in", () => {
+  it("is refused when the sign-in holds another account by the click", async () => {
+    let holds = "5821403";
+    const { service, tasks, writeWithoutProject, seen } = await fixture({
+      accountOfSignIn: () => holds,
+    });
+    await writeWithoutProject.run({
+      method: "POST",
+      path: "/repos/octo/meter/issues/1/comments",
+      body: JSON.stringify({ body: "Thanks" }),
+    });
+    const ask = tasks.get("task-2")?.delivery?.writeAsks?.at(-1) as ForgeWriteAsk | undefined;
+    expect(ask?.account).toBe("5821403");
+    holds = "7310442";
+    expect(await service.sendAsk("task-2", ask?.id ?? "")).toMatchObject({
+      ok: false,
+      outcome: { kind: "refused" },
+    });
+    expect(seen.filter((item) => item.method === "POST")).toEqual([]);
+  });
+
+  it("is sent while the sign-in still holds the account it was asked through", async () => {
+    const { service, tasks, writeWithoutProject, seen } = await fixture({
+      accountOfSignIn: () => "5821403",
+    });
+    await writeWithoutProject.run({
+      method: "POST",
+      path: "/repos/octo/meter/issues/1/comments",
+      body: JSON.stringify({ body: "Thanks" }),
+    });
+    const ask = tasks.get("task-2")?.delivery?.writeAsks?.at(-1) as ForgeWriteAsk | undefined;
+    await service.sendAsk("task-2", ask?.id ?? "");
+    expect(seen.filter((item) => item.method === "POST")).toHaveLength(1);
+  });
+});

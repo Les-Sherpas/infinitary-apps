@@ -70,6 +70,12 @@ export const workingCopyOrders = {
         .object({
           origin: z.string().min(1).max(4096),
           pushOrigin: z.string().min(1).max(4096).optional(),
+          /**
+           * The host's permanent number for the account the project uses
+           * (`forge-accounts`): that computer's git sends the project's
+           * requests with its own sign-in to that account alone.
+           */
+          account: z.string().min(1).max(100).optional(),
         })
         .optional(),
       /** Use another task's local repository at this commit, without cloning or fetching. */
@@ -471,6 +477,8 @@ export const workingCopyOrders = {
           z.object({
             origin: z.string().min(1).max(4096),
             pushOrigin: z.string().min(1).max(4096).optional(),
+            /** The account the project uses, as `inf:working-copy:prepare` names it. */
+            account: z.string().min(1).max(100).optional(),
           }),
           z.object({
             local: z.string().min(1).max(64),

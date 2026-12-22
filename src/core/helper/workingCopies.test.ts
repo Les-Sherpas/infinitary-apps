@@ -15,6 +15,7 @@ import { gitStops } from "../../../tests/helpers/gitStops";
 import { formats, repositoryTrip } from "../../../tests/helpers/repositoryTrip";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bundleRef, takeBundle } from "../workspace/bundles";
+import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import * as gitModule from "../workspace/git";
 import { git } from "../workspace/git";
 import { packWork } from "../workspace/workMove";
@@ -160,6 +161,41 @@ async function seedFrom(home: string, copies: WorkingCopies, task: string): Prom
 }
 
 describe("the working copies a computer that runs work keeps", () => {
+  // Several accounts on one host (docs/forge.md, "Several accounts on one host"): a project's
+  // requests use the account the home named for it, or wait for this computer's sign-in to it.
+  it("serves a task's requests with the account the home named, and waits when this computer holds no sign-in to it", async () => {
+    const { origin } = await project();
+    const at = "https://github.com/acme/atlas.git";
+    const settings = join(scratchDir("infinitary-copies-settings-"), "gitconfig");
+    writeFileSync(settings, `[url "${origin}"]\n\tinsteadOf = ${at}\n`);
+    const before = process.env.GIT_CONFIG_GLOBAL;
+    process.env.GIT_CONFIG_GLOBAL = settings;
+    try {
+      // This computer holds github.com sign-ins for account 5821403 only.
+      const copies = new WorkingCopies(scratchDir("infinitary-copies-computer-"), {
+        pool: false,
+        signedInTo: (host) => host === "github.com",
+        signedInAs: (host, account) => host === "github.com" && account === "5821403",
+      });
+      await copies.prepare("t-held", { origin: at, account: "5821403" });
+      expect(
+        await copies.accountFor({ kind: "task", taskId: "t-held" }, "github.com", "acme/atlas"),
+      ).toEqual({
+        account: "5821403",
+      });
+      expect(await copies.accountFor({ kind: "fetch" }, "github.com", "acme/atlas.git")).toEqual({
+        account: "5821403",
+      });
+      await expect(
+        copies.prepare("t-other", { origin: at, account: "7310442" }),
+      ).rejects.toBeInstanceOf(ForgeAuthRequiredError);
+      expect(copies.has("t-other")).toBe(false);
+    } finally {
+      if (before === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+      else process.env.GIT_CONFIG_GLOBAL = before;
+    }
+  });
+
   // What the git endpoint lets a task's push move here (docs/forge.md,
   // "Crew git through the app", "The push rule"): the branches the home
   // named, never the repository's own mark, which the crew can write.

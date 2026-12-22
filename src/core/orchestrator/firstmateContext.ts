@@ -975,7 +975,9 @@ export class FirstmateContext {
     const host = repo.host;
     if (!host) return "none";
     if (repo.kind === "personal" || !opensPullRequest(repo.delivery)) return host.kind;
-    const signIn = host.name ? this.options.forges?.signInOn(host.name) : undefined;
+    const signIn = host.name
+      ? this.options.forges?.signInOn(host.name, repo.forgeAccount)
+      : undefined;
     if (signIn === undefined) {
       // A plain host has no name of its own but its address.
       const place = forgePlace({ kind: host.kind, host: host.name });

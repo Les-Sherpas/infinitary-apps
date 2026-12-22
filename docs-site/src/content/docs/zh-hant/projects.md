@@ -5,7 +5,9 @@ source:
   "#add-a-project":
     "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "8b807317fe0ac828"
+    "bb876d3cdfb6c2ce"
+  "#several-accounts-on-one-host":
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -92,6 +94,14 @@ Bitbucket 專案也可以選擇批次 pull request，它的合併會遵循它在
 
 如果某個登入失效了，會有一張卡片請你重新登入。
 需要這個登入的工作會等到你登入為止。
+
+### 同一程式碼主機上的多個帳號 {#several-accounts-on-one-host}
+
+你可以用多個帳號登入 GitHub、GitLab、GitHub Enterprise 或 Bitbucket，每個專案在所有事情上都只用其中一個帳號：複製、推送、它的 pull request，以及它的提交所帶的名字。
+同一主機上有兩個以上的帳號時，**加入專案** 會有一個 **帳號** 選項，列出該帳號的專案，而 **設定 → 專案** 中專案的頁面會有一個 **帳號** 設定。
+貼上的連結、加入的資料夾或變更的位址會使用能打開它的帳號，若有多個，則使用其中能推送的那個；如果仍不只一個，請在 **帳號** 中選擇一個，然後再加入一次。
+在加入第二個帳號之前加入的專案，會繼續使用原本的帳號。
+如果專案的帳號已登出或失去存取權，它的任務會在一張寫明該帳號和電腦的卡片上等待，絕不會改用另一個帳號。
 
 在**設定 → 整合**中，在某台電腦那一組的登入下方，按**提交身分**旁的**變更**，設定這台電腦上新任務提交所使用的姓名和電子郵件。
 選擇**使用 Git 設定**即可保留預設行為。

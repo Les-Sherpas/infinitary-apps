@@ -103,6 +103,9 @@ async function setup(signedIn: Map<string, { user: string; token: string }>, por
       routedGitHosts: (hosts = []) => hosts.filter((host) => signedIn.has(host)),
       noteGit: () => {},
       rejected: () => {},
+      // One sign-in on each host, kept under the host's own name.
+      keyServing: ({ host: on }) => on,
+      keyOn: (on) => on,
     },
     resetHosts: () => [`127.0.0.1:${port}`],
     upstream: (host) => ({ origin: `https://${host}`, ca: tls.cert }),

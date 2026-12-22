@@ -66,6 +66,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | claim (recorded claim) | twierdzenie | "Zapisane twierdzenie" |
 | clipboard | schowek | Where Copy value puts a secret's value. |
 | clone | sklonować | "Sklonowano", never "skopiowano". |
+| code host (where a project's repositories live, such as GitHub) | hosting kodu | Masculine; matches "hosting projektu". |
 | code owners | właściciele kodu | The project's own reviewers for a path, as GitHub names them. |
 | collection | kolekcja | |
 | collector (an organization's OpenTelemetry collector) | kolektor | "kolektor OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |

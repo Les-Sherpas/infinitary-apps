@@ -5,7 +5,9 @@ source:
   "#add-a-project":
     "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "8b807317fe0ac828"
+    "bb876d3cdfb6c2ce"
+  "#several-accounts-on-one-host":
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -92,6 +94,14 @@ Tu inicio de sesión se queda en la computadora donde vive tu primer oficial.
 
 Si un inicio de sesión deja de funcionar, una tarjeta te pide que vuelvas a iniciar sesión.
 El trabajo que lo necesita espera hasta que lo hagas.
+
+### Varias cuentas en un mismo sitio que aloja el código {#several-accounts-on-one-host}
+
+Puedes iniciar sesión en GitHub, GitLab, GitHub Enterprise o Bitbucket con más de una cuenta, y cada proyecto usa exactamente una de ellas para todo: clonar, insertar, sus solicitudes de incorporación de cambios y el nombre que llevan sus confirmaciones.
+Con dos o más cuentas en un mismo sitio, **Agregar proyecto** tiene una opción **Cuenta** que muestra los proyectos de esa cuenta, y la página de un proyecto en **Configuración → Proyectos** tiene un ajuste **Cuenta**.
+Un enlace pegado, una carpeta agregada o una dirección cambiada usa la cuenta que puede abrirlo, o de esas la que puede insertar; si aun así queda más de una, elige una en **Cuenta** y vuelve a agregarlo.
+Los proyectos que agregaste antes de la segunda cuenta conservan la cuenta que usaban.
+Si la cuenta de un proyecto cierra sesión o pierde el acceso, sus tareas esperan en una tarjeta que nombra la cuenta y la computadora, y nunca usan otra cuenta.
 
 En **Ajustes → Integraciones**, pulsa **Cambiar** en **Confirma como**, debajo de un inicio de sesión en el grupo de una computadora, para elegir el nombre y el correo de las nuevas confirmaciones de las tareas en esa computadora.
 Elige **Usar la configuración de Git** para mantener los valores predeterminados.

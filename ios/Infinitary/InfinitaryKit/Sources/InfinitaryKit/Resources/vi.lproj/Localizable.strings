@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "Kho lưu trữ";
 "projectsAddressDiffers" = "Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.";
 "projectsAddressKept" = "Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.";
+"projectsForgeAccountUpdate" = "Cần cập nhật %1$@ trước khi máy này có thể làm việc trên một dự án dùng một trong nhiều tài khoản trên máy chủ mã nguồn của dự án.";
 "projectsHost" = "máy chủ dự án";
 "projectsMoveAfterNew" = "Dự án riêng (%1$@)";
 "projectsMoveAfterRevive" = "Trở lại làm dự án riêng (%1$@)";
@@ -4734,6 +4735,9 @@
 "sentPictureGone" = "Bản sao đã lưu không còn nữa";
 "sentPictureUnnamed" = "Ảnh";
 "sentPicturesViewerTitle" = "Ảnh bạn đã gửi";
+"settingsAddProjectAccount" = "Tài khoản";
+"settingsAddProjectAccountAutomatic" = "Tài khoản mở được dự án";
+"settingsAddProjectAccountCheckFailed" = "Infinitary không kiểm tra được tài khoản %1$@ nào của bạn mở được dự án này. Hãy thử lại sau giây lát.";
 "settingsAddProjectAdd" = "Thêm";
 "settingsAddProjectAddFolder" = "Thêm thư mục";
 "settingsAddProjectAdded" = "Đã thêm %1$@.";
@@ -4742,6 +4746,7 @@
 "settingsAddProjectAddedMark" = "đã thêm";
 "settingsAddProjectAdding" = "Đang thêm…";
 "settingsAddProjectAlreadyAdded" = "%1$@ đã được thêm. Hàng của dự án này đang mở.";
+"settingsAddProjectChooseAccount" = "Có hơn một tài khoản của bạn mở được dự án này: %1$@. Hãy chọn một tài khoản ở mục Tài khoản rồi thêm lại.";
 "settingsAddProjectClose" = "Đóng";
 "settingsAddProjectFind" = "Tìm dự án";
 "settingsAddProjectFirstmate" = "Chuyển thiết lập kunchenguid/firstmate sang đây";
@@ -4755,6 +4760,7 @@
 "settingsAddProjectName" = "Tên";
 "settingsAddProjectNew" = "Dự án mới";
 "settingsAddProjectNewProject" = "Một dự án trống trong %1$@. Các thay đổi của dự án được gộp trên %2$@; bạn có thể đổi điều này ở hàng của dự án.";
+"settingsAddProjectNoAccountOpens" = "Không tài khoản %1$@ nào của bạn mở được dự án này. Hãy đăng nhập vào một tài khoản mở được, rồi thử lại.";
 "settingsAddProjectNotAllListed" = "Không phải mọi dự án %1$@ đều đã được kiểm tra, nên một số có thể chưa hiện ở đây. Để thêm, hãy dán liên kết của dự án bên dưới.";
 "settingsAddProjectOrPasteLink" = "Hoặc dán liên kết %1$@";
 "settingsAddProjectOtherHost" = "Với máy chủ dự án khác, hãy hỏi thuyền phó của bạn.";
@@ -5608,6 +5614,8 @@
 "settingsFontReading" = "Phông chữ đọc";
 "settingsFontReadingDescription" = "Nội dung thủy thủ đoàn viết trên các thẻ.";
 "settingsFontSameAsApp" = "Giống phông chữ ứng dụng";
+"settingsForgeAccountSignInAgain" = "Infinitary không đọc được lần đăng nhập %1$@ mà dự án của bạn dùng, nên không biết chúng dùng tài khoản nào. Hãy đăng nhập lại tài khoản đó rồi thử lại.";
+"settingsForgeAccountUnconfirmed" = "Infinitary không xác nhận được dự án của bạn đang dùng tài khoản %1$@ nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.";
 "settingsForgeBrowserGitlabAdd" = "Thêm ứng dụng mới";
 "settingsForgeBrowserGitlabApplicationId" = "ID ứng dụng";
 "settingsForgeBrowserGitlabConfidential" = "Bảo mật";
@@ -5637,6 +5645,7 @@
 "settingsForgeCommitsAs" = "Commit với tên";
 "settingsForgeConnecting" = "Đang kết nối…";
 "settingsForgeDeviceRole" = "clone và đẩy lên";
+"settingsForgeGithubCliTooOld" = "GitHub CLI cũ hơn %1$@, phiên bản đầu tiên có thể đăng nhập bằng một trong nhiều tài khoản. Hãy cập nhật GitHub CLI rồi thử lại.";
 "settingsForgeKeyDataCenterScopes" = "Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.";
 "settingsForgeKeyNotDataCenter" = "%1$@ không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.";
 "settingsForgeMakeKey" = "Tạo khóa trên %1$@";
@@ -5828,6 +5837,8 @@
 "settingsImageGenerationHeading" = "Tạo hình ảnh";
 "settingsImageGenerationIntro" = "Thủy thủ tạo hình ảnh bằng các nguồn này khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa.";
 "settingsImageGenerationSaveFailed" = "Không lưu được danh sách tạo hình ảnh. Hãy thử lại.";
+"settingsIntegrationsAccountProjects" = "Các dự án dùng %1$@: %2$@. Hãy chuyển các dự án này sang tài khoản khác, hoặc để các tác vụ của chúng chờ đến khi %1$@ đăng nhập lại.";
+"settingsIntegrationsAccountRemoval" = "Gỡ bỏ %1$@";
 "settingsIntegrationsActionsLabel" = "Các thao tác của %1$@";
 "settingsIntegrationsAs" = "dưới tên %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ hỏi: Infinitary không hỏi; %1$@ hỏi trước khi đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy.";
@@ -5862,7 +5873,10 @@
 "settingsIntegrationsGroupSends" = "Gửi";
 "settingsIntegrationsHomeLineNone" = "Máy tính của thuyền phó.";
 "settingsIntegrationsIntro" = "Những nơi thuyền phó và thủy thủ đoàn truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.";
+"settingsIntegrationsKeepAccount" = "Giữ tài khoản";
+"settingsIntegrationsLeaveProjectsWaiting" = "Để chúng chờ và gỡ bỏ";
 "settingsIntegrationsMcpAdd" = "Máy chủ MCP";
+"settingsIntegrationsMoveProjects" = "Chuyển sang %1$@ và gỡ bỏ";
 "settingsIntegrationsPauseDetail" = "Không ai truy cập được cho đến khi bạn tiếp tục";
 "settingsIntegrationsPaused" = "đang tạm dừng";
 "settingsIntegrationsPlace" = "Luôn cho phép tại đây";
@@ -6476,6 +6490,9 @@
 "settingsProjectsFolderPickerFailed" = "Không thể mở trình chọn thư mục. Vui lòng thử lại.";
 "settingsProjectsFolderSave" = "Lưu";
 "settingsProjectsFolderUseDefault" = "Dùng mặc định";
+"settingsProjectsForgeAccount" = "Tài khoản";
+"settingsProjectsForgeAccountDescription" = "Tài khoản trên máy chủ mã nguồn của dự án này dùng để lấy về, đẩy lên, mở pull request và đứng tên các commit.";
+"settingsProjectsForgeAccountSignedOut" = "Đã đăng xuất (tác vụ chờ tài khoản này)";
 "settingsProjectsGroupNameDescription" = "Dự án của bạn vẫn giữ mã %1$@ và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.";
 "settingsProjectsIntegrations" = "Tích hợp";
 "settingsProjectsIntegrationsDescription" = "Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.";

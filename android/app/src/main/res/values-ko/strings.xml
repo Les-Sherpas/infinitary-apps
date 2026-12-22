@@ -4727,6 +4727,7 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s의 작업 %1$s개는 이제 끌어오기 요청 없이 로컬에서 진행됩니다.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">코드 호스트에서 여러 계정 중 하나를 쓰는 프로젝트에서 작업하려면 먼저 %1$s을(를) 업데이트해야 해요.</string>
     <string name="projectsHost">프로젝트 호스트</string>
     <string name="projectsMoveAfterNew">별도 프로젝트(%1$s)</string>
     <string name="projectsMoveAfterRevive">다시 별도 프로젝트(%1$s)</string>
@@ -5364,6 +5365,9 @@
     <plurals name="settingsAccountsWaiting">
         <item quantity="other">%1$s · %2$s개 로그인 필요</item>
     </plurals>
+    <string name="settingsAddProjectAccount">계정</string>
+    <string name="settingsAddProjectAccountAutomatic">열 수 있는 계정</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary가 이 프로젝트를 열 수 있는 %1$s 계정을 확인하지 못했어요. 잠시 후 다시 시도하세요.</string>
     <string name="settingsAddProjectAdd">추가</string>
     <string name="settingsAddProjectAddFolder">폴더 추가</string>
     <string name="settingsAddProjectAdded">%1$s을(를) 추가했어요.</string>
@@ -5372,6 +5376,7 @@
     <string name="settingsAddProjectAddedMark">추가됨</string>
     <string name="settingsAddProjectAdding">추가 중...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s은(는) 이미 추가되어 있어요. 해당 행이 열려 있어요.</string>
+    <string name="settingsAddProjectChooseAccount">이 프로젝트를 열 수 있는 계정이 여러 개예요: %1$s. 계정에서 하나를 고른 뒤 다시 추가하세요.</string>
     <string name="settingsAddProjectClose">닫기</string>
     <string name="settingsAddProjectFind">프로젝트 찾기</string>
     <string name="settingsAddProjectFirstmate">kunchenguid/firstmate 설정 옮겨 오기</string>
@@ -5385,6 +5390,7 @@
     <string name="settingsAddProjectName">이름</string>
     <string name="settingsAddProjectNew">새 프로젝트</string>
     <string name="settingsAddProjectNewProject">%1$s에 만드는 빈 프로젝트예요. 변경은 %2$s에서 병합되며, 프로젝트 행에서 바꿀 수 있어요.</string>
+    <string name="settingsAddProjectNoAccountOpens">이 프로젝트를 열 수 있는 %1$s 계정이 없어요. 열 수 있는 계정으로 로그인한 다음 다시 시도하세요.</string>
     <string name="settingsAddProjectNotAllListed">%1$s 프로젝트를 모두 확인하지는 않아 일부가 여기 없을 수 있습니다. 추가하려면 아래에 링크를 붙여 넣으세요.</string>
     <string name="settingsAddProjectOrPasteLink">또는 %1$s 링크 붙여 넣기</string>
     <string name="settingsAddProjectOtherHost">다른 호스트는 일등항해사에게 물어보세요.</string>
@@ -6277,6 +6283,8 @@
     <string name="settingsFontReading">읽기 글꼴</string>
     <string name="settingsFontReadingDescription">선원들이 카드에 쓰는 글이에요.</string>
     <string name="settingsFontSameAsApp">앱 글꼴과 같게</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary가 프로젝트에서 쓰는 %1$s 로그인을 읽지 못해 어떤 계정을 쓰는지 알 수 없어요. 그 계정에 다시 로그인한 뒤 시도하세요.</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary가 프로젝트에서 지금 쓰는 %1$s 계정을 확인하지 못해 아무것도 바꾸지 않았어요. 잠시 후 다시 시도하세요.</string>
     <string name="settingsForgeBrowserGitlabAdd">새 애플리케이션 추가</string>
     <string name="settingsForgeBrowserGitlabApplicationId">애플리케이션 ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">기밀</string>
@@ -6306,6 +6314,7 @@
     <string name="settingsForgeCommitsAs">커밋 작성자</string>
     <string name="settingsForgeConnecting">연결 중...</string>
     <string name="settingsForgeDeviceRole">복제하고 푸시해요</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI가 %1$s보다 오래된 버전이에요. 여러 계정 중 하나로 로그인할 수 있는 첫 버전이 %1$s이에요. GitHub CLI를 업데이트한 다음 다시 시도하세요.</string>
     <string name="settingsForgeKeyDataCenterScopes">토큰에 Project read 및 Repository write 권한을 주세요.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s이(가) Bitbucket Data Center 8.19 이상처럼 응답하지 않았어요. 주소를 확인하세요.</string>
     <string name="settingsForgeMakeKey">%1$s에서 키 만들기</string>
@@ -6530,6 +6539,8 @@
     <string name="settingsImageGenerationHeading">이미지 생성</string>
     <string name="settingsImageGenerationIntro">선원은 아이콘, 스프라이트, 일러스트처럼 작업에 그림이 필요할 때 이 목록으로 그림을 만들어요.</string>
     <string name="settingsImageGenerationSaveFailed">이미지 생성 목록을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="settingsIntegrationsAccountProjects">%1$s 계정을 쓰는 프로젝트: %2$s. 다른 계정으로 옮기거나, %1$s 계정이 다시 로그인할 때까지 작업을 기다리게 두세요.</string>
+    <string name="settingsIntegrationsAccountRemoval">%1$s 제거</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="other">동작 %1$s개</item>
     </plurals>
@@ -6576,7 +6587,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">일등항해사의 컴퓨터예요.</string>
     <string name="settingsIntegrationsIntro">일등항해사와 선원들이 프로젝트 밖에서 닿을 수 있는 곳, 그리고 각 컴퓨터가 프로젝트가 있는 곳에 닿는 방법이에요.</string>
+    <string name="settingsIntegrationsKeepAccount">계정 유지</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">기다리게 두고 제거</string>
     <string name="settingsIntegrationsMcpAdd">MCP 서버</string>
+    <string name="settingsIntegrationsMoveProjects">%1$s 계정으로 옮기고 제거</string>
     <string name="settingsIntegrationsPauseDetail">다시 시작할 때까지 아무도 쓸 수 없어요</string>
     <string name="settingsIntegrationsPaused">일시 정지됨</string>
     <string name="settingsIntegrationsPlace">여기서 항상 허용</string>
@@ -7226,6 +7240,9 @@
     <string name="settingsProjectsFolderPickerFailed">폴더 선택 창을 열 수 없어요. 다시 시도해 주세요.</string>
     <string name="settingsProjectsFolderSave">저장</string>
     <string name="settingsProjectsFolderUseDefault">기본값 사용</string>
+    <string name="settingsProjectsForgeAccount">계정</string>
+    <string name="settingsProjectsForgeAccountDescription">이 프로젝트의 코드 호스트에서 가져오기, 푸시, 끌어오기 요청 열기를 하고 커밋에 이름을 남기는 계정이에요.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">로그아웃됨(작업이 기다려요)</string>
     <string name="settingsProjectsGroupNameDescription">프로젝트는 작업 키 %1$s와 기록을 그대로 유지해요. 각 저장소는 자기 이름을 유지해요.</string>
     <string name="settingsProjectsIntegrations">연동</string>
     <string name="settingsProjectsIntegrationsDescription">사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 연동에서 바꿉니다.</string>
