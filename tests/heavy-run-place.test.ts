@@ -13,6 +13,7 @@ import {
   heavyRunWords,
   journeyRunNeeds,
   LOCAL_RUN_MAX_PROCESSORS,
+  oneRunMostMib,
   takeHeavyRunPlace,
   vitestRunNeeds,
 } from "../scripts/heavy-run-place";
@@ -20,6 +21,7 @@ import { jobCores, jobMemory } from "../scripts/job-cores";
 import { recordProof, workingTree } from "../scripts/rebase-recheck";
 import { vitestArgsSize } from "../scripts/vitest-run";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../src/core/axi/channel";
+import { crewCeiling } from "../src/core/crewGroups";
 import { hostEnv } from "../src/core/hostEnv";
 import { loadGroupExists } from "../src/core/placed/loadLine";
 import { emptyCapacity } from "../src/core/placed/resourceCapacity";
@@ -497,6 +499,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       { files: 1, workers: 1, peakMib: 5110 },
       { files: 1, workers: 1, peakMib: 5317 },
       { files: 1, workers: 1, peakMib: 5487 },
+      { files: 1, workers: 1, peakMib: 8053 },
       { files: 7, workers: 2, peakMib: 7723 },
       { files: 8, workers: 2, peakMib: 6663 },
       { files: 32, workers: 2, peakMib: 7327 },
@@ -513,9 +516,9 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       ({ files, workers, peakMib }) => {
         const { needs } = vitestRunNeeds(files, workers);
         expect(needs.processors).toBe(workers);
-        // The line reads memory every 2 seconds, so a reading may miss a short peak.
-        expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.9);
-        // Runs of 64 to 323 files spread from 7 to 12.6 GiB by which files ran; the declaration follows the heavier.
+        // One command over one file measured 5 and 7.9 GiB on two runs, and runs of 64 to 323 files 7 to 12.6 GiB by
+        // which files ran; the declaration leans to the heavier runs without asking every run's highest.
+        expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.7);
         expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.8);
       },
     );
@@ -537,6 +540,40 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
       expect(most.memoryMib * 1024 ** 2).toBeLessThanOrEqual(
         emptyCapacity(8, 16 * 1024 ** 3).memoryBytes,
       );
+    });
+
+    // Formal verification, bounded check: every file count up to 2000 on one and two workers, on computers of 8 to
+    // 64 GiB, each with no crew ceiling, the crew's ceiling for a small app and for an app at its largest share.
+    it("never asks past what the line gives one run, and asks its whole measure wherever it fits", () => {
+      const MIB = 1024 ** 2;
+      for (const gib of [8, 12, 16, 24, 32, 64]) {
+        const total = gib * 1024 ** 3;
+        for (const ceiling of [
+          undefined,
+          crewCeiling(total).ceilingBytes,
+          crewCeiling(total, total).ceilingBytes,
+        ]) {
+          const mostMib = oneRunMostMib(total, ceiling);
+          const most = Math.min(
+            emptyCapacity(8, total).memoryBytes,
+            ceiling ?? Number.POSITIVE_INFINITY,
+          );
+          for (const workers of [1, 2]) {
+            for (let count = 1; count <= 2000; count++) {
+              const whole = vitestRunNeeds(count, workers).needs.memoryMib;
+              const sized = vitestRunNeeds(count, workers, mostMib);
+              const fits = whole * MIB <= most;
+              const at = `${count} files on ${workers} workers, ${gib} GiB, ceiling ${ceiling}`;
+              expect(sized.needs.memoryMib * MIB, at).toBeLessThanOrEqual(most);
+              // The line's words name whole 256 MiB steps.
+              expect(sized.needs.memoryMib, at).toBe(
+                fits ? whole : Math.floor(most / MIB / 256) * 256,
+              );
+              expect(sized.measuredMib, at).toBe(fits ? undefined : whole);
+            }
+          }
+        }
+      }
     });
   });
 

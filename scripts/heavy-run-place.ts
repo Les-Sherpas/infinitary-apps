@@ -42,7 +42,7 @@ export const VITEST_RUN_MAX_PROCESSORS = 2;
 
 /**
  * What `pnpm test` (`scripts/vitest-run.ts`) measured on the 14-core Mac mini, as the line counts it (summed resident
- * memory of the run's processes, INF-15404 and INF-16170): 4.2 to 5.4 GiB for one file on one worker, 6.5 and 7.5 GiB
+ * memory of the run's processes, INF-15404 and INF-16170): 4.2 to 7.9 GiB for one file on one worker, 6.5 and 7.5 GiB
  * for 7 or 8 files on two, 7.2 to 9.3 GiB for 32 or 33 files on two and 7 to 12.6 GiB for 64 to 323 files on two, by
  * which files ran. Vitest's own process and the esbuild service its projects' Vite servers share hold most of it before
  * any worker; the workers' figures below carry the runner's growth with the files too, leaning to the heavier runs,
@@ -89,12 +89,15 @@ export function checkChangedLanes(needs: HeavyRunNeeds): number {
 
 /**
  * Worker count and load-line needs for a local Vitest run of `files` test files: its workers bounded to the file
- * count, any caller limit and `VITEST_RUN_MAX_PROCESSORS`, and memory close to what such a run measured.
+ * count, any caller limit and `VITEST_RUN_MAX_PROCESSORS`, and memory close to what such a run measured, but never
+ * more than `mostMib`, the most this computer's line gives one run (`oneRunMostMib`), since the line refuses a run that
+ * asks more as one that could never start. `measuredMib` names what such a run asks where it fits.
  */
 export function vitestRunNeeds(
   files: number,
   maxWorkers?: number,
-): { workers: number; needs: HeavyRunNeeds } {
+  mostMib = Number.POSITIVE_INFINITY,
+): { workers: number; needs: HeavyRunNeeds; measuredMib?: number } {
   const limit =
     maxWorkers !== undefined && maxWorkers > 0
       ? Math.min(maxWorkers, VITEST_RUN_MAX_PROCESSORS)
@@ -104,7 +107,8 @@ export function vitestRunNeeds(
   const worker = Math.min(VITEST_WORKER_MOST_MIB, VITEST_WORKER_MIB + VITEST_WORKER_DOUBLING_MIB * doublings);
   // Whole 256 MiB steps, so the line's words name a round figure.
   const memoryMib = Math.ceil((VITEST_RUNNER_MIB + workers * worker) / 256) * 256;
-  return { workers, needs: { processors: workers, memoryMib } };
+  if (memoryMib <= mostMib) return { workers, needs: { processors: workers, memoryMib } };
+  return { workers, needs: { processors: workers, memoryMib: mostMib }, measuredMib: memoryMib };
 }
 
 /**
