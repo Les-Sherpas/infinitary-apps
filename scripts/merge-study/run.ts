@@ -1,6 +1,8 @@
-import { wordsSha } from "@core/decisions/mergeReadings";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
+import { wordsSha } from "@core/decisions/mergeReadings";
+import { hostEnv } from "@core/hostEnv";
 import { isDevObserveEnabled } from "@core/observe/gate";
 import {
   candidates,
@@ -67,7 +69,12 @@ function freeze(dir: string, pairs: Pair[]) {
       };
     }),
   };
-  save(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+  const formatted = execFileSync(
+    process.execPath,
+    ["node_modules/@biomejs/biome/bin/biome", "format", `--stdin-file-path=${manifestPath}`],
+    { env: hostEnv(), input: JSON.stringify(manifest, null, 2), encoding: "utf8" },
+  );
+  save(manifestPath, formatted);
   return manifest;
 }
 function serialize(selected: Pair[]) {
