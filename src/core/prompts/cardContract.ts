@@ -139,7 +139,9 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   'A <button data-inf-draft="words"> starts the captain\'s message with its words on their press.',
   // Outside request #501 (INF-11793's plan, part block-copy): a drafted email the
   // captain selected by hand; one mark gives every window and phone one Copy.
-  "Text the captain will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.",
+  // A step's card escapes its instructions, so words to send there get no Copy
+  // (INF-16337 finding 1, the captain's choice: an instruction tweak only).
+  "Text the captain will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy. A step's instructions and a thread reply draw none, so words the captain is to copy from either also sit in such a block on a card.",
   crewOnly(
     "A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut.",
   ),
