@@ -18,7 +18,7 @@ import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { MOVING_KEEPS_PLACE } from "../../src/core/placed/loadLine";
-import { HERE } from "../../src/shared/deviceNames";
+import { HERE, HOME } from "../../src/shared/deviceNames";
 import { deviceLabel } from "../../src/shared/devices";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -228,10 +228,18 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
   return { key: task.key, id: task.id };
 }
 
-/** Whether the stand-in served a moved crewmate's own turn on `computer`: the restart words, then the carry-on line. */
+/**
+ * Whether the stand-in served a moved crewmate's own turn on `computer`, after a move off the
+ * first mate's computer: the restart words, then the carry-on line.
+ */
 function carriedOn(app: LaunchedApp, computer: string): boolean {
   const [moved = ""] = crewmateRestartText({
-    restart: { from: "earlier", changed: "computer", to: computer },
+    restart: {
+      from: "earlier",
+      changed: "computer",
+      to: computer,
+      left: { on: HOME.the, home: true },
+    },
     taskKey: "",
   }).split("\n\n");
   return (app.mockProvider?.requestBodies() ?? []).some((body) => {
