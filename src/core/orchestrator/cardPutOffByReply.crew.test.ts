@@ -111,6 +111,15 @@ describe("a crewmate's decision put off on the captain's see-it-later words", ()
 
     h.supervisor.cardActions.replyToCard(h.card.id, LATER);
     await settle();
+    // The wake that carries the captain's words tells the crewmate the mark
+    // exists, so a model can take it (the thread steer, INF-13176 item 5).
+    const heard = [
+      ...h.crewmate.promptCalls,
+      ...h.crewmate.steer.mock.calls.map((call) => String(call[0])),
+    ].join("\n");
+    expect(heard).toContain(LATER);
+    expect(heard).toContain("answer naming answers_message with puts_off");
+    expect(heard).toContain("A check_back hides no card");
     const replyAt = clock.now;
     const at = new Date(replyAt + minutes(120)).toISOString();
     const answer = await h.reply.run({
