@@ -290,7 +290,7 @@ The captain's Critique press on a ready plan card sends the card into its close-
 The press writes one host line in the card's thread, Critique started, with any words sent with it, and the same words on the feed.
 `critiqueHolds` in `critiqueHold.ts` reads the hold from the planner's record alone, so after a restart a running critique still holds the card, and the restart, which ends every turn, is the close-out a finished one waits for: it holds while the critique runs, and after a clear or findings verdict until the planner's close-out; a critique that did not run, findings that cannot reach the planner, a planner that closed and the background-job bound (`JOB_BOUND_MS`, two hours) from the press each end it.
 `CardService.recheckHeld` returns the card on the record change that ends the hold and on every tick, once, unread; its `card_raised` event carries `returned`, so Decide automatically never takes it.
-Bringing the card forward from its task, command search or a phone releases the hold (`CardRelease.shown`), and the card shows its running line.
+Bringing the card forward (`inf:cards:show`: a phone, the call's voice, the first mate's `show-card` or `infinitary-axi card forward`) releases the hold (`CardRelease.shown`), and the card shows its running line; the window's own task row brings forward only a card on the stack, so for this one it opens the task's record.
 Every return to the stage, early or not, ends the send-away for good (`endCritiqueAway`): a later close-out never takes the card off again, and the task view and idle ladder read it as back.
 
 ## The waiting line
