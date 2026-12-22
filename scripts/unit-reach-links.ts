@@ -514,6 +514,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedSignIns.test.ts",
       "src/core/placed/placedStuckStop.test.ts",
       "src/core/placed/placedUpdateSave.test.ts",
+      "src/core/placed/placedWorkingCopies.moves.test.ts",
       "src/core/placed/placedWorkingCopies.test.ts",
       "src/core/tailscale/admissionEquivalence.test.ts",
       "src/main/shell.beside.restart.test.ts",
