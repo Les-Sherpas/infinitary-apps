@@ -29,7 +29,8 @@ export function hostOf(row: HostRow): RepoHost {
 
 export function hostRows(db: AppDatabase): HostRow[] {
   // i18n-exempt: a database statement, read by no person
-  const all = "SELECT id, origin, forge_kind, forge_host, forge_account FROM repos ORDER BY added_at";
+  const all =
+    "SELECT id, origin, forge_kind, forge_host, forge_account FROM repos ORDER BY added_at";
   return prepared(db, all).all() as HostRow[];
 }
 
