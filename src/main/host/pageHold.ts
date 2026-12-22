@@ -44,7 +44,12 @@ export function holdScript(answerName: string, holdKey: string, held: boolean): 
  * "A site's asks"), by the ask's number, with the key as a hold has it: a
  * page that finds the answer function and calls it itself answers nothing.
  */
-export function answerScript(answerName: string, hostKey: string, n: number, allow: boolean): string {
+export function answerScript(
+  answerName: string,
+  hostKey: string,
+  n: number,
+  allow: boolean,
+): string {
   return `try { window[${JSON.stringify(answerName)}](${n}, ${allow}, ${JSON.stringify(hostKey)}); } catch {}`;
 }
 

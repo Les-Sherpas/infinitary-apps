@@ -112,8 +112,7 @@ const CHOOSE_OPTION = `function (wanted) {
  * refused.
  * This runs in every document, a frame's too, before the page's own script,
  * tells the host through a binding whose name it removes at once, and hears
- * the host's answers and holds through a function a page can find but not
- * use: each call carries `hostKey`, which only the host knows.
+ * the host through a function a page can find but not use without `hostKey`.
  */
 export function pickerGuard(binding: string, answerName: string, hostKey: string): string {
   return `(() => {
@@ -140,9 +139,8 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
       const answer = answers[n]; delete answers[n]; if (answer) answer(allow === true);
     },
   });
-  // Only the host's answer settles an ask, and the page's call is given what
-  // \`run\` makes of it. Nothing here resolves with an object, whose \`then\` a
-  // page could set on Object.prototype to answer for the host.
+  // Only the host's answer settles an ask. Nothing here resolves with an
+  // object, whose \`then\` a page could set on Object.prototype to answer.
   const answeredBy = (kind, run) => new Pending((resolve, fail) => {
     const n = ++asked;
     const answered = (allow) => { try { resolve(run(n, allow)); } catch (error) { fail(error); } };
@@ -234,12 +232,10 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   guardReads(globalThis.Clipboard && Clipboard.prototype);
   guardWrites(globalThis.Clipboard && Clipboard.prototype, true);
   guardCommands(globalThis.Document && Document.prototype);
-  // In the built-in engine a window the page opens gets a guard of its own
-  // only once the host reaches it, while the page reaches into it at once
-  // (Chrome's engine holds each new window until its guard is in): until
-  // then this page's guard covers that window's clipboard reads, writes and
-  // copy commands, and the windows it opens in turn, for as long as the
-  // window keeps the globals it opened with. Its reads ask this page's host.
+  // A window the page opens has its own guard at once in Chrome's engine, and
+  // in the built-in engine only once the host reaches it: until then this
+  // page's guard covers its clipboard reads, writes and copy commands and the
+  // windows it opens, while it keeps the globals it opened with.
   const guardOpen = (owner) =>
     replace(owner, "open", (own) =>
       function open() {
