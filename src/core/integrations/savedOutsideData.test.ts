@@ -303,13 +303,12 @@ async function world(options: { logins?: number } = {}) {
     "2026-09-20T16-05-00-000Z_01a09ddd.jsonl",
   );
   tasks.turns.setSessionFile("task-1", piFile);
+  // Appends, as Pi's session writer adds each line: writing the file again
+  // whole empties it for a moment, which a pass's read in the thread pool
+  // can see as a file with nothing due.
   const append = (file: string, text: string) => {
     mkdirSync(dirname(file), { recursive: true });
-    let before = "";
-    try {
-      before = readFileSync(file, "utf8");
-    } catch {}
-    writeFileSync(file, `${before}${text}\n`);
+    appendFileSync(file, `${text}\n`);
   };
 
   return {
