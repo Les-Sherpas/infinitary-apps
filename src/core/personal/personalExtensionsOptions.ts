@@ -3,12 +3,12 @@ import type { SqlRequest } from "@shared/sql";
 import type { CoreEventSink } from "../events";
 import type { HostPanelCapture } from "../host";
 import type { PanelAskLine, PanelCaller, PanelIntegrationsReach } from "../integrations";
-import type { PanelPresses } from "../panels/panelPresses";
 import type { PanelRuntimes } from "../panels/panelRuntimes";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { InstalledRoot } from "./framedPanels";
 import type { PanelKeptFiles } from "./panelKeptFiles";
 import type { PanelMountsHolder } from "./panelMounts";
+import type { PanelPresses } from "./panelPresses";
 import type { PanelFailingReadsOptions } from "./panelReadCounting";
 import type { PersonalStore } from "./personalStore";
 

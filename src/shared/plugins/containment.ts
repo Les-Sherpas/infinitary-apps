@@ -58,7 +58,7 @@ export const FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay 'none'`;
  *   chrome, never in the frame, and the viewer plays the file only on the
  *   window's word.
  * - A panel the captain has pressed in before (`pressed` on its snapshot
- *   entry, src/core/panels/panelPresses.ts), so a panel that plays on its
+ *   entry, src/core/personal/panelPresses.ts), so a panel that plays on its
  *   own, such as a timer's alarm, still sounds after a reload or a restart.
  *   Its frame takes the policy from its next document on, since Chromium
  *   reads `allow` only as a document loads.

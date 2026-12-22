@@ -1,9 +1,9 @@
 import type { PersonalSnapshot } from "@shared/personal/manifest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { disposeRuntimes, harness, PANEL } from "../../../tests/helpers/personalExtensionsHarness";
-import { PanelPresses } from "../panels/panelPresses";
 import { ShellPreferencesService } from "../preferences/shellPreferences";
 import { SettingsStore } from "../storage/settingsStore";
+import { PanelPresses } from "./panelPresses";
 import { panelRemovalDeps, removePanel } from "./panelRemoval";
 import { PersonalExtensions } from "./personalExtensions";
 

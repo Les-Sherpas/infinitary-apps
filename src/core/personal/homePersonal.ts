@@ -15,7 +15,6 @@ import type { PersonalLiveDelegate } from "../orchestrator/crewSupervisorOptions
 import type { Ticker } from "../orchestrator/ticker";
 import type { TypedWake } from "../orchestrator/wakes";
 import { PanelLog } from "../panels/panelLog";
-import { PanelPresses } from "../panels/panelPresses";
 import { PanelRuntimes } from "../panels/panelRuntimes";
 import { PanelStops } from "../panels/panelStops";
 import type { AppPaths } from "../paths";
@@ -33,6 +32,7 @@ import { agreedGrant, type RunbookPanelEntry } from "./framedPanels";
 import { carryPanelInstructions } from "./panelInstructions";
 import { PanelKeptFiles } from "./panelKeptFiles";
 import { PanelMountsHolder } from "./panelMounts";
+import { PanelPresses } from "./panelPresses";
 import { PanelReadFailures } from "./panelReadFailures";
 import { PersonalExtensions } from "./personalExtensions";
 import type { PersonalStore } from "./personalStore";
