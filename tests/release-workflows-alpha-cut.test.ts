@@ -518,7 +518,9 @@ describe("an alpha with nothing new to build", () => {
     }
     for (const [id, job] of ordered) {
       const needs = needsOf(job);
+      // main.yml dispatches the rolling alpha on main.
       const context = {
+        github: { ref: "refs/heads/main" },
         needs: Object.fromEntries(
           needs.map((need) => [
             need,

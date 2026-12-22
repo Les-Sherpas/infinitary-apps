@@ -510,7 +510,7 @@ describe("the release order between the phone and the desktop app", () => {
 
     // Play's service account lives in the main-only android-release environment, so release.yml reads the production
     // track in a job of its own there and the phone check, in desktop-release, holds no Play credential.
-    it("reads Play's production track in release.yml's Play job alone, for a stable from main, and checks the phone on it", () => {
+    it("reads Play's production track in release.yml's Play job, for a stable from main, and checks the phone on it", () => {
       type Job = {
         environment?: string;
         if?: string;
@@ -521,12 +521,13 @@ describe("the release order between the phone and the desktop app", () => {
       const { jobs } = loadYamlFile(".github/workflows/release.yml") as {
         jobs: Record<string, Job>;
       };
-      const holding = Object.entries(jobs)
-        .filter(([, job]) => /secrets\.PLAY_SERVICE_ACCOUNT_JSON\b/.test(JSON.stringify(job)))
-        .map(([id, job]) => [id, job.environment, job.permissions]);
-      expect(holding).toEqual([["play", "android-release", { contents: "read" }]]);
       const play = jobs.play as Job;
       const phone = jobs.phone as Job;
+      // tests/release-workflows-resolve.test.ts owns which step holds Play's key.
+      expect([play.environment, play.permissions]).toEqual([
+        "android-release",
+        { contents: "read" },
+      ]);
       expect(play.steps?.find((step) => step.id === "read")?.run).toBe(
         "node scripts/phone-order.ts play",
       );
