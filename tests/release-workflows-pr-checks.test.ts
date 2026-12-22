@@ -241,6 +241,18 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // waiting for the rest of code-checks.
     const journeyStatus = gate.find((step) => step.name === "Journeys the change requests");
     expect(ci.jobs["journeys-list"]?.steps).toContain(journeyStatus);
+    // INF-16338: each reading part hides origin/main from its tests, as the
+    // swept batch's one-commit checkout holds none (INF-15728's fault).
+    const hides = gate.filter((step) => step.name === "Hide main's ref from the tests");
+    expect(hides.map((step) => step.run)).toEqual(Array(3).fill("git update-ref -d refs/remotes/origin/main"));
+    for (const [hide, reader] of [
+      [hides[0], reach],
+      [hides[1], later],
+      [hides[2], wideLater],
+    ]) {
+      expect(hide?.if).toBe(reader?.if);
+      expect(gate.indexOf(hide ?? {})).toBe(gate.indexOf(reader ?? {}) - 1);
+    }
     const testTools = gate.filter((step) => step.uses === "./.github/actions/linux-test-tools");
     expect(testTools).toHaveLength(3);
     for (const [tools, reader] of [
@@ -298,6 +310,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       later,
       wideLater,
       ...testTools,
+      ...hides,
       ...chromium,
       browser,
       adherence,
@@ -464,6 +477,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
               // Each part that starts at once counts the parts, and a change
               // of one part runs nothing more there.
               ...AT_ONCE.map((part) => partCount?.run?.replace('"$PART"', String(part))),
+              ...hides.map((step) => step.run),
               reach?.run,
               criticalPath?.run,
               skips?.run,
