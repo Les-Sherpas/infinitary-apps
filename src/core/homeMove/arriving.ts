@@ -51,7 +51,7 @@ import { findProgram } from "../integrations/providers/mcp/program";
 import type { SecretCustody } from "../secrets/custody";
 import { keepHalf, readStandbyLock } from "../standby/lock";
 import { makeLock } from "../standby/sealedSecrets";
-import { git } from "../workspace/git";
+import { git, placeMovedPushes } from "../workspace/git";
 import {
   finishHandOver,
   HANDED_OVER_FILE,
@@ -1378,6 +1378,8 @@ export class IncomingHomeMove {
       await git(to, ["remote", "add", remote.name, remote.url]).catch(() =>
         git(to, ["remote", "set-url", remote.name, remote.url]),
       );
+    // Where each remote pushes, so a project set to push to a fork still does here.
+    await placeMovedPushes(to, project.remotes);
     // What the old home last fetched from each remote, so its branches compare as they did there.
     if (project.bundle && project.remotes.length)
       await git(to, [
