@@ -1,7 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 import { notesWindow } from "./notesPanel";
+import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -21,6 +22,9 @@ import { openSize, openWindow } from "./window";
  * Remove, or Enter with focus on Remove; and a question opens only on
  * letting go over the lit zone or ⌫ on the panel's chevron. The core's
  * answer refuses, so the question's refusal is among the states reached.
+ *
+ * The sequences run in the slices below, each from its own test file
+ * `panel-remove-inputs-<slice>.test.tsx` (./panelRemoveSequences.ts).
  */
 
 const INPUTS = [
@@ -38,6 +42,16 @@ const INPUTS = [
   "blur",
 ] as const;
 type Input = (typeof INPUTS)[number];
+
+/** Each slice holds a first input that reaches Remove within three steps, so every slice sends a request. */
+const SLICES = {
+  "press-zone": ["press", "zone"],
+  "rail-elsewhere": ["rail", "elsewhere"],
+  "up-escape": ["up", "Escape"],
+  "backspace-enter": ["Backspace", "Enter"],
+  "tab-cancel": ["Tab", "cancel"],
+  "remove-blur": ["remove", "blur"],
+} as const satisfies Record<string, readonly Input[]>;
 
 type Point = { x: number; y: number };
 
@@ -69,17 +83,20 @@ function pointer(type: string, at: Point): void {
   target?.dispatchEvent(new PointerEvent(type, init));
 }
 
-/** Lets the window draw and run its effects, as a person's next input always does. */
-async function settle(): Promise<void> {
-  await new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0)));
-}
-
 function centre(element: Element): Point {
   const box = element.getBoundingClientRect();
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
 }
 
-test("a panel is removed only after Remove in its question, for every sequence of up to three inputs", async () => {
+/**
+ * Opens the window and gives it every sequence of the slice, checking each
+ * step's oracle; answers how many sequences ran and the remove requests the
+ * window sent.
+ */
+export async function windowRemovals(
+  slice: keyof typeof SLICES,
+): Promise<{ checked: number; sent: unknown[][] }> {
+  expectSlicesCover(INPUTS, SLICES);
   const bridge = notesWindow(() => ({ refused: "other-version" }));
   bridge.answer("inf:plugins:remove", () => ({ removed: false, why: "unknown" }));
   await openSize();
@@ -174,18 +191,6 @@ test("a panel is removed only after Remove in its question, for every sequence o
     checked += 1;
   };
 
-  const sequences = function* (length: number): Generator<Input[]> {
-    if (length === 0) {
-      yield [];
-      return;
-    }
-    for (const head of sequences(length - 1)) for (const input of INPUTS) yield [...head, input];
-  };
-  for (let length = 1; length <= 3; length += 1) {
-    for (const sequence of sequences(length)) await run(sequence);
-  }
-  // 12 + 12² + 12³ sequences.
-  expect(checked).toBe(1884);
-  for (const request of sent()) expect(request).toEqual(["notes"]);
-  expect(sent().length).toBeGreaterThan(0);
-}, 600_000);
+  for (const sequence of sequencesFrom(INPUTS, SLICES[slice])) await run(sequence);
+  return { checked, sent: sent() };
+}
