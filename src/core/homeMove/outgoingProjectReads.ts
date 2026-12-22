@@ -1,5 +1,5 @@
 import type { MovedProject } from "@shared/homeMove";
-import { git } from "../workspace/git";
+import { configValues, git } from "../workspace/git";
 
 /**
  * A repository's objects as git counts them, packed and loose, which is
@@ -54,7 +54,43 @@ export async function readRemotes(path: string): Promise<MovedProject["remotes"]
       }).catch(() => "")
     ).trim();
     const branch = head.startsWith(`${name}/`) ? head.slice(name.length + 1) : "";
-    if (url) remotes.push({ name, url, ...(branch ? { head: branch } : {}) });
+    // The folder's own lines: a push address in the person's global config stays in it.
+    const pushUrls = (
+      await configValues(path, ["--local"], `remote.${name}.pushurl`).catch(() => [])
+    ).slice(0, 32);
+    const managedPush = name === "origin" ? await managedPushOf(path) : undefined;
+    if (url)
+      remotes.push({
+        name,
+        url,
+        ...(branch ? { head: branch } : {}),
+        ...(pushUrls.length ? { pushUrls } : {}),
+        ...(managedPush ? { managedPush } : {}),
+      });
   }
   return remotes;
+}
+
+/**
+ * The contribution push the app set on origin (`setManagedOriginPush`) with
+ * the lines it replaced; none when unset, or when what it replaced cannot be
+ * read: `clearManagedOriginPush` refuses such a folder, so only its push
+ * address crosses.
+ */
+async function managedPushOf(
+  path: string,
+): Promise<MovedProject["remotes"][number]["managedPush"]> {
+  const read = async (key: string) =>
+    (await configValues(path, ["--local"], key).catch(() => []))[0];
+  const push = await read("infinitary.contributionPush");
+  if (!push) return undefined;
+  let previous: unknown;
+  try {
+    previous = JSON.parse((await read("infinitary.contributionPushPrevious")) ?? "[]");
+  } catch {
+    return undefined;
+  }
+  if (!Array.isArray(previous) || previous.some((value) => typeof value !== "string"))
+    return undefined;
+  return { push, previous: previous.slice(0, 32) };
 }

@@ -115,6 +115,22 @@ export const movedProjectSchema = z.object({
         url: z.string().min(1).max(4096),
         /** The branch the remote's HEAD names there (`refs/remotes/<name>/HEAD`); absent when none. */
         head: z.string().min(1).max(255).optional(),
+        /**
+         * The remote's `pushurl` lines as the folder's own config keeps them,
+         * in order; absent when it has none, and from a home before them.
+         */
+        pushUrls: z.array(z.string().max(4096)).min(1).max(32).optional(),
+        /**
+         * On `origin` only: the contribution push the app set
+         * (`setManagedOriginPush`) and the `pushurl` lines it replaced, so
+         * Settings can still release it there.
+         */
+        managedPush: z
+          .object({
+            push: z.string().min(1).max(4096),
+            previous: z.array(z.string().max(4096)).max(32),
+          })
+          .optional(),
       }),
     )
     .max(32),
