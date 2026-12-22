@@ -196,7 +196,7 @@ describe("NamedTaskWakes", () => {
     );
   });
 
-  // Review of this change: an edit's line carries its whole patch, policy included, even when the policy stays.
+  // An edit's line carries its whole patch, policy included, even when the policy stays.
   it("tells an edit's start policy only when the edit moved it", () => {
     const h = namedTaskHarness();
     const { author, named, basis } = seedAuthorAndNamed(h.tasks);
