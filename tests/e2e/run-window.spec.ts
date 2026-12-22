@@ -11,7 +11,6 @@ import {
   RUN_MARKER,
   RUN_UPDATED_EXIT,
   RUN_WORDS,
-  RunMarkerSchema,
   RunStopSchema,
   WINDOW_PROFILE_FOLDER,
 } from "../../src/main/runCommand";
@@ -20,7 +19,7 @@ import { COMMAND_NOTICE_WORDS, type CommandNotice } from "../../src/shared/comma
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
-import { endCommands, run, runEnv } from "./commandRun";
+import { endCommands, run, runEnv, waitForRunListener } from "./commandRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
@@ -375,14 +374,7 @@ test("a window opened beside a command that does not answer draws under a notice
     const userDataDir = seededDataDir(provider);
     const ran = run(await runEnv(userDataDir));
     await ran.started();
-    await expect
-      .poll(
-        () =>
-          RunMarkerSchema.parse(JSON.parse(readFileSync(join(userDataDir, RUN_MARKER), "utf8")))
-            .progress?.step,
-        { timeout: 30_000 },
-      )
-      .toBe("connected");
+    await waitForRunListener(userDataDir);
     ran.child.kill("SIGSTOP");
     const opened = await launchApp({
       userDataDir,
