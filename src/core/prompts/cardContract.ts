@@ -553,10 +553,21 @@ export const CARD_PARAMS = {
    * alone, the card kept as it is (INF-6128: with a body required, a
    * placeholder sent beside an answer replaced the card's own). The id it
    * writes under is the about line's; the refusal names it when missing.
-   * Title goes with it (INF-15553): the card keeps its own, and a body sent
-   * without one is refused.
+   * It and `firstmateTitle` each fit `templatePlaceholder` word for word
+   * (`TEMPLATE_PLACEHOLDER_MAX` characters, no quote or angle bracket), so
+   * emit's call template serves them to a first mate on commands, whose
+   * prompt carries no field descriptions: worded past that limit as "Leave
+   * it and title out to write only reply", it showed as `--body "<body>"`,
+   * and a Claude first mate on commands sent the card's body with every
+   * sign-off and settle reply (INF-16635).
    */
-  firstmateBody: "Leave it and title out to write only reply; the card stays as it is.",
+  firstmateBody: "Leave it out to write only reply; the card stays as it is.",
+  /**
+   * The first mate's title, optional only for a reply alone, which writes a
+   * line under a card the host already titled (INF-15553); a body sent
+   * without one is refused (`FIRSTMATE_TITLE_REFUSAL`).
+   */
+  firstmateTitle: "Short sentence-case title; a reply alone may leave it out.",
   firstmateSignsOff:
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
   firstmateSettles:
