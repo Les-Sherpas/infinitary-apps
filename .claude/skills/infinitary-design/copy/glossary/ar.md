@@ -38,6 +38,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Ask first | السؤال أولًا | a Crew actions mode |
 | Asks first | يسأل أولًا | |
 | Asks you (the other choice of that setting) | «يسألك» | |
+| assessment (a repair's) | تقييم |  |
 | audit event | حدث تدقيق | Plural "أحداث تدقيق". |
 | audit log (sent to an organization's collector) | سجل التدقيق | |
 | Automatic review | مراجعة تلقائية | a Crew actions mode |
@@ -82,6 +83,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Crew use (a secret's label for Always allowed or Asks you) | استخدام الطاقم | |
 | crew's browser | متصفح الطاقم | |
 | crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
+| critique (a plan's) | انتقاد |  |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | بطاقات القرار / اسألني / اقتراح الافتراضيات / القرار تلقائيًا | |
 | decision records | سجلات القرارات | What Contribution sends; "redacted" is "منقّحة". |
@@ -126,6 +128,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | graph | المخطط | |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |
 | guest (an anonymous viewer of a shared card) | زائر | "الزائر 3"; masculine where grammar forces it. |
+| guidance (words held for a crewmate) | إرشادات |  |
+| hand-over folder | مجلد التسليم |  |
 | harness (the program the crew runs in, which enforces its rules) | بيئة التشغيل | "Infinitary بيئة تشغيل قائمة بذاتها". |
 | header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | نبضة | "نبضة دورية" where it first appears; plural "نبضات". |
@@ -145,6 +149,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Intelligence | الذكاء | |
 | issue (where the project lives) | بلاغ | |
 | job (one a computer's scheduler keeps running) | عملية | Plural "عمليات"; kept apart from "مهمة", a task. |
+| kept merge approval | الموافقة المحفوظة على الدمج | As `kept.json` says it. |
 | key (an integration's key) | مفتاح | Also a keyboard key; the sentence makes it clear. |
 | keyring (a Linux secret store's) | سلسلة المفاتيح | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | خطة، بحث، استعلام، إعادة إنتاج، تنفيذ، إصلاح، صيانة، مراجعة، عملية، غير واضح | Verbal nouns, the singular of Usage's kinds; step label «1 النوع». |
@@ -264,6 +269,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Startup disk | قرص بدء التشغيل | The system volume, not a user-chosen disk name. |
 | Steer (button) | إرشاد | توجيه is a knowledge direction. |
 | stop | إيقاف | "إيقاف مؤقت" for pause. |
+| stop command (one a task registered) | أمر الإيقاف | Plural أوامر الإيقاف. |
 | story (a change's) | قصة | |
 | subscription | اشتراك | |
 | System resource scheduler (a computer's switch; heavy runs wait their turn) | مجدول موارد النظام | The per-computer switch under "أثناء عمله"; kept apart from the computer's own scheduler of a job (عملية). |
@@ -276,6 +282,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | tenant (a Microsoft Entra tenant) | مستأجر | Microsoft's own Arabic word, plural "مستأجرون"; in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | مكالمة تجريبية | Feminine; "مكالمة تجريبية قصيرة". |
 | Text size; Text Size, Control Center (iOS's own names) | حجم النص; حجم النص, مركز التحكم | iOS's own Arabic names for the control. |
+| the branch work goes into | الفرع الهدف | As `recordFactGoesInto`. |
 | the checks | الفحوصات | "نجحت الفحوصات", "فشلت الفحوصات", "الفحوصات قيد التشغيل". |
 | the record (a task's record) | سجل المهمة | |
 | Theme: Device / Dark / Light | السمة: الجهاز / داكن / فاتح |  |

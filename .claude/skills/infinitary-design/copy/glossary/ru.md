@@ -39,6 +39,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Ask first | Сначала спрашивать | a Crew actions mode |
 | Asks first | Сначала спрашивает | |
 | Asks you (the other choice of that setting) | «Спрашивает вас» | |
+| assessment (a repair's) | оценка |  |
 | audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Автоматическое ревью | a Crew actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
@@ -89,6 +90,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | crew sections (a runbook's) | разделы для экипажа | What a runbook tells its crewmates; a list item in a merge card's runbook line. |
 | Crew use (a secret's label for Always allowed or Asks you) | Использование экипажем | |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
+| critique (a plan's) | критика |  |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
 | Decision cards (a project setting) | «Карточки решений» | Its values: «Спрашивать меня», «Рекомендовать варианты», «Решать автоматически». |
@@ -135,6 +137,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
+| guidance (words held for a crewmate) | сообщение |  |
+| hand-over folder | папка передачи |  |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
 | header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
@@ -154,6 +158,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | issue (where the project lives) | issue | Kept in Latin letters as Russian developers say it, masculine: "новый issue". |
 | job (what a task is allowed to run, or a kept job) | задание | Kept apart from "задача"; "Продолжают работать" for kept running jobs. |
 | join (the phone joins a computer) | подключиться к | "Подключиться к компьютеру {computer}?", "Подключиться снова". |
+| kept merge approval | сохранённое одобрение слияния | One that ended «больше не действует». |
 | Kept working files | Хранимые рабочие файлы | The folder a closed task's working files move into. |
 | key (an integration's key) | ключ | "Ключ Linear", "ключ API". |
 | Keyboard (Settings section) | Клавиатура | |
@@ -214,6 +219,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | polkit authentication agent (Linux, the desktop program that asks for the password) | агент аутентификации polkit | The technical name Linux guides use; never an AI agent ("ИИ-агент"). |
 | port (a computer's SSH port) | порт | "его порт, если это не 22". |
 | PR #N | PR #N | Stays as is, in mono. |
+| practice version (of the next batch) | пробная версия |  |
 | preset (keyboard) | набор | "Набор сочетаний клавиш" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Срочно / Высокий / Обычный / Низкий | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | проект | |
@@ -243,6 +249,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a crewmate's report (отчёт). |
 | report (of a shared page, to Infinitary) | пожаловаться, жалоба | "Пожаловаться на страницу"; kept apart from "отчёт", a crewmate's report. |
 | repository (one of a project's) | репозиторий | Masculine, plural "репозитории"; "Добавить репозиторий", "2 репозитория". Names one of a project's repositories; what work belongs to stays "проект". |
+| required action (a step only you can take) | обязательное действие |  |
 | reset (Infinitary on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |
 | Retry / Try again | Повторить / Попробовать снова | |
@@ -288,6 +295,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |
+| the branch work goes into | ветка, в которую идёт работа | Never «основная ветка». |
 | the checks | проверки | |
 | the checks are running | проверки выполняются | |
 | the checks failed | проверки не пройдены | |
@@ -310,6 +318,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | vote (on a shared card's options) | голос, голосование | "голоса", "голосов"; to vote is "проголосовать". |
 | waiting on others (sub-line under Working) | ждёт других | |
 | Waiting on you (board lane) | Ждёт вас | |
+| warm working copy | заранее подготовленная рабочая копия |  |
 | watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |
