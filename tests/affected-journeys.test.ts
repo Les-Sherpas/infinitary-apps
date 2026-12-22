@@ -1295,6 +1295,22 @@ describe("complete journey selection", () => {
     );
   });
 
+  // The Dec 21 audit (INF-16338, "1. Repo rule: six rows for faults the selectors miss").
+  it.each([
+    ["INF-14355", "src/core/orchestrator/intake.ts", "outside-work-items.spec.ts"],
+    ["INF-14939", "src/shared/preferences.ts", "crew-camera-keys.spec.ts"],
+    ["INF-14939", "src/shared/preferences.ts", "crew-camera-cursor.spec.ts"],
+    ["INF-15543", "src/shared/plugins/frameCopyScript.ts", "terminal-step.spec.ts"],
+    ["INF-15543", "src/shared/plugins/framePressScript.ts", "terminal-step.spec.ts"],
+  ])("requests the Dec 21 audit's late journey for %s when %s changes", (_fault, file, spec) => {
+    const chosen = requested(
+      select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: actualRead }),
+    );
+    expect(chosen.get(`tests/e2e/${spec}`)).toContain(
+      `targeted fallback a request runs for ${file}`,
+    );
+  });
+
   it("does not request the journeys one import further from a module more journeys than the cap reach", () => {
     const module = "src/shared/cards.ts";
     const further = (why: string) =>

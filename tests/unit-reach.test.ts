@@ -1077,7 +1077,12 @@ describe("local direct unit reach", () => {
   // method of CrewmateCards, a hub, so every test that reached the hub reaches the gate's file.
   it("selects the tests that reach CrewmateCards when the completion card's checks gate changes", () => {
     const owner = "src/core/orchestrator/crewmateCardChecks.ts";
-    const hub = directUnitReach(["src/core/orchestrator/crewmateCards.ts"], unitFiles(root), root);
+    // crewmateCards.test.ts is linked to the hub by name (INF-14947), not through the gate's file.
+    const hub = directUnitReach(
+      ["src/core/orchestrator/crewmateCards.ts"],
+      unitFiles(root),
+      root,
+    ).filter((file) => file !== "src/core/orchestrator/crewmateCards.test.ts");
     const reach = directUnitReach([owner], unitFiles(root), root);
     const readers = [
       "src/core/orchestrator/cardActions.merge.test.ts",
@@ -1276,6 +1281,19 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/renderer/src/design/index.ts"], [broke], root)).toEqual([]);
     // An edited reader keeps its own three rounds.
     expect(directUnitReach([...changed, broke], [broke], root)).toEqual([]);
+  });
+
+  // The Dec 21 audit (INF-16338, the captain's pick "1. Repo rule: six rows for faults the
+  // selectors miss"): each case is the source a late fault changed and the test the batch failed.
+  it.each([
+    // @shared/keyboard has 26 test importers; INF-14512 and INF-15064 broke these.
+    ["src/shared/keyboardCommands.ts", "src/renderer/src/app/commandRows.test.ts"],
+    ["src/shared/keyboardCommands.ts", "src/renderer/src/settings/keyboardLayers.test.ts"],
+    ["src/core/orchestrator/crewmateCards.ts", "src/core/orchestrator/crewmateCards.test.ts"],
+  ])("routes %s to %s, which a late fault broke", (file, broke) => {
+    expect(directUnitReach([file], [broke], root)).toEqual([broke]);
+    expect(selectLinuxReach([file], root).run).toContain(broke);
+    expect(directUnitReach(["src/renderer/src/design/index.ts"], [broke], root)).toEqual([]);
   });
 
   // These paths are selector inputs, not files this test reads. Keeping the directory
