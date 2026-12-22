@@ -247,14 +247,19 @@ function SecretsPage() {
   useEffect(() => {
     if (linkReturns > 0) void refresh();
   }, [linkReturns, refresh]);
-  // Back in the window from Windows Settings, the words about a missing password come down once there is one.
+  // Back in the window from Windows Settings, the words about a missing password come down once there is one;
+  // back from unlocking the store elsewhere, such as GNOME Keyring after an automatic login, its secrets come back.
   const noPassword = view?.noPassword === true;
+  const unopened =
+    view?.availability === "locked" ||
+    view?.availability === "lost" ||
+    view?.availability === "unavailable";
   useEffect(() => {
-    if (!noPassword) return;
+    if (!noPassword && !unopened) return;
     const back = () => void refresh();
     window.addEventListener("focus", back);
     return () => window.removeEventListener("focus", back);
-  }, [noPassword, refresh]);
+  }, [noPassword, unopened, refresh]);
   const act: Act = async (input) => {
     setActError(null);
     setPairedCopyMessage(null);
