@@ -825,6 +825,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       expect(h.told(part.id)[0]).toContain("(it started before)");
       expect(h.told(part.id)[0]).toContain("has waited on request for 10m");
       await h.at(minutes(61) + STALL_WAKE_MS);
+      expect(h.card(part.id)).toBeUndefined();
+      await h.at(minutes(60) + STALL_WAKE_MS + IDLE_IGNORED_MS);
+      expect(h.told(part.id)).toHaveLength(2);
+      expect(h.card(part.id)).toBeUndefined();
+      await h.at(minutes(60) + STALL_WAKE_MS + 2 * IDLE_IGNORED_MS);
       expect(h.card(part.id)?.title).toBe(
         nextMoveCardTitle("Show a failed start in the waiting line"),
       );

@@ -374,7 +374,7 @@ function nextMoveTail(facts: NextMoveFacts): string {
     // i18n-exempt: served to the first mate's model, never shown to a person
     return "You are told this once a stay, and the app never asks the captain about a wait someone outside ends.";
   // i18n-exempt: served to the first mate's model, never shown to a person
-  const outcome = `Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id and record which with ${seatTool("update_task")} captain_part.`;
+  const outcome = `Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with ${seatTool("emit_card")} and its id, or steer the crewmate to ask it there), and record which with ${seatTool("update_task")} captain_part.`;
   const wake = facts.wake ?? 1;
   // i18n-exempt: served to the first mate's model, never shown to a person
   const next =

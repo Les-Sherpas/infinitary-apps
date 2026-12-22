@@ -1018,10 +1018,12 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
 
 /**
  * Record the first mate's captain outcome on standing work: what only the
- * captain gives, beside the first mate's own open decision card that asks
- * them about the task - its card, or a first mate question naming it. With
- * no such card up nothing is written, and the refusal names the card it
- * needs.
+ * captain gives, beside an open decision card that asks them about the task
+ * - the first mate's own, a first mate question naming it, or its
+ * crewmate's card. The crewmate's card counts because the first mate may
+ * not put a second card beside it (`steerNotAnswerRefusal`): it revises
+ * that card or steers the crewmate to ask there. With no such card up
+ * nothing is written, and the refusal names the card it needs.
  */
 function captainPartOutcome(
   supervisor: FirstmateAgentOptions["supervisor"],
@@ -1039,21 +1041,22 @@ function captainPartOutcome(
     .snapshot()
     .find(
       (shown) =>
-        shown.author === "firstmate" &&
         cardWord(shown) === "decision" &&
-        (shown.taskId === record.id || questions.has(shown.id)),
+        ((shown.author === "firstmate" &&
+          (shown.taskId === record.id || questions.has(shown.id))) ||
+          (shown.author === "crewmate" && shown.taskId === record.id)),
     );
   if (!card)
     // i18n-exempt: served to the first mate's update_task, never shown to a person
     return {
       ok: false,
-      text: `Cannot record captain_part on ${key}: no decision card of yours asks the captain about it. Put the question only they can answer on your own card naming ${key} in task_id first, then record captain_part.`,
+      text: `Cannot record captain_part on ${key}: no decision card asks the captain about it. Put the question only they can answer on your own card naming ${key} in task_id first, or on its crewmate's card when one is up (revise it with ${seatTool("emit_card")} and its id, or steer the crewmate to ask it there), then record captain_part.`,
     };
   const written = tasks.starts.declareCaptainPart(record.id, { gives, card: card.id }, "firstmate");
   if (!written.ok) return written;
   // i18n-exempt: served to the first mate's update_task, never shown to a person
   return {
     ok: true,
-    text: `Recorded that ${key} waits on the captain's ${gives}, asked on your card ${card.id}; the app raises no card of its own about it while that card is up.`,
+    text: `Recorded that ${key} waits on the captain's ${gives}, asked on ${card.author === "crewmate" ? "its crewmate's" : "your"} card ${card.id}; the app raises no card of its own about it while that card is up.`,
   };
 }

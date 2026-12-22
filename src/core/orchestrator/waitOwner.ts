@@ -140,6 +140,9 @@ export class WaitOwners {
     const stop = this.host.tasks.starts.crewStopOf(record);
     if (stop?.owner === "firstmate") return { kind: "firstmate", why: "stop" };
     if (stop?.owner === "outside") return { kind: "outside" };
+    // A stop naming the captain is not yet theirs: the captain owns a wait
+    // only once a card asks them (`captainHolds`), so until the first mate
+    // puts the question up the stop has no owner and wakes it.
     if (assignedToFirstmate(record)) return { kind: "firstmate", why: "assigned" };
     if (
       record.status === "open" &&

@@ -342,7 +342,7 @@ When that action is telling an issue, ticket or request kept outside the app how
 ## A wait's owner before the captain
 
 A question reaches the captain only when the captain owns the wait (`docs/report-sort.md`, "Who owns a wait").
-The `next-move` wake asks the first mate for one outcome: a start, a link, a settle, or, only for what the captain alone gives - a choice, consent, a sign-in, money or a device - its own card naming the task in `task_id` and `update_task` `captain_part` naming which, which the tool refuses while no such card of the first mate's is up.
+The `next-move` wake asks the first mate for one outcome: a start, a link, a settle, or, only for what the captain alone gives - a choice, consent, a sign-in, money or a device - its own card naming the task in `task_id`, or the task's crewmate card when one is up (revised, or asked through a steer), and `update_task` `captain_part` naming which, which the tool refuses while no such decision card is up.
 A wait the first mate owns, its own assignment, a crew stop naming it or a queued task's wait for its go, is told again each repeat time while it stands and never becomes a card; the wake says so.
 Any other standing part reaches the captain on the host's card only after two unanswered wakes, and that card says the first mate did not answer.
 The first mate's start of a waiter behind a chain of waits is refused naming the chain's end, so its move goes to the one task whose move ends every wait behind it.

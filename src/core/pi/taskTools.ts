@@ -466,7 +466,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       captain_part: Type.Optional(
         stringEnum(CAPTAIN_GIVES, {
           description:
-            "On standing work you were woken about: what only the captain gives, recorded after your own open decision card naming it in task_id asks them. The app counts the wakes before that card closes as answered and raises no card of its own while it is up.",
+            "On standing work you were woken about: what only the captain gives, recorded after a decision card naming it in task_id asks them: your own, or its crewmate's you revised or steered. The app counts the wakes before that card closes as answered and raises no card of its own while it is up.",
         }),
       ),
       // What it records is said on start_policy, so it is served bare.

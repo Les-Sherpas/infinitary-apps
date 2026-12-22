@@ -55,7 +55,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     return { ...f, run, stand, key, told };
   }
 
-  async function stopped(owner: "task" | "outside") {
+  async function stopped(owner: "task" | "outside" | "captain") {
     const f = await firstmate();
     seedTask(f.tasks, {
       id: "review",
@@ -93,6 +93,27 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     expect(wake).not.toContain("update_task drop");
     return { f, wake };
   }
+
+  // INF-16227's finding: a stop naming the captain is the captain's wait only
+  // once a card asks them; until then the first mate is woken to ask it.
+  it("wakes the first mate about a stop naming the captain until a card asks them", async () => {
+    const f = await stopped("captain");
+    await f.stand();
+    const [wake] = f.told("review");
+    expect(wake).toContain("Its stop said the captain ends the wait.");
+    expect(wake).toContain("record which with update_task captain_part");
+    f.supervisor.cards.addFirstmateCard({
+      taskId: "review",
+      title: "Add the accepted label to pull request #519?",
+      body: "<p>Only you can label the pull request.</p>",
+      actions: [
+        { id: "label", label: "Label it", default: true },
+        { id: "wait", label: "Not now" },
+      ],
+    });
+    for (let step = 0; step < 6; step += 1) await f.stand();
+    expect(f.told("review")).toHaveLength(1);
+  });
 
   it("names a blocks link on a crew stop, which link_tasks records", async () => {
     const { f, wake } = await stopWake();
@@ -199,10 +220,10 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     await f.stand();
     const [wake] = f.told("draft");
     expect(wake).toContain(
-      "put that question to them on your own card naming it in task_id and record which with update_task captain_part",
+      "put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with emit_card and its id, or steer the crewmate to ask it there), and record which with update_task captain_part",
     );
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
-      `Cannot record captain_part on ${f.key("draft")}: no decision card of yours asks the captain about it.`,
+      `Cannot record captain_part on ${f.key("draft")}: no decision card asks the captain about it.`,
     );
     expect(f.tasks.starts.captainPartOf("draft")).toBeUndefined();
     const asked = f.supervisor.cards.addFirstmateCard({
@@ -218,6 +239,60 @@ describe("the moves a wake names on standing work are ones the tools take", () =
       `Recorded that ${f.key("draft")} waits on the captain's consent, asked on your card ${asked}`,
     );
     expect(f.tasks.starts.captainPartOf("draft")).toMatchObject({ gives: "consent", card: asked });
+  });
+
+  // INF-16227's finding on INF-16204: the first mate may not put a card
+  // beside a task's open crewmate card (steerNotAnswerRefusal), so the wake
+  // names that card as the way to ask, and captain_part records beside it.
+  it("asks on the task's open crewmate card when its own card is refused beside it", async () => {
+    const f = await firstmate();
+    seedTask(f.tasks, { id: "build", title: "Build the reply template", status: "running" });
+    seedTask(f.tasks, {
+      id: "draft",
+      title: "Draft the reply wording",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    f.tasks.graph.linkWaits("build", ["draft"], "crewmate");
+    const cards = f.supervisor.cards;
+    const crew = cards.emitCrewmateCard(
+      "draft",
+      {
+        title: "The reply wording is drafted",
+        body: "<p>Two wordings are ready.</p>",
+        actions: [],
+      },
+      "m",
+    );
+    cards.closeOut({ kind: "crewmate", taskId: "draft" }, "report");
+    await f.stand();
+    expect(f.told("draft")[0]).toContain("or on its crewmate's card when one about it is up");
+    const question = {
+      title: "Send the reply from your account?",
+      body: "<p>Only you can allow a reply from your account.</p>",
+      actions: [
+        { id: "send", label: "Send it", default: true },
+        { id: "wait", label: "Not now" },
+      ],
+    };
+    await expect(f.run("emit_card", { ...question, task_id: "draft" })).rejects.toThrow(
+      `emit_card with id ${crew}`,
+    );
+    await f.run("emit_card", {
+      ...question,
+      id: crew,
+      expected_revision: cards.cardRead(crew)?.revision,
+    });
+    expect(
+      cards
+        .snapshot()
+        .find((card) => card.id === crew)
+        ?.actions?.map((action) => action.id),
+    ).toEqual(expect.arrayContaining(["send", "wait"]));
+    expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
+      `Recorded that ${f.key("draft")} waits on the captain's consent, asked on its crewmate's card ${crew}`,
+    );
+    expect(f.tasks.starts.captainPartOf("draft")).toMatchObject({ gives: "consent", card: crew });
   });
 
   it("names no start for a tag-moment task with nothing merged, whose start is refused", async () => {
