@@ -77,3 +77,17 @@ export function isoOf(ms: number): string {
 export function messageOf(caught: unknown): string {
   return caught instanceof Error ? caught.message : String(caught);
 }
+
+/** What a renewal came to here; `superseded` is a sign-out or a new sign-in while the host answered. */
+export type Renewal =
+  | { outcome: "renewed" }
+  | { outcome: "superseded" }
+  | { outcome: "refused"; reason: string }
+  | { outcome: "unavailable"; reason: string };
+
+export function renewalNote(renewal: Renewal | undefined): string {
+  if (!renewal || renewal.outcome === "superseded") return "";
+  if (renewal.outcome === "renewed") return ", after a renewal";
+  if (renewal.outcome === "refused") return `, the renewal was refused (${renewal.reason})`;
+  return `, the renewal could not be asked (${renewal.reason})`;
+}

@@ -67,9 +67,8 @@ import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
-  adoptingAccount,
   resumeAfterAccountChange,
-  withForgeAccount,
+  setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
@@ -471,10 +470,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:setup": async (spec, accounts) => {
       try {
-        const adopting = await adoptingAccount(services, spec);
-        const result = await services.repos.setup(await withForgeAccount(services, spec));
-        if (adopting && result.created && !result.repo.forgeAccount)
-          result.repo = services.repos.configure(result.repo.id, { forgeAccount: adopting });
+        const result = await setupWithAccount(services, spec);
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
         if (result.created) {

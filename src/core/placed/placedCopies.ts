@@ -62,6 +62,7 @@ import { PlacedMoves } from "./placedMoves";
 import type { MoveCheckInput } from "./placedRehearsal";
 import { sendSourceFile } from "./sourceFiles";
 import { FOLLOWS_PROJECT_ADDRESS, type WorkDevices } from "./workDevices";
+import { needWorkingBranch, takesWorkingBranch, workingCopyAccount } from "./workingCopyAccount";
 
 /**
  * The home's side of a task's working copy on a computer that runs work
@@ -114,7 +115,7 @@ export type PlacedCopiesOptions = {
   /** A paired computer's name, as Devices lists it. */
   deviceName: (deviceId: string) => string;
   projectName: (repoId: string) => string | undefined;
-  /** The code-host account a project records by its number (docs/forge.md, "Several accounts on one host"). */
+  /** A project's code-host account by its number (docs/forge.md, "Several accounts on one host"). */
   projectAccount?: (repoId: string) => string | undefined;
   broadcastEvent: (event: FmEvent) => void;
   now: () => number;
@@ -148,8 +149,6 @@ const HAVE_MAX = 64;
 
 /** A working copy there reads its unpushed commits (`working-copy-unpushed.md`). */
 const WORKING_COPY_UNPUSHED = contractChange("working-copy-unpushed");
-/** A placed start uses the project's working branch (`working-branch-prepare.md`). */
-const WORKING_BRANCH_PREPARE = contractChange("working-branch-prepare");
 /** A working copy there moves the task's branch mark to a rebuilt branch (`working-copy-adopt-branch.md`). */
 const WORKING_COPY_ADOPT_BRANCH = contractChange("working-copy-adopt-branch");
 /** A review handoff reads the commits and paths since the reviewer's last read there (`review-since-read.md`). */
@@ -157,7 +156,6 @@ const REVIEW_SINCE_READ = contractChange("review-since-read");
 const MERGE_FILE_STATS = contractChange("merge-file-stats");
 /** A keep there saves always, a retire there discards, and files are checked there (`working-copy-shape.md`). */
 const WORKING_COPY_SHAPE = contractChange("working-copy-shape");
-const FORGE_ACCOUNTS = contractChange("forge-accounts");
 
 export class PreparationUnknown extends Error {}
 export class PreparationFailed extends Error {}
@@ -193,7 +191,6 @@ export class PlacedCopies {
         this.download(deviceId, taskId, ref, size, dir, file),
       seed: (deviceId, taskId) => this.seed(deviceId, taskId),
       movingOrigin: (deviceId, taskId, repoId) => this.movingOrigin(deviceId, taskId, repoId),
-      accountFor: (deviceId, repoId) => this.accountFor(deviceId, repoId),
     });
     this.artifacts = new PlacedArtifactWrites(options, (deviceId, channel, args) =>
       this.ask(deviceId, channel, args),
@@ -250,15 +247,15 @@ export class PlacedCopies {
     // answer's branch is saved (docs/architecture.md, "A task's branch").
     const branch = this.options.tasks.get(taskId)?.branch || named || undefined;
     const from = repoId && !base ? this.options.workingBranch?.(repoId, taskId)?.trim() : undefined;
-    if (from && !this.takesWorkingBranch(deviceId))
-      throw new ComputerBehindError(
-        m.projectsWorkingBranchUpdate({ name, branch: from }),
-        deviceId,
-        WORKING_BRANCH_PREPARE,
-        // A working branch cleared meanwhile ends the wait: the start needs no update.
-        () => !!(repoId && this.options.workingBranch?.(repoId, taskId)?.trim()),
-      );
-    const account = project && repoId ? this.accountFor(deviceId, repoId) : undefined;
+    // A working branch cleared meanwhile ends the wait: the start needs no update.
+    needWorkingBranch(
+      this.options,
+      deviceId,
+      from,
+      name,
+      () => !!(repoId && this.options.workingBranch?.(repoId, taskId)?.trim()),
+    );
+    const account = project ? workingCopyAccount(this.options, deviceId, repoId) : {};
     let answer: WorkOrderResponse<"inf:working-copy:prepare">;
     try {
       answer = await this.ask(deviceId, "inf:working-copy:prepare", [
@@ -270,7 +267,7 @@ export class PlacedCopies {
                 project: {
                   origin: project.origin,
                   ...(project.pushOrigin ? { pushOrigin: project.pushOrigin } : {}),
-                  ...(account ? { account } : {}),
+                  ...account,
                 },
               }
             : {}),
@@ -357,7 +354,7 @@ export class PlacedCopies {
         deviceId,
         FOLLOWS_PROJECT_ADDRESS,
       );
-    const from = this.takesWorkingBranch(deviceId)
+    const from = takesWorkingBranch(this.options, deviceId)
       ? this.options.workingBranch?.(record.repoId, taskId)?.trim()
       : undefined;
     const answer = await this.ask(deviceId, "inf:working-copy:prepare", [
@@ -376,23 +373,6 @@ export class PlacedCopies {
 
   private followsProjectAddress(deviceId: string): boolean {
     return listsChange(this.options.devices.version(deviceId)?.changes, FOLLOWS_PROJECT_ADDRESS);
-  }
-
-  /** A project's account for its working copy: an older computer is waited for, never run with another account. */
-  private accountFor(deviceId: string, repoId: string): string | undefined {
-    const account = this.options.projectAccount?.(repoId);
-    if (account && !listsChange(this.options.devices.version(deviceId)?.changes, FORGE_ACCOUNTS))
-      throw new ComputerBehindError(
-        m.projectsForgeAccountUpdate({ name: this.options.deviceName(deviceId) }),
-        deviceId,
-        FORGE_ACCOUNTS,
-        () => !!this.options.projectAccount?.(repoId),
-      );
-    return account;
-  }
-
-  private takesWorkingBranch(deviceId: string): boolean {
-    return listsChange(this.options.devices.version(deviceId)?.changes, WORKING_BRANCH_PREPARE);
   }
 
   /** Reads on the selected computer; never falls back to a stale branch at home. */
@@ -423,12 +403,7 @@ export class PlacedCopies {
         deviceId,
         MERGE_FILE_STATS,
       );
-    if (working && !this.takesWorkingBranch(deviceId))
-      throw new ComputerBehindError(
-        m.projectsWorkingBranchUpdate({ name: this.options.deviceName(deviceId), branch: working }),
-        deviceId,
-        WORKING_BRANCH_PREPARE,
-      );
+    needWorkingBranch(this.options, deviceId, working, this.options.deviceName(deviceId));
     return this.ask(deviceId, "inf:working-copy:revision", [
       {
         task: taskId,

@@ -70,6 +70,22 @@ export async function adoptingAccount(
 }
 
 /**
+ * Add project under the account its rule picks: a clone carries it into the
+ * setup, and a folder adopted from a host with several accounts records it
+ * once added.
+ */
+export async function setupWithAccount(
+  services: Pick<CoreServices, "forgeAccountToAdd" | "forges" | "repos">,
+  spec: RepoSetupSpec,
+) {
+  const adopting = await adoptingAccount(services, spec);
+  const result = await services.repos.setup(await withForgeAccount(services, spec));
+  if (adopting && result.created && !result.repo.forgeAccount)
+    result.repo = services.repos.configure(result.repo.id, { forgeAccount: adopting });
+  return result;
+}
+
+/**
  * A project moved onto another host takes that host's account by the Add
  * project rule; an account sent with the address decides only when the rule
  * leaves several. Changes that keep the host pass unchanged.

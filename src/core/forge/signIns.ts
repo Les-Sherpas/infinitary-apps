@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import {
   type ForgeKind,
@@ -9,7 +9,6 @@ import {
 } from "@shared/forge";
 import {
   firstAccountOn,
-  furtherSignInKey,
   type HeldAccount,
   hostOfSignInKey,
   isFirstSignInKey,
@@ -33,6 +32,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { forgeGitHosts, forgeKnownHosts } from "./forgeHostsOnFile";
 import { GITHUB_CLI_KEPT_MS, type GitHubCli, type GitHubCliToken } from "./githubCli";
 import {
+  beforeSignOut,
+  bySignInOrder,
+  heldAccounts,
+  placeNewSignIn,
+  type SignInAccountReach,
+  signedInWith,
+} from "./signInAccounts";
+import {
   answerOf,
   intoOf,
   isoOf,
@@ -42,6 +49,8 @@ import {
   keptReason,
   lifetimeOf,
   messageOf,
+  type Renewal,
+  renewalNote,
   serverOf,
   whoAmI,
 } from "./signInReadings";
@@ -246,13 +255,6 @@ export type ForgeRenewal =
   | { outcome: "refused"; reason: string }
   | { outcome: "unavailable"; reason: string };
 
-/** What a renewal came to here; `superseded` is a sign-out or a new sign-in while the host answered. */
-type Renewal =
-  | { outcome: "renewed" }
-  | { outcome: "superseded" }
-  | { outcome: "refused"; reason: string }
-  | { outcome: "unavailable"; reason: string };
-
 /** A change of one sign-in's health, for its card and feed line. */
 export type ForgeHealthChange = {
   host: string;
@@ -279,7 +281,7 @@ type Flight = {
   flow: ForgeSignInFlow;
   abort: AbortController;
   onEnd?: ((ending: ForgeSignInEnding) => void) | undefined;
-  /** The sign-in this one was asked to make again, by its key (`placeNew`). */
+  /** The sign-in this one was asked to make again, by its key (`placeNewSignIn`). */
   wanted?: string | undefined;
 };
 
@@ -309,22 +311,13 @@ export type ForgeSignInsOptions = {
   /** A key sign-in was kept: that host's projects are its kind's projects now. */
   onSignedIn?: (known: KnownForgeHost) => void;
   /**
-   * A further account on a host is about to be kept: every project there
-   * that records no account is given `account`, the one it used until now,
-   * before the new account can serve anything. A further account whose
-   * serving account's number cannot be learned is refused instead.
+   * A further account on a host is about to be kept: each project there that
+   * records no account is given `account`, the one it used until now.
    */
   onAccountAdded?: (host: string, account: string) => void;
-  /**
-   * A sign-in is about to go while another stays on its host: every project
-   * there that records no account is given `account`, the one it used, so
-   * it waits for that account rather than being served by the other.
-   */
+  /** A sign-in is about to go while another stays: its projects there are given `account`. */
   onAccountRemoved?: (host: string, account: string) => void;
-  /**
-   * Whether a project on the host records no account: only then must the
-   * account serving it be known before another account comes or it goes.
-   */
+  /** Whether a project on the host records no account, so its serving account must be known. */
   recordsNoAccount?: (host: string) => boolean;
   /** How many of the person's projects a sign-in serves, by its key, for the row's words. */
   projectsOn: (key: string) => number;
@@ -436,13 +429,7 @@ export class ForgeSignIns {
         ...(record && record !== "unreadable" && record.way ? { way: record.way } : {}),
       };
     });
-    // A host's first account first, then the others in the order they were added.
-    signIns.sort(
-      (a, b) =>
-        a.host.localeCompare(b.host) ||
-        Number(!isFirstSignInKey(a.key)) - Number(!isFirstSignInKey(b.key)) ||
-        a.since - b.since,
-    );
+    signIns.sort(bySignInOrder);
     return {
       signIns,
       hosts: [
@@ -475,20 +462,18 @@ export class ForgeSignIns {
    * (`@shared/forgeAccounts`); an unreadable one names no account.
    */
   accounts(host?: string): HeldAccount[] {
-    return this.signedInHosts().flatMap((key) => {
-      const on = hostOfSignInKey(key);
-      if (host !== undefined && on !== host) return [];
-      const record = this.options.store.read(key);
-      const readable = record && record !== "unreadable" ? record : undefined;
-      return [
-        {
-          key,
-          host: on,
-          ...(readable?.user ? { user: readable.user } : {}),
-          createdAt: readable?.createdAt ?? 0,
-        },
-      ];
-    });
+    return heldAccounts(this.reach(), host);
+  }
+
+  /** What the account rules in `signInAccounts` read and call. */
+  private reach(): SignInAccountReach {
+    return {
+      options: this.options,
+      keys: () => this.signedInHosts(),
+      usable: (key) => this.usable(key),
+      checkHost: (key) => this.checkHost(key),
+      nameOf: (key) => this.nameOf(key),
+    };
   }
 
   /**
@@ -547,13 +532,7 @@ export class ForgeSignIns {
    * (`@shared/forgeAccounts`), or for a host, any account there.
    */
   isSignedIn(target: string): boolean {
-    const readable = (key: string) => {
-      const record = this.options.store.read(key);
-      return record !== undefined && record !== "unreadable";
-    };
-    if (readable(target)) return true;
-    if (target !== hostOfSignInKey(target)) return false;
-    return this.accounts(target).some((account) => readable(account.key));
+    return signedInWith(this.reach(), target);
   }
 
   /** Whether a host's sign-in file is here, readable or not, without reading its token. */
@@ -850,7 +829,10 @@ export class ForgeSignIns {
     }
     this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
-    const signIn = await this.placeNew(host, { user: reading.user, login: reading.login });
+    const signIn = await placeNewSignIn(this.reach(), host, {
+      user: reading.user,
+      login: reading.login,
+    });
     if (signIn !== host) this.onServers.set(signIn, provider);
     const before = this.health.get(signIn)?.state ?? "none";
     await this.keepNew(signIn, {
@@ -915,7 +897,10 @@ export class ForgeSignIns {
     }
     if (!offered) this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
-    const signIn = await this.placeNew(host, { user: reading.user, login: reading.login });
+    const signIn = await placeNewSignIn(this.reach(), host, {
+      user: reading.user,
+      login: reading.login,
+    });
     if (!offered && signIn !== host) this.onServers.set(signIn, provider);
     const before = this.health.get(signIn)?.state ?? "none";
     const replaced = this.usable(signIn);
@@ -968,18 +953,7 @@ export class ForgeSignIns {
       this.cancel();
     const before = this.health.get(host)?.state ?? "none";
     const record = this.usable(host);
-    const on = hostOfSignInKey(host);
-    // Nothing is written while the host holds one account: the next one serves its projects.
-    if (this.accounts(on).length > 1 && this.keyServing({ host: on }) === host) {
-      // Without its number the projects it served could not keep it, and would move to another account.
-      if (!record?.user && this.options.recordsNoAccount?.(on)) {
-        const name = this.nameOf(host) ?? on;
-        if (!record) throw new Error(m.settingsForgeAccountSignInAgain({ host: name }));
-        void this.checkHost(host);
-        throw new Error(m.settingsForgeAccountUnconfirmed({ host: name }));
-      }
-      if (record?.user) this.options.onAccountRemoved?.(on, record.user);
-    }
+    beforeSignOut(this.reach(), host, record);
     this.options.store.remove(host);
     this.forgetKept(record);
     this.onServers.delete(host);
@@ -1234,7 +1208,8 @@ export class ForgeSignIns {
     if (this.flight !== flight) return;
     this.flight = undefined;
     const server = provider.server ? this.serverFor(provider.server.kind) : undefined;
-    const key = await this.placeNew(
+    const key = await placeNewSignIn(
+      this.reach(),
       provider.host,
       reading.state === "ok" ? { user: reading.user, login: reading.login } : { login: null },
       flight.wanted,
@@ -1514,55 +1489,6 @@ export class ForgeSignIns {
   private heldFor(host: string, record: ForgeSignInRecord): Held | undefined {
     const held = this.held.get(host);
     return held && held.from === keptKey(record) ? held : undefined;
-  }
-
-  /**
-   * Where a new sign-in on `host` is kept (docs/forge.md, "Several accounts
-   * on one host"): over the sign-in of the same account, which it renews;
-   * else over the one a sign-in again was asked for (`wanted`) or any other
-   * on the host that cannot be read, which names no account; else under the
-   * host's own name while that is free; else under a new further key. An
-   * account the host did not name replaces `wanted` or the host's first,
-   * as before several accounts. Before a further account is kept, every
-   * project on the host that records no account is given the one it used
-   * until now (`onAccountAdded`), so the new account serves none of them.
-   */
-  private async placeNew(
-    host: string,
-    reading: { user?: string | undefined; login: string | null },
-    wanted?: string,
-  ): Promise<string> {
-    const onHost = this.accounts(host);
-    const same = onHost.find((account) => {
-      if (reading.user && account.user) return account.user === reading.user;
-      const record = this.usable(account.key);
-      return reading.login !== null && record?.login === reading.login;
-    });
-    if (same) return same.key;
-    const unreadable = (key: string) => this.options.store.read(key) === "unreadable";
-    if (wanted && hostOfSignInKey(wanted) === host && (unreadable(wanted) || !reading.login))
-      return wanted;
-    if (!reading.login) return onHost.find((account) => account.key === host)?.key ?? host;
-    const broken = onHost.find((account) => unreadable(account.key));
-    if (broken) return broken.key;
-    if (onHost.length === 0) return host;
-    // The account every project there without one uses now learns its number first.
-    const serving = signInServingProject({ host }, onHost);
-    const needed = !!serving && !!this.options.recordsNoAccount?.(host);
-    if (needed && serving && !this.usable(serving)?.user) await this.checkHost(serving);
-    const servingUser = serving ? this.usable(serving)?.user : undefined;
-    // Without its number those projects could not keep it, and the new account would serve them.
-    if (needed && serving && !servingUser) {
-      const name = this.nameOf(serving) ?? host;
-      throw new Error(
-        this.usable(serving)
-          ? m.settingsForgeAccountUnconfirmed({ host: name })
-          : m.settingsForgeAccountSignInAgain({ host: name }),
-      );
-    }
-    if (servingUser) this.options.onAccountAdded?.(host, servingUser);
-    if (!onHost.some((account) => account.key === host)) return host;
-    return furtherSignInKey(host, randomBytes(8).toString("hex"));
   }
 
   /**
@@ -1863,11 +1789,4 @@ export class ForgeSignIns {
   private now(): number {
     return this.options.now?.() ?? Date.now();
   }
-}
-
-function renewalNote(renewal: Renewal | undefined): string {
-  if (!renewal || renewal.outcome === "superseded") return "";
-  if (renewal.outcome === "renewed") return ", after a renewal";
-  if (renewal.outcome === "refused") return `, the renewal was refused (${renewal.reason})`;
-  return `, the renewal could not be asked (${renewal.reason})`;
 }

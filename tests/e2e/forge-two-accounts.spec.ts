@@ -102,10 +102,17 @@ function gitToken(authorization: string | undefined): string | undefined {
   return decoded.slice(decoded.indexOf(":") + 1);
 }
 
-/** The tokens the git host received for one repository, one per request, refused ones included. */
+/**
+ * The tokens the git host received for one repository, one per request,
+ * refused ones included. A pasted link's address has no `.git`, and git's
+ * server finds the same repository under both paths.
+ */
 function gitTokensFor(host: GitHttpHost, fullName: string): (string | undefined)[] {
   return host.seen
-    .filter((exchange) => exchange.url.startsWith(`/${fullName}.git/`))
+    .filter(
+      (exchange) =>
+        exchange.url.startsWith(`/${fullName}.git/`) || exchange.url.startsWith(`/${fullName}/`),
+    )
     .map((exchange) => gitToken(exchange.headers.authorization as string | undefined));
 }
 

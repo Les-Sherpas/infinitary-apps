@@ -39,7 +39,6 @@ import {
 import { fieldsRefusal } from "../forge/answerFields";
 import { type ApiDialect, apiDialectAt, fromPlace, heldFrom, rawApiKind } from "../forge/api";
 import { guardApiWrite } from "../forge/apiWriteGuard";
-import { forgeSignInKey } from "../forge/signIns";
 import { IntegrationOutcomeUnknown } from "../integrations";
 import type { StandingDirections } from "../knowledge/directions";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
@@ -56,7 +55,13 @@ import {
   standingYes,
 } from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
-import { accountAskFields, accountField } from "./githubAskAccount";
+import {
+  accountAskFields,
+  accountField,
+  GITHUB_HOST,
+  sameAskTarget,
+  sendingSignIn,
+} from "./githubAskAccount";
 import { askThrough, auditSentOnWords, type KeptWriteHand } from "./keptWriteThrough";
 import {
   gateYesWords,
@@ -174,19 +179,6 @@ const LOOK_CALLS = "look:automation";
  * same shape checks and caps bound them.
  */
 const PANEL_CALLS = "panel:";
-
-/** The host's address a forge with none of its own stands for. */
-const GITHUB_HOST = "github.com";
-
-/**
- * The sign-in a write through `target` would go through: the project's, or
- * the named host's for a write through a host's sign-in, by the sign-in
- * store's key, which is how a kept write finds its connection (docs/forge.md,
- * "A write that asks").
- */
-function sendingSignIn(target: Target): string {
-  return forgeSignInKey(target.forge.signInKey?.() ?? target.forge.host ?? GITHUB_HOST);
-}
 
 /** What the captain's click on a kept write did (`GithubGatewayService.sendAsk`). */
 export type WriteAskSent = {
@@ -846,13 +838,7 @@ export class GithubGatewayService {
       // project became (docs/integrations.md).
       target =
         ask.via === "account" ? this.accountTarget(ask.signIn ?? ask.host) : this.targetOf(taskId);
-      if (
-        target.via !== ask.via ||
-        target.forge.kind !== ask.kind ||
-        (target.forge.host ?? GITHUB_HOST) !== ask.host ||
-        // A key can come to hold another account after a sign-out: the write goes through its own account or not at all.
-        (ask.account !== undefined && this.accountOf(target) !== ask.account)
-      ) {
+      if (!sameAskTarget(ask, target, this.accountOf(target))) {
         return done({
           kind: "refused",
           why: `where it goes changed since it was asked (now ${target.api.place}), so it was not sent`,
