@@ -26,6 +26,7 @@ import { STOP_LINE } from "./taskStopLine";
 export const WARM_TABLE_COLUMNS = {
   usage_events: "rowid",
   tasks: "rowid",
+  task_execution: "device_id",
   task_permissions: "override_json",
   task_events: "data_json",
   task_references: "rowid",
@@ -151,6 +152,16 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     name: "usage_events_account_at",
     table: "usage_events",
     sql: "CREATE INDEX usage_events_account_at ON usage_events (account_id, at)",
+  },
+  {
+    name: "task_execution_device",
+    table: "task_execution",
+    sql: "CREATE INDEX task_execution_device ON task_execution (device_id, task_id) WHERE device_id IS NOT NULL",
+  },
+  {
+    name: "tasks_live_id",
+    table: "tasks",
+    sql: "CREATE INDEX tasks_live_id ON tasks (id, created_at, seq) WHERE status IN ('open', 'active')",
   },
   {
     name: "tasks_status",

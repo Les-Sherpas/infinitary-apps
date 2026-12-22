@@ -971,6 +971,17 @@ export class TaskStore {
     return this.delivery.unresolvedSendTaskIds().flatMap((id) => this.get(id) ?? []);
   }
 
+  liveIdsOn(deviceId: string): string[] {
+    // Start with this computer even when other computers have many more live tasks.
+    // i18n-exempt: Both schema versions supply SQL to SQLite, never text for a person.
+    const sql = this.execution.exists()
+      ? `SELECT t.id FROM task_execution x ${indexedBy(this.db, "task_execution_device")}
+         CROSS JOIN tasks t ${indexedBy(this.db, "tasks_live_id")} ON t.id = x.task_id
+         WHERE x.device_id = ? AND t.status IN ('open', 'active') ORDER BY t.created_at, t.seq`
+      : `SELECT id FROM tasks WHERE device_id = ? AND status IN ('open', 'active') ORDER BY created_at, seq`;
+    return prepared(this.db, sql).pluck().all(deviceId) as string[];
+  }
+
   listByStatus(...statuses: TaskStatus[]): TaskRecord[] {
     if (statuses.length === 0) return [];
     const key = JSON.stringify(statuses);

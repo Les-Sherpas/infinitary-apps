@@ -256,11 +256,6 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     reason:
       "reads a saved database's policies once, for the offline scripts that read a saved record",
   },
-  "UPDATE tasks SET activity = 'interrupted', updated_at = ? WHERE status = 'active' AND activity IN ('running', 'starting') AND id NOT IN (SELECT task_id FROM task_execution WHERE device_id IS NOT NULL)":
-    {
-      walks: ["SCAN task_execution"],
-      reason: "marks the work a previous process left running, once at start",
-    },
   "SELECT * FROM task_records": {
     walks: ["SCAN t"],
     reason: "the whole task list (TaskService.list), whose many readers the scale check counts",

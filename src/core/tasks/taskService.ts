@@ -581,6 +581,10 @@ export class TaskService {
     return this.writer.store.listByStatus("active");
   }
 
+  liveIdsOn(deviceId: string): string[] {
+    return this.writer.store.liveIdsOn(deviceId);
+  }
+
   listLive(): TaskRecord[] {
     return this.writer.store.listByStatus("open", "active");
   }
