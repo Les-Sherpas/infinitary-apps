@@ -67,7 +67,7 @@ for await (const line of createInterface({ input: process.stdin })) {
 /** A custody answer as the child sends it: a value travels as base64 text. */
 type Wire = Exclude<CustodyRead, { kind: "value" }> | { kind: "value"; bytes: string };
 
-/** GNOME Keyring's password methods and the setup reading, as the child answers them. */
+/** Removing a slot, GNOME Keyring's password methods and the setup reading, as the child answers them. */
 type KeyringSide = {
   remove: (slot: "root") => Promise<CustodyRemove>;
   lacking: () => Promise<string>;

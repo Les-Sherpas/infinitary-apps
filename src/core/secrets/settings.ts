@@ -275,9 +275,7 @@ export class SecretsSettings {
       ready: (initialize) => this.ready(initialize),
       now: () => this.now(),
       owner: () => this.owner,
-      letGo: () => {
-        this.owner = undefined;
-      },
+      letGo: (owner) => this.letGoUnopened(owner),
     });
     this.appServices = new SecretAppServices({
       options: this.options,
@@ -335,9 +333,7 @@ export class SecretsSettings {
       options: this.options,
       ready: (initialize) => this.ready(initialize),
       owner: () => this.owner,
-      letGo: () => {
-        this.owner = undefined;
-      },
+      letGo: (owner) => this.letGoUnopened(owner),
       say,
       homeReplaced: () => this.homeReplaced(),
     });
@@ -514,10 +510,12 @@ export class SecretsSettings {
 
   /**
    * An owner that opened without its store keeps that opening's reading
-   * (`ProtectedSecrets.status`), so it is let go once read: the next read
-   * opens the store again and sees a keyring unlocked elsewhere meanwhile.
+   * (`ProtectedSecrets.status`), so it is let go after each read, Unlock,
+   * Start over or ask that used it: the next read opens the store again and
+   * sees a keyring unlocked elsewhere meanwhile. Every let-go goes through
+   * here, so one never drops an owner that replaced it.
    */
-  private letGoUnopened(owner: Owner): void {
+  private letGoUnopened(owner: { protected: ProtectedSecrets }): void {
     if (owner.protected.availability !== "available" && this.owner === owner)
       this.owner = undefined;
   }
@@ -927,7 +925,7 @@ export class SecretsSettings {
             there,
           );
           // The next read opens the owner again on what the store holds now, as Unlock does.
-          if (owner.protected.availability !== "available") this.owner = undefined;
+          this.letGoUnopened(owner);
           break;
         }
         // Unlock also makes a missing keyring, through the store's own prompt;
@@ -942,7 +940,7 @@ export class SecretsSettings {
         }
         const unlocked =
           lacking === "no-store" ? false : this.options.unlock ? await this.options.unlock() : true;
-        if (owner.protected.availability !== "available") this.owner = undefined;
+        this.letGoUnopened(owner);
         const setup = unlocked ? undefined : await owner.protected.setup();
         this.message = unlocked
           ? null
