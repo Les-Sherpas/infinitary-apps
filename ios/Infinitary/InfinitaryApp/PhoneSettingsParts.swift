@@ -191,6 +191,9 @@ enum PhoneSegment: Equatable {
     case words(String)
     /// VoiceOver reads the segment by `title`, and the journeys find it by `identifier`.
     case symbol(String, title: String, identifier: String)
+    /// Words VoiceOver reads as `spoken`, such as a marked computer's name and why it is marked, and the journeys find
+    /// by `identifier`.
+    case named(String, spoken: String, identifier: String)
 }
 
 /// Apple's segmented control drawn through UIKit, for every segmented choice on the phone. SwiftUI's segmented Picker
@@ -240,13 +243,18 @@ struct PhoneSegmentedControl: UIViewRepresentable {
             // until the one it is given is written below.
             coordinator.segments = segments
             control.removeAllSegments()
-            control.symbolIdentifiers = [:]
+            control.names = [:]
             for (index, segment) in segments.enumerated() {
                 switch segment {
                 case .words(let title): control.insertSegment(withTitle: title, at: index, animated: false)
                 case .symbol(let symbol, let title, let identifier):
                     control.insertSegment(with: Self.image(symbol, title: title), at: index, animated: false)
-                    control.symbolIdentifiers[title] = identifier
+                    control.names[title] = .init(identifier: identifier, spoken: nil)
+                case .named(let title, let spoken, let identifier):
+                    control.insertSegment(withTitle: title, at: index, animated: false)
+                    let naming = PhoneSegmentedUIControl.Naming(identifier: identifier, spoken: spoken)
+                    control.names[title] = naming
+                    control.names[spoken] = naming
                 }
             }
             control.setNeedsLayout()
@@ -282,23 +290,30 @@ struct PhoneSegmentedControl: UIViewRepresentable {
 }
 
 /// The segmented control `PhoneSegmentedControl` draws. VoiceOver and the journeys read each segment's own view, a
-/// button UIKit labels with its image's words but gives no identifier; so once laid out, each such view takes the
-/// identifier its words stand for, as SwiftUI's segmented Picker named it. An identifier on the image names another
-/// element instead, which the journeys find but never see lit.
+/// button UIKit labels with its image's words or its title but gives no identifier; so once laid out, each such view
+/// takes the identifier its words stand for, as SwiftUI's segmented Picker named it, and a named segment's view the
+/// words VoiceOver reads in place of its title. An identifier on the image names another element instead, which the
+/// journeys find but never see lit.
 final class PhoneSegmentedUIControl: UISegmentedControl {
-    /// Each symbol segment's identifier, by its words.
-    var symbolIdentifiers: [String: String] = [:]
+    struct Naming {
+        let identifier: String
+        let spoken: String?
+    }
+
+    /// Each symbol or named segment's naming, by the words UIKit labels its view with, and a named segment's also by
+    /// its spoken words, which label its view once named, so a later layout finds it again.
+    var names: [String: Naming] = [:]
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        if !symbolIdentifiers.isEmpty { name(in: self) }
+        if !names.isEmpty { name(in: self) }
     }
 
     private func name(in view: UIView) {
         for child in view.subviews {
-            if child.accessibilityTraits.contains(.button), let words = child.accessibilityLabel,
-               let identifier = symbolIdentifiers[words] {
-                if child.accessibilityIdentifier != identifier { child.accessibilityIdentifier = identifier }
+            if child.accessibilityTraits.contains(.button), let words = child.accessibilityLabel, let naming = names[words] {
+                if child.accessibilityIdentifier != naming.identifier { child.accessibilityIdentifier = naming.identifier }
+                if let spoken = naming.spoken, words != spoken { child.accessibilityLabel = spoken }
             } else {
                 name(in: child)
             }

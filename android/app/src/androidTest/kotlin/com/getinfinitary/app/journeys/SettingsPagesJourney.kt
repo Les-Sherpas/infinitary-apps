@@ -176,6 +176,36 @@ class SettingsPagesJourney : TalkJourney() {
             requireThat(script.way == "sandbox", "After its death the page was built in ${script.way}")
         }
         still("settings-intelligence-later")
+        computers(accounts[0])
+    }
+
+    /**
+     * INF-16373's approved plan, from the captain's "can we create tabs to organize different machines here?": with a
+     * second computer that runs work, Intelligence picks one computer at a time, the first mate's first, and a computer
+     * waiting for a sign-in or out of reach reads why to TalkBack, as its tab does on the computer.
+     */
+    private fun computers(first: BySelector) {
+        settingsToTop()
+        val group = By.res("intelligence-group-dev_phone_builder")
+        fact("Intelligence opens on the first mate's computer and marks each computer that needs a look") {
+            val home = settingsReveal(By.res("intelligence-computers-home"), "the first mate's computer's pick")
+            val other = settingsReveal(By.res("intelligence-computers-dev_phone_builder"), "Builder Mac's pick")
+            requireThat(home.visibleBounds.left < other.visibleBounds.left, "The first mate's computer comes first")
+            requireThat(home.isSelected, "Intelligence opened on another computer")
+            requireThat(home.contentDescription == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The first mate's computer reads \"${home.contentDescription}\"")
+            // Never reached since its computer started, Builder Mac reads connecting or out of reach.
+            requireThat(other.contentDescription?.startsWith("Builder Mac: ") == true, "Builder Mac reads \"${other.contentDescription}\"")
+            requireThat(!device.hasObject(group), "Another computer's accounts show before it is picked")
+        }
+        fact("Picking another computer shows its accounts alone") {
+            device.findObject(By.res("intelligence-computers-dev_phone_builder")).click()
+            settingsReveal(group, "Builder Mac's accounts")
+            requireSoon("The first mate's computer's accounts still show") { !device.hasObject(first) }
+            val away = settingsReveal(By.res("intelligence-away-dev_phone_builder"), "Builder Mac's away note").text
+            val spoken = device.findObject(By.res("intelligence-computers-dev_phone_builder"))?.contentDescription
+            requireThat(spoken == "Builder Mac: $away", "Builder Mac reads \"$spoken\" beside its note \"$away\"")
+        }
+        still("settings-intelligence-computers")
     }
 
     private fun automation(morning: String, weekly: String, draft: String, once: String) {
