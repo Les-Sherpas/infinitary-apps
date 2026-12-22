@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Claude 帳號不太一樣。
 當你從暫停卡片把大副移到另一個提供方後，原帳號恢復可用時會出現一張詢問是否移回的卡片；點 **留在** 即可維持目前提供方，之後的恢復不會再詢問。
 如果專案可以使用的帳號都沒有額度，工作會等待重設。
 當大副在卡片上提議把等待中的 Claude 工作移到另一個帳號時，卡片會把停止等待重設的任務和閒置任務分開計數，閒置任務也會隨同一次點擊移動。
+
+中斷 Claude 帳號的連線時，如果該電腦上還有專案可用且有剩餘額度的其他 Claude 帳號，已開始的每個任務都會保留原來的對話。
+如果中斷連線打斷了目前的回合，Infinitary 會在另一個帳號上自動重試。
 
 ## 多個 Claude 訂閱方案 {#more-than-one-claude-subscription}
 

@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Claude 账户有所不同。
 当你从暂停卡片把大副移到另一个提供方后，原账户恢复可用时会出现一张询问是否移回的卡片；点 **留在** 即可保持当前提供方，之后的恢复不会再询问。
 如果项目可以使用的账户都没有额度，工作会等待重置。
 当大副在卡片上提议把等待中的 Claude 工作移到另一个账户时，卡片会把停止等待重置的任务和空闲任务分开计数，空闲任务也会随同一次点击移动。
+
+断开 Claude 账户时，如果该电脑上还有项目可用且有剩余额度的其他 Claude 账户，已开始的每个任务都会保留原来的对话。
+如果断开连接中断了当前轮次，Infinitary 会在另一个账户上自动重试。
 
 ## 多个 Claude 订阅 {#more-than-one-claude-subscription}
 

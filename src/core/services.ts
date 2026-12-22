@@ -1611,6 +1611,7 @@ export async function createServices(
     vault,
     setKeepGoingOnCredits: (...args) => setKeepGoingOnCredits(...args),
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
+    moveBeforeDisconnect: claudeCards.disconnect,
     claudeSignInEnded: claudeCards.signInEnded,
     ...lateSavedResetCalls(() => savedResets),
     codexSignedIn: (accountId) => vault.codexSignedIn(accountId),

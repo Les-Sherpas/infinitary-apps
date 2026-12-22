@@ -39,7 +39,11 @@ function isRest(phase: Phase): phase is Extract<Phase, { kind: "idle" | "stopped
 }
 
 /** A mid-turn account switch waiting for the turn's idle boundary. */
-export type QueuedAccountSwitch = { providerId: string; fallbackAccountId: string };
+export type QueuedAccountSwitch = {
+  providerId: string;
+  fallbackAccountId: string;
+  disconnect?: true;
+};
 
 /** One owner for a runtime's phase and the durable rows its current work carries. */
 export class CrewTurn {
@@ -152,6 +156,10 @@ export class CrewTurn {
 
   queueAccountSwitch(next: QueuedAccountSwitch): void {
     if (!isRest(this.phase)) this.pendingAccountSwitch = next;
+  }
+
+  get disconnecting(): boolean {
+    return this.pendingAccountSwitch?.disconnect === true;
   }
 
   takeAccountSwitch(): QueuedAccountSwitch | undefined {

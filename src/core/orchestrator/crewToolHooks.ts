@@ -708,6 +708,8 @@ export class CrewToolHooks {
         // ends the call after the abort resolves), and is no new work.
         if (MODEL_OUTPUT.has(event.type)) task.quietStops = undefined;
         this.applyEvent(task, event);
+        // The switch is the feed event for a deliberate disconnect. Keep the failure on the turn.
+        if (event.type === "turn_failed" && task.turn.disconnecting) return;
         this.core.options.broadcastEvent(enrichEvent(task, event));
       },
       this.core.now,
