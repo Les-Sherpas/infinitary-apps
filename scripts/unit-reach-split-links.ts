@@ -387,6 +387,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/homeMove/signInAgain.test.ts",
       "src/core/jobs/jobStop.integration.test.ts",
       "src/core/orchestrator/crewSupervisor.doors.test.ts",
+      "src/core/orchestrator/crewToolHooks.test.ts",
       "src/core/orchestrator/lineJobBound.test.ts",
       "src/core/orchestrator/lineKeep.test.ts",
       "src/core/orchestrator/reviewHandoff.test.ts",
