@@ -9,4 +9,4 @@ test("a Settings → Panels row removes its panel only after Remove in its quest
   expect(checked).toBe(222);
   for (const request of sent) expect(request).toEqual(["notes"]);
   expect(sent.length).toBeGreaterThan(0);
-}, 225_000);
+}, 150_000);

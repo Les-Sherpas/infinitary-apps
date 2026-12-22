@@ -9,4 +9,4 @@ test("a panel is removed only after Remove in its question, for every sequence o
   expect(checked).toBe(314);
   for (const request of sent) expect(request).toEqual(["notes"]);
   expect(sent.length).toBeGreaterThan(0);
-}, 220_000);
+}, 170_000);
