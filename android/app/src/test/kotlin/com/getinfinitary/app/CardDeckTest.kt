@@ -28,6 +28,7 @@ import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
+import com.getinfinitary.kit.whole
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -202,8 +203,9 @@ class CardDeckTest : PhoneScreenFixture() {
     }
 
     /**
-     * The cards-swipe journey's steps 16 and 17 (#426, "Critique on plan cards"): a Critique tap leaves the plan on the
-     * deck, the computer redraws it, and a throw toward the main choice then holds the redrawn plan's default for Undo.
+     * The cards-swipe journey's steps 16 and 17 (#426, "Critique on plan cards"), with the send-away rule
+     * (docs/card-threads.md): a Critique tap takes the plan off the deck and the card behind comes up; once the critique
+     * is in, the computer sends the redrawn plan back, and a throw toward the main choice holds its default for Undo.
      */
     @Test fun aThrowAfterACritiqueTapHoldsThePlansDefault() {
         val (chart, buoys) = StandInComputer.home.list.take(2)
@@ -222,7 +224,11 @@ class CardDeckTest : PhoneScreenFixture() {
         val before = computer.invokes.size
         compose.onNodeWithTag("card-action-critique").performScrollTo().performClick()
         until { acts(computer, before).isNotEmpty() }
-        assertEquals("critique", acts(computer, before).single()["args"].list[1].text)
+        val act = acts(computer, before).single()
+        assertEquals("critique", act["args"].list[1].text)
+        until { compose.onAllNodesWithTag("card-c-plan").fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithTag("card-c-buoys").assertExists()
+        computer.frame("t" to "result", "id" to act["id"].whole, "ok" to true, "value" to null)
         val revised = listOf(plan("offer-plan-2", "<p>Critique: not run.</p>"), buoys)
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(revised))
         until { computer.answer(JsonArray(revised)); session.cards.value.firstOrNull { it.id == "c-plan" }?.offerId == "offer-plan-2" }
