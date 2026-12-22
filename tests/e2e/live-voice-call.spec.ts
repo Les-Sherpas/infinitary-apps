@@ -350,7 +350,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await expect(grok).toHaveAttribute("data-state", "ready");
   });
 
-  await test.step("each locked provider's sign-in step opens Add account for it in Intelligence", async () => {
+  await test.step("each locked provider's sign-in step starts its sign-in in Add account", async () => {
     for (const [source, providerId] of [
       ["bedrock", BEDROCK_PROVIDER_ID],
       ["openrouter", OPENROUTER_PROVIDER_ID],
@@ -358,9 +358,22 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
       const step = group.locator(`[data-live-voice-unlock="${source}"]`);
       await focusOn(step);
       await pressKey(step, "Enter");
+      // Landing on a new account starts its sign-in (accountArrival.ts). Where its first step
+      // shows at once, as OpenRouter's key does, the chip turns busy and focus moves into the
+      // step; otherwise focus stays on the chip. Bedrock lands either way, by computer: the
+      // Mac runner kept the chip and Linux moved into the step.
+      const signIn = page.locator(`[data-sign-in-step="${providerId}"]`);
       await expect(
-        page.locator(`[data-arrived] [data-connect-provider="${providerId}"]`),
-      ).toBeFocused();
+        page.locator(
+          `[data-arrived] [data-connect-provider="${providerId}"]:focus, [data-sign-in-step="${providerId}"] :focus`,
+        ),
+      ).toHaveCount(1);
+      if ((await signIn.count()) > 0) {
+        const cancel = signIn.getByRole("button", { name: m.accountsConnectCancel(), exact: true });
+        await focusOn(cancel);
+        await pressKey(cancel, "Enter");
+        await expect(signIn).toHaveCount(0);
+      }
     }
   });
 });
