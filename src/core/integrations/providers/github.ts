@@ -54,8 +54,9 @@ export type GithubIntegrationGateway = {
   readAsPanel?: (panel: string, input: GithubReadInput, signIn?: string) => Promise<string>;
   writeAsPanel?: (panel: string, input: GithubWriteInput, signIn?: string) => Promise<string>;
   /**
-   * An Automation rule's look at GitHub's events (`readForLook`), which
-   * throws when it cannot read; without it the binding tells no events.
+   * An Automation rule's timed look through the forge sign-in
+   * (`readForLook`), at GitHub's events or a watch's read on any forge,
+   * which throws when it cannot read; without it the binding tells no events.
    */
   readForLook?: (input: GithubReadInput, signIn?: string) => Promise<string>;
 };
