@@ -1229,6 +1229,7 @@
 "cardWhyOnlyYou" = "Lý do chỉ bạn mới làm được: %1$@";
 "cardWordingAfter" = "Cách viết đề xuất";
 "cardWordingBefore" = "Cách viết hiện tại";
+"cardWorkingCueLabel" = "Thủy thủ đang làm việc, hiện cuộc trò chuyện";
 "closeYourFirstMate" = "Thuyền phó của bạn: “%1$@”";
 "closedDropped" = "%1$@ đã bỏ qua";
 "closedFinished" = "%1$@ đã hoàn thành";

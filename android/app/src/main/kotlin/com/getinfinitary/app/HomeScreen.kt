@@ -756,7 +756,15 @@ internal fun CardPage(
     LaunchedEffect(showsBack) { if (showsBack) { readCount = messages.size; faceOffer = offer } }
     val board by session.taskBoard.collectAsState()
     val firstmateBusy by session.firstmateBusy.collectAsState()
-    val working = card.working(firstmateBusy, card.workTaskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.activity })
+    val workActivity = card.workTaskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.activity }
+    val working = card.working(firstmateBusy, workActivity)
+    // INF-16612: the card version whose working row showed; the face keeps its room while that version shows, as on the
+    // Mac (INF-7551), so the field and the choices never jump back up as a turn ends.
+    val workingBefore = card.workingBeforeThread(workActivity, messages.size)
+    val cardVersion = card.offerId ?: card.id
+    var workingRoomFor by remember(card.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(workingBefore, cardVersion) { if (workingBefore) workingRoomFor = cardVersion }
+    val openers = LocalCardOpeners.current
     val focusManager = LocalFocusManager.current
     // Each side's reply field, and the side whose field takes the caret once it is drawn (true for the back).
     val faceReply = remember { FocusRequester() }
@@ -1404,6 +1412,10 @@ internal fun CardPage(
                     // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
                     PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
                     if (messages.isNotEmpty()) ThreadCue(messages, working, unread) { turnOver(true) }
+                    else if (workingBefore) WorkingCue {
+                        card.workTaskId?.let { id -> RecordVoiceTabs.asked.value = id to "crewmate"; openers?.task?.invoke(id) }
+                    }
+                    else if (workingRoomFor == cardVersion) Spacer(Modifier.fillMaxWidth().height(48.dp))
                     ask?.let { SecretAskFields(it, secretValues, enabled, onValue = { field, value -> secretValues = secretValues + (field to value) }, onKeep = { keepSecrets(it) }) }
                     bring?.let { b ->
                         BringRows(b, ticks, bringNote(secrets, card, computer), enabled) { row ->

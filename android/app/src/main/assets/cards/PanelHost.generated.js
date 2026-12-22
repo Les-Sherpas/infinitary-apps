@@ -52583,6 +52583,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Current wording`;
   }
+  function cardWorkingCueLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم يعمل، اعرض محادثته`;
+      case "de":
+        return `Crewmitglied arbeitet, seine Unterhaltung anzeigen`;
+      case "es":
+        return `Tripulante trabajando, mostrar sus notas`;
+      case "fr":
+        return `Équipier au travail, afficher sa conversation`;
+      case "ja":
+        return `乗組員が作業中、会話を表示`;
+      case "ko":
+        return `선원 작업 중, 선원의 대화 보기`;
+      case "pl":
+        return `Członek załogi pracuje, pokaż jego rozmowę`;
+      case "pt-BR":
+        return `Tripulante trabalhando, mostrar a conversa dele`;
+      case "ru":
+        return `Член экипажа работает, показать его разговор`;
+      case "vi":
+        return `Thủy thủ đang làm việc, hiện cuộc trò chuyện`;
+      case "zh-Hans":
+        return `船员正在处理，显示其对话`;
+      case "zh-Hant":
+        return `船員處理中，顯示其對話`;
+      case "en-XA":
+        return `[Çŕéŵɱáţé ŵöŕķîñĝ, šĥöŵ îţš çöñṽéŕšáţîöñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crewmate working, show its conversation‬`;
+    }
+    return `Crewmate working, show its conversation`;
+  }
   function closeYourFirstMate(input2) {
     const sentence = input2.sentence;
     switch (currentLanguage()) {
@@ -316269,6 +316302,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardWhyOnlyYou,
     cardWordingAfter,
     cardWordingBefore,
+    cardWorkingCueLabel,
     closeYourFirstMate,
     closedDropped,
     closedFinished,
@@ -324295,6 +324329,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardWhyOnlyYou": ["reason"],
     "cardWordingAfter": [],
     "cardWordingBefore": [],
+    "cardWorkingCueLabel": [],
     "closeYourFirstMate": ["sentence"],
     "closedDropped": ["key"],
     "closedFinished": ["key"],

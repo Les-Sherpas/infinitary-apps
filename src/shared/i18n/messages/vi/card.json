@@ -790,5 +790,6 @@
   "cardUseSavedResets": "Tự động dùng lượt đặt lại đã lưu",
   "cardWhyOnlyYou": "Lý do chỉ bạn mới làm được: {reason}",
   "cardWordingAfter": "Cách viết đề xuất",
-  "cardWordingBefore": "Cách viết hiện tại"
+  "cardWordingBefore": "Cách viết hiện tại",
+  "cardWorkingCueLabel": "Thủy thủ đang làm việc, hiện cuộc trò chuyện"
 }

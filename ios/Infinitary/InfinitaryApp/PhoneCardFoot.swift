@@ -29,6 +29,31 @@ extension PhoneCardPane {
         return id == PhoneSecretAsk.of(card)?.pass || id == PhoneSecretBring.of(card)?.pass
     }
 
+    /// INF-16612, the captain: a card nobody replied under has no latest line, so its crewmate looked idle while it
+    /// worked. While that crewmate's turn runs the row stands where the latest line would - working, the app's spinner and
+    /// a chevron - and opens the task record's Crewmate tab. Once it showed, its room stays while the same card version
+    /// shows, as on the Mac (INF-7551), so the field and the choices never jump back up as a turn ends.
+    var workingBeforeThread: Bool { card.workingBeforeThread(taskActivity: task?.activity, messages: messages.count) }
+    var cardVersion: String { card.value["offerId"].text ?? card.id }
+    @ViewBuilder var workingRow: some View {
+        if workingBeforeThread, let task, let id = PhoneCardTask.taskID(card) {
+            Button { onCrewmate(id, task.key) } label: {
+                HStack(spacing: PhoneTheme.space2) {
+                    Text(PhoneCardWords.threadWorking).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
+                    ProgressView().controlSize(.mini)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.forward").font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
+                }
+                .frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(PhoneMessages.cardWorkingCueLabel())
+            .accessibilityIdentifier("working-cue")
+        } else if workingRoomFor == cardVersion && messages.isEmpty {
+            Color.clear.frame(height: 44).accessibilityHidden(true)
+        }
+    }
+
     var chosenID: PhoneJSON? { card.isPast && card.value["ending"]["how"].text != "closed" ? card.value["ending"]["actionId"] : nil }
 
     var foot: some View {
@@ -40,6 +65,10 @@ extension PhoneCardPane {
             if let line { Text(line).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-error") }
             // INF-2565: a pane built again while its back shows starts turned, and its latest line gives way as the field does.
             if !messages.isEmpty { latestLine.modifier(PhoneFaceOnly(angle: turnAngle)) }
+            else {
+                workingRow.modifier(PhoneFaceOnly(angle: turnAngle))
+                    .onChange(of: workingBeforeThread, initial: true) { _, shows in if shows { workingRoomFor = cardVersion } }
+            }
             // INF-3746: while a note is open the reply and the choices step aside for it; on an iPhone on its side the
             // editor takes their place in the foot.
             if pick != nil && shown && noteInFoot { noteEditor.modifier(PhoneFaceOnly(angle: turnAngle)) }

@@ -790,5 +790,6 @@
   "cardUseSavedResets": "自动使用已保存的重置",
   "cardWhyOnlyYou": "为什么只能由你完成：{reason}",
   "cardWordingAfter": "建议措辞",
-  "cardWordingBefore": "当前措辞"
+  "cardWordingBefore": "当前措辞",
+  "cardWorkingCueLabel": "船员正在处理，显示其对话"
 }

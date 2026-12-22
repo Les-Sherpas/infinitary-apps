@@ -928,5 +928,6 @@
   "cardUseSavedResets": "Używaj zapisanych resetów samodzielnie",
   "cardWhyOnlyYou": "Dlaczego tylko ty: {reason}",
   "cardWordingAfter": "Proponowane brzmienie",
-  "cardWordingBefore": "Obecne brzmienie"
+  "cardWordingBefore": "Obecne brzmienie",
+  "cardWorkingCueLabel": "Członek załogi pracuje, pokaż jego rozmowę"
 }

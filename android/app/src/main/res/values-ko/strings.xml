@@ -1463,6 +1463,7 @@
     <string name="cardWhyOnlyYou">선장님만 할 수 있는 이유: %1$s</string>
     <string name="cardWordingAfter">제안하는 문구</string>
     <string name="cardWordingBefore">현재 문구</string>
+    <string name="cardWorkingCueLabel">선원 작업 중, 선원의 대화 보기</string>
     <string name="closeYourFirstMate">일등항해사: “%1$s”</string>
     <string name="closedDropped">%1$s 중단됨</string>
     <string name="closedFinished">%1$s 끝남</string>

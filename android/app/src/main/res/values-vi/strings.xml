@@ -1463,6 +1463,7 @@
     <string name="cardWhyOnlyYou">Lý do chỉ bạn mới làm được: %1$s</string>
     <string name="cardWordingAfter">Cách viết đề xuất</string>
     <string name="cardWordingBefore">Cách viết hiện tại</string>
+    <string name="cardWorkingCueLabel">Thủy thủ đang làm việc, hiện cuộc trò chuyện</string>
     <string name="closeYourFirstMate">Thuyền phó của bạn: “%1$s”</string>
     <string name="closedDropped">%1$s đã bỏ qua</string>
     <string name="closedFinished">%1$s đã hoàn thành</string>

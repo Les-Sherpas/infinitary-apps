@@ -365,6 +365,18 @@ A new merge card the checks refuse while a captain reply waits on one of the tas
 An answer task's author then reports the approval with `needs_firstmate` (contract 4.73), which wakes the first mate to start the builder.
 While the first mate has not acted on that task since, the idle ladder raises the request again, with the card still up (`docs/report-sort.md`, "A request the first mate leaves unanswered is raised again").
 
+### Working before a thread
+
+A crewmate's card nobody wrote under has no thread, so no thread row and no latest line can say its crewmate works (INF-16612, the captain: "because I haven't replied to the card, so there's no thread where we show that spinner").
+While the turn of the crewmate that answers such a card starts or runs (`entryCrewmateWorking`'s fact, the one the list's dot reads), the card shows a working row where a folded thread's latest line sits: between the hairline and the reply field, or above the buttons on a card with no field, such as an ask to keep a secret (`WorkingBeforeThread`).
+It carries the list's still ember dot, `working`, and what the crewmate does in this turn: its Now line once it is no older than the running turn's start, the newest working span of the task's time read (`turnDoing`, `runningTurnStart` in `useReplyDoing.ts`), read live as the thread's working row reads it.
+The row is a button named "Crewmate working, show its conversation"; a click, Enter or Space opens the task's Crewmate tab in front of the card, which Hide returns to.
+It keeps the height it reached while the same card version shows at the same width, as the status line does (INF-7551), so the card's field and buttons do not move back up as each turn ends; a card with no field gives the room back.
+One owner places the sign for every card (`cardWorkingSign` in `entryWorking.ts`): the thread's own row while the thread is open, beside the card or in its place; the latest line while it is collapsed with a message; otherwise this row, and only on a card its crewmate answers.
+A first mate card with no thread shows none: the composer's mark says the first mate works (INF-9455, INF-6365); held cards, past cards and a task's checks or background jobs show none.
+`entryWorking.test.ts` checks every author, answerer, reply mark, activity, thread home, fold, message count and replyable state against that rule, and `tests/browser/card-working-before-thread.test.tsx` drives the row through a turn.
+The iPhone, iPad and Android apps draw the same row where their latest line sits while the card has no messages - `working`, the app's own spinner and a chevron - and a tap opens the task record's Crewmate tab; they show no Now line and keep the row's room while the same card version shows (`PhoneCard.workingBeforeThread` in both kits).
+
 ## The contract both agents read
 
 `CARD_REPLY` in `src/core/prompts/cardContract.ts` is ONE text, included exactly once by every persona beside `CARD_AUTHORING` (the captain's Q4 B: "this is not just crewmate - firstmate should largely share the same contract").

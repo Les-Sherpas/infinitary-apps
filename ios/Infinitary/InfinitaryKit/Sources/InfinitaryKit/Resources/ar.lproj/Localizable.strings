@@ -1229,6 +1229,7 @@
 "cardWhyOnlyYou" = "لماذا أنت وحدك: %1$@";
 "cardWordingAfter" = "الصياغة المقترحة";
 "cardWordingBefore" = "الصياغة الحالية";
+"cardWorkingCueLabel" = "فرد الطاقم يعمل، اعرض محادثته";
 "closeYourFirstMate" = "نائب القبطان: «%1$@»";
 "closedDropped" = "أُسقطت %1$@";
 "closedFinished" = "انتهت %1$@";

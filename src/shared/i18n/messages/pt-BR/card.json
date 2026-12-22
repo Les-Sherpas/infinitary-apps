@@ -882,5 +882,6 @@
   "cardUseSavedResets": "Usar redefinições salvas por conta própria",
   "cardWhyOnlyYou": "Por que só você: {reason}",
   "cardWordingAfter": "Redação proposta",
-  "cardWordingBefore": "Redação atual"
+  "cardWordingBefore": "Redação atual",
+  "cardWorkingCueLabel": "Tripulante trabalhando, mostrar a conversa dele"
 }

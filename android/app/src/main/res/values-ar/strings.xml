@@ -1848,6 +1848,7 @@
     <string name="cardWhyOnlyYou">لماذا أنت وحدك: %1$s</string>
     <string name="cardWordingAfter">الصياغة المقترحة</string>
     <string name="cardWordingBefore">الصياغة الحالية</string>
+    <string name="cardWorkingCueLabel">فرد الطاقم يعمل، اعرض محادثته</string>
     <string name="closeYourFirstMate">نائب القبطان: «%1$s»</string>
     <string name="closedDropped">أُسقطت %1$s</string>
     <string name="closedFinished">انتهت %1$s</string>

@@ -1229,6 +1229,7 @@
 "cardWhyOnlyYou" = "Pourquoi vous seul : %1$@";
 "cardWordingAfter" = "Formulation proposée";
 "cardWordingBefore" = "Formulation actuelle";
+"cardWorkingCueLabel" = "Équipier au travail, afficher sa conversation";
 "closeYourFirstMate" = "Votre second : « %1$@ »";
 "closedDropped" = "%1$@ écartée";
 "closedFinished" = "%1$@ terminée";
