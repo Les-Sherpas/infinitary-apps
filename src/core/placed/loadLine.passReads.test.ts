@@ -61,7 +61,11 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  ${residentKib} ${STARTED}
 `;
 }
 
-type Reads = { priority: Map<string, number>; overridden: Map<string, number>; moving: Map<string, number> };
+type Reads = {
+  priority: Map<string, number>;
+  overridden: Map<string, number>;
+  moving: Map<string, number>;
+};
 const count = (reads: Map<string, number>, taskId: string) =>
   reads.set(taskId, (reads.get(taskId) ?? 0) + 1);
 const most = (reads: Reads) => ({
