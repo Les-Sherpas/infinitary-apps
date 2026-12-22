@@ -41,12 +41,14 @@ export const CARD_READINGS = {
     "The sentences are short and each says one thing.",
     "At least one sentence is long, packed with several facts, or hard to follow.",
   ),
+  // i18n-exempt: served to a model and to the card's author, never shown to a person
   oriented: reading(
     "cr2-oriented",
     "Would a person who has forgotten this work learn from the card's opening which request or finding it is about, and where that work stands now, before its answer?",
     "The opening names the request or finding in the person's terms and says where the work stands.",
     "The opening starts with a result or detail, and the person has to read on, or remember, to learn what it is about or where it stands.",
   ),
+  // i18n-exempt: served to a model and to the card's author, never shown to a person
   "next-step": reading(
     "cr2-next-step",
     "Does the card say what happens next and who does it, and, when the person has a choice to make, does each choice say what follows from it?",

@@ -206,7 +206,7 @@ export const cardOrientHost: typeof approvalHost = async (test, dir, model, prot
   const seat = rewrittenSeat((text) => armText(arm, text), {
     ...host,
     spec: { ...host.spec, tools: [...host.spec.tools, ...tools] },
-    effect: (name: string, args: Record<string, unknown>, output: string) =>
+    effect: (name, args, output) =>
       name === write.name ? "success" : host.effect(name, args, output),
     state: () => ({ ...host.state(), writes: [...writes] }),
   });

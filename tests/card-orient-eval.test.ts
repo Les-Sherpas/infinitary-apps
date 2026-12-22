@@ -64,7 +64,7 @@ describe("the card orientation evaluation", () => {
         new AbortController().signal,
       );
       expect(answer?.text).toBe(WRITE_ASKS);
-      expect((host.state() as { writes: unknown[] }).writes).toEqual([
+      expect((host.state() as unknown as { writes: unknown[] }).writes).toEqual([
         {
           method: "POST",
           path: "/repos/harbor/tide/issues/31/comments",
