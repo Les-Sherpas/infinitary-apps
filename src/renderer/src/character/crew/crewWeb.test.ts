@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import staged from "../../../../../tests/fixtures/crew-orbits/massive-fleet-settings.json";
 import { ComputerOrbits, HOME_COMPUTER } from "./computers";
+import type { CrewColors } from "./crewmate";
 import {
   CrewWeb,
   projectOrder,
@@ -9,6 +10,7 @@ import {
   webLinks,
   webPlaces,
 } from "./crewWeb";
+import { drawWebCrewmate } from "./crewWebPaint";
 import { crewHit } from "./hover";
 import { CrewOrbit, DEFAULT_ORBIT, type OrbitFrame } from "./orbit";
 import { MASSIVE_FLEET } from "./orbitalPlanes";
@@ -380,5 +382,46 @@ describe("the web's switch", () => {
     expect(web.blend).toBe(1);
     web.step(fleet.threshold, fleet.threshold, null, 10, true);
     expect(web.blend).toBe(0);
+  });
+});
+
+/** A 2D context that counts the tapered rays a frame paints (each is one linear gradient) and draws nothing. */
+function rayCounter() {
+  let rays = 0;
+  const gradient = { addColorStop: () => {} };
+  const ctx = new Proxy({} as Record<string | symbol, unknown>, {
+    get(target, key) {
+      if (key in target) return target[key];
+      if (key === "createLinearGradient")
+        return () => {
+          rays++;
+          return gradient;
+        };
+      if (key === "createRadialGradient") return () => gradient;
+      return () => {};
+    },
+    set(target, key, value) {
+      target[key] = value;
+      return true;
+    },
+  });
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, rays: () => rays };
+}
+
+// INF-16390's plan keeps fixed stars as they are inside the web: a pinned
+// crewmate keeps its solid and its glint's four rays at its sky place.
+describe("a fixed star in the web", () => {
+  it("keeps its glint's four rays past the threshold", () => {
+    const m = adaptive();
+    seed(m, fleet.threshold + 1);
+    m.setPinned(["c5"]);
+    const frame = m.update(16, true);
+    expect(frame.web?.blend).toBe(1);
+    const star = frame.crew.find((c) => c.id === "c5");
+    expect(star?.star).toBe(1);
+    const colors: CrewColors = { accent: [127, 220, 255], hot: [255, 162, 87], boost: 1 };
+    const starCtx = rayCounter();
+    if (star) drawWebCrewmate(starCtx.ctx, star, 0, 0, colors, 16, false);
+    expect(starCtx.rays()).toBe(4);
   });
 });

@@ -240,6 +240,8 @@ object PhoneCrewWeb {
         private var targets: Map<String, Place> = emptyMap()
         private var edges: List<Edge> = emptyList()
         private var layoutKey = ""
+        /** The members as the last frame listed them: an unchanged roster skips building and sorting the layout key. */
+        private var lastMembers: List<Member> = emptyList()
         /** The light a link's wire-up leaves on its ends, easing out. */
         private val flashes = HashMap<String, Double>()
         /** Each linked member's neighbours along links drawn this frame, for a request's pulses. */
@@ -269,13 +271,21 @@ object PhoneCrewWeb {
                 step(count, landed, newest, clock, settled)
                 if (!on && blend <= 0) {
                     if (live.isNotEmpty() || edges.isNotEmpty()) {
-                        live.clear(); targets = emptyMap(); edges = emptyList(); layoutKey = ""; flashes.clear(); neighbours.clear()
+                        live.clear(); targets = emptyMap(); edges = emptyList(); layoutKey = ""; lastMembers = emptyList(); flashes.clear(); neighbours.clear()
                     }
                     return
                 }
-                val key = members.map { "${it.key}\t${it.project}\t${if (it.linked) 1 else 0}" }.sorted().joinToString("\n")
-                if (key != layoutKey) {
-                    layoutKey = key; targets = PhoneCrewWeb.places(members); edges = PhoneCrewWeb.links(members, targets)
+                val same = members.size == lastMembers.size && members.indices.all {
+                    val a = members[it]; val b = lastMembers[it]
+                    a.key == b.key && a.project == b.project && a.linked == b.linked
+                }
+                if (!same) {
+                    lastMembers = members.toList()
+                    // The layout follows who is in which project, never the order they are listed in.
+                    val key = members.map { "${it.key}\t${it.project}\t${if (it.linked) 1 else 0}" }.sorted().joinToString("\n")
+                    if (key != layoutKey) {
+                        layoutKey = key; targets = PhoneCrewWeb.places(members); edges = PhoneCrewWeb.links(members, targets)
+                    }
                 }
                 val ease = if (settled) 1.0 else 1 - StrictMath.exp(-dt / (tuning.web.settleMs / 1000))
                 val present = HashSet<String>()
@@ -363,8 +373,11 @@ object PhoneCrewWeb {
             val arriving = on && progress < 1
             val comeIn = smooth(0.8, 1.0, blend)
             val out = ArrayList<LinkFrame>()
+            // Each light is projected once a frame, however many links it ends.
+            val projected = HashMap<String, Point3?>()
+            fun at(key: String): Point3? = if (projected.containsKey(key)) projected[key] else scene(key).also { projected[key] = it }
             for (edge in edges) {
-                val a = scene(edge.a) ?: continue; val b = scene(edge.b) ?: continue
+                val a = at(edge.a) ?: continue; val b = at(edge.b) ?: continue
                 val reach = if (edge.bridge) l.reachPx * l.bridgeReach else l.reachPx
                 val stretch = 1 - smooth(reach * l.fadeFrom, reach * l.fadeTo, hypot(a.x - b.x, a.y - b.y, a.z - b.z))
                 if (stretch <= 0.01) continue

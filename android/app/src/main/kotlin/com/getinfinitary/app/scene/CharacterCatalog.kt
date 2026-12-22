@@ -67,8 +67,7 @@ class CharacterCatalog private constructor(json: JsonElement) {
         class Nodes(json: JsonElement) {
             val workingCorePx = json.d("workingCorePx"); val captainCorePx = json.d("captainCorePx"); val idleCorePx = json.d("idleCorePx")
             val workingGlowPx = json.d("workingGlowPx"); val captainGlowPx = json.d("captainGlowPx"); val idleGlowPx = json.d("idleGlowPx")
-            val glow = json.d("glow"); val captainRingPx = json.d("captainRingPx"); val captainBreathMs = json.d("captainBreathMs")
-            val captainLo = json.d("captainLo"); val captainHi = json.d("captainHi"); val waitRingPx = json.d("waitRingPx")
+            val glow = json.d("glow"); val captainRingPx = json.d("captainRingPx"); val waitRingPx = json.d("waitRingPx")
             val solidUnderPointerPx = json.d("solidUnderPointerPx"); val hitPx = json.d("hitPx")
         }
         class Links(json: JsonElement) {

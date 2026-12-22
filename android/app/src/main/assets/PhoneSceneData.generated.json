@@ -12488,9 +12488,6 @@
       "idleGlowPx": 7.5,
       "glow": 1,
       "captainRingPx": 6.5,
-      "captainBreathMs": 3200,
-      "captainLo": 0.25,
-      "captainHi": 0.85,
       "waitRingPx": 2.7,
       "solidUnderPointerPx": 25,
       "hitPx": 12

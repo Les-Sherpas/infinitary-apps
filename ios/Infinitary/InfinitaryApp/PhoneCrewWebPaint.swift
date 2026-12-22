@@ -106,9 +106,18 @@ extension PhoneCrewPainter {
     static func webGlyph(_ glyph: PhoneSceneMotion.Glyph, now: Double, still: Bool, inspected: Bool, in context: inout ScenePen,
                          palette: CharacterPainter.Palette) {
         let n = PhoneCrewWeb.tuning.nodes, web = glyph.web, at = glyph.point, light = lightStage(palette)
+        // A fixed star keeps its solid and glint at its sky place, as in the galaxy (INF-16390's plan keeps fixed stars as they are).
+        if glyph.star > 0.5 {
+            var plain = glyph
+            plain.web = 0
+            draw(plain, now: now, still: still, in: &context, palette: palette)
+            return
+        }
         if inspected && web > 0.5 && glyph.unfold > 0.5 {
-            context.fill(circle(at, glyph.size * 0.62), with: .color(palette.bg.color(0.55)))
-            draw(glyph, now: now, still: still, in: &context, palette: palette)
+            var opened = glyph
+            opened.px *= n.solidUnderPointerPx / CharacterCatalog.shared.ring["glyphPx"]!
+            context.fill(circle(at, opened.size * 0.62), with: .color(palette.bg.color(0.55)))
+            draw(opened, now: now, still: still, in: &context, palette: palette)
             return
         }
         // The solid folds into the light over the first half of the moment.
@@ -131,7 +140,8 @@ extension PhoneCrewPainter {
         if wait > 0.5 {
             let ring = glyph.job > 0.5 ? palette.hot : palette.acc
             glow(ring, at: at, radius: 7 * k, alpha: 0.5 * shown, in: &pen)
-            let start = still ? 0 : now * CharacterCatalog.shared.wait["arcRate"]!
+            // The hollow ring turns from the crewmate's own phase, as on the desktop and Android; a still frame holds it.
+            let start = still ? 0 : now * CharacterCatalog.shared.wait["arcRate"]! + PhoneCrewWeb.unit(PhoneCrewWeb.seedOf(glyph.task.id), 0) * 2 * .pi
             var arc = Path()
             arc.addArc(center: at, radius: n.waitRingPx * k, startAngle: .radians(start), endAngle: .radians(start + 2 * .pi * 0.78), clockwise: false)
             pen.stroke(arc, with: .color(ring.color(min(1, 0.85 * shown * palette.boost))), lineWidth: max(0.8, 1.1 * k))
@@ -145,8 +155,9 @@ extension PhoneCrewPainter {
             pen.fill(circle(at, max(0.7, coreR * k)), with: .color(core.color(min(1, (0.8 + 0.15 * max(work, captain)) * shown * (light ? 1.2 : 1)))))
         }
         if captain > 0.01 {
-            let breath = still ? 0.5 : 0.5 - 0.5 * cos(2 * .pi * (now - glyph.captainSince) / (n.captainBreathMs / 1000))
-            let alpha = n.captainLo + (n.captainHi - n.captainLo) * breath
+            let beacon = CharacterCatalog.shared.captain
+            let breath = still ? 0.5 : 0.5 - 0.5 * cos(2 * .pi * (now - glyph.captainSince) / (beacon["breathMs"]! / 1000))
+            let alpha = beacon["lo"]! + (beacon["hi"]! - beacon["lo"]!) * breath
             pen.stroke(circle(at, n.captainRingPx * k * (1 + 0.06 * (breath - 0.5))),
                        with: .color(palette.acc.color(min(1, alpha * captain * shown * palette.boost))), lineWidth: max(0.8, 1.1 * k))
         }

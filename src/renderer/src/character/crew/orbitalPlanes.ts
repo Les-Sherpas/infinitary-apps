@@ -219,11 +219,8 @@ export const MASSIVE_FLEET = {
     idleGlowPx: 7.5,
     /** How bright the glows are, 1 the staged light. */
     glow: 1,
-    /** Waiting on you: a ring this far out, breathing between `lo` and `hi` over `breathMs`. */
+    /** Waiting on you: a ring this far out, breathing as the beacon does (CAPTAIN_LIGHT, CAPTAIN_BREATH_MS). */
     captainRingPx: 6.5,
-    captainBreathMs: 3200,
-    captainLo: 0.25,
-    captainHi: 0.85,
     /** A background wait: a turning hollow ring this far out. */
     waitRingPx: 2.7,
     /** The model's solid under the pointer, px, and how near a light the pointer must come. */

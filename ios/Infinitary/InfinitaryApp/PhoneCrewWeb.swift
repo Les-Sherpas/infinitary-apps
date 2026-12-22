@@ -232,6 +232,8 @@ enum PhoneCrewWeb {
         /// Every link the web keeps now.
         private(set) var edges: [Edge] = []
         private var layoutKey = ""
+        /// The members as the last frame listed them: an unchanged roster skips building and sorting the layout key.
+        private var lastMembers: [Member] = []
         private var flashes: [String: Double] = [:]
         private var neighbours: [String: [String]] = [:]
 
@@ -244,15 +246,22 @@ enum PhoneCrewWeb {
             change.step(count: count, landed: landed, newest: newest, now: now, settled: settled, reachable: reachable)
             guard change.on || change.blend > 0 else {
                 if !live.isEmpty || !edges.isEmpty {
-                    live = [:]; targets = [:]; edges = []; layoutKey = ""; flashes = [:]; neighbours = [:]
+                    live = [:]; targets = [:]; edges = []; layoutKey = ""; lastMembers = []; flashes = [:]; neighbours = [:]
                 }
                 return
             }
-            let key = members.map { "\($0.key)\t\($0.project)\t\($0.linked ? 1 : 0)" }.sorted().joined(separator: "\n")
-            if key != layoutKey {
-                layoutKey = key
-                targets = PhoneCrewWeb.places(members)
-                edges = PhoneCrewWeb.links(members, places: targets)
+            let same = members.count == lastMembers.count && zip(members, lastMembers).allSatisfy {
+                $0.key == $1.key && $0.project == $1.project && $0.linked == $1.linked
+            }
+            if !same {
+                lastMembers = members
+                // The layout follows who is in which project, never the order they are listed in.
+                let key = members.map { "\($0.key)\t\($0.project)\t\($0.linked ? 1 : 0)" }.sorted().joined(separator: "\n")
+                if key != layoutKey {
+                    layoutKey = key
+                    targets = PhoneCrewWeb.places(members)
+                    edges = PhoneCrewWeb.links(members, places: targets)
+                }
             }
             let ease = settled ? 1 : 1 - exp(-dt / (PhoneCrewWeb.tuning.web.settleMs / 1000))
             var present = Set<String>()
@@ -317,8 +326,16 @@ enum PhoneCrewWeb {
             let arriving = change.on && change.progress < 1
             let comeIn = PhoneCrewWeb.smooth(0.8, 1, blend)
             var out: [Link] = []
+            // Each light is projected once a frame, however many links it ends.
+            var projected: [String: (x: Double, y: Double, z: Double)?] = [:]
+            func at(_ key: String) -> (x: Double, y: Double, z: Double)? {
+                if let found = projected[key] { return found }
+                let point = scene(key)
+                projected[key] = .some(point)
+                return point
+            }
             for edge in edges {
-                guard let a = scene(edge.a), let b = scene(edge.b) else { continue }
+                guard let a = at(edge.a), let b = at(edge.b) else { continue }
                 let reach = edge.kind == .bridge ? l.reachPx * l.bridgeReach : l.reachPx
                 let dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z
                 let stretch = 1 - PhoneCrewWeb.smooth(reach * l.fadeFrom, reach * l.fadeTo, (dx * dx + dy * dy + dz * dz).squareRoot())

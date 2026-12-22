@@ -1,5 +1,6 @@
 import { clamp01, TAU } from "../face";
 import {
+  CAPTAIN_LIGHT,
   type CrewColors,
   crewmateLight,
   drawCrewmate,
@@ -35,9 +36,16 @@ function lightStage(colors: CrewColors): boolean {
 
 const sprites = new Map<string, HTMLCanvasElement>();
 
-/** A soft round glow in `color`, drawn once and kept: a web's hundreds of glows are copies of it. */
-function glowSprite(color: Rgb): HTMLCanvasElement {
-  const key = color.map(Math.round).join(",");
+/**
+ * A soft round glow in `color`, drawn once and kept: a web's hundreds of glows
+ * are copies of it. The color rounds to steps of 8 per channel, so a light
+ * easing between idle and working reuses a few sprites instead of drawing a
+ * new gradient each frame.
+ */
+function glowSprite(exact: Rgb): HTMLCanvasElement {
+  const step = (c: number) => Math.min(255, Math.round(c / 8) * 8);
+  const color: Rgb = [step(exact[0]), step(exact[1]), step(exact[2])];
+  const key = color.join(",");
   const found = sprites.get(key);
   if (found) return found;
   const canvas = document.createElement("canvas");
@@ -51,8 +59,8 @@ function glowSprite(color: Rgb): HTMLCanvasElement {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 64, 64);
   }
-  // Theme changes bring new colors; a handful of glows is all a stage needs.
-  if (sprites.size > 24) sprites.clear();
+  // Theme changes bring new colors; the steps between a theme's few hues fit well inside the cap.
+  if (sprites.size > 96) sprites.clear();
   sprites.set(key, canvas);
   return canvas;
 }
@@ -249,12 +257,25 @@ export function drawWebCrewmate(
   const px = cx + f.x;
   const py = cy + f.y;
   const light = lightStage(colors);
+  // A fixed star keeps its solid and glint at its sky place, as in the galaxy
+  // (INF-16390's plan keeps fixed stars as they are).
+  if ((f.star ?? 0) > 0.5) {
+    drawCrewmate(ctx, { ...f, web: undefined }, cx, cy, colors, now);
+    return;
+  }
   if (inspected && web > 0.5 && f.unfold > 0.5) {
     ctx.fillStyle = rgba(colors.bg ?? [5, 7, 13], 0.55);
     ctx.beginPath();
     ctx.arc(px, py, f.size * 0.62, 0, TAU);
     ctx.fill();
-    drawCrewmate(ctx, { ...f, web: undefined }, cx, cy, colors, now);
+    drawCrewmate(
+      ctx,
+      { ...f, web: undefined, size: f.size * (n.solidUnderPointerPx / PLANES_GLYPH_PX) },
+      cx,
+      cy,
+      colors,
+      now,
+    );
     return;
   }
   // The solid folds into the light over the first half of the moment.
@@ -308,7 +329,7 @@ export function drawWebCrewmate(
   }
   if (captain > 0.01) {
     const breath = f.captainBreath ?? 0.5;
-    const alpha = n.captainLo + (n.captainHi - n.captainLo) * breath;
+    const alpha = CAPTAIN_LIGHT.lo + (CAPTAIN_LIGHT.hi - CAPTAIN_LIGHT.lo) * breath;
     ctx.strokeStyle = rgba(colors.accent, alpha * captain * shown * colors.boost);
     ctx.lineWidth = Math.max(0.8, 1.1 * k);
     ctx.beginPath();

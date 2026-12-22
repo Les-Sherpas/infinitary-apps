@@ -231,6 +231,18 @@ export type WebTick = {
 
 type Live = { place: WebPlace; seed: number; working: boolean; mark: boolean };
 
+/** Whether two member lists name the same crew, projects and linked flags in the same order. */
+function sameLayout(a: readonly WebMember[], b: readonly WebMember[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (!x || !y || x.key !== y.key || x.project !== y.project || x.linked !== y.linked)
+      return false;
+  }
+  return true;
+}
+
 export class CrewWeb {
   /** How far the formation has come into the web, 0..1. */
   blend = 0;
@@ -248,6 +260,8 @@ export class CrewWeb {
   private targets = new Map<string, WebPlace>();
   private edges: WebEdge[] = [];
   private layoutKey = "";
+  /** The members as the last frame listed them: an unchanged roster skips building and sorting the layout key. */
+  private lastMembers: readonly WebMember[] = [];
   /** The light a link's wire-up leaves on its ends, easing out. */
   private flashes = new Map<string, number>();
   /** Each linked member's neighbours along links drawn this frame, for a request's pulses. */
@@ -277,19 +291,24 @@ export class CrewWeb {
         this.targets.clear();
         this.edges = [];
         this.layoutKey = "";
+        this.lastMembers = [];
         this.flashes.clear();
         this.neighbours.clear();
       }
       return;
     }
-    const key = members
-      .map((m) => `${m.key}\t${m.project}\t${m.linked ? 1 : 0}`)
-      .sort()
-      .join("\n");
-    if (key !== this.layoutKey) {
-      this.layoutKey = key;
-      this.targets = webPlaces(members);
-      this.edges = webLinks(members, this.targets);
+    if (!sameLayout(members, this.lastMembers)) {
+      this.lastMembers = members.map((m) => ({ ...m }));
+      // The layout follows who is in which project, never the order they are listed in.
+      const key = members
+        .map((m) => `${m.key}\t${m.project}\t${m.linked ? 1 : 0}`)
+        .sort()
+        .join("\n");
+      if (key !== this.layoutKey) {
+        this.layoutKey = key;
+        this.targets = webPlaces(members);
+        this.edges = webLinks(members, this.targets);
+      }
     }
     const ease = tick.settled ? 1 : 1 - Math.exp(-tick.dt / (MASSIVE_FLEET.web.settleMs / 1000));
     for (const m of members) {
@@ -439,9 +458,19 @@ export class CrewWeb {
     const arriving = this.on && this.progress < 1;
     const comeIn = smooth(0.8, 1, this.blend);
     const out: WebLinkFrame[] = [];
+    // Each light is projected once a frame, however many links it ends.
+    const projected = new Map<string, ScenePoint | null>();
+    const at = (key: string) => {
+      let p = projected.get(key);
+      if (p === undefined) {
+        p = this.scene(key);
+        projected.set(key, p);
+      }
+      return p;
+    };
     for (const edge of this.edges) {
-      const a = this.scene(edge.a);
-      const b = this.scene(edge.b);
+      const a = at(edge.a);
+      const b = at(edge.b);
       if (!a || !b) continue;
       const reach = edge.kind === "bridge" ? l.reachPx * l.bridgeReach : l.reachPx;
       const stretch =

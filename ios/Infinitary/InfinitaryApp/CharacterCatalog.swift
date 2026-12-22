@@ -78,7 +78,7 @@ struct CharacterCatalog: Decodable, Sendable {
         }
         struct Nodes: Decodable, Sendable {
             let workingCorePx, captainCorePx, idleCorePx, workingGlowPx, captainGlowPx, idleGlowPx, glow: Double
-            let captainRingPx, captainBreathMs, captainLo, captainHi, waitRingPx, solidUnderPointerPx, hitPx: Double
+            let captainRingPx, waitRingPx, solidUnderPointerPx, hitPx: Double
         }
         struct Links: Decodable, Sendable {
             let reachPx: Double; let perCrewmate: Int; let betweenProjects: Bool; let bridges: Int
