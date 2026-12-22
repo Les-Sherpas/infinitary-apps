@@ -605,8 +605,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:folder:set": (path) => services.repos.setProjectsFolder(path),
 
-    "inf:computers:resources": (demand) =>
-      demand === RESOURCE_TASK_USE_DEMAND
+    "inf:computers:resources": (...demand) =>
+      demand[0] === RESOURCE_TASK_USE_DEMAND
         ? services.computerResourceFeed.readForUse()
         : services.computerResourceFeed.read(),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
