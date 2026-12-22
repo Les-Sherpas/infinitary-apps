@@ -115,7 +115,7 @@ describe("main-thread file and utility waits", () => {
   });
 
   it("accepts only exact file counts that do not grow against the base", () => {
-    const entries = (count: number) => (count ? { [path]: count } : {});
+    const entries = (count: number): Record<string, number> => (count ? { [path]: count } : {});
     for (const before of [0, 1, 2])
       for (const listed of [0, 1, 2])
         for (const actual of [0, 1, 2]) {
