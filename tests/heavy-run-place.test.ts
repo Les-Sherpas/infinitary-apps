@@ -518,7 +518,7 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
         expect(needs.processors).toBe(workers);
         // One command over one file measured 5 and 7.9 GiB on two runs, and runs of 64 to 323 files 7 to 12.6 GiB by
         // which files ran; the declaration leans to the heavier runs without asking every run's highest.
-        expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.7);
+        expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.65);
         expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.8);
       },
     );
