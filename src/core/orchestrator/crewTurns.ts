@@ -14,6 +14,7 @@ import {
   turnRefusalWords,
 } from "@shared/plainProblem";
 import { isPlanCritique } from "@shared/planCritique";
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { HandoverFile } from "@shared/work";
 import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
@@ -1114,7 +1115,7 @@ export class CrewTurns {
     // A lost connection is told once per computer (docs/inbox.md, "A
     // computer that cannot reach the provider"), and so is its end: the
     // first turn there that goes through.
-    const machine = this.core.facts.machineOf(task.id);
+    const machine = this.computerOfTask(task.id);
     const outages = this.core.ladder.computerOutages;
     const answeredThere = !providerError && !paused && !cut;
     const connectionBack = answeredThere ? outages.answered(machine, task.id) : undefined;
@@ -1128,11 +1129,10 @@ export class CrewTurns {
       isConnectionFailure(providerError)
         ? outages.failed(machine, task.id, retrying)
         : undefined;
-    const computer =
-      machine !== LOCAL_MACHINE_ID ? this.core.moves.computerName(machine) : undefined;
+    const computer = this.core.moves.computerName(machine);
     const sameComputer: SameComputer | undefined = computerOutage?.first
       ? {
-          ...(computer ? { computer } : {}),
+          computer,
           tasks: this.openTasksOn(machine).filter((other) => other.id !== task.id),
         }
       : undefined;
@@ -1610,13 +1610,17 @@ export class CrewTurns {
     else if (!task.turn.busy && !task.turn.closing) void this.runTurn(task, CONTEXT_CONTINUE_TEXT);
   }
 
+  /** The computer a task runs on, as the task record names it. */
+  private computerOfTask(taskId: string): string {
+    const record = this.core.options.tasks.get(taskId);
+    return record ? this.core.moves.computerOf(record) : RUNS_ON_THIS_MAC;
+  }
+
   /** The open work tasks on one computer, oldest first. */
-  private openTasksOn(machine: string): { id: string; title: string }[] {
+  private openTasksOn(computer: string): { id: string; title: string }[] {
     return this.core.options.tasks
       .listActive()
-      .filter(
-        (record) => record.kind === "work" && this.core.facts.machineOf(record.id) === machine,
-      )
+      .filter((record) => record.kind === "work" && this.core.moves.computerOf(record) === computer)
       .map((record) => ({ id: record.id, title: record.title }));
   }
 
