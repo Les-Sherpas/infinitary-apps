@@ -313,7 +313,7 @@ export function startHomeCrew({
       words: (record) =>
         captainWords(
           record,
-          crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
+          crewRecords.crewTranscripts.captainSent(record, tasks.timeline(record.id), false),
         ),
       directions: (repo) => knowledge.directions.applying(repo),
       onUnreadable: (direction) =>
