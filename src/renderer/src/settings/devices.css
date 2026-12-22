@@ -868,3 +868,40 @@ select.fm-runs-on {
   font-size: var(--text-sm);
   color: var(--danger);
 }
+
+/*
+ * The Browsers section (docs/browser-door.md). Its Tailscale line follows a
+ * link line in the pairing panel or the last row in the list, so it keeps its
+ * own space above instead of the -6px a panel's first line takes under its label.
+ */
+.fm-devices-none {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-browser-tailscale {
+  margin-top: 12px;
+}
+
+.fm-browser-tailscale .fm-devices-panel-say,
+.fm-browser-tailscale.fm-devices-panel-say {
+  margin: 0 0 8px;
+}
+
+.fm-browser-tailscale .fm-devices-panel-say[data-tone="warn"] {
+  color: var(--warn);
+}
+
+.fm-browser-tailscale .fm-devices-panel-foot {
+  margin-top: 0;
+}
+
+.fm-devices-panel-line + .fm-devices-panel-say {
+  margin-top: 12px;
+}
+
+.fm-devices-box > .fm-browser-tailscale {
+  margin: 0;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line-1);
+}

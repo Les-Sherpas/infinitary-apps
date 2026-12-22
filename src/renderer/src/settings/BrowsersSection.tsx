@@ -150,7 +150,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
           )}
           <div className="fm-devices-box" data-browsers-list="">
             {view.browsers.length === 0 && (
-              <div className="fm-devices-say" data-browsers-none="">
+              <div className="fm-devices-row fm-devices-none" data-browsers-none="">
                 {m.devicesBrowsersNone()}
               </div>
             )}
@@ -180,27 +180,27 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
             {!invite && view.tailscale.state !== "ready" && view.browsers.length > 0 && (
               <TailscaleLine tailscale={view.tailscale} onCertificate={certificate} />
             )}
-          </div>
-          <div className="fm-devices-foot">
-            <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
-            <button
-              type="button"
-              className="fm-connect-chip"
-              data-device-add="browser"
-              aria-expanded={invite !== null}
-              disabled={busy || invite !== null}
-              onClick={() => void make()}
-            >
-              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-                <path
-                  d="M6 2v8M2 6h8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>{m.devicesBrowserAdd()}</span>
-            </button>
+            <div className="fm-devices-foot">
+              <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
+              <button
+                type="button"
+                className="fm-connect-chip"
+                data-device-add="browser"
+                aria-expanded={invite !== null}
+                disabled={busy || invite !== null}
+                onClick={() => void make()}
+              >
+                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path
+                    d="M6 2v8M2 6h8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>{m.devicesBrowserAdd()}</span>
+              </button>
+            </div>
           </div>
         </>
       )}
@@ -254,13 +254,13 @@ function TailscaleLine({
       return null;
     case "none":
       return (
-        <div className="fm-devices-panel-say" data-browser-tailscale="none">
+        <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-tailscale="none">
           {m.devicesBrowserTailscaleNone()}
         </div>
       );
     case "no-certificates":
       return (
-        <div data-browser-tailscale="no-certificates">
+        <div className="fm-browser-tailscale" data-browser-tailscale="no-certificates">
           <div className="fm-devices-panel-say">{m.devicesBrowserTailscaleNoCertificates()}</div>
           <div className="fm-devices-panel-foot">
             <Button
@@ -275,7 +275,7 @@ function TailscaleLine({
       );
     case "ask":
       return (
-        <div data-browser-tailscale="ask">
+        <div className="fm-browser-tailscale" data-browser-tailscale="ask">
           <div className="fm-devices-panel-say">
             {m.devicesBrowserTailscaleAsk({ name: tailscale.name })}
           </div>
@@ -291,13 +291,17 @@ function TailscaleLine({
       );
     case "fetching":
       return (
-        <div className="fm-devices-panel-say" role="status" data-browser-tailscale="fetching">
+        <div
+          className="fm-browser-tailscale fm-devices-panel-say"
+          role="status"
+          data-browser-tailscale="fetching"
+        >
           {m.devicesBrowserTailscaleFetching({ name: tailscale.name })}
         </div>
       );
     case "failed":
       return (
-        <div data-browser-tailscale="failed">
+        <div className="fm-browser-tailscale" data-browser-tailscale="failed">
           <div className="fm-devices-panel-say" data-tone="warn">
             {m.devicesBrowserTailscaleFailed({ name: tailscale.name })}
           </div>
@@ -310,7 +314,7 @@ function TailscaleLine({
       );
     case "off":
       return (
-        <div className="fm-devices-panel-say" data-browser-tailscale="off">
+        <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-tailscale="off">
           {m.devicesBrowserTailscaleOff()}
         </div>
       );
