@@ -131,7 +131,12 @@ describe("a new body a first mate sends a step's card", () => {
           title: "Publish the 2.4.1 release on GitHub",
           body: "<p>Open the 2.4.1 draft release and press Publish release.</p>",
           ...(withActions
-            ? { actions: [{ id: "published", label: "I published it", default: true }] }
+            ? {
+                actions: [
+                  { id: "published", label: "I published it", default: true },
+                  { id: "later", label: "Not now" },
+                ],
+              }
             : {}),
           ...(answer.reply ? { reply: answer.reply } : {}),
           ...(answer.names ? { answers_message: asked } : {}),
