@@ -56,8 +56,8 @@ export type BrowserRevocation = { device: string; token: string; pageUnknown?: t
 const COUNTED_FILES = ["state.json", "calls.jsonl", "begun.jsonl"] as const;
 
 export class PlacedLedger {
-  /** `calls.jsonl` by call id, read once at first use. */
-  private calls: Map<string, CallLine> | undefined;
+  /** `calls.jsonl` by call id, read once at first use; an answer whose sync is not done yet holds its place as `undefined`. */
+  private calls: Map<string, CallLine | undefined> | undefined;
   /** `begun.jsonl`, read once at the first change. */
   private begun: Set<string> | undefined;
   private readonly callLog: AppendLog;
@@ -217,14 +217,24 @@ export class PlacedLedger {
 
   /** Every answer kept, in the order they were first kept. */
   lines(): CallLine[] {
-    return [...this.read().values()];
+    return [...this.read().values()].filter((line): line is CallLine => line !== undefined);
   }
 
-  /** Kept before it is returned, so a callback asked again is answered from here. */
-  keep(line: CallLine): void {
+  /**
+   * Kept before it is returned, so a callback asked again is answered from
+   * here: written before this returns, and answered from here once the
+   * promise resolves, when it is synced. A read or write that fails throws
+   * here; a sync that fails rejects.
+   */
+  keep(line: CallLine): Promise<void> {
     const calls = this.read();
-    this.callLog.append([line]);
-    calls.set(line.callId, line);
+    const synced = this.callLog.appendThenSync([line]);
+    // A later answer's sync can finish first: this one takes its place in
+    // keep order now, as its line does in the file, and is answered once synced.
+    if (!calls.has(line.callId)) calls.set(line.callId, undefined);
+    return synced.then(() => {
+      calls.set(line.callId, line);
+    });
   }
 
   /** `calls.jsonl` was rewritten in place: it is read again at its next use. */
@@ -261,9 +271,9 @@ export class PlacedLedger {
     return this.begun;
   }
 
-  private read(): Map<string, CallLine> {
+  private read(): Map<string, CallLine | undefined> {
     if (this.calls) return this.calls;
-    const calls = new Map<string, CallLine>();
+    const calls = new Map<string, CallLine | undefined>();
     for (const call of this.callLog.read((value) => {
       const parsed = callLineSchema.safeParse(value);
       return parsed.success ? (parsed.data as CallLine) : undefined;
