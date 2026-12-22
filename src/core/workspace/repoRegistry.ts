@@ -7,21 +7,18 @@ import {
   mkdirSync,
   readlinkSync,
   realpathSync,
-  rmSync,
   statSync,
   symlinkSync,
   unlinkSync,
 } from "node:fs";
-import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { type BatchRecord, batchRecordSchema, normalizeBatchRecord } from "@shared/batches";
 import {
   type ContributionRoute,
   contributionOriginMatches,
   contributionRouteSchema,
 } from "@shared/contributions";
-import type { FolderFacts } from "@shared/files";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
-import { changeRequestHost } from "@shared/forgeKinds";
 import * as m from "@shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import {
@@ -60,9 +57,8 @@ import {
 } from "@shared/repos";
 import { workingBranchSchema } from "@shared/workingBranch";
 import { seatTool } from "../axi/appToolWords";
-import type { FolderComputer, FolderComputers } from "../computers/folders";
+import type { FolderComputers } from "../computers/folders";
 import type { FileRouter } from "../files/fileRouter";
-import { landFolder, remotesForCopy } from "../files/folderBundle";
 import { PERSONAL_WORKSPACE_NAME } from "../paths";
 import { folderLinkType } from "../platform";
 import { CostLimitStore } from "../storage/costLimitStore";
@@ -72,6 +68,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import { prepared } from "../storage/statements";
 import { branchWhereProjectLives } from "./branchWhereProjectLives";
 import { cloneProject } from "./clone";
+import { FolderArrivals } from "./folderArrivals";
 import { APP_GIT_IDENTITY, git, isGitRepo } from "./git";
 import { RepoAccounts } from "./repoAccounts";
 import {
@@ -80,6 +77,17 @@ import {
   fileSettingsRefusal,
   withFileSettings,
 } from "./repoFileSettings";
+import {
+  cleanName,
+  exists,
+  insideCheckoutRefusal,
+  isRealFolder,
+  nameFromOrigin,
+  realPath,
+  remoteOf,
+  sameOrInside,
+  sameProject,
+} from "./repoFolders";
 import { forgetProjectServers, hostOf, hostRows, projectServers } from "./repoHosts";
 import { batchOf, fromRow, frozen, ROW_COLUMNS, type Row, saveNewRepo } from "./repoRows";
 import { applyRepositoryMove, planRepositoryMove, type RepositoryMove } from "./repositoryMove";
@@ -169,9 +177,7 @@ export class RepoRegistry {
   private readonly projects: ProjectStore;
   private readonly costLimits: CostLimitStore;
   private readonly accounts: RepoAccounts;
-  private folderComputers: FolderComputers | undefined;
-  /** Reads a copy set aside on another computer into the home's staging folder, emptied at each start. */
-  private fetchCopy: FileRouter["fetchCopy"] | undefined;
+  private readonly arrivals = new FolderArrivals();
   /** Who hears a project's Runs on change (`onRunsOn`). */
   private readonly runsOnListeners = new Set<(repo: RepoView) => void>();
   private readonly addressListeners = new Set<(former: RepoView, origin: string | null) => void>();
@@ -538,19 +544,9 @@ export class RepoRegistry {
     return this.adopt(spec.path, spec.name, into);
   }
 
-  /**
-   * Reads the computers that runs work a folder may be added from, set once
-   * the computer port is up; until then, an adopt naming a computer is refused.
-   */
+  /** Binds the computers a folder may be added from, once the computer port is up. */
   bindFolders(computers: FolderComputers, fetchCopy: FileRouter["fetchCopy"]): void {
-    this.folderComputers = computers;
-    this.fetchCopy = fetchCopy;
-  }
-
-  private folderComputer(id: string): FolderComputer {
-    if (!this.folderComputers)
-      throw new Error("Folders on other computers cannot be added yet; try again in a moment.");
-    return this.folderComputers(id);
+    this.arrivals.bind(computers, fetchCopy);
   }
 
   /** The project already on the list with this origin, if any. */
@@ -564,47 +560,26 @@ export class RepoRegistry {
 
   /**
    * Adds a folder on a computer that runs work as a project (docs/fleet.md,
-   * "A folder on another computer"): that computer bundles it, and the home
-   * makes the copy in the projects folder from the bundle (`landFolder`),
-   * then adds the copy as adopt adds a folder. A folder with an origin
-   * another project already has is answered as that project. Nothing is
-   * written on that computer beyond the bundle set aside in the app's own
-   * folder, which goes once read.
+   * "A folder on another computer"): the home copies it into the projects
+   * folder (`FolderArrivals`), then adds the copy as adopt adds a folder. A
+   * folder with an origin another project already has is answered as that
+   * project.
    */
   private async bringOver(
     computerId: string,
-    pathRaw: string,
+    path: string,
     name: string | undefined,
     into: Into,
   ): Promise<RepoSetupResult> {
-    const source = this.folderComputer(computerId);
-    const facts = await source.folders.look(pathRaw.trim());
-    const remotes = remotesForCopy(facts.remotes, source.name);
-    const origin = originOf(remotes);
+    const there = await this.arrivals.look(computerId, path);
+    const { origin } = there;
     const existing = this.sameOrigin(origin);
     if (existing) return { repo: existing, created: false };
     const place = this.placeOf(into);
     const parent = this.newProjectParent();
-    const repoName = this.uniqueName(name ?? facts.name, parent);
+    const repoName = this.uniqueName(name ?? there.facts.name, parent);
     const target = join(parent, repoName);
-    const made = await source.folders.bundle(facts.folder);
-    let file: string | undefined;
-    try {
-      const { copy } = made;
-      if (copy) {
-        const fetchCopy = this.fetchCopy;
-        if (!fetchCopy)
-          throw new Error("Folders on other computers cannot be added yet; try again in a moment.");
-        file = await fetchCopy(
-          (offset) => source.folders.read(copy.id, offset),
-          copy,
-          source.name,
-        ).finally(() => source.folders.release(copy.id).catch(() => undefined));
-      }
-      await landFolder(target, made, file, remotesForCopy(made.facts.remotes, source.name));
-    } finally {
-      if (file) rmSync(file, { force: true });
-    }
+    const folder = await this.arrivals.copy(there, target);
     this.linkFromFleetRoot(parent, repoName);
     const createdInitialCommit = await this.ensureInitialCommit(target);
     const repo = await this.insertReading({
@@ -618,7 +593,7 @@ export class RepoRegistry {
     return {
       repo,
       created: true,
-      copiedFrom: { computer: source.name, folder: made.facts.folder },
+      copiedFrom: { computer: there.source.name, folder },
       ...(createdInitialCommit ? { createdInitialCommit } : {}),
     };
   }
@@ -629,14 +604,9 @@ export class RepoRegistry {
     spec: Extract<RepoSetupSpec, { kind: "adopt" }>,
     lives: (origin: string | null) => Promise<RepoHost>,
   ): Promise<RepoSetupCheck> {
-    const source = this.folderComputer(computerId);
-    const facts = await source.folders.look(spec.path.trim());
-    const remotes = remotesForCopy(facts.remotes, source.name);
-    const origin = originOf(remotes);
+    const { source, facts, origin, keptAs } = await this.arrivals.look(computerId, spec.path);
     const existing = this.sameOrigin(origin);
     if (existing) return { existing };
-    const there = facts.remotes.find((remote) => remote.name === "origin");
-    const keptAs = there && !origin ? remotes[facts.remotes.indexOf(there)] : undefined;
     return {
       name: this.uniqueName(spec.name ?? facts.name, this.newProjectParent()),
       origin,
@@ -1673,82 +1643,4 @@ export class RepoRegistry {
       if (!this.nameTaken(candidate, parent, ownFolder)) return candidate;
     }
   }
-}
-
-function cleanName(base: string): string {
-  return base.replace(/[^\w.-]+/g, "-").replace(/^[-.]+|[-.]+$/g, "") || "repo";
-}
-
-/** A folder itself, never a link to one: a fleet-root index link is not a project's folder. */
-function isRealFolder(path: string): boolean {
-  try {
-    return lstatSync(path).isDirectory();
-  } catch {
-    return false;
-  }
-}
-
-function exists(path: string): boolean {
-  try {
-    lstatSync(path);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** Why a folder inside a git checkout, below its top, is refused as a project's folder. */
-function insideCheckoutRefusal(): Error {
-  return new Error("Choose the git project's main folder, not a folder inside it.");
-}
-
-/** The remote a folder's own git repository names as origin; undefined inside another repository. */
-async function remoteOf(dir: string): Promise<string | undefined> {
-  try {
-    if (realPath(await git(dir, ["rev-parse", "--show-toplevel"])) !== realPath(dir))
-      return undefined;
-    return (await git(dir, ["config", "--get", "remote.origin.url"])) || undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/**
- * Two addresses of one project: the same words, or the same project path on
- * the same host however it is reached - https or ssh, with or without .git -
- * folding case where the host does (`contributionOriginMatches`).
- */
-function sameProject(a: string, b: string, known: readonly KnownForgeHost[]): boolean {
-  if (a.trim() === b.trim()) return true;
-  const one = forgeOf(a, known);
-  const other = forgeOf(b, known);
-  if (!one.host || one.host !== other.host || !one.owner || !one.name) return false;
-  const path = `${one.owner}/${one.name}`;
-  const otherPath = `${other.owner}/${other.name}`;
-  return changeRequestHost(one.kind)?.foldsNames
-    ? path.toLowerCase() === otherPath.toLowerCase()
-    : path === otherPath;
-}
-
-/** The origin a folder on another computer keeps: its remote named origin, its address without a sign-in. */
-function originOf(remotes: FolderFacts["remotes"]): string | null {
-  return remotes.find((remote) => remote.name === "origin")?.url ?? null;
-}
-
-function realPath(path: string): string {
-  try {
-    return realpathSync(path);
-  } catch {
-    return resolve(path);
-  }
-}
-
-function sameOrInside(path: string, parent: string): boolean {
-  return path === parent || path.startsWith(parent.endsWith(sep) ? parent : parent + sep);
-}
-
-/** "https://host/owner/repo.git" or "/local/path/repo" -> "repo". */
-function nameFromOrigin(origin: string): string {
-  const tail = origin.replace(/\/+$/, "").split(/[/:]/).at(-1) ?? "repo";
-  return tail.replace(/\.git$/, "");
 }

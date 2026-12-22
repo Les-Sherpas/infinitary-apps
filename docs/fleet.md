@@ -54,7 +54,7 @@ A copy offers no fresh clone, and the folder's runbooks and panels are not read 
 Settings' Add project shows Folder on <computer> for each computer that runs work, once the first mate's computer lists the `folder-bundle` contract change: a path typed there is checked on that computer, and its reason shows when it cannot be used.
 A window on that computer itself shows its own folder picker in that pill's place, since the folder it picks is that computer's.
 
-`RepoRegistry.setup` (`bringOver`, `src/core/workspace/repoRegistry.ts`) asks that computer through the computer port (`ComputerFoldersSide`, `src/core/computers/folders.ts`):
+`RepoRegistry.setup` (`bringOver`, `src/core/workspace/repoRegistry.ts`, through `FolderArrivals`, `src/core/workspace/folderArrivals.ts`) asks that computer through the computer port (`ComputerFoldersSide`, `src/core/computers/folders.ts`):
 
 1. `look` reads the folder with git's read-only commands: its name, whether it is a git repository's top, its branch and its remotes, each address with any sign-in taken out.
    A folder with the origin of a project already on the list is answered as that project.
