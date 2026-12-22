@@ -2847,6 +2847,7 @@
 "mergeHeldOther" = "Nachdem diese Karte erschienen ist, wurde ein anderer Pull Request zur aktuellen Änderung dieser Aufgabe. Zusammenführen ist wieder verfügbar, sobald die Karte ihn zeigt.";
 "mergeHeldPushed" = "Nachdem diese Karte erschienen ist, wurde eine neuere Version gepusht. Zusammenführen ist wieder verfügbar, sobald die Karte die neuere Version zeigt.";
 "mergeHeldUnpushed" = "Der Branch dieser Aufgabe hat neuere Commits, die nicht gepusht wurden. Zusammenführen ist wieder verfügbar, sobald das Crewmitglied sie pusht und diese Karte erneut zeigt.";
+"mergeLocalConflict" = "Zusammenführen nicht möglich: Konflikt mit neuerer Arbeit in %1$@ (%2$@). Das Crewmitglied bringt die Änderung auf den neuesten Stand.";
 "mergeReadingAllLow" = "Eine Anweisung führt eine Änderung nur zusammen, wenn jedes Risiko niedrig bewertet ist.";
 "mergeReadingAskAnyHigh" = "Eine Anweisung überlässt dir eine Änderung mit einem hoch bewerteten Risiko.";
 "mergeReadingAskHigh" = "Eine Anweisung überlässt dir eine Änderung, die bei %1$@ hoch bewertet ist.";
