@@ -205,7 +205,8 @@ class CardDeckTest : PhoneScreenFixture() {
     /**
      * The cards-swipe journey's steps 16 and 17 (#426, "Critique on plan cards"), with the send-away rule
      * (docs/card-threads.md): a Critique tap takes the plan off the deck and the card behind comes up; once the critique
-     * is in, the computer sends the redrawn plan back, and a throw toward the main choice holds its default for Undo.
+     * is in, the computer sends the redrawn plan back under the shown card, and once the deck is turned to it a throw
+     * toward the main choice holds its default for Undo.
      */
     @Test fun aThrowAfterACritiqueTapHoldsThePlansDefault() {
         val (chart, buoys) = StandInComputer.home.list.take(2)
@@ -233,6 +234,9 @@ class CardDeckTest : PhoneScreenFixture() {
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(revised))
         until { computer.answer(JsonArray(revised)); session.cards.value.firstOrNull { it.id == "c-plan" }?.offerId == "offer-plan-2" }
         compose.waitForIdle()
+        // The returned plan arrives under the shown card, as any arrival does, so the person turns the deck to it.
+        press(window, KeyEvent.KEYCODE_RIGHT_BRACKET, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON or KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON)
+        compose.onNodeWithText("Plan: post the tide board each morning").assertIsDisplayed()
 
         compose.onNodeWithTag("card-c-plan").performTouchInput { down(center); repeat(12) { moveBy(Offset(60f, 0f)) }; up() }
         until { compose.onAllNodesWithTag("swipe-undo").fetchSemanticsNodes().isNotEmpty() }
