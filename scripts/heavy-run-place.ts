@@ -42,20 +42,22 @@ export const VITEST_RUN_MAX_PROCESSORS = 2;
 
 /**
  * What `pnpm test` (`scripts/vitest-run.ts`) measured on the 14-core Mac mini, as the line counts it (summed resident
- * memory of the run's processes, INF-15404 and INF-16170): 4.2 to 7.9 GiB for one file on one worker, 6.5 and 7.5 GiB
- * for 7 or 8 files on two, 7.2 to 9.3 GiB for 32 or 33 files on two and 7 to 12.6 GiB for 64 to 323 files on two, by
- * which files ran. Vitest's own process and the esbuild service its projects' Vite servers share hold most of it before
- * any worker; the workers' figures below carry the runner's growth with the files too, leaning to the heavier runs,
- * since a run past its declaration lets the line admit other runs beside it. One Vitest run is flatter than a
- * `pnpm test:repeats` place (`unitRepeatsNeeds`), which holds the highest of several rounds.
+ * memory of the run's processes, INF-15404, INF-16170 and INF-11954): 4.2 to 8.6 GiB for one file on one worker, most
+ * runs 5.2 to 5.8 GiB and one in ten past 6.3, 6.5 and 7.5 GiB for 7 or 8 files on two, 7.2 to 9.3 GiB for 32 or 33
+ * files on two and 7 to 12.6 GiB for 64 to 323 files on two, by which files ran. Browser files measured less on the
+ * MacBook Pro: 4.2 GiB for one and 6.2 GiB for 16 on two. Vitest's own process and the esbuild service its projects'
+ * Vite servers share hold most of it before any worker; the workers' figures below carry the runner's growth with the
+ * files too, leaning to the heavier runs, since a run past its declaration lets the line admit other runs beside it.
+ * One Vitest run is flatter than a `pnpm test:repeats` place (`unitRepeatsNeeds`), which holds the highest of several
+ * rounds.
  */
-const VITEST_RUNNER_MIB = 4608;
+const VITEST_RUNNER_MIB = 5632;
 /** A worker's share after one file, */
 const VITEST_WORKER_MIB = 1024;
 /** what each doubling of the files it runs adds, */
 const VITEST_WORKER_DOUBLING_MIB = 512;
 /** and the most it reaches, which keeps the widest run within what a 16 GiB computer gives one run. */
-const VITEST_WORKER_MOST_MIB = 4096;
+const VITEST_WORKER_MOST_MIB = 3584;
 
 /**
  * The most files a full `check:changed` lints and still asks the small place.
