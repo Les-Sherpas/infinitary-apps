@@ -34,7 +34,7 @@ export function scaleMeter(db: Database.Database) {
   async function measure(trigger: string, run: () => number | Promise<number>) {
     const work = empty();
     const statements: Reading["statements"] = new Map();
-    const restore = watchStatements(db, ({ source, rows }) => {
+    const restore = watchStatements(db.prepare("SELECT 1"), ({ source, rows }) => {
       const count = statements.get(source) ?? { runs: 0, rows: 0 };
       count.runs++;
       count.rows += rows.length;

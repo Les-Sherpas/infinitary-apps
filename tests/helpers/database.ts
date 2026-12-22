@@ -44,7 +44,9 @@ export function recordNewerMigration(db: Database.Database): void {
 /** How many rows the reads in `read` took from the database, counted where SQLite hands them over. */
 export function rowsRead(db: Database.Database, read: () => void): number {
   let rows = 0;
-  const restore = watchStatements(db, (run) => {
+  // Keep the probe in this already loaded helper. A prepare in a new module
+  // makes the statement census parse its source map inside the caller’s JSON counter.
+  const restore = watchStatements(db.prepare("SELECT 1"), (run) => {
     rows += run.rows.length;
   });
   try {

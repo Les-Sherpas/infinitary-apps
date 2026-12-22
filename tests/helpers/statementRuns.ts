@@ -8,8 +8,8 @@ export type StatementRun = {
 };
 
 /** Watch the native handoff, including statements prepared before the trigger, on every connection. */
-export function watchStatements(db: Database.Database, record: (run: StatementRun) => void) {
-  const statement = Object.getPrototypeOf(db.prepare("SELECT 1")) as Database.Statement;
+export function watchStatements(probe: Database.Statement, record: (run: StatementRun) => void) {
+  const statement = Object.getPrototypeOf(probe) as Database.Statement;
   const { get, all, iterate, run } = statement;
   statement.get = function (...args: unknown[]) {
     const row = get.apply(this, args as never);
@@ -44,7 +44,7 @@ export function watchStatements(db: Database.Database, record: (run: StatementRu
 
 export function statementsDuring<T>(db: Database.Database, read: () => T) {
   const runs: StatementRun[] = [];
-  const restore = watchStatements(db, (run) => runs.push(run));
+  const restore = watchStatements(db.prepare("SELECT 1"), (run) => runs.push(run));
   try {
     return { result: read(), runs };
   } finally {

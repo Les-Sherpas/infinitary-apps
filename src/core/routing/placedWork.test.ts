@@ -727,7 +727,7 @@ describe("INF-443 learned placed-work ranking", () => {
     const score = vi.spyOn(w.scores, "score");
     const prices = vi.spyOn(w.settings, "getAllowancePrices");
     const sums = new Map<string, number>();
-    const restore = watchStatements(w.db, ({ method, source, args }) => {
+    const restore = watchStatements(w.db.prepare("SELECT 1"), ({ method, source, args }) => {
       if (method === "get" && source.includes("SUM(cost) AS logged")) {
         const key = JSON.stringify(args);
         sums.set(key, (sums.get(key) ?? 0) + 1);
