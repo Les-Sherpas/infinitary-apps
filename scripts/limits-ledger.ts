@@ -1384,6 +1384,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/sql.ts": {
     SQL_LIMITS: physical("cut at a whole row, marked truncated; a narrower query reads more"),
+    SQL_AGENT_LIMITS: outside(
+      "a query stops inside the agent's three-second shell, which ends a longer call; a narrower query, or a crewmate's --out of a paged query, reads more",
+    ),
   },
   "src/shared/sshConnection.ts": {
     SSH_MESSAGE_MAX_BYTES: physical("a longer line ends the SSH session; the app's own lines stay short"),

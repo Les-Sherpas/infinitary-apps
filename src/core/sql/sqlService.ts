@@ -1,6 +1,7 @@
 import type { SqlAnswer } from "@shared/personal/contracts";
 import { SQL_LIMITS, type SqlRequest, sqlRefusal } from "@shared/sql";
 import type { HostChildProcess, HostChildSpawner } from "../host";
+import type { SqlForm } from "./sqlEngine";
 import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
 
 /**
@@ -23,12 +24,18 @@ import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
  *
  * The process is started on the first query, not at boot: an app with no
  * query-reading panel never pays for it.
+ *
+ * The agents' queries run in a second service of their own (`form`
+ * "agents", docs/ui-plugins.md, "Agents' queries"), so a 2-second agent
+ * query never waits in front of a panel's or behind one; that one also stops
+ * its process once `idleMs` pass with no query, since agents ask seldom.
  */
 
 const OPEN_TIMEOUT_MS = 10_000;
 
 type Pending = {
   request: SqlRequest;
+  held: Record<string, number> | undefined;
   resolve: (answer: SqlAnswer) => void;
   reject: (error: Error) => void;
 };
@@ -44,6 +51,10 @@ export type SqlServiceOptions = {
   /** The database file; handed to the query process and nobody else. */
   databasePath: string;
   timeMs?: number;
+  /** Whose queries it answers; the panels' when absent. */
+  form?: SqlForm;
+  /** Stop the process once this long passes with no query; never when absent. */
+  idleMs?: number;
   log?: (message: string) => void;
 };
 
@@ -55,6 +66,7 @@ export class SqlService {
   private nextId = 1;
   private disposed = false;
   private readonly timeMs: number;
+  private idleTimer: ReturnType<typeof setTimeout> | null = null;
   /** How many query processes were started; a kill is followed by one more. */
   private started = 0;
 
@@ -70,19 +82,21 @@ export class SqlService {
     return this.child?.process.pid;
   }
 
-  query(request: SqlRequest): Promise<SqlAnswer> {
+  /** `held`: an agents' query's held tasks (`SqlParentMessage`). */
+  query(request: SqlRequest, held?: Record<string, number>): Promise<SqlAnswer> {
     if (this.disposed) return Promise.reject(new Error("the query process is shut down"));
     if (!this.options.spawner) {
       return Promise.reject(new Error("this host has no query process"));
     }
     return new Promise((resolve, reject) => {
-      this.queue.push({ request, resolve, reject });
+      this.queue.push({ request, held, resolve, reject });
       this.pump();
     });
   }
 
   dispose(): void {
     this.disposed = true;
+    this.clearIdle();
     const waiting = this.inFlight ? [this.inFlight.pending, ...this.queue] : [...this.queue];
     if (this.inFlight) clearTimeout(this.inFlight.timer);
     this.inFlight = null;
@@ -92,15 +106,43 @@ export class SqlService {
   }
 
   private pump(): void {
-    if (this.disposed || this.inFlight || this.queue.length === 0) return;
+    if (this.disposed || this.inFlight) return;
+    if (this.queue.length === 0) {
+      this.armIdle();
+      return;
+    }
+    this.clearIdle();
     const child = this.child ?? this.startChild();
     if (!child?.ready) return;
     const pending = this.queue.shift() as Pending;
     const id = this.nextId++;
     const timer = setTimeout(() => this.timerFired(id), this.timeMs);
     this.inFlight = { id, pending, timer };
-    const message: SqlParentMessage = { type: "query", id, request: pending.request };
+    const message: SqlParentMessage = {
+      type: "query",
+      id,
+      request: pending.request,
+      ...(pending.held ? { held: pending.held } : {}),
+    };
     child.process.postMessage(message);
+  }
+
+  private armIdle(): void {
+    const idleMs = this.options.idleMs;
+    if (idleMs === undefined || !this.child || this.idleTimer) return;
+    this.idleTimer = setTimeout(() => {
+      this.idleTimer = null;
+      if (this.inFlight || this.queue.length > 0) return;
+      // i18n-exempt: a developer log line
+      this.options.log?.(`no query for ${idleMs} ms; its process was stopped`);
+      this.stopChild();
+    }, idleMs);
+    this.idleTimer.unref?.();
+  }
+
+  private clearIdle(): void {
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    this.idleTimer = null;
   }
 
   private startChild(): Child | null {
@@ -129,7 +171,11 @@ export class SqlService {
       }
       this.pump();
     });
-    const open: SqlParentMessage = { type: "open", path: this.options.databasePath };
+    const open: SqlParentMessage = {
+      type: "open",
+      path: this.options.databasePath,
+      ...(this.options.form ? { form: this.options.form } : {}),
+    };
     process.postMessage(open);
     return child;
   }

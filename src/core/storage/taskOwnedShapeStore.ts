@@ -119,6 +119,21 @@ export class TaskOwnedShapeStore {
   }
 
   /**
+   * The unsafe data readers' task ids, from their contract rows alone,
+   * composing no record (`TaskGraph.readerHeld`).
+   */
+  readerTasks(): string[] {
+    if (!this.exists()) return [];
+    return prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1",
+    )
+      .pluck()
+      .all() as string[];
+  }
+
+  /**
    * The tasks whose move off this computer waits for its safe pause, except
    * one asked while it was out of reach, which leaves it as it is, through
    * the sparse `task_placement_requests_computer_move` index and composing no

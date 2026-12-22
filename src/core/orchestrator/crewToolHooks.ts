@@ -75,6 +75,8 @@ import { readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
 import { deliverableOf } from "./workShape";
 
+/** A crewmate's query over the record's views, asked of the home there (`agent-sql.md`). */
+const AGENT_SQL = contractChange("agent-sql");
 const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
 /** Allow for this task on a computer that runs work (`secret-task-yes-elsewhere.md`). */
 const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
@@ -339,6 +341,7 @@ export class CrewToolHooks {
             onReadCard: (cardId: string) => this.core.crewmateCards.readCard(cardId),
             onQueryTasks: (input: TaskQueryInput) => this.queryTasks(input),
             onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
+            ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
@@ -593,6 +596,23 @@ export class CrewToolHooks {
           : undefined,
       ),
     };
+  }
+
+  /**
+   * The read-only query over the record's views (docs/ui-plugins.md, "Agents'
+   * queries"), answered on this Mac for a crewmate here or on a computer that
+   * asks it of the home (`agent-sql.md`); none where the home runs no agents'
+   * query process. An unsafe data reader is never handed it.
+   */
+  private sqlHooks(machine: string): Pick<CrewmateSpec, "onSql"> {
+    const sql = this.core.options.agentSql;
+    if (!sql) return {};
+    if (
+      machine !== LOCAL_MACHINE_ID &&
+      !this.core.options.machines?.listsChange?.(machine, AGENT_SQL)
+    )
+      return {};
+    return { onSql: (input) => sql.query(input) };
   }
 
   /**

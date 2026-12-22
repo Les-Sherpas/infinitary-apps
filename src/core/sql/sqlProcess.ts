@@ -54,7 +54,7 @@ let engine: SqlEngine | null = null;
 port.listen((message) => {
   if (message.type === "open") {
     try {
-      engine = new SqlEngine(message.path);
+      engine = new SqlEngine(message.path, message.form ? { form: message.form } : {});
       port.send({ type: "ready" });
     } catch (error) {
       port.send({
@@ -69,7 +69,11 @@ port.listen((message) => {
     return;
   }
   try {
-    port.send({ type: "answer", id: message.id, answer: engine.query(message.request) });
+    port.send({
+      type: "answer",
+      id: message.id,
+      answer: engine.query(message.request, message.held),
+    });
   } catch (error) {
     port.send({
       type: "error",

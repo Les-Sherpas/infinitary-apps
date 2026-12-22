@@ -1,0 +1,43 @@
+import type { SqlAnswer } from "@shared/personal/contracts";
+import { SQL_AGENT_VIEWS, sqlQuerySchema, sqlRefusal } from "@shared/sql";
+import { boundParams } from "./agentSqlAnswers";
+import type { SqlService } from "./sqlService";
+
+/**
+ * The first mate's and crewmates' read-only query over the record's views
+ * (docs/ui-plugins.md, "Agents' queries"): one SELECT, run on the agents'
+ * own query process (`SqlService`, form "agents"), reaching every view an
+ * agent may read (`SQL_AGENT_VIEWS`) and no other. Which tasks' words the
+ * views hold back is worked out here, at each query, by the task graph that
+ * owns the rule (`TaskGraph.readerHeld`), and goes with the query.
+ */
+export type AgentSqlInput = {
+  /** The one SELECT. */
+  query: string;
+  /** A value for each `?`, as the command line wrote it (`boundParams`). */
+  param?: readonly string[];
+};
+
+export class AgentSql {
+  constructor(
+    private readonly options: {
+      service: Pick<SqlService, "query">;
+      held: () => Record<string, number>;
+    },
+  ) {}
+
+  async query(input: AgentSqlInput): Promise<SqlAnswer> {
+    const parsed = sqlQuerySchema.safeParse({
+      sql: input.query,
+      params: boundParams(input.param),
+    });
+    if (!parsed.success) {
+      // i18n-exempt: served to agents in English
+      return sqlRefusal("sql_invalid", parsed.error.issues[0]?.message ?? "an invalid query");
+    }
+    return this.options.service.query(
+      { sql: parsed.data.sql, params: parsed.data.params ?? [], views: [...SQL_AGENT_VIEWS] },
+      this.options.held(),
+    );
+  }
+}

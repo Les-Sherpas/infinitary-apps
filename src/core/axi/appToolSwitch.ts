@@ -117,6 +117,18 @@ export function splitAppCommands<T extends { name: string }>(
   return { commands, kept };
 }
 
+/**
+ * Bridged tools served only as commands: a session on tools is not served
+ * them at all (`sql`, docs/ui-plugins.md, "Agents' queries"), following the
+ * standing aim of one set of app commands rather than a second typed path.
+ */
+export const COMMAND_ONLY_TOOLS: ReadonlySet<string> = new Set(["sql"]);
+
+/** The tools a session served its tools as tools holds: all but the command-only ones. */
+export function servedAsTools<T extends { name: string }>(tools: readonly T[]): T[] {
+  return tools.filter((tool) => !COMMAND_ONLY_TOOLS.has(tool.name));
+}
+
 /** A bridged tool the session holds, with the schema its call template is read from. */
 export type HeldAppTool = {
   readonly name: string;

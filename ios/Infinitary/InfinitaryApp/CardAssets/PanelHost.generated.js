@@ -6679,7 +6679,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "v_placements_v1",
     "v_projects_v1",
     "v_repos_v1",
-    "v_task_time_v1"
+    "v_task_time_v1",
+    "v_task_links_v1",
+    "v_task_tags_v1"
   ];
   const SQL_VIEW_NAME_PATTERN = /^v_[a-z][a-z0-9_]*_v[1-9][0-9]*$/;
   const sqlViewNameSchema = string().regex(SQL_VIEW_NAME_PATTERN, {

@@ -107,7 +107,7 @@ export const LEDGER: Ledger = {
     ],
     "src/core/orchestrator/crewToolHooks.ts": [
       stands("owns", TOOLS_THERE, 9),
-      stands("older", "a computer takes knowledge tools and merge-card calls only where its contract lists the change that adds them", 2),
+      stands("older", "a computer takes knowledge tools, merge-card calls and record queries only where its contract lists the change that adds them", 3),
       stands("one record", "the first mate runs only at the home, so a policy met there names the first mate, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
     ],
