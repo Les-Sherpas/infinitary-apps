@@ -253,6 +253,16 @@ The card keeps its place, its thread and its other choices.
 When a published story at the new version exists, the app redraws the same card from it and Merge returns; otherwise the card's author is woken once and its next merge card revises the same card.
 The rules and the click are in `docs/delivery-rigor.md`, "A card behind its change".
 
+## A task a card names changes
+
+An open decision card can rest on another task's state, such as "this starts only after that merges" (INF-16227; the PR #2043 case, where the task started a day later and nobody told the card's writer).
+When a task the card's title or body names by its exact recorded key (`taskKeysIn`, matched against the task record) starts, goes back to the backlog, merges, closes as done or is dropped after the card's latest revision, the card's author hears it once: its crewmate through the task's lane, or the first mate for its own card (`NamedTaskWakes`, `src/core/orchestrator/namedTaskWakes.ts`).
+The wake names the task's key and title, the change and its time, and when the card was last revised, and asks the author to re-read the card and revise it under the same id if what it says about that task no longer holds.
+The card's latest revision is its author's newest emitted offer in the current lifecycle (`CardService.authorRevisedAt`); a thread reply is not one.
+A crewmate's card naming its own task, a note, a host card and a closed card wake nothing.
+The crew watch looks once at start and after every task record change; each change goes out once by its name (card, task, change and time) in the inbox, so a repeated look or a restart sends nothing twice.
+The host draws nothing on the card, never judges what its words say about the task and refuses nothing; a paused or closed author's lane keeps the wake as its own rules say ("A lane of a started task in the backlog" in `docs/inbox.md`).
+
 ## A reworked merge card
 
 INF-6241, the captain's words on INF-6224: "ideally, i want it to come back only after the update has been made, new checks passed, and the card content is already updated".

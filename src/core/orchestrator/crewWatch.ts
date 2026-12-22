@@ -31,6 +31,7 @@ import { IDLE_CLIENT_LOOK_MS } from "./crewSessions";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { retireLeftoverBranches } from "./leftoverBranches";
 import { MainCheckWatcher } from "./mainCheckWake";
+import { NamedTaskWakes } from "./namedTaskWakes";
 import { refusedKind } from "./promptContext";
 import { sendQuietLooks } from "./quietLook";
 import { RunWatcher } from "./runWatch";
@@ -97,10 +98,19 @@ export class CrewWatch {
   private readonly checkWatch: CheckWatcher | undefined;
   /** Wakes baseline waits when that check's own run on the branch work goes into passes. */
   private readonly mainCheckWake: MainCheckWatcher | undefined;
+  /** Tells a card's author when a task the card names changes (INF-16227). */
+  private readonly namedTasks: NamedTaskWakes;
   private readonly runWatch: RunWatcher | undefined;
 
   constructor(private readonly core: CrewCore) {
     const options = core.options;
+    this.namedTasks = new NamedTaskWakes({
+      openCards: () => this.core.cards.values(),
+      revisedAt: (card) => this.core.cards.authorRevisedAt(card),
+      tasksByKey: (keys) => options.tasks.getManyByKey(keys),
+      woken: (ref, once) => options.inbox.woken(ref, once),
+      wake: (to, wake, ref) => this.core.steer.cardAuthorWake(to, wake, ref),
+    });
     const readRunWatch = options.readRunWatch;
     this.runWatch = readRunWatch
       ? new RunWatcher({
@@ -159,6 +169,21 @@ export class CrewWatch {
           },
         })
       : undefined;
+  }
+
+  /**
+   * Tell an open decision card's author about a change to a task it names
+   * (`NamedTaskWakes`). The look steers, which writes the task record, so
+   * it runs once the change seam that called it has finished.
+   */
+  private lookAtNamedTasks(taskIds?: readonly string[]): void {
+    queueMicrotask(() => {
+      try {
+        this.namedTasks.look(taskIds);
+      } catch (caught) {
+        console.warn("[crew] could not look at the tasks open cards name:", caught);
+      }
+    });
   }
 
   /** The quit: the watchdog's registrations on the shared ticker and its idle-client look are undone. */
@@ -395,7 +420,10 @@ export class CrewWatch {
    */
   startWatchdog(ticker: Ticker, repeat: Repeat = ownInterval): void {
     if (this.watchdog) return;
+    // Changes recorded while the app was closed, or before this start, are looked at once now.
+    this.lookAtNamedTasks();
     this.watchdog = [
+      this.core.options.tasks.onChange(({ taskIds }) => this.lookAtNamedTasks(taskIds)),
       ticker.register("quiet-turns", WATCHDOG_TICK_MS, (now) => this.checkQuietTasks(now)),
       ticker.register("idle-ladder", WATCHDOG_TICK_MS, (now) => this.reconcileIdle(now)),
       ticker.register("firstmate-quiet", WATCHDOG_TICK_MS, (now) =>
