@@ -433,7 +433,7 @@ export const DELIVERY_NOTE_PARAM = Type.Optional(
  */
 const SHAPE_FIELD_RULES = {
   ongoing:
-    "True for work continuing across turns until explicitly finished; routine personal-workspace turns commit without waking the first mate.",
+    "True for work continuing across turns until explicitly finished; its routine turns commit without waking you.",
   intelligence:
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
@@ -692,7 +692,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       direction: Type.Optional(
         Type.String({
           description:
-            "The standing direction behind autonomy_ask, if any. While the merge decision use is on, autonomy_ask true takes one only as update_task's direction says, with direction_item; else autonomy_ask is only for the captain's own words for this task.",
+            "The standing direction behind autonomy_ask; while the merge decision use is on, only as update_task's direction says, with direction_item.",
         }),
       ),
       direction_item: Type.Optional(
