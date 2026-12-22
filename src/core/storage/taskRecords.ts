@@ -154,6 +154,7 @@ const PATCH_COLUMNS = {
 type PatchField = keyof typeof PATCH_COLUMNS;
 
 export type TaskPatch = Partial<Pick<TaskRecord, PatchField>> & {
+  merges?: readonly import("./mergeReceipt").MergeEvent[];
   placement?: CommittedPlacement | null;
   intent?: SpawnIntent | null;
   /** The work shape (S3): written as JSON, like the other structured columns. */
@@ -330,10 +331,10 @@ export class TaskStore {
   }
 
   /** Writes the change this task's record now describes, once its saved row says so. */
-  private projectChange(id: string): void {
+  private projectChange(id: string, events?: TaskPatch["merges"], importing = false): void {
     if (!this.changes.exists()) return;
     const saved = this.get(id);
-    if (saved) this.changes.project(saved);
+    if (saved) this.changes.project(saved, events, importing);
   }
 
   /** Older migration fixtures still read the schema they were written against. */
@@ -363,6 +364,8 @@ export class TaskStore {
           }
         : undefined,
     );
+    const receipt = this.changes.receiptsFor([row.id]).get(row.id);
+    if (receipt) result.changeReceipt = receipt;
     const shared = kept ? this.keep(result) : result;
     this.projection?.records.set(row.id, shared);
     return shared;
@@ -421,6 +424,7 @@ export class TaskStore {
     const execution = this.execution.listFor(executing ? records.map((record) => record.id) : []);
     const delivering = this.delivery.exists();
     const delivery = this.delivery.listFor(delivering ? records.map((record) => record.id) : []);
+    const receipts = this.changes.receiptsFor(records.map((record) => record.id));
     const composedRecords = records.map((record) => {
       const result = composed(
         record,
@@ -434,6 +438,8 @@ export class TaskStore {
             }
           : undefined,
       );
+      const receipt = receipts.get(record.id);
+      if (receipt) result.changeReceipt = receipt;
       return kept ? this.keep(result) : result;
     });
     if (!this.projection) return composedRecords;
@@ -665,7 +671,7 @@ export class TaskStore {
         placement: record.placement,
         deviceId: record.placement.snapshot.computerId,
       });
-    this.projectChange(record.id);
+    this.projectChange(record.id, [], true);
   }
 
   openByTestPath(testPath: string): TaskRecord | undefined {
@@ -782,7 +788,7 @@ export class TaskStore {
       this.db.prepare(`UPDATE tasks SET ${sets.join(", ")} WHERE id = ?`).run(...values);
     }
     // The change a task carries follows the facts that can move it (INF-1868 piece 1).
-    if (CHANGE_PATCH_FIELDS.some((field) => field in patch)) this.projectChange(id);
+    if (CHANGE_PATCH_FIELDS.some((field) => field in patch)) this.projectChange(id, patch.merges);
   }
 
   /**

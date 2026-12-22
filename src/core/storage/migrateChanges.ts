@@ -12,5 +12,5 @@ import { TaskStore } from "./taskRecords";
 export function migrateChanges(db: AppDatabase): void {
   db.exec(CHANGE_TABLES);
   const store = new TaskStore(db);
-  for (const task of store.list()) store.changes.project(task);
+  for (const task of store.list()) store.changes.project(task, [], true);
 }

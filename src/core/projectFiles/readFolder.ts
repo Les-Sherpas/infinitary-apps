@@ -12,6 +12,7 @@ import {
   settingsOf,
 } from "@shared/projectFiles";
 import { git } from "../workspace/git";
+import { rewrittenRange } from "../workspace/landedRange";
 
 /**
  * A repository's `.infinitary` folder as committed at one version
@@ -85,8 +86,11 @@ export async function commitsLanded(
   repoDir: string,
   sha: string,
   from?: string,
+  source?: string,
 ): Promise<string[] | undefined> {
   if (from) {
+    if (source && source !== sha)
+      return rewrittenRange(repoDir, from, sha, source).catch(() => undefined);
     const out = await git(repoDir, ["rev-list", `${from}..${sha}`]).catch(() => undefined);
     return out?.split("\n").filter(Boolean);
   }

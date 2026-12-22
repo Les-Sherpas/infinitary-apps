@@ -251,7 +251,9 @@ export class RecordCloses {
               ...(unsent ? { writeAsks: asks?.filter((ask) => ask.sentAt !== undefined) } : {}),
               ...(allowed ? { integrationDeclines: undefined } : {}),
             })
-          : record.delivery;
+          : record.delivery
+            ? { ...record.delivery }
+            : null;
       if (input.status === "dropped" && delivery?.captainAction) {
         delivery.captainAction = {
           ...delivery.captainAction,
@@ -271,6 +273,10 @@ export class RecordCloses {
         activity: null,
         closedReason: input.reason,
         closedAt: at,
+        merges: this.writer.mergeWrites(record, delivery, input.delivery ?? {}, {
+          reason: input.reason,
+          at,
+        }),
         gate: null,
         delivery,
         pendingSettle: null,

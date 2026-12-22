@@ -1,8 +1,7 @@
 import type { BatchChange, BatchRecord } from "@shared/batches";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { encode } from "@toon-format/toon";
-import { receiptAt } from "../batches/line";
-import { goesBehind, lineBehind } from "../batches/lineBehind";
+import { receiptAt, standing } from "../batches/line";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveFirstmateTask } from "../tasks/firstmateTasks";
@@ -304,15 +303,16 @@ function passedOverChanges(
     return task === undefined || TaskService.isClosed(task);
   };
   for (const { name, record, formed, carried } of projects.values()) {
+    const line = standing(record, closed);
     for (const change of record.line) {
       // An entry saved before admission times were kept is judged by its approval, the earliest
       // it could have joined: it may be listed though it joined later, but never missed.
       if ((change.admitted ?? change.at) >= formed || carried.has(change.taskId)) continue;
-      if (receiptAt(record, change.taskId, change.head)) continue;
-      const on = goesBehind(change, record.line);
-      if (on !== undefined && !closed(on)) {
-        const behind = lineBehind(record, change.taskId, closed);
-        if (!behind || restsOnChecks(host.tasks.get(behind.taskId)?.delivery)) continue;
+      const place = line.passedOver(change);
+      if (!place) continue;
+      const { behind } = place;
+      if (behind) {
+        if (restsOnChecks(host.tasks.get(behind.taskId)?.delivery)) continue;
         found.set(change.taskId, {
           project: name,
           change,

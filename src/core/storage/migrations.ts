@@ -129,6 +129,17 @@ export const guardStableWriteAsks = (_db: AppDatabase): void => {};
 
 export { addHousekeepingIndexes, addPluginKind };
 
+// Old receipts used the sender as attribution before the explicit bit.
+// Preserve their existing project-file semantics once, not on each read.
+export const MERGE_RECEIPTS = `
+  UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',
+    json(CASE WHEN json_extract(receipt_json,'$.by')='captain' THEN 'true' ELSE 'false' END))
+  WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.approved') IS NULL;
+  UPDATE changes SET receipt_json=json_set(receipt_json,'$.origin',
+    CASE WHEN json_extract(receipt_json,'$.approved')=1 THEN 'app' ELSE 'unknown' END)
+  WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.origin') IS NULL;
+`;
+
 export const MIGRATIONS: readonly Migration[] = [
   // 1: work substrate - registered repos and tasks (worktree per task).
   `
@@ -1743,4 +1754,5 @@ export const MIGRATIONS: readonly Migration[] = [
   // account. The project view reads it as `forgeAccount`, optional, so an
   // older version reads past it. Dropping the column reverses it.
   (db) => addColumn(db, "repos", "forge_account", "TEXT"),
+  MERGE_RECEIPTS,
 ];

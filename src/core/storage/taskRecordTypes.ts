@@ -426,7 +426,7 @@ export type MergeAuthorization = {
    * `task` is the host's own reference to a merge it took and has not
    * confirmed, which a later read asks how it ended.
    * `unbound` keeps identity failures read-only even on a host naming a merge version.
-   * `unconfirmed` is a merge the host took and could not confirm (`ForgeMergeUnconfirmed`),
+   * `unconfirmed` is a merge the host took and could not confirm (`MergeAnswer.unconfirmed`),
    * such as GitHub's background merge whose result could not be read: it may still land, so
    * it is read-only the same way.
    */
@@ -502,6 +502,9 @@ export type PlanCritiqueRun = {
 
 /** Delivery facts, as they become known (check_pr_ci, land, merge-pr, review). */
 export type TaskDelivery = {
+  /** A delivery write carries the result to ChangeStore in the same transaction. */
+  mergeResult?: import("./mergeReceipt").MergeResult;
+  standaloneReceipt?: import("@shared/change").ChangeReceipt;
   /** A prepared task's publication target, independent of later project route choices. */
   publicationOrigin?: string;
   /** Credential-free push transport captured with the task's publication route. */
@@ -758,7 +761,7 @@ export type TaskDelivery = {
    * The pull request and version a merge the app sent with no kept approval
    * handed to the host's own merge queue, and when: nothing reads the queue
    * for it, so a merge found made there at that version is the app's own
-   * (`handedToQueueReceipt`, docs/project-files.md, "Which text runs").
+   * (`mergeResult`, docs/project-files.md, "Which text runs").
    * A kept approval keeps its own (`MergeAuthorization.handed`).
    */
   handedToQueue?: { number: number; head: string; at: number };
@@ -1017,6 +1020,8 @@ export type CiWatch = {
 };
 
 export type TaskRecord = {
+  /** Read from the own change, never written to the task row. */
+  changeReceipt?: import("@shared/change").ChangeReceipt;
   id: string;
   /** `<PROJECT_KEY>-<seq>`, the conversational handle (D6). */
   key: string;

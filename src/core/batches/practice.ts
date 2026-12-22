@@ -18,9 +18,11 @@ import {
 import {
   carried,
   declarationsOf,
+  mergedWith as mergedVersion,
   practiceTold,
   rebuildStands,
   rebuildTold,
+  standing,
   toldPractice,
 } from "./line";
 import { goesBehind } from "./lineBehind";
@@ -252,7 +254,7 @@ export class BatchPractice {
     const line = carried({ ...record, open: undefined }, "none", closed).filter(
       (change) => declarationsOf(record, change).length === 0,
     );
-    const heldBack = heldInLine(record, line, closed);
+    const heldBack = standing(record, closed).practice(line);
     if (line.length === 0) {
       if (heldBack.length === 0) {
         if (this.snapshots.delete(repo.id)) this.host.onPracticed?.(repo.id);
@@ -290,10 +292,7 @@ export class BatchPractice {
     const inOpen = (taskId: string) =>
       open?.members.find((member) => member.taskId === taskId)?.head;
     const { merged } = this.host.options;
-    const mergedWith = (taskId: string) =>
-      inOpen(taskId) ??
-      record.receipts.find((entry) => entry.taskId === taskId)?.head ??
-      merged?.(taskId);
+    const mergedWith = (taskId: string) => inOpen(taskId) ?? mergedVersion(record, taskId, merged);
     const result = await (this.host.options.combine ?? combineChanges)({
       repoDir: repo.path,
       defaultBranch,
@@ -620,40 +619,4 @@ function snapshotOf(
   return trial
     ? { onto: trial.head, held: false, trial: true, entries }
     : { onto: open?.head ?? null, held: Boolean(open?.hold), entries };
-}
-
-/**
- * The waiting changes the line holds back from practice (`inTurn`, src/core/batches/line.ts), each
- * with the change it waits for: the change it goes behind (`goesBehind`) while that one has not
- * closed, or else a change its rebuilt version carries that is still to come at the version it
- * carried.
- */
-function heldInLine(
-  record: BatchRecord,
-  line: readonly BatchChange[],
-  closed: (taskId: string) => boolean,
-): BatchPracticeSnapshot["entries"] {
-  const coming = record.line.filter(
-    (change) => !rebuildStands(record, change) && declarationsOf(record, change).length === 0,
-  );
-  const practiced = new Set(line.map((change) => change.taskId));
-  const entries: BatchPracticeSnapshot["entries"] = [];
-  for (const change of coming) {
-    if (practiced.has(change.taskId)) continue;
-    const behind = goesBehind(change, coming);
-    const ahead =
-      behind !== undefined && !practiced.has(behind) && !closed(behind)
-        ? behind
-        : change.onBatch?.members.find(
-            (carried) =>
-              carried.taskId !== change.taskId &&
-              !practiced.has(carried.taskId) &&
-              coming.some(
-                (entry) => entry.taskId === carried.taskId && entry.head === carried.head,
-              ),
-          )?.taskId;
-    if (ahead)
-      entries.push({ taskId: change.taskId, head: change.head, state: "waiting-base", ahead });
-  }
-  return entries;
 }

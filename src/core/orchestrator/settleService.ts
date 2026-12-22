@@ -27,7 +27,6 @@ import {
   keptNote,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { appMergeFacts, handedToQueueReceipt } from "./mergeHostState";
 import type { MergeIssuer } from "./mergeIssuerWords";
 import { asksAbout, openReviewQuestions } from "./reviewCard";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
@@ -122,8 +121,6 @@ export class SettleService {
    * Last synchronous check, after every asynchronous read and before each
    * send. `mark` is the same look before a version goes in line for its
    * project's batch: no request goes out, so the lease is not marked sent.
-   * The close rules' refusal at the latest look stays on `looked`, so the
-   * settle can answer with it, typed, rather than the look's words alone.
    */
   private mergeBoundary(
     lease: SettleLease,
@@ -133,7 +130,6 @@ export class SettleService {
     proceedWithOpen: boolean,
     direction?: DirectionApproval,
     questionHead?: string,
-    looked: { gate?: SettleRefusal } = {},
   ) {
     const initial = this.host.tasks.get(taskId);
     const signature = initial ? JSON.stringify(this.host.tasks.policiesOf(initial)) : "";
@@ -143,7 +139,7 @@ export class SettleService {
     const initialStory = initial?.pendingSettle
       ? initial.pendingSettle.story
       : readyPresentation(initial?.delivery?.presentation);
-    return (head?: string, mark?: boolean): string | undefined => {
+    return (head?: string, mark?: boolean): string | SettleRefusal | undefined => {
       const record = this.host.tasks.get(taskId);
       if (!record || TaskService.isClosed(record)) return "the task closed";
       if (
@@ -163,8 +159,7 @@ export class SettleService {
       if ((mode === "merge-pr") !== opensPullRequest(destination))
         return "the requested destination does not match its current delivery policy";
       const gate = closeGateRefusal(this.host, taskId, mode, proceedWithOpen);
-      looked.gate = gate;
-      if (gate) return gate.text;
+      if (gate) return gate;
       if (questionHead && head !== questionHead) return englishOf(said("mergeDirectionStale"));
       if (direction && head !== direction.head) return englishOf(said("mergeDirectionStale"));
       const autonomy = this.mergeRefusal(
@@ -396,7 +391,7 @@ export class SettleService {
     taskId: string,
     actor: MergeActor,
     guard?: MergeGuard,
-    beforeDispatch?: (head: string, mark?: boolean) => string | undefined,
+    beforeDispatch?: (head: string, mark?: boolean) => string | SettleRefusal | undefined,
     after?: "close" | "continue",
     direction?: DirectionApproval,
   ): Promise<SettleOutcome> {
@@ -442,7 +437,7 @@ export class SettleService {
     if (!result.ok) {
       // Nothing reads the host's merge queue for a merge with no kept
       // approval: the version it took is kept, so the queue's later merge
-      // of it reads as the app's own (`handedToQueueReceipt`).
+      // of it reads as the app's own.
       if (!guard && result.stop === "host-queue" && result.queued)
         this.host.tasks.delivery.recordChangeEvidence(taskId, {
           handedToQueue: { ...result.queued, at: this.host.now() },
@@ -450,7 +445,7 @@ export class SettleService {
       // The project's host needs the app's sign-in (git integration PR
       // 1.2): a typed refusal whose ways are the sign-in and keeping the
       // project on this Mac - the Firstmate carries them on one card.
-      const refusal = result.signIn ? notSignedInRefusal(record, result.signIn) : undefined;
+      const refusal = result.signIn ? notSignedInRefusal(record, result.signIn) : result.refusal;
       return {
         ok: false,
         text: refusal ? `Cannot merge: ${refusal.text}` : result.text,
@@ -475,9 +470,7 @@ export class SettleService {
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ci: "merged",
         ...(head ? { headSha: head } : {}),
-        ...appMergeFacts(
-          handedToQueueReceipt(this.host.tasks.get(taskId)?.delivery, merged, result.receipt),
-        ),
+        mergeResult: result.receipt,
         ciAt: this.host.now(),
         ciWatch: undefined,
       });
@@ -555,6 +548,7 @@ export class SettleService {
         return false;
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ci: "merged",
+        mergeResult: mergedReceipt(pull, { delivery: current.delivery }),
         headSha: pull.headSha,
         ciAt: this.host.now(),
         ciWatch: undefined,
@@ -830,7 +824,7 @@ export class SettleService {
       ok: true,
       text: `${changeName(record, pull.number)} is already merged on ${placeOf(this.host.repos, record)}.`,
       ...mergedOnLine(changeName(record, pull.number), placeOf(this.host.repos, record, "")),
-      receipt: mergedReceipt(pull),
+      receipt: mergedReceipt(pull, { delivery: record.delivery }),
     });
   }
 
@@ -846,12 +840,6 @@ export class SettleService {
     data?: Record<string, unknown>,
   ): Promise<SettleOutcome> {
     const taskId = record.id;
-    const delivery = this.host.tasks.get(taskId)?.delivery ?? record.delivery;
-    const handedReceipt = handedToQueueReceipt(
-      delivery,
-      currentChange(delivery, record.branch).number,
-      result.receipt,
-    );
     await this.closing.closeTask(
       taskId,
       {
@@ -870,7 +858,7 @@ export class SettleService {
               },
             }
           : {}),
-        delivery: { landedMode: "pr", ...appMergeFacts(handedReceipt) },
+        delivery: { landedMode: "pr", mergeResult: result.receipt },
       },
       { recordBeforeStop: actor === "host" },
     );
@@ -1170,7 +1158,6 @@ export class SettleService {
     // One owner across cards, the shell, and conversational tools. Claim
     // before the first await, and retain it through worktree cleanup.
     const lease = this.locks.claim(taskId, mode);
-    const looked: { gate?: SettleRefusal } = {};
     const boundary = this.mergeBoundary(
       lease,
       taskId,
@@ -1179,7 +1166,6 @@ export class SettleService {
       proceedWithOpen,
       direction,
       questionHead,
-      looked,
     );
     try {
       if (mode === "merge-pr" || mode === "land") {
@@ -1209,7 +1195,7 @@ export class SettleService {
             plain: `${waited.cancelled} while its crewmate was working`,
           };
       }
-      const result = await this.settleTaskOnce(
+      return await this.settleTaskOnce(
         taskId,
         mode,
         confirm,
@@ -1220,11 +1206,6 @@ export class SettleService {
         after ?? this.declaredThen(taskId, actor),
         direction,
       );
-      // A merge the last look's close rules stopped answers with their refusal, as the first
-      // look's does, so a kept approval waits on that work rather than on a refusal (#2082).
-      return !result.ok && result.stop === "withdrawn" && !result.refusal && looked.gate
-        ? { ...result, refusal: looked.gate }
-        : result;
     } finally {
       if (mode === "merge-pr" || mode === "land") {
         const record = this.host.tasks.get(taskId);
@@ -1241,7 +1222,7 @@ export class SettleService {
     actor: MergeActor,
     proceedWithOpen: boolean,
     guard?: MergeGuard,
-    boundary?: (head?: string, mark?: boolean) => string | undefined,
+    boundary?: (head?: string, mark?: boolean) => string | SettleRefusal | undefined,
     after?: "close" | "continue",
     direction?: DirectionApproval,
   ): Promise<SettleOutcome> {
@@ -1305,7 +1286,17 @@ export class SettleService {
       return this.mergePrTaskOnce(taskId, actor, guard, boundary, after, direction);
     }
     if (mode === "land") {
-      return this.landTaskOnce(taskId, actor, boundary, after, direction);
+      return this.landTaskOnce(
+        taskId,
+        actor,
+        boundary &&
+          ((head) => {
+            const why = boundary(head);
+            return typeof why === "string" ? why : why?.text;
+          }),
+        after,
+        direction,
+      );
     }
 
     throw new Error(`Task ${taskId}: ${mode} is not a merge or a land.`);

@@ -258,7 +258,7 @@ export type ForgePull = {
    */
   mergeNamesNoVersion?: true;
   /**
-   * The host refused the read of the merge it took (`ForgeMergeUnconfirmed.mergeTask`)
+   * The host refused the read of the merge it took (`MergeAnswer.unconfirmed.mergeTask`)
    * in a way that may mean the merge failed or that the task is not this
    * pull request's, or no longer keeps that merge's result (`Forge.mergeTaskFailed`
    * answering null): it does not confirm either, so nothing is sent again.
@@ -294,6 +294,7 @@ export type ForgeRuleset = {
  * not merged it yet.
  */
 export type MergeAnswer = {
+  unconfirmed?: { message: string; mergeTask?: string };
   sha?: string;
   /**
    * Where the branch work goes into stood before a merge that moved it
@@ -443,14 +444,8 @@ export class ForgeBaseMoved extends ForgeError {
  * which a later read asks how it ended (`Forge.mergeTaskRefused`,
  * `Forge.mergeTaskFailed`).
  */
-export class ForgeMergeUnconfirmed extends ForgeError {
-  constructor(
-    message: string,
-    readonly mergeTask?: string,
-  ) {
-    super("transient", message);
-    this.name = "ForgeMergeUnconfirmed";
-  }
+export function unconfirmedMerge(message: string, mergeTask?: string) {
+  return { unconfirmed: { message, mergeTask } };
 }
 
 export function allowanceResetOf(caught: unknown): number | undefined {
@@ -547,13 +542,13 @@ export interface Forge {
   readonly mergeNamesNoVersion?: true;
   /**
    * Whether the host refused the read of a merge it took and had not
-   * confirmed (`ForgeMergeUnconfirmed.mergeTask`); false while it runs or
+   * confirmed (`MergeAnswer.unconfirmed.mergeTask`); false while it runs or
    * once it merged. A refusal is not proof the merge failed.
    */
   mergeTaskRefused?(number: number, task: string): Promise<boolean>;
   /**
    * The host's own word that a merge it took and had not confirmed
-   * (`ForgeMergeUnconfirmed.mergeTask`) failed, in its words, as its merge
+   * (`MergeAnswer.unconfirmed.mergeTask`) failed, in its words, as its merge
    * would have answered had the result been read in time: nothing went in.
    * Undefined while it runs and once it merged or went into a merge queue.
    * Null once the host no longer keeps that merge's result, such as GitHub
