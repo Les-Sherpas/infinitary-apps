@@ -130,6 +130,7 @@ const HOST_CARD_PATHS = [
   "src/core/orchestrator/crewSessionPlacement.ts",
   "src/core/orchestrator/cardActions.ts",
   "src/core/orchestrator/cardDecisionActions.ts",
+  "src/core/orchestrator/cardReplies.ts",
   "src/core/orchestrator/mergeCardActions.ts",
   "src/core/orchestrator/cardBrowserClicks.ts",
   "src/core/orchestrator/cardWriteAsks.ts",
