@@ -1405,6 +1405,22 @@ describe("trusted Secrets settings", () => {
     expect((await f.settings.view()).availability).toBe("available");
   });
 
+  // Intent: outside request #1637 - Secrets opened while the store was locked,
+  // as after a restart with automatic login, reads its secrets once the store
+  // is unlocked elsewhere, with no Unlock, window start or Secrets change between.
+  it("reads a store that opened locked again once it is unlocked elsewhere", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    f.custody.state = "locked";
+    const restarted = f.make();
+    expect((await restarted.view()).availability).toBe("locked");
+    expect((await restarted.view()).availability).toBe("locked");
+    f.custody.state = "open";
+    const view = await restarted.view();
+    expect(view.availability).toBe("available");
+    expect(view.entries.map((entry) => entry.label)).toEqual([INPUT.label]);
+  });
+
   it("leaves history until an explicit delete and makes old approval cards inert after restart", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
