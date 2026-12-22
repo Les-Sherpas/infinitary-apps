@@ -116,7 +116,8 @@ A crewmate is served the line's instruction (`CREWMATE_LOAD_LINE`) and the load 
 A work computer whose Infinitary does not read the switch (`load-scheduler.md`) keeps its line on, so while its switch reads off the home grants its tasks no load command.
 
 The update that brought the switch turned it off on every computer whose line held nothing then, and kept it on, recorded as set, on one that held a run (the captain's pick, "Off at the update, except a computer whose line holds runs then").
-The first mate's computer decides its own at its first open of that version from its saved holds and restart places (`LoadLine.holdsRun`), and each work computer's from that computer's first line answer to the updated home, which says `holds` when that line holds a run or a restart place, which until then sends no `scheduler` so that line stays as it was.
+The first mate's computer decides its own at its first open of that version from its saved holds and restart places (`LoadLine.holdsRun`), and each work computer's from that computer's first answer to the updated home's load order, which says `holds` when that line holds a run or a restart place.
+Until it decides, the home sends that computer no `scheduler`, so its line stays as it was.
 A computer added later starts off.
 
 ## Capacity and pressure

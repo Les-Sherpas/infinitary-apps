@@ -872,6 +872,9 @@ describe("whether a line still needs the feed's rounds", () => {
     await home.refresh("mini", true);
     expect(work.line.snapshot().runs).toEqual([]);
     expect(heard).toHaveBeenCalledExactlyOnceWith("mini", true);
+    // The answer's `holds` is the update rule's alone: the reading windows and phones get has none.
+    expect(home.read("mini")).toBeDefined();
+    expect(home.read("mini")).not.toHaveProperty("holds");
     await home.refresh("mini", true);
     expect(ask.mock.calls[1]?.[2]).toEqual([{ overrides: [], moving: [], scheduler: true }]);
     const onRun = await work.line.forTask("other").claim({ pid: 5302, demand: tooBig });

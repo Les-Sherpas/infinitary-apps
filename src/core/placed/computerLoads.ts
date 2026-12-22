@@ -338,7 +338,9 @@ export class ComputerLoads {
     if (order < (this.kept.get(computerId) ?? 0)) return true;
     const snapshot = loadSnapshotSchema.parse(raw);
     this.kept.set(computerId, order);
-    this.options.scheduler?.heard(computerId, snapshot.runs.length > 0 || snapshot.holds === true);
+    // `holds` is the order's answer's alone, as `ended` and `placed` are.
+    const holds = (raw as { holds?: unknown } | null)?.holds === true;
+    this.options.scheduler?.heard(computerId, snapshot.runs.length > 0 || holds);
     this.keepEnded(computerId, raw);
     this.keepPlaced(raw);
     const waiters = this.waiting.get(computerId) ?? [];

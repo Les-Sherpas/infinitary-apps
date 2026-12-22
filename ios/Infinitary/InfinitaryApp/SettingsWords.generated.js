@@ -26992,14 +26992,7 @@ ${events}` : prompt;
      * run at its claim (`load-scheduler.md`). Absent while it is on, and from an
      * older computer, whose line is always on.
      */
-    scheduler: literal("off").optional(),
-    /**
-     * The line holds a run or a place an app restart ended, which the home's
-     * update rule reads in a computer's first answer (`load-scheduler.md`).
-     * Sent only in an answer to the home's load order; absent otherwise, and from
-     * an older computer, whose runs alone then decide.
-     */
-    holds: literal(true).optional()
+    scheduler: literal("off").optional()
   });
   const computerLoadReadingSchema = loadSnapshotSchema.extend({
     status: _enum(["fresh", "unknown"])
@@ -27081,7 +27074,13 @@ ${events}` : prompt;
          * The ids of the order's `places` this line holds or already gave to a
          * claim, so the home stops sending them; absent to an order without `places`.
          */
-        placed: array(string().uuid()).optional()
+        placed: array(string().uuid()).optional(),
+        /**
+         * The line holds a run or a place an app restart ended, which the home's
+         * update rule reads in a computer's first answer (`load-scheduler.md`);
+         * absent otherwise, and from an older computer, whose runs alone then decide.
+         */
+        holds: literal(true).optional()
       })
     }
   });
