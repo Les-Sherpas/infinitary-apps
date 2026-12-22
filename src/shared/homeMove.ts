@@ -98,6 +98,9 @@ export const recordFileSchema = z.object({
 });
 export type RecordFile = z.infer<typeof recordFileSchema>;
 
+/** The most remotes a moved project carries: a destination refuses a project with more. */
+export const MOVED_PROJECT_REMOTES = 32;
+
 /**
  * What the move sends beside the record files, in its manifest: each project
  * folder outside the data folder, as a bundle of every branch and the
@@ -133,7 +136,7 @@ export const movedProjectSchema = z.object({
           .optional(),
       }),
     )
-    .max(32),
+    .max(MOVED_PROJECT_REMOTES),
 });
 export type MovedProject = z.infer<typeof movedProjectSchema>;
 

@@ -1,5 +1,5 @@
-import type { MovedProject } from "@shared/homeMove";
-import { configValues, git } from "../workspace/git";
+import { MOVED_PROJECT_REMOTES, type MovedProject } from "@shared/homeMove";
+import { configValues, git, taskRemoteName } from "../workspace/git";
 
 /**
  * A repository's objects as git counts them, packed and loose, which is
@@ -20,6 +20,23 @@ export async function packedSize(path: string): Promise<number> {
   return kib * 1024;
 }
 
+/**
+ * The remotes a move carries, in the order it sends them: origin first, which
+ * a takeover clones from, then the project's own remotes, then the app's task
+ * remotes (`taskRemoteName`), each kept in the order given, up to what a
+ * destination reads. `git remote` lists names sorted, and every
+ * `infinitary-<branch>` sorts before origin, so the first names git lists can
+ * all be task remotes. A person's own remote named like one waits with them.
+ */
+export function carriedRemoteNames(names: readonly string[]): string[] {
+  const task = (name: string) => name.startsWith(taskRemoteName(""));
+  return [
+    ...names.filter((name) => name === "origin"),
+    ...names.filter((name) => name !== "origin" && !task(name)),
+    ...names.filter((name) => name !== "origin" && task(name)),
+  ].slice(0, MOVED_PROJECT_REMOTES);
+}
+
 /** A repository's remotes, or null for a folder that is not one. */
 export async function readRemotes(path: string): Promise<MovedProject["remotes"] | null> {
   try {
@@ -32,7 +49,7 @@ export async function readRemotes(path: string): Promise<MovedProject["remotes"]
     .map((line) => line.trim())
     .filter(Boolean);
   const remotes: MovedProject["remotes"] = [];
-  for (const name of names.slice(0, 32)) {
+  for (const name of carriedRemoteNames(names)) {
     // The address as saved, never as a url.<base>.insteadOf rule rewrites it,
     // which `git remote get-url` applies: the new home compares the folder's
     // saved address with the project's and asks when they differ. A remote
