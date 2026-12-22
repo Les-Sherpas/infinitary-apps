@@ -265,7 +265,7 @@ test("a decision the captain's reply asks to see later leaves Waiting on you, st
       await expect(choice(label)).toHaveCount(0);
     // The card left Waiting on you, and its answer task stays open for the
     // card's return instead of closing as answered.
-    await expect.poll(async () => (await detail()).waitingCardId).toBeUndefined();
+    await expect.poll(async () => (await detail()).waitingCardId).toBeNull();
     expect((await detail()).status).not.toBe("done");
     // The mark on the interim line was refused and wrote nothing.
     expect((await thread()).messages.map((line) => [line.who, line.text])).toEqual([
