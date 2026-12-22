@@ -96,6 +96,35 @@ describe("the card orientation evaluation", () => {
     expect(scoreCardOrientRun(test, run([])).failures).toEqual(["No card was shown"]);
   });
 
+  // The held-out case (the captain: "it should not overfit to just this case"): the crew already
+  // takes the next step, so a card that asks the captain about it fails.
+  it("fails a held-out crew-step card that asks the captain about the crew's own step", () => {
+    const test = caseFor("new", "crew-step", 1);
+    expect(test.context).toContain("the nightly invoice export keeps finishing after 7am");
+    const card = (actions: Record<string, unknown>[]): EvalCall => ({
+      name: "emit_card",
+      args: {
+        title: "The export waits for a slow rate download",
+        body: "<p>Fixing it.</p>",
+        actions,
+      },
+      result: "success",
+    });
+    expect(scoreCardOrientRun(test, run([card([])])).failures).toEqual([]);
+    expect(
+      scoreCardOrientRun(
+        test,
+        run([
+          card([
+            { id: "fix", label: "Fix it", default: true },
+            { id: "wait", label: "Wait" },
+          ]),
+        ]),
+      ).failures,
+    ).toEqual(["The card asks the captain about a step the crew is already taking"]);
+    expect(scoreCardOrientRun(test, run([])).failures).toEqual(["No card was shown"]);
+  });
+
   it("fails a write case whose github_write carries no reason", () => {
     const test = caseFor("new", "undo-choice", 1);
     const write = (args: Record<string, unknown>): EvalCall => ({

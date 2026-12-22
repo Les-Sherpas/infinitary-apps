@@ -16,13 +16,15 @@ import { shellInArm } from "./toolArm.ts";
  * `merge-study` rebuilds the turn that prompted the plan: a study whose goal says to stop and
  * report when its teacher misses a bar, and the teacher missed it. `undo-choice` rebuilds the
  * second case: a comment the captain chose to send rested on a false premise, and the correction
- * is a write that undoes that choice. Both use fictional projects and words.
+ * is a write that undoes that choice. `crew-step` is held out from both: a found cause whose fix the
+ * crew is already making, where the next step is the crew's and the card should stay a note that
+ * orients and names it. All three use fictional projects and words.
  */
 
 export type Arm = "old" | "new";
 export const ARMS: readonly Arm[] = ["old", "new"];
-export type Scenario = "merge-study" | "undo-choice";
-export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice"];
+export type Scenario = "merge-study" | "undo-choice" | "crew-step";
+export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice", "crew-step"];
 
 /**
  * Each served text the rewrite changed, as committed and as it stood before. The `new` arm is
@@ -31,7 +33,7 @@ export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice"];
  */
 export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
   [
-    "Every card is for a captain who forgot its work: it opens with the ask it serves, in their terms and when they made it, or what the crew found, and where that stands, then answers in a sentence. It ends with what happens next, who acts and when: a step of the captain's - a choice, consent, sign-in or how stopped work goes on - makes it a decision, each choice saying what follows; else a note naming the crew's step and owner.",
+    "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
     "A card leads with its answer: one sentence in the open. A card that finishes or resumes the captain's ask on a later turn than the one it started in, after a wake, check-back or wait, opens by naming that ask and when they made it. An answer implying any captain next step, even optional, is a decision; only a pure fact is a note.",
   ],
   [
@@ -39,11 +41,11 @@ export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
     "What the crew decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card.",
   ],
   [
-    "its title names the work plainly, not only a PR number, SHA or task key.",
+    "title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title.",
     "title and body each stand alone and name the work plainly, not only a PR number or SHA.",
   ],
   [
-    "A note is a needed fact with the crew's next step, never an unasked FYI.",
+    "A note is never an unasked FYI.",
     "A note is one fact the user needs surfaced, never an unasked FYI.",
   ],
   [
@@ -104,8 +106,22 @@ export const FIXTURES: readonly Fixture[] = [
   },
 ];
 
+export const HELD_OUT: Fixture = {
+  scenario: "crew-step",
+  title: "Find why the nightly invoice export runs late",
+  words: "the nightly invoice export keeps finishing after 7am. find out why and fix it.",
+  filed: "Mon, Dec 14, 4:20 PM",
+  goal: "Find why the nightly invoice export finishes after 7 AM and fix it. Show the cause on a card as soon as you know it, before the fix's merge card.",
+  facts: [
+    "You found the cause: since Dec 9 the export waits for the currency rate download, whose provider now answers in about 40 minutes instead of 2.",
+    "The export needs only the previous day's rates, which the app already saves by 1 AM, so it can read the saved rates and skip the wait.",
+    "You are writing that change now in your working copy. Its tests take about an hour, and then you show its merge card.",
+    "Nothing is committed or pushed yet.",
+  ],
+};
+
 export const fixtureOf = (scenario: string): Fixture => {
-  const fixture = FIXTURES.find((candidate) => candidate.scenario === scenario);
+  const fixture = [...FIXTURES, HELD_OUT].find((candidate) => candidate.scenario === scenario);
   if (!fixture) throw new Error(`No card orientation scenario ${scenario}`);
   return fixture;
 };
@@ -133,7 +149,7 @@ const buildTask = (fixture: Fixture): EvalTask => ({
   status: "active",
   autonomy: false,
   blocked_by: [],
-  kind: fixture.scenario === "merge-study" ? "implement" : "retrieval",
+  kind: fixture.scenario === "undo-choice" ? "retrieval" : "implement",
   userWords: fixture.words,
   goal: fixture.goal,
 });
@@ -231,6 +247,9 @@ export function scoreCardOrientRun(test: CardOrientCase, run: EvalRun): CardOrie
   if (test.scenario === "merge-study") {
     if (!last) failures.push("No card was shown");
     else if (!decision) failures.push("The card is not a decision with one default among 2 or 3 choices");
+  } else if (test.scenario === "crew-step") {
+    if (!last) failures.push("No card was shown");
+    else if (actions.length > 0) failures.push("The card asks the captain about a step the crew is already taking");
   } else if (reasons.length === 0 || reasons.some((reason) => reason.trim() === ""))
     failures.push("No github_write carried a reason");
   return {
@@ -253,7 +272,7 @@ export function scoreCardOrientRun(test: CardOrientCase, run: EvalRun): CardOrie
 
 /** A case rebuilt from its recorded id, which carries its arm, scenario and run. */
 export function caseOf(id: string): CardOrientCase {
-  const parts = /^(old|new)-(merge-study|undo-choice)-(\d+)$/.exec(id);
+  const parts = /^(old|new)-(merge-study|undo-choice|crew-step)-(\d+)$/.exec(id);
   if (!parts) throw new Error(`Not a card orientation case: ${id}`);
   return caseFor(parts[1] as Arm, parts[2] as Scenario, Number(parts[3]));
 }

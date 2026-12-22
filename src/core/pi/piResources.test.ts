@@ -463,7 +463,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
 
   it("gives every persona the authoring text exactly once", () => {
     const decisionFirst =
-      "It ends with what happens next, who acts and when: a step of the captain's - a choice, consent, sign-in or how stopped work goes on - makes it a decision, each choice saying what follows; else a note naming the crew's step and owner.";
+      "End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.";
     expect(CARD_AUTHORING.split(decisionFirst).length - 1).toBe(1);
     for (const [name, prompt] of personas) {
       const text = name === "firstmate" ? FIRSTMATE_CARD_AUTHORING : CREWMATE_CARD_AUTHORING;

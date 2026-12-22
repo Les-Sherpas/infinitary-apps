@@ -32,7 +32,7 @@ export type IntegrationsConnection = {
 const DESCRIPTION =
   "The integrations this task may reach outside its project, such as GitHub, signed in as the captain: list them, read one's actions, and run one.";
 
-const CALL_USAGE = "call <name> <action> ['<json input>'] --reason 'why it is needed'";
+const CALL_USAGE = "call <name> <action> ['<json input>'] --reason 'what it does and why'";
 // i18n-exempt: words served to the crew, which stay English
 const AHEAD_USAGE = `ask-ahead '[{"name","action","input","reason"}, ...]'`;
 

@@ -28,13 +28,13 @@ What a card *is* follows from what it carries, and the host derives the chrome f
 
 | what the card carries | how it reads | body |
 |---|---|---|
-| actions | a **decision** (the "Decision" chip) | one-sentence answer, then evidence - or a working preview |
-| no actions | a **note** (the "Note" chip) | a semantic HTML fragment: one fact |
+| actions | a **decision** (the "Decision" chip) | where the work stands, a one-sentence answer, then evidence and choices that each say what follows - or a working preview |
+| no actions | a **note** (the "Note" chip) | a semantic HTML fragment: a needed fact and the crew's next step |
 | actions, authored by the app itself | **attention** (the agent-down set: sign in, out of quota, a refusal, a paused or moved seat, a failed turn; and a crewmate stuck past the idle ladder) | the host's own copy |
 
-One general rule shapes every card and decides between the first two (INF-16227, which merged contract v4.1's decision-or-note rule, the lead-with-the-answer rule and INF-9858's later-turn opening): every card is written for a captain who has forgotten its work, so it opens by naming the ask it serves, in their terms and with when they made it, or what the crew found, and where that work stands; then it gives its answer in one sentence and ends with what happens next, who does it and when.
-A step of the captain's - a choice, a consent, a sign-in, or how stopped work goes on - makes the card a decision whose choices each say what follows, with the step the emitter would take marked `default`; any other card is a note that names the crew's next step and its owner.
-What the crew decided or does next is a fact on the card with its owner, never a button, and a card's title names the work, never only a PR number, SHA or task key.
+One general rule shapes every card and decides between the first two: every card is written for a captain who has forgotten its work, so it opens by naming the ask it serves, in their terms and with when they made it, or what the crew found, and where that work stands; then it gives its answer in one sentence and ends with what happens next, who does it and when.
+A step the crew cannot take unasked - a choice, a consent, a sign-in, a move the crew proposes, or whether stopped work goes on - is the captain's and makes the card a decision whose choices each say what follows, with the step the emitter would take marked `default`; any other card is a note that names the crew's next step and its owner.
+What the crew decided or does next is a fact on the card with its owner, never a button, and a card's title and body each stand alone and name the work, never only a PR number or SHA, with any task key beside its task's title.
 A decision offers 2-3 declared options and marks exactly one `default`, and the shape lint refuses any other count.
 The app adds one more action, Decline, to every decision by the first mate or a crewmate whose author declared no way to say no (INF-3108, `appDeclineOf` in `src/shared/cardDecline.ts`).
 An author marks its own way to say no, such as Not now or Abandon, with `declines: true`, and then the card carries exactly what its author declared, from a crewmate on a computer that runs work too (`placedCardSchema` in `src/shared/work.ts` carries the mark home).
@@ -468,7 +468,7 @@ Card chrome - the derived chip, title, close, pager, and footer actions - remain
 Streaming task results stay plain text until complete so incremental updates do not replace the frame document.
 The hooks a body writes are Infinitary's (`data-inf-*`, the `inf-*` classes, `inf.action` and `inf.stage`); a body written before the rename with Firstmate 3000's `data-fm-*`, `fm-*` and `fm.*` renders and answers the same (`docs/ui-plugins.md`, the bridge's hooks).
 
-For finished code-work merge cards the title carries the answer and the body opens at Why under the outline above; other cards lead with a brief answer.
+For finished code-work merge cards the title carries the answer and the body opens at Why under the outline above; other cards orient the reader first, then give a brief answer.
 Explain visually wherever a picture carries a point better than prose.
 Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its own names and numbers, the deciding one at display size.
 The open body is the answer, the figures, one sentence beside each, and any questions.

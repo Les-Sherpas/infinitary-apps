@@ -8,10 +8,10 @@ The captain asked that every card be written as if they had forgotten the task, 
 What the first mate and every crewmate are now told (`CARD_AUTHORING`):
 
 - One rule replaces three sentences (lead with the answer, name the ask on a later turn, decision or note): every card opens by naming the ask it serves, in the captain's terms and with when they made it, or what the crew found, and where that work stands; then it gives its answer; it ends with what happens next, who does it and when.
-- A step of the captain's - a choice, a consent, a sign-in, or how stopped work goes on - makes the card a decision whose choices each say what follows; any other card is a note naming the crew's next step and its owner.
+- A step the crew cannot take unasked - a choice, a consent, a sign-in, a move the crew proposes, or whether stopped work goes on - is the captain's and makes the card a decision whose choices each say what follows; any other card is a note naming the crew's next step and its owner.
 - What the crew decided or does next is a fact on the card with its owner; the clause sending a recommended next move to the report is gone.
-- A card's title names the work, never only a PR number, SHA or task key; the body standing alone is now part of the orient rule.
-- The emit tool's note sentence says a note is a needed fact with the crew's next step.
+- A card's title and body each stand alone and name the work, never only a PR number or SHA, and a task key comes with its task's title.
+- The emit tool's note sentence keeps only that a note is never an unasked FYI; what a note names is the rule above.
 
 What answer tasks and planners are now told:
 
@@ -27,7 +27,7 @@ The reader check's readings become clear sentences, oriented and next step (`car
 No new field, refusal or drawn line reads the words.
 
 Homes: the merged rule, the crew sentence and the title clause in the shared part of `CARD_AUTHORING`; the note sentence in the emit tool's mechanics; the plan step sentence in the plans part.
-Token cost: the first mate's fixed context grows by about 22 tokens (characters / 4, the app's own count); main already read over its budget before this change, and its trim is separate work.
+Token cost: the first mate's fixed context grows by about 27 tokens (characters / 4, the app's own count: +108 characters for the merged rule, +34 for the title clause, -34 for the note sentence). Main already read over its budget before this change, and its trim is separate work.
 
 `FLEET_STARTED_ANSWER_WORDS` (`crewStartedWords.ts`) still sends a fleet-started answer's next move to its report, since that answer goes to the first mate, never the captain (INF-4574).
 
@@ -36,20 +36,20 @@ Served sentences altered (`node scripts/served-sentences.ts`):
 For the crewmate and the first mate alike:
 
 1. Before: "A card leads with its answer: one sentence in the open."
-   After: "Every card is for a captain who forgot its work: it opens with the ask it serves, in their terms and when they made it, or what the crew found, and where that stands, then answers in a sentence."
+   After: "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence."
    Mark: moved - the answer in a sentence stays, after the opening.
 2. Before: "A card that finishes or resumes the captain's ask on a later turn than the one it started in, after a wake, check-back or wait, opens by naming that ask and when they made it."
    After: the same new sentence as 1.
    Mark: moved - naming the ask and when they made it now holds on every card, not only a later turn's.
 3. Before: "An answer implying any captain next step, even optional, is a decision; only a pure fact is a note."
-   After: "It ends with what happens next, who acts and when: a step of the captain's - a choice, consent, sign-in or how stopped work goes on - makes it a decision, each choice saying what follows; else a note naming the crew's step and owner."
-   Mark: moved - any step of the captain's still makes a decision; "even optional" is covered by "a choice", and a note now names the crew's step instead of being a pure fact.
+   After: "End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner."
+   Mark: moved - any step of the captain's still makes a decision; "even optional" is covered by "a choice" and "a proposal", and a note now names the crew's step instead of being a pure fact.
 4. Before: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA."
-   After: "Card copy is sentence case, factual and free of exclamation points and emoji; its title names the work plainly, not only a PR number, SHA or task key."
+   After: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title."
    Mark: moved - the body standing alone is now the opening rule in 1; the title still names the work and gains the task key.
 5. Before (tool emit_card, and the crewmate's command infinitary-card-axi emit): "A note is one fact the user needs surfaced, never an unasked FYI."
-   After: "A note is a needed fact with the crew's next step, never an unasked FYI."
-   Mark: kept - it says all it did, and adds the crew's next step.
+   After: "A note is never an unasked FYI."
+   Mark: dropped - "one fact the user needs surfaced", which the merged rule in 3 replaces with a needed fact and the crew's next step.
 
 For the crewmate only:
 

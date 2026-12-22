@@ -135,14 +135,11 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     ["answer"],
     "A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
   ),
-  // INF-16227's approved plan (part card-rules-rewrite) merged three sentences here: lead with
-  // the answer, name the ask only on a later turn (INF-9858, where a submission resumed the next
-  // afternoon read as another version), and decision or note. Its case, a note that stopped a
-  // study and left its next step in the report, read as a dead end to a captain who had
-  // forgotten the work.
-  "Every card is for a captain who forgot its work: it opens with the ask it serves, in their terms and when they made it, or what the crew found, and where that stands, then answers in a sentence. It ends with what happens next, who acts and when: a step of the captain's - a choice, consent, sign-in or how stopped work goes on - makes it a decision, each choice saying what follows; else a note naming the crew's step and owner.",
-  // INF-4574 change 1: what the crew decided is told, never asked. INF-16227 dropped its clause
-  // sending a recommended next move to the report, which hid the next step from the card.
+  // One rule for every card (INF-16227): a captain who forgot the work cannot read a card that
+  // starts with a result, and a next step left to the author's report reads as a dead end.
+  "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
+  // INF-4574 change 1: what the crew decided is told, never asked; the crew's next step stays on
+  // the card so the reader learns what the crew is doing.
   crewOnly(
     "Ask only for the captain's part: what they want, a consent, a sign-in. What the crew decided or does next is a fact on the card with its owner, never a button.",
   ),
@@ -199,7 +196,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     ["answer", "composition"],
     "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Infinitary, the design system above), and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
   ),
-  "Card copy is sentence case, factual and free of exclamation points and emoji; its title names the work plainly, not only a PR number, SHA or task key.",
+  "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title.",
   "A card sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
   "Say file only for the backlog and start for now or with its moment; a decision proposing new tasks offers both for each. A key or a file path sits in mono.",
   // INF-2326 piece 2 and INF-13270's stakes rule: measured by the replay gate's
@@ -450,7 +447,7 @@ export const BASIS_HANDOFF = renderInstructions(HANDOFF_PARTS, "basis");
 export function cardMechanics(mode?: AppToolWordsMode): string {
   return [
     "Show the user a card: with actions it is a decision, without them a note.",
-    "A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button. A note is a needed fact with the crew's next step, never an unasked FYI.",
+    "A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button. A note is never an unasked FYI.",
     "An action's effect is what the host does on the click; with no effect the click returns to you as a message. merge merges a PR or local-only branch, and its after closes or continues the task; settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits; open settings/subscriptions navigates; danger true renders a destructive choice.",
     "body is a raw HTML fragment: send tags, never entity-escaped markup. A footer button is the one send and carries every named field in the body; a body button may name a declared action with data-inf-action.",
     `Optional id: namespaced kebab-case. Reuse an open card's id to revise it in place when new information augments or overlaps it; a distinct finding is a new card, and an obsolete one closes with ${appTool("close_card", mode)}.`,

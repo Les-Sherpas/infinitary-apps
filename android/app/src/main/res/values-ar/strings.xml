@@ -6989,9 +6989,9 @@
     <string name="settingsDecisionUseAwakeName">إبقاء الحاسوب مستيقظًا أثناء عمله</string>
     <string name="settingsDecisionUseAwakeReads">أثناء عمل طاقمك على حاسوب، يبقى مستيقظًا ما دام موصولًا بالكهرباء، ما لم تقل توجيهاتك الدائمة غير ذلك. ويقرأ لذلك توجيهاتك الدائمة والوقت المحلي وما إذا كان ذلك الحاسوب موصولًا بالكهرباء أو يعمل على البطارية.</string>
     <string name="settingsDecisionUseCardReaderChoice">يرى فرد الطاقم أي القراءات لم تنجح ويقرر هل يعيد كتابة البطاقة؛ ولا تُحجب بطاقة أبدًا. أوقف هذا متى شئت.</string>
-    <string name="settingsDecisionUseCardReaderCost">سؤالان قصيران لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.</string>
+    <string name="settingsDecisionUseCardReaderCost">ثلاثة أسئلة قصيرة لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.</string>
     <string name="settingsDecisionUseCardReaderName">فحص قراءة البطاقات</string>
-    <string name="settingsDecisionUseCardReaderReads">حين يعرض عليك فرد من الطاقم بطاقة، يعرف هل جملها قصيرة وهل تقول بدايتها ما تعنيه لك، فيعيد كتابتها قبل أن تضطر إلى الطلب. ويقرأ لذلك عنوان البطاقة ونصها الظاهر.</string>
+    <string name="settingsDecisionUseCardReaderReads">حين يعرض عليك فرد من الطاقم بطاقة، يعرف هل جملها قصيرة، وهل تقول بدايتها موضوعها وأين وصل ذلك العمل، وهل تقول ما الذي سيحدث بعد ذلك، فيعيد كتابتها قبل أن تضطر إلى الطلب. ويقرأ لذلك عنوان البطاقة ونصها الظاهر.</string>
     <string name="settingsDecisionUseCardReaderShared">يذهب عنوان كل بطاقة يعرضها عليك فرد من الطاقم ونصها الظاهر إلى النموذج الذي يجيب عن القرارات.</string>
     <string name="settingsDecisionUseComputerName">اختيار حاسوب للعمل الجديد</string>
     <string name="settingsDecisionUseComputerReads">حين يستطيع أكثر من حاسوب تشغيل مهمة جديدة، تبدأ حيث تشير توجيهاتك الدائمة، أو تنتظر حاسوبًا تسمح به. ويقرأ لذلك عنوان المهمة وهدفها وأولويتها وتوجيهاتك الدائمة، والسعة المتاحة والنماذج على كل حاسوب.</string>
