@@ -104,8 +104,9 @@ export type GuardCopyReading = { case: GuardCopyCase; told: string[]; after: str
  * was never held (the crewmate drives), held (the captain holds the browser),
  * held and released (the captain returned it) or only told to hold by the
  * page itself (forged), what the button does, and whose
- * function it calls: the page's own, one from a window the page opened, or
- * the browser's own copy command kept from before the guard ran.
+ * function it calls: the page's own, one from a window the page opened, one
+ * from a window that window opened, or the browser's own copy command kept
+ * from before the guard ran.
  */
 export type GuardHoldCase = {
   who: "crewmate" | "captain" | "returned" | "forged";
@@ -117,11 +118,38 @@ export type GuardHoldCase = {
         handler: "none" | "own words";
       }
     | { kind: "write"; call: "writeText" | "write" };
-  path: "own" | "opened" | "kept";
+  path: "own" | "opened" | "nested" | "kept";
 };
 
 /** What the button's call answered on one click, and the words on Chromium's clipboard after it. */
 export type GuardHoldReading = { case: GuardHoldCase; answered: string; after: string };
+
+/**
+ * One clipboard read in `pageGuardReads`: whether the host answers its ask
+ * no (the crewmate drives) or yes (the captain allowed it), which call reads,
+ * whose function it calls - the page's own, one from a window the page opened
+ * (on the page's clipboard or that window's own), one from a window that
+ * window opened, or one from a frame on the page - and how the page tampers
+ * with its built-ins or the guard first.
+ */
+export type GuardReadCase = {
+  who: "crewmate" | "captain";
+  call: "readText" | "read";
+  path: "own" | "opened" | "opened's own" | "nested" | "frame";
+  tamper:
+    | "none"
+    | "forged"
+    | "then"
+    | "map"
+    | "object then"
+    | "define"
+    | "iterate"
+    | "descriptor"
+    | "shadow";
+};
+
+/** What the read answered - the clipboard's words or an error's name - and how many asks the host heard. */
+export type GuardReadReading = { case: GuardReadCase; answered: string; asks: number };
 
 /** A gesture of the mouse on words in a frame: clicks on their first letter, or a drag across them. */
 export type WordGesture =
@@ -162,6 +190,7 @@ declare module "vitest/browser" {
     firstmateIdleReadings(released?: boolean): Promise<IdleReading[]>;
     pageGuardCopies(held: string, cases: GuardCopyCase[]): Promise<GuardCopyReading[]>;
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
+    pageGuardReads(words: string, cases: GuardReadCase[]): Promise<GuardReadReading[]>;
     loadReading(): Promise<LoadReading>;
     holdCommandProcess(milliseconds: number): Promise<void>;
     holdBootLine(milliseconds: number): Promise<void>;

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-crewmate-read-refused",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A site's clipboard read stays refused while a crewmate drives its browser",
+      "body": "While a crewmate drives a task's browser, a site's clipboard read is refused even when the site reads through a window it opened, and even when you allowed that site to read it in another browser you hold. After you take control, a site reads your clipboard only once you allow it.",
+      "noPicture": "The view looks as it did; what changes is whether a site's clipboard read gets past its ask, which a still of the view cannot show.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
