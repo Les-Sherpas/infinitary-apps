@@ -23,6 +23,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // Each language's InfoPlist.strings, the words of the permission prompts every part can raise, and the Shortcuts
     // actions' Localizable.strings and AppShortcuts.strings, which iOS reads beside them.
     "ios/Infinitary/InfinitaryApp/ar.lproj/",
+    "ios/Infinitary/InfinitaryApp/cs.lproj/",
     "ios/Infinitary/InfinitaryApp/de.lproj/",
     "ios/Infinitary/InfinitaryApp/en.lproj/",
     "ios/Infinitary/InfinitaryApp/es.lproj/",

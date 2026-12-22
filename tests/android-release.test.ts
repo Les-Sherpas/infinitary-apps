@@ -184,6 +184,7 @@ describe("the Play listing under packaging/play-store", () => {
     const playCode: Record<string, string> = {
       en: "en-US",
       ar: "ar",
+      cs: "cs-CZ",
       de: "de-DE",
       es: "es-ES",
       fr: "fr-FR",
