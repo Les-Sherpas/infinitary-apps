@@ -72,7 +72,8 @@ export class SchedulerSwitches {
     );
     if (!unreadable) {
       switches.save();
-      await switches.written();
+      // `save` logs a failed write; the switches still hold in memory, and the next open decides again.
+      await switches.written().catch(() => undefined);
     }
     return switches;
   }
@@ -107,16 +108,28 @@ export class SchedulerSwitches {
     return true;
   }
 
-  /** The captain's click; false when the file could not be read, so nothing turns. */
-  set(computerId: string | null, on: boolean): boolean {
+  /**
+   * The captain's click, settled once the file holds it; false when the file
+   * could not be read, so nothing turns. A failed write puts the switch back
+   * as it was, unless a later change came first, and rejects.
+   */
+  async set(computerId: string | null, on: boolean): Promise<boolean> {
     if (this.unreadable) return false;
     const id = computerId ?? SCHEDULER_HOME;
-    this.file = {
-      ...this.file,
-      on: { ...this.file.on, [id]: on },
-      undecided: this.file.undecided.filter((each) => each !== id),
+    const before = this.file;
+    const next = {
+      ...before,
+      on: { ...before.on, [id]: on },
+      undecided: before.undecided.filter((each) => each !== id),
     };
+    this.file = next;
     this.save();
+    try {
+      await this.written();
+    } catch (error) {
+      if (this.file === next) this.file = before;
+      throw error;
+    }
     return true;
   }
 

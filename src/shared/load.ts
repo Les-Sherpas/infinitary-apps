@@ -110,6 +110,13 @@ export const loadSnapshotSchema = z.object({
    * older computer, whose line is always on.
    */
   scheduler: z.literal("off").optional(),
+  /**
+   * The line holds a run or a place an app restart ended, which the home's
+   * update rule reads in a computer's first answer (`load-scheduler.md`).
+   * Sent only in an answer to the home's load order; absent otherwise, and from
+   * an older computer, whose runs alone then decide.
+   */
+  holds: z.literal(true).optional(),
 });
 export type LoadSnapshot = z.infer<typeof loadSnapshotSchema>;
 /**

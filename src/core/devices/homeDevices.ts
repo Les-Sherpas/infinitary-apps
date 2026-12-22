@@ -891,8 +891,7 @@ export async function startHomeDevices(options: {
           const waiting = computerLoads.runsWaiting(computerId);
           if (waiting > 0) return { ok: false, refused: "waiting", waiting };
         }
-        switches.set(computerId, on);
-        await switches.written();
+        await switches.set(computerId, on);
         // Each waiting run's held claim hears its start from this pass, or from the order's answer there.
         if (computerId === null) loadLine.reconsider();
         else void computerLoads.refresh(computerId, true);

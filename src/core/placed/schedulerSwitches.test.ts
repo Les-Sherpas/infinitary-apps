@@ -1,6 +1,6 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SCHEDULER_FILE, SchedulerSwitches } from "./schedulerSwitches";
 
@@ -54,8 +54,8 @@ describe("the System resource scheduler switches", () => {
   it("keeps the captain's click across a restart, and a click decides an undecided computer", async () => {
     const folder = scratchDir("scheduler-set-");
     const switches = await open(folder, { computers: ["mini"] });
-    expect(switches.set("mini", false)).toBe(true);
-    expect(switches.set(null, true)).toBe(true);
+    expect(await switches.set("mini", false)).toBe(true);
+    expect(await switches.set(null, true)).toBe(true);
     expect(switches.heard("mini", true)).toBe(false);
     await switches.written();
     const again = await open(folder);
@@ -66,7 +66,7 @@ describe("the System resource scheduler switches", () => {
     const switches = await open(scratchDir("scheduler-grant-"));
     // An older computer never hears the switch, so its line stays on there: off, its tasks get no load command.
     expect(switches.grantsLoad("old", false)).toBe(false);
-    switches.set("old", true);
+    await switches.set("old", true);
     expect(switches.grantsLoad("old", false)).toBe(true);
     // One that hears the switch keeps the command for cancel, on or off.
     expect(switches.grantsLoad("new", true)).toBe(true);
@@ -83,8 +83,46 @@ describe("the System resource scheduler switches", () => {
       true,
       false,
     ]);
-    expect(switches.set(null, false)).toBe(false);
+    expect(await switches.set(null, false)).toBe(false);
     await switches.written();
     expect(readFileSync(path, "utf8")).toBe("{ not json");
+  });
+
+  // A disk or permission fault on the first mate's computer: its `load` folder refuses writes.
+  const refusingWrites = (folder: string) => {
+    const load = join(folder, "load");
+    mkdirSync(load, { recursive: true });
+    chmodSync(load, 0o500);
+    return () => chmodSync(load, 0o700);
+  };
+
+  it("opens with the switches in memory when its first write fails, so the first mate's computer still starts", async () => {
+    const folder = scratchDir("scheduler-first-write-");
+    const allow = refusingWrites(folder);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const switches = await open(folder, { homeBusy: true });
+      expect(switches.isOn(null)).toBe(true);
+      expect(warn).toHaveBeenCalled();
+    } finally {
+      warn.mockRestore();
+      allow();
+    }
+  });
+
+  it("puts a click back as it was when its write fails, and says so", async () => {
+    const folder = scratchDir("scheduler-set-fails-");
+    const switches = await open(folder);
+    const allow = refusingWrites(folder);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      await expect(switches.set(null, true)).rejects.toThrow();
+      expect(switches.isOn(null)).toBe(false);
+    } finally {
+      warn.mockRestore();
+      allow();
+    }
+    expect(await switches.set(null, true)).toBe(true);
+    expect((await open(folder)).isOn(null)).toBe(true);
   });
 });
