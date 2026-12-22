@@ -209,10 +209,11 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
   };
 
   const request = (asked: IncomingMessage, response: ServerResponse) => {
-    const own = ownOriginOf(asked.headers, origins());
+    const seen = { url: asked.url, host: asked.headers.host, origin: asked.headers.origin };
+    const own = ownOriginOf(seen, origins());
     // A Host not the door's own is a name pointed at this computer: nothing answers it.
     if (!own) return send(response, 421, "");
-    if (asked.headers.origin !== undefined && !originIsOwn(asked.headers, own))
+    if (seen.origin !== undefined && !originIsOwn(seen, own))
       return send(response, 403, "");
     let path: string;
     try {
@@ -222,7 +223,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     }
     if (path === BROWSER_CHALLENGE_PATH || path === BROWSER_PAIR_PATH) {
       // A change: only the door's own page asks it, so it always says where it runs.
-      if (!originIsOwn(asked.headers, own)) return send(response, 403, "");
+      if (!originIsOwn(seen, own)) return send(response, 403, "");
       if (asked.method !== "POST") return send(response, 405, "");
       if (path === BROWSER_CHALLENGE_PATH)
         return json(response, 200, { nonce: challenges.give(own.origin) });

@@ -57,7 +57,7 @@ test("each paired browser has a row with Remove, which takes it off the list", a
   const row = await shown(`[data-browser-row="${CHROME.id}"]`);
   expect(row.textContent).toContain(CHROME.name);
   expect(row.textContent).toContain(m.devicesBrowserConnected());
-  bridge.answer("inf:browsers:remove", view({ browsers: [] }));
+  bridge.answer("inf:browsers:remove", { ok: true });
   await userEvent.click(button(row, m.devicesBrowserRemoveLabel({ browser: CHROME.name })));
   expect(bridge.requests("inf:browsers:remove")).toEqual([[CHROME.id]]);
   bridge.push("inf:browsers", view({ browsers: [] }));
@@ -80,7 +80,7 @@ test("+ A browser says the name goes into public logs before the first certifica
     "inf:browsers:tailscale-certificate",
     view({ tailscale: { state: "ready", name: NAME } }),
   );
-  bridge.answer("inf:browsers:stop", undefined);
+  bridge.answer("inf:browsers:stop", { ok: true });
   bridge.answer("inf:browsers:invite", invite(true));
   await userEvent.click(button(panel, m.devicesBrowserTailscaleGet()));
   bridge.push("inf:browsers", view({ tailscale: { state: "ready", name: NAME } }));

@@ -49,6 +49,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.devices.homeMove.onProgress(listener),
   // Settings -> Devices subscribes directly to where each copy stands.
   "inf:standby:views": (_channel, listener) => window.infinitary.devices.standby.onViews(listener),
+  // Settings -> Devices subscribes directly to the paired browsers.
+  "inf:browsers": (_channel, listener) => window.infinitary.devices.browsers.onBrowsers(listener),
   "inf:quota": (_channel, listener) => window.infinitary.quota.onSnapshot(listener),
   // Settings -> General subscribes directly to the administrator policy.
   "inf:policy": (_channel, listener) => window.infinitary.policy.onChange(listener),
