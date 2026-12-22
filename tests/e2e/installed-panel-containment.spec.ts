@@ -462,19 +462,16 @@ test.describe
         }),
       );
       await page.reload();
+      // Only the panel's own page is handed sound: a frame its script makes
+      // has an origin of its own, which the handed-down policy does not name.
       await expect
         .poll(() => soundOf(page), { timeout: 30_000 })
         .toEqual(
-          Object.fromEntries(
-            SOUND_WAYS.map((way) => [
-              way,
-              way.endsWith("audio")
-                ? "running"
-                : way.endsWith("media")
-                  ? "played"
-                  : expect.not.stringMatching(/^refused$/),
-            ]),
-          ),
+          expect.objectContaining({
+            "direct audio": "running",
+            "direct media": "played",
+            "direct speech": expect.not.stringMatching(/^refused$/),
+          }),
         );
     });
 

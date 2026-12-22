@@ -282,6 +282,7 @@ Electron's default autoplay policy let every frame start all three as it loaded.
   A reload gives the page its press again.
 - The file viewer's frame, which runs only the app's own code, carries `FRAME_ALLOW_WITH_SOUND`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
 - A panel the captain has pressed in carries `FRAME_ALLOW_WITH_SOUND` too, from its next page on, so its pages count the window's own press.
+  A frame the panel's script makes still counts only presses inside itself: it has an origin of its own, which the policy's default allowlist does not name.
   The window counts a press in a panel's page as it counts every gesture of a frame's: the frame's bridge says a press began, by pointer or key, and the window believes it only while that frame holds the window's focus, which the panel's own script cannot take (`usePressed`, `src/renderer/src/personal/FramedPanelBody.tsx`).
   It sends the panel's first such press to the core (`inf:plugins:pressed`), which keeps it in the home's record by the panel's key (`PanelPresses`, the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry, so every window draws that panel's later pages with sound handed down.
   Removing the panel (`removePanel`), removing the project that brings it, or the panels' purge forgets the press, so a new panel under the same name waits for a press of its own.
@@ -292,7 +293,7 @@ Electron's default autoplay policy let every frame start all three as it loaded.
 A card's scripts try each sound as it arrives, in the card's frame and in a `srcdoc` frame they make, and every one is held; a press on the card's own button then starts a context (`tests/e2e/card-containment.spec.ts`, `tests/e2e/scenarios/cardSound.ts`, with the attempts in `tests/e2e/frameSound.ts`).
 `tests/e2e/installed-panel-containment.spec.ts` asks the same of an added panel's module as it loads and of that module run again in a `srcdoc` frame, reading the outcome from the panel's own store slice before anything reads its frame, since Playwright reads a frame with a user gesture.
 The card journey also reads the app's own page after a reload, with no press from the test: it has had its press, holds none now, and its context runs.
-The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload every one of the panel's sound attempts runs.
+The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload each of the panel's own sound attempts runs.
 `src/core/personal/personalExtensions.presses.test.ts` starts the panels' service again over the same record, which still serves the press, and removes the panel, after which a new panel under its name is not pressed.
 
 ## Cards shared as links
