@@ -37,7 +37,7 @@ import { measureLogins, measureTracker } from "./helpers/scaleOutside";
 import { measureProjects } from "./helpers/scaleProjects";
 import { growth, liveDebt, scaleMeter } from "./helpers/scaleWork";
 import { scratchDir } from "./helpers/scratchDirs";
-import { outsideCensus } from "./helpers/statementCheck";
+import { seedOutsideCensus } from "./helpers/statementCheck";
 
 // B1: repeat the same triggers on independently seeded records so the first
 // refill belongs to the trigger that paid for it, never to a warm-up run.
@@ -130,11 +130,12 @@ async function sample(large: boolean, closed: number) {
   let closedSeeded = 0;
   /**
    * Closed work from before the board's week: tasks, their events, cards,
-   * threads and answered messages. The app's writers prepare about 135
+   * threads and answered messages. The app's writers prepare about 120
    * statements a task, and better-sqlite3 frees a statement only after the
-   * event loop turns, so one transaction over every task held about 3 GB at
-   * 3,400 tasks and the Linux runner killed the worker. A turn between
-   * batches lets them go.
+   * event loop turns: compiling each one held about 3 GB over 3,400 tasks in
+   * one transaction, and took most of this file's time on a hosted Linux
+   * runner. So a batch compiles each statement text once
+   * (`seedOutsideCensus`), and a turn between batches lets them go.
    */
   const addClosedHistory = async (count: number) => {
     for (let batch = 0; batch < count; batch += SEED_BATCH) {
@@ -143,7 +144,8 @@ async function sample(large: boolean, closed: number) {
     }
   };
   const seedClosed = (count: number) => {
-    outsideCensus(
+    seedOutsideCensus(
+      db,
       db.transaction(() => {
         for (let n = 0; n < count; n += 1) {
           const index = closedSeeded++;
@@ -241,7 +243,8 @@ async function sample(large: boolean, closed: number) {
   const heldClosed = large ? LONG.held - LONG.live : QUEUED;
   for (let start = 0; start < queued; start += SEED_BATCH) {
     await new Promise((resolve) => setImmediate(resolve));
-    outsideCensus(
+    seedOutsideCensus(
+      db,
       db.transaction(() => {
         for (let index = start; index < Math.min(start + SEED_BATCH, queued); index++) {
           const blockedBy = [`closed-${index}`];
@@ -294,7 +297,8 @@ async function sample(large: boolean, closed: number) {
     ];
     for (let i = 0; i < ids.length; i += SEED_BATCH) {
       await new Promise((resolve) => setImmediate(resolve));
-      outsideCensus(
+      seedOutsideCensus(
+        db,
         db.transaction(() => {
           for (const taskId of ids.slice(i, i + SEED_BATCH))
             for (let n = 0; n < notes; n++)
