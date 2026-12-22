@@ -170,10 +170,20 @@ export type OpenedVoice = {
   namesTurns?: true;
 };
 
-/** Why no session opened. */
+/** Why no session opened; `cause` keeps the provider's own answer for the call's trace (`failureOf`). */
 export class NoVoice extends Error {
-  constructor(readonly why: "no-model" | "unavailable" | LiveVoiceCheck) {
-    super(typeof why === "string" ? why : why.outcome);
+  constructor(
+    readonly why: "no-model" | "unavailable" | LiveVoiceCheck,
+    options?: ErrorOptions,
+  ) {
+    super(
+      typeof why === "string"
+        ? why
+        : "reason" in why
+          ? `${why.outcome} ${why.reason}`
+          : why.outcome,
+      options,
+    );
   }
 }
 
@@ -574,24 +584,27 @@ export class LiveVoiceModels {
       // A close during setup is also how a provider ends a session for quota
       // or an expired token, so it says nothing about the model.
       if (error instanceof VoiceRefused)
-        throw new NoVoice({ outcome: "unreachable", reason: "network" });
+        throw new NoVoice({ outcome: "unreachable", reason: "network" }, { cause: error });
       const words = error instanceof Error ? error.message : "";
       // A provider that does not know the model or its request says so before any call.
       if (
         (error instanceof VoiceUnreachable && words === REFUSED_SETUP) ||
         /\b(400|404)\b/.test(words)
       )
-        throw new NoVoice({ outcome: "refused" });
-      throw new NoVoice({
-        outcome: "unreachable",
-        reason: /\b(401|403)\b/.test(words)
-          ? "sign-in"
-          : /\b(402|429)\b/.test(words)
-            ? "limited"
-            : words === "timeout"
-              ? "timeout"
-              : "network",
-      });
+        throw new NoVoice({ outcome: "refused" }, { cause: error });
+      throw new NoVoice(
+        {
+          outcome: "unreachable",
+          reason: /\b(401|403)\b/.test(words)
+            ? "sign-in"
+            : /\b(402|429)\b/.test(words)
+              ? "limited"
+              : words === "timeout"
+                ? "timeout"
+                : "network",
+        },
+        { cause: error },
+      );
     }
   }
 
