@@ -831,7 +831,16 @@ export class PersonalExtensions {
     for (const slice of this.options.store.slices())
       if (which(slice)) this.options.store.clearExtension(slice);
     await this.options.keptFiles?.clearWhere(which);
-    // A project's panel's key ends in its slice (`panelKey`).
+    this.forgetSlicePresses(which);
+  }
+
+  /**
+   * Forgets the captain's press in every panel whose slice `which` names,
+   * as a project or an added runbook takes its panels away: a panel that
+   * comes back under the same slice waits for a press of its own.
+   */
+  forgetSlicePresses(which: (slice: string) => boolean): void {
+    // A runbook's or a project's panel's key ends in its slice (`panelKey`).
     this.options.presses?.forget((key) => which(key.slice(key.indexOf(":") + 1)));
   }
 
