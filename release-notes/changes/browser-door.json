@@ -9,7 +9,7 @@
       "picture": {
         "dark": "browser-door-dark.webp",
         "light": "browser-door-light.webp",
-        "alt": "Settings, Devices with a Browsers section listing Chrome on a Mac as open now, with its Remove button"
+        "alt": "Settings, Devices with + A browser open: a one-use link for this computer, a line saying it gets an HTTPS certificate for its Tailscale name, and a notice that the name will appear in public certificate logs"
       },
       "docsSite": [
         "your-other-computers"
