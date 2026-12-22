@@ -69,6 +69,8 @@ export type Graph = {
   filedFrom: Map<string, TaskLink>;
   decisionCards: Map<string, Card>;
   openCardIds: Set<string>;
+  /** Plan cards away for their critique (`critiqueHolds`). */
+  awayCardIds: Set<string>;
   durableDecisions: Set<string>;
   /** What carries each dropped or superseded row's work on (`TaskService.graph.replacementsOf`). */
   replacedBy: Map<string, string>;
@@ -191,13 +193,17 @@ export function graphOf(
   }
   const durableDecisions = new Set<string>();
   const openCardIds = new Set<string>();
+  const awayCardIds = new Set<string>();
   for (const card of options.cards.listOpen()) {
-    // A plan card away for its critique is not the captain's turn, as its task or a gate naming it, until it returns.
+    // A plan card away for its critique is not the captain's turn - as its
+    // task, a gate or a captain wait naming it - until it returns.
     if (
       card.taskId &&
       critiqueHolds(byId.get(card.taskId), card, false, (options.now ?? Date.now)())
-    )
+    ) {
+      awayCardIds.add(card.id);
       continue;
+    }
     openCardIds.add(card.id);
     if (card.actions.length > 0 && card.taskId) durableDecisions.add(card.taskId);
   }
@@ -223,6 +229,7 @@ export function graphOf(
     decisionCards,
     durableDecisions,
     openCardIds,
+    awayCardIds,
     replacedBy,
   };
 }
@@ -322,7 +329,11 @@ export function viewOf(
       : undefined;
   // A declaration remains an operational hold, not proof that a ready
   // decision is available to the captain (FI3-702).
-  const captainWait = record.status === "active" && Boolean(record.delivery?.captainWait);
+  const wait = record.delivery?.captainWait;
+  const captainWait =
+    record.status === "active" &&
+    wait !== undefined &&
+    !(wait.cardId !== undefined && graph.awayCardIds.has(wait.cardId));
   const needsYou =
     !TaskService.isClosed(record) &&
     (answerNote !== undefined ||

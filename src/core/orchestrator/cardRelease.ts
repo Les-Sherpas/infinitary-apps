@@ -210,10 +210,8 @@ export class CardRelease {
       return false;
     }
     // A plan card sent away for its critique waits for it, not its author;
-    // the captain showing it brings it now and ends the send-away for good,
-    // so a later close-out never takes it off again (docs/delivery-rigor.md,
+    // the captain showing it brings it now (docs/delivery-rigor.md,
     // "Critiquing a plan").
-    if (ask === "shown") this.host.critiqueShown?.(card);
     if (
       card.awaiting === "close-out" &&
       ask !== "shown" &&
@@ -234,6 +232,11 @@ export class CardRelease {
     });
     this.cards.set(card.id, shown);
     this.host.cardPlaced?.(shown);
+    // Any return to the stage ends the send-away for good, so a later
+    // close-out never takes the card off again and every reader of the
+    // record sees it back. After the stage lets go: the record write
+    // rechecks held cards.
+    this.host.critiqueBack?.(shown);
     if (card.author !== "crewmate" || !card.taskId) return true;
     // A plan card back from its critique is the captain's to answer, as
     // one back after a reply is: never a first arrival Decide automatically takes.

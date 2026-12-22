@@ -233,7 +233,7 @@ export function recordCritiqueRun(tasks: Tasks, plannerId: string, run: PlanCrit
 }
 
 /**
- * End the Critique press's send-away for good: the captain showed the card,
+ * End the Critique press's send-away for good: the card reached the stage,
  * or the findings never reached the planner, so no turn of his answers them.
  * Its record change rechecks the held card (`CardService.recheckHeld`).
  */

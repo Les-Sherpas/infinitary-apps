@@ -449,7 +449,7 @@ export class CrewSupervisor {
       readAfterTurn: (taskId) => {
         if (this.holdReadable) this.watch.readAfterTurn(taskId);
       },
-      critiqueShown: (card) => endCritiqueAway(options.tasks, card),
+      critiqueBack: (card) => endCritiqueAway(options.tasks, card),
       critiqueHold: (card, closeOut) =>
         critiqueHolds(
           card.taskId ? options.tasks.get(card.taskId) : undefined,

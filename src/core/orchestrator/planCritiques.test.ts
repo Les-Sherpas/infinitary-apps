@@ -374,6 +374,40 @@ describe("Critique on a ready plan card", () => {
     await tick();
     expect(stacked(h.shown())).toBe(true);
     expect(view().flags.needsYou).toBe(true);
+    // Back on the stack, the card is no longer away: a reply under it keeps Waiting on you, as on any card.
+    const cardId = h.shown()?.id as string;
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.awayAt).toBeUndefined();
+    h.supervisor.cardActions.replyToCard(cardId, "Why only one part?");
+    await tick();
+    expect(view().flags.needsYou).toBe(true);
+  });
+
+  it("leaves Waiting on you while away even when the planner reported waiting on the captain for the card", async () => {
+    const h = await planned();
+    const options = {
+      tasks: h.tasks,
+      cards: {
+        listOpen: () => h.supervisor.cards.snapshot(),
+        snapshot: () => h.supervisor.cards.snapshot(),
+      },
+      now: Date.now,
+    };
+    const view = () => {
+      const record = h.tasks.get(h.taskId) as TaskRecord;
+      return viewOf(options, record, graphFor(options, [record]), new Map(), NO_FACTS);
+    };
+    const cardId = h.shown()?.id as string;
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Report where the plan stands.", "firstmate");
+    await tick();
+    await h.specs[0]?.onReport?.("The plan is up.", undefined, {
+      wait: { reason: "The plan card waits on the captain.", cardId },
+    });
+    await endTurn(h.planner, h.taskId, "The plan is up.");
+    await tick();
+    expect(h.tasks.get(h.taskId)?.delivery?.captainWait?.cardId).toBe(cardId);
+    h.press();
+    await briefed(h.critic);
+    expect(view().flags.needsYou).toBe(false);
   });
 
   it("opened early, shows its running line and its default still answers the plan", async () => {
