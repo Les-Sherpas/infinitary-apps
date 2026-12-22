@@ -42,7 +42,7 @@ import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
 import { CONTRACT_CHANGES, contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
-import { setDeviceAbility } from "./devices/abilityChanges";
+import { setDeviceAbility, setDeviceScheduler } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
@@ -617,11 +617,17 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:own-name": () => {
       const names = services.devices.names.ownNames(services.ownComputerName);
       const awake = services.ownAwakeLine();
-      return awake ? { ...names, awake } : names;
+      return {
+        ...names,
+        ...(awake ? { awake } : {}),
+        scheduler: services.loadScheduler.isOn(null),
+      };
     },
     "inf:devices:rename": (...a) => services.devices.rename(...a, services.ownComputerName),
     "inf:devices:set-ability": (deviceId, ability, on) =>
       setDeviceAbility(services, deviceId, ability, on, askingView()),
+    "inf:devices:set-scheduler": (computerId, on, startWaiting) =>
+      setDeviceScheduler(services, computerId, on, startWaiting === true, askingView()),
     // Answered in `Computers.foldAsked`, which knows the window that asked.
     "inf:devices:fold": () => Promise.reject(new Error("Only a Mac's own window folds its entry.")),
     "inf:devices:keep": (deviceId) => services.computers.keep(deviceId),

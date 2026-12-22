@@ -102,6 +102,12 @@ function fixture() {
   };
 }
 
+// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading a run's group.
+const leaderRows = (pid: number) =>
+  processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
+  ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
+`) ?? [];
+
 describe("a computer's declared runs at the home", () => {
   // INF-2186: crewStatus's job check rebuilt the local declared-run queue per row.
   it("shares declared-run facts across one roster read without carrying freshness across reads", async () => {
@@ -791,5 +797,51 @@ describe("whether a line still needs the feed's rounds", () => {
     await loads.refresh(null);
     expect(local).toEqual([]);
     expect(loads.keepsAsking()).toBe(false);
+  });
+
+  // INF-16387's approved plan: the home keeps each computer's System resource scheduler switch
+  // and sends it in the line's order; with it off that computer's line starts a claim at once, and
+  // the first answer an updated home hears decides a computer that ran work before the update.
+  it("sends a work computer its scheduler switch, whose line then starts a claim at its first claim", async () => {
+    const rows = [...leaderRows(5302)];
+    const work = workLoadLine({
+      stateFile: join(scratchDir("scheduler-order-"), "holds.json"),
+      now: () => 0,
+      processes: async () => rows,
+      groupExists: () => true,
+    });
+    cleanups.push(() => work.line.dispose());
+    const switches = new Map<string, boolean | undefined>([["mini", undefined]]);
+    const heard = vi.fn((computerId: string, holdsRun: boolean) => {
+      switches.set(computerId, holdsRun);
+    });
+    const ask = vi.fn(async (_device: string, _channel: string, args: unknown) =>
+      work.answer(args),
+    );
+    const home = new ComputerLoads({
+      local: { snapshot: () => ({ runs: [] }), taskIds: () => [], reconsider: () => {} },
+      overrides: () => [],
+      moving: () => [],
+      scheduler: { on: (computerId) => switches.get(computerId), heard },
+      work: {
+        ask,
+        inReach: () => true,
+        takesCurrentWork: () => true,
+        onWorkDevice: () => () => {},
+      },
+      now: () => 0,
+    });
+    cleanups.push(() => home.dispose());
+    // Undecided: no switch goes, so the computer's line stays on, and its empty answer decides it.
+    await home.refresh("mini", true);
+    expect(ask.mock.calls[0]?.[2]).toEqual([{ overrides: [], moving: [] }]);
+    expect(heard).toHaveBeenCalledExactlyOnceWith("mini", false);
+    await home.refresh("mini", true);
+    expect(ask.mock.calls[1]?.[2]).toEqual([{ overrides: [], moving: [], scheduler: false }]);
+    const run = await work.line
+      .forTask("there")
+      .claim({ pid: 5302, demand: { cpu: 64, memoryBytes: 512 * 1024 ** 3 } });
+    expect(run.state).toBe("running");
+    expect(work.line.snapshot().scheduler).toBe("off");
   });
 });
