@@ -9,3 +9,10 @@ What the first mate is now told, in its one home, the `app_state` description: a
 The index itself ends with how to read on, in the reader's own flags (`area <area>`, `action <name>`, `area reads`).
 
 The description grows by about 20 tokens and the new parameter by about 10 (`tests/firstmate-fixed-context.test.ts`).
+
+The marked list from `node scripts/served-sentences.ts --base main`:
+
+1. tool app_state
+   - Before: App actions: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake.
+   - After: Bare: each area's action names; area or action answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake.
+   - Mark: kept. Every word of the old sentence stays; "App actions." becomes a sentence of its own, and the new words say that a bare read answers names only and an area or action answers the full lines.
