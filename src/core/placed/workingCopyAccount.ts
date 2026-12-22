@@ -43,14 +43,16 @@ export function workingCopyAccount(
   deviceId: string,
   repoId: string | null | undefined,
 ): { account?: string } {
-  const account = repoId ? options.projectAccount?.(repoId) : undefined;
+  if (!repoId) return {};
+  const project = repoId;
+  const account = options.projectAccount?.(project);
   if (!account) return {};
   if (!listsChange(options.devices.version(deviceId)?.changes, FORGE_ACCOUNTS))
     throw new ComputerBehindError(
       m.projectsForgeAccountUpdate({ name: options.deviceName(deviceId) }),
       deviceId,
       FORGE_ACCOUNTS,
-      () => !!options.projectAccount?.(repoId),
+      () => !!options.projectAccount?.(project),
     );
   return { account };
 }

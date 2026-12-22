@@ -85,9 +85,13 @@ export type Renewal =
   | { outcome: "refused"; reason: string }
   | { outcome: "unavailable"; reason: string };
 
+/** A renewal's part of a sign-in health log line. */
 export function renewalNote(renewal: Renewal | undefined): string {
   if (!renewal || renewal.outcome === "superseded") return "";
+  // i18n-exempt: a line of the sign-in health log, read by no person
   if (renewal.outcome === "renewed") return ", after a renewal";
+  // i18n-exempt: a line of the sign-in health log, read by no person
   if (renewal.outcome === "refused") return `, the renewal was refused (${renewal.reason})`;
+  // i18n-exempt: a line of the sign-in health log, read by no person
   return `, the renewal could not be asked (${renewal.reason})`;
 }
