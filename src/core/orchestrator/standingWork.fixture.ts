@@ -13,8 +13,27 @@ export const HOUR = 60 * 60_000;
 /** Nov 17, 2026, 7:11 PM UTC: when INF-4734 was filed and parked. */
 export const T0 = Date.UTC(2026, 10, 17, 19, 11);
 
-export function fixture(ladder: Partial<IdleLadderHost> = {}) {
-  const db: Database.Database = freshDatabase();
+interface StandingWorkFixture {
+  db: Database.Database;
+  cards: CardStore;
+  tasks: TaskService;
+  inbox: InboxStore;
+  waits: IdleLadder;
+  projects: { id: string; name: string; batch?: BatchRecord }[];
+  at(ms: number): void;
+  read(): ReturnType<typeof standingWork>;
+  parked(
+    id: string,
+    title: string,
+    parentId: string,
+    blockedBy?: string[],
+  ): ReturnType<typeof seedTask>;
+  merge(id: string): void;
+  laddered(id: string): ReturnType<TaskService["turns"]["recordRecovery"]>;
+}
+
+export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixture {
+  const db = freshDatabase();
   const cards = new CardStore(db);
   const clock = { now: T0 };
   const tasks = new TaskService({ db, strict: true, now: () => clock.now });
@@ -48,7 +67,7 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}) {
     ...ladder,
   });
   /** The projects the list reads batch lines from. */
-  const projects: { id: string; name: string; batch?: BatchRecord }[] = [];
+  const projects: StandingWorkFixture["projects"] = [];
   const read = () =>
     standingWork({ tasks, inbox, waits, repos: { list: () => projects } }, clock.now);
   /** A part filed on request that the first mate recorded the captain's stop on. */
