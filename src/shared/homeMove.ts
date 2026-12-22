@@ -111,6 +111,8 @@ export const movedProjectSchema = z.object({
   path: z.string().min(1).max(4096),
   /** The bundle's place among the move's files; absent for a folder that is not a repository. */
   bundle: recordPathSchema.optional(),
+  /** An empty repository has no bundle for Git to read the object format from. */
+  objectFormat: z.enum(["sha1", "sha256"]).optional(),
   remotes: z
     .array(
       z.object({
