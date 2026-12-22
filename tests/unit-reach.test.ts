@@ -485,6 +485,18 @@ describe("local direct unit reach", () => {
       "src/core/placed/loadClaims.ts",
       "src/core/placed/loadLineWsl.test.ts",
     ],
+    // It makes a move's working copy through `PlacedCopies.moveIn`, reaching the move owner only through it.
+    [
+      "src/core/placed/placedCopies.ts",
+      "src/core/placed/placedMoves.ts",
+      "src/core/placed/placedRoster.test.ts",
+    ],
+    // It writes artifacts through `PlacedCopies.writeArtifact`, reaching the writer only through it.
+    [
+      "src/core/placed/placedCopies.ts",
+      "src/core/placed/placedArtifactWrites.ts",
+      "src/core/placed/placedOpens.test.ts",
+    ],
     // The supervisor split keeps the restart recovery test, which drives it through the placed home.
     [
       "src/core/orchestrator/crewSupervisor.ts",

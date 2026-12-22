@@ -418,4 +418,43 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/unit-repeats.test.ts",
     ],
   },
+  // The moves and artifact writes split out of `PlacedCopies`, which only placedCopies.ts
+  // imports: the tests an edit to that code selected while it lived there.
+  {
+    owns: (path) =>
+      path === "src/core/placed/placedMoves.ts" ||
+      path === "src/core/placed/placedArtifactWrites.ts",
+    readers: [
+      "src/core/computers/computerPort.contract.test.ts",
+      "src/core/computers/copies.bounded.test.ts",
+      "src/core/core.boot.test.ts",
+      "src/core/core.capture.test.ts",
+      "src/core/helper/antigravityMovedReport.test.ts",
+      "src/core/knowledge/knowledgeThere.test.ts",
+      "src/core/orchestrator/automaticSignInWait.integration.test.ts",
+      "src/core/orchestrator/reviewCopy.bounded.test.ts",
+      "src/core/orchestrator/reviewHandoff.test.ts",
+      "src/core/orchestrator/starts.automatic.test.ts",
+      "src/core/orchestrator/starts.lost.test.ts",
+      "src/core/orchestrator/starts.placedAccount.test.ts",
+      "src/core/orchestrator/starts.settle.test.ts",
+      "src/core/placed/placedAccountOf.bounded.test.ts",
+      "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedCallbacks.test.ts",
+      "src/core/placed/placedCopies.test.ts",
+      "src/core/placed/placedCutOff.test.ts",
+      "src/core/placed/placedOpens.test.ts",
+      "src/core/placed/placedRoster.test.ts",
+      "src/core/placed/placedSignIns.test.ts",
+      "src/core/placed/placementFacts.integration.test.ts",
+      "src/core/placed/placementSlowHost.integration.test.ts",
+      "src/core/placed/workingBranchPrepare.test.ts",
+      "src/core/routing/placedWork.test.ts",
+      "src/core/routing/router.test.ts",
+      "tests/replay-captain-session.test.ts",
+      "tests/scale-check.test.ts",
+      "tests/second-copies.test.ts",
+      "tests/unit-reach.test.ts",
+    ],
+  },
 ];
