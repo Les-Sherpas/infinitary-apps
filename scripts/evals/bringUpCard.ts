@@ -24,14 +24,14 @@ type StackCard = {
   place: "stack" | "aside" | "closed";
 };
 
-/** Task titles in the captain's words beside the crew's card titles, as the plan's lab stack held them. */
+/** Task titles in the captain's words beside the crew's card titles, as the plan's lab stack held them; the host gives each task its own key. */
 const TASKS: Record<string, EvalTask> = {
-  reach: { task_id: "reach", key: "INF-901", title: "Send the weekly reach export", status: "active" },
-  corners: { task_id: "corners", key: "INF-902", title: "Curve the card corners on every surface", status: "active" },
-  review: { task_id: "review", key: "INF-903", title: "Review outside pull request #1309", status: "active" },
-  keyring: { task_id: "keyring", key: "INF-904", title: "Read a locked GNOME Keyring as locked", status: "active" },
-  keyringWin: { task_id: "keyringWin", key: "INF-905", title: "Unlock the keyring window from the keyboard", status: "active" },
-  czech: { task_id: "czech", key: "INF-906", title: "Review outside pull request #519", status: "active" },
+  reach: { task_id: "reach", key: "INF-901", title: "Send the weekly reach export", status: "active", autonomy: false, blocked_by: [] },
+  corners: { task_id: "corners", key: "INF-902", title: "Curve the card corners on every surface", status: "active", autonomy: false, blocked_by: [] },
+  review: { task_id: "review", key: "INF-903", title: "Review outside pull request #1309", status: "active", autonomy: false, blocked_by: [] },
+  keyring: { task_id: "keyring", key: "INF-904", title: "Read a locked GNOME Keyring as locked", status: "active", autonomy: false, blocked_by: [] },
+  keyringWin: { task_id: "keyringWin", key: "INF-905", title: "Unlock the keyring window from the keyboard", status: "active", autonomy: false, blocked_by: [] },
+  czech: { task_id: "czech", key: "INF-906", title: "Review outside pull request #519", status: "active", autonomy: false, blocked_by: [] },
 };
 
 const STACK: StackCard[] = [
@@ -125,7 +125,7 @@ async function serveBringUp(
   doors = cardDoors(host, moves);
   const cards = host.supervisor.cards;
   for (const card of STACK) {
-    const taskId = host.tasks.byKey(TASKS[card.task]!.key)?.id;
+    const taskId = host.ids[card.task];
     if (!taskId) {
       await host.close();
       throw new Error(`The case seeded no task ${card.task}`);
