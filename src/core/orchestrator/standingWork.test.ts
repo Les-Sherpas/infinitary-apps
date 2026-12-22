@@ -9,87 +9,21 @@
 import type { BatchChange, BatchRecord } from "@shared/batches";
 import type { MergeReview } from "@shared/mergeReview";
 import { describe, expect, it, vi } from "vitest";
-import { freshDatabase } from "../../../tests/helpers/database";
 import { declareFirstmateSteps, RULE_STEP } from "../../../tests/helpers/firstmateStepStory";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { merged } from "../batches/line";
-import { CardStore } from "../storage/cardStore";
-import { InboxStore } from "../storage/inboxStore";
 import type { MergeAuthorization, TaskDelivery } from "../storage/taskRecords";
 import { liveFirstmateTasks } from "../tasks/firstmateTasks";
 import { startPlan } from "../tasks/planChain";
 import { seedTask } from "../tasks/seedTask";
-import { TaskService } from "../tasks/taskService";
 import { AskEnding } from "./askEnding";
 import { heartbeatInventory } from "./heartbeatHandoffs";
-import { IdleLadder, type IdleLadderHost } from "./idleLadder";
-import { IDLE_ROW_MS, standingWork, standingWorkText } from "./standingWork";
+import type { IdleLadderHost } from "./idleLadder";
+import { IDLE_ROW_MS, standingWorkText } from "./standingWork";
+import { fixture, HOUR, T0 } from "./standingWork.fixture";
 
-const HOUR = 60 * 60_000;
 const DAY = 24 * HOUR;
-/** Nov 17, 2026, 7:11 PM UTC: when INF-4734 was filed and parked. */
-const T0 = Date.UTC(2026, 10, 17, 19, 11);
-
-function fixture(ladder: Partial<IdleLadderHost> = {}) {
-  const db = freshDatabase();
-  const cards = new CardStore(db);
-  const clock = { now: T0 };
-  const tasks = new TaskService({ db, strict: true, now: () => clock.now });
-  const inbox = new InboxStore(db, { now: () => clock.now });
-  const at = (ms: number) => {
-    clock.now = T0 + ms;
-  };
-  const readOnly = () => {
-    throw new Error("Reading standing work must not act on an idle task");
-  };
-  const waits = new IdleLadder({
-    tasks,
-    inbox,
-    now: () => clock.now,
-    openCards: () => cards.listOpen(),
-    threadsAwaitingAuthor: () => [],
-    runtime: () => undefined,
-    servesTurn: () => false,
-    bypassesSupervision: () => false,
-    answerOwed: () => false,
-    notifyOp: readOnly,
-    recordSort: readOnly,
-    steer: readOnly,
-    raiseCard: readOnly,
-    withdrawCard: readOnly,
-    dispatchQueuedTask: readOnly,
-    deliverLane: readOnly,
-    wakeDeadGate: readOnly,
-    completeContainers: readOnly,
-    broadcastCrewCounts: readOnly,
-    ...ladder,
-  });
-  /** The projects the list reads batch lines from. */
-  const projects: { id: string; name: string; batch?: BatchRecord }[] = [];
-  const read = () =>
-    standingWork({ tasks, inbox, waits, repos: { list: () => projects } }, clock.now);
-  /** A part filed on request that the first mate recorded the captain's stop on. */
-  const parked = (id: string, title: string, parentId: string, blockedBy?: string[]) => {
-    const record = seedTask(tasks, {
-      id,
-      title,
-      parentId,
-      status: "queued",
-      startPolicy: "on-request",
-      createdAt: clock.now,
-      ...(blockedBy ? { blockedBy } : {}),
-    });
-    expect(tasks.starts.declareCaptainStop(id, "firstmate")).toEqual({ ok: true, changed: true });
-    return record;
-  };
-  const merge = (id: string) =>
-    tasks.close(id, { status: "done", reason: "merged", actor: "host" });
-  /** The idle ladder's last rung: it raised its stall card (`raiseStallCard`) after two wakes. */
-  const laddered = (id: string) =>
-    tasks.turns.recordRecovery(id, { rung: 3, count: 2, at: clock.now });
-  return { db, cards, tasks, inbox, waits, projects, at, read, parked, merge, laddered };
-}
 
 describe("the standing list", () => {
   it("lists a piece parked at filing, and says its prerequisite closed once it merges (INF-4734)", () => {
