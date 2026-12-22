@@ -378,6 +378,7 @@ export class GitHubForge implements Forge {
         html_url?: string;
         updated_at?: string;
         private?: boolean;
+        permissions?: { push?: boolean };
       };
       return {
         fullName: repo.full_name,
@@ -385,6 +386,7 @@ export class GitHubForge implements Forge {
         url: repo.html_url ?? null,
         updatedAt: repo.updated_at ?? null,
         private: repo.private === true,
+        ...(typeof repo.permissions?.push === "boolean" ? { canPush: repo.permissions.push } : {}),
       };
     } catch (caught) {
       if (caught instanceof ForgeError && caught.failure === "not-found") return null;

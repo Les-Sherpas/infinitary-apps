@@ -321,6 +321,44 @@ describe("RepoRegistry.setRunsOn", () => {
 });
 
 /**
+ * Several accounts on one code host (docs/forge.md, "Several accounts on
+ * one host"): nothing is written while a host holds one account, and adding
+ * a second writes the account each project there used onto it, never onto
+ * a project on another host or one that already records its own.
+ */
+describe("RepoRegistry's record of a project's code-host account", () => {
+  it("writes the account every project on the host used once a second arrives, and keeps one already chosen", async () => {
+    const { registry } = setup();
+    const elsewhere = scratchDir("infinitary-accounts-");
+    const adopt = async (name: string, origin: string) => {
+      const dir = join(elsewhere, name);
+      execFileSync("git", ["init", "-q", "-b", "main", dir]);
+      execFileSync("git", ["-C", dir, "remote", "add", "origin", origin]);
+      return (await registry.setup({ kind: "adopt", path: dir })).repo;
+    };
+    const meterlab = await adopt("meterlab", "https://github.com/octo/meterlab.git");
+    const ledger = await adopt("ledger", "https://github.com/octo/ledger.git");
+    const notes = await adopt("notes", "https://gitlab.com/octo/notes.git");
+    expect(registry.list().map((repo) => repo.forgeAccount)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
+
+    registry.knowForgeAccounts((host) => (host === "github.com" ? ["583231", "7310442"] : []));
+    registry.configure(ledger.id, { forgeAccount: "7310442" });
+    expect(registry.stampAccount("github.com", "583231")).toBe(1);
+
+    expect(registry.get(meterlab.id)?.forgeAccount).toBe("583231");
+    expect(registry.get(ledger.id)?.forgeAccount).toBe("7310442");
+    expect(registry.get(notes.id)?.forgeAccount).toBeUndefined();
+    expect(() => registry.configure(meterlab.id, { forgeAccount: "1000001" })).toThrow(
+      "No account with that number is signed in to github.com; sign it in first.",
+    );
+  });
+});
+
+/**
  * Batched pull requests (INF-2430 piece 2; review INF-2549): only a project
  * on a host where the app can open and merge a batch pull request (GitHub,
  * GitLab and, since INF-5186 piece 5, Bitbucket) takes them, so a new

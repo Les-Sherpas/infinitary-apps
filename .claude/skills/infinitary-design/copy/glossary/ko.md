@@ -54,6 +54,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | claim (recorded claim) | 주장 | "Recorded claim" is 기록된 주장 |
 | clipboard | 클립보드 | Where Copy value puts a secret's value. |
 | clone | 복제 | GitHub's Korean docs say 복제; never 복사 |
+| code host (where a project's repositories live, such as GitHub) | 코드 호스트 | Matches 프로젝트 호스트. |
 | collection | 모음 | |
 | collector (an organization's OpenTelemetry collector) | 컬렉터 | "OpenTelemetry Collector" stays as written when it names the product. |
 | command search | 명령 검색 | |

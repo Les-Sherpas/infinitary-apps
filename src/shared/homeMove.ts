@@ -168,7 +168,14 @@ export const homeMoveManifestSchema = z.object({
         .array(z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(64) }))
         .max(64),
       forges: z
-        .array(z.object({ host: z.string().min(1).max(253), name: z.string().min(1).max(64) }))
+        .array(
+          z.object({
+            host: z.string().min(1).max(253),
+            name: z.string().min(1).max(64),
+            /** The host's permanent number for the account, which names it on every computer; its key does not. */
+            user: z.string().min(1).max(100).optional(),
+          }),
+        )
         .max(64),
     })
     .optional(),

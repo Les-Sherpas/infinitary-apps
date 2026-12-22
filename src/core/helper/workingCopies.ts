@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative } from "node:path";
-import { forgeOf, type KnownForgeHost } from "@shared/forge";
+import { forgeOf, forgePlace, type KnownForgeHost } from "@shared/forge";
 import { englishOf, said } from "@shared/i18n/said";
 import { cutText } from "@shared/textCut";
 import {
@@ -26,6 +26,7 @@ import type { LANDING_REFUSED_THERE } from "@shared/workCopyOrders";
 import { z } from "zod";
 import { checkKeptFile, refuseUnkeptWork } from "../computers/copies";
 import { writePiece } from "../files/pieces";
+import type { KeyOwner } from "../forge/gitEndpoint/keys";
 import { isRepository } from "../forge/gitEndpoint/openGitRoute";
 import { KeyedTurns } from "../keyedTurns";
 import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
@@ -34,7 +35,7 @@ import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles"
 import { changeFileStats } from "../workspace/changeFileStats";
 import { cloneProject, objectFormatOf, originAnswers } from "../workspace/clone";
 import { copyKeeper } from "../workspace/copyKeeper";
-import { forgeAuthRequired } from "../workspace/forgeAuth";
+import { ForgeAuthRequiredError, forgeAuthRequired } from "../workspace/forgeAuth";
 import {
   checkoutOf,
   git,
@@ -135,6 +136,8 @@ export type WorkingCopiesOptions = Pick<WorkspaceServiceOptions, "pnpm" | "pool"
    * live (`../helper/forges.ts`), which its git answers that host with.
    */
   signedInTo?: (host: string) => boolean;
+  /** Whether it holds its own sign-in to the account with this number on a host. */
+  signedInAs?: (host: string, account: string) => boolean;
   /**
    * The hosts other than github.com this computer signs in to, each with its
    * kind, so a refused clone there reads as that host's sign-in being needed.
@@ -148,6 +151,8 @@ const branchNoteSchema = z.object({
   branch: z.string().min(1),
   origin: z.string().optional(),
   workingBranch: z.string().min(1).optional(),
+  /** The host's number for the account the project uses (`forge-accounts`). */
+  account: z.string().min(1).optional(),
 });
 type BranchNote = z.infer<typeof branchNoteSchema>;
 
@@ -171,6 +176,12 @@ export class WorkingCopies {
   private readonly chains = new KeyedTurns();
   private readonly arriving = new Map<string, Arriving>();
   private readonly signedInTo: (host: string) => boolean;
+  private readonly signedInAs: (host: string, account: string) => boolean;
+  /**
+   * The account each origin's project uses, as the home last named it: a
+   * clone's requests are made before any task's note names it.
+   */
+  private readonly originAccounts = new Map<string, string | undefined>();
   private readonly knownHosts: () => readonly KnownForgeHost[];
   /** Tasks whose branch is left in a repository here with no folder, as last found (`findLeftovers`). */
   private readonly leftoverTasks = new Set<string>();
@@ -186,6 +197,7 @@ export class WorkingCopies {
 
   constructor(dataDir: string, options: WorkingCopiesOptions = {}) {
     this.signedInTo = options.signedInTo ?? (() => false);
+    this.signedInAs = options.signedInAs ?? (() => true);
     this.knownHosts = options.knownHosts ?? (() => []);
     this.worktreesDir = worktreesDirOf(dataDir);
     this.reposDir = join(dataDir, "repos");
@@ -239,6 +251,38 @@ export class WorkingCopies {
     return (await this.branchNote(task))?.branch ?? null;
   }
 
+  /** The account the task's project uses, as the home named it; absent while its host held one. */
+  async accountOfTask(task: string): Promise<string | undefined> {
+    return (await this.branchNote(task))?.account;
+  }
+
+  /**
+   * The project a request through this computer's git endpoint is made for
+   * (`AccountFor`): a task's own project, else the project the home named
+   * at this repository; `undefined` when none is, so the host's first
+   * account serves it.
+   */
+  async accountFor(
+    owner: KeyOwner,
+    host: string,
+    repository: string,
+  ): Promise<{ account?: string } | undefined> {
+    const of = (account: string | undefined) => (account ? { account } : {});
+    if (owner.kind === "task") {
+      const note = await this.branchNote(owner.taskId);
+      // A task's fork and its project are on one host and use one account.
+      if (note?.origin && forgeOf(note.origin).host === host.toLowerCase()) return of(note.account);
+    }
+    for (const [origin, account] of this.originAccounts)
+      if (isRepository(origin, host, repository)) return of(account);
+    const names = await readdir(this.branchesDir).catch(() => [] as string[]);
+    for (const name of names) {
+      const note = await this.branchNote(name.replace(/\.json$/, ""));
+      if (note?.origin && isRepository(note.origin, host, repository)) return of(note.account);
+    }
+    return undefined;
+  }
+
   /** The working branches the home named for this computer's tasks in one repository on a host. */
   async workingBranchesOf(host: string, repository: string): Promise<string[]> {
     const names = await readdir(this.branchesDir).catch(() => [] as string[]);
@@ -250,6 +294,29 @@ export class WorkingCopies {
         ? [note.workingBranch]
         : [],
     );
+  }
+
+  /**
+   * Notes the account the home named for a project, so its clone's
+   * requests use it; a project that names an account this computer holds
+   * no sign-in to waits for that sign-in here, never using another.
+   */
+  private requireAccount(project: { origin: string; account?: string }): void {
+    this.originAccounts.set(project.origin, project.account);
+    const where = forgeOf(project.origin, this.knownHosts());
+    if (
+      project.account &&
+      where.host &&
+      this.signedInTo(where.host) &&
+      !this.signedInAs(where.host, project.account)
+    ) {
+      const place = forgePlace(where) ?? where.host;
+      throw new ForgeAuthRequiredError(
+        `${place} requires this computer's sign-in to the account this project uses.`,
+        where.host,
+        place,
+      );
+    }
   }
 
   private async branchNote(task: string): Promise<BranchNote | undefined> {
@@ -324,7 +391,7 @@ export class WorkingCopies {
    */
   prepare(
     task: string,
-    project: { origin: string; pushOrigin?: string } | undefined,
+    project: { origin: string; pushOrigin?: string; account?: string } | undefined,
     seed?: string,
     base?: WorkingCopyBase,
     branch?: string,
@@ -335,6 +402,7 @@ export class WorkingCopies {
       const source = base ? await this.workspaceOf(base.task) : undefined;
       if (base && !source) throw new Error("The source task has no working copy here.");
       checkPushOrigin(project);
+      if (project) this.requireAccount(project);
       if (project && !base) {
         const existing = await this.workspaceOf(task);
         if (existing?.branch && (!branch || branch === existing.branch)) {
@@ -375,6 +443,7 @@ export class WorkingCopies {
               branch: branch ?? existing.branch,
               origin: project.origin,
               ...(workingBranch ? { workingBranch } : {}),
+              ...(project.account ? { account: project.account } : {}),
             });
           return { dir: existing.cwd, branch: existing.branch, cloned: false };
         }
@@ -402,6 +471,7 @@ export class WorkingCopies {
           branch: made.branch,
           ...(project ? { origin: project.origin } : {}),
           ...(workingBranch ? { workingBranch } : {}),
+          ...(project?.account ? { account: project.account } : {}),
         });
       return {
         dir: made.cwd,
@@ -927,6 +997,7 @@ export class WorkingCopies {
     return this.serial(task, async () => {
       const remote = project && "origin" in project && project.pushOrigin ? project : undefined;
       checkPushOrigin(remote);
+      if (project && "origin" in project) this.requireAccount(project);
 
       const repoDir = !project
         ? await this.workspace.ensureDefaultRepo()
@@ -985,6 +1056,7 @@ export class WorkingCopies {
       await this.noteBranch(task, {
         branch,
         ...(project && "origin" in project ? { origin: project.origin } : {}),
+        ...(project && "origin" in project && project.account ? { account: project.account } : {}),
       });
       if (files.bundle) await rm(files.bundle, { force: true });
       await rm(pack, { force: true });

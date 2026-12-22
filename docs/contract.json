@@ -3952,6 +3952,11 @@
                 }
               ]
             },
+            "forgeAccount": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
             "contribution": {
               "type": "object",
               "properties": {
@@ -6352,6 +6357,16 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 16
+                  },
+                  "forgeAccount": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "accountChoice": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 },
                 "required": [
@@ -6411,6 +6426,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 16
+                  },
+                  "accountChoice": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 },
                 "required": [
@@ -6532,6 +6552,11 @@
                     "type": "null"
                   }
                 ]
+              },
+              "forgeAccount": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
               },
               "contribution": {
                 "type": "object",
@@ -9393,6 +9418,18 @@
                     "type": "null"
                   }
                 ]
+              },
+              "forgeAccount": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "additionalProperties": false
@@ -9483,6 +9520,11 @@
                 "type": "null"
               }
             ]
+          },
+          "forgeAccount": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "contribution": {
             "type": "object",
@@ -11952,6 +11994,11 @@
                 "type": "null"
               }
             ]
+          },
+          "forgeAccount": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "contribution": {
             "type": "object",
@@ -25586,6 +25633,11 @@
               }
             ]
           },
+          "forgeAccount": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
           "contribution": {
             "type": "object",
             "properties": {
@@ -28608,6 +28660,15 @@
                                 "minLength": 1,
                                 "maxLength": 253,
                                 "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+                              },
+                              "key": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "user": {
+                                "type": "string",
+                                "maxLength": 100
                               },
                               "name": {
                                 "type": "string",
@@ -58542,6 +58603,16 @@
                   "minLength": 1,
                   "maxLength": 253
                 },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
                 "name": {
                   "type": "string",
                   "minLength": 1,
@@ -58823,7 +58894,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 253
+            "maxLength": 300
           }
         ],
         "items": false,
@@ -58863,6 +58934,9 @@
             },
             "private": {
               "type": "boolean"
+            },
+            "canPush": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -58884,7 +58958,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 253
+            "maxLength": 300
           }
         ],
         "items": false,
@@ -58927,6 +59001,9 @@
                 },
                 "private": {
                   "type": "boolean"
+                },
+                "canPush": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -58957,7 +59034,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 253
+            "maxLength": 300
           },
           {
             "type": "string",
@@ -59313,6 +59390,16 @@
                   "minLength": 1,
                   "maxLength": 253
                 },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
                 "name": {
                   "type": "string",
                   "minLength": 1,
@@ -59594,7 +59681,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 253
+            "maxLength": 300
           },
           {
             "anyOf": [
@@ -59652,6 +59739,16 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 253
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
                 },
                 "name": {
                   "type": "string",
@@ -59934,7 +60031,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 253
+            "maxLength": 300
           },
           {
             "type": "string",
@@ -59958,6 +60055,16 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 253
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
                 },
                 "name": {
                   "type": "string",
@@ -171700,6 +171807,15 @@
                           "maxLength": 253,
                           "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
                         },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "user": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
                         "name": {
                           "type": "string",
                           "minLength": 1,
@@ -188719,6 +188835,16 @@
                   "minLength": 1,
                   "maxLength": 253
                 },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
                 "name": {
                   "type": "string",
                   "minLength": 1,
@@ -193592,6 +193718,15 @@
                                 "maxLength": 253,
                                 "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
                               },
+                              "key": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "user": {
+                                "type": "string",
+                                "maxLength": 100
+                              },
                               "name": {
                                 "type": "string",
                                 "minLength": 1,
@@ -196368,6 +196503,15 @@
                                 "minLength": 1,
                                 "maxLength": 253,
                                 "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+                              },
+                              "key": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 300
+                              },
+                              "user": {
+                                "type": "string",
+                                "maxLength": 100
                               },
                               "name": {
                                 "type": "string",
@@ -200034,6 +200178,11 @@
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 4096
+                    },
+                    "account": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
                     }
                   },
                   "required": [
@@ -201489,6 +201638,11 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 4096
+                        },
+                        "account": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
                         }
                       },
                       "required": [
@@ -202383,6 +202537,15 @@
                         "minLength": 1,
                         "maxLength": 253,
                         "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "user": {
+                        "type": "string",
+                        "maxLength": 100
                       },
                       "name": {
                         "type": "string",
@@ -203523,8 +203686,7 @@
                 "host": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 253,
-                  "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+                  "maxLength": 300
                 }
               },
               "required": [
@@ -203791,8 +203953,7 @@
             {
               "type": "string",
               "minLength": 1,
-              "maxLength": 253,
-              "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+              "maxLength": 300
             },
             {
               "anyOf": [
@@ -203856,8 +204017,7 @@
                 "host": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 253,
-                  "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$"
+                  "maxLength": 300
                 }
               },
               "required": [
@@ -212707,6 +212867,11 @@
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 64
+                          },
+                          "user": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
                           }
                         },
                         "required": [

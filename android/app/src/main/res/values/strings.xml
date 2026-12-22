@@ -4890,6 +4890,7 @@
         <item quantity="one">%1$s task in %2$s now builds locally, without a pull request.</item>
         <item quantity="other">%1$s tasks in %2$s now build locally, without a pull request.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">%1$s must be updated before it can work on a project that uses one of several accounts on its code host.</string>
     <string name="projectsHost">the project\'s host</string>
     <string name="projectsMoveAfterNew">A project of its own (%1$s)</string>
     <string name="projectsMoveAfterRevive">Its own project again (%1$s)</string>
@@ -5573,6 +5574,9 @@
         <item quantity="one">%1$s · %2$s needs a sign-in</item>
         <item quantity="other">%1$s · %2$s need a sign-in</item>
     </plurals>
+    <string name="settingsAddProjectAccount">Account</string>
+    <string name="settingsAddProjectAccountAutomatic">The one that can open it</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary could not check which of your %1$s accounts can open this project. Try again in a moment.</string>
     <string name="settingsAddProjectAdd">Add</string>
     <string name="settingsAddProjectAddFolder">Add folder</string>
     <string name="settingsAddProjectAdded">Added %1$s.</string>
@@ -5581,6 +5585,7 @@
     <string name="settingsAddProjectAddedMark">added</string>
     <string name="settingsAddProjectAdding">Adding...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s is already added. Its row is open.</string>
+    <string name="settingsAddProjectChooseAccount">More than one of your accounts can open this project: %1$s. Choose one under Account, then add it again.</string>
     <string name="settingsAddProjectClose">Close</string>
     <string name="settingsAddProjectFind">Find a repo</string>
     <string name="settingsAddProjectFirstmate">Migrate a kunchenguid/firstmate setup</string>
@@ -5594,6 +5599,7 @@
     <string name="settingsAddProjectName">Name</string>
     <string name="settingsAddProjectNew">New project</string>
     <string name="settingsAddProjectNewProject">An empty project in %1$s. Its changes merge on %2$s; you can change that in its row.</string>
+    <string name="settingsAddProjectNoAccountOpens">None of your %1$s accounts can open this project. Sign in to one that can, then try again.</string>
     <string name="settingsAddProjectNotAllListed">Not every %1$s repo was checked, so some may be missing here. To add one, paste its link below.</string>
     <string name="settingsAddProjectOrPasteLink">Or paste a %1$s link</string>
     <string name="settingsAddProjectOtherHost">For another host, ask your first mate.</string>
@@ -6499,6 +6505,8 @@
     <string name="settingsFontReading">Reading font</string>
     <string name="settingsFontReadingDescription">What the crew writes on cards.</string>
     <string name="settingsFontSameAsApp">Same as the app font</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary could not read the %1$s sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary could not confirm which %1$s account your projects use now, so nothing changed. Try again in a moment.</string>
     <string name="settingsForgeBrowserGitlabAdd">Add new application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Application ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidential</string>
@@ -6528,6 +6536,7 @@
     <string name="settingsForgeCommitsAs">Commits as</string>
     <string name="settingsForgeConnecting">Connecting...</string>
     <string name="settingsForgeDeviceRole">clones and pushes</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI is older than %1$s, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.</string>
     <string name="settingsForgeKeyDataCenterScopes">Give the token Project read and Repository write permissions.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.</string>
     <string name="settingsForgeMakeKey">Make a key on %1$s</string>
@@ -6763,6 +6772,8 @@
     <string name="settingsImageGenerationHeading">Image generation</string>
     <string name="settingsImageGenerationIntro">Crewmates make pictures with these when their work needs one, such as an icon, a sprite or an illustration.</string>
     <string name="settingsImageGenerationSaveFailed">The Image generation list could not be saved. Try again.</string>
+    <string name="settingsIntegrationsAccountProjects">Projects that use %1$s: %2$s. Move them to another account, or leave their tasks waiting until %1$s signs in again.</string>
+    <string name="settingsIntegrationsAccountRemoval">Remove %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
@@ -6813,7 +6824,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">The first mate’s computer.</string>
     <string name="settingsIntegrationsIntro">What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.</string>
+    <string name="settingsIntegrationsKeepAccount">Keep account</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">Leave them waiting and remove</string>
     <string name="settingsIntegrationsMcpAdd">MCP server</string>
+    <string name="settingsIntegrationsMoveProjects">Move them to %1$s and remove</string>
     <string name="settingsIntegrationsPauseDetail">Nobody reaches it until you resume it</string>
     <string name="settingsIntegrationsPaused">paused</string>
     <string name="settingsIntegrationsPlace">Always allowed here</string>
@@ -7475,6 +7489,9 @@
     <string name="settingsProjectsFolderPickerFailed">Could not open the folder picker. Please try again.</string>
     <string name="settingsProjectsFolderSave">Save</string>
     <string name="settingsProjectsFolderUseDefault">Use default</string>
+    <string name="settingsProjectsForgeAccount">Account</string>
+    <string name="settingsProjectsForgeAccountDescription">The account on this project\'s code host that fetches, pushes, opens pull requests and names its commits.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">Signed out (tasks wait for it)</string>
     <string name="settingsProjectsGroupNameDescription">Your project keeps its key %1$s and its history. Each repository keeps its own name.</string>
     <string name="settingsProjectsIntegrations">Integrations</string>
     <string name="settingsProjectsIntegrationsDescription">The connections limited by Use on that this project\'s work may reach. Change a connection\'s Use on in Settings → Integrations.</string>

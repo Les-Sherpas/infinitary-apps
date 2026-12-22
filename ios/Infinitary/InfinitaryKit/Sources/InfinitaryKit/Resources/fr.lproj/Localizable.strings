@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "Dépôts";
 "projectsAddressDiffers" = "L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.";
 "projectsAddressKept" = "Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.";
+"projectsForgeAccountUpdate" = "%1$@ doit être mis à jour avant de pouvoir travailler sur un projet qui utilise l’un de plusieurs comptes sur son hébergeur de code.";
 "projectsHost" = "l’hébergeur du projet";
 "projectsMoveAfterNew" = "Un projet à part (%1$@)";
 "projectsMoveAfterRevive" = "De nouveau son propre projet (%1$@)";
@@ -4734,6 +4735,9 @@
 "sentPictureGone" = "Sa copie enregistrée a disparu";
 "sentPictureUnnamed" = "Image";
 "sentPicturesViewerTitle" = "Images que vous avez envoyées";
+"settingsAddProjectAccount" = "Compte";
+"settingsAddProjectAccountAutomatic" = "Celui qui peut l’ouvrir";
+"settingsAddProjectAccountCheckFailed" = "Infinitary n’a pas pu vérifier lequel de vos comptes %1$@ peut ouvrir ce projet. Réessayez dans un instant.";
 "settingsAddProjectAdd" = "Ajouter";
 "settingsAddProjectAddFolder" = "Ajouter le dossier";
 "settingsAddProjectAdded" = "%1$@ ajouté.";
@@ -4742,6 +4746,7 @@
 "settingsAddProjectAddedMark" = "ajouté";
 "settingsAddProjectAdding" = "Ajout...";
 "settingsAddProjectAlreadyAdded" = "%1$@ est déjà ajouté. Sa ligne est ouverte.";
+"settingsAddProjectChooseAccount" = "Plusieurs de vos comptes peuvent ouvrir ce projet : %1$@. Choisissez-en un dans Compte, puis ajoutez-le à nouveau.";
 "settingsAddProjectClose" = "Fermer";
 "settingsAddProjectFind" = "Trouver un dépôt";
 "settingsAddProjectFirstmate" = "Migrer une configuration kunchenguid/firstmate";
@@ -4755,6 +4760,7 @@
 "settingsAddProjectName" = "Nom";
 "settingsAddProjectNew" = "Nouveau projet";
 "settingsAddProjectNewProject" = "Un projet vide dans %1$@. Ses modifications sont fusionnées sur %2$@ ; vous pouvez changer cela dans sa ligne.";
+"settingsAddProjectNoAccountOpens" = "Aucun de vos comptes %1$@ ne peut ouvrir ce projet. Connectez-vous à un compte qui le peut, puis réessayez.";
 "settingsAddProjectNotAllListed" = "Tous vos dépôts %1$@ n'ont pas été vérifiés, il peut donc en manquer ici. Pour en ajouter un, collez son lien ci-dessous.";
 "settingsAddProjectOrPasteLink" = "Ou collez un lien %1$@";
 "settingsAddProjectOtherHost" = "Pour un autre hébergeur, demandez à votre second.";
@@ -5608,6 +5614,8 @@
 "settingsFontReading" = "Police de lecture";
 "settingsFontReadingDescription" = "Ce que l’équipage écrit sur les cartes.";
 "settingsFontSameAsApp" = "Comme la police de l’app";
+"settingsForgeAccountSignInAgain" = "Infinitary n’a pas pu lire la connexion %1$@ qu’utilisent vos projets, il ne sait donc pas quel compte ils utilisent. Reconnectez-vous à ce compte, puis réessayez.";
+"settingsForgeAccountUnconfirmed" = "Infinitary n’a pas pu confirmer quel compte %1$@ vos projets utilisent actuellement, donc rien n’a changé. Réessayez dans un instant.";
 "settingsForgeBrowserGitlabAdd" = "Ajouter une nouvelle application";
 "settingsForgeBrowserGitlabApplicationId" = "ID de l’application";
 "settingsForgeBrowserGitlabConfidential" = "Confidentiel";
@@ -5637,6 +5645,7 @@
 "settingsForgeCommitsAs" = "Commits au nom de";
 "settingsForgeConnecting" = "Connexion...";
 "settingsForgeDeviceRole" = "clone et pousse";
+"settingsForgeGithubCliTooOld" = "GitHub CLI est antérieur à %1$@, la première version capable de se connecter avec l’un de plusieurs comptes. Mettez à jour GitHub CLI, puis réessayez.";
 "settingsForgeKeyDataCenterScopes" = "Donnez au jeton les autorisations Project read et Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ n’a pas répondu comme Bitbucket Data Center 8.19 ou plus récent. Vérifiez l’adresse.";
 "settingsForgeMakeKey" = "Créer une clé sur %1$@";
@@ -5828,6 +5837,8 @@
 "settingsImageGenerationHeading" = "Génération d’images";
 "settingsImageGenerationIntro" = "Les équipiers créent des images avec ces sources quand leur travail en demande une, comme une icône, un sprite ou une illustration.";
 "settingsImageGenerationSaveFailed" = "La liste de génération d’images n’a pas pu être enregistrée. Réessayez.";
+"settingsIntegrationsAccountProjects" = "Projets qui utilisent %1$@ : %2$@. Déplacez-les vers un autre compte, ou laissez leurs tâches en attente jusqu’à ce que %1$@ se reconnecte.";
+"settingsIntegrationsAccountRemoval" = "Retirer %1$@";
 "settingsIntegrationsActionsLabel" = "Actions de %1$@";
 "settingsIntegrationsAs" = "en tant que %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ demande : Infinitary ne demande pas ; %1$@ demande avant de lire ou de modifier ce que d’autres possèdent ou voient.";
@@ -5862,7 +5873,10 @@
 "settingsIntegrationsGroupSends" = "Envois";
 "settingsIntegrationsHomeLineNone" = "L’ordinateur du second.";
 "settingsIntegrationsIntro" = "Ce que votre second et votre équipage atteignent en dehors de vos projets, et comment chaque ordinateur atteint là où vos projets sont hébergés.";
+"settingsIntegrationsKeepAccount" = "Garder le compte";
+"settingsIntegrationsLeaveProjectsWaiting" = "Les laisser en attente et retirer";
 "settingsIntegrationsMcpAdd" = "Serveur MCP";
+"settingsIntegrationsMoveProjects" = "Les déplacer vers %1$@ et retirer";
 "settingsIntegrationsPauseDetail" = "Personne n’y accède tant que vous ne la reprenez pas";
 "settingsIntegrationsPaused" = "en pause";
 "settingsIntegrationsPlace" = "Toujours autorisée ici";
@@ -6476,6 +6490,9 @@
 "settingsProjectsFolderPickerFailed" = "Impossible d’ouvrir le sélecteur de dossier. Veuillez réessayer.";
 "settingsProjectsFolderSave" = "Enregistrer";
 "settingsProjectsFolderUseDefault" = "Utiliser le dossier par défaut";
+"settingsProjectsForgeAccount" = "Compte";
+"settingsProjectsForgeAccountDescription" = "Le compte sur l’hébergeur de code de ce projet qui récupère, pousse, ouvre les demandes de tirage et donne son nom à ses commits.";
+"settingsProjectsForgeAccountSignedOut" = "Déconnecté (les tâches l’attendent)";
 "settingsProjectsGroupNameDescription" = "Votre projet garde sa clé %1$@ et son historique. Chaque dépôt garde son propre nom.";
 "settingsProjectsIntegrations" = "Intégrations";
 "settingsProjectsIntegrationsDescription" = "Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Intégrations.";
