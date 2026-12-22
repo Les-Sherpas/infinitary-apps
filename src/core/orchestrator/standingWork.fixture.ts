@@ -1,4 +1,5 @@
 import type { BatchRecord } from "@shared/batches";
+import type Database from "better-sqlite3";
 import { expect } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { CardStore } from "../storage/cardStore";
@@ -13,7 +14,7 @@ export const HOUR = 60 * 60_000;
 export const T0 = Date.UTC(2026, 10, 17, 19, 11);
 
 export function fixture(ladder: Partial<IdleLadderHost> = {}) {
-  const db = freshDatabase();
+  const db: Database.Database = freshDatabase();
   const cards = new CardStore(db);
   const clock = { now: T0 };
   const tasks = new TaskService({ db, strict: true, now: () => clock.now });
