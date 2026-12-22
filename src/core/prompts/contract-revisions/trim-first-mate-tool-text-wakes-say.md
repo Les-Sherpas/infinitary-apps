@@ -1,13 +1,13 @@
 # Trim first mate tool text a wake, a guide or the core already says
 
 The first mate core read 110 tokens over its budget (21,930 against 21,820) after the start-direction text added 185 tokens and later changes 11 more.
-An earlier trim of the start-direction text alone takes 99 of them; this one stands on its own, so the core reads at or under budget whichever merges first.
+The trim of the start-direction text brought it back to 21,817, 3 tokens under; this trim takes 210 more, so the core reads 21,607 and keeps 213 tokens of room for the next growth.
 The crewmate prompt and both budgets are unchanged; one sentence moves into the delivery guide.
-The words cost nothing: about 190 tokens leave the first mate core and about 15 join the delivery guide, which is read only when its moment comes.
+The words cost nothing: about 210 tokens leave the first mate core and about 15 join the delivery guide, which is read only when its moment comes.
 
 Each rule taken out of a tool text is still said in one home, which `tests/firstmate-fixed-context.test.ts`'s ledger names: the core, the delivery, start-plan and outside-actions guides, the provider-stuck, line-wait and flagged correction-review wakes.
 No rule's home is a refusal.
-This is a narrow trim to the budget, not a return to the 90% target.
+It stops at 213 tokens of room rather than the 90% target (19,638 tokens): the captain left how far to trim to the trimmer's judgment.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`):
 
