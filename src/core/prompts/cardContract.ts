@@ -551,8 +551,10 @@ export const CARD_PARAMS = {
    * alone, the card kept as it is (INF-6128: with a body required, a
    * placeholder sent beside an answer replaced the card's own). The id it
    * writes under is the about line's; the refusal names it when missing.
+   * Title goes with it (INF-15553): the card keeps its own, and a body sent
+   * without one is refused.
    */
-  firstmateBody: "Leave it out to write only reply; the card stays as it is.",
+  firstmateBody: "Leave it and title out to write only reply; the card stays as it is.",
   firstmateSignsOff:
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
   firstmateSettles:
