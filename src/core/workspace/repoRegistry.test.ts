@@ -599,6 +599,43 @@ describe("RepoRegistry on a host on the person's own server", () => {
  * what the views answer, in the list's order, and build no view.
  */
 describe("RepoRegistry's reads of a project's name, folder and host alone", () => {
+  it("keeps distinct git sign-in candidates current across project writers and rollbacks", () => {
+    const fleet = scratchDir("infinitary-fleet-");
+    const db = openInMemoryDatabase();
+    const reader = new RepoRegistry(db, fleet);
+    const writer = new RepoRegistry(db, fleet);
+    const enterprise = { host: "github.corp.example", kind: "github" } as const;
+    const cloud = { host: "team.ghe.com", kind: "github" } as const;
+    const add = (id: string, host: string) =>
+      seedProject(db, {
+        id,
+        name: id,
+        path: join(fleet, id),
+        origin: `https://${host}/org/${id}.git`,
+      });
+    add("one", enterprise.host);
+    add("two", enterprise.host);
+    expect(reader.projectServers()).toEqual([]);
+    writer.stampKnownHosts([enterprise]);
+    expect(reader.projectServers()).toEqual([enterprise]);
+    add("three", cloud.host);
+    expect(reader.projectServers()).toEqual([enterprise, cloud]);
+    writer.unregister("one");
+    expect(reader.projectServers()).toEqual([enterprise, cloud]);
+    writer.configure("two", { origin: `https://${cloud.host}/org/two.git` });
+    expect(reader.projectServers()).toEqual([cloud]);
+    const rollback = db.transaction(() => {
+      add("four", "github.com");
+      expect(reader.projectServers()).toHaveLength(2);
+      throw new Error("rollback");
+    });
+    expect(rollback).toThrow("rollback");
+    expect(reader.projectServers()).toEqual([cloud]);
+    writer.unregister("two");
+    writer.unregister("three");
+    expect(reader.projectServers()).toEqual([]);
+  });
+
   it("answers each project's name, folder and stamped host in the list's order, building no view", () => {
     const fleet = scratchDir("infinitary-fleet-");
     const db = openInMemoryDatabase();
