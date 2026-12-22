@@ -1657,7 +1657,12 @@ class PhoneSession(
     }
 
     /** The connection ended: no answer still owed arrives, and the computer ended the phone's call with it. */
-    private fun failCalls() { call.dropped(); calls.keys.toList().forEach(::failCall) }
+    private fun failCalls() {
+        // Cancel the read attempt before Unavailable can fail its parent and unregister the screen.
+        followers.lost()
+        call.dropped()
+        calls.keys.toList().forEach(::failCall)
+    }
 
     private fun clearContent() {
         wakeReachWaiters()
