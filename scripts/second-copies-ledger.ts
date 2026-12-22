@@ -285,7 +285,7 @@ export const LEDGER: Ledger = {
       stands: "link",
       why: "a secret use, ask or bring from another computer crosses the connection in its own wire shape",
       sides: [
-        { path: "src/shared/secrets.ts", name: "SecretUseAnswer" },
+        { path: "src/shared/secretUseAnswer.ts", name: "SecretUseAnswer" },
         { path: "src/shared/workSecrets.ts", name: "PlacedSecretUseAnswer" },
         { path: "src/core/secrets/asks.ts", name: "SecretAskInput" },
         { path: "src/shared/workSecrets.ts", name: "PlacedSecretAskInput" },

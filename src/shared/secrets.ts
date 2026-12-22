@@ -1603,26 +1603,7 @@ export const SAVED_DECISION_WORDS = {
     "Your saved decisions did not change. Confirmation failed or they changed while you were deciding.",
 } as const;
 
-/**
- * Which answer a use card's action gives, written at the start of its pass
- * (`allow-once:<id>`), so a window on another computer knows which answer to
- * sign with its own key (docs/secrets.md, "Remote decisions").
- */
-export const SECRET_USE_ANSWERS = [
-  "allow-once",
-  "deny",
-  "allow-short",
-  "allow-always",
-  "allow-task",
-] as const;
-export type SecretUseAnswer = (typeof SECRET_USE_ANSWERS)[number];
-
-export function secretUseAnswerOf(pass: string): SecretUseAnswer | undefined {
-  const kind = pass.slice(0, pass.indexOf(":"));
-  return (SECRET_USE_ANSWERS as readonly string[]).includes(kind)
-    ? (kind as SecretUseAnswer)
-    : undefined;
-}
+export { SECRET_USE_ANSWERS, type SecretUseAnswer, secretUseAnswerOf } from "./secretUseAnswer.ts";
 
 /**
  * One secret an agent asked the captain to keep (docs/secrets.md, "Asking to

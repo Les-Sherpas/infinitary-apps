@@ -23,6 +23,7 @@ import type { BrokeredUse, SecretBroker } from "./brokers";
 import { type MoveSeal, type StandbyFiles, takeoverStart } from "./carriedApprovers";
 import { type CustodyRefusal, canonical, RootKeys, type SecretCustody, sha256 } from "./custody";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
+import type { DecisionEntries } from "./keptDecisions";
 import { ReadAccess, type ReadPermission, SHORT_READ_SECONDS, SHORT_READ_USES } from "./readAccess";
 import {
   copiedSlots,
@@ -1242,7 +1243,7 @@ export class ProtectedSecrets implements SecretsBackend {
     paired: string,
     expires: number,
     permitted: () => boolean,
-    entries: readonly Pick<VaultEntry, "ref" | "discoverable">[],
+    entries: DecisionEntries,
   ) {
     const addition = this.ready?.authority.addition(ref, paired, expires, this.now, entries);
     if (!addition) return undefined;
