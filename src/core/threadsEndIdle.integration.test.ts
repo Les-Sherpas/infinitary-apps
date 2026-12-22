@@ -20,16 +20,16 @@ async function endedOnItsOwn(ran: ReturnType<typeof runAlone>) {
 }
 
 /**
- * The rule b13bdf4e98 set for the storage threads, which this change gives
- * the record's thread and the freeze tally: a thread holds its process
- * exactly while one of its asks is unanswered. Checked at every step of
- * every order of up to two asks and their answers, each kind of ask in each
- * place. Both threads answer in the order asked, so B is never answered
- * before A. Node lists a worker's hold as one more "MessagePort" among the
- * process's active resources. Each case awaits its closed thread's exit
- * before the next starts, so the count it starts from is its own. The
- * script's interval holds the process between steps, so a thread that lets
- * go early shows as a wrong step, not as a process that ended mid-check.
+ * The record's thread and the freeze tally, like the storage threads, each
+ * hold their process exactly while one of their asks is unanswered. Checked
+ * at every step of every order of up to two asks and their answers, each
+ * kind of ask in each place. Both threads answer in the order asked, so B
+ * is never answered before A. Node lists a worker's hold as one more
+ * "MessagePort" among the process's active resources. Each case awaits its
+ * closed thread's exit before the next starts, so the count it starts from
+ * is its own. The script's interval holds the process between steps, so a
+ * thread that lets go early shows as a wrong step, not as a process that
+ * ended mid-check.
  */
 function everyOrderOfTwoAsks(kinds: string[], start: string, ask: string, close: string) {
   return `const { subscribe } = await import("node:diagnostics_channel");
