@@ -14,8 +14,8 @@ import type { GuardHoldCase, GuardHoldReading } from "./browserProvided";
  * the case's copy or cut command or clipboard write through the page's own
  * function, through one from a window the page opened, through one from a
  * window that window opened, or through the browser's own command kept from
- * before the guard ran, which stands for any
- * way around the guard's own functions. The site holds the clipboard's write
+ * before the guard ran, which stands for any way around the guard's own
+ * functions. The site holds the clipboard's write
  * grant, as a site does in Chrome's kept profile while another browser there
  * is held. A reading gives what the page's call answered and the words on
  * Chromium's own clipboard after the click, which started from `held`. The

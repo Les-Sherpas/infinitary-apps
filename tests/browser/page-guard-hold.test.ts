@@ -17,8 +17,9 @@ import type { GuardHoldCase, GuardHoldReading } from "../helpers/browserProvided
  * whatever the command's spelling, what is selected, what the page's copy
  * handler does, and whether the page calls its own function, one from a
  * window it opened, one from a window that window opened, or, for a command,
- * the browser's own command kept from before the guard ran; while the captain holds the browser the same click
- * copies what Chromium's copy or write puts.
+ * the browser's own command kept from before the guard ran; while the
+ * captain holds the browser the same click copies what Chromium's copy or
+ * write puts.
  */
 
 const HELD = "words held before";
