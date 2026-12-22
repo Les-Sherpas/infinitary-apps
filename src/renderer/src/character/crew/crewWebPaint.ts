@@ -319,3 +319,24 @@ export function drawWebCrewmate(
   if (flash > 0.02) glow(ctx, white, px, py, (6 + 10 * flash) * k, flash * 0.9 * shown);
   ctx.globalCompositeOperation = "source-over";
 }
+
+/**
+ * The near canvas's crew web hooks, as the galaxy's beside them: `data-crew-web`
+ * names the formations settled in the web, `data-gliding-webs` those on their
+ * way in or out, each by its computer (docs/crew-orbits.md, "The massive fleet").
+ */
+export function publishWebHooks(
+  canvas: HTMLCanvasElement,
+  crew: readonly CrewmateFrame[],
+  home: string,
+): void {
+  const settled = new Set<string>();
+  const gliding = new Set<string>();
+  for (const c of crew) {
+    if (c.web) (c.web.blend >= 1 ? settled : gliding).add(c.computerId ?? home);
+  }
+  const inWeb = [...settled].sort().join(" ");
+  const intoWeb = [...gliding].sort().join(" ");
+  if (canvas.dataset.crewWeb !== inWeb) canvas.dataset.crewWeb = inWeb;
+  if (canvas.dataset.glidingWebs !== intoWeb) canvas.dataset.glidingWebs = intoWeb;
+}

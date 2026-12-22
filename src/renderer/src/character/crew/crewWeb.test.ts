@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import staged from "../../../../../tests/fixtures/crew-orbits/massive-fleet-settings.json";
 import { ComputerOrbits, HOME_COMPUTER } from "./computers";
-import { CrewWeb, projectOrder, type WebMember, type WebPlace, webLinks, webPlaces } from "./crewWeb";
+import {
+  CrewWeb,
+  projectOrder,
+  type WebMember,
+  type WebPlace,
+  webLinks,
+  webPlaces,
+} from "./crewWeb";
 import { crewHit } from "./hover";
 import { CrewOrbit, DEFAULT_ORBIT, type OrbitFrame } from "./orbit";
 import { MASSIVE_FLEET } from "./orbitalPlanes";
@@ -79,7 +86,9 @@ describe("the crew web's link rule", () => {
   const CASES = 120;
 
   it(`links each crewmate to its up to ${fleet.links.perCrewmate} nearest same-project neighbours within ${fleet.links.reachPx} px, and bridges only neighbouring projects (seed ${SEED}, ${CASES} rosters)`, () => {
-    const next = draws([...SEED].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261));
+    const next = draws(
+      [...SEED].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261),
+    );
     for (let n = 0; n < CASES; n++) {
       const members = roster(next, 97 + Math.floor(next() * 404));
       const places = webPlaces(members);
@@ -109,7 +118,8 @@ describe("the crew web's link rule", () => {
       );
       const neighbours = new Set<string>();
       if (order.length > 1)
-        order.forEach((p, i) => neighbours.add(pairKey(p, order[(i + 1) % order.length] ?? "")));
+        for (const [i, p] of order.entries())
+          neighbours.add(pairKey(p, order[(i + 1) % order.length] ?? ""));
       const perPair = new Map<string, number>();
       for (const e of edges.filter((e) => e.kind === "bridge")) {
         const a = byKey.get(e.a);
@@ -142,7 +152,8 @@ describe("the crew web's link rule", () => {
 });
 
 function seed(m: CrewOrbit, count: number, from = 0) {
-  for (let i = from; i < from + count; i++) m.spawn(`c${i}`, i % 3 === 0 ? "working" : "idle", 0, true);
+  for (let i = from; i < from + count; i++)
+    m.spawn(`c${i}`, i % 3 === 0 ? "working" : "idle", 0, true);
   m.settleBootRoster(0);
 }
 function run(m: CrewOrbit, from: number, until: number, look: (f: OrbitFrame, t: number) => void) {
@@ -194,7 +205,9 @@ describe("the crew web on the stage", () => {
   it("places the crew by project: each project's lights share one arc of the halo", () => {
     const m = adaptive();
     seed(m, 160);
-    const projects = new Map(m.present().map((id, i) => [id, ["atlas", "beacon", "comet"][i % 3] ?? ""]));
+    const projects = new Map(
+      m.present().map((id, i) => [id, ["atlas", "beacon", "comet"][i % 3] ?? ""]),
+    );
     m.setProjectOf(projects);
     const frame = m.update(0, true);
     const links = frame.web?.links ?? [];
@@ -223,20 +236,30 @@ describe("the crew web on the stage", () => {
       });
       expect(landed).toBeGreaterThanOrEqual(at + DEFAULT_ORBIT.spawnMs - 16);
       // The lights fold in over the first 55% of the moment; the links wire up after.
-      const folded = m.update(landed + MASSIVE_FLEET.moment.foldShare * fleet.moment.durationS * 1000 + 16);
+      const folded = m.update(
+        landed + MASSIVE_FLEET.moment.foldShare * fleet.moment.durationS * 1000 + 16,
+      );
       expect(folded.web?.blend).toBe(1);
       // The first links lit are the newcomer's own neighbourhood.
-      const newcomer = m.update(landed + fleet.moment.durationS * 1000 + 16).crew.find((c) => c.id === id);
+      const newcomer = m
+        .update(landed + fleet.moment.durationS * 1000 + 16)
+        .crew.find((c) => c.id === id);
       const lit = firstLink?.links ?? [];
       expect(lit.length).toBeGreaterThan(0);
       if (newcomer) {
-        const byId = new Map(m.update(landed + fleet.moment.durationS * 1000 + 32).crew.map((c) => [c.id, c]));
+        const byId = new Map(
+          m.update(landed + fleet.moment.durationS * 1000 + 32).crew.map((c) => [c.id, c]),
+        );
         const reach = (l: { fromId: string; toId: string }) => {
           const a = byId.get(l.fromId);
           const b = byId.get(l.toId);
-          return a && b ? Math.hypot((a.x + b.x) / 2 - newcomer.x, (a.y + b.y) / 2 - newcomer.y) : 0;
+          return a && b
+            ? Math.hypot((a.x + b.x) / 2 - newcomer.x, (a.y + b.y) / 2 - newcomer.y)
+            : 0;
         };
-        const all = (m.update(landed + fleet.moment.durationS * 1000 + 48).web?.links ?? []).map(reach);
+        const all = (m.update(landed + fleet.moment.durationS * 1000 + 48).web?.links ?? []).map(
+          reach,
+        );
         const median = [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)] ?? 0;
         for (const l of lit) expect(reach(l)).toBeLessThan(median);
       }
@@ -339,10 +362,14 @@ describe("the crew web on the stage", () => {
     for (const c of crew) if (crewHit(crew, c.x, c.y) === c.id) found += 1;
     // Lights a hair apart give the pointer to the nearer; nearly every light is its own target.
     expect(found / crew.length).toBeGreaterThan(0.97);
-    const out = crew.reduce((far, c) => (Math.hypot(c.x, c.y) > Math.hypot(far.x, far.y) ? c : far));
+    const out = crew.reduce((far, c) =>
+      Math.hypot(c.x, c.y) > Math.hypot(far.x, far.y) ? c : far,
+    );
     const away = Math.hypot(out.x, out.y);
     const reach = MASSIVE_FLEET.nodes.hitPx + 1;
-    expect(crewHit(crew, out.x + (out.x / away) * reach, out.y + (out.y / away) * reach)).toBeNull();
+    expect(
+      crewHit(crew, out.x + (out.x / away) * reach, out.y + (out.y / away) * reach),
+    ).toBeNull();
   });
 });
 

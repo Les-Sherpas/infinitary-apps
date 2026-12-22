@@ -1291,7 +1291,8 @@ try {
         links: web.webLinks(members, places).map((e) => [e.a, e.b, e.kind]),
       };
     });
-    const projection = [[120, -40, 10, 0, 0], [-80, 150, -20, 1.3, 0], [190, 0, 24, -2.1, 0.5], [0, -200, 0, 0.4, 1]].map(([x, y, h, turn, flatten]) => {
+    const samples: [number, number, number, number, number][] = [[120, -40, 10, 0, 0], [-80, 150, -20, 1.3, 0], [190, 0, 24, -2.1, 0.5], [0, -200, 0, 0.4, 1]];
+    const projection = samples.map(([x, y, h, turn, flatten]) => {
       const p = web.projectWeb({ x, y, h }, turn, flatten);
       return [x, y, h, turn, flatten, round(p.x), round(p.y), round(p.z)];
     });

@@ -47,7 +47,13 @@ import {
   drawStarJoin,
   type Rgb,
 } from "./crewmate";
-import { drawWebCrewmate, drawWebLinks, drawWebPulses, drawWebSpokes } from "./crewWebPaint";
+import {
+  drawWebCrewmate,
+  drawWebLinks,
+  drawWebPulses,
+  drawWebSpokes,
+  publishWebHooks,
+} from "./crewWebPaint";
 import { type FocusLightInput, type FocusLightState, lightFrame, restedLight } from "./focusLight";
 import {
   type Box,
@@ -259,16 +265,9 @@ function paintFrame(
   const byId = new Map(frame.crew.map((cm) => [cm.id, cm]));
   // A constellation lies flat at its mark's depth, under the crew it seats.
   for (const program of frame.programs) {
-    drawConstellation(program.depth >= 0.5 ? near.ctx : far.ctx, program, cx, cy, colors);
-    if (frame.web)
-      drawWebSpokes(
-        program.depth >= 0.5 ? near.ctx : far.ctx,
-        program,
-        frame.web.blend,
-        cx,
-        cy,
-        colors,
-      );
+    const ctx = program.depth >= 0.5 ? near.ctx : far.ctx;
+    drawConstellation(ctx, program, cx, cy, colors);
+    if (frame.web) drawWebSpokes(ctx, program, frame.web.blend, cx, cy, colors);
   }
   // The crew web's links lie under its lights (./crewWebPaint.ts).
   if (frame.web) drawWebLinks(near.ctx, far.ctx, frame.web, byId, cx, cy, colors, inspected);
@@ -1336,17 +1335,8 @@ export function CrewOrbit({
         moving = [...gliding].sort().join(" ");
       if (near.canvas.dataset.largeFleet !== galaxies) near.canvas.dataset.largeFleet = galaxies;
       if (near.canvas.dataset.glidingFleets !== moving) near.canvas.dataset.glidingFleets = moving;
-      // The same for the crew web (./crewWeb.ts), each computer's formation by its own count.
-      const webs = new Set<string>(),
-        wiring = new Set<string>();
-      for (const c of frame.crew) {
-        if (!c.web) continue;
-        (c.web.blend >= 1 ? webs : wiring).add(c.computerId ?? HOME_COMPUTER);
-      }
-      const inWeb = [...webs].sort().join(" "),
-        intoWeb = [...wiring].sort().join(" ");
-      if (near.canvas.dataset.crewWeb !== inWeb) near.canvas.dataset.crewWeb = inWeb;
-      if (near.canvas.dataset.glidingWebs !== intoWeb) near.canvas.dataset.glidingWebs = intoWeb;
+      // The same for the crew web, each computer's formation by its own count.
+      publishWebHooks(near.canvas, frame.crew, HOME_COMPUTER);
       // Every crewmate on the stage counts on its plane; one names it only once
       // it has arrived and orbits there.
       const planeCounts = CROWDED_PLANES.map(() => 0);
