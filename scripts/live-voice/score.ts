@@ -26,7 +26,7 @@ export type PressRecord = {
   front?: string;
   /** The card in front once a move ran. */
   landed?: string;
-  /** The words a go-to named the card by. */
+  /** The handle a go-to named the card by, from the cards list. */
   words?: string;
   /**
    * The card a move that brings one forward came to: the card it brought to

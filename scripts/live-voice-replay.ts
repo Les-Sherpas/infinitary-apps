@@ -41,6 +41,7 @@ import type { IncomingMessage } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import type { CallCard } from "../src/core/call/callCards.ts";
 import type { Calls } from "../src/core/call/calls.ts";
 import type { LiveVoiceKeys, liveVoiceKeys } from "../src/core/call/liveVoiceKeys.ts";
 import type { LiveVoiceModels, LiveVoiceModelsOptions } from "../src/core/call/liveVoiceModels.ts";
@@ -69,6 +70,7 @@ import {
   type SpokenCall,
   type SpokenRequest,
 } from "./live-voice/calls.ts";
+import { LOOKUP_CARDS } from "./live-voice/lookups.ts";
 import { calibrate, chatJudge, type Judge } from "./live-voice/judge.ts";
 import { JUDGE_CASES } from "./live-voice/judgeCases.ts";
 import { type PressRecord, type RequestRecord, scoreReplay, Verdicts } from "./live-voice/score.ts";
@@ -273,7 +275,7 @@ const { VOICE_MOVE_REFUSALS } = await runner.import<{ VOICE_MOVE_REFUSALS: typeo
 const { runVoiceMove } = await runner.import<{
   runVoiceMove: (
     move: "cards.go-to",
-    card: string,
+    card: { id?: string; title?: string },
   ) => Promise<{ ran: false; refusal: string } | { ran: true; target?: string; from?: VoiceMovePlace }>;
 }>("/src/renderer/src/call/voiceMove.ts");
 const { useShellStore } = await runner.import<{
@@ -580,19 +582,63 @@ class Desk {
     });
   }
 
+  private own(id: string): OwnCardPlace {
+    return this.aside.includes(id)
+      ? { place: "aside" }
+      : this.waiting[id]
+        ? { place: "waiting", wait: { for: this.waiting[id] } }
+        : { place: "on_stack" };
+  }
+
+  private ids(): string[] {
+    return [...this.open, ...this.aside, ...Object.keys(this.waiting)];
+  }
+
+  /** The home's places for the desk's cards, as `inf:cards:places` answers: open, aside, waiting and the rows inside their automation cards. */
+  places(): CardPlaces {
+    const ids = this.ids();
+    const rows = Object.entries(this.rows).flatMap(([holder, held]) =>
+      ids.includes(holder) ? held.flatMap((id) => (this.made(id) ? [{ id, holder }] : [])) : [],
+    );
+    return {
+      places: [
+        ...ids.map((id) => ({ id, place: this.own(id) })),
+        ...rows.map(({ id, holder }) => ({
+          id,
+          place: { place: "inside" as const, holder, holderPlace: this.own(holder) },
+        })),
+      ],
+      rows: rows.flatMap(({ id }) => {
+        const row = this.made(id);
+        return row ? [row] : [];
+      }),
+    };
+  }
+
+  /** The cards a call's voice can bring up, as the home lists them: each place with its card's title and its task's title and key. */
+  callCards(): CallCard[] {
+    return this.places().places.flatMap(({ id, place }) => {
+      const shown = CARDS[id];
+      if (!shown) return [];
+      const lookup = LOOKUP_CARDS[id];
+      return [
+        {
+          id,
+          title: shown.title,
+          ...(lookup ? { task: lookup.task, key: lookup.key } : {}),
+          place,
+        },
+      ];
+    });
+  }
+
   /**
    * Runs the window's own go-to over the desk's cards, as the window's store
    * and the home's places would hold them, and moves the desk to match: a card
    * put aside comes back, and one waiting off the stack stays there and is named.
    */
-  private async goTo(words: string): Promise<{ moved: CallMoved; found?: string }> {
-    const own = (id: string): OwnCardPlace =>
-      this.aside.includes(id)
-        ? { place: "aside" }
-        : this.waiting[id]
-          ? { place: "waiting", wait: { for: this.waiting[id] } }
-          : { place: "on_stack" };
-    const ids = [...this.open, ...this.aside, ...Object.keys(this.waiting)];
+  private async goTo(named: { id?: string; title?: string }): Promise<{ moved: CallMoved; found?: string }> {
+    const ids = this.ids();
     const cards = ids.flatMap((id) => {
       const card = this.card(id) ?? this.made(id);
       if (!card) return [];
@@ -605,24 +651,10 @@ class Desk {
         },
       ];
     });
-    const rows = Object.entries(this.rows).flatMap(([holder, held]) =>
-      ids.includes(holder) ? held.flatMap((id) => (this.made(id) ? [{ id, holder }] : [])) : [],
-    );
-    placesNow = {
-      places: [
-        ...ids.map((id) => ({ id, place: own(id) })),
-        ...rows.map(({ id, holder }) => {
-          return { id, place: { place: "inside" as const, holder, holderPlace: own(holder) } };
-        }),
-      ],
-      rows: rows.flatMap(({ id }) => {
-        const row = this.made(id);
-        return row ? [row] : [];
-      }),
-    };
+    placesNow = this.places();
     useShellStore.setState(useShellStore.getInitialState(), true);
     useShellStore.setState({ cards, cardIndex: this.at });
-    const run = await runVoiceMove("cards.go-to", words);
+    const run = await runVoiceMove("cards.go-to", named);
     if (!run.ran) {
       const waiting = Object.keys(this.waiting).find((id) =>
         run.refusal.includes(`"${CARDS[id]?.title}"`),
@@ -642,9 +674,12 @@ class Desk {
    * Runs one of the voice's moves, answering as the window's `inf:call:moved`
    * does, with the card a move that brings one forward found.
    */
-  async move(move: string, words: string | undefined): Promise<{ moved: CallMoved; found?: string }> {
+  async move(
+    move: string,
+    named: { id?: string; title?: string },
+  ): Promise<{ moved: CallMoved; found?: string }> {
     if (move === "cards.go-to") {
-      const run = goTos.then(() => this.goTo(words ?? ""));
+      const run = goTos.then(() => this.goTo(named));
       goTos = run.catch(() => undefined);
       return run;
     }
@@ -808,6 +843,7 @@ async function holdCall(
       act: press.move,
       ...(desk.front ? { front: desk.front } : {}),
       ...(button ? { button: button.id } : {}),
+      ...(press.move === "cards.go-to" && press.card ? { words: press.card } : {}),
       at: Date.now(),
     };
     if (press.move === "card.confirm" && arming)
@@ -848,6 +884,7 @@ async function holdCall(
   const service = new CallService({
     voices: watched,
     card: (id) => desk.card(id),
+    cards: () => desk.callCards(),
     cardActs: desk.host(),
     onEvent: (listener) => {
       listeners.add(listener);
@@ -899,17 +936,22 @@ async function holdCall(
       onGone: () => {},
       moves: true,
       held: true,
+      ids: true,
       hear: (live) => {
         if (live.kind === "move") {
           const press = presses.get(live.moveId);
-          void desk.move(live.move, live.card).then(({ moved, found }) => {
-            if (press) {
-              press.landed = desk.front;
-              if (live.card !== undefined) press.words = live.card;
-              if (found !== undefined) press.found = found;
-            }
-            service.moved(live.callId, live.moveId, moved);
-          });
+          void desk
+            .move(live.move, {
+              ...(live.cardId ? { id: live.cardId } : {}),
+              ...(live.card ? { title: live.card } : {}),
+            })
+            .then(({ moved, found }) => {
+              if (press) {
+                press.landed = desk.front;
+                if (found !== undefined) press.found = found;
+              }
+              service.moved(live.callId, live.moveId, moved);
+            });
           return;
         }
         if (live.kind === "armed") {

@@ -61,7 +61,7 @@ sealed interface PhoneCallLive {
                 }
                 "working" -> payload["open"].whole?.let(::Working)
                 "move" -> payload["moveId"].text?.let { id ->
-                    payload["move"].text?.let { Move(PhoneVoiceMove(id, it, payload["card"].text)) }
+                    payload["move"].text?.let { Move(PhoneVoiceMove(id, it, payload["card"].text, payload["cardId"].text)) }
                 }
                 "armed" -> Armed(payload["cardId"].text?.let { card -> payload["actionId"].text?.let { PhoneCallArmed(card, it) } })
                 else -> null
@@ -73,9 +73,10 @@ sealed interface PhoneCallLive {
 
 /**
  * A move a call's voice made on the phone's cards (docs/live-voice.md, "From a phone"): one of the window's card commands
- * by its id, such as `cards.next`, and for `cards.go-to` the title words the captain said.
+ * by its id, such as `cards.next`, and for `cards.go-to` the card the voice picked from the cards list, by its id
+ * (`call-voice-card-ids`) and its exact title.
  */
-data class PhoneVoiceMove(val id: String, val move: String, val card: String? = null)
+data class PhoneVoiceMove(val id: String, val move: String, val card: String? = null, val cardId: String? = null)
 
 /**
  * What the phone's run of a voice move came to: it ran, with the card in front once it had and, for a card it brought
@@ -102,23 +103,19 @@ sealed interface PhoneVoiceMoved {
 /** The button a call's voice got ready on a card, which waits for the captain's yes to its read-back. */
 data class PhoneCallArmed(val card: String, val action: String)
 
-/** The title words a voice's Go to a card is matched by, as the window matches them (`goToCard`, `src/renderer/src/call/voiceMove.ts`). */
+/** The card a voice's Go to a card names, as the window finds it (`goToCard`, `src/renderer/src/call/voiceMove.ts`). */
 object PhoneVoiceMoves {
-    /** The card whose title holds most of the spoken words, each the start of a title word; the first wins a tie, and none when no word is found. */
-    fun goTo(spoken: String, cards: List<Pair<String, String>>): String? {
-        val said = words(spoken)
-        var best: Pair<String, Int>? = null
-        for ((id, title) in cards) {
-            val titleWords = words(title)
-            val score = said.count { word -> titleWords.any { it.startsWith(word) } }
-            if (score > (best?.second ?: 0)) best = id to score
-        }
-        return best?.first
+    /**
+     * The card with the move's id, or from a home that sends no id the card whose title is the move's title, whatever
+     * its case; none when no card is either, so nothing moves.
+     */
+    fun goTo(move: PhoneVoiceMove, cards: List<Pair<String, String>>): String? {
+        move.cardId?.let { id -> return cards.firstOrNull { it.first == id }?.first }
+        val title = move.card?.let(::folded)?.takeIf { it.isNotEmpty() } ?: return null
+        return cards.firstOrNull { folded(it.second) == title }?.first
     }
 
-    /** Lowercase runs of letters and digits of any script. */
-    fun words(text: String): List<String> =
-        Regex("[\\p{L}\\p{N}]+").findAll(text.lowercase()).map { it.value }.toList()
+    private fun folded(text: String): String = text.trim().lowercase()
 }
 
 /**

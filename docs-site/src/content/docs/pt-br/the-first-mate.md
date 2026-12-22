@@ -116,6 +116,8 @@ Alguns botões continuam sendo o seu próprio clique mesmo assim: permitir sempr
 Com os modelos ao vivo do Gemini e o Nova Sonic, que não marcam onde começam as suas falas, um botão que espera o seu clique continua sendo o seu clique.
 Numa chamada de um telefone, os botões que abrem os Ajustes, entregam a você o navegador de uma tarefa ou decidem um pedido de segredos esperam o seu clique no computador.
 Um cartão que você pede pelo título vem para a frente onde quer que esteja, mesmo que você o tenha deixado de lado ou que ele apareça dentro do cartão de uma automação.
+Você não precisa dizer o título exato: diga o cartão com suas próprias palavras, pela tarefa, pela chave da tarefa ou por onde ele está.
+Se as suas palavras servirem para mais de um cartão, ele pergunta qual você quer, e se nenhum servir, ele avisa e diz o mais próximo.
 Isso funciona com todo modelo de voz ao vivo, menos o GPT-Live, que só conversa.
 
 Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.

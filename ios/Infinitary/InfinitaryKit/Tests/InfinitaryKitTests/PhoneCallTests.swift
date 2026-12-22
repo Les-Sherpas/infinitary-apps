@@ -294,16 +294,19 @@ import Testing
         #expect(try json(.refused(PhoneVoiceMoveRefusal.noNewCard)) == ["ran": false, "refusal": "No card is new"])
     }
 
-    // Go to a card matches as the window does: the title holding most of the spoken words, each a word's start.
-    @Test func goesToTheCardWhoseTitleHoldsMostOfTheSpokenWords() {
+    // SCR-2865's approved plan, part voice-picks-card: the phone brings forward the card the call names by its id, and a
+    // home that sends no id names the card by its exact title (`call-voice-card-ids`).
+    @Test func goesToTheCardTheCallNamesByIdOrByItsWholeTitle() {
         let cards = [(id: "card-footer", title: "Merge the footer fix?"), (id: "card-release", title: "Pick the release day"),
                      (id: "card-day", title: "Plan the day")]
-        #expect(PhoneVoiceMoves.goTo("the release day", among: cards) == "card-release")
-        #expect(PhoneVoiceMoves.goTo("footer", among: cards) == "card-footer")
-        #expect(PhoneVoiceMoves.goTo("Rel", among: cards) == "card-release")
-        // A tie goes to the first card in the list.
-        #expect(PhoneVoiceMoves.goTo("day", among: cards) == "card-release")
-        #expect(PhoneVoiceMoves.goTo("budget", among: cards) == nil)
+        func move(_ title: String?, _ id: String? = nil) -> PhoneVoiceMove {
+            PhoneVoiceMove(id: "m", move: "cards.go-to", card: title, cardID: id)
+        }
+        #expect(PhoneVoiceMoves.goTo(move("Pick the release day", "card-day"), among: cards) == "card-day")
+        #expect(PhoneVoiceMoves.goTo(move("Plan the day", "card-gone"), among: cards) == nil)
+        #expect(PhoneVoiceMoves.goTo(move(" pick the RELEASE day "), among: cards) == "card-release")
+        #expect(PhoneVoiceMoves.goTo(move("release day"), among: cards) == nil)
+        #expect(PhoneVoiceMoves.goTo(move(nil), among: cards) == nil)
     }
 
     static func silent(_ pcm: Data) -> Bool { pcm.allSatisfy { $0 == 0 } }
@@ -474,6 +477,8 @@ import Testing
         #expect(try read(#"{"callId":"c","kind":"working","open":2}"#) == .working(2))
         #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"release"}"#)
             == .move(PhoneVoiceMove(id: "m", move: "cards.go-to", card: "release")))
+        #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"Release","cardId":"card-r"}"#)
+            == .move(PhoneVoiceMove(id: "m", move: "cards.go-to", card: "Release", cardID: "card-r")))
         #expect(try read(#"{"callId":"c","kind":"move","moveId":"m","move":"cards.next"}"#) == .move(PhoneVoiceMove(id: "m", move: "cards.next")))
         #expect(try read(#"{"callId":"c","kind":"armed","cardId":"card-footer","actionId":"merge"}"#)
             == .armed(PhoneCallArmed(card: "card-footer", action: "merge")))

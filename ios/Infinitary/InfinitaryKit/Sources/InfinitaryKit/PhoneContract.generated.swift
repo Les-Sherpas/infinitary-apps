@@ -42,6 +42,7 @@ public enum PhoneContract {
     public static let liveVoiceSources = "live-voice-sources"
     public static let callVoiceMoves = "call-voice-moves"
     public static let callVoiceHeldPresses = "call-voice-held-presses"
+    public static let callVoiceCardIds = "call-voice-card-ids"
     public static let callOutput = "call-output"
     public static let callLive = "inf:call:live"
     public static let callAudioInRate = 16000
@@ -227,7 +228,7 @@ public enum PhoneVoiceMoveRefusal {
     public static let scrollsNoFurther = "The card scrolls no further that way"
     public static let nothingPutAside = "No card is put aside"
     public static let sayWhichCard = "Say which card to show"
-    public static func noTitleMatches(_ words: String) -> String { "No card's title matches \"\(words)\"" }
+    public static func notOnThisScreen(_ words: String) -> String { "\"\(words)\" is not among the cards on this screen" }
     public static func waitsOnItsAuthor(_ words: String) -> String { "\"\(words)\" is off the stack, waiting on its author; it comes back once its author answers" }
     public static func waitsForItsMerge(_ words: String) -> String { "\"\(words)\" is off the stack, waiting for its change to merge; it comes back once the change merges" }
     public static func notBroughtForward(_ words: String) -> String { "\"\(words)\" could not be brought forward" }

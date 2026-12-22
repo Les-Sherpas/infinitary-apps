@@ -399,8 +399,11 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
   /**
    * A move the voice made on the card stack, which the window runs as its
    * command and answers on `inf:call:moved` (docs/live-voice.md, "Moving
-   * through the cards"). `card` is the title words Go to a card looks for.
-   * Only a window whose connection lists `call-voice-moves` hears one.
+   * through the cards"). For Go to a card, `cardId` is the card to bring
+   * forward, sent only to a window or phone whose connection lists
+   * `call-voice-card-ids`, and `card` its exact title, which an older one
+   * matches by its title words. Only a window whose connection lists
+   * `call-voice-moves` hears a move.
    */
   z.strictObject({
     kind: z.literal("move"),
@@ -408,6 +411,7 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
     moveId: z.string().min(1).max(128),
     move: z.enum(VOICE_MOVES),
     card: z.string().max(200).optional(),
+    cardId: z.string().min(1).max(128).optional(),
   }),
   /**
    * The button a call's voice got ready on the card in front, which waits for

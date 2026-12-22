@@ -86,7 +86,8 @@ export function cardNote(
 }
 
 /**
- * The note the voice reads, and how long it was before `CARD_NOTE_CHARS` cut
+ * The note the voice reads, naming the card's `handle` on the cards list
+ * when it has one, and how long it was before `CARD_NOTE_CHARS` cut
  * it. A note longer than that keeps only the words' start, ending at a
  * sentence or a word, and says the card goes on, so the voice never ends on
  * half a word and always knows what the person can press and answer.
@@ -95,6 +96,7 @@ export function cardNoteOf(
   card: Card,
   draft?: CardDraft,
   held: (actionId: string) => "yes" | "click" | undefined = () => undefined,
+  handle?: string,
 ): { text: string; chars: number } {
   const title = card.title;
   const version = cardVersionOf(card);
@@ -107,6 +109,7 @@ export function cardNoteOf(
   const note = (words: string, goesOn?: true) =>
     cardNoteText({
       title,
+      ...(handle ? { handle } : {}),
       ...(version ? { version } : {}),
       words,
       ...parts,

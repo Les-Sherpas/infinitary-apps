@@ -119,7 +119,7 @@ export type Said = { role: "USER" | "ASSISTANT"; text: string };
  * "A quiet call"): the provider's own handle on the conversation while it
  * still holds one, otherwise what was said, told again; and the card in front.
  */
-export type Carry = { resume?: string; said: readonly Said[]; card?: string };
+export type Carry = { resume?: string; said: readonly Said[]; card?: string; cards?: string };
 
 /** The conversation as a new session takes it: each side in turn, the person's words first, the newest that fit. */
 export function recentTurns(said: readonly Said[], limit: number): Said[] {
@@ -144,8 +144,12 @@ export type VoiceUsage = { input?: number; output?: number; reasoning?: number }
 export type VoiceSession = {
   /** A piece of the captain's speech: 16 kHz 16-bit mono. */
   sendAudio(pcm: Buffer): void;
-  /** The card in front, or none; it replaces the one before and asks for no reply. */
-  setCard(note: string | undefined): void;
+  /**
+   * The card in front, or none; it replaces the one before and asks for no
+   * reply. `cards` is the cards list when it changed since the last one
+   * (docs/live-voice.md, "The cards list"), and replaces it too.
+   */
+  setCard(note: string | undefined, cards?: string): void;
   /** A work request's result; `speak` false adds it without a reply of its own. */
   sendResult(id: string, result: string, speak: boolean): void;
   /** Typed words, which the voice answers. GPT-Live takes none once it runs (`VoiceSetup.typed`). */
@@ -472,6 +476,8 @@ export async function openRealtimeVoice(input: {
 }): Promise<VoiceSession> {
   const { socket, dialect, carry } = input;
   const opening = openingCard(Boolean(carry));
+  /** The newest cards list, which every later instructions update keeps. */
+  let list = carry?.cards;
   const retold = carry && !carry.resume ? recentTurns(carry.said, RETOLD_BYTES) : [];
   const instructions =
     dialect.retell === "instructions"
@@ -509,7 +515,7 @@ export async function openRealtimeVoice(input: {
         JSON.stringify(
           update(
             dialect.first(tools),
-            carry ? cardInstructions(instructions, carry.card) : instructions,
+            carry ? cardInstructions(instructions, carry.card, false, carry.cards) : instructions,
           ),
         ),
       ),
@@ -630,9 +636,10 @@ export async function openRealtimeVoice(input: {
       if (heard.length > 0)
         send({ type: "input_audio_buffer.append", audio: heard.toString("base64") });
     },
-    setCard(note) {
-      // Grok reads no conversation item as context, so the card rides the instructions.
-      send(update(dialect.later(tools), cardInstructions(instructions, note, opening())));
+    setCard(note, cards) {
+      if (cards !== undefined) list = cards;
+      // Grok reads no conversation item as context, so the card and the cards list ride the instructions.
+      send(update(dialect.later(tools), cardInstructions(instructions, note, opening(), list)));
     },
     sendResult(id, result, speak) {
       ask(
@@ -723,6 +730,8 @@ export async function openGeminiVoice(input: {
           ? input.setup.instructions
           : retoldInstructions(input.setup.instructions, recentTurns(carry.said, RETOLD_BYTES)),
         carry.card,
+        false,
+        carry.cards,
       )
     : input.setup.instructions;
   const socket = (input.open ?? openSocket)(
@@ -847,7 +856,7 @@ export async function openGeminiVoice(input: {
         },
       });
     },
-    setCard(note) {
+    setCard(note, cards) {
       // A note in the conversation with no turn of its own: Gemini reads it and does not answer.
       send({
         clientContent: {
@@ -856,7 +865,7 @@ export async function openGeminiVoice(input: {
               role: "user",
               parts: [
                 {
-                  text: silentCardNote(note, opening()),
+                  text: silentCardNote(note, opening(), cards),
                 },
               ],
             },

@@ -215,7 +215,7 @@ GPT-Live's marks carry no words or flag, so for it the app sends the words said 
 `press` moves through the cards of the window holding the call at once, with no first mate turn.
 It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/voiceMoves.ts`), which the tool lists with the English words `VOICE_MOVE_WORDS` gives each:
 
-- The next, previous or next new card, and Go to a card, with the title words the person said in `card`.
+- The next, previous or next new card, and Go to a card, with the card's handle from the cards list in `card` ("The cards list" below).
 - Scrolling the card in front up or down.
 - Maximizing or restoring it, showing or hiding its thread, and a task card's tabs.
 - Putting the card in front aside, and bringing back every card put aside.
@@ -228,7 +228,10 @@ The voice never puts every card aside: `cards.minimize-all` from the voice only 
 A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
 The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
 With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
-Go to a card reads every card's place first (`inf:cards:places`), then picks the open card or row whose title holds most of the spoken words, wherever it stands, and brings it forward instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through, and a row of an automation's card brings that card, which draws the row only inside its body.
+Go to a card names the card by its handle; `Calls` takes the handle to the card's id, or for a row to the automation card that draws it, and pushes the move with that id (`cardId`) and the card's exact title (`goToCard`, `src/core/call/callCards.ts`).
+A handle the call never gave, or one whose card has closed, moves nothing: the voice hears that no card on the list has it, to pick one from the list, and that a card not on the list is closed, so it calls `work` for it (`GO_TO_REFUSALS`, `liveVoiceCall.ts`).
+The window finds the card by its id, or by its whole title from a home that sends no id, reads its place (`inf:cards:places`) and brings it forward wherever it stands instead of refusing: a card put aside comes back through the minus's own request and one the project focus holds back is let through.
+A card the window does not hold moves nothing, and the voice hears it is not among the cards on this screen.
 A crewmate's card held for its close-out comes forward through bring forward's own request (`inf:cards:show`), as every surface's bring forward does (`docs/card-threads.md`, "Moving a card").
 One waiting on its author's answer, its change's merge or the end of another writer's turn moves nothing, and the voice hears where it waits and when it comes back.
 A crewmate's card the home still keeps waiting after the request moves nothing too, and the voice hears it could not be brought forward.
@@ -237,6 +240,24 @@ A go-to's answer waits for its card to reach the front.
 Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
 `Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
 A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
+
+### The cards list
+
+The voice picks the card a person asks for; no code matches their words to titles.
+On a call that runs the voice's moves, `Calls` gives the voice the cards it can bring up beside the card note, through each voice's `setCard`, as the call opens and whenever the list changes (`Calls.cardsChanged`); an unchanged list is not told again.
+The list holds every open card and every row inside an automation card, read from the home's one place reader (`CardService.places`, through `homeCallCards`), each with:
+
+- a handle, `c1`, `c2` and on, which names the same card for the whole call and never another, even once its card closed (`CallCardHandles`);
+- its title, and its task's title when that differs;
+- its task's key;
+- where it stands: on the stack, put aside, off the stack until its change merges, a turn ends or its author answers, or a row inside another card's handle.
+
+An ended card is left out.
+The card note names the handle of the card in front.
+The served words (`PRESS_INSTRUCTIONS`) tell the voice to pick the card the person means from the list by its title, task, key or place, however loosely they word it, and to press `cards.go-to` with its handle, which it never says aloud.
+When the words fit two or more cards about as well, it moves nothing and asks which, naming the two or three closest titles; when none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
+A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.
+`voiceGoTo.bounded.test.ts` runs every stack of three cards, each absent, on the stack, put aside, waiting three ways, ended or a row, after an opening list that gave the handles in another order, and checks that a go-to pushes only the card the handle named, or its row's automation card, or pushes nothing and tells the voice why.
 
 ### Answering the card in front
 
@@ -279,7 +300,7 @@ A Secrets Allow still asks for the computer's own confirmation (Touch ID or the 
 
 ### The card in front
 
-The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, version, words, its buttons by id and label, with the recommended one, those that need the person's yes and those that stay their click marked, its questions by name and kind with their labels, options, required and recommended marks and what each holds now (the draft's answer, else what the card opens with), and the words in its reply field (`cardNote`, `src/core/call/cardNote.ts`; `questionForms`, `src/shared/cardQuestions.ts`).
+The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, version, words, its buttons by id and label, with the recommended one, those that need the person's yes and those that stay their click marked, its questions by name and kind with their labels, options, required and recommended marks and what each holds now (the draft's answer, else what the card opens with), the words in its reply field and, on a call that runs moves, its handle on the cards list (`cardNote`, `src/core/call/cardNote.ts`; `questionForms`, `src/shared/cardQuestions.ts`).
 The note holds at most 1,200 characters, and only the card's words give way: the title, every button and every question always go whole, and a longer card's words end at the last whole sentence, heading or list item that fits, or at a word end when not even the first one fits, followed by a line saying the card goes on past there (`cutAtSentenceOrWord`, `src/shared/textCut.ts`).
 When the card in front is revised or its draft changes, the voice gets its note again (`Calls.cardsChanged`); a card that changed nothing the note says is not told twice.
 Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
@@ -429,14 +450,14 @@ A message said on a call wears a voice mark before its bubble.
 A phone's hello lists `call-voice-moves` and `call-voice-held-presses`, so its call's voice moves through the phone's own cards and answers the card in front ("Moving through the cards", "Answering the card in front").
 `PhoneCall` runs each move it hears, one at a time, through the app's `mover`, and answers on `inf:call:moved`, unless the call ended meanwhile; with no Home drawn it answers that no card is in front.
 Each app runs a move as the person's own chevron, New, minus, card turn, scroll or record tab does (`PhoneVoiceMoves.swift` on iOS, `PhoneVoiceMover` in `PhoneVoiceMoves.kt` on Android), and brings Home forward first.
-Go to a card matches titles as the window does (`PhoneVoiceMoves.goTo` in each kit), brings back a card put aside and lets through one the project focus holds back.
+Its hello lists `call-voice-card-ids` too, so Go to a card finds the card by the id the call names, or by its whole title from an older home (`PhoneVoiceMoves.goTo` in each kit), brings back a card put aside and lets through one the project focus holds back; a card the phone does not hold moves nothing.
 A card's tabs open the task's record at that tab; the phone has no Browser tab, maximizing needs the window's size control, and a turn needs a thread, so those moves are refused in the phone's own English words (`PHONE_VOICE_MOVE_REFUSALS`, `src/shared/voiceMoves.ts`, generated into both kits as `PhoneVoiceMoveRefusal`).
 An answer that waits for a card to reach or leave the front waits up to two seconds, as the window's does.
 The button the voice got ready shows the chosen accent edge and says it waits for the person's yes (`armed` in `PhoneCall`), until the home puts it out or the call ends.
 Picks and words the voice made show through the card's draft, as another screen's do.
 
 `PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, one that offers calls, one that answers it offers none and one from before calls, and check that a call is offered only while the one in reach offers calls.
-`PhoneCallTests` and `PhoneCallTest` check that the voice's moves run in order and each is answered in the shape the home reads, that a move on a call that ended is not answered, that the lit button goes out with the call, and that Go to a card picks the title holding most of the spoken words; `CallScreensTest` (Android) runs a move on the phone's stack and pictures the lit button.
+`PhoneCallTests` and `PhoneCallTest` check that the voice's moves run in order and each is answered in the shape the home reads, that a move on a call that ended is not answered, that the lit button goes out with the call, and that Go to a card brings forward the card the call names by id, or by its whole title, and no other; `CallScreensTest` (Android) runs a move on the phone's stack and pictures the lit button.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage
@@ -481,7 +502,7 @@ A stand-in proves what the app sends and does, never what a real voice model say
 
 ## The call replay
 
-`scripts/live-voice-replay.ts` holds eighty-seven spoken requests in thirteen calls (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service, as a desktop window that runs the voice's moves and held presses and the window's own go-to (`runVoiceMove`); only the first mate's turn, the window's card stack and the home's side of the cards are stood in for.
+`scripts/live-voice-replay.ts` holds eighty-seven spoken requests in thirteen calls (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service, as a desktop window that runs the voice's moves and held presses and the window's own go-to (`runVoiceMove`); only the first mate's turn, the window's card stack and the home's side of the cards, its cards list included, are stood in for.
 Some are said in two parts, "Show me the card for" and then, once the voice started work on it or answered it, "the board load task.", as when a provider ends a turn at a pause mid-sentence; a first part is never a complete request, which a voice would rightly answer alone.
 Its first mate takes a replacement as the app does, answering the whole request and not the message it replaced.
 Twenty-three are spoken card asks the voice presses: moving through the cards, scrolling, putting a card aside and bringing cards back, picks, words typed into a Something else row or the reply field, ordinary presses, a held merge read back and then confirmed, and two asks no button or option on the card does, such as "Just move the two fixes to the line itself.", whose words go into the card's thread; another is the held merge called off, and two ask about a card that is not in front, which belong to work.

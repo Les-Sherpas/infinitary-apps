@@ -42,6 +42,8 @@ export function openHomeCalls(input: {
   bindAccount(accountId: string, providerId: string): Promise<SessionBinding>;
   firstMate: () => CallFirstMate;
   card(cardId: string): Card | undefined;
+  /** The cards a call's voice can bring up (`callCards.ts`). */
+  cards?: CallsOptions["cards"];
   /** What the voice does on the card in front (`voiceCardActs.ts`). */
   cardActs?: VoiceCardHost;
   onEvent(listener: (event: FmEvent) => void): () => void;
@@ -128,6 +130,7 @@ export function openHomeCalls(input: {
       spokenOnCall: (askIds) => input.firstMate().spokenOnCall(askIds),
     },
     card: input.card,
+    ...(input.cards ? { cards: input.cards } : {}),
     ...(input.cardActs ? { cardActs: input.cardActs } : {}),
     onEvent: input.onEvent,
     recordUsage: input.recordUsage,

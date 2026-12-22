@@ -43,7 +43,9 @@ public enum PhoneCallLive: Sendable, Equatable {
         case "working": payload["open"].numeric.map { .working(Int($0)) }
         case "move":
             payload["moveId"].text.flatMap { id in
-                payload["move"].text.map { .move(PhoneVoiceMove(id: id, move: $0, card: payload["card"].text)) }
+                payload["move"].text.map {
+                    .move(PhoneVoiceMove(id: id, move: $0, card: payload["card"].text, cardID: payload["cardId"].text))
+                }
             }
         case "armed":
             .armed(payload["cardId"].text.flatMap { card in payload["actionId"].text.map { PhoneCallArmed(card: card, action: $0) } })
@@ -54,12 +56,16 @@ public enum PhoneCallLive: Sendable, Equatable {
 }
 
 /// A move a call's voice made on the phone's cards (docs/live-voice.md, "From a phone"): one of the window's card
-/// commands by its id, such as `cards.next`, and for `cards.go-to` the title words the captain said.
+/// commands by its id, such as `cards.next`, and for `cards.go-to` the card the voice picked from the cards list, by
+/// its id (`call-voice-card-ids`) and its exact title.
 public struct PhoneVoiceMove: Sendable, Equatable {
     public let id: String
     public let move: String
     public let card: String?
-    public init(id: String, move: String, card: String? = nil) { self.id = id; self.move = move; self.card = card }
+    public let cardID: String?
+    public init(id: String, move: String, card: String? = nil, cardID: String? = nil) {
+        self.id = id; self.move = move; self.card = card; self.cardID = cardID
+    }
 }
 
 /// What the phone's run of a voice move came to: it ran, with the card in front once it had and, for a card it
@@ -87,25 +93,18 @@ public struct PhoneCallArmed: Sendable, Equatable {
     public init(card: String, action: String) { self.card = card; self.action = action }
 }
 
-/// The title words a voice's Go to a card is matched by, as the window matches them (`goToCard`,
-/// `src/renderer/src/call/voiceMove.ts`).
+/// The card a voice's Go to a card names, as the window finds it (`goToCard`, `src/renderer/src/call/voiceMove.ts`).
 public enum PhoneVoiceMoves {
-    /// The card whose title holds most of the spoken words, each the start of a title word; the first wins a tie,
-    /// and none when no word is found.
-    public static func goTo(_ spoken: String, among cards: [(id: String, title: String)]) -> String? {
-        let said = words(spoken)
-        var best: (id: String, score: Int)?
-        for card in cards {
-            let title = words(card.title)
-            let score = said.filter { word in title.contains { $0.hasPrefix(word) } }.count
-            if score > (best?.score ?? 0) { best = (card.id, score) }
-        }
-        return best?.id
+    /// The card with the move's id, or from a home that sends no id the card whose title is the move's title,
+    /// whatever its case; none when no card is either, so nothing moves.
+    public static func goTo(_ move: PhoneVoiceMove, among cards: [(id: String, title: String)]) -> String? {
+        if let id = move.cardID { return cards.first { $0.id == id }?.id }
+        guard let title = move.card.map(folded), !title.isEmpty else { return nil }
+        return cards.first { folded($0.title) == title }?.id
     }
 
-    /// Lowercase runs of letters and digits of any script.
-    public static func words(_ text: String) -> [String] {
-        text.lowercased().split { !($0.isLetter || $0.isNumber) }.map(String.init)
+    private static func folded(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 }
 
