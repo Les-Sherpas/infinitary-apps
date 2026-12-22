@@ -195,6 +195,38 @@ describe("Critique on a ready plan card", () => {
     expect(brief).not.toContain("your review assignment carries");
   });
 
+  // INF-16549: the captain's words a first mate's review_of start carried
+  // reached no critic, while a code review's start keeps its own.
+  it("serves the words a review_of start carried to its critic under their own line, never as press words", async () => {
+    const h = await planned();
+    const asked = "Critique the meter plan; I worry the poll misses the first paint.";
+    await h.supervisor.intake.commission({
+      title: "Critique the plan",
+      intent: intentOf(asked),
+      shape: { review_of: h.taskId },
+    });
+    await briefed(h.critic);
+    const brief = h.critic.promptCalls[0] ?? "";
+    expect(brief).toContain(
+      "The captain's words the plan was made for, verbatim:\nplan reading the meter on its first paint\n\nThe plan's goal: plan reading the meter on its first paint\n\nThe captain's words the first mate started this critique with, verbatim:\nCritique the meter plan; I worry the poll misses the first paint.\n",
+    );
+    expect(brief).not.toContain("sent with the Critique press");
+    // The press's words are what the planner's notice quotes, so a start without a press leaves none.
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run).toMatchObject({ state: "running" });
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.words).toBeUndefined();
+  });
+
+  it("serves no start words when a review_of start carried the plan's own words", async () => {
+    const h = await planned();
+    await h.supervisor.intake.commission({
+      title: "Critique the plan",
+      intent: intentOf("plan reading the meter on its first paint"),
+      shape: { review_of: h.taskId },
+    });
+    await briefed(h.critic);
+    expect(h.critic.promptCalls[0]).not.toContain("the first mate started this critique with");
+  });
+
   it("draws its line and hides Critique without the card reading as revised", async () => {
     const h = await planned();
     const before = h.shown();
