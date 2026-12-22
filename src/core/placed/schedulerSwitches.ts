@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { z } from "zod";
 
@@ -31,39 +31,50 @@ type SchedulerFile = z.infer<typeof schedulerFileSchema>;
  * ran work keeps its line until the first line answer this home hears from it
  * decides the same way. A fresh install has no runs and no computers, so
  * everything reads off.
+ *
+ * Every change holds in memory at once, so the line reads it on its next
+ * claim; the file follows through `written`, one write at a time, each
+ * writing the latest switches.
  */
 export class SchedulerSwitches {
-  private file: SchedulerFile;
-  /** That could not be read: every line stays on, nothing is written and nothing turns. */
-  private readonly unreadable: boolean;
+  private writing: Promise<void> = Promise.resolve();
 
-  constructor(
-    private readonly options: {
-      path: string;
-      /** Whether the home's own line holds a run or a kept restart place, read at this open. */
-      homeBusy: () => boolean;
-      /** The computers on the list that run work, read at this open. */
-      computers: () => string[];
-    },
-  ) {
+  private constructor(
+    private readonly path: string,
+    private file: SchedulerFile,
+    /** That could not be read: every line stays on, nothing is written and nothing turns. */
+    private readonly unreadable: boolean,
+  ) {}
+
+  static async open(options: {
+    path: string;
+    /** Whether the home's own line holds a run or a kept restart place, read at this open. */
+    homeBusy: () => boolean;
+    /** The computers on the list that run work, read at this open. */
+    computers: () => string[];
+  }): Promise<SchedulerSwitches> {
     let read: SchedulerFile | undefined;
     let unreadable = false;
     try {
-      read = schedulerFileSchema.parse(JSON.parse(readFileSync(options.path, "utf8")));
+      read = schedulerFileSchema.parse(JSON.parse(await readFile(options.path, "utf8")));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") unreadable = true;
     }
-    this.unreadable = unreadable;
-    if (read) {
-      this.file = read;
-      return;
+    if (read) return new SchedulerSwitches(options.path, read, false);
+    const switches = new SchedulerSwitches(
+      options.path,
+      {
+        version: 1,
+        on: options.homeBusy() ? { [SCHEDULER_HOME]: true } : {},
+        undecided: [...new Set(options.computers())],
+      },
+      unreadable,
+    );
+    if (!unreadable) {
+      switches.save();
+      await switches.written();
     }
-    this.file = {
-      version: 1,
-      on: options.homeBusy() ? { [SCHEDULER_HOME]: true } : {},
-      undecided: [...new Set(options.computers())],
-    };
-    if (!unreadable) this.save();
+    return switches;
   }
 
   /** Whether the computer's line is on: `null` is the first mate's own computer. */
@@ -122,10 +133,23 @@ export class SchedulerSwitches {
     return !this.unreadable;
   }
 
+  /** Settles once the file holds every change made so far; rejects when that write failed. */
+  written(): Promise<void> {
+    return this.writing;
+  }
+
   private save(): void {
-    mkdirSync(dirname(this.options.path), { recursive: true });
-    const temp = `${this.options.path}.tmp`;
-    writeFileSync(temp, `${JSON.stringify(this.file, null, 2)}\n`);
-    renameSync(temp, this.options.path);
+    // A failed write was already answered to the one who awaited it; the next one writes the whole file again.
+    this.writing = this.writing
+      .catch(() => undefined)
+      .then(async () => {
+        await mkdir(dirname(this.path), { recursive: true });
+        const temp = `${this.path}.tmp`;
+        await writeFile(temp, `${JSON.stringify(this.file, null, 2)}\n`);
+        await rename(temp, this.path);
+      });
+    this.writing.catch((error) =>
+      console.warn("[load] the System resource scheduler's file was not written:", error),
+    );
   }
 }

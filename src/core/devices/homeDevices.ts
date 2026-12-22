@@ -143,7 +143,11 @@ export type HomeDevices = {
      * an older one would keep its line on (`load-scheduler.md`).
      */
     grantsLoad: (computerId: string) => boolean;
-    set: (computerId: string | null, on: boolean, startWaiting?: boolean) => SchedulerAnswer;
+    set: (
+      computerId: string | null,
+      on: boolean,
+      startWaiting?: boolean,
+    ) => Promise<SchedulerAnswer>;
   };
   /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
   stopCrewWatch: () => void;
@@ -462,7 +466,7 @@ export async function startHomeDevices(options: {
         kind: device.kind,
       }),
   });
-  schedulerSwitches = new SchedulerSwitches({
+  schedulerSwitches = await SchedulerSwitches.open({
     path: join(paths.userData, "load", SCHEDULER_FILE),
     homeBusy: () => loadLine.holdsRun(),
     computers: () =>
@@ -876,7 +880,7 @@ export async function startHomeDevices(options: {
           computerId,
           listsChange(workDevices.version(computerId)?.changes, LOAD_SCHEDULER),
         ),
-      set: (computerId, on, startWaiting) => {
+      set: async (computerId, on, startWaiting) => {
         if (
           computerId !== null &&
           !devices.list().some((device) => device.id === computerId && deviceRunsWork(device.kind))
@@ -888,6 +892,7 @@ export async function startHomeDevices(options: {
           if (waiting > 0) return { ok: false, refused: "waiting", waiting };
         }
         switches.set(computerId, on);
+        await switches.written();
         // Each waiting run's held claim hears its start from this pass, or from the order's answer there.
         if (computerId === null) loadLine.reconsider();
         else void computerLoads.refresh(computerId, true);

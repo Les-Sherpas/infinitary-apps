@@ -82,11 +82,11 @@ export function setDeviceAbility(
  * mate's computer: `null` is that computer. Activity says what changed and,
  * when the captain turned it from another computer's window, where.
  */
-export function setDeviceScheduler(
+export async function setDeviceScheduler(
   options: {
     loadScheduler: {
       isOn(computerId: string | null): boolean;
-      set(computerId: string | null, on: boolean, startWaiting?: boolean): SchedulerAnswer;
+      set(computerId: string | null, on: boolean, startWaiting?: boolean): Promise<SchedulerAnswer>;
     };
     devices: { list(): DeviceView[]; names: { own(): string | undefined } };
     ownComputerName: string;
@@ -97,9 +97,9 @@ export function setDeviceScheduler(
   startWaiting: boolean,
   /** The device id of the window that turned it, or undefined for this computer's own. */
   view: string | undefined,
-): SchedulerAnswer {
+): Promise<SchedulerAnswer> {
   const was = options.loadScheduler.isOn(computerId);
-  const answer = options.loadScheduler.set(computerId, on, startWaiting);
+  const answer = await options.loadScheduler.set(computerId, on, startWaiting);
   if (!answer.ok || was === on) return answer;
   const list = options.devices.list();
   const name =
