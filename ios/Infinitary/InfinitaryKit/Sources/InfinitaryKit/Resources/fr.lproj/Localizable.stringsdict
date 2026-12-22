@@ -3261,6 +3261,24 @@
       <string>il y a %1$ld min</string>
     </dict>
   </dict>
+  <key>recordCompacted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld événement antérieur replié</string>
+      <key>many</key>
+      <string>%1$ld événements antérieurs repliés</string>
+      <key>other</key>
+      <string>%1$ld événements antérieurs repliés</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3331,6 +3349,204 @@
       <string>connaissances : %1$ld</string>
       <key>other</key>
       <string>connaissances : %1$ld</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nouvelle tentative de réponse après %1$ld échec auprès de son fournisseur</string>
+      <key>many</key>
+      <string>Nouvelle tentative de réponse après %1$ld échecs auprès de son fournisseur</string>
+      <key>other</key>
+      <string>Nouvelle tentative de réponse après %1$ld échecs auprès de son fournisseur</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>lint au commit : %1$ld constat – %2$@</string>
+      <key>many</key>
+      <string>lint au commit : %1$ld constats – %2$@</string>
+      <key>other</key>
+      <string>lint au commit : %1$ld constats – %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld orientation non lue</string>
+      <key>many</key>
+      <string>%1$ld orientations non lues</string>
+      <key>other</key>
+      <string>%1$ld orientations non lues</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>son %1$ld commit pas encore intégré</string>
+      <key>many</key>
+      <string>ses %1$ld commits pas encore intégrés</string>
+      <key>other</key>
+      <string>ses %1$ld commits pas encore intégrés</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommitsAndEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>son %1$ld commit pas encore intégré et ses modifications sans commit</string>
+      <key>many</key>
+      <string>ses %1$ld commits pas encore intégrés et ses modifications sans commit</string>
+      <key>other</key>
+      <string>ses %1$ld commits pas encore intégrés et ses modifications sans commit</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Une modification renvoyée du lot retenu : %2$@</string>
+      <key>many</key>
+      <string>%1$ld modifications renvoyées du lot retenu : %2$@</string>
+      <key>other</key>
+      <string>%1$ld modifications renvoyées du lot retenu : %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBackFix</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Une modification renvoyée du lot retenu, et modification de cette tâche déclarée comme son correctif : %2$@</string>
+      <key>many</key>
+      <string>%1$ld modifications renvoyées du lot retenu, et modification de cette tâche déclarée comme son correctif : %2$@</string>
+      <key>other</key>
+      <string>%1$ld modifications renvoyées du lot retenu, et modification de cette tâche déclarée comme son correctif : %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverKeepsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>son travail en arrière-plan conservé est passé à %2$@</string>
+      <key>many</key>
+      <string>ses %1$ld travaux en arrière-plan conservés sont passés à %2$@</string>
+      <key>other</key>
+      <string>ses %1$ld travaux en arrière-plan conservés sont passés à %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverStopsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>sa commande d’arrêt est passée à %2$@</string>
+      <key>many</key>
+      <string>ses %1$ld commandes d’arrêt sont passées à %2$@</string>
+      <key>other</key>
+      <string>ses %1$ld commandes d’arrêt sont passées à %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>fichiers restants supprimés : %1$ld chose laissée par son équipier, %2$@</string>
+      <key>many</key>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+      <key>other</key>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autre chose laissée par son équipier, %2$@</string>
+      <key>many</key>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
+      <key>other</key>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
