@@ -383,8 +383,9 @@ export class CaptainOverrides {
   }
 
   /**
-   * Whether `startDirection` could accept a direction for this task: one
-   * served to its crew whose current revision was heard from the captain.
+   * Whether `startDirection` could accept a direction for this work: one
+   * served to its crew whose current revision was heard from the captain,
+   * read for work not filed yet (an empty `taskId`) by its project alone.
    * A collection that cannot be read accepts none, so it answers no.
    */
   startDirectionServed(work: { taskId: string; repoId: string }): boolean {

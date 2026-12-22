@@ -226,6 +226,8 @@ export type CrewDelegate = {
     direction?: string;
     /** With `direction`: the numbered item of it that names this work's kind. */
     directionItem?: string;
+    /** The spawn left its merging to the project on purpose (`leave_merging_to_project`). */
+    leaveMergingToProject?: true;
     repoId?: string;
     /**
      * The facts the Firstmate alone can see (contract v3.3): the task whose
@@ -244,8 +246,6 @@ export type CrewDelegate = {
     taskId: string;
     /** `queued` for work that waits, otherwise starting behind the answer (INF-3060). */
     crewmate: string;
-    /** The start waits for the first mate's go on the `ready-start` wake that follows. */
-    awaitsGo?: true;
     /** A review ask's assigned version (INF-3141). */
     review?: ReviewAssigned;
     /** The record's key and title, which the answer names so the first mate tells the captain the key it was given. */
@@ -694,11 +694,17 @@ export function createCrewTools(delegate: CrewDelegate) {
       direction: Type.Optional(
         Type.String({
           description:
-            "The standing direction behind autonomy_ask; while the merge decision use is on, only as update_task's direction says, with direction_item.",
+            "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.",
         }),
       ),
       direction_item: Type.Optional(
         Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
+      ),
+      leave_merging_to_project: Type.Optional(
+        Type.Boolean({
+          description:
+            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a project change started now with neither this nor autonomy_ask is refused: such a direction sets merging only as work starts.",
+        }),
       ),
       goal: Type.String({
         description:
@@ -855,12 +861,13 @@ export function createCrewTools(delegate: CrewDelegate) {
         shapeParams.in_folder === true,
       );
       if (contradicts) return { text: `${NOTHING_SPAWNED} ${contradicts}` };
-      const { taskId, crewmate, awaitsGo, review, key, title } = await delegate.commission({
+      const { taskId, crewmate, review, key, title } = await delegate.commission({
         title: params.title,
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
         ...(params.direction_item?.trim() ? { directionItem: params.direction_item.trim() } : {}),
+        ...(params.leave_merging_to_project ? { leaveMergingToProject: true as const } : {}),
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),
         ...(startAfter ? { startAfter } : {}),
@@ -890,10 +897,6 @@ export function createCrewTools(delegate: CrewDelegate) {
           text: `Queued task ${taskId}${named}; it starts when its wait ends${startTime} and you will hear about it as [fm-op] messages.${shape?.override_model_id ? " Which model takes it is known only once it starts." : ""}${line}`,
         };
       }
-      if (awaitsGo)
-        return {
-          text: `Recorded task ${taskId}${named}; it shows Starting until you give it the go on the ready-start wake that follows, where you apply the standing directions that bear on it, since its merging can be set from one only before it starts.${line}`,
-        };
       // Recorded, and starting behind this answer (INF-3060).
       return {
         text: `Recorded task ${taskId}${named}; it is starting now, and its tile shows any wait, such as for room on its computer. You hear an [fm-op] if it cannot start or waits for something its tile does not name${shape?.override_model_id ? ", and which model took it once it runs" : ""}.${review ? reviewAssignedWords(review) : ""}${line}`,

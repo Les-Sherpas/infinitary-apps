@@ -12,11 +12,13 @@ import {
   type WorkShapeAsk,
 } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
+import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { shortTaskTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { keepAppToolMentions, seatTool, seatWords } from "../axi/appToolWords";
 import type { MessageFile } from "../overflow";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
 import { programShape } from "../program/programRunner";
+import { START_DIRECTION_UNSET } from "../prompts/startDirection";
 import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
@@ -121,13 +123,11 @@ export type TaskIntakeHost = {
     },
   ): Promise<void>;
   /**
-   * Hold a project change whose spawn left its merging unset for the first
-   * mate's go, as the ready sweep's first start waits for it
-   * (`spawnHeldForGo`), while the merge decision use is on and a direction
-   * heard from the captain could still set it
-   * (`CaptainOverrides.startDirectionServed`). True when it now waits.
+   * Whether a standing direction could set new work's merging as it starts
+   * in this project: the merge decision use is on and a direction heard from
+   * the captain is served to its crew (`CaptainOverrides.startDirectionServed`).
    */
-  holdSpawnForGo(record: TaskRecord): boolean;
+  directionCanSetMerging(repoId: string): boolean;
   /** A started task the first mate's answer did not wait for; a failure wakes it. */
   startTaskBehind(
     taskId: string,
@@ -281,14 +281,20 @@ export class TaskIntake {
      * reads it (docs/automation.md, "A rule's notes").
      */
     origin?: SavedOrigin;
+    /**
+     * What the first mate's spawn said of its merging beside autonomy_ask:
+     * `project` when it left merging to the project on purpose, `unsaid`
+     * when it said nothing, which a project change started now is refused
+     * for while a heard direction could set it (`directionCanSetMerging`).
+     * The app's own starts pass none.
+     */
+    merging?: "project" | "unsaid";
   }): Promise<{
     taskId: string;
     /** `starting` for a start behind the answer (INF-3060), or `queued` for a wait. */
     crewmate: string;
     /** Settles once a start behind the answer has started, waited or failed. */
     started?: Promise<void>;
-    /** The start waits for the first mate's go on the `ready-start` wake (`spawnHeldForGo`). */
-    awaitsGo?: true;
     /** A review ask's assigned version (INF-3141). */
     review?: ReviewAssigned;
   }> {
@@ -499,6 +505,20 @@ export class TaskIntake {
       return { taskId, crewmate: "queued" };
     }
 
+    // A standing direction sets merging only as work starts (docs/delivery-
+    // rigor.md, "Merging set at start from a direction"), and this work starts
+    // in this call: while one heard from the captain could set it, a change
+    // whose spawn said nothing of its merging is refused before a row exists.
+    if (
+      input.merging === "unsaid" &&
+      boundRepoId !== null &&
+      effectiveTaskPolicies(
+        { kind: "work", status: "open", shape },
+        this.options.tasks.repoOf(boundRepoId),
+      )?.autonomy.source === "project" &&
+      this.host.directionCanSetMerging(boundRepoId)
+    )
+      throw new Error(START_DIRECTION_UNSET);
     // The first mate's spawn is recorded now and starts behind its answer
     // (INF-3060): classification, placement, routing and the working copy
     // can take minutes on another computer, and the captain's reply waited
@@ -509,23 +529,6 @@ export class TaskIntake {
       this.options.tasks.capture.saveOrigin(taskId, input.origin, crewStarted.internal_step);
     if (escalation) await this.applyEscalation(escalation, taskId);
     this.announcePlanSkip(shape);
-    // Merging from a standing direction can be set only before a task starts
-    // (docs/delivery-rigor.md, "Merging set at start from a direction"), so
-    // a spawn that left it to the project is no go of its own where such a
-    // direction could set it: the start waits for the first mate's go on the
-    // ready-start wake, which applies the directions first, as a queued
-    // task's first start does (INF-16583).
-    const filed = this.options.tasks.get(taskId);
-    const mergingUnset =
-      shape.autonomy_ask === undefined &&
-      boundRepoId !== null &&
-      !placement.personal &&
-      !placement.folder &&
-      shape.deliverable === "change";
-    if (filed && mergingUnset && this.host.holdSpawnForGo(filed)) {
-      this.host.broadcastCrewCounts();
-      return { taskId, crewmate: "starting", started: Promise.resolve(), awaitsGo: true };
-    }
     const started = this.host.startBehind(taskId, {
       requested: { by: "firstmate", spawned: true },
       message: { attachments: input.attachments ?? [], files: input.messageFiles ?? [] },

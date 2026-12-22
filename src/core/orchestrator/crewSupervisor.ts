@@ -73,7 +73,6 @@ import {
 } from "./planStarts";
 import { publicationRepo } from "./publicationRepo";
 import { removePurgedFolders } from "./purgedFolders";
-import { spawnHeldForGo } from "./readyGo";
 import { ReportIntake } from "./reportIntake";
 import { RepositoryMoves } from "./repositoryMoves";
 import { RestartWatch } from "./restartWatch";
@@ -812,10 +811,9 @@ export class CrewSupervisor {
       openReviewOf: (builderId) => this.reviewReads.openReviewOf(builderId),
       startTask: (spec) => this.starts.startTask(spec),
       startBehind: (taskId, options) => this.starts.startBehind(taskId, options),
-      holdSpawnForGo: (record) =>
+      directionCanSetMerging: (repoId) =>
         this.mergeDirections?.enabled() === true &&
-        this.overrides.startDirectionServed({ taskId: record.id, repoId: record.repoId ?? "" }) &&
-        spawnHeldForGo(core, record),
+        this.overrides.startDirectionServed({ taskId: "", repoId }),
       startTaskBehind: (taskId, title, start, named) =>
         this.starts.startTaskBehind(taskId, title, start, named),
       announceReach: (taskId) => this.steer.announceReach(taskId),

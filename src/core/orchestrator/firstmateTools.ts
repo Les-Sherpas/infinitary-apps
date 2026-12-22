@@ -255,7 +255,7 @@ export function buildFirstmateTools(
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
-    commission: async ({ direction, directionItem, ...given }) => {
+    commission: async ({ direction, directionItem, leaveMergingToProject, ...given }) => {
       let input = given;
       if (
         input.shape?.autonomy_ask === true &&
@@ -294,6 +294,7 @@ export function buildFirstmateTools(
       const origin = host.asks.startOrigin();
       const handle = await supervisor.intake.commission({
         ...input,
+        merging: leaveMergingToProject ? "project" : "unsaid",
         ...(origin ? { origin } : {}),
         messageFiles: host.asks.current()?.messageFiles ?? [],
         ...(attachments.length > 0 ? { attachments } : {}),

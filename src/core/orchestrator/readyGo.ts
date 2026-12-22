@@ -46,17 +46,6 @@ export function heldForGo(
 }
 
 /**
- * The first mate's spawn of a change whose merging it left to the project,
- * where a standing direction could still set it (`TaskIntake.commission`),
- * is no go of its own: like the ready sweep's first start, it waits for the
- * first mate's go on the `ready-start` wake, which applies the directions
- * while merging can still be set from one. True when it now waits.
- */
-export function spawnHeldForGo(core: CrewCore, record: TaskRecord): boolean {
-  return awaitsGo(core, record) && core.hostOps.askFirstmateForGo(record);
-}
-
-/**
  * A requested first start that ends short of its claim - waiting for its
  * computer, a sign-in, setup or an update, or failed - keeps its asker's
  * go, so the ready sweep that later takes it never asks the first mate

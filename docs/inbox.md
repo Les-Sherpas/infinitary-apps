@@ -463,7 +463,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   A drag to Queued that waits sends the same wake with `move: "queue"`: directions apply to the record, nothing is held, and the sweep starts the task later.
   That notification still shares the operational batching window.
 - **A queued task's first start is a wake (`ready-start`).**
-  The ready sweep's first start of a task nobody asked to start, or of a project change the first mate spawned without settling its merging while a heard direction could set it, shows it Starting and queues `ready-start` on the first mate's lane (`docs/task-graph.md`, "A queued task's go").
+  The ready sweep's first start of a task nobody asked to start shows it Starting and queues `ready-start` on the first mate's lane (`docs/task-graph.md`, "A queued task's go").
   It shares the batching window, so one sweep's starts reach the first mate as one turn.
   The first mate applies the bearing directions, then `start_now`, or holds the task on a direction that says when such work starts; the cases where it cannot answer start the task as it is, as for a captain's Start, and a turn that held it starts nothing.
   The inbox row is the saved copy: after a quit the launch's first start or shared tick shows the task Starting again from the row, which is redelivered (`HostOps.restoreSavedStarts`).

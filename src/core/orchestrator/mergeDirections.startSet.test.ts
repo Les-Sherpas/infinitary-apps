@@ -133,46 +133,59 @@ it("starts a crewmate merging by itself under the cited item, and tells it to as
 
 // INF-16583's finding: a held batch's repair the first mate spawned with no
 // merging of its own started at once, so d:d-9yi5fx item 1 could no longer
-// set it and the repair asked before merging. Such a spawn waits for the
-// first mate's go, as a queued task's first start does.
-it("holds a spawn that left merging unset for the first mate's go, where the direction's item sets it before the crewmate starts", async () => {
+// set it and the repair asked before merging. The captain chose that the
+// spawn carry every citation itself, "so that we can save a wake and a turn".
+it("refuses a change spawned with its merging unset while a heard direction is served, and starts the same call citing the direction for merging and care with no wake", async () => {
   const { h, repo, run } = await harbor();
-  const answer = await run("spawn_crewmate", {
+  const spawn = {
     title: "Repair the held batch",
     goal: "Fix the failing check that holds the batch.",
     repo_id: repo,
-  });
-  await tick();
-  const task = h.tasks.list().find((t) => t.title === "Repair the held batch");
-  if (!task) throw new Error("The spawn filed no task");
-  expect(answer).toContain(
-    "it shows Starting until you give it the go on the ready-start wake that follows",
+  };
+  expect(await run("spawn_crewmate", spawn)).toContain(
+    "Send the same call again with autonomy_ask true, direction and direction_item when one of them lets this work's kind merge on its own, or with leave_merging_to_project true when none does.",
   );
-  const wakes = new InboxStore(h.db)
-    .allFor(FIRSTMATE_RECIPIENT)
-    .filter((row) => row.ref === task.id)
-    .map((row) => (row.facts as { kind?: string } | undefined)?.kind);
-  expect(wakes).toEqual(["ready-start"]);
-  expect(h.tasks.get(task.id)?.status).toBe("open");
-  expect(h.crewSessions).toHaveLength(0);
+  expect(h.tasks.list().map((t) => t.title)).not.toContain(spawn.title);
 
   expect(
-    await run("update_task", {
-      task: task.id,
-      autonomy: "on",
+    await run("spawn_crewmate", {
+      ...spawn,
+      shape: { autonomy_ask: true, rigor_ask: "reviewed" },
       direction: "d:d-harbor-fixes",
       direction_item: "1",
     }),
-  ).toContain("Merging: Merges on its own (This task), from d:d-harbor-fixes item 1");
-  await run("update_task", { task: task.id, start_now: true });
+  ).toContain("it is starting now");
+  const task = h.tasks.list().find((t) => t.title === spawn.title);
+  if (!task) throw new Error("The spawn filed no task");
+  expect(h.tasks.policiesOf(task)?.autonomy).toEqual({
+    value: true,
+    source: "task",
+    direction: { id: "d-harbor-fixes", revision: 1, item: "1" },
+  });
+  expect(h.tasks.policiesOf(task)?.rigor).toMatchObject({ value: "reviewed", source: "task" });
   await vi.waitFor(() =>
     expect(h.crewSessions[0]?.prompts[0]?.text).toContain(
       "Your task merges by itself under the captain's standing direction d:d-harbor-fixes item 1, set as it started.",
     ),
   );
-  expect(h.tasks.policiesOf(h.tasks.get(task.id))?.autonomy).toEqual({
-    value: true,
-    source: "task",
-    direction: { id: "d-harbor-fixes", revision: 1, item: "1" },
-  });
+  const wakes = new InboxStore(h.db)
+    .allFor(FIRSTMATE_RECIPIENT)
+    .filter((row) => row.ref === task.id)
+    .map((row) => (row.facts as { kind?: string } | undefined)?.kind);
+  expect(wakes).not.toContain("ready-start");
+});
+
+it("starts a change whose spawn left its merging to the project on purpose, merging as its project sets", async () => {
+  const { h, repo, run } = await harbor();
+  expect(
+    await run("spawn_crewmate", {
+      title: "Rename the harbor log",
+      goal: "Rename the harbor log file.",
+      repo_id: repo,
+      leave_merging_to_project: true,
+    }),
+  ).toContain("it is starting now");
+  const task = h.tasks.list().find((t) => t.title === "Rename the harbor log");
+  expect(h.tasks.policiesOf(task)?.autonomy).toMatchObject({ source: "project" });
+  await vi.waitFor(() => expect(h.crewSessions).toHaveLength(1));
 });
