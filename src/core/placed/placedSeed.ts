@@ -1,5 +1,4 @@
-import { closeSync, existsSync, openSync, readSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { access, open, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
 import {
@@ -38,7 +37,14 @@ export async function seedProject(
   const what = repoId ? (options.projectName(repoId) ?? "the project") : `${HERE.this}'s workspace`;
   try {
     const repoDir = await options.homeRepo(repoId ?? null);
-    if (repoId && repoDir && !existsSync(repoDir))
+    if (
+      repoId &&
+      repoDir &&
+      !(await access(repoDir).then(
+        () => true,
+        () => false,
+      ))
+    )
       throw new Error(
         options.folderMissing?.(repoId, taskId) ?? `The project's folder ${repoDir} is missing.`,
       );
@@ -91,11 +97,11 @@ async function sendSeed(input: {
     const made = await bundleRef(repoDir, ref, asked.have ?? [], file);
     if (!made.bundle || made.sha !== order.sha) throw new Error(`${what} could not be bundled.`);
     const bytes = Buffer.alloc(PLACED_COPY_CHUNK_BYTES);
-    const fd = openSync(file, "r");
+    const handle = await open(file, "r");
     try {
       let offset = 0;
       while (offset < made.bundle.size) {
-        const read = readSync(fd, bytes, 0, bytes.length, offset);
+        const { bytesRead: read } = await handle.read(bytes, 0, bytes.length, offset);
         if (read === 0) throw new Error("The bundle changed while it was being sent.");
         const sent = await ask({
           ...order,
@@ -110,7 +116,7 @@ async function sendSeed(input: {
         if (sent.outcome === "ready") return;
       }
     } finally {
-      closeSync(fd);
+      await handle.close();
     }
     throw new Error(`${what} did not arrive whole.`);
   } finally {
