@@ -180,8 +180,8 @@
         "message": "<QuotaMicroMeter> pace must be one of 'ahead' | 'on_pace' | 'behind' | 'unknown'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|label|style|key|ref|className|style|children)$/]",
-        "message": "<StatusDot> doesn't accept that prop. Declared props: tone, label, style."
+        "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|label|nativeTitle|focusable|style|key|ref|className|style|children)$/]",
+        "message": "<StatusDot> doesn't accept that prop. Declared props: tone, label, nativeTitle, focusable, style."
       },
       {
         "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ok|ring|warn|danger|idle|busy|captain)$/]",
