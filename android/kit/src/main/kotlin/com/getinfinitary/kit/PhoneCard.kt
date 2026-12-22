@@ -272,8 +272,8 @@ class PhoneCard private constructor(val value: JsonObject) {
             text.length <= PhoneLimits.reply && (text.isNotBlank() || carriesMore)
 
         /**
-         * A plan card's Critique (#426): its press starts a critique and leaves the card up for its choice, so it is
-         * never the card's answer and the card stays on the stage (`PhoneSession.pressInPlace`), as the Mac keeps it.
+         * A plan card's Critique (#426): its press starts a critique and sends the card off the stage until the
+         * critique is in, as the Mac does, so it is never a throw's answer and Decide automatically never presses it.
          */
         fun isCritique(action: JsonElement): Boolean = action["critique"].flag
     }

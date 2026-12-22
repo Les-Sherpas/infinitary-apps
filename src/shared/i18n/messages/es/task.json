@@ -189,6 +189,8 @@
   "taskPostureChangesRequested": "{who} pidió cambios",
   "taskPostureChangesRequestedUnnamed": "Cambios solicitados",
   "taskPostureCrashHeld": "La app se cerró de forma inesperada dos veces durante su turno",
+  "taskPostureCritique": "Crítica en curso con {model}",
+  "taskPostureCritiqueStarting": "Crítica empezando",
   "taskPostureMaintainers": "Esperando a los mantenedores",
   "taskPosturePutOffDate": "Pospuesto hasta una hora fijada",
   "taskPosturePutOffEvent": "Pospuesto hasta un evento de {source}",

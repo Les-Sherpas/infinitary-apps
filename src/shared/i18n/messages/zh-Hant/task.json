@@ -155,6 +155,8 @@
   "taskPostureChangesRequested": "{who} 要求修改",
   "taskPostureChangesRequestedUnnamed": "已要求修改",
   "taskPostureCrashHeld": "應用程式在它的回合中意外停止了兩次",
+  "taskPostureCritique": "評審正在 {model} 上進行",
+  "taskPostureCritiqueStarting": "評審正在開始",
   "taskPostureMaintainers": "正在等待維護者",
   "taskPosturePutOffDate": "已延後到設定的時間",
   "taskPosturePutOffEvent": "已延後到 {source} 傳來事件",

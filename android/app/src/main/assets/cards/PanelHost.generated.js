@@ -40789,6 +40789,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Critique: running on ${model}.`;
   }
+  function cardPlanCritiqueStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "de":
+        return `Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.`;
+      case "es":
+        return `Crítica iniciada. Esta tarjeta vuelve cuando llegue la crítica.`;
+      case "fr":
+        return `Critique lancée. Cette carte revient quand la critique est là.`;
+      case "ja":
+        return `批評を開始しました。批評が届くとこのカードが戻ります。`;
+      case "ko":
+        return `비평을 시작했습니다. 비평이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.`;
+      case "pt-BR":
+        return `Crítica iniciada. Este cartão volta quando a crítica chegar.`;
+      case "ru":
+        return `Критика запущена. Эта карточка вернётся, когда критика будет готова.`;
+      case "vi":
+        return `Đã bắt đầu phản biện. Thẻ này quay lại khi có kết quả phản biện.`;
+      case "zh-Hans":
+        return `评审已开始。评审结果出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `評審已開始。評審結果出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţéð. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé çŕîţîǫûé îš îñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique started. This card comes back when the critique is in.‬`;
+    }
+    return `Critique started. This card comes back when the critique is in.`;
+  }
+  function cardPlanCritiqueStartedWords(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ الانتقاد، مع كلماتك: ${words2}. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "de":
+        return `Kritik gestartet, mit deinen Worten: ${words2}. Diese Karte kommt zurück, sobald die Kritik da ist.`;
+      case "es":
+        return `Crítica iniciada, con tus palabras: ${words2}. Esta tarjeta vuelve cuando llegue la crítica.`;
+      case "fr":
+        return `Critique lancée, avec vos mots : ${words2}. Cette carte revient quand la critique est là.`;
+      case "ja":
+        return `批評を開始しました（あなたの言葉：${words2}）。批評が届くとこのカードが戻ります。`;
+      case "ko":
+        return `비평을 시작했습니다. 함께 보낸 말: ${words2}. 비평이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Krytyka uruchomiona, z twoimi słowami: ${words2}. Ta karta wróci, gdy krytyka będzie gotowa.`;
+      case "pt-BR":
+        return `Crítica iniciada, com suas palavras: ${words2}. Este cartão volta quando a crítica chegar.`;
+      case "ru":
+        return `Критика запущена, с вашими словами: ${words2}. Эта карточка вернётся, когда критика будет готова.`;
+      case "vi":
+        return `Đã bắt đầu phản biện, kèm lời của bạn: ${words2}. Thẻ này quay lại khi có kết quả phản biện.`;
+      case "zh-Hans":
+        return `评审已开始，附上你的话：${words2}。评审结果出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `評審已開始，附上你的話：${words2}。評審結果出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţéð, ŵîţĥ ýöûŕ ŵöŕðš: ${words2}. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé çŕîţîǫûé îš îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique started, with your words: ‬${words2}‮. This card comes back when the critique is in.‬`;
+    }
+    return `Critique started, with your words: ${words2}. This card comes back when the critique is in.`;
+  }
   function cardPlanCritiqueStarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -273351,6 +273418,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app stopped unexpectedly twice during its turn`;
   }
+  function taskPostureCritique(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقاد يجري على ${model}`;
+      case "de":
+        return `Kritik läuft auf ${model}`;
+      case "es":
+        return `Crítica en curso con ${model}`;
+      case "fr":
+        return `Critique en cours sur ${model}`;
+      case "ja":
+        return `${model}で批評を実行中`;
+      case "ko":
+        return `${model}에서 비평 진행 중`;
+      case "pl":
+        return `Krytyka trwa, model ${model}`;
+      case "pt-BR":
+        return `Crítica em andamento no ${model}`;
+      case "ru":
+        return `Критика идёт на ${model}`;
+      case "vi":
+        return `Phản biện đang chạy trên ${model}`;
+      case "zh-Hans":
+        return `评审正在 ${model} 上进行`;
+      case "zh-Hant":
+        return `評審正在 ${model} 上進行`;
+      case "en-XA":
+        return `[Çŕîţîǫûé ŕûññîñĝ öñ ${model} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique running on ‬${model}`;
+    }
+    return `Critique running on ${model}`;
+  }
+  function taskPostureCritiqueStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقاد يبدأ`;
+      case "de":
+        return `Kritik startet`;
+      case "es":
+        return `Crítica empezando`;
+      case "fr":
+        return `Critique en démarrage`;
+      case "ja":
+        return `批評を開始中`;
+      case "ko":
+        return `비평 시작하는 중`;
+      case "pl":
+        return `Krytyka: uruchamianie`;
+      case "pt-BR":
+        return `Crítica começando`;
+      case "ru":
+        return `Критика запускается`;
+      case "vi":
+        return `Phản biện đang bắt đầu`;
+      case "zh-Hans":
+        return `评审正在开始`;
+      case "zh-Hant":
+        return `評審正在開始`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique starting‬`;
+    }
+    return `Critique starting`;
+  }
   function taskPostureMaintainers() {
     switch (currentLanguage()) {
       case "ar":
@@ -291885,6 +292019,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPlanCritiqueFailed,
     cardPlanCritiqueNoModel,
     cardPlanCritiqueRunning,
+    cardPlanCritiqueStarted,
+    cardPlanCritiqueStartedWords,
     cardPlanCritiqueStarting,
     cardPlanCritiqueStopped,
     cardQuickAnswer,
@@ -297965,6 +298101,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskPostureChangesRequested,
     taskPostureChangesRequestedUnnamed,
     taskPostureCrashHeld,
+    taskPostureCritique,
+    taskPostureCritiqueStarting,
     taskPostureMaintainers,
     taskPosturePutOffDate,
     taskPosturePutOffEvent,
@@ -299284,6 +299422,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPlanCritiqueFailed": [],
     "cardPlanCritiqueNoModel": [],
     "cardPlanCritiqueRunning": ["model"],
+    "cardPlanCritiqueStarted": [],
+    "cardPlanCritiqueStartedWords": ["words"],
     "cardPlanCritiqueStarting": [],
     "cardPlanCritiqueStopped": [],
     "cardQuickAnswer": [],
@@ -305364,6 +305504,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskPostureChangesRequested": ["who"],
     "taskPostureChangesRequestedUnnamed": [],
     "taskPostureCrashHeld": [],
+    "taskPostureCritique": ["model"],
+    "taskPostureCritiqueStarting": [],
     "taskPostureMaintainers": [],
     "taskPosturePutOffDate": [],
     "taskPosturePutOffEvent": ["source"],
@@ -321347,6 +321489,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Older views ignore it and read no continuing work.
      */
     crashHeld: literal(true).optional(),
+    /**
+     * A plan's critique runs while its card waits off the stack for it
+     * (docs/delivery-rigor.md, "Critiquing a plan"), with the model it runs
+     * on once known. Beside the job posture, so older views read background work.
+     */
+    critique: object({ model: string().min(1).optional() }).optional(),
     /** Pending batch status on the offered version; older views keep their checks look. */
     batch: _enum(["waiting", "in-batch", "paused"]).optional(),
     /**
@@ -321378,6 +321526,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     stuck: "Stuck at its provider"
   };
   function workPostureLabel(posture) {
+    if (posture.critique)
+      return posture.critique.model ? taskPostureCritique({ model: posture.critique.model }) : taskPostureCritiqueStarting();
     if (posture.maintainers) return taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return taskPosturePutOffEvent({ source: posture.outside });

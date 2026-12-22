@@ -6,7 +6,7 @@ import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { regionShot } from "./pictures";
+import { heroShot, regionShot, windowShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import {
@@ -27,6 +27,11 @@ import { pressWindowKey } from "./windowKeys";
  * approves nothing and starts a critic, whose typed verdict reaches the
  * planner once; the planner revises the same card, and its Critique line
  * says the critique read an earlier version and offers Critique again.
+ * INF-16580's part critique-sends-card-away, the captain's words: "dismiss
+ * the plan card and let it come back when critique is done" - the press
+ * takes the card off the stack at once, its thread says the critique
+ * started with the words sent, and the card comes back revised, its
+ * Critique line last in the body behind a state dot.
  *
  * Real: the app, the card, its footer and keys, the press, the critique's
  * start, routing and record, the verdict's intake and the planner's wake.
@@ -34,13 +39,14 @@ import { pressWindowKey } from "./windowKeys";
  * prove the host's side only; how a real critic reads a plan is scored by
  * the eval under `tests/plan-critique-eval/`.
  *
- * Pictures land in SHOT_DIR when it is set.
+ * Pictures land in SHOT_DIR when it is set, and the release note's hero
+ * pair in HERO_DIR.
  */
 
 const SHOTS = process.env.SHOT_DIR;
 const PRESS_WORDS = "Look hard at the docs part";
 
-test("Critique on a ready plan card starts a critique, closes nothing, and the planner revises the same card", async () => {
+test("Critique on a ready plan card sends it away, starts a critique, closes nothing, and the card comes back revised", async () => {
   const userDataDir = scratchDir("infinitary-plan-critique-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
@@ -87,24 +93,51 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
     }, "meterlab first paint");
     expect(taskId).toBeTruthy();
 
-    // ⌘2 presses Critique, with the words in the card's reply field; the card stays up.
+    // ⌘2 presses Critique, with the words in the card's reply field; the card leaves the stack at once.
     await cardReply(page).field.fill(PRESS_WORDS);
     await pressWindowKey(app, "2", ["meta"]);
-    await expect(card).toBeVisible();
-    await expect(cardReply(page).field).toHaveValue("");
+    await expect(card).toHaveCount(0);
+    if (SHOTS) {
+      // The leaving drawing is a stage entry too; the picture waits until it is gone.
+      await expect(page.locator("[data-card-layer] [data-stage-entry]")).toHaveCount(0);
+      await windowShot(page, `${SHOTS}/after-plan-card-pressed.png`);
+    }
 
-    // The critic's verdict reaches the planner once, and the planner revises the same card.
+    // The critic's verdict reaches the planner once, the planner revises the same card, and it comes back.
+    await expect(card).toBeVisible({ timeout: 60_000 });
     await expect(
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_FOLD),
     ).toBeVisible({ timeout: 60_000 });
+    // The Critique line is the body's last part, just above the reply field and buttons, behind its dot.
     const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
     await expect(line).toContainText(
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );
+    expect(
+      await line.evaluate((el) => {
+        const all = [...el.ownerDocument.body.querySelectorAll<HTMLElement>("*")];
+        return all
+          .slice(all.indexOf(el as HTMLElement) + 1)
+          .filter((node) => !el.contains(node) && node.getClientRects().length > 0)
+          .map((node) => node.tagName);
+      }),
+    ).toEqual([]);
+    // A critique that read an earlier version draws its dot idle.
+    await expect(line).toHaveAttribute("data-state", "idle");
     await expect(
       shownEntry(page).getByRole("button", { name: m.cardPlanCritiqueAgain() }),
     ).toBeVisible();
-    if (SHOTS) await regionShot(card, `${SHOTS}/after-plan-card-revised.png`);
+    // The press wrote its line in the card's thread, with the words sent with it.
+    await expect(
+      shownEntry(page).getByText(m.cardPlanCritiqueStartedWords({ words: PRESS_WORDS })),
+    ).toBeVisible();
+    if (SHOTS) await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-revised.png`);
+    if (process.env.HERO_DIR)
+      await heroShot(app, page, {
+        region: shownEntry(page),
+        name: "plan-critique-sends-card-away",
+        dir: process.env.HERO_DIR,
+      });
 
     const detail = await page.evaluate(
       (id) => window.infinitary.tasks.detail(id),

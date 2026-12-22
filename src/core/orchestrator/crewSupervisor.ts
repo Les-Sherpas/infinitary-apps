@@ -65,6 +65,7 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
+import { critiqueHolds } from "./planCritiques";
 import {
   checkPlanDeclaration,
   type PlanStartHost,
@@ -447,6 +448,13 @@ export class CrewSupervisor {
       readAfterTurn: (taskId) => {
         if (this.holdReadable) this.watch.readAfterTurn(taskId);
       },
+      critiqueHold: (card, closeOut) =>
+        critiqueHolds(
+          card.taskId ? options.tasks.get(card.taskId) : undefined,
+          card,
+          closeOut,
+          this.now(),
+        ),
       mergedLine: (card) => this.storyNotes.mergedLineOf(card),
       otherChangeOpen: (taskId) => this.storyNotes.otherChangeOpen(taskId),
       followupNotice: (taskId) => this.settleFacts.followupNotice(taskId),

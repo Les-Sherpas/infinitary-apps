@@ -107,6 +107,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         /// who it waits on, absent when the host names no one.
         public let review: Review?
         public struct Review: Decodable, Sendable { public let state: String; public let who: String? }
+        /// A plan's critique runs while its card waits off the stack for it (the Mac's `critique`), with its model once known.
+        public let critique: Critique?
+        public struct Critique: Decodable, Sendable { public let model: String? }
     }
     /// Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows send null.
     public let goal: String?

@@ -494,6 +494,8 @@
   "cardPlanCritiqueFailed": "Critique: not run, because the app could not start it.",
   "cardPlanCritiqueNoModel": "Critique: not run, because no model can take it now.",
   "cardPlanCritiqueRunning": "Critique: running on {model}.",
+  "cardPlanCritiqueStarted": "Critique started. This card comes back when the critique is in.",
+  "cardPlanCritiqueStartedWords": "Critique started, with your words: {words}. This card comes back when the critique is in.",
   "cardPlanCritiqueStarting": "Critique: starting.",
   "cardPlanCritiqueStopped": "Critique: not run, because it stopped before it reported.",
   "cardQuickAnswer": "Quick answer",

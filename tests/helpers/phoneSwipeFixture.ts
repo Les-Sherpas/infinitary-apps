@@ -284,8 +284,8 @@ const planner = {
 
 /**
  * A planning task's ready plan card, which the computer gives Critique just before Approve and build (#426, "Critique
- * on plan cards"), raised through the same steps a planner's emit takes, with a card behind it: a tap that took the
- * plan off the deck would bring that card up, while the Mac's redraw of the Critique line alone cannot.
+ * on plan cards"), raised through the same steps a planner's emit takes, with a card behind it, which comes up when a
+ * Critique tap takes the plan off the deck until its critique ends (INF-16580).
  */
 export async function seedSwipePlanFixture(core: Core): Promise<Record<string, string>> {
   await clearPhoneCards(core);

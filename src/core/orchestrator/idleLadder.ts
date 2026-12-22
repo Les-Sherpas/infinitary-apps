@@ -46,6 +46,7 @@ import { stoppedKeptMerge } from "./keptMergeStop";
 import { keptMergeRestsNow } from "./mergeAuthorization";
 import { NextMove } from "./nextMove";
 import { recoveredWake, stillDownOnce, stillDownWake } from "./outageWakes";
+import { critiqueHolds } from "./planCritiques";
 import { crewRefusedKeyOfCard } from "./refusedAccounts";
 import { type IdleRule, type IdleTurn, idleTurn, reworking, type Witnesses } from "./reportSort";
 import { wakeBuiltOn } from "./reportWakes";
@@ -274,6 +275,14 @@ export type IdleLadderHost = Pick<
   putOffsOnTasks?: () => (KeptPutOff & { task: string })[];
 };
 
+/** Its plan card waits off the stack for its critique (`critiqueHolds`). */
+function critiqueAway(record: TaskRecord, now: number): boolean {
+  const run = record.delivery?.planCritique?.run;
+  return (
+    run !== undefined && critiqueHolds(record, { id: run.cardId, taskId: record.id }, false, now)
+  );
+}
+
 export class IdleLadder {
   private readonly dependencyFact = Symbol("idle dependency waits");
   private readonly liveWaitFact = Symbol("idle live dependency waits");
@@ -346,7 +355,8 @@ export class IdleLadder {
       finishedCardUp,
       // With no card of its own up, only the Firstmate's close is left
       // (INF-1428): never a nudge for a crewmate with nothing left to do.
-      finishedNoCard: finished && !finishedCardUp,
+      // A plan card away for its critique is still up: it comes back by itself.
+      finishedNoCard: finished && !finishedCardUp && !(record && critiqueAway(record, now)),
       browserWithCaptain,
       askedFirstmate: record ? this.unansweredAsk(record) !== undefined : false,
       captainGateOwed: decision !== null && !screen.decision && !captainWait && !answerReady,

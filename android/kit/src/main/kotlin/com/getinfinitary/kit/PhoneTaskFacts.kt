@@ -109,6 +109,9 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
          * in the order the Mac's `workPostureLabel` (src/shared/workPosture.ts) reads them.
          */
         internal fun restWords(posture: PhoneTask.WorkPosture): String? {
+            posture.critique?.let { critique ->
+                return critique.model?.let { PhoneMessages.taskPostureCritique(model = it) } ?: PhoneMessages.taskPostureCritiqueStarting()
+            }
             if (posture.maintainers == true) return PhoneMessages.taskPostureMaintainers()
             if (posture.putOff == "event" && posture.outside != null) return PhoneMessages.taskPosturePutOffEvent(source = posture.outside)
             if (posture.putOff == "date") return PhoneMessages.taskPosturePutOffDate()

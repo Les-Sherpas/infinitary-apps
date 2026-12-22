@@ -3200,7 +3200,13 @@
         {
           "from": "held",
           "to": "shown",
-          "why": "its author's turn closes out or is already over, or its new version's checks end",
+          "why": "its author's turn closes out or is already over, its new version's checks end, or its plan's critique is in",
+          "by": "orchestrator"
+        },
+        {
+          "from": "shown",
+          "to": "held",
+          "why": "the captain presses Critique on its plan",
           "by": "orchestrator"
         },
         {

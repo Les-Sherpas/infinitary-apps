@@ -495,6 +495,12 @@ export type PlanCritiqueRun = {
   why?: string;
   /** The words the captain sent with the press. */
   words?: string;
+  /**
+   * When the press sent the card off the stack: the card waits off it for
+   * this critique until its planner's close-out after the verdict, at once
+   * once it did not run, and no longer than `JOB_BOUND_MS` from here.
+   */
+  awayAt?: number;
   at: number;
   /** When the findings went to the planner, so they go once. */
   toldAt?: number;
