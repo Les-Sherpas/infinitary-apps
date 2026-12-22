@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "Infinitary 専用にサインイン済み";
 "settingsSubscriptionsClaudeSignIn" = "%1$@ の Claude のサインイン";
 "settingsSubscriptionsClaudeTerminalLogin" = "ターミナルの Claude サインイン";
+"settingsSubscriptionsComputerMarked" = "%1$@：%2$@";
+"settingsSubscriptionsComputers" = "コンピューター";
 "settingsSubscriptionsConnecting" = "接続中...";
 "settingsSubscriptionsCreditsClaudeAvailable" = "追加使用量オン";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "追加使用量オン · 月間上限の%1$@%%を使用";

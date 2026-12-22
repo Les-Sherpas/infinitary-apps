@@ -2594,6 +2594,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "logowanie tylko dla Infinitary",
   "settingsSubscriptionsClaudeSignIn": "Logowanie do Claude: {here}",
   "settingsSubscriptionsClaudeTerminalLogin": "logowanie Claude, którego używa twój terminal",
+  "settingsSubscriptionsComputerMarked": "{computer}: {why}",
+  "settingsSubscriptionsComputers": "Komputery",
   "settingsSubscriptionsConnecting": "Łączenie...",
   "settingsSubscriptionsCreditsClaudeAvailable": "Dodatkowe użycie włączone",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "Dodatkowe użycie włączone · wykorzystano {percent}% twojego limitu miesięcznego",

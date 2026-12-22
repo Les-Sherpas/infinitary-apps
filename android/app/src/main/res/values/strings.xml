@@ -8095,6 +8095,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">signed in for Infinitary only</string>
     <string name="settingsSubscriptionsClaudeSignIn">Claude sign-in on %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">the Claude sign-in your terminal uses</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Computers</string>
     <string name="settingsSubscriptionsConnecting">Connecting...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Extra usage on</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Extra usage on · %1$s%% of your monthly limit used</string>

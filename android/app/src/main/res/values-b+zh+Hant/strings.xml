@@ -7836,6 +7836,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">僅為 Infinitary 登入</string>
     <string name="settingsSubscriptionsClaudeSignIn">%1$s 上的 Claude 登入</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">你終端機裡的 Claude 登入</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s：%2$s</string>
+    <string name="settingsSubscriptionsComputers">電腦</string>
     <string name="settingsSubscriptionsConnecting">連結中...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">額外用量已開啟</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">額外用量已開啟 · 已用每月上限的 %1$s%%</string>

@@ -6465,6 +6465,8 @@
   {"said":{"m":"settingsSubscriptionsClaudeOwnLogin"},"words":"signed in for Infinitary only"},
   {"said":{"m":"settingsSubscriptionsClaudeSignIn","a":{"here":"‹here›"}},"words":"Claude sign-in on ‹here›"},
   {"said":{"m":"settingsSubscriptionsClaudeTerminalLogin"},"words":"the Claude sign-in your terminal uses"},
+  {"said":{"m":"settingsSubscriptionsComputerMarked","a":{"computer":"‹computer›","why":"‹why›"}},"words":"‹computer›: ‹why›"},
+  {"said":{"m":"settingsSubscriptionsComputers"},"words":"Computers"},
   {"said":{"m":"settingsSubscriptionsConnecting"},"words":"Connecting..."},
   {"said":{"m":"settingsSubscriptionsCreditsClaudeAvailable"},"words":"Extra usage on"},
   {"said":{"m":"settingsSubscriptionsCreditsClaudeAvailableUsed","a":{"percent":"‹percent›"}},"words":"Extra usage on · ‹percent›% of your monthly limit used"},

@@ -2438,6 +2438,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "Infinitary 専用にサインイン済み",
   "settingsSubscriptionsClaudeSignIn": "{here} の Claude のサインイン",
   "settingsSubscriptionsClaudeTerminalLogin": "ターミナルの Claude サインイン",
+  "settingsSubscriptionsComputerMarked": "{computer}：{why}",
+  "settingsSubscriptionsComputers": "コンピューター",
   "settingsSubscriptionsConnecting": "接続中...",
   "settingsSubscriptionsCreditsClaudeAvailable": "追加使用量オン",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "追加使用量オン · 月間上限の{percent}%を使用",

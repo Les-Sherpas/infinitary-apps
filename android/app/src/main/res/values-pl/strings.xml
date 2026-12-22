@@ -8613,6 +8613,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">logowanie tylko dla Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">Logowanie do Claude: %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">logowanie Claude, którego używa twój terminal</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Komputery</string>
     <string name="settingsSubscriptionsConnecting">Łączenie...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Dodatkowe użycie włączone</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Dodatkowe użycie włączone · wykorzystano %1$s%% twojego limitu miesięcznego</string>

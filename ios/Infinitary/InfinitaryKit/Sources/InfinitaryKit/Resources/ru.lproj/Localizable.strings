@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "вход только для Infinitary";
 "settingsSubscriptionsClaudeSignIn" = "вход в Claude: %1$@";
 "settingsSubscriptionsClaudeTerminalLogin" = "вход в Claude, которым пользуется ваш терминал";
+"settingsSubscriptionsComputerMarked" = "%1$@: %2$@";
+"settingsSubscriptionsComputers" = "Компьютеры";
 "settingsSubscriptionsConnecting" = "Подключение…";
 "settingsSubscriptionsCreditsClaudeAvailable" = "Дополнительное использование включено";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "Дополнительное использование включено · израсходовано %1$@ %% месячного лимита";

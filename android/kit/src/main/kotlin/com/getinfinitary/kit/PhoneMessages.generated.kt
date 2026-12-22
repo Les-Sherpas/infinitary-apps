@@ -7320,6 +7320,8 @@ object PhoneMessages {
     fun `settingsSubscriptionsClaudeOwnLogin`(): String = PhoneWords.format("settingsSubscriptionsClaudeOwnLogin", listOf())
     fun `settingsSubscriptionsClaudeSignIn`(`here`: String): String = PhoneWords.format("settingsSubscriptionsClaudeSignIn", listOf(`here`))
     fun `settingsSubscriptionsClaudeTerminalLogin`(): String = PhoneWords.format("settingsSubscriptionsClaudeTerminalLogin", listOf())
+    fun `settingsSubscriptionsComputerMarked`(`computer`: String, `why`: String): String = PhoneWords.format("settingsSubscriptionsComputerMarked", listOf(`computer`, `why`))
+    fun `settingsSubscriptionsComputers`(): String = PhoneWords.format("settingsSubscriptionsComputers", listOf())
     fun `settingsSubscriptionsConnecting`(): String = PhoneWords.format("settingsSubscriptionsConnecting", listOf())
     fun `settingsSubscriptionsCreditsClaudeAvailable`(): String = PhoneWords.format("settingsSubscriptionsCreditsClaudeAvailable", listOf())
     fun `settingsSubscriptionsCreditsClaudeAvailableUsed`(`percent`: String): String = PhoneWords.format("settingsSubscriptionsCreditsClaudeAvailableUsed", listOf(`percent`))

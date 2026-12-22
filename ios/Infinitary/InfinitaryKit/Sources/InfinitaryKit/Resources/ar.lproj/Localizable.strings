@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "مسجّل الدخول لـ Infinitary فقط";
 "settingsSubscriptionsClaudeSignIn" = "تسجيل الدخول إلى Claude على %1$@";
 "settingsSubscriptionsClaudeTerminalLogin" = "تسجيل دخول Claude في الطرفية لديك";
+"settingsSubscriptionsComputerMarked" = "%1$@: %2$@";
+"settingsSubscriptionsComputers" = "الحواسيب";
 "settingsSubscriptionsConnecting" = "جارٍ الاتصال...";
 "settingsSubscriptionsCreditsClaudeAvailable" = "الاستخدام الإضافي مفعّل";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "الاستخدام الإضافي مفعّل · استُخدم %1$@%% من حدّك الشهري";

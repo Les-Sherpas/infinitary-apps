@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "仅为 Infinitary 登录";
 "settingsSubscriptionsClaudeSignIn" = "%1$@ 上的 Claude 登录";
 "settingsSubscriptionsClaudeTerminalLogin" = "你终端里的 Claude 登录";
+"settingsSubscriptionsComputerMarked" = "%1$@：%2$@";
+"settingsSubscriptionsComputers" = "电脑";
 "settingsSubscriptionsConnecting" = "正在连接...";
 "settingsSubscriptionsCreditsClaudeAvailable" = "额外用量已开启";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "额外用量已开启 · 已用每月上限的 %1$@%%";

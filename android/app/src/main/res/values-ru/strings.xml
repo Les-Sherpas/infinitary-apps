@@ -8613,6 +8613,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">вход только для Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">вход в Claude: %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">вход в Claude, которым пользуется ваш терминал</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Компьютеры</string>
     <string name="settingsSubscriptionsConnecting">Подключение…</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Дополнительное использование включено</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Дополнительное использование включено · израсходовано %1$s %% месячного лимита</string>

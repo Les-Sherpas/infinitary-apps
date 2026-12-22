@@ -2438,6 +2438,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "僅為 Infinitary 登入",
   "settingsSubscriptionsClaudeSignIn": "{here} 上的 Claude 登入",
   "settingsSubscriptionsClaudeTerminalLogin": "你終端機裡的 Claude 登入",
+  "settingsSubscriptionsComputerMarked": "{computer}：{why}",
+  "settingsSubscriptionsComputers": "電腦",
   "settingsSubscriptionsConnecting": "連結中...",
   "settingsSubscriptionsCreditsClaudeAvailable": "額外用量已開啟",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "額外用量已開啟 · 已用每月上限的 {percent}%",

@@ -8095,6 +8095,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">nur für Infinitary angemeldet</string>
     <string name="settingsSubscriptionsClaudeSignIn">Claude-Anmeldung auf %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">die Claude-Anmeldung deines Terminals</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Computer</string>
     <string name="settingsSubscriptionsConnecting">Verbinden …</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Zusätzliche Nutzung an</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Zusätzliche Nutzung an · %1$s %% deines Monatslimits verbraucht</string>

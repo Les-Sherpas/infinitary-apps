@@ -7320,6 +7320,8 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsClaudeOwnLogin`() -> String { PhoneWords.format("settingsSubscriptionsClaudeOwnLogin", []) }
     public static func `settingsSubscriptionsClaudeSignIn`(`here`: String) -> String { PhoneWords.format("settingsSubscriptionsClaudeSignIn", [`here`]) }
     public static func `settingsSubscriptionsClaudeTerminalLogin`() -> String { PhoneWords.format("settingsSubscriptionsClaudeTerminalLogin", []) }
+    public static func `settingsSubscriptionsComputerMarked`(`computer`: String, `why`: String) -> String { PhoneWords.format("settingsSubscriptionsComputerMarked", [`computer`, `why`]) }
+    public static func `settingsSubscriptionsComputers`() -> String { PhoneWords.format("settingsSubscriptionsComputers", []) }
     public static func `settingsSubscriptionsConnecting`() -> String { PhoneWords.format("settingsSubscriptionsConnecting", []) }
     public static func `settingsSubscriptionsCreditsClaudeAvailable`() -> String { PhoneWords.format("settingsSubscriptionsCreditsClaudeAvailable", []) }
     public static func `settingsSubscriptionsCreditsClaudeAvailableUsed`(`percent`: String) -> String { PhoneWords.format("settingsSubscriptionsCreditsClaudeAvailableUsed", [`percent`]) }
@@ -15970,6 +15972,8 @@ extension PhoneWords {
         "settingsSubscriptionsClaudeOwnLogin": [],
         "settingsSubscriptionsClaudeSignIn": ["here"],
         "settingsSubscriptionsClaudeTerminalLogin": [],
+        "settingsSubscriptionsComputerMarked": ["computer", "why"],
+        "settingsSubscriptionsComputers": [],
         "settingsSubscriptionsConnecting": [],
         "settingsSubscriptionsCreditsClaudeAvailable": [],
         "settingsSubscriptionsCreditsClaudeAvailableUsed": ["percent"],

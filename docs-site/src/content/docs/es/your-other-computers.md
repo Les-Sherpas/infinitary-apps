@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "c918b32c4789e214"
+    "2c18959d14c9e39d"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -178,7 +178,7 @@ También puedes pedirle a tu primer oficial una computadora que solo acepte trab
 
 Cualquier computadora que agregues puede hacer el trabajo de un proyecto, sin ninguna ventana abierta ahí.
 Inicia sesión en sus propias suscripciones, y una tarea que se ejecuta ahí solo usa esas.
-Inicia su sesión en una suscripción en Configuración → **Inteligencia**, donde los inicios de sesión de cada computadora aparecen bajo su nombre.
+Inicia su sesión en una suscripción en Configuración → **Inteligencia**, donde los inicios de sesión de cada computadora están en una pestaña con su nombre.
 Luego dale un proyecto.
 
 En Configuración → **Proyectos**, abre un proyecto y define **Se ejecuta en**: **Automático**, **Esta computadora**, que es la computadora donde vive tu primer oficial, o una de **Tus computadoras**.

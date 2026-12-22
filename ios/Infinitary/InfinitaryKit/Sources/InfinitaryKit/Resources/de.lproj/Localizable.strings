@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "nur für Infinitary angemeldet";
 "settingsSubscriptionsClaudeSignIn" = "Claude-Anmeldung auf %1$@";
 "settingsSubscriptionsClaudeTerminalLogin" = "die Claude-Anmeldung deines Terminals";
+"settingsSubscriptionsComputerMarked" = "%1$@: %2$@";
+"settingsSubscriptionsComputers" = "Computer";
 "settingsSubscriptionsConnecting" = "Verbinden …";
 "settingsSubscriptionsCreditsClaudeAvailable" = "Zusätzliche Nutzung an";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "Zusätzliche Nutzung an · %1$@ %% deines Monatslimits verbraucht";

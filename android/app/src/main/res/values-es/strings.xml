@@ -8354,6 +8354,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">sesión iniciada solo para Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">inicio de sesión de Claude de %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">el inicio de sesión de Claude de tu terminal</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Computadoras</string>
     <string name="settingsSubscriptionsConnecting">Conectando...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Uso adicional activado</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Uso adicional activado · %1$s %% de tu límite mensual usado</string>

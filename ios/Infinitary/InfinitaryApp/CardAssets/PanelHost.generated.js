@@ -220769,6 +220769,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the Claude sign-in your terminal uses`;
   }
+  function settingsSubscriptionsComputerMarked(input2) {
+    const computer = input2.computer;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer}: ${why}`;
+      case "de":
+        return `${computer}: ${why}`;
+      case "es":
+        return `${computer}: ${why}`;
+      case "fr":
+        return `${computer} : ${why}`;
+      case "ja":
+        return `${computer}：${why}`;
+      case "ko":
+        return `${computer}: ${why}`;
+      case "pl":
+        return `${computer}: ${why}`;
+      case "pt-BR":
+        return `${computer}: ${why}`;
+      case "ru":
+        return `${computer}: ${why}`;
+      case "vi":
+        return `${computer}: ${why}`;
+      case "zh-Hans":
+        return `${computer}：${why}`;
+      case "zh-Hant":
+        return `${computer}：${why}`;
+      case "en-XA":
+        return `[${computer}: ${why} ~]`;
+      case "ar-XB":
+        return `${computer}‮: ‬${why}`;
+    }
+    return `${computer}: ${why}`;
+  }
+  function settingsSubscriptionsComputers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحواسيب`;
+      case "de":
+        return `Computer`;
+      case "es":
+        return `Computadoras`;
+      case "fr":
+        return `Ordinateurs`;
+      case "ja":
+        return `コンピューター`;
+      case "ko":
+        return `컴퓨터`;
+      case "pl":
+        return `Komputery`;
+      case "pt-BR":
+        return `Computadores`;
+      case "ru":
+        return `Компьютеры`;
+      case "vi":
+        return `Máy tính`;
+      case "zh-Hans":
+        return `电脑`;
+      case "zh-Hant":
+        return `電腦`;
+      case "en-XA":
+        return `[Çöɱþûţéŕš ~~~]`;
+      case "ar-XB":
+        return `‮Computers‬`;
+    }
+    return `Computers`;
+  }
   function settingsSubscriptionsConnecting() {
     switch (currentLanguage()) {
       case "ar":
@@ -273659,6 +273727,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsClaudeOwnLogin,
     settingsSubscriptionsClaudeSignIn,
     settingsSubscriptionsClaudeTerminalLogin,
+    settingsSubscriptionsComputerMarked,
+    settingsSubscriptionsComputers,
     settingsSubscriptionsConnecting,
     settingsSubscriptionsCreditsClaudeAvailable,
     settingsSubscriptionsCreditsClaudeAvailableUsed,
@@ -280910,6 +280980,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsClaudeOwnLogin": [],
     "settingsSubscriptionsClaudeSignIn": ["here"],
     "settingsSubscriptionsClaudeTerminalLogin": [],
+    "settingsSubscriptionsComputerMarked": ["computer", "why"],
+    "settingsSubscriptionsComputers": [],
     "settingsSubscriptionsConnecting": [],
     "settingsSubscriptionsCreditsClaudeAvailable": [],
     "settingsSubscriptionsCreditsClaudeAvailableUsed": ["percent"],

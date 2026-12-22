@@ -9131,6 +9131,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">مسجّل الدخول لـ Infinitary فقط</string>
     <string name="settingsSubscriptionsClaudeSignIn">تسجيل الدخول إلى Claude على %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">تسجيل دخول Claude في الطرفية لديك</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">الحواسيب</string>
     <string name="settingsSubscriptionsConnecting">جارٍ الاتصال...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">الاستخدام الإضافي مفعّل</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">الاستخدام الإضافي مفعّل · استُخدم %1$s%% من حدّك الشهري</string>

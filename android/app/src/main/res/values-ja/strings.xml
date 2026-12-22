@@ -7836,6 +7836,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">Infinitary 専用にサインイン済み</string>
     <string name="settingsSubscriptionsClaudeSignIn">%1$s の Claude のサインイン</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">ターミナルの Claude サインイン</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s：%2$s</string>
+    <string name="settingsSubscriptionsComputers">コンピューター</string>
     <string name="settingsSubscriptionsConnecting">接続中...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">追加使用量オン</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">追加使用量オン · 月間上限の%1$s%%を使用</string>

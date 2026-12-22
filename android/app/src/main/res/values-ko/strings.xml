@@ -7836,6 +7836,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">Infinitary 전용으로 로그인됨</string>
     <string name="settingsSubscriptionsClaudeSignIn">%1$s의 Claude 로그인</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">터미널의 Claude 로그인</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">컴퓨터</string>
     <string name="settingsSubscriptionsConnecting">연결 중...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">추가 사용량 켜짐</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">추가 사용량 켜짐 · 월 한도의 %1$s%% 사용</string>

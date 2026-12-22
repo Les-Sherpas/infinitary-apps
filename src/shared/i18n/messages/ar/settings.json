@@ -2698,6 +2698,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "مسجّل الدخول لـ Infinitary فقط",
   "settingsSubscriptionsClaudeSignIn": "تسجيل الدخول إلى Claude على {here}",
   "settingsSubscriptionsClaudeTerminalLogin": "تسجيل دخول Claude في الطرفية لديك",
+  "settingsSubscriptionsComputerMarked": "{computer}: {why}",
+  "settingsSubscriptionsComputers": "الحواسيب",
   "settingsSubscriptionsConnecting": "جارٍ الاتصال...",
   "settingsSubscriptionsCreditsClaudeAvailable": "الاستخدام الإضافي مفعّل",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "الاستخدام الإضافي مفعّل · استُخدم {percent}% من حدّك الشهري",

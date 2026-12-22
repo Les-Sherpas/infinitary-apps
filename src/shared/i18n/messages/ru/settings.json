@@ -2594,6 +2594,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "вход только для Infinitary",
   "settingsSubscriptionsClaudeSignIn": "вход в Claude: {here}",
   "settingsSubscriptionsClaudeTerminalLogin": "вход в Claude, которым пользуется ваш терминал",
+  "settingsSubscriptionsComputerMarked": "{computer}: {why}",
+  "settingsSubscriptionsComputers": "Компьютеры",
   "settingsSubscriptionsConnecting": "Подключение…",
   "settingsSubscriptionsCreditsClaudeAvailable": "Дополнительное использование включено",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "Дополнительное использование включено · израсходовано {percent} % месячного лимита",

@@ -7056,6 +7056,8 @@
 "settingsSubscriptionsClaudeOwnLogin" = "chỉ đăng nhập cho Infinitary";
 "settingsSubscriptionsClaudeSignIn" = "Đăng nhập Claude trên %1$@";
 "settingsSubscriptionsClaudeTerminalLogin" = "tài khoản đăng nhập Claude mà terminal của bạn dùng";
+"settingsSubscriptionsComputerMarked" = "%1$@: %2$@";
+"settingsSubscriptionsComputers" = "Máy tính";
 "settingsSubscriptionsConnecting" = "Đang kết nối...";
 "settingsSubscriptionsCreditsClaudeAvailable" = "Mức dùng thêm đang bật";
 "settingsSubscriptionsCreditsClaudeAvailableUsed" = "Mức dùng thêm đang bật · đã dùng %1$@%% giới hạn tháng của bạn";

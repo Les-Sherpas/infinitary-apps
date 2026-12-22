@@ -2432,6 +2432,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "Infinitary 전용으로 로그인됨",
   "settingsSubscriptionsClaudeSignIn": "{here}의 Claude 로그인",
   "settingsSubscriptionsClaudeTerminalLogin": "터미널의 Claude 로그인",
+  "settingsSubscriptionsComputerMarked": "{computer}: {why}",
+  "settingsSubscriptionsComputers": "컴퓨터",
   "settingsSubscriptionsConnecting": "연결 중...",
   "settingsSubscriptionsCreditsClaudeAvailable": "추가 사용량 켜짐",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "추가 사용량 켜짐 · 월 한도의 {percent}% 사용",

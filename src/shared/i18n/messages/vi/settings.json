@@ -2438,6 +2438,8 @@
   "settingsSubscriptionsClaudeOwnLogin": "chỉ đăng nhập cho Infinitary",
   "settingsSubscriptionsClaudeSignIn": "Đăng nhập Claude trên {here}",
   "settingsSubscriptionsClaudeTerminalLogin": "tài khoản đăng nhập Claude mà terminal của bạn dùng",
+  "settingsSubscriptionsComputerMarked": "{computer}: {why}",
+  "settingsSubscriptionsComputers": "Máy tính",
   "settingsSubscriptionsConnecting": "Đang kết nối...",
   "settingsSubscriptionsCreditsClaudeAvailable": "Mức dùng thêm đang bật",
   "settingsSubscriptionsCreditsClaudeAvailableUsed": "Mức dùng thêm đang bật · đã dùng {percent}% giới hạn tháng của bạn",

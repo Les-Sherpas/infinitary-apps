@@ -7836,6 +7836,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">chỉ đăng nhập cho Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">Đăng nhập Claude trên %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">tài khoản đăng nhập Claude mà terminal của bạn dùng</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Máy tính</string>
     <string name="settingsSubscriptionsConnecting">Đang kết nối...</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Mức dùng thêm đang bật</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Mức dùng thêm đang bật · đã dùng %1$s%% giới hạn tháng của bạn</string>

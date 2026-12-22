@@ -443,6 +443,38 @@ function withHold(view: RowView, account: AccountView, now: number): RowView {
 }
 
 /**
+ * The row's state as its computer's group draws it (`AccountRow`): on a
+ * computer that runs work, its terminal is not the person's, so a row on that
+ * terminal's sign-in reads as one with no login named, and the once-more
+ * sign-in into a folder of its own still shows its button.
+ */
+export function groupRowView(
+  account: AccountView,
+  row: QuotaProviderView | undefined,
+  now: number,
+  there: boolean,
+): RowView {
+  const terminalThere =
+    there && (account.claudeLogin === "terminal" || account.antigravityLogin === "terminal");
+  const { claudeLogin: _terminal, antigravityLogin: _agyTerminal, ...withoutLogin } = account;
+  return ownFolderSignIn(rowView(terminalThere ? withoutLogin : account, row, now), account);
+}
+
+/**
+ * Why a computer's tab in Settings -> Intelligence carries its `--warn` mark,
+ * or null for none: the away note while the computer is out of reach,
+ * connecting or updating, else the accounts' summary while a row there needs
+ * a sign-in.
+ */
+export function computerTabWhy(
+  rows: readonly Pick<RowView, "signIn">[],
+  away: string | null,
+): string | null {
+  if (away !== null) return away;
+  return rows.some((row) => row.signIn) ? accountsSummary(rows) : null;
+}
+
+/**
  * The accounts in one line, as the phone's Settings row says them: how many
  * there are, and how many wait for a sign-in when any does ("3 accounts · 1
  * needs a sign-in").
