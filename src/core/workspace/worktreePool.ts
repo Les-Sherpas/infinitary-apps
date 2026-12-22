@@ -3,6 +3,7 @@ import { existsSync, readdirSync, realpathSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { git } from "./git";
+import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 
 /**
  * The warm worktree pool (scout fm3000-warm-worktree-pool-s1, captain's
@@ -63,17 +64,6 @@ const KEPT_DIR = "node_modules";
  * of the repository lists it.
  */
 const HANDOVER_REF = "refs/worktree/infinitary/handed-over";
-
-/** The files git keeps in a checkout's own git directory while an operation waits to be finished there. */
-const OPERATION_UNDER_WAY = [
-  "rebase-merge",
-  "rebase-apply",
-  "MERGE_HEAD",
-  "CHERRY_PICK_HEAD",
-  "REVERT_HEAD",
-  "BISECT_LOG",
-  "sequencer",
-];
 
 type IdleSlot = { dir: string; key: string; parkedAt: number };
 

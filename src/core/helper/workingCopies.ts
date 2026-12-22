@@ -43,7 +43,7 @@ import {
   unpushedPast,
 } from "../workspace/git";
 import { diskFreeBytes, spaceWords } from "../workspace/landingRehearsal";
-import { clearOtherFormat } from "../workspace/objectFormat";
+import { clearOtherFormat, initRepository } from "../workspace/objectFormat";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
 import {
@@ -550,7 +550,7 @@ export class WorkingCopies {
         );
       if (!existsSync(dir)) {
         await mkdir(this.reposDir, { recursive: true, mode: 0o700 });
-        await git(this.reposDir, ["init", "--quiet", "--bare", `--object-format=${format}`, dir]);
+        await initRepository(dir, format, "bare");
       }
       return dir;
     });
