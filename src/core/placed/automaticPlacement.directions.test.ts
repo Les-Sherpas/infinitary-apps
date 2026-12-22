@@ -353,8 +353,7 @@ describe("follows the hours and conditions in standing directions", () => {
         status: "fresh" as const,
         observation,
         ageMs: 0,
-        memoryUsedBytes:
-          observation.status === "sampled" ? memoryUsedBytes(observation.memory) : 0,
+        memoryUsedBytes: observation.status === "sampled" ? memoryUsedBytes(observation.memory) : 0,
       };
       return {
         onSample: () => () => {},
