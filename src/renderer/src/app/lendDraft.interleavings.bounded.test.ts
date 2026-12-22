@@ -16,8 +16,9 @@ import type { ShellGet, ShellSet, ShellState } from "./store";
 //
 // Bounded check: every order of those steps, on the real `DraftRelay` and the real window side
 // (`followOverlayLending`), with each process's messages arriving in the order sent, for every
-// variant below. Not reached: a second overlay opening while the first is going, two windows, and
-// the native panel and Electron's own message delivery.
+// variant below. Not reached: a second overlay opening while the first is going, two windows, the
+// native panel and Electron's own message delivery, and promise chains longer than the six microtask
+// turns each step settles.
 
 type Variant = {
   /** What the window's box holds as the overlay key is pressed; a window that opens later starts empty. */
@@ -44,7 +45,11 @@ type Step = "to-window" | "to-main" | "late-limit" | "hand-back" | "type" | "win
 async function run(variant: Variant, path: readonly Step[]) {
   const toWindow: (() => void)[] = [];
   const toMain: (() => void)[] = [];
-  let late: (() => void) | null = null;
+  // Held in an object: closures set these, and TypeScript narrows a local `let` to its first value.
+  const live: { late: (() => void) | null; overlayHas: LentDraft | null } = {
+    late: null,
+    overlayHas: null,
+  };
   let opened = false;
   const heard: {
     lendAsk?: (ask: number) => void;
@@ -59,11 +64,11 @@ async function run(variant: Variant, path: readonly Step[]) {
       if (opened) toWindow.push(() => heard.kept?.());
     },
     later: (run) => {
-      late = run;
+      live.late = run;
       return run;
     },
     cancel: () => {
-      late = null;
+      live.late = null;
     },
   });
   vi.stubGlobal("window", {
@@ -130,9 +135,8 @@ async function run(variant: Variant, path: readonly Step[]) {
     openWindow();
   }
   await settle();
-  let overlayHas: LentDraft | null = null;
   void relay.lend().then((lent) => {
-    overlayHas = lent;
+    live.overlayHas = lent;
   });
   await settle();
 
@@ -142,8 +146,8 @@ async function run(variant: Variant, path: readonly Step[]) {
     const next: Step[] = [];
     if (toWindow.length > 0) next.push("to-window");
     if (toMain.length > 0) next.push("to-main");
-    if (late) next.push("late-limit");
-    if (overlayHas && !handedBack) next.push("hand-back");
+    if (live.late) next.push("late-limit");
+    if (live.overlayHas && !handedBack) next.push("hand-back");
     if (opened && typings < variant.types) next.push("type");
     if (!opened) next.push("window-opens");
     return next;
@@ -152,12 +156,12 @@ async function run(variant: Variant, path: readonly Step[]) {
     if (step === "to-window") toWindow.shift()?.();
     else if (step === "to-main") toMain.shift()?.();
     else if (step === "late-limit") {
-      const fire = late;
-      late = null;
+      const fire = live.late;
+      live.late = null;
       fire?.();
-    } else if (step === "hand-back") {
+    } else if (step === "hand-back" && live.overlayHas) {
       handedBack = true;
-      const given = overlayHas as unknown as LentDraft;
+      const given = live.overlayHas;
       const words = variant.edits ? `${given.draft.text} ${OVERLAY}`.trim() : given.draft.text;
       relay.handBack({ ask: given.ask, draft: { ...given.draft, text: words } });
     } else if (step === "type") {
