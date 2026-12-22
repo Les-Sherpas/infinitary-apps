@@ -146,7 +146,7 @@ import Testing
         }
         #expect(orders.count == 3 + 9 + 27)
         for order in orders {
-            let computers = order.map(Computer.init)
+            let computers = order.map { Computer($0) }
             var dials = computers[...]
             let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
                                           phone: nil, sampleHome: nil, dialer: { dials.popFirst() ?? Computer(.beforeCalls) })
