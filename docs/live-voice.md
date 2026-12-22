@@ -224,7 +224,8 @@ On a call that runs the voice's moves, `press` also answers the card in front as
 - `card.pick` picks options of a question by value or label, `|` between several for checkboxes; a radio or select takes one, and an empty value clears the pick.
 - `card.type` types words into a text question, into a question's Something else row, or, naming no question, into the card's reply field, whose words go with the next button.
 - `card.press` presses a button by id or label, Decline, Got it and Done included, at the version the note named.
-- `card.reply` adds the person's words to the card's thread, which leaves the card up and reaches the card's owner as a reply does (`CardActions.replyToCard`, `docs/card-threads.md`): the first mate takes it as a turn about its card, and a crewmate as words in its card's thread. Words that ask for something no button or option on the card does go this way, and the owner acts on them as written.
+- `card.reply` adds the person's words to the card's thread, which leaves the card up and reaches the card's owner as a reply does (`CardActions.replyToCard`, `docs/card-threads.md`): the first mate takes it as a turn about its card, and a crewmate as words in its card's thread.
+  An answer to the card that wants what no button or option does and no Something else row takes goes this way, and the owner acts on it as written.
 - `card.confirm` presses a button held for the click after the person's spoken yes ("Buttons held for the click" below).
 
 Picks and words go through the card's draft (`CardDrafts.change`), so every window and phone shows them, and the voice gets the note again with them.
