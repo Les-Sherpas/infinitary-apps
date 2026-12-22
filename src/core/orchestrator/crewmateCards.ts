@@ -49,7 +49,7 @@ import {
   STABLE_CARD_ID_MAX,
   savedStoryRefusal,
 } from "../pi/cardTool";
-import { verifyKeptValidationEvidence } from "../pi/validationEvidence";
+import { verifyKeptValidationRunsSync } from "../pi/validationEvidence";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import {
   CardRefusedError,
@@ -750,13 +750,11 @@ export class CrewmateCards {
         }
         if (reviewedMerge) {
           const state = current.delivery?.liveValidation;
-          const proof = runWithCarried(state, state?.runs.at(-1));
-          if (proof.length)
-            await verifyKeptValidationEvidence(
-              proof.flatMap((run) => run.evidence),
-              crewmateCardPicturesDir(this.options.paths, task.id),
-              task.id,
-            );
+          verifyKeptValidationRunsSync(
+            runWithCarried(state, state?.runs.at(-1)),
+            crewmateCardPicturesDir(this.options.paths, task.id),
+            task.id,
+          );
         }
         this.options.tasks.delivery.recordChangeEvidence(task.id, { validationHead: head });
         return this.addCrewmateCard(task, input, head, presentationChecked);

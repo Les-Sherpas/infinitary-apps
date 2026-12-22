@@ -32,7 +32,7 @@ import { appTool, keepAppToolMentions } from "../axi/appToolWords";
 import { crewmateCardPicturesDir } from "../paths";
 import {
   verifyKeptValidationEvidence,
-  verifyKeptValidationEvidenceSync,
+  verifyKeptValidationRunsSync,
 } from "../pi/validationEvidence";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import type { FollowupInput } from "../session/tools";
@@ -193,13 +193,11 @@ export class ReportIntake {
 
   verifyValidationEvidence(taskId: string): void {
     const state = this.options.tasks.get(taskId)?.delivery?.liveValidation;
-    const runs = runWithCarried(state, state?.runs.at(-1));
-    if (runs.length)
-      verifyKeptValidationEvidenceSync(
-        runs.flatMap((run) => run.evidence),
-        crewmateCardPicturesDir(this.options.paths, taskId),
-        taskId,
-      );
+    verifyKeptValidationRunsSync(
+      runWithCarried(state, state?.runs.at(-1)),
+      crewmateCardPicturesDir(this.options.paths, taskId),
+      taskId,
+    );
   }
 
   private validationAllowances(record: TaskRecord, head: string) {
