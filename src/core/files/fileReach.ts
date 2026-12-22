@@ -465,9 +465,11 @@ async function closed(
 }
 
 function protectedRefusal(path: string): FileRefusal {
-  return new FileRefusal(
-    `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`,
-  );
+  return new FileRefusal(protectedFileMessage(path));
+}
+
+export function protectedFileMessage(path: string): string {
+  return `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`;
 }
 
 function privateRefusal(path: string): FileRefusal {

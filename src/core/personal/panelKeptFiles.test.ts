@@ -126,9 +126,11 @@ describe("keeping a file for a panel's pages to show", () => {
     symlinkSync(join(userData, "auth"), linkedKey);
     await expect(store.keep("reports", link)).rejects.toThrow("is a link");
     await expect(store.keep("reports", files)).rejects.toThrow("is a folder");
-    await expect(store.keep("reports", key)).rejects.toThrow("sign-ins or keys");
+    await expect(store.keep("reports", key)).rejects.toThrow(
+      "sign-ins or keys. In app data, name firstmate.db",
+    );
     await expect(store.keep("reports", join(linkedKey, "report.pdf"))).rejects.toThrow(
-      "sign-ins or keys",
+      "sign-ins or keys. In app data, name firstmate.db",
     );
     await expect(store.keep("reports", file("empty.pdf", Buffer.alloc(0)))).rejects.toThrow(
       "is empty",

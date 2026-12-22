@@ -22,7 +22,12 @@ import {
   withinViewLimit,
 } from "@shared/viewableFiles";
 import { z } from "zod";
-import { isProtectedFile, type ProtectedPlaces, setAsideThrough } from "../files/fileReach";
+import {
+  isProtectedFile,
+  type ProtectedPlaces,
+  protectedFileMessage,
+  setAsideThrough,
+} from "../files/fileReach";
 import { FileRefusal, sameFile } from "../files/setAside";
 import type { HostChildSpawner } from "../host";
 import { HANDOVER_FILE_BYTES, sha256OfFile } from "../tasks/handoverFiles";
@@ -126,9 +131,7 @@ export class PanelKeptFiles {
       throw new Error(`Not kept: ${path} is a folder; keep one file at a time.`);
     if (!looked.isFile()) throw new Error(`Not kept: ${path} is not a file.`);
     if (await isProtectedFile(path, this.options.protectedPlaces))
-      throw new Error(
-        `Not kept: ${path} is protected, like the app's own sign-ins or keys, which a panel never keeps.`,
-      );
+      throw new Error(`Not kept: ${protectedFileMessage(path)}`);
     if (looked.size === 0)
       throw new Error(`Not kept: ${path} is empty, so there is nothing to show.`);
     if (looked.size > this.maxFileBytes)
