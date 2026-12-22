@@ -225,6 +225,7 @@ After each start of Infinitary, it appears once you press OK in Windows Security
 **Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
 A use a saved decision covers, or whose secrets are all Always allowed, still runs.
 If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use from there, once or for its task, and **Add secret** and **Move from another tool** stay on.
+On an approving Mac or Windows PC, you can also choose **Always allow** or **Allow for 10 minutes** when offered, or turn **Always allowed** on or off for a key.
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
 After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
 

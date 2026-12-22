@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "8b1cc02571e16440"
   "#when-your-computer-cannot-confirm-you":
-    "260e35764261a344"
+    "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
@@ -260,6 +260,7 @@ Después de cada inicio de Infinitary, aparece cuando pulsas Aceptar en Segurida
 **Agregar secreto** y **Traer de otra herramienta** quedan desactivados, y también **Aprueba usos de secretos** en Configuración → **Dispositivos** en esa computadora, **Quitar** en **Decisiones guardadas** y **Dejar de aprobar**.
 Un uso que cubre una decisión guardada, o cuyos secretos están todos en Siempre permitida, sigue ejecutándose.
 Si un teléfono, Mac o PC con Windows ya aprueba usos de secretos, la sección lo nombra, y también cada uso en espera: permite cada uso desde allí, una vez o para su tarea, y **Agregar secreto** y **Traer de otra herramienta** siguen activados.
+En una Mac o PC con Windows configurada para aprobar, también puedes elegir **Permitir siempre** o **Permitir durante 10 minutos** cuando aparezcan, o activar o desactivar **Siempre permitida** para una clave.
 Si una ventana enlazada de Mac o de PC con Windows ya puede aprobar, Quitar y Dejar de aprobar vuelven a estar disponibles en Secretos del primer oficial.
 Responde la pregunta allí y abre Secretos en la computadora indicada para confirmar con su Touch ID, contraseña o Windows Hello.
 

@@ -413,6 +413,12 @@ describe("a Mac that approves Secrets uses for another computer", () => {
               ? [SIGNED_SECRET_REMOVALS]
               : [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS],
         };
+        const paired = sender === "phone" ? from.view : PAIRED;
+        const enrollment = w.approver(true, w.macCustody, (channel, args) =>
+          w.invoke(channel, args, paired),
+        );
+        await (await setUp(w, enrollment, "Studio Mac", paired)).confirm();
+        // Even a phone that learned the computer format must fail at submission with its own enrolled key.
         let delivered = false;
         const mac = w.approver(true, w.macCustody, async (channel, args) => {
           if (channel !== "inf:secrets:decide") return w.invoke(channel, args);
@@ -420,7 +426,6 @@ describe("a Mac that approves Secrets uses for another computer", () => {
           if (sender === "disabled") w.stopApproving();
           return asAView(() => w.settings.decideRemotely(args[0] as never), from);
         });
-        await (await setUp(w, mac)).confirm();
         await mac.refresh();
         const home = w.homeConfirms();
         if (scope === "switch" || scope === "add") {
