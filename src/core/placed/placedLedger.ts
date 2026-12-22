@@ -5,14 +5,15 @@ import { type InvokeRequest, invokeContract, type WorkInvokeChannel } from "@sha
 import { requestRepeatsSafely } from "@shared/work";
 import { z } from "zod";
 import { CHANGE_RECOVERY, changeRecoveryCheck } from "../session/workRecovery";
-import { AppendLog } from "../storage/appendLog";
+import { AppendLog, type LineSpot, lineAt } from "../storage/appendLog";
 
 /**
  * What the home keeps of one task's conversation on a computer that runs
  * work, in `crewmates/<task>/placed/` (docs/helper.md, "Work requests"):
  *
  * - `calls.jsonl`, each callback's answer or refusal, kept before it is
- *   returned, so a callback asked again after a drop is answered from here;
+ *   returned, so a callback asked again after a drop is answered from here,
+ *   read back from the file: memory holds only where each one sits;
  * - `begun.jsonl`, each non-repeatable change's call id, synced to disk
  *   before the change, so a cut answer never repeats its effect;
  * - `state.json`, the newest event kept for good and the newest turn's end,
@@ -52,12 +53,30 @@ const callLineSchema = z.object({
 
 export type BrowserRevocation = { device: string; token: string; pageUnknown?: true };
 
+/** The `calls.jsonl` a kept answer's line is in: the task's own, or the one an earlier conversation set aside. */
+type CallsFile = { file: string };
+
+/**
+ * Where a kept answer's line sits, with what a load reads of it without
+ * reading the line again: the event it was answered after, and whether it
+ * carries a report. A task's answers hold what its crewmate's commands read,
+ * whole - folder listings, task records, files - so one long conversation's
+ * run to tens of megabytes. Held parsed, they take about 1.6 times their size
+ * in the script heap, for every task the home loads until it restarts.
+ */
+type KeptCall = LineSpot & { in: CallsFile; after: number; report: boolean };
+
 /** The files that count one conversation's events (`setAside`). */
 const COUNTED_FILES = ["state.json", "calls.jsonl", "begun.jsonl"] as const;
 
 export class PlacedLedger {
-  /** `calls.jsonl` by call id, read once at first use; an answer whose sync is not done yet holds its place as `undefined`. */
-  private calls: Map<string, CallLine | undefined> | undefined;
+  /**
+   * Where each answer in `calls.jsonl` sits, by call id, read once at first
+   * use; an answer whose sync is not done yet holds its place as `undefined`.
+   */
+  private calls: Map<string, KeptCall | undefined> | undefined;
+  /** The file this ledger appends to now, which `setAside` moves away. */
+  private callsIn: CallsFile;
   /** `begun.jsonl`, read once at the first change. */
   private begun: Set<string> | undefined;
   private readonly callLog: AppendLog;
@@ -67,6 +86,7 @@ export class PlacedLedger {
   constructor(private readonly dir: string) {
     this.callLog = new AppendLog(join(dir, "calls.jsonl"), 0o644);
     this.begunLog = new AppendLog(join(dir, "begun.jsonl"), 0o644);
+    this.callsIn = { file: this.callLog.file };
   }
 
   /** Where the callbacks' answers are kept, which retention rewrites in place (`rewriteOutsideData`). */
@@ -95,9 +115,9 @@ export class PlacedLedger {
    * Sets what it counted of an earlier conversation aside into `to` - its
    * place, and the answers and changes kept under it, whose `after` numbers
    * that conversation's events - so a restart here reads none of it. The
-   * answers and changes already kept stay in memory, so a callback asked
-   * again in this run is still answered once. The marks about the
-   * conversation held there now, such as `refused`, stay.
+   * answers and changes already kept are still answered from where they
+   * went, so a callback asked again in this run is still answered once. The
+   * marks about the conversation held there now, such as `refused`, stay.
    */
   setAside(to: string): void {
     this.read();
@@ -105,8 +125,11 @@ export class PlacedLedger {
     mkdirSync(to, { recursive: true });
     for (const name of COUNTED_FILES) {
       const from = join(this.dir, name);
-      if (existsSync(from)) renameSync(from, join(to, name));
+      if (!existsSync(from)) continue;
+      renameSync(from, join(to, name));
+      if (name === "calls.jsonl") this.callsIn.file = join(to, name);
     }
+    this.callsIn = { file: this.callLog.file };
   }
 
   /**
@@ -212,12 +235,36 @@ export class PlacedLedger {
   }
 
   answered(callId: string): CallLine | undefined {
-    return this.read().get(callId);
+    const kept = this.read().get(callId);
+    if (!kept) return undefined;
+    const line = callLineAt(kept);
+    if (line?.callId === callId) return line;
+    if (kept.in !== this.callsIn) return undefined;
+    // The file was written again whole without `reread`: where its lines sit is read again once.
+    this.calls = undefined;
+    const again = this.read().get(callId);
+    const reread = again && callLineAt(again);
+    return reread?.callId === callId ? reread : undefined;
   }
 
   /** Every answer kept, in the order they were first kept. */
   lines(): CallLine[] {
-    return [...this.read().values()].filter((line): line is CallLine => line !== undefined);
+    return this.linesWhere(() => true);
+  }
+
+  /** The reports kept with answers given after the event `since` or at it, in the order they were first kept. */
+  reports(since: number): CallLine[] {
+    return this.linesWhere((kept) => kept.report && kept.after >= since);
+  }
+
+  private linesWhere(wanted: (kept: KeptCall) => boolean): CallLine[] {
+    const lines: CallLine[] = [];
+    for (const [callId, kept] of this.read()) {
+      if (!kept || !wanted(kept)) continue;
+      const line = this.answered(callId);
+      if (line) lines.push(line);
+    }
+    return lines;
   }
 
   /**
@@ -228,12 +275,16 @@ export class PlacedLedger {
    */
   keep(line: CallLine): Promise<void> {
     const calls = this.read();
-    const synced = this.callLog.appendThenSync([line]);
+    const into = this.callsIn;
+    const {
+      spots: [spot],
+      synced,
+    } = this.callLog.appendThenSync([line]);
     // A later answer's sync can finish first: this one takes its place in
     // keep order now, as its line does in the file, and is answered once synced.
     if (!calls.has(line.callId)) calls.set(line.callId, undefined);
     return synced.then(() => {
-      calls.set(line.callId, line);
+      if (spot) calls.set(line.callId, keptCall(into, spot, line));
     });
   }
 
@@ -271,17 +322,30 @@ export class PlacedLedger {
     return this.begun;
   }
 
-  private read(): Map<string, CallLine | undefined> {
+  private read(): Map<string, KeptCall | undefined> {
     if (this.calls) return this.calls;
-    const calls = new Map<string, CallLine | undefined>();
-    for (const call of this.callLog.read((value) => {
-      const parsed = callLineSchema.safeParse(value);
-      return parsed.success ? (parsed.data as CallLine) : undefined;
-    }))
-      calls.set(call.callId, call);
+    const calls = new Map<string, KeptCall | undefined>();
+    const into = this.callsIn;
+    this.callLog.scan(callLineOf, (call, spot) => {
+      calls.set(call.callId, keptCall(into, spot, call));
+    });
     this.calls = calls;
     return calls;
   }
+}
+
+function callLineOf(value: unknown): CallLine | undefined {
+  const parsed = callLineSchema.safeParse(value);
+  return parsed.success ? (parsed.data as CallLine) : undefined;
+}
+
+function keptCall(into: CallsFile, spot: LineSpot, line: CallLine): KeptCall {
+  return { ...spot, in: into, after: line.after, report: line.report !== undefined };
+}
+
+/** The answer a kept call's line holds now, read from its file; undefined when it no longer holds one. */
+function callLineAt(kept: KeptCall): CallLine | undefined {
+  return callLineOf(lineAt(kept.in.file, kept));
 }
 
 /** The words of a report, kept with its answer so a restart here gives its turn them again. */
