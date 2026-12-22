@@ -178,6 +178,45 @@ export type GuardMediaReading = {
   asked: string[];
 };
 
+/**
+ * One passkey call in `pageGuardPasskeys`: whether the host answers its ask
+ * no (the crewmate drives) or yes (the captain allowed it), which call the
+ * page makes - a sign-in with a passkey (`get`), a new passkey (`create`),
+ * the device check (`platform`, `isUserVerifyingPlatformAuthenticatorAvailable`)
+ * or whether the quiet sign-in-field request is offered (`offer`,
+ * `isConditionalMediationAvailable`) - how a `get` or `create` writes its
+ * options, and whose function it calls. A `publicKey getter` or `publicKey
+ * proxy` reads its publicKey as absent the first time and as the request
+ * after, and a `mediation getter` or `mediation toString` reads its
+ * mediation as "conditional" the first time and "required" after, as a page
+ * that answers the guard and the browser differently would.
+ */
+export type GuardPasskeyCase = {
+  who: "crewmate" | "captain";
+  call: "get" | "create" | "platform" | "offer";
+  form:
+    | "plain"
+    | "inherited"
+    | "document.all"
+    | "publicKey getter"
+    | "publicKey proxy"
+    | "mediation getter"
+    | "mediation toString";
+  path: "own" | "frame" | "opened" | "nested" | "document.open";
+};
+
+/**
+ * What one call answered - `credential`, true or false, or the name of the
+ * error it met - whether the site's passkey authenticator was used, and the
+ * kind of each ask the host heard, in order.
+ */
+export type GuardPasskeyReading = {
+  case: GuardPasskeyCase;
+  answered: string;
+  used: boolean;
+  asked: string[];
+};
+
 /** A gesture of the mouse on words in a frame: clicks on their first letter, or a drag across them. */
 export type WordGesture =
   | { selector: string; words: string; clicks: number }
@@ -219,6 +258,7 @@ declare module "vitest/browser" {
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
     pageGuardReads(words: string, cases: GuardReadCase[]): Promise<GuardReadReading[]>;
     pageGuardMedia(cases: GuardMediaCase[]): Promise<GuardMediaReading[]>;
+    pageGuardPasskeys(cases: GuardPasskeyCase[]): Promise<GuardPasskeyReading[]>;
     loadReading(): Promise<LoadReading>;
     holdCommandProcess(milliseconds: number): Promise<void>;
     holdBootLine(milliseconds: number): Promise<void>;
