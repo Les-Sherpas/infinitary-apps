@@ -305,6 +305,7 @@ export class TaskIntake {
           ...(input.shape.override_model_id?.trim()
             ? { named: input.shape.override_model_id.trim() }
             : {}),
+          ...(input.intent.userWords ? { userWords: input.intent.userWords } : {}),
         });
       return this.commissionReview(
         {

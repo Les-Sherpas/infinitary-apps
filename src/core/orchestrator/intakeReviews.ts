@@ -324,6 +324,12 @@ export class IntakeReviews {
       started: "critique" | "first-mate";
       /** The words the captain sent with the press. */
       words?: string;
+      /**
+       * The user words the first mate's spawn carried beside review_of: no
+       * press, so never `words`, which the reviewer question, the run record
+       * and the planner's notice read as the press's.
+       */
+      userWords?: string;
       /** The model the first mate's words named (override_model_id). */
       named?: string;
       /** The first mate's spawn: answered once the critique is recorded. */
@@ -353,6 +359,7 @@ export class IntakeReviews {
       planner,
       card,
       input.words,
+      input.userWords,
     );
     const brief = keepAppToolMentions(() => renderPlanCritiqueBrief(facts));
     const told = renderKeptAppToolMentions(brief, "tools");
