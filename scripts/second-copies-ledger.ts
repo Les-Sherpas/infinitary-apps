@@ -446,6 +446,14 @@ export const LEDGER: Ledger = {
    * store the ledger does not hold reads the shape through the computer port instead.
    */
   shapes: {
+    holds: {
+      shape: "taskHolds in src/core/tasks/taskHolds.ts",
+      stores: {},
+      reads: {
+        "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate in its columns", 3)],
+        "src/core/tasks/taskWriter.ts": [stands("hold writer", "compare the old and new gate before stamping a change", 1)],
+      },
+    },
     accounts: {
       shape: "the account and allowance shape every computer reports (`ComputerSignIns`, built by `signInsReport`), read through the port's `signIns` side",
       stores: {

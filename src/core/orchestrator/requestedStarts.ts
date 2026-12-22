@@ -80,10 +80,9 @@ export class RequestedStarts {
   ): Promise<string> {
     const audience = options.audience;
     let { from, panel } = options;
+    const refused = this.core.hostOps.startRefusal(record, audience, handle);
+    if (refused) return refused;
     if (record.status === "active" && record.backlogSince != null) {
-      const waits =
-        audience === "captain" ? undefined : this.core.hostOps.backlogStartRefusal(record, handle);
-      if (waits) return waits;
       return this.core.hostOps.startFromBacklog(
         record,
         audience === "captain" ? "captain" : "firstmate",
@@ -93,8 +92,6 @@ export class RequestedStarts {
         audience === "captain" ? undefined : options.basis,
       );
     }
-    const refused = this.core.hostOps.startRefusal(record, audience, handle);
-    if (refused) return refused;
     // A task assigned to the first mate is handed to it at once: its Start
     // asks the first mate to do the work itself, so no directions turn waits
     // in between and no crewmate begins.

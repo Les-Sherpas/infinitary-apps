@@ -51,6 +51,7 @@ import type { ScheduleRecord } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { standingDependencyWaits } from "../tasks/dependencyWaits";
 import { FIRSTMATE_TASK_CLOSE_WORDS, liveFirstmateTasks } from "../tasks/firstmateTasks";
+import { blockerCleared, isGate } from "../tasks/taskHolds";
 import { type TaskCardClick, TaskService } from "../tasks/taskService";
 import { waitedTaskWords } from "../tasks/taskWaits";
 import type { TurnOrigin } from "./askCapture";
@@ -1285,7 +1286,7 @@ export class FirstmateContext {
       const origin = step ? tasks.get(step.origin) : undefined;
       const waits = tasks.graph
         .blockers(record.id)
-        .filter((blocker) => !TaskService.blockerCleared(blocker))
+        .filter((blocker) => !blockerCleared(blocker))
         .map((blocker) => blocker.key || blocker.id);
       return {
         id: record.id,
@@ -1475,7 +1476,7 @@ function indexStatus(record: TaskRecord): string {
   if (record.status === "active") return record.activity ?? "active";
   if (record.status === "open") {
     if (record.kind === "decision") return "waiting on you";
-    if (record.gate?.kind === "captain") return "waiting on you";
+    if (isGate(record.gate, "captain")) return "waiting on you";
     return "open";
   }
   return record.closedReason ?? record.status;
@@ -1484,7 +1485,7 @@ function indexStatus(record: TaskRecord): string {
 /** Index order: needs-you first, then live before closed, then priority, then recency. */
 function indexRank(record: TaskRecord): number {
   const needsYou =
-    record.status === "open" && (record.kind === "decision" || record.gate?.kind === "captain");
+    record.status === "open" && (record.kind === "decision" || isGate(record.gate, "captain"));
   if (needsYou) return 0;
   if (record.status === "active") return 1;
   if (record.status === "open") return 2;

@@ -31,6 +31,7 @@ import { isDowngrade } from "../routing/routingEngine";
 import { OpenReads } from "../session/openReads";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
+import { gateKind } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { UNCONFIRMED_START_RETURNED } from "../tasks/taskStarts";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
@@ -81,7 +82,7 @@ export { StartFailure, startFailureReason };
 
 /** The same waiting phrased at dispatch, once it cleared. */
 function gateClearedText(gate: TaskGate): string {
-  switch (gate.kind) {
+  switch (gateKind(gate)) {
     case "quota-reset":
       return gate.ref?.startsWith("bucket:")
         ? `a ${gate.ref.slice(7)} model ${levelGateEnd(gate, "has allowance again")}`

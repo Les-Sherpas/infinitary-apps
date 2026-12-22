@@ -43,11 +43,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { holdReadsIn } from "./hold-reads.ts";
 import { baseRef } from "./check-changed.ts";
 
 /** The seven reasons a difference between the home and another computer may stand (docs/principles.md). */
 export const REASONS = ["owns", "one record", "link", "older", "nobody there", "platform", "captain"] as const;
-export type Reason = (typeof REASONS)[number];
+const HOLD_REASONS = ["hold storage", "hold writer"] as const;
+export type Reason = (typeof REASONS)[number] | (typeof HOLD_REASONS)[number];
 
 /** The parts of INF-8661's plan that merge what is written twice, by the ids its card gave them. */
 export const PARTS = [
@@ -322,7 +324,8 @@ export function readTree(root: string): Tree {
 const ownerProblem = (where: string, owner: Owner): string | undefined => {
   if ("merges" in owner)
     return PARTS.includes(owner.merges) ? undefined : `${where} merges with "${owner.merges}", which is not a part: ${PARTS.join(", ")}`;
-  if (!REASONS.includes(owner.stands)) return `${where} stands for "${owner.stands}", which is not a listed reason: ${REASONS.join(", ")}`;
+  const reasons: readonly string[] = where.includes("shapes.holds.reads ") ? HOLD_REASONS : REASONS;
+  if (!reasons.includes(owner.stands)) return `${where} stands for "${owner.stands}", which is not a listed reason: ${reasons.join(", ")}`;
   if (!owner.why?.trim()) return `${where} stands for ${owner.stands} without saying why`;
   return undefined;
 };
@@ -427,8 +430,11 @@ export function storeReadsIn(text: string, stores: Record<string, string>): { li
 function shapeProblems(tree: Tree, ledger: Ledger): string[] {
   const problems: string[] = [];
   for (const [area, { shape, stores, reads }] of Object.entries(ledger.shapes ?? {})) {
-    for (const path of tree.paths.filter(outsideAdapters)) {
-      const found = storeReadsIn(tree.read(path) ?? "", stores);
+    const holds = area === "holds";
+    for (const path of holds ? tree.paths : tree.paths.filter(outsideAdapters)) {
+      if (holds && path === "src/core/tasks/taskHolds.ts") continue;
+      const text = tree.read(path) ?? "";
+      const found = holds ? holdReadsIn(text) : storeReadsIn(text, stores);
       const total = (reads[path] ?? []).reduce((sum, slice) => sum + slice.count, 0);
       if (found.length <= total) continue;
       problems.push(

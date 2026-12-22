@@ -23,6 +23,7 @@ import { deliveryViewOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { openWorkUnderFinished, settlePartsStatus } from "./partsStatus";
 import { type ConcernedEventView, condenseActivity } from "./recordActivity";
+import { isGate } from "./taskHolds";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
 import { crewFilingOrigin, graphFor, type LiveFacts, tiersOf, viewOf } from "./taskView";
@@ -55,7 +56,7 @@ export function taskDetailOf(
     if (event.via) named.add(event.via);
   }
   for (const wait of standingDependencyWaits(tasks, record.delivery)) named.add(wait.task.id);
-  const gateRef = record.gate?.kind === "captain" ? record.gate.ref : undefined;
+  const gateRef = isGate(record.gate, "captain") ? record.gate.ref : undefined;
   const gateTask = gateRef
     ? options.cards.snapshot().find((card) => card.id === gateRef)?.taskId
     : undefined;
@@ -432,9 +433,9 @@ export function carriedOnWords(
 function holdOf(record: TaskRecord): TaskHold | undefined {
   const gate = record.gate;
   if (record.status !== "open" || !gate) return undefined;
-  if (gate.kind === "at-time")
+  if (isGate(gate, "at-time"))
     return gate.until !== undefined ? { kind: "time", until: gate.until } : undefined;
-  if (gate.kind !== "quota-reset" || !gate.ref) return undefined;
+  if (!isGate(gate, "quota-reset") || !gate.ref) return undefined;
   if (!gate.ref.startsWith("bucket:")) {
     return isAllowanceProvider(gate.ref)
       ? { kind: "plan", provider: providerLabel(servedProviderOf(gate.ref)) }

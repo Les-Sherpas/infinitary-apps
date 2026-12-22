@@ -9,6 +9,7 @@ import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
 import { failedStartOf, type SavedStartNotice } from "./roomRetry";
 import type { ProjectShares } from "./tagProjects";
+import { blockerCleared, isGate } from "./taskHolds";
 import { type CrewFilingState, crewFilingWaitWords, gateLevel, waitedTaskWords } from "./taskWaits";
 
 /**
@@ -19,7 +20,7 @@ import { type CrewFilingState, crewFilingWaitWords, gateLevel, waitedTaskWords }
  */
 export function eventStartWait(record: Pick<TaskRecord, "status" | "gate">): string | undefined {
   const gate = record.status === "open" ? record.gate : undefined;
-  return gate?.kind === "at-time" && gate.until === undefined && gate.reason
+  return isGate(gate, "at-time") && gate.until === undefined && gate.reason
     ? gate.reason
     : undefined;
 }
@@ -180,7 +181,7 @@ export function queueWaitOf(
   }
   // A dropped prerequisite still holds START; name it rather than inventing
   // readiness, and mark one nobody started, which this wait alone never starts.
-  const holding = blockers.filter((task) => task.status !== "done");
+  const holding = blockers.filter((task) => !blockerCleared(task));
   if (holding.length) {
     const dates = holding.map((task) => sinceByBlocker.get(task.id));
     return dated(
@@ -233,14 +234,13 @@ export function queueWaitOf(
   if (event) return dated(m.taskQueueWaitEvent({ event }), stamps?.gate);
   if (gate) {
     const level = gateLevel(gate.ref);
-    const reason =
-      gate.kind === "captain"
-        ? "Waiting for your decision"
-        : gate.kind === "at-time"
-          ? "Waiting for its start time"
-          : level
-            ? `Waiting for ${levelModel(level)}${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
-            : `Waiting for ${gate.ref ? providerLabel(gate.ref) : "a plan’s"} allowance`;
+    const reason = isGate(gate, "captain")
+      ? "Waiting for your decision"
+      : isGate(gate, "at-time")
+        ? "Waiting for its start time"
+        : level
+          ? `Waiting for ${levelModel(level)}${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
+          : `Waiting for ${gate.ref ? providerLabel(gate.ref) : "a plan’s"} allowance`;
     return dated(reason, stamps?.gate);
   }
   const since = Math.max(

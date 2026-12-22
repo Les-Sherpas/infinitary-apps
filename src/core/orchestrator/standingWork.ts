@@ -5,6 +5,7 @@ import { receiptAt, standing } from "../batches/line";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveFirstmateTask } from "../tasks/firstmateTasks";
+import { isGate } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { batchTakes } from "./batchMembership";
@@ -428,7 +429,7 @@ function passedOver(
  */
 function heldRow(tasks: TaskService, record: TaskRecord): Unmarked | undefined {
   const gate = record.gate;
-  if (record.backlogSince != null || gate?.kind !== "at-time" || gate.until === undefined) return;
+  if (record.backlogSince != null || !isGate(gate, "at-time") || gate.until === undefined) return;
   const since = tasks.turns.holdSetAt(record);
   if (since === undefined || gate.until - since <= HELD_ROW_MS) return;
   return {

@@ -884,25 +884,20 @@ export class HostOps {
    * makes before its first await. `handle` names the task as the one the
    * answer goes to reads it.
    */
-  /**
-   * Why the first mate's start of started work in the backlog is refused:
-   * an uncleared wait holds it, as it holds open work's start (INF-15889,
-   * part backlog-waits). The captain's own Start is never refused here.
-   */
-  backlogStartRefusal(record: TaskRecord, handle: string): string | undefined {
-    const blockers = this.core.options.tasks.graph
-      .blockers(record.id)
-      .filter((blocker) => !TaskService.blockerCleared(blocker));
-    return blockers.length > 0
-      ? startWaitRefusal(record, handle, blockers, "tool", true)
-      : undefined;
-  }
-
   startRefusal(
     record: TaskRecord,
     audience: "tool" | "captain",
     handle = `${record.key || record.id} "${record.title}"`,
   ): string | undefined {
+    const graph = this.core.options.tasks.graph;
+    const backlog = record.status === "active" && record.backlogSince != null;
+    const waits = () => graph.requestedStartHolds(record, audience);
+    if (backlog) {
+      const { blockers } = waits();
+      return blockers.length
+        ? startWaitRefusal(record, handle, blockers, audience, true)
+        : undefined;
+    }
     if (
       record.status === "open" &&
       assignedToFirstmate(record) &&
@@ -922,16 +917,9 @@ export class HostOps {
       (this.core.options.tasks.starts.startAttemptOf(record.id) && !awaitsFirstmate)
     )
       return `${handle} is already starting.`;
-    const blockers = this.core.options.tasks.graph
-      .blockers(record.id)
-      .filter((blocker) => !TaskService.blockerCleared(blocker));
-    // The ready query starts a part whose only waits are its approved prerequisite and what that
-    // base carries (`approvedBase`). Refused here, the ready-start wake's start_now could not
-    // start it, and the turn's end started it without the captain's directions (INF-16076).
-    if (blockers.length > 0 && !this.core.options.tasks.graph.approvedBase(record))
-      return startWaitRefusal(record, handle, blockers, audience);
-    if (!this.core.options.tasks.graph.tagStartable(record))
-      return tagWaitRefusal(handle, audience);
+    const { blockers, holds } = waits();
+    if (blockers.length) return startWaitRefusal(record, handle, blockers, audience);
+    if (holds.some((hold) => hold.reason === "tag")) return tagWaitRefusal(handle, audience);
     return undefined;
   }
 

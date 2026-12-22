@@ -2,6 +2,7 @@ import { levelModels } from "@shared/levelWords";
 import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
+import { gateKind, isGate } from "../tasks/taskHolds";
 import type { CrewCore } from "./crewCore";
 import { reasoningWaitGate } from "./intake";
 
@@ -31,7 +32,8 @@ export class ReasoningHolds {
   ): void {
     const cause = routed.emptyBucket ? "empty" : routed.picturesUnread ? "pictures" : undefined;
     const waitGate: TaskGate = { ...reasoningWaitGate(routed.bucket), ...(cause ? { cause } : {}) };
-    if (gate?.kind === waitGate.kind && gate.ref === waitGate.ref && gate.cause === cause) return;
+    if (isGate(gate, gateKind(waitGate)) && gate.ref === waitGate.ref && gate.cause === cause)
+      return;
     this.core.options.tasks.placement.setGate(
       taskId,
       waitGate,
@@ -55,7 +57,7 @@ export class ReasoningHolds {
       shape && (shape.premium_ask || shape.escalation) ? tierFor(shape).bucket : undefined;
     return (
       bucket !== undefined &&
-      record.gate?.kind === "quota-reset" &&
+      isGate(record.gate, "quota-reset") &&
       record.gate.ref === reasoningWaitGate(bucket).ref &&
       this.core.placement.automaticFor(record)
     );

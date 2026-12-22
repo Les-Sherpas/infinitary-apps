@@ -1,3 +1,4 @@
+import { isGate } from "../tasks/taskHolds";
 /**
  * A background job's wakes: one running past its bound, its exit, a turn
  * that ended while it ran, a timed wait that came due, and a heavy run that
@@ -161,7 +162,7 @@ export function checkBackPastBound(
 ): boolean {
   const back = record.delivery?.checkBack;
   return (
-    record.gate?.kind === "at-time" &&
+    isGate(record.gate, "at-time") &&
     back !== undefined &&
     record.gate.until === back.until &&
     !running &&

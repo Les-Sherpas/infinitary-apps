@@ -1,5 +1,6 @@
 import { formatServedLocalTime } from "../prompts/timeZone";
 import type { TaskRecord } from "../storage/taskRecords";
+import { isGate } from "./taskHolds";
 
 /**
  * A time the first mate set on a task, in the words its own reads serve
@@ -16,7 +17,7 @@ export function servedHoldWords(
   zone?: string,
 ): string | undefined {
   const gate = record.gate;
-  if (gate?.kind !== "at-time" || gate.until === undefined) return undefined;
+  if (!isGate(gate, "at-time") || gate.until === undefined) return undefined;
   if (record.status !== "open" && record.status !== "active") return undefined;
   if (record.status === "active" && record.delivery?.checkBack?.until === gate.until)
     return undefined;

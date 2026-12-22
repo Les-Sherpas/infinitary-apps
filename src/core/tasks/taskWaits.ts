@@ -5,6 +5,7 @@ import type { CrewStop } from "@shared/tasks";
 import type { TaskWait } from "@shared/taskWaits";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
 import type { TaskRecord } from "../storage/taskRecords";
+import { isGate, liveGate } from "./taskHolds";
 
 /** The posture owner supplies these from the same snapshot, including simultaneous jobs and holds. */
 export type TaskWaitFacts = {
@@ -105,13 +106,13 @@ export function taskWaitsOf(input: {
         next: { kind: "next-read", at: run.nextAt },
       });
   }
-  const gate = record.gate;
+  const gate = liveGate(record);
   const back = delivery?.checkBack;
   const job = facts?.job ?? posture?.reason === "job";
   const ownsBack = Boolean(
     back &&
       record.backlogSince == null &&
-      gate?.kind === "at-time" &&
+      isGate(gate, "at-time") &&
       gate.until === back.until &&
       (facts?.timerOwned ?? job),
   );
@@ -136,7 +137,7 @@ export function taskWaitsOf(input: {
         ? { next: { kind: "reset" as const, at: hold.resetsAt } }
         : {}),
     });
-  else if (gate?.kind === "quota-reset") {
+  else if (isGate(gate, "quota-reset")) {
     const level = gateLevel(gate.ref);
     waits.push({
       id: "allowance",
@@ -151,7 +152,7 @@ export function taskWaitsOf(input: {
   }
   if (
     record.backlogSince == null &&
-    gate?.kind === "at-time" &&
+    isGate(gate, "at-time") &&
     !(back && back.until === gate.until) &&
     gate.until !== undefined
   )
@@ -170,7 +171,7 @@ export function taskWaitsOf(input: {
     });
   if (
     decision ||
-    (record.status === "open" && gate?.kind === "captain") ||
+    (record.status === "open" && isGate(gate, "captain")) ||
     (posture?.state === "idle" && posture.reason === "captain")
   )
     waits.push({
