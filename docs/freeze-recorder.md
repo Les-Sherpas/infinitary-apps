@@ -268,9 +268,13 @@ That time counts the wait until the main thread next ran JavaScript as well as t
 The journey chooser selects it for every change that edits the recorder or the main process's own start and clock, and for other main-process changes only through its ordinary rules (`docs/testing.md`, "Journeys on the pull request", rule 11; INF-2486).
 A pull request no longer starts journeys, so a crewmate whose change it selects runs it on request before the merge card (`docs/testing.md`, "Journeys on request"), and it runs on Linux in every alpha's check, or in the swept batch it reuses.
 
-A wait on another program spends almost no processor time, so the journey records it without failing it.
-The wait check (`scripts/main-thread-waits.ts`, in `pnpm check`) covers it instead: it refuses `execSync`, `execFileSync` and `spawnSync` in `src/main`, `src/core` and `src/shared`, except a file listed in `LISTED_WAITS` with its reason.
-A listed file that no longer calls one leaves the list.
+A blocked main thread can spend almost no processor time, so `pnpm check` enforces one wait rule in `scripts/main-thread-waits.ts`:
+
+- In `src/main`, `src/core` and `src/shared`, `execSync`, `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting, and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
+- In `src/main` and `src/core`, each file's synchronous `node:fs` references, including callbacks, must match `scripts/main-thread-files.json` and never increase against the change's base.
+  Use asynchronous I/O or a worker instead.
+  When removing a reference, lower that file's count or delete its entry at zero.
+  The TypeScript parser skips worker source in strings, not expressions inside templates.
 
 The journey sees only the work it drives, and only stalls of 50 ms or more, the recorder's threshold.
 
