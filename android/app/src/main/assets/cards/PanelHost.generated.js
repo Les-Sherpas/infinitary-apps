@@ -118156,6 +118156,1322 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} must be updated before new work can start from ${branch}.`;
   }
+  function recordAbout(input2) {
+    const happened = input2.happened;
+    const subject = input2.subject;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${subject} ${happened}`;
+      case "de":
+        return `${subject} ${happened}`;
+      case "es":
+        return `${subject} ${happened}`;
+      case "fr":
+        return `${subject} ${happened}`;
+      case "ja":
+        return `${subject}${happened}`;
+      case "ko":
+        return `${subject} ${happened}`;
+      case "pl":
+        return `${subject} ${happened}`;
+      case "pt-BR":
+        return `${subject} ${happened}`;
+      case "ru":
+        return `${subject} ${happened}`;
+      case "vi":
+        return `${subject} ${happened}`;
+      case "zh-Hans":
+        return `${subject} ${happened}`;
+      case "zh-Hant":
+        return `${subject} ${happened}`;
+      case "en-XA":
+        return `[${subject} ${happened} ~]`;
+      case "ar-XB":
+        return `${subject}‮ ‬${happened}`;
+    }
+    return `${subject} ${happened}`;
+  }
+  function recordAboutAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة عنها.`;
+      case "de":
+        return `wurde beantwortet.`;
+      case "es":
+        return `recibió respuesta.`;
+      case "fr":
+        return `a reçu sa réponse.`;
+      case "ja":
+        return `回答されました。`;
+      case "ko":
+        return `답변을 받았어요.`;
+      case "pl":
+        return `otrzymało odpowiedź.`;
+      case "pt-BR":
+        return `foi respondida.`;
+      case "ru":
+        return `получила ответ.`;
+      case "vi":
+        return `đã được trả lời.`;
+      case "zh-Hans":
+        return `已得到回答。`;
+      case "zh-Hant":
+        return `已得到回答。`;
+      case "en-XA":
+        return `[ŵáš áñšŵéŕéð. ~~~~~]`;
+      case "ar-XB":
+        return `‮was answered.‬`;
+    }
+    return `was answered.`;
+  }
+  function recordAboutBlocker(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي تنتظرها هذه المهمة،`;
+      case "de":
+        return `${key}, auf die diese Aufgabe wartet,`;
+      case "es":
+        return `${key}, a la que espera esta tarea,`;
+      case "fr":
+        return `${key}, que cette tâche attend,`;
+      case "ja":
+        return `このタスクが待っている ${key} は`;
+      case "ko":
+        return `이 작업이 기다리는 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, na które czeka to zadanie,`;
+      case "pt-BR":
+        return `${key}, que esta tarefa aguarda,`;
+      case "ru":
+        return `Задача ${key}, которую ждёт эта задача,`;
+      case "vi":
+        return `${key}, tác vụ mà tác vụ này đang chờ,`;
+      case "zh-Hans":
+        return `此任务等待的 ${key}`;
+      case "zh-Hant":
+        return `這項任務等待的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ţĥîš ţášķ ŵáîţš ƒöŕ, ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which this task waits for,‬`;
+    }
+    return `${key}, which this task waits for,`;
+  }
+  function recordAboutBuiltOn(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، المبنية على هذه المهمة،`;
+      case "de":
+        return `${key}, die auf dieser Aufgabe aufbaut,`;
+      case "es":
+        return `${key}, construida sobre esta tarea,`;
+      case "fr":
+        return `${key}, construite sur cette tâche,`;
+      case "ja":
+        return `このタスクを土台にした ${key} は`;
+      case "ko":
+        return `이 작업을 바탕으로 한 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, zbudowane na tym zadaniu,`;
+      case "pt-BR":
+        return `${key}, construída sobre esta tarefa,`;
+      case "ru":
+        return `Задача ${key}, построенная на этой задаче,`;
+      case "vi":
+        return `${key}, tác vụ dựa trên tác vụ này,`;
+      case "zh-Hans":
+        return `基于此任务构建的 ${key}`;
+      case "zh-Hant":
+        return `基於這項任務建置的 ${key}`;
+      case "en-XA":
+        return `[${key}, ƀûîļţ öñ ţĥîš ţášķ, ~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, built on this task,‬`;
+    }
+    return `${key}, built on this task,`;
+  }
+  function recordAboutCarriedOn(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت: تواصل ${key} عملها.`;
+      case "de":
+        return `wurde geschlossen: ${key} führt ihre Arbeit fort.`;
+      case "es":
+        return `se cerró: ${key} continúa su trabajo.`;
+      case "fr":
+        return `a été fermée : ${key} poursuit son travail.`;
+      case "ja":
+        return `終了し、${key} がその作業を引き継ぎます。`;
+      case "ko":
+        return `닫혔고, ${key}에서 작업을 이어서 진행해요.`;
+      case "pl":
+        return `zostało zamknięte: jego pracę kontynuuje zadanie ${key}.`;
+      case "pt-BR":
+        return `foi encerrada: ${key} continua o trabalho dela.`;
+      case "ru":
+        return `закрыта: её работу продолжает задача ${key}.`;
+      case "vi":
+        return `đã đóng: ${key} tiếp nối công việc của nó.`;
+      case "zh-Hans":
+        return `已关闭：由 ${key} 接续它的工作。`;
+      case "zh-Hant":
+        return `已關閉：由 ${key} 接續它的工作。`;
+      case "en-XA":
+        return `[çļöšéð: ${key} çáŕŕîéš öñ îţš ŵöŕķ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮closed: ‬${key}‮ carries on its work.‬`;
+    }
+    return `closed: ${key} carries on its work.`;
+  }
+  function recordAboutClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت.`;
+      case "de":
+        return `wurde geschlossen.`;
+      case "es":
+        return `se cerró.`;
+      case "fr":
+        return `a été fermée.`;
+      case "ja":
+        return `終了しました。`;
+      case "ko":
+        return `닫혔어요.`;
+      case "pl":
+        return `zostało zamknięte.`;
+      case "pt-BR":
+        return `foi encerrada.`;
+      case "ru":
+        return `закрыта.`;
+      case "vi":
+        return `đã đóng.`;
+      case "zh-Hans":
+        return `已关闭。`;
+      case "zh-Hant":
+        return `已關閉。`;
+      case "en-XA":
+        return `[çļöšéð. ~~~]`;
+      case "ar-XB":
+        return `‮closed.‬`;
+    }
+    return `closed.`;
+  }
+  function recordAboutCouldNotMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر دمجها.`;
+      case "de":
+        return `konnte nicht zusammengeführt werden.`;
+      case "es":
+        return `no se pudo fusionar.`;
+      case "fr":
+        return `n’a pas pu être fusionnée.`;
+      case "ja":
+        return `マージできませんでした。`;
+      case "ko":
+        return `병합하지 못했어요.`;
+      case "pl":
+        return `nie mogło zostać scalone.`;
+      case "pt-BR":
+        return `não pôde ser mesclada.`;
+      case "ru":
+        return `не прошла слияние.`;
+      case "vi":
+        return `không thể gộp.`;
+      case "zh-Hans":
+        return `未能合并。`;
+      case "zh-Hant":
+        return `未能合併。`;
+      case "en-XA":
+        return `[çöûļð ñöţ ɱéŕĝé. ~~~~~~]`;
+      case "ar-XB":
+        return `‮could not merge.‬`;
+    }
+    return `could not merge.`;
+  }
+  function recordAboutDiscarded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تجاهلها.`;
+      case "de":
+        return `wurde verworfen.`;
+      case "es":
+        return `se descartó.`;
+      case "fr":
+        return `a été abandonnée.`;
+      case "ja":
+        return `破棄されました。`;
+      case "ko":
+        return `폐기됐어요.`;
+      case "pl":
+        return `zostało odrzucone.`;
+      case "pt-BR":
+        return `foi descartada.`;
+      case "ru":
+        return `отброшена.`;
+      case "vi":
+        return `đã bị hủy bỏ.`;
+      case "zh-Hans":
+        return `已丢弃。`;
+      case "zh-Hant":
+        return `已捨棄。`;
+      case "en-XA":
+        return `[ŵáš ðîšçáŕðéð. ~~~~~]`;
+      case "ar-XB":
+        return `‮was discarded.‬`;
+    }
+    return `was discarded.`;
+  }
+  function recordAboutDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت.`;
+      case "de":
+        return `wurde aufgegeben.`;
+      case "es":
+        return `se abandonó.`;
+      case "fr":
+        return `a été écartée.`;
+      case "ja":
+        return `取りやめになりました。`;
+      case "ko":
+        return `중단됐어요.`;
+      case "pl":
+        return `zostało porzucone.`;
+      case "pt-BR":
+        return `foi abandonada.`;
+      case "ru":
+        return `снята.`;
+      case "vi":
+        return `đã bị bỏ qua.`;
+      case "zh-Hans":
+        return `已放弃。`;
+      case "zh-Hant":
+        return `已放棄。`;
+      case "en-XA":
+        return `[ŵáš ðŕöþþéð. ~~~~]`;
+      case "ar-XB":
+        return `‮was dropped.‬`;
+    }
+    return `was dropped.`;
+  }
+  function recordAboutDroppedFor(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت: تحل ${key} محلها.`;
+      case "de":
+        return `wurde aufgegeben: ${key} ersetzt sie.`;
+      case "es":
+        return `se abandonó: ${key} la reemplaza.`;
+      case "fr":
+        return `a été écartée : ${key} la remplace.`;
+      case "ja":
+        return `取りやめになり、${key} に置き換えられました。`;
+      case "ko":
+        return `${key}(으)로 대체되어 중단됐어요.`;
+      case "pl":
+        return `zostało porzucone: zastępuje je zadanie ${key}.`;
+      case "pt-BR":
+        return `foi abandonada: ${key} a substitui.`;
+      case "ru":
+        return `снята: её заменяет задача ${key}.`;
+      case "vi":
+        return `đã bị bỏ qua: ${key} thay thế nó.`;
+      case "zh-Hans":
+        return `已放弃：由 ${key} 取代。`;
+      case "zh-Hant":
+        return `已放棄：由 ${key} 取代。`;
+      case "en-XA":
+        return `[ŵáš ðŕöþþéð: ${key} ŕéþļáçéš îţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮was dropped: ‬${key}‮ replaces it.‬`;
+    }
+    return `was dropped: ${key} replaces it.`;
+  }
+  function recordAboutDroppedWhy(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت: ${why}.`;
+      case "de":
+        return `wurde aufgegeben: ${why}.`;
+      case "es":
+        return `se abandonó: ${why}.`;
+      case "fr":
+        return `a été écartée : ${why}.`;
+      case "ja":
+        return `取りやめになりました：${why}。`;
+      case "ko":
+        return `중단됐어요: ${why}.`;
+      case "pl":
+        return `zostało porzucone: ${why}.`;
+      case "pt-BR":
+        return `foi abandonada: ${why}.`;
+      case "ru":
+        return `снята: ${why}.`;
+      case "vi":
+        return `đã bị bỏ qua: ${why}.`;
+      case "zh-Hans":
+        return `已放弃：${why}。`;
+      case "zh-Hant":
+        return `已放棄：${why}。`;
+      case "en-XA":
+        return `[ŵáš ðŕöþþéð: ${why}. ~~~~~]`;
+      case "ar-XB":
+        return `‮was dropped: ‬${why}‮.‬`;
+    }
+    return `was dropped: ${why}.`;
+  }
+  function recordAboutFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت.`;
+      case "de":
+        return `ist fehlgeschlagen.`;
+      case "es":
+        return `falló.`;
+      case "fr":
+        return `a échoué.`;
+      case "ja":
+        return `失敗しました。`;
+      case "ko":
+        return `실패했어요.`;
+      case "pl":
+        return `zakończyło się niepowodzeniem.`;
+      case "pt-BR":
+        return `falhou.`;
+      case "ru":
+        return `не удалась.`;
+      case "vi":
+        return `đã không thành công.`;
+      case "zh-Hans":
+        return `已失败。`;
+      case "zh-Hant":
+        return `已失敗。`;
+      case "en-XA":
+        return `[ƒáîļéð. ~~~]`;
+      case "ar-XB":
+        return `‮failed.‬`;
+    }
+    return `failed.`;
+  }
+  function recordAboutFiled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت.`;
+      case "de":
+        return `wurde abgelegt.`;
+      case "es":
+        return `se anotó.`;
+      case "fr":
+        return `a été classée.`;
+      case "ja":
+        return `登録されました。`;
+      case "ko":
+        return `등록됐어요.`;
+      case "pl":
+        return `zostało dodane.`;
+      case "pt-BR":
+        return `foi registrada.`;
+      case "ru":
+        return `создана.`;
+      case "vi":
+        return `đã được đưa vào kho chờ.`;
+      case "zh-Hans":
+        return `已创建。`;
+      case "zh-Hant":
+        return `已建立。`;
+      case "en-XA":
+        return `[ŵáš ƒîļéð. ~~~~]`;
+      case "ar-XB":
+        return `‮was filed.‬`;
+    }
+    return `was filed.`;
+  }
+  function recordAboutFiledFrom(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت هذه المهمة أثناء العمل على ${key}.`;
+      case "de":
+        return `Bei der Arbeit an ${key} abgelegt.`;
+      case "es":
+        return `Anotada mientras se trabajaba en ${key}.`;
+      case "fr":
+        return `Classée pendant le travail sur ${key}.`;
+      case "ja":
+        return `${key} の作業中に登録されました。`;
+      case "ko":
+        return `${key} 작업 중에 등록됐어요.`;
+      case "pl":
+        return `Dodano podczas pracy nad zadaniem ${key}.`;
+      case "pt-BR":
+        return `Registrada durante o trabalho em ${key}.`;
+      case "ru":
+        return `Создана при работе над задачей ${key}.`;
+      case "vi":
+        return `Được đưa vào kho chờ trong lúc làm ${key}.`;
+      case "zh-Hans":
+        return `此任务是在处理 ${key} 时创建的。`;
+      case "zh-Hant":
+        return `這項任務是在處理 ${key} 時建立的。`;
+      case "en-XA":
+        return `[Ƒîļéð ŵĥîļé ŵöŕķîñĝ öñ ${key}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed while working on ‬${key}‮.‬`;
+    }
+    return `Filed while working on ${key}.`;
+  }
+  function recordAboutFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت.`;
+      case "de":
+        return `wurde abgeschlossen.`;
+      case "es":
+        return `terminó.`;
+      case "fr":
+        return `est terminée.`;
+      case "ja":
+        return `完了しました。`;
+      case "ko":
+        return `끝났어요.`;
+      case "pl":
+        return `zostało ukończone.`;
+      case "pt-BR":
+        return `foi concluída.`;
+      case "ru":
+        return `завершена.`;
+      case "vi":
+        return `đã hoàn tất.`;
+      case "zh-Hans":
+        return `已完成。`;
+      case "zh-Hant":
+        return `已完成。`;
+      case "en-XA":
+        return `[ƒîñîšĥéð. ~~~]`;
+      case "ar-XB":
+        return `‮finished.‬`;
+    }
+    return `finished.`;
+  }
+  function recordAboutFollowUp(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي أنشأتها هذه المهمة،`;
+      case "de":
+        return `${key}, von dieser Aufgabe abgelegt,`;
+      case "es":
+        return `${key}, anotada por esta tarea,`;
+      case "fr":
+        return `${key}, classée par cette tâche,`;
+      case "ja":
+        return `このタスクが登録した ${key} は`;
+      case "ko":
+        return `이 작업이 등록한 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, dodane przez to zadanie,`;
+      case "pt-BR":
+        return `${key}, registrada por esta tarefa,`;
+      case "ru":
+        return `Задача ${key}, созданная этой задачей,`;
+      case "vi":
+        return `${key}, tác vụ do tác vụ này đưa vào kho chờ,`;
+      case "zh-Hans":
+        return `由此任务创建的 ${key}`;
+      case "zh-Hant":
+        return `由這項任務建立的 ${key}`;
+      case "en-XA":
+        return `[${key}, ƒîļéð ƀý ţĥîš ţášķ, ~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, filed by this task,‬`;
+    }
+    return `${key}, filed by this task,`;
+  }
+  function recordAboutMerged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت.`;
+      case "de":
+        return `wurde zusammengeführt.`;
+      case "es":
+        return `se fusionó.`;
+      case "fr":
+        return `a été fusionnée.`;
+      case "ja":
+        return `マージされました。`;
+      case "ko":
+        return `병합됐어요.`;
+      case "pl":
+        return `zostało scalone.`;
+      case "pt-BR":
+        return `foi mesclada.`;
+      case "ru":
+        return `слита.`;
+      case "vi":
+        return `đã được gộp.`;
+      case "zh-Hans":
+        return `已合并。`;
+      case "zh-Hant":
+        return `已合併。`;
+      case "en-XA":
+        return `[ŵáš ɱéŕĝéð. ~~~~]`;
+      case "ar-XB":
+        return `‮was merged.‬`;
+    }
+    return `was merged.`;
+  }
+  function recordAboutMergedBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمجت الفرع ${change}.`;
+      case "de":
+        return `hat den Branch ${change} zusammengeführt.`;
+      case "es":
+        return `fusionó la rama ${change}.`;
+      case "fr":
+        return `a fusionné la branche ${change}.`;
+      case "ja":
+        return `ブランチ ${change} をマージしました。`;
+      case "ko":
+        return `분기 ${change}을(를) 병합했어요.`;
+      case "pl":
+        return `scaliło gałąź ${change}.`;
+      case "pt-BR":
+        return `mesclou o branch ${change}.`;
+      case "ru":
+        return `слила ветку ${change}.`;
+      case "vi":
+        return `đã gộp nhánh ${change}.`;
+      case "zh-Hans":
+        return `已合并分支 ${change}。`;
+      case "zh-Hant":
+        return `已合併分支 ${change}。`;
+      case "en-XA":
+        return `[ɱéŕĝéð ţĥé ƀŕáñçĥ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮merged the branch ‬${change}‮.‬`;
+    }
+    return `merged the branch ${change}.`;
+  }
+  function recordAboutMergedPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمجت طلب السحب ${change}.`;
+      case "de":
+        return `hat den Pull Request ${change} zusammengeführt.`;
+      case "es":
+        return `fusionó la solicitud de incorporación de cambios ${change}.`;
+      case "fr":
+        return `a fusionné la demande de tirage ${change}.`;
+      case "ja":
+        return `プルリクエスト ${change} をマージしました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}을(를) 병합했어요.`;
+      case "pl":
+        return `scaliło pull request ${change}.`;
+      case "pt-BR":
+        return `mesclou a solicitação de pull ${change}.`;
+      case "ru":
+        return `слила пул-реквест ${change}.`;
+      case "vi":
+        return `đã gộp pull request ${change}.`;
+      case "zh-Hans":
+        return `已合并拉取请求 ${change}。`;
+      case "zh-Hant":
+        return `已合併 pull request ${change}。`;
+      case "en-XA":
+        return `[ɱéŕĝéð þûļļ ŕéǫûéšţ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮merged pull request ‬${change}‮.‬`;
+    }
+    return `merged pull request ${change}.`;
+  }
+  function recordAboutNoLongerFiledFrom(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد ${key} مصدرًا لهذه المهمة.`;
+      case "de":
+        return `Stammt nicht mehr aus ${key}.`;
+      case "es":
+        return `Ya no figura como surgida de ${key}.`;
+      case "fr":
+        return `N’est plus issue de ${key}.`;
+      case "ja":
+        return `登録元は ${key} ではなくなりました。`;
+      case "ko":
+        return `이제 ${key}에서 비롯된 작업이 아니에요.`;
+      case "pl":
+        return `Nie pochodzi już z zadania ${key}.`;
+      case "pt-BR":
+        return `Não está mais registrada como vinda de ${key}.`;
+      case "ru":
+        return `Больше не считается созданной при работе над задачей ${key}.`;
+      case "vi":
+        return `Không còn bắt nguồn từ ${key}.`;
+      case "zh-Hans":
+        return `此任务不再记为源自 ${key}。`;
+      case "zh-Hant":
+        return `這項任務不再記為源自 ${key}。`;
+      case "en-XA":
+        return `[Ñö ļöñĝéŕ ƒîļéð ƒŕöɱ ${key}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No longer filed from ‬${key}‮.‬`;
+    }
+    return `No longer filed from ${key}.`;
+  }
+  function recordAboutNoLongerRelated(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد ${key} مرتبطة بهذه المهمة.`;
+      case "de":
+        return `${key} hängt nicht mehr mit dieser Aufgabe zusammen.`;
+      case "es":
+        return `${key} ya no está relacionada con esta tarea.`;
+      case "fr":
+        return `${key} n’est plus liée à cette tâche.`;
+      case "ja":
+        return `${key} はもうこのタスクに関連していません。`;
+      case "ko":
+        return `${key}은(는) 이제 이 작업과 관련이 없어요.`;
+      case "pl":
+        return `Zadanie ${key} nie jest już powiązane z tym zadaniem.`;
+      case "pt-BR":
+        return `${key} não está mais relacionada a esta tarefa.`;
+      case "ru":
+        return `Задача ${key} больше не связана с этой задачей.`;
+      case "vi":
+        return `${key} không còn liên quan đến tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 不再与此任务相关。`;
+      case "zh-Hant":
+        return `${key} 不再與這項任務相關。`;
+      case "en-XA":
+        return `[${key} îš ñö ļöñĝéŕ ŕéļáţéð ţö ţĥîš ţášķ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ is no longer related to this task.‬`;
+    }
+    return `${key} is no longer related to this task.`;
+  }
+  function recordAboutNoLongerReplaces(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد ${key} تحل محل هذه المهمة.`;
+      case "de":
+        return `${key} ersetzt diese Aufgabe nicht mehr.`;
+      case "es":
+        return `${key} ya no reemplaza a esta tarea.`;
+      case "fr":
+        return `${key} ne remplace plus cette tâche.`;
+      case "ja":
+        return `${key} はもうこのタスクを置き換えません。`;
+      case "ko":
+        return `${key}은(는) 이제 이 작업을 대체하지 않아요.`;
+      case "pl":
+        return `Zadanie ${key} nie zastępuje już tego zadania.`;
+      case "pt-BR":
+        return `${key} não substitui mais esta tarefa.`;
+      case "ru":
+        return `Задача ${key} больше не заменяет эту задачу.`;
+      case "vi":
+        return `${key} không còn thay thế tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 不再取代此任务。`;
+      case "zh-Hant":
+        return `${key} 不再取代這項任務。`;
+      case "en-XA":
+        return `[${key} ñö ļöñĝéŕ ŕéþļáçéš ţĥîš ţášķ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ no longer replaces this task.‬`;
+    }
+    return `${key} no longer replaces this task.`;
+  }
+  function recordAboutNoLongerWaits(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد ${key} تنتظر هذه المهمة.`;
+      case "de":
+        return `${key} wartet nicht mehr auf diese Aufgabe.`;
+      case "es":
+        return `${key} ya no espera a esta tarea.`;
+      case "fr":
+        return `${key} n’attend plus cette tâche.`;
+      case "ja":
+        return `${key} はもうこのタスクを待っていません。`;
+      case "ko":
+        return `${key}은(는) 이제 이 작업을 기다리지 않아요.`;
+      case "pl":
+        return `Zadanie ${key} nie czeka już na to zadanie.`;
+      case "pt-BR":
+        return `${key} não aguarda mais esta tarefa.`;
+      case "ru":
+        return `Задача ${key} больше не ждёт эту задачу.`;
+      case "vi":
+        return `${key} không còn chờ tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 不再等待此任务。`;
+      case "zh-Hant":
+        return `${key} 不再等待這項任務。`;
+      case "en-XA":
+        return `[${key} ñö ļöñĝéŕ ŵáîţš ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ no longer waits for this task.‬`;
+    }
+    return `${key} no longer waits for this task.`;
+  }
+  function recordAboutOpenedPull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتحت طلب سحب.`;
+      case "de":
+        return `hat einen Pull Request geöffnet.`;
+      case "es":
+        return `abrió una solicitud de incorporación de cambios.`;
+      case "fr":
+        return `a ouvert une demande de tirage.`;
+      case "ja":
+        return `プルリクエストを開きました。`;
+      case "ko":
+        return `끌어오기 요청을 열었어요.`;
+      case "pl":
+        return `otworzyło pull request.`;
+      case "pt-BR":
+        return `abriu uma solicitação de pull.`;
+      case "ru":
+        return `открыла пул-реквест.`;
+      case "vi":
+        return `đã mở một pull request.`;
+      case "zh-Hans":
+        return `已打开一个拉取请求。`;
+      case "zh-Hant":
+        return `已開啟一個 pull request。`;
+      case "en-XA":
+        return `[öþéñéð á þûļļ ŕéǫûéšţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opened a pull request.‬`;
+    }
+    return `opened a pull request.`;
+  }
+  function recordAboutOpenedPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتحت طلب السحب ${change}.`;
+      case "de":
+        return `hat den Pull Request ${change} geöffnet.`;
+      case "es":
+        return `abrió la solicitud de incorporación de cambios ${change}.`;
+      case "fr":
+        return `a ouvert la demande de tirage ${change}.`;
+      case "ja":
+        return `プルリクエスト ${change} を開きました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}을(를) 열었어요.`;
+      case "pl":
+        return `otworzyło pull request ${change}.`;
+      case "pt-BR":
+        return `abriu a solicitação de pull ${change}.`;
+      case "ru":
+        return `открыла пул-реквест ${change}.`;
+      case "vi":
+        return `đã mở pull request ${change}.`;
+      case "zh-Hans":
+        return `已打开拉取请求 ${change}。`;
+      case "zh-Hant":
+        return `已開啟 pull request ${change}。`;
+      case "en-XA":
+        return `[öþéñéð þûļļ ŕéǫûéšţ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮opened pull request ‬${change}‮.‬`;
+    }
+    return `opened pull request ${change}.`;
+  }
+  function recordAboutOrigin(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي أُنشئت منها هذه المهمة،`;
+      case "de":
+        return `${key}, aus der diese Aufgabe stammt,`;
+      case "es":
+        return `${key}, de la que surgió esta tarea,`;
+      case "fr":
+        return `${key}, dont cette tâche est issue,`;
+      case "ja":
+        return `このタスクの登録元である ${key} は`;
+      case "ko":
+        return `이 작업이 비롯된 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, podczas pracy nad którym dodano to zadanie,`;
+      case "pt-BR":
+        return `${key}, a partir da qual esta tarefa foi registrada,`;
+      case "ru":
+        return `Задача ${key}, при работе над которой создана эта задача,`;
+      case "vi":
+        return `${key}, nơi tác vụ này bắt nguồn,`;
+      case "zh-Hans":
+        return `此任务源自的 ${key}`;
+      case "zh-Hant":
+        return `這項任務源自的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ţĥîš ţášķ ŵáš ƒîļéð ƒŕöɱ, ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which this task was filed from,‬`;
+    }
+    return `${key}, which this task was filed from,`;
+  }
+  function recordAboutParent(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي هذه المهمة جزء منها،`;
+      case "de":
+        return `${key}, von der diese Aufgabe ein Teil ist,`;
+      case "es":
+        return `${key}, de la que esta tarea es parte,`;
+      case "fr":
+        return `${key}, dont cette tâche fait partie,`;
+      case "ja":
+        return `このタスクの親タスク ${key} は`;
+      case "ko":
+        return `이 작업의 상위 작업인 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, którego częścią jest to zadanie,`;
+      case "pt-BR":
+        return `${key}, da qual esta tarefa faz parte,`;
+      case "ru":
+        return `Задача ${key}, частью которой является эта задача,`;
+      case "vi":
+        return `${key}, tác vụ cha của tác vụ này,`;
+      case "zh-Hans":
+        return `此任务的上级任务 ${key}`;
+      case "zh-Hant":
+        return `這項任務的上層任務 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ţĥîš ţášķ îš á þáŕţ öƒ, ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which this task is a part of,‬`;
+    }
+    return `${key}, which this task is a part of,`;
+  }
+  function recordAboutPart(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، وهي جزء من هذه المهمة،`;
+      case "de":
+        return `${key}, ein Teil dieser Aufgabe,`;
+      case "es":
+        return `${key}, una parte de esta tarea,`;
+      case "fr":
+        return `${key}, une partie de cette tâche,`;
+      case "ja":
+        return `このタスクのパート ${key} は`;
+      case "ko":
+        return `이 작업의 부분인 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, część tego zadania,`;
+      case "pt-BR":
+        return `${key}, uma parte desta tarefa,`;
+      case "ru":
+        return `Задача ${key}, часть этой задачи,`;
+      case "vi":
+        return `${key}, một phần của tác vụ này,`;
+      case "zh-Hans":
+        return `此任务的组成部分 ${key}`;
+      case "zh-Hant":
+        return `這項任務的其中一個部分 ${key}`;
+      case "en-XA":
+        return `[${key}, á þáŕţ öƒ ţĥîš ţášķ, ~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, a part of this task,‬`;
+    }
+    return `${key}, a part of this task,`;
+  }
+  function recordAboutPushedBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دفعت الفرع ${change}.`;
+      case "de":
+        return `hat den Branch ${change} gepusht.`;
+      case "es":
+        return `insertó la rama ${change}.`;
+      case "fr":
+        return `a poussé la branche ${change}.`;
+      case "ja":
+        return `ブランチ ${change} をプッシュしました。`;
+      case "ko":
+        return `분기 ${change}을(를) 푸시했어요.`;
+      case "pl":
+        return `wypchnęło gałąź ${change}.`;
+      case "pt-BR":
+        return `fez push do branch ${change}.`;
+      case "ru":
+        return `отправила ветку ${change}.`;
+      case "vi":
+        return `đã đẩy nhánh ${change}.`;
+      case "zh-Hans":
+        return `已推送分支 ${change}。`;
+      case "zh-Hant":
+        return `已推送分支 ${change}。`;
+      case "en-XA":
+        return `[þûšĥéð ţĥé ƀŕáñçĥ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮pushed the branch ‬${change}‮.‬`;
+    }
+    return `pushed the branch ${change}.`;
+  }
+  function recordAboutRelated(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترتبط ${key} بهذه المهمة.`;
+      case "de":
+        return `${key} hängt mit dieser Aufgabe zusammen.`;
+      case "es":
+        return `${key} está relacionada con esta tarea.`;
+      case "fr":
+        return `${key} est liée à cette tâche.`;
+      case "ja":
+        return `${key} はこのタスクに関連しています。`;
+      case "ko":
+        return `${key}은(는) 이 작업과 관련이 있어요.`;
+      case "pl":
+        return `Zadanie ${key} jest powiązane z tym zadaniem.`;
+      case "pt-BR":
+        return `${key} está relacionada a esta tarefa.`;
+      case "ru":
+        return `Задача ${key} связана с этой задачей.`;
+      case "vi":
+        return `${key} có liên quan đến tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 与此任务相关。`;
+      case "zh-Hant":
+        return `${key} 與這項任務相關。`;
+      case "en-XA":
+        return `[${key} îš ŕéļáţéð ţö ţĥîš ţášķ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ is related to this task.‬`;
+    }
+    return `${key} is related to this task.`;
+  }
+  function recordAboutRelatedTask(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، المرتبطة بهذه المهمة،`;
+      case "de":
+        return `${key}, die mit dieser Aufgabe zusammenhängt,`;
+      case "es":
+        return `${key}, relacionada con esta tarea,`;
+      case "fr":
+        return `${key}, liée à cette tâche,`;
+      case "ja":
+        return `このタスクに関連する ${key} は`;
+      case "ko":
+        return `이 작업과 관련된 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, powiązane z tym zadaniem,`;
+      case "pt-BR":
+        return `${key}, relacionada a esta tarefa,`;
+      case "ru":
+        return `Задача ${key}, связанная с этой задачей,`;
+      case "vi":
+        return `${key}, tác vụ liên quan đến tác vụ này,`;
+      case "zh-Hans":
+        return `与此任务相关的 ${key}`;
+      case "zh-Hant":
+        return `與這項任務相關的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŕéļáţéð ţö ţĥîš ţášķ, ~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, related to this task,‬`;
+    }
+    return `${key}, related to this task,`;
+  }
+  function recordAboutReleased() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُصدرت.`;
+      case "de":
+        return `wurde veröffentlicht.`;
+      case "es":
+        return `se publicó.`;
+      case "fr":
+        return `a été publiée.`;
+      case "ja":
+        return `リリースされました。`;
+      case "ko":
+        return `릴리스됐어요.`;
+      case "pl":
+        return `zostało wydane.`;
+      case "pt-BR":
+        return `foi publicada.`;
+      case "ru":
+        return `выпущена.`;
+      case "vi":
+        return `đã được phát hành.`;
+      case "zh-Hans":
+        return `已发布。`;
+      case "zh-Hant":
+        return `已發布。`;
+      case "en-XA":
+        return `[ŵáš ŕéļéášéð. ~~~~~]`;
+      case "ar-XB":
+        return `‮was released.‬`;
+    }
+    return `was released.`;
+  }
+  function recordAboutReplaced(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي حلّت هذه المهمة محلها،`;
+      case "de":
+        return `${key}, die von dieser Aufgabe ersetzt wurde,`;
+      case "es":
+        return `${key}, que esta tarea reemplazó,`;
+      case "fr":
+        return `${key}, que cette tâche a remplacée,`;
+      case "ja":
+        return `このタスクが置き換えた ${key} は`;
+      case "ko":
+        return `이 작업이 대체한 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, które to zadanie zastąpiło,`;
+      case "pt-BR":
+        return `${key}, que esta tarefa substituiu,`;
+      case "ru":
+        return `Задача ${key}, которую заменила эта задача,`;
+      case "vi":
+        return `${key}, tác vụ mà tác vụ này đã thay thế,`;
+      case "zh-Hans":
+        return `被此任务取代的 ${key}`;
+      case "zh-Hant":
+        return `被這項任務取代的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ţĥîš ţášķ ŕéþļáçéð, ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which this task replaced,‬`;
+    }
+    return `${key}, which this task replaced,`;
+  }
+  function recordAboutReplacement(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي حلّت محل هذه المهمة،`;
+      case "de":
+        return `${key}, durch die diese Aufgabe ersetzt wurde,`;
+      case "es":
+        return `${key}, que reemplazó a esta tarea,`;
+      case "fr":
+        return `${key}, qui a remplacé cette tâche,`;
+      case "ja":
+        return `このタスクを置き換えた ${key} は`;
+      case "ko":
+        return `이 작업을 대체한 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, które zastąpiło to zadanie,`;
+      case "pt-BR":
+        return `${key}, que substituiu esta tarefa,`;
+      case "ru":
+        return `Задача ${key}, которая заменила эту задачу,`;
+      case "vi":
+        return `${key}, tác vụ đã thay thế tác vụ này,`;
+      case "zh-Hans":
+        return `取代了此任务的 ${key}`;
+      case "zh-Hant":
+        return `取代了這項任務的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ŕéþļáçéð ţĥîš ţášķ, ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which replaced this task,‬`;
+    }
+    return `${key}, which replaced this task,`;
+  }
+  function recordAboutReplaces(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحل ${key} محل هذه المهمة.`;
+      case "de":
+        return `${key} ersetzt diese Aufgabe.`;
+      case "es":
+        return `${key} reemplaza a esta tarea.`;
+      case "fr":
+        return `${key} remplace cette tâche.`;
+      case "ja":
+        return `${key} はこのタスクを置き換えます。`;
+      case "ko":
+        return `${key}이(가) 이 작업을 대체해요.`;
+      case "pl":
+        return `Zadanie ${key} zastępuje to zadanie.`;
+      case "pt-BR":
+        return `${key} substitui esta tarefa.`;
+      case "ru":
+        return `Задача ${key} заменяет эту задачу.`;
+      case "vi":
+        return `${key} thay thế tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 取代此任务。`;
+      case "zh-Hant":
+        return `${key} 取代這項任務。`;
+      case "en-XA":
+        return `[${key} ŕéþļáçéš ţĥîš ţášķ. ~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ replaces this task.‬`;
+    }
+    return `${key} replaces this task.`;
+  }
+  function recordAboutStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت.`;
+      case "de":
+        return `ist gestartet.`;
+      case "es":
+        return `se inició.`;
+      case "fr":
+        return `a démarré.`;
+      case "ja":
+        return `開始されました。`;
+      case "ko":
+        return `시작했어요.`;
+      case "pl":
+        return `zostało uruchomione.`;
+      case "pt-BR":
+        return `começou.`;
+      case "ru":
+        return `запущена.`;
+      case "vi":
+        return `đã bắt đầu.`;
+      case "zh-Hans":
+        return `已开始。`;
+      case "zh-Hant":
+        return `已開始。`;
+      case "en-XA":
+        return `[šţáŕţéð. ~~~]`;
+      case "ar-XB":
+        return `‮started.‬`;
+    }
+    return `started.`;
+  }
+  function recordAboutVia(input2) {
+    const key = input2.key;
+    const via = input2.via;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي حلّت محل ${via}،`;
+      case "de":
+        return `${key}, durch die ${via} ersetzt wurde,`;
+      case "es":
+        return `${key}, que reemplazó a ${via},`;
+      case "fr":
+        return `${key}, qui a remplacé ${via},`;
+      case "ja":
+        return `${via} を置き換えた ${key} は`;
+      case "ko":
+        return `${via}을(를) 대체한 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, które zastąpiło zadanie ${via},`;
+      case "pt-BR":
+        return `${key}, que substituiu ${via},`;
+      case "ru":
+        return `Задача ${key}, которая заменила задачу ${via},`;
+      case "vi":
+        return `${key}, tác vụ đã thay thế ${via},`;
+      case "zh-Hans":
+        return `取代了 ${via} 的 ${key}`;
+      case "zh-Hant":
+        return `取代了 ${via} 的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ŕéþļáçéð ${via}, ~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which replaced ‬${via}‮,‬`;
+    }
+    return `${key}, which replaced ${via},`;
+  }
+  function recordAboutWaiter(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key}، التي تنتظر هذه المهمة،`;
+      case "de":
+        return `${key}, die auf diese Aufgabe wartet,`;
+      case "es":
+        return `${key}, que espera a esta tarea,`;
+      case "fr":
+        return `${key}, qui attend cette tâche,`;
+      case "ja":
+        return `このタスクを待っている ${key} は`;
+      case "ko":
+        return `이 작업을 기다리는 ${key}은(는)`;
+      case "pl":
+        return `Zadanie ${key}, które czeka na to zadanie,`;
+      case "pt-BR":
+        return `${key}, que aguarda esta tarefa,`;
+      case "ru":
+        return `Задача ${key}, которая ждёт эту задачу,`;
+      case "vi":
+        return `${key}, tác vụ đang chờ tác vụ này,`;
+      case "zh-Hans":
+        return `等待此任务的 ${key}`;
+      case "zh-Hant":
+        return `等待這項任務的 ${key}`;
+      case "en-XA":
+        return `[${key}, ŵĥîçĥ ŵáîţš ƒöŕ ţĥîš ţášķ, ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮, which waits for this task,‬`;
+    }
+    return `${key}, which waits for this task,`;
+  }
+  function recordAboutWaits(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر ${key} هذه المهمة.`;
+      case "de":
+        return `${key} wartet auf diese Aufgabe.`;
+      case "es":
+        return `${key} espera a esta tarea.`;
+      case "fr":
+        return `${key} attend cette tâche.`;
+      case "ja":
+        return `${key} はこのタスクを待っています。`;
+      case "ko":
+        return `${key}이(가) 이 작업을 기다려요.`;
+      case "pl":
+        return `Zadanie ${key} czeka na to zadanie.`;
+      case "pt-BR":
+        return `${key} aguarda esta tarefa.`;
+      case "ru":
+        return `Задача ${key} ждёт эту задачу.`;
+      case "vi":
+        return `${key} đang chờ tác vụ này.`;
+      case "zh-Hans":
+        return `${key} 在等待此任务。`;
+      case "zh-Hant":
+        return `${key} 在等待這項任務。`;
+      case "en-XA":
+        return `[${key} ŵáîţš ƒöŕ ţĥîš ţášķ. ~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ waits for this task.‬`;
+    }
+    return `${key} waits for this task.`;
+  }
   function recordAgeDays(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -118687,6 +120003,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now`;
   }
+  function recordCancelRequested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طُلب الإلغاء`;
+      case "de":
+        return `Abbruch angefordert`;
+      case "es":
+        return `cancelación solicitada`;
+      case "fr":
+        return `annulation demandée`;
+      case "ja":
+        return `キャンセルを要求`;
+      case "ko":
+        return `취소 요청됨`;
+      case "pl":
+        return `poproszono o anulowanie`;
+      case "pt-BR":
+        return `cancelamento solicitado`;
+      case "ru":
+        return `запрошена отмена`;
+      case "vi":
+        return `đã yêu cầu hủy`;
+      case "zh-Hans":
+        return `已请求取消`;
+      case "zh-Hant":
+        return `已要求取消`;
+      case "en-XA":
+        return `[çáñçéļ ŕéǫûéšţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮cancel requested‬`;
+    }
+    return `cancel requested`;
+  }
   function recordCardClosed() {
     switch (currentLanguage()) {
       case "ar":
@@ -118951,6 +120300,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Quick`;
   }
+  function recordClosedAllFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى كل ما تحتها`;
+      case "de":
+        return `alles darunter ist abgeschlossen`;
+      case "es":
+        return `todo lo que contiene está terminado`;
+      case "fr":
+        return `tout ce qu’elle contient est fini`;
+      case "ja":
+        return `配下の作業はすべて終わりました`;
+      case "ko":
+        return `하위 작업이 모두 끝남`;
+      case "pl":
+        return `wszystko pod nim ukończono`;
+      case "pt-BR":
+        return `tudo o que está dentro dela terminou`;
+      case "ru":
+        return `всё, что в неё входит, завершено`;
+      case "vi":
+        return `mọi mục bên dưới đã hoàn tất`;
+      case "zh-Hans":
+        return `其下的所有任务都已结束`;
+      case "zh-Hant":
+        return `底下的項目都已結束`;
+      case "en-XA":
+        return `[éṽéŕýţĥîñĝ ûñðéŕ îţ îš ƒîñîšĥéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮everything under it is finished‬`;
+    }
+    return `everything under it is finished`;
+  }
+  function recordClosedAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة`;
+      case "de":
+        return `beantwortet`;
+      case "es":
+        return `respondida`;
+      case "fr":
+        return `réponse donnée`;
+      case "ja":
+        return `回答済み`;
+      case "ko":
+        return `답변함`;
+      case "pl":
+        return `odpowiedziano`;
+      case "pt-BR":
+        return `respondida`;
+      case "ru":
+        return `ответ дан`;
+      case "vi":
+        return `đã được trả lời`;
+      case "zh-Hans":
+        return `已回答`;
+      case "zh-Hant":
+        return `已回答`;
+      case "en-XA":
+        return `[áñšŵéŕéð ~~~]`;
+      case "ar-XB":
+        return `‮answered‬`;
+    }
+    return `answered`;
+  }
   function recordClosedBeforeStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -118983,6 +120398,938 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You closed this task before it started.‬`;
     }
     return `You closed this task before it started.`;
+  }
+  function recordClosedBuilderClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - أُغلقت مهمة من بنى التغيير`;
+      case "de":
+        return `ersetzt – ihr Ersteller wurde geschlossen`;
+      case "es":
+        return `reemplazada - se cerró la tarea de quien construyó el cambio`;
+      case "fr":
+        return `remplacée – son constructeur est fermé`;
+      case "ja":
+        return `置き換え済み - ビルダーのタスクが終了しました`;
+      case "ko":
+        return `대체됨 - 빌더 작업이 닫힘`;
+      case "pl":
+        return `zastąpione – zadanie autora zmiany zostało zamknięte`;
+      case "pt-BR":
+        return `substituída - a tarefa de quem construiu a mudança foi encerrada`;
+      case "ru":
+        return `заменена — задача автора изменения закрыта`;
+      case "vi":
+        return `đã bị thay thế - tác vụ của người xây dựng đã đóng`;
+      case "zh-Hans":
+        return `已无需继续——它的构建者已关闭`;
+      case "zh-Hant":
+        return `已無需繼續，它的建置者已關閉`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - îţš ƀûîļðéŕ çļöšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - its builder closed‬`;
+    }
+    return `superseded - its builder closed`;
+  }
+  function recordClosedCancelled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغيت`;
+      case "de":
+        return `abgebrochen`;
+      case "es":
+        return `cancelada`;
+      case "fr":
+        return `annulée`;
+      case "ja":
+        return `キャンセル済み`;
+      case "ko":
+        return `취소됨`;
+      case "pl":
+        return `anulowane`;
+      case "pt-BR":
+        return `cancelada`;
+      case "ru":
+        return `отменена`;
+      case "vi":
+        return `đã hủy`;
+      case "zh-Hans":
+        return `已取消`;
+      case "zh-Hant":
+        return `已取消`;
+      case "en-XA":
+        return `[çáñçéļļéð ~~~]`;
+      case "ar-XB":
+        return `‮cancelled‬`;
+    }
+    return `cancelled`;
+  }
+  function recordClosedCardGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد بطاقتها موجودة`;
+      case "de":
+        return `ihre Karte gibt es nicht mehr`;
+      case "es":
+        return `su tarjeta ya no existe`;
+      case "fr":
+        return `sa carte n’existe plus`;
+      case "ja":
+        return `カードがなくなりました`;
+      case "ko":
+        return `카드가 없어짐`;
+      case "pl":
+        return `jego karty już nie ma`;
+      case "pt-BR":
+        return `o cartão dela não existe mais`;
+      case "ru":
+        return `её карточки больше нет`;
+      case "vi":
+        return `thẻ của nó không còn nữa`;
+      case "zh-Hans":
+        return `它的卡片已不存在`;
+      case "zh-Hant":
+        return `它的卡片已不存在`;
+      case "en-XA":
+        return `[îţš çáŕð îš ĝöñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮its card is gone‬`;
+    }
+    return `its card is gone`;
+  }
+  function recordClosedChose(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختير «${label}»`;
+      case "de":
+        return `„${label}“ gewählt`;
+      case "es":
+        return `se eligió «${label}»`;
+      case "fr":
+        return `choix : « ${label} »`;
+      case "ja":
+        return `「${label}」を選択`;
+      case "ko":
+        return `"${label}" 선택함`;
+      case "pl":
+        return `wybrano „${label}”`;
+      case "pt-BR":
+        return `opção escolhida: “${label}”`;
+      case "ru":
+        return `выбрано «${label}»`;
+      case "vi":
+        return `đã chọn “${label}”`;
+      case "zh-Hans":
+        return `选择了“${label}”`;
+      case "zh-Hant":
+        return `選了「${label}」`;
+      case "en-XA":
+        return `[çĥöšé "${label}" ~~~]`;
+      case "ar-XB":
+        return `‮chose "‬${label}‮"‬`;
+    }
+    return `chose "${label}"`;
+  }
+  function recordClosedDiscarded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التجاهل`;
+      case "de":
+        return `verworfen`;
+      case "es":
+        return `descartada`;
+      case "fr":
+        return `abandonnée`;
+      case "ja":
+        return `破棄`;
+      case "ko":
+        return `폐기함`;
+      case "pl":
+        return `odrzucone`;
+      case "pt-BR":
+        return `descartada`;
+      case "ru":
+        return `отброшена`;
+      case "vi":
+        return `đã hủy bỏ`;
+      case "zh-Hans":
+        return `已丢弃`;
+      case "zh-Hant":
+        return `已捨棄`;
+      case "en-XA":
+        return `[ðîšçáŕðéð ~~~]`;
+      case "ar-XB":
+        return `‮discarded‬`;
+    }
+    return `discarded`;
+  }
+  function recordClosedDroppedWhy(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت - ${why}`;
+      case "de":
+        return `aufgegeben – ${why}`;
+      case "es":
+        return `abandonada - ${why}`;
+      case "fr":
+        return `écartée – ${why}`;
+      case "ja":
+        return `取りやめ - ${why}`;
+      case "ko":
+        return `중단함 - ${why}`;
+      case "pl":
+        return `porzucone – ${why}`;
+      case "pt-BR":
+        return `abandonada - ${why}`;
+      case "ru":
+        return `снята — ${why}`;
+      case "vi":
+        return `đã bỏ qua - ${why}`;
+      case "zh-Hans":
+        return `已放弃——${why}`;
+      case "zh-Hant":
+        return `已放棄，${why}`;
+      case "en-XA":
+        return `[ðŕöþþéð - ${why} ~~~~]`;
+      case "ar-XB":
+        return `‮dropped - ‬${why}`;
+    }
+    return `dropped - ${why}`;
+  }
+  function recordClosedFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت: ${error2}`;
+      case "de":
+        return `fehlgeschlagen: ${error2}`;
+      case "es":
+        return `falló: ${error2}`;
+      case "fr":
+        return `échec : ${error2}`;
+      case "ja":
+        return `失敗：${error2}`;
+      case "ko":
+        return `실패: ${error2}`;
+      case "pl":
+        return `niepowodzenie: ${error2}`;
+      case "pt-BR":
+        return `falhou: ${error2}`;
+      case "ru":
+        return `сбой: ${error2}`;
+      case "vi":
+        return `không thành công: ${error2}`;
+      case "zh-Hans":
+        return `失败：${error2}`;
+      case "zh-Hant":
+        return `失敗：${error2}`;
+      case "en-XA":
+        return `[ƒáîļéð: ${error2} ~~~]`;
+      case "ar-XB":
+        return `‮failed: ‬${error2}`;
+    }
+    return `failed: ${error2}`;
+  }
+  function recordClosedFailedUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت: السبب غير معروف`;
+      case "de":
+        return `fehlgeschlagen: unbekannter Fehler`;
+      case "es":
+        return `falló: error desconocido`;
+      case "fr":
+        return `échec : cause inconnue`;
+      case "ja":
+        return `失敗：不明なエラー`;
+      case "ko":
+        return `실패: 알 수 없는 오류`;
+      case "pl":
+        return `niepowodzenie: nieznany błąd`;
+      case "pt-BR":
+        return `falhou: erro desconhecido`;
+      case "ru":
+        return `сбой: неизвестная ошибка`;
+      case "vi":
+        return `không thành công: không rõ nguyên nhân`;
+      case "zh-Hans":
+        return `失败：未知错误`;
+      case "zh-Hant":
+        return `失敗：未知錯誤`;
+      case "en-XA":
+        return `[ƒáîļéð: ûñķñöŵñ éŕŕöŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮failed: unknown error‬`;
+    }
+    return `failed: unknown error`;
+  }
+  function recordClosedFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت`;
+      case "de":
+        return `abgeschlossen`;
+      case "es":
+        return `terminada`;
+      case "fr":
+        return `terminée`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `끝남`;
+      case "pl":
+        return `ukończone`;
+      case "pt-BR":
+        return `concluída`;
+      case "ru":
+        return `завершена`;
+      case "vi":
+        return `đã hoàn tất`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[ƒîñîšĥéð ~~~]`;
+      case "ar-XB":
+        return `‮finished‬`;
+    }
+    return `finished`;
+  }
+  function recordClosedFinishedWith(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت: ${words2}`;
+      case "de":
+        return `abgeschlossen: ${words2}`;
+      case "es":
+        return `terminada: ${words2}`;
+      case "fr":
+        return `terminée : ${words2}`;
+      case "ja":
+        return `完了：${words2}`;
+      case "ko":
+        return `끝남: ${words2}`;
+      case "pl":
+        return `ukończone: ${words2}`;
+      case "pt-BR":
+        return `concluída: ${words2}`;
+      case "ru":
+        return `завершена: ${words2}`;
+      case "vi":
+        return `đã hoàn tất: ${words2}`;
+      case "zh-Hans":
+        return `已完成：${words2}`;
+      case "zh-Hant":
+        return `已完成：${words2}`;
+      case "en-XA":
+        return `[ƒîñîšĥéð: ${words2} ~~~~]`;
+      case "ar-XB":
+        return `‮finished: ‬${words2}`;
+    }
+    return `finished: ${words2}`;
+  }
+  function recordClosedLanded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت في الفرع الرئيسي`;
+      case "de":
+        return `in den Hauptbranch zusammengeführt`;
+      case "es":
+        return `fusionada en la rama principal`;
+      case "fr":
+        return `fusionnée dans la branche principale`;
+      case "ja":
+        return `メインブランチにマージ済み`;
+      case "ko":
+        return `기본 분기에 병합됨`;
+      case "pl":
+        return `scalone z gałęzią główną`;
+      case "pt-BR":
+        return `mesclada no branch principal`;
+      case "ru":
+        return `слита в основную ветку`;
+      case "vi":
+        return `đã gộp vào nhánh chính`;
+      case "zh-Hans":
+        return `已合并到主分支`;
+      case "zh-Hant":
+        return `已合併到主分支`;
+      case "en-XA":
+        return `[ļáñðéð ~~]`;
+      case "ar-XB":
+        return `‮landed‬`;
+    }
+    return `landed`;
+  }
+  function recordClosedLandedFastForward() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت في الفرع الرئيسي (تقديم سريع)`;
+      case "de":
+        return `in den Hauptbranch zusammengeführt (Fast-Forward)`;
+      case "es":
+        return `fusionada en la rama principal (avance rápido)`;
+      case "fr":
+        return `fusionnée dans la branche principale (avance rapide)`;
+      case "ja":
+        return `メインブランチにマージ済み（早送り）`;
+      case "ko":
+        return `기본 분기에 병합됨 (빨리 감기)`;
+      case "pl":
+        return `scalone z gałęzią główną (fast-forward)`;
+      case "pt-BR":
+        return `mesclada no branch principal (fast-forward)`;
+      case "ru":
+        return `слита в основную ветку (fast-forward)`;
+      case "vi":
+        return `đã gộp vào nhánh chính (fast-forward)`;
+      case "zh-Hans":
+        return `已合并到主分支（快进）`;
+      case "zh-Hant":
+        return `已合併到主分支（快轉）`;
+      case "en-XA":
+        return `[ļáñðéð (ƒášţ-ƒöŕŵáŕð) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮landed (fast-forward)‬`;
+    }
+    return `landed (fast-forward)`;
+  }
+  function recordClosedLandedMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت في الفرع الرئيسي (إيداع دمج)`;
+      case "de":
+        return `in den Hauptbranch zusammengeführt (Merge-Commit)`;
+      case "es":
+        return `fusionada en la rama principal (confirmación de fusión)`;
+      case "fr":
+        return `fusionnée dans la branche principale (commit de fusion)`;
+      case "ja":
+        return `メインブランチにマージ済み（マージコミット）`;
+      case "ko":
+        return `기본 분기에 병합됨 (병합 커밋)`;
+      case "pl":
+        return `scalone z gałęzią główną (scalenie)`;
+      case "pt-BR":
+        return `mesclada no branch principal (mesclagem)`;
+      case "ru":
+        return `слита в основную ветку (слияние)`;
+      case "vi":
+        return `đã gộp vào nhánh chính (commit gộp)`;
+      case "zh-Hans":
+        return `已合并到主分支（合并提交）`;
+      case "zh-Hant":
+        return `已合併到主分支（合併提交）`;
+      case "en-XA":
+        return `[ļáñðéð (ɱéŕĝé) ~~~~~]`;
+      case "ar-XB":
+        return `‮landed (merge)‬`;
+    }
+    return `landed (merge)`;
+  }
+  function recordClosedLandedPr() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت في الفرع الرئيسي (طلب سحب)`;
+      case "de":
+        return `in den Hauptbranch zusammengeführt (Pull Request)`;
+      case "es":
+        return `fusionada en la rama principal (solicitud de incorporación de cambios)`;
+      case "fr":
+        return `fusionnée dans la branche principale (demande de tirage)`;
+      case "ja":
+        return `メインブランチにマージ済み（PR）`;
+      case "ko":
+        return `기본 분기에 병합됨 (PR)`;
+      case "pl":
+        return `scalone z gałęzią główną (pr)`;
+      case "pt-BR":
+        return `mesclada no branch principal (pr)`;
+      case "ru":
+        return `слита в основную ветку (pr)`;
+      case "vi":
+        return `đã gộp vào nhánh chính (PR)`;
+      case "zh-Hans":
+        return `已合并到主分支（拉取请求）`;
+      case "zh-Hant":
+        return `已合併到主分支（pull request）`;
+      case "en-XA":
+        return `[ļáñðéð (þŕ) ~~~~]`;
+      case "ar-XB":
+        return `‮landed (pr)‬`;
+    }
+    return `landed (pr)`;
+  }
+  function recordClosedMerged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت`;
+      case "de":
+        return `zusammengeführt`;
+      case "es":
+        return `fusionada`;
+      case "fr":
+        return `fusionnée`;
+      case "ja":
+        return `マージ済み`;
+      case "ko":
+        return `병합됨`;
+      case "pl":
+        return `scalone`;
+      case "pt-BR":
+        return `mesclada`;
+      case "ru":
+        return `слита`;
+      case "vi":
+        return `đã gộp`;
+      case "zh-Hans":
+        return `已合并`;
+      case "zh-Hant":
+        return `已合併`;
+      case "en-XA":
+        return `[ɱéŕĝéð ~~]`;
+      case "ar-XB":
+        return `‮merged‬`;
+    }
+    return `merged`;
+  }
+  function recordClosedNoLongerWanted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت - لم تعد مطلوبة`;
+      case "de":
+        return `aufgegeben – Nicht mehr gewünscht`;
+      case "es":
+        return `abandonada - Ya no se necesita`;
+      case "fr":
+        return `écartée – Plus souhaitée`;
+      case "ja":
+        return `取りやめ - 不要になりました`;
+      case "ko":
+        return `중단함 - 더 이상 필요 없음`;
+      case "pl":
+        return `porzucone – Już niepotrzebne`;
+      case "pt-BR":
+        return `abandonada - Não é mais necessária`;
+      case "ru":
+        return `снята — Больше не нужна`;
+      case "vi":
+        return `đã bỏ qua - Không còn cần thiết`;
+      case "zh-Hans":
+        return `已放弃——不再需要`;
+      case "zh-Hant":
+        return `已放棄，不再需要`;
+      case "en-XA":
+        return `[ðŕöþþéð - Ñö ļöñĝéŕ ŵáñţéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮dropped - No longer wanted‬`;
+    }
+    return `dropped - No longer wanted`;
+  }
+  function recordClosedNoneWentAhead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يمضِ شيء مما تحتها`;
+      case "de":
+        return `nichts darunter wurde weitergeführt`;
+      case "es":
+        return `nada de lo que contiene siguió adelante`;
+      case "fr":
+        return `rien de ce qu’elle contient n’a abouti`;
+      case "ja":
+        return `配下の作業はどれも進みませんでした`;
+      case "ko":
+        return `하위 작업이 하나도 진행되지 않음`;
+      case "pl":
+        return `nic pod nim nie ruszyło dalej`;
+      case "pt-BR":
+        return `nada dentro dela foi adiante`;
+      case "ru":
+        return `ничего из того, что в неё входит, не выполнено`;
+      case "vi":
+        return `không có mục nào bên dưới tiếp tục`;
+      case "zh-Hans":
+        return `其下没有任何任务继续`;
+      case "zh-Hant":
+        return `底下沒有任何項目繼續進行`;
+      case "en-XA":
+        return `[ñöţĥîñĝ ûñðéŕ îţ ŵéñţ áĥéáð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing under it went ahead‬`;
+    }
+    return `nothing under it went ahead`;
+  }
+  function recordClosedParentClosed(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - أُغلقت «${title}»`;
+      case "de":
+        return `ersetzt – „${title}“ wurde geschlossen`;
+      case "es":
+        return `reemplazada - «${title}» se cerró`;
+      case "fr":
+        return `remplacée – « ${title} » est fermée`;
+      case "ja":
+        return `置き換え済み - 「${title}」が終了しました`;
+      case "ko":
+        return `대체됨 - 상위 작업 "${title}" 닫힘`;
+      case "pl":
+        return `zastąpione – zadanie „${title}” zostało zamknięte`;
+      case "pt-BR":
+        return `substituída - a tarefa “${title}” foi encerrada`;
+      case "ru":
+        return `заменена — задача «${title}» закрыта`;
+      case "vi":
+        return `đã bị thay thế - “${title}” đã đóng`;
+      case "zh-Hans":
+        return `已无需继续——“${title}”已关闭`;
+      case "zh-Hant":
+        return `已無需繼續，「${title}」已關閉`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - "${title}" çļöšéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - "‬${title}‮" closed‬`;
+    }
+    return `superseded - "${title}" closed`;
+  }
+  function recordClosedParentDropped(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - أُسقطت «${title}» (${key})`;
+      case "de":
+        return `ersetzt – „${title}“ (${key}) wurde aufgegeben`;
+      case "es":
+        return `reemplazada - «${title}» (${key}) se abandonó`;
+      case "fr":
+        return `remplacée – « ${title} » (${key}) a été écartée`;
+      case "ja":
+        return `置き換え済み - 「${title}」（${key}）が取りやめになりました`;
+      case "ko":
+        return `대체됨 - 상위 작업 "${title}" (${key}) 중단됨`;
+      case "pl":
+        return `zastąpione – zadanie „${title}” (${key}) zostało porzucone`;
+      case "pt-BR":
+        return `substituída - a tarefa “${title}” (${key}) foi abandonada`;
+      case "ru":
+        return `заменена — задача «${title}» (${key}) снята`;
+      case "vi":
+        return `đã bị thay thế - “${title}” (${key}) đã bị bỏ qua`;
+      case "zh-Hans":
+        return `已无需继续——“${title}”（${key}）已放弃`;
+      case "zh-Hant":
+        return `已無需繼續，「${title}」（${key}）已放棄`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - "${title}" (${key}) ŵáš ðŕöþþéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - "‬${title}‮" (‬${key}‮) was dropped‬`;
+    }
+    return `superseded - "${title}" (${key}) was dropped`;
+  }
+  function recordClosedProgramDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - أُسقط برنامجها`;
+      case "de":
+        return `ersetzt – ihr Programm wurde aufgegeben`;
+      case "es":
+        return `reemplazada - su programa se abandonó`;
+      case "fr":
+        return `remplacée – son programme a été écarté`;
+      case "ja":
+        return `置き換え済み - プログラムが取りやめになりました`;
+      case "ko":
+        return `대체됨 - 프로그램이 중단됨`;
+      case "pl":
+        return `zastąpione – jego program został porzucony`;
+      case "pt-BR":
+        return `substituída - o programa dela foi abandonado`;
+      case "ru":
+        return `заменена — её программа снята`;
+      case "vi":
+        return `đã bị thay thế - chương trình của nó đã bị bỏ qua`;
+      case "zh-Hans":
+        return `已无需继续——它的程序已被放弃`;
+      case "zh-Hant":
+        return `已無需繼續，它的程序已被放棄`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - îţš þŕöĝŕáɱ ŵáš ðŕöþþéð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - its program was dropped‬`;
+    }
+    return `superseded - its program was dropped`;
+  }
+  function recordClosedProgramEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - انتهى برنامجها دون أن ينتظرها`;
+      case "de":
+        return `ersetzt – ihr Programm endete, ohne auf sie zu warten`;
+      case "es":
+        return `reemplazada - su programa terminó sin esperarla`;
+      case "fr":
+        return `remplacée – son programme s’est terminé sans l’attendre`;
+      case "ja":
+        return `置き換え済み - プログラムがこのタスクを待たずに終了しました`;
+      case "ko":
+        return `대체됨 - 프로그램이 이 작업을 기다리지 않고 끝남`;
+      case "pl":
+        return `zastąpione – jego program zakończył się, nie czekając na to zadanie`;
+      case "pt-BR":
+        return `substituída - o programa dela terminou sem esperar por ela`;
+      case "ru":
+        return `заменена — её программа завершилась, не дождавшись этой задачи`;
+      case "vi":
+        return `đã bị thay thế - chương trình của nó đã kết thúc mà không chờ nó`;
+      case "zh-Hans":
+        return `已无需继续——它的程序没有等它就结束了`;
+      case "zh-Hant":
+        return `已無需繼續，它的程序沒等它就結束了`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - îţš þŕöĝŕáɱ éñðéð ŵîţĥöûţ ŵáîţîñĝ ƒöŕ îţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - its program ended without waiting for it‬`;
+    }
+    return `superseded - its program ended without waiting for it`;
+  }
+  function recordClosedProgramRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة - قرأ برنامجها نتيجتها`;
+      case "de":
+        return `beantwortet – ihr Programm hat ihr Ergebnis gelesen`;
+      case "es":
+        return `respondida - su programa leyó su resultado`;
+      case "fr":
+        return `réponse donnée – son programme a lu son résultat`;
+      case "ja":
+        return `回答済み - プログラムが結果を読み取りました`;
+      case "ko":
+        return `답변함 - 프로그램이 결과를 읽음`;
+      case "pl":
+        return `odpowiedziano – jego program odczytał wynik`;
+      case "pt-BR":
+        return `respondida - o programa dela leu o resultado`;
+      case "ru":
+        return `ответ дан — её программа прочитала результат`;
+      case "vi":
+        return `đã được trả lời - chương trình của nó đã đọc kết quả`;
+      case "zh-Hans":
+        return `已回答——它的程序已读取它的结果`;
+      case "zh-Hant":
+        return `已回答，它的程序已讀取它的結果`;
+      case "en-XA":
+        return `[áñšŵéŕéð - îţš þŕöĝŕáɱ ŕéáð îţš ŕéšûļţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered - its program read its result‬`;
+    }
+    return `answered - its program read its result`;
+  }
+  function recordClosedReleased() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُصدرت عبر عملية خارجية`;
+      case "de":
+        return `über einen externen Prozess veröffentlicht`;
+      case "es":
+        return `publicada mediante un proceso externo`;
+      case "fr":
+        return `publiée par un processus externe`;
+      case "ja":
+        return `外部のプロセスでリリース済み`;
+      case "ko":
+        return `외부 절차를 통해 릴리스됨`;
+      case "pl":
+        return `wydane w zewnętrznym procesie`;
+      case "pt-BR":
+        return `publicada por um processo externo`;
+      case "ru":
+        return `выпущена через внешний процесс`;
+      case "vi":
+        return `đã phát hành qua một quá trình bên ngoài`;
+      case "zh-Hans":
+        return `已通过外部流程发布`;
+      case "zh-Hant":
+        return `已透過外部流程發布`;
+      case "en-XA":
+        return `[ŕéļéášéð ţĥŕöûĝĥ áñ éẋţéŕñáļ þŕöçéšš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮released through an external process‬`;
+    }
+    return `released through an external process`;
+  }
+  function recordClosedScriptFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى نصها البرمجي`;
+      case "de":
+        return `ihr Skript ist fertig`;
+      case "es":
+        return `su script terminó`;
+      case "fr":
+        return `son script s’est terminé`;
+      case "ja":
+        return `スクリプトが完了しました`;
+      case "ko":
+        return `스크립트가 끝남`;
+      case "pl":
+        return `jego skrypt zakończył działanie`;
+      case "pt-BR":
+        return `o script dela terminou`;
+      case "ru":
+        return `её скрипт завершился`;
+      case "vi":
+        return `tập lệnh của nó đã chạy xong`;
+      case "zh-Hans":
+        return `它的脚本已运行完毕`;
+      case "zh-Hant":
+        return `它的指令碼已執行完畢`;
+      case "en-XA":
+        return `[îţš šçŕîþţ ƒîñîšĥéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its script finished‬`;
+    }
+    return `its script finished`;
+  }
+  function recordClosedScriptStopped(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف نصها البرمجي: ${error2}`;
+      case "de":
+        return `ihr Skript hat gestoppt: ${error2}`;
+      case "es":
+        return `su script se detuvo: ${error2}`;
+      case "fr":
+        return `son script s’est arrêté : ${error2}`;
+      case "ja":
+        return `スクリプトが停止しました：${error2}`;
+      case "ko":
+        return `스크립트가 중지됨: ${error2}`;
+      case "pl":
+        return `jego skrypt się zatrzymał: ${error2}`;
+      case "pt-BR":
+        return `o script dela parou: ${error2}`;
+      case "ru":
+        return `её скрипт остановился: ${error2}`;
+      case "vi":
+        return `tập lệnh của nó đã dừng: ${error2}`;
+      case "zh-Hans":
+        return `它的脚本已停止：${error2}`;
+      case "zh-Hant":
+        return `它的指令碼已停止：${error2}`;
+      case "en-XA":
+        return `[îţš šçŕîþţ šţöþþéð: ${error2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its script stopped: ‬${error2}`;
+    }
+    return `its script stopped: ${error2}`;
+  }
+  function recordClosedSettled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُسمت`;
+      case "de":
+        return `erledigt`;
+      case "es":
+        return `resuelta`;
+      case "fr":
+        return `réglée`;
+      case "ja":
+        return `解決済み`;
+      case "ko":
+        return `해결됨`;
+      case "pl":
+        return `rozstrzygnięte`;
+      case "pt-BR":
+        return `resolvida`;
+      case "ru":
+        return `решена`;
+      case "vi":
+        return `đã giải quyết`;
+      case "zh-Hans":
+        return `已解决`;
+      case "zh-Hant":
+        return `已解決`;
+      case "en-XA":
+        return `[šéţţļéð ~~~]`;
+      case "ar-XB":
+        return `‮settled‬`;
+    }
+    return `settled`;
+  }
+  function recordClosedSuperseded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حلّ محلها غيرها`;
+      case "de":
+        return `ersetzt`;
+      case "es":
+        return `reemplazada`;
+      case "fr":
+        return `remplacée`;
+      case "ja":
+        return `置き換え済み`;
+      case "ko":
+        return `대체됨`;
+      case "pl":
+        return `zastąpione`;
+      case "pt-BR":
+        return `substituída`;
+      case "ru":
+        return `заменена`;
+      case "vi":
+        return `đã bị thay thế`;
+      case "zh-Hans":
+        return `已被取代`;
+      case "zh-Hant":
+        return `已被取代`;
+      case "en-XA":
+        return `[šûþéŕšéðéð ~~~~]`;
+      case "ar-XB":
+        return `‮superseded‬`;
+    }
+    return `superseded`;
+  }
+  function recordClosedWithdrawn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحبت لتقادمها`;
+      case "de":
+        return `als überholt zurückgezogen`;
+      case "es":
+        return `retirada por obsoleta`;
+      case "fr":
+        return `retirée car obsolète`;
+      case "ja":
+        return `古くなったため取り下げ`;
+      case "ko":
+        return `더 이상 유효하지 않아 철회됨`;
+      case "pl":
+        return `wycofane jako nieaktualne`;
+      case "pt-BR":
+        return `retirada por estar obsoleta`;
+      case "ru":
+        return `отозвана как устаревшая`;
+      case "vi":
+        return `đã rút lại vì lỗi thời`;
+      case "zh-Hans":
+        return `已因过时而撤回`;
+      case "zh-Hant":
+        return `已因過時而撤回`;
+      case "en-XA":
+        return `[ŵîţĥðŕáŵñ áš öƀšöļéţé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮withdrawn as obsolete‬`;
+    }
+    return `withdrawn as obsolete`;
   }
   function recordComparedComputers() {
     switch (currentLanguage()) {
@@ -121142,6 +123489,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Local merge uses Default rigor; Careful remains requested for pull requests.`;
   }
+  function recordHitProblem(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `واجهت مشكلة: ${error2}`;
+      case "de":
+        return `auf ein Problem gestoßen: ${error2}`;
+      case "es":
+        return `encontró un problema: ${error2}`;
+      case "fr":
+        return `a rencontré un problème : ${error2}`;
+      case "ja":
+        return `問題が発生しました：${error2}`;
+      case "ko":
+        return `문제 발생: ${error2}`;
+      case "pl":
+        return `napotkano problem: ${error2}`;
+      case "pt-BR":
+        return `encontrou um problema: ${error2}`;
+      case "ru":
+        return `возникла проблема: ${error2}`;
+      case "vi":
+        return `gặp sự cố: ${error2}`;
+      case "zh-Hans":
+        return `遇到问题：${error2}`;
+      case "zh-Hant":
+        return `遇到問題：${error2}`;
+      case "en-XA":
+        return `[ĥîţ á þŕöƀļéɱ: ${error2} ~~~~~]`;
+      case "ar-XB":
+        return `‮hit a problem: ‬${error2}`;
+    }
+    return `hit a problem: ${error2}`;
+  }
+  function recordInterruptRequested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طُلبت المقاطعة`;
+      case "de":
+        return `Unterbrechung angefordert`;
+      case "es":
+        return `interrupción solicitada`;
+      case "fr":
+        return `interruption demandée`;
+      case "ja":
+        return `中断を要求`;
+      case "ko":
+        return `중단 요청됨`;
+      case "pl":
+        return `poproszono o przerwanie`;
+      case "pt-BR":
+        return `interrupção solicitada`;
+      case "ru":
+        return `запрошено прерывание`;
+      case "vi":
+        return `đã yêu cầu ngắt`;
+      case "zh-Hans":
+        return `已请求中断`;
+      case "zh-Hant":
+        return `已要求中斷`;
+      case "en-XA":
+        return `[îñţéŕŕûþţ ŕéǫûéšţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮interrupt requested‬`;
+    }
+    return `interrupt requested`;
+  }
   function recordKnowledgeUsedNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -121340,6 +123754,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮merged‬`;
     }
     return `merged`;
+  }
+  function recordLinkedFollowUp(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت مهمة لاحقة: «${title}» (${key})`;
+      case "de":
+        return `Folgeaufgabe abgelegt: „${title}“ (${key})`;
+      case "es":
+        return `tarea de seguimiento anotada: «${title}» (${key})`;
+      case "fr":
+        return `tâche de suivi classée : « ${title} » (${key})`;
+      case "ja":
+        return `フォローアップを登録：「${title}」（${key}）`;
+      case "ko":
+        return `후속 작업 등록함: "${title}" (${key})`;
+      case "pl":
+        return `dodano zadanie pochodne: „${title}” (${key})`;
+      case "pt-BR":
+        return `tarefa derivada registrada: “${title}” (${key})`;
+      case "ru":
+        return `создана последующая задача: «${title}» (${key})`;
+      case "vi":
+        return `đã đưa tác vụ tiếp nối vào kho chờ: “${title}” (${key})`;
+      case "zh-Hans":
+        return `已创建后续任务：“${title}”（${key}）`;
+      case "zh-Hant":
+        return `已建立後續任務：「${title}」（${key}）`;
+      case "en-XA":
+        return `[ƒöļļöŵ-ûþ ƒîļéð: "${title}" (${key}) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮follow-up filed: "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `follow-up filed: "${title}" (${key})`;
+  }
+  function recordLinkedRelated(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرتبطة بـ «${title}» (${key})`;
+      case "de":
+        return `hängt mit „${title}“ (${key}) zusammen`;
+      case "es":
+        return `relacionada con «${title}» (${key})`;
+      case "fr":
+        return `liée à « ${title} » (${key})`;
+      case "ja":
+        return `「${title}」（${key}）に関連付け`;
+      case "ko":
+        return `관련됨: "${title}" (${key})`;
+      case "pl":
+        return `powiązane z zadaniem „${title}” (${key})`;
+      case "pt-BR":
+        return `relacionada a “${title}” (${key})`;
+      case "ru":
+        return `связана с задачей «${title}» (${key})`;
+      case "vi":
+        return `liên quan đến “${title}” (${key})`;
+      case "zh-Hans":
+        return `与“${title}”（${key}）相关`;
+      case "zh-Hant":
+        return `與「${title}」（${key}）相關`;
+      case "en-XA":
+        return `[ŕéļáţéð ţö "${title}" (${key}) ~~~~~~]`;
+      case "ar-XB":
+        return `‮related to "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `related to "${title}" (${key})`;
+  }
+  function recordLinkedReplaces(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحل محل «${title}» (${key})`;
+      case "de":
+        return `ersetzt „${title}“ (${key})`;
+      case "es":
+        return `reemplaza a «${title}» (${key})`;
+      case "fr":
+        return `remplace « ${title} » (${key})`;
+      case "ja":
+        return `「${title}」（${key}）を置き換え`;
+      case "ko":
+        return `대체함: "${title}" (${key})`;
+      case "pl":
+        return `zastępuje zadanie „${title}” (${key})`;
+      case "pt-BR":
+        return `substitui “${title}” (${key})`;
+      case "ru":
+        return `заменяет задачу «${title}» (${key})`;
+      case "vi":
+        return `thay thế “${title}” (${key})`;
+      case "zh-Hans":
+        return `取代“${title}”（${key}）`;
+      case "zh-Hant":
+        return `取代「${title}」（${key}）`;
+      case "en-XA":
+        return `[ŕéþļáçéš "${title}" (${key}) ~~~~~]`;
+      case "ar-XB":
+        return `‮replaces "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `replaces "${title}" (${key})`;
+  }
+  function recordLinkedWaitsFor(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر «${title}» (${key})`;
+      case "de":
+        return `wartet auf „${title}“ (${key})`;
+      case "es":
+        return `espera a «${title}» (${key})`;
+      case "fr":
+        return `attend « ${title} » (${key})`;
+      case "ja":
+        return `「${title}」（${key}）を待つ`;
+      case "ko":
+        return `기다림: "${title}" (${key})`;
+      case "pl":
+        return `czeka na zadanie „${title}” (${key})`;
+      case "pt-BR":
+        return `aguarda “${title}” (${key})`;
+      case "ru":
+        return `ждёт задачу «${title}» (${key})`;
+      case "vi":
+        return `chờ “${title}” (${key})`;
+      case "zh-Hans":
+        return `等待“${title}”（${key}）`;
+      case "zh-Hant":
+        return `等待「${title}」（${key}）`;
+      case "en-XA":
+        return `[ŵáîţš ƒöŕ "${title}" (${key}) ~~~~~]`;
+      case "ar-XB":
+        return `‮waits for "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `waits for "${title}" (${key})`;
   }
   function recordMergedPullRequest(input2) {
     const change = input2.change;
@@ -125359,6 +127913,340 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Starting`;
   }
+  function recordStatusCardWaitLifted(input2) {
+    const event = input2.event;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد بطاقتها تنتظر ${event}`;
+      case "de":
+        return `Ihre Karte wartet nicht mehr auf ${event}`;
+      case "es":
+        return `Su tarjeta ya no espera ${event}`;
+      case "fr":
+        return `Sa carte n’attend plus ${event}`;
+      case "ja":
+        return `カードは ${event} を待たなくなりました`;
+      case "ko":
+        return `카드가 더 이상 기다리지 않음: ${event}`;
+      case "pl":
+        return `Jego karta nie czeka już na zdarzenie: ${event}`;
+      case "pt-BR":
+        return `O cartão dela não aguarda mais ${event}`;
+      case "ru":
+        return `Её карточка больше не ждёт события: ${event}`;
+      case "vi":
+        return `Thẻ của nó không còn chờ ${event}`;
+      case "zh-Hans":
+        return `它的卡片不再等待 ${event}`;
+      case "zh-Hant":
+        return `它的卡片不再等待 ${event}`;
+      case "en-XA":
+        return `[Îţš çáŕð ñö ļöñĝéŕ ŵáîţš ƒöŕ ${event} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card no longer waits for ‬${event}`;
+    }
+    return `Its card no longer waits for ${event}`;
+  }
+  function recordStatusDirectionSaving() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التوجيه المختار بانتظار حفظه والتحقق منه`;
+      case "de":
+        return `die gewählte Vorgabe wartet darauf, gespeichert und geprüft zu werden`;
+      case "es":
+        return `la directriz elegida espera a que se guarde y se verifique`;
+      case "fr":
+        return `la consigne choisie attend d’être enregistrée et vérifiée`;
+      case "ja":
+        return `選んだ方針の保存と確認を待っています`;
+      case "ko":
+        return `선택한 지침이 저장되고 확인되기를 기다리는 중`;
+      case "pl":
+        return `wybrana wytyczna czeka na zapisanie i weryfikację`;
+      case "pt-BR":
+        return `a diretriz escolhida aguarda ser salva e verificada`;
+      case "ru":
+        return `выбранное указание ждёт сохранения и проверки`;
+      case "vi":
+        return `chỉ dẫn đã chọn đang chờ được lưu và xác minh`;
+      case "zh-Hans":
+        return `所选的指引正在等待保存并验证`;
+      case "zh-Hant":
+        return `選定的指引正在等待儲存並驗證`;
+      case "en-XA":
+        return `[ţĥé çĥöšéñ ðîŕéçţîöñ îš áŵáîţîñĝ ṽéŕîƒîéð šáṽîñĝ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the chosen direction is awaiting verified saving‬`;
+    }
+    return `the chosen direction is awaiting verified saving`;
+  }
+  function recordStatusHeld(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `معلّقة حتى ينتهي انتظارها: ${reason}`;
+      case "de":
+        return `Zurückgehalten, bis ihre Wartezeit endet: ${reason}`;
+      case "es":
+        return `Retenida hasta que termine su espera: ${reason}`;
+      case "fr":
+        return `Retenue jusqu’à la fin de son attente : ${reason}`;
+      case "ja":
+        return `待ちが終わるまで保留：${reason}`;
+      case "ko":
+        return `기다림이 끝날 때까지 보류됨: ${reason}`;
+      case "pl":
+        return `Zablokowane do końca oczekiwania: ${reason}`;
+      case "pt-BR":
+        return `Retida até a espera acabar: ${reason}`;
+      case "ru":
+        return `Задержана до конца ожидания: ${reason}`;
+      case "vi":
+        return `Tạm giữ cho đến khi việc chờ kết thúc: ${reason}`;
+      case "zh-Hans":
+        return `暂缓，直到等待结束：${reason}`;
+      case "zh-Hant":
+        return `暫緩，直到等待結束：${reason}`;
+      case "en-XA":
+        return `[Ĥéļð ûñţîļ îţš ŵáîţ éñðš: ${reason} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Held until its wait ends: ‬${reason}`;
+    }
+    return `Held until its wait ends: ${reason}`;
+  }
+  function recordStatusHoldLifted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفع التعليق`;
+      case "de":
+        return `Nicht mehr zurückgehalten`;
+      case "es":
+        return `Retención levantada`;
+      case "fr":
+        return `Retenue levée`;
+      case "ja":
+        return `保留が解けました`;
+      case "ko":
+        return `보류가 풀림`;
+      case "pl":
+        return `Blokada zdjęta`;
+      case "pt-BR":
+        return `Retenção encerrada`;
+      case "ru":
+        return `Задержка снята`;
+      case "vi":
+        return `Đã hết tạm giữ`;
+      case "zh-Hans":
+        return `暂缓已结束`;
+      case "zh-Hant":
+        return `暫緩已結束`;
+      case "en-XA":
+        return `[Ĥöļð ļîƒţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Hold lifted‬`;
+    }
+    return `Hold lifted`;
+  }
+  function recordStatusOpenAgainFiled(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتوحة من جديد: أُنشئ جزء تحتها (${part})`;
+      case "de":
+        return `wieder offen: ein Teil wurde darunter abgelegt (${part})`;
+      case "es":
+        return `reabierta: se anotó una parte bajo ella (${part})`;
+      case "fr":
+        return `rouverte : une partie y a été classée (${part})`;
+      case "ja":
+        return `再オープン：配下にパートが登録されました（${part}）`;
+      case "ko":
+        return `다시 열림: 아래에 부분이 등록됨 (${part})`;
+      case "pl":
+        return `ponownie otwarte: dodano pod nim część (${part})`;
+      case "pt-BR":
+        return `aberta de novo: uma parte foi registrada dentro dela (${part})`;
+      case "ru":
+        return `снова открыта: в неё добавлена часть (${part})`;
+      case "vi":
+        return `mở lại: một phần mới được đưa vào bên dưới (${part})`;
+      case "zh-Hans":
+        return `重新打开：其下创建了一个部分（${part}）`;
+      case "zh-Hant":
+        return `重新開啟：底下建立了一個部分（${part}）`;
+      case "en-XA":
+        return `[öþéñ áĝáîñ: á þáŕţ ŵáš ƒîļéð ûñðéŕ îţ (${part}) ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮open again: a part was filed under it (‬${part}‮)‬`;
+    }
+    return `open again: a part was filed under it (${part})`;
+  }
+  function recordStatusOpenAgainOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتوحة من جديد: لا يزال جزء تحتها مفتوحًا`;
+      case "de":
+        return `wieder offen: ein Teil darunter ist noch offen`;
+      case "es":
+        return `reabierta: una parte bajo ella sigue abierta`;
+      case "fr":
+        return `rouverte : une de ses parties est encore ouverte`;
+      case "ja":
+        return `再オープン：配下に未完了のパートがあります`;
+      case "ko":
+        return `다시 열림: 아래에 아직 열린 부분이 있음`;
+      case "pl":
+        return `ponownie otwarte: część pod nim jest nadal otwarta`;
+      case "pt-BR":
+        return `aberta de novo: uma parte dentro dela ainda está aberta`;
+      case "ru":
+        return `снова открыта: часть, которая в неё входит, ещё открыта`;
+      case "vi":
+        return `mở lại: một phần bên dưới vẫn đang mở`;
+      case "zh-Hans":
+        return `重新打开：其下仍有部分未关闭`;
+      case "zh-Hant":
+        return `重新開啟：底下仍有部分未關閉`;
+      case "en-XA":
+        return `[öþéñ áĝáîñ: á þáŕţ ûñðéŕ îţ îš šţîļļ öþéñ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮open again: a part under it is still open‬`;
+    }
+    return `open again: a part under it is still open`;
+  }
+  function recordStatusProgramStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ البرنامج`;
+      case "de":
+        return `Programm gestartet`;
+      case "es":
+        return `programa iniciado`;
+      case "fr":
+        return `programme démarré`;
+      case "ja":
+        return `プログラムを開始`;
+      case "ko":
+        return `프로그램 시작됨`;
+      case "pl":
+        return `program uruchomiony`;
+      case "pt-BR":
+        return `programa iniciado`;
+      case "ru":
+        return `программа запущена`;
+      case "vi":
+        return `chương trình đã khởi chạy`;
+      case "zh-Hans":
+        return `程序已开始`;
+      case "zh-Hant":
+        return `程序已開始`;
+      case "en-XA":
+        return `[þŕöĝŕáɱ šţáŕţéð ~~~~~]`;
+      case "ar-XB":
+        return `‮program started‬`;
+    }
+    return `program started`;
+  }
+  function recordStatusStartWaitLifted(input2) {
+    const event = input2.event;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد بدؤها ينتظر ${event}`;
+      case "de":
+        return `Ihr Start wartet nicht mehr auf ${event}`;
+      case "es":
+        return `Su inicio ya no espera ${event}`;
+      case "fr":
+        return `Son démarrage n’attend plus ${event}`;
+      case "ja":
+        return `開始は ${event} を待たなくなりました`;
+      case "ko":
+        return `시작이 더 이상 기다리지 않음: ${event}`;
+      case "pl":
+        return `Jego uruchomienie nie czeka już na zdarzenie: ${event}`;
+      case "pt-BR":
+        return `O início dela não aguarda mais ${event}`;
+      case "ru":
+        return `Её запуск больше не ждёт события: ${event}`;
+      case "vi":
+        return `Việc khởi chạy của nó không còn chờ ${event}`;
+      case "zh-Hans":
+        return `它开始前不再等待 ${event}`;
+      case "zh-Hant":
+        return `它開始前不再等待 ${event}`;
+      case "en-XA":
+        return `[Îţš šţáŕţ ñö ļöñĝéŕ ŵáîţš ƒöŕ ${event} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its start no longer waits for ‬${event}`;
+    }
+    return `Its start no longer waits for ${event}`;
+  }
+  function recordStatusStartedOnRequest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت بناءً على طلب`;
+      case "de":
+        return `auf Anfrage gestartet`;
+      case "es":
+        return `iniciada por solicitud`;
+      case "fr":
+        return `démarrée sur demande`;
+      case "ja":
+        return `依頼により開始`;
+      case "ko":
+        return `요청에 따라 시작됨`;
+      case "pl":
+        return `uruchomione na żądanie`;
+      case "pt-BR":
+        return `iniciada a pedido`;
+      case "ru":
+        return `запущена по запросу`;
+      case "vi":
+        return `đã khởi chạy theo yêu cầu`;
+      case "zh-Hans":
+        return `已按请求开始`;
+      case "zh-Hant":
+        return `已依要求開始`;
+      case "en-XA":
+        return `[šţáŕţéð öñ ŕéǫûéšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮started on request‬`;
+    }
+    return `started on request`;
+  }
+  function recordStatusStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ البدء`;
+      case "de":
+        return `startet`;
+      case "es":
+        return `iniciando`;
+      case "fr":
+        return `démarrage`;
+      case "ja":
+        return `開始中`;
+      case "ko":
+        return `시작하는 중`;
+      case "pl":
+        return `uruchamianie`;
+      case "pt-BR":
+        return `iniciando`;
+      case "ru":
+        return `запускается`;
+      case "vi":
+        return `đang khởi chạy`;
+      case "zh-Hans":
+        return `正在开始`;
+      case "zh-Hant":
+        return `正在啟動`;
+      case "en-XA":
+        return `[šţáŕţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮starting‬`;
+    }
+    return `starting`;
+  }
   function recordSwitchKeep(input2) {
     const running = input2.running;
     switch (currentLanguage()) {
@@ -125727,6 +128615,142 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Undated · ‬${summary}`;
     }
     return `Undated · ${summary}`;
+  }
+  function recordUnlinkedBlockedBy(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد «${title}» تعيقها`;
+      case "de":
+        return `nicht mehr von „${title}“ blockiert`;
+      case "es":
+        return `ya no está bloqueada por «${title}»`;
+      case "fr":
+        return `n’est plus bloquée par « ${title} »`;
+      case "ja":
+        return `「${title}」の待ちを解除`;
+      case "ko":
+        return `더 이상 기다리지 않음: "${title}"`;
+      case "pl":
+        return `nie jest już zablokowane przez zadanie „${title}”`;
+      case "pt-BR":
+        return `não está mais bloqueada por “${title}”`;
+      case "ru":
+        return `больше не заблокирована задачей «${title}»`;
+      case "vi":
+        return `không còn chờ “${title}”`;
+      case "zh-Hans":
+        return `不再被“${title}”阻挡`;
+      case "zh-Hant":
+        return `不再被「${title}」擋住`;
+      case "en-XA":
+        return `[ñö ļöñĝéŕ ƀļöçķéð ƀý "${title}" ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer blocked by "‬${title}‮"‬`;
+    }
+    return `no longer blocked by "${title}"`;
+  }
+  function recordUnlinkedDiscoveredFrom(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد «${title}» مهمة لاحقة`;
+      case "de":
+        return `„${title}“ ist keine Folgeaufgabe mehr`;
+      case "es":
+        return `«${title}» ya no es una tarea de seguimiento`;
+      case "fr":
+        return `« ${title} » n’est plus une tâche de suivi`;
+      case "ja":
+        return `「${title}」はフォローアップではなくなりました`;
+      case "ko":
+        return `"${title}"은(는) 이제 후속 작업이 아님`;
+      case "pl":
+        return `zadanie „${title}” nie jest już zadaniem pochodnym`;
+      case "pt-BR":
+        return `“${title}” não é mais uma tarefa derivada`;
+      case "ru":
+        return `задача «${title}» больше не считается последующей`;
+      case "vi":
+        return `“${title}” không còn là tác vụ tiếp nối`;
+      case "zh-Hans":
+        return `“${title}”不再是后续任务`;
+      case "zh-Hant":
+        return `「${title}」不再是後續任務`;
+      case "en-XA":
+        return `[ñö ļöñĝéŕ ðîšçöṽéŕéð-ƒŕöɱ "${title}" ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer discovered-from "‬${title}‮"‬`;
+    }
+    return `no longer discovered-from "${title}"`;
+  }
+  function recordUnlinkedRelated(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد مرتبطة بـ «${title}»`;
+      case "de":
+        return `hängt nicht mehr mit „${title}“ zusammen`;
+      case "es":
+        return `ya no está relacionada con «${title}»`;
+      case "fr":
+        return `n’est plus liée à « ${title} »`;
+      case "ja":
+        return `「${title}」との関連を解除`;
+      case "ko":
+        return `더 이상 관련 없음: "${title}"`;
+      case "pl":
+        return `nie jest już powiązane z zadaniem „${title}”`;
+      case "pt-BR":
+        return `não está mais relacionada a “${title}”`;
+      case "ru":
+        return `больше не связана с задачей «${title}»`;
+      case "vi":
+        return `không còn liên quan đến “${title}”`;
+      case "zh-Hans":
+        return `不再与“${title}”相关`;
+      case "zh-Hant":
+        return `不再與「${title}」相關`;
+      case "en-XA":
+        return `[ñö ļöñĝéŕ ŕéļáţéð "${title}" ~~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer related "‬${title}‮"‬`;
+    }
+    return `no longer related "${title}"`;
+  }
+  function recordUnlinkedReplacing(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد تحل محل «${title}»`;
+      case "de":
+        return `ersetzt „${title}“ nicht mehr`;
+      case "es":
+        return `ya no reemplaza a «${title}»`;
+      case "fr":
+        return `ne remplace plus « ${title} »`;
+      case "ja":
+        return `「${title}」の置き換えを解除`;
+      case "ko":
+        return `더 이상 대체하지 않음: "${title}"`;
+      case "pl":
+        return `nie zastępuje już zadania „${title}”`;
+      case "pt-BR":
+        return `não substitui mais “${title}”`;
+      case "ru":
+        return `больше не заменяет задачу «${title}»`;
+      case "vi":
+        return `không còn thay thế “${title}”`;
+      case "zh-Hans":
+        return `不再取代“${title}”`;
+      case "zh-Hant":
+        return `不再取代「${title}」`;
+      case "en-XA":
+        return `[ñö ļöñĝéŕ ŕéþļáçîñĝ "${title}" ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer replacing "‬${title}‮"‬`;
+    }
+    return `no longer replacing "${title}"`;
   }
   function recordUnreadable() {
     switch (currentLanguage()) {
@@ -267777,6 +270801,45 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsTagTitle,
     projectsWorkingBranchMissing,
     projectsWorkingBranchUpdate,
+    recordAbout,
+    recordAboutAnswered,
+    recordAboutBlocker,
+    recordAboutBuiltOn,
+    recordAboutCarriedOn,
+    recordAboutClosed,
+    recordAboutCouldNotMerge,
+    recordAboutDiscarded,
+    recordAboutDropped,
+    recordAboutDroppedFor,
+    recordAboutDroppedWhy,
+    recordAboutFailed,
+    recordAboutFiled,
+    recordAboutFiledFrom,
+    recordAboutFinished,
+    recordAboutFollowUp,
+    recordAboutMerged,
+    recordAboutMergedBranch,
+    recordAboutMergedPullRequest,
+    recordAboutNoLongerFiledFrom,
+    recordAboutNoLongerRelated,
+    recordAboutNoLongerReplaces,
+    recordAboutNoLongerWaits,
+    recordAboutOpenedPull,
+    recordAboutOpenedPullRequest,
+    recordAboutOrigin,
+    recordAboutParent,
+    recordAboutPart,
+    recordAboutPushedBranch,
+    recordAboutRelated,
+    recordAboutRelatedTask,
+    recordAboutReleased,
+    recordAboutReplaced,
+    recordAboutReplacement,
+    recordAboutReplaces,
+    recordAboutStarted,
+    recordAboutVia,
+    recordAboutWaiter,
+    recordAboutWaits,
     recordAgeDays,
     recordAgeHours,
     recordAgeJustNow,
@@ -267785,6 +270848,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordAgeShortHours,
     recordAgeShortMinutes,
     recordAgeShortNow,
+    recordCancelRequested,
     recordCardClosed,
     recordCardDecision,
     recordCardNote,
@@ -267793,7 +270857,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCareCareful,
     recordCareDefault,
     recordCareQuick,
+    recordClosedAllFinished,
+    recordClosedAnswered,
     recordClosedBeforeStart,
+    recordClosedBuilderClosed,
+    recordClosedCancelled,
+    recordClosedCardGone,
+    recordClosedChose,
+    recordClosedDiscarded,
+    recordClosedDroppedWhy,
+    recordClosedFailed,
+    recordClosedFailedUnknown,
+    recordClosedFinished,
+    recordClosedFinishedWith,
+    recordClosedLanded,
+    recordClosedLandedFastForward,
+    recordClosedLandedMerge,
+    recordClosedLandedPr,
+    recordClosedMerged,
+    recordClosedNoLongerWanted,
+    recordClosedNoneWentAhead,
+    recordClosedParentClosed,
+    recordClosedParentDropped,
+    recordClosedProgramDropped,
+    recordClosedProgramEnded,
+    recordClosedProgramRead,
+    recordClosedReleased,
+    recordClosedScriptFinished,
+    recordClosedScriptStopped,
+    recordClosedSettled,
+    recordClosedSuperseded,
+    recordClosedWithdrawn,
     recordComparedComputers,
     recordContinue,
     recordCreated,
@@ -267850,12 +270944,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordHelperAskFirstMate,
     recordHelperClosed,
     recordHelperLocalCare,
+    recordHitProblem,
+    recordInterruptRequested,
     recordKnowledgeUsedNote,
     recordLabelKnowledgeUsed,
     recordLabelLiveValidation,
     recordLabelMore,
     recordLandsCare,
     recordLandsMerged,
+    recordLinkedFollowUp,
+    recordLinkedRelated,
+    recordLinkedReplaces,
+    recordLinkedWaitsFor,
     recordMergedPullRequest,
     recordMergingAsksFirst,
     recordMergingOnItsOwn,
@@ -267947,6 +271047,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordStartedCrewmateOn,
     recordStartedOn,
     recordStarting,
+    recordStatusCardWaitLifted,
+    recordStatusDirectionSaving,
+    recordStatusHeld,
+    recordStatusHoldLifted,
+    recordStatusOpenAgainFiled,
+    recordStatusOpenAgainOpen,
+    recordStatusProgramStarted,
+    recordStatusStartWaitLifted,
+    recordStatusStartedOnRequest,
+    recordStatusStarting,
     recordSwitchKeep,
     recordSwitchNow,
     recordSwitchRunning,
@@ -267958,6 +271068,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordToldCrewmateSomething,
     recordTryAgain,
     recordUndated,
+    recordUnlinkedBlockedBy,
+    recordUnlinkedDiscoveredFrom,
+    recordUnlinkedRelated,
+    recordUnlinkedReplacing,
     recordUnreadable,
     recordUseConcept,
     recordUseCurrentRevision,
@@ -274938,6 +278052,45 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsTagTitle": ["projects"],
     "projectsWorkingBranchMissing": ["branch"],
     "projectsWorkingBranchUpdate": ["branch", "name"],
+    "recordAbout": ["happened", "subject"],
+    "recordAboutAnswered": [],
+    "recordAboutBlocker": ["key"],
+    "recordAboutBuiltOn": ["key"],
+    "recordAboutCarriedOn": ["key"],
+    "recordAboutClosed": [],
+    "recordAboutCouldNotMerge": [],
+    "recordAboutDiscarded": [],
+    "recordAboutDropped": [],
+    "recordAboutDroppedFor": ["key"],
+    "recordAboutDroppedWhy": ["why"],
+    "recordAboutFailed": [],
+    "recordAboutFiled": [],
+    "recordAboutFiledFrom": ["key"],
+    "recordAboutFinished": [],
+    "recordAboutFollowUp": ["key"],
+    "recordAboutMerged": [],
+    "recordAboutMergedBranch": ["change"],
+    "recordAboutMergedPullRequest": ["change"],
+    "recordAboutNoLongerFiledFrom": ["key"],
+    "recordAboutNoLongerRelated": ["key"],
+    "recordAboutNoLongerReplaces": ["key"],
+    "recordAboutNoLongerWaits": ["key"],
+    "recordAboutOpenedPull": [],
+    "recordAboutOpenedPullRequest": ["change"],
+    "recordAboutOrigin": ["key"],
+    "recordAboutParent": ["key"],
+    "recordAboutPart": ["key"],
+    "recordAboutPushedBranch": ["change"],
+    "recordAboutRelated": ["key"],
+    "recordAboutRelatedTask": ["key"],
+    "recordAboutReleased": [],
+    "recordAboutReplaced": ["key"],
+    "recordAboutReplacement": ["key"],
+    "recordAboutReplaces": ["key"],
+    "recordAboutStarted": [],
+    "recordAboutVia": ["key", "via"],
+    "recordAboutWaiter": ["key"],
+    "recordAboutWaits": ["key"],
     "recordAgeDays": ["count"],
     "recordAgeHours": ["count"],
     "recordAgeJustNow": [],
@@ -274946,6 +278099,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordAgeShortHours": ["hours"],
     "recordAgeShortMinutes": ["minutes"],
     "recordAgeShortNow": [],
+    "recordCancelRequested": [],
     "recordCardClosed": [],
     "recordCardDecision": [],
     "recordCardNote": [],
@@ -274954,7 +278108,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCareCareful": [],
     "recordCareDefault": [],
     "recordCareQuick": [],
+    "recordClosedAllFinished": [],
+    "recordClosedAnswered": [],
     "recordClosedBeforeStart": [],
+    "recordClosedBuilderClosed": [],
+    "recordClosedCancelled": [],
+    "recordClosedCardGone": [],
+    "recordClosedChose": ["label"],
+    "recordClosedDiscarded": [],
+    "recordClosedDroppedWhy": ["why"],
+    "recordClosedFailed": ["error"],
+    "recordClosedFailedUnknown": [],
+    "recordClosedFinished": [],
+    "recordClosedFinishedWith": ["words"],
+    "recordClosedLanded": [],
+    "recordClosedLandedFastForward": [],
+    "recordClosedLandedMerge": [],
+    "recordClosedLandedPr": [],
+    "recordClosedMerged": [],
+    "recordClosedNoLongerWanted": [],
+    "recordClosedNoneWentAhead": [],
+    "recordClosedParentClosed": ["title"],
+    "recordClosedParentDropped": ["key", "title"],
+    "recordClosedProgramDropped": [],
+    "recordClosedProgramEnded": [],
+    "recordClosedProgramRead": [],
+    "recordClosedReleased": [],
+    "recordClosedScriptFinished": [],
+    "recordClosedScriptStopped": ["error"],
+    "recordClosedSettled": [],
+    "recordClosedSuperseded": [],
+    "recordClosedWithdrawn": [],
     "recordComparedComputers": [],
     "recordContinue": [],
     "recordCreated": ["title"],
@@ -275011,12 +278195,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordHelperAskFirstMate": [],
     "recordHelperClosed": [],
     "recordHelperLocalCare": [],
+    "recordHitProblem": ["error"],
+    "recordInterruptRequested": [],
     "recordKnowledgeUsedNote": [],
     "recordLabelKnowledgeUsed": [],
     "recordLabelLiveValidation": [],
     "recordLabelMore": [],
     "recordLandsCare": ["care"],
     "recordLandsMerged": [],
+    "recordLinkedFollowUp": ["key", "title"],
+    "recordLinkedRelated": ["key", "title"],
+    "recordLinkedReplaces": ["key", "title"],
+    "recordLinkedWaitsFor": ["key", "title"],
     "recordMergedPullRequest": ["change"],
     "recordMergingAsksFirst": [],
     "recordMergingOnItsOwn": [],
@@ -275108,6 +278298,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordStartedCrewmateOn": ["model"],
     "recordStartedOn": ["model", "who"],
     "recordStarting": [],
+    "recordStatusCardWaitLifted": ["event"],
+    "recordStatusDirectionSaving": [],
+    "recordStatusHeld": ["reason"],
+    "recordStatusHoldLifted": [],
+    "recordStatusOpenAgainFiled": ["part"],
+    "recordStatusOpenAgainOpen": [],
+    "recordStatusProgramStarted": [],
+    "recordStatusStartWaitLifted": ["event"],
+    "recordStatusStartedOnRequest": [],
+    "recordStatusStarting": [],
     "recordSwitchKeep": ["running"],
     "recordSwitchNow": [],
     "recordSwitchRunning": ["to"],
@@ -275119,6 +278319,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordToldCrewmateSomething": [],
     "recordTryAgain": [],
     "recordUndated": ["summary"],
+    "recordUnlinkedBlockedBy": ["title"],
+    "recordUnlinkedDiscoveredFrom": ["title"],
+    "recordUnlinkedRelated": ["title"],
+    "recordUnlinkedReplacing": ["title"],
     "recordUnreadable": [],
     "recordUseConcept": [],
     "recordUseCurrentRevision": ["revision"],
