@@ -15,14 +15,17 @@ describe("a placed start for a project with its own code-host account", () => {
       tasks: { get: () => ({ repoId: "repo-atlas" }) },
       devices: {
         version: () => ({ changes }),
-        ask: async (_deviceId: string, _channel: string, args: unknown) => {
+        ask: async (_deviceId: string, channel: string, args: unknown) => {
           sent.push(args);
-          return { dir: "/copies/t-atlas", branch: "fm/task-atlas", cloned: false };
+          return channel === "inf:working-copy:move-in"
+            ? { outcome: "ready", dir: "/copies/t-atlas", branch: "fm/task-atlas" }
+            : { dir: "/copies/t-atlas", branch: "fm/task-atlas", cloned: false };
         },
         takesCurrentWork: () => true,
       },
       paths: {},
-      homeRepo: async () => undefined,
+      // A moved task's repository here; its first order goes before any read of it.
+      homeRepo: async () => "/home/atlas",
       projectOrigin: () => "https://github.com/octo-work/atlas.git",
       projectAccount: (repoId: string) => (repoId === "repo-atlas" ? account() : undefined),
       projects: () => ["repo-atlas"],
@@ -75,5 +78,30 @@ describe("a placed start for a project with its own code-host account", () => {
     expect(sent).toEqual([
       [expect.objectContaining({ project: { origin: "https://github.com/octo-work/atlas.git" } })],
     ]);
+  });
+
+  const moved = { repoId: "repo-atlas", head: "c".repeat(40), branch: "fm/task-atlas", pack: "p" };
+
+  it("names the project's account on a moved task's order to a computer that lists the change", async () => {
+    const { placed, sent } = copies(["forge-accounts"]);
+    // The stand-in answers the order without asking for the work, so the move stops there.
+    await expect(placed.moveIn("device-1", "t-atlas", "1", moved)).rejects.toThrow(
+      "The moved work was not asked for.",
+    );
+    expect(sent).toEqual([
+      [
+        expect.objectContaining({
+          task: "t-atlas",
+          project: { origin: "https://github.com/octo-work/atlas.git", account: WORK },
+        }),
+      ],
+    ]);
+  });
+
+  it("asks an older computer to update before a moved task goes there", async () => {
+    const { placed, sent } = copies([]);
+    const refused = await placed.moveIn("device-1", "t-atlas", "1", moved).catch((e) => e);
+    expect(refused).toBeInstanceOf(ComputerBehindError);
+    expect(sent).toEqual([]);
   });
 });
