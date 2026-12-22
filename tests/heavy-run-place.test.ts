@@ -464,27 +464,27 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
     expect(checkChangedLanes({ processors: 4, memoryMib: 4096 })).toBe(2);
     expect(vitestRunNeeds(1)).toEqual({
       workers: 1,
-      needs: { processors: 1, memoryMib: 5632 },
+      needs: { processors: 1, memoryMib: 6656 },
     });
     expect(vitestRunNeeds(2)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 6656 },
+      needs: { processors: 2, memoryMib: 7680 },
     });
     expect(vitestRunNeeds(3)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 7424 },
+      needs: { processors: 2, memoryMib: 8448 },
     });
     expect(vitestRunNeeds(12)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 9472 },
+      needs: { processors: 2, memoryMib: 10496 },
     });
     expect(vitestRunNeeds(12, 1)).toEqual({
       workers: 1,
-      needs: { processors: 1, memoryMib: 7680 },
+      needs: { processors: 1, memoryMib: 8704 },
     });
     expect(vitestRunNeeds(12, 8)).toEqual({
       workers: 2,
-      needs: { processors: 2, memoryMib: 9472 },
+      needs: { processors: 2, memoryMib: 10496 },
     });
   });
 
@@ -493,8 +493,16 @@ describe("repo checks and local Vitest runs in this computer's load line", () =>
   describe("a local Vitest run's memory", () => {
     // Peaks on the Mac mini as the line's end line named them for `node scripts/vitest-run.ts`: over files drawn at
     // random from the unit, integration and browser files (INF-16170), over INF-15404's selections of its readers,
-    // and INF-16166's run of 33 files it split.
+    // and INF-16166's run of 33 files it split. INF-11954: the five one-file runs on the Mac mini that asked 5,632 MiB on
+    // Dec 22, and two runs of browser files on the MacBook Pro, which measure less than the rest.
     const measured = [
+      { files: 1, workers: 1, peakMib: 4615 },
+      { files: 1, workers: 1, peakMib: 5903 },
+      { files: 1, workers: 1, peakMib: 6612 },
+      { files: 1, workers: 1, peakMib: 5433 },
+      { files: 1, workers: 1, peakMib: 5610 },
+      { files: 1, workers: 1, peakMib: 4283 },
+      { files: 16, workers: 2, peakMib: 6298 },
       { files: 1, workers: 1, peakMib: 4323 },
       { files: 1, workers: 1, peakMib: 5110 },
       { files: 1, workers: 1, peakMib: 5317 },
