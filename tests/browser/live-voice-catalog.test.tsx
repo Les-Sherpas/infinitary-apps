@@ -194,7 +194,11 @@ test("a pick the first mate's computer refuses says so beside its row", async ()
 
 // Review of INF-16364: a saved pick no row carries still says it is gone, as it did before the list.
 test("a pick its ready provider no longer lists is named as gone", async () => {
-  const kept = { source: "gemini", model: "gemini-live-2.5-flash", name: "Gemini Live 2.5 Flash" };
+  const kept = {
+    source: "gemini",
+    model: "gemini-live-2.5-flash",
+    name: "Gemini Live 2.5 Flash",
+  } as const;
   bridge.answer("inf:settings:live-voice", {
     ...GROK_ONLY,
     pick: { source: "gemini", model: "gemini-2.0-flash-live-001" },
