@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { additions, languageDebt } from "../scripts/languageDebt";
+import { additions, languageDebt, screenLedger, screenPlatforms } from "../scripts/languageDebt";
 
 // The language sweep's old findings can only shrink. Replacing one blank with another is growth too.
 it("accounts for each occurrence of two catalog blanks independently", () => {
@@ -18,4 +18,17 @@ it("accounts for each occurrence of two catalog blanks independently", () => {
           for (const site of now.settings) check.report(site, 420, "format the blank");
           expect(check.finish()).toHaveLength(Math.abs(c - a) + Math.abs(d - b));
         }
+});
+
+// The sweep measured different line widths on Linux and Mac. A finding belongs only to the platform that showed it.
+it("keeps each screen allowance on its measured platforms", () => {
+  const on = ["en-XA home/first-launch"];
+  const issues = ["fm-gate-choice-line horizontal overflow"];
+  for (const platform of [...screenPlatforms, undefined]) {
+    const groups = { "app/stage": [{ platform, on, issues }] };
+    for (const runner of screenPlatforms) {
+      const expected = platform === undefined || runner === platform ? 1 : 0;
+      expect(screenLedger(groups, runner)["app/stage"]).toHaveLength(expected);
+    }
+  }
 });

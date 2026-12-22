@@ -35,16 +35,28 @@ export function additions(base: Ledger, now: Ledger) {
   return problems;
 }
 
+export const screenPlatforms = ["mac", "linux", "windows"] as const;
+export type ScreenPlatform = (typeof screenPlatforms)[number];
+export type ScreenGroups = Record<
+  string,
+  { platform?: ScreenPlatform; on: string[]; issues: string[] }[]
+>;
+
 /** Identical layouts share the listing, not their allowance: a fix on one screen cannot pay for a fault on another. */
-export type ScreenGroups = Record<string, { on: string[]; issues: string[] }[]>;
-export function screenLedger(groups: ScreenGroups, visited?: ReadonlySet<string>): Ledger {
+export function screenLedger(
+  groups: ScreenGroups,
+  platform: ScreenPlatform,
+  visited?: ReadonlySet<string>,
+): Ledger {
   return Object.fromEntries(
     Object.entries(groups).map(([owner, entries]) => [
       owner,
-      entries.flatMap(({ on, issues }) =>
-        on.filter((screen) => !visited || visited.has(screen))
-          .flatMap((screen) => issues.map((issue) => `${screen}: ${issue}`)),
-      ),
+      entries
+        .filter((entry) => !entry.platform || entry.platform === platform)
+        .flatMap(({ on, issues }) =>
+          on.filter((screen) => !visited || visited.has(screen))
+            .flatMap((screen) => issues.map((issue) => `${screen}: ${issue}`)),
+        ),
     ]),
   );
 }

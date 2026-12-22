@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { baseRef } from "./check-changed.ts";
-import { additions, type Ledger, screenLedger, type ScreenGroups } from "./languageDebt.ts";
+import { additions, type Ledger, screenLedger, screenPlatforms, type ScreenGroups } from "./languageDebt.ts";
 
 const path = "scripts/languageSites.json";
 const sites: { turns: Ledger; fills: Ledger; screens: ScreenGroups } = JSON.parse(
@@ -19,6 +19,11 @@ export function growthProblems() {
   return [
     ...additions(before.turns, turns),
     ...additions(before.fills, fills),
-    ...additions(screenLedger(before.screens), screenLedger(sites.screens)),
+    // Compare each platform separately so widening an exception to every runner is growth.
+    ...screenPlatforms.flatMap((platform) =>
+      additions(screenLedger(before.screens, platform), screenLedger(sites.screens, platform)).map(
+        (issue) => `${platform}: ${issue}`,
+      ),
+    ),
   ];
 }

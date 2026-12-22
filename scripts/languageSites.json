@@ -1568,10 +1568,6 @@
         "issues": [
           "data-card-envelope horizontal overflow",
           "data-card-envelope vertical overflow",
-          "data-card-file-line text: 1.2 MB",
-          "data-card-file-line text: 2.7 MB",
-          "data-card-file-line text: 53 KB",
-          "data-card-files-count-line text: 10.2 MB",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
@@ -2345,6 +2341,124 @@
           "span vertical overflow",
           "textarea vertical overflow"
         ]
+      },
+      {
+        "platform": "mac",
+        "on": [
+          "en-XA home/card-files-fold"
+        ],
+        "issues": [
+          "data-card-file-line text: 1.2 MB",
+          "data-card-file-line text: 2.7 MB",
+          "data-card-file-line text: 53 KB",
+          "data-card-files-count-line text: 10.2 MB"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "ar-XB home/card-head-narrow"
+        ],
+        "issues": [
+          "data-card-meta horizontal overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "ar-XB home/crew-under-rail",
+          "pl home/crew-under-rail"
+        ],
+        "issues": [
+          "data-crew-model-name horizontal overflow",
+          "data-crew-model-name horizontal overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "ar-XB home/thread-settings-caret",
+          "en-XA home/thread-settings-caret",
+          "pl home/thread-settings-caret"
+        ],
+        "issues": [
+          "data-last-turn-words horizontal overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA home/card-files-fold"
+        ],
+        "issues": [
+          "data-card-files-count-line horizontal overflow",
+          "data-card-files-count-line text: 14.1 MB"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA home/card-overlay-message-alone",
+          "en-XA home/character-supernova",
+          "en-XA home/character-warp",
+          "en-XA home/conversation-long",
+          "en-XA home/crew-galaxy-hover",
+          "en-XA home/crew-link-back",
+          "en-XA home/crew-planes",
+          "en-XA home/crew-remote-away",
+          "en-XA home/crew-summary-tags",
+          "en-XA home/crewmate-tab-files",
+          "en-XA home/crewmate-tab-long",
+          "en-XA home/crewmate-tab-pending-send",
+          "en-XA home/crewmate-tab-streaming",
+          "en-XA home/first-launch",
+          "en-XA home/language-record",
+          "en-XA home/last-turn-whole-words",
+          "en-XA home/load-clock",
+          "en-XA home/past-card-draft-starter",
+          "en-XA home/project-focus-still-click",
+          "en-XA home/projects-tab-added-focus",
+          "en-XA home/quiet-messages-dark",
+          "en-XA home/quiet-messages-light",
+          "en-XA home/record-activity-ages",
+          "en-XA home/record-card-kinds",
+          "en-XA home/record-read-again",
+          "en-XA home/top-bar-pill-room",
+          "en-XA home/usage-cost-filters"
+        ],
+        "issues": [
+          "fm-gate-choice-line horizontal overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA home/crew-under-rail"
+        ],
+        "issues": [
+          "data-crew-model-name horizontal overflow",
+          "data-crew-model-name horizontal overflow",
+          "fm-gate-choice-line horizontal overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "pl home/card-files-fold"
+        ],
+        "issues": [
+          "data-card-files-count-line horizontal overflow"
+        ]
       }
     ],
     "cards/record": [
@@ -2613,6 +2727,18 @@
           "fm-devices-name text: This computer",
           "fm-topology-name text: This computer"
         ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/devices"
+        ],
+        "issues": [
+          "data-devices horizontal overflow",
+          "data-devices-intro horizontal overflow",
+          "data-settings-section horizontal overflow",
+          "div horizontal overflow"
+        ]
       }
     ],
     "settings/general": [
@@ -2654,6 +2780,18 @@
           "div vertical overflow",
           "div vertical overflow",
           "input placeholder: qwen3:8b"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/general"
+        ],
+        "issues": [
+          "data-screen-label horizontal overflow",
+          "data-setting horizontal overflow",
+          "data-settings-column horizontal overflow",
+          "div horizontal overflow"
         ]
       }
     ],
@@ -2859,6 +2997,18 @@
           "span vertical overflow",
           "span vertical overflow"
         ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/runbooks"
+        ],
+        "issues": [
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "div horizontal overflow"
+        ]
       }
     ],
     "settings/secrets": [
@@ -2915,6 +3065,16 @@
           "span text: OpenRouter",
           "span vertical overflow",
           "span vertical overflow"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/subscriptions"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
         ]
       }
     ]

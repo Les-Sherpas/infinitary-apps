@@ -89,7 +89,7 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
               .trim()
               .replace(/(wait recorded )\d+:\d+ [AP]M [\w+:-]+$/, "$1<local time>")
               .replace(
-                /^(?:· )?(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:, [A-Z][a-z]+ \d+,)? \d+:\d+ [AP]M$|^(?:· )?\d+:\d+ [AP]M$/,
+                /^(?:· )?(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:, [A-Z][a-z]+ \d+,)? \d+:\d+ [AP]M(?: [A-Z]{2,5})?$|^(?:· )?\d+:\d+ [AP]M$/,
                 "<local time>",
               );
       failures.push(`${key} ${kind}: ${valueKey}`);
@@ -139,7 +139,12 @@ export function sweep() {
       for (const failure of issues) findings.push(`${lang} ${screen}: ${failure}`);
     },
     verify() {
-      const expected = Object.values(screenLedger(screens, visited)).flat();
+      const platform = navigator.platform.startsWith("Mac")
+        ? "mac"
+        : navigator.platform.startsWith("Win")
+          ? "windows"
+          : "linux";
+      const expected = Object.values(screenLedger(screens, platform, visited)).flat();
       expect(findings.sort()).toEqual(expected.sort());
     },
   };
