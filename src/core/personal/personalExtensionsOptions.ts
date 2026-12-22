@@ -3,6 +3,7 @@ import type { SqlRequest } from "@shared/sql";
 import type { CoreEventSink } from "../events";
 import type { HostPanelCapture } from "../host";
 import type { PanelAskLine, PanelCaller, PanelIntegrationsReach } from "../integrations";
+import type { PanelPresses } from "../panels/panelPresses";
 import type { PanelRuntimes } from "../panels/panelRuntimes";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { InstalledRoot } from "./framedPanels";
@@ -99,6 +100,11 @@ export type PersonalExtensionsOptions = {
   keptFiles?: PanelKeptFiles;
   /** The reads of the captain's own panels that keep failing; absent, nothing is counted. */
   failingReads?: PanelFailingReadsOptions;
+  /**
+   * The panels the captain has pressed in, whose pages may start sound with
+   * no press of their own (`PanelPresses`); absent, every page waits for one.
+   */
+  presses?: Pick<PanelPresses, "has" | "note" | "forget">;
 };
 
 /** A panel whose `server.ts` the app refused, as the first mate hears the captain asked to update it. */

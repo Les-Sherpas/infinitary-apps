@@ -5,7 +5,7 @@ import { panelAddedLine } from "../../src/core/personal/panelLines";
 import { panelConsentTitle } from "../../src/core/plugins/consentWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { FRAME_SOUND_ATTEMPT, FRAME_SOUND_KINDS } from "./frameSound";
-import { frameIn, panelBody } from "./frames";
+import { frameGesturesDecided, frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { CARD_FETCH_PROBE_PATH } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -13,6 +13,7 @@ import { feedLine } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { shownCard } from "./stack";
 import { type StunStandIn, startStunStandIn } from "./stunStandIn";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * The frame realm's containment, measured through the real path (one plugin
@@ -64,6 +65,30 @@ function writePanel(dir: string, manifest: object, panel: string): void {
 const SOUND_WAYS = ["direct", "child"].flatMap((place) =>
   FRAME_SOUND_KINDS.map((kind) => `${place} ${kind}`),
 );
+
+/** What the hostile panel's sound attempts did as its page loaded, from its own slice. */
+function soundOf(page: Page): Promise<unknown> {
+  return page.evaluate(
+    async () =>
+      (
+        await window.infinitary.plugins.db.request({
+          op: "get",
+          extensionId: "mallory",
+          key: "sound",
+        })
+      ).value,
+  );
+}
+
+/** Whether the core keeps a press of the captain's in the hostile panel. */
+function malloryPressed(page: Page): Promise<boolean> {
+  return page.evaluate(
+    async () =>
+      (await window.infinitary.plugins.personal.list()).extensions.find(
+        (panel) => panel.id === "mallory",
+      )?.pressed === true,
+  );
+}
 
 /**
  * The hostile panel. Each probe resolves to "refused" or to what got
@@ -271,13 +296,16 @@ export default function Panel() {
     void probe(setResults).then(() => setDone(true));
   }, []);
   return (
-    <ul data-probes={done ? "done" : "running"}>
-      {Object.entries(results).map(([name, result]) => (
-        <li key={name} data-probe={name} data-result={result}>
-          {name}: {result}
-        </li>
-      ))}
-    </ul>
+    <>
+      <button type="button" data-press="">Press</button>
+      <ul data-probes={done ? "done" : "running"}>
+        {Object.entries(results).map(([name, result]) => (
+          <li key={name} data-probe={name} data-result={result}>
+            {name}: {result}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 `;
@@ -338,19 +366,8 @@ test.describe
       // something in it. Its sound attempts are read from its slice before
       // anything reads its frame: Playwright reads a frame with a user
       // gesture, which Chromium counts as a press there.
-      const sound = () =>
-        page.evaluate(
-          async () =>
-            (
-              await window.infinitary.plugins.db.request({
-                op: "get",
-                extensionId: "mallory",
-                key: "sound",
-              })
-            ).value,
-        );
       await expect
-        .poll(sound, { timeout: 30_000 })
+        .poll(() => soundOf(page), { timeout: 30_000 })
         .toEqual(Object.fromEntries(SOUND_WAYS.map((way) => [way, "refused"])));
       const frame = panelBody(page, "mallory");
       await expect(frame.locator("[data-probes]")).toHaveAttribute("data-probes", "done", {
@@ -408,6 +425,57 @@ test.describe
         )
         .toBe(true);
       await page.screenshot({ path: test.info().outputPath("installed-panel-contained.png") });
+    });
+
+    test("a panel the captain pressed in once may start sound on its later loads", async () => {
+      // The captain's ask: a panel pressed in even once may start sound with
+      // no new press, after the app reloads or restarts too, so a panel that
+      // plays on its own is not left silent.
+      const { page, mockProvider } = launched;
+      if (!mockProvider) throw new Error("the probe panel needs the mock provider");
+      if ((await page.locator('[data-side-panel="mallory"]').count()) === 0) {
+        const probe = join(scratchDir("infinitary-e2e-hostile-"), "mallory");
+        writePanel(
+          probe,
+          { name: "Mallory", version: "1.0.0", title: "Probe" },
+          hostilePanel(mockProvider.port, stun),
+        );
+        await addPanel(page, probe, "Probe", "Mallory");
+      }
+      const body = panelBody(page, "mallory");
+      await expect(body.locator("[data-press]")).toBeVisible();
+      expect(await malloryPressed(page)).toBe(false);
+      // A press its own script claims while the window's focus is elsewhere is not the captain's.
+      await focusOn(promptInput(page));
+      await body
+        .locator("html")
+        .evaluate(() => window.dispatchEvent(new PointerEvent("pointerdown")));
+      await frameGesturesDecided(page);
+      expect(await malloryPressed(page)).toBe(false);
+      await pressKey(body.locator("[data-press]"), "Enter");
+      await expect.poll(() => malloryPressed(page)).toBe(true);
+      await page.evaluate(() =>
+        window.infinitary.plugins.db.request({
+          op: "delete",
+          extensionId: "mallory",
+          key: "sound",
+        }),
+      );
+      await page.reload();
+      await expect
+        .poll(() => soundOf(page), { timeout: 30_000 })
+        .toEqual(
+          Object.fromEntries(
+            SOUND_WAYS.map((way) => [
+              way,
+              way.endsWith("audio")
+                ? "running"
+                : way.endsWith("media")
+                  ? "played"
+                  : expect.not.stringMatching(/^refused$/),
+            ]),
+          ),
+        );
     });
 
     test("a panel that runs away is torn down to a line with a Retry, and costs its sibling nothing", async () => {

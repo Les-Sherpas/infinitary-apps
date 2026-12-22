@@ -42,19 +42,28 @@ const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
  * an ancestor has had a press. The window's own page holds one from its
  * first script on (src/preload/index.ts), so without `autoplay 'none'` a
  * frame would climb to it; with it, the frame counts only its own presses,
- * and a frame it makes inherits the same `'none'`.
+ * and a frame it makes inherits the same `'none'`. A panel the captain has
+ * pressed in before gets FRAME_ALLOW_WITH_SOUND instead.
  */
 // i18n-exempt: a permissions policy the browser reads, never shown to a person
 export const FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay 'none'`;
 
 /**
- * The policy of the app's own file viewer frame (src/renderer/src/frameRealm/viewer/),
- * which runs no crew code: FRAME_ALLOW's focus rule, with sound handed down
- * from the window. The captain's Play press lands in the window's chrome,
- * never in the frame, and the viewer plays the file only on the window's
- * word, so the frame needs the window's press to count as its own.
+ * FRAME_ALLOW's focus rule, with sound handed down from the window: the
+ * frame's documents count the press the window's page holds as their own.
+ * Two frames carry it.
+ *
+ * - The app's own file viewer (src/renderer/src/frameRealm/viewer/), which
+ *   runs no crew code. The captain's Play press lands in the window's
+ *   chrome, never in the frame, and the viewer plays the file only on the
+ *   window's word.
+ * - A panel the captain has pressed in before (`pressed` on its snapshot
+ *   entry, src/core/panels/panelPresses.ts), so a panel that plays on its
+ *   own, such as a timer's alarm, still sounds after a reload or a restart.
+ *   Its frame takes the policy from its next document on, since Chromium
+ *   reads `allow` only as a document loads.
  */
-export const FILE_VIEWER_FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay`;
+export const FRAME_ALLOW_WITH_SOUND = `${FRAME_FOCUS_POLICY}; autoplay`;
 
 /**
  * The Blink feature that makes Chromium honour FRAME_ALLOW's policy, still

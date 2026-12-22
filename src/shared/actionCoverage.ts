@@ -463,6 +463,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     "The captain's own Remove of a panel after its question deletes its files and saved data; the first mate removes one through personalize",
   ],
+  "inf:plugins:pressed": [
+    "consent",
+    "The captain's own press in a panel's page, as the window counts their gestures in a frame: it lets the panel start sound later, which only their press gives",
+  ],
   "inf:plugins:ask-firstmate": [
     "crew-only",
     "The captain's Ask the first mate on a panel whose reads keep failing; it tells the first mate, which looks into them, and nothing is set",

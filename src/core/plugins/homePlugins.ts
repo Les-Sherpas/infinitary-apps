@@ -47,7 +47,7 @@ export async function startHomePlugins({
   broadcastEvent: (event: FmEvent) => void;
   personal: Pick<
     PersonalExtensions,
-    "refresh" | "hasOwnFolder" | "offPanel" | "snapshot" | "remove"
+    "refresh" | "hasOwnFolder" | "offPanel" | "snapshot" | "remove" | "forgetPressed"
   >;
   preferences: Pick<ShellPreferencesService, "get" | "clearPanel">;
   tasks: PanelRemovalParts["tasks"];

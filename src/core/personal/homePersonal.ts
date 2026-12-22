@@ -15,6 +15,7 @@ import type { PersonalLiveDelegate } from "../orchestrator/crewSupervisorOptions
 import type { Ticker } from "../orchestrator/ticker";
 import type { TypedWake } from "../orchestrator/wakes";
 import { PanelLog } from "../panels/panelLog";
+import { PanelPresses } from "../panels/panelPresses";
 import { PanelRuntimes } from "../panels/panelRuntimes";
 import { PanelStops } from "../panels/panelStops";
 import type { AppPaths } from "../paths";
@@ -25,6 +26,7 @@ import type { ProjectRunbooks } from "../projectFiles/projectRunbooks";
 import type { Runbooks } from "../runbooks/runbooks";
 import type { SqlService } from "../sql/sqlService";
 import type { AppDatabase } from "../storage/db";
+import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { agreedGrant, type RunbookPanelEntry } from "./framedPanels";
@@ -71,6 +73,8 @@ export async function startHomePersonal(options: {
     | "userData"
   >;
   db: AppDatabase;
+  /** Where the panels the captain has pressed in are kept (`PanelPresses`). */
+  settings: Pick<SettingsStore, "getPressedPanels" | "setPressedPanels">;
   /** The installed plugins' and panels' saved data. */
   store: PersonalStore;
   repos: Pick<RepoRegistry, "ensurePersonal" | "personal">;
@@ -166,6 +170,7 @@ export async function startHomePersonal(options: {
       ...(host.panelProcess ? { spawner: host.panelProcess } : {}),
       stops: new PanelStops(options.db),
     }),
+    presses: new PanelPresses(options.settings),
     askUpdate: (ask) => {
       const repoId = repos.personal()?.id;
       tellFirstmate({

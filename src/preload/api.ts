@@ -1154,6 +1154,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         update: (extensionId) => invoke("inf:plugins:update", extensionId),
         allow: (extensionId) => invoke("inf:plugins:allow", extensionId),
         askFirstmate: (extensionId) => invoke("inf:plugins:ask-firstmate", extensionId),
+        pressed: (extensionId) => invoke("inf:plugins:pressed", extensionId),
         offPanels: () => invoke("inf:plugins:off-panels"),
         remove: (extensionId, source) =>
           source

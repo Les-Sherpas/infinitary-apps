@@ -166,6 +166,9 @@ const panelArrangementRowSchema = z.strictObject({
 /** The `panel-projects` row: the projects each panel shows in (`src/shared/panelProjects.ts`). */
 const panelProjectsRowSchema = z.strictObject({ panels: panelProjectsSchema });
 
+/** The `pressed-panels` row: the panels the captain has pressed in, by their keys (`PanelPresses`). */
+const pressedPanelsRowSchema = z.strictObject({ panels: z.array(z.string().min(1)) });
+
 /** The `card-maximize` row: whether Keep cards maximized is on, and whether cards are maximized now. */
 const cardMaximizeRowSchema = z.strictObject({
   keep: z.boolean(),
@@ -904,6 +907,17 @@ export class SettingsStore {
 
   setPersonalPanels(panels: PersonalPanels): void {
     this.set("panels", panels);
+  }
+
+  /** The panels the captain has pressed in (`PanelPresses`); a row that cannot be read holds none. */
+  getPressedPanels(): string[] {
+    const parsed = pressedPanelsRowSchema.safeParse(this.get("pressed-panels"));
+    return parsed.success ? parsed.data.panels : [];
+  }
+
+  setPressedPanels(panels: readonly string[]): void {
+    if (panels.length === 0) this.remove("pressed-panels");
+    else this.set("pressed-panels", { panels: [...panels] });
   }
 
   /**

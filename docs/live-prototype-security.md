@@ -268,6 +268,7 @@ The card journey also shows the window's setting alone on the app's own page, wh
 ## Sound
 
 A card's or a panel's script starts no sound until the captain presses something in its own frame, so the only sound that starts on its own is one the captain turned on, such as the ambient music.
+A panel the captain has pressed in once may start sound on every later load, after a reload or a restart, so a panel that plays on its own, such as a timer's alarm, is not left silent; a card waits for a press every time.
 `default-src 'none'` stops a frame loading a clip, but not making sound itself: Web Audio, a media element fed by a track the script generates and speech need nothing from the network.
 Electron's default autoplay policy let every frame start all three as it loaded.
 
@@ -279,12 +280,20 @@ Electron's default autoplay policy let every frame start all three as it loaded.
 - The window's own page is given a press before its first script runs (`webFrame.executeJavaScript` with a user gesture, `src/preload/index.ts`), so its own sound starts as before: the ambient music, a call's audio and a demo the captain asked for.
   The press is spent at once with empty share data, as `guardFrameActivation` spends the captain's own, so `windowGesture` and a demo's start at once never take it for the captain's; both app windows, the main window and the card overlay, turn on `WebShare` for it.
   A reload gives the page its press again.
-- The file viewer's frame, which runs only the app's own code, carries `FILE_VIEWER_FRAME_ALLOW`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
+- The file viewer's frame, which runs only the app's own code, carries `FRAME_ALLOW_WITH_SOUND`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
+- A panel the captain has pressed in carries `FRAME_ALLOW_WITH_SOUND` too, from its next page on, so its pages count the window's own press.
+  The window counts a press in a panel's page as it counts every gesture of a frame's: the frame's bridge says a press began, by pointer or key, and the window believes it only while that frame holds the window's focus, which the panel's own script cannot take (`usePressed`, `src/renderer/src/personal/FramedPanelBody.tsx`).
+  It sends the panel's first such press to the core (`inf:plugins:pressed`), which keeps it in the home's record by the panel's key (`PanelPresses`, the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry, so every window draws that panel's later pages with sound handed down.
+  Removing the panel (`removePanel`), removing the project that brings it, or the panels' purge forgets the press, so a new panel under the same name waits for a press of its own.
+  The app's own panels, a panel's cards and a draft a crewmate is building keep the press rule on every load.
 - Phones: the iPhone and iPad card and panel views hold every media type for the person's action (`mediaTypesRequiringUserActionForPlayback = .all`), and Android's views hold media playback for a gesture (`mediaPlaybackRequiresUserGesture`), so neither app needed an edit; the journeys below measure the desktop alone.
+  Neither phone reads a panel's `pressed` or sends `inf:plugins:pressed`, so a panel's page on a phone waits for a tap on each load, as before.
 
 A card's scripts try each sound as it arrives, in the card's frame and in a `srcdoc` frame they make, and every one is held; a press on the card's own button then starts a context (`tests/e2e/card-containment.spec.ts`, `tests/e2e/scenarios/cardSound.ts`, with the attempts in `tests/e2e/frameSound.ts`).
 `tests/e2e/installed-panel-containment.spec.ts` asks the same of an added panel's module as it loads and of that module run again in a `srcdoc` frame, reading the outcome from the panel's own store slice before anything reads its frame, since Playwright reads a frame with a user gesture.
 The card journey also reads the app's own page after a reload, with no press from the test: it has had its press, holds none now, and its context runs.
+The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload every one of the panel's sound attempts runs.
+`src/core/personal/personalExtensions.presses.test.ts` starts the panels' service again over the same record, which still serves the press, and removes the panel, after which a new panel under its name is not pressed.
 
 ## Cards shared as links
 
@@ -388,7 +397,7 @@ The file draws in a frame of its own, never in a card's or a panel's, and every 
 
 - Host: each press of View mints `app-frame://view-<32 hex>/` in the window's process (`FileViews`, `src/main/frames/fileViews.ts`), so each view is its own site and its own renderer process; Close forgets it, and at most four views are kept, the oldest going first.
 - Sandbox: `FRAME_SANDBOX` (`allow-scripts` alone), as every frame: an opaque origin, no parent DOM, no storage, no navigation, no popups.
-  Its policy is `FILE_VIEWER_FRAME_ALLOW`, `FRAME_ALLOW`'s focus rule with `autoplay` handed down from the window, since the captain's Play press lands in the window's chrome ("Sound", above).
+  Its policy is `FRAME_ALLOW_WITH_SOUND`, `FRAME_ALLOW`'s focus rule with `autoplay` handed down from the window, since the captain's Play press lands in the window's chrome ("Sound", above).
 - Policy (`fileViewerCsp`): `default-src 'none'; style-src 'unsafe-inline'; script-src '<import map hash>' app-frame://lib/viewer/` and, for a recording or a sound, `media-src app-frame://view-<id>/file`, for a picture `img-src app-frame://view-<id>/file`, for a PDF nothing more.
   No `connect-src`, `font-src`, `worker-src`, `frame-src` or `'unsafe-eval'`.
   `FRAME_CSP`, `frameCsp`, `panelFrameCsp` and the app's own CSP are unchanged.
@@ -423,7 +432,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   Chromium lets a frame's script take focus for about five seconds after the captain's own click or key inside it, so the shell spends the page's user activation, which spends every frame's, each time focus comes back to the window's own page, while a frame holds focus each time the pointer moves over the page's own content, and each time it sees focus move from one frame to another (`guardFrameActivation`); `tests/e2e/frame-focus.spec.ts` proves it for the main message and for a panel's field.
   Where the pointer never crossed the page (frames that touch, a pointer already resting on the frame clicked into, Tab from one frame straight into the next), a script may still take focus back in the task right after its frame lost it; the shell then gives focus back to the frame the captain moved to, unless a click or key of the captain's holds the page again by then.
   Residual: on that path, a script that keeps its frame's thread busy until the captain has clicked or typed again, and only then takes focus back, keeps it.
-- Sound: `FRAME_ALLOW` also carries `autoplay 'none'`, and every app window holds the `document-user-activation-required` autoplay policy, so a frame's script starts no Web Audio, media or speech until the captain presses inside that frame ("Sound", above).
+- Sound: `FRAME_ALLOW` also carries `autoplay 'none'`, and every app window holds the `document-user-activation-required` autoplay policy, so a frame's script starts no Web Audio, media or speech until the captain presses inside that frame, and a panel's until the captain has pressed in that panel once ("Sound", above).
 - Frame CSP: `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '<bridge hash>'` plus, for a mount that runs scripts, that mount's own script hashes; a card body on the srcdoc vehicle has `font-src app-frame://fonts` instead.
   The bridge hash permits exactly the injected bridge (v2: actions, reads, fetch, theme, resize, links, drafts, pictures, demos, task keys, watchdog pong, focus notices).
   A card body's own inline script runs only on the mount path above, by the hash the host computed of its text with the WebRTC guard at its start; on srcdoc nothing of the body's executes.
@@ -446,6 +455,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   - WebRTC sends no UDP from a desktop frame (`disable_non_proxied_udp` on every web contents), and no card's or panel's script holds an `RTCPeerConnection` on the desktop or the phones, since every script a frame runs opens with the guard (e2e-tested on the desktop, the iPhone and Android, and property-tested over card markup; "WebRTC", above).
 - [x] Sound before a press
   - A card's or panel's script, and a frame it makes, starts no Web Audio, media element or speech before a press inside that frame, while the app's own page still starts its sound unpressed (e2e-tested for a card and an added panel; "Sound", above).
+  - A panel the captain pressed in once starts its sound on its later pages, and a press its own script claims while focus is elsewhere is not kept (e2e-tested for an added panel; the restart and the removal unit-tested).
 - [x] postMessage spoofing
   - Messages from other windows/frames are ignored (source identity check).
   - Malformed payloads are dropped by schema validation.
