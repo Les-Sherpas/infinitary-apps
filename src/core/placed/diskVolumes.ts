@@ -189,7 +189,6 @@ class VolumeThread {
       thread: new Worker(READ_VOLUMES, { eval: true, env: hostEnv() }),
       held: null,
     };
-    slot.thread.unref();
     const answer = (reading: PathReading) => {
       const held = slot.held;
       slot.held = null;
@@ -207,6 +206,10 @@ class VolumeThread {
     };
     slot.thread.once("error", gone);
     slot.thread.once("exit", gone);
+    // No read keeps the process alive, as its budget's timer keeps none: a
+    // read held on a mount that stopped answering never ends. After the
+    // listeners: adding a worker's first "message" listener refs it again in Node.
+    slot.thread.unref();
     this.slot = slot;
     return slot;
   }
