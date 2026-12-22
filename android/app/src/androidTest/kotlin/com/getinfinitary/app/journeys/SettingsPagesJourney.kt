@@ -196,9 +196,9 @@ class SettingsPagesJourney : TalkJourney() {
             val other = settingsReveal(By.res("intelligence-computers-dev_phone_builder"), "Builder Mac's pick")
             requireThat(home.visibleBounds.left < other.visibleBounds.left, "The first mate's computer comes first")
             requireThat(home.isChecked, "Intelligence opened on another computer")
-            requireThat(home.contentDescription == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The first mate's computer reads \"${home.contentDescription}\"")
+            requireThat(home.spoken == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The first mate's computer reads \"${home.spoken}\"")
             // Never reached since its computer started, Builder Mac reads connecting or out of reach.
-            requireThat(other.contentDescription?.startsWith("Builder Mac: ") == true, "Builder Mac reads \"${other.contentDescription}\"")
+            requireThat(other.spoken?.startsWith("Builder Mac: ") == true, "Builder Mac reads \"${other.spoken}\"")
             requireThat(!device.hasObject(group), "Another computer's accounts show before it is picked")
         }
         fact("Picking another computer shows its accounts alone") {
@@ -206,7 +206,7 @@ class SettingsPagesJourney : TalkJourney() {
             settingsReveal(group, "Builder Mac's accounts")
             requireSoon("The first mate's computer's accounts still show") { !device.hasObject(first) }
             val away = settingsReveal(By.res("intelligence-away-dev_phone_builder"), "Builder Mac's away note").text
-            val spoken = device.findObject(By.res("intelligence-computers-dev_phone_builder"))?.contentDescription
+            val spoken = device.findObject(By.res("intelligence-computers-dev_phone_builder"))?.spoken
             requireThat(spoken == "Builder Mac: $away", "Builder Mac reads \"$spoken\" beside its note \"$away\"")
         }
         still("settings-intelligence-computers")
@@ -655,6 +655,17 @@ class SettingsPagesJourney : TalkJourney() {
     /** A choice of a segmented control by its words. */
     // Compose reports a selected radio button as checked, a selected tab as selected.
     private val UiObject2.chosen get() = isChecked || isSelected
+
+    /**
+     * What TalkBack says on focusing this choice: its own words, or those of the one part drawn inside it that holds
+     * words. Compose publishes a clickable choice's description on a node of its own within the choice's touch area,
+     * which holds no focus of its own, so TalkBack reads it with the choice.
+     */
+    private val UiObject2.spoken: String?
+        get() = contentDescription ?: visibleBounds.let { area ->
+            device.findObjects(By.desc(Pattern.compile(".+"))).filter { area.contains(it.visibleBounds) }
+                .mapNotNull { it.contentDescription }.singleOrNull()
+        }
 
     // A chosen segment reads as not clickable, so the segment is found by its own tag, never by walking up to a clickable node.
     private fun segment(control: BySelector, words: String): UiObject2 {

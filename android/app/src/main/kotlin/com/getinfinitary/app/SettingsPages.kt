@@ -919,12 +919,10 @@ internal fun Pills(
                 size.heightIn(min = 36.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius - 2.dp))
                     .background(if (on) palette.raised else Color.Transparent)
                     .focusProperties { canFocus = false }
+                    .semantics { selected = on; if (spoken != null) contentDescription = spoken }
                     .clickable(enabled = enabled, role = Role.RadioButton) { if (!on) choose(choice.value) }
-                    // The spoken words sit on the node that holds the choice's tag and its checked state; set before
-                    // the click, they landed on a node apart from the tag, and the tagged choice read no words.
-                    .semantics { selected = on; if (spoken != null) contentDescription = spoken }.testTag("$tag-${choice.value}")
                     .alpha(if (enabled) 1f else 0.45f)
-                    .padding(horizontal = PhoneTheme.space2, vertical = 6.dp),
+                    .padding(horizontal = PhoneTheme.space2, vertical = 6.dp).testTag("$tag-${choice.value}"),
                 contentAlignment = Alignment.Center,
             ) {
                 val words = @Composable {
