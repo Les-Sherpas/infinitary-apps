@@ -390,7 +390,9 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
     h.github.answer = {
       status: 403,
       body: SECONDARY_LIMIT,
-      headers: { "retry-after": new Date(limited + 3 * MINUTE).toUTCString() },
+      // GitHubForge reads a dated retry-after against the real clock, so the
+      // date is three minutes on from it; the hold counts from the test's clock.
+      headers: { "retry-after": new Date(Date.now() + 3 * MINUTE).toUTCString() },
     };
     await h.tick();
     const reads = h.reads.length;
