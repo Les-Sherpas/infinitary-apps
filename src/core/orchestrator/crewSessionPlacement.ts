@@ -6,6 +6,7 @@ import { carryOnWords } from "../tasks/recordActivity";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
+import { forgetServedFacts } from "./crewServedFacts";
 import { premiumWaitServed } from "./premiumHold";
 
 type PlacedSessionCore = Pick<
@@ -62,12 +63,7 @@ export class CrewSessionPlacement {
       // The conversation there may have started over, or folded while that
       // computer could not say so, under the session held here: its next
       // turn is told its directions again (`crewDirections.ts`).
-      task.directions = undefined;
-      task.heldAssignment = undefined;
-      task.heldReview = undefined;
-      task.heldPending = undefined;
-      task.heldComputers = undefined;
-      task.heldTimeZone = undefined;
+      forgetServedFacts(task);
       if (task.turn.busy && !this.core.restarts.observing(taskId)) {
         this.core.restarts.observe(taskId);
         this.core.restarts.recordRestartOutcome(
