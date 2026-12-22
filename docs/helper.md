@@ -740,7 +740,8 @@ The shared feed samples every two seconds while crew work goes on - a crewmate's
 - The desktop host supplies memory facts in bytes through `HostCapabilities.resourceMemory`; work mode supplies the same adapter (`src/main/host/resourceMemory.ts`).
   Linux supplies `MemAvailable` separately from free memory.
   On Windows, Electron's free memory is Windows' available physical memory, the same estimate, so the adapter supplies it as both, with no swap (`docs/windows.md`, "Automatic on a Windows home").
-  On macOS, the adapter supplies free, purgeable and file-backed memory from Electron, and inactive memory, speculative memory and macOS's pressure level from a fresh `vm_stat` and `kern.memorystatus_vm_pressure_level` read with each sample.
+  On macOS, the adapter supplies free, purgeable and file-backed memory from Electron, and inactive memory, speculative memory and macOS's pressure level read fresh with each sample from the kernel's own answers (`host_statistics64`, `host_page_size` and `kern.memorystatus_vm_pressure_level`, through Koffi on its worker threads, `src/main/host/macMemoryNative.ts`), without starting a program.
+  A field whose native answer fails its checks, such as its size, return code or bounds, or an Intel build under Rosetta, reads from its own bounded command instead (`vm_stat` or `sysctl`).
   A development or end-to-end run stands in the pressure level with `INFINITARY_MEMORY_PRESSURE` (`normal`, `warning` or `critical`) in place of that read; a packaged build always reads macOS.
   The sampler awaits that read.
   A failed system read omits those facts and keeps Electron's.
@@ -852,7 +853,7 @@ Every reader of the table, on every platform, shares passes (`readProcessPass`, 
 No reader receives a pass that began before it asked, because a crew shell's claim (`claimShellGroup`, `src/core/placed/shellGroups.ts`) must see the shell that just started; so a burst of shell starts costs two passes at most, not one each.
 Each reader receives its own copy of the rows, so none changes what another read.
 Each pass carries when it began and ended, and the sample's process window runs from its first pass's end to its last's, with births compared to the first pass's start, never to when the sample asked or heard back.
-The Mac adapter adds swap occupancy from `vm.swapusage`, independently of installed memory; Linux reads SwapTotal minus SwapFree from `/proc/meminfo`.
+The Mac adapter adds swap occupancy from `vm.swapusage`, read natively with the same fallback, independently of installed memory; Linux reads SwapTotal minus SwapFree from `/proc/meminfo`.
 None of these additions changes placement, its margins, sampling cadence or process priority.
 
 The open tasks come from memory: `PlacedTasks` scans every task folder's `state.json` once, at its first read after a start, and keeps the set current as it makes a task's folder, saves its state or removes it, so a sample reads no task's state.

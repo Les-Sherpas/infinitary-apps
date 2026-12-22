@@ -1111,6 +1111,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Chromium starts with its basic password store, as for a locked keyring, and the next start reads the keyring again",
     ),
   },
+  "src/main/host/macMemoryNative.ts": {
+    MAX_PAGE_BYTES: outside(
+      "a larger page size is a reading no Mac gives, so the pages come from vm_stat as before",
+    ),
+  },
   "src/main/host/panelCapture.ts": {
     CAPTURE_STABLE_MAX_POLLS: physical("photographs the last measured box anyway"),
   },
