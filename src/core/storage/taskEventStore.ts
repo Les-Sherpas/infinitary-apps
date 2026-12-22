@@ -1,6 +1,7 @@
 import type { AppDatabase } from "./db";
 import { feedGroups } from "./feedProjection";
 import { indexedBy } from "./indexReadiness";
+import { presentationRead } from "./presentationReads";
 import { runTaskIds } from "./runTasks";
 import { prepared } from "./statements";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
@@ -343,12 +344,14 @@ export class TaskEventStore {
    * Data that is not valid JSON stores no wait, as `fromRow` reads it.
    */
   newestReportWait(taskId: string): { at: number; workWait: string | null } | undefined {
-    return prepared(
-      this.db,
-      // i18n-exempt: a SQL statement, read by the database and never by a person
-      `SELECT at, CASE WHEN json_valid(data_json) THEN data_json -> '$.workWait' END AS workWait
+    return presentationRead(this.db, "task_events", taskId, "reportWait", () =>
+      prepared(
+        this.db,
+        // i18n-exempt: a SQL statement, read by the database and never by a person
+        `SELECT at, CASE WHEN json_valid(data_json) THEN data_json -> '$.workWait' END AS workWait
        FROM task_events WHERE task_id = ? AND kind = 'report' ORDER BY at DESC, id DESC LIMIT 1`,
-    ).get(taskId) as { at: number; workWait: string | null } | undefined;
+      ).get(taskId),
+    ) as { at: number; workWait: string | null } | undefined;
   }
 
   /**

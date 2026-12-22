@@ -77,8 +77,6 @@ type Debt = { owner: `INF-${number}`; rows: number; runs?: number };
 export const liveDebt: Record<string, Debt> = {
   "run's round": { owner: "INF-16316", rows: 47 },
   "work computer contact": { owner: "INF-16317", rows: 1528 },
-  "task close": { owner: "INF-16318", rows: 3563, runs: 987 },
-  "merged close with a required action": { owner: "INF-16318", rows: 3616, runs: 1098 },
   "task board update": { owner: "INF-16319", rows: 12134 },
   "git start hosts": { owner: "INF-16320", rows: 62 },
   "idle minute": { owner: "INF-16321", rows: 8009 },
