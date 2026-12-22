@@ -781,6 +781,7 @@ export class CrewSupervisor {
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       relayedCaptainWords: (taskId, from) => this.overrides.relayedCaptainWords(taskId, from),
       relayWakesNow: (task) => this.turns.relayWakesNow(task),
+      retirePages: (taskId, why) => this.integrationAsks.retirePages(taskId, why),
     });
     this.inPlaceWork = new InPlaceWork(options, {
       now: this.now,

@@ -155,6 +155,9 @@ An address can carry what the reader read to whoever runs the site, so which add
 - It also holds something once one of the captain's integrations answers it ("A reader's integrations" in `docs/integrations.md`).
 - Once it holds something, an address its brief names exactly, outside any fenced words, still opens at once, and so does one the captain already allowed; any other is kept as a `WebReadAsk` and joins the reader's one approval card as a row showing the whole address ("A reader's writes" in `docs/forge.md`).
   The captain's Only this time opens each ticked page once and wakes the reader with its first part; Not now opens nothing.
+- A page still waiting when the reader reports its work finished, or when the first mate's close as done goes through, retires, never opened, and leaves its card (`IntegrationAsks.retirePages`, `DoneClose`).
+  The reader's writes, integration calls and offer rows stay on the card, and a card left with none comes down.
+  A card that asks only about pages holds no close as done, so the close retires them; one that also holds a write, a call or an offer row still holds it (`asksOnlyPages`).
 
 Every other crewmate's shell and the merge card's rules are unchanged; this is a fence for one kind of task, not a general sandbox.
 The brief names the fence to its crewmate (`UNSAFE_DATA_READER_WORDS`).
@@ -194,6 +197,7 @@ The host keeps the proposal as an offer row on the reader's approval card instea
 - The reader's automation's standing answer for the row's offer, a choice the offer lets stand, files it with no row on the card, up to 8 rows a round across the readers of the rule's run (docs/automation.md, "Standing answers to offers to start work"); the reader hears it was filed on that answer, the offer's brief says so in its `{{#standing}}` words, and the first mate's `build-row-filed` says no card asked.
 - On a reader a turned-on rule's run started, a row whose offer has a choice that may stand also carries an unticked From now on naming the rule; ticked with such a choice, the filed row's choice becomes the rule's standing answer for its offer (`buildRowAlwaysOf`, `RuleNotes.keepStandingStart`), and the row's `build-row-filed` says so.
 - A card the reader withdraws, or the first mate closes as a duplicate, retires its own asks, rows included, never sent or filed, and the next card comes up (`IntegrationAsks.closeUnchosen`).
+  A finished report or a close as done retires only the reader's pages, and its rows stay ("Web pages" above).
 - The filed task's brief is the offer's brief template filled with the row's goal and why as the captain read them, which says where they come from and how the task works (`fillBrief`, `src/core/runbooks/readerOffers.ts`); it carries no issue number or link, and the record keeps the reader's goal and why marked as every reader follow-up's.
 - The task's kind, whether it is an internal step and its typed result are the offer's: Outside work items files a bug as a read-only internal reproduce step whose report fits a typed result (`offers/reproduce.result.json`): whether it reproduced, the version tried, a question for the reporter when one is needed, and `next` once the captain chose on a step that did not reproduce: `ask` the reporter, `close` the issue or `keep` it for later.
   On no, the step's one card declares `continues`, so the captain's choice comes back to the step, which reports the typed result again with `next`.
