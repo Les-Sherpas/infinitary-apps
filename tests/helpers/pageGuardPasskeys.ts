@@ -77,17 +77,24 @@ export async function pageGuardPasskeys(
       },
     });
     const { privateKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
-    await session.send("WebAuthn.addCredential", {
-      authenticatorId,
-      credential: {
-        credentialId: Buffer.from(HELD_PASSKEY).toString("base64"),
-        isResidentCredential: false,
-        rpId: SITE_HOST,
-        privateKey: privateKey.export({ format: "der", type: "pkcs8" }).toString("base64"),
-        userHandle: Buffer.from("person").toString("base64"),
-        signCount: 0,
-      },
-    });
+    // Each case starts with the site's one passkey and nothing a case before
+    // it made: a passkey made earlier would let the quiet request sign in
+    // with no prompt, and the authenticator holds three made passkeys at most,
+    // refusing a fourth as not allowed.
+    const holdOnlyTheSitesPasskey = async (): Promise<void> => {
+      await session.send("WebAuthn.clearCredentials", { authenticatorId });
+      await session.send("WebAuthn.addCredential", {
+        authenticatorId,
+        credential: {
+          credentialId: Buffer.from(HELD_PASSKEY).toString("base64"),
+          isResidentCredential: false,
+          rpId: SITE_HOST,
+          privateKey: privateKey.export({ format: "der", type: "pkcs8" }).toString("base64"),
+          userHandle: Buffer.from("person").toString("base64"),
+          signCount: 0,
+        },
+      });
+    };
     // A sign-in raises a passkey's count of uses and a new passkey adds one,
     // so the authenticator was used exactly when this reading changed.
     const uses = async (): Promise<string> => {
@@ -104,6 +111,7 @@ export async function pageGuardPasskeys(
     });
     const readings: GuardPasskeyReading[] = [];
     for (const each of cases) {
+      await holdOnlyTheSitesPasskey();
       await page.goto(`${SITE_ORIGIN}/`);
       allow = each.who === "captain";
       asked = [];

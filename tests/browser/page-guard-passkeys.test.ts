@@ -73,9 +73,9 @@ function keepsTheRule(reading: GuardPasskeyReading): boolean {
     : !reading.used && reading.answered === "NotAllowedError";
 }
 
-// Its own browser and 160 page loads.
+// Its own browser and 160 page loads: five times its fastest run, 28.8 s on a Mac (docs/test-cohorts.md, "Budgets").
 test("a page reaches a passkey only when the host answers its ask yes", async () => {
   const readings = await commands.pageGuardPasskeys(everyCase());
   expect(readings).toHaveLength(160);
   expect(readings.filter((reading) => !keepsTheRule(reading)).map(named)).toEqual([]);
-}, 180_000);
+}, 145_000);
