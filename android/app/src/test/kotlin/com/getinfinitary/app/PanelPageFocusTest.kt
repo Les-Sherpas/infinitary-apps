@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
@@ -63,28 +64,29 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * On a touch screen, a panel's card on Home that fills the row and whose page holds focus hands focus to no field when
- * that page leaves. The bug (found on INF-16661): a page takes focus as a press lifts in it (`PressWebView`), and when it
- * then mounts again (a new version of the panel, a changed grant, a renderer Android ended), stops and shows Retry, or is
- * released as the row turns to another card, its view leaves the window still focused. Compose then searched from it and
- * focused a neighbouring card's reply field, which opens the keyboard with nothing pressed, as a card's body did before
- * `focusLeavesPageOnPress` (INF-13233).
+ * On a touch screen, a panel's page that holds focus hands focus to no field when it leaves. The bug (found on
+ * INF-16661): a page takes focus as a press lifts in it (`PressWebView`), and when it then mounts again (a new version of
+ * the panel, a changed grant, a renderer Android ended), stops and shows Retry, or is released as Home's row turns to
+ * another card, its view leaves the window still focused. Compose then searched from it and focused the next field it
+ * found, a neighbouring card's reply field on Home or the message box under the Panels tab, which opens the keyboard with
+ * nothing pressed, as a card's body did before `focusLeavesPageOnPress` (INF-13233).
  *
- * The row is Home's (`CardRow`): a pager keyed by card with a neighbour on each side, each a text card whose reply field
- * sits under its scroll (`CardPage`). The panel's card is `PanelCardPage` at the row's full height, its page in the
- * holder every panel page has (`PanelPageView`); as on Home, only the card shown keeps a page. Chromium's WebView cannot
- * run on the JVM, so a focusable view stands in for the page and the cards' bodies.
+ * Home's row is `CardRow`'s: a pager keyed by card with a neighbour on each side, each a text card whose reply field sits
+ * under its scroll (`CardPage`), around a panel's card at the row's full height (`PanelCardPage`); as on Home, only the
+ * card shown keeps a page. The Panels tab is `PanelsColumn`'s scrolling column over the message box. Each page is in the
+ * holder every panel page has (`PanelPageView`). Chromium's WebView cannot run on the JVM, so a focusable view stands in
+ * for the pages and the cards' bodies.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
-class PanelCardPageFocusTest {
+class PanelPageFocusTest {
     @get:Rule val compose = createComposeRule()
 
     private sealed interface Entry { val id: String }
 
     private class TextCard(override val id: String, val title: String) : Entry
 
-    private class PanelCard(override val id: String) : Entry {
+    private class Panel(override val id: String) : Entry {
         var page by mutableStateOf<Any?>(Any())
         var generation by mutableIntStateOf(0)
         var unresponsive by mutableStateOf(false)
@@ -101,10 +103,19 @@ class PanelCardPageFocusTest {
         }
     }
 
-    private val panel = PanelCard("release-panel")
+    private val panel = Panel("release-panel")
     private val entries = listOf(TextCard("deploy-check", "Deploy the docs site"), panel, TextCard("phone-pictures", "New phone pictures"))
     private lateinit var scope: CoroutineScope
     private lateinit var inputMode: InputModeManager
+
+    @Composable
+    private fun PageView(modifier: Modifier, measuresAgain: MeasuresAgain?) {
+        val page = panel.page ?: return
+        PanelPageView(
+            page, panel.generation, modifier.alpha(if (panel.drawn) 1f else 0f).testTag("panel-page"), measuresAgain,
+            make = { context -> Page(context).also { panel.view = it } }, update = {},
+        )
+    }
 
     @Composable
     private fun TextCardPage(card: TextCard) {
@@ -123,7 +134,7 @@ class PanelCardPageFocusTest {
     }
 
     @Composable
-    private fun PanelCardPage(card: PanelCard) {
+    private fun PanelCardPage() {
         val shape = RoundedCornerShape(16.dp)
         val bodyMeasuresAgain = remember { MeasuresAgain() }
         BoxWithConstraints(Modifier.fillMaxSize().padding(vertical = 8.dp)) {
@@ -140,31 +151,27 @@ class PanelCardPageFocusTest {
                     IconButton(onClick = {}, modifier = Modifier.size(48.dp)) { Box(Modifier.size(18.dp)) }
                 }
                 Column(Modifier.fillMaxWidth().weight(1f).padding(start = 16.dp, end = 16.dp, bottom = 12.dp).measuresAgain(bodyMeasuresAgain)) {
-                    val page = card.page
                     when {
-                        page == null -> Spacer(Modifier.height(48.dp))
-                        card.unresponsive -> Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        panel.page == null -> Spacer(Modifier.height(48.dp))
+                        panel.unresponsive -> Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text("This panel stopped responding.")
                             TextButton(onClick = {}) { Text("Try again") }
                         }
-                        else -> PanelPageView(
-                            page, card.generation, Modifier.fillMaxWidth().weight(1f).alpha(if (card.drawn) 1f else 0f).testTag("panel-page"),
-                            bodyMeasuresAgain, make = { context -> Page(context).also { card.view = it } }, update = {},
-                        )
+                        else -> PageView(Modifier.fillMaxWidth().weight(1f), bodyMeasuresAgain)
                     }
                 }
             }
         }
     }
 
-    private fun show(pager: PagerState) {
+    private fun showHome(pager: PagerState) {
         compose.setContent {
             scope = rememberCoroutineScope()
             inputMode = LocalInputModeManager.current
             // Home keeps a page for the panel card shown alone, and makes one again when the row turns back to it.
             LaunchedEffect(pager.currentPage) {
                 entries.forEachIndexed { index, entry ->
-                    if (entry is PanelCard) entry.page = if (index == pager.currentPage) (entry.page ?: Any()) else null
+                    if (entry is Panel) entry.page = if (index == pager.currentPage) (entry.page ?: Any()) else null
                 }
             }
             HorizontalPager(
@@ -174,10 +181,30 @@ class PanelCardPageFocusTest {
                 val entry = entries[index]
                 key(entry.id) {
                     when (entry) {
-                        is PanelCard -> PanelCardPage(entry)
+                        is Panel -> PanelCardPage()
                         is TextCard -> TextCardPage(entry)
                     }
                 }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun showPanelsTab() {
+        compose.setContent {
+            inputMode = LocalInputModeManager.current
+            Column(Modifier.fillMaxSize()) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(Modifier.fillMaxWidth()) {
+                        Text("DEPLOYS", Modifier.heightIn(min = 48.dp).padding(vertical = 16.dp))
+                        PageView(Modifier.fillMaxWidth().padding(bottom = 12.dp).height(600.dp), measuresAgain = null)
+                    }
+                    Text("RELEASES", Modifier.heightIn(min = 48.dp).padding(vertical = 16.dp))
+                }
+                BasicTextField("", {}, Modifier.fillMaxWidth().height(48.dp).testTag("message-box"))
             }
         }
         compose.waitForIdle()
@@ -188,17 +215,29 @@ class PanelCardPageFocusTest {
         compose.waitForIdle()
     }
 
-    /** Shows the panel's card between two text cards and presses in its page, which takes focus. */
-    private fun pressThePage(): PagerState {
-        val pager = PagerState(currentPage = 1) { entries.size }
-        show(pager)
+    private fun pressThePage() {
         compose.onNodeWithTag("panel-page").performTouchInput { click() }
         frames()
         compose.runOnIdle {
             assertEquals("a touch screen", InputMode.Touch, inputMode.inputMode)
             assertTrue("the page took focus", panel.view!!.isFocused)
         }
+    }
+
+    /** Shows the panel's card between two text cards on Home and presses in its page. */
+    private fun pressThePanelCard(): PagerState {
+        val pager = PagerState(currentPage = 1) { entries.size }
+        showHome(pager)
+        pressThePage()
         return pager
+    }
+
+    private fun mountAgain() {
+        compose.runOnIdle {
+            panel.generation += 1
+            panel.drawn = false
+        }
+        frames()
     }
 
     private fun focusOnNoReplyField() {
@@ -206,30 +245,34 @@ class PanelCardPageFocusTest {
     }
 
     @Test
-    fun aFocusedPageMountedAgainHandsFocusToNoField() {
-        pressThePage()
-        compose.runOnIdle {
-            panel.generation += 1
-            panel.drawn = false
-        }
-        frames()
+    fun aFocusedPanelCardPageMountedAgainHandsFocusToNoField() {
+        pressThePanelCard()
+        mountAgain()
         focusOnNoReplyField()
     }
 
     @Test
-    fun aFocusedPageThatStopsHandsFocusToNoField() {
-        pressThePage()
+    fun aFocusedPanelCardPageThatStopsHandsFocusToNoField() {
+        pressThePanelCard()
         compose.runOnIdle { panel.unresponsive = true }
         frames()
         focusOnNoReplyField()
     }
 
     @Test
-    fun aFocusedPageReleasedAsTheRowTurnsHandsFocusToNoField() {
-        val pager = pressThePage()
+    fun aFocusedPanelCardPageReleasedAsTheRowTurnsHandsFocusToNoField() {
+        val pager = pressThePanelCard()
         compose.runOnIdle { scope.launch { pager.scrollToPage(2) } }
         frames()
         compose.runOnIdle { assertEquals("the panel's card let its page go", null, panel.page) }
         focusOnNoReplyField()
+    }
+
+    @Test
+    fun aFocusedPageOnThePanelsTabMountedAgainLeavesTheMessageBoxUnfocused() {
+        showPanelsTab()
+        pressThePage()
+        mountAgain()
+        compose.onNodeWithTag("message-box").assertIsNotFocused()
     }
 }
