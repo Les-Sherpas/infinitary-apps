@@ -130,7 +130,7 @@ describe("a proposed folder on another computer", () => {
           return {
             name: "bakery",
             origin: there.folderOrigin ? null : "https://github.com/bakery/site.git",
-            host: there.folderOrigin ? null : ("github" as RepoHost),
+            host: there.folderOrigin ? null : ({ kind: "github", name: "github.com" } as RepoHost),
             startsGit: false,
             ...(spec.kind === "adopt" && spec.computer
               ? {
@@ -158,7 +158,7 @@ describe("a proposed folder on another computer", () => {
         id,
         name: "Mac mini",
         folders: {
-          find: async (name) => {
+          find: async (name: string) => {
             asked.push(name);
             if (there.find) return there.find(name);
             return name === "bakery" ? [FOUND] : [];
@@ -249,7 +249,9 @@ describe("a proposed folder on another computer", () => {
       );
       await vi.advanceTimersByTimeAsync(FIND_ELSEWHERE_MS);
       const refusal = await refused;
-      expect(refusal).toContain(`No folder exists at ${join(home, "code", "bakery")}.`);
+      expect(refusal).toContain(
+        `No folder exists at ${join(home, "code", "bakery")}, and no folder with a similar name was found.`,
+      );
       expect(refusal).not.toContain("On Mac mini");
     } finally {
       vi.useRealTimers();
