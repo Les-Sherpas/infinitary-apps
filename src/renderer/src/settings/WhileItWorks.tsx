@@ -20,6 +20,7 @@ export function WhileItWorks({
 }: {
   /** The computer's device id, or null for the first mate's own computer. */
   computerId: string | null;
+  /** The computer's own name, never "This computer": each language's sentences take a name in place. */
   label: string;
   awake?: AwakeLine | undefined;
   /** Absent where the home keeps no switch for it, such as an older home. */

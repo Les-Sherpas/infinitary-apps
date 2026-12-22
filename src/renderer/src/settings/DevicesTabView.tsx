@@ -216,7 +216,7 @@ export function DevicesTabView(
   const ownWhile = (
     <WhileItWorks
       computerId={null}
-      label={home}
+      label={ownNames ? (ownNames.chosen ?? ownNames.name) : home}
       awake={ownNames?.awake}
       scheduler={ownNames?.scheduler}
       onChanged={readOwnNames}

@@ -100,11 +100,11 @@ describe("a line whose scheduler is off", () => {
 
 describe("the load command's bare read", () => {
   it("says in its help when the task's computer has its scheduler off", async () => {
-    const reads = (snapshot: object) =>
+    const reads = (snapshot: Record<string, unknown>) =>
       loadAxi("1.0.0", async () => ({
         call: async () => ({ kind: "answer" as const, answer: { data: snapshot } }),
       }));
-    const help = async (snapshot: object) => {
+    const help = async (snapshot: Record<string, unknown>) => {
       process.exitCode = 0;
       let text = "";
       await runTaskAxiCli(reads(snapshot), [], {
