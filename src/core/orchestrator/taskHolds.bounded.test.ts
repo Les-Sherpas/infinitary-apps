@@ -279,8 +279,12 @@ describe("the task hold owner across readers", () => {
           startPolicy: "when-ready",
         });
         tasks.graph.link(base, id, "blocks", "firstmate");
+        // The host move also starts every ready row from earlier cases in the background.
         if (!open)
-          supervisor.hostOps.moveToBacklog(id, { actor: "firstmate", via: "tool", decision: null });
+          expect(tasks.starts.setQueued(id, "unqueue-task", { actor: "firstmate" }), id).toEqual({
+            ok: true,
+            changed: true,
+          });
         if (state === "done")
           tasks.close(base, { status: "done", reason: "finished", actor: "host" });
         if (state === "dropped")
