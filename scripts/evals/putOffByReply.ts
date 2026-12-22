@@ -162,7 +162,14 @@ export const putOffCases: PutOffCase[] = [...crewCases, ...firstmateCases];
 
 /** The crew cases' card id, minted per case, filled into the served wake. */
 export const putOffHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
-  if (test.role === "firstmate") return signOffHost(test, dir, model, protectedDirs);
+  if (test.role === "firstmate") {
+    const host = await signOffHost(test, dir, model, protectedDirs);
+    const cardId = host.ids.CARD!;
+    return {
+      ...host,
+      state: () => ({ ...host.state(), putOff: host.supervisor.cards.putOffs.kept(cardId)?.until }),
+    };
+  }
   const host = await approvalHost(test, dir, model, protectedDirs);
   const cardId = crewmateCardId(host.ids.BUILD!, CARD.id);
   return {
