@@ -225,7 +225,8 @@ It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/
 
 The view switch (`cards.view`) takes `list`, `stack` or `conversation` in `value` and presses that segment (`showView`), not the key that toggles the view.
 It saves the list or stack preference as the switch does; side by side it focuses the requested column instead.
-The answer names the view actually showing, which can still be the stack with a lone card, and the column that took the keyboard, if any.
+With one view, the answer names the view showing, which can still be the stack with a lone card.
+With columns, it says the views stand side by side and names the column that took the keyboard.
 Only a desktop window listing `call-voice-view` as well as `call-voice-moves` gets this move.
 For a phone, an older window or the floating card window, the voice hears that the screen has no view switch.
 
