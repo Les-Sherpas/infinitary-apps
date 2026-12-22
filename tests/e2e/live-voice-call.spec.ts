@@ -15,7 +15,11 @@ import {
   GROK_VOICE_NAME,
   LIVE_VOICE_APPROVAL_VERSION,
 } from "../../src/shared/liveVoice";
-import { BEDROCK_PROVIDER_ID, CODEX_PROVIDER_ID } from "../../src/shared/providers";
+import {
+  BEDROCK_PROVIDER_ID,
+  CODEX_PROVIDER_ID,
+  GROK_PROVIDER_ID,
+} from "../../src/shared/providers";
 import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -325,7 +329,9 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     const step = grok.locator('[data-live-voice-unlock="xai"]');
     await focusOn(step);
     await pressKey(step, "Enter");
-    await expect(page.locator("[data-arrived] :focus")).toHaveCount(1);
+    await expect(
+      page.locator(`[data-arrived] [data-connect-provider="${GROK_PROVIDER_ID}"]`),
+    ).toBeFocused();
   });
 
   await test.step("turning the Grok sign-in on lists Grok Voice without reopening Settings", async () => {
