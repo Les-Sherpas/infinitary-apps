@@ -273,7 +273,7 @@ The host makes the read on its tick, never in a model turn, and wakes the first 
 
 - Its filters name the read - a forge's `path` and `fields`, or another kind's `read` (an action's name) and `input` (its JSON) - and two choices: `tell`, `any` (the default) for any change or `new` for only new lines, and `burst`, `wait-15` (the default) or `every`.
   The event's `checkFilter` refuses a read its action cannot take, with words saying what passes.
-- Each answer becomes lines: a JSON list is one line per item, an object holding one list is that list's items, another object is one line per field, and other text is one line per line, at most 500 lines.
+- Each answer becomes lines by one rule for every integration: each item of a list is one line, every other value is one `path: value` line at any depth (a list's items under a field carry its path with `[]`, and an empty list or object is its own line), and text that is not JSON is one line per line, at most 500 lines. A field that changes on every read, such as a request id, wakes each look unless a forge watch's Fields leaves it out.
   The cursor keeps a hash of each line of the last answer.
   The first look only finds its place; a later answer that differs is one run listing each added line, fenced as data from outside, and how many lines went, which arrives unfenced since the app wrote it.
   Each change's lines carry ids of their own, so a line that comes back later arrives again, and no change arrives twice.

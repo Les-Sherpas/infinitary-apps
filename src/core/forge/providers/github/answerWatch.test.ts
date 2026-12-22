@@ -100,6 +100,8 @@ async function setup() {
     remaining: number;
     held?: Promise<void>;
     onRead?: () => void;
+    /** Answers for paths other than the pull request list. */
+    paths?: Record<string, Served>;
   } = {
     answer: { status: 200, body: BEFORE },
     remaining: 4999,
@@ -117,8 +119,10 @@ async function setup() {
     await github.held;
     going -= 1;
     const url = new URL(req.url ?? "/", "http://stand-in");
-    const known = url.pathname === PATH;
-    const answer = known ? github.answer : { status: 404, body: { message: "Not Found" } };
+    const answer =
+      url.pathname === PATH
+        ? github.answer
+        : (github.paths?.[url.pathname] ?? { status: 404, body: { message: "Not Found" } });
     res.writeHead(answer.status, {
       "Content-Type": "application/json; charset=utf-8",
       "x-ratelimit-limit": "5000",
@@ -305,6 +309,25 @@ describe("a watch on a GitHub path (outside request #422)", () => {
     expect(told[0]).toContain("1 line of the earlier answer went.");
     expect(told[0]).not.toContain("12005");
     expect(told[0]).not.toContain("12012");
+  });
+
+  // The captain's answer on the review of INF-16089: one rule for every
+  // answer, each list item and every other value a line, so a change to a
+  // field beside a list wakes the watch.
+  it("wakes when one watched pull request closes, though its labels stay the same", async () => {
+    const h = await setup();
+    const pull = `${PATH}/12027`;
+    const open = { ...PR_12027, labels: [{ name: "bug" }] };
+    h.github.paths = { [pull]: { status: 200, body: open } };
+    h.rule({ path: pull, fields: "state,labels.name" });
+    await h.tick(2);
+    expect(h.served()).toEqual([]);
+    h.github.paths = { [pull]: { status: 200, body: { ...open, state: "closed" } } };
+    await h.tick();
+    const told = h.served();
+    expect(told).toHaveLength(1);
+    expect(fencedSpans(told[0] as string).map((span) => span.words)).toEqual(['state: "closed"']);
+    expect(told[0]).toContain("1 line of the earlier answer went.");
   });
 
   it("under tell new, sends nothing for an answer that only lost lines", async () => {

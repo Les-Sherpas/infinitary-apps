@@ -192,10 +192,13 @@ function steady(value: unknown): string {
 }
 
 /**
- * An answer as the lines a watch compares. A JSON list is one line per
- * item, and an object holding exactly one list (a search's `items`,
- * Bitbucket's `values`) is that list's; any other object is one line per
- * field. Text that is not JSON is its own nonempty lines.
+ * An answer as the lines a watch compares, by one rule for every
+ * integration: each item of a list is one line, and every other value is
+ * one `path: value` line, at any depth, so a run names the item that came
+ * or went and the field that changed. A list's items under a field carry
+ * its path with `[]`; a top-level list's items stand alone. An empty list
+ * or object under a field is its own line, so its coming or going counts.
+ * Text that is not JSON is its own nonempty lines.
  */
 export function answerLines(text: string): string[] {
   let parsed: unknown;
@@ -207,16 +210,25 @@ export function answerLines(text: string): string[] {
       .map((line) => line.trimEnd())
       .filter((line) => line.trim() !== "");
   }
-  if (Array.isArray(parsed)) return parsed.map(steady);
-  if (parsed !== null && typeof parsed === "object") {
-    const record = parsed as Record<string, unknown>;
-    const lists = Object.values(record).filter(Array.isArray);
-    if (lists.length === 1) return (lists[0] as unknown[]).map(steady);
-    return Object.keys(record)
-      .sort()
-      .map((key) => `${key}: ${steady(record[key])}`);
+  const lines: string[] = [];
+  valueLines(parsed, "", lines);
+  return lines;
+}
+
+function valueLines(value: unknown, path: string, lines: string[]): void {
+  if (Array.isArray(value)) {
+    if (value.length === 0 && path) lines.push(`${path}: []`);
+    for (const item of value) lines.push(path ? `${path}[]: ${steady(item)}` : steady(item));
+    return;
   }
-  return [steady(parsed)];
+  if (value !== null && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record).sort();
+    if (keys.length === 0 && path) lines.push(`${path}: {}`);
+    for (const key of keys) valueLines(record[key], path ? `${path}.${key}` : key, lines);
+    return;
+  }
+  lines.push(path ? `${path}: ${steady(value)}` : steady(value));
 }
 
 function hashOf(text: string): string {
