@@ -143,6 +143,16 @@ const FINISHED_TASK =
   // i18n-exempt: SQL, never shown to a person
   "status = 'done' AND kind <> 'operation' AND assignee IS NOT NULL AND started_at IS NOT NULL AND closed_at IS NOT NULL";
 
+/**
+ * A ledger row of its task's own conversation. A decision question's row
+ * (`question`) shares the task's id, but its request read the question's
+ * own conversation, never the task's, and it can land after the task's last
+ * request, so every reading that stands for that conversation leaves it out.
+ */
+const OWN_CONVERSATION =
+  // i18n-exempt: SQL, never shown to a person
+  "question IS NULL";
+
 /** The largest tasks a summary names, per unit. */
 const LARGEST_TASKS = 3;
 
@@ -952,7 +962,11 @@ export class UsageStore {
     return { query, since, at: options.now, tasks };
   }
 
-  /** Latest available ledger reading, not a lifetime total or an inferred price. */
+  /**
+   * The newest ledger reading of a task's own conversation, not a lifetime
+   * total or an inferred price: the possible-repetition wake quotes it
+   * (docs/tool-repetition.md).
+   */
   latestForTask(taskId: string): {
     at: number;
     input: number | null;
@@ -964,7 +978,8 @@ export class UsageStore {
     return (
       (this.db
         .prepare(`SELECT at, input, output, cache_read, cache_write, cost
-      FROM usage_events WHERE task_id = ? ORDER BY at DESC, id DESC LIMIT 1`)
+      FROM usage_events WHERE task_id = ? AND ${OWN_CONVERSATION}
+      ORDER BY at DESC, id DESC LIMIT 1`)
         .get(taskId) as ReturnType<UsageStore["latestForTask"]>) ?? null
     );
   }
@@ -991,9 +1006,7 @@ export class UsageStore {
    * One task's newest ledger rows of its own conversation, newest first, as
    * the quiet look reads them (`quietLook.ts`): the newest is the
    * conversation's last request, and the run of quiet looks before any other
-   * turn's row lies among them. A decision question's row (`question`) is
-   * left out: its request read the question's own conversation, never the
-   * task's, and it can land after the task's last request.
+   * turn's row lies among them.
    */
   cacheReadings(taskId: string, limit: number): CacheReading[] {
     const rows = prepared(
@@ -1002,7 +1015,7 @@ export class UsageStore {
       `SELECT provider, input, cache_read AS cacheRead, cache_write AS cacheWrite,
               cache_lifetime AS cacheLifetime, request_started_at AS requestStartedAt,
               quiet_look AS quietLook, at
-         FROM usage_events WHERE task_id = ? AND question IS NULL
+         FROM usage_events WHERE task_id = ? AND ${OWN_CONVERSATION}
          ORDER BY at DESC, id DESC LIMIT ?`,
     ).all(taskId, limit) as (Omit<CacheReading, "cacheLifetime"> & {
       cacheLifetime: string | null;
