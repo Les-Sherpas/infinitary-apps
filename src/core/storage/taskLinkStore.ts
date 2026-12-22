@@ -271,6 +271,7 @@ export class TaskLinkStore {
     if (closed) {
       const rows = prepared(
         this.db,
+        // i18n-exempt: SQL, never shown to a person
         `SELECT l.*, l.rowid AS insertion, t.key, t.parent_id, t.status, t.activity,
               t.created_at AS task_created_at, t.closed_at
        FROM task_links l LEFT JOIN tasks t ON l.type = 'blocks' AND t.id = l.from_id AND t.status IN ('done','dropped')
