@@ -1,7 +1,7 @@
 import { inLanguage } from "@shared/i18n/current";
 import { englishOf } from "@shared/i18n/said";
 import { wordedActivity } from "@shared/i18n/wordedActivity";
-import type { TaskActivityLine } from "@shared/tasks";
+import type { TaskActivityLine, TaskActivityRow } from "@shared/tasks";
 import { TaskProtocol } from "../../src/core/tasks/taskProtocol";
 import type { TaskService } from "../../src/core/tasks/taskService";
 import { TaskTimeline } from "../../src/core/tasks/taskTimeline";
@@ -28,7 +28,7 @@ export function activityWords(
     timeline: new TaskTimeline({ tasks }),
   });
   const detail = protocol.detail(id);
-  const ofKind = (log: TaskActivityLine[]) =>
+  const ofKind = (log: TaskActivityRow[]) =>
     log
       .flatMap((row) => [row, ...(row.folded ?? [])])
       .filter((line) => line.kind === kind)
