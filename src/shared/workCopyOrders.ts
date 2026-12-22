@@ -33,6 +33,13 @@ export const CHECKED_FILES_MAX_PER_ORDER = 64;
 /** A task's branch name, as git would take it; git itself refuses the rest when it makes the branch. */
 const taskBranchSchema = z.string().min(1).max(255);
 
+/**
+ * A project the home keeps on itself, with no origin another computer could
+ * clone, by its id: that computer keeps its history in a repository of its
+ * own named for it (`local-project-seed.md`).
+ */
+const localProjectSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+
 /** A file the home sent as a source file (`inf:session:source-file`), by its name there. */
 const sourceFileSchema = z.object({
   name: z
@@ -83,8 +90,15 @@ export const workingCopyOrders = {
       /**
        * With no project: the commit of the home's default workspace the
        * working copy starts from, sent first (`inf:working-copy:seed`).
+       * With `local`: that project's commit, sent the same way.
        */
       seed: commitSchema.optional(),
+      /**
+       * A project the home keeps on itself, whose seed went into that
+       * project's own repository there (`local-project-seed.md`). An older
+       * computer never receives it.
+       */
+      local: localProjectSchema.optional(),
       /**
        * The task's branch as the home names it (docs/architecture.md, "A task's branch");
        * `fm/task-<task>` without one. The answer's `branch` is the one made.
@@ -145,6 +159,14 @@ export const workingCopyOrders = {
       z.object({
         task: placedTaskIdSchema,
         sha: commitSchema,
+        /**
+         * A project the home keeps on itself, in place of its default
+         * workspace: the project's repository there takes the commit, and
+         * its `branch`, the one the bundle carries and a local merge lands
+         * in here, is set to it (`local-project-seed.md`). An older computer
+         * never receives it.
+         */
+        project: z.object({ local: localProjectSchema, branch: taskBranchSchema }).optional(),
         piece: z
           .object({
             size: z.number().int().positive(),
@@ -310,6 +332,12 @@ export const workingCopyOrders = {
        * a computer on an older contract, and when no working copy is there.
        */
       origin: z.string().max(4096).nullable().optional(),
+      /**
+       * With `origin` null: the project the home keeps on itself whose
+       * repository there the copy is in (`local-project-seed.md`); absent for
+       * one of the computer's own local workspace, and from an older computer.
+       */
+      local: localProjectSchema.optional(),
       /** Its checkout; absent from a computer on an older contract, and when no copy is there. */
       checkedOut: checkedOutSchema.optional(),
       /**

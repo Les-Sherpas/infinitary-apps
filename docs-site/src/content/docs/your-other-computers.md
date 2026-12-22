@@ -143,6 +143,9 @@ Then give it a project.
 In Settings → **Projects**, open a project and set **Runs on**: **Automatic**, **This computer**, which is the computer where your first mate lives, or one of **Your computers**.
 While that computer is out of reach, the project's tasks wait, and never run on the computer where your first mate lives instead.
 
+A project that lives only on the computer where your first mate lives can run on your other computers too.
+Infinitary sends that computer the project's history, and each task's work comes back to merge into the project's folder.
+
 With **Automatic**, your standing directions can say which computer takes work, and when, such as "use the MacBook only from 2 to 8 AM" or "not while I am using it".
 Automatic reads them against your local time and whether someone is using each computer, and a task waits for a computer's hours when a direction keeps new work off it for now.
 A Linux computer cannot tell whether someone is using it.
