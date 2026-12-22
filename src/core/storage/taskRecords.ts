@@ -2,6 +2,7 @@ import { type HoldOverride, type OverridableHold, overridePasses } from "@shared
 import type { CommittedPlacement } from "@shared/placement";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import { presentationRead } from "./presentationReads";
 import type {
   PartCounts,
   PendingSettleIntent,
@@ -22,6 +23,7 @@ import { ChangeStore } from "./changeStore";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
+import { retentionHolds } from "./retentionHolds";
 import { prepared } from "./statements";
 import {
   deliverySaveMoves,
@@ -37,7 +39,7 @@ import {
   TaskExecutionStore,
 } from "./taskExecutionStore";
 import { EVERY_STATUS } from "./taskInvariants";
-import { SHAPE_RECORD_TABLES, TaskOwnedShapeStore } from "./taskOwnedShapeStore";
+import { TaskOwnedShapeStore } from "./taskOwnedShapeStore";
 import { splitPolicies, TaskPolicyStore } from "./taskPolicyStore";
 import { composed, fromRow, parseJson, type Row } from "./taskRecordRows";
 import {
@@ -90,16 +92,6 @@ function shapeJson(shape: WorkShape | null | undefined): string | null {
   } = shape;
   return JSON.stringify(recorded);
 }
-
-/**
- * What JavaScript's `String.prototype.trim` takes from either end, as the
- * second argument of SQLite's `trim`: a reference is trimmed this way
- * before it names a task, in code and in a statement alike.
- */
-const TRIMMED_SQL = `'${[
-  "\t\n\v\f\r \u00a0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff",
-  ...Array.from({ length: 11 }, (_, n) => String.fromCharCode(0x2000 + n)),
-].join("")}'`;
 
 /** The app update an `at-time` hold also ends on, as its column keeps it (`TaskGate.update`). */
 function updateJson(gate: TaskGate | null | undefined): string | null {
@@ -1082,54 +1074,13 @@ export class TaskStore {
       .all(deviceId) as string[];
   }
 
-  /**
-   * The ids of every task live work builds on, the live tasks included,
-   * through closed intermediates, in one statement that composes no record
-   * (INF-3641): the live tasks, then from each held task the task it was
-   * filed from (`discovered-from`), the tasks waiting on it or carrying it
-   * on (`blocks`, `replaced-by`), its basis and the attempt it retries
-   * (`retry-of`, read only on a task with a shape, as its record reads
-   * them) and the attempts its `escalated` rows name. A reference names a
-   * task by id or, failing that, by key, as `get` then `byKey` resolve it:
-   * trimmed of what JavaScript's `trim` takes and upper-cased for the key.
-   */
   heldByLiveWork(): Set<string> {
-    const named = (ref: string) =>
-      `(SELECT COALESCE(
-         (SELECT n.id FROM tasks n WHERE n.id = name.ref),
-         (SELECT n.id FROM tasks n WHERE n.key = upper(name.ref)))
-       FROM (SELECT NULLIF(trim(${ref}, ${TRIMMED_SQL}), '') AS ref) name)`;
-    // A record reads its references only when it has a shape: once the
-    // shape lives in its own tables, when one of them holds a row.
-    const shaped = this.specifications.exists()
-      ? `(${SHAPE_RECORD_TABLES.map((table) => `EXISTS(SELECT 1 FROM ${table} s WHERE s.task_id = held.id)`).join(" OR ")})`
-      : `(SELECT json_valid(s.shape_json) AND json_type(s.shape_json) = 'object'
-           FROM tasks s WHERE s.id = held.id)`;
-    // Left to itself SQLite seeks the escalations through task_events_ref
-    // by kind alone and walks every escalation in the record for each held
-    // task: 475 ms on a record of 2,946 held tasks and 462 escalations,
-    // against 8.6 ms through this index (INF-15578's closed-task part).
-    const escalations = indexedBy(this.db, "task_events_escalated");
-    const ids = prepared(
-      this.db,
-      `WITH RECURSIVE held(id) AS (
-         SELECT id FROM tasks WHERE status IN ('open', 'active')
-         UNION SELECT ${named("l.to_id")} FROM held JOIN task_links l
-           ON l.from_id = held.id AND l.type = 'discovered-from'
-         UNION SELECT ${named("l.from_id")} FROM held JOIN task_links l
-           ON l.to_id = held.id AND l.type IN ('blocks', 'replaced-by')
-         UNION SELECT ${named("r.ref")} FROM held JOIN task_references r
-           ON r.task_id = held.id AND r.kind IN ('basis', 'retry-of') AND ${shaped}
-         UNION SELECT ${named("e.ref")} FROM held JOIN task_events e ${escalations}
-           ON e.task_id = held.id AND e.kind = 'escalated' AND e.ref <> ''
-           AND CASE WHEN json_valid(e.data_json)
-             THEN json_type(e.data_json, '$.escalated_from') END = 'text'
-       )
-       SELECT id FROM held WHERE id IS NOT NULL`,
-    )
-      .pluck()
-      .all() as string[];
-    return new Set(ids);
+    return new Set(this.retentionHolds().map(({ id }) => id));
+  }
+
+  /** Only the paths that protect these candidates, or all paths for a census. */
+  retentionHolds(candidates?: readonly string[]): { id: string; holder: string | null }[] {
+    return retentionHolds(this.db, this.specifications.exists(), candidates);
   }
 
   private retentionRows(where: string, ...params: unknown[]): TaskRetentionFields[] {
@@ -1548,13 +1499,15 @@ export class TaskStore {
     const records = oldestFirst(
       kept
         ? this.readIds(
-            prepared(
-              this.db,
-              // i18n-exempt: SQL, never shown to a person
-              "SELECT id FROM tasks WHERE parent_id = ? AND status IN ('open', 'active')",
-            )
-              .pluck()
-              .all(parentId) as string[],
+            presentationRead(this.db, "tasks", parentId, "children", () =>
+              prepared(
+                this.db,
+                // i18n-exempt: SQL, never shown to a person
+                "SELECT id FROM tasks WHERE parent_id = ? AND status IN ('open', 'active')",
+              )
+                .pluck()
+                .all(parentId),
+            ) as string[],
             kept,
           )
         : this.read(
@@ -1730,7 +1683,8 @@ export class TaskStore {
   }
 
   rankRow(id: string): { priority: number; parentId: string | null } | undefined {
-    return rankRow(this.db, id);
+    const record = this.projection?.records.get(id) ?? (this.projection && this.keeping()?.get(id));
+    return record ? { priority: record.priority, parentId: record.parentId } : rankRow(this.db, id);
   }
 
   /**
