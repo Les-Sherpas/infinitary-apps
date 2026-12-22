@@ -75,7 +75,8 @@ It journals, approves, keeps and runs nothing, and removes the private copies it
 The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `commandWords.ts`): what failed and what to change, or whether asking raises a card, runs at once under a saved decision or the task's allowance, or is refused under a saved Never.
 An `inject` that failed its checks still raises no card and answers `unavailable`, and the channel then runs `check` on the same run from the same folder and answers the failed check beside the receipt: its typed `check` and the words for it (`refusedWords`, `commandWords.ts`), or, when the run passes its checks by then, words that say so (`SECRETS_CHECK_WORDS.passesNow`).
 Its intent stays spent, so the next request takes a new `--id`.
-An `inject` whose `--id` names a use the captain refused, with Not now or by leaving its row unticked, answers that `denied` receipt again and raises no card. When the same run's `check` would ask, the channel adds words saying it was refused and that, once the captain asks to run it, a new `--id` raises a new card (`SECRETS_CHECK_WORDS.refused`); under a saved Never, an allow or a failed check a new `--id` raises none, so it adds no words.
+An `inject` whose `--id` names a use the captain refused, with Not now or by leaving its row unticked, answers that `denied` receipt again and raises no card.
+When the same run's `check` would ask, the channel adds words saying it was refused and that, once the captain asks to run it, a new `--id` raises a new card (`SECRETS_CHECK_WORDS.refused`); under a saved Never, an allow or a failed check a new `--id` raises none, so it adds no words.
 The older `inf:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
 
 ## Native custody

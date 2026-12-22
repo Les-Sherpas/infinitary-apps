@@ -390,9 +390,7 @@ async function refusalAnswer(
   const { argv, env } = message.input as Injection;
   // A check that cannot answer leaves the receipt as it is, without words,
   // rather than the bare unavailable a thrown error would answer.
-  const check = await secrets
-    .check({ argv, env, ...(cwd ? { cwd } : {}) })
-    .catch(() => undefined);
+  const check = await secrets.check({ argv, env, ...(cwd ? { cwd } : {}) }).catch(() => undefined);
   return check && "decision" in check && check.decision === "ask"
     ? { receipt, help: SECRETS_CHECK_WORDS.refused }
     : receiptAnswer(receipt);
