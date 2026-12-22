@@ -1,30 +1,39 @@
+import type { VolumeSpace } from "./diskVolumes";
+
+/** Embedded in the probe, so this must use only its arguments and built-ins. */
+export function diskNameForMount(
+  platform: NodeJS.Platform,
+  systemDrive: string | undefined,
+  mount: string,
+): VolumeSpace["diskName"] {
+  const startup = { kind: "startup" } as const;
+  if (platform === "win32") {
+    return systemDrive && mount.toUpperCase() === `${systemDrive.toUpperCase()}\\`
+      ? startup
+      : undefined;
+  }
+  if (mount === "/") return startup;
+  // The Mac's writable data volume can stop the walk at a system firmlink.
+  if (platform === "darwin" && ["/Users", "/private", "/System/Volumes/Data"].includes(mount))
+    return startup;
+  const name =
+    platform === "darwin"
+      ? /^\/Volumes\/([^/]+)$/.exec(mount)?.[1]
+      : platform === "linux"
+        ? /^\/(?:run\/)?media\/[^/]+\/([^/]+)$/.exec(mount)?.[1]
+        : undefined;
+  return name ? { kind: "named", name } : undefined;
+}
+
 /**
  * A thread's function that reads the volume holding one path: its reading,
  * null for a path that is not there, or undefined where it cannot tell.
  */
 const READ_ONE = `
   const { realpathSync, statSync, statfsSync } = require("node:fs");
-  const { basename, dirname, sep } = require("node:path");
+  const { dirname } = require("node:path");
   const { createHash } = require("node:crypto");
-  // Use only the mount already found for identity. An arbitrary mount folder
-  // or drive letter is not a disk name. Mac data firmlinks can end at /Users
-  // or /private rather than the read-only system root.
-  const diskName = (mount) => {
-    const startup = { kind: "startup" };
-    if (process.platform === "win32") {
-      const drive = process.env.SystemDrive ?? process.env.SYSTEMDRIVE;
-      return drive && mount.toUpperCase() === drive.toUpperCase() + sep ? startup : undefined;
-    }
-    if (mount === "/") return startup;
-    const parent = dirname(mount);
-    if (process.platform === "darwin") {
-      if (["/Users", "/private", "/System/Volumes/Data"].includes(mount)) return startup;
-      if (parent === "/Volumes") return { kind: "named", name: basename(mount) };
-    }
-    if (process.platform === "linux" && ["/media", "/run/media"].includes(dirname(parent)))
-      return { kind: "named", name: basename(mount) };
-    return undefined;
-  };
+  const diskName = (${diskNameForMount.toString()});
   const read = (path) => { try {
     const meta = statSync(path, { bigint: true });
     const fs = statfsSync(path, { bigint: true });
@@ -44,7 +53,7 @@ const READ_ONE = `
     const stable = root(meta) === root(current) && root(mount) === root(currentMount);
     return stable && Number.isSafeInteger(freeBytes) && Number.isSafeInteger(totalBytes) &&
       freeBytes >= 0 && totalBytes > 0 && freeBytes <= totalBytes ? {
-        device: meta.dev, freeBytes, totalBytes, diskName: diskName(mountPath),
+        device: meta.dev, freeBytes, totalBytes, diskName: diskName(process.platform, process.env.SystemDrive ?? process.env.SYSTEMDRIVE, mountPath),
         mountIdentity: createHash("sha256").update(JSON.stringify([mountPath, root(mount), fs.type.toString()])).digest("hex"),
         volumeIdentity: createHash("sha256").update(root(current)).digest("hex"),
       } : undefined;

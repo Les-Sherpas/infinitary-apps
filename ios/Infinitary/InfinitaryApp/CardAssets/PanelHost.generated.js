@@ -6707,6 +6707,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       return void 0;
     }
   }
+  function resolveLanguage(preferred, available) {
+    const choices = available.filter((tag) => !isPseudoLanguage(tag)).flatMap((tag) => {
+      const subtags = likelySubtags(tag);
+      return subtags ? [{ tag, subtags }] : [];
+    });
+    for (const wanted of preferred) {
+      const want = likelySubtags(wanted);
+      if (!want) continue;
+      const sameScript = choices.filter(
+        ({ subtags }) => subtags.language === want.language && subtags.script === want.script
+      );
+      const exact = sameScript.find(
+        ({ subtags }) => !subtags.namedRegion || subtags.region === want.region
+      );
+      const near = exact ?? sameScript[0];
+      if (near) return near.tag;
+    }
+    return SOURCE_LANGUAGE;
+  }
   function languageFormatTag(tag) {
     if (tag === SOURCE_LANGUAGE) return "en-US";
     if (isPseudoLanguage(tag)) return tag.slice(0, 2);
@@ -6715,6 +6734,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   let language = SOURCE_LANGUAGE;
   function currentLanguage() {
     return language;
+  }
+  const listeners = /* @__PURE__ */ new Set();
+  function setCurrentLanguage(tag) {
+    if (tag === language) return;
+    language = tag;
+    for (const listener of listeners) listener(tag);
   }
   function inLanguage(tag, word) {
     const spoken = language;
@@ -6762,6 +6787,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (items.length <= 1) return items.join("");
     return `${items.slice(0, -1).join(", ")} ${join} ${items.at(-1)}`;
   }
+  const CATALOG_LANGUAGES = ["en", "ar", "de", "es", "fr", "ja", "ko", "pl", "pt-BR", "ru", "vi", "zh-Hans", "zh-Hant", "en-XA", "ar-XB"];
   function accountsAntigravityBusy() {
     switch (currentLanguage()) {
       case "ar":
@@ -80258,6 +80284,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${device}‮ went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.‬`;
     }
     return `${device} went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.`;
+  }
+  function devicesStartupDisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرص بدء التشغيل`;
+      case "de":
+        return `Startvolume`;
+      case "es":
+        return `Disco de arranque`;
+      case "fr":
+        return `Disque de démarrage`;
+      case "ja":
+        return `起動ディスク`;
+      case "ko":
+        return `시동 디스크`;
+      case "pl":
+        return `Dysk startowy`;
+      case "pt-BR":
+        return `Disco de inicialização`;
+      case "ru":
+        return `Загрузочный диск`;
+      case "vi":
+        return `Ổ đĩa khởi động`;
+      case "zh-Hans":
+        return `启动磁盘`;
+      case "zh-Hant":
+        return `啟動磁碟`;
+      case "en-XA":
+        return `[Šţáŕţûþ ðîšķ ~~~~]`;
+      case "ar-XB":
+        return `‮Startup disk‬`;
+    }
+    return `Startup disk`;
   }
   function devicesTakesNoWork(input2) {
     const device = input2.device;
@@ -291594,6 +291653,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesSourceTooOld,
     devicesSourceTooOldNext,
     devicesSourceWentBack,
+    devicesStartupDisk,
     devicesTakesNoWork,
     devicesTerminalControlOnly,
     devicesTerminalJoinNotSaved,
@@ -298958,6 +299018,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesSourceTooOld": ["device"],
     "devicesSourceTooOldNext": [],
     "devicesSourceWentBack": ["device"],
+    "devicesStartupDisk": [],
     "devicesTakesNoWork": ["device"],
     "devicesTerminalControlOnly": ["here"],
     "devicesTerminalJoinNotSaved": ["here", "home"],
@@ -316720,9 +316781,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     volumes: array(number().int().positive()),
     pauses: array(uuid()).max(32).optional()
   });
+  const diskNameSchema = string().min(1).max(255).regex(/^(?![A-Za-z]:|\.{1,2}$)[^\\/\0]+$/);
   const volume = object({
     id: number().int().positive(),
     location: location.optional(),
+    /** Only for a current startup or working-copy volume, never retained warning evidence. */
+    panelDisk: discriminatedUnion("kind", [
+      object({ kind: literal("startup") }),
+      object({ kind: literal("named"), name: diskNameSchema })
+    ]).optional(),
     volumeIdentity: string().regex(/^[a-f0-9]{64}$/).optional(),
     freeBytes: bytes$1,
     totalBytes: bytes$1.positive(),
@@ -317117,7 +317184,15 @@ ${FRAME_KEYBOARD_SCRIPT}
        * Absent when the reading has no figure. At most `totalBytes`
        * (`validMemoryUsedBytes`).
        */
-      memoryUsedBytes: bytes.optional()
+      memoryUsedBytes: bytes.optional(),
+      disks: array(
+        object({
+          startup: literal(true).optional(),
+          name: diskNameSchema,
+          freeBytes: bytes,
+          totalBytes: bytes.positive()
+        })
+      ).optional()
     }),
     object({
       status: literal("unknown"),
@@ -317185,6 +317260,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     return {
       status: "fresh",
       ageMs: reading.ageMs,
+      ...reading.disks ? {
+        disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
+          name: startup ? devicesStartupDisk() : name,
+          freeBytes,
+          totalBytes
+        }))
+      } : {},
       ...reading.memoryUsedBytes === void 0 ? {} : { memoryUsedBytes: reading.memoryUsedBytes },
       observation: {
         status: "sampled",
@@ -324427,7 +324509,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         // Renew the shared core source's demand lease, never sample per subscription.
         pollMs: RESOURCE_DEMAND_RENEW_MS
       },
-      description: "Current CPU and memory readings for the computers that run work, with age or why unavailable."
+      description: "Current CPU, memory and disk space readings for the computers that run work, with age or why unavailable."
     }),
     "observe.sessions": entry({
       channel: "inf:observe:sessions",
@@ -324951,12 +325033,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     /** One read's run, held value and invalidations, handed to every reader joined to it. */
     open(readName, entry2, args, grant, closed) {
-      const listeners = /* @__PURE__ */ new Set();
+      const listeners2 = /* @__PURE__ */ new Set();
       const wholeReaders = /* @__PURE__ */ new Set();
       const { narrows } = entry2;
       const readArgs = () => narrows && wholeReaders.size === 0 ? narrows.args : args;
       const each = (send) => {
-        for (const listener of [...listeners]) {
+        for (const listener of [...listeners2]) {
           try {
             send(listener);
           } catch (caught) {
@@ -325141,8 +325223,8 @@ ${FRAME_KEYBOARD_SCRIPT}
             onValue: (value) => subscriber.onValue(value),
             onError: (error2) => subscriber.onError(error2)
           };
-          const first = listeners.size === 0;
-          listeners.add(listener);
+          const first = listeners2.size === 0;
+          listeners2.add(listener);
           if (narrows && !asksLess) {
             wholeReaders.add(listener);
             if (!first && inFlight && inFlightLesser) dirty = true;
@@ -325153,7 +325235,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           } else if (hasValue) {
             const joined = epoch;
             queueMicrotask(() => {
-              if (disposed || !listeners.has(listener) || epoch !== joined) return;
+              if (disposed || !listeners2.has(listener) || epoch !== joined) return;
               listener.onValue(this.api.present?.(readName, current, grant) ?? current);
             });
           } else if (!inFlight) {
@@ -325161,7 +325243,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           }
           return () => {
             wholeReaders.delete(listener);
-            if (listeners.delete(listener) && listeners.size === 0) stop();
+            if (listeners2.delete(listener) && listeners2.size === 0) stop();
           };
         }
       };
@@ -327067,8 +327149,12 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     return { ...board, tasks, projects: presentProjects(board.projects, tasks) };
   }
   const minimizedRowId = (cardId) => `minimized-card:${cardId}`;
+  function setReadLanguage(language2 = "en") {
+    const tags = CATALOG_LANGUAGES;
+    setCurrentLanguage(tags.includes(language2) ? language2 : resolveLanguage([language2], tags));
+  }
   function phoneReads(ask2) {
-    const listeners = /* @__PURE__ */ new Map();
+    const listeners2 = /* @__PURE__ */ new Map();
     const resyncs = /* @__PURE__ */ new Set();
     function onResync(listener) {
       resyncs.add(listener);
@@ -327077,10 +327163,10 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       };
     }
     function listen(channel, listener) {
-      let set = listeners.get(channel);
+      let set = listeners2.get(channel);
       if (!set) {
         set = /* @__PURE__ */ new Set();
-        listeners.set(channel, set);
+        listeners2.set(channel, set);
       }
       set.add(listener);
       return () => {
@@ -327157,7 +327243,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       executor: new ReadExecutor(readApi),
       listen,
       push(channel, payload) {
-        for (const listener of [...listeners.get(channel) ?? []]) listener(payload);
+        for (const listener of [...listeners2.get(channel) ?? []]) listener(payload);
       },
       resync() {
         for (const listener of [...resyncs]) listener();
@@ -327787,6 +327873,7 @@ svg { ${pinned} }
   });
   window.phonePanel = {
     async mount(value) {
+      setReadLanguage(value.language);
       input = value;
       changes = phonePanelChanges(value.panel, tapped, ask);
       focusedProjectId = value.focusedProjectId ?? null;

@@ -1,12 +1,14 @@
+import { inLanguage } from "@shared/i18n/current";
+import { loadLanguage } from "@shared/i18n/load";
 import { computerResourcesSchema, panelComputerResources } from "@shared/resources";
 import { expect, it } from "vitest";
 import { ComputerResources } from "./computerResources";
+import { diskNameForMount } from "./diskVolumeProbe";
 import type { VolumeRead, VolumeSpace } from "./diskVolumes";
 import { DiskWatch } from "./diskWatch";
 import { WorkDevices } from "./workDevices";
 
-// The approved Computers panel shows only known disks, never paths or zero for missing space.
-// Its two observed capacities are rounded to tenths of a GiB in the plan.
+// Panels receive only this round’s known disks, never a path or a zero for missing space.
 const gib = (value: number) => Math.round(value * 1024 ** 3);
 const startup = { name: "Startup disk", freeBytes: gib(67), totalBytes: gib(926.4) };
 const storage = { name: "Storage", freeBytes: gib(1555.5), totalBytes: gib(1862) };
@@ -30,6 +32,7 @@ const external: VolumeSpace = {
 };
 
 it("projects just the current startup and working-copy disks through the resource and panel contracts", async () => {
+  await loadLanguage("de");
   const watch = new DiskWatch({ roots: [], tasks: () => [] });
   let sequence = 0;
   let space: VolumeRead | undefined;
@@ -59,19 +62,36 @@ it("projects just the current startup and working-copy disks through the resourc
     const view = computerResourcesSchema.parse({
       computers: [{ computerId: null, label: "Home", reading }],
     });
-    for (const result of [view, panelComputerResources(view)]) {
-      const row = result.computers[0]?.reading;
+    const raw = view.computers[0]?.reading;
+    expect(raw?.status).toBe("fresh");
+    if (raw?.status === "fresh")
+      expect(raw.disks).toStrictEqual(
+        expected.length
+          ? expected.map((disk) => (disk === startup ? { ...disk, startup: true } : disk))
+          : undefined,
+      );
+    for (const [tag, name] of [
+      ["en", "Startup disk"],
+      ["de", "Startvolume"],
+    ] as const) {
+      const row = inLanguage(tag, () => panelComputerResources(view)).computers[0]?.reading;
       expect(row?.status).toBe("fresh");
       if (row?.status === "fresh")
-        expect(row.disks).toStrictEqual(expected.length ? expected : undefined);
+        expect(row.disks).toStrictEqual(
+          expected.length
+            ? expected.map((disk) => (disk === startup ? { ...disk, name } : disk))
+            : undefined,
+        );
     }
   }
   try {
     // An older sampler has no disk field at all.
     await check([]);
+    const namesake = { ...external, diskName: { kind: "named", name: "Startup disk" } } as const;
     for (const boot of [true, false]) {
       for (const other of [
         external,
+        namesake,
         { ...external, diskName: { kind: "named", name: "/Volumes/Storage" } } as const,
         undefined,
       ]) {
@@ -87,6 +107,7 @@ it("projects just the current startup and working-copy disks through the resourc
           await check([
             ...(boot ? [startup] : []),
             ...(other === external && copies ? [storage] : []),
+            ...(other === namesake && copies ? [{ ...storage, name: "Startup disk" }] : []),
           ]);
         }
       }
@@ -94,4 +115,30 @@ it("projects just the current startup and working-copy disks through the resourc
   } finally {
     receiver.dispose();
   }
+});
+
+// The watch can identify system roots and conventional volume labels without another read.
+it("does not turn arbitrary mount folders or other drive letters into names", () => {
+  const boot = { kind: "startup" };
+  const named = { kind: "named", name: "Storage" };
+  for (const [platform, drive, mount, expected] of [
+    ["darwin", undefined, "/", boot],
+    ["darwin", undefined, "/Users", boot],
+    ["darwin", undefined, "/private", boot],
+    ["darwin", undefined, "/System/Volumes/Data", boot],
+    ["darwin", undefined, "/Volumes/Storage", named],
+    ["darwin", undefined, "/Volumes/Storage/work", undefined],
+    ["darwin", undefined, "/media/user/Storage", undefined],
+    ["linux", undefined, "/", boot],
+    ["linux", undefined, "/media/user/Storage", named],
+    ["linux", undefined, "/run/media/user/Storage", named],
+    ["linux", undefined, "/media/user", undefined],
+    ["linux", undefined, "/mnt/private", undefined],
+    ["linux", undefined, "/Volumes/Storage", undefined],
+    ["win32", "C:", "c:\\", boot],
+    ["win32", "C:", "D:\\", undefined],
+    ["win32", undefined, "C:\\", undefined],
+    ["win32", "C:", "C:\\work", undefined],
+  ] as const)
+    expect(diskNameForMount(platform, drive, mount), mount).toStrictEqual(expected);
 });

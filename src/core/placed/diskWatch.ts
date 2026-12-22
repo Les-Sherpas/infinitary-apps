@@ -108,12 +108,11 @@ export class DiskWatch {
     );
     const reading = fresh.map((space) => {
       const label = space.diskName;
-      const displayName =
-        label?.kind === "startup"
-          ? "Startup disk"
-          : label && work.has(space.mountIdentity)
-            ? diskNameSchema.safeParse(label.name).data
-            : undefined;
+      const panelDisk =
+        label?.kind === "startup" ||
+        (label && work.has(space.mountIdentity) && diskNameSchema.safeParse(label.name).success)
+          ? label
+          : undefined;
       const { device, freeBytes, totalBytes, location, mountIdentity, volumeIdentity } = space;
       if (this.mountedByDevice.get(device) !== mountIdentity) this.diagnosis.forget(device);
       mounted.set(device, mountIdentity);
@@ -146,7 +145,7 @@ export class DiskWatch {
         location,
         volumeIdentity,
         needsBaseline,
-        ...(displayName ? { displayName } : {}),
+        ...(panelDisk ? { panelDisk } : {}),
         present: true,
         episode,
       };

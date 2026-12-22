@@ -6,6 +6,7 @@ import {
   diskReceiptSchema,
   diskResourcesSchema,
 } from "./diskResources";
+import * as m from "./i18n/messages.generated.ts";
 import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
@@ -192,7 +193,14 @@ export const computerResourceReadingSchema = z.discriminatedUnion("status", [
      */
     memoryUsedBytes: bytes.optional(),
     disks: z
-      .array(z.object({ name: diskNameSchema, freeBytes: bytes, totalBytes: bytes.positive() }))
+      .array(
+        z.object({
+          startup: z.literal(true).optional(),
+          name: diskNameSchema,
+          freeBytes: bytes,
+          totalBytes: bytes.positive(),
+        }),
+      )
       .optional(),
   }),
   z.object({
@@ -317,7 +325,7 @@ export function validMemoryUsedBytes(
 
 /**
  * What a panel is given for `computers.resources`: installed memory, the one
- * figure and Mac pressure. The raw counts stay on the published reading and
+ * figure, Mac pressure and known disks. The raw counts stay on the published reading and
  * never reach a panel, so a panel cannot compute its own RAM used.
  */
 export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {
@@ -338,8 +346,8 @@ function panelReading(reading: ComputerResourceReading): PanelComputerResourceRe
     ageMs: reading.ageMs,
     ...(reading.disks
       ? {
-          disks: reading.disks.map(({ name, freeBytes, totalBytes }) => ({
-            name,
+          disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
+            name: startup ? m.devicesStartupDisk() : name,
             freeBytes,
             totalBytes,
           })),

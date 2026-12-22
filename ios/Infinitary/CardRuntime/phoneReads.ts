@@ -1,6 +1,9 @@
 import type { Card } from "../../../src/shared/cards";
 import type { FmEvent } from "../../../src/shared/events";
 import type { FeedLine } from "../../../src/shared/feed";
+import { setCurrentLanguage } from "../../../src/shared/i18n/current";
+import { resolveLanguage } from "../../../src/shared/i18n/languages";
+import { CATALOG_LANGUAGES } from "../../../src/shared/i18n/messages.generated";
 import { wordedLine } from "../../../src/shared/i18n/said";
 import type { CorePushChannel } from "../../../src/shared/ipc";
 import { panelQuotaSnapshot, type QuotaSnapshotView } from "../../../src/shared/quota";
@@ -30,6 +33,12 @@ export type PhoneReads = {
   /** Hears each reload of what the phone held, until the returned stop. */
   onResync(listener: () => void): () => void;
 };
+
+/** Android passes a regional locale; the inline catalog switches on exact catalog tags. */
+export function setReadLanguage(language = "en"): void {
+  const tags: readonly string[] = CATALOG_LANGUAGES;
+  setCurrentLanguage(tags.includes(language) ? language : resolveLanguage([language], tags));
+}
 
 /** Asks the computer on one channel through the page's native host. */
 export type PhoneAsk = (channel: string, args: unknown[]) => Promise<unknown>;

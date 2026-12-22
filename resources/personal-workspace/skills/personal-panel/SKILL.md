@@ -172,7 +172,7 @@ Only an undeclared read throws at the call.
 `computers.resources` is the shared live CPU, RAM and disk space read: declare it in `reads`, then call `reads.subscribe("computers.resources", listener)`.
 Its `computers` array names the home with `computerId: null` and each paired work computer by id and label.
 A fresh `reading` carries `ageMs`, `memoryUsedBytes` when the reading has a figure, and an `observation` with CPU idle fraction, logical CPU count, installed memory and Mac pressure.
-A fresh `reading.disks` can list `Startup disk` and disks holding open tasks’ working copies, each with `name`, `freeBytes` and `totalBytes`.
+A fresh `reading.disks` can list the startup disk (`Startup disk` in English, localized by the app) and disks holding open tasks’ working copies, each with `name`, `freeBytes` and `totalBytes`.
 A missing list or disk means unknown (an older computer or an unavailable reading), never zero.
 Show `memoryUsedBytes` divided by installed memory as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown: show RAM as unavailable, never as zero and never by adding the raw counts.

@@ -4,6 +4,7 @@ import {
   type DiskReceipt,
   diskObservationSchema,
 } from "@shared/diskResources";
+import * as m from "@shared/i18n/messages.generated.ts";
 import {
   type ComputerResourceReading,
   DISK_ORDER,
@@ -91,10 +92,14 @@ export class ComputerResources {
     if (ageMs < 0 || ageMs > RESOURCE_MAX_AGE_MS) return { status: "unknown", reason: "stale" };
     if (held.observation.status === "unknown") return { status: "unknown", reason: "unavailable" };
     const used = memoryUsedBytes(held.observation.memory);
-    const disks = held.observation.disk?.volumes.flatMap(
-      ({ displayName, freeBytes, totalBytes }) =>
-        displayName ? [{ name: displayName, freeBytes, totalBytes }] : [],
-    );
+    const disks = held.observation.disk?.volumes.flatMap(({ panelDisk, freeBytes, totalBytes }) => {
+      if (!panelDisk) return [];
+      const label =
+        panelDisk.kind === "startup"
+          ? { startup: true as const, name: m.devicesStartupDisk() }
+          : { name: panelDisk.name };
+      return [{ ...label, freeBytes, totalBytes }];
+    });
     return {
       status: "fresh",
       observation: held.observation,

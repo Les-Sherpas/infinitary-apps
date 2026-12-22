@@ -69,7 +69,12 @@ const volume = z
     id: z.number().int().positive(),
     location: location.optional(),
     /** Only for a current startup or working-copy volume, never retained warning evidence. */
-    displayName: diskNameSchema.optional(),
+    panelDisk: z
+      .discriminatedUnion("kind", [
+        z.object({ kind: z.literal("startup") }),
+        z.object({ kind: z.literal("named"), name: diskNameSchema }),
+      ])
+      .optional(),
     volumeIdentity: z
       .string()
       .regex(/^[a-f0-9]{64}$/)

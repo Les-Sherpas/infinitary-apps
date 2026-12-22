@@ -1,11 +1,11 @@
 import { clearTimeout, setTimeout } from "node:timers";
 import { Worker } from "node:worker_threads";
-import type { DiskLocation } from "@shared/diskResources";
+import type { DiskLocation, DiskResources } from "@shared/diskResources";
 import { hostEnv } from "../hostEnv";
 import { READ_VOLUME, READ_VOLUMES } from "./diskVolumeProbe";
 
 export type VolumeSpace = {
-  diskName?: { kind: "startup" } | { kind: "named"; name: string };
+  diskName?: DiskResources["volumes"][number]["panelDisk"];
   device: bigint;
   mountIdentity: string;
   volumeIdentity: string;
