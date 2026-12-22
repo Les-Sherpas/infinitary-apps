@@ -18,7 +18,6 @@ import {
 } from "./mockProvider";
 import { providerToolCalls, requestToolNames, servedInstructions } from "./providerRequest";
 import { reportLine } from "./rails";
-import { shownCard } from "./stack";
 import {
   CLAUDE_COMMAND_SUMMARY,
   CLAUDE_COMMAND_TOOL_MARKER,
@@ -27,6 +26,7 @@ import {
   claudeCrewCommands,
   claudeCrewCommandTool,
 } from "./scenarios/claudeCrewCommands";
+import { shownCard } from "./stack";
 
 /**
  * INF-14533's answer `claude-release`: a release build serves Claude crewmates the app's tools
