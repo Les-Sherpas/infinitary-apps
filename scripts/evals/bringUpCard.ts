@@ -178,6 +178,19 @@ export const bringUpHost: typeof approvalHost = async (test, dir, model, protect
     ...host,
     prompt: turn,
     ids: { ...host.ids, ...volatile(turn) },
+    // The shared host scores only its own app actions; a move here succeeds by where the card
+    // now stands in the disposable card service.
+    effect: (name, raw, output) => {
+      const args = raw as { action?: string; value?: { cardId?: string } };
+      if (name !== "app_change" || (args.action !== "show-card" && args.action !== "card-aside"))
+        return host.effect(name, raw, output);
+      if (output.details?.refusal) return "refused";
+      const cards = host.supervisor.cards;
+      const id = args.value?.cardId ?? "";
+      const aside = cards.place(id)?.place === "aside";
+      if (args.action === "card-aside") return aside ? "success" : "refused";
+      return (cards.get(id) && !aside) || cards.past(id) ? "success" : "refused";
+    },
     state: () => ({
       ...host.state(),
       moves: [...moves],
