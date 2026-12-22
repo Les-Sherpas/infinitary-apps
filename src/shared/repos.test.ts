@@ -225,7 +225,7 @@ describe("autonomyForRecord", () => {
 });
 
 describe("Runs on (docs/helper.md)", () => {
-  // #1964 part 2's approved plan: only the personal workspace stays here; a
+  // INF-15297's approved plan, part B: only the personal workspace stays here; a
   // project with no origin runs elsewhere, its history sent from this Mac.
   it("keeps only the personal workspace on this Mac", () => {
     expect(runsHereOnly({ kind: "personal" })).toBe(

@@ -666,6 +666,14 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       needsProject,
     );
 
+    // A move whose runs_on is refused changes nothing, the move included.
+    const before = tasks.get(id);
+    await expect(
+      text("update_task", { task: "SCR-1", project: "INF", runs_on: "mac-gone" }),
+    ).rejects.toThrow("No computer that runs work has that deviceId.");
+    expect(tasks.get(id)).toEqual(before);
+    expect(tasks.get(id)?.key).toBe("SCR-1");
+
     const moved = await text("update_task", {
       task: "SCR-1",
       project: "INF",

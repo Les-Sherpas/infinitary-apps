@@ -290,7 +290,7 @@ describe("RepoRegistry.ensurePersonal", () => {
 /**
  * A project's Runs on (docs/helper.md, "Runs on"): a computer that runs work
  * by its id, or null for this Mac, kept with the project; only the personal
- * workspace runs only here (#1964 part 2's approved plan).
+ * workspace runs only here (INF-15297's approved plan, part B).
  */
 describe("RepoRegistry.setRunsOn", () => {
   it("keeps where a project runs, with an origin or none, and refuses the personal workspace", async () => {

@@ -14,8 +14,9 @@ import { keptRefFor } from "../workspace/workspaceService";
  */
 
 // Integration budget (docs/test-cohorts.md, "Budgets"): real git on the
-// computer and here, as placedWorkingCopies.test.ts, whose budget this
-// file's cases were measured under before they moved here.
+// computer and here. Its slowest case takes 4.0 s alone on a Mac, two
+// projects' worth of seeds, merges and keeps across the connection, so its
+// budget is about six times that, rounded up.
 vi.setConfig({ testTimeout: 25_000 });
 
 // This file is about a project's history crossing, not the clamp below the
