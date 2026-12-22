@@ -108,16 +108,14 @@ describe("a new body a first mate sends a step's card beside its reply", () => {
     await drained(f.session, 1);
     const asked = f.supervisor.cards.thread(card.id).messages.at(-1)?.id;
     await expect(
-      toolsOf(f.specs)
-        .get("emit_card")
-        ?.execute("c1", {
-          id: card.id,
-          task_id: step.id,
-          title: "Publish the 2.4.1 release on GitHub",
-          body: "<p>Open the 2.4.1 draft release and press Publish release.</p>",
-          reply: "The card now names the 2.4.1 draft.",
-          answers_message: asked,
-        }),
+      toolsOf(f.specs).get("emit_card")?.execute("c1", {
+        id: card.id,
+        task_id: step.id,
+        title: "Publish the 2.4.1 release on GitHub",
+        body: "<p>Open the 2.4.1 draft release and press Publish release.</p>",
+        reply: "The card now names the 2.4.1 draft.",
+        answers_message: asked,
+      }),
     ).rejects.toThrow(
       /Nothing was written, your reply included\. To answer here, emit_card with this same id and reply, leaving body out; the host writes only the thread line\. To change the step's words, .*use update_task revise_required_action/,
     );

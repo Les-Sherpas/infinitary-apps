@@ -425,6 +425,7 @@ export class CardEmits {
       // let the first mate tell the captain the card says what it does not
       // (INF-16311).
       if (context.author === "firstmate") {
+        // i18n-exempt: a refusal served only to the first mate's model
         const replied = input.reply?.trim() ? " Nothing was written, your reply included." : "";
         throw new Error(
           `This required-action card keeps its app-owned instructions and confirmation, so a body sent to it is refused.${replied} To answer here, ${seatTool("emit_card")} with this same id and reply, leaving body out; the host writes only the thread line. To change the step's words, such as naming a wait its thread revealed, use ${seatTool("update_task")} revise_required_action; record that wait itself with ${seatTool("link_tasks")} blocks from the task that does or watches the work, or ${seatTool("update_task")} hold with on_event for an outside event still to come. Use ${seatTool("update_task")} drop with a reason to cancel.`,

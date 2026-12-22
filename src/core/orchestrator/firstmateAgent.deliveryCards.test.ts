@@ -674,7 +674,9 @@ describe("FirstmateAgent answer delivery", () => {
       answers_message: asked,
       reply: "Run it on the computer that still has the old setup.",
     });
-    expect(answered?.content[0]?.text).toContain(`Wrote on the thread of card "${shown?.title}" (${cardId})`);
+    expect(answered?.content[0]?.text).toContain(
+      `Wrote on the thread of card "${shown?.title}" (${cardId})`,
+    );
     expect(answered?.content[0]?.text).toContain("The card itself is unchanged");
     await finish(f, "Answered on the card.");
     expect(states(f)).toEqual(["covered"]);
