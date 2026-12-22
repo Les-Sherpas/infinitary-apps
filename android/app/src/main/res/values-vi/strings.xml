@@ -5973,9 +5973,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">rõ ràng không liên quan</string>
     <string name="settingsDecisionsAnswerJobInside">thuộc công việc đã cho phép</string>
     <string name="settingsDecisionsAnswerJobOutside">ngoài công việc đã cho phép</string>
+    <string name="settingsDecisionsAnswerNextStepSays">nói rõ điều gì xảy ra tiếp theo</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">chưa nói bước tiếp theo</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">bước tiếp theo: không xác định được</string>
     <string name="settingsDecisionsAnswerOpeningSays">phần mở đầu nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">phần mở đầu chưa nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">phần mở đầu: không xác định được</string>
+    <string name="settingsDecisionsAnswerOrientedSays">phần mở đầu nói rõ việc gì</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">phần mở đầu chưa nói rõ việc gì</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">việc gì: không xác định được</string>
     <string name="settingsDecisionsAnswerProposeNothing">không có gì để đề xuất</string>
     <string name="settingsDecisionsAnswerProposeWorth">nên đề xuất</string>
     <string name="settingsDecisionsAnswerResetUse">dùng lượt đặt lại đã lưu</string>

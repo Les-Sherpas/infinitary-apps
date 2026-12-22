@@ -6186,9 +6186,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">plainly unrelated</string>
     <string name="settingsDecisionsAnswerJobInside">inside the allowed job</string>
     <string name="settingsDecisionsAnswerJobOutside">outside the allowed job</string>
+    <string name="settingsDecisionsAnswerNextStepSays">says what happens next</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">next step unsaid</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">next step: can\'t tell</string>
     <string name="settingsDecisionsAnswerOpeningSays">opening says what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">opening doesn\'t say what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">opening: can\'t tell</string>
+    <string name="settingsDecisionsAnswerOrientedSays">opening says what it\'s about</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">opening doesn\'t say what it\'s about</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">what it\'s about: can\'t tell</string>
     <string name="settingsDecisionsAnswerProposeNothing">nothing to propose</string>
     <string name="settingsDecisionsAnswerProposeWorth">worth proposing</string>
     <string name="settingsDecisionsAnswerResetUse">use a saved reset</string>

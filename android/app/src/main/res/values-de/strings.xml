@@ -6186,9 +6186,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">eindeutig unpassend</string>
     <string name="settingsDecisionsAnswerJobInside">gehört zum erlaubten Auftrag</string>
     <string name="settingsDecisionsAnswerJobOutside">außerhalb des erlaubten Auftrags</string>
+    <string name="settingsDecisionsAnswerNextStepSays">sagt, was als Nächstes passiert</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">nächster Schritt fehlt</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">nächster Schritt: keine klare Antwort</string>
     <string name="settingsDecisionsAnswerOpeningSays">Anfang sagt, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">Anfang sagt nicht, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">Anfang: keine klare Antwort</string>
+    <string name="settingsDecisionsAnswerOrientedSays">Anfang sagt, worum es geht</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">Anfang sagt nicht, worum es geht</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">Worum es geht: keine klare Antwort</string>
     <string name="settingsDecisionsAnswerProposeNothing">nichts vorzuschlagen</string>
     <string name="settingsDecisionsAnswerProposeWorth">lohnt einen Vorschlag</string>
     <string name="settingsDecisionsAnswerResetUse">gespeicherten Reset einlösen</string>

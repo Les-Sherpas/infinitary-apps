@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "claramente sem relação";
 "settingsDecisionsAnswerJobInside" = "dentro do trabalho permitido";
 "settingsDecisionsAnswerJobOutside" = "fora do trabalho permitido";
+"settingsDecisionsAnswerNextStepSays" = "diz o que acontece depois";
+"settingsDecisionsAnswerNextStepUnsaid" = "próximo passo não dito";
+"settingsDecisionsAnswerNextStepUnsure" = "próximo passo: não dá para saber";
 "settingsDecisionsAnswerOpeningSays" = "o começo diz o que significa";
 "settingsDecisionsAnswerOpeningUnsaid" = "o começo não diz o que significa";
 "settingsDecisionsAnswerOpeningUnsure" = "começo: não dá para saber";
+"settingsDecisionsAnswerOrientedSays" = "o começo diz do que se trata";
+"settingsDecisionsAnswerOrientedUnsaid" = "o começo não diz do que se trata";
+"settingsDecisionsAnswerOrientedUnsure" = "do que se trata: não dá para saber";
 "settingsDecisionsAnswerProposeNothing" = "nada a propor";
 "settingsDecisionsAnswerProposeWorth" = "vale propor";
 "settingsDecisionsAnswerResetUse" = "usar uma redefinição salva";

@@ -7038,9 +7038,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">لا علاقة له بوضوح</string>
     <string name="settingsDecisionsAnswerJobInside">ضمن العمل المسموح به</string>
     <string name="settingsDecisionsAnswerJobOutside">خارج العمل المسموح به</string>
+    <string name="settingsDecisionsAnswerNextStepSays">تقول ما سيحدث بعد ذلك</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">الخطوة التالية غير مذكورة</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">الخطوة التالية: تعذّر الحكم</string>
     <string name="settingsDecisionsAnswerOpeningSays">البداية تقول ما تعنيه</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">البداية لا تقول ما تعنيه</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">البداية: تعذّر الحكم</string>
+    <string name="settingsDecisionsAnswerOrientedSays">البداية تقول موضوعها</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">البداية لا تقول موضوعها</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">الموضوع: تعذّر الحكم</string>
     <string name="settingsDecisionsAnswerProposeNothing">لا شيء لاقتراحه</string>
     <string name="settingsDecisionsAnswerProposeWorth">يستحق الاقتراح</string>
     <string name="settingsDecisionsAnswerResetUse">استخدام إعادة تعيين محفوظة</string>

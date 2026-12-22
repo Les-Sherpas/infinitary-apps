@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "wyraźnie bez związku";
 "settingsDecisionsAnswerJobInside" = "w ramach dozwolonej pracy";
 "settingsDecisionsAnswerJobOutside" = "poza dozwoloną pracą";
+"settingsDecisionsAnswerNextStepSays" = "mówi, co będzie dalej";
+"settingsDecisionsAnswerNextStepUnsaid" = "brak następnego kroku";
+"settingsDecisionsAnswerNextStepUnsure" = "następny krok: nie da się ocenić";
 "settingsDecisionsAnswerOpeningSays" = "początek mówi, o co chodzi";
 "settingsDecisionsAnswerOpeningUnsaid" = "początek nie mówi, o co chodzi";
 "settingsDecisionsAnswerOpeningUnsure" = "początek: nie da się ocenić";
+"settingsDecisionsAnswerOrientedSays" = "początek mówi, czego dotyczy";
+"settingsDecisionsAnswerOrientedUnsaid" = "początek nie mówi, czego dotyczy";
+"settingsDecisionsAnswerOrientedUnsure" = "czego dotyczy: nie da się ocenić";
 "settingsDecisionsAnswerProposeNothing" = "nic do zaproponowania";
 "settingsDecisionsAnswerProposeWorth" = "warto zaproponować";
 "settingsDecisionsAnswerResetUse" = "użyj zapisanego resetu";

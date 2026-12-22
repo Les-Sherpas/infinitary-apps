@@ -302,7 +302,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.1, interaction P1 WI-9 and WI-12)",
       "Emit the answer by CARD_AUTHORING's decision/note rule and emit_card's default-action rule",
     );
     expect(FIRSTMATE_CARD_AUTHORING).toContain(
-      "An answer implying any captain next step, even optional, is a decision; only a pure fact is a note.",
+      "It ends with what happens next, who acts and when: a step of the captain's - a choice, consent, sign-in or how stopped work goes on - makes it a decision, each choice saying what follows; else a note naming the crew's step and owner.",
     );
     expect(FIRSTMATE_EMIT_CARD_DESCRIPTION).toContain(
       "marks exactly one default, the step you would take",

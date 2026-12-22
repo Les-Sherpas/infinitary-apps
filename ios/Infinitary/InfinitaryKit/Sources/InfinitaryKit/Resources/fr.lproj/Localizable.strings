@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "clairement sans rapport";
 "settingsDecisionsAnswerJobInside" = "dans le travail autorisé";
 "settingsDecisionsAnswerJobOutside" = "hors du travail autorisé";
+"settingsDecisionsAnswerNextStepSays" = "dit ce qui se passe ensuite";
+"settingsDecisionsAnswerNextStepUnsaid" = "étape suivante non dite";
+"settingsDecisionsAnswerNextStepUnsure" = "étape suivante : impossible à dire";
 "settingsDecisionsAnswerOpeningSays" = "le début dit ce qu’elle signifie";
 "settingsDecisionsAnswerOpeningUnsaid" = "le début ne dit pas ce qu’elle signifie";
 "settingsDecisionsAnswerOpeningUnsure" = "début : impossible à dire";
+"settingsDecisionsAnswerOrientedSays" = "le début dit de quoi il s’agit";
+"settingsDecisionsAnswerOrientedUnsaid" = "le début ne dit pas de quoi il s’agit";
+"settingsDecisionsAnswerOrientedUnsure" = "de quoi il s’agit : impossible à dire";
 "settingsDecisionsAnswerProposeNothing" = "rien à proposer";
 "settingsDecisionsAnswerProposeWorth" = "à proposer";
 "settingsDecisionsAnswerResetUse" = "utiliser une réinitialisation enregistrée";

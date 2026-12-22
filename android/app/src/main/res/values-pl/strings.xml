@@ -6612,9 +6612,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">wyraźnie bez związku</string>
     <string name="settingsDecisionsAnswerJobInside">w ramach dozwolonej pracy</string>
     <string name="settingsDecisionsAnswerJobOutside">poza dozwoloną pracą</string>
+    <string name="settingsDecisionsAnswerNextStepSays">mówi, co będzie dalej</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">brak następnego kroku</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">następny krok: nie da się ocenić</string>
     <string name="settingsDecisionsAnswerOpeningSays">początek mówi, o co chodzi</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">początek nie mówi, o co chodzi</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">początek: nie da się ocenić</string>
+    <string name="settingsDecisionsAnswerOrientedSays">początek mówi, czego dotyczy</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">początek nie mówi, czego dotyczy</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">czego dotyczy: nie da się ocenić</string>
     <string name="settingsDecisionsAnswerProposeNothing">nic do zaproponowania</string>
     <string name="settingsDecisionsAnswerProposeWorth">warto zaproponować</string>
     <string name="settingsDecisionsAnswerResetUse">użyj zapisanego resetu</string>

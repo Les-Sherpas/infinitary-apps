@@ -5973,9 +5973,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明らかに無関係</string>
     <string name="settingsDecisionsAnswerJobInside">許可した作業に含まれる</string>
     <string name="settingsDecisionsAnswerJobOutside">許可した作業に含まれない</string>
+    <string name="settingsDecisionsAnswerNextStepSays">次に何が起きるかを伝えている</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">次の一手を伝えていない</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">次の一手：判断できず</string>
     <string name="settingsDecisionsAnswerOpeningSays">冒頭で意味を伝えている</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">冒頭で意味を伝えていない</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">冒頭：判断できず</string>
+    <string name="settingsDecisionsAnswerOrientedSays">冒頭で何の話かを伝えている</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">冒頭で何の話かを伝えていない</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">何の話か：判断できず</string>
     <string name="settingsDecisionsAnswerProposeNothing">提案するものなし</string>
     <string name="settingsDecisionsAnswerProposeWorth">提案する価値あり</string>
     <string name="settingsDecisionsAnswerResetUse">保存済みのリセットを使う</string>

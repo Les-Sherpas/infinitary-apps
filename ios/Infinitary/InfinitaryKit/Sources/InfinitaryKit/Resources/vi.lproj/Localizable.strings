@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "rõ ràng không liên quan";
 "settingsDecisionsAnswerJobInside" = "thuộc công việc đã cho phép";
 "settingsDecisionsAnswerJobOutside" = "ngoài công việc đã cho phép";
+"settingsDecisionsAnswerNextStepSays" = "nói rõ điều gì xảy ra tiếp theo";
+"settingsDecisionsAnswerNextStepUnsaid" = "chưa nói bước tiếp theo";
+"settingsDecisionsAnswerNextStepUnsure" = "bước tiếp theo: không xác định được";
 "settingsDecisionsAnswerOpeningSays" = "phần mở đầu nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsaid" = "phần mở đầu chưa nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsure" = "phần mở đầu: không xác định được";
+"settingsDecisionsAnswerOrientedSays" = "phần mở đầu nói rõ việc gì";
+"settingsDecisionsAnswerOrientedUnsaid" = "phần mở đầu chưa nói rõ việc gì";
+"settingsDecisionsAnswerOrientedUnsure" = "việc gì: không xác định được";
 "settingsDecisionsAnswerProposeNothing" = "không có gì để đề xuất";
 "settingsDecisionsAnswerProposeWorth" = "nên đề xuất";
 "settingsDecisionsAnswerResetUse" = "dùng lượt đặt lại đã lưu";

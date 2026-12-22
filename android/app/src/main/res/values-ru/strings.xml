@@ -6612,9 +6612,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">явно не относится</string>
     <string name="settingsDecisionsAnswerJobInside">в рамках разрешённого задания</string>
     <string name="settingsDecisionsAnswerJobOutside">вне разрешённого задания</string>
+    <string name="settingsDecisionsAnswerNextStepSays">говорит, что будет дальше</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">следующий шаг не назван</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">следующий шаг: не удалось определить</string>
     <string name="settingsDecisionsAnswerOpeningSays">начало говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">начало не говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">начало: не удалось определить</string>
+    <string name="settingsDecisionsAnswerOrientedSays">начало говорит, о чём речь</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">начало не говорит, о чём речь</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">о чём речь: не удалось определить</string>
     <string name="settingsDecisionsAnswerProposeNothing">нечего предлагать</string>
     <string name="settingsDecisionsAnswerProposeWorth">стоит предложить</string>
     <string name="settingsDecisionsAnswerResetUse">использовать сохранённый сброс</string>

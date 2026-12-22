@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "분명히 관련 없음";
 "settingsDecisionsAnswerJobInside" = "허용한 일에 속함";
 "settingsDecisionsAnswerJobOutside" = "허용한 일에 속하지 않음";
+"settingsDecisionsAnswerNextStepSays" = "다음에 일어날 일을 말함";
+"settingsDecisionsAnswerNextStepUnsaid" = "다음 단계를 말하지 않음";
+"settingsDecisionsAnswerNextStepUnsure" = "다음 단계: 판단할 수 없음";
 "settingsDecisionsAnswerOpeningSays" = "첫머리가 의미를 말함";
 "settingsDecisionsAnswerOpeningUnsaid" = "첫머리가 의미를 말하지 않음";
 "settingsDecisionsAnswerOpeningUnsure" = "첫머리: 판단할 수 없음";
+"settingsDecisionsAnswerOrientedSays" = "첫머리가 무엇에 관한 것인지 말함";
+"settingsDecisionsAnswerOrientedUnsaid" = "첫머리가 무엇에 관한 것인지 말하지 않음";
+"settingsDecisionsAnswerOrientedUnsure" = "무엇에 관한 것인지: 판단할 수 없음";
 "settingsDecisionsAnswerProposeNothing" = "제안할 것 없음";
 "settingsDecisionsAnswerProposeWorth" = "제안할 만함";
 "settingsDecisionsAnswerResetUse" = "저장된 재설정 사용";

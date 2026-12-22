@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "明らかに無関係";
 "settingsDecisionsAnswerJobInside" = "許可した作業に含まれる";
 "settingsDecisionsAnswerJobOutside" = "許可した作業に含まれない";
+"settingsDecisionsAnswerNextStepSays" = "次に何が起きるかを伝えている";
+"settingsDecisionsAnswerNextStepUnsaid" = "次の一手を伝えていない";
+"settingsDecisionsAnswerNextStepUnsure" = "次の一手：判断できず";
 "settingsDecisionsAnswerOpeningSays" = "冒頭で意味を伝えている";
 "settingsDecisionsAnswerOpeningUnsaid" = "冒頭で意味を伝えていない";
 "settingsDecisionsAnswerOpeningUnsure" = "冒頭：判断できず";
+"settingsDecisionsAnswerOrientedSays" = "冒頭で何の話かを伝えている";
+"settingsDecisionsAnswerOrientedUnsaid" = "冒頭で何の話かを伝えていない";
+"settingsDecisionsAnswerOrientedUnsure" = "何の話か：判断できず";
 "settingsDecisionsAnswerProposeNothing" = "提案するものなし";
 "settingsDecisionsAnswerProposeWorth" = "提案する価値あり";
 "settingsDecisionsAnswerResetUse" = "保存済みのリセットを使う";

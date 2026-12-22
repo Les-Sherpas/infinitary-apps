@@ -5973,9 +5973,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明顯無關</string>
     <string name="settingsDecisionsAnswerJobInside">屬於已允許的工作</string>
     <string name="settingsDecisionsAnswerJobOutside">不屬於已允許的工作</string>
+    <string name="settingsDecisionsAnswerNextStepSays">說明了接下來會怎樣</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">沒說下一步</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">下一步：無法判斷</string>
     <string name="settingsDecisionsAnswerOpeningSays">開頭說明了對你的意義</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">開頭沒說明對你的意義</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">開頭：無法判斷</string>
+    <string name="settingsDecisionsAnswerOrientedSays">開頭說明了是什麼事</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">開頭沒說明是什麼事</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">是什麼事：無法判斷</string>
     <string name="settingsDecisionsAnswerProposeNothing">無需提議</string>
     <string name="settingsDecisionsAnswerProposeWorth">值得提議</string>
     <string name="settingsDecisionsAnswerResetUse">使用已儲存的重設</string>

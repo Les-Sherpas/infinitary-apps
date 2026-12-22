@@ -5973,9 +5973,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">분명히 관련 없음</string>
     <string name="settingsDecisionsAnswerJobInside">허용한 일에 속함</string>
     <string name="settingsDecisionsAnswerJobOutside">허용한 일에 속하지 않음</string>
+    <string name="settingsDecisionsAnswerNextStepSays">다음에 일어날 일을 말함</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">다음 단계를 말하지 않음</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">다음 단계: 판단할 수 없음</string>
     <string name="settingsDecisionsAnswerOpeningSays">첫머리가 의미를 말함</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">첫머리가 의미를 말하지 않음</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">첫머리: 판단할 수 없음</string>
+    <string name="settingsDecisionsAnswerOrientedSays">첫머리가 무엇에 관한 것인지 말함</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">첫머리가 무엇에 관한 것인지 말하지 않음</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">무엇에 관한 것인지: 판단할 수 없음</string>
     <string name="settingsDecisionsAnswerProposeNothing">제안할 것 없음</string>
     <string name="settingsDecisionsAnswerProposeWorth">제안할 만함</string>
     <string name="settingsDecisionsAnswerResetUse">저장된 재설정 사용</string>

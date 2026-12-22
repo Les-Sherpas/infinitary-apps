@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "plainly unrelated";
 "settingsDecisionsAnswerJobInside" = "inside the allowed job";
 "settingsDecisionsAnswerJobOutside" = "outside the allowed job";
+"settingsDecisionsAnswerNextStepSays" = "says what happens next";
+"settingsDecisionsAnswerNextStepUnsaid" = "next step unsaid";
+"settingsDecisionsAnswerNextStepUnsure" = "next step: can't tell";
 "settingsDecisionsAnswerOpeningSays" = "opening says what it means";
 "settingsDecisionsAnswerOpeningUnsaid" = "opening doesn't say what it means";
 "settingsDecisionsAnswerOpeningUnsure" = "opening: can't tell";
+"settingsDecisionsAnswerOrientedSays" = "opening says what it's about";
+"settingsDecisionsAnswerOrientedUnsaid" = "opening doesn't say what it's about";
+"settingsDecisionsAnswerOrientedUnsure" = "what it's about: can't tell";
 "settingsDecisionsAnswerProposeNothing" = "nothing to propose";
 "settingsDecisionsAnswerProposeWorth" = "worth proposing";
 "settingsDecisionsAnswerResetUse" = "use a saved reset";

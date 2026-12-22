@@ -6399,9 +6399,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">clairement sans rapport</string>
     <string name="settingsDecisionsAnswerJobInside">dans le travail autorisé</string>
     <string name="settingsDecisionsAnswerJobOutside">hors du travail autorisé</string>
+    <string name="settingsDecisionsAnswerNextStepSays">dit ce qui se passe ensuite</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">étape suivante non dite</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">étape suivante : impossible à dire</string>
     <string name="settingsDecisionsAnswerOpeningSays">le début dit ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">le début ne dit pas ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">début : impossible à dire</string>
+    <string name="settingsDecisionsAnswerOrientedSays">le début dit de quoi il s’agit</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">le début ne dit pas de quoi il s’agit</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">de quoi il s’agit : impossible à dire</string>
     <string name="settingsDecisionsAnswerProposeNothing">rien à proposer</string>
     <string name="settingsDecisionsAnswerProposeWorth">à proposer</string>
     <string name="settingsDecisionsAnswerResetUse">utiliser une réinitialisation enregistrée</string>

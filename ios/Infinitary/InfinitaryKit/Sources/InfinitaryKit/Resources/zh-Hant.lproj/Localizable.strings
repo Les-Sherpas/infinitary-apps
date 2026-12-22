@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "明顯無關";
 "settingsDecisionsAnswerJobInside" = "屬於已允許的工作";
 "settingsDecisionsAnswerJobOutside" = "不屬於已允許的工作";
+"settingsDecisionsAnswerNextStepSays" = "說明了接下來會怎樣";
+"settingsDecisionsAnswerNextStepUnsaid" = "沒說下一步";
+"settingsDecisionsAnswerNextStepUnsure" = "下一步：無法判斷";
 "settingsDecisionsAnswerOpeningSays" = "開頭說明了對你的意義";
 "settingsDecisionsAnswerOpeningUnsaid" = "開頭沒說明對你的意義";
 "settingsDecisionsAnswerOpeningUnsure" = "開頭：無法判斷";
+"settingsDecisionsAnswerOrientedSays" = "開頭說明了是什麼事";
+"settingsDecisionsAnswerOrientedUnsaid" = "開頭沒說明是什麼事";
+"settingsDecisionsAnswerOrientedUnsure" = "是什麼事：無法判斷";
 "settingsDecisionsAnswerProposeNothing" = "無需提議";
 "settingsDecisionsAnswerProposeWorth" = "值得提議";
 "settingsDecisionsAnswerResetUse" = "使用已儲存的重設";
