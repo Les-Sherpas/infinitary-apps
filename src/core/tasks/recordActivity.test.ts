@@ -956,8 +956,15 @@ describe("the record's own event lines in the window's language", () => {
   // Polish 1, 2-4 and 22 apart from 5, 12 and 21; Russian 1 and 21 apart from
   // 2-4 and 22 apart from 5 and 12; the others 1 apart from the rest.
   it("agrees each count of a reading with its word, and a reading of one check with the word for a check", () => {
-    const checks = (count: number, name: string, state: string, more: Record<string, boolean> = {}) =>
-      Array.from({ length: count }, (_, at) => check(count === 1 ? name : `${name} ${at + 1}`, state, more));
+    const checks = (
+      count: number,
+      name: string,
+      state: string,
+      more: Record<string, boolean> = {},
+    ) =>
+      Array.from({ length: count }, (_, at) =>
+        check(count === 1 ? name : `${name} ${at + 1}`, state, more),
+      );
     const rows = condenseActivity(
       [
         event("ci", "CI red", {
