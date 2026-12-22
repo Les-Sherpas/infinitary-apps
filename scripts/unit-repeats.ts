@@ -42,7 +42,8 @@ import {
  * INF-2394 measure 3 adds one local round for unedited direct importers and
  * literal path readers; a data file counts as part of the module importing it
  * (INF-2426), and so does served text such as the generated runbook fallback
- * (INF-2925). No other transitive reach or added CI jobs; the pull request's
+ * (INF-2925). A round of `WIDE_ONCE_FILES` readers or more leaves those the branch check runs to it (INF-16598).
+ * No other transitive reach or added CI jobs; the pull request's
  * build check runs each edited file once more on Linux (`--reach`). Native files still require a Mac.
  *
  *   node scripts/unit-repeats.ts [--base <ref>] [--head <ref>] [--workers <n>] [--shard <index/count>] [--full] [--run]
@@ -70,20 +71,36 @@ export const REPEATS = 3;
 
 export type Selection = { repeat: string[]; onMac: string[] };
 export type LocalSelection = Selection & { once: string[] };
+/** `toBranchCheck` holds the unedited readers a wide round leaves to the branch check (`WIDE_ONCE_FILES`). */
+export type LocalPick = LocalSelection & { toBranchCheck: string[] };
 
-/** Edited tests own three rounds; unedited direct readers own just one. */
+/**
+ * A round of this many unedited readers or more runs locally only the ones the branch check cannot: Mac-listed readers,
+ * probes, which only main's full check runs, and the selector's own checks. The branch check's `--reach` run runs the
+ * rest once on Linux already. 46 is where `unitRepeatsNeeds` reaches its most worker share, 15 GiB, at two workers:
+ * from Dec 21 to 22 such runs took 73% of the Mac mini's declared memory-hours from 42 of 730 heavy runs, and one
+ * asking 12 GiB or more stood first in its load line for 5.7 of 10.3 hours (INF-16598, the captain's pick).
+ */
+export const WIDE_ONCE_FILES = 46;
+
+/** Edited tests own three rounds; unedited direct readers own just one, locally unless the round is wide. */
 export function selectLocalUnits(
   changed: readonly string[],
   root = ROOT,
   lockfilePatch = "",
-): LocalSelection {
+): LocalPick {
   const edited = selectRepeats(changed, (file) => existsSync(join(root, file)));
-  const once = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
+  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
   const mac = new Set<string>(MAC_UNIT_FILES);
+  const probes = new Set<string>(PROBE_FILES);
+  const staysLocal = (file: string) => mac.has(file) || probes.has(file) || SELECTOR_GATES.includes(file);
+  const wide = readers.length >= WIDE_ONCE_FILES;
+  const once = wide ? readers.filter(staysLocal) : readers;
   return {
     ...edited,
     once,
     onMac: [...edited.onMac, ...once.filter((file) => mac.has(file))].sort(),
+    toBranchCheck: wide ? readers.filter((file) => !staysLocal(file)) : [],
   };
 }
 
@@ -497,11 +514,11 @@ export function runKeepingPass(
   return status;
 }
 
-function summaryLines(
+export function summaryLines(
   base: string,
-  selection: LocalSelection,
+  selection: LocalPick,
   shard?: string,
-  whole?: LocalSelection,
+  whole?: LocalPick,
 ): string[] {
   if (whole && whole !== selection) return sincePassLines(selection, whole);
   const { repeat, once, onMac } = selection;
@@ -525,11 +542,21 @@ function summaryLines(
       "These included files need a Mac (scripts/mac-unit-tests.ts); they are not excluded from local rounds:",
       ...onMac.map((file) => `- \`${file}\``),
     );
-  return lines;
+  return [...lines, ...branchCheckLines(selection)];
+}
+
+/** The wide round's readers this run leaves to the branch check, and that its place is sized without them. */
+function branchCheckLines({ once, toBranchCheck }: LocalPick): string[] {
+  if (toBranchCheck.length === 0) return [];
+  return [
+    "",
+    `This change reaches ${once.length + toBranchCheck.length} unedited readers, ${WIDE_ONCE_FILES} or more, so ${toBranchCheck.length} of them run once in the branch check's Linux round instead of here; only Mac-listed readers, probes and the selector's own checks run once locally, and this run's place is sized from what stays:`,
+    ...toBranchCheck.map((file) => `- \`${file}\``),
+  ];
 }
 
 /** A run narrowed to a kept pass, in words that say why each file runs again. */
-function sincePassLines({ repeat, once, onMac }: LocalSelection, whole: LocalSelection): string[] {
+function sincePassLines({ repeat, once, onMac }: LocalSelection, whole: LocalPick): string[] {
   const list = (files: readonly string[]) => files.map((file) => `- \`${file}\``);
   const edited = once.filter((file) => whole.repeat.includes(file));
   const readers = once.filter((file) => !whole.repeat.includes(file));
@@ -557,7 +584,7 @@ function sincePassLines({ repeat, once, onMac }: LocalSelection, whole: LocalSel
       "These included files need a Mac (scripts/mac-unit-tests.ts); they are not excluded from local rounds:",
       ...list(onMac),
     );
-  return lines;
+  return [...lines, ...branchCheckLines(whole)];
 }
 
 async function main(): Promise<void> {
@@ -738,10 +765,10 @@ async function main(): Promise<void> {
 
 /** What still runs beside a kept pass, and the lines that name the pass and what it leaves to run. */
 function sinceKeptPass(
-  whole: LocalSelection,
+  whole: LocalPick,
   kept: RecordedPass,
   tree: string,
-): { selection: LocalSelection; lines: string[] } {
+): { selection: LocalPick; lines: string[] } {
   const named = `The pass kept at ${kept.head.slice(0, 12)} (${kept.at})`;
   const since = treeDifference(kept.tree, tree, ROOT);
   const narrowed =
@@ -761,7 +788,7 @@ function sinceKeptPass(
     };
   const shown = since ?? [];
   return {
-    selection: { repeat: narrowed.repeat, once: narrowed.once, onMac: narrowed.onMac },
+    selection: { repeat: narrowed.repeat, once: narrowed.once, onMac: narrowed.onMac, toBranchCheck: whole.toBranchCheck },
     lines: [
       `${named} stands for ${narrowed.reused.length} of the ${whole.repeat.length + whole.once.length} selected files, which nothing changed since reaches.`,
       shown.length === 0
