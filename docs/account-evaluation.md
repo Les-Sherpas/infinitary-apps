@@ -607,6 +607,13 @@ The third is the first ask served as a crewmate's copy, without the line, as a c
 The runner still requires an explicit builder selection for its shared sheet format, but this module opens no builder session.
 Use the same approval, account, isolation and foreground-Claude boundaries as above.
 
+## Bringing up a card
+
+Use `--module scripts/evals/bringUpCard.ts` for five first mate cases over one disposable stack of six cards under tasks whose titles hold the captain's own words: open cards, one put aside and two closed (`docs/card-threads.md`, "Moving a card").
+Each case serves a fresh conversation with an ask naming a card loosely: a closed card in the captain's words, a card whose task title alone holds the ask's word, a word two cards fit, a card that does not exist, and a put-aside by a pull request number.
+Show-card and card-aside reach the disposable card service, and each case's `state.moves` lists every move with the card it named; each case's `expect` line says what an independent reading should find.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Moves out of view
 
 The INF-14952 module is `scripts/evals/movesOutOfView.ts`, selected with `--module scripts/evals/movesOutOfView.ts` on `pnpm eval:accounts`.
