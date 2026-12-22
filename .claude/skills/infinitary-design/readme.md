@@ -238,6 +238,10 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   No colored left-border accents.
 - **Radii:** 6 / 10 / 16 / pill.
   The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
+- **Accent edges:** an accent line that marks one thing - a tab's underline, the selected Settings tab, a row Settings landed on, an ask's or build row's edge, the lit quote - stays straight with square ends and never bends round a corner.
+  A tab's underline is 2px under the words with no corner radius, as the project page's strips draw it; a card body's `[role="tab"]` has no radius for this.
+  On a rounded box the edge is a bar of its own on the box's start side that stops one corner radius short of each end, never a one-sided border or inset shadow on the box, which follows its corners; a thin bar alone, such as a drop line, a change bar or a note's bar, has square ends too.
+  An outline all round a chip or a chosen choice follows its shape and is not an edge.
 - **Shadows/glow:** shadows are for depth only (dark, diffuse).
   Glow (`--glow-accent`) is reserved for the first mate and active states.
 - **Motion:** 160 in place (`--dur-fast`), 360 for a surface (`--dur-med`), 700 for a dissolve (`--dur-slow`); the card stack, popovers, hover summaries and icon-button labels have their own moves below (the captain's Build it on FI3-747's livelier-motion prototype, 2026-10-03).
