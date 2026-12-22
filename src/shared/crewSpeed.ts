@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type Said, said, saidPart } from "./i18n/said";
+import { type Said, said, saidPart } from "./i18n/said.ts";
 
 /** Speed is separate from intelligence, reasoning, account choice and care. */
 export const crewSpeedSchema = z.enum(["standard", "fast", "ultrafast"]);

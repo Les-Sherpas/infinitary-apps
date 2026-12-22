@@ -22,8 +22,8 @@ export async function notePersonalRead(
     ? await core.options.personalVersion?.(withPlugins)
     : core.options.machines?.personalOf?.(taskId);
   if (!version) return;
-  const named = local ? undefined : core.options.machines?.nameOf(machine);
-  const computer = local ? undefined : (named ?? `another ${COMPUTER.one}`);
+  const there = local ? undefined : { name: core.options.machines?.nameOf(machine) };
+  const computer = there && (there.name ?? `another ${COMPUTER.one}`);
   const last = personalReadOf(core.options.tasks.timeline(taskId));
   const where = last && ("home" in last ? undefined : last.computer);
   if (last?.version === version.version && where === computer) return;
@@ -32,7 +32,7 @@ export async function notePersonalRead(
     taskId,
     said("recordNoteCrewPersonalRead", {
       version: version.version.slice(0, 12),
-      computer: local ? PLACE_SAID.this : (named ?? saidPart("recordNoteCrewAnotherComputer")),
+      computer: there ? (there.name ?? saidPart("recordNoteCrewAnotherComputer")) : PLACE_SAID.this,
     }),
     { news: false, data: { [PERSONAL_READ_FIELD]: read } },
   );

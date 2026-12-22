@@ -5,7 +5,7 @@ import {
   folderCausePart,
 } from "@shared/folderRefresh";
 import { forgePlace } from "@shared/forge";
-import { englishOf, type Said, type SaidPart, said, saidMark, saidPart } from "@shared/i18n/said";
+import { englishOf, type Said, type SaidPart, said, saidMark } from "@shared/i18n/said";
 import { autonomyDirectionOf, type StartDirection } from "@shared/taskPolicies";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { RepoRegistry } from "../workspace/repoRegistry";
