@@ -86,10 +86,6 @@ export type AskHost = {
   /** The protected owner, opened (and set up, with `initialize`) when it is not open yet. */
   ready: (initialize?: boolean) => Promise<AskOwner | undefined>;
   now: () => number;
-  /** The owner open now, without opening one. */
-  owner: () => AskOwner | undefined;
-  /** Lets go of this owner while it is the open one and opened without its store, so the next read opens it again. */
-  letGo: (owner: AskOwner) => void;
 };
 
 /**
@@ -294,8 +290,6 @@ export class SecretAsks {
         run: async () => {
           // With no store, Check again only reads it again: no prompt can help.
           const unlocked = setup === "no-store" ? false : await this.host.options.unlock?.();
-          const owner = this.host.owner();
-          if (owner) this.host.letGo(owner);
           const now = unlocked
             ? undefined
             : await standing(await this.host.ready().catch(() => undefined));
@@ -479,9 +473,6 @@ export class SecretAsks {
               : state === "lost" || state === "tampered"
                 ? "recovery"
                 : "unavailable";
-        // As Unlock does: only an owner that is itself no longer open is let go,
-        // never one whose custody locked while its uses still wait or run.
-        if (owner) this.host.letGo(owner);
       } else {
         const metadata = await owner.protected.metadata();
         const taken = [
