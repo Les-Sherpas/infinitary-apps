@@ -255,6 +255,24 @@ const WAKES = {
   // INF-6987's approved plan, piece P: the one ask to confirm the directions
   // saved before heard marks were kept.
   "directions to confirm": { kind: "directions-to-confirm", directions: ["d:squash-merges"] },
+  // Since the trim that followed the direction-text trim, these wakes alone say what
+  // update_task unstick and correction_case's offer fields carry.
+  "provider stuck": {
+    kind: "provider-stuck",
+    task: BUILDER,
+    crewmate: "crewmate 61",
+    key: "INF-3570",
+    error: "Bad Request",
+    since: Date.UTC(2026, 10, 11, 0, 55),
+    refusals: 3,
+    moveTo: "Claude Opus 5.5",
+    provider: "OpenAI",
+  },
+  "flagged correction": {
+    kind: "correction-review",
+    inputId: 1,
+    source: { key: "ask:source-one", kind: "composer", askId: "source-one", at: 1_000 },
+  },
 } satisfies Record<string, WakeFacts>;
 
 /**
@@ -958,6 +976,48 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     rule: "a required action is never performed by the merge",
     home: { tool: "emit_card", parameter: "required_actions" },
     says: "Merge never performs them; only the captain can.",
+  },
+  // The trim that followed the direction-text trim took out of tool text what a wake, a guide or
+  // the core already says; these entries name where each moved rule is said.
+  {
+    rule: "a rejected result is the escalation guide's",
+    home: "core",
+    says: "read the escalation guide when the user rejects a result in their own words",
+  },
+  {
+    rule: "unstick restart continues in a fresh conversation and move takes the app's pick off the provider",
+    home: { wake: "provider stuck" },
+    says: "unstick restart, to continue in a fresh conversation from its brief and record; or update_task task INF-3570 unstick move, to move it to Claude Opus 5.5 off OpenAI.",
+  },
+  {
+    rule: "a review of a planning task critiques its ready plan card",
+    home: { guide: "delivery" },
+    says: "On a planning task the review critiques the ready plan card instead.",
+  },
+  {
+    rule: "start_plan files every part and step the approved plan's card declared",
+    home: { guide: "start-plan" },
+    says: "update_task start_plan, on an approved plan's key, files every part and step its card declared",
+  },
+  {
+    rule: "a side_effect task's waits_for names an outside event, such as a deploy run",
+    home: { guide: "outside-actions" },
+    says: "waits_for {integration, event, filter?, why} keeps it unstarted until that outside event, such as a deploy run",
+  },
+  {
+    rule: "secondReach is the other reach the captain would plausibly want, for a second Keep",
+    home: { wake: "flagged correction" },
+    says: "Give secondReach as the other reach the captain would plausibly want instead, such as everywhere beside a project, so the card offers both Keeps.",
+  },
+  {
+    rule: "an offer that rewords a kept direction names its directionId",
+    home: { wake: "flagged correction" },
+    says: "When the correction changes what a kept direction in inspect's keptDirections says, offer its whole new wording with that directionId and expectedRevision",
+  },
+  {
+    rule: "untilTask names the task whose finish retires the rule",
+    home: { wake: "flagged correction" },
+    says: "offer it with untilTask: the app retires it once that task is done.",
   },
 ];
 
