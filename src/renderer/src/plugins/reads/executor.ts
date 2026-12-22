@@ -264,6 +264,11 @@ export class ReadExecutor {
       if (disposed || timer !== undefined) return;
       timer = setTimeout(run, COALESCE_MS);
     };
+    const refresh = () => {
+      // Even a coalesced trigger can be newer than a twin reader's pending welcome answer.
+      welcome = undefined;
+      schedule();
+    };
     const wantsWhole = () =>
       narrows !== undefined && wholeReaders.size > 0 && hasValue && narrows.lesser(current);
 
@@ -293,17 +298,17 @@ export class ReadExecutor {
       const accepts = invalidate.events;
       detach.push(
         this.api.onEvent((event) => {
-          if (accepts(event, args, hasValue ? current : undefined)) schedule();
+          if (accepts(event, args, hasValue ? current : undefined)) refresh();
         }),
       );
     }
     for (const channel of invalidate.pushes ?? []) {
-      detach.push(this.api.onPush(channel, schedule));
+      detach.push(this.api.onPush(channel, refresh));
     }
     for (const { channel, moves } of invalidate.pushesWhen ?? []) {
       detach.push(
         this.api.onPush(channel, (payload) => {
-          if (moves(payload, args as never, hasValue ? current : undefined)) schedule();
+          if (moves(payload, args as never, hasValue ? current : undefined)) refresh();
         }),
       );
     }
@@ -312,6 +317,7 @@ export class ReadExecutor {
       detach.push(
         this.api.onPush(invalidate.valueFromPush, (payload) => {
           if (disposed || (hasValue && sameValue?.(current, payload))) return;
+          welcome = undefined;
           deliver(payload);
         }),
       );
@@ -327,15 +333,18 @@ export class ReadExecutor {
           if (disposed) return;
           const next = hasValue ? apply(current, payload) : null;
           if (next === null) {
-            schedule();
+            refresh();
             return;
           }
-          if (next !== current) deliver(next);
+          if (next !== current) {
+            welcome = undefined;
+            deliver(next);
+          }
         }),
       );
     }
     if (invalidate.pollMs) {
-      const poll = setInterval(schedule, invalidate.pollMs);
+      const poll = setInterval(refresh, invalidate.pollMs);
       detach.push(() => clearInterval(poll));
     }
     if (this.api.onResync)
@@ -377,7 +386,7 @@ export class ReadExecutor {
           wholeReaders.add(listener);
           // The lesser value held, or on its way, is read again whole.
           if (!first && inFlight && inFlightLesser) dirty = true;
-          else if (wantsWhole()) schedule();
+          else if (wantsWhole()) refresh();
         }
         if (first) {
           run();
@@ -391,7 +400,7 @@ export class ReadExecutor {
           });
         } else if (!inFlight) {
           // An earlier read failed and nothing has arrived since: try again.
-          schedule();
+          refresh();
         }
         return () => {
           wholeReaders.delete(listener);

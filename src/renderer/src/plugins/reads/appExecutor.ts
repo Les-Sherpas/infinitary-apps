@@ -197,11 +197,11 @@ function rememberFound(tasks: readonly TaskView[]): void {
  * argument, and is asked for the whole board instead.
  */
 export function readBoardWithoutClosed(round = new ReadRound()): Promise<TaskBoard> {
-  return round
-    .ask("inf:tasks:board", [{ closed: false }], () =>
-      window.infinitary.tasks.board({ closed: false }),
-    )
-    .catch(() => round.ask("inf:tasks:board", [], () => window.infinitary.tasks.board()));
+  return round.ask("inf:tasks:board", [{ closed: false }], () =>
+    window.infinitary.tasks
+      .board({ closed: false })
+      .catch(() => round.ask("inf:tasks:board", [], () => window.infinitary.tasks.board())),
+  );
 }
 
 export function firstmateReadApi(): ReadApi {

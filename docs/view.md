@@ -301,7 +301,7 @@ It reads the door's address, pin and key from the door's folder at each dial, as
   A first mate that starts, or starts again, so welcomes the window within a tenth of a second of opening its door (`DOOR_RETRY_MS`, `src/main/view/localWindow.ts`).
   A welcome that could not replay what the window missed makes the window read everything again, as a view's does; with nothing paired the connection keeps no pushes to replay, so a window that missed any reads everything again (`docs/connection.md`, "The handshake and the numbering").
   Every welcome after the first, replayed or not, counts in `thisMac`'s `linkBack`; `linkCameBack` also recognizes a view coming into reach, including on its first reading.
-  Register a one-time read with the window's read executor (`windowReads.follow`), or with `session.follow` for the lifetime of the open screen on either phone.
+  `OneTimeReads` holds the window’s one-time reads (`windowReads.follow`) beside the catalog’s `ReadExecutor`. On either phone `session.follow` holds reads for the lifetime of the open screen.
   Each welcome asks again once per channel and argument list, even if the words stayed In reach. A closed reader leaves the round; a polling reader starts its interval again after the answer.
   A live subscription retries a refused read on return; only a gap that pushes cannot replay restarts every subscription. A reload and a return in the same welcome share one round.
   A delta that arrives while a board read is out on a phone folds onto the answer. A gap it leaves or any number of independent invalidations during a read owes one follow-up, never overlapping reads.

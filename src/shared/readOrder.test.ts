@@ -29,7 +29,12 @@ it("joins the whole drain and keeps unrelated links independent", async () => {
     }
   };
   const first = reads.run("buoys", read);
-  expect(completions).toEqual([first, first]);
-  await first;
-  expect(starts).toEqual(["votes", "notes", "votes"]);
+  expect(completions).toHaveLength(2);
+  await Promise.all(
+    completions.map(async (joined) => {
+      expect(joined).toBe(first);
+      await joined;
+      expect(starts).toEqual(["votes", "notes", "votes"]);
+    }),
+  );
 });

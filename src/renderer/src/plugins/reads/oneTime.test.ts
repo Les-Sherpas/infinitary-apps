@@ -1,4 +1,5 @@
 import { expect, it, vi } from "vitest";
+import { readBoardWithoutClosed } from "./appExecutor";
 import { COALESCE_MS, ReadExecutor } from "./executor";
 import { OneTimeReads } from "./oneTime";
 import { onResync } from "./resync";
@@ -37,39 +38,69 @@ it("shares one round across duplicate readers, never across welcomes or differen
 });
 
 // docs/view.md: a reload refreshes the stage and its board subscription with the same answer.
-it("does not issue a second board request when a catalog read runs after the shell's answer", async () => {
-  vi.useFakeTimers();
-  const reads = new OneTimeReads();
-  const board = (seq: number) => ({ seq, at: seq, tasks: [], projects: [], links: [] });
-  const catalog = vi.fn(async () => board(1));
-  const executor = new ReadExecutor({
-    read: catalog,
-    onResync,
-    onEvent: () => () => {},
-    onPush: () => () => {},
-  });
-  const shown: unknown[] = [];
-  const stop = executor.subscribe(
-    "tasks.board",
-    { closed: false },
-    {
-      onValue: (value) => shown.push(value),
-      onError: (error) => {
-        throw error;
+it.each(["shared", "older home", "gap"])(
+  "uses only a current, successful stage answer on reload: %s",
+  async (route) => {
+    vi.useFakeTimers();
+    const reads = new OneTimeReads();
+    const board = (seq: number) => ({ seq, at: seq, tasks: [], projects: [], links: [] });
+    const catalog = vi.fn(async () => board(4)).mockResolvedValueOnce(board(1));
+    let delta: ((payload: unknown) => void) | undefined;
+    const executor = new ReadExecutor({
+      read: catalog,
+      onResync,
+      onEvent: () => () => {},
+      onPush: (channel, listener) => {
+        if (channel === "inf:tasks:delta") delta = listener;
+        return () => {};
       },
-    },
-  );
-  try {
-    await vi.advanceTimersByTimeAsync(0);
-    const stage = vi.fn(async () => board(2));
-    reads.follow((round) => round.ask("inf:tasks:board", [{ closed: false }], stage));
-    await reads.welcome(true);
-    await vi.advanceTimersByTimeAsync(COALESCE_MS);
-    expect(shown).toEqual([board(1), board(2)]);
-    expect(stage).toHaveBeenCalledTimes(1);
-    expect(catalog).toHaveBeenCalledTimes(1);
-  } finally {
-    stop();
-    vi.useRealTimers();
-  }
-});
+    });
+    const shown: unknown[] = [];
+    const failed = vi.fn();
+    const stop = executor.subscribe(
+      "tasks.board",
+      { closed: false },
+      {
+        onValue: (value) => shown.push(value),
+        onError: failed,
+      },
+    );
+    try {
+      await vi.advanceTimersByTimeAsync(0);
+      let release!: (value: ReturnType<typeof board>) => void;
+      const pending = new Promise<ReturnType<typeof board>>((resolve) => {
+        release = resolve;
+      });
+      const stage = vi.fn(async (args?: { closed: false }) => {
+        if (args && route === "older home") throw new Error("unsupported argument");
+        return pending;
+      });
+      vi.stubGlobal("window", { infinitary: { tasks: { board: stage } } });
+      reads.follow(readBoardWithoutClosed);
+      const reload = reads.welcome(true);
+      if (route === "gap") {
+        delta?.({
+          baseSeq: 3,
+          seq: 4,
+          at: 4,
+          upserts: [],
+          removed: [],
+          projects: [],
+          links: { added: [], removed: [] },
+        });
+      }
+      await vi.advanceTimersByTimeAsync(COALESCE_MS);
+      release(board(2));
+      await reload;
+      await vi.advanceTimersByTimeAsync(0);
+      expect(failed).not.toHaveBeenCalled();
+      expect(shown).toEqual([board(1), board(route === "gap" ? 4 : 2)]);
+      expect(stage).toHaveBeenCalledTimes(route === "older home" ? 2 : 1);
+      expect(catalog).toHaveBeenCalledTimes(route === "gap" ? 2 : 1);
+    } finally {
+      stop();
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  },
+);
