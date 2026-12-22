@@ -729,7 +729,7 @@ describe("TaskService (task-system P0)", () => {
       shape: { ...shape, deliverable: "change" },
       delivery: {
         ...facts,
-        // The receipt upgrade retains the reported merge, not the retired landedAt timestamp.
+        // The writer's receipt keeps the reported merge time (ciAt), not the retired landedAt.
         standaloneReceipt: { outcome: "merged", approved: false, origin: "unknown", at: 5_200 },
       },
     });
