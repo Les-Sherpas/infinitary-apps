@@ -19,6 +19,7 @@ const workflows = {
   phone: loadYamlFile(".github/workflows/phone.yml") as Workflow,
   android: loadYamlFile(".github/workflows/android.yml") as Workflow,
 };
+const requestJob = (check: Check) => workflows[check].jobs.request!;
 const PHONE_WHOLE = "phone · whole request";
 const ANDROID_AFFECTED = "android · affected request";
 const ANDROID_WHOLE = "android · whole request";
@@ -159,7 +160,7 @@ describe("the titles and the guard step in phone.yml and android.yml", () => {
       inputs: { ...defaults, ...inputs },
     });
   };
-  const guard = (check: Check) => workflows[check].jobs.request.steps.find((step) => step.id === "repeat-guard")!;
+  const guard = (check: Check) => requestJob(check).steps.find((step) => step.id === "repeat-guard")!;
   const runsGuard = (check: Check, ref: string, inputs: Record<string, unknown>) =>
     jobStarts(guard(check).if ?? "", { github: { event_name: "workflow_dispatch", ref }, inputs }, {
       success: true,
@@ -198,10 +199,10 @@ describe("the titles and the guard step in phone.yml and android.yml", () => {
 
   it("guards before the chooser, with a token that may read the branch's runs", () => {
     for (const check of ["phone", "android"] as const) {
-      const steps = workflows[check].jobs.request.steps;
+      const steps = requestJob(check).steps;
       const chooser = steps.findIndex((step) => step.id === (check === "phone" ? "request-select" : "choose"));
       expect(steps.indexOf(guard(check))).toBeLessThan(chooser);
-      expect(workflows[check].jobs.request.permissions).toMatchObject({ actions: "read" });
+      expect(requestJob(check).permissions).toMatchObject({ actions: "read" });
     }
   });
 });
