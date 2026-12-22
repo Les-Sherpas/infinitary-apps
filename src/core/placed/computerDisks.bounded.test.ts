@@ -3,7 +3,7 @@ import { loadLanguage } from "@shared/i18n/load";
 import { computerResourcesSchema, panelComputerResources } from "@shared/resources";
 import { expect, it } from "vitest";
 import { ComputerResources } from "./computerResources";
-import { diskNameForMount } from "./diskVolumeProbe";
+import { DISK_NAME_FOR_MOUNT } from "./diskVolumeProbe";
 import type { VolumeRead, VolumeSpace } from "./diskVolumes";
 import { DiskWatch } from "./diskWatch";
 import { WorkDevices } from "./workDevices";
@@ -119,6 +119,7 @@ it("projects just the current startup and working-copy disks through the resourc
 
 // The watch can identify system roots and conventional volume labels without another read.
 it("does not turn arbitrary mount folders or other drive letters into names", () => {
+  const diskNameForMount = new Function(`return ${DISK_NAME_FOR_MOUNT}`)();
   const boot = { kind: "startup" };
   const named = { kind: "named", name: "Storage" };
   for (const [platform, drive, mount, expected] of [

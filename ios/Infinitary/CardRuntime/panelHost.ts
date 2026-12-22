@@ -1,3 +1,4 @@
+import { setCurrentLanguage } from "../../../src/shared/i18n/current";
 import {
   INSTALLED_PLUGIN_PREFIX,
   PERSONAL_PLUGIN_PREFIX,
@@ -32,7 +33,7 @@ import { FrameController } from "../../../src/renderer/src/plugins/frames/frameC
 import { panelStylesheet } from "../../../src/renderer/src/plugins/frames/frameStylesheet";
 import { FRAME_BRIDGE_VERSION } from "../../../src/shared/plugins/bridge";
 import { changesSettings, panelPageActions, type PhonePagePanel, phonePanelChanges } from "./panelActions";
-import { phonePanelStore, phoneReads, setReadLanguage } from "./phoneReads";
+import { phonePanelStore, phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { phoneTextRule, textScale } from "./textSize";
 import { type PhoneColorTheme, phoneThemeRule } from "./themeRule";
@@ -290,7 +291,7 @@ window.addEventListener("message", (event: MessageEvent) => {
 
 window.phonePanel = {
   async mount(value) {
-    setReadLanguage(value.language);
+    setCurrentLanguage(value.language ?? "en");
     input = value;
     changes = phonePanelChanges(value.panel, tapped, ask);
     focusedProjectId = value.focusedProjectId ?? null;

@@ -1,14 +1,8 @@
-import type { VolumeSpace } from "./diskVolumes";
-
-/** Embedded in the probe, so this must use only its arguments and built-ins. */
-export function diskNameForMount(
-  platform: NodeJS.Platform,
-  systemDrive: string | undefined,
-  mount: string,
-): VolumeSpace["diskName"] {
-  const startup = { kind: "startup" } as const;
+/** Keep the worker source independent of helpers injected by the main bundle's minifier. */
+export const DISK_NAME_FOR_MOUNT = String.raw`(platform, systemDrive, mount) => {
+  const startup = { kind: "startup" };
   if (platform === "win32") {
-    return systemDrive && mount.toUpperCase() === `${systemDrive.toUpperCase()}\\`
+    return systemDrive && mount.toUpperCase() === systemDrive.toUpperCase() + "\\"
       ? startup
       : undefined;
   }
@@ -23,7 +17,7 @@ export function diskNameForMount(
         ? /^\/(?:run\/)?media\/[^/]+\/([^/]+)$/.exec(mount)?.[1]
         : undefined;
   return name ? { kind: "named", name } : undefined;
-}
+}`;
 
 /**
  * A thread's function that reads the volume holding one path: its reading,
@@ -33,7 +27,7 @@ const READ_ONE = `
   const { realpathSync, statSync, statfsSync } = require("node:fs");
   const { dirname } = require("node:path");
   const { createHash } = require("node:crypto");
-  const diskName = (${diskNameForMount.toString()});
+  const diskName = ${DISK_NAME_FOR_MOUNT};
   const read = (path) => { try {
     const meta = statSync(path, { bigint: true });
     const fs = statfsSync(path, { bigint: true });

@@ -1,5 +1,70 @@
 (function() {
   "use strict";
+  const SOURCE_LANGUAGE = "en";
+  const PSEUDO_LANGUAGES = ["en-XA", "ar-XB"];
+  function isPseudoLanguage(tag) {
+    return PSEUDO_LANGUAGES.includes(tag);
+  }
+  const RIGHT_TO_LEFT_SCRIPTS = /* @__PURE__ */ new Set([
+    "Arab",
+    "Hebr",
+    "Thaa",
+    "Syrc",
+    "Nkoo",
+    "Adlm",
+    "Rohg",
+    "Mand",
+    "Samr"
+  ]);
+  function textDirection(tag) {
+    const script = likelySubtags(tag)?.script;
+    return script && RIGHT_TO_LEFT_SCRIPTS.has(script) ? "rtl" : "ltr";
+  }
+  function likelySubtags(tag) {
+    try {
+      const named = new Intl.Locale(tag);
+      const likely = named.maximize();
+      return {
+        language: likely.language,
+        script: likely.script,
+        region: likely.region,
+        namedRegion: named.region
+      };
+    } catch {
+      return void 0;
+    }
+  }
+  function languageFormatTag(tag) {
+    if (tag === SOURCE_LANGUAGE) return "en-US";
+    if (isPseudoLanguage(tag)) return tag.slice(0, 2);
+    return tag;
+  }
+  let language = SOURCE_LANGUAGE;
+  function currentLanguage() {
+    return language;
+  }
+  const listeners = /* @__PURE__ */ new Set();
+  function setCurrentLanguage(tag) {
+    if (tag === language) return;
+    language = tag;
+    for (const listener of listeners) listener(tag);
+  }
+  function inLanguage(tag, word) {
+    const spoken = language;
+    language = tag;
+    try {
+      return word();
+    } finally {
+      language = spoken;
+    }
+  }
+  function languageLocale() {
+    return languageFormatTag(language);
+  }
+  let computerLocale;
+  function regionalLocale(tag = language) {
+    return tag === SOURCE_LANGUAGE ? computerLocale : languageFormatTag(tag);
+  }
   function getEnumValues(entries) {
     const numericValues = Object.values(entries).filter((v) => typeof v === "number");
     const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
@@ -6673,90 +6738,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return left.truncated === right.truncated && JSON.stringify(left.columns) === JSON.stringify(right.columns) && JSON.stringify(left.rows) === JSON.stringify(right.rows);
   }
-  const SOURCE_LANGUAGE = "en";
-  const PSEUDO_LANGUAGES = ["en-XA", "ar-XB"];
-  function isPseudoLanguage(tag) {
-    return PSEUDO_LANGUAGES.includes(tag);
-  }
-  const RIGHT_TO_LEFT_SCRIPTS = /* @__PURE__ */ new Set([
-    "Arab",
-    "Hebr",
-    "Thaa",
-    "Syrc",
-    "Nkoo",
-    "Adlm",
-    "Rohg",
-    "Mand",
-    "Samr"
-  ]);
-  function textDirection(tag) {
-    const script = likelySubtags(tag)?.script;
-    return script && RIGHT_TO_LEFT_SCRIPTS.has(script) ? "rtl" : "ltr";
-  }
-  function likelySubtags(tag) {
-    try {
-      const named = new Intl.Locale(tag);
-      const likely = named.maximize();
-      return {
-        language: likely.language,
-        script: likely.script,
-        region: likely.region,
-        namedRegion: named.region
-      };
-    } catch {
-      return void 0;
-    }
-  }
-  function resolveLanguage(preferred, available) {
-    const choices = available.filter((tag) => !isPseudoLanguage(tag)).flatMap((tag) => {
-      const subtags = likelySubtags(tag);
-      return subtags ? [{ tag, subtags }] : [];
-    });
-    for (const wanted of preferred) {
-      const want = likelySubtags(wanted);
-      if (!want) continue;
-      const sameScript = choices.filter(
-        ({ subtags }) => subtags.language === want.language && subtags.script === want.script
-      );
-      const exact = sameScript.find(
-        ({ subtags }) => !subtags.namedRegion || subtags.region === want.region
-      );
-      const near = exact ?? sameScript[0];
-      if (near) return near.tag;
-    }
-    return SOURCE_LANGUAGE;
-  }
-  function languageFormatTag(tag) {
-    if (tag === SOURCE_LANGUAGE) return "en-US";
-    if (isPseudoLanguage(tag)) return tag.slice(0, 2);
-    return tag;
-  }
-  let language = SOURCE_LANGUAGE;
-  function currentLanguage() {
-    return language;
-  }
-  const listeners = /* @__PURE__ */ new Set();
-  function setCurrentLanguage(tag) {
-    if (tag === language) return;
-    language = tag;
-    for (const listener of listeners) listener(tag);
-  }
-  function inLanguage(tag, word) {
-    const spoken = language;
-    language = tag;
-    try {
-      return word();
-    } finally {
-      language = spoken;
-    }
-  }
-  function languageLocale() {
-    return languageFormatTag(language);
-  }
-  let computerLocale;
-  function regionalLocale(tag = language) {
-    return tag === SOURCE_LANGUAGE ? computerLocale : languageFormatTag(tag);
-  }
   function formatNumber(value, options) {
     return value.toLocaleString(languageLocale(), options);
   }
@@ -6787,7 +6768,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (items.length <= 1) return items.join("");
     return `${items.slice(0, -1).join(", ")} ${join} ${items.at(-1)}`;
   }
-  const CATALOG_LANGUAGES = ["en", "ar", "de", "es", "fr", "ja", "ko", "pl", "pt-BR", "ru", "vi", "zh-Hans", "zh-Hant", "en-XA", "ar-XB"];
   function accountsAntigravityBusy() {
     switch (currentLanguage()) {
       case "ar":
@@ -327149,10 +327129,6 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     return { ...board, tasks, projects: presentProjects(board.projects, tasks) };
   }
   const minimizedRowId = (cardId) => `minimized-card:${cardId}`;
-  function setReadLanguage(language2 = "en") {
-    const tags = CATALOG_LANGUAGES;
-    setCurrentLanguage(tags.includes(language2) ? language2 : resolveLanguage([language2], tags));
-  }
   function phoneReads(ask2) {
     const listeners2 = /* @__PURE__ */ new Map();
     const resyncs = /* @__PURE__ */ new Set();
@@ -327873,7 +327849,7 @@ svg { ${pinned} }
   });
   window.phonePanel = {
     async mount(value) {
-      setReadLanguage(value.language);
+      setCurrentLanguage(value.language ?? "en");
       input = value;
       changes = phonePanelChanges(value.panel, tapped, ask);
       focusedProjectId = value.focusedProjectId ?? null;
