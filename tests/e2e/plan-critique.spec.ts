@@ -98,8 +98,8 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
     await pressWindowKey(app, "2", ["meta"]);
     await expect(card).toHaveCount(0);
     if (SHOTS) {
-      // The leaving drawing is a stage entry too; the picture waits until it is gone.
-      await expect(page.locator("[data-card-layer] [data-stage-entry]")).toHaveCount(0);
+      // The card fades out in its own leaving layer; the picture waits until it is gone.
+      await expect(page.locator("[data-card-layer-leaving]")).toHaveCount(0);
       await windowShot(page, `${SHOTS}/after-plan-card-pressed.png`);
     }
 

@@ -23,6 +23,7 @@ import { asksTheSame } from "@shared/quietRevision";
 import { workPostureLabel } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
 import {
+  askedOn,
   endTurn,
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -34,6 +35,8 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { initOverflowDir } from "../overflow";
 import { lintCardShape } from "../pi/cardLint";
+import type { TaskRecord } from "../storage/taskRecords";
+import { graphFor, type LiveFacts, viewOf } from "../tasks/taskView";
 import { seedProject } from "../workspace/seedProject";
 import { taskResultResponse } from "./answerTaskResponse";
 import { automaticChoice } from "./automaticChoice";
@@ -41,6 +44,16 @@ import { cardChanges } from "./cardChanges";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { critiqueActionFor, critiqueLine, withCritiqueLine } from "./planCritiques";
 import { PLAN_CRITIQUE_FINDINGS_OPENING } from "./planCritiqueWords";
+
+/** A task view with none of the live facts a board push adds. */
+const NO_FACTS: LiveFacts = {
+  waits: undefined,
+  repo: undefined,
+  posture: undefined,
+  place: undefined,
+  computerMove: undefined,
+  startAttempt: undefined,
+};
 
 fakeCrewTimersEachTest();
 // The plan card a critique reads is kept where pasted files are.
@@ -299,6 +312,68 @@ describe("Critique on a ready plan card", () => {
     await tick();
     expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.state).toBe("running");
     expect(stacked(h.shown())).toBe(true);
+  });
+
+  it("stays up once opened early, through the planner's answer to a reply while the critique runs", async () => {
+    const h = await planned();
+    h.press();
+    await briefed(h.critic);
+    const cardId = h.shown()?.id as string;
+    h.supervisor.cards.showOpenCard(cardId);
+    await tick();
+    h.supervisor.cardActions.replyToCard(cardId, "Why part two first?");
+    await tick();
+    // The planner answers in its thread; that turn's close-out must not take the card off again.
+    h.specs[0]?.onReply?.({
+      cardId,
+      text: "Part two reads what part one starts.",
+      answersMessage: askedOn(h.supervisor, cardId),
+    });
+    await endTurn(h.planner, h.taskId, "Answered the question.");
+    await tick();
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.state).toBe("running");
+    // Released, not held: the stage shows the answered version, not the one under the reply.
+    expect(h.shown()?.awaiting).toBeUndefined();
+    expect(stacked(h.shown())).toBe(true);
+  });
+
+  it("comes back at once when the findings cannot reach the planner", async () => {
+    const h = await planned();
+    vi.spyOn(h.supervisor.steer, "steerInternal").mockRejectedValue(
+      new Error("the planner is gone"),
+    );
+    h.press();
+    await briefed(h.critic);
+    await h.verdict();
+    await tick();
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.state).toBe("done");
+    expect(stacked(h.shown())).toBe(true);
+  });
+
+  it("leaves Waiting on you while away, and the idle ladder still counts the card as up", async () => {
+    const h = await planned();
+    const options = {
+      tasks: h.tasks,
+      cards: {
+        listOpen: () => h.supervisor.cards.snapshot(),
+        snapshot: () => h.supervisor.cards.snapshot(),
+      },
+      now: Date.now,
+    };
+    const view = () => {
+      const record = h.tasks.get(h.taskId) as TaskRecord;
+      return viewOf(options, record, graphFor(options, [record]), new Map(), NO_FACTS);
+    };
+    expect(view().flags.needsYou).toBe(true);
+    h.press();
+    await briefed(h.critic);
+    expect(view().flags.needsYou).toBe(false);
+    expect(h.supervisor.waits.witnesses(h.taskId, Date.now()).decisionCardOpen).toBe(true);
+    await h.verdict();
+    await endTurn(h.planner, h.taskId, "Read the critique.");
+    await tick();
+    expect(stacked(h.shown())).toBe(true);
+    expect(view().flags.needsYou).toBe(true);
   });
 
   it("opened early, shows its running line and its default still answers the plan", async () => {

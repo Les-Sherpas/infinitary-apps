@@ -18,7 +18,6 @@ import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
-import { JOB_BOUND_MS } from "./idleLadder";
 import { deliverableOf } from "./workShape";
 
 type Tasks = Pick<TaskService, "get" | "delivery" | "graph">;
@@ -166,33 +165,6 @@ export function withCritiqueLine(body: string, line: string): string {
   return line ? `${rest.replace(/\s+$/, "")}${line}` : rest;
 }
 
-/**
- * Whether a plan card the captain's Critique press sent away still waits
- * for its critique (docs/delivery-rigor.md, "Critiquing a plan"): while the
- * critique runs, and once its verdict is in until the planner's close-out
- * after it, which is the turn that answers the findings. A critique that
- * did not run, a planner that closed, a card the record no longer names and
- * the background-job bound from the press each end it, so nothing keeps a
- * plan away for good. Read from the record alone, so after a restart a
- * running critique still holds the card; the restart ends every turn, so
- * it is the close-out a finished one waits for.
- */
-export function critiqueHolds(
-  record: TaskRecord | undefined,
-  card: Pick<Card, "id" | "taskId">,
-  closeOut: boolean,
-  now: number,
-): boolean {
-  if (!record || TaskService.isClosed(record) || card.taskId !== record.id) return false;
-  const critique = planCritiqueOf(record);
-  const run = critique?.run;
-  if (!run || run.awayAt === undefined || run.cardId !== card.id) return false;
-  if (critique?.shown?.cardId !== card.id) return false;
-  if (now - run.awayAt >= JOB_BOUND_MS) return false;
-  if (run.state === "running") return true;
-  return run.state === "done" && !closeOut;
-}
-
 /** The planner's critique record. */
 export function planCritiqueOf(record: TaskRecord | undefined): PlanCritique | undefined {
   return record?.delivery?.planCritique;
@@ -258,6 +230,19 @@ function settledRun(tasks: Tasks, run: PlanCritiqueRun | undefined): PlanCritiqu
 export function recordCritiqueRun(tasks: Tasks, plannerId: string, run: PlanCritiqueRun): void {
   const current = planCritiqueOf(tasks.get(plannerId));
   tasks.delivery.recordChangeEvidence(plannerId, { planCritique: { ...current, run } });
+}
+
+/**
+ * End the Critique press's send-away for good: the captain showed the card,
+ * or the findings never reached the planner, so no turn of his answers them.
+ * Its record change rechecks the held card (`CardService.recheckHeld`).
+ */
+export function endCritiqueAway(tasks: Tasks, card: Pick<Card, "id" | "taskId">): void {
+  const record = card.taskId ? tasks.get(card.taskId) : undefined;
+  const run = planCritiqueOf(record)?.run;
+  if (!record || run?.awayAt === undefined || run.cardId !== card.id) return;
+  const { awayAt: _away, ...rest } = run;
+  recordCritiqueRun(tasks, record.id, rest);
 }
 
 /** A critique routed to no model names the one its session opened on, while it still runs. */
@@ -531,6 +516,7 @@ export class PlanCritiques {
       .steerInternal(planner.id, wake, SUPERVISOR_STEER)
       .catch((caught: unknown) => {
         console.warn("[crew] the plan critique's findings were not delivered:", caught);
+        endCritiqueAway(this.tasks, { id: run.cardId, taskId: planner.id });
       });
   }
 }
