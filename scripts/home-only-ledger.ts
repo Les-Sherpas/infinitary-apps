@@ -4,7 +4,6 @@ export const PARTS = [
   "secrets-upkeep",
   "dictation-everywhere",
   "prompts-reach-you",
-  "admin-steps",
 ] as const;
 
 type Entry = { count: number } & (
