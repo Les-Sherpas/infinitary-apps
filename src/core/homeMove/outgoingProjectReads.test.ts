@@ -223,6 +223,7 @@ describe("the push addresses a move or a takeover carries", () => {
       await Promise.all(cases.slice(at, at + AT_ONCE).map(check));
 
     expect(wrong).toEqual([]);
-    // Five times the fastest measured run on a Mac (7.0 s), rounded up to a whole 5 s.
-  }, 35_000);
+    // Five times the fastest measured run on a Mac (9.3 s, a move's and a takeover's clone of
+    // each folder), rounded up to a whole 5 s.
+  }, 50_000);
 });
