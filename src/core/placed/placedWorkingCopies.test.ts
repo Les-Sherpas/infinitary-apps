@@ -1014,11 +1014,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(kept).toMatchObject({ head, deviceId: at.deviceId, verdict: "go" });
     expect(
       readFileSync(
-        join(crewmateCardPicturesDir(home.paths, "t-validation"), kept?.evidence[0]?.file),
+        join(crewmateCardPicturesDir(home.paths, "t-validation"), kept!.evidence[0]!.file),
         "utf8",
       ),
     ).toBe(observed);
-    expect(kept?.evidence[0]?.text).toBeUndefined();
+    expect(kept!.evidence[0]!.text).toBeUndefined();
     writeFileSync(join(work, "uncommitted.txt"), "Not the approved version.");
     model([
       {
@@ -1043,7 +1043,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(home.tasks.get("t-validation")?.delivery?.liveValidation?.runs).toHaveLength(1);
     console.log(
       "INF-203 placed home proof",
-      JSON.stringify({ head, kept: kept?.evidence, observed, dirtyRefused: true }),
+      JSON.stringify({ head, kept: kept!.evidence, observed, dirtyRefused: true }),
     );
   });
 
