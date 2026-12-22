@@ -984,6 +984,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FOLLOWED_MAX: physical("the least recently read file is let go and read again from the start"),
   },
   "src/core/tasks/crewTranscript.ts": {
+    CAPTAIN_SENT_MAX: physical("the least recently read task's captain's words are let go and read again from its transcript at its next read"),
     FOLLOWED_MAX: physical("the least recently read is let go and rebuilt at its next read"),
     LIVE_TEXT_MAX: physical("keeps the newest text; the session has it all after the next call"),
   },
