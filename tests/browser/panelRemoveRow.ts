@@ -1,7 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { notesWindow } from "./notesPanel";
+import { expectSlicesCover, sequencesFrom, settle } from "./panelRemoveSequences";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -12,13 +13,16 @@ import { openSize, openWindow } from "./window";
  * inputs a person gives the list - the row's Remove button, ⌫, Delete,
  * Escape, Enter, Tab, ↓, Cancel, Remove and the window losing focus - run
  * through the real list and the question, counting the window's remove
- * requests. The main window's doors are `panel-remove-inputs.test.tsx`.
+ * requests. The main window's doors are `./panelRemoveWindow.ts`.
  *
  * Each step's oracle is read from the window before the step: a request
  * goes out exactly when the row asks and the step is a press on its Remove,
  * or Enter with focus on Remove; and the row asks only after its Remove
  * button, or ⌫ or Delete with focus on the row. The core's answer refuses,
  * so the question's refusal is among the states reached.
+ *
+ * The sequences run in the slices below, each from its own test file
+ * `panel-remove-row-inputs-<slice>.test.tsx` (./panelRemoveSequences.ts).
  */
 
 const INPUTS = [
@@ -35,6 +39,15 @@ const INPUTS = [
 ] as const;
 type Input = (typeof INPUTS)[number];
 
+/** Each slice holds a first input that reaches Remove within three steps, so every slice sends a request. */
+const SLICES = {
+  "trash-backspace": ["trash", "Backspace"],
+  "delete-escape": ["Delete", "Escape"],
+  "enter-tab": ["Enter", "Tab"],
+  "arrowdown-cancel": ["ArrowDown", "cancel"],
+  "remove-blur": ["remove", "blur"],
+} as const satisfies Record<string, readonly Input[]>;
+
 const row = () =>
   document.querySelector<HTMLElement>('[data-panels-settings] [data-panels-row="notes"]');
 const asks = () => row()?.querySelector("[data-remove-words]") ?? null;
@@ -44,12 +57,15 @@ const button = (words: string) =>
     (candidate) => candidate.textContent?.startsWith(words),
   ) ?? null;
 
-/** Lets the window draw and run its effects, as a person's next input always does. */
-async function settle(): Promise<void> {
-  await new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0)));
-}
-
-test("a Settings → Panels row removes its panel only after Remove in its question, for every sequence of up to three inputs", async () => {
+/**
+ * Opens the window's Settings → Panels and gives the list every sequence of
+ * the slice, checking each step's oracle; answers how many sequences ran and
+ * the remove requests the window sent.
+ */
+export async function rowRemovals(
+  slice: keyof typeof SLICES,
+): Promise<{ checked: number; sent: unknown[][] }> {
+  expectSlicesCover(INPUTS, SLICES);
   const bridge = notesWindow(() => ({ refused: "other-version" }));
   bridge.answer("inf:plugins:remove", () => ({ removed: false, why: "unknown" }));
   await openSize();
@@ -120,18 +136,6 @@ test("a Settings → Panels row removes its panel only after Remove in its quest
     checked += 1;
   };
 
-  const sequences = function* (length: number): Generator<Input[]> {
-    if (length === 0) {
-      yield [];
-      return;
-    }
-    for (const head of sequences(length - 1)) for (const input of INPUTS) yield [...head, input];
-  };
-  for (let length = 1; length <= 3; length += 1) {
-    for (const sequence of sequences(length)) await run(sequence);
-  }
-  // 10 + 10² + 10³ sequences.
-  expect(checked).toBe(1110);
-  for (const request of sent()) expect(request).toEqual(["notes"]);
-  expect(sent().length).toBeGreaterThan(0);
-}, 600_000);
+  for (const sequence of sequencesFrom(INPUTS, SLICES[slice])) await run(sequence);
+  return { checked, sent: sent() };
+}
