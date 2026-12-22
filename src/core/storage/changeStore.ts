@@ -221,23 +221,19 @@ export class ChangeStore {
     return !!this.rowForTask(id);
   }
 
-  /** One read for the whole board, without loading every version and story. */
+  /** The first matching row owns the branch even if only a later review has
+   * a receipt. Pick it per task before filtering nulls, without sorting the board. */
   receiptsFor(ids: readonly string[]): Map<string, ChangeReceipt> {
     const receipts = new Map<string, ChangeReceipt>();
     if (!ids.length || !this.exists()) return receipts;
     const rows = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT changes.task_id,changes.receipt_json FROM changes JOIN tasks ON tasks.id=changes.task_id
-      WHERE changes.task_id IN (SELECT value FROM json_each(?)) AND changes.head_branch IS tasks.branch
-      ORDER BY changes.rowid`,
-    ).all(JSON.stringify(ids)) as Pick<ChangeRow, "task_id" | "receipt_json">[];
-    const seen = new Set<string>();
-    for (const row of rows) {
-      if (!row.task_id || seen.has(row.task_id)) continue;
-      seen.add(row.task_id);
-      if (row.receipt_json) receipts.set(row.task_id, JSON.parse(row.receipt_json));
-    }
+      `SELECT changes.task_id,changes.receipt_json FROM tasks JOIN changes ON changes.rowid = (
+        SELECT MIN(c.rowid) FROM changes c WHERE c.task_id = tasks.id AND c.head_branch IS tasks.branch
+      ) WHERE tasks.id IN (SELECT value FROM json_each(?)) AND changes.receipt_json IS NOT NULL`,
+    ).all(JSON.stringify(ids)) as { task_id: string; receipt_json: string }[];
+    for (const row of rows) receipts.set(row.task_id, JSON.parse(row.receipt_json));
     return receipts;
   }
 

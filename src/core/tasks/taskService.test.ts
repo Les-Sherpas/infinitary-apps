@@ -727,7 +727,11 @@ describe("TaskService (task-system P0)", () => {
     seedDelivery(tasks, "older", { ci: "merged" });
     expect(saved()).toEqual({
       shape: { ...shape, deliverable: "change" },
-      delivery: { ...facts, ci: "merged" },
+      delivery: {
+        ...facts,
+        // The receipt upgrade retains the reported merge, not the retired landedAt timestamp.
+        standaloneReceipt: { outcome: "merged", approved: false, origin: "unknown", at: 5_200 },
+      },
     });
   });
 
