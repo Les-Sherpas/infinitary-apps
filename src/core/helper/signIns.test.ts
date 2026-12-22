@@ -691,7 +691,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       return realSetInterval(handler, ms);
     }) as typeof setInterval);
     try {
-      const world = await joined({ claudeLogin: "live" });
+      const world = await joined({ claudeLogin: "live", clock: true });
       await signInToClaude(world);
       const { accounts } = await world.held();
       const account = accounts.vault.list().find((row) => row.providerId === CLAUDE_PROVIDER_ID);

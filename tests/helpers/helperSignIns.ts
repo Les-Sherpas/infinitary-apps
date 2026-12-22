@@ -404,6 +404,8 @@ export async function joined(
     codex?: ReturnType<typeof standInCodex>;
     /** That computer's native custody, the standby lock's; none by default, so its sign-ins stay in their files. */
     standbyLock?: StandbyLockHost;
+    /** Starts that computer's own clock (`ComputerAccountsOptions.clock`); off by default, so tests drive its readings. */
+    clock?: boolean;
   } = {},
 ) {
   const homeDir = scratchDir("infinitary-signins-home-");
@@ -561,7 +563,7 @@ export async function joined(
           const accounts = await startComputerAccounts({
             ...accountsOptions,
             http: allowance.http,
-            clock: false,
+            clock: options.clock ?? false,
             claudeList: {
               read: async () => {
                 claude.listReads += 1;
