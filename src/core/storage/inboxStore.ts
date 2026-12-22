@@ -4,6 +4,7 @@ import { SERVED_ORIGINS, type ServedOrigin, type ServedWakeOrigin } from "@share
 import type { TypedWake, WakeBody, WakeEnvelope } from "../orchestrator/wakes";
 import { capWithOverflow } from "../overflow";
 import type { AppDatabase } from "./db";
+import { presentationRead } from "./presentationReads";
 import { prepared } from "./statements";
 
 /**
@@ -851,12 +852,14 @@ export class InboxStore {
    * unexpected ends of the app under its turn; undefined while it is neither.
    */
   stuck(recipient: string): { since: number; refusals: number; crashes?: number } | undefined {
-    const row = prepared(
-      this.db,
-      // i18n-exempt: SQL, never shown
-      `SELECT MIN(stuck_at) AS since, MAX(refusals) AS refusals, MAX(stuck_crashes) AS crashes FROM inbox
+    const row = presentationRead(this.db, "inbox", recipient, "stuck", () =>
+      prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown
+        `SELECT MIN(stuck_at) AS since, MAX(refusals) AS refusals, MAX(stuck_crashes) AS crashes FROM inbox
        WHERE recipient = ? AND stuck_at IS NOT NULL AND delivered_at IS NULL AND escalated_at IS NULL`,
-    ).get(recipient) as { since: number | null; refusals: number | null; crashes: number | null };
+      ).get(recipient),
+    ) as { since: number | null; refusals: number | null; crashes: number | null };
     if (row.since === null) return undefined;
     return {
       since: row.since,
@@ -923,11 +926,13 @@ export class InboxStore {
    */
   outage(recipient: string): { failures: number; since: number | null } {
     // Every posture read asks it, so it is compiled once (INF-683).
-    const row = prepared(
-      this.db,
-      `SELECT MAX(failures) AS failures, MIN(failing_since) AS since FROM inbox
+    const row = presentationRead(this.db, "inbox", recipient, "outage", () =>
+      prepared(
+        this.db,
+        `SELECT MAX(failures) AS failures, MIN(failing_since) AS since FROM inbox
        WHERE recipient = ? AND escalated_at IS NULL AND failures > 0`,
-    ).get(recipient) as { failures: number | null; since: number | null };
+      ).get(recipient),
+    ) as { failures: number | null; since: number | null };
     return { failures: row.failures ?? 0, since: row.since };
   }
 
@@ -988,6 +993,13 @@ export class InboxStore {
    * refresh's time on a long-lived record (INF-10903).
    */
   deliverable(recipient: string, maxAttempts: number, since?: number): InboxRow[] {
+    // An empty window stays empty as its lower bound advances. A clock
+    // reversal or a different attempt budget must ask again.
+    const empty = presentationRead(this.db, "inbox", recipient, "emptyWindow", () => ({
+      since: Infinity,
+      maxAttempts: 0,
+    }));
+    if (since !== undefined && since >= empty.since && maxAttempts <= empty.maxAttempts) return [];
     const rows =
       since === undefined
         ? prepared(
@@ -1006,6 +1018,10 @@ export class InboxStore {
                AND MAX(created_at, COALESCE(last_attempt_at, 0), COALESCE(next_attempt_at, 0)) > ?
              ORDER BY id`,
           ).all(recipient, maxAttempts, since);
+    if (!rows.length && since !== undefined) {
+      empty.since = since;
+      empty.maxAttempts = maxAttempts;
+    }
     return (rows as Row[]).map(fromRow);
   }
 
