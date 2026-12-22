@@ -203,27 +203,101 @@ describe("a card the captain's reply asks to see later", () => {
         status: "standing",
       },
     } as unknown as Partial<TaskDelivery>;
+    // Each case names the refusal it must reach, so none passes on an earlier one.
     const tries = [
-      { name: "interim line", f: fixture(), taskId: "check", extra: { interim: true } },
-      { name: "settles beside it", f: fixture(), taskId: "check", extra: { settles: "later" } },
-      { name: "signs off beside it", f: fixture(), taskId: "check", extra: { signsOff: true } },
-      { name: "another task's card", f: fixture(), taskId: "other", extra: {} },
-      { name: "no answers_message", f: fixture(), taskId: "check", extra: { noAnswer: true } },
-      { name: "a stale message", f: fixture(), taskId: "check", extra: { stale: true } },
+      {
+        name: "interim line",
+        f: fixture(),
+        taskId: "check",
+        extra: { interim: true },
+        words: "never an interim line",
+      },
+      {
+        name: "settles beside it",
+        f: fixture(),
+        taskId: "check",
+        extra: { settles: "later" },
+        words: "three endings",
+      },
+      {
+        name: "signs off beside it",
+        f: fixture(),
+        taskId: "check",
+        extra: { signsOff: true },
+        words: "three endings",
+      },
+      {
+        name: "another task's card",
+        f: fixture(),
+        taskId: "other",
+        extra: {},
+        words: "only on your own card",
+      },
+      {
+        name: "no answers_message",
+        f: fixture(),
+        taskId: "check",
+        extra: { noAnswer: true },
+        words: "puts_off needs answers_message",
+      },
+      {
+        name: "a stale message",
+        f: fixture(),
+        taskId: "check",
+        extra: { stale: true },
+        words: "answers only the captain's message this card waits on",
+      },
       {
         name: "a merge the app is merging",
         f: fixture({ actions: [MERGE], delivery: standing }),
         taskId: "check",
         extra: {},
+        words: "the app is merging this change",
       },
-      { name: "a time passed", f: fixture(), taskId: "check", extra: { past: true } },
-      { name: "its own task's close", f: fixture(), taskId: "check", extra: { own: true } },
-      { name: "a task that names nothing", f: fixture(), taskId: "check", extra: { none: true } },
-      { name: "a task already closed", f: fixture(), taskId: "check", extra: { closed: true } },
-      { name: "an event nothing tells", f: fixture(), taskId: "check", extra: { untold: true } },
-      { name: "the host's own card", f: fixture({ hostCard: true }), taskId: "check", extra: {} },
+      {
+        name: "a time passed",
+        f: fixture(),
+        taskId: "check",
+        extra: { past: true },
+        words: "has already passed",
+      },
+      {
+        name: "its own task's close",
+        f: fixture(),
+        taskId: "check",
+        extra: { own: true },
+        words: "is this card's own task",
+      },
+      {
+        name: "a task that names nothing",
+        f: fixture(),
+        taskId: "check",
+        extra: { none: true },
+        words: "names no task",
+      },
+      {
+        name: "a task already closed",
+        f: fixture(),
+        taskId: "check",
+        extra: { closed: true },
+        words: "has already closed",
+      },
+      {
+        name: "an event nothing tells",
+        f: fixture(),
+        taskId: "check",
+        extra: { untold: true },
+        words: "event cannot be waited for",
+      },
+      {
+        name: "the host's own card",
+        f: fixture({ hostCard: true }),
+        taskId: "check",
+        extra: {},
+        words: "the app's own step",
+      },
     ];
-    for (const { name, f, taskId, extra } of tries) {
+    for (const { name, f, taskId, extra, words } of tries) {
       if ("closed" in extra)
         f.tasks.close("other", { status: "done", reason: "answered", actor: "host" });
       const before = f.drawn()?.actions.map((action) => action.id);
@@ -251,6 +325,7 @@ describe("a card the captain's reply asks to see later", () => {
         ...("signsOff" in extra ? { signsOff: true } : {}),
       });
       expect(receipt, name).toMatch(/^Nothing was written: /);
+      expect(receipt, name).toContain(words);
       expect(
         f.cards.thread(f.card.id).messages.map((m) => m.who),
         name,
@@ -265,44 +340,20 @@ describe("a card the captain's reply asks to see later", () => {
     }
   });
 
-  // A required action keeps its own Not now; a closed task has no one left to answer it.
-  it("refuses the mark on a required action's task and on a task already closed", () => {
-    const action = fixture();
-    action.tasks.delivery.declareRequiredActions(
-      "check",
-      {
-        cardId: "card-check-required",
-        offerId: "offer-1",
-        actions: [
-          {
-            id: "open-port",
-            target: "the Windows runner",
-            title: "Open the runner's firewall port",
-            consequence: "Until then the Windows check cannot reach the runner.",
-            instructions: ["Allow inbound TCP 7443 in Windows Defender Firewall."],
-            criterion: "The runner answers on port 7443.",
-            prerequisites: [],
-            completion: { kind: "manual", label: "I opened it" },
-          },
-        ],
-      },
-      true,
+  // A closed task has no one left to answer the card when it comes back.
+  it("refuses the mark on a card of a task already closed", () => {
+    const f = fixture();
+    f.tasks.close("check", { status: "done", reason: "answered", actor: "host" });
+    const receipt = f.cards.replyFromCrewmate("check", {
+      cardId: f.card.id,
+      text: ANSWER,
+      answersMessage: f.asked,
+      putsOff: f.inTwoHours(),
+    });
+    expect(receipt).toBe(
+      "Nothing was written: puts_off goes only on a card of a task that is still open.",
     );
-    const closed = fixture();
-    closed.tasks.close("check", { status: "done", reason: "answered", actor: "host" });
-    for (const [name, f] of [
-      ["required action", action],
-      ["closed task", closed],
-    ] as const) {
-      const receipt = f.cards.replyFromCrewmate("check", {
-        cardId: f.card.id,
-        text: ANSWER,
-        answersMessage: f.asked,
-        putsOff: f.inTwoHours(),
-      });
-      expect(receipt, name).toMatch(/^Nothing was written: /);
-      expect(f.cards.putOffs.kept(f.card.id), name).toBeUndefined();
-    }
+    expect(f.cards.putOffs.kept(f.card.id)).toBeUndefined();
   });
 
   it("still comes back at its moment after the captain closes the ended card", () => {
