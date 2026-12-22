@@ -1,8 +1,23 @@
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type CallLine, PlacedLedger } from "./placedLedger";
+
+/**
+ * Each sync to disk a keep asks for, held while `held` is set until the check
+ * runs it, so the check chooses the order the syncs finish in rather than the
+ * thread pool; the sync itself is the real one.
+ */
+const syncs = vi.hoisted(() => ({ held: false, waiting: [] as (() => void)[] }));
+vi.mock("node:fs", async (importOriginal) => {
+  const real = await importOriginal<typeof import("node:fs")>();
+  const fsync = ((fd: number, done: (error: NodeJS.ErrnoException | null) => void) => {
+    if (syncs.held) syncs.waiting.push(() => real.fsync(fd, done));
+    else real.fsync(fd, done);
+  }) as typeof real.fsync;
+  return { ...real, default: { ...real, fsync }, fsync };
+});
 
 /**
  * The answers the home keeps for a task on a computer that runs work
@@ -56,48 +71,69 @@ describe("a placed task's kept answers", () => {
     expect(ledger.answered(answered.callId)).toEqual(answered);
   });
 
-  // Rule (docs/helper.md, "Work requests"; AppendLog): the file holds every
-  // kept answer whole, in the order it was kept, and the ledger answers one
-  // from memory only once its keep, which waits for the sync, has resolved.
-  // Bounded check: every order of keeps and waits up to five steps.
-  it("holds answers in keep order and answers each only once its keep resolved, in every order up to five steps", async () => {
-    const orders: ("keep" | "wait")[][] = [[]];
-    for (let length = 1; length <= 5; length++)
-      for (const order of orders.filter((o) => o.length === length - 1))
-        orders.push([...order, "keep"], [...order, "wait"]);
-    for (const order of orders.filter((o) => o.length > 0)) {
-      const dir = join(scratchDir("placed-ledger-"), "placed");
-      const ledger = new PlacedLedger(dir);
-      const kept: CallLine[] = [];
-      const pending: Promise<void>[] = [];
-      const resolved = new Set<string>();
-      const holds = (step: string) => {
-        const file = join(dir, "calls.jsonl");
-        const text = kept.length > 0 ? readFileSync(file, "utf8") : "";
-        expect(text, `${order.join(",")} at ${step}`).toBe(
-          kept.map((line) => `${JSON.stringify(line)}\n`).join(""),
-        );
-        for (const line of kept)
-          if (ledger.answered(line.callId) !== undefined)
-            expect(resolved.has(line.callId), `${order.join(",")} at ${step}`).toBe(true);
-      };
-      for (const [index, step] of order.entries()) {
-        if (step === "keep") {
-          const line: CallLine = {
-            callId: `progress-${index}`,
-            channel: "inf:work:progress",
-            after: index,
-            answer: { ok: true },
-          };
-          kept.push(line);
-          pending.push(ledger.keep(line).then(() => void resolved.add(line.callId)));
-        } else await pending.shift();
-        holds(`${step} ${index}`);
+  // Rule (docs/helper.md, "Work requests"; AppendLog; `lines`): the file holds
+  // every kept answer whole, in the order it was kept, and the ledger answers
+  // and lists one only once its sync to disk is done, in that same order.
+  // Bounded check: every order of up to five steps, each step keeping an
+  // answer or finishing any one sync still held.
+  it("holds answers in keep order and answers each only once its keep resolved, in every order of keeps and finished syncs up to five steps", async () => {
+    type Step = "keep" | number;
+    const orders: Step[][] = [];
+    const grow = (order: Step[], held: number) => {
+      if (order.length > 0) orders.push(order);
+      if (order.length === 5) return;
+      grow([...order, "keep"], held + 1);
+      for (let index = 0; index < held; index++) grow([...order, index], held - 1);
+    };
+    grow([], 0);
+    syncs.held = true;
+    try {
+      for (const order of orders) {
+        const dir = join(scratchDir("placed-ledger-"), "placed");
+        const ledger = new PlacedLedger(dir);
+        const kept: CallLine[] = [];
+        const held: { finish: () => void; keeping: Promise<void> }[] = [];
+        const resolved = new Set<string>();
+        const holds = (step: string) => {
+          const why = `${order.join(",")} at ${step}`;
+          const file = join(dir, "calls.jsonl");
+          const text = kept.length > 0 ? readFileSync(file, "utf8") : "";
+          expect(text, why).toBe(kept.map((line) => `${JSON.stringify(line)}\n`).join(""));
+          expect(ledger.lines(), why).toEqual(kept.filter((line) => resolved.has(line.callId)));
+          for (const line of kept)
+            expect(ledger.answered(line.callId) !== undefined, why).toBe(resolved.has(line.callId));
+        };
+        const finish = async (index: number) => {
+          for (const sync of held.splice(index, 1)) {
+            sync.finish();
+            await sync.keeping;
+          }
+        };
+        for (const [index, step] of order.entries()) {
+          if (step === "keep") {
+            const line: CallLine = {
+              callId: `progress-${index}`,
+              channel: "inf:work:progress",
+              after: index,
+              answer: { ok: true },
+            };
+            kept.push(line);
+            const keeping = ledger.keep(line).then(() => void resolved.add(line.callId));
+            expect(
+              syncs.waiting,
+              `${order.join(",")}: each keep asks for its sync at once`,
+            ).toHaveLength(1);
+            held.push(...syncs.waiting.splice(0).map((finish) => ({ finish, keeping })));
+          } else await finish(step);
+          holds(`${step} ${index}`);
+        }
+        while (held.length > 0) await finish(0);
+        holds("end");
+        expect(new PlacedLedger(dir).lines()).toEqual(kept);
       }
-      await Promise.all(pending);
-      holds("end");
-      expect(ledger.lines()).toEqual(kept);
-      expect(new PlacedLedger(dir).lines()).toEqual(kept);
+    } finally {
+      syncs.held = false;
+      syncs.waiting.length = 0;
     }
   });
 
