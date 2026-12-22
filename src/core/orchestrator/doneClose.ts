@@ -16,6 +16,7 @@ import { holdsUnmergedWork, type UnmergedWork } from "../workspace/unmergedWork"
 import { cardEmitter } from "./cardEmit";
 import type { DeclaredCloses } from "./declaredCloses";
 import { gateOwnerWords } from "./gateOwner";
+import { asksOnlyPages, waitingPages } from "./integrationAsks";
 import { ownWork } from "./reviewCopy";
 import type { SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
@@ -54,6 +55,10 @@ export type DoneCloseInput = {
    */
   dropWaiting?: readonly number[];
 };
+
+/** Why a page an unsafe data reader waited to open retired when its task closed as done. */
+// i18n-exempt: kept on the ask's outcome, which only agents read
+const CLOSED_PAGE_WHY = "Your task closed as done, so the app never opened this page.";
 
 /** The words a press of Close as done on the record carries as the captain's. */
 export const CLOSE_AS_DONE_PRESS = "Close as done, pressed on the task's record.";
@@ -260,6 +265,7 @@ export class DoneClose {
       const stillBusy = busy(this.host.tasks.get(record.id) ?? record);
       if (stillBusy) return stillBusy;
       const lead = this.dropNamed(record, drop);
+      this.retirePages(record.id);
       const closed = await this.closeWith(
         record,
         handle,
@@ -336,14 +342,22 @@ export class DoneClose {
    * has neither chosen on it nor seen it finished nor had it handed on.
    * An answer carried on by the task the captain's own reply under its
    * crewmate's card started is read and answered: his reply chose what
-   * follows (INF-4526).
+   * follows (INF-4526). An unsafe data reader's card asking only to open
+   * pages is none, nor the captain gate that names it, since the close
+   * retires those pages (`retirePages`).
    */
   private openDecision(record: TaskRecord, carrier?: TaskRecord): string | undefined {
+    const pagesOnly = (cardId: string | undefined) =>
+      cardId !== undefined && asksOnlyPages(record.delivery?.writeAsks, cardId);
     const cards = this.host.cards.snapshot().filter((card) => card.taskId === record.id);
-    const asking = cards.find((card) => card.actions.length > 0);
+    const asking = cards.find((card) => card.actions.length > 0 && !pagesOnly(card.id));
     if (asking) return `its card "${asking.title}" still asks the captain.`;
     const gate = gateOwnerWords(record);
-    if (gate?.owner === "captain") return gate.text;
+    const pagesGate =
+      !record.delivery?.captainWait &&
+      record.gate?.kind === "captain" &&
+      pagesOnly(record.gate.ref);
+    if (gate?.owner === "captain" && !pagesGate) return gate.text;
     if (this.host.deliverableOf(record) !== "answer") return undefined;
     const startedFromItsCard =
       carrier !== undefined &&
@@ -378,6 +392,22 @@ export class DoneClose {
       { news: false, actor: "firstmate" },
     );
     return `Dropped ${dropped.map((message) => `message ${message.id}`).join(", ")} from its crewmate's lane. `;
+  }
+
+  /**
+   * Retire the pages an unsafe data reader still waits to open, never
+   * opened, just before its close goes through (docs/agents-reach.md, "Web
+   * pages"): a card asking only about them holds no close (`openDecision`),
+   * and a close refused for anything else leaves them waiting. Its cards are
+   * not drawn again, since the close takes every one down.
+   */
+  private retirePages(taskId: string): void {
+    const pages = waitingPages(this.host.tasks.get(taskId)?.delivery?.writeAsks);
+    if (pages.length === 0) return;
+    this.host.tasks.delivery.refuseWriteAsks(
+      taskId,
+      pages.map((ask) => ({ askId: ask.id, why: CLOSED_PAGE_WHY })),
+    );
   }
 
   /** Its crewmate's turn is running, or about to. */
