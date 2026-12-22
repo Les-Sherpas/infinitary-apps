@@ -17,7 +17,7 @@ function scanned(log: AppendLog): { value: unknown; spot: LineSpot }[] {
 }
 
 describe("an append-only log", () => {
-  // A log is read a piece of a megabyte at a time: these lines run across pieces.
+  // A spot counts bytes, not characters: these lines hold characters of more than one byte.
   it("reads back every line it appended, each also by itself where it says it sits, however long", async () => {
     const log = new AppendLog(join(scratchDir("append-log-"), "calls.jsonl"));
     const values = [
@@ -34,7 +34,7 @@ describe("an append-only log", () => {
 
     expect(scanned(log)).toEqual(values.map((value, index) => ({ value, spot: spots[index] })));
     expect(log.read((value) => value)).toEqual(values);
-    expect(spots.map((spot) => lineAt(log.file, spot))).toEqual(values);
+    expect(await Promise.all(spots.map((spot) => lineAt(log.file, spot)))).toEqual(values);
   });
 
   it("reads a line a stop cut short as absent, and starts the next append on a line of its own", async () => {
@@ -49,7 +49,7 @@ describe("an append-only log", () => {
       { value: { n: 1 }, spot: { at: 0, bytes: 7 } },
       { value: { n: 2 }, spot: spots[0] },
     ]);
-    expect(lineAt(file, spots[0] as LineSpot)).toEqual({ n: 2 });
+    expect(await lineAt(file, spots[0] as LineSpot)).toEqual({ n: 2 });
   });
 
   it("reads nothing at a spot the file no longer holds whole", async () => {
@@ -59,7 +59,7 @@ describe("an append-only log", () => {
     await synced;
     writeFileSync(file, `${JSON.stringify({ n: 2 })}\n`);
 
-    expect(lineAt(file, spots[1] as LineSpot)).toBeUndefined();
-    expect(lineAt(join(file, "..", "gone.jsonl"), spots[0] as LineSpot)).toBeUndefined();
+    expect(await lineAt(file, spots[1] as LineSpot)).toBeUndefined();
+    expect(await lineAt(join(file, "..", "gone.jsonl"), spots[0] as LineSpot)).toBeUndefined();
   });
 });

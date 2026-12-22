@@ -6,21 +6,15 @@ import {
   fsyncSync,
   mkdirSync,
   openSync,
+  readFileSync,
   readSync,
   writeFileSync,
 } from "node:fs";
+import { open } from "node:fs/promises";
 import { dirname } from "node:path";
 
 /** Where one line of a log sits in its file: its first byte, and its length in bytes without its newline. */
 export type LineSpot = { at: number; bytes: number };
-
-/**
- * How much of a log one read takes in: a log is read a piece at a time, so
- * reading one holds at most its longest line and one piece, never the whole
- * file, which for a long conversation's answers on the home runs to tens of
- * megabytes.
- */
-const PIECE_BYTES = 1024 * 1024;
 
 /**
  * One append-only JSON-lines file that a quit or crash may cut mid-line:
@@ -60,51 +54,31 @@ export class AppendLog {
 
   /**
    * Hands `visit` each whole line that `parse` accepts with where it sits,
-   * oldest first, reading the file a piece at a time; a missing file holds
-   * none. Only a missing file reads as empty: an unreadable one throws, since
-   * read as empty it would answer as if nothing were kept and append to
-   * lines never read.
+   * oldest first; a missing file holds none. The file is read as bytes, which
+   * sit outside the script heap and go with this read, and each line is
+   * decoded only while it is parsed. Only a missing file reads as empty: an
+   * unreadable one throws, since read as empty it would answer as if nothing
+   * were kept and append to lines never read.
    */
   scan<T>(
     parse: (value: unknown) => T | undefined,
     visit: (value: T, spot: LineSpot) => void,
   ): void {
-    let fd: number;
+    let bytes: Buffer;
     try {
-      fd = openSync(this.file, "r");
+      bytes = readFileSync(this.file);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
       throw error;
     }
-    const take = (line: Buffer, at: number) => {
-      if (line.length === 0) return;
-      const value = parsedLine(line, parse);
-      if (value !== undefined) visit(value, { at, bytes: line.length });
-    };
-    try {
-      const piece = Buffer.alloc(PIECE_BYTES);
-      // The parts of a line begun in earlier pieces, joined once its newline comes.
-      const begun: Buffer[] = [];
-      let start = 0;
-      let position = 0;
-      for (;;) {
-        const read = readSync(fd, piece, 0, piece.length, position);
-        if (read === 0) break;
-        const bytes = piece.subarray(0, read);
-        let from = 0;
-        for (let end = bytes.indexOf(0x0a); end >= 0; end = bytes.indexOf(0x0a, from)) {
-          const rest = bytes.subarray(from, end);
-          take(begun.length > 0 ? Buffer.concat([...begun.splice(0), rest]) : rest, start);
-          from = end + 1;
-          start = position + from;
-        }
-        // A copy: the next read writes over this piece.
-        if (from < read) begun.push(Buffer.from(bytes.subarray(from)));
-        position += read;
+    for (let at = 0; at < bytes.length; ) {
+      const newline = bytes.indexOf(0x0a, at);
+      const end = newline < 0 ? bytes.length : newline;
+      if (end > at) {
+        const value = parsedLine(bytes.subarray(at, end), parse);
+        if (value !== undefined) visit(value, { at, bytes: end - at });
       }
-      if (begun.length > 0) take(Buffer.concat(begun), start);
-    } finally {
-      closeSync(fd);
+      at = end + 1;
     }
   }
 
@@ -168,25 +142,26 @@ export class AppendLog {
 }
 
 /**
- * The value of the one line at `spot` in `file`, read by itself; undefined
- * when the file is gone, ends before it, or the bytes there are not one
- * whole JSON value, as when the file was written again since the spot was
- * read. A file that cannot be read throws.
+ * The value of the one line at `spot` in `file`, read by itself off the main
+ * thread; undefined when the file is gone, ends before it, or the bytes there
+ * are not one whole JSON value, as when the file was written again since the
+ * spot was read. A file that cannot be read rejects.
  */
-export function lineAt(file: string, spot: LineSpot): unknown {
-  let fd: number;
+export async function lineAt(file: string, spot: LineSpot): Promise<unknown> {
+  let handle: Awaited<ReturnType<typeof open>>;
   try {
-    fd = openSync(file, "r");
+    handle = await open(file, "r");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     throw error;
   }
   try {
     const line = Buffer.alloc(spot.bytes);
-    if (readSync(fd, line, 0, spot.bytes, spot.at) < spot.bytes) return undefined;
+    const { bytesRead } = await handle.read(line, 0, spot.bytes, spot.at);
+    if (bytesRead < spot.bytes) return undefined;
     return parsedLine(line, (value) => value);
   } finally {
-    closeSync(fd);
+    await handle.close();
   }
 }
 

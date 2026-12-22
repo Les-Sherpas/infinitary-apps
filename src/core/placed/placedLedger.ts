@@ -57,14 +57,15 @@ export type BrowserRevocation = { device: string; token: string; pageUnknown?: t
 type CallsFile = { file: string };
 
 /**
- * Where a kept answer's line sits, with what a load reads of it without
- * reading the line again: the event it was answered after, and whether it
- * carries a report. A task's answers hold what its crewmate's commands read,
- * whole - folder listings, task records, files - so one long conversation's
- * run to tens of megabytes. Held parsed, they take about 1.6 times their size
- * in the script heap, for every task the home loads until it restarts.
+ * Where a kept answer's line sits, and the event it was answered after. A
+ * task's answers hold what its crewmate's commands read, whole - folder
+ * listings, task records, files - so one long conversation's run to tens of
+ * megabytes. Held parsed, they take about 1.6 times their size in the script
+ * heap, for every task the home loads until it restarts. A report's line is
+ * held whole, since a load replays its words (`reports`) and its answer is a
+ * line of text.
  */
-type KeptCall = LineSpot & { in: CallsFile; after: number; report: boolean };
+type KeptCall = LineSpot & { in: CallsFile; after: number; report?: CallLine };
 
 /** The files that count one conversation's events (`setAside`). */
 const COUNTED_FILES = ["state.json", "calls.jsonl", "begun.jsonl"] as const;
@@ -234,37 +235,50 @@ export class PlacedLedger {
       : undefined;
   }
 
-  answered(callId: string): CallLine | undefined {
+  /**
+   * The answer kept under `callId`, read back from its file off the main
+   * thread; undefined at once while none is kept, so its caller knows in the
+   * same step whether to do the callback. A line that can no longer be read
+   * rejects, so nothing is done again over an answer the file held.
+   */
+  answered(callId: string): Promise<CallLine> | undefined {
     const kept = this.read().get(callId);
     if (!kept) return undefined;
-    const line = callLineAt(kept);
-    if (line?.callId === callId) return line;
-    if (kept.in !== this.callsIn) return undefined;
-    // The file was written again whole without `reread`: where its lines sit is read again once.
-    this.calls = undefined;
-    const again = this.read().get(callId);
-    const reread = again && callLineAt(again);
-    return reread?.callId === callId ? reread : undefined;
+    return kept.report ? Promise.resolve(kept.report) : this.readBack(callId, kept);
   }
 
   /** Every answer kept, in the order they were first kept. */
-  lines(): CallLine[] {
-    return this.linesWhere(() => true);
+  lines(): Promise<CallLine[]> {
+    const kept = [...this.read()].flatMap(([callId, call]) => (call ? [callId] : []));
+    return (async () => {
+      const lines: CallLine[] = [];
+      for (const callId of kept) {
+        const line = await this.answered(callId);
+        if (line) lines.push(line);
+      }
+      return lines;
+    })();
   }
 
   /** The reports kept with answers given after the event `since` or at it, in the order they were first kept. */
   reports(since: number): CallLine[] {
-    return this.linesWhere((kept) => kept.report && kept.after >= since);
+    return [...this.read().values()].flatMap((kept) =>
+      kept?.report && kept.after >= since ? [kept.report] : [],
+    );
   }
 
-  private linesWhere(wanted: (kept: KeptCall) => boolean): CallLine[] {
-    const lines: CallLine[] = [];
-    for (const [callId, kept] of this.read()) {
-      if (!kept || !wanted(kept)) continue;
-      const line = this.answered(callId);
-      if (line) lines.push(line);
-    }
-    return lines;
+  private async readBack(callId: string, kept: KeptCall): Promise<CallLine> {
+    const line = await callLineAt(kept);
+    if (line?.callId === callId) return line;
+    // Written again whole without `reread`, or set aside while it was read:
+    // where its line sits now is read again once.
+    if (kept.in === this.callsIn) this.calls = undefined;
+    const again = this.read().get(callId);
+    const reread = again && (await callLineAt(again));
+    if (reread?.callId === callId) return reread;
+    throw new Error(
+      "This call's answer was kept but can no longer be read, so it is not done again.",
+    );
   }
 
   /**
@@ -340,12 +354,12 @@ function callLineOf(value: unknown): CallLine | undefined {
 }
 
 function keptCall(into: CallsFile, spot: LineSpot, line: CallLine): KeptCall {
-  return { ...spot, in: into, after: line.after, report: line.report !== undefined };
+  return { ...spot, in: into, after: line.after, ...(line.report ? { report: line } : {}) };
 }
 
 /** The answer a kept call's line holds now, read from its file; undefined when it no longer holds one. */
-function callLineAt(kept: KeptCall): CallLine | undefined {
-  return callLineOf(lineAt(kept.in.file, kept));
+async function callLineAt(kept: KeptCall): Promise<CallLine | undefined> {
+  return callLineOf(await lineAt(kept.in.file, kept));
 }
 
 /** The words of a report, kept with its answer so a restart here gives its turn them again. */

@@ -65,10 +65,11 @@ async function keepWeakly(ledger: PlacedLedger, callId: string): Promise<WeakRef
 }
 
 /** The ledger's answer to a callback asked again, answering only a weak hold on it. */
-function answerWeakly(ledger: PlacedLedger, callId: string): WeakRef<CallLine> {
-  return new WeakRef(ledger.answered(callId) as CallLine);
+async function answerWeakly(ledger: PlacedLedger, callId: string): Promise<WeakRef<CallLine>> {
+  return new WeakRef(await (ledger.answered(callId) as Promise<CallLine>));
 }
 
+/** The code of the error `read` throws in the same step, before any promise it answers settles. */
 function failure(read: () => unknown): string | undefined {
   try {
     read();
@@ -83,9 +84,9 @@ describe("a placed task's kept answers", () => {
     const dir = join(scratchDir("placed-ledger-"), "placed");
     const ledger = new PlacedLedger(dir);
     expect(ledger.answered(answered.callId)).toBeUndefined();
-    expect(ledger.lines()).toEqual([]);
+    expect(await ledger.lines()).toEqual([]);
     await ledger.keep(answered);
-    expect(new PlacedLedger(dir).answered(answered.callId)).toEqual(answered);
+    expect(await new PlacedLedger(dir).answered(answered.callId)).toEqual(answered);
   });
 
   // The freeze recorder found the main thread waiting on each kept answer's
@@ -99,7 +100,7 @@ describe("a placed task's kept answers", () => {
     for (let tick = 0; tick < 10; tick++) await Promise.resolve();
     expect(synced).toBe(false);
     await kept;
-    expect(ledger.answered(answered.callId)).toEqual(answered);
+    expect(await ledger.answered(answered.callId)).toEqual(answered);
   });
 
   // Rule (docs/helper.md, "Work requests"; AppendLog; `lines`): the file holds
@@ -125,12 +126,14 @@ describe("a placed task's kept answers", () => {
         const kept: CallLine[] = [];
         const held: { finish: () => void; keeping: Promise<void> }[] = [];
         const resolved = new Set<string>();
-        const holds = (step: string) => {
+        const holds = async (step: string) => {
           const why = `${order.join(",")} at ${step}`;
           const file = join(dir, "calls.jsonl");
           const text = kept.length > 0 ? readFileSync(file, "utf8") : "";
           expect(text, why).toBe(kept.map((line) => `${JSON.stringify(line)}\n`).join(""));
-          expect(ledger.lines(), why).toEqual(kept.filter((line) => resolved.has(line.callId)));
+          expect(await ledger.lines(), why).toEqual(
+            kept.filter((line) => resolved.has(line.callId)),
+          );
           for (const line of kept)
             expect(ledger.answered(line.callId) !== undefined, why).toBe(resolved.has(line.callId));
         };
@@ -156,11 +159,11 @@ describe("a placed task's kept answers", () => {
             ).toHaveLength(1);
             held.push(...syncs.waiting.splice(0).map((finish) => ({ finish, keeping })));
           } else await finish(step);
-          holds(`${step} ${index}`);
+          await holds(`${step} ${index}`);
         }
         while (held.length > 0) await finish(0);
-        holds("end");
-        expect(new PlacedLedger(dir).lines()).toEqual(kept);
+        await holds("end");
+        expect(await new PlacedLedger(dir).lines()).toEqual(kept);
       }
     } finally {
       syncs.held = false;
@@ -168,7 +171,7 @@ describe("a placed task's kept answers", () => {
     }
   });
 
-  it("fails to answer or keep while its file cannot be read, and answers once it can", () => {
+  it("fails to answer or keep while its file cannot be read, and answers once it can", async () => {
     const dir = scratchDir("placed-ledger-");
     const calls = join(dir, "calls.jsonl");
     // A folder where the file belongs cannot be read on macOS, Linux or Windows.
@@ -179,14 +182,14 @@ describe("a placed task's kept answers", () => {
     expect(failure(() => ledger.keep(refused))).toBe("EISDIR");
     rmSync(calls, { recursive: true });
     writeFileSync(calls, `${JSON.stringify(answered)}\n`);
-    expect(ledger.answered(answered.callId)).toEqual(answered);
-    expect(ledger.lines()).toEqual([answered]);
+    expect(await ledger.answered(answered.callId)).toEqual(answered);
+    expect(await ledger.lines()).toEqual([answered]);
   });
 
   // Windows has no write-only file, and root reads any file.
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     "keeps no refusal over an answer it could not read",
-    () => {
+    async () => {
       const dir = scratchDir("placed-ledger-");
       const calls = join(dir, "calls.jsonl");
       writeFileSync(calls, `${JSON.stringify(answered)}\n`);
@@ -199,7 +202,7 @@ describe("a placed task's kept answers", () => {
         chmodSync(calls, 0o600);
       }
       expect(readFileSync(calls, "utf8")).toBe(`${JSON.stringify(answered)}\n`);
-      expect(ledger.answered(answered.callId)).toEqual(answered);
+      expect(await ledger.answered(answered.callId)).toEqual(answered);
     },
   );
 
@@ -211,15 +214,15 @@ describe("a placed task's kept answers", () => {
     const ledger = new PlacedLedger(dir);
     const kept = await keepWeakly(ledger, "listing-kept");
     const reader = new PlacedLedger(dir);
-    const read = answerWeakly(reader, "listing-kept");
+    const read = await answerWeakly(reader, "listing-kept");
     // A weak hold made in this turn keeps its object until the turn ends.
     await new Promise((resolve) => setImmediate(resolve));
     collect();
 
     expect(kept.deref()).toBeUndefined();
     expect(read.deref()).toBeUndefined();
-    expect(ledger.answered("listing-kept")).toEqual(listing("listing-kept"));
-    expect(reader.answered("listing-kept")).toEqual(listing("listing-kept"));
+    expect(await ledger.answered("listing-kept")).toEqual(listing("listing-kept"));
+    expect(await reader.answered("listing-kept")).toEqual(listing("listing-kept"));
   });
 
   it("still answers what it kept before the conversation's count was set aside, and lists only what it kept since", async () => {
@@ -231,11 +234,11 @@ describe("a placed task's kept answers", () => {
     const later = listing("listing-later");
     await ledger.keep(later);
 
-    expect(ledger.answered(answered.callId)).toEqual(answered);
-    expect(ledger.answered(later.callId)).toEqual(later);
-    expect(ledger.lines()).toEqual([answered, later]);
-    expect(new PlacedLedger(dir).lines()).toEqual([later]);
-    expect(new PlacedLedger(join(root, "placed-before")).lines()).toEqual([answered]);
+    expect(await ledger.answered(answered.callId)).toEqual(answered);
+    expect(await ledger.answered(later.callId)).toEqual(later);
+    expect(await ledger.lines()).toEqual([answered, later]);
+    expect(await new PlacedLedger(dir).lines()).toEqual([later]);
+    expect(await new PlacedLedger(join(root, "placed-before")).lines()).toEqual([answered]);
   });
 
   it("finds its answers again in a file written again whole in another order", async () => {
@@ -249,16 +252,18 @@ describe("a placed task's kept answers", () => {
       [other, answered].map((line) => `${JSON.stringify(line)}\n`).join(""),
     );
 
-    expect(ledger.answered(answered.callId)).toEqual(answered);
-    expect(ledger.answered(other.callId)).toEqual(other);
+    expect(await ledger.answered(answered.callId)).toEqual(answered);
+    expect(await ledger.answered(other.callId)).toEqual(other);
   });
 
   it("lists the reports given since a turn's end, in the order they were kept", async () => {
     const dir = join(scratchDir("placed-ledger-"), "placed");
     const ledger = new PlacedLedger(dir);
     const report = (callId: string, after: number): CallLine => ({
-      ...listing(callId, after),
+      callId,
       channel: "inf:work:report",
+      after,
+      answer: { text: "Reported." },
       report: { text: `Report ${callId}.` },
     });
     await ledger.keep(report("report-before", 2));
