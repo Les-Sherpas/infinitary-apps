@@ -1029,6 +1029,7 @@ export class MergeReviews {
     if (send.kind === "unconfirmed")
       return {
         ok: false,
+        // i18n-exempt: served to the first mate in the merge answer, stays English
         text: `Cannot merge: ${send.message}`,
         problem: send.message,
         stop: "outcome",

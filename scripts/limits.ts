@@ -1555,9 +1555,6 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/knowledge/access.ts": {
     MAX: "refused in words naming the field's bound; shorten it",
   },
-  "src/core/orchestrator/mergeAuthorization.ts": {
-    MAX_RETRY_MS: "re-read on the tick at least every 30 min; a new wait or head resets",
-  },
   "src/core/orchestrator/reportPlausibility.ts": {
     MIN_REPORT_WORDS: "refused naming the bound; the crewmate stays steerable to report again",
   },

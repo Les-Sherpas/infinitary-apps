@@ -134,6 +134,7 @@ export { addHousekeepingIndexes, addPluginKind };
 // delivery if absent. An older build refuses the newer migration history.
 // To undo both writes, restore the pre-upgrade record with the app stopped.
 export function MERGE_RECEIPTS(db: AppDatabase): void {
+  // i18n-exempt: SQL, never shown to a person
   db.exec(`
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',
     json(CASE WHEN json_extract(receipt_json,'$.by')='captain' THEN 'true' ELSE 'false' END))

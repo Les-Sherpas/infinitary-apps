@@ -21,6 +21,7 @@ export function migrateChanges(db: AppDatabase): void {
 export function migrateStandaloneReceipts(db: AppDatabase): void {
   const store = new TaskStore(db);
   const ids = db
+    // i18n-exempt: SQL, never shown to a person
     .prepare(`SELECT t.id FROM tasks t WHERE NOT EXISTS (
     SELECT 1 FROM changes c WHERE c.task_id = t.id AND c.head_branch IS t.branch
   )`)

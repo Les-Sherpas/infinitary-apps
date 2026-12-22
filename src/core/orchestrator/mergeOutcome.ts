@@ -174,6 +174,7 @@ export function withdrawnOutcome(why: string | SettleRefusal): PrOutcome {
   return {
     ok: false,
     stop: "withdrawn",
+    // i18n-exempt: served to the first mate in the merge answer, stays English
     text: `Cannot merge: ${message}${message.endsWith(".") ? "" : "."}`,
     ...(typeof why === "string" ? {} : { refusal: why }),
   };

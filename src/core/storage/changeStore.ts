@@ -227,6 +227,7 @@ export class ChangeStore {
     if (!ids.length || !this.exists()) return receipts;
     const rows = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT changes.task_id,changes.receipt_json FROM changes JOIN tasks ON tasks.id=changes.task_id
       WHERE changes.task_id IN (SELECT value FROM json_each(?)) AND changes.head_branch IS tasks.branch
       ORDER BY changes.rowid`,
