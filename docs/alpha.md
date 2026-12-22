@@ -397,6 +397,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
 - **No local full e2e run before a cut.**
   An alpha with exact-source proof from main's run runs every journey on Linux and the Mac in its own `verify.yml` call and reuses main's other checks.
   An alpha whose swept batch ran every journey on its files reuses every lane, and an alpha without reusable proof runs every lane.
+  An alpha that reuses either still runs the live pi.dev catalog probe itself, in its `live-catalog` job, since a batch runs it only as a warning (`docs/testing.md`, "The swept batch").
   Full e2e runs are CI-only, including release preparation; request an additional run for any branch on GitHub's Actions page, or through `github_write` for the ref the crewmate's task needs (`docs/forge.md`, "Verification workflow requests").
   Locally, run only affected spec files (with `--no-deps` for renderer/application specs).
 - **Failed alpha checks.**

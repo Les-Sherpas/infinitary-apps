@@ -853,6 +853,27 @@ jobs:
       project_mac_runner: *cut-project-mac
       lanes: ${{ needs.read-mac-retry.outputs.lanes }}
 
+  # The live pi.dev catalog probe as the alpha's own gate, for an alpha that
+  # reuses a batch's or main's Mac unit lane: a merge batch runs the probe
+  # only as a warning (verify.yml's live_catalog), so without this job a
+  # pi.dev drift a batch let through would ship. An alpha that runs every
+  # lane itself gates on the probe in its Mac unit lane, and a stable relies
+  # on its alpha's run.
+  live-catalog:
+    if: ${{ needs.resolve.outputs.verify_required == 'true' && needs.resolve.outputs.main_run != '' }}
+    needs: [resolve, notes, phone]
+    name: ${{ format('{0} · Live pi.dev catalog', needs.resolve.outputs.trigger) }}
+    uses: ./.github/workflows/verify.yml
+    with:
+      trigger: ${{ needs.resolve.outputs.trigger }}
+      ref: ${{ needs.resolve.outputs.source_commit }}
+      hosted: true
+      profile: ${{ needs.resolve.outputs.channel }}
+      mac_runner: *cut-mac
+      native_runner: *cut-mac
+      lanes: '["mac-unit"]'
+      live_catalog: only
+
   # The Linux packages of this release (docs/linux-packages.md), for both
   # channels, a stable promotion included: built at the release's version
   # from its one source commit, with the notes job's catalog, and installed
@@ -1766,8 +1787,8 @@ jobs:
   # still waits for both, and refuses a zip the update check did not test.
   zip:
     name: ${{ format('{0} · Find the signed zip', needs.resolve.outputs.trigger) }}
-    needs: [resolve, notes, verify, mac-retry, linux, phone]
-    if: ${{ always() && !cancelled() && needs.resolve.outputs.verify_required == 'true' && needs.resolve.result == 'success' && needs.notes.result == 'success' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && needs.linux.result == 'success' && needs.phone.result == 'success' }}
+    needs: [resolve, notes, verify, mac-retry, live-catalog, linux, phone]
+    if: ${{ always() && !cancelled() && needs.resolve.outputs.verify_required == 'true' && needs.resolve.result == 'success' && needs.notes.result == 'success' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && (needs.live-catalog.result == 'success' || (needs.resolve.outputs.main_run == '' && needs.live-catalog.result == 'skipped')) && needs.linux.result == 'success' && needs.phone.result == 'success' }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
     # The signing job's own limit.
@@ -2051,8 +2072,8 @@ jobs:
   upload:
     environment: desktop-release
     name: ${{ format(inputs.dry_run && '{0} · Preview uploads; upload nothing' || '{0} · Upload every download', needs.resolve.outputs.trigger) }}
-    needs: [resolve, notes, verify, mac-retry, linux, windows, phone, release, update, signed-installer, share-page]
-    if: ${{ always() && !cancelled() && needs.resolve.result == 'success' && needs.share-page.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
+    needs: [resolve, notes, verify, mac-retry, live-catalog, linux, windows, phone, release, update, signed-installer, share-page]
+    if: ${{ always() && !cancelled() && needs.resolve.result == 'success' && needs.share-page.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && (needs.live-catalog.result == 'success' || (needs.resolve.outputs.main_run == '' && needs.live-catalog.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
     # Run 129's Cloudflare upload took ~22 min for ~1.8 GB; ARM64 adds ~700 MB.
@@ -2716,8 +2737,8 @@ jobs:
   publish:
     environment: desktop-release
     name: ${{ format(inputs.dry_run && '{0} · Check every copy; switch nothing' || '{0} · Check every copy and switch downloads', needs.resolve.outputs.trigger) }}
-    needs: [resolve, notes, verify, mac-retry, linux, windows, phone, release, update, signed-installer, upload]
-    if: ${{ always() && !cancelled() && needs.upload.result == 'success' && needs.resolve.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
+    needs: [resolve, notes, verify, mac-retry, live-catalog, linux, windows, phone, release, update, signed-installer, upload]
+    if: ${{ always() && !cancelled() && needs.upload.result == 'success' && needs.resolve.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && (needs.live-catalog.result == 'success' || (needs.resolve.outputs.main_run == '' && needs.live-catalog.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
     # The light kind's virtual-only queue once MAC_QUEUES names it, and
     # release_light for a publishing run (docs/testing.md, "Each Mac job's kind and size").
     runs-on: ${{ needs.resolve.outputs.dry_run == 'false' && fromJSON(vars.MAC_QUEUES || '{}').release_light || fromJSON(vars.MAC_QUEUES || '{}').light || 'mini-mac-virtual' }}
