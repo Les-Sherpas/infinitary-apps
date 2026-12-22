@@ -107,7 +107,7 @@ describe("a crewmate's stamped prompt", () => {
     },
   );
 
-  it("keeps the same hashes when every changing fact moves at once", () => {
+  it("keeps the same hashes when both facts move at once", () => {
     process.env.TZ = "America/Los_Angeles";
     vi.useFakeTimers({ toFake: ["Date"] });
     const root = scratchDir("crew-stable-prompt-all-");
