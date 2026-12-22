@@ -459,7 +459,7 @@ const SHAPE_FIELD_RULES = {
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of:
-    "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide. On a planning task it critiques the ready plan card instead.",
+    "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide.",
   repairs_batch:
     "True only on the one task you start to repair a project's held batch, as its wake says.",
 } as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
@@ -468,7 +468,7 @@ const SHAPE_FIELD_RULES = {
 const START_AFTER_FIELD_RULES = {
   after_task: "the named task finishes; the same as one blocked_by entry",
   when_quota_resets:
-    "quota returns for a scope: a provider name from the quota line, or bucket:premium / bucket:high / bucket:medium / bucket:low",
+    "quota returns for a scope: a provider name from the quota line, or bucket:<premium|high|medium|low>",
   at_time: "an ISO 8601 date-time",
   reason: "with at_time only: one line of what it waits for",
 } as const satisfies Record<keyof typeof START_AFTER_FIELDS | "reason", string>;
@@ -900,7 +900,6 @@ export function createCrewTools(delegate: CrewDelegate) {
     label: "Steer crewmate",
     description:
       "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
-      "The result says when it queued for the next turn. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
       task_id: Type.String({ description: "Task id or key from context or spawn" }),
@@ -1130,7 +1129,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       stay_from: Type.Optional(
         Type.String({
           description:
-            "Instead of a move, alone: the captain keeps this task where its run waits, by the card or d: id its wake names. The app records it in the feed, and later line waits leave the task off the move card until it closes; a move the captain asks for still goes.",
+            "Instead of a move, alone: the captain keeps this task where its run waits, by the card or d: id its wake names; a move the captain asks for still goes.",
         }),
       ),
     }),
