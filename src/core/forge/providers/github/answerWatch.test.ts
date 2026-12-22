@@ -4,13 +4,13 @@ import { join } from "node:path";
 import { fencedSpans } from "@shared/outsideData";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import type { CoreServices } from "../../../coreServices";
+import { automationHandlers } from "../../../dispatcher/automationHandlers";
 import {
   githubIntegration,
   IntegrationSettingsStore,
   IntegrationsService,
 } from "../../../integrations";
-import type { CoreServices } from "../../../coreServices";
-import { automationHandlers } from "../../../dispatcher/automationHandlers";
 import { GithubGatewayService } from "../../../orchestrator/githubGateway";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";

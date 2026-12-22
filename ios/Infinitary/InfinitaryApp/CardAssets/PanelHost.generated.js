@@ -159768,6 +159768,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wait 15 minutes`;
   }
+  function settingsAutomationWatchPreviewEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تحتوي إجابتها على أسطر الآن.`;
+      case "de":
+        return `Die Antwort hat gerade keine Zeilen.`;
+      case "es":
+        return `Su respuesta no tiene líneas ahora.`;
+      case "fr":
+        return `Sa réponse n’a aucune ligne pour l’instant.`;
+      case "ja":
+        return `現在、応答に行はありません。`;
+      case "ko":
+        return `지금은 응답에 줄이 없습니다.`;
+      case "pl":
+        return `Odpowiedź nie ma teraz żadnych wierszy.`;
+      case "pt-BR":
+        return `A resposta não tem linhas agora.`;
+      case "ru":
+        return `Сейчас в ответе нет строк.`;
+      case "vi":
+        return `Câu trả lời hiện không có dòng nào.`;
+      case "zh-Hans":
+        return `当前回答没有任何行。`;
+      case "zh-Hant":
+        return `目前回答沒有任何行。`;
+      case "en-XA":
+        return `[Îţš áñšŵéŕ ĥáš ñö ļîñéš ñöŵ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its answer has no lines now.‬`;
+    }
+    return `Its answer has no lines now.`;
+  }
+  function settingsAutomationWatchPreviewLines(input2) {
+    const shown = input2.shown;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسطر إجابتها الآن: ${shown} من ${total}`;
+      case "de":
+        return `Zeilen der Antwort jetzt: ${shown} von ${total}`;
+      case "es":
+        return `Líneas de su respuesta ahora: ${shown} de ${total}`;
+      case "fr":
+        return `Lignes de sa réponse maintenant : ${shown} sur ${total}`;
+      case "ja":
+        return `現在の応答の行：${total} 行中 ${shown} 行`;
+      case "ko":
+        return `지금 응답의 줄: ${total}줄 중 ${shown}줄`;
+      case "pl":
+        return `Wiersze odpowiedzi teraz: ${shown} z ${total}`;
+      case "pt-BR":
+        return `Linhas da resposta agora: ${shown} de ${total}`;
+      case "ru":
+        return `Строки ответа сейчас: ${shown} из ${total}`;
+      case "vi":
+        return `Các dòng của câu trả lời hiện tại: ${shown} trên ${total}`;
+      case "zh-Hans":
+        return `当前回答的行：${total} 行中的 ${shown} 行`;
+      case "zh-Hant":
+        return `目前回答的行：${total} 行中的 ${shown} 行`;
+      case "en-XA":
+        return `[Ļîñéš öƒ îţš áñšŵéŕ ñöŵ: ${shown} öƒ ${total} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Lines of its answer now: ‬${shown}‮ of ‬${total}`;
+    }
+    return `Lines of its answer now: ${shown} of ${total}`;
+  }
+  function settingsAutomationWatchReadOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اقرأها مرة واحدة`;
+      case "de":
+        return `Einmal lesen`;
+      case "es":
+        return `Leer una vez`;
+      case "fr":
+        return `Lire une fois`;
+      case "ja":
+        return `一度読む`;
+      case "ko":
+        return `한 번 읽기`;
+      case "pl":
+        return `Odczytaj raz`;
+      case "pt-BR":
+        return `Ler uma vez`;
+      case "ru":
+        return `Прочитать один раз`;
+      case "vi":
+        return `Đọc một lần`;
+      case "zh-Hans":
+        return `读取一次`;
+      case "zh-Hant":
+        return `讀取一次`;
+      case "en-XA":
+        return `[Ŕéáð îţ öñçé ~~~~]`;
+      case "ar-XB":
+        return `‮Read it once‬`;
+    }
+    return `Read it once`;
+  }
   function settingsAutomationWatchTellAny() {
     switch (currentLanguage()) {
       case "ar":
@@ -294048,6 +294149,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationVersion,
     settingsAutomationWatchBurstEvery,
     settingsAutomationWatchBurstWait,
+    settingsAutomationWatchPreviewEmpty,
+    settingsAutomationWatchPreviewLines,
+    settingsAutomationWatchReadOnce,
     settingsAutomationWatchTellAny,
     settingsAutomationWatchTellNew,
     settingsAutomationWed,
@@ -301424,6 +301528,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationVersion": ["version"],
     "settingsAutomationWatchBurstEvery": [],
     "settingsAutomationWatchBurstWait": [],
+    "settingsAutomationWatchPreviewEmpty": [],
+    "settingsAutomationWatchPreviewLines": ["shown", "total"],
+    "settingsAutomationWatchReadOnce": [],
     "settingsAutomationWatchTellAny": [],
     "settingsAutomationWatchTellNew": [],
     "settingsAutomationWed": [],
