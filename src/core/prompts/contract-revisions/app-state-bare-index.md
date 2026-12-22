@@ -15,5 +15,5 @@ The marked list from `node scripts/served-sentences.ts --base main`:
 
 1. tool app_state
    - Before: App actions: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake.
-   - After: Bare: each area's action names; area or action answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake.
-   - Mark: kept. Every word of the old sentence stays; "App actions." becomes a sentence of its own, and the new words say that a bare read answers names only and an area or action answers the full lines.
+   - After: Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake.
+   - Mark: kept. Every word of the old sentence stays; "App actions." becomes a sentence of its own, and the new words say that a bare read answers names only, an area the full lines and an action one action's schema, current value and who may act.
