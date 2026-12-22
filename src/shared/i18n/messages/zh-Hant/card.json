@@ -584,8 +584,22 @@
   "cardRevisionLinePreview": "預覽",
   "cardRevisionLineQuestion": "問題",
   "cardRevisionLineQuiet": "修改了{parts}；問題和選項沒有變化",
+  "cardRevisionLineSaved": "已修改：{title}",
   "cardRevisionLineText": "內文",
   "cardRevisionLineTitle": "標題",
+  "cardRevisionLinkBlankHeading": "變更",
+  "cardRevisionLinkButtons": "按鈕",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "other": "變更 {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "預覽已更新",
+  "cardRevisionLinkTitle": "標題",
+  "cardRevisionLinkWhole": "整張卡片",
   "cardRevisionLinksUnavailable": "無法使用變更連結",
   "cardRevisionMore": "還有 {count} 個",
   "cardRevisionShowFewer": "顯示較少",

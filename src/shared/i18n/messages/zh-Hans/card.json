@@ -584,8 +584,22 @@
   "cardRevisionLinePreview": "预览",
   "cardRevisionLineQuestion": "问题",
   "cardRevisionLineQuiet": "修改了{parts}；问题和选项没有变化",
+  "cardRevisionLineSaved": "已修改：{title}",
   "cardRevisionLineText": "正文",
   "cardRevisionLineTitle": "标题",
+  "cardRevisionLinkBlankHeading": "改动",
+  "cardRevisionLinkButtons": "按钮",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "other": "改动 {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "预览已更新",
+  "cardRevisionLinkTitle": "标题",
+  "cardRevisionLinkWhole": "整张卡片",
   "cardRevisionLinksUnavailable": "改动链接不可用",
   "cardRevisionMore": "还有 {count} 个",
   "cardRevisionShowFewer": "收起",

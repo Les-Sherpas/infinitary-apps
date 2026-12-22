@@ -83,6 +83,7 @@ import {
   FSEVENTSD_RESOURCE_READING,
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
+  REVISION_LINK_SAID,
   SENT_FILES,
   SENT_PICTURES,
   THREAD_LINE_SAID,
@@ -831,6 +832,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         sentFiles: listsChange(hello.changes, SENT_FILES),
         // A view that words no thread line's fact, the phone included, reads it in this home's language.
         lineSaid: listsChange(hello.changes, THREAD_LINE_SAID),
+        // An older desktop reads a change link strictly, so it reads its English label alone.
+        revisionSaid: listsChange(hello.changes, REVISION_LINK_SAID),
         planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
         fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
         fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),

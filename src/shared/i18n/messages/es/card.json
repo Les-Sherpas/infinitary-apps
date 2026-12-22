@@ -652,8 +652,26 @@
   "cardRevisionLinePreview": "la vista previa",
   "cardRevisionLineQuestion": "la pregunta",
   "cardRevisionLineQuiet": "Cambios en {parts}; la pregunta y sus opciones no cambiaron",
+  "cardRevisionLineSaved": "revisada: {title}",
   "cardRevisionLineText": "el texto",
   "cardRevisionLineTitle": "el título",
+  "cardRevisionLinkBlankHeading": "Cambio",
+  "cardRevisionLinkButtons": "Botones",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "one": "Cambio {number}",
+    "many": "Cambio {number}",
+    "other": "Cambio {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "one": "{name} {number}",
+    "many": "{name} {number}",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "Vista previa actualizada",
+  "cardRevisionLinkTitle": "Título",
+  "cardRevisionLinkWhole": "Toda la tarjeta",
   "cardRevisionLinksUnavailable": "Enlaces de cambios no disponibles",
   "cardRevisionMore": "{count} más",
   "cardRevisionShowFewer": "Mostrar menos",

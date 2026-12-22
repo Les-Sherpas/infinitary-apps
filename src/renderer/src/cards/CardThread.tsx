@@ -19,6 +19,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { wordedLine } from "@shared/i18n/said";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
+import { hostLineShown } from "@shared/threadLines";
 import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import {
   type CSSProperties,
@@ -1293,10 +1294,12 @@ function WorkingRow({ entrance, doing }: { entrance: boolean; doing?: string | u
  * A line's words as the thread shows them: a captain's line that sent
  * pictures or files shows their own words, its pictures and files drawn
  * apart, never the line naming them or a file's preview; a line saved
- * beside its fact reads in the window's language.
+ * beside its fact reads in the window's language, and so does a revision's
+ * line saved before lines kept one (`hostLineShown`).
  */
 function shownText(message: CardMessage): string {
   if (message.who === "captain" && message.words !== undefined) return message.words;
+  if (message.who === "host" && !message.said) return hostLineShown(message.text);
   return wordedLine(message);
 }
 

@@ -686,8 +686,28 @@
   "cardRevisionLinePreview": "предпросмотр",
   "cardRevisionLineQuestion": "вопрос",
   "cardRevisionLineQuiet": "Изменено: {parts}; вопрос и варианты ответа не изменились",
+  "cardRevisionLineSaved": "изменено: {title}",
   "cardRevisionLineText": "текст",
   "cardRevisionLineTitle": "заголовок",
+  "cardRevisionLinkBlankHeading": "Изменение",
+  "cardRevisionLinkButtons": "Кнопки",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "one": "Изменение {number}",
+    "few": "Изменение {number}",
+    "many": "Изменение {number}",
+    "other": "Изменение {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "one": "{name} {number}",
+    "few": "{name} {number}",
+    "many": "{name} {number}",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "Предпросмотр обновлён",
+  "cardRevisionLinkTitle": "Заголовок",
+  "cardRevisionLinkWhole": "Вся карточка",
   "cardRevisionLinksUnavailable": "Ссылки на изменения недоступны",
   "cardRevisionMore": "ещё {count}",
   "cardRevisionShowFewer": "Показать меньше",
