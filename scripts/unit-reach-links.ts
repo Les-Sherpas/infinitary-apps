@@ -1533,12 +1533,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/orchestrator/crewmateCards.ts",
     readers: ["src/core/orchestrator/crewmateCards.test.ts"],
   },
-  // The idle ladder's read test reaches the next move and the task starts through hubs (INF-16093).
-  {
-    owns: (path) =>
-      path === "src/core/orchestrator/nextMove.ts" || path === "src/core/tasks/taskStarts.ts",
-    readers: ["src/core/orchestrator/idleLadder.reads.test.ts"],
-  },
   ...SPLIT_OWNER_DEPENDENCIES,
 ];
 

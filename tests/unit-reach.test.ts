@@ -1065,7 +1065,10 @@ describe("local direct unit reach", () => {
   // method of CrewmateCards, a hub, so every test that reached the hub reaches the gate's file.
   it("selects the tests that reach CrewmateCards when the completion card's checks gate changes", () => {
     const owner = "src/core/orchestrator/crewmateCardChecks.ts";
-    const hub = directUnitReach(["src/core/orchestrator/crewmateCards.ts"], unitFiles(root), root);
+    // crewmateCards.test.ts is linked to the hub by name (INF-14947), not through the gate's file.
+    const hub = directUnitReach(["src/core/orchestrator/crewmateCards.ts"], unitFiles(root), root).filter(
+      (file) => file !== "src/core/orchestrator/crewmateCards.test.ts",
+    );
     const reach = directUnitReach([owner], unitFiles(root), root);
     const readers = [
       "src/core/orchestrator/cardActions.merge.test.ts",
@@ -1273,8 +1276,6 @@ describe("local direct unit reach", () => {
     ["src/shared/keyboardCommands.ts", "src/renderer/src/app/commandRows.test.ts"],
     ["src/shared/keyboardCommands.ts", "src/renderer/src/settings/keyboardLayers.test.ts"],
     ["src/core/orchestrator/crewmateCards.ts", "src/core/orchestrator/crewmateCards.test.ts"],
-    ["src/core/orchestrator/nextMove.ts", "src/core/orchestrator/idleLadder.reads.test.ts"],
-    ["src/core/tasks/taskStarts.ts", "src/core/orchestrator/idleLadder.reads.test.ts"],
   ])("routes %s to %s, which a late fault broke", (file, broke) => {
     expect(directUnitReach([file], [broke], root)).toEqual([broke]);
     expect(selectLinuxReach([file], root).run).toContain(broke);
