@@ -18,10 +18,9 @@ import {
   standingApprovals,
 } from "./mergeAuthorization";
 import { approvalOwner } from "./mergeIssuerWords";
-import { readsBuilder } from "./reviewCopy";
 import type { OpenMergeAction, SettleServiceHost } from "./settleHost";
 import { unlandedWorkText } from "./settleWords";
-import { mergesInOwnBatch } from "./workShape";
+import { hasMerge, mergesInOwnBatch } from "./workShape";
 
 type RefusalHost = Pick<
   SettleServiceHost,
@@ -98,15 +97,18 @@ function inOwnBatch(host: RefusalHost, taskId: string): boolean {
   return mergesInOwnBatch(record, record?.repoId ? host.repos.get(record.repoId) : undefined);
 }
 
-/** A discard that would destroy unlanded work, as a structured refusal (WI-12). */
+/**
+ * A discard that would destroy unlanded work, as a structured refusal (WI-12).
+ * Only work that has a merge (`hasMerge`) is offered one instead, so an
+ * answer holding commits of its own is offered no merge it cannot make (#1600).
+ */
 export function unlandedWorkRefusal(
-  host: RefusalHost,
+  host: RefusalHost & Pick<SettleServiceHost, "deliverableOf">,
   record: TaskRecord,
   work: { dirty: boolean; unlandedCommits: number },
 ): SettleRefusal {
   const task = { id: record.id, key: record.key || record.id, title: record.title };
-  // A review's copy is read, never delivered: there is nothing of it to merge.
-  const keepMode = readsBuilder(record)
+  const keepMode = !hasMerge(record, host.deliverableOf(record))
     ? undefined
     : opensPullRequest(host.taskDelivery(record.id))
       ? "merge-pr"
