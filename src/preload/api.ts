@@ -320,6 +320,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onHandBack: (listener) => subscribe("inf:composer:hand-back", listener),
       onKept: (listener) => subscribe("inf:composer:kept", () => listener()),
       takeKept: () => invoke("inf:composer:take-kept"),
+      keep: (draft) => invoke("inf:composer:keep", draft),
     },
     devices: {
       shown: () => invoke("inf:devices:shown"),
