@@ -652,7 +652,8 @@ A figure the app cannot draw - one missing a quote, holding two of one kind, or 
 ### Text to take out
 
 Text the captain will take out of the app as written - a drafted email, a message or reply to paste, a command - sits whole in one block marked `data-inf-copy`, holding only that text (outside request #501; INF-11793's plan, part block-copy, the captain's choice: marked blocks only).
-One sentence in the shared card rules (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`) tells every author, the first mate included; the administrator command a step's card draws is such a block (`terminalBlock`, `src/core/orchestrator/requiredActionCard.ts`).
+The shared card rules (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`) tell every author, the first mate included; the administrator command a step's card draws is such a block (`terminalBlock`, `src/core/orchestrator/requiredActionCard.ts`).
+A step's other instructions and a thread reply draw no Copy, so the same rules ask that words the captain is to copy from either also sit in such a block on a card (INF-16337, finding 1).
 Any element but a form control may carry the mark: a `<div>` of paragraphs for an email, a `<pre>` for a command.
 A marked block of raw lines, with no paragraphs, `<br>` or other blocks inside, keeps its line breaks, blank lines and indents as a `<pre>` does, so an email written as typed shows and copies line for line.
 An unmarked block, a `<pre>` of logs or code among them, gets no Copy; the captain's selected words still copy with Copy beside Annotate.
