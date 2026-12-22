@@ -293,7 +293,7 @@ Electron's default autoplay policy let every frame start all three as it loaded.
 A card's scripts try each sound as it arrives, in the card's frame and in a `srcdoc` frame they make, and every one is held; a press on the card's own button then starts a context (`tests/e2e/card-containment.spec.ts`, `tests/e2e/scenarios/cardSound.ts`, with the attempts in `tests/e2e/frameSound.ts`).
 `tests/e2e/installed-panel-containment.spec.ts` asks the same of an added panel's module as it loads and of that module run again in a `srcdoc` frame, reading the outcome from the panel's own store slice before anything reads its frame, since Playwright reads a frame with a user gesture.
 The card journey also reads the app's own page after a reload, with no press from the test: it has had its press, holds none now, and its context runs.
-The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload each of the panel's own sound attempts runs.
+The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload, and again after the app restarts on the same home, each of the panel's own sound attempts runs.
 `src/core/personal/personalExtensions.presses.test.ts` starts the panels' service again over the same record, which still serves the press, and removes the panel, after which a new panel under its name is not pressed.
 
 ## Cards shared as links
@@ -456,7 +456,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   - WebRTC sends no UDP from a desktop frame (`disable_non_proxied_udp` on every web contents), and no card's or panel's script holds an `RTCPeerConnection` on the desktop or the phones, since every script a frame runs opens with the guard (e2e-tested on the desktop, the iPhone and Android, and property-tested over card markup; "WebRTC", above).
 - [x] Sound before a press
   - A card's or panel's script, and a frame it makes, starts no Web Audio, media element or speech before a press inside that frame, while the app's own page still starts its sound unpressed (e2e-tested for a card and an added panel; "Sound", above).
-  - A panel the captain pressed in once starts its sound on its later pages, and a press its own script claims while focus is elsewhere is not kept (e2e-tested for an added panel; the restart and the removal unit-tested).
+  - A panel the captain pressed in once starts its sound on its later pages, and a press its own script claims while focus is elsewhere is not kept (e2e-tested for an added panel, across a reload and a restart; the removal unit-tested).
 - [x] postMessage spoofing
   - Messages from other windows/frames are ignored (source identity check).
   - Malformed payloads are dropped by schema validation.

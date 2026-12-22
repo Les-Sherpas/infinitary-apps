@@ -7,7 +7,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { FRAME_SOUND_ATTEMPT, FRAME_SOUND_KINDS } from "./frameSound";
 import { frameGesturesDecided, frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-import { CARD_FETCH_PROBE_PATH } from "./mockProvider";
+import { CARD_FETCH_PROBE_PATH, type MockProviderServer, startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
@@ -35,6 +35,7 @@ import { focusOn, pressKey } from "./windowKeys";
  */
 
 let launched: LaunchedApp;
+let mock: MockProviderServer;
 let stun: StunStandIn;
 
 async function say(page: Page, words: string): Promise<void> {
@@ -330,11 +331,14 @@ test.describe
   .serial("a panel someone else made cannot leave its frame", () => {
     test.beforeAll(async () => {
       stun = await startStunStandIn();
-      launched = await launchApp({ scenarios: [installPanel], withMockProvider: true });
+      // The stand-in outlives a launch, so the press test can restart the app on the same home.
+      mock = await startMockProvider({ scenarios: [installPanel] });
+      launched = await launchApp({ reuseMockProvider: mock });
     });
 
     test.afterAll(async () => {
       await launched.close();
+      await mock.close();
       await stun.close();
     });
 
@@ -461,18 +465,26 @@ test.describe
           key: "sound",
         }),
       );
-      await page.reload();
       // Only the panel's own page is handed sound: a frame its script makes
       // has an origin of its own, which the handed-down policy does not name.
-      await expect
-        .poll(() => soundOf(page), { timeout: 30_000 })
-        .toEqual(
-          expect.objectContaining({
-            "direct audio": "running",
-            "direct media": "played",
-            "direct speech": expect.not.stringMatching(/^refused$/),
-          }),
-        );
+      const ownSound = expect.objectContaining({
+        "direct audio": "running",
+        "direct media": "played",
+        "direct speech": expect.not.stringMatching(/^refused$/),
+      });
+      await page.reload();
+      await expect.poll(() => soundOf(page), { timeout: 30_000 }).toEqual(ownSound);
+      await page.evaluate(() =>
+        window.infinitary.plugins.db.request({
+          op: "delete",
+          extensionId: "mallory",
+          key: "sound",
+        }),
+      );
+      await launched.close();
+      launched = await launchApp({ userDataDir: launched.userDataDir, reuseMockProvider: mock });
+      await expect.poll(() => soundOf(launched.page), { timeout: 30_000 }).toEqual(ownSound);
+      expect(await malloryPressed(launched.page)).toBe(true);
     });
 
     test("a panel that runs away is torn down to a line with a Retry, and costs its sibling nothing", async () => {
