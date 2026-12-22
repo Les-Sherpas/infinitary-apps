@@ -243,7 +243,7 @@ export const secretQuestionSchema = z.strictObject({
     z.strictObject({ kind: z.literal("rule"), rule: z.string() }),
     z.strictObject({ kind: z.literal("device"), device: z.string() }),
     z.strictObject({ kind: z.literal("history") }),
-    // Asks you again on a secret set to Always allowed; only a window that sent `always-off` is asked it.
+    // The question belongs to the key row, in either direction.
     z.strictObject({ kind: z.literal("always"), ref: secretRefSchema }),
   ]),
   title: z.string(),
@@ -290,6 +290,7 @@ export const secretsViewSchema = z.strictObject({
   /** The question waiting on its row in Settings; absent from an older home. */
   question: secretQuestionSchema.nullable().optional(),
   signedRemovalsHere: z.boolean().optional(),
+  signedSettingsHere: z.boolean().optional(),
   /**
    * Filled by a window's own program, never the home: while the home cannot
    * confirm the person, this window's computer can confirm the setting up of
@@ -694,6 +695,7 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
    * home allows none. `pass` is the Only this time the person pressed: the
    * home allows only while it is still one of the card's offers, so a row
    * that joined after the drawing pressed makes the press allow nothing.
+   * `always` and `short` require an enrolled computer and their own signed decision lines.
    * `allows: "task"` is a press of Allow for this task (or Allow for each
    * task), whose signature ends `decision:allow-task` and whose `pass` is
    * that answer's; sent only to a home whose approvals list
@@ -712,10 +714,13 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
       .max(SECRET_CARD_ROWS),
     refused: z.array(z.string()).max(SECRET_CARD_ROWS),
     signature: z.string().min(1).max(512),
-    allows: z.literal("task").optional(),
+    allows: z.enum(["task", "always", "short"]).optional(),
   }),
 ]);
-export const secretDecisionSchema = z.strictObject({ state: secretStateSchema });
+export const secretDecisionSchema = z.strictObject({
+  state: secretStateSchema,
+  notKept: z.enum(["changed", "locked", "unavailable", "late", "unconfirmed"]).optional(),
+});
 export type SecretsView = z.infer<typeof secretsViewSchema>;
 export type SecretEntryInput = z.infer<typeof secretEntryInputSchema>;
 export type SecretAction = z.infer<typeof secretActionSchema>;
@@ -1216,7 +1221,7 @@ export function secretsRestartWords(there: string | null): string {
  * ran out before the run started (`late`), or the write failed with its
  * outcome unknown (`unconfirmed`).
  */
-export type SecretDecisionNotKept = "changed" | "locked" | "unavailable" | "late" | "unconfirmed";
+export type SecretDecisionNotKept = NonNullable<SecretDecision["notKept"]>;
 
 const NOT_KEPT_WORDS: Record<SecretDecisionNotKept, () => string> = {
   changed: () => m.secretsApprovalNotKept(),

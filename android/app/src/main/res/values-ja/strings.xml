@@ -5462,6 +5462,7 @@
     <string name="secretsWindowAdded">%1$s がシークレットに %2$s を追加しました。</string>
     <string name="secretsWindowApprover">%1$s が、%2$s でシークレットの使用を承認できるよう確認しました。</string>
     <string name="secretsWindowCancelled">%1$s が %2$s の保留中のリクエストを取り消しました。</string>
+    <string name="secretsWindowDecision">%1$s で確認済み：%2$s</string>
     <string name="secretsWindowEnded">%1$s が %2$s へのアクセスを終了しました。</string>
     <string name="secretsWindowForgot">%1$s がシークレットの %2$s を削除しました。</string>
     <string name="secretsWindowHistory">%1$s がシークレットの使用履歴を削除しました。</string>

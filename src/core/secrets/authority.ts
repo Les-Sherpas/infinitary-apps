@@ -62,6 +62,8 @@ export type Authority = {
   /** This enforcing home. A remote decision names it, so it cannot be replayed at another. */
   home: string;
   revision: number;
+  /** The paired computer that signed this revision, absent for a local change. */
+  confirmedOn?: string;
   rules: Rule[];
   devices: ApprovalDevice[];
   /**
@@ -204,8 +206,41 @@ export class ProtectedAuthority {
       !isSubsequence(allowed, nextAllowed)
     )
       return undefined;
-    const { authority, digest } = this.proposal(structuredClone(next));
-    const request = `authority:${randomUUID()}`;
+    return this.signedChange(next, paired, expires, now, "authority");
+  }
+
+  /** Derive the change here: no supplied rule or device can ride along with an addition. */
+  allowKeys(refs: readonly string[], paired: string) {
+    const { rules, devices, alwaysAllowed = [] } = this.current;
+    const next = this.proposal({
+      rules: rules.filter((rule) => rule.effect !== "ask" || !refs.includes(rule.secret)),
+      devices,
+      alwaysAllowed: [...new Set([...alwaysAllowed, ...refs])],
+    }).authority;
+    return { ...structuredClone(next), confirmedOn: paired };
+  }
+
+  addition(ref: string, paired: string, expires: number, now: () => number) {
+    if (
+      !paired ||
+      this.current.alwaysAllowed?.includes(ref) ||
+      !this.current.devices.some((device) => device.paired === paired)
+    )
+      return undefined;
+    return this.signedChange(this.allowKeys([ref], paired), paired, expires, now, "always-on");
+  }
+
+  private signedChange(
+    next: AuthorityChange,
+    paired: string,
+    expires: number,
+    now: () => number,
+    purpose: "authority" | "always-on",
+  ) {
+    const current = this.current;
+    const authority = { ...this.proposal(structuredClone(next)).authority, confirmedOn: paired };
+    const digest = sha256(canonical(authority));
+    const request = `${purpose}:${randomUUID()}`;
     const remote = new RemoteApprovals(now);
     const challenge = remote.challenge(request, digest, expires);
     if (!challenge) return undefined;
@@ -213,7 +248,7 @@ export class ProtectedAuthority {
       authority,
       challenge: { ...challenge, request, home: current.home, digest },
       consume: (proof: RemoteDecision | undefined) => {
-        if (this.current !== current) return false;
+        if (this.current !== current || sha256(canonical(authority)) !== digest) return false;
         const devices = this.current.devices.filter((device) => device.paired === paired);
         return !!remote.consume(proof, { home: current.home, request, digest, devices });
       },
@@ -378,6 +413,8 @@ function validAuthority(authority: Authority): boolean {
     authority.home.length > 0 &&
     Number.isInteger(authority.revision) &&
     authority.revision >= 0 &&
+    (authority.confirmedOn === undefined ||
+      (typeof authority.confirmedOn === "string" && authority.confirmedOn.length > 0)) &&
     Array.isArray(authority.rules) &&
     authority.rules.every((rule) => {
       const fresh = typeof rule.id === "string" && rule.id.length > 0 && !ids.has(rule.id);

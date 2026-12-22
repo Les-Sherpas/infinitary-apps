@@ -17,9 +17,9 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "65d799da637712b9"
+    "8d60a801a9ee8e4c"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "5a6f3b0d1431ae7a"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -179,8 +179,7 @@ Was ihn empfängt, kann ihn behalten oder weitergeben, also wähle das nur für 
 Öffne die Zeile des Geheimnisses in Einstellungen → **Geheimnisse** und drück **Fragt dich**, um auf **Immer erlaubt** umzuschalten; dein Computer bittet dich um eine Bestätigung.
 Die Zeile zeigt dann „Immer erlaubt“ vor der letzten Nutzung.
 Drück **Immer erlaubt**, um zurückzuschalten: Die Zeile fragt „Vor jeder Nutzung fragen?“, dann bittet dich dein Computer um eine Bestätigung.
-Einschalten kannst du es nur in Infinitary auf dem Computer, auf dem dein erster Offizier lebt.
-Auf einem Computer, der dich nicht bestätigen kann, kann ein Mac oder Windows-PC, der Geheimnisse freigibt, es zurückschalten, so wie er eine Entscheidung **entfernen** kann.
+Auf einem verknüpften Mac oder Windows-PC, der Geheimnisse freigibt, kannst du die Einstellung auch ein- und ausschalten, eine gespeicherte Entscheidung entfernen oder Freigaben stoppen.
 
 Eine Nutzung mit mehreren Geheimnissen läuft nur dann ohne Karte, wenn jedes davon auf Immer erlaubt steht.
 Immer erlaubt ist dein Ja dazu, dass die Crew das Geheimnis nutzt und dafür Geld ausgibt; alles andere, was der Lauf tut, etwa senden, veröffentlichen oder deployen, fragt weiter.
@@ -200,7 +199,7 @@ Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nic
 
 Von da an bietet die Karte einer Anfrage auf dem Telefon **Nur dieses Mal** und **Nicht jetzt** an, und **Für diese Aufgabe erlauben**, wenn die Karte es anbietet.
 Jedes Erlauben fragt nach Face ID, Touch ID oder dem Code des Telefons.
-Eine Entscheidung, die einen Lauf immer oder für 10 Minuten erlaubt, triffst du nur auf deinem Computer.
+Auf einem solchen Mac oder Windows-PC kannst du die Nutzung immer oder für 10 Minuten erlauben und dort bestätigen, selbst wenn der Computer deines ersten Offiziers keinen Bildschirm hat.
 Ein Mac, der deinen ersten Offizier von woanders aus steuert, kann Nutzungen ebenfalls freigeben, auf dieselbe Weise eingerichtet in seiner Zeile.
 Ein Windows-PC kann das ebenfalls, mit Windows Hello für jedes Erlauben.
 Ist Windows Hello auf diesem PC nicht eingerichtet, sagt seine Zeile, dass du es dort zuerst einrichten sollst; dein Windows-Passwort gibt nie an seiner Stelle frei.

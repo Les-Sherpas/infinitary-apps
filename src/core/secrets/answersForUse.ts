@@ -28,7 +28,12 @@ export function answersForUse(context: {
   say: (message: string) => void;
   reoffer: (message: string | undefined) => Promise<void>;
   /** `always` false while the administrator's policy turns Always allowed off. */
-  offers: { where: SecretAllowsWhere; short: boolean; forTask: boolean; always: boolean };
+  offers: {
+    where: SecretAllowsWhere | "computer";
+    short: boolean;
+    forTask: boolean;
+    always: boolean;
+  };
 }): { label: string; run: () => Promise<void>; kind: SecretUseAnswer }[] {
   const { owner, request, refs, ask } = context;
   const digest = context.pending.digest;
@@ -115,7 +120,7 @@ export function answersForUse(context: {
   const { where, short, forTask, always: offersAlways } = context.offers;
   const allow = (label: string, run: () => Promise<void>, kind: SecretUseAnswer) =>
     [{ label, run, kind }] as const;
-  const lasting = where === "here";
+  const lasting = where === "here" || where === "computer";
   // The footer draws the default last, so this reads Not now, the lasting
   // allow, Allow for this task, then Only this time (INF-7339's plan).
   return [
@@ -128,16 +133,14 @@ export function answersForUse(context: {
         : offersAlways
           ? allow(SECRETS_WORDS.always, always, "allow-always")
           : []),
-    // An approving device signs Allow for this task too, so it stays wherever
-    // Only this time does: on a computer that cannot confirm the person it is
-    // the one lasting allow (INF-10968's plan, part 3).
+    // Phones can sign a task yes even when no computer can sign a lasting decision.
     ...(where !== "nowhere" && forTask
       ? allow(SECRETS_WORDS.task, () => confirm("task"), "allow-task")
       : []),
   ];
 }
 
-const NOT_KEPT: Record<
+export const NOT_KEPT: Record<
   Exclude<Awaited<ReturnType<ProtectedSecrets["saveAuthority"]>>, "stored">,
   SecretDecisionNotKept
 > = { invalid: "changed", locked: "locked", unavailable: "unavailable", refused: "late" };

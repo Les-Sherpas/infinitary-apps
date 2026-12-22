@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { hostEnv } from "@core/hostEnv";
 import { approvalCode, ROWS_DECISION_TASK } from "@core/secrets/approvals";
 import { SecretBrings } from "@core/secrets/bring";
-import { SECRET_APPROVER_FROM_CONTROLLER, SIGNED_SECRET_REMOVALS } from "@core/secrets/fromAWindow";
+import {
+  SECRET_APPROVER_FROM_CONTROLLER,
+  SIGNED_SECRET_REMOVALS,
+  SIGNED_SECRET_SETTINGS,
+} from "@core/secrets/fromAWindow";
 import { httpSecretBroker } from "@core/secrets/httpBroker";
 import { ProtectedSecrets } from "@core/secrets/protected";
 import { SecretsSettings } from "@core/secrets/settings";
@@ -60,7 +64,8 @@ type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 /** The paired Mac's id on the home: what the connection names for its requests. */
 const PAIRED = "studio-mac";
 
-function world() {
+function world(signedSettings = false) {
+  const feed: unknown[] = [];
   const cards: Raised[] = [];
   const sent: string[] = [];
   let homeConfirms = 0;
@@ -88,6 +93,9 @@ function world() {
     keyBrings: (nonce) => brings.keyBrings(nonce),
     // The paired Mac's window controls the home; the phone does not.
     controller: (device) => device === PAIRED,
+    approvingComputer: (device) => signedSettings && device === PAIRED,
+    approvingMac: (device) => signedSettings && device === PAIRED,
+    changedElsewhere: (change) => feed.push(change),
     homeName: () => "MacBook Pro",
   });
   const brings: SecretBrings = new SecretBrings({
@@ -131,12 +139,17 @@ function world() {
         const [input] = args as [never];
         if (channel === "inf:secrets:approvals")
           return settings.approvals((input as { device: string }).device);
+        if (channel === "inf:secrets:view") return settings.view();
+        if (channel === "inf:secrets:action") return settings.action(input);
         if (channel === "inf:secrets:enroll") return settings.enroll(input);
         if (channel === "inf:secrets:decide") return settings.decideRemotely(input);
         if (channel === "inf:secrets:bring") return brings.bringInto(input);
         throw new Error(`Not a Secrets request: ${channel}`);
       },
-      { view: PAIRED },
+      {
+        view: PAIRED,
+        changes: signedSettings ? [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS] : [],
+      },
     );
   const macCustody = disposableCustody();
   let touchId = true;
@@ -214,6 +227,7 @@ function world() {
   };
   return {
     settings,
+    feed,
     cards,
     sent,
     invoke,
@@ -289,7 +303,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect((await w.settings.view()).devices).toMatchObject([{ label: "Studio Mac" }]);
 
     const receipt = await w.ask();
-    // Set up, its window offers Allow once and Don't allow, as a phone does; a lasting allowance stays the home's.
+    // Without signed settings in the link, a lasting allowance stays on the home.
     await mac.refresh();
     const [useShown] = mac.shown([w.cards.at(-1)]) as [Raised];
     expect(useShown.actions.map((action) => action.label)).toEqual([
@@ -316,9 +330,10 @@ describe("a Mac that approves Secrets uses for another computer", () => {
       refusal: SECRET_MAC_WORDS.notConfirmed,
     });
     expect(await w.state(next.request)).toBe("waiting");
-    // A lasting allowance is the home's to give; a refusal needs no key and goes there as pressed.
+    // A stale lasting press against an older home must not ask for a signature.
     const always = w.pass(SECRETS_WORDS.short);
     expect(await mac.act(always.card, always.action)).toEqual({
+      reason: "older",
       refusal: SECRET_MAC_WORDS.saveOnHome("MacBook Pro"),
     });
     const deny = w.pass(SECRETS_WORDS.deny);
@@ -417,7 +432,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
   // secret uses asked for the Windows password seven times in a row): a Mac
   // window offers Allow for this task beside Only this time for a task's ask
   // no saved rule covers, and signs it once; the home then runs the task's
-  // later runs of that script with no card. Always allow stays the home's.
+  // later runs of that script with no card. This link lacks signed settings.
   it("allows a task's series of seven runs of one script with one press and one confirmation", async () => {
     const w = world();
     await w.settings.put(INPUT);
@@ -437,6 +452,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(shown.body).toContain(SECRET_MAC_WORDS.saveOnHomeTask("MacBook Pro"));
     const always = w.pass(SECRETS_WORDS.always, card);
     expect(await mac.act(always.card, always.action)).toEqual({
+      reason: "older",
       refusal: SECRET_MAC_WORDS.saveOnHomeTask("MacBook Pro"),
     });
     const homeConfirms = w.homeConfirms();
@@ -483,6 +499,7 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     expect(shown.body).toContain(SECRET_MAC_WORDS.saveOnHome("MacBook Pro"));
     const allow = w.pass(SECRETS_WORDS.task, card);
     expect(await mac.act(allow.card, allow.action)).toEqual({
+      reason: "older",
       refusal: SECRET_MAC_WORDS.saveOnHome("MacBook Pro"),
     });
     expect(w.macConfirms()).toBe(0);
@@ -700,6 +717,53 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
     return { approver, custody };
   };
 
+  // Headless control: the enrolled computer signs the choice, even when the home could confirm.
+  for (const system of ["macOS", "Windows"])
+    for (const available of [false, true]) {
+      it(`${system} signs a short read, a program setting and the key switch with home confirmation ${available ? "available" : "unavailable"}`, async () => {
+        const w = world(true);
+        const hello = windowsHello();
+        const approving = system === "Windows" ? pcApprover(w, hello.api).approver : w.approver();
+        await w.settings.put(INPUT);
+        await (await setUp(w, approving, system === "Windows" ? PC : "Studio Mac")).confirm();
+        w.homeCanConfirm(available);
+        const count = w.homeConfirms();
+        await approving.refresh();
+        await w.ask();
+        const press = async (label: string) => {
+          const { card, action } = w.pass(label);
+          expect(
+            (approving.shown([w.cards.at(-1)]) as Raised[])[0]?.actions.map((item) => item.label),
+          ).toContain(label);
+          expect(await approving.act(card, action)).toEqual({});
+        };
+        await press(SECRETS_WORDS.short);
+        expect((await w.settings.view()).reads).toHaveLength(1);
+        const runs = await taskRuns(w);
+        expect((await runs.run(1)).state).toBe("waiting");
+        await press(SECRETS_WORDS.always);
+        expect((await w.settings.view()).alwaysAllowed).toEqual([INPUT.ref]);
+        for (const kind of ["always-off", "always-on"] as const) {
+          const view = await asAView(() => w.settings.action({ kind, ref: INPUT.ref }), {
+            view: PAIRED,
+            changes: [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS],
+          });
+          if (!view.question) throw new Error(`No ${kind} question`);
+          const next = await approving.answerRemoval({
+            kind: "answer",
+            pass: view.question.confirm.pass,
+          });
+          expect(next?.alwaysAllowed).toEqual(kind === "always-on" ? [INPUT.ref] : []);
+        }
+        expect(w.homeConfirms()).toBe(count);
+        expect(w.feed).toEqual(
+          Array.from({ length: 4 }, () =>
+            expect.objectContaining({ kind: "decision", window: PAIRED }),
+          ),
+        );
+      });
+    }
+
   it("is set up once on the home with its Windows Hello key, and allows one use only after Windows Hello", async () => {
     const w = world();
     const hello = windowsHello();
@@ -747,10 +811,11 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
     });
     expect(hello.state.signs).toBe(1);
     expect(await w.state(next.request)).toBe("waiting");
-    // A lasting allowance stays the home's, and asks Windows Hello for nothing.
+    // Without signed settings, a lasting press must not ask Windows Hello.
     const presses = hello.state.presses;
     const always = w.pass(SECRETS_WORDS.short);
     expect(await pc.act(always.card, always.action)).toEqual({
+      reason: "older",
       refusal: SECRET_PC_WORDS.saveOnHome("MacBook Pro"),
     });
     expect(hello.state.presses).toBe(presses);
@@ -811,6 +876,7 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
     expect(shown.body).toContain(SECRET_PC_WORDS.saveOnHomeTask("MacBook Pro"));
     const always = w.pass(SECRETS_WORDS.always, card);
     expect(await pc.act(always.card, always.action)).toEqual({
+      reason: "older",
       refusal: SECRET_PC_WORDS.saveOnHomeTask("MacBook Pro"),
     });
     // Windows Hello declined: nothing is signed and the run still waits.

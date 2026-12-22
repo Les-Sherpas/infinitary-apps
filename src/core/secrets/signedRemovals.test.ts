@@ -191,3 +191,58 @@ it("hands off a new removal when the Mac's previous question expired unread", as
   expect((await fromMac(() => settings.view())).question).toEqual(delivered);
   expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
 });
+
+// Headless control: a signed change to a key or decision authorizes one exact revision once.
+it("binds additions and removals to the current key, proposed revision, nonce and deadline", async () => {
+  for (const operation of ["add", "remove"]) {
+    for (const variation of [
+      "exact",
+      "unsigned",
+      "other revision",
+      "other nonce",
+      "old generation",
+      "expired",
+      "superseded",
+    ]) {
+      const f = await setup();
+      const add = () =>
+        f.backend.proposeAuthorityAddition(
+          f.rule.secret,
+          f.device.paired ?? "",
+          f.now() + 300_000,
+          () => true,
+        );
+      const change = operation === "add" ? add() : f.removeRule();
+      if (!change) throw new Error("No challenge for the enrolled window");
+      const other = operation === "add" ? f.removeRule() : add();
+      if (!other) throw new Error("No second challenge");
+      const challenge = { ...change.challenge };
+      if (variation === "other revision") challenge.digest = other.challenge.digest;
+      if (variation === "other nonce") challenge.nonce = other.challenge.nonce;
+      if (variation === "expired") f.advance(300_000);
+      if (variation === "superseded") await f.localSave([f.rule], [f.device]);
+      const before = f.backend.authority();
+      const proof =
+        variation === "unsigned"
+          ? undefined
+          : f.signed(
+              challenge,
+              variation === "old generation" ? f.device.generation - 1 : f.device.generation,
+            );
+      const label = `${operation}: ${variation}`;
+      expect(await change.save(proof), label).toBe(variation === "exact");
+      expect(await change.save(proof), label).toBe(false);
+      expect(f.backend.authority(), label).toEqual(
+        variation !== "exact"
+          ? before
+          : {
+              ...before,
+              revision: (before?.revision ?? 0) + 1,
+              confirmedOn: f.device.paired,
+              rules: [],
+              ...(operation === "add" ? { alwaysAllowed: [f.rule.secret] } : {}),
+            },
+      );
+    }
+  }
+});

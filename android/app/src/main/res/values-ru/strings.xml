@@ -6086,6 +6086,7 @@
     <string name="secretsWindowAdded">Компьютер %1$s добавил %2$s в Секреты.</string>
     <string name="secretsWindowApprover">Компьютер %1$s подтвердил, что %2$s одобряет использование Секретов.</string>
     <string name="secretsWindowCancelled">Компьютер %1$s отменил ожидающий запрос для %2$s.</string>
+    <string name="secretsWindowDecision">Подтверждено на компьютере %1$s: %2$s</string>
     <string name="secretsWindowEnded">Компьютер %1$s закрыл доступ к %2$s.</string>
     <string name="secretsWindowForgot">Компьютер %1$s удалил %2$s из Секретов.</string>
     <string name="secretsWindowHistory">Компьютер %1$s удалил историю использования Секретов.</string>

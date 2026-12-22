@@ -5048,6 +5048,7 @@ object PhoneMessages {
     fun `secretsWindowAdded`(`computer`: String, `secret`: String): String = PhoneWords.format("secretsWindowAdded", listOf(`computer`, `secret`))
     fun `secretsWindowApprover`(`computer`: String, `device`: String): String = PhoneWords.format("secretsWindowApprover", listOf(`computer`, `device`))
     fun `secretsWindowCancelled`(`computer`: String, `secret`: String): String = PhoneWords.format("secretsWindowCancelled", listOf(`computer`, `secret`))
+    fun `secretsWindowDecision`(`computer`: String, `decision`: String): String = PhoneWords.format("secretsWindowDecision", listOf(`computer`, `decision`))
     fun `secretsWindowEnded`(`computer`: String, `secret`: String): String = PhoneWords.format("secretsWindowEnded", listOf(`computer`, `secret`))
     fun `secretsWindowForgot`(`computer`: String, `secret`: String): String = PhoneWords.format("secretsWindowForgot", listOf(`computer`, `secret`))
     fun `secretsWindowHistory`(`computer`: String): String = PhoneWords.format("secretsWindowHistory", listOf(`computer`))

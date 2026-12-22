@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "%1$@에서 비밀 정보에 %2$@을(를) 추가했습니다.";
 "secretsWindowApprover" = "%1$@에서 %2$@이(가) 비밀 정보 사용을 승인하도록 확인했습니다.";
 "secretsWindowCancelled" = "%1$@에서 %2$@에 대한 대기 중인 요청을 취소했습니다.";
+"secretsWindowDecision" = "%1$@에서 확인함: %2$@";
 "secretsWindowEnded" = "%1$@에서 %2$@에 대한 접근을 끝냈습니다.";
 "secretsWindowForgot" = "%1$@에서 비밀 정보의 %2$@을(를) 지웠습니다.";
 "secretsWindowHistory" = "%1$@에서 비밀 정보 사용 기록을 삭제했습니다.";

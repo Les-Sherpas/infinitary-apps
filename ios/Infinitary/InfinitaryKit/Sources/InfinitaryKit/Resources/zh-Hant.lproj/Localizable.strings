@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "%1$@ 在機密中新增了 %2$@。";
 "secretsWindowApprover" = "%1$@ 確認了 %2$@ 可以核准機密的使用。";
 "secretsWindowCancelled" = "%1$@ 取消了對 %2$@ 的待處理請求。";
+"secretsWindowDecision" = "已在 %1$@ 上確認：%2$@";
 "secretsWindowEnded" = "%1$@ 結束了對 %2$@ 的存取。";
 "secretsWindowForgot" = "%1$@ 在機密中忘記了 %2$@。";
 "secretsWindowHistory" = "%1$@ 刪除了機密的使用歷史紀錄。";

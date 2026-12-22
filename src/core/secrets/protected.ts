@@ -70,6 +70,7 @@ import {
   validInjection,
 } from "./requests";
 import { SecretCopies } from "./secretCopies";
+import { checkSignedUses } from "./signedUses";
 import { type TaskUse, type TaskUseSecret, TaskUses } from "./taskUses";
 import {
   type PreparedSecret,
@@ -865,23 +866,29 @@ export class ProtectedSecrets implements SecretsBackend {
     const epoch = this.readEpoch;
     let device: string | undefined;
     const broker = this.brokered.get(request);
-    const shortRead =
+    const localRead =
       broker?.description.shortReadEligible === true &&
       ready.local.consume(proof, `short-read:${request}`, this.shortReadDigest(digest));
     const script = this.described.get(request);
-    const eligible = !shortRead && script?.forTask !== undefined;
+    const eligible = !localRead && script?.forTask !== undefined;
     const localTask = eligible
       ? ready.local.consume(proof, `task-use:${request}`, this.taskUseDigest(request, digest))
       : false;
-    const local = shortRead || localTask || ready.local.consume(proof, `use:${request}`, digest);
+    const local = localRead || localTask || ready.local.consume(proof, `use:${request}`, digest);
     // A device's signed task yes is the same grant as this computer's own
     // (INF-10968's plan, part 3): only for a use the owner marked eligible.
     let forTask = localTask;
+    const remoteRead = broker?.description.shortReadEligible
+      ? ready.remote.spendKind(proof, request, digest, "short")
+      : undefined;
+    const shortRead = localRead || remoteRead !== undefined;
     if (!local) {
       const authority = ready.authority.authority;
       const deviceTask = eligible ? ready.remote.spendTask(proof, request, digest) : undefined;
       forTask = deviceTask !== undefined;
       device =
+        remoteRead ??
+        ready.remote.spendKind(proof, request, digest, "always") ??
         deviceTask ??
         ready.remote.spend(proof, request, digest) ??
         ready.remote.consume(proof, {
@@ -905,6 +912,13 @@ export class ProtectedSecrets implements SecretsBackend {
     if (shortRead && broker) {
       if (epoch !== this.readEpoch || this.now() >= expires) return false;
       broker.permission = this.readAccess.grant({
+        ...(remoteRead
+          ? {
+              confirmedOn:
+                ready.authority.authority.devices.find((one) => one.device === remoteRead)
+                  ?.paired ?? remoteRead,
+            }
+          : {}),
         key: broker.key,
         label: broker.description.facts.label,
         destination: broker.description.facts.destination,
@@ -1164,24 +1178,33 @@ export class ProtectedSecrets implements SecretsBackend {
    * kept challenges; a device removed or set up again since it read them
    * signs nothing that passes.
    */
-  confirmRemoteUses(
+  async confirmRemoteUses(
     decision: RowsDecision,
     uses: readonly { request: string; digest: string }[],
-  ): object[] | undefined {
+    computer?: string,
+  ) {
     const ready = this.ready;
-    if (!ready || uses.some(({ request }) => !this.described.has(request))) return undefined;
-    // A task yes spends nothing unless every use may be allowed for its task, as `confirmUses`.
-    if (
-      decision.kind === "task" &&
-      uses.some(({ request }) => this.described.get(request)?.forTask === undefined)
-    )
-      return undefined;
-    const authority = ready.authority.authority;
-    return ready.remote.consumeRows(decision, {
-      home: authority.home,
-      uses,
-      devices: authority.devices,
-    })?.proofs;
+    if (!ready) return undefined;
+    const keys = decision.kind === "always" ? await this.metadata() : [];
+    if (this.ready !== ready) return undefined;
+    const checked = checkSignedUses(this, ready.remote, decision, uses, keys, computer);
+    if (!checked) return undefined;
+    const { proofs, refs, authority } = checked;
+    if (decision.kind !== "always" || !computer) return { proofs };
+    // Bind the setting to the signed uses before starting any program. A concurrent
+    // authority write, including removing this device, invalidates the whole save.
+    const next = ready.authority.allowKeys(refs, computer);
+    const epoch = this.materialEpoch;
+    const save = () =>
+      this.writeAuthority(
+        next,
+        (current) =>
+          current === ready &&
+          this.standing() &&
+          this.authorizationCurrent(epoch, authority.revision) &&
+          ready.remote.launchedAlways(proofs),
+      );
+    return { proofs, save };
   }
 
   /** The nonce an enrolled device signs with its decision on this use. */
@@ -1219,6 +1242,24 @@ export class ProtectedSecrets implements SecretsBackend {
     reason: string,
   ): Promise<LocalProof | undefined> {
     return this.ready?.local.confirm("authority", digest, expires, reason);
+  }
+
+  proposeAuthorityAddition(ref: string, paired: string, expires: number, permitted: () => boolean) {
+    const addition = this.ready?.authority.addition(ref, paired, expires, this.now);
+    if (!addition) return undefined;
+    const epoch = this.materialEpoch;
+    return {
+      challenge: addition.challenge,
+      save: async (proof: RemoteDecision | undefined) =>
+        (await this.writeAuthority(
+          addition.authority,
+          () =>
+            permitted() &&
+            this.standing() &&
+            epoch === this.materialEpoch &&
+            addition.consume(proof),
+        )) === "stored",
+    };
   }
 
   proposeAuthorityRemoval(next: AuthorityChange, paired: string, expires: number) {

@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "%1$@ がシークレットに %2$@ を追加しました。";
 "secretsWindowApprover" = "%1$@ が、%2$@ でシークレットの使用を承認できるよう確認しました。";
 "secretsWindowCancelled" = "%1$@ が %2$@ の保留中のリクエストを取り消しました。";
+"secretsWindowDecision" = "%1$@ で確認済み：%2$@";
 "secretsWindowEnded" = "%1$@ が %2$@ へのアクセスを終了しました。";
 "secretsWindowForgot" = "%1$@ がシークレットの %2$@ を削除しました。";
 "secretsWindowHistory" = "%1$@ がシークレットの使用履歴を削除しました。";

@@ -17,9 +17,9 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "65d799da637712b9"
+    "8d60a801a9ee8e4c"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "5a6f3b0d1431ae7a"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -179,8 +179,7 @@ Lo que la recibe puede guardarla o enviarla, así que elige esto solo para una c
 Abre la fila del secreto en Configuración → **Secretos** y pulsa **Te pregunta** para cambiarlo a **Siempre permitida**; tu computadora te pide confirmar.
 Su fila muestra entonces «Siempre permitida» antes de su último uso.
 Pulsa **Siempre permitida** para volver atrás: la fila pregunta «¿Preguntar antes de usarlo?», y luego tu computadora te pide confirmar.
-Solo puedes activarlo en Infinitary en la computadora donde vive tu primer oficial.
-En una computadora que no puede confirmar que eres tú, un Mac o PC con Windows que aprueba usos de secretos puede volver atrás, igual que puede **Quitar** una decisión.
+En un Mac o PC con Windows vinculado que aprueba usos de secretos también puedes activar o desactivar esta opción, quitar una decisión guardada o detener las aprobaciones.
 
 Un uso con varios secretos se ejecuta sin tarjeta solo cuando todos están en Siempre permitida.
 Siempre permitida es tu sí a que la tripulación use el secreto y a lo que gaste; cualquier otra cosa que haga la ejecución, como enviar, desplegar o publicar, sigue preguntando.
@@ -200,7 +199,7 @@ Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu comput
 
 A partir de entonces, la tarjeta de una petición en el teléfono ofrece **Solo esta vez** y **Ahora no**, y **Permitir para esta tarea** cuando la tarjeta lo ofrece.
 Cada permiso pide Face ID, Touch ID o el código del teléfono.
-Una decisión que siempre permite una ejecución, o que la permite durante 10 minutos, solo se toma en tu computadora.
+Puedes permitir el uso siempre o durante 10 minutos y confirmar en el Mac o PC con Windows que aprueba los usos, aunque la computadora de tu primer oficial no tenga pantalla.
 Una Mac que controla a tu primer oficial desde otro lugar también puede aprobar usos, configurada de la misma forma desde su fila.
 También puede hacerlo una PC con Windows, con Windows Hello en cada permiso.
 Si Windows Hello no está configurado en esa PC, su fila indica que primero lo configures allí; tu contraseña de Windows nunca aprueba en su lugar.

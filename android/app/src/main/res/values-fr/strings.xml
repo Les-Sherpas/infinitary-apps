@@ -5878,6 +5878,7 @@
     <string name="secretsWindowAdded">%1$s a ajouté %2$s à Secrets.</string>
     <string name="secretsWindowApprover">%1$s a confirmé que %2$s approuve les utilisations de Secrets.</string>
     <string name="secretsWindowCancelled">%1$s a annulé la demande en attente pour %2$s.</string>
+    <string name="secretsWindowDecision">Confirmation sur %1$s : %2$s</string>
     <string name="secretsWindowEnded">%1$s a mis fin à l’accès à %2$s.</string>
     <string name="secretsWindowForgot">%1$s a oublié %2$s dans Secrets.</string>
     <string name="secretsWindowHistory">%1$s a supprimé l’historique d’utilisation de Secrets.</string>

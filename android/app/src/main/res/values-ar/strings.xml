@@ -6502,6 +6502,7 @@
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>
     <string name="secretsWindowApprover">أكّد %1$s أن %2$s يوافق على استخدامات الأسرار.</string>
     <string name="secretsWindowCancelled">ألغى %1$s الطلب المنتظر لـ %2$s.</string>
+    <string name="secretsWindowDecision">تأكيد على %1$s: %2$s</string>
     <string name="secretsWindowEnded">أنهى %1$s الوصول إلى %2$s.</string>
     <string name="secretsWindowForgot">نسي %1$s ‏%2$s في الأسرار.</string>
     <string name="secretsWindowHistory">حذف %1$s سجل استخدام الأسرار.</string>

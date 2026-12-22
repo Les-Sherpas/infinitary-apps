@@ -5462,6 +5462,7 @@
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>
     <string name="secretsWindowApprover">%1$s đã xác nhận %2$s được duyệt các lần dùng Bí mật.</string>
     <string name="secretsWindowCancelled">%1$s đã hủy yêu cầu đang chờ cho %2$s.</string>
+    <string name="secretsWindowDecision">Đã xác nhận trên %1$s: %2$s</string>
     <string name="secretsWindowEnded">%1$s đã kết thúc quyền truy cập vào %2$s.</string>
     <string name="secretsWindowForgot">%1$s đã xóa %2$s khỏi Bí mật.</string>
     <string name="secretsWindowHistory">%1$s đã xóa lịch sử dùng Bí mật.</string>

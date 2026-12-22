@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";
 "secretsWindowApprover" = "%1$@ a confirmé que %2$@ approuve les utilisations de Secrets.";
 "secretsWindowCancelled" = "%1$@ a annulé la demande en attente pour %2$@.";
+"secretsWindowDecision" = "Confirmation sur %1$@ : %2$@";
 "secretsWindowEnded" = "%1$@ a mis fin à l’accès à %2$@.";
 "secretsWindowForgot" = "%1$@ a oublié %2$@ dans Secrets.";
 "secretsWindowHistory" = "%1$@ a supprimé l’historique d’utilisation de Secrets.";

@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";
 "secretsWindowApprover" = "Komputer %1$@ potwierdził, że urządzenie %2$@ zatwierdza użycia sekretów.";
 "secretsWindowCancelled" = "Komputer %1$@ anulował oczekującą prośbę o sekret %2$@.";
+"secretsWindowDecision" = "Potwierdzono na komputerze %1$@: %2$@";
 "secretsWindowEnded" = "Komputer %1$@ zakończył dostęp do sekretu %2$@.";
 "secretsWindowForgot" = "Komputer %1$@ usunął sekret %2$@ z Sekretów.";
 "secretsWindowHistory" = "Komputer %1$@ usunął historię użyć sekretów.";

@@ -46,6 +46,10 @@ export function startHomeSecrets({
   /** The home's own policy turns Always allowed off (`SecretsSettingsOptions.alwaysOff`). */
   alwaysOff: () => boolean;
 }) {
+  const approvingComputer = (id: string) => {
+    const device = deviceById(id);
+    return !!device && isControllingComputer(device) && approvesSecretUses(device);
+  };
   const { secrets, secretBrings } = startSecrets({
     host: host.secrets,
     install: hostSecretsInstall(host.app),
@@ -60,14 +64,9 @@ export function startHomeSecrets({
     emit,
     homeName,
     computerName: (device) => deviceById(device)?.name,
+    approvingComputer,
     approvingMac: (id) =>
-      workDevices.viewSupports(id, SIGNED_SECRET_REMOVALS) &&
-      devices
-        .list()
-        .some(
-          (device) =>
-            device.id === id && (device.system === "macos" || device.system === "windows"),
-        ),
+      workDevices.viewSupports(id, SIGNED_SECRET_REMOVALS) && approvingComputer(id),
     approves: (id) => {
       const device = devices.list().find((listed) => listed.id === id);
       return !device || approvesSecretUses(device);

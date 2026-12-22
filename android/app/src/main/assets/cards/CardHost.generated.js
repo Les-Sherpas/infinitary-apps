@@ -148689,6 +148689,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} cancelled the waiting request for ${secret}.`;
   }
+  function secretsWindowDecision(input2) {
+    const computer = input2.computer;
+    const decision = input2.decision;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأكيد على ${computer}: ${decision}`;
+      case "de":
+        return `Auf ${computer} bestätigt: ${decision}`;
+      case "es":
+        return `Confirmado en ${computer}: ${decision}`;
+      case "fr":
+        return `Confirmation sur ${computer} : ${decision}`;
+      case "ja":
+        return `${computer} で確認済み：${decision}`;
+      case "ko":
+        return `${computer}에서 확인함: ${decision}`;
+      case "pl":
+        return `Potwierdzono na komputerze ${computer}: ${decision}`;
+      case "pt-BR":
+        return `Confirmado em ${computer}: ${decision}`;
+      case "ru":
+        return `Подтверждено на компьютере ${computer}: ${decision}`;
+      case "vi":
+        return `Đã xác nhận trên ${computer}: ${decision}`;
+      case "zh-Hans":
+        return `已在 ${computer} 上确认：${decision}`;
+      case "zh-Hant":
+        return `已在 ${computer} 上確認：${decision}`;
+      case "en-XA":
+        return `[Çöñƒîŕɱéð öñ ${computer}: ${decision} ~~~~~]`;
+      case "ar-XB":
+        return `‮Confirmed on ‬${computer}‮: ‬${decision}`;
+    }
+    return `Confirmed on ${computer}: ${decision}`;
+  }
   function secretsWindowEnded(input2) {
     const computer = input2.computer;
     const secret = input2.secret;
@@ -290836,6 +290871,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsWindowAdded,
     secretsWindowApprover,
     secretsWindowCancelled,
+    secretsWindowDecision,
     secretsWindowEnded,
     secretsWindowForgot,
     secretsWindowHistory,
@@ -298139,6 +298175,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsWindowAdded": ["computer", "secret"],
     "secretsWindowApprover": ["computer", "device"],
     "secretsWindowCancelled": ["computer", "secret"],
+    "secretsWindowDecision": ["computer", "decision"],
     "secretsWindowEnded": ["computer", "secret"],
     "secretsWindowForgot": ["computer", "secret"],
     "secretsWindowHistory": ["computer"],

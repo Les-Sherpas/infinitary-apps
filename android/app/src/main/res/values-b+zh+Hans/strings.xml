@@ -5462,6 +5462,7 @@
     <string name="secretsWindowAdded">%1$s 在机密中添加了 %2$s。</string>
     <string name="secretsWindowApprover">%1$s 确认了 %2$s 可以批准机密的使用。</string>
     <string name="secretsWindowCancelled">%1$s 取消了对 %2$s 的待处理请求。</string>
+    <string name="secretsWindowDecision">已在 %1$s 上确认：%2$s</string>
     <string name="secretsWindowEnded">%1$s 结束了对 %2$s 的访问。</string>
     <string name="secretsWindowForgot">%1$s 在机密中忘记了 %2$s。</string>
     <string name="secretsWindowHistory">%1$s 删除了机密的使用历史记录。</string>

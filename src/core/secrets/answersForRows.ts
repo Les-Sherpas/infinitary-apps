@@ -30,7 +30,7 @@ export function answersForRows(context: {
   now: () => number;
   say: (message: string) => void;
   settle: (message?: string) => Promise<void>;
-  offers: { where: SecretAllowsWhere; forTask: boolean; always: boolean };
+  offers: { where: SecretAllowsWhere | "computer"; forTask: boolean; always: boolean };
 }): {
   label: string;
   run: (proof?: unknown, answers?: RowAnswers) => Promise<void>;
@@ -154,7 +154,7 @@ export function answersForRows(context: {
     await context.settle();
   };
   const { where, forTask, always } = context.offers;
-  const lasting = where === "here";
+  const lasting = where === "here" || where === "computer";
   // The footer draws the default last, so this reads Not now, Always allow,
   // Allow for each task, then Only this time, as a one-use card does.
   return [

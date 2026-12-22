@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "%1$@ đã thêm %2$@ vào Bí mật.";
 "secretsWindowApprover" = "%1$@ đã xác nhận %2$@ được duyệt các lần dùng Bí mật.";
 "secretsWindowCancelled" = "%1$@ đã hủy yêu cầu đang chờ cho %2$@.";
+"secretsWindowDecision" = "Đã xác nhận trên %1$@: %2$@";
 "secretsWindowEnded" = "%1$@ đã kết thúc quyền truy cập vào %2$@.";
 "secretsWindowForgot" = "%1$@ đã xóa %2$@ khỏi Bí mật.";
 "secretsWindowHistory" = "%1$@ đã xóa lịch sử dùng Bí mật.";

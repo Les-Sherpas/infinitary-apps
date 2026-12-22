@@ -75,6 +75,7 @@ import {
   PAIRED_SECRET_COPY,
   type SecretChangeElsewhere,
   SIGNED_SECRET_REMOVALS,
+  SIGNED_SECRET_SETTINGS,
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
 import {
@@ -176,6 +177,8 @@ export type SecretsSettingsOptions = {
   /** This computer's name, which a refusal sent to another window names; absent, its role. */
   homeName?: () => string | undefined;
   approvingMac?: (paired: string) => boolean;
+  /** An enrolled computer may come online after the card was drawn. */
+  approvingComputer?: (paired: string) => boolean;
   /**
    * Whether a paired device is a computer that controls this first mate and
    * sets up approving devices for it (`SecretEnrollments`): never a phone or a
@@ -345,13 +348,9 @@ export class SecretsSettings {
       options: this.options,
       ready: () => this.ready(),
       offering: (group) => this.offering(group),
-      offers: (group, pass, task) => {
+      offers: (group, pass, kind) => {
         const offer = this.offers.get(pass);
-        return (
-          offer?.group === group &&
-          offer.place === "card" &&
-          offer.kind === (task ? "allow-task" : "allow-once")
-        );
+        return offer?.group === group && offer.place === "card" && offer.kind === `allow-${kind}`;
       },
       enrollments: this.enrollments,
       useCards: this.useCards,
@@ -643,7 +642,7 @@ export class SecretsSettings {
       ...(this.options.alwaysOff?.() ? { alwaysOff: true as const } : {}),
       history,
       historyBytes: await owner.protected.storageUse(),
-      reads: owner.protected.readPermissions(),
+      reads: owner.protected.readPermissions().map(({ confirmedOn: _computer, ...read }) => read),
       allowances: owner.protected.taskAllowances().map((kept) => ({
         id: kept.id,
         program: secretProgramName(kept.program.path),
@@ -818,11 +817,13 @@ export class SecretsSettings {
         if (written) {
           this.message = SECRETS_WORDS.saved;
           saved = { ref: written.ref, version: written.version };
-          // Set as it was added, under its own confirmation; only this computer's window offers it.
+          // Saving the value never grants access. A view signs a separate proposal after the write.
           if (
             input.alwaysAllowed &&
             !replacing &&
-            !elsewhere &&
+            (!elsewhere ||
+              (askingViewLists(SIGNED_SECRET_SETTINGS) &&
+                this.options.approvingMac?.(askingWindow()))) &&
             !(await this.alwaysOn(owner, written.ref))
           )
             this.message = m.settingsSecretsSavedStillAsks();
@@ -876,7 +877,9 @@ export class SecretsSettings {
       this.options.controller?.(remote) === true;
     if (
       remote &&
-      ((ONLY_IN_ITS_OWN_WINDOW.has(action.kind) && !setUp) ||
+      ((action.kind === "always-on" &&
+        (!askingViewLists(SIGNED_SECRET_SETTINGS) || !this.options.approvingMac?.(remote))) ||
+        (ONLY_IN_ITS_OWN_WINDOW.has(action.kind) && !setUp) ||
         (removal && !askingViewLists(SIGNED_SECRET_REMOVALS)))
     ) {
       this.message = this.onlyThere();
@@ -1145,6 +1148,11 @@ export class SecretsSettings {
     const entries = await owner.protected.metadata();
     if (!entries.some((entry) => entry.ref === ref && entry.discoverable)) return false;
     const name = nameOf(identitiesOf(entries), ref);
+    const remote = askingView();
+    if (remote) {
+      this.authorityChanges.offerAlwaysOn(owner, ref, name, remote);
+      return false;
+    }
     const stored = await this.authorityChanges.alwaysOn(owner, ref, name);
     this.message = stored
       ? m.settingsSecretsAlwaysOnSaved({ name })
@@ -1293,7 +1301,14 @@ export class SecretsSettings {
     const group = cardGroupOf(card);
     if (rows.length === 0) return;
     const saved = await savedIdentities(owner);
-    const where = await secretAllowsWhere(owner.protected);
+    const available = await secretAllowsWhere(owner.protected);
+    const where =
+      available === "elsewhere" &&
+      owner.protected
+        .approvers()
+        .some(({ paired }) => paired && this.options.approvingComputer?.(paired))
+        ? ("computer" as const)
+        : available;
     const noPassword = where === "nowhere" && (await owner.protected.lacksPassword());
     const say = (message: string) => {
       this.message = message;

@@ -4040,6 +4040,7 @@
   {"said":{"m":"secretsWindowAdded","a":{"computer":"‹computer›","secret":"‹secret›"}},"words":"‹computer› added ‹secret› to Secrets."},
   {"said":{"m":"secretsWindowApprover","a":{"computer":"‹computer›","device":"‹device›"}},"words":"‹computer› confirmed that ‹device› approves Secrets uses."},
   {"said":{"m":"secretsWindowCancelled","a":{"computer":"‹computer›","secret":"‹secret›"}},"words":"‹computer› cancelled the waiting request for ‹secret›."},
+  {"said":{"m":"secretsWindowDecision","a":{"computer":"‹computer›","decision":"‹decision›"}},"words":"Confirmed on ‹computer›: ‹decision›"},
   {"said":{"m":"secretsWindowEnded","a":{"computer":"‹computer›","secret":"‹secret›"}},"words":"‹computer› ended access to ‹secret›."},
   {"said":{"m":"secretsWindowForgot","a":{"computer":"‹computer›","secret":"‹secret›"}},"words":"‹computer› forgot ‹secret› in Secrets."},
   {"said":{"m":"secretsWindowHistory","a":{"computer":"‹computer›"}},"words":"‹computer› deleted the Secrets use history."},

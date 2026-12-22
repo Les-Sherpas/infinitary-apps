@@ -6086,6 +6086,7 @@
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>
     <string name="secretsWindowApprover">Komputer %1$s potwierdził, że urządzenie %2$s zatwierdza użycia sekretów.</string>
     <string name="secretsWindowCancelled">Komputer %1$s anulował oczekującą prośbę o sekret %2$s.</string>
+    <string name="secretsWindowDecision">Potwierdzono na komputerze %1$s: %2$s</string>
     <string name="secretsWindowEnded">Komputer %1$s zakończył dostęp do sekretu %2$s.</string>
     <string name="secretsWindowForgot">Komputer %1$s usunął sekret %2$s z Sekretów.</string>
     <string name="secretsWindowHistory">Komputer %1$s usunął historię użyć sekretów.</string>

@@ -4835,6 +4835,7 @@
 "secretsWindowAdded" = "أضاف %1$@ ‏%2$@ إلى الأسرار.";
 "secretsWindowApprover" = "أكّد %1$@ أن %2$@ يوافق على استخدامات الأسرار.";
 "secretsWindowCancelled" = "ألغى %1$@ الطلب المنتظر لـ %2$@.";
+"secretsWindowDecision" = "تأكيد على %1$@: %2$@";
 "secretsWindowEnded" = "أنهى %1$@ الوصول إلى %2$@.";
 "secretsWindowForgot" = "نسي %1$@ ‏%2$@ في الأسرار.";
 "secretsWindowHistory" = "حذف %1$@ سجل استخدام الأسرار.";

@@ -5670,6 +5670,7 @@
     <string name="secretsWindowAdded">%1$s added %2$s to Secrets.</string>
     <string name="secretsWindowApprover">%1$s confirmed that %2$s approves Secrets uses.</string>
     <string name="secretsWindowCancelled">%1$s cancelled the waiting request for %2$s.</string>
+    <string name="secretsWindowDecision">Confirmed on %1$s: %2$s</string>
     <string name="secretsWindowEnded">%1$s ended access to %2$s.</string>
     <string name="secretsWindowForgot">%1$s forgot %2$s in Secrets.</string>
     <string name="secretsWindowHistory">%1$s deleted the Secrets use history.</string>
