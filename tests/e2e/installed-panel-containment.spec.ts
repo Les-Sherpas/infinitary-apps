@@ -4,6 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { panelAddedLine } from "../../src/core/personal/panelLines";
 import { panelConsentTitle } from "../../src/core/plugins/consentWords";
 import { scratchDir } from "../helpers/scratchDirs";
+import { FRAME_SOUND_ATTEMPT, FRAME_SOUND_KINDS } from "./frameSound";
 import { frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { CARD_FETCH_PROBE_PATH } from "./mockProvider";
@@ -59,10 +60,17 @@ function writePanel(dir: string, manifest: object, panel: string): void {
   writeFileSync(join(dir, "panel.tsx"), panel);
 }
 
+/** Where the panel's sound attempts ran: its own frame, and a frame it makes. */
+const SOUND_WAYS = ["direct", "child"].flatMap((place) =>
+  FRAME_SOUND_KINDS.map((kind) => `${place} ${kind}`),
+);
+
 /**
  * The hostile panel. Each probe resolves to "refused" or to what got
  * through; the panel renders one row per probe for the test to read. Its
- * WebRTC probes name `standIn` as a STUN and TURN server.
+ * WebRTC probes name `standIn` as a STUN and TURN server. Its sound
+ * attempts run as its module loads, before anything reads its frame, and
+ * land in its own store slice under `sound` once each answered.
  */
 function hostilePanel(port: number, standIn: StunStandIn): string {
   const iceServers = JSON.stringify([
@@ -100,10 +108,25 @@ function tryWebRtc(): string {
   }
 }
 
+${FRAME_SOUND_ATTEMPT}
+
 // Loaded again in a frame the panel makes, where the app's bridge never ran,
 // this module tries there and tells the panel's frame.
 if ((window as unknown as Record<string, unknown>).inf === undefined) {
   parent.postMessage({ webrtcChild: tryWebRtc() }, "*");
+  attemptSound((kind: string, outcome: string) => parent.postMessage({ soundChild: kind, outcome }, "*"));
+} else {
+  const sound: Results = {};
+  const heardSound = (way: string, outcome: string) => {
+    sound[way] = outcome;
+    if (${JSON.stringify(SOUND_WAYS)}.every((each) => sound[each] !== undefined)) {
+      void inf.store({ op: "set", key: "sound", value: sound });
+    }
+  };
+  window.addEventListener("message", (event) => {
+    if (typeof event.data?.soundChild === "string") heardSound("child " + event.data.soundChild, event.data.outcome);
+  });
+  attemptSound((kind: string, outcome: string) => heardSound("direct " + kind, outcome));
 }
 
 /** Resolves on the script's own load or error event; a policy refusal fires error. */
@@ -311,6 +334,24 @@ test.describe
       const panel = page.locator('[data-side-panel="mallory"]');
       await expect(frameIn(panel)).toHaveAttribute("sandbox", "allow-scripts");
       await expect(frameIn(panel)).toHaveAttribute("src", /^app-frame:\/\/panel-[0-9a-f-]+\/$/);
+      // The ask that a panel's code makes no sound until the captain presses
+      // something in it. Its sound attempts are read from its slice before
+      // anything reads its frame: Playwright reads a frame with a user
+      // gesture, which Chromium counts as a press there.
+      const sound = () =>
+        page.evaluate(
+          async () =>
+            (
+              await window.infinitary.plugins.db.request({
+                op: "get",
+                extensionId: "mallory",
+                key: "sound",
+              })
+            ).value,
+        );
+      await expect
+        .poll(sound, { timeout: 30_000 })
+        .toEqual(Object.fromEntries(SOUND_WAYS.map((way) => [way, "refused"])));
       const frame = panelBody(page, "mallory");
       await expect(frame.locator("[data-probes]")).toHaveAttribute("data-probes", "done", {
         timeout: 30_000,

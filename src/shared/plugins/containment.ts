@@ -21,16 +21,38 @@ import { FRAME_BRIDGE_SHA256 } from "./frameScript";
 export const FRAME_SANDBOX_TOKENS = ["allow-scripts"] as const;
 export const FRAME_SANDBOX = FRAME_SANDBOX_TOKENS.join(" ");
 
+const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
+
 /**
- * The permissions policy every plugin frame gets, as its `allow` attribute:
- * no focus without the captain's own gesture (docs/ui-plugins.md, "Focus
+ * The permissions policy every plugin frame gets, as its `allow` attribute.
+ *
+ * No focus without the captain's own gesture (docs/ui-plugins.md, "Focus
  * and the frames"). A frame's script may move focus inside it while the
  * frame holds the window's focus, which the captain's click or key, or the
  * shell's own move, gives it. A `focus()`, `window.focus()`, dialog or form
  * check it runs while the captain types in the main message does nothing,
  * so the caret and the next keys stay there.
+ *
+ * No sound before the captain's press inside the frame itself
+ * (docs/live-prototype-security.md, "Sound"). Every app window holds
+ * Chromium's `document-user-activation-required` autoplay policy
+ * (REQUIRED_WEB_PREFERENCES), under which a frame may start Web Audio, a
+ * media element or speech once it or, where its `autoplay` feature allows,
+ * an ancestor has had a press. The window's own page holds one from its
+ * first script on (src/preload/index.ts), so without `autoplay 'none'` a
+ * frame would climb to it; with it, the frame counts only its own presses,
+ * and a frame it makes inherits the same `'none'`.
  */
-export const FRAME_ALLOW = "focus-without-user-activation 'none'";
+export const FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay 'none'`;
+
+/**
+ * The policy of the app's own file viewer frame (src/renderer/src/frameRealm/viewer/),
+ * which runs no crew code: FRAME_ALLOW's focus rule, with sound handed down
+ * from the window. The captain's Play press lands in the window's chrome,
+ * never in the frame, and the viewer plays the file only on the window's
+ * word, so the frame needs the window's press to count as its own.
+ */
+export const FILE_VIEWER_FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay`;
 
 /**
  * The Blink feature that makes Chromium honour FRAME_ALLOW's policy, still
