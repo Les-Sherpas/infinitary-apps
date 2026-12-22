@@ -52,7 +52,7 @@ import {
 } from "./settleWords";
 import type { TaskClose, TaskClosing } from "./taskClose";
 import type { TaskDrop } from "./taskDrop";
-import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
+import { hasMerge, mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
 /**
  * The record's state in the words the tools and refusals use. A failed start
@@ -156,7 +156,7 @@ export class SettleService {
       if (signature !== JSON.stringify(this.host.tasks.policiesOf(record)))
         return "its policies changed; recheck the current requirements before trying again";
       if (this.locks.working(taskId)) return "its crewmate is still working";
-      if (this.host.deliverableOf(record) !== "change" || record.shape?.kind === "review")
+      if (!hasMerge(record, this.host.deliverableOf(record)))
         return `this work has no merge. ${fixedHoldWords("nothing-to-merge")}`;
       const destination = this.host.taskDelivery(taskId);
       if ((mode === "merge-pr") !== opensPullRequest(destination))
