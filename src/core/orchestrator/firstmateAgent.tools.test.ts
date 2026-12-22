@@ -666,14 +666,6 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       needsProject,
     );
 
-    // A move whose runs_on is refused changes nothing, the move included.
-    const before = tasks.get(id);
-    await expect(
-      text("update_task", { task: "SCR-1", project: "INF", runs_on: "mac-gone" }),
-    ).rejects.toThrow("No computer that runs work has that deviceId.");
-    expect(tasks.get(id)).toEqual(before);
-    expect(tasks.get(id)?.key).toBe("SCR-1");
-
     const moved = await text("update_task", {
       task: "SCR-1",
       project: "INF",
@@ -681,6 +673,22 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     });
     expect(moved).toMatch(/^Updated INF-1: moved to infinitary as INF-1, Runs on: /);
     expect(tasks.get(id)).toMatchObject({ key: "INF-1", shape: { runs_on_ask: "automatic" } });
+
+    // A move whose runs_on is refused where the task lands changes nothing,
+    // the move included: the refusal names the key the move gave it, so it
+    // was judged after the move, inside the same transaction.
+    const personal = repos.ensurePersonal(scratchDir("infinitary-personal-"));
+    const before = tasks.get(id);
+    expect(
+      await text("update_task", {
+        task: "INF-1",
+        project: tasks.projects.forRepo(personal.id)?.key,
+        runs_on: "automatic",
+      }),
+    ).toBe(
+      'PERS-1 "Write the release checklist" builds in your personal workspace, which stays on this computer.',
+    );
+    expect(tasks.get(id)).toEqual(before);
   });
 
   // INF-70: a part moved on its own stayed under its parent in the project it left.
