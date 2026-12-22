@@ -12,6 +12,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 
 | English | Spanish | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "3 superadas", "1 fallida" | The count leads and the state agrees with "comprobación", feminine, and the verb with the count: "2 omitidas", "1 no se inició", "5 necesitan una decisión"; a reading of one check names its state alone ("superada"). |
 | a panel by <name> | un panel de <nombre> | |
 | A phone (the item under Devices) | Un teléfono |  |
 | a stronger model | un modelo más potente | "Pasó a un modelo más potente". |
