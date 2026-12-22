@@ -3734,6 +3734,7 @@ public enum PhoneMessages {
     public static func `phoneCommonSettings`() -> String { PhoneWords.format("phoneCommonSettings", []) }
     public static func `phoneCommonTryAgain`() -> String { PhoneWords.format("phoneCommonTryAgain", []) }
     public static func `phoneComposerAddingPhotos`() -> String { PhoneWords.format("phoneComposerAddingPhotos", []) }
+    public static func `phoneComposerAskPlaceholder`() -> String { PhoneWords.format("phoneComposerAskPlaceholder", []) }
     public static func `phoneComposerConversationHint`() -> String { PhoneWords.format("phoneComposerConversationHint", []) }
     public static func `phoneComposerEditLast`() -> String { PhoneWords.format("phoneComposerEditLast", []) }
     public static func `phoneComposerPhotoFailed`() -> String { PhoneWords.format("phoneComposerPhotoFailed", []) }
@@ -13170,6 +13171,7 @@ extension PhoneWords {
         "phoneCommonSettings": [],
         "phoneCommonTryAgain": [],
         "phoneComposerAddingPhotos": [],
+        "phoneComposerAskPlaceholder": [],
         "phoneComposerConversationHint": [],
         "phoneComposerEditLast": [],
         "phoneComposerPhotoFailed": [],
