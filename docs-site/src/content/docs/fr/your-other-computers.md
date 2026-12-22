@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ Dans Réglages → **Général**, vous pouvez changer **Ouvrir à la connexion**
 Pour arrêter, ouvrez Réglages → **Appareils** sur cet ordinateur et appuyez sur **Quitter**.
 Pour couper un ordinateur de l’ordinateur où vit votre second, ouvrez son menu, les trois points sur sa ligne, et choisissez **Retirer**.
 Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien pour revenir.
+
+## Ouvrir votre second dans un navigateur {#open-your-first-mate-in-a-browser}
+
+Un navigateur que vous associez affiche la même fenêtre qu’Infinitary, avec vos cartes, vos tâches et votre conversation.
+Il pilote votre second comme le fait un autre ordinateur.
+
+1. Sur l’ordinateur où vit votre second, ouvrez Réglages → **Appareils**.
+2. Sous **Navigateurs**, appuyez sur **+ Un navigateur**.
+3. Sur cet ordinateur, appuyez sur **Ouvrir**, ou copiez le lien dans une version récente de Chrome, Edge, Firefox ou Safari qui s’y trouve.
+   Sur un autre appareil de votre réseau Tailscale, scannez le code ou ouvrez le deuxième lien.
+
+Chaque lien fonctionne une fois, pendant dix minutes.
+Le navigateur garde une clé qui ne le quitte jamais, il n’a donc plus besoin de lien.
+
+Pour l’ouvrir depuis un autre appareil, lancez l’app Tailscale sur l’ordinateur où vit votre second et activez MagicDNS et HTTPS dans les réglages DNS de Tailscale.
+Appuyez ensuite sur **Obtenir le certificat**.
+Le certificat de Tailscale inscrit le nom de cet ordinateur dans des journaux publics de certificats, que tout le monde peut lire.
+
+Un navigateur n’a ni dictée, ni raccourci qui affiche les cartes par-dessus les autres apps, ni mises à jour propres.
+Les cartes avec un script ou leur propre police, ainsi que les panneaux, ne s’affichent que dans Infinitary.
+
+Pour couper un navigateur, appuyez sur **Retirer** sur sa ligne ; tout onglet qu’il a ouvert s’arrête aussitôt.
 
 ## Garder plusieurs seconds {#keep-several-first-mates}
 

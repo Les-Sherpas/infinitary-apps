@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ Trong Cài đặt → **Chung**, bạn có thể đổi **Khởi chạy khi đă
 Để dừng, mở Cài đặt → **Thiết bị** trên máy tính đó và nhấn **Rời khỏi**.
 Để cắt một máy tính khỏi máy tính nơi thuyền phó của bạn sống, mở menu của nó, ba dấu chấm trên hàng của nó, và chọn **Gỡ bỏ**.
 Một máy tính chỉ dùng để điều khiển thuyền phó cần một liên kết mới để quay lại.
+
+## Mở thuyền phó trong trình duyệt {#open-your-first-mate-in-a-browser}
+
+Một trình duyệt bạn ghép nối hiển thị cùng cửa sổ như Infinitary, với các thẻ, tác vụ và cuộc trò chuyện của bạn.
+Nó điều khiển thuyền phó của bạn như một máy tính khác.
+
+1. Trên máy tính nơi thuyền phó của bạn sống, mở Cài đặt → **Thiết bị**.
+2. Trong **Trình duyệt**, nhấn **+ Một trình duyệt**.
+3. Trên máy tính đó, nhấn **Mở**, hoặc sao chép liên kết vào một bản Chrome, Edge, Firefox hoặc Safari mới ở đó.
+   Trên một thiết bị khác trong mạng Tailscale của bạn, quét mã hoặc mở liên kết thứ hai.
+
+Mỗi liên kết chỉ dùng được một lần, trong mười phút.
+Trình duyệt giữ một khóa không bao giờ rời khỏi nó, nên không cần liên kết nữa.
+
+Để mở nó từ một thiết bị khác, chạy ứng dụng Tailscale trên máy tính nơi thuyền phó của bạn sống và bật MagicDNS và HTTPS trong cài đặt DNS của Tailscale.
+Sau đó nhấn **Lấy chứng chỉ**.
+Chứng chỉ của Tailscale đưa tên máy tính đó vào nhật ký chứng chỉ công khai, mà ai cũng đọc được.
+
+Trình duyệt không có đọc chính tả, phím hiện thẻ phía trên ứng dụng khác hay bản cập nhật riêng.
+Các thẻ có tập lệnh hoặc phông chữ riêng, và các bảng, chỉ hiển thị trong Infinitary.
+
+Để cắt một trình duyệt, nhấn **Gỡ bỏ** trên hàng của nó; mọi thẻ mục nó đang mở dừng ngay lập tức.
 
 ## Giữ nhiều thuyền phó {#keep-several-first-mates}
 

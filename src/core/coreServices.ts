@@ -28,6 +28,7 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
 import type { Batches } from "./batches/batches";
+import type { HomeBrowserDoor } from "./browsers/homeBrowserDoor";
 import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";
 import type { CardLinkInput } from "./cardLinks/cardLinkInput";
@@ -311,6 +312,8 @@ export type CoreServices = {
    * (docs/devices.md, "Joining by a command"): for this Mac's own window.
    */
   inviteDevice: (request: DeviceInviteRequest) => Promise<DeviceInvite>;
+  /** The browsers the captain pairs, and what the browser door serves (docs/browser-door.md). */
+  pairedBrowsers: HomeBrowserDoor;
   /**
    * The app a command on another Mac gets from this one, or null when this
    * copy cannot send itself (docs/devices.md, "Getting Infinitary from this Mac").

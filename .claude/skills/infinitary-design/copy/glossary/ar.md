@@ -48,6 +48,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | borderless (a game's display mode) | بلا حدود | As games name it in their display settings. |
 | branch | فرع | "الفرع الرئيسي" for the main branch. |
 | bring up to date | تحديثه بآخر التغييرات | Said in place of rebase; neither rebase nor conflict is named as a term. |
+| browser (a web browser paired with the first mate) | متصفح | The button is + متصفح, like + حاسوب. |
 | builder (the crewmate whose change a review reads) | من بنى التغيير | The crewmate whose change a review reads; "مزوّد من بنى التغيير". |
 | Calendar, Drive, Docs, Sheets (Google's products) | التقويم، Drive، المستندات، جداول البيانات | Google's own Arabic names, short in a list; Gmail stays Gmail. |
 | call (a voice call with the first mate) | مكالمة | Feminine, plural "مكالمات"; kept apart from "استدعاء", one request an integration sends. |
@@ -57,6 +58,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | card | بطاقة | Feminine. |
 | Careful | متأنٍّ | Chosen over "حذر", which reads as wary rather than thorough. |
 | certificate | شهادة | "شهادة CA" for an organization certificate. |
+| certificate log (public, where certificates are recorded) | سجل الشهادات | "سجلات الشهادات العامة". |
 | Chat (card button) | محادثة | The button that sends a card's field as a reply without a choice; pages name it as the button shows. |
 | claim (recorded claim) | ادعاء | "ادعاء مسجّل". |
 | clipboard | الحافظة | Where Copy value puts a secret's value. |
@@ -181,6 +183,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Only this time (secrets approval button) | هذه المرة فقط | Gives the secret to one run. |
 | out of reach | خارج المتناول | Chosen over "غير متصل", which is the "offline" the vocabulary avoids. |
 | Overruled (the Wrapped number) | خالفت التوصية | |
+| pair / paired (a browser with the first mate) | إقران / مقترن | As paired devices are "الأجهزة المقترنة". |
 | panel | لوحة | Plural "لوحات"; "لوحة المفاتيح" stays the keyboard. |
 | part (of a task) | جزء | Plural "أجزاء"; the task that holds them is "المهمة الحاوية". |
 | passcode (iOS) | رمز الدخول | Apple's Arabic word. |
@@ -198,6 +201,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | PR #N | PR #N | Kept as is, in mono. |
 | preset (keyboard) | الإعداد المسبق | |
 | priority: urgent / high / normal / low (a task's) | عاجلة / عالية / عادية / منخفضة | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | النافذة الخاصة | "خارج النافذة الخاصة". |
 | project | مشروع | Plural "مشاريع". |
 | project files (a repository's `.infinitary` folder) | ملفات المشروع | The docs page and glossary entry for the folder. |
 | prompt (an automation's words) | الرسالة | What the first mate gets. |
@@ -260,6 +264,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | tablet | جهاز لوحي | Plural "أجهزة لوحية"; an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | وسم | GitHub's Arabic word for Git's tag; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | وسم | The word the catalog already uses ("الوسوم", "إضافة وسم"); masculine, plural "وسوم". A task carries one ("تحمله"), and tagging a task is "وضع وسم على مهمة". |
+| tailnet (a person's Tailscale network) | شبكة Tailscale الخاصة بك | Never "tailnet", as the Tailscale rows already say. |
 | take over (another computer's first mate) | التولّي | |
 | task | مهمة | Feminine, plural "مهام"; feed lines about a task agree in the feminine. |
 | task key (a project's task numbering, "INF") | رمز المهام | "رمزه" for a project's own; kept apart from "مفتاح", which unlocks something. |

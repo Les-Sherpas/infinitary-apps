@@ -1,0 +1,318 @@
+import type { BrowserInvite, BrowsersView, BrowserTailscale } from "@shared/browsers";
+import { formatDate } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
+import { TAILSCALE_CONSOLE_DNS_URL } from "@shared/tailscale";
+import { useEffect, useRef, useState } from "react";
+import { Button, focusWithRing } from "../design";
+import { useCopied } from "./DevicesLinks";
+import { linkTimeLeft } from "./devicesWords";
+import { PhoneCode } from "./PhoneCode";
+import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+
+/**
+ * Settings -> Devices' browsers (docs/browser-door.md): each browser paired
+ * at this home's browser door with Remove, and + A browser's one-use link on
+ * this computer and, at the computer's Tailscale name, with its code. A home
+ * without the browser door refuses the list, and then nothing is drawn.
+ */
+export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
+  const [view, setView] = useState<BrowsersView | null>(null);
+  const [invite, setInvite] = useState<BrowserInvite | null>(null);
+  const [expired, setExpired] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const panel = useRef<HTMLDivElement>(null);
+  const api = window.infinitary.devices.browsers;
+
+  useEffect(() => {
+    let live = true;
+    void api.list().then(
+      (read) => live && setView(read),
+      () => undefined,
+    );
+    const stop = api.onBrowsers((read) => setView(read));
+    return () => {
+      live = false;
+      stop();
+    };
+  }, [api]);
+
+  useEffect(() => {
+    if (!invite) return;
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, [invite]);
+
+  // A link is used once: a browser that paired while it was open ends it.
+  const pairedCount = view?.browsers.length ?? 0;
+  const pairedAtOpen = useRef(0);
+  useEffect(() => {
+    if (invite && pairedCount > pairedAtOpen.current) setInvite(null);
+  }, [invite, pairedCount]);
+
+  useEffect(() => {
+    if (invite && now >= invite.expiresAt) {
+      setInvite(null);
+      setExpired(true);
+    }
+  }, [invite, now]);
+
+  // A certificate that came after the link was made: the link at the Tailscale name replaces it.
+  const tailscaleReady = view?.tailscale.state === "ready";
+  const stale = invite !== null && !invite.tailscale && tailscaleReady;
+  useEffect(() => {
+    if (!stale || !invite) return;
+    void api.stop(invite.handle).catch(() => undefined);
+    void api.invite().then(setInvite, () => undefined);
+  }, [stale, invite, api]);
+
+  if (!view) return null;
+
+  const make = async () => {
+    setBusy(true);
+    setProblem(null);
+    setExpired(false);
+    try {
+      pairedAtOpen.current = view.browsers.length;
+      const made = await api.invite();
+      setNow(Date.now());
+      setInvite(made);
+      requestAnimationFrame(() => {
+        const first = panel.current?.querySelector<HTMLElement>("[data-browser-copy-line] button");
+        if (first) focusWithRing(first, { preventScroll: false });
+      });
+    } catch {
+      setProblem(m.devicesBrowserMakeFailed());
+    } finally {
+      setBusy(false);
+    }
+  };
+  const stop = () => {
+    if (invite) void api.stop(invite.handle).catch(() => undefined);
+    setInvite(null);
+  };
+  const remove = (id: string) => {
+    void api.remove(id).catch(() => setProblem(m.devicesBrowserRemoveFailed()));
+  };
+  const certificate = () => {
+    void api.tailscaleCertificate().then(setView, () => undefined);
+  };
+
+  return (
+    <div data-browsers="" style={{ marginBottom: SECTION_GAP }}>
+      <SectionLabel>{m.devicesBrowsersLabel()}</SectionLabel>
+      <div className="fm-devices-say">{m.devicesBrowsersSay()}</div>
+      {!view.allowed ? (
+        <div className="fm-devices-say" role="status" data-browsers-not-allowed="">
+          {m.devicesBrowserNotAllowed()}
+        </div>
+      ) : (
+        <>
+          {invite && (
+            <div
+              ref={panel}
+              className="fm-devices-panel"
+              data-panel-state="open"
+              data-browser-panel=""
+            >
+              <SectionLabel>{m.devicesBrowserPanelLabel()}</SectionLabel>
+              {/* localhost names the computer the browser runs on, so only the first mate's own computer offers it. */}
+              {!fromAView && (
+                <BrowserLink link={invite.here} say={m.devicesBrowserPanelHere()} open />
+              )}
+              {invite.tailscale ? (
+                <>
+                  <div className="fm-devices-panel-say">{m.devicesBrowserPanelTailscale()}</div>
+                  <PhoneCode link={invite.tailscale} label={m.devicesBrowserCodeLabel()} />
+                  <BrowserLink link={invite.tailscale} />
+                </>
+              ) : (
+                <TailscaleLine tailscale={view.tailscale} onCertificate={certificate} />
+              )}
+              <div className="fm-devices-panel-foot">
+                <span className="fm-devices-count">
+                  {m.settingsDevicesWorksOnce({ left: linkTimeLeft(invite.expiresAt, now) })}
+                </span>
+                <Button variant="ghost" size="sm" onClick={stop}>
+                  {m.settingsDevicesStopIt()}
+                </Button>
+              </div>
+            </div>
+          )}
+          {expired && (
+            <div className="fm-devices-panel" data-panel-state="expired" role="status">
+              <div style={{ flex: 1, color: "var(--fg-1)" }}>{m.devicesBrowserExpired()}</div>
+              <Button variant="secondary" size="sm" disabled={busy} onClick={() => void make()}>
+                {m.settingsDevicesMakeNewOne()}
+              </Button>
+            </div>
+          )}
+          <div className="fm-devices-box" data-browsers-list="">
+            {view.browsers.length === 0 && (
+              <div className="fm-devices-say" data-browsers-none="">
+                {m.devicesBrowsersNone()}
+              </div>
+            )}
+            {view.browsers.map((browser) => (
+              <div className="fm-devices-row" key={browser.id} data-browser-row={browser.id}>
+                <span className="fm-devices-dot" data-tone={browser.connected ? "ok" : undefined} />
+                <span className="fm-devices-text">
+                  <span className="fm-devices-name">{browser.name}</span>
+                  <span className="fm-devices-detail">
+                    {browser.connected
+                      ? m.devicesBrowserConnected()
+                      : m.devicesBrowserPaired({
+                          date: formatDate(browser.pairedAt, { dateStyle: "medium" }),
+                        })}
+                  </span>
+                </span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={m.devicesBrowserRemoveLabel({ browser: browser.name })}
+                  onClick={() => remove(browser.id)}
+                >
+                  {m.devicesBrowserRemove()}
+                </Button>
+              </div>
+            ))}
+            {!invite && view.tailscale.state !== "ready" && view.browsers.length > 0 && (
+              <TailscaleLine tailscale={view.tailscale} onCertificate={certificate} />
+            )}
+          </div>
+          <div className="fm-devices-foot">
+            <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
+            <button
+              type="button"
+              className="fm-connect-chip"
+              data-device-add="browser"
+              aria-expanded={invite !== null}
+              disabled={busy || invite !== null}
+              onClick={() => void make()}
+            >
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                <path
+                  d="M6 2v8M2 6h8"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>{m.devicesBrowserAdd()}</span>
+            </button>
+          </div>
+        </>
+      )}
+      {problem && <SettingError error={problem} surface="devices" />}
+    </div>
+  );
+}
+
+/** One link with its Copy, and Open for the one on this computer. */
+function BrowserLink({ link, say, open }: { link: string; say?: string; open?: boolean }) {
+  const [copied, copy] = useCopied();
+  return (
+    <>
+      {say && <div className="fm-devices-panel-say">{say}</div>}
+      <div className="fm-devices-panel-line" data-browser-copy-line="">
+        <code className="fm-devices-link" data-browser-link="">
+          {link}
+        </code>
+        <Button size="sm" onClick={() => void copy(link)}>
+          {copied === "copied" ? m.settingsDevicesCopied() : m.devicesBrowserCopy()}
+        </Button>
+        {open && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => void window.infinitary.app.openExternal(link)}
+          >
+            {m.devicesBrowserOpen()}
+          </Button>
+        )}
+      </div>
+      {copied === "failed" && <SettingError error={m.settingsDevicesCopyLinkFailed()} />}
+    </>
+  );
+}
+
+/**
+ * Where a browser on another device stands with the Tailscale app here:
+ * what to turn on, the public-logs notice before the first certificate, or
+ * the certificate being fetched or refused.
+ */
+function TailscaleLine({
+  tailscale,
+  onCertificate,
+}: {
+  tailscale: BrowserTailscale;
+  onCertificate: () => void;
+}) {
+  switch (tailscale.state) {
+    case "ready":
+      return null;
+    case "none":
+      return (
+        <div className="fm-devices-panel-say" data-browser-tailscale="none">
+          {m.devicesBrowserTailscaleNone()}
+        </div>
+      );
+    case "no-certificates":
+      return (
+        <div data-browser-tailscale="no-certificates">
+          <div className="fm-devices-panel-say">{m.devicesBrowserTailscaleNoCertificates()}</div>
+          <div className="fm-devices-panel-foot">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => void window.infinitary.app.openExternal(TAILSCALE_CONSOLE_DNS_URL)}
+            >
+              {m.devicesBrowserTailscaleOpenConsole()}
+            </Button>
+          </div>
+        </div>
+      );
+    case "ask":
+      return (
+        <div data-browser-tailscale="ask">
+          <div className="fm-devices-panel-say">
+            {m.devicesBrowserTailscaleAsk({ name: tailscale.name })}
+          </div>
+          <div className="fm-devices-panel-say" data-tone="warn" data-browser-public-logs="">
+            {m.devicesBrowserTailscalePublic({ name: tailscale.name })}
+          </div>
+          <div className="fm-devices-panel-foot">
+            <Button variant="secondary" size="sm" onClick={onCertificate}>
+              {m.devicesBrowserTailscaleGet()}
+            </Button>
+          </div>
+        </div>
+      );
+    case "fetching":
+      return (
+        <div className="fm-devices-panel-say" role="status" data-browser-tailscale="fetching">
+          {m.devicesBrowserTailscaleFetching({ name: tailscale.name })}
+        </div>
+      );
+    case "failed":
+      return (
+        <div data-browser-tailscale="failed">
+          <div className="fm-devices-panel-say" data-tone="warn">
+            {m.devicesBrowserTailscaleFailed({ name: tailscale.name })}
+          </div>
+          <div className="fm-devices-panel-foot">
+            <Button variant="secondary" size="sm" onClick={onCertificate}>
+              {m.devicesBrowserTryAgain()}
+            </Button>
+          </div>
+        </div>
+      );
+    case "off":
+      return (
+        <div className="fm-devices-panel-say" data-browser-tailscale="off">
+          {m.devicesBrowserTailscaleOff()}
+        </div>
+      );
+  }
+}

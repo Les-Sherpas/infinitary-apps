@@ -69,6 +69,12 @@
       "group": "Web"
     },
     {
+      "name": "browser page",
+      "path": "src/web",
+      "about": "The page the browser door serves: pairs a browser, then runs the window over the connection",
+      "group": "Web"
+    },
+    {
       "name": "ios",
       "path": "ios",
       "about": "The phone app that reads a paired Mac",
@@ -412,6 +418,36 @@
       "from": "core",
       "to": "share service",
       "why": "sends a card the person shares as a link, sealed, reads its votes and notes as the owner, and ends its link"
+    },
+    {
+      "from": "browser page",
+      "to": "preload",
+      "why": "builds the window's API from the same createApi"
+    },
+    {
+      "from": "browser page",
+      "to": "shared",
+      "why": "reads the contract, keys and words"
+    },
+    {
+      "from": "browser page",
+      "to": "core",
+      "why": "pairs and connects through the browser door as a view"
+    },
+    {
+      "from": "browser page",
+      "to": "renderer",
+      "why": "loads the window's own built page"
+    },
+    {
+      "from": "core",
+      "to": "browser page",
+      "why": "serves it and the window's build at the browser door"
+    },
+    {
+      "from": "core",
+      "to": "Tailscale",
+      "why": "serves the browser door with the Tailscale app's certificate"
     }
   ]
 }

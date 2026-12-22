@@ -1,0 +1,83 @@
+# The browser door
+
+A browser the captain pairs opens their first mate as the desktop window does: the same window, drawn from the same build, as a view of the first mate's computer.
+It comes in at the browser door, a listener of its own beside the device door (`docs/connection.md`), which keeps refusing every browser.
+
+## Where it listens
+
+The door listens at one fixed port, `BROWSER_DOOR_PORT` (47624, `src/shared/browsers.ts`), and only while a browser is paired or a link to pair one is open (`startBrowserDoor`, `src/core/connection/browserDoor.ts`).
+A browser keeps its key for one origin, so the port never moves.
+
+- **On the first mate's computer**: plain http on 127.0.0.1 and ::1, answered as `http://localhost:47624`, which browsers treat as a secure origin.
+- **At the computer's Tailscale name**: https with TLS 1.3 on the Tailscale app's own addresses, with the certificate that app gives for the computer's name (`Self.DNSName`, offered in `CertDomains`).
+
+It never listens on a wildcard, a public or another private address.
+An administrator's policy that allows no window over a network (`computer-windows`, `docs/managed-policy.md`) keeps the Tailscale listener closed, and one that allows no window at all keeps both closed.
+
+### The Tailscale app's certificate
+
+`HomeBrowserDoor` (`src/core/browsers/homeBrowserDoor.ts`) reads the Tailscale app on this computer every minute (`tailscale status --json`, `src/core/browsers/tailscaleApp.ts`).
+Settings -> Devices says where that leaves a browser on another device:
+
+| The Tailscale app | Settings says |
+| --- | --- |
+| Not running here | To run it and turn on HTTPS certificates |
+| Running, with no certificate domain | To turn on MagicDNS and HTTPS in Tailscale's DNS settings, with a button that opens them |
+| Offering a certificate, none fetched yet | That the computer's name will appear in public certificate logs, with Get the certificate |
+| Fetching, or refused | So, with Try again after a refusal |
+
+Only the captain's press on Get the certificate asks the Tailscale app for one (`tailscale cert`), since Let's Encrypt writes every name it certifies into public certificate logs.
+The certificate and its key are kept 0600 in `userData/browsers/`, and renewed by the same command once they are within 30 days of expiring.
+An unpackaged run reads `INFINITARY_TAILSCALE_APP_BIN` in place of the installed app, and journeys set it to `none`.
+
+## Pairing
+
++ A browser in Settings -> Devices makes a one-use link, open ten minutes: `http://localhost:47624/pair#<code>` on the first mate's computer, and the same at the Tailscale name, with its code to scan, while the door serves that name.
+The code rides the fragment, which no browser sends to a server.
+A view on another computer offers only the Tailscale link, since localhost there names that computer.
+
+The page the link opens makes a P-256 key with WebCrypto, non-extractable, keeps it in the origin's IndexedDB (`src/web/browserKey.ts`), and sends its public half with the code and its own name, such as "Chrome on a Mac", to `POST /browser/pair` (`BrowserPairing.claim`, `src/core/browsers/browserPairing.ts`).
+`BrowserPairing` is the one writer of `userData/browsers/browsers.json`, which keeps each browser's id, name, public key and when it paired; a link is kept in memory as its code's SHA-256 alone.
+
+Settings -> Devices lists each browser, whether a tab of it is open now, and Remove.
+Remove takes its key off the list before anything hears of it, and the connection closes its tabs in the same call with `unpaired`; the page then forgets its key and says so.
+
+## Who gets in
+
+Every refusal happens before any frame (`admitBrowser`, `src/core/connection/browserAdmission.ts`):
+
+| The request | Answer |
+| --- | --- |
+| Names a Host that is not one of the door's own (a name that only resolves here, DNS rebinding) | 421, and 403 on an upgrade |
+| Carries an Origin that is not the origin of that Host | 403 |
+| Asks for a challenge, a pairing or the connection without that Origin | 403 |
+| Names a challenge the door did not give that origin, already spent or older than 30 seconds | 401 |
+| Names a browser not paired now, or a signature its key did not make | 401 |
+
+Each connection asks `POST /browser/challenge` for a fresh nonce and signs `infinitary-browser-door 1`, its origin and the nonce (`browserProofText`), then opens `/connection` with its id, the nonce and the signature.
+A nonce opens one upgrade at most, whatever its signature.
+`src/core/connection/browserDoor.bounded.test.ts` runs the rule over every combination of Host, Origin, path, challenge, browser and signer up to its bound.
+
+The door hands the socket to the connection as a view (`acceptBrowser`, `src/core/connection/connection.ts`), which checks once more that the browser is paired now.
+A browser asks as a phone does: it is the captain, reaches only `reach: "views"` channels, and never opens the secrets page.
+
+## The page
+
+The door serves the window's own build, `out/renderer`, and `out/web/bridge.js`, the page's entry built on its own (`scripts/web-bridge.ts`).
+Its page (`browserPage`, `src/core/connection/browserPage.ts`) carries the window's content security policy with `connect-src` naming only the door's own origin, and `frame-ancestors 'none'`.
+Every answer says `nosniff`, `no-referrer`, and same-origin for its resources and its opener.
+
+The bridge (`src/web/bridge.ts`) runs before the window's scripts and gives them what the preload gives the desktop window: `createApi` (`src/preload/api.ts`) over the connection (`DoorLink`, `src/web/doorLink.ts`), with the hello a desktop view sends, its pushes and its `live` frames.
+A dropped connection dials again with a fresh challenge; a closed one (unpaired, or control turned off) ends the page.
+
+## What stays with the app
+
+A request the desktop app's own program answers is answered in the page (`answerHere`, `src/web/standIns.ts`), in the way that hides what a browser cannot do:
+
+- no dictation (`voice:recognizer` says none), no card overlay key, no Dock, Start at login or updates of its own;
+- the window's look kept in the origin's storage, as a desktop view keeps its own;
+- the browser's own file picker and downloads in place of the desktop's dialogs and Downloads folder;
+- the keys the window takes anywhere, matched in the page.
+
+Card bodies draw in sandboxed `srcdoc` frames, their files read through the first mate.
+The `app-frame:` scheme is the desktop program's, so a mounted card body (one with a script or a project's typeface), a panel's frame and pictures, typefaces or recordings a card names by that scheme do not load in a browser.

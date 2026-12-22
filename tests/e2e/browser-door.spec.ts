@@ -1,0 +1,208 @@
+import { generateKeyPairSync, sign } from "node:crypto";
+import { type Browser, chromium, expect, test } from "@playwright/test";
+import { BROWSER_CHALLENGE_PATH, BROWSER_UPGRADE_QUERY, browserProofText } from "@shared/browsers";
+import { CONNECTION_PATH } from "@shared/connection";
+import * as m from "@shared/i18n/messages.generated";
+import WebSocket from "ws";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { claimedPort } from "../helpers/claimedPort";
+import { scratchDir } from "../helpers/scratchDirs";
+import { openDevices } from "./deviceFixtures";
+import { launchApp } from "./launch";
+import { readSavedData } from "./savedData";
+import { shownCard } from "./stack";
+
+/**
+ * The browser door (docs/browser-door.md), from the approved plan for
+ * opening the first mate in a browser: + A browser in Settings -> Devices
+ * makes a one-use link; a Chromium that opens it on this computer pairs,
+ * shows the first mate's window and answers a card; Remove cuts it off at
+ * once; and another origin, an unpaired key and a removed key are each
+ * refused before any frame.
+ */
+
+const TITLE = "Choose the harbour for Friday";
+
+/** What the door answers an upgrade, before any frame: the status, or "open" when it let the socket in. */
+function upgrade(port: number, query: URLSearchParams, origin: string): Promise<number | "open"> {
+  return new Promise((resolve) => {
+    const socket = new WebSocket(`ws://localhost:${port}${CONNECTION_PATH}?${query}`, {
+      headers: { Origin: origin },
+    });
+    socket.on("open", () => {
+      socket.close();
+      resolve("open");
+    });
+    socket.on("unexpected-response", (_request, response) => resolve(response.statusCode ?? 0));
+    socket.on("error", () => resolve(0));
+  });
+}
+
+async function challenge(
+  port: number,
+  origin: string,
+): Promise<{ status: number; nonce?: string }> {
+  const answer = await fetch(`http://localhost:${port}${BROWSER_CHALLENGE_PATH}`, {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  const body = answer.ok ? ((await answer.json()) as { nonce: string }) : undefined;
+  return { status: answer.status, ...(body ? { nonce: body.nonce } : {}) };
+}
+
+test("a browser on this computer pairs with a one-use link, answers a card, and Remove cuts it off", async () => {
+  const userDataDir = scratchDir("infinitary-browser-door-");
+  const db = openDatabase(userDataDir);
+  new CardStore(db).upsert({
+    id: "harbour-choice",
+    title: TITLE,
+    author: "firstmate",
+    meta: "firstmate",
+    priority: 50,
+    body: "<p>The east harbour has room on Friday; the west one is full until Sunday.</p>",
+    status: "ready",
+    createdAt: Date.now(),
+    actions: [
+      { id: "east", label: "Take the east harbour", default: true },
+      { id: "wait", label: "Wait for the west one" },
+    ],
+  });
+  db.close();
+  const port = await claimedPort();
+  const origin = `http://localhost:${port}`;
+  const launched = await launchApp({
+    userDataDir,
+    env: { INFINITARY_BROWSER_DOOR_PORT: String(port) },
+  });
+  let browser: Browser | undefined;
+  try {
+    const { page } = launched;
+    // Nothing is paired and no link is open: the door is not listening.
+    await expect(fetch(`${origin}/`)).rejects.toThrow();
+
+    await openDevices(page);
+    const add = page.locator('[data-device-add="browser"]');
+    await add.scrollIntoViewIfNeeded();
+    await add.click();
+    const link = page.locator("[data-browser-panel] [data-browser-link]").first();
+    await expect(link).toHaveText(new RegExp(`^${origin}/pair#`));
+    const pairing = (await link.textContent()) ?? "";
+
+    browser = await chromium.launch();
+    const tab = await browser.newPage();
+    await tab.goto(pairing);
+    // The window, drawn in the browser, shows the first mate's card.
+    await expect(shownCard(tab, TITLE)).toBeVisible({ timeout: 30_000 });
+    // The link is spent: the address no longer carries its code.
+    expect(new URL(tab.url()).hash).toBe("");
+    // Settings lists the browser, open now.
+    const row = page.locator("[data-browser-row]");
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText(m.devicesBrowserConnected());
+
+    await shownCard(tab, TITLE)
+      .getByRole("button", { name: "Take the east harbour", exact: true })
+      .click();
+    await expect
+      .poll(() =>
+        readSavedData(userDataDir, (saved) =>
+          saved.prepare("SELECT chosen_action FROM cards WHERE id = ?").get("harbour-choice"),
+        ),
+      )
+      .toEqual({ chosen_action: "east" });
+
+    // Another origin is refused before any frame, at the challenge and at the upgrade.
+    expect((await challenge(port, "https://evil.example")).status).toBe(403);
+    const foreign = await challenge(port, origin);
+    expect(foreign.status).toBe(200);
+    const browserId = (await row.getAttribute("data-browser-row")) ?? "";
+    expect(
+      await upgrade(
+        port,
+        new URLSearchParams({
+          [BROWSER_UPGRADE_QUERY.browser]: browserId,
+          [BROWSER_UPGRADE_QUERY.nonce]: foreign.nonce ?? "",
+          [BROWSER_UPGRADE_QUERY.proof]: "",
+        }),
+        "https://evil.example",
+      ),
+    ).toBe(403);
+
+    // A key the computer never paired, signing a real challenge, is refused.
+    const stranger = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+    const asked = await challenge(port, origin);
+    const proof = sign("sha256", Buffer.from(browserProofText(origin, asked.nonce ?? ""), "utf8"), {
+      key: stranger.privateKey,
+      dsaEncoding: "ieee-p1363",
+    }).toString("base64url");
+    expect(
+      await upgrade(
+        port,
+        new URLSearchParams({
+          [BROWSER_UPGRADE_QUERY.browser]: "browser-00000000-0000-4000-8000-000000000000",
+          [BROWSER_UPGRADE_QUERY.nonce]: asked.nonce ?? "",
+          [BROWSER_UPGRADE_QUERY.proof]: proof,
+        }),
+        origin,
+      ),
+    ).toBe(401);
+
+    // The browser's own kept key, held by the test before Remove, to sign with once it is removed.
+    await tab.evaluate(
+      () =>
+        new Promise<void>((done, fail) => {
+          const opened = indexedDB.open("infinitary-browser", 1);
+          opened.onsuccess = () => {
+            const read = opened.result.transaction("keys").objectStore("keys").get("door");
+            read.onsuccess = () => {
+              Object.assign(window, { heldKey: read.result });
+              done();
+            };
+            read.onerror = () => fail(read.error);
+          };
+          opened.onerror = () => fail(opened.error);
+        }),
+    );
+
+    // Remove: the browser's tab is cut at once and says so.
+    await row.getByRole("button", { name: m.devicesBrowserRemove(), exact: true }).click();
+    await expect(page.locator("[data-browser-row]")).toHaveCount(0);
+    await expect(tab.getByText(m.devicesBrowserPageRemoved())).toBeVisible();
+
+    // The removed key, signing a fresh challenge of the door's own origin, is refused.
+    const fresh = await challenge(port, origin);
+    const removedProof = await tab.evaluate(
+      async ({ text }) => {
+        const held = (window as unknown as { heldKey: { keys: CryptoKeyPair } }).heldKey;
+        const signature = await crypto.subtle.sign(
+          { name: "ECDSA", hash: "SHA-256" },
+          held.keys.privateKey,
+          new TextEncoder().encode(text),
+        );
+        let letters = "";
+        for (const byte of new Uint8Array(signature)) letters += String.fromCharCode(byte);
+        return btoa(letters).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+      },
+      { text: browserProofText(origin, fresh.nonce ?? "") },
+    );
+    expect(
+      await upgrade(
+        port,
+        new URLSearchParams({
+          [BROWSER_UPGRADE_QUERY.browser]: browserId,
+          [BROWSER_UPGRADE_QUERY.nonce]: fresh.nonce ?? "",
+          [BROWSER_UPGRADE_QUERY.proof]: removedProof,
+        }),
+        origin,
+      ),
+    ).toBe(401);
+    // Reopened, the page has no key left and says it is not paired.
+    await tab.reload();
+    await expect(tab.getByText(m.devicesBrowserPageNotPaired())).toBeVisible();
+  } finally {
+    await browser?.close();
+    await launched.close();
+  }
+});

@@ -9,6 +9,7 @@ import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
 import { minifyMainPlugin } from "./scripts/minify-main";
 import { pageBundleFencePlugin } from "./scripts/page-bundle-fence";
+import { webBridgePlugin } from "./scripts/web-bridge";
 import { contractChangeFiles } from "./src/core/connection/contractChanges";
 import { contractRevisionFiles } from "./src/core/prompts/contractVersion";
 import { PRODUCTION_CSP } from "./src/shared/csp";
@@ -193,6 +194,8 @@ export default defineConfig({
         resolve(__dirname, "src/shared/ipc.ts"),
         `${resolve(__dirname, "src/shared/channels")}/`,
       ]),
+      // The browser door's page entry, built on its own into out/web (scripts/web-bridge.ts).
+      webBridgePlugin(__dirname, resolve(__dirname, "out/web")),
     ],
   },
 });

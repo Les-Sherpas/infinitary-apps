@@ -324,6 +324,7 @@
         "!src/core/policy/readPolicy.registry.integration.test.ts",
         "!src/core/policy/readPolicy.run.integration.test.ts",
         "!src/core/windowsSavedPath.integration.test.ts",
+        "!src/core/browsers/tailscaleApp.integration.test.ts",
         "!src/core/policy/policyAddress.integration.test.ts",
         "!src/core/policy/localYesDoor.integration.test.ts",
         "!src/core/pi/customApiCertificates.integration.test.ts",

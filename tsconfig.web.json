@@ -47,6 +47,8 @@
     "src/shared/**/*.ts",
     // The page a shared card's link opens (docs/card-links.md).
     "src/share-page/**/*.ts",
+    // The browser door's page entry (docs/browser-door.md).
+    "src/web/**/*.ts",
     "tests/fixtures/cardAnnotations.ts",
     "tests/fixtures/crewmateTabFiles.ts",
     "tests/fixtures/waitingPictures.ts",

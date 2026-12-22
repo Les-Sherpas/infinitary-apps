@@ -42,6 +42,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | borderless (a game's display mode) | 无边框 | As games name it in their display settings. |
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
+| browser (a web browser paired with the first mate) | 浏览器 | Settings → Devices's Browsers section and its “+ 一个浏览器” button. |
 | budget (an account's spending budget) | 预算 / 支出预算 | An amount in US dollars per day, week or month; kept apart from 额度 (a plan's allowance). |
 | builder (the crewmate whose change a review reads) | 构建者 | The crewmate whose change a review reads; 服务商 as in 构建者的服务商. |
 | built in place | 就地构建 | |
@@ -52,6 +53,8 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | captain | 船长 | The ship's captain, the word a crew uses. |
 | card | 卡片 | Measure word 张. |
 | certificate | 证书 | Only where the person chooses an organization's CA certificate. |
+| certificate (the HTTPS certificate Tailscale gives a computer's name) | 证书 | “HTTPS 证书”, as the Tailscale rows already say. |
+| certificate log (public, where certificates are recorded) | 证书日志 | “公开的证书日志”. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
 | check (of a finding) | 核实 | Kept apart from 检查, which is a pull request's checks. |
 | clipboard | 剪贴板 | Where Copy value puts a secret's value. |
@@ -171,6 +174,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
 | Overruled (the Wrapped number) | 推翻建议 | |
 | pace (the crew's work, to a budget) | 控制工作节奏 | 按你设定的金额控制工作节奏. |
+| pair / paired (a browser with the first mate) | 配对 | “已配对的浏览器”, as paired devices are 已配对的设备. |
 | panel | 面板 | |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
@@ -189,6 +193,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | press (a button) / press (a key) | 点击 / 按 | |
 | priority: urgent / high / normal / low (a task's) | 紧急 / 高 / 普通 / 低 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private network | 私有网络 | A network that joins computers wherever they are. |
+| private window (a browser's) | 隐私窗口 | “在隐私窗口之外”. |
 | program (a script filing parts) | 程序 | |
 | project | 项目 | Mainland term. |
 | project files (the .infinitary folder) | 项目文件 | A docs page title and glossary entry; the folder name stays `.infinitary`. |
@@ -246,6 +251,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | tablet | 平板电脑 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 标签 | Git's word in GitHub's Simplified Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 标签 | The app's own word in Settings → Projects and in Tasks, and GitHub's Simplified Chinese word for a label; counted with 个. A tab is written 标签页 to keep the two apart. |
+| tailnet (a person's Tailscale network) | 你的 Tailscale 网络 | Never “tailnet”, as the Tailscale rows already say. |
 | take over (another computer's first mate) | 接手 | The app's own button. |
 | task | 任务 | |
 | task board | 任务看板 | 看板 alone for the Board view. |

@@ -211,6 +211,12 @@
       "group": "Other computers"
     },
     {
+      "name": "browsers",
+      "path": "src/core/browsers",
+      "about": "The browsers paired at the browser door, and the Tailscale app's name and certificate for it",
+      "group": "Other computers"
+    },
+    {
       "name": "helper",
       "path": "src/core/helper",
       "about": "A computer that runs work, with no window",
@@ -2986,6 +2992,36 @@
       "from": "reset",
       "to": "cardLinks",
       "why": "ends every open link before a reset"
+    },
+    {
+      "from": "connection",
+      "to": "browsers",
+      "why": "admits a paired browser's signed upgrade and cuts a removed one"
+    },
+    {
+      "from": "browsers",
+      "to": "devices",
+      "why": "writes the certificate and the list privately"
+    },
+    {
+      "from": "browsers",
+      "to": "shared",
+      "why": "reads the browser shapes and the door's words"
+    },
+    {
+      "from": "browsers",
+      "to": "the system",
+      "why": "asks the Tailscale app for its name and the door's certificate"
+    },
+    {
+      "from": "dispatcher",
+      "to": "browsers",
+      "why": "lists, links, removes and gets the certificate"
+    },
+    {
+      "from": "main",
+      "to": "browsers",
+      "why": "starts the browser door with the window's built files"
     }
   ],
   "machines": [

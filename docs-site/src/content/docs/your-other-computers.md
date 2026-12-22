@@ -77,6 +77,28 @@ To stop, open Settings → **Devices** on that computer and press **Leave**.
 To cut a computer off from the computer where your first mate lives, open its menu, the three dots on its row, and choose **Remove**.
 A computer that only controls your first mate needs a new link to come back.
 
+## Open your first mate in a browser
+
+A browser you pair shows the same window as Infinitary does, with your cards, tasks and conversation.
+It controls your first mate as another computer does.
+
+1. On the computer where your first mate lives, open Settings → **Devices**.
+2. Under **Browsers**, press **+ A browser**.
+3. On that computer, press **Open**, or copy the link into a current Chrome, Edge, Firefox or Safari there.
+   On another device in your Tailscale network, scan the code or open the second link.
+
+Each link works once, for ten minutes.
+The browser keeps a key that never leaves it, so it needs no link again.
+
+To open it from another device, run the Tailscale app on the computer where your first mate lives and turn on MagicDNS and HTTPS in Tailscale's DNS settings.
+Then press **Get the certificate**.
+Tailscale's certificate puts that computer's name in public certificate logs, which anyone can read.
+
+A browser has no dictation, card overlay key or updates of its own.
+Cards with a script or their own typeface, and panels, show only in Infinitary.
+
+To cut a browser off, press **Remove** on its row; any tab it has open stops at once.
+
 ## Keep several first mates
 
 A computer can keep several first mates, such as its own and one on another computer, and its window shows one at a time.

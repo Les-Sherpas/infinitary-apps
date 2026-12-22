@@ -47,6 +47,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Can run your first mate, Runs your first mate (a computer's switches) | Pode executar seu imediato; Executa seu imediato | Same verb as the runner's fixed reason. |
 | captain | capitão | The usual word a ship's crew uses; masculine default form, see Register; lowercase in the middle of a sentence, also as a form of address. |
 | card | cartão | |
+| certificate (the HTTPS certificate Tailscale gives a computer's name) | certificado | "certificado HTTPS", as the Tailscale rows already say. |
+| certificate log (public, where certificates are recorded) | registro de certificados | "registros públicos de certificados". |
 | Chat (card button) | Chat | The established word in Brazilian software; pages name it as the button shows. |
 | claim (a recorded relationship) | afirmação | "Afirmação registrada". |
 | clipboard | área de transferência | Where Copy value puts a secret's value. |
@@ -177,6 +179,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | preset (keyboard) | predefinição | As in Apple's Brazilian Portuguese. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baixa | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private sites; signed-in sites | sites privados; sites com login | Settings → Secrets and the browser page use the same words. |
+| private window (a browser's) | janela privada | "fora de uma janela privada". |
 | project | projeto | |
 | project files (a repository's .infinitary folder) | arquivos do projeto | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | prompt (an automation's) | pedido | What the first mate is told on a schedule, as in "Pedido da tarefa". |
@@ -237,6 +240,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | tablet | tablet | Masculine ("o tablet"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, feminine ("uma tag"); a task's tag stays "etiqueta", so the two never meet. |
 | tag (a project's name for a kind of task) | etiqueta | The app's own word ("Etiquetas", "Sem etiqueta", "Por etiqueta"); plain Portuguese, never "tag". Feminine, plural "etiquetas"; the verb is "etiquetar", and a task "leva" a tag ("as tarefas que a levam"). |
+| tailnet (a person's Tailscale network) | sua rede Tailscale | Never "tailnet", as the Tailscale rows already say. |
 | Take control / Return control (browser) | Assumir o controle / Devolver o controle | Matches the command "Assumir ou devolver o controle do navegador". |
 | task | tarefa | Feminine, so feed lines agree: "Iniciada", "Concluída", "Mesclada". |
 | task board / its lanes | quadro de tarefas / Aguardando você, Backlog, Na fila, Trabalhando, Concluídas · 7 d | |

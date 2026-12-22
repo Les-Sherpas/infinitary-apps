@@ -54,7 +54,7 @@ Every refusal happens on the upgrade, before the device can send a frame:
 
 | The request | Answer |
 | --- | --- |
-| Carries an `Origin` header (every browser sends one, so no web page reaches the home) | 403 |
+| Carries an `Origin` header (every browser sends one, so no web page reaches the home; a browser the captain pairs comes in at the browser door instead, `docs/browser-door.md`) | 403 |
 | Asks for another path | 404 |
 | Is not admitted by the pairing seam, or its device's pairing went while it was asked | 401 |
 

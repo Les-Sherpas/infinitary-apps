@@ -43,6 +43,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | borderless (a game's display mode) | sans bordure | As games name it in their display settings. |
 | branch | branche | |
 | bring up to date | mettre à jour | "l’aura mise à jour"; never "rebaser" and never "conflit". |
+| browser (a web browser paired with the first mate) | navigateur | The button is + Un navigateur, like + Un ordinateur. |
 | builder (the crewmate whose change a review reads) | constructeur | The crewmate whose change a review reads; "le fournisseur du constructeur". |
 | built in place | construit sur place | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
@@ -51,6 +52,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
+| certificate (the HTTPS certificate Tailscale gives a computer's name) | certificat | "certificat HTTPS", as the Tailscale rows already say. |
+| certificate log (public, where certificates are recorded) | journal de certificats | "journaux publics de certificats". |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |
 | claim (a recorded relationship) | affirmation | "Affirmation enregistrée". |
 | clipboard | presse-papiers | Where Copy value puts a secret's value. |
@@ -168,6 +171,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Only this time (secrets approval button) | Seulement cette fois | Gives the secret to one run. |
 | out of reach | hors de portée | Never "hors ligne" or "déconnecté". |
 | Overruled (the Wrapped number) | Corrigées | |
+| pair / paired (a browser with the first mate) | associer / associé | As a paired phone is "ce téléphone associé". |
 | panel | panneau | |
 | part (of a task) | partie | Feminine: "toutes les parties". |
 | passcode (iOS) | code | As French iOS says "Face ID et code". |
@@ -181,6 +185,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agent d’authentification polkit | The technical name Linux guides use; never an AI agent. |
 | PR #N | PR #N | Kept as is, in mono. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Haute / Normale / Basse | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | fenêtre de navigation privée | As browsers' French names it. |
 | project | projet | |
 | project files (a repository's `.infinitary` folder) | fichiers du projet | The docs page and glossary entry for the folder. |
 | prompt (an automation's) | consigne | What the second is told on a schedule, as in "Consigne de la tâche". |
@@ -242,6 +247,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | tablet | tablette | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, masculine ("un tag"), so it never reads as a task's "étiquette". |
 | tag (a project's name for a kind of task) | étiquette | The catalog's own word ("Étiquettes", "Ajouter une étiquette"), plain French for a label put on a thing; feminine, so "une étiquette renommée"; a task "porte" one and the verb is "étiqueter". |
+| tailnet (a person's Tailscale network) | votre réseau Tailscale | Never "tailnet", as the Tailscale rows already say. |
 | task | tâche | Feminine, so feed lines about a task agree ("Terminée", "Écartée"). |
 | task board / its lanes | tableau des tâches / En attente de vous, Réserve, En attente, En cours, Terminées · 7 j | |
 | tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |

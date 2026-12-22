@@ -654,6 +654,18 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Every build offers them on the Mac where Firstmate lives, + A phone
     // included (docs/devices.md, "Settings -> Devices").
     "inf:devices:shown": () => ({ shown: true }),
+    // Settings -> Devices' browsers (docs/browser-door.md).
+    "inf:browsers:list": () => services.pairedBrowsers.view(),
+    "inf:browsers:invite": () => services.pairedBrowsers.invite(),
+    "inf:browsers:stop": (handle) => {
+      services.pairedBrowsers.pairing.stop(handle);
+      return { ok: true as const };
+    },
+    "inf:browsers:remove": (id) => {
+      services.pairedBrowsers.pairing.remove(id);
+      return { ok: true as const };
+    },
+    "inf:browsers:tailscale-certificate": () => services.pairedBrowsers.fetchTailscaleCertificate(),
     "inf:devices:stop": (linkId) => {
       services.devices.stop(linkId);
       return { ok: true as const };

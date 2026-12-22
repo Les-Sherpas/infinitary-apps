@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ Unter Einstellungen → **Allgemein** kannst du **Bei Anmeldung starten** änder
 Um aufzuhören, öffne auf diesem Computer die Einstellungen → **Geräte** und drück **Verlassen**.
 Um einen Computer vom Computer deines ersten Offiziers abzutrennen, öffne sein Menü, die drei Punkte in seiner Zeile, und wähl **Entfernen**.
 Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, um zurückzukommen.
+
+## Deinen ersten Offizier in einem Browser öffnen {#open-your-first-mate-in-a-browser}
+
+Ein Browser, den du koppelst, zeigt dasselbe Fenster wie Infinitary, mit deinen Karten, Aufgaben und deiner Unterhaltung.
+Er steuert deinen ersten Offizier wie ein anderer Computer.
+
+1. Öffne auf dem Computer, auf dem dein erster Offizier lebt, die Einstellungen → **Geräte**.
+2. Drück unter **Browser** auf **+ Einen Browser**.
+3. Drück auf diesem Computer **Öffnen**, oder kopier den Link dort in ein aktuelles Chrome, Edge, Firefox oder Safari.
+   Scann auf einem anderen Gerät in deinem Tailscale-Netzwerk den Code oder öffne den zweiten Link.
+
+Jeder Link funktioniert einmal, zehn Minuten lang.
+Der Browser behält einen Schlüssel, der ihn nie verlässt, und braucht deshalb keinen Link mehr.
+
+Um ihn von einem anderen Gerät aus zu öffnen, starte die Tailscale-App auf dem Computer, auf dem dein erster Offizier lebt, und schalte MagicDNS und HTTPS in den DNS-Einstellungen von Tailscale ein.
+Drück dann **Zertifikat abrufen**.
+Das Zertifikat von Tailscale schreibt den Namen dieses Computers in öffentliche Zertifikatsprotokolle, die jeder lesen kann.
+
+Ein Browser hat kein Diktat, keine Taste, die Karten über anderen Apps zeigt, und keine eigenen Updates.
+Karten mit einem Skript oder einer eigenen Schrift sowie Panels erscheinen nur in Infinitary.
+
+Um einen Browser abzutrennen, drück **Entfernen** in seiner Zeile; jeder Tab, den er offen hat, hält sofort an.
 
 ## Mehrere erste Offiziere behalten {#keep-several-first-mates}
 

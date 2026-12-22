@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { appFollowReportSchema } from "../appFollow";
+import { browserIdSchema, browserInviteSchema, browsersViewSchema } from "../browsers";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -993,5 +994,47 @@ export const deviceChannels = {
     surface: "host",
     request: z.tuple([z.string().min(1).max(64).optional()]),
     response: z.strictObject({ ok: z.boolean(), text: z.string().min(1).max(600) }),
+  },
+  // Settings -> Devices' browsers (docs/browser-door.md): each paired one, and
+  // where a browser on another device finds this computer.
+  "inf:browsers:list": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: browsersViewSchema,
+  },
+  // + A browser: a one-use link, open ten minutes, at each origin the door serves.
+  "inf:browsers:invite": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: browserInviteSchema,
+  },
+  // Stop it: closes an open browser link by its handle before it expires.
+  "inf:browsers:stop": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().uuid()]),
+    response: okSchema,
+  },
+  // Remove: the browser comes off the list and its connections are cut at once.
+  "inf:browsers:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([browserIdSchema]),
+    response: okSchema,
+  },
+  // Get the certificate: the captain's press after the public-logs notice,
+  // which asks the Tailscale app on this computer for its HTTPS certificate.
+  "inf:browsers:tailscale-certificate": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: browsersViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

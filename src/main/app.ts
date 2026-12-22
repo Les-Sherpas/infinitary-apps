@@ -1235,6 +1235,7 @@ export async function startApp(
             ...(changes ? { changes } : {}),
             ...(standInSpelling ? { speaks: standInSpelling } : {}),
             appVersion: app.getVersion(),
+            browserFiles: { renderer: join(mainDir, "../renderer"), web: join(mainDir, "../web") },
           });
         },
         // The window here reaches its first mate through that door, as a

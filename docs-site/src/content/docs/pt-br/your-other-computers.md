@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ Em Ajustes → **Geral**, você pode mudar **Abrir ao fazer login** ou reativar 
 Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sair**.
 Para desligar um computador do computador onde seu imediato mora, abra o menu dele, os três pontos na linha dele, e escolha **Remover**.
 Um computador que só controla seu imediato precisa de um novo link para voltar.
+
+## Abrir seu imediato em um navegador {#open-your-first-mate-in-a-browser}
+
+Um navegador que você pareia mostra a mesma janela que o Infinitary, com seus cartões, tarefas e conversa.
+Ele controla seu imediato como outro computador faz.
+
+1. No computador onde seu imediato mora, abra Ajustes → **Dispositivos**.
+2. Em **Navegadores**, pressione **+ Um navegador**.
+3. Nesse computador, pressione **Abrir**, ou copie o link para uma versão atual do Chrome, Edge, Firefox ou Safari nele.
+   Em outro dispositivo da sua rede Tailscale, leia o código ou abra o segundo link.
+
+Cada link funciona uma vez, por dez minutos.
+O navegador guarda uma chave que nunca sai dele, então não precisa de link de novo.
+
+Para abrir de outro dispositivo, rode o app do Tailscale no computador onde seu imediato mora e ative MagicDNS e HTTPS nos ajustes de DNS do Tailscale.
+Depois pressione **Obter o certificado**.
+O certificado do Tailscale coloca o nome desse computador em registros públicos de certificados, que qualquer pessoa pode ler.
+
+Um navegador não tem ditado, tecla que mostra cartões sobre outros apps nem atualizações próprias.
+Cartões com um script ou uma fonte própria, e painéis, aparecem só no Infinitary.
+
+Para desligar um navegador, pressione **Remover** na linha dele; qualquer aba que ele tenha aberta para na hora.
 
 ## Manter vários imediatos {#keep-several-first-mates}
 

@@ -52,6 +52,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | branch | ветка | Feminine; "main branch" is "основная ветка". |
 | brief (a crewmate's) | постановка задачи | Kept apart from "задание", a job. |
 | bring up to date | обновить, привести в актуальное состояние | Replaces rebase and conflict; "расходится с более новой работой" says what happened. |
+| browser (a web browser paired with the first mate) | браузер | The button is «+ Браузер», like «+ Компьютер». |
 | built in place | собрано прямо в папке | Says where the work happened without "in place" jargon. |
 | Calendar, Drive, Docs, Sheets (Google's products) | Календарь, Диск, Документы, Таблицы | Google's own Russian names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | звонок | Masculine; kept apart from "вызов", one request an integration sends. |
@@ -62,6 +63,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | captain | капитан | The word a ship's crew uses; masculine default, see the register. |
 | card | карточка | |
 | certificate | сертификат | "Сертификат ЦС" for an organization certificate. |
+| certificate log (public, where certificates are recorded) | журнал сертификатов | "публичные журналы сертификатов". |
 | Chat (card button) | Чат | Pages name it as the button shows. |
 | claim (recorded claim) | утверждение | "Записанное утверждение" |
 | clipboard | буфер обмена | Where Copy value puts a secret's value. |
@@ -210,6 +212,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | PR #N | PR #N | Stays as is, in mono. |
 | preset (keyboard) | набор | "Набор сочетаний клавиш" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Срочно / Высокий / Обычный / Низкий | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | приватное окно | "не в приватном окне". |
 | project | проект | |
 | project files (a repository's .infinitary folder) | файлы проекта | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | Projects (Settings section) | Проекты | |
@@ -270,6 +273,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tablet | планшет | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | тег | Git's own word, as Russian developer tools say it; "тег достигнут" for work a tag holds. |
 | tag (a project's name for a kind of task) | метка | As GitHub's Russian docs name labels; tagging a task is "пометить меткой", and a task "носит" its tags. |
+| tailnet (a person's Tailscale network) | ваша сеть Tailscale | Never "tailnet", as the Tailscale rows already say. |
 | Take over (become your first mate's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |

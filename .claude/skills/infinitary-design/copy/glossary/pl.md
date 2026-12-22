@@ -52,6 +52,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | branch | gałąź | Feminine; "main branch" is "gałąź główna". |
 | brief (a crewmate's) | opis zadania | What the crewmate was asked; kept apart from "plan". |
 | bring up to date | zaktualizować | Replaces rebase and conflict; "rozmija się z nowszą pracą" says what happened. |
+| browser (a web browser paired with the first mate) | przeglądarka | Feminine; the button is „+ Przeglądarka”, like „+ Komputer”. |
 | built in place | zbudowane bezpośrednio w folderze | Says where the work happened without "in place" jargon. |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalendarz, Dysk, Dokumenty, Arkusze | Google's own Polish names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | połączenie | Neuter; kept apart from "wywołanie", one request an integration sends, and from "rozmowa", a conversation. |
@@ -62,6 +63,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | captain | kapitan | The word a ship's crew uses; masculine default, see the register. |
 | card | karta | Feminine; "karty", "kart". |
 | certificate | certyfikat | "Certyfikat urzędu certyfikacji" for an organization certificate. |
+| certificate log (public, where certificates are recorded) | dziennik certyfikatów | "publiczne dzienniki certyfikatów". |
 | Chat (card button) | Czat | Pages name it as the button shows. |
 | claim (recorded claim) | twierdzenie | "Zapisane twierdzenie" |
 | clipboard | schowek | Where Copy value puts a secret's value. |
@@ -206,6 +208,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | PR #N | PR #N | Stays as is, in mono. |
 | preset (keyboard) | zestaw | "Zestaw skrótów klawiszowych" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Pilny / Wysoki / Zwykły / Niski | Agrees with "priorytet"; the record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | okno prywatne | "poza oknem prywatnym". |
 | project | projekt | |
 | project files (a repository's `.infinitary` folder) | pliki projektu | The docs page and glossary entry for the folder. |
 | Projects (Settings section) | Projekty | |
@@ -267,6 +270,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | tablet | tablet | Masculine ("tablety"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Git's own word, as Polish developer tools say it; "tag osiągnięty" for work a tag holds. |
 | tag (a project's name for a kind of task) | etykieta | As GitHub's Polish pages name labels; a task "ma" its tags. |
+| tailnet (a person's Tailscale network) | twoja sieć Tailscale | Never "tailnet", as the Tailscale rows already say. |
 | Take over (become your first mate's computer) | Przejmij rolę | The button; "przejąć pracę" in a sentence. |
 | task | zadanie | Neuter: "1 zadanie", "2 zadania", "5 zadań". |
 | task board | tablica zadań | "Tablica" alone for the board itself. |

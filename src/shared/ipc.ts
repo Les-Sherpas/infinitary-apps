@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { browsersViewSchema } from "./browsers";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
@@ -404,6 +405,8 @@ export const pushContract = {
   // reads of a computer that runs work (docs/devices.md, "Your devices").
   "inf:computers:presence": { payload: z.array(computerPresenceSchema), surface: "core" },
   "inf:devices": { payload: z.array(deviceViewSchema), surface: "core" },
+  // The paired browsers and where one finds this computer, whole, after any change (docs/browser-door.md).
+  "inf:browsers": { payload: browsersViewSchema, surface: "core" },
   "inf:computers:resources": { payload: computerResourcesSchema, surface: "core" },
   // Where devices find this Mac, whole, after it reads differently - the
   // captain's choice, or this Mac's network moving (docs/devices.md).

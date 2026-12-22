@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ En Configuración → **General**, puedes cambiar **Abrir al iniciar sesión** o
 Para dejar de hacerlo, abre Configuración → **Dispositivos** en esa computadora y presiona **Salir**.
 Para desconectar una computadora de la computadora donde vive tu primer oficial, abre su menú, los tres puntos de su fila, y elige **Quitar**.
 Una computadora que solo controla a tu primer oficial necesita un enlace nuevo para volver.
+
+## Abrir a tu primer oficial en un navegador {#open-your-first-mate-in-a-browser}
+
+Un navegador que vinculas muestra la misma ventana que Infinitary, con tus tarjetas, tareas y conversación.
+Controla a tu primer oficial como lo hace otra computadora.
+
+1. En la computadora donde vive tu primer oficial, abre Configuración → **Dispositivos**.
+2. En **Navegadores**, presiona **+ Un navegador**.
+3. En esa computadora, presiona **Abrir**, o copia el enlace en una versión actual de Chrome, Edge, Firefox o Safari ahí.
+   En otro dispositivo de tu red de Tailscale, escanea el código o abre el segundo enlace.
+
+Cada enlace funciona una vez, durante diez minutos.
+El navegador guarda una clave que nunca sale de él, así que no vuelve a necesitar un enlace.
+
+Para abrirlo desde otro dispositivo, ejecuta la app de Tailscale en la computadora donde vive tu primer oficial y activa MagicDNS y HTTPS en los ajustes de DNS de Tailscale.
+Luego presiona **Obtener el certificado**.
+El certificado de Tailscale pone el nombre de esa computadora en registros públicos de certificados, que cualquiera puede leer.
+
+Un navegador no tiene dictado, tecla que muestre tarjetas sobre otras apps ni actualizaciones propias.
+Las tarjetas con un script o una fuente propia, y los paneles, solo se muestran en Infinitary.
+
+Para desconectar un navegador, presiona **Quitar** en su fila; cualquier pestaña que tenga abierta se detiene de inmediato.
 
 ## Mantener varios primeros oficiales {#keep-several-first-mates}
 

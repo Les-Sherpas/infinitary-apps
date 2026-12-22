@@ -387,6 +387,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:devices:change-address", () =>
           invoke("inf:devices:change-address", deviceId, address),
         ),
+      browsers: {
+        list: () => invoke("inf:browsers:list"),
+        invite: () => invoke("inf:browsers:invite"),
+        stop: (handle) => invoke("inf:browsers:stop", handle),
+        remove: (browserId) => invoke("inf:browsers:remove", browserId),
+        tailscaleCertificate: () => invoke("inf:browsers:tailscale-certificate"),
+        onBrowsers: (listener) => subscribe("inf:browsers", listener),
+      },
       onDevices: (listener) => subscribe("inf:devices", listener),
       onResources: (listener) => subscribe("inf:computers:resources", listener),
       directions: () => invoke("inf:computers:directions"),

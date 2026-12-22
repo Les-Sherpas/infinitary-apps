@@ -614,6 +614,9 @@ export function hermeticEnv(input: {
     INFINITARY_GITHUB_CLI: "none",
     // No built-in Tailscale binary unless a spec names its own stand-in.
     INFINITARY_TAILSCALE_BIN: "none",
+    // No Tailscale app unless a spec names its own stand-in, so the browser
+    // door never reads or asks this computer's own (docs/browser-door.md).
+    INFINITARY_TAILSCALE_APP_BIN: "none",
     // No start entry is in place unless the spec names its own stand-in
     // file, so no test reads this computer's own (docs/run.md, "When the
     // command stops").

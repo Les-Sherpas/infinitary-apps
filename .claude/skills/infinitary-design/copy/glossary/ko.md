@@ -40,6 +40,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | borderless (a game's display mode) | 테두리 없음 | As games name it in their display settings. |
 | branch | 분기 | GitHub's Korean docs say 분기; the main branch is 기본 분기 |
 | bring up to date | 최신 상태로 맞추다 | Replaces rebase and conflict; "conflicts with newer work" is 더 새로운 작업과 겹쳐요 |
+| browser (a web browser paired with the first mate) | 브라우저 | The button is + 브라우저, like + 컴퓨터. |
 | budget (an account's spending budget) | 예산, 지출 예산 | An amount in US dollars per day, week or month; the menu item and command say 지출 예산. Kept apart from 사용 한도 (a plan's allowance). |
 | builder (the crewmate whose change a review reads) | 빌더 | The crewmate whose change a review reads; 빌더의 제공자. |
 | built in place | 그 자리에서 만듦 | |
@@ -50,6 +51,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | captain | 선장, 선장님 | 선장님 when addressed in a sentence, 선장 in a label or the feed |
 | card | 카드 | |
 | certificate | 인증서 | An organization CA certificate in the custom API form |
+| certificate (the HTTPS certificate Tailscale gives a computer's name) | 인증서 | "HTTPS 인증서", as the Tailscale rows already say. |
+| certificate log (public, where certificates are recorded) | 인증서 로그 | "공개 인증서 로그". |
 | Chat (card button) | 채팅 | Pages name it as the button shows. |
 | claim (recorded claim) | 주장 | "Recorded claim" is 기록된 주장 |
 | clipboard | 클립보드 | Where Copy value puts a secret's value. |
@@ -167,6 +170,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
 | Overruled (the Wrapped number) | 추천 변경 | |
 | pace (the crew's work, to a budget) | 작업 속도를 조절하다 | "정한 금액에 맞춰 작업 속도를 조절해요". |
+| pair / paired (a browser with the first mate) | 페어링 | "페어링된 브라우저". |
 | panel | 패널 | |
 | part (of a program) | 부분 | "Part of" is 상위 작업 |
 | passcode (iOS) | 암호 | iOS's own word. |
@@ -183,6 +187,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | PR #N | PR #N | Kept as written, in mono |
 | preset | 프리셋 | |
 | priority: urgent / high / normal / low (a task's) | 긴급 / 높음 / 보통 / 낮음 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | 비공개 창 | As Safari and Chrome's Korean name it. |
 | project | 프로젝트 | |
 | project files (a repository's .infinitary folder) | 프로젝트 파일 | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | prompt (a task's) | 요청 | "Task prompt" is 작업 요청 |
@@ -244,6 +249,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | tablet | 태블릿 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 태그 | Git's word, as Korean developer tools say it; the sentence names commits or patterns, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 태그 | The app's own word and the usual Korean software loanword, never 라벨; no plural form. "Tag a task" is 작업에 태그를 붙이다, taking one off is 태그를 떼다, "By tag" is 태그별. |
+| tailnet (a person's Tailscale network) | Tailscale 네트워크 | Never "tailnet", as the Tailscale rows already say. |
 | task | 작업 | |
 | task board | 작업 보드 | 보드 alone for the board itself. |
 | task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |

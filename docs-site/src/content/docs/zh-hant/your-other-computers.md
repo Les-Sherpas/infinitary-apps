@@ -8,6 +8,8 @@ source:
     "718566354b368004"
   "#control-your-first-mate-from-another-computer":
     "acfc0f8b5d81ea1e"
+  "#open-your-first-mate-in-a-browser":
+    "f5491bdc9aff8b30"
   "#keep-several-first-mates":
     "017bd29577dda77d"
   "#rename-a-computer":
@@ -117,6 +119,28 @@ Infinitary 會問一次是否要從那裡控制大副；按 **從這裡控制它
 想停止，就在那台電腦上打開設定 → **裝置**，按 **退出**。
 想讓一台電腦和大副所在的電腦切斷連結，打開它的選單（在它那一列的三個點裡），選擇 **移除**。
 只用來控制大副的電腦，需要新的連結才能回來。
+
+## 在瀏覽器中開啟大副 {#open-your-first-mate-in-a-browser}
+
+已配對的瀏覽器會顯示和 Infinitary 相同的視窗，包括你的卡片、任務和對話。
+它會像另一台電腦一樣控制大副。
+
+1. 在大副所在的電腦上，打開設定 → **裝置**。
+2. 在 **瀏覽器** 下方，按 **+ 瀏覽器**。
+3. 在那台電腦上按 **開啟**，或把連結複製到那裡較新的 Chrome、Edge、Firefox 或 Safari。
+   在你的 Tailscale 網路中的另一台裝置上，掃描條碼或開啟第二個連結。
+
+每個連結只能用一次，效期十分鐘。
+瀏覽器保有一把從不離開它的金鑰，所以不再需要連結。
+
+想從另一台裝置開啟，就在大副所在的電腦上執行 Tailscale App，並在 Tailscale 的 DNS 設定中開啟 MagicDNS 和 HTTPS。
+然後按 **取得憑證**。
+Tailscale 的憑證會把那台電腦的名稱寫進公開的憑證紀錄，任何人都能讀取。
+
+瀏覽器沒有聽寫、在其他 App 上方顯示卡片的按鍵，也沒有自己的更新。
+含有腳本或自有字體的卡片，以及面板，只會在 Infinitary 中顯示。
+
+想切斷一個瀏覽器，就在它那一列按 **移除**；它開著的任何分頁都會立刻停止。
 
 ## 保留多位大副 {#keep-several-first-mates}
 
