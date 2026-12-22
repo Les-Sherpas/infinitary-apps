@@ -3,7 +3,8 @@
  * "A new feature"). Taken from INF-8661's survey of what the home and a computer
  * that runs work each wrote for themselves: a slice or pair that `merges` names
  * the part of that plan which removes it, and deletes the entry in the same
- * change; one that `stands` names one of the seven listed reasons and why.
+ * change; one that `stands` names why and one of the seven reasons for a
+ * difference between computers, or one of the three hold reasons for `shapes.holds`.
  * Data only, with type-only imports, so the check can load the base's copy.
  */
 import type { CopyReason, Ledger, Owner, Slice } from "./second-copies.ts";
@@ -441,9 +442,8 @@ export const LEDGER: Ledger = {
     "src/shared/dependencyVisual.ts": "`placed` is the set of tasks already laid out",
   },
   /**
-   * The stores of each area that has one shape every computer reports, and the reads of them outside the
-   * adapter folders that stand or that a part merges (docs/helper.md, "A new feature"). A line that reads a
-   * store the ledger does not hold reads the shape through the computer port instead.
+   * Computer facts come through the port outside adapters. Task gates come from the hold owner
+   * even inside adapters (docs/helper.md, "A new feature").
    */
   shapes: {
     holds: {

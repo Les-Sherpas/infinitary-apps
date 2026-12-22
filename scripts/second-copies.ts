@@ -28,6 +28,8 @@
  *             instead of its shape through the computer port. The ledger names
  *             each area's stores and holds each read that stands for a listed
  *             reason; a read it does not hold fails, and a count only falls.
+ *             Task gates instead have one owner across all folders, including
+ *             adapters, and separate reasons for storage, writes and wording.
  *
  * The data is `scripts/second-copies-ledger.ts`; this file only keeps it and
  * the code in step. Whether a difference rests on a listed reason is a
@@ -93,13 +95,13 @@ export type Ledger = {
   twins?: Record<string, Slice[]>;
   /** `<path>`: a file whose `placed` or `elsewhere` is an ordinary word (a placed picture, code in another project), and what it means there. */
   wordsOnly?: Record<string, string>;
-  /** Per area that has one shape every computer reports, its stores and the direct reads of them that stand. */
+  /** Direct reads outside the computer port or the task hold owner need an area-specific reason. */
   shapes?: Record<string, AreaShape>;
 };
 
-/** An area's one shape (docs/helper.md, "A new feature") and the stores a rule outside the adapters must not read. */
+/** An area’s shape and the stores it owns (docs/helper.md, "A new feature"). */
 export type AreaShape = {
-  /** Where the shape is read: the port side and its builder, for the message that refuses a read. */
+  /** Where a refused reader should get the fact instead. */
   shape: string;
   /** Per store, its name and the regular expression (source text) a line of code reads it by. */
   stores: Record<string, string>;
@@ -423,10 +425,8 @@ export function storeReadsIn(text: string, stores: Record<string, string>): { li
 }
 
 /**
- * The reads of an area's stores outside the adapter folders that the ledger
- * does not hold: a rule reads the area's shape through the computer port, and
- * a read of the store itself stands only with a listed reason. Like the
- * baseline readings, a file may keep its count or lose some.
+ * Adapters own the computer facts they report but have no special access to
+ * raw task gates. In either case the allowed count per file can only fall.
  */
 function shapeProblems(tree: Tree, ledger: Ledger): string[] {
   const problems: string[] = [];
