@@ -1229,7 +1229,8 @@ It runs inside the arrive, after the record is placed and before the first mate 
 6. Runs on choices naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
 7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, what the running service still uses until it ends, its display's key on Linux among them, which the files command refuses there and would read under `moved-away/` (`docs/files.md`, "What is refused"), and a takeover's ask, answer and copy.
 
-Step 7 sets aside any part file a start of the work display left beside its key. The files command refuses the whole set-aside folder, including a part that holds the live key.
+Step 7 sets aside any part file a start of the work display left beside its key.
+The files command refuses the whole set-aside folder, including a part that holds the live key.
 
 Every change on disk is noted before it is made, as one more line of the move's step log, `hand-over-undo.jsonl` in the move's folder (`HandOverJournal` and `HandOverStepLog`, `src/core/homeMove/handOverJournal.ts`), so a failure before the first mate starts takes all of it back, even after a restart, and the service loads its own work again.
 A hand-over of thousands of tasks notes over a hundred thousand steps, so no step rewrites the ones before it, and `arriving.json` only says that a hand-over began.

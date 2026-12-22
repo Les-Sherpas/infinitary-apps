@@ -5,7 +5,8 @@ It is a plain file transport between the computers Infinitary already connects, 
 It only reads: nothing writes onto another computer.
 
 The captain chose its reach and its consent on INF-2468.
-It reaches files that computer's user can read outside protected places. Inside the app's data and work folders only declared working data is readable.
+It reaches files that computer's user can read outside protected places.
+Inside the app's data and work folders only declared working data is readable.
 A computer that runs as another macOS user on the home's own Mac reaches the home's files only as that user, outside the captain's private folders (below, "Another user on this Mac").
 A copy needs no click: each one adds one line to its task's record.
 
@@ -72,19 +73,25 @@ The copy there goes with that task's folder (`docs/task-retention.md`), so a Sav
 
 The command refuses each app data folder and each folder a computer runs work from, including their own listings (`protectedPlaces`).
 This covers both flavors under every name the app has had (`USER_DATA_FOLDERS`), including older folders a one-time move leaves behind, and a work folder of its own.
-A new file or folder starts closed. This includes keys such as the local door and git endpoint keys, browser profiles, and any unfinished display key.
-Copies stay closed in full, even for a record or working file readable at its original path. This includes moves under `moved-away/` and `home-arriving/` and every state of a standby copy.
+A new file or folder starts closed.
+This includes keys such as the local door and git endpoint keys, browser profiles, and any unfinished display key.
+Copies stay closed in full, even for a record or working file readable at its original path.
+This includes moves under `moved-away/` and `home-arriving/` and every state of a standby copy.
 
 `readableAppPath` and `readableWorkPath` in `src/core/paths.ts` declare the exceptions relative to each root:
 
 - The active record (`firstmate.db`, its `-wal` and `-shm` files), projects in `fleet/` and task folders in `crewmates/` on the home.
-- Task folders in `tasks/` on a computer that runs work. On both sides a task's `sessions/antigravity/` stays closed because that program links to the account token there, by a hard link on Windows.
-- Working copies in `worktrees/`, the local `default-workspace/` and retained working files in `kept-files/` on both sides. A card can still take a file from a working copy and its saved copy can still travel from a task folder.
+- Task folders in `tasks/` on a computer that runs work.
+  On both sides a task's `sessions/antigravity/` stays closed because that program links to the account token there, by a hard link on Windows.
+- Working copies in `worktrees/`, the local `default-workspace/` and retained working files in `kept-files/` on both sides.
+  A card can still take a file from a working copy and its saved copy can still travel from a task folder.
 
 Pi's own folder (`~/.pi`), the system's saved passwords (`~/Library/Keychains`, `~/.local/share/keyrings`) and any file named `.credentials.json` stay closed independently.
-The command checks names and resolved paths, so a link to a protected place is refused too. On a Mac the guard compares names without case; only the declared spellings open a path.
+The command checks names and resolved paths, so a link to a protected place is refused too.
+On a Mac the guard compares names without case; only the declared spellings open a path.
 It checks the file and each parent against the roots by device and inode too, so a second path such as `/System/Volumes/Data` cannot hide a root, even one made after the first look.
-For a hard link it also checks loose files directly in the closed roots, such as `home.json`. A hard link elsewhere to a file deeper in a closed tree has no such parent and is not found by this check.
+For a hard link it also checks loose files directly in the closed roots, such as `home.json`.
+A hard link elsewhere to a file deeper in a closed tree has no such parent and is not found by this check.
 Cards and files kept by panels use the same guard (`isProtectedFile`).
 A task that is not running has no hand-over folder and is refused, as is a computer out of reach and one whose Infinitary must be updated first.
 Every refusal says what to do, never an error code, and nothing is set aside for it.
