@@ -1,5 +1,5 @@
 import type { MacMemoryPressure } from "@shared/resources";
-import koffi, { type KoffiFunction } from "koffi";
+import koffi from "koffi";
 
 /**
  * The Mac memory facts `vm_stat` and `sysctl` print, read from the same
@@ -41,6 +41,7 @@ const XSU_USED_OFFSET = 16;
 const PRESSURE_BYTES = 4;
 /** A native call that has not answered by then is a failed read, as the commands' own limit makes theirs. */
 export const MAC_NATIVE_READ_MS = 1_000;
+/** The largest page size taken as real; Macs use 4 KiB or 16 KiB pages. */
 const MAX_PAGE_BYTES = 1024 * 1024;
 
 /**
@@ -80,7 +81,7 @@ export function macPressureLevelFrom(level: Buffer, length: number): number | un
 }
 
 /** A bound C function as this reader calls it: on a worker thread, answering its callback. */
-type NativeCall = Pick<KoffiFunction, "async">;
+type NativeCall = { async: (...args: unknown[]) => void };
 
 /** The libSystem calls the reader makes (`bind`), with the task port `mach_port_deallocate` names. */
 export type MacMemoryCalls = {
@@ -94,16 +95,21 @@ export type MacMemoryCalls = {
 
 function bind(): MacMemoryCalls {
   const system = koffi.load("/usr/lib/libSystem.B.dylib");
-  // i18n-exempt: C declarations koffi binds, read by no one. Every pointer is
-  // a Buffer the call writes into; a Buffer reaches `void *` as its own bytes.
+  // Every pointer is a Buffer the call writes into; a Buffer reaches `void *`
+  // as its own bytes.
   return {
+    // i18n-exempt: a C declaration koffi binds, read by no one
     hostSelf: system.func("uint32_t mach_host_self()"),
+    // i18n-exempt: a C declaration koffi binds, read by no one
     pageSize: system.func("int host_page_size(uint32_t host, void *out)"),
     statistics: system.func(
+      // i18n-exempt: a C declaration koffi binds, read by no one
       "int host_statistics64(uint32_t host, int flavor, void *info, void *count)",
     ),
+    // i18n-exempt: a C declaration koffi binds, read by no one
     deallocate: system.func("int mach_port_deallocate(uint32_t task, uint32_t name)"),
     sysctl: system.func(
+      // i18n-exempt: a C declaration koffi binds, read by no one
       "int sysctlbyname(const char *name, void *old, void *oldlen, void *new, size_t newlen)",
     ),
     // `mach_task_self()` is a macro over this global, fixed for the process's life.
