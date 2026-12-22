@@ -1061,16 +1061,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   private release(deviceId: string): void {
     const ready: string[] = [];
     let behind = false;
-    for (const record of this.options.tasks.listLive()) {
-      if (record.deviceId !== deviceId) continue;
-      const placed = this.load(record.id, deviceId);
-      if (!this.ready(deviceId, record.id)) {
+    // A task absent from the roster is ready too: it has no events to replay.
+    for (const taskId of this.options.tasks.liveIdsOn(deviceId)) {
+      const placed = this.load(taskId, deviceId);
+      if (!this.ready(deviceId, taskId)) {
         behind = true;
         continue;
       }
       if (placed.released) continue;
       placed.released = true;
-      ready.push(record.id);
+      ready.push(taskId);
     }
     const device = this.device(deviceId);
     if (!behind && device.saidGone) {
