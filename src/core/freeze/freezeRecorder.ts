@@ -426,6 +426,10 @@ export class FreezeRecorder {
       this.options.onFreeze(line.data);
     });
     worker.on("error", () => void this.stop());
+    // The recorder holds no process open, as its heartbeat holds none. After the listeners:
+    // adding a worker's first "message" listener refs it again in Node, undoing the
+    // watchdog's own unref.
+    worker.unref();
     // The newest heartbeat's stamp, speed probe and fastest probe, which the
     // watchdog reads without a message (./watchdog.ts, BEAT_SLOT).
     const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 3));
