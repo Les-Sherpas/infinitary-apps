@@ -162,7 +162,7 @@ private fun PanelLine(words: String, tag: String, action: String? = null, perfor
  * body did on Home (`MeasuresAgain`); [measuresAgain], on that layout, has it measure again once the view is released.
  */
 @Composable
-fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measuresAgain: MeasuresAgain? = null) {
+internal fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measuresAgain: MeasuresAgain? = null) {
     val dark = LocalDark.current
     val colorTheme = LocalColorTheme.current
     val scale = PhoneTextSize.scale(LocalConfiguration.current.fontScale)
