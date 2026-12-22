@@ -924,6 +924,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "The window lending its unsent message to the card overlay as it opens",
   ],
+  "inf:composer:keep": [
+    "window",
+    "The window giving back the card overlay's words it could not take because words were typed in its box as they came",
+  ],
   "inf:overlay:wide": [
     "window",
     "The card overlay's panel widening to the display while its card is made large, and back",
