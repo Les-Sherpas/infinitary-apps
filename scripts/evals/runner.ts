@@ -228,7 +228,8 @@ export type Deps = {
     clock: Ticker,
     /** A Claude role's account folder (`claudeRoleFolders`), where its sessions open. */
     folder?: string,
-    comparison?: { seat: CompareCase["seat"]; env: MeteredPhase["env"] },
+    /** A paired seat's gate, and the environment production hands its client (`comparisonClientEnv`). */
+    comparison?: { seat: CompareCase["seat"]; env: MeteredPhase["env"]; client: () => NodeJS.ProcessEnv },
   ) => Promise<{ factory: SessionFactory; binding: SessionBinding }>;
   registryHash?: () => string;
   scratch?: () => string;
@@ -237,6 +238,11 @@ export type Deps = {
   /** The Claude folder that client runs in (`claudeCrewFolder`). */
   crewFolder?: string;
   boxedComparison?: { upstream: string; executable: string };
+  /**
+   * The environment a comparison's Claude clients start from: `hostEnv()`, whose home folder holds
+   * each account's folder and its sign-in, unless a boxed run names its box's.
+   */
+  clientBase?: () => NodeJS.ProcessEnv;
 };
 
 function processParents(): Map<number, number> {
@@ -637,6 +643,20 @@ export function workspaceClaudeEnv(base: NodeJS.ProcessEnv = hostEnv()): NodeJS.
   );
   return { ...env, CLAUDE_CODE_MAX_RETRIES: String(LIMITS.retries) };
 }
+/**
+ * A paired seat's Claude client environment, behind the trial's input gate. It keeps the host's own
+ * HOME: on a Mac an account folder's sign-in sits in that home's Keychain, and under the case home
+ * the client cannot reach it and answers "Not logged in" before any request. The case home is the HOME
+ * of each command the client runs, through the case's shell prefix (`shellPrograms`), and the
+ * Infinitary builder's personal folder (`personalRoot`).
+ */
+export function comparisonClientEnv(
+  gate: MeteredPhase["env"],
+  out: string,
+  base: NodeJS.ProcessEnv = hostEnv(),
+): NodeJS.ProcessEnv {
+  return { ...workspaceClaudeEnv(base), ...gate, INFINITARY_DATA: join(out, ".no-app") };
+}
 export function evaluationLimits(evaluation: EvaluationModule): Limits {
   return {
     ...LIMITS,
@@ -700,7 +720,7 @@ export async function runEvaluation(
     if (options.arm !== "commands" || comparison.cases.length !== evaluation.cases.length ||
       limits.providerReruns !== 0 || hash(limits.workspace) !== hash(COMPARE_LIMITS))
       throw new Error("The Claude comparison needs the commands arm and matched workspace limits without retries");
-    const client = await checkClaudeClient({ ...workspaceClaudeEnv(), ...(deps.boxedComparison ? { INFINITARY_CLAUDE_CLI: deps.boxedComparison.executable } : {}) });
+    const client = await checkClaudeClient({ ...workspaceClaudeEnv(deps.clientBase?.()), ...(deps.boxedComparison ? { INFINITARY_CLAUDE_CLI: deps.boxedComparison.executable } : {}) });
     if (client.state !== "ready" || !client.version) throw new Error("The comparison needs a versioned Claude client");
     clientVersion = client.version;
   }
@@ -1007,17 +1027,17 @@ export async function runEvaluation(
             tokensReserved += reserve;
             const role = options.roles[test.role];
             const folder = folders[test.role];
-            const caseHome = host.spec.personalRoot;
+            const gate = phase?.env;
+            const seatEnv = gate ? () => comparisonClientEnv(gate, out, deps.clientBase?.()) : undefined;
             const connect = deps.factory
-              ? await deps.factory(role, dir, clock, folder, compareCase && phase ? { seat: compareCase.seat, env: phase.env } : undefined)
+              ? await deps.factory(role, dir, clock, folder, compareCase && gate && seatEnv ? { seat: compareCase.seat, env: gate, client: seatEnv } : undefined)
               : await productionFactory(
                   role,
                   userData,
                   dir,
                   clock,
                   folder,
-                  phase ? () => ({ ...workspaceClaudeEnv(), ...(caseHome ? { HOME: caseHome, USERPROFILE: caseHome } : {}), ...phase?.env, INFINITARY_DATA: join(out, ".no-app") })
-                    : workspace ? workspaceClaudeEnv : evaluationClaudeEnv,
+                  seatEnv ?? (workspace ? workspaceClaudeEnv : evaluationClaudeEnv),
                   options.version,
                   compareCase?.seat === "plain",
                   !!compareCase,
