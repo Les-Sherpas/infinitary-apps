@@ -613,6 +613,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   const hostedAlways = [
     "release.yml:resolve",
     "release.yml:notes",
+    "release.yml:play",
     "release.yml:phone",
     "release.yml:zip",
     // INF-2498's plan, piece 2: the uploads, on a machine GitHub hosts.
