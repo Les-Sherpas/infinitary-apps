@@ -31,6 +31,7 @@ import { E2E_MAX_WORKERS } from "./e2e/lanes";
 import { MIC_PREFLIGHT } from "./e2e/micPreflight";
 import { axiBin, computerLines, declared, repoRoot, start } from "./helpers/heavyRunLine";
 import { withoutLoadLine } from "./helpers/noLoadLine";
+import { processTable } from "./helpers/processTable";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -406,45 +407,27 @@ function checkChangedRepo() {
   return { dir, git, write, commit };
 }
 
-function processTable(columns: string): string {
-  // The whole table grows with the computer's process count: one with a few thousand
-  // processes printed about 1.1 MB, past execFileSync's default 1 MiB maxBuffer, and the
-  // read failed with ENOBUFS.
-  return execFileSync("ps", ["-axo", columns], {
-    encoding: "utf8",
-    maxBuffer: Number.POSITIVE_INFINITY,
-  });
-}
-
 // INF-9271 part 1 (captain choice `run_size = up-to-four`): repo check and test commands
 // ask the load line themselves within 4 processors, Vitest runs within 2 (INF-10863,
 // captain choice `vitest-two`), ride an outer hold without asking,
 // and leave CI, BORROWED_PLACE and no-line shells unchanged.
 /** Whether the process `pid` is now the bare waiter `takeHeavyRunPlace` becomes, and whether an esbuild service runs under it. */
 function waitingProcess(pid: number): { waiter: boolean; esbuild: boolean } {
-  const rows = processTable("pid=,ppid=,command=")
-    .split("\n")
-    .map((row) => row.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/))
-    .filter((row) => row !== null)
-    .map(([, id, parent, command]) => ({
-      id: Number(id),
-      parent: Number(parent),
-      command: command as string,
-    }));
+  const rows = processTable();
   const tree = new Set([pid]);
   for (let grew = true; grew; ) {
     grew = false;
     for (const row of rows)
-      if (tree.has(row.parent) && !tree.has(row.id)) {
-        tree.add(row.id);
+      if (tree.has(row.ppid) && !tree.has(row.pid)) {
+        tree.add(row.pid);
         grew = true;
       }
   }
-  const own = rows.find((row) => row.id === pid)?.command ?? "";
+  const own = rows.find((row) => row.pid === pid)?.command ?? "";
   return {
     waiter: own.includes(join("scripts", "heavy-run-place.ts")) && own.includes("--wait-as-hold"),
     esbuild: rows.some(
-      (row) => tree.has(row.id) && /[/\\]esbuild(\.exe)? --service/.test(row.command),
+      (row) => tree.has(row.pid) && /[/\\]esbuild(\.exe)? --service/.test(row.command),
     ),
   };
 }
@@ -822,15 +805,12 @@ console.log("ran with", selection.length);
     };
     delete env.INFINITARY_UNIT_TEMP_ROOT_OWNED;
     const vitestIn = (group: number) =>
-      processTable("pgid=,command=")
-        .split("\n")
-        .map((row) => row.trim().split(/\s+(.*)/s))
-        .some(
-          ([pgid, command]) =>
-            Number(pgid) === group &&
-            command?.startsWith(`${process.execPath} `) &&
-            command.includes("vitest.mjs run"),
-        );
+      processTable().some(
+        (row) =>
+          row.pgid === group &&
+          row.command.startsWith(`${process.execPath} `) &&
+          row.command.includes("vitest.mjs run"),
+      );
     const run = start(
       process.execPath,
       [join(repoRoot, "scripts", "vitest-run.ts"), "tests/job-cores.test.ts"],

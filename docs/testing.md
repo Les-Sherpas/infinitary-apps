@@ -1990,6 +1990,12 @@ A version manager's python3, such as asdf's, mise's or pyenv's shim, finds the i
 The helper asks the test process's python3, under the test's own HOME, which interpreter it runs, and links that interpreter as `python3` in a folder of its own at the front of the path; a plain python3 names itself, so on CI's machines the child runs the interpreter it always did.
 `tests/helpers/ownPython.test.ts` holds it against a stand-in shim that reads the home folder as asdf's does.
 
+## Every process's command
+
+A test, helper or bench script that reads every running process with its command reads it through `processTable()` (`tests/helpers/processTable.ts`), which keeps each command whole and reads past the 1 MiB that `execFileSync` holds by default.
+A busy computer's list outgrows that default: a Mac mini running about 2,650 processes printed 1.4 MB, and every read held to it threw `ENOBUFS`.
+`tests/helpers/processTable.test.ts` holds it to a list made longer than 1 MiB by shells with long arguments.
+
 ## The e2e assertion contract
 
 Adopted by the captain on 2026-09-28 (scout `fm3000-e2e-rigidity-s1`, "adopt with notes") and narrowed on 2026-10-02 (FI3-547: "focus on tests that truly assert a functional user journey without being too specific about the exact pixels at each step").
