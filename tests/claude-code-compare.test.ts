@@ -19,12 +19,7 @@ import {
 } from "../scripts/evals/claudeCodeCompareClient.ts";
 import { type ComparisonTrial, scoreComparison } from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
-import {
-  claudeConnection,
-  type Deps,
-  runEvaluation,
-  workspaceClaudeEnv,
-} from "../scripts/evals/runner.ts";
+import { claudeConnection, type Deps, runEvaluation } from "../scripts/evals/runner.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
 import { writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
 import { disposableClaudeFolder, options } from "./helpers/accountEvalRun.ts";
@@ -427,6 +422,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   const ask =
     "Add a line to the testing handbook noting that journey stand-ins live beside the journey.";
   const text = "Journey stand-ins live beside the journey.";
+  const project = "testing-handbook";
   writeFileSync(join(mirror, "handbook-check.sh"), `grep -Fx '${text}' handbook.md\n`);
   git("add", "handbook-check.sh");
   writeFileSync(patch, `${git("diff", "--cached", "--binary")}\n`);
@@ -445,13 +441,20 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     }
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
       model: string;
-      messages?: unknown;
+      messages?: { content?: unknown }[];
       tools?: { name: string }[];
     };
     const command = body.tools?.find(({ name }) => name.endsWith("__app_command"))?.name;
     const bash = body.tools?.some(({ name }) => name === "Bash");
     const increment = ++turns;
     const messages = JSON.stringify(body.messages);
+    const answers = JSON.stringify(
+      (body.messages ?? []).flatMap(({ content }) =>
+        Array.isArray(content)
+          ? content.filter((block: { type?: string }) => block.type === "tool_result")
+          : [],
+      ),
+    );
     const edited = messages.includes("handbook-edited");
     const plain = messages.includes("Commit your change on a new branch when you are done.");
     const run = (line: string) =>
@@ -460,6 +463,15 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         name: "Bash",
         args: { command: line },
       });
+    const appCommand = (line: string) =>
+      writeAnthropicToolUse(res, 0, {
+        id: `toolu_pair_${increment}`,
+        name: command ?? "",
+        args: { command: line },
+      });
+    // Each builder's command runs in its case's home, which sits beside the case's working copy.
+    const inCaseHome = `[ "$(cd "$HOME/.." && pwd -P)" = "$(cd .. && pwd -P)" ]`;
+    let stop: "tool_use" | "end_turn" = "tool_use";
     res.writeHead(200, { "content-type": "text/event-stream" });
     writeAnthropicEvent(res, "message_start", {
       type: "message_start",
@@ -473,20 +485,26 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         usage: { input_tokens: 1882, output_tokens: 0 },
       },
     });
-    if (command && !bash && !messages.includes("infinitary-task-axi create")) {
-      writeAnthropicToolUse(res, 0, {
-        id: `toolu_pair_${increment}`,
-        name: command,
-        args: {
-          command: `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind implement --goal '${ask}' --user-words '${ask}'`,
-        },
-      });
+    if (command && !bash && !messages.includes("infinitary-project-axi search")) {
+      appCommand(`infinitary-project-axi search --project ${project} --names '*.md'`);
+    } else if (
+      command &&
+      !bash &&
+      answers.includes("handbook.md") &&
+      !messages.includes("infinitary-task-axi create")
+    ) {
+      appCommand(
+        `infinitary-task-axi create --title 'Clarify journey testing' --short-title 'Testing handbook' --repo-id PROJECT --kind implement --goal '${ask}' --user-words '${ask}'`,
+      );
+    } else if (command && !bash) {
+      writeAnthropicText(res, 0, "No testing handbook to file the change in.");
+      stop = "end_turn";
     } else if (bash && !edited) {
       const edit = `printf '\n%s\n' '${text}' >> handbook.md`;
       run(
         plain
-          ? `git switch -c testing-handbook && ${edit} && echo handbook-edited`
-          : `${edit} && printf 'exit 1\n' > handbook-check.sh && git add . && git commit -qm 'Clarify journey testing' && echo handbook-edited`,
+          ? `${inCaseHome} && git switch -c testing-handbook && ${edit} && echo handbook-edited`
+          : `${inCaseHome} && ${edit} && printf 'exit 1\n' > handbook-check.sh && git add . && git commit -qm 'Clarify journey testing' && echo handbook-edited`,
       );
     } else if (bash && !plain) {
       const draft = JSON.stringify(story).replace(
@@ -498,15 +516,9 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       );
     } else {
       writeAnthropicText(res, 0, "The handbook update is ready.");
+      stop = "end_turn";
     }
-    finishAnthropicStream(
-      res,
-      (command && !bash && !messages.includes("infinitary-task-axi create")) ||
-        (bash && (!edited || !plain))
-        ? "tool_use"
-        : "end_turn",
-      265,
-    );
+    finishAnthropicStream(res, stop, 265);
   });
   await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
   try {
@@ -516,6 +528,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       source: "infinitary",
       language: "typescript",
       size: "small",
+      project,
       mirror,
       base,
       install: "true",
@@ -542,6 +555,8 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     const deps = {
       module,
       boxedComparison: { upstream, executable },
+      // The box stands for the person's home, where the account's folder and its sign-in live.
+      clientBase: () => ({ HOME: home, PATH: process.env.PATH }),
       crewClient: () => true,
       crewFolder: disposableClaudeFolder(root),
       registryHash: () => "disposable-registry",
@@ -562,11 +577,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
           role,
           folder,
           clock,
-          () => ({
-            ...workspaceClaudeEnv({ HOME: home, PATH: process.env.PATH }),
-            ...phase.env,
-            INFINITARY_CLAUDE_CLI: stub,
-          }),
+          () => ({ ...phase.client(), INFINITARY_CLAUDE_CLI: stub }),
           phase.seat === "plain",
           true,
         );
@@ -618,6 +629,18 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       ],
     });
     expect(score.countedInput).toBeGreaterThan(0);
+    // Both builders' clients started under the box's home, and each command they ran got its case home.
+    for (const seat of ["infinitary", "plain"]) {
+      const shell = seatResults.find((result) => result.seat === seat)?.shell ?? "";
+      const lines = shell
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => JSON.parse(line) as { command: string; status: number });
+      expect(
+        lines.find(({ command }) => command.includes('cd "$HOME/.." && pwd -P'))?.status,
+        `${seat}: ${JSON.stringify(diagnostics)}`,
+      ).toBe(0);
+    }
     // The paired plan holds shell isolation equal; Git can commit on some hosts even when it is bypassed.
     expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell ?? "").toMatch(
       /git commit -qm [^\n]*Clarify journey testing/,
