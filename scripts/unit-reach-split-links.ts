@@ -428,6 +428,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/placed/placedMoves.ts" ||
       path === "src/core/placed/placedArtifactWrites.ts",
     readers: [
+      "src/core/accounts/claudeDisconnect.bounded.test.ts",
       "src/core/computers/computerPort.contract.test.ts",
       "src/core/computers/copies.bounded.test.ts",
       "src/core/core.boot.test.ts",
