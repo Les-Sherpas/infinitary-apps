@@ -25,7 +25,7 @@ import {
   type HostPageStorage,
 } from "@core/host";
 import { TASK_BROWSER_PASTE_MAX } from "@shared/taskBrowser";
-import { type Holding, holdPage, holdReady, newHolding } from "./pageHold";
+import { answerScript, type Holding, holdPage, holdReady, newHolding } from "./pageHold";
 import { cropPng } from "./pngCrop";
 import { PageFrames, type SessionSend } from "./taskBrowserFrames";
 import { type ProtocolSend, wheelScroll } from "./wheelScroll";
@@ -107,58 +107,65 @@ const CHOOSE_OPTION = `function (wanted) {
  * stopped as it is sent, since Chrome acts on a form's move before the
  * page's navigate event.
  * The clipboard is written only while the captain holds the browser
- * (docs/task-browser.md, "Copy"): until the host says so with `holdKey`
- * (`holdScript` in pageHold.ts), a page's copy and cut commands and its
- * clipboard writes are refused.
+ * (docs/task-browser.md, "Copy"): until the host says so (`holdScript` in
+ * pageHold.ts), a page's copy and cut commands and its clipboard writes are
+ * refused.
  * This runs in every document, a frame's too, before the page's own script,
  * tells the host through a binding whose name it removes at once, and hears
- * the host's answer through a function only the host knows the name of.
+ * the host through a function a page can find but not use without `hostKey`.
  */
-export function pickerGuard(binding: string, answerName: string, holdKey: string): string {
+export function pickerGuard(binding: string, answerName: string, hostKey: string): string {
   return `(() => {
   const tell = globalThis[${JSON.stringify(binding)}];
   delete globalThis[${JSON.stringify(binding)}];
   const say = (kind) => { try { tell(kind); return true; } catch { return false; } };
-  const answers = new Map();
-  let asked = 0;
-  // The page may find the answer function by its name, but never the key.
-  const holdKey = ${JSON.stringify(holdKey)};
-  let held = false;
-  Object.defineProperty(globalThis, ${JSON.stringify(answerName)}, {
-    value: (n, allow, key) => {
-      if (n === "hold") { if (key === holdKey) held = allow === true; return; }
-      const answer = answers.get(n); answers.delete(n); if (answer) answer(allow === true);
-    },
-  });
-  // Read before the page's own script can replace them, so the clipboard's
-  // guards below call only what the browser gave.
+  // Read before the page's own script can replace them: the guards below run
+  // while that script runs, and call only what the browser gave.
   const apply = Reflect.apply;
+  const define = Object.defineProperty;
   const lower = String.prototype.toLowerCase;
   const reject = Promise.reject;
   const Pending = Promise;
-  const ask = (kind) => new Promise((resolve) => {
+  const then = Promise.prototype.then;
+  // With no prototype, so a page's own Map or Object methods never see a waiting answer.
+  const answers = Object.create(null);
+  let asked = 0;
+  const hostKey = ${JSON.stringify(hostKey)};
+  let held = false;
+  define(globalThis, ${JSON.stringify(answerName)}, {
+    value: (n, allow, key) => {
+      if (key !== hostKey) return;
+      if (n === "hold") { held = allow === true; return; }
+      const answer = answers[n]; delete answers[n]; if (answer) answer(allow === true);
+    },
+  });
+  // Only the host's answer settles an ask. Nothing here resolves with an
+  // object, whose \`then\` a page could set on Object.prototype to answer.
+  const answeredBy = (kind, run) => new Pending((resolve, fail) => {
     const n = ++asked;
-    answers.set(n, (allow) => resolve({ n, allow }));
-    if (!say("ask " + n + " " + kind + " " + location.origin)) { answers.delete(n); resolve({ n, allow: false }); }
+    const answered = (allow) => { try { resolve(run(n, allow)); } catch (error) { fail(error); } };
+    answers[n] = answered;
+    if (!say("ask " + n + " " + kind + " " + location.origin)) { delete answers[n]; answered(false); }
   });
   const done = (n) => say("done " + n);
   const refused = () => new DOMException("The request is not allowed by the user agent or the platform in the current context.", "NotAllowedError");
+  // The descriptor has no prototype, so a page's Object.prototype.get never makes it invalid.
   const replace = (owner, name, make) => {
     const own = owner && owner[name];
     if (typeof own !== "function") return;
-    Object.defineProperty(owner, name, { value: make(own), writable: true, configurable: true });
+    define(owner, name, { __proto__: null, value: make(own), writable: true, configurable: true });
   };
   const container = globalThis.CredentialsContainer && CredentialsContainer.prototype;
   for (const name of ["get", "create"]) {
     replace(container, name, (own) => ({ [name](options) {
       if (!options || !options.publicKey || options.mediation === "conditional") {
-        return own.apply(this, arguments);
+        return apply(own, this, arguments);
       }
       const self = this, args = arguments;
-      return ask("passkey").then(({ n, allow }) => {
+      return answeredBy("passkey", (n, allow) => {
         if (!allow) { done(n); throw refused(); }
-        const call = own.apply(self, args);
-        call.then(() => done(n), () => done(n));
+        const call = apply(own, self, args);
+        apply(then, call, [() => done(n), () => done(n)]);
         return call;
       });
     } })[name]);
@@ -173,31 +180,34 @@ export function pickerGuard(binding: string, answerName: string, holdKey: string
     });
   replace(globalThis.PublicKeyCredential, "isUserVerifyingPlatformAuthenticatorAvailable", (own) =>
     function isUserVerifyingPlatformAuthenticatorAvailable() {
-      return ask("platform").then(({ n, allow }) => { done(n); return allow ? own.call(PublicKeyCredential) : false; });
+      return answeredBy("platform", (n, allow) => { done(n); return allow ? apply(own, PublicKeyCredential, []) : false; });
     });
-  const asking = (kind, own, self, args) => ask(kind).then(({ n, allow }) => {
+  const asking = (kind, own, self, args) => answeredBy(kind, (n, allow) => {
     done(n);
     if (!allow) throw refused();
-    return own.apply(self, args);
+    return apply(own, self, args);
   });
   replace(globalThis.MediaDevices && MediaDevices.prototype, "getUserMedia", (own) =>
     function getUserMedia(constraints) {
       const video = !!(constraints && constraints.video), audio = !!(constraints && constraints.audio);
       const kind = video && audio ? "camera-microphone" : video ? "camera" : audio ? "microphone" : "";
-      if (!kind) return own.apply(this, arguments);
+      if (!kind) return apply(own, this, arguments);
       return asking(kind, own, this, arguments);
     });
-  for (const name of ["read", "readText"]) {
-    replace(globalThis.Clipboard && Clipboard.prototype, name, (own) =>
-      ({ [name]() { return asking("clipboard", own, this, arguments); } })[name]);
-  }
+  // These run again whenever the page opens a window, while its script runs,
+  // so they loop by index rather than through the page's array iterator.
+  const each = (names, guard) => { for (let i = 0; i < names.length; i++) guard(names[i]); };
+  const guardReads = (owner) =>
+    each(["read", "readText"], (name) =>
+      replace(owner, name, (own) =>
+        ({ [name]() { return asking("clipboard", own, this, arguments); } })[name]));
   // A write and a copy are told, never what they hold: the host reads its own
   // clipboard once the write ends, for a captain's window on another computer.
   // Unheld, a write is refused here, before the browser's own grant: in
   // Chrome's kept profile that grant is by site, so it also covers a page
   // the crewmate drives in another browser of the profile.
-  const guardWrites = (owner, told) => {
-    for (const name of ["write", "writeText"]) {
+  const guardWrites = (owner, told) =>
+    each(["write", "writeText"], (name) =>
       replace(owner, name, (own) =>
         ({ [name]() {
           if (!held) return apply(reject, Pending, [refused()]);
@@ -206,9 +216,7 @@ export function pickerGuard(binding: string, answerName: string, holdKey: string
           const call = apply(own, this, arguments);
           Promise.resolve(call).then(() => say("written"), () => say("refused"));
           return call;
-        } })[name]);
-    }
-  };
+        } })[name]));
   // Unheld, a copy or cut command is refused as a browser refuses one no
   // click asked for. The name is read once, so the command checked is the
   // command run.
@@ -221,23 +229,29 @@ export function pickerGuard(binding: string, answerName: string, holdKey: string
         if (!held && (named === "copy" || named === "cut")) return false;
         return apply(own, this, [name, arguments[1], arguments[2]]);
       });
+  guardReads(globalThis.Clipboard && Clipboard.prototype);
   guardWrites(globalThis.Clipboard && Clipboard.prototype, true);
   guardCommands(globalThis.Document && Document.prototype);
-  // A window the page opens gets a guard of its own only once the browser
-  // reaches it, while the page reaches into it at once: this page's hold
-  // also covers that window's clipboard writes and copy commands, for as
-  // long as the window keeps the globals it opened with.
-  replace(globalThis, "open", (own) =>
-    function open() {
-      const opened = apply(own, this, arguments);
-      try {
-        guardWrites(opened.Clipboard && opened.Clipboard.prototype, false);
-        guardCommands(opened.Document && opened.Document.prototype);
-      } catch {
-        // No window, or one of another site, which the page cannot reach into.
-      }
-      return opened;
-    });
+  // A window the page opens has its own guard at once in Chrome's engine, and
+  // in the built-in engine only once the host reaches it: until then this
+  // page's guard covers its clipboard reads, writes and copy commands and the
+  // windows it opens, while it keeps the globals it opened with.
+  const guardOpen = (owner) =>
+    replace(owner, "open", (own) =>
+      function open() {
+        const opened = apply(own, this, arguments);
+        try {
+          const clipboard = opened.Clipboard && opened.Clipboard.prototype;
+          guardReads(clipboard);
+          guardWrites(clipboard, false);
+          guardCommands(opened.Document && opened.Document.prototype);
+          guardOpen(opened);
+        } catch {
+          // No window, or one of another site, which the page cannot reach into.
+        }
+        return opened;
+      });
+  guardOpen(globalThis);
   // A copy or cut is told as it starts and, once the page's handlers and the
   // browser's own copy ran, whether it put words, so the host reads its
   // clipboard only after a copy that did, never before a press: on Linux
@@ -333,10 +347,10 @@ export function pickerGuard(binding: string, answerName: string, holdKey: string
   });
   replace(globalThis.Notification, "requestPermission", (own) =>
     function requestPermission(callback) {
-      if (Notification.permission === "granted") return own.apply(this, arguments);
-      return ask("notifications").then(({ n, allow }) => {
+      if (Notification.permission === "granted") return apply(own, this, arguments);
+      return answeredBy("notifications", (n, allow) => {
         done(n);
-        if (allow) return own.call(Notification, callback);
+        if (allow) return apply(own, Notification, [callback]);
         if (typeof callback === "function") callback("denied");
         return "denied";
       });
@@ -900,7 +914,7 @@ function pageAsked(
       .sendTo(
         "Runtime.evaluate",
         {
-          expression: `globalThis[${JSON.stringify(state.answerName)}](${number}, ${allow})`,
+          expression: answerScript(state.answerName, state.holding.key, number, allow),
           contextId: context,
         },
         sessionId,
