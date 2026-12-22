@@ -1,20 +1,28 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { workPostureLabel } from "../../src/shared/workPosture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
+import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
+import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import {
   PLAN_CRITIQUE_APPROVE,
+  PLAN_CRITIQUE_BLOCK_WORDS,
+  PLAN_CRITIQUE_BLOCKED_REASON,
   PLAN_CRITIQUE_CARD_TITLE,
   PLAN_CRITIQUE_CRITIC_REPORT,
   PLAN_CRITIQUE_FOLD,
+  PLAN_CRITIQUE_HOLD_WORDS,
   PLAN_CRITIQUE_MARKER,
+  PLAN_CRITIQUE_REPLY,
+  PLAN_CRITIQUE_REPLY_ANSWER,
   planCritique,
 } from "./scenarios/planCritique";
 import { cardReply, shownCard, shownEntry } from "./stack";
@@ -31,7 +39,11 @@ import { pressWindowKey } from "./windowKeys";
  * the plan card and let it come back when critique is done" - the press
  * takes the card off the stack at once, its thread says the critique
  * started with the words sent, and the card comes back revised, its
- * Critique line last in the body behind a state dot.
+ * Critique line last in the body behind a state dot. While the critique
+ * runs, the task leaves Waiting on you and its row names the critique's
+ * model; the card brought forward early shows its running line, stays up
+ * through a reply and the planner's answer, and its default still answers
+ * the plan. A critique that did not run sends the card back at once.
  *
  * Real: the app, the card, its footer and keys, the press, the critique's
  * start, routing and record, the verdict's intake and the planner's wake.
@@ -46,7 +58,11 @@ import { pressWindowKey } from "./windowKeys";
 const SHOTS = process.env.SHOT_DIR;
 const PRESS_WORDS = "Look hard at the docs part";
 
-test("Critique on a ready plan card sends it away, starts a critique, closes nothing, and the card comes back revised", async () => {
+/** A fresh app with one ready plan card shown, from the scripted planner, and its task's id. */
+async function planCardUp(): Promise<{
+  launched: Awaited<ReturnType<typeof launchApp>>;
+  taskId: string;
+}> {
   const userDataDir = scratchDir("infinitary-plan-critique-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
@@ -66,32 +82,57 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
     scenarios: [planCritique],
     userDataDir,
   });
+  const { page, app } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 900 });
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${PLAN_CRITIQUE_MARKER} meterlab first paint`);
+  await input.press("Enter");
+  await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible({
+    timeout: 60_000,
+  });
+  const taskId = await page.evaluate(async (title) => {
+    const board = await window.infinitary.tasks.board();
+    return board.tasks.find((task) => task.title.includes(title))?.id;
+  }, "meterlab first paint");
+  if (!taskId) throw new Error("no planning task");
+  return { launched, taskId };
+}
+
+/** The planning task's row as the board reads it. */
+async function plannerRow(page: Page, taskId: string) {
+  return page.evaluate(
+    async (id) =>
+      (await window.infinitary.tasks.board()).tasks.find(
+        (task) => task.id === id,
+      ),
+    taskId,
+  );
+}
+
+test("Critique on a ready plan card sends it away, starts a critique, closes nothing, and the card comes back revised", async () => {
+  const { launched, taskId } = await planCardUp();
   try {
     const { page, app } = launched;
-    await resizeWindow(app, page, { width: 1200, height: 900 });
-    const input = promptInput(page);
-    await input.click();
-    await input.fill(`${PLAN_CRITIQUE_MARKER} meterlab first paint`);
-    await input.press("Enter");
 
     // The ready plan card offers Critique, right before its default.
     const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
-    await expect(card).toBeVisible({ timeout: 60_000 });
     const critique = shownEntry(page).getByRole("button", {
       name: m.cardPlanCritique(),
       exact: true,
     });
-    const approve = shownEntry(page).getByRole("button", { name: PLAN_CRITIQUE_APPROVE });
+    const approve = shownEntry(page).getByRole("button", {
+      name: PLAN_CRITIQUE_APPROVE,
+    });
     await expect(critique).toBeVisible();
-    const [critiqueBox, approveBox] = [await critique.boundingBox(), await approve.boundingBox()];
-    expect(critiqueBox && approveBox && critiqueBox.x < approveBox.x).toBe(true);
+    const [critiqueBox, approveBox] = [
+      await critique.boundingBox(),
+      await approve.boundingBox(),
+    ];
+    expect(critiqueBox && approveBox && critiqueBox.x < approveBox.x).toBe(
+      true,
+    );
     if (SHOTS) await regionShot(card, `${SHOTS}/after-plan-card-ready.png`);
-
-    const taskId = await page.evaluate(async (title) => {
-      const board = await window.infinitary.tasks.board();
-      return board.tasks.find((task) => task.title.includes(title))?.id;
-    }, "meterlab first paint");
-    expect(taskId).toBeTruthy();
 
     // ⌘2 presses Critique, with the words in the card's reply field; the card leaves the stack at once.
     await cardReply(page).field.fill(PRESS_WORDS);
@@ -109,16 +150,22 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_FOLD),
     ).toBeVisible({ timeout: 60_000 });
     // The Critique line is the body's last part, just above the reply field and buttons, behind its dot.
-    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator(
+      "[data-inf-plan-critique]",
+    );
     await expect(line).toContainText(
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );
     expect(
       await line.evaluate((el) => {
-        const all = [...el.ownerDocument.body.querySelectorAll<HTMLElement>("*")];
+        const all = [
+          ...el.ownerDocument.body.querySelectorAll<HTMLElement>("*"),
+        ];
         return all
           .slice(all.indexOf(el as HTMLElement) + 1)
-          .filter((node) => !el.contains(node) && node.getClientRects().length > 0)
+          .filter(
+            (node) => !el.contains(node) && node.getClientRects().length > 0,
+          )
           .map((node) => node.tagName);
       }),
     ).toEqual([]);
@@ -129,9 +176,15 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
     ).toBeVisible();
     // The press wrote its line in the card's thread, with the words sent with it.
     await expect(
-      shownEntry(page).getByText(m.cardPlanCritiqueStartedWords({ words: PRESS_WORDS })),
+      shownEntry(page).getByText(
+        m.cardPlanCritiqueStartedWords({ words: PRESS_WORDS }),
+      ),
     ).toBeVisible();
-    if (SHOTS) await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-revised.png`);
+    if (SHOTS)
+      await regionShot(
+        shownEntry(page),
+        `${SHOTS}/after-plan-card-revised.png`,
+      );
     if (process.env.HERO_DIR)
       await heroShot(app, page, {
         region: shownEntry(page),
@@ -141,15 +194,19 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
 
     const detail = await page.evaluate(
       (id) => window.infinitary.tasks.detail(id),
-      taskId as string,
+      taskId,
     );
     // The press resolved nothing: the planning task is open and its card was never answered.
     expect(detail.status).not.toBe("done");
-    expect(detail.events.some((event) => event.kind === "card_resolved")).toBe(false);
+    expect(detail.events.some((event) => event.kind === "card_resolved")).toBe(
+      false,
+    );
     const notes = detail.events.map((event) => event.text ?? "");
     expect(
       notes.some((text) =>
-        text.includes("the plan's critique finished: 1 serious, 1 worth raising"),
+        text.includes(
+          "the plan's critique finished: 1 serious, 1 worth raising",
+        ),
       ),
     ).toBe(true);
     const critiqueId = await page.evaluate(async () => {
@@ -161,7 +218,136 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
       critiqueId as string,
     );
     // The critique is a review child of the planner that closed on its one verdict.
-    expect(critic).toMatchObject({ status: "done", outcome: PLAN_CRITIQUE_CRITIC_REPORT });
+    expect(critic).toMatchObject({
+      status: "done",
+      outcome: PLAN_CRITIQUE_CRITIC_REPORT,
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("A plan card away for its running critique leaves Waiting on you, opens early with its running line, stays up through a reply and still approves", async () => {
+  const { launched, taskId } = await planCardUp();
+  try {
+    const { page, app } = launched;
+    const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
+    const cardId = await page.evaluate(
+      async (title) =>
+        (await window.infinitary.cards.list()).find((c) => c.title === title)
+          ?.id,
+      PLAN_CRITIQUE_CARD_TITLE,
+    );
+    if (!cardId) throw new Error("no plan card");
+
+    // The scripted critic's step stays open on the model, so the critique runs on.
+    await cardReply(page).field.fill(PLAN_CRITIQUE_HOLD_WORDS);
+    await pressWindowKey(app, "2", ["meta"]);
+    await expect(card).toHaveCount(0);
+
+    // Its row leaves Waiting on you and says the critique runs, naming the model.
+    const running = new RegExp(
+      `^${m.taskPostureCritique({ model: "\u0000" }).replace("\u0000", ".+")}$`,
+    );
+    await expect
+      .poll(async () => {
+        const row = await plannerRow(page, taskId);
+        return (
+          row && {
+            needsYou: row.flags.needsYou,
+            posture: workPostureLabel(row.workPosture),
+          }
+        );
+      })
+      .toEqual({ needsYou: false, posture: expect.stringMatching(running) });
+    if (SHOTS) {
+      await expect(page.locator("[data-card-layer-leaving]")).toHaveCount(0);
+      await windowShot(page, `${SHOTS}/after-plan-card-running-row.png`);
+    }
+
+    // Asked to show the plan card, the first mate brings it forward before the critique is in.
+    await askFirstmate(
+      page,
+      APP_CATALOG_PROMPT_MARKER +
+        JSON.stringify({ action: "show-card", value: { cardId } }),
+    );
+    await expect(card).toBeVisible();
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator(
+      "[data-inf-plan-critique]",
+    );
+    await expect(line).toContainText(
+      m.cardPlanCritiqueRunning({ model: "" }).split(" on ")[0],
+    );
+    await expect(line).toHaveAttribute("data-state", "running");
+    if (SHOTS)
+      await regionShot(
+        shownEntry(page),
+        `${SHOTS}/after-plan-card-opened-early.png`,
+      );
+
+    // A reply under it reaches the planner, whose answer and turn's end leave the card up.
+    await cardReply(page).field.fill(PLAN_CRITIQUE_REPLY);
+    await cardReply(page).send.click();
+    await expect(
+      shownEntry(page).getByText(PLAN_CRITIQUE_REPLY_ANSWER),
+    ).toBeVisible({
+      timeout: 60_000,
+    });
+    await expect
+      .poll(async () => (await plannerRow(page, taskId))?.activity)
+      .toBe("idle");
+    await expect(card).toBeVisible();
+    const critique = await page.evaluate(
+      (id) => window.infinitary.tasks.detail(id),
+      taskId,
+    );
+    expect(critique.status).not.toBe("done");
+
+    // The default still answers the plan while the critique runs.
+    await shownEntry(page)
+      .getByRole("button", { name: PLAN_CRITIQUE_APPROVE })
+      .click();
+    await expect
+      .poll(async () =>
+        (
+          await page.evaluate(
+            (id) => window.infinitary.tasks.detail(id),
+            taskId,
+          )
+        ).events.some((event) => event.kind === "card_resolved"),
+      )
+      .toBe(true);
+  } finally {
+    await launched.close();
+  }
+});
+
+test("A plan card whose critique did not run comes back at once with Critique and the reason", async () => {
+  const { launched } = await planCardUp();
+  try {
+    const { page, app } = launched;
+    await cardReply(page).field.fill(PLAN_CRITIQUE_BLOCK_WORDS);
+    await pressWindowKey(app, "2", ["meta"]);
+    const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
+    const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator(
+      "[data-inf-plan-critique]",
+    );
+    await expect(line).toContainText(PLAN_CRITIQUE_BLOCKED_REASON, {
+      timeout: 60_000,
+    });
+    await expect(card).toBeVisible();
+    await expect(line).toHaveAttribute("data-state", "warn");
+    await expect(
+      shownEntry(page).getByRole("button", {
+        name: m.cardPlanCritique(),
+        exact: true,
+      }),
+    ).toBeVisible();
+    if (SHOTS)
+      await regionShot(
+        shownEntry(page),
+        `${SHOTS}/after-plan-card-not-run.png`,
+      );
   } finally {
     await launched.close();
   }
