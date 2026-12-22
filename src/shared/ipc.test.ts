@@ -364,8 +364,10 @@ describe("ipc contract", () => {
       "inf:cards:view-close",
       "inf:cards:view-file",
       "inf:cards:view-piece",
-      // The window's unsent message lent to the card overlay, and words the overlay kept with
-      // no window to take them (docs/card-overlay.md, "The message box").
+      // The window's unsent message lent to the card overlay, words the overlay kept with
+      // no window to take them, and words the window gives back to be kept because it was
+      // typed in as they came (docs/card-overlay.md, "The message box").
+      "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
       // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
