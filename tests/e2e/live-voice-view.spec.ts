@@ -10,7 +10,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { shownCard } from "./stack";
-import { focusOn, pressKey, runFromSearch } from "./windowKeys";
+import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * A call with the first mate from another computer (docs/live-voice.md, "From
@@ -114,9 +114,27 @@ test("another computer holds the same call with its own card, and loses it with 
       env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
     });
     const view = air.page;
+    const airApp = air.app;
     await joinTo(view, pro.page);
     await listen(pro.page);
     await listen(view);
+
+    // INF-16350: Live voice lists every provider wherever the person picks one.
+    await test.step("Settings here lists every provider the first mate's computer can call through", async () => {
+      await pressWindowKey(airApp, ",", ["meta"]);
+      const tab = view.locator('[role="tab"][id$="-tab-subscriptions"]');
+      await press(tab);
+      const group = view.locator('[data-slot-group="live-voice"]');
+      await expect(
+        group.getByRole("radio", {
+          name: m.settingsLiveVoiceLine({ model: "Grok Voice", provider: "Grok" }),
+        }),
+      ).toHaveAttribute("aria-checked", "true");
+      await expect(group.locator("[data-live-voice-source]")).toHaveCount(5);
+      await expect(group.locator("[data-live-voice-unlock]")).toHaveCount(4);
+      await pressKey(tab, "Escape");
+      await expect(promptInput(view)).toBeVisible();
+    });
 
     await test.step("Call opens the call from here, on this window's card", async () => {
       await expect(shownCard(view, CARDS.harbour)).toBeVisible();

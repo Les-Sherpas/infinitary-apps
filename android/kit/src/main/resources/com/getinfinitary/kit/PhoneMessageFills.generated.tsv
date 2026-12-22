@@ -6457,8 +6457,10 @@ settingsLevelsTurnOff
 settingsLevelsTurnOffLabel	model	
 settingsLevelsUsedAt	levels	
 settingsLevelsUsedNone		
-settingsLiveVoiceActions		
+settingsLiveVoiceAbout	moves,price	
 settingsLiveVoiceAddKey		
+settingsLiveVoiceCallsOff		
+settingsLiveVoiceCallsOffNote		
 settingsLiveVoiceCannotCall		
 settingsLiveVoiceCheckLimited	model	
 settingsLiveVoiceCheckNetwork	model	
@@ -6473,7 +6475,10 @@ settingsLiveVoiceCostGemini
 settingsLiveVoiceCostGrok		
 settingsLiveVoiceCostOpenai		
 settingsLiveVoiceCostOpenrouter		
+settingsLiveVoiceGeminiNone		
+settingsLiveVoiceGeminiVoices		
 settingsLiveVoiceHeading		
+settingsLiveVoiceKeyActions		
 settingsLiveVoiceKeyLabel		
 settingsLiveVoiceKeyNotKept		
 settingsLiveVoiceKeyNote		
@@ -6483,22 +6488,50 @@ settingsLiveVoiceKeySave
 settingsLiveVoiceKeyTitle		
 settingsLiveVoiceKeysFrom	url	
 settingsLiveVoiceLine	model,provider	
-settingsLiveVoiceModels		
-settingsLiveVoiceNoModels		
-settingsLiveVoiceOff		
+settingsLiveVoiceMovesAnswers		
+settingsLiveVoiceMovesFull		
+settingsLiveVoiceMovesTalks		
+settingsLiveVoiceNeedBedrock	regions	
+settingsLiveVoiceNeedGemini		
+settingsLiveVoiceNeedGrok		
+settingsLiveVoiceNeedOpenai	address	
+settingsLiveVoiceNeedOpenrouter		
+settingsLiveVoicePickFailed	model	
+settingsLiveVoicePickGone		
+settingsLiveVoicePriceBedrock		
+settingsLiveVoicePriceGemini		
+settingsLiveVoicePriceGrok		
+settingsLiveVoicePriceOpenai		
+settingsLiveVoicePriceOpenrouter		
 settingsLiveVoiceRemoveKey		
 settingsLiveVoiceReplaceKey		
 settingsLiveVoiceShared	model,provider	
 settingsLiveVoiceSharedOpenrouter	model	
+settingsLiveVoiceStateLocked		
+settingsLiveVoiceStateReady		
 settingsLiveVoiceSubtitle		
-settingsLiveVoiceTalkThrough	model	
-settingsLiveVoiceTurnOff		
+settingsLiveVoiceThrough	model,provider	
 settingsLiveVoiceTurnOn		
 settingsLiveVoiceTurnOnTitle	model	
-settingsLiveVoiceUnavailable	model	
+settingsLiveVoiceUnlockBedrock		
+settingsLiveVoiceUnlockGrok		
+settingsLiveVoiceUnlockOpenai		
+settingsLiveVoiceUnlockOpenrouter		
 settingsLiveVoiceUseModels		
 settingsLiveVoiceUseResult		
 settingsLiveVoiceUseToken		
+settingsLiveVoiceWhyBedrockAddress		
+settingsLiveVoiceWhyKeyOnly		
+settingsLiveVoiceWhyNoProfile		
+settingsLiveVoiceWhyNoStorage		
+settingsLiveVoiceWhyOpenaiAddress	address	
+settingsLiveVoiceWhyOpenaiCommand		
+settingsLiveVoiceWhyOpenaiNoKey		
+settingsLiveVoiceWhyOpenaiPaused		
+settingsLiveVoiceWhyOtherPlan		
+settingsLiveVoiceWhyPaused	provider	
+settingsLiveVoiceWhyRegion		
+settingsLiveVoiceWhySignedOut	provider	
 settingsLocalSeatEndpoint		
 settingsLocalSeatEndpointDescription	url	
 settingsLocalSeatEndpointLabel		

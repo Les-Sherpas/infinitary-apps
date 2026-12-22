@@ -29,6 +29,7 @@ import {
   yourBubble,
 } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
+import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import {
@@ -78,26 +79,11 @@ test.afterEach(async () => {
   standIn = undefined;
 });
 
+/** A ready voice's radio row, named by its model and provider. */
 const choiceOf = (group: Locator, model: string, provider: string) =>
-  group.getByRole("button", {
-    name: m.settingsLiveVoiceTalkThrough({
-      model: m.settingsLiveVoiceLine({ model, provider }),
-    }),
-  });
+  group.getByRole("radio", { name: m.settingsLiveVoiceLine({ model, provider }) });
 
-/** Opens the list of models with the keyboard. */
-async function openModels({ page }: LaunchedApp, group: Locator) {
-  const actions = group
-    .locator("[data-live-voice-row]")
-    .getByRole("button", { name: m.settingsLiveVoiceActions() });
-  await focusOn(actions);
-  await pressKey(actions, "Enter");
-  const models = page.getByRole("menuitem", { name: m.settingsLiveVoiceModels() });
-  await focusOn(models);
-  await pressKey(models, "Enter");
-}
-
-/** Picks a listed model with the keyboard, through its approval screen and test call. */
+/** Picks a listed voice with the keyboard, through its approval screen and test call. */
 async function pick({ page }: LaunchedApp, group: Locator, name: string, provider: string) {
   const choice = choiceOf(group, name, provider);
   await focusOn(choice);
@@ -109,9 +95,7 @@ async function pick({ page }: LaunchedApp, group: Locator, name: string, provide
   const turnOn = approval.getByRole("button", { name: m.settingsLiveVoiceTurnOn() });
   await focusOn(turnOn);
   await pressKey(turnOn, "Enter");
-  await expect(group.locator("[data-live-voice-row]")).toContainText(
-    m.settingsLiveVoiceLine({ model: name, provider }),
-  );
+  await expect(choice).toHaveAttribute("aria-checked", "true");
 }
 
 /**
@@ -161,23 +145,24 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
   const { page } = app;
   await keepFirstmateOnStandIn(page);
 
-  await test.step("with no model picked, Call opens the row where one is picked, and calls nobody", async () => {
+  await test.step("with no voice picked, Call lands on the first voice to pick, and calls nobody", async () => {
     const call = page.getByRole("button", { name: m.uiCallStart() });
     await focusOn(call);
     await pressKey(call, "Enter");
-    const choose = page.locator("[data-live-voice-row]").getByRole("button");
+    const choose = page.locator("[data-live-voice-land]");
     await expect(choose).toBeFocused();
+    await expect(choose).toHaveAccessibleName(
+      m.settingsLiveVoiceLine({ model: GROK_VOICE_NAME, provider: "Grok" }),
+    );
     expect(standIn?.urls).toEqual([]);
     await pressKey(choose, "Escape");
     await expect(promptInput(page)).toBeVisible();
   });
 
   const group = await openIntelligence(launched);
-  const row = group.locator("[data-live-voice-row]");
-  await expect(row).toContainText(m.settingsLiveVoiceOff());
+  await expect(group.locator("[data-live-voice-off]")).toHaveAttribute("aria-checked", "true");
 
   await test.step("pick Grok Voice through its approval screen and test call", async () => {
-    await openModels(app, group);
     await pick(app, group, GROK_VOICE_NAME, "Grok");
     await expect
       .poll(() => savedPick(userDataDir))
@@ -252,7 +237,6 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
     env: { INFINITARY_LIVE_VOICE_OPENAI_URL: standIn.openAi },
   });
   const group = await openIntelligence(launched);
-  await openModels(launched, group);
   await expect(choiceOf(group, "GPT-Live 1.2", "OpenAI")).toBeVisible();
   await expect(choiceOf(group, "GPT-Realtime-2.1", "OpenAI")).toBeVisible();
   await pick(launched, group, "GPT-Live 1.2", "OpenAI");
@@ -261,6 +245,61 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
     .toEqual({ source: "openai", model: GPT_LIVE_MODEL });
   expect(standIn.urls).toEqual(["/v1/live/sessions"]);
   await expect.poll(() => standIn?.closes).toBe(1);
+});
+
+// INF-16350, from the captain's words: "it looks like supported model
+// choices don't show up until the user signs in to the right providers. but
+// the selection UX doesn't even tell them what providers we can work with".
+test("Live voice lists every provider with no voice to pick, and a sign-in turned on with Settings open lists its voice", async () => {
+  const userDataDir = scratchDir("infinitary-live-voice-catalog-");
+  seedAccountRegistry(userDataDir, [{ ...seedGrokSubscription(userDataDir), enabled: false }]);
+  launched = await launchApp({ userDataDir, withMockProvider: true });
+  const { page } = launched;
+  await keepFirstmateOnStandIn(page);
+  // With its one sign-in paused, the Models board has nothing to show; Live voice still shows.
+  const group = await openIntelligence(launched);
+  const grok = group.locator('[data-live-voice-source="xai"]');
+
+  await test.step("every provider is listed, each saying what it needs, with nothing to pick", async () => {
+    await expect(
+      group
+        .locator("[data-live-voice-source]")
+        .evaluateAll((sections) =>
+          sections.map((section) => section.getAttribute("data-live-voice-source")),
+        ),
+    ).resolves.toEqual(["xai", "gemini", "openai", "bedrock", "openrouter"]);
+    await expect(group.locator('[data-state="ready"]')).toHaveCount(0);
+    await expect(grok.locator('[data-live-voice-locked="paused"]')).toContainText(
+      m.settingsLiveVoiceWhyPaused({ provider: "Grok" }),
+    );
+    await expect(group.getByRole("radio")).toHaveCount(1);
+    await regionShot(group, test.info().outputPath("live-voice-every-provider.png"));
+  });
+
+  await test.step("turning the Grok sign-in on lists Grok Voice without reopening Settings", async () => {
+    const actions = page
+      .locator('[data-account-row="acct-grok"]')
+      .getByRole("button", { name: m.settingsSubscriptionsRowActions({ account: "Personal" }) });
+    await focusOn(actions);
+    await pressKey(actions, "Enter");
+    const paused = page.getByRole("menuitemcheckbox", {
+      name: m.settingsMenuPaused(),
+      exact: true,
+    });
+    await focusOn(paused);
+    await pressKey(paused, "Enter");
+    await expect(choiceOf(group, GROK_VOICE_NAME, "Grok")).toBeVisible();
+    await expect(grok).toHaveAttribute("data-state", "ready");
+  });
+
+  await test.step("a locked provider's step opens its sign-in in Intelligence", async () => {
+    const bedrock = group.locator('[data-live-voice-unlock="bedrock"]');
+    await focusOn(bedrock);
+    await pressKey(bedrock, "Enter");
+    const arrived = page.locator("[data-arrived]");
+    await expect(arrived).toBeVisible();
+    await expect(arrived.locator(":focus")).toHaveCount(1);
+  });
 });
 
 const HEARD = "What is left for today?";
