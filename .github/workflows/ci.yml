@@ -107,9 +107,13 @@ concurrency:
 # needs it.
 # Full sweeps run only on a request: a push and a pull request name no
 # sweep, so those jobs skip at the job boundary.
-# Each test step ends at 30 minutes (INF-1083, the captain's choice for unit
+# Each test step has a time limit (INF-1083, the captain's choice for unit
 # tests): a stuck test or wait ends sooner, by its own cap of at most 10
-# minutes (docs/test-cohorts.md, "Budgets"), and these steps take about two.
+# minutes (docs/test-cohorts.md, "Budgets"). The branch check's steps end at
+# 30 minutes. The sweep's steps run what the swept batch's Linux test groups
+# run, on the same hosted machines, so they end at that check's 60 minutes:
+# the batch's own groups took up to 24 minutes there (INF-11196), too close
+# to 30 for a suite that keeps growing.
 jobs:
   # Each job's name leads with what started it (scripts/ci-job-names.mjs).
   # Each of the four skips a batch pull request: the exact pull requests
@@ -854,10 +858,18 @@ jobs:
               description: `Request journeys.yml for the ${process.env.JOURNEYS} journeys affected-journeys.ts --request lists at this version`,
             });
 
-  # The in-memory cohorts and the browser layer (docs/test-cohorts.md).
+  # The in-memory cohorts and the browser layer (docs/test-cohorts.md), in
+  # the swept batch's own groups (verify.yml's linux-tests; INF-11196): one
+  # hosted machine took more than an hour over them, so they run as three
+  # unit groups, balanced by measured time, and one browser group, each on a
+  # machine of its own. Each group reports even when another fails.
   unit-tests:
     if: github.event_name != 'pull_request' && inputs.sweep
-    name: Manual request · Unit tests (Linux)
+    name: ${{ format(matrix.shards > 1 && 'Manual request · {0} (Linux; group {1}/{2})' || 'Manual request · {0} (Linux)', matrix.tests, matrix.shard, matrix.shards) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON('[{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":1,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":2,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":3,"shards":3},{"tests":"Browser tests","projects":"--project browser","shard":1,"shards":1}]') }}
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -872,21 +884,30 @@ jobs:
         # Scope Node headers to this install, never to Electron rebuilds.
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      # The browser layer (docs/testing.md, "The browser layer").
+      # The browser layer (docs/testing.md, "The browser layer"). Every group
+      # installs it, since a step that skips would let a group pass without
+      # its tests; a cached install takes seconds.
       - uses: ./.github/actions/browser-chromium
-      - run: pnpm test --project pure --project unit --project unit-isolated --project browser
-        timeout-minutes: 30
+      - run: pnpm test $PROJECTS --shard="$SHARD/$SHARDS"
+        # shellcheck disable=SC2086 # one word per project flag
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ matrix.shards }}
+        timeout-minutes: 60
 
   # The integration cohort, split by vitest's own --shard (a hash of each
-  # file's path), on machines of their own so nothing else loads the host
-  # its budgets measure. Each shard reports even when the other fails.
+  # file's path) into the swept batch's three groups, on machines of their
+  # own so nothing else loads the host its budgets measure. Two groups left
+  # one past its time limit (INF-11196). Each shard reports even when another
+  # fails.
   integration-tests:
     if: github.event_name != 'pull_request' && inputs.sweep
     name: ${{ format('Manual request · Integration tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -908,7 +929,7 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
-        timeout-minutes: 30
+        timeout-minutes: 60
 
   # Probes can fail with no code change (docs/test-cohorts.md, "Probes").
   # Run every probe on request, never a changed-path selection.
@@ -930,4 +951,4 @@ jobs:
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       - run: pnpm test --project probe
-        timeout-minutes: 30
+        timeout-minutes: 60

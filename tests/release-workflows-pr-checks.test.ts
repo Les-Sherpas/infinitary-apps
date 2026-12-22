@@ -10,7 +10,7 @@ import {
 import { dirname, join } from "node:path";
 import { data, Evaluator, Lexer, Parser } from "@actions/expressions";
 import { describe, expect, it, vi } from "vitest";
-import { PROJECT_MAC_GROUP } from "../scripts/check-lanes.mjs";
+import { PROJECT_MAC_GROUP, TEST_GROUPS } from "../scripts/check-lanes.mjs";
 import { laneOf } from "../scripts/journey-budget.ts";
 import { STATUS } from "../scripts/journey-status.ts";
 import { REACH_PARTS_AT_ONCE } from "../scripts/unit-repeats.ts";
@@ -476,7 +476,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // The browser project runs once: in a change's three browser test groups,
     // which cover it (INF-9365's velocity review, the captain's pick "Split
     // the browser tests into three jobs beside the others"), and in a
-    // requested sweep's unit-tests, whose gate runs none.
+    // requested sweep's browser group of unit-tests, whose gate runs none.
     const browserRuns = machines.flatMap(({ id, runs }) =>
       runs.filter((run) => /^pnpm test .*--project browser\b/.test(run)).map((run) => [id, run]),
     );
@@ -486,12 +486,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
             "browser-tests",
             `pnpm test --project browser --shard=${group}/3`,
           ])
-        : [
-            [
-              "unit-tests",
-              "pnpm test --project pure --project unit --project unit-isolated --project browser",
-            ],
-          ],
+        : [["unit-tests", "pnpm test --project browser --shard=1/1"]],
     );
     // Each job says what started it and what it checks (scripts/ci-job-names.mjs).
     const trigger = { pull_request: "Pull request", push: "Branch push" }[eventName];
@@ -941,6 +936,22 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect([...shardsOf.keys()].toSorted()).toEqual(projects.toSorted());
     expect(shardsOf.get("probe")).toEqual(["whole"]);
     for (const [project, shards] of shardsOf) expect(coversOnce(shards), project).toBe(true);
+  });
+
+  // INF-11196: one hosted Ubuntu machine ran past the step's limit over every
+  // in-memory and browser file, and so did one of two integration groups, on
+  // untouched main, while the swept batch's smaller groups passed on the same
+  // machines. So a requested sweep runs those projects in the batch's own
+  // groups, never in larger ones; its probes stay whole (above).
+  it("runs a requested sweep's unit, browser and integration tests in the swept batch's own groups", () => {
+    const sweep = ciJobs("workflow_dispatch").flatMap(({ runs }) =>
+      runs.filter((run) => run.startsWith("pnpm test ") && !run.includes("--project probe")),
+    );
+    expect(sweep.toSorted()).toEqual(
+      TEST_GROUPS.filter(({ tests }) => tests !== "Environment checks")
+        .map(({ projects, shard, shards }) => `pnpm test ${projects} --shard=${shard}/${shards}`)
+        .toSorted(),
+    );
   });
 
   /**
