@@ -244,7 +244,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // INF-16338: each reading part hides origin/main from its tests, as the
     // swept batch's one-commit checkout holds none (INF-15728's fault).
     const hides = gate.filter((step) => step.name === "Hide main's ref from the tests");
-    expect(hides.map((step) => step.run)).toEqual(Array(3).fill("git update-ref -d refs/remotes/origin/main"));
+    expect(hides.map((step) => step.run)).toEqual(
+      Array(3).fill("git update-ref -d refs/remotes/origin/main"),
+    );
     for (const [hide, reader] of [
       [hides[0], reach],
       [hides[1], later],
