@@ -84,7 +84,8 @@ const ruleWords = (card: Card) => `Show the card "${cutText(card.title, 80)}" ag
 /**
  * The put-offs the host keeps (INF-3846 piece 3, docs/card-authoring.md
  * "Not until"): a choice its author offered with `until`, which the captain
- * clicked. The card closes like any choice and its author hears it; the
+ * clicked, or its author's reply putting it off on the captain's words in
+ * its thread (`CardThreads.putOff`). The card closes like any choice; the
  * host keeps the put-off on the card's row and makes an Automation rule
  * that raises the same card again when its moment comes, so the moment is
  * whatever Automation can wait for and nothing here is a sweep of its own.
@@ -113,8 +114,9 @@ export class PutOffs {
   }
 
   /**
-   * Keep the captain's put-off, in the transaction that records the choice,
-   * with the rule that brings the card back.
+   * Keep a put-off, from the captain's click or their words, in the
+   * transaction that records the choice, with the rule that brings the card
+   * back.
    */
   keep(card: Card, action: string, until: PutOffUntil): void {
     const now = this.host.now();

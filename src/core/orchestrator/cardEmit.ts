@@ -674,18 +674,6 @@ export class CardEmits {
   }
 
   /**
-   * A card the captain answered with a choice stays answered (INF-1389
-   * friction 1): an emit under its id is refused while the choice has not
-   * reached its author, the refusal carrying the choice, since that
-   * revision was written without it. Once the author has heard it, a
-   * revision with actions would ask the same question again, so a new
-   * question is a new card; one without actions only tells the captain
-   * something and shows as a note. A note the captain closed stays closed
-   * (INF-2718, from INF-2662's answer raised again after the captain's
-   * close): no emit under its id shows it again. A decision closed without
-   * a choice, or a card its author or the host closed, can come back.
-   */
-  /**
    * A put-off card waits for its moment (docs/card-authoring.md "Not
    * until"): its rule raises the same card with its own body and choices,
    * so an emit under its id would bring it back early, against the
@@ -706,6 +694,18 @@ export class CardEmits {
     );
   }
 
+  /**
+   * A card the captain answered with a choice stays answered (INF-1389
+   * friction 1): an emit under its id is refused while the choice has not
+   * reached its author, the refusal carrying the choice, since that
+   * revision was written without it. Once the author has heard it, a
+   * revision with actions would ask the same question again, so a new
+   * question is a new card; one without actions only tells the captain
+   * something and shows as a note. A note the captain closed stays closed
+   * (INF-2718, from INF-2662's answer raised again after the captain's
+   * close): no emit under its id shows it again. A decision closed without
+   * a choice, or a card its author or the host closed, can come back.
+   */
   private refuseAnsweredRevision(id: string, input: EmittedCardInput): void {
     const past = this.host.cardStore.past(id);
     // The captain's read of a note is its Got it or Done (INF-2794), kept as

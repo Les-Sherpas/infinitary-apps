@@ -33,6 +33,8 @@ function fixture(
     actions?: Parameters<CardService["emitCrewmateCard"]>[1]["actions"];
     seen?: boolean;
     delivery?: Partial<TaskDelivery>;
+    /** The host's own card carrying the task, as its sign-in card does. */
+    hostCard?: boolean;
   } = {},
 ) {
   const clock = { t: START };
@@ -64,6 +66,7 @@ function fixture(
     "model",
   );
   if (options.delivery) seedDelivery(f.tasks, "check", options.delivery);
+  if (options.hostCard) cards.put({ ...(cards.get(id) as Card), author: "host" }, { revise: true });
   cards.closeOut({ kind: "crewmate", taskId: "check" }, "idle");
   later();
   const card = cards.get(id) as Card;
@@ -216,8 +219,13 @@ describe("a card the captain's reply asks to see later", () => {
       { name: "a time passed", f: fixture(), taskId: "check", extra: { past: true } },
       { name: "its own task's close", f: fixture(), taskId: "check", extra: { own: true } },
       { name: "a task that names nothing", f: fixture(), taskId: "check", extra: { none: true } },
+      { name: "a task already closed", f: fixture(), taskId: "check", extra: { closed: true } },
+      { name: "an event nothing tells", f: fixture(), taskId: "check", extra: { untold: true } },
+      { name: "the host's own card", f: fixture({ hostCard: true }), taskId: "check", extra: {} },
     ];
     for (const { name, f, taskId, extra } of tries) {
+      if ("closed" in extra)
+        f.tasks.close("other", { status: "done", reason: "answered", actor: "host" });
       const before = f.drawn()?.actions.map((action) => action.id);
       const putsOff =
         "past" in extra
@@ -226,7 +234,11 @@ describe("a card the captain's reply asks to see later", () => {
             ? { kind: "close" as const, task: f.keyOf("check") }
             : "none" in extra
               ? { kind: "close" as const, task: "NOPE-99" }
-              : f.inTwoHours();
+              : "closed" in extra
+                ? { kind: "close" as const, task: f.keyOf("other") }
+                : "untold" in extra
+                  ? { kind: "event" as const, integration: "github", event: "nothing-tells-this" }
+                  : f.inTwoHours();
       const receipt = f.cards.replyFromCrewmate(taskId, {
         cardId: f.card.id,
         text: ANSWER,
@@ -251,6 +263,63 @@ describe("a card the captain's reply asks to see later", () => {
       expect(f.cards.putOffs.kept(f.card.id), name).toBeUndefined();
       expect(f.waiting(), name).toBe(true);
     }
+  });
+
+  // A required action keeps its own Not now; a closed task has no one left to answer it.
+  it("refuses the mark on a required action's task and on a task already closed", () => {
+    const action = fixture();
+    action.tasks.delivery.declareRequiredActions(
+      "check",
+      {
+        cardId: "card-check-required",
+        offerId: "offer-1",
+        actions: [
+          {
+            id: "open-port",
+            target: "the Windows runner",
+            title: "Open the runner's firewall port",
+            consequence: "Until then the Windows check cannot reach the runner.",
+            instructions: ["Allow inbound TCP 7443 in Windows Defender Firewall."],
+            criterion: "The runner answers on port 7443.",
+            prerequisites: [],
+            completion: { kind: "manual", label: "I opened it" },
+          },
+        ],
+      },
+      true,
+    );
+    const closed = fixture();
+    closed.tasks.close("check", { status: "done", reason: "answered", actor: "host" });
+    for (const [name, f] of [
+      ["required action", action],
+      ["closed task", closed],
+    ] as const) {
+      const receipt = f.cards.replyFromCrewmate("check", {
+        cardId: f.card.id,
+        text: ANSWER,
+        answersMessage: f.asked,
+        putsOff: f.inTwoHours(),
+      });
+      expect(receipt, name).toMatch(/^Nothing was written: /);
+      expect(f.cards.putOffs.kept(f.card.id), name).toBeUndefined();
+    }
+  });
+
+  it("still comes back at its moment after the captain closes the ended card", () => {
+    const f = fixture();
+    f.cards.replyFromCrewmate("check", {
+      cardId: f.card.id,
+      text: ANSWER,
+      answersMessage: f.asked,
+      putsOff: f.inTwoHours(),
+    });
+    expect(f.drawn()?.noteDone?.label).toBe(ENDED_CLOSE_LABEL);
+    // Close on an ended card (`CrewSupervisor.close`).
+    expect(f.cards.ended.close(f.card.id)).toBe(true);
+    expect(f.drawn()).toBeUndefined();
+    expect(f.cards.putOffs.kept(f.card.id)).toBeDefined();
+    expect(f.cards.putOffs.raiseCard(f.card.id)).toBe(true);
+    expect(f.waiting()).toBe(true);
   });
 
   it("refuses emit_card under the card's id while it is put off", () => {
