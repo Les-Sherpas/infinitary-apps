@@ -33,11 +33,14 @@ function watch(db: AppDatabase): Pass {
   });
   for (const [source, column] of Object.entries(columns)) {
     for (const action of ["INSERT", "UPDATE", "DELETE"]) {
+      // i18n-exempt: SQL for connection-local triggers
       const drop = (side: string) => `SELECT fm_presentation_drop('${source}', ${side}.${column});`;
       const sides = action === "INSERT" ? ["NEW"] : action === "DELETE" ? ["OLD"] : ["OLD", "NEW"];
+      // i18n-exempt: SQL for connection-local triggers
       const affected = sides.map((side) =>
         source === "task_events" ? `${side}.kind = 'report'` : `${side}.${column} IS NOT NULL`,
       );
+      // i18n-exempt: SQL for connection-local triggers
       db.exec(`CREATE TEMP TRIGGER IF NOT EXISTS fm_presentation_${source}_${action} AFTER ${action} ON ${source}
         WHEN ${affected.join(" OR ")} BEGIN ${sides.map(drop).join(" ")} END`);
     }
