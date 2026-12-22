@@ -5542,6 +5542,7 @@
         <item quantity="many">%1$s مهمةً في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
         <item quantity="other">%1$s مهمة في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">يجب تحديث %1$s قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.</string>
     <string name="projectsHost">مستضيف المشروع</string>
     <string name="projectsMoveAfterNew">مشروع مستقل (%1$s)</string>
     <string name="projectsMoveAfterRevive">مشروعه المستقل مجددًا (%1$s)</string>
@@ -6409,6 +6410,9 @@
         <item quantity="many">%1$s · %2$s تحتاج إلى تسجيل الدخول</item>
         <item quantity="other">%1$s · %2$s تحتاج إلى تسجيل الدخول</item>
     </plurals>
+    <string name="settingsAddProjectAccount">الحساب</string>
+    <string name="settingsAddProjectAccountAutomatic">الحساب الذي يستطيع فتحه</string>
+    <string name="settingsAddProjectAccountCheckFailed">تعذّر على Infinitary التحقق من أي حساباتك على %1$s يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.</string>
     <string name="settingsAddProjectAdd">إضافة</string>
     <string name="settingsAddProjectAddFolder">إضافة مجلد</string>
     <string name="settingsAddProjectAdded">أُضيف %1$s.</string>
@@ -6417,6 +6421,7 @@
     <string name="settingsAddProjectAddedMark">مضاف</string>
     <string name="settingsAddProjectAdding">جارٍ الإضافة...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s مضاف بالفعل. صفه مفتوح.</string>
+    <string name="settingsAddProjectChooseAccount">يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$s. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.</string>
     <string name="settingsAddProjectClose">إغلاق</string>
     <string name="settingsAddProjectFind">البحث عن مستودع</string>
     <string name="settingsAddProjectFirstmate">ترحيل إعداد kunchenguid/firstmate</string>
@@ -6430,6 +6435,7 @@
     <string name="settingsAddProjectName">الاسم</string>
     <string name="settingsAddProjectNew">مشروع جديد</string>
     <string name="settingsAddProjectNewProject">مشروع فارغ في %1$s. تُدمج تغييراته على %2$s؛ ويمكنك تغيير ذلك في صفه.</string>
+    <string name="settingsAddProjectNoAccountOpens">لا يمكن لأي من حساباتك على %1$s فتح هذا المشروع. سجّل الدخول إلى حساب يمكنه ذلك، ثم حاول مجددًا.</string>
     <string name="settingsAddProjectNotAllListed">لم يُفحص كل مستودع لك على %1$s، لذا قد يكون بعضها غير ظاهر هنا. لإضافة أحدها، الصق رابطه أدناه.</string>
     <string name="settingsAddProjectOrPasteLink">أو الصق رابطًا من %1$s</string>
     <string name="settingsAddProjectOtherHost">لمستضيف آخر، اسأل نائب القبطان.</string>
@@ -7387,6 +7393,8 @@
     <string name="settingsFontReading">خط القراءة</string>
     <string name="settingsFontReadingDescription">ما يكتبه الطاقم على البطاقات.</string>
     <string name="settingsFontSameAsApp">مثل خط التطبيق</string>
+    <string name="settingsForgeAccountSignInAgain">تعذّر على Infinitary قراءة تسجيل الدخول إلى %1$s الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.</string>
+    <string name="settingsForgeAccountUnconfirmed">تعذّر على Infinitary التأكد من حساب %1$s الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.</string>
     <string name="settingsForgeBrowserGitlabAdd">إضافة تطبيق جديد</string>
     <string name="settingsForgeBrowserGitlabApplicationId">معرّف التطبيق</string>
     <string name="settingsForgeBrowserGitlabConfidential">سري</string>
@@ -7416,6 +7424,7 @@
     <string name="settingsForgeCommitsAs">يودِع باسم</string>
     <string name="settingsForgeConnecting">جارٍ الاتصال...</string>
     <string name="settingsForgeDeviceRole">يستنسخ ويدفع</string>
+    <string name="settingsForgeGithubCliTooOld">إصدار GitHub CLI أقدم من %1$s، وهو أول إصدار يمكنه تسجيل الدخول بحساب واحد من عدة حسابات. حدّث GitHub CLI ثم حاول مجددًا.</string>
     <string name="settingsForgeKeyDataCenterScopes">امنح الرمز صلاحيتي Project read وRepository write.</string>
     <string name="settingsForgeKeyNotDataCenter">لم يستجب %1$s كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.</string>
     <string name="settingsForgeMakeKey">إنشاء مفتاح على %1$s</string>
@@ -7695,6 +7704,8 @@
     <string name="settingsImageGenerationHeading">إنشاء الصور</string>
     <string name="settingsImageGenerationIntro">يصنع أفراد الطاقم الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.</string>
     <string name="settingsImageGenerationSaveFailed">تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.</string>
+    <string name="settingsIntegrationsAccountProjects">المشاريع التي تستخدم %1$s: %2$s. انقلها إلى حساب آخر، أو اترك مهامها في الانتظار حتى يُسجَّل الدخول إلى %1$s مجددًا.</string>
+    <string name="settingsIntegrationsAccountRemoval">إزالة %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="zero">%1$s إجراء</item>
         <item quantity="one">%1$s إجراء</item>
@@ -7761,7 +7772,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">حاسوب نائب القبطان.</string>
     <string name="settingsIntegrationsIntro">ما يصل إليه نائب القبطان وطاقمك خارج مشاريعك، وكيف يصل كل حاسوب إلى حيث تُستضاف مشاريعك.</string>
+    <string name="settingsIntegrationsKeepAccount">الإبقاء على الحساب</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">تركها في الانتظار والإزالة</string>
     <string name="settingsIntegrationsMcpAdd">خادم MCP</string>
+    <string name="settingsIntegrationsMoveProjects">نقلها إلى %1$s والإزالة</string>
     <string name="settingsIntegrationsPauseDetail">لا يصل إليه أحد حتى تستأنفه</string>
     <string name="settingsIntegrationsPaused">متوقف مؤقتًا</string>
     <string name="settingsIntegrationsPlace">مسموح دائمًا هنا</string>
@@ -8471,6 +8485,9 @@
     <string name="settingsProjectsFolderPickerFailed">تعذّر فتح منتقي المجلدات. يُرجى المحاولة مجددًا.</string>
     <string name="settingsProjectsFolderSave">حفظ</string>
     <string name="settingsProjectsFolderUseDefault">استخدام الافتراضي</string>
+    <string name="settingsProjectsForgeAccount">الحساب</string>
+    <string name="settingsProjectsForgeAccountDescription">الحساب على مستضيف الشيفرة لهذا المشروع، الذي يجلب التغييرات ويدفعها ويفتح طلبات السحب وتحمل الإيداعات اسمه.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">تم تسجيل الخروج (تنتظره المهام)</string>
     <string name="settingsProjectsGroupNameDescription">يحتفظ مشروعك برمزه %1$s وسجله. ويحتفظ كل مستودع باسمه.</string>
     <string name="settingsProjectsIntegrations">التكاملات</string>
     <string name="settingsProjectsIntegrationsDescription">الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.</string>

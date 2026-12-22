@@ -430,6 +430,8 @@ export type CoreServices = {
   forgeChanges: () => Promise<ForgeChangesView>;
   forgeProjects: (host: string) => Promise<import("@shared/forges").ForgeProject[]>;
   forgeProjectsListed: (host: string) => Promise<import("@shared/forges").ForgeProjectListing>;
+  /** The code-host account a project at an origin is added with (`HomeForges.accountToAdd`). */
+  forgeAccountToAdd: (origin: string) => Promise<import("./forge/homeForges").AccountToAdd>;
   /** The one event seam: feed, Observe, and the renderer. */
   broadcastEvent: (event: FmEvent) => void;
   /**

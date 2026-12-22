@@ -181,7 +181,7 @@ export type OutgoingHost = {
   projects: () => { id: string; path: string }[];
   /** This home's subscriptions, by provider, and the hosts where projects live it is signed in to. */
   providers: () => { id: string; name: string }[];
-  forges: () => { host: string; name: string }[];
+  forges: () => { host: string; name: string; user?: string }[];
   signInsThere?: (deviceId: string) => Promise<Record<"providers" | "forges", string[]> | null>;
   /** The provider of the model the first mate runs on, or null while it has not chosen one. */
   firstMateProvider?: () => string | null;
@@ -1236,7 +1236,7 @@ export class OutgoingHomeMove {
     projects: { id: string; path: string; remotes: MovedProject["remotes"] }[];
     signIns: {
       providers: { id: string; name: string }[];
-      forges: { host: string; name: string }[];
+      forges: { host: string; name: string; user?: string }[];
     };
     homeNumber: number;
   }> {

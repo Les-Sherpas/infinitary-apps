@@ -4727,6 +4727,7 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%1$s tác vụ trong %2$s hiện xây dựng cục bộ, không tạo pull request.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">Cần cập nhật %1$s trước khi máy này có thể làm việc trên một dự án dùng một trong nhiều tài khoản trên máy chủ mã nguồn của dự án.</string>
     <string name="projectsHost">máy chủ dự án</string>
     <string name="projectsMoveAfterNew">Dự án riêng (%1$s)</string>
     <string name="projectsMoveAfterRevive">Trở lại làm dự án riêng (%1$s)</string>
@@ -5364,6 +5365,9 @@
     <plurals name="settingsAccountsWaiting">
         <item quantity="other">%1$s · %2$s cần đăng nhập</item>
     </plurals>
+    <string name="settingsAddProjectAccount">Tài khoản</string>
+    <string name="settingsAddProjectAccountAutomatic">Tài khoản mở được dự án</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary không kiểm tra được tài khoản %1$s nào của bạn mở được dự án này. Hãy thử lại sau giây lát.</string>
     <string name="settingsAddProjectAdd">Thêm</string>
     <string name="settingsAddProjectAddFolder">Thêm thư mục</string>
     <string name="settingsAddProjectAdded">Đã thêm %1$s.</string>
@@ -5372,6 +5376,7 @@
     <string name="settingsAddProjectAddedMark">đã thêm</string>
     <string name="settingsAddProjectAdding">Đang thêm…</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s đã được thêm. Hàng của dự án này đang mở.</string>
+    <string name="settingsAddProjectChooseAccount">Có hơn một tài khoản của bạn mở được dự án này: %1$s. Hãy chọn một tài khoản ở mục Tài khoản rồi thêm lại.</string>
     <string name="settingsAddProjectClose">Đóng</string>
     <string name="settingsAddProjectFind">Tìm dự án</string>
     <string name="settingsAddProjectFirstmate">Chuyển thiết lập kunchenguid/firstmate sang đây</string>
@@ -5385,6 +5390,7 @@
     <string name="settingsAddProjectName">Tên</string>
     <string name="settingsAddProjectNew">Dự án mới</string>
     <string name="settingsAddProjectNewProject">Một dự án trống trong %1$s. Các thay đổi của dự án được gộp trên %2$s; bạn có thể đổi điều này ở hàng của dự án.</string>
+    <string name="settingsAddProjectNoAccountOpens">Không tài khoản %1$s nào của bạn mở được dự án này. Hãy đăng nhập vào một tài khoản mở được, rồi thử lại.</string>
     <string name="settingsAddProjectNotAllListed">Không phải mọi dự án %1$s đều đã được kiểm tra, nên một số có thể chưa hiện ở đây. Để thêm, hãy dán liên kết của dự án bên dưới.</string>
     <string name="settingsAddProjectOrPasteLink">Hoặc dán liên kết %1$s</string>
     <string name="settingsAddProjectOtherHost">Với máy chủ dự án khác, hãy hỏi thuyền phó của bạn.</string>
@@ -6277,6 +6283,8 @@
     <string name="settingsFontReading">Phông chữ đọc</string>
     <string name="settingsFontReadingDescription">Nội dung thủy thủ đoàn viết trên các thẻ.</string>
     <string name="settingsFontSameAsApp">Giống phông chữ ứng dụng</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary không đọc được lần đăng nhập %1$s mà dự án của bạn dùng, nên không biết chúng dùng tài khoản nào. Hãy đăng nhập lại tài khoản đó rồi thử lại.</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary không xác nhận được dự án của bạn đang dùng tài khoản %1$s nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.</string>
     <string name="settingsForgeBrowserGitlabAdd">Thêm ứng dụng mới</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID ứng dụng</string>
     <string name="settingsForgeBrowserGitlabConfidential">Bảo mật</string>
@@ -6306,6 +6314,7 @@
     <string name="settingsForgeCommitsAs">Commit với tên</string>
     <string name="settingsForgeConnecting">Đang kết nối…</string>
     <string name="settingsForgeDeviceRole">clone và đẩy lên</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI cũ hơn %1$s, phiên bản đầu tiên có thể đăng nhập bằng một trong nhiều tài khoản. Hãy cập nhật GitHub CLI rồi thử lại.</string>
     <string name="settingsForgeKeyDataCenterScopes">Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.</string>
     <string name="settingsForgeMakeKey">Tạo khóa trên %1$s</string>
@@ -6530,6 +6539,8 @@
     <string name="settingsImageGenerationHeading">Tạo hình ảnh</string>
     <string name="settingsImageGenerationIntro">Thủy thủ tạo hình ảnh bằng các nguồn này khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa.</string>
     <string name="settingsImageGenerationSaveFailed">Không lưu được danh sách tạo hình ảnh. Hãy thử lại.</string>
+    <string name="settingsIntegrationsAccountProjects">Các dự án dùng %1$s: %2$s. Hãy chuyển các dự án này sang tài khoản khác, hoặc để các tác vụ của chúng chờ đến khi %1$s đăng nhập lại.</string>
+    <string name="settingsIntegrationsAccountRemoval">Gỡ bỏ %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="other">%1$s thao tác</item>
     </plurals>
@@ -6576,7 +6587,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">Máy tính của thuyền phó.</string>
     <string name="settingsIntegrationsIntro">Những nơi thuyền phó và thủy thủ đoàn truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.</string>
+    <string name="settingsIntegrationsKeepAccount">Giữ tài khoản</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">Để chúng chờ và gỡ bỏ</string>
     <string name="settingsIntegrationsMcpAdd">Máy chủ MCP</string>
+    <string name="settingsIntegrationsMoveProjects">Chuyển sang %1$s và gỡ bỏ</string>
     <string name="settingsIntegrationsPauseDetail">Không ai truy cập được cho đến khi bạn tiếp tục</string>
     <string name="settingsIntegrationsPaused">đang tạm dừng</string>
     <string name="settingsIntegrationsPlace">Luôn cho phép tại đây</string>
@@ -7226,6 +7240,9 @@
     <string name="settingsProjectsFolderPickerFailed">Không thể mở trình chọn thư mục. Vui lòng thử lại.</string>
     <string name="settingsProjectsFolderSave">Lưu</string>
     <string name="settingsProjectsFolderUseDefault">Dùng mặc định</string>
+    <string name="settingsProjectsForgeAccount">Tài khoản</string>
+    <string name="settingsProjectsForgeAccountDescription">Tài khoản trên máy chủ mã nguồn của dự án này dùng để lấy về, đẩy lên, mở pull request và đứng tên các commit.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">Đã đăng xuất (tác vụ chờ tài khoản này)</string>
     <string name="settingsProjectsGroupNameDescription">Dự án của bạn vẫn giữ mã %1$s và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.</string>
     <string name="settingsProjectsIntegrations">Tích hợp</string>
     <string name="settingsProjectsIntegrationsDescription">Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.</string>

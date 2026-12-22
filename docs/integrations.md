@@ -49,7 +49,9 @@ Anything else is a name or an id, and reaches a row only when exactly one row an
 ## Several accounts
 
 Every kind takes another connection for each account the person adds, so a second Notion workspace or Slack team is one more row with its own name, reference, rules, approvals and Automation rules (INF-14501's approved plan, part 1).
-A kind holds one connection only for a reason its binding declares (`IntegrationBinding.one`), with `until` naming the planned work that lets it take several: the inbox and the stand-in hold one for good, and GitHub until each account gets its own sign-in.
+A kind holds one connection only for a reason its binding declares (`IntegrationBinding.one`): the inbox and the stand-in hold one for good.
+GitHub and the other code hosts take one row per account signed in where projects live (`docs/forge.md`, "Several accounts on one host"): the host's first account keeps the fixed id, and each further one gets the fixed id with its sign-in's own suffix (`accountConnectionId`), so each account has its own rules, approvals and name, such as `GitHub (octo)`.
+The open changes list reads every account on a host and lists a change that two accounts both see once, by its address (`changes` in `src/core/forge/homeForges.ts`).
 Settings stops offering a kind that declares one once it is connected, and offers every other kind always.
 A new kind takes several accounts: `src/core/integrations/bindingAccounts.contract.test.ts` builds every registered binding and fails one that holds one connection without a reason, or keeps an identity without declaring one.
 

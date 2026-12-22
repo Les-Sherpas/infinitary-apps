@@ -5216,6 +5216,7 @@
         <item quantity="many">%1$s задач в проекте %2$s теперь собираются локально, без пул-реквеста.</item>
         <item quantity="other">%1$s задачи в проекте %2$s теперь собираются локально, без пул-реквеста.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">Компьютер %1$s нужно обновить, прежде чем он сможет работать над проектом, который использует один из нескольких аккаунтов на своём хостинге кода.</string>
     <string name="projectsHost">хостинг проекта</string>
     <string name="projectsMoveAfterNew">Отдельный проект (%1$s)</string>
     <string name="projectsMoveAfterRevive">Снова отдельный проект (%1$s)</string>
@@ -5991,6 +5992,9 @@
         <item quantity="many">%1$s · %2$s ждут входа</item>
         <item quantity="other">%1$s · %2$s ждут входа</item>
     </plurals>
+    <string name="settingsAddProjectAccount">Аккаунт</string>
+    <string name="settingsAddProjectAccountAutomatic">Тот, который может его открыть</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary не удалось проверить, какой из ваших аккаунтов на %1$s может открыть этот проект. Попробуйте снова через минуту.</string>
     <string name="settingsAddProjectAdd">Добавить</string>
     <string name="settingsAddProjectAddFolder">Добавить папку</string>
     <string name="settingsAddProjectAdded">Проект %1$s добавлен.</string>
@@ -5999,6 +6003,7 @@
     <string name="settingsAddProjectAddedMark">добавлен</string>
     <string name="settingsAddProjectAdding">Добавление…</string>
     <string name="settingsAddProjectAlreadyAdded">Проект %1$s уже добавлен. Его строка открыта.</string>
+    <string name="settingsAddProjectChooseAccount">Этот проект могут открыть несколько ваших аккаунтов: %1$s. Выберите один в поле «Аккаунт» и добавьте проект ещё раз.</string>
     <string name="settingsAddProjectClose">Закрыть</string>
     <string name="settingsAddProjectFind">Найти репозиторий</string>
     <string name="settingsAddProjectFirstmate">Перенести настройку kunchenguid/firstmate</string>
@@ -6012,6 +6017,7 @@
     <string name="settingsAddProjectName">Название</string>
     <string name="settingsAddProjectNew">Новый проект</string>
     <string name="settingsAddProjectNewProject">Пустой проект в папке %1$s. Компьютер, где сливаются его изменения: %2$s. Это можно поменять в строке проекта.</string>
+    <string name="settingsAddProjectNoAccountOpens">Ни один из ваших аккаунтов на %1$s не может открыть этот проект. Войдите в тот, который может, и попробуйте снова.</string>
     <string name="settingsAddProjectNotAllListed">Проверены не все репозитории на %1$s, поэтому некоторых здесь может не быть. Чтобы добавить такой репозиторий, вставьте ссылку на него ниже.</string>
     <string name="settingsAddProjectOrPasteLink">Или вставьте ссылку с %1$s</string>
     <string name="settingsAddProjectOtherHost">Если проект на другом хостинге, обратитесь к старпому.</string>
@@ -6943,6 +6949,8 @@
     <string name="settingsFontReading">Шрифт для чтения</string>
     <string name="settingsFontReadingDescription">То, что экипаж пишет в карточках.</string>
     <string name="settingsFontSameAsApp">Как шрифт приложения</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary не удалось прочитать вход на %1$s, который используют ваши проекты, поэтому неизвестно, какой аккаунт они используют. Войдите в этот аккаунт снова и повторите попытку.</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary не удалось подтвердить, какой аккаунт на %1$s сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.</string>
     <string name="settingsForgeBrowserGitlabAdd">Добавить новое приложение</string>
     <string name="settingsForgeBrowserGitlabApplicationId">ID приложения</string>
     <string name="settingsForgeBrowserGitlabConfidential">Конфиденциально</string>
@@ -6972,6 +6980,7 @@
     <string name="settingsForgeCommitsAs">Автор коммитов</string>
     <string name="settingsForgeConnecting">Подключение…</string>
     <string name="settingsForgeDeviceRole">клонирует и отправляет</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI старше версии %1$s, первой, которая умеет входить в один из нескольких аккаунтов. Обновите GitHub CLI и попробуйте снова.</string>
     <string name="settingsForgeKeyDataCenterScopes">Дайте токену права «Project read» и «Repository write».</string>
     <string name="settingsForgeKeyNotDataCenter">Сервер %1$s ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.</string>
     <string name="settingsForgeMakeKey">Создать ключ на %1$s</string>
@@ -7229,6 +7238,8 @@
     <string name="settingsImageGenerationHeading">Создание изображений</string>
     <string name="settingsImageGenerationIntro">Члены экипажа создают с их помощью изображения, когда работе нужно, например, значок, спрайт или иллюстрация.</string>
     <string name="settingsImageGenerationSaveFailed">Не удалось сохранить список создания изображений. Попробуйте ещё раз.</string>
+    <string name="settingsIntegrationsAccountProjects">Проекты, которые используют аккаунт %1$s: %2$s. Перенесите их на другой аккаунт или оставьте их задачи ждать, пока вы снова не войдёте в аккаунт %1$s.</string>
+    <string name="settingsIntegrationsAccountRemoval">Удалить аккаунт %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="one">%1$s действие</item>
         <item quantity="few">%1$s действия</item>
@@ -7287,7 +7298,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">Компьютер старпома.</string>
     <string name="settingsIntegrationsIntro">Что ваш старпом и экипаж используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.</string>
+    <string name="settingsIntegrationsKeepAccount">Оставить аккаунт</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">Оставить ждать и удалить</string>
     <string name="settingsIntegrationsMcpAdd">Сервер MCP</string>
+    <string name="settingsIntegrationsMoveProjects">Перенести на аккаунт %1$s и удалить</string>
     <string name="settingsIntegrationsPauseDetail">Никто не обращается к ней, пока вы её не возобновите</string>
     <string name="settingsIntegrationsPaused">на паузе</string>
     <string name="settingsIntegrationsPlace">Всегда разрешено здесь</string>
@@ -7973,6 +7987,9 @@
     <string name="settingsProjectsFolderPickerFailed">Не удалось открыть окно выбора папки. Попробуйте снова.</string>
     <string name="settingsProjectsFolderSave">Сохранить</string>
     <string name="settingsProjectsFolderUseDefault">Использовать по умолчанию</string>
+    <string name="settingsProjectsForgeAccount">Аккаунт</string>
+    <string name="settingsProjectsForgeAccountDescription">Аккаунт на хостинге кода этого проекта, который получает изменения, отправляет их, открывает пул-реквесты и чьё имя стоит в коммитах.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">Выход выполнен (задачи ждут его)</string>
     <string name="settingsProjectsGroupNameDescription">Ваш проект сохраняет префикс задач %1$s и свою историю. Каждый репозиторий сохраняет своё имя.</string>
     <string name="settingsProjectsIntegrations">Интеграции</string>
     <string name="settingsProjectsIntegrationsDescription">Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».</string>

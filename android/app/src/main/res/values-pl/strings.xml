@@ -5216,6 +5216,7 @@
         <item quantity="many">%1$s zadań w projekcie %2$s jest teraz budowanych lokalnie, bez pull requesta.</item>
         <item quantity="other">%1$s zadania w projekcie %2$s jest teraz budowane lokalnie, bez pull requesta.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">Komputer %1$s wymaga aktualizacji, zanim będzie mógł pracować nad projektem, który używa jednego z kilku kont na swoim hostingu kodu.</string>
     <string name="projectsHost">hosting projektu</string>
     <string name="projectsMoveAfterNew">Własny projekt (%1$s)</string>
     <string name="projectsMoveAfterRevive">Znowu własny projekt (%1$s)</string>
@@ -5991,6 +5992,9 @@
         <item quantity="many">%1$s · %2$s wymaga logowania</item>
         <item quantity="other">%1$s · %2$s wymaga logowania</item>
     </plurals>
+    <string name="settingsAddProjectAccount">Konto</string>
+    <string name="settingsAddProjectAccountAutomatic">To, które może go otworzyć</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary nie mógł sprawdzić, które z twoich kont w serwisie %1$s może otworzyć ten projekt. Spróbuj ponownie za chwilę.</string>
     <string name="settingsAddProjectAdd">Dodaj</string>
     <string name="settingsAddProjectAddFolder">Dodaj folder</string>
     <string name="settingsAddProjectAdded">Dodano projekt %1$s.</string>
@@ -5999,6 +6003,7 @@
     <string name="settingsAddProjectAddedMark">dodano</string>
     <string name="settingsAddProjectAdding">Dodawanie...</string>
     <string name="settingsAddProjectAlreadyAdded">Projekt %1$s jest już dodany. Jego wiersz jest otwarty.</string>
+    <string name="settingsAddProjectChooseAccount">Ten projekt może otworzyć więcej niż jedno z twoich kont: %1$s. Wybierz jedno w polu Konto i dodaj go ponownie.</string>
     <string name="settingsAddProjectClose">Zamknij</string>
     <string name="settingsAddProjectFind">Znajdź repozytorium</string>
     <string name="settingsAddProjectFirstmate">Przenieś konfigurację kunchenguid/firstmate</string>
@@ -6012,6 +6017,7 @@
     <string name="settingsAddProjectName">Nazwa</string>
     <string name="settingsAddProjectNew">Nowy projekt</string>
     <string name="settingsAddProjectNewProject">Pusty projekt w folderze %1$s. Komputer, na którym są scalane jego zmiany: %2$s; możesz to zmienić w wierszu projektu.</string>
+    <string name="settingsAddProjectNoAccountOpens">Żadne z twoich kont w serwisie %1$s nie może otworzyć tego projektu. Zaloguj się na takie, które może, i spróbuj ponownie.</string>
     <string name="settingsAddProjectNotAllListed">Nie sprawdzono wszystkich repozytoriów w serwisie %1$s, więc części może tu brakować. Aby dodać repozytorium, wklej jego link poniżej.</string>
     <string name="settingsAddProjectOrPasteLink">Albo wklej link z serwisu %1$s</string>
     <string name="settingsAddProjectOtherHost">W sprawie innego hostingu zwróć się do pierwszego oficera.</string>
@@ -6943,6 +6949,8 @@
     <string name="settingsFontReading">Czcionka do czytania</string>
     <string name="settingsFontReadingDescription">To, co załoga pisze na kartach.</string>
     <string name="settingsFontSameAsApp">Taka sama jak czcionka aplikacji</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary nie mógł odczytać logowania do serwisu %1$s, którego używają twoje projekty, więc nie wie, którego konta używają. Zaloguj się ponownie na to konto i spróbuj jeszcze raz.</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary nie mógł potwierdzić, którego konta w serwisie %1$s używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.</string>
     <string name="settingsForgeBrowserGitlabAdd">Add new application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Application ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidential</string>
@@ -6972,6 +6980,7 @@
     <string name="settingsForgeCommitsAs">Commity jako</string>
     <string name="settingsForgeConnecting">Łączenie...</string>
     <string name="settingsForgeDeviceRole">klonuje i wypycha</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI jest starszy niż %1$s, pierwsza wersja, która potrafi zalogować się jednym z kilku kont. Zaktualizuj GitHub CLI i spróbuj ponownie.</string>
     <string name="settingsForgeKeyDataCenterScopes">Nadaj tokenowi uprawnienia Project read i Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">Serwer %1$s nie odpowiedział tak, jak Bitbucket Data Center 8.19 lub nowszy. Sprawdź adres.</string>
     <string name="settingsForgeMakeKey">Utwórz klucz w serwisie %1$s</string>
@@ -7229,6 +7238,8 @@
     <string name="settingsImageGenerationHeading">Generowanie obrazów</string>
     <string name="settingsImageGenerationIntro">Członkowie załogi tworzą nimi obrazy, gdy wymaga tego ich praca – na przykład ikonę, sprite’a albo ilustrację.</string>
     <string name="settingsImageGenerationSaveFailed">Nie udało się zapisać listy „Generowanie obrazów”. Spróbuj ponownie.</string>
+    <string name="settingsIntegrationsAccountProjects">Projekty używające konta %1$s: %2$s. Przenieś je na inne konto albo zostaw ich zadania w oczekiwaniu, aż ponownie zalogujesz się na konto %1$s.</string>
+    <string name="settingsIntegrationsAccountRemoval">Usuń konto %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="one">%1$s działanie</item>
         <item quantity="few">%1$s działania</item>
@@ -7287,7 +7298,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">Komputer pierwszego oficera.</string>
     <string name="settingsIntegrationsIntro">To, do czego twój pierwszy oficer i twoja załoga mają dostęp poza twoimi projektami, oraz to, jak każdy komputer łączy się z miejscem, w którym znajdują się twoje projekty.</string>
+    <string name="settingsIntegrationsKeepAccount">Zachowaj konto</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">Zostaw je w oczekiwaniu i usuń</string>
     <string name="settingsIntegrationsMcpAdd">Serwer MCP</string>
+    <string name="settingsIntegrationsMoveProjects">Przenieś je na konto %1$s i usuń</string>
     <string name="settingsIntegrationsPauseDetail">Nikt z niego nie korzysta, dopóki go nie wznowisz</string>
     <string name="settingsIntegrationsPaused">pauza</string>
     <string name="settingsIntegrationsPlace">Zawsze dozwolone tutaj</string>
@@ -7973,6 +7987,9 @@
     <string name="settingsProjectsFolderPickerFailed">Nie udało się otworzyć okna wyboru folderu. Spróbuj ponownie.</string>
     <string name="settingsProjectsFolderSave">Zapisz</string>
     <string name="settingsProjectsFolderUseDefault">Użyj domyślnego</string>
+    <string name="settingsProjectsForgeAccount">Konto</string>
+    <string name="settingsProjectsForgeAccountDescription">Konto na hostingu kodu tego projektu, które pobiera, wypycha, otwiera pull requesty i którego nazwa trafia do commitów.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">Wylogowano (zadania na nie czekają)</string>
     <string name="settingsProjectsGroupNameDescription">Twój projekt zachowuje prefiks zadań %1$s i swoją historię. Każde repozytorium zachowuje własną nazwę.</string>
     <string name="settingsProjectsIntegrations">Integracje</string>
     <string name="settingsProjectsIntegrationsDescription">Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.</string>

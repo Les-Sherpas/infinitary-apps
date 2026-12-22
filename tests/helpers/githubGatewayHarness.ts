@@ -422,6 +422,8 @@ export async function fixture(
     /** Someone else dispatches the same workflow on the same ref with each dispatch. */
     raceDispatch?: boolean;
     watchRun?: (taskId: string, runId: number) => string;
+    /** The host's number for the account each sign-in key holds (`accountOfSignIn`). */
+    accountOfSignIn?: (key: string) => string | undefined;
     /** The project directions a named yes is checked against (`keptYeses`). */
     directions?: Pick<StandingDirections, "standing">;
     beforeValidationWrite?: (
@@ -737,6 +739,7 @@ export async function fixture(
     readChecks,
     beforeValidationWrite: options.beforeValidationWrite,
     ...(options.watchRun ? { watchRun: options.watchRun } : {}),
+    ...(options.accountOfSignIn ? { accountOfSignIn: options.accountOfSignIn } : {}),
     ...(options.directions ? { directions: options.directions } : {}),
     now: () => 1234,
     sleep: async () => {},

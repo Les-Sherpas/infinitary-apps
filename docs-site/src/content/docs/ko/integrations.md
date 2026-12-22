@@ -5,13 +5,13 @@ source:
   "#where-integrations-live":
     "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "236e8b2d97cc0ee8"
+    "6c1edd17fd9cdb12"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
-    "250c340851467e32"
+    "b3affd772cd8322a"
   "#use-on":
     "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
@@ -94,6 +94,11 @@ Infinitary가 이 로그인으로 프로젝트를 복제하고 변경을 제안�
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
 
 GitHub에서 로그아웃하면 다시 로그인할 때까지 비공개 복제와 끌어오기 요청이 멈춰요.
+
+같은 코드 호스트에 다른 계정을 추가하려면 **GitHub** 또는 그 호스트의 버튼을 다시 누르고, 그 페이지에서 다른 계정으로 로그인하세요.
+각 계정은 로그인 이름이 붙은 별도의 줄이 되고, 저마다 **커밋 작성자**와 규칙, 승인이 따로 있어요.
+각 프로젝트는 그중 하나를 써요. [프로젝트](/ko/projects/#several-accounts-on-one-host)를 보세요.
+프로젝트가 쓰는 계정을 제거하면 먼저 그 프로젝트들이 나열돼요. 다른 계정으로 옮기거나, 그 계정이 다시 로그인할 때까지 작업을 기다리게 두세요.
 
 ## Google: Gmail, Calendar, 드라이브, 문서, 스프레드시트 {#google-gmail-calendar-drive-docs-and-sheets}
 
@@ -216,7 +221,7 @@ Infinitary는 저장된 키를 유지하고 새 프로그램의 작업을 확인
 두 줄이 같은 서비스에 닿으면 일등항해사와 선원들은 가리키는 줄을 이름으로 밝히고 어떤 계정을 썼는지 말해요.
 Notion처럼 서비스 이름만 적은 요청은 추측하지 않고 거절되고, 내 말로 계정이 정해지지 않으면 무엇이든 보내거나 바꾸기 전에 나에게 물어봐요.
 서비스가 누가 로그인했는지 알려 주면, 승인 카드에 어떤 계정이 실행할지 표시돼요.
-GitHub와 Google은 지금은 각각 계정 하나만 받아요.
+Google, GitHub, GitLab, GitHub Enterprise, Bitbucket은 모두 여러 계정을 쓸 수 있어요. 코드 호스트는 아래를 참고하세요.
 
 ### 사용 범위 {#use-on}
 

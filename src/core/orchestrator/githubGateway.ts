@@ -39,7 +39,6 @@ import {
 import { fieldsRefusal } from "../forge/answerFields";
 import { type ApiDialect, apiDialectAt, fromPlace, heldFrom, rawApiKind } from "../forge/api";
 import { guardApiWrite } from "../forge/apiWriteGuard";
-import { forgeSignInKey } from "../forge/signIns";
 import { IntegrationOutcomeUnknown } from "../integrations";
 import type { StandingDirections } from "../knowledge/directions";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
@@ -56,6 +55,13 @@ import {
   standingYes,
 } from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
+import {
+  accountAskFields,
+  accountField,
+  GITHUB_HOST,
+  sameAskTarget,
+  sendingSignIn,
+} from "./githubAskAccount";
 import { askThrough, auditSentOnWords, type KeptWriteHand } from "./keptWriteThrough";
 import {
   gateYesWords,
@@ -174,19 +180,6 @@ const LOOK_CALLS = "look:automation";
  */
 const PANEL_CALLS = "panel:";
 
-/** The host's address a forge with none of its own stands for. */
-const GITHUB_HOST = "github.com";
-
-/**
- * The sign-in a write through `target` would go through: the project's, or
- * the named host's for a write through a host's sign-in, by the sign-in
- * store's key, which is how a kept write finds its connection (docs/forge.md,
- * "A write that asks").
- */
-function sendingSignIn(target: Target): string {
-  return forgeSignInKey(target.forge.host ?? GITHUB_HOST);
-}
-
 /** What the captain's click on a kept write did (`GithubGatewayService.sendAsk`). */
 export type WriteAskSent = {
   /** The host answered with a status under 300. */
@@ -225,6 +218,8 @@ export class GithubGatewayService {
       forgeFor: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
       /** The github.com sign-in's forge, for a task whose project has no API, or none at all. */
       accountForge?: (host?: string) => Forge;
+      /** The host's permanent number for the account a sign-in key holds, where it named one. */
+      accountOfSignIn?: (key: string) => string | undefined;
       /** The crewmate's check reading (`check_change` with no declaration). */
       readChecks: (taskId: string) => Promise<string>;
       now: () => number;
@@ -841,12 +836,9 @@ export class GithubGatewayService {
       // A write asked through the github.com sign-in goes through it, as
       // asked - the GitHub integration's included, whatever the task's
       // project became (docs/integrations.md).
-      target = ask.via === "account" ? this.accountTarget(ask.host) : this.targetOf(taskId);
-      if (
-        target.via !== ask.via ||
-        target.forge.kind !== ask.kind ||
-        (target.forge.host ?? GITHUB_HOST) !== ask.host
-      ) {
+      target =
+        ask.via === "account" ? this.accountTarget(ask.signIn ?? ask.host) : this.targetOf(taskId);
+      if (!sameAskTarget(ask, target, this.accountOf(target))) {
         return done({
           kind: "refused",
           why: `where it goes changed since it was asked (now ${target.api.place}), so it was not sent`,
@@ -1131,6 +1123,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: "account",
+      ...accountField(this.accountOf(target)),
       method: "POST",
       path: route.path,
       body: write.body,
@@ -1154,6 +1147,7 @@ export class GithubGatewayService {
       host: target.forge.host ?? GITHUB_HOST,
       place: target.api.place,
       via: target.via,
+      ...(target.via === "account" ? accountAskFields(target.forge, this.accountOf(target)) : {}),
       ...(route.own && target.via === "project" ? { own: true as const } : {}),
       method: route.method as ForgeWriteAsk["method"],
       path: route.path,
@@ -1245,6 +1239,11 @@ export class GithubGatewayService {
     const account = this.options.accountForge?.();
     if (account?.api) return { api: account.api, forge: account, via: "account" };
     throw new ForgeError("unsupported", "This project's host has no JSON API the app can reach.");
+  }
+
+  /** The permanent number of the account a target's sign-in holds, where its host named one. */
+  private accountOf(target: Target): string | undefined {
+    return this.options.accountOfSignIn?.(sendingSignIn(target));
   }
 
   private accountTarget(host?: string): Target {

@@ -4727,6 +4727,7 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s のタスク%1$s件は、プルリクエストを作らずにローカルで作業するようになりました。</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">コードのホストで複数あるアカウントの 1 つを使うプロジェクトで作業する前に、%1$s を更新する必要があります。</string>
     <string name="projectsHost">プロジェクトのホスト</string>
     <string name="projectsMoveAfterNew">単独のプロジェクト（%1$s）</string>
     <string name="projectsMoveAfterRevive">再び単独のプロジェクト（%1$s）</string>
@@ -5364,6 +5365,9 @@
     <plurals name="settingsAccountsWaiting">
         <item quantity="other">%1$s · %2$s件はサインインが必要</item>
     </plurals>
+    <string name="settingsAddProjectAccount">アカウント</string>
+    <string name="settingsAddProjectAccountAutomatic">開けるアカウント</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary は、%1$s のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsAddProjectAdd">追加</string>
     <string name="settingsAddProjectAddFolder">フォルダを追加</string>
     <string name="settingsAddProjectAdded">%1$s を追加しました。</string>
@@ -5372,6 +5376,7 @@
     <string name="settingsAddProjectAddedMark">追加済み</string>
     <string name="settingsAddProjectAdding">追加中...</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s はすでに追加されています。その行を開きました。</string>
+    <string name="settingsAddProjectChooseAccount">このプロジェクトを開けるアカウントが複数あります：%1$s。「アカウント」で1つ選んでから、もう一度追加してください。</string>
     <string name="settingsAddProjectClose">閉じる</string>
     <string name="settingsAddProjectFind">リポジトリを検索</string>
     <string name="settingsAddProjectFirstmate">kunchenguid/firstmate の環境を移行</string>
@@ -5385,6 +5390,7 @@
     <string name="settingsAddProjectName">名前</string>
     <string name="settingsAddProjectNew">新しいプロジェクト</string>
     <string name="settingsAddProjectNewProject">%1$s 内の空のプロジェクト。変更は %2$s でマージされます。これはプロジェクトの行で変更できます。</string>
+    <string name="settingsAddProjectNoAccountOpens">%1$s のどのアカウントでもこのプロジェクトを開けません。開けるアカウントでサインインしてから、もう一度お試しください。</string>
     <string name="settingsAddProjectNotAllListed">%1$s のリポジトリをすべて確認したわけではないため、ここにないものがあるかもしれません。追加するには、下にそのリンクを貼り付けてください。</string>
     <string name="settingsAddProjectOrPasteLink">または %1$s のリンクを貼り付け</string>
     <string name="settingsAddProjectOtherHost">ほかのホストについては、一等航海士に頼んでください。</string>
@@ -6277,6 +6283,8 @@
     <string name="settingsFontReading">読むためのフォント</string>
     <string name="settingsFontReadingDescription">乗組員がカードに書く文章です。</string>
     <string name="settingsFontSameAsApp">アプリのフォントと同じ</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary は、プロジェクトが使っている %1$s のサインインを読み取れなかったため、どのアカウントを使っているか分かりません。そのアカウントにもう一度サインインしてからお試しください。</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary は、プロジェクトが今使っている %1$s のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。</string>
     <string name="settingsForgeBrowserGitlabAdd">新しいアプリケーションを追加</string>
     <string name="settingsForgeBrowserGitlabApplicationId">アプリケーションID</string>
     <string name="settingsForgeBrowserGitlabConfidential">機密</string>
@@ -6306,6 +6314,7 @@
     <string name="settingsForgeCommitsAs">コミットの作成者</string>
     <string name="settingsForgeConnecting">接続中...</string>
     <string name="settingsForgeDeviceRole">クローンしてプッシュ</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI が %1$s より古いバージョンです。複数のアカウントのうち 1 つでサインインできるのは %1$s 以降です。GitHub CLI を更新してから、もう一度お試しください。</string>
     <string name="settingsForgeKeyDataCenterScopes">トークンに Project read と Repository write の権限を付与します。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。</string>
     <string name="settingsForgeMakeKey">%1$s でキーを作成</string>
@@ -6530,6 +6539,8 @@
     <string name="settingsImageGenerationHeading">画像生成</string>
     <string name="settingsImageGenerationIntro">乗組員は、アイコンやスプライト、イラストなど、作業に画像が必要なときにこれらで画像を作ります。</string>
     <string name="settingsImageGenerationSaveFailed">画像生成のリストを保存できませんでした。もう一度お試しください。</string>
+    <string name="settingsIntegrationsAccountProjects">%1$s を使うプロジェクト: %2$s。別のアカウントに移すか、%1$s がもう一度サインインするまでタスクを待たせてください。</string>
+    <string name="settingsIntegrationsAccountRemoval">%1$s を削除</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="other">%1$s件の操作</item>
     </plurals>
@@ -6576,7 +6587,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">一等航海士のコンピュータです。</string>
     <string name="settingsIntegrationsIntro">一等航海士と乗組員がプロジェクトの外で届く先と、各コンピュータがプロジェクトの保管先に届く方法です。</string>
+    <string name="settingsIntegrationsKeepAccount">アカウントを残す</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">待たせたまま削除</string>
     <string name="settingsIntegrationsMcpAdd">MCP サーバー</string>
+    <string name="settingsIntegrationsMoveProjects">%1$s に移して削除</string>
     <string name="settingsIntegrationsPauseDetail">再開するまで誰もアクセスできません</string>
     <string name="settingsIntegrationsPaused">一時停止中</string>
     <string name="settingsIntegrationsPlace">ここでは常に許可</string>
@@ -7226,6 +7240,9 @@
     <string name="settingsProjectsFolderPickerFailed">フォルダの選択画面を開けませんでした。もう一度お試しください。</string>
     <string name="settingsProjectsFolderSave">保存</string>
     <string name="settingsProjectsFolderUseDefault">既定を使う</string>
+    <string name="settingsProjectsForgeAccount">アカウント</string>
+    <string name="settingsProjectsForgeAccountDescription">このプロジェクトのコードのホストでフェッチ、プッシュ、プルリクエストの作成を行い、コミットに名前が入るアカウントです。</string>
+    <string name="settingsProjectsForgeAccountSignedOut">サインアウト済み（タスクは待機します）</string>
     <string name="settingsProjectsGroupNameDescription">プロジェクトのタスクキー %1$s と履歴はそのまま残ります。各リポジトリは自分の名前を保ちます。</string>
     <string name="settingsProjectsIntegrations">連携</string>
     <string name="settingsProjectsIntegrationsDescription">使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → 連携 で変更します。</string>

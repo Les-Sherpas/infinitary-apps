@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "Repositories";
 "projectsAddressDiffers" = "The app found a different address in this project's folder than the one it saved.";
 "projectsAddressKept" = "Until you apply the change, the project keeps its saved address.";
+"projectsForgeAccountUpdate" = "%1$@ must be updated before it can work on a project that uses one of several accounts on its code host.";
 "projectsHost" = "the project's host";
 "projectsMoveAfterNew" = "A project of its own (%1$@)";
 "projectsMoveAfterRevive" = "Its own project again (%1$@)";
@@ -4734,6 +4735,9 @@
 "sentPictureGone" = "Its saved copy is gone";
 "sentPictureUnnamed" = "Picture";
 "sentPicturesViewerTitle" = "Pictures you sent";
+"settingsAddProjectAccount" = "Account";
+"settingsAddProjectAccountAutomatic" = "The one that can open it";
+"settingsAddProjectAccountCheckFailed" = "Infinitary could not check which of your %1$@ accounts can open this project. Try again in a moment.";
 "settingsAddProjectAdd" = "Add";
 "settingsAddProjectAddFolder" = "Add folder";
 "settingsAddProjectAdded" = "Added %1$@.";
@@ -4742,6 +4746,7 @@
 "settingsAddProjectAddedMark" = "added";
 "settingsAddProjectAdding" = "Adding...";
 "settingsAddProjectAlreadyAdded" = "%1$@ is already added. Its row is open.";
+"settingsAddProjectChooseAccount" = "More than one of your accounts can open this project: %1$@. Choose one under Account, then add it again.";
 "settingsAddProjectClose" = "Close";
 "settingsAddProjectFind" = "Find a repo";
 "settingsAddProjectFirstmate" = "Migrate a kunchenguid/firstmate setup";
@@ -4755,6 +4760,7 @@
 "settingsAddProjectName" = "Name";
 "settingsAddProjectNew" = "New project";
 "settingsAddProjectNewProject" = "An empty project in %1$@. Its changes merge on %2$@; you can change that in its row.";
+"settingsAddProjectNoAccountOpens" = "None of your %1$@ accounts can open this project. Sign in to one that can, then try again.";
 "settingsAddProjectNotAllListed" = "Not every %1$@ repo was checked, so some may be missing here. To add one, paste its link below.";
 "settingsAddProjectOrPasteLink" = "Or paste a %1$@ link";
 "settingsAddProjectOtherHost" = "For another host, ask your first mate.";
@@ -5608,6 +5614,8 @@
 "settingsFontReading" = "Reading font";
 "settingsFontReadingDescription" = "What the crew writes on cards.";
 "settingsFontSameAsApp" = "Same as the app font";
+"settingsForgeAccountSignInAgain" = "Infinitary could not read the %1$@ sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.";
+"settingsForgeAccountUnconfirmed" = "Infinitary could not confirm which %1$@ account your projects use now, so nothing changed. Try again in a moment.";
 "settingsForgeBrowserGitlabAdd" = "Add new application";
 "settingsForgeBrowserGitlabApplicationId" = "Application ID";
 "settingsForgeBrowserGitlabConfidential" = "Confidential";
@@ -5637,6 +5645,7 @@
 "settingsForgeCommitsAs" = "Commits as";
 "settingsForgeConnecting" = "Connecting...";
 "settingsForgeDeviceRole" = "clones and pushes";
+"settingsForgeGithubCliTooOld" = "GitHub CLI is older than %1$@, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.";
 "settingsForgeKeyDataCenterScopes" = "Give the token Project read and Repository write permissions.";
 "settingsForgeKeyNotDataCenter" = "%1$@ did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.";
 "settingsForgeMakeKey" = "Make a key on %1$@";
@@ -5828,6 +5837,8 @@
 "settingsImageGenerationHeading" = "Image generation";
 "settingsImageGenerationIntro" = "Crewmates make pictures with these when their work needs one, such as an icon, a sprite or an illustration.";
 "settingsImageGenerationSaveFailed" = "The Image generation list could not be saved. Try again.";
+"settingsIntegrationsAccountProjects" = "Projects that use %1$@: %2$@. Move them to another account, or leave their tasks waiting until %1$@ signs in again.";
+"settingsIntegrationsAccountRemoval" = "Remove %1$@";
 "settingsIntegrationsActionsLabel" = "%1$@ actions";
 "settingsIntegrationsAs" = "as %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ asks: Infinitary does not ask; %1$@ asks before reading or changing what others own or see.";
@@ -5862,7 +5873,10 @@
 "settingsIntegrationsGroupSends" = "Sends";
 "settingsIntegrationsHomeLineNone" = "The first mate’s computer.";
 "settingsIntegrationsIntro" = "What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.";
+"settingsIntegrationsKeepAccount" = "Keep account";
+"settingsIntegrationsLeaveProjectsWaiting" = "Leave them waiting and remove";
 "settingsIntegrationsMcpAdd" = "MCP server";
+"settingsIntegrationsMoveProjects" = "Move them to %1$@ and remove";
 "settingsIntegrationsPauseDetail" = "Nobody reaches it until you resume it";
 "settingsIntegrationsPaused" = "paused";
 "settingsIntegrationsPlace" = "Always allowed here";
@@ -6476,6 +6490,9 @@
 "settingsProjectsFolderPickerFailed" = "Could not open the folder picker. Please try again.";
 "settingsProjectsFolderSave" = "Save";
 "settingsProjectsFolderUseDefault" = "Use default";
+"settingsProjectsForgeAccount" = "Account";
+"settingsProjectsForgeAccountDescription" = "The account on this project's code host that fetches, pushes, opens pull requests and names its commits.";
+"settingsProjectsForgeAccountSignedOut" = "Signed out (tasks wait for it)";
 "settingsProjectsGroupNameDescription" = "Your project keeps its key %1$@ and its history. Each repository keeps its own name.";
 "settingsProjectsIntegrations" = "Integrations";
 "settingsProjectsIntegrationsDescription" = "The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.";

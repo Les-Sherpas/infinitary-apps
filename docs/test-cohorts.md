@@ -485,6 +485,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.savedWork.test.ts` | the whole core booted twice over a project moved without its saved refs, and once over one due for git's cleanup, real git at the run's own priority | 120 s for a case's boots |
 | `src/core/core.projectAccountChoices.integration.test.ts` | real project setup and account storage, with disposable local Git repositories | 60 s, including boot |
+| `src/core/core.projectAccountOnAdd.integration.test.ts` | the whole core with two Bitbucket sign-ins on a stood-in API, real git at the run's own priority in a scratch folder | 60 s, including boot |
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |
 | `src/core/core.boot.test.ts` | the whole core, booted once per case, real git | 60 s default per boot |
 | `src/core/core.boot.projectFiles.test.ts` | the whole core booted twice on one home, real git in a scratch project, at the run's own priority | 60 s for both boots (Mac 3.6 s) |

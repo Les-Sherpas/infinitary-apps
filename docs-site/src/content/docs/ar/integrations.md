@@ -5,13 +5,13 @@ source:
   "#where-integrations-live":
     "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "236e8b2d97cc0ee8"
+    "6c1edd17fd9cdb12"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
-    "250c340851467e32"
+    "b3affd772cd8322a"
   "#use-on":
     "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
@@ -94,6 +94,11 @@ description: ربط GitHub وGitLab وBitbucket وGoogle وخوادم MCP كي �
 راجع [حواسيبك الأخرى](/ar/your-other-computers/).
 
 يؤدي تسجيل الخروج من GitHub إلى إيقاف الاستنساخ الخاص وطلبات السحب حتى تسجّل الدخول مجددًا.
+
+لإضافة حساب آخر على مستضيف الشيفرة نفسه، اضغط **GitHub** مرة أخرى، أو زر المستضيف، وسجّل الدخول في صفحته بالحساب الآخر.
+كل حساب صفٌّ مستقل، يحمل اسم المستخدم الخاص به، وله **يودِع باسم** خاص به وقواعده وموافقاته.
+يستخدم كل مشروع واحدًا منها؛ راجع [المشاريع](/ar/projects/#several-accounts-on-one-host).
+عند إزالة حساب تستخدمه مشاريع، تُسرد هذه المشاريع أولًا: انقلها إلى حساب آخر، أو اترك مهامها تنتظر حتى يسجّل ذلك الحساب الدخول مجددًا.
 
 ## Google: Gmail وCalendar وDrive وDocs وSheets {#google-gmail-calendar-drive-docs-and-sheets}
 
@@ -216,7 +221,7 @@ Google تسجيل دخول واحد لكل من Gmail وCalendar وDrive وDocs 
 حين يصل صفّان إلى الخدمة نفسها، يسمّي نائب القبطان وطاقمك الصف الذي يقصدونه ويذكرون الحساب الذي استخدموه.
 يُرفض الطلب الذي لا يسمّي إلا الخدمة، مثل Notion، بدل أن يُخمَّن، وحين تترك كلماتك الحساب مفتوحًا يسألونك قبل أن يُرسَل أو يُغيَّر أي شيء.
 تذكر بطاقة الموافقة الحساب الذي سيتصرّف حين تقول الخدمة من سجّل الدخول.
-يأخذ GitHub وGoogle حسابًا واحدًا لكل منهما حاليًا.
+يقبل كلٌّ من Google وGitHub وGitLab وGitHub Enterprise وBitbucket عدة حسابات؛ أما مضيفو الشيفرة فانظر أدناه.
 
 ### الاستخدام في {#use-on}
 

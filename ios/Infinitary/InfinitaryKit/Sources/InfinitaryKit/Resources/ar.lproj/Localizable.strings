@@ -4235,6 +4235,7 @@
 "projectSummaryRepositories" = "المستودعات";
 "projectsAddressDiffers" = "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.";
 "projectsAddressKept" = "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.";
+"projectsForgeAccountUpdate" = "يجب تحديث %1$@ قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.";
 "projectsHost" = "مستضيف المشروع";
 "projectsMoveAfterNew" = "مشروع مستقل (%1$@)";
 "projectsMoveAfterRevive" = "مشروعه المستقل مجددًا (%1$@)";
@@ -4734,6 +4735,9 @@
 "sentPictureGone" = "لم تعد نسختها المحفوظة موجودة";
 "sentPictureUnnamed" = "صورة";
 "sentPicturesViewerTitle" = "الصور التي أرسلتها";
+"settingsAddProjectAccount" = "الحساب";
+"settingsAddProjectAccountAutomatic" = "الحساب الذي يستطيع فتحه";
+"settingsAddProjectAccountCheckFailed" = "تعذّر على Infinitary التحقق من أي حساباتك على %1$@ يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.";
 "settingsAddProjectAdd" = "إضافة";
 "settingsAddProjectAddFolder" = "إضافة مجلد";
 "settingsAddProjectAdded" = "أُضيف %1$@.";
@@ -4742,6 +4746,7 @@
 "settingsAddProjectAddedMark" = "مضاف";
 "settingsAddProjectAdding" = "جارٍ الإضافة...";
 "settingsAddProjectAlreadyAdded" = "%1$@ مضاف بالفعل. صفه مفتوح.";
+"settingsAddProjectChooseAccount" = "يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: %1$@. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.";
 "settingsAddProjectClose" = "إغلاق";
 "settingsAddProjectFind" = "البحث عن مستودع";
 "settingsAddProjectFirstmate" = "ترحيل إعداد kunchenguid/firstmate";
@@ -4755,6 +4760,7 @@
 "settingsAddProjectName" = "الاسم";
 "settingsAddProjectNew" = "مشروع جديد";
 "settingsAddProjectNewProject" = "مشروع فارغ في %1$@. تُدمج تغييراته على %2$@؛ ويمكنك تغيير ذلك في صفه.";
+"settingsAddProjectNoAccountOpens" = "لا يمكن لأي من حساباتك على %1$@ فتح هذا المشروع. سجّل الدخول إلى حساب يمكنه ذلك، ثم حاول مجددًا.";
 "settingsAddProjectNotAllListed" = "لم يُفحص كل مستودع لك على %1$@، لذا قد يكون بعضها غير ظاهر هنا. لإضافة أحدها، الصق رابطه أدناه.";
 "settingsAddProjectOrPasteLink" = "أو الصق رابطًا من %1$@";
 "settingsAddProjectOtherHost" = "لمستضيف آخر، اسأل نائب القبطان.";
@@ -5608,6 +5614,8 @@
 "settingsFontReading" = "خط القراءة";
 "settingsFontReadingDescription" = "ما يكتبه الطاقم على البطاقات.";
 "settingsFontSameAsApp" = "مثل خط التطبيق";
+"settingsForgeAccountSignInAgain" = "تعذّر على Infinitary قراءة تسجيل الدخول إلى %1$@ الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.";
+"settingsForgeAccountUnconfirmed" = "تعذّر على Infinitary التأكد من حساب %1$@ الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.";
 "settingsForgeBrowserGitlabAdd" = "إضافة تطبيق جديد";
 "settingsForgeBrowserGitlabApplicationId" = "معرّف التطبيق";
 "settingsForgeBrowserGitlabConfidential" = "سري";
@@ -5637,6 +5645,7 @@
 "settingsForgeCommitsAs" = "يودِع باسم";
 "settingsForgeConnecting" = "جارٍ الاتصال...";
 "settingsForgeDeviceRole" = "يستنسخ ويدفع";
+"settingsForgeGithubCliTooOld" = "إصدار GitHub CLI أقدم من %1$@، وهو أول إصدار يمكنه تسجيل الدخول بحساب واحد من عدة حسابات. حدّث GitHub CLI ثم حاول مجددًا.";
 "settingsForgeKeyDataCenterScopes" = "امنح الرمز صلاحيتي Project read وRepository write.";
 "settingsForgeKeyNotDataCenter" = "لم يستجب %1$@ كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.";
 "settingsForgeMakeKey" = "إنشاء مفتاح على %1$@";
@@ -5828,6 +5837,8 @@
 "settingsImageGenerationHeading" = "إنشاء الصور";
 "settingsImageGenerationIntro" = "يصنع أفراد الطاقم الصور بهذه المصادر عندما يحتاج عملهم إلى صورة، مثل أيقونة أو رسم لشخصية أو رسم توضيحي.";
 "settingsImageGenerationSaveFailed" = "تعذّر حفظ قائمة إنشاء الصور. حاول مرة أخرى.";
+"settingsIntegrationsAccountProjects" = "المشاريع التي تستخدم %1$@: %2$@. انقلها إلى حساب آخر، أو اترك مهامها في الانتظار حتى يُسجَّل الدخول إلى %1$@ مجددًا.";
+"settingsIntegrationsAccountRemoval" = "إزالة %1$@";
 "settingsIntegrationsActionsLabel" = "إجراءات %1$@";
 "settingsIntegrationsAs" = "باسم %1$@";
 "settingsIntegrationsAskerLine" = "يسأل %1$@: لا يسأل Infinitary؛ يسأل %1$@ قبل قراءة ما يملكه الآخرون أو يرونه أو تغييره.";
@@ -5862,7 +5873,10 @@
 "settingsIntegrationsGroupSends" = "الإرسال";
 "settingsIntegrationsHomeLineNone" = "حاسوب نائب القبطان.";
 "settingsIntegrationsIntro" = "ما يصل إليه نائب القبطان وطاقمك خارج مشاريعك، وكيف يصل كل حاسوب إلى حيث تُستضاف مشاريعك.";
+"settingsIntegrationsKeepAccount" = "الإبقاء على الحساب";
+"settingsIntegrationsLeaveProjectsWaiting" = "تركها في الانتظار والإزالة";
 "settingsIntegrationsMcpAdd" = "خادم MCP";
+"settingsIntegrationsMoveProjects" = "نقلها إلى %1$@ والإزالة";
 "settingsIntegrationsPauseDetail" = "لا يصل إليه أحد حتى تستأنفه";
 "settingsIntegrationsPaused" = "متوقف مؤقتًا";
 "settingsIntegrationsPlace" = "مسموح دائمًا هنا";
@@ -6476,6 +6490,9 @@
 "settingsProjectsFolderPickerFailed" = "تعذّر فتح منتقي المجلدات. يُرجى المحاولة مجددًا.";
 "settingsProjectsFolderSave" = "حفظ";
 "settingsProjectsFolderUseDefault" = "استخدام الافتراضي";
+"settingsProjectsForgeAccount" = "الحساب";
+"settingsProjectsForgeAccountDescription" = "الحساب على مستضيف الشيفرة لهذا المشروع، الذي يجلب التغييرات ويدفعها ويفتح طلبات السحب وتحمل الإيداعات اسمه.";
+"settingsProjectsForgeAccountSignedOut" = "تم تسجيل الخروج (تنتظره المهام)";
 "settingsProjectsGroupNameDescription" = "يحتفظ مشروعك برمزه %1$@ وسجله. ويحتفظ كل مستودع باسمه.";
 "settingsProjectsIntegrations" = "التكاملات";
 "settingsProjectsIntegrationsDescription" = "الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.";
