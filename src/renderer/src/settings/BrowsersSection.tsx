@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { Button, focusWithRing } from "../design";
 import { useCopied } from "./DevicesLinks";
 import { linkTimeLeft } from "./devicesWords";
-import { rowStep } from "./panelsWords";
 import { PhoneCode } from "./PhoneCode";
+import { rowStep } from "./panelsWords";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+
+/** Read when a press or an effect asks, so the section also draws where no window runs, as Settings' own tests render it. */
+const browsersApi = () => window.infinitary.devices.browsers;
 
 /**
  * Settings -> Devices' browsers (docs/browser-door.md): each browser paired
@@ -30,20 +33,21 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
   const [stopAt, setStopAt] = useState<string | null>(null);
   // Where focus goes once a removed row leaves the list: the next row, or + A browser.
   const after = useRef<{ gone: string; next: string | null } | null>(null);
-  const api = window.infinitary.devices.browsers;
 
   useEffect(() => {
     let live = true;
-    void api.list().then(
-      (read) => live && setView(read),
-      () => undefined,
-    );
-    const stop = api.onBrowsers((read) => setView(read));
+    void browsersApi()
+      .list()
+      .then(
+        (read) => live && setView(read),
+        () => undefined,
+      );
+    const stop = browsersApi().onBrowsers((read) => setView(read));
     return () => {
       live = false;
       stop();
     };
-  }, [api]);
+  }, []);
 
   useEffect(() => {
     if (!invite) return;
@@ -70,9 +74,13 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
   const stale = invite !== null && !invite.tailscale && tailscaleReady;
   useEffect(() => {
     if (!stale || !invite) return;
-    void api.stop(invite.handle).catch(() => undefined);
-    void api.invite().then(setInvite, () => undefined);
-  }, [stale, invite, api]);
+    void browsersApi()
+      .stop(invite.handle)
+      .catch(() => undefined);
+    void browsersApi()
+      .invite()
+      .then(setInvite, () => undefined);
+  }, [stale, invite]);
 
   const ids = view?.browsers.map((browser) => browser.id) ?? [];
   const stop = stopAt !== null && ids.includes(stopAt) ? stopAt : (ids[0] ?? null);
@@ -109,7 +117,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
     setExpired(false);
     try {
       pairedAtOpen.current = view.browsers.length;
-      const made = await api.invite();
+      const made = await browsersApi().invite();
       setNow(Date.now());
       setInvite(made);
       requestAnimationFrame(() => {
@@ -123,19 +131,26 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
     }
   };
   const stopLink = () => {
-    if (invite) void api.stop(invite.handle).catch(() => undefined);
+    if (invite)
+      void browsersApi()
+        .stop(invite.handle)
+        .catch(() => undefined);
     setInvite(null);
   };
   const remove = (id: string) => {
     const at = ids.indexOf(id);
     after.current = { gone: id, next: ids[at + 1] ?? null };
-    void api.remove(id).catch(() => {
-      after.current = null;
-      setProblem(m.devicesBrowserRemoveFailed());
-    });
+    void browsersApi()
+      .remove(id)
+      .catch(() => {
+        after.current = null;
+        setProblem(m.devicesBrowserRemoveFailed());
+      });
   };
   const certificate = () => {
-    void api.tailscaleCertificate().then(setView, () => undefined);
+    void browsersApi()
+      .tailscaleCertificate()
+      .then(setView, () => undefined);
   };
 
   return (

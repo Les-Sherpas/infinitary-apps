@@ -372,6 +372,30 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own presses and typing in a task's browser while they have control; nothing is set",
   ],
+  "inf:browsers:invite": [
+    "credential",
+    "A browser's one-use link is a credential the first mate never holds; only Settings -> Devices shows it",
+  ],
+  "inf:browsers:stop": [
+    "credential",
+    "Ends the one-use link Settings -> Devices opened, which the first mate never holds",
+  ],
+  "inf:browsers:remove": [
+    "destructive",
+    "Cuts a paired browser off at once, and it needs a new link to come back",
+  ],
+  "inf:browsers:tailscale-certificate": [
+    "consent",
+    "The captain's press after the notice that this computer's Tailscale name appears in public certificate logs",
+  ],
+  "inf:browsers:frame-mount": [
+    "window",
+    "A paired browser's own window drawing a card or panel; nothing is set",
+  ],
+  "inf:browsers:frame-unmount": [
+    "window",
+    "A paired browser's own window closing a card or panel it drew; nothing is set",
+  ],
   "inf:update:install": [
     "consent",
     "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
