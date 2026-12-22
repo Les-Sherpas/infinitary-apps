@@ -977,6 +977,35 @@ export class CrewTurns {
       isSignInFailure(task.session?.controlProfile, providerError, cutOff);
     const outage = this.core.options.inbox.outage(task.id);
     const inFlight = task.turn.takeRows();
+    // A turn the client began by itself, such as after a background
+    // command's notice, carries no lane row, so the honest retry below would
+    // have nothing to release and the crewmate would wait for news. A
+    // provider failure there leaves one host carry-on row that rides the
+    // retry; a carry-on row already waiting from an earlier such failure
+    // carries it instead of a second one.
+    if (
+      providerError !== undefined &&
+      !signInFailure &&
+      !tooLong &&
+      !overflowed &&
+      !quiet &&
+      inFlight.length === 0
+    ) {
+      const waiting = this.core.options.inbox
+        .allFor(task.id)
+        .find(
+          (row) =>
+            row.facts?.kind === "turn-resumed" &&
+            row.facts.stopped === "provider" &&
+            row.escalatedAt === null,
+        );
+      inFlight.push(
+        waiting?.id ??
+          this.core.options.inbox.enqueue(task.id, {
+            facts: { kind: "turn-resumed", stopped: "provider" },
+          }),
+      );
+    }
     if (quiet && (providerError || paused || cut)) {
       // Nothing waits on a look that failed or was cut: its row goes rather
       // than going again past the cache's hour, and the task rests as it was.
@@ -1061,8 +1090,8 @@ export class CrewTurns {
     if (crashHeld) void this.renewals.tellCrashHeld(task.id);
     // The first provider failure of an outage wakes the Firstmate; the rest
     // are the retry's, and each is still its own line on the task's
-    // timeline. A failed turn that carried no guidance has no retry, so it
-    // is reported as it always was.
+    // timeline. A failed turn that carried no guidance has its carry-on row
+    // by now, unless the retry does not take its failure.
     const retrying =
       providerError !== undefined &&
       !signInFailure &&
