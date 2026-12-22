@@ -57,7 +57,7 @@ import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
 import { HostOps } from "./hostOps";
 import { hoursEndOf } from "./hoursEndHost";
-import { IdleLadder } from "./idleLadder";
+import { type HeartbeatWaits, IdleLadder } from "./idleLadder";
 import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
 import { IntegrationAsks } from "./integrationAsks";
@@ -1399,7 +1399,7 @@ export class CrewSupervisor {
   }
 
   /** The work a task waits on and what holds it, as the idle ladder reads them, for the Heartbeat's standing list. */
-  get waits(): Pick<IdleLadder, "unstartedWaits" | "underwayWaits" | "witnesses"> {
+  get waits(): HeartbeatWaits {
     return this.ladder;
   }
 

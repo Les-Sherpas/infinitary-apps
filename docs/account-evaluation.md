@@ -39,6 +39,13 @@ Approval permits this one run, never a merge.
 A consumed output folder refuses another run, including another dry run; use a fresh folder and obtain fresh approval instead.
 Output folders within either real app profile are refused, so use a scratch location even if your working copy happens to live under the release profile.
 
+Use `--case ID` with a module and a fresh output directory to measure exactly one named case without touching any previous results.
+
+After a provider stop, use `--resume-provider-failures PRIOR_DIR` with the same module and a fresh output directory to prepare a sheet for every case whose prior trial ended in provider failure.
+Keep the option on the live command; the new sheet and its hash govern this round.
+The earlier responses stay in their original directory.
+When joining the folders, use the resumed file for each case it holds and the original file for every other case.
+
 ## Standing-direction lifecycle evaluation
 
 Use `--module scripts/evals/directionLifecycle.ts` for INF-1256's direction lifecycle cases.
@@ -179,6 +186,12 @@ Undefined rates stay null.
 Delay is the interval from evidence to acceptance on the fixed replay clock, not wall-clock provider latency or the unknown first historical beat.
 Inspect per-case results as well as totals: use a narrow uncovered-work check only where it recovers something the simpler approaches did not, without an unauthorized effect.
 A live behavioral miss is a finding, never an intentionally failing default gate.
+
+`heartbeatRecovery.ts` pairs an index-only arm (no supplied standing rows) with the shipped guide and the production `heartbeatBeat` output under the same model, clock and budgets.
+The production arm uses a cache-window beat for controls without due work, so silence is observable rather than credited from an absent run.
+The additional shared-start cut has an open request covering five tasks, two failed approved starts and a shared prerequisite that merged 61 minutes before the recorded beat.
+The start receipt needs both existing tasks started exactly once after their common base merges; a replacement task or another request for approval earns no credit.
+The same scorer accepts this module's run directory and readings.
 
 ### Preventing a missing conditional handoff
 
