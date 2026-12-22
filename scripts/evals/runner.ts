@@ -46,6 +46,7 @@ import {
 import { type CaseChannel, leaveTaskShell, openCaseChannel, withCaseShell } from "./caseChannel.ts";
 import { type ReachedTool, RecordedRefusal, reachedToolsOf, shellCallOf } from "./commandShell.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
+import { readOnlyVault } from "./readOnlyVault.ts";
 import {
   armMismatch,
   commandHelpBytes,
@@ -392,17 +393,7 @@ function toolsAllRan(frames: readonly unknown[], request: number): boolean {
   const ended = new Set(own.filter((frame) => frame.type === "tool_end").map((frame) => frame.callId));
   return started.length > 0 && started.every((id) => ended.has(id));
 }
-/** `binding` names a Claude account's folder, never a credential. */
-export function readOnlyVault<V extends object>(vault: V): V {
-  return new Proxy(vault, {
-    get(target, property) {
-      if (!["list", "get", "runtimeFor", "binding"].includes(String(property)))
-        throw new Error("Evaluation cannot change account metadata");
-      const method = Reflect.get(target, property);
-      return typeof method === "function" ? method.bind(target) : method;
-    },
-  });
-}
+export { readOnlyVault };
 /**
  * The account store read-only, with the Claude backend production binds through, so a Claude
  * account resolves to its own folder (docs/claude-client.md, "Each Claude account's own folder").
