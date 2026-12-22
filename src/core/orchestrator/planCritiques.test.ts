@@ -396,10 +396,7 @@ describe("Critique on a ready plan card", () => {
       title: "Critique the plan",
       intent: {
         ...intentOf("critique the meter plan before I approve it"),
-        constraints: [
-          { kind: "read-only" },
-          { kind: "free", text: ask },
-        ],
+        constraints: [{ kind: "read-only" }, { kind: "free", text: ask }],
         deliveryNote: note,
       },
       shape: { review_of: h.taskId },
