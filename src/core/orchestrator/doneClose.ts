@@ -18,7 +18,7 @@ import { cardEmitter } from "./cardEmit";
 import type { DeclaredCloses } from "./declaredCloses";
 import { gateOwnerWords } from "./gateOwner";
 import { asksOnlyPages, waitingPages } from "./integrationAsks";
-import { ownWork } from "./reviewCopy";
+import { ownPullNumbers, ownWork } from "./reviewCopy";
 import type { SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
 import { describeStatus, type SettleService } from "./settleService";
@@ -515,7 +515,7 @@ export class DoneClose {
       }
     }
     // The task's own pull requests: left open, and the record says so.
-    for (const number of ownWork(record, {
+    for (const number of ownPullNumbers(record, {
       tasks: this.host.tasks,
       batch: this.batchOf(record)?.open?.number,
     })) {

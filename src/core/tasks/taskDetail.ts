@@ -23,7 +23,7 @@ import { deliveryViewOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { openWorkUnderFinished, settlePartsStatus } from "./partsStatus";
 import { type ConcernedEventView, condenseActivity } from "./recordActivity";
-import { isGate } from "./taskHolds";
+import { gateFacts, liveGate, liveGates } from "./taskHolds";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
 import { crewFilingOrigin, graphFor, type LiveFacts, tiersOf, viewOf } from "./taskView";
@@ -56,7 +56,7 @@ export function taskDetailOf(
     if (event.via) named.add(event.via);
   }
   for (const wait of standingDependencyWaits(tasks, record.delivery)) named.add(wait.task.id);
-  const gateRef = isGate(record.gate, "captain") ? record.gate.ref : undefined;
+  const gateRef = liveGates(record).decision?.ref;
   const gateTask = gateRef
     ? options.cards.snapshot().find((card) => card.id === gateRef)?.taskId
     : undefined;
@@ -431,11 +431,11 @@ export function carriedOnWords(
  * Firstmate set with start_after. The captain's own gate says nothing here.
  */
 function holdOf(record: TaskRecord): TaskHold | undefined {
-  const gate = record.gate;
+  const gate = liveGate(record);
   if (record.status !== "open" || !gate) return undefined;
-  if (isGate(gate, "at-time"))
+  if (gateFacts(gate).continuation !== null)
     return gate.until !== undefined ? { kind: "time", until: gate.until } : undefined;
-  if (!isGate(gate, "quota-reset") || !gate.ref) return undefined;
+  if (!gateFacts(gate).allowance || !gate.ref) return undefined;
   if (!gate.ref.startsWith("bucket:")) {
     return isAllowanceProvider(gate.ref)
       ? { kind: "plan", provider: providerLabel(servedProviderOf(gate.ref)) }

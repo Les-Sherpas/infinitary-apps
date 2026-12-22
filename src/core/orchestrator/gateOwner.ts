@@ -1,7 +1,7 @@
 import { formatDateTime } from "@shared/i18n/format";
 import { seatTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
-import { isGate, taskHolds } from "../tasks/taskHolds";
+import { taskHolds } from "../tasks/taskHolds";
 import { levelGateEnd } from "./intake";
 
 /**
@@ -20,7 +20,7 @@ export function gateOwnerWords(
   reading = taskHolds(record, "close"),
 ): { owner: "captain" | "other"; text: string } | undefined {
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
-  const { gate, captainWait, holds } = reading;
+  const { gate, captainWait, holds, decision, allowance } = reading;
   const owner = holds[0]?.endedBy === "captain" ? "captain" : "other";
   if (captainWait)
     return {
@@ -29,7 +29,7 @@ export function gateOwnerWords(
     };
   if (!gate) return undefined;
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
-  if (isGate(gate, "captain")) return { owner, text: "it still waits on the captain's decision." };
+  if (decision) return { owner, text: "it still waits on the captain's decision." };
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   const after =
     record.status === "open"
@@ -37,7 +37,7 @@ export function gateOwnerWords(
       : "its crewmate goes on by itself then, so leave it waiting and close it once that turn reports.";
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   const nobody = "The captain owns no part of this wait";
-  if (isGate(gate, "quota-reset")) {
+  if (allowance) {
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
     const end = gate.ref?.startsWith("bucket:")
       ? `a ${gate.ref.slice(7)} model ${levelGateEnd(gate, "has allowance again")}`

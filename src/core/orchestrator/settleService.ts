@@ -14,7 +14,7 @@ import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { failedStartOf } from "../tasks/roomRetry";
 import type { SettleRefusal } from "../tasks/taskGraph";
-import { isGate, taskHolds } from "../tasks/taskHolds";
+import { taskHolds } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { LocalMergeConflict } from "../workspace/localLand";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
@@ -230,18 +230,15 @@ export class SettleService {
         )
         .map((card) => card.id),
     );
-    const {
-      captainWait: wait,
-      gate,
-      decisionsPassed,
-    } = taskHolds(record, "merge", { passed, head: at });
+    const reading = taskHolds(record, "merge", { passed, head: at });
+    const { captainWait: wait, decisionsPassed } = reading;
     if (decisionsPassed) return undefined;
     const question = decisions.find((card) => !passed.has(card.id));
     const reason = question
       ? `the open question "${question.title}" needs an answer`
       : wait
         ? `the crewmate is waiting on the captain: ${wait.reason}`
-        : mergeGateWords(gate);
+        : gateHoldWords(record, passed, reading);
     return reason ? `${reason}. ${seatWords(softHoldWords("decisions", "firstmate"))}` : undefined;
   }
 
@@ -1589,13 +1586,10 @@ export function gateHoldWords(
     delivery: Pick<TaskDelivery, "checkBack"> | null;
   },
   passed: ReadonlySet<string>,
+  { gate, decision, allowance } = taskHolds(record, "merge", { passed }),
 ): string | undefined {
-  return mergeGateWords(taskHolds(record, "merge", { passed }).gate);
-}
-
-function mergeGateWords(gate: TaskRecord["gate"]): string | undefined {
   if (!gate) return undefined;
-  if (isGate(gate, "captain")) return "the task is parked on the captain";
-  if (isGate(gate, "quota-reset")) return "the task is waiting for your plan's allowance";
+  if (decision) return "the task is parked on the captain";
+  if (allowance) return "the task is waiting for your plan's allowance";
   return "the task is waiting for its scheduled continuation";
 }

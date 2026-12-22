@@ -4,6 +4,7 @@ import { TASK_CARD_VIA } from "@shared/provenance";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { BacklogStart } from "@shared/taskQueue";
 import type { TaskRecord } from "../storage/taskRecords";
+import { liveGate } from "../tasks/taskHolds";
 import { isBuildRowShape } from "./buildRows";
 import type { CrewCore } from "./crewCore";
 import { handToFirstmate } from "./firstmateHandoff";
@@ -123,7 +124,7 @@ export class RequestedStarts {
     // shared board's copy of that attempt.
     if (!this.core.options.tasks.starts.startAttemptOf(record.id))
       this.core.options.tasks.starts.beginStartAttempt(record.id);
-    if (record.gate)
+    if (liveGate(record))
       this.core.options.tasks.placement.setGate(
         record.id,
         null,

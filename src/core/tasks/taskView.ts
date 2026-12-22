@@ -26,7 +26,7 @@ import { holdingWaits, waitsSince } from "./holdingWaits";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
 import { savedStartNotice } from "./roomRetry";
 import { stepWayBack } from "./stepWaits";
-import { blockerCleared, isGate, liveGate, taskHolds } from "./taskHolds";
+import { liveGate, liveGates, taskHolds } from "./taskHolds";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
 import { type TaskWaitFacts, taskWaitsOf } from "./taskWaits";
@@ -100,10 +100,8 @@ export function factsKey(facts: LiveFacts): string {
  */
 export function cardFactsOf(record: TaskRecord, graph: Graph): string {
   const card = TaskService.isClosed(record) ? undefined : graph.decisionCards.get(record.id);
-  const gateUp =
-    isGate(record.gate, "captain") && record.gate.ref
-      ? graph.openCardIds.has(record.gate.ref)
-      : false;
+  const ref = liveGates(record).decision?.ref;
+  const gateUp = ref ? graph.openCardIds.has(ref) : false;
   return `${card?.id ?? ""}\0${card ? cardMerges(card) : false}\0${graph.durableDecisions.has(record.id)}\0${gateUp}`;
 }
 
@@ -187,9 +185,8 @@ export function graphOf(
   const decisionCards = new Map<string, Card>();
   const gateTasks = new Map<string, TaskRecord[]>();
   for (const record of all) {
-    if (TaskService.isClosed(record) || !isGate(record.gate, "captain") || !record.gate.ref)
-      continue;
-    push(gateTasks, record.gate.ref, record);
+    const ref = liveGates(record).decision?.ref;
+    if (ref) push(gateTasks, ref, record);
   }
   const durableDecisions = new Set<string>();
   const openCardIds = new Set<string>();
@@ -246,7 +243,11 @@ export function viewOf(
 ): TaskView {
   const blockers = graph.blockersOf.get(record.id) ?? [];
   const untagged = options.tasks.graph.awaitingTag(record);
-  const waiting = [...blockers.filter((blocker) => !blockerCleared(blocker)), ...untagged];
+  const start =
+    record.status === "open"
+      ? options.tasks.graph.requestedStartHolds(record, "tool", blockers)
+      : undefined;
+  const waiting = [...(start?.blockers ?? []), ...untagged];
   const liveBlockers = blockers.filter(TaskService.blockerHoldsClose);
   const { repo, posture, place, startAttempt, computerMove } = facts;
   const baseline = TaskService.isClosed(record)
@@ -256,7 +257,12 @@ export function viewOf(
   // rule the tasks reader shares (./holdingWaits.ts, INF-999). Dropped
   // edges remain in the graph and still gate STARTING, but closed work is
   // never presented as something still underway.
-  const holding = holdingWaits({ record, blockers, tasks: graph.byId, baseline });
+  const holding = holdingWaits({
+    record,
+    blockers: start?.blockers ?? blockers,
+    tasks: graph.byId,
+    baseline,
+  });
   const blockedSince = waitsSince({
     record,
     holding,
@@ -295,10 +301,8 @@ export function viewOf(
   // The decision card the captain must answer: one raised on this task,
   // or the card its captain gate names - a decision row's own card, a
   // host card's operation row, or the card holding a crewmate's task.
-  const gateCard =
-    isGate(record.gate, "captain") && record.gate.ref && graph.openCardIds.has(record.gate.ref)
-      ? record.gate.ref
-      : null;
+  const decision = liveGates(record).decision;
+  const gateCard = decision?.ref && graph.openCardIds.has(decision.ref) ? decision.ref : null;
   const waitingCard = TaskService.isClosed(record) ? undefined : graph.decisionCards.get(record.id);
   // A row on a run card is reached through that card, which the views draw in its place.
   const waitingCardId = waitingCard
@@ -319,7 +323,7 @@ export function viewOf(
       captainWait ||
       graph.durableDecisions.has(record.id) ||
       gateCard !== null ||
-      (open && isGate(record.gate, "captain")) ||
+      (open && decision !== null) ||
       deadBlocker);
   const filing = crewFilingStateOf(record, crewFilingOrigin(record, graph) !== undefined, () =>
     options.tasks.starts.stoppedByCaptain(record),
@@ -368,7 +372,7 @@ export function viewOf(
       ? undefined
       : queueWaitOf(
           record,
-          blockers,
+          start?.queueWaits ?? [],
           graph.linksInto.get(record.id) ?? [],
           graph.parts.get(record.id) ?? [],
           awaitsGo,

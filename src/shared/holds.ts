@@ -105,8 +105,8 @@ export const HOLDS = {
     way: "on the captain's words the crewmate that started it raises it with start_program, or the first mate with update_task program_bound",
   },
   "start-waits": {
-    appliesWhen: ["start"],
-    endedBy: ["firstmate", "crewmate", "outside"],
+    appliesWhen: ["start", "move"],
+    endedBy: ["firstmate", "crewmate", "outside", "captain"],
     level: "soft",
     restsOn: "record",
     name: "a start's waits",

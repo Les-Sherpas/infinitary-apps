@@ -1,7 +1,7 @@
 import { type CardPlace, keepsCaptainTurn, shownToCaptain } from "@shared/cardPlace";
 import { type Card, cardWord } from "@shared/cards";
 import type { TaskGate } from "../storage/taskRecords";
-import { isGate } from "../tasks/taskHolds";
+import { gateFacts } from "../tasks/taskHolds";
 import { cardEmitter } from "./cardIds";
 import { asksAbout } from "./reviewCard";
 
@@ -21,7 +21,7 @@ export function idleCardFacts(
   let aside = false;
   let shown = false;
   for (const card of cards) {
-    const named = isGate(gate, "captain") && gate.ref === card.id;
+    const named = gateFacts(gate).decision?.ref === card.id;
     const about = asksAbout(card, taskId, tasks);
     if (!named && !about) continue;
     const holdsDecision = named || cardWord(card) === "decision";

@@ -8,13 +8,21 @@ if (!want && have?.kind !== "captain") return;
 const {gate: parked} = record;
 const {kind: saved} = parked;
 if (record.kind === "work" && record.gate?.kind === "captain") return;
-const waits = blockers.filter(TaskService.blockerCleared);
+if (record.gate) return;
+if (!parked) return;
+if (isGate(parked, "captain")) return;
+const kindOf = gateKind;
+if (kindOf(have)) return;
+if (liveGate(record)) return;
 const example = "gate.kind";
 // A gate.kind example is not a read.`);
   expect(reads).toEqual([
     { line: 2, store: "gate kind" },
     { line: 4, store: "gate kind" },
     { line: 5, store: "gate kind" },
-    { line: 6, store: "blocker clearance" },
+    { line: 6, store: "gate presence" },
+    { line: 7, store: "gate presence" },
+    { line: 8, store: "gate helper" },
+    { line: 10, store: "gate helper" },
   ]);
 });

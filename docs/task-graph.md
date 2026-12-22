@@ -341,7 +341,7 @@ That version is stored with an unknown repair when it is declared, and the repai
 ## Gates on active rows
 
 The gate is one hold, read by every reader of "is this task moving, and whose turn is it" (the primitives review's P2, captain-approved 2026-09-26).
-It holds an **active** row as it holds an open one: `flagsOf` and the board's view both report `held` whenever `gate` is set, and the board's `needsYou` counts a `captain` gate whose ref is a durable open card.
+On an **active** row, `flagsOf` and the board's view both report `held` for a live gate, never for an old allowance gate, and the board's `needsYou` counts a `captain` gate whose ref is a durable open card.
 `waitingCardId` is separate: only an eligible shown ready decision, not the gate itself (`docs/task-record.md`, "Ready waiting is a presentation projection").
 On an active work row the `captain` gate is written in one place, `IdleLadder.syncCaptainGate` (`src/core/orchestrator/idleLadder.ts`), from a card with actions up about it (on it, or its reviewer's question card about it, INF-5004; the one the gate already names while it stays up, else the newest), or a wait on the captain its crewmate declared.
 Every card placement and departure, cap and answer runs it; a change on an idle record restarts its idle clock (`docs/report-sort.md`).
@@ -357,7 +357,7 @@ It has two writers on an active row: a crewmate's report that names `check_back`
 Any turn's start clears it (`TaskService.turns.clearDeclaration`), with the rest of a report's declaration: the task is moving again, so its idle reminders count from that turn.
 A hold that ends sooner on an event names its Automation rule in the gate's `ref`, and that rule's run ends it as its time would (`docs/automation.md`, "A rule that ends a hold").
 A crewmate declares a wait with `waiting_on_captain` (`docs/report-sort.md`); the host does not parse a free-text wait.
-A `quota-reset` gate on an active row names no wait and leaves the row free (`liveGate` in `src/core/tasks/taskHolds.ts`): the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done") or on a merge the captain did not click (`gateHoldWords`, `docs/delivery-rigor.md`, "The holds").
+A `quota-reset` gate on an active row names no wait and leaves the row free (`liveGate` in `src/core/tasks/taskHolds.ts`): the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done") or on a merge the captain did not click (`decisionsHold` and `gateHoldWords`, `docs/delivery-rigor.md`, "The holds").
 
 A host card with actions and no task files an open `operation` row, `captain` gate ref = the card id (`TaskService.capture.fileHostCardTask`), so the host's own asks count as waiting on the captain while their shown decisions are ready, like every other card.
 An explicit choice closes the row `done/answered`; host withdrawal records `dropped/superseded`, and a recorded terminal dismissal records `dropped/cancelled`, with no feed line (host bookkeeping).

@@ -31,6 +31,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed } from "../tasks/alreadyAllowed";
 import { crewFilingStateOf, hasStartQueueWait, queueWaitOf } from "../tasks/queueWait";
 import { servedHoldWords } from "../tasks/servedHold";
+import { liveGate } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { crewTally } from "../tasks/workPresentation";
 import { carefulReviewStatus } from "./carefulReview";
@@ -907,13 +908,14 @@ export class CrewFacts {
             ? `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate"}, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
             : `started, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}${dependency ? `; ${dependency}` : ""}`
           : undefined;
+      const queuedGate = liveGate(record);
       const gate = starting
         ? undefined
         : (backlog ??
           queueWait?.line ??
           (record.status === "open"
-            ? record.gate
-              ? gateText(record.gate)
+            ? queuedGate
+              ? gateText(queuedGate)
               : (dependency ??
                 (record.startPolicy === "on-request" ? "starts on request" : undefined))
             : undefined));

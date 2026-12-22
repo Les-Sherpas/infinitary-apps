@@ -41,6 +41,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
+import { liveGate } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { QUEUED_GO_LINE } from "../tasks/taskStarts";
 import type { TerminalStepRefusal, TerminalSteps } from "../terminalStep/terminalSteps";
@@ -987,7 +988,7 @@ export class HostOps {
     // ask, and the task follows the ready query from here, as start_now's
     // start does: the sweep's gate cases start it whatever its policy or
     // waits say, so a hold would never hold and the ask would repeat.
-    if (record.gate) this.core.options.tasks.placement.setGate(record.id, null);
+    if (liveGate(record)) this.core.options.tasks.placement.setGate(record.id, null);
     if (record.startPolicy !== "when-ready")
       this.core.options.tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
     const waits = this.unfinishedWaits(record.id);
@@ -1039,7 +1040,7 @@ export class HostOps {
   private stillReady(taskId: string, asked: { waits: string[] }): boolean {
     const record = this.core.options.tasks.get(taskId);
     if (record?.status !== "open" || record.kind !== "work") return false;
-    if (record.startPolicy !== "when-ready" || record.gate) return false;
+    if (record.startPolicy !== "when-ready" || liveGate(record)) return false;
     if (this.unfinishedWaits(taskId).some((wait) => !asked.waits.includes(wait))) return false;
     return !this.cardQuestionHolds(taskId);
   }

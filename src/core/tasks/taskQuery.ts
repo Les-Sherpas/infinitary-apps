@@ -21,7 +21,7 @@ import { crewFilingStateOf, queueWaitOf } from "./queueWait";
 import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
-import { isGate, liveGate } from "./taskHolds";
+import { gateFacts, liveGate } from "./taskHolds";
 import { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
 
@@ -674,7 +674,7 @@ function toRow(
       ? inLanguage(SOURCE_LANGUAGE, () =>
           queueWaitOf(
             record,
-            tasks.graph.blockers(record.id),
+            tasks.graph.requestedStartHolds(record, "tool").queueWaits,
             tasks.graph.linksTo(record.id),
             children,
             tasks.graph.awaitsFirstmateGo(record),
@@ -686,9 +686,9 @@ function toRow(
         )?.line
       : undefined) ??
     (gate
-      ? isGate(gate, "captain")
+      ? gateFacts(gate).decision !== null
         ? (gate.reason ?? "waiting on you")
-        : isGate(gate, "quota-reset")
+        : gateFacts(gate).allowance !== null
           ? `quota (${gate.ref ?? "unknown scope"})`
           : "a set time"
       : flags.blocked && blockedBy.length > 0

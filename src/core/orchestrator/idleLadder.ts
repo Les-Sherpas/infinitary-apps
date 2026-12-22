@@ -11,7 +11,7 @@ import { capWithOverflow } from "../overflow";
 import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
 import type { FirstmateAsk, TaskGate, TaskRecord } from "../storage/taskRecords";
 import { standingDependencyWaits } from "../tasks/dependencyWaits";
-import { gateKind, isGate } from "../tasks/taskHolds";
+import { gateFacts, liveGate, liveGates } from "../tasks/taskHolds";
 import { builtOnRows } from "../tasks/taskQuery";
 import { TaskService } from "../tasks/taskService";
 import { cardEmitter } from "./cardEmit";
@@ -308,7 +308,7 @@ export class IdleLadder {
    */
   witnesses(taskId: string, now: number, reportingWait?: boolean): Witnesses {
     const record = this.host.tasks.get(taskId);
-    const gate = record?.gate ?? null;
+    const gate = liveGate(record);
     const finished = record?.delivery?.finishedAt !== undefined;
     const waitingOnCaptain = reportingWait ?? Boolean(record?.delivery?.captainWait);
     const screen = idleCardFacts(
@@ -347,7 +347,8 @@ export class IdleLadder {
       finishedNoCard: finished && !finishedCardUp,
       browserWithCaptain,
       askedFirstmate: record ? this.unansweredAsk(record) !== undefined : false,
-      captainGateOwed: isGate(gate, "captain") && !screen.decision && !captainWait && !answerReady,
+      captainGateOwed:
+        gateFacts(gate).decision !== null && !screen.decision && !captainWait && !answerReady,
       deliverable:
         this.host.runtime(taskId)?.turn.stage !== "stopped" && this.host.servesTurn(taskId, now),
       jobsRunning: this.jobInBound(taskId, now),
@@ -355,7 +356,8 @@ export class IdleLadder {
       // A due one is the sweep's, on this same tick: counting it until then
       // keeps the nudge and the wait's own steer from both going out. A
       // check-back with nothing running counts only inside its bound.
-      timedWait: isGate(gate, "at-time") && !(record && this.timerPastBound(record, now)),
+      timedWait:
+        gateFacts(gate).continuation !== null && !(record && this.timerPastBound(record, now)),
       checksWatched: record ? this.host.checksWatched?.(record) === true : false,
       mergeInLine: record ? keptMergeRestsNow(record, this.host.tasks.graph) : false,
       accountHeld: record ? this.cutOffHolds(record) : false,
@@ -1539,17 +1541,15 @@ export class IdleLadder {
   syncCaptainGate(taskId: string, now: number): void {
     const record = this.host.tasks.get(taskId);
     if (record?.status !== "active" || record.kind !== "work") return;
-    const have = record.gate;
     const want = this.captainGateFor(record);
-    if (!want && !isGate(have, "captain")) return;
-    if (sameGate(want, have)) return;
+    if (sameGate(want, liveGates(record).decision)) return;
     this.host.tasks.placement.setGate(taskId, want);
     this.restartClock(record, now);
   }
 
   private captainGateFor(record: TaskRecord): TaskGate | null {
     const cards = this.decisionCardsFor(record.id);
-    const held = isGate(record.gate, "captain") ? record.gate.ref : undefined;
+    const held = liveGates(record).decision?.ref;
     const card = cards.find((entry) => entry.id === held) ?? newestCard(cards);
     if (card) return { kind: "captain", ref: card.id };
     const answer = this.host.answerNoteForTask?.(record.id);
@@ -1585,9 +1585,12 @@ export class IdleLadder {
   async sweepGates(now: number): Promise<void> {
     const tasks = this.host.tasks;
     for (const record of tasks.listOpen()) {
-      const gate = record.gate;
+      const gate = liveGate(record);
       if (record.delivery?.captainAction) continue;
-      if (record.kind === "decision" || (record.kind === "operation" && isGate(gate, "captain"))) {
+      if (
+        record.kind === "decision" ||
+        (record.kind === "operation" && gateFacts(gate).decision !== null)
+      ) {
         // A card's row lives exactly as long as its card is on the stack:
         // the choice, a dismissal, or a close_card closes it
         // (recordCardResolution). One whose card is off the stack anyway -
@@ -1610,33 +1613,22 @@ export class IdleLadder {
       if (record.kind !== "work") continue;
       // Unheld work is the ready query's business, below.
       if (!gate) continue;
-      switch (gateKind(gate)) {
-        case "at-time": {
-          if (gate.until !== undefined && gate.until <= now) {
-            await this.host.dispatchQueuedTask(record.id);
-          }
-          break;
-        }
-        case "quota-reset": {
-          if (
-            gate.ref &&
-            ((await this.host.quotaGateCleared?.(gate.ref, record.deviceId ?? null, record.id)) ||
-              this.host.heldOnItsLevel?.(record))
-          ) {
-            await this.host.dispatchQueuedTask(record.id);
-          }
-          break;
-        }
-        case "captain":
-          // Cleared only by the user's answer on its card.
-          break;
+      const { continuation, allowance } = gateFacts(gate);
+      if (continuation?.until !== undefined && continuation.until <= now) {
+        await this.host.dispatchQueuedTask(record.id);
+      } else if (
+        allowance?.ref &&
+        ((await this.host.quotaGateCleared?.(allowance.ref, record.deviceId ?? null, record.id)) ||
+          this.host.heldOnItsLevel?.(record))
+      ) {
+        await this.host.dispatchQueuedTask(record.id);
       }
     }
     for (const record of tasks.listActive()) {
       if (record.kind !== "work") continue;
       this.syncCaptainGate(record.id, now);
-      const gate = tasks.get(record.id)?.gate;
-      if (isGate(gate, "at-time") && gate.until !== undefined && gate.until <= now) {
+      const gate = liveGates(tasks.get(record.id)).continuation;
+      if (gate && gate.until !== undefined && gate.until <= now) {
         this.endTimedWait(record.id, gate, now);
       }
       // The part under a part built on it says more than its wait's close does.
@@ -1704,9 +1696,9 @@ export class IdleLadder {
    */
   endHoldOnEvent(taskId: string, ref: string | undefined, events: string): boolean {
     const record = this.host.tasks.get(taskId);
-    const gate = record?.gate;
+    const gate = liveGates(record).continuation;
     const named = ref === undefined ? gate?.update !== undefined : gate?.ref === ref;
-    if (record?.status !== "active" || !isGate(gate, "at-time") || !named) return false;
+    if (record?.status !== "active" || !gate || !named) return false;
     this.endTimedWait(taskId, gate, this.host.now(), events);
     return true;
   }
@@ -1728,9 +1720,7 @@ function newestCard(cards: Card[]): Card | undefined {
 
 function sameGate(a: TaskGate | null, b: TaskGate | null): boolean {
   if (!a || !b) return a === b;
-  return (
-    gateKind(a) === gateKind(b) && a.ref === b.ref && a.until === b.until && a.reason === b.reason
-  );
+  return a.ref === b.ref && a.until === b.until && a.reason === b.reason;
 }
 
 export type HeartbeatWaits = Pick<

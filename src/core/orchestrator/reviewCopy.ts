@@ -34,7 +34,6 @@ export function startedVersion(record: TaskRecord): string | undefined {
 
 type PullRead = { tasks: Pick<TaskService, "changeFor" | "changesFor">; batch: number | undefined };
 
-export function ownWork(record: TaskRecord, read: PullRead): Set<number>;
 /**
  * What a task's working copy holds of its own (#1112, INF-15700). A copy
  * that starts on another task's version (`startedVersion`) holds each of
@@ -46,30 +45,35 @@ export function ownWork(record: TaskRecord, read: PullRead): Set<number>;
  * while nothing can say what lies past its version: a computer on an older
  * contract or out of reach, or no folder here.
  */
-export function ownWork(
+export async function ownWork(
   record: TaskRecord,
   work: UnmergedWork,
-  machines: Pick<CrewMachines, "unpushed"> | undefined,
-): Promise<UnmergedWork>;
-export function ownWork(
-  record: TaskRecord,
-  read: PullRead | UnmergedWork,
   machines?: Pick<CrewMachines, "unpushed">,
-): Set<number> | Promise<UnmergedWork> {
-  if (!("tasks" in read)) return copyPastBase(record, read, machines);
-  const { tasks, batch } = read;
-  /**
-   * The task's own pull requests: each one it opened that has not merged -
-   * its own branch's, which its record names while it is the current change
-   * and its own change keeps after, and one its `open_change` opened on
-   * another branch (`openedByTask`) or in another project the app manages,
-   * where nothing else opens one (INF-2510). A pull request it only reviewed
-   * or checked is someone else's, even while it is the current change. The
-   * open batch's pull request in its project is the batch's, whichever task
-   * read it: a close sends nothing to it, and only the batch's recorded
-   * repair waits on its hold (`unansweredBatch`).
-   */
+): Promise<UnmergedWork> {
+  const started = startedVersion(record);
+  // While its checks follow a change it selected, `headSha` is that change's
+  // version, and the read past a version answers nothing.
+  if (!started || record.delivery?.checkTarget || work.unlandedCommits === 0) return work;
+  const past = await unpushedCommits(record, started, machines, null);
+  if (past === null) return work;
+  // Commits it took in from the main branch also lie past its version, and
+  // the reading as read leaves those out, so the smaller count stands.
+  const own = Math.min(work.unlandedCommits, past?.commits.length ?? 0);
+  return { dirty: work.dirty, unlandedCommits: own };
+}
 
+/**
+ * The task's own pull requests: each one it opened that has not merged -
+ * its own branch's, which its record names while it is the current change
+ * and its own change keeps after, and one its `open_change` opened on
+ * another branch (`openedByTask`) or in another project the app manages,
+ * where nothing else opens one (INF-2510). A pull request it only reviewed
+ * or checked is someone else's, even while it is the current change. The
+ * open batch's pull request in its project is the batch's, whichever task
+ * read it: a close sends nothing to it, and only the batch's recorded
+ * repair waits on its hold (`unansweredBatch`).
+ */
+export function ownPullNumbers(record: TaskRecord, { tasks, batch }: PullRead): Set<number> {
   const numbers = new Set<number>();
   const others = new Set(otherChangeNumbers(record));
   const opened = (number: number, repoId: string | null): boolean =>
@@ -90,21 +94,4 @@ export function ownWork(
 
   if (batch !== undefined && otherChangeRepoId(record, batch) === undefined) numbers.delete(batch);
   return numbers;
-}
-
-async function copyPastBase(
-  record: TaskRecord,
-  work: UnmergedWork,
-  machines?: Pick<CrewMachines, "unpushed">,
-): Promise<UnmergedWork> {
-  const started = startedVersion(record);
-  // While its checks follow a change it selected, `headSha` is that change's
-  // version, and the read past a version answers nothing.
-  if (!started || record.delivery?.checkTarget || work.unlandedCommits === 0) return work;
-  const past = await unpushedCommits(record, started, machines, null);
-  if (past === null) return work;
-  // Commits it took in from the main branch also lie past its version, and
-  // the reading as read leaves those out, so the smaller count stands.
-  const own = Math.min(work.unlandedCommits, past?.commits.length ?? 0);
-  return { dirty: work.dirty, unlandedCommits: own };
 }

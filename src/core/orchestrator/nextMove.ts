@@ -6,7 +6,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { CrewStop } from "@shared/tasks";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { blockerCleared, isGate, taskHolds } from "../tasks/taskHolds";
+import { blockerCleared, liveGates, taskHolds } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { escapeCardText } from "./cardText";
@@ -408,13 +408,10 @@ export class NextMove {
    * for it, so the work is held as a card of its own would hold it.
    */
   private namedByQuestion(record: TaskRecord, pass: Pass): boolean {
-    return questionsNaming(record.id, this.host.tasks).some(
-      (asking) =>
-        asking.status === "open" &&
-        isGate(asking.gate, "captain") &&
-        asking.gate.ref !== undefined &&
-        this.captainCardIds(pass).has(asking.gate.ref),
-    );
+    return questionsNaming(record.id, this.host.tasks).some((asking) => {
+      const ref = liveGates(asking).decision?.ref;
+      return asking.status === "open" && ref !== undefined && this.captainCardIds(pass).has(ref);
+    });
   }
 
   private captainCardIds(pass: Pass): Set<string> {

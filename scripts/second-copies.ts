@@ -434,11 +434,11 @@ function shapeProblems(tree: Tree, ledger: Ledger): string[] {
     for (const path of holds ? tree.paths : tree.paths.filter(outsideAdapters)) {
       if (holds && path === "src/core/tasks/taskHolds.ts") continue;
       const text = tree.read(path) ?? "";
-      const found = holds ? holdReadsIn(text) : storeReadsIn(text, stores);
+      const found = holds ? holdReadsIn(text,path) : storeReadsIn(text, stores);
       const total = (reads[path] ?? []).reduce((sum, slice) => sum + slice.count, 0);
       if (found.length <= total) continue;
       problems.push(
-        `${path}:${found.map((read) => read.line).join(",")}: ${found.length} direct reads of the ${area} stores (${[...new Set(found.map((read) => read.store))].join(", ")}), ${total} in the ledger's shapes.${area}; read the fact from its shape instead (${shape}) so it reaches every computer, or add to shapes.${area}.reads[${JSON.stringify(path)}] in scripts/second-copies-ledger.ts a slice that stands with a listed reason (the file then holds ${found.length}): { stands: "<reason>", why: "<why>", count: ${found.length - total} } ${POINTER}`,
+        `${path}:${found.map((read) => read.line).join(",")}: ${found.length} direct reads of the ${area} stores (${[...new Set(found.map((read) => read.store))].join(", ")}), ${total} in the ledger's shapes.${area}; read the fact from its shape instead (${shape}) ${holds ? "so starts, status and settlement agree on live holds" : "so it reaches every computer"}, or add to shapes.${area}.reads[${JSON.stringify(path)}] in scripts/second-copies-ledger.ts a slice that stands with a listed reason (the file then holds ${found.length}): { stands: "<reason>", why: "<why>", count: ${found.length - total} } ${POINTER}`,
       );
     }
     for (const [path, slices] of Object.entries(reads))
