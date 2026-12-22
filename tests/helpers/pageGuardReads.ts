@@ -5,7 +5,7 @@ import { commandChromiumOptions } from "./browserChromiumTemp";
 import type { GuardReadCase, GuardReadReading } from "./browserProvided";
 
 /**
- * The task browser's page guard (`pickerGuard`, src/main/host/pageProtocol.ts)
+ * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it, with the
  * host's own answer to each ask (`answerScript`, src/main/host/pageHold.ts):
  * no, as the core answers while the crewmate drives, or yes, as the
@@ -25,8 +25,8 @@ export async function pageGuardReads(
   cases: GuardReadCase[],
 ): Promise<GuardReadReading[]> {
   const { pickerGuard } = await context.project.import<
-    typeof import("../../src/main/host/pageProtocol")
-  >(join(context.project.config.root, "src/main/host/pageProtocol.ts"));
+    typeof import("../../src/main/host/pageGuard")
+  >(join(context.project.config.root, "src/main/host/pageGuard.ts"));
   const { answerScript } = await context.project.import<
     typeof import("../../src/main/host/pageHold")
   >(join(context.project.config.root, "src/main/host/pageHold.ts"));

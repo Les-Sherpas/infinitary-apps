@@ -151,6 +151,33 @@ export type GuardReadCase = {
 /** What the read answered - the clipboard's words or an error's name - and how many asks the host heard. */
 export type GuardReadReading = { case: GuardReadCase; answered: string; asks: number };
 
+/**
+ * One camera or microphone request in `pageGuardMedia`: whether the host
+ * answers its ask no (the crewmate drives) or yes (the captain allowed it),
+ * which tracks the request asks for as the browser reads it, how its
+ * constraints are written, and whose function it calls. A `getter` or
+ * `proxy` request reads its last wanted member (video, or audio for the
+ * microphone alone) as false the first time and as true after, as a page
+ * that answers the guard and the browser differently would.
+ */
+export type GuardMediaCase = {
+  who: "crewmate" | "captain";
+  wants: "camera" | "microphone" | "both";
+  form: "plain" | "track constraints" | "null" | "document.all" | "inherited" | "getter" | "proxy";
+  path: "own" | "frame" | "webkitGetUserMedia" | "navigator.getUserMedia";
+};
+
+/**
+ * What one request got - the kinds of the tracks of the stream, or the name
+ * of the error it met - and the kind of each ask the host heard, in order.
+ */
+export type GuardMediaReading = {
+  case: GuardMediaCase;
+  tracks: string[];
+  error: string;
+  asked: string[];
+};
+
 /** A gesture of the mouse on words in a frame: clicks on their first letter, or a drag across them. */
 export type WordGesture =
   | { selector: string; words: string; clicks: number }
@@ -191,6 +218,7 @@ declare module "vitest/browser" {
     pageGuardCopies(held: string, cases: GuardCopyCase[]): Promise<GuardCopyReading[]>;
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
     pageGuardReads(words: string, cases: GuardReadCase[]): Promise<GuardReadReading[]>;
+    pageGuardMedia(cases: GuardMediaCase[]): Promise<GuardMediaReading[]>;
     loadReading(): Promise<LoadReading>;
     holdCommandProcess(milliseconds: number): Promise<void>;
     holdBootLine(milliseconds: number): Promise<void>;
