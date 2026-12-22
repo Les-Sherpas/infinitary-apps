@@ -27,6 +27,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
 import { readSavedData } from "./savedData";
 import { serviceManagerStandIn } from "./serviceManagerStandIn";
+import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * Infinitary started by a command (docs/run.md; INF-1228's approved plan,
@@ -205,7 +206,9 @@ test("a settings file a run cannot use ends it with 78 and why, kept as its last
 
 // INF-13276: a settings file to fix ends a run a Mac's own agent started with 0, which launchd does
 // not start again ten seconds later as it would 78; the Linux unit spares 78 itself.
-test("a settings file a run its own agent started cannot use ends it with why, and with 0 on a Mac", async () => {
+test("a settings file a run its own agent started cannot use ends it with why, and with 0 on a Mac", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
   const userDataDir = scratchDir("infinitary-run-command-");
   const settings = join(scratchDir("infinitary-run-command-settings-"), "infinitary.json");
   writeFileSync(settings, JSON.stringify({ paths: ["/usr/bin", "/bin"] }));
@@ -234,7 +237,9 @@ test("a settings file a run its own agent started cannot use ends it with why, a
 // the one naming a run every system reads - making no folder of force stops, and asking this
 // account's service manager nothing, so the agent's job stays as it was. INF-13276: on a Mac it
 // ends with 0, which launchd does not start again ten seconds later as it would 65.
-test("a run on saved data from a newer version ends with its refusal and recovers nothing on the folder", async () => {
+test("a run on saved data from a newer version ends with its refusal and recovers nothing on the folder", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
   const userDataDir = scratchDir("infinitary-run-command-");
   const db = openDatabase(userDataDir);
   recordNewerMigration(db);
