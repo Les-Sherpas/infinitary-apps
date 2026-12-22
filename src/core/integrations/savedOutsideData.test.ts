@@ -1,11 +1,19 @@
 import { createHash, randomBytes } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { appendFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
 import { fencedAnswer, fencedSpans, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { X_CONTENT, X_DATA_FENCE, X_DATA_KEPT_DAYS } from "@shared/x";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type GoogleStandIn,
   STAND_IN_CLIENT_ID,
@@ -38,6 +46,9 @@ import {
 } from ".";
 import { GMAIL_MESSAGE_EVENT } from "./providers/google/gmail";
 import type { OutsideDue, PlacedOutsideVisit } from "./savedOutsideData";
+
+// Every node:fs call still runs; a test reads which synchronous writes the app made.
+vi.mock("node:fs", { spy: true });
 
 /** An agent's reason, which every call to Google carries (docs/integrations.md, "The rules"). */
 const CALL_REASON = "Find the invoice the captain asked about.";
@@ -191,7 +202,7 @@ async function world(options: { logins?: number } = {}) {
   const holding = new Set<string>();
   const released: string[] = [];
   /** What a conversation writes as it lets go, such as its last turn's closing lines. */
-  const lettingGo: (() => void)[] = [];
+  const lettingGo: (() => void | Promise<void>)[] = [];
   const saved = new SavedOutsideData({
     paths,
     reads,
@@ -212,7 +223,7 @@ async function world(options: { logins?: number } = {}) {
       busy: (reader) => busy.has(reader),
       release: async (reader) => {
         if (busy.has(reader) || holding.has(reader)) return false;
-        lettingGo.shift()?.();
+        await lettingGo.shift()?.();
         released.push(reader);
         return true;
       },
@@ -696,12 +707,12 @@ describe("words from outside in saved conversations", () => {
   });
 
   // INF-16246: on alpha 0.8.20-alpha.235 the pass held the main thread 7
-  // times, up to 835 ms, writing whole due files inside the stretch that
-  // never yields. A first mate's largest conversation runs to about 64 MB
-  // (`KEPT_WRITES_MAX_BYTES` keeps two), here of mail it read this month,
-  // and its last lines are written as it lets go, so the pass reads it
-  // again after letting go.
-  it("keep the app answering while the pass writes a long first mate conversation again", async () => {
+  // times, up to 835 ms, writing whole due files with synchronous calls in
+  // the stretch that never yields. What such a write costs grows with the
+  // file and the disk, so this counts the pass's synchronous writes instead
+  // of timing them. The conversation's last lines are written as the pass
+  // lets it go, so the pass reads it again after letting go.
+  it("write a long first mate conversation again with no synchronous write of its words", async () => {
     const w = await world();
     const firstmateFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
     const old = await w.service.call(
@@ -721,35 +732,27 @@ describe("words from outside in saved conversations", () => {
       CALL_REASON,
     );
     const lines = [w.piTurn("call-0", old.text)];
-    const answers = 2_400;
+    const answers = 200;
     for (let call = 1; call <= answers; call += 1)
       lines.push(w.piTurn(`call-${call}`, recent.text));
     mkdirSync(dirname(firstmateFile), { recursive: true });
     writeFileSync(firstmateFile, `${lines.join("\n")}\n`);
-    expect(readFileSync(firstmateFile).length).toBeGreaterThan(60 * 1024 * 1024);
     const closing = w.piTurn(
       "call-9999",
       "exit 0\nInvoices/October/2214.pdf",
       "ls Invoices/October",
     );
-    w.lettingGo.push(() => appendFileSync(firstmateFile, `${closing}\n`));
+    w.lettingGo.push(() => appendFile(firstmateFile, `${closing}\n`));
 
     w.clock.now += 6 * DAY;
-    // The freeze watchdog's own measure: the longest the main thread went without a turn.
-    let longest = 0;
-    let last = performance.now();
-    const beat = setInterval(() => {
-      const now = performance.now();
-      longest = Math.max(longest, now - last);
-      last = now;
-    }, 10);
-    try {
-      last = performance.now();
-      await w.saved.sweep();
-      longest = Math.max(longest, performance.now() - last);
-    } finally {
-      clearInterval(beat);
-    }
+    const writes = [writeFileSync, appendFileSync, copyFileSync].map((call) => vi.mocked(call));
+    for (const write of writes) write.mockClear();
+    await w.saved.sweep();
+    const written = writes.flatMap((write) =>
+      write.mock.calls
+        .map(([path]) => String(path))
+        .filter((path) => path.startsWith(firstmateFile)),
+    );
 
     const text = readFileSync(firstmateFile, "utf8");
     expect(text.split(NOTE)).toHaveLength(2);
@@ -757,8 +760,8 @@ describe("words from outside in saved conversations", () => {
     const perAnswer = recent.text.split("Payment is due by Nov 4").length - 1;
     expect(text.split("Payment is due by Nov 4")).toHaveLength(answers * perAnswer + 1);
     expect(text.trimEnd().endsWith(closing)).toBe(true);
-    expect(longest).toBeLessThan(150);
-  }, 120_000);
+    expect(written).toEqual([]);
+  }, 60_000);
 
   // INF-16246: the pass writes each replacement beside its file, letting the
   // app's other work run, before the stretch that checks and renames. Its
