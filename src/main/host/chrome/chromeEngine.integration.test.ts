@@ -86,6 +86,48 @@ const NO_CLIPBOARD = {
   empty: () => true,
 };
 
+/** Each clipboard call a site makes, by where it takes the call from. */
+const CLIPBOARD_CASES = ["readText", "read", "writeText", "write"].flatMap((call) =>
+  ["on the page", "in a window it opened", "in a frame inside a window it opened"].map((route) => ({
+    call,
+    route,
+    name: `${call} ${route}`,
+  })),
+);
+
+/**
+ * Each case's button takes its clipboard function from the case's window or
+ * frame the moment it exists, as a site reaching in before a late guard
+ * would arrive, and calls it on the page's own clipboard. Each answer names
+ * its press, so a later case never reads an earlier answer. A read that
+ * succeeds says only "read", never what it read.
+ */
+const CLIPBOARD_PAGE = `<!doctype html><title>Clipboard</title><style>button{display:block;width:420px}</style>
+${CLIPBOARD_CASES.map((each) => `<button data-call="${each.call}" data-route="${each.route}">${each.name}</button>`).join("")}
+<button id="permissions">Read the permissions</button><p id="said">nothing answered</p><script>
+let presses = 0;
+const say = (name, answer) => { document.getElementById("said").textContent = name + " answered " + answer + " " + ++presses; };
+const realm = (route) => {
+  if (route === "on the page") return [window, () => {}];
+  const w = window.open("");
+  if (route === "in a window it opened") return [w, () => w.close()];
+  w.document.body.appendChild(w.document.createElement("iframe"));
+  return [w.frames[0], () => w.close()];
+};
+const words = "the site's words";
+const args = { readText: [], read: [], writeText: [words], write: [[new ClipboardItem({ "text/plain": new Blob([words], { type: "text/plain" }) })]] };
+for (const button of document.querySelectorAll("button[data-call]")) button.onclick = () => {
+  const [from, done] = realm(button.dataset.route), call = button.dataset.call;
+  new Promise((resolve) => resolve(from.Clipboard.prototype[call].apply(navigator.clipboard, args[call])))
+    .then(() => (call.startsWith("read") ? "read" : "written"), (error) => "refused " + error.name)
+    .then((answer) => { done(); say(button.textContent, answer); });
+};
+document.getElementById("permissions").onclick = async () => {
+  const state = async (name) => (await navigator.permissions.query({ name })).state;
+  say("Read the permissions", "read " + (await state("clipboard-read")) + " write " + (await state("clipboard-write")));
+};
+</script>`;
+
 const PAGES: Record<string, string> = {
   "/": `<!doctype html><title>Sign up</title><h1>Sign up</h1>
 <label>Name <input id="name"></label>
@@ -103,6 +145,7 @@ document.getElementById('facts').textContent = JSON.stringify({
   "/dialog": `<!doctype html><title>Dialog</title><button id="ask" onclick="document.getElementById('said').textContent = String(confirm('Pay now?'))">Ask</button><p id="said"></p>`,
   "/dialogs": `<!doctype html><title>Dialogs</title><button onclick="document.getElementById('said').textContent = 'confirm ' + confirm('Are you sure you have reviewed all information?')">Confirm</button><button onclick="document.getElementById('said').textContent = 'prompt ' + prompt('Your name?', 'Sam')">Prompt</button><p id="said"></p>`,
   "/file": `<!doctype html><title>File</title><input type="file" id="f">`,
+  "/clipboard": CLIPBOARD_PAGE,
   "/opens": `<!doctype html><title>Opener</title><button id="open" onclick="window.open('/second')">Open</button><button id="other" onclick="window.open('/refused-window')">Other</button>`,
   "/second": `<!doctype html><title>Second</title><p>second page</p>`,
   "/new-tab": `<!doctype html><title>New tab</title><a id="to" href="/sent">Sent</a><button onclick="document.getElementById('to').dispatchEvent(new MouseEvent('click', { metaKey: true, ctrlKey: true, bubbles: true, cancelable: true }))">New tab</button>`,
@@ -808,6 +851,42 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     held.close();
     driven.close();
   });
+
+  // INF-16537: in the kept profile Chrome's clipboard grant is by site and
+  // reaches every browser of the profile, so a browser the crewmate drives
+  // stays off the captain's clipboard because the page guard sees each call;
+  // the engine holds each window a site opens until the guard is in it. No
+  // browser holds a clipboard grant here, so Chrome itself refuses a call the
+  // guard missed, and this computer's clipboard is never touched.
+  it("asks the core for every clipboard read in a kept browser the crewmate drives, through a window the site opened and a frame inside it too", async () => {
+    const { open, recorded } = await opening({ popups: true });
+    const driven = await engine(undefined, { kept: true }).open(open);
+    await driven.load(local("/clipboard"));
+    await until(() => textOf(driven, "nothing answered"));
+    let presses = 0;
+    const answer = async (name: string) => {
+      const asked = recorded.asks.length;
+      const [lead, end] = [`${name} answered `, ` ${++presses}`];
+      await press(driven, name);
+      const said = await until(() =>
+        textOf(driven, lead).then((words) => (words?.endsWith(end) ? words : undefined)),
+      );
+      return { answer: said.slice(lead.length, -end.length), asks: recorded.asks.slice(asked) };
+    };
+    expect(await answer("Read the permissions")).toEqual({
+      answer: "read denied write denied",
+      asks: [],
+    });
+    const answers: Record<string, { answer: string; asks: HostAskKind[] }> = {};
+    for (const { name } of CLIPBOARD_CASES) answers[name] = await answer(name);
+    // A write needs no ask: unheld, the guard refuses it outright.
+    const asks = (call: string): HostAskKind[] => (call.startsWith("read") ? ["clipboard"] : []);
+    const refused = (call: string) => ({ answer: "refused NotAllowedError", asks: asks(call) });
+    expect(answers).toEqual(
+      Object.fromEntries(CLIPBOARD_CASES.map(({ call, name }) => [name, refused(call)])),
+    );
+    driven.close();
+  }, 60_000);
 
   it("opens a second page the core lets in, and never one it refuses", async () => {
     secondPages.length = 0;
