@@ -702,6 +702,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "android.yml:replace-older-request",
     "android.yml:checks",
     "android.yml:request",
+    "android.yml:sdk",
+    // The check images' Android SDK fill, hosted like the emulator that restores it.
+    "check-images.yml:android-sdk",
     "android.yml:journeys",
     // The release launch check, which the Android check and the Play release call: its emulator needs the hosted
     // image's KVM, and the release runs it on the signed bundle off the fleet.
@@ -762,6 +765,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.
   const hostedAlwaysArm64 = ["linux-packages.yml:build-arm64", "linux-packages.yml:check-arm64"];
+  // The check images' fill: one matrix job fills each chip's images, x64 and ARM64, on GitHub's free hosted runners
+  // (an Actions cache entry is restored only by a runner of the same chip, and the fill must reach main's cache).
+  const hostedAlwaysEitherChip = ["check-images.yml:linux"];
   // DOP-251's plan: each kind is one stage of moving Linux jobs to the Mac
   // mini's Linux guests (docs/testing.md, "Each Linux job's kind").
   const queues: Record<string, string[]> = {
@@ -856,6 +862,11 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
         if (hostedAlways.includes(`${file}:${id}`)) {
           expect(hosted, name).toBe("ubuntu-24.04");
           expect(runner({ LINUX_RUNNER: "shell-pc-linux" }), name).toBe("ubuntu-24.04");
+          continue;
+        }
+        if (hostedAlwaysEitherChip.includes(`${file}:${id}`)) {
+          expect(hosted, name).toMatch(/^ubuntu-24\.04(-arm)?$/);
+          expect(runner({ LINUX_RUNNER: "shell-pc-linux" }), name).toBe(hosted);
           continue;
         }
         if (hostedAlwaysArm64.includes(`${file}:${id}`)) {

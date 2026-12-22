@@ -312,8 +312,29 @@ jobs:
             node scripts/affected-android.ts --base "$BASE" --parts "$PARTS"
           fi
 
-  journeys:
+  # The emulator's SDK packages come from the Actions cache, which the daily fill (check-images.yml) keeps; this job
+  # fills it first only when this version's package list has no entry yet, so a branch that changes the packages
+  # installs them once here rather than in each journeys job.
+  sdk:
     needs: request
+    if: ${{ needs.request.outputs.count != '' && needs.request.outputs.count != '0' }}
+    name: ${{ format('{0} · Android emulator SDK packages', inputs.trigger || 'Manual request') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/android-sdk
+        with:
+          fill: true
+
+  journeys:
+    needs: [request, sdk]
     if: ${{ needs.request.outputs.count != '' && needs.request.outputs.count != '0' }}
     name: ${{ format('{0} · Android journeys (emulator; job {1}/{2})', inputs.trigger || 'Manual request', matrix.number, needs.request.outputs.count) }}
     runs-on: ubuntu-24.04
@@ -390,11 +411,11 @@ jobs:
         run: |
           [ -x /usr/sbin/sshd ] || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends openssh-server; }
       # The emulator action installs its SDK packages with no second try, so a download that arrives corrupt would fail
-      # the job before the emulator boots. This installs the same packages first, trying each failed install again, and
-      # the action's own install then downloads nothing.
-      - name: Install the emulator's SDK packages
+      # the job before the emulator boots. The sdk job installed them, trying each failed install again, and saved them
+      # in the Actions cache, so the action's own install finds each one current and downloads nothing.
+      - name: Restore the emulator's SDK packages
         if: ${{ steps.remaining.outputs.classes != '' }}
-        run: node scripts/android-sdk-install.ts
+        uses: ./.github/actions/android-sdk
       # The base shape's emulator is the action's own default one. A tier's AVD is made here with its memory, screen and
       # refresh rate (scripts/android-devices.ts), and the action keeps an AVD that exists.
       - name: Make the emulator shape's AVD
