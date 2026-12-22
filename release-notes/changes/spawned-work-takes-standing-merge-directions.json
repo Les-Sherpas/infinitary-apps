@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "spawned-work-takes-standing-merge-directions",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Work your first mate starts right away follows your directions on merging",
+      "body": "When your first mate starts a project change right away without setting how it merges, while a decision model checks your standing directions at merges, the task now waits for your first mate to apply them before it starts, as queued work already does. A direction that lets that kind of work merge on its own, such as a fix for a held batch, now sets it before the crewmate begins, so the change merges once its checks pass instead of asking you. The task shows Starting a little longer while your first mate does this.",
+      "noPicture": "No view changes: the task shows Starting until your first mate has applied your directions.",
+      "noDocsSite": "The Projects page already says your first mate can set a task to merge on its own as it starts when a direction names its kind; this fix makes that hold for work it starts right away.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

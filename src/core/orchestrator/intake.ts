@@ -120,6 +120,14 @@ export type TaskIntakeHost = {
       message: { attachments: readonly AttachmentRef[]; files: readonly MessageFile[] };
     },
   ): Promise<void>;
+  /**
+   * Hold a project change whose spawn left its merging unset for the first
+   * mate's go, as the ready sweep's first start waits for it
+   * (`spawnHeldForGo`), while the merge decision use is on and a direction
+   * heard from the captain could still set it
+   * (`CaptainOverrides.startDirectionServed`). True when it now waits.
+   */
+  holdSpawnForGo(record: TaskRecord): boolean;
   /** A started task the first mate's answer did not wait for; a failure wakes it. */
   startTaskBehind(
     taskId: string,
@@ -279,6 +287,8 @@ export class TaskIntake {
     crewmate: string;
     /** Settles once a start behind the answer has started, waited or failed. */
     started?: Promise<void>;
+    /** The start waits for the first mate's go on the `ready-start` wake (`spawnHeldForGo`). */
+    awaitsGo?: true;
     /** A review ask's assigned version (INF-3141). */
     review?: ReviewAssigned;
   }> {
@@ -499,6 +509,23 @@ export class TaskIntake {
       this.options.tasks.capture.saveOrigin(taskId, input.origin, crewStarted.internal_step);
     if (escalation) await this.applyEscalation(escalation, taskId);
     this.announcePlanSkip(shape);
+    // Merging from a standing direction can be set only before a task starts
+    // (docs/delivery-rigor.md, "Merging set at start from a direction"), so
+    // a spawn that left it to the project is no go of its own where such a
+    // direction could set it: the start waits for the first mate's go on the
+    // ready-start wake, which applies the directions first, as a queued
+    // task's first start does (INF-16583).
+    const filed = this.options.tasks.get(taskId);
+    const mergingUnset =
+      shape.autonomy_ask === undefined &&
+      boundRepoId !== null &&
+      !placement.personal &&
+      !placement.folder &&
+      shape.deliverable === "change";
+    if (filed && mergingUnset && this.host.holdSpawnForGo(filed)) {
+      this.host.broadcastCrewCounts();
+      return { taskId, crewmate: "starting", started: Promise.resolve(), awaitsGo: true };
+    }
     const started = this.host.startBehind(taskId, {
       requested: { by: "firstmate", spawned: true },
       message: { attachments: input.attachments ?? [], files: input.messageFiles ?? [] },

@@ -244,6 +244,8 @@ export type CrewDelegate = {
     taskId: string;
     /** `queued` for work that waits, otherwise starting behind the answer (INF-3060). */
     crewmate: string;
+    /** The start waits for the first mate's go on the `ready-start` wake that follows. */
+    awaitsGo?: true;
     /** A review ask's assigned version (INF-3141). */
     review?: ReviewAssigned;
     /** The record's key and title, which the answer names so the first mate tells the captain the key it was given. */
@@ -853,7 +855,7 @@ export function createCrewTools(delegate: CrewDelegate) {
         shapeParams.in_folder === true,
       );
       if (contradicts) return { text: `${NOTHING_SPAWNED} ${contradicts}` };
-      const { taskId, crewmate, review, key, title } = await delegate.commission({
+      const { taskId, crewmate, awaitsGo, review, key, title } = await delegate.commission({
         title: params.title,
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
@@ -888,6 +890,10 @@ export function createCrewTools(delegate: CrewDelegate) {
           text: `Queued task ${taskId}${named}; it starts when its wait ends${startTime} and you will hear about it as [fm-op] messages.${shape?.override_model_id ? " Which model takes it is known only once it starts." : ""}${line}`,
         };
       }
+      if (awaitsGo)
+        return {
+          text: `Recorded task ${taskId}${named}; it shows Starting until you give it the go on the ready-start wake that follows, where you apply the standing directions that bear on it, since its merging can be set from one only before it starts.${line}`,
+        };
       // Recorded, and starting behind this answer (INF-3060).
       return {
         text: `Recorded task ${taskId}${named}; it is starting now, and its tile shows any wait, such as for room on its computer. You hear an [fm-op] if it cannot start or waits for something its tile does not name${shape?.override_model_id ? ", and which model took it once it runs" : ""}.${review ? reviewAssignedWords(review) : ""}${line}`,

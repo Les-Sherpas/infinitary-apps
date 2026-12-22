@@ -11,6 +11,7 @@ import { expect, it, vi } from "vitest";
 import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import { DecisionStore } from "../storage/decisionStore";
+import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 
 fakeClockEachTest();
@@ -128,4 +129,50 @@ it("starts a crewmate merging by itself under the cited item, and tells it to as
       "Your task merges by itself under the captain's standing direction d:d-harbor-fixes item 1, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it.",
     ),
   );
+});
+
+// INF-16583's finding: a held batch's repair the first mate spawned with no
+// merging of its own started at once, so d:d-9yi5fx item 1 could no longer
+// set it and the repair asked before merging. Such a spawn waits for the
+// first mate's go, as a queued task's first start does.
+it("holds a spawn that left merging unset for the first mate's go, where the direction's item sets it before the crewmate starts", async () => {
+  const { h, repo, run } = await harbor();
+  const answer = await run("spawn_crewmate", {
+    title: "Repair the held batch",
+    goal: "Fix the failing check that holds the batch.",
+    repo_id: repo,
+  });
+  await tick();
+  const task = h.tasks.list().find((t) => t.title === "Repair the held batch");
+  if (!task) throw new Error("The spawn filed no task");
+  expect(answer).toContain(
+    "it shows Starting until you give it the go on the ready-start wake that follows",
+  );
+  const wakes = new InboxStore(h.db)
+    .allFor(FIRSTMATE_RECIPIENT)
+    .filter((row) => row.ref === task.id)
+    .map((row) => (row.facts as { kind?: string } | undefined)?.kind);
+  expect(wakes).toEqual(["ready-start"]);
+  expect(h.tasks.get(task.id)?.status).toBe("open");
+  expect(h.crewSessions).toHaveLength(0);
+
+  expect(
+    await run("update_task", {
+      task: task.id,
+      autonomy: "on",
+      direction: "d:d-harbor-fixes",
+      direction_item: "1",
+    }),
+  ).toContain("Merging: Merges on its own (This task), from d:d-harbor-fixes item 1");
+  await run("update_task", { task: task.id, start_now: true });
+  await vi.waitFor(() =>
+    expect(h.crewSessions[0]?.prompts[0]?.text).toContain(
+      "Your task merges by itself under the captain's standing direction d:d-harbor-fixes item 1, set as it started.",
+    ),
+  );
+  expect(h.tasks.policiesOf(h.tasks.get(task.id))?.autonomy).toEqual({
+    value: true,
+    source: "task",
+    direction: { id: "d-harbor-fixes", revision: 1, item: "1" },
+  });
 });
