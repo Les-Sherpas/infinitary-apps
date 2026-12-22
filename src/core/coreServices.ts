@@ -459,6 +459,9 @@ export type CoreServices = {
    * Terminal's login is asked for its one sign-in again (`ClaudeAccountCards.signInEnded`).
    */
   claudeSignInEnded: (accountId: string) => void;
+  moveBeforeDisconnect: (
+    accountKey: string,
+  ) => Promise<import("./accounts/claudeAccountCardsHost").ClaudeDisconnect | undefined>;
   /**
    * Uses one of a Codex account's saved resets (docs/codex-client.md) and
    * says what it came to in the feed; with `deviceId` on that computer that

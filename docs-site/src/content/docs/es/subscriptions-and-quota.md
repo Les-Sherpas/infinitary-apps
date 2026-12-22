@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Tu primer oficial pasa del mismo modo, solo a una cuenta en **Todos los proyecto
 Si mueves a tu primer oficial a otro proveedor desde una tarjeta de pausa, una tarjeta ofrece volver cuando la cuenta original vuelve a servir; pulsa **Seguir en** para mantener el proveedor actual y que no vuelva a preguntar en recuperaciones posteriores.
 Si ninguna cuenta que el proyecto puede usar tiene cuota, el trabajo espera al restablecimiento.
 Cuando tu primer oficial ofrece en una tarjeta mover el trabajo de Claude en espera a otra cuenta, la tarjeta cuenta las tareas detenidas hasta el restablecimiento aparte de las inactivas, que se mueven con el mismo clic.
+
+Cuando desconectas una cuenta de Claude, cada tarea iniciada conserva su conversación si hay otra cuenta de Claude en ese ordenador con cuota disponible que el proyecto pueda usar.
+Si la desconexión interrumpe un turno, Infinitary lo reintenta allí automáticamente.
 
 ## Más de una suscripción de Claude {#more-than-one-claude-subscription}
 

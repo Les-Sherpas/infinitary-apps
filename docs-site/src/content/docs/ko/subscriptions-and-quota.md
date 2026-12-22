@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Claude 계정의 할당량이 떨어지면, 그 계정의 작업은 턴 사이�
 일시 중지 카드에서 일등항해사를 다른 제공자로 옮겼다면, 원래 계정이 다시 일할 수 있을 때 돌아갈지 묻는 카드가 떠요. 현재 제공자에 계속 머물려면 **머물기**를 누르세요. 그러면 이후에 회복되어도 다시 묻지 않아요.
 그 프로젝트가 쓸 수 있는 계정에 할당량이 없으면, 작업은 재설정을 기다려요.
 일등항해사가 기다리는 Claude 작업을 다른 계정으로 옮기자고 카드로 제안하면, 카드는 재설정까지 멈춘 작업과 같은 클릭으로 함께 옮겨지는 쉬고 있는 작업을 따로 세요.
+
+Claude 계정 연결을 끊어도 그 컴퓨터에 프로젝트가 쓸 수 있고 할당량이 남은 다른 Claude 계정이 있으면 시작한 각 작업은 대화를 그대로 이어 가요.
+연결을 끊을 때 진행 중이던 차례가 중단되면 Infinitary가 다른 계정에서 자동으로 다시 시도해요.
 
 ## Claude 구독 여러 개 {#more-than-one-claude-subscription}
 
