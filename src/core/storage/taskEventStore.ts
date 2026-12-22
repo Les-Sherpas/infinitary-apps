@@ -815,7 +815,8 @@ export class TaskEventStore {
   /**
    * A task's typed moves after `after`, oldest first, from its stop lines
    * (`latestStopLine`): a started task's move into or out of the backlog,
-   * and a start policy set by a board move, an edit or a start (`when-ready`
+   * and a start policy set by a board move, an edit that changed it
+   * (`startPolicyChanged`) or a start (`when-ready`
    * starts it by itself, `on-request` waits for a Start). The record keeps
    * only the newest of these, or none, so this is where each is read.
    */
@@ -825,7 +826,8 @@ export class TaskEventStore {
       // The partial index's filter is repeated word for word so SQLite uses it.
       `SELECT at, json_extract(data_json, '$.backlog') AS backlog,
               COALESCE(json_extract(data_json, '$.startPolicy'),
-                       json_extract(data_json, '$.changes.startPolicy')) AS policy
+                       CASE WHEN json_extract(data_json, '$.startPolicyChanged') = 1
+                            THEN json_extract(data_json, '$.changes.startPolicy') END) AS policy
          FROM task_events ${indexedBy(this.db, "task_events_stop_line")}
         WHERE task_id = ? AND ${STOP_LINE} AND at > ? ORDER BY at, id`,
     ).all(taskId, after) as { at: number; backlog: unknown; policy: unknown }[];

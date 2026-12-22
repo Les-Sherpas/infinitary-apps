@@ -196,6 +196,26 @@ describe("NamedTaskWakes", () => {
     );
   });
 
+  // Review of this change: an edit's line carries its whole patch, policy included, even when the policy stays.
+  it("tells an edit's start policy only when the edit moved it", () => {
+    const h = namedTaskHarness();
+    const { author, named, basis } = seedAuthorAndNamed(h.tasks);
+    const id = h.emit(author.id, guidanceCard(named.key, basis.key, "starts by itself once"));
+    h.tick();
+    expect(
+      h.tasks.updateFields(named.id, { priority: 1, startPolicy: "when-ready" }, "firstmate"),
+    ).toEqual(["priority 1"]);
+    h.look([named.id]);
+    expect(h.heard).toEqual([]);
+    h.tick();
+    const moved = h.now();
+    h.tasks.updateFields(named.id, { startPolicy: "on-request" }, "firstmate");
+    h.look([named.id]);
+    expect(h.heard.map((one) => one.wake.facts)).toMatchObject([
+      { change: "unqueued", at: moved, card: { id } },
+    ]);
+  });
+
   it("wakes nothing for a task named only in the follow-up rows the host draws on a merge card", () => {
     const h = namedTaskHarness();
     const { author, named } = seedAuthorAndNamed(h.tasks);

@@ -719,12 +719,12 @@ export class TaskService {
     return this.writer.store.countFinishedCrewmates(upTo);
   }
 
-  /** These rows, oldest first; an unknown id reads as nothing. */
   /** `TaskEventStore.startMoves`: the task's typed backlog and start-policy moves after `after`. */
   startMoves(id: string, after: number): StartMove[] {
     return this.writer.events.startMoves(id, after);
   }
 
+  /** These rows, oldest first; an unknown id reads as nothing. */
   getMany(ids: readonly string[]): TaskRecord[] {
     return this.writer.store.getMany(ids);
   }
