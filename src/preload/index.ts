@@ -51,8 +51,9 @@ function deepFreeze<T extends object>(value: T): T {
 // first script runs; Chromium keeps it for the page's life and a reload
 // gives it again. The press is spent at once, the way the shell spends the
 // captain's own (frameActivation.ts), so `windowGesture` never takes it for
-// the captain's. No frame counts it: FRAME_ALLOW refuses a frame its
-// ancestors' presses.
+// the captain's. Only a frame on FRAME_ALLOW_WITH_SOUND counts it, the file
+// viewer's and a panel's the captain has pressed in; FRAME_ALLOW refuses
+// every other frame its ancestors' presses.
 void webFrame.executeJavaScript("navigator.share({}).catch(() => {})", true).catch(() => {});
 
 // The one API under Infinitary's name, and under Firstmate 3000's beside it

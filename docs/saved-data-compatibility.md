@@ -856,7 +856,7 @@ No database migration or saved-data format revision is needed; the settings tabl
 ## The panels the captain has pressed in
 
 The panels whose pages may start sound with no press of their own, since the captain pressed in them once, are kept in a settings row of their own, `pressed-panels`, as a list of panel keys (`PanelPresses`, `docs/live-prototype-security.md` "Sound").
-A row that cannot be read holds no panel, so every panel's page then waits for a press, as before the row existed.
+A row that cannot be read holds no panel, so every panel's page then waits for a press.
 An older build ignores the row, so its panels' pages wait for a press on every load; a newer build reads the row as that older build left it.
 No database migration or saved-data format revision is needed; the settings table takes a new key as it is.
 
