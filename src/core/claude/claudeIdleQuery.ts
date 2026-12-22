@@ -255,7 +255,7 @@ function spawnClient(
   options: SpawnOptions,
   utilityQos: boolean,
   output?: ReturnType<typeof stderrReader>,
-): ChildProcess {
+): ChildProcess & SpawnedProcess {
   const command = utilityQos
     ? atUtilityQos(options.command, options.args)
     : { file: options.command, args: [...options.args] };
