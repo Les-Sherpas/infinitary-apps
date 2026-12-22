@@ -1,26 +1,44 @@
 /**
  * Formal verification (bounded check, INF-16227 part card-facts-wake).
  * Rule: "While a decision card is open, each status change (started, paused,
- * merged, done, dropped) of a task the card names by its exact key, recorded
+ * queued, unqueued, merged, done, dropped) of a task the card names by its exact key, recorded
  * after the card's latest revision, wakes the card's author exactly once; a
  * change before that revision, or a look after the card closed, wakes nothing,
  * whatever the order of changes, revisions, replies and closes."
- * Conditions: the host looks after every record change, as the crew watch's
- * change seam does, and once more at start (a repeated look tells nothing new).
+ * A start out of the backlog is a start; a move of a task not yet started
+ * between starting by itself and waiting for a Start is queued or unqueued. Conditions: the host looks after
+ * record changes, as the crew watch's change seam does - after every step, or
+ * once after them all as a coalesced look does - and once more at start (a
+ * repeated look tells nothing new).
  *
- * Every valid sequence of 1 to 5 steps over the named task's start, pause,
- * resume, drop and merge and the card's revision, reply and close runs on the
+ * Every valid sequence of 1 to 5 steps over the named task's queue, unqueue,
+ * start, pause, resume, drop and merge and the card's revision, reply and close runs on the
  * real `NamedTaskWakes`, `CardService`, `TaskService`, `CardStore` and
- * `InboxStore`. The expected wakes come from the rule alone: each change is
- * owed once, at the first look that finds the card open and the change newer
- * than the oracle's own record of the card's last revision.
+ * `InboxStore`, for a crewmate's card and for the first mate's own, with each
+ * close purging the task's inbox rows in its transaction as the real close
+ * does. The expected wakes come from the rule alone: each change is owed
+ * once, at the first look that finds the card open and the change newer than
+ * the oracle's own record of the card's last revision.
  */
 import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { namedTaskHarness, seedAuthorAndNamed } from "../../../tests/helpers/namedTaskHarness";
+import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 
-type Step = "start" | "pause" | "resume" | "drop" | "merge" | "revise" | "reply" | "close";
+type Step =
+  | "queue"
+  | "unqueue"
+  | "start"
+  | "pause"
+  | "resume"
+  | "drop"
+  | "merge"
+  | "revise"
+  | "reply"
+  | "close";
 const STEPS: readonly Step[] = [
+  "queue",
+  "unqueue",
   "start",
   "pause",
   "resume",
@@ -34,15 +52,20 @@ const BOUND = 5;
 
 /** The named task and the card as the oracle tracks them, apart from the code under test. */
 type Model = {
-  task: "open" | "active" | "backlog" | "closed";
+  /** Not started and starting by itself ("queued") or waiting for a Start ("waiting"), then started, paused or closed. */
+  task: "queued" | "waiting" | "active" | "backlog" | "closed";
   card: "open" | "closed";
   revisedAt: number;
 };
 
 function allowed(model: Model, step: Step): boolean {
   switch (step) {
+    case "queue":
+      return model.task === "waiting";
+    case "unqueue":
+      return model.task === "queued";
     case "start":
-      return model.task === "open";
+      return model.task === "queued" || model.task === "waiting";
     case "pause":
       return model.task === "active";
     case "resume":
@@ -68,6 +91,10 @@ function* sequences(model: Model, prefix: Step[]): Generator<Step[]> {
 
 function apply(model: Model, step: Step, at: number): Model {
   switch (step) {
+    case "queue":
+      return { ...model, task: "queued" };
+    case "unqueue":
+      return { ...model, task: "waiting" };
     case "start":
       return { ...model, task: "active" };
     case "pause":
@@ -87,13 +114,19 @@ function apply(model: Model, step: Step, at: number): Model {
 }
 
 const CHANGE_OF: Partial<Record<Step, string>> = {
+  queue: "queued",
+  unqueue: "unqueued",
   start: "started",
   pause: "paused",
+  resume: "started",
   drop: "dropped",
   merge: "merged",
 };
 
-function run(sequence: readonly Step[]): { told: string[]; owed: string[] } {
+type Author = "crewmate" | "firstmate";
+type Looks = "every step" | "at the end";
+
+function run(sequence: readonly Step[], writer: Author, looks: Looks) {
   const h = namedTaskHarness();
   const { author, named, basis } = seedAuthorAndNamed(h.tasks);
   const body = (n: number) =>
@@ -106,8 +139,21 @@ function run(sequence: readonly Step[]): { told: string[]; owed: string[] } {
       { id: "hold", label: "Hold it" },
     ],
   };
-  const id = h.emit(author.id, { ...card, body: body(0) });
-  let model: Model = { task: "open", card: "open", revisedAt: h.now() };
+  const emit = (n: number) =>
+    writer === "crewmate"
+      ? h.emit(author.id, { ...card, body: body(n) })
+      : h.cards.addFirstmateCard({ ...card, body: body(n) });
+  const close = (status: "done" | "dropped") =>
+    h.tasks.together(() => {
+      h.tasks.close(named.id, {
+        status,
+        reason: status === "done" ? "merged" : "cancelled",
+        actor: status === "done" ? "host" : "captain",
+      });
+      h.inbox.purgeTask(named.id);
+    });
+  const id = emit(0);
+  let model: Model = { task: "queued", card: "open", revisedAt: h.now() };
   const pending: { change: string; at: number }[] = [];
   const owed: string[] = [];
   const look = () => {
@@ -121,29 +167,49 @@ function run(sequence: readonly Step[]): { told: string[]; owed: string[] } {
   for (const step of sequence) {
     const at = h.tick();
     switch (step) {
+      case "queue":
+        expect(h.tasks.starts.setQueued(named.id, "queue-task", { actor: "captain" })).toEqual({
+          ok: true,
+          changed: true,
+        });
+        break;
+      case "unqueue":
+        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" })).toEqual({
+          ok: true,
+          changed: true,
+        });
+        break;
       case "start":
-        h.tasks.starts.claimForDispatch(named.id);
+        expect(h.tasks.starts.claimForDispatch(named.id)).toBe(true);
         break;
       case "pause":
-        h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" });
+        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" })).toEqual({
+          ok: true,
+          changed: true,
+        });
         break;
       case "resume":
-        h.tasks.starts.leaveBacklog(named.id, { actor: "captain" });
+        expect(h.tasks.starts.leaveBacklog(named.id, { actor: "captain" })).toBe(true);
         break;
       case "drop":
-        h.tasks.close(named.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+        close("dropped");
         break;
       case "merge":
-        h.tasks.close(named.id, { status: "done", reason: "merged", actor: "host" });
+        close("done");
         break;
       case "revise":
         revisions += 1;
-        expect(h.emit(author.id, { ...card, body: body(revisions) })).toBe(id);
+        expect(emit(revisions)).toBe(id);
         break;
       case "reply":
-        expect(
-          h.cards.replyFromCrewmate(author.id, { cardId: id, text: "Still holds." }),
-        ).not.toMatch(/refused|Unknown/);
+        if (writer === "crewmate")
+          expect(
+            h.cards.replyFromCrewmate(author.id, { cardId: id, text: "Still holds." }),
+          ).not.toMatch(/refused|Unknown/);
+        else
+          expect(
+            h.cards.replyAs({ actor: "firstmate" }, { cardId: id, text: "Still holds." }).effect,
+          ).not.toBe("refused");
         break;
       case "close":
         h.cards.resolve(h.cards.get(id) as Card, "hold", "hold");
@@ -152,8 +218,7 @@ function run(sequence: readonly Step[]): { told: string[]; owed: string[] } {
     model = apply(model, step, at);
     const change = CHANGE_OF[step];
     if (change) pending.push({ change, at });
-    // The change seam's look after every write.
-    look();
+    if (looks === "every step") look();
   }
   // The look at start after a restart, and a repeated one, tell nothing new.
   look();
@@ -162,9 +227,8 @@ function run(sequence: readonly Step[]): { told: string[]; owed: string[] } {
     const facts = one.wake.facts as { change: string; at: number };
     return `${facts.change}@${facts.at}`;
   });
-  expect(new Set(h.heard.map((one) => one.lane))).toEqual(
-    new Set(h.heard.length ? [author.id] : []),
-  );
+  const lane = writer === "crewmate" ? author.id : FIRSTMATE_RECIPIENT;
+  expect(h.heard.every((one) => one.lane === lane)).toBe(true);
   return { told, owed };
 }
 
@@ -173,14 +237,19 @@ describe("NamedTaskWakes, every order up to five steps", () => {
   afterEach(() => vi.useRealTimers());
 
   it("wakes the author exactly once per change after the last revision while the card is open", () => {
-    const start: Model = { task: "open", card: "open", revisedAt: 0 };
+    const start: Model = { task: "queued", card: "open", revisedAt: 0 };
     let count = 0;
     const mismatches: string[] = [];
     for (const sequence of sequences(start, [])) {
       count += 1;
-      const { told, owed } = run(sequence);
-      if (JSON.stringify(told) !== JSON.stringify(owed))
-        mismatches.push(`${sequence.join(",")}: told ${told.join(" ")}; owed ${owed.join(" ")}`);
+      for (const writer of ["crewmate", "firstmate"] as const)
+        for (const looks of ["every step", "at the end"] as const) {
+          const { told, owed } = run(sequence, writer, looks);
+          if (JSON.stringify(told) !== JSON.stringify(owed))
+            mismatches.push(
+              `${writer}, looking ${looks}, ${sequence.join(",")}: told ${told.join(" ")}; owed ${owed.join(" ")}`,
+            );
+        }
     }
     expect(mismatches.slice(0, 5)).toEqual([]);
     expect(count).toBeGreaterThan(1_000);

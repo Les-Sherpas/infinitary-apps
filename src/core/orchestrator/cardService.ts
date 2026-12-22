@@ -345,13 +345,10 @@ export class CardService {
    * A card from before the capture reads its first version's time.
    */
   authorRevisedAt(card: Card): number {
-    let at = card.createdAt;
-    for (const observation of this.host.cardStore.observations(card.id)) {
-      if (observation.kind !== "offer" || observation.lifecycleId !== card.lifecycleId) continue;
-      if (observation.payload.basis !== "emitted") continue;
-      at = Math.max(at, observation.recordedAt);
-    }
-    return at;
+    const at = card.lifecycleId
+      ? this.host.cardStore.lastEmittedOfferAt(card.id, card.lifecycleId)
+      : undefined;
+    return Math.max(card.createdAt, at ?? card.createdAt);
   }
 
   /** A card's row, open or resolved. */

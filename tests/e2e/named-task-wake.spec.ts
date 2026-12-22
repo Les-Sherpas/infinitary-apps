@@ -74,7 +74,9 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
         { timeout: 30_000 },
       )
       .not.toBe("");
-    await expect.poll(() => tasks.get(authorId)?.outcome, { timeout: 30_000 }).toBe(NAMED_WAKE_REPORT);
+    await expect
+      .poll(() => tasks.get(authorId)?.outcome, { timeout: 30_000 })
+      .toBe(NAMED_WAKE_REPORT);
     const cardOf = async () =>
       (await page.evaluate(() => window.infinitary.cards.list())).find(
         (card) => card.id.endsWith(NAMED_WAKE_CARD_ID) && card.taskId === authorId,
@@ -103,8 +105,10 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
       .poll(() => tasks.get(authorId)?.outcome ?? "", { timeout: 30_000 })
       .toContain(NAMED_WAKE_HEARD);
     const outcome = tasks.get(authorId)?.outcome ?? "";
-    expect(outcome).toContain(`names ${named.key} "${named.title}". ${named.key} was dropped at `);
-    expect(outcome).toContain("after you last revised the card at ");
+    expect(outcome).toContain(`names ${named.key} "${named.title}". At `);
+    expect(outcome).toContain(
+      `, ${named.key} was dropped. You last revised the card before that, at `,
+    );
     expect(steers()).toHaveLength(1);
     expect(steers()[0]?.text).toContain(named.key);
     // Nothing is drawn on the card: its body is the crewmate's own.

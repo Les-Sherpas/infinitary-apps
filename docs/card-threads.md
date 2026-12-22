@@ -256,11 +256,13 @@ The rules and the click are in `docs/delivery-rigor.md`, "A card behind its chan
 ## A task a card names changes
 
 An open decision card can rest on another task's state, such as "this starts only after that merges" (INF-16227; the PR #2043 case, where the task started a day later and nobody told the card's writer).
-When a task the card's title or body names by its exact recorded key (`taskKeysIn`, matched against the task record) starts, goes back to the backlog, merges, closes as done or is dropped after the card's latest revision, the card's author hears it once: its crewmate through the task's lane, or the first mate for its own card (`NamedTaskWakes`, `src/core/orchestrator/namedTaskWakes.ts`).
+When a task the card's title or the body its author wrote names by its exact recorded key (`taskKeysIn`, matched against the task record) starts, goes back to the backlog, starts again from it, is queued to start by itself or moved to wait for a Start before it started, merges, closes as done or is dropped after the card's latest revision, the card's author hears it once: its crewmate through the task's lane, or the first mate for its own card (`NamedTaskWakes`, `src/core/orchestrator/namedTaskWakes.ts`).
+The regions the host draws on a card - the fact strip, the follow-up rows, the held line and the review-questions line - are left out of the scan (`authorWrittenBody`), since the host keeps them current itself.
+A first start is the record's `startedAt`; a move into or out of the backlog, and a start policy set by a board move, an edit or a start, is a typed line on the task's timeline (`TaskEventStore.startMoves`); a close is the record's status and reason.
 The wake names the task's key and title, the change and its time, and when the card was last revised, and asks the author to re-read the card and revise it under the same id if what it says about that task no longer holds.
 The card's latest revision is its author's newest emitted offer in the current lifecycle (`CardService.authorRevisedAt`); a thread reply is not one.
 A crewmate's card naming its own task, a note, a host card and a closed card wake nothing.
-The crew watch looks once at start and after every task record change; each change goes out once by its name (card, task, change and time) in the inbox, so a repeated look or a restart sends nothing twice.
+The crew watch looks once at start and after task record changes that name tasks, the writes of one turn of the event loop sharing one look; each change goes out once by its name (card, task, change and time) in the inbox, under the crewmate's task or, for the first mate, under the card, so neither a repeated look, a restart nor the named task's close sends anything twice.
 The host draws nothing on the card, never judges what its words say about the task and refuses nothing; a paused or closed author's lane keeps the wake as its own rules say ("A lane of a started task in the backlog" in `docs/inbox.md`).
 
 ## A reworked merge card

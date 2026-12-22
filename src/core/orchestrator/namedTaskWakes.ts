@@ -1,6 +1,7 @@
 import { type Card, cardPresentation } from "@shared/cards";
 import { taskKeysIn } from "@shared/taskKeys";
 import { formatServedLocalTime } from "../prompts/timeZone";
+import type { StartMove } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { KindWords, TypedWake } from "./wakes";
 
@@ -8,12 +9,20 @@ import type { KindWords, TypedWake } from "./wakes";
  * A task an open decision card names changed after the card's latest
  * revision (INF-16227, part card-facts-wake): its author hears it once and
  * judges whether the card still holds. The host reads only typed facts - the
- * exact keys a card writes (`taskKeysIn`), the task record's times and the
- * card's revisions - and draws, judges and refuses nothing.
+ * exact keys in what the card's author wrote (`taskKeysIn`, past the regions
+ * the host draws on the card), the task record's times, the typed start
+ * moves on the task's timeline and the card's revisions - and draws, judges and refuses nothing.
  */
 
 /** The recorded status changes a card's author hears about. */
-export type NamedTaskChange = "started" | "paused" | "merged" | "done" | "dropped";
+export type NamedTaskChange =
+  | "started"
+  | "paused"
+  | "queued"
+  | "unqueued"
+  | "merged"
+  | "done"
+  | "dropped";
 
 export type NamedTaskFacts = {
   kind: "named-task-changed";
@@ -26,6 +35,8 @@ export type NamedTaskFacts = {
 const CHANGE_WORDS: Record<NamedTaskChange, string> = {
   started: "started",
   paused: "was paused: it went back to the backlog",
+  queued: "was queued: it starts by itself when it is ready",
+  unqueued: "was moved to the backlog: it waits for the captain's Start",
   merged: "merged",
   done: "closed as done",
   dropped: "was dropped",
@@ -36,22 +47,31 @@ export const NAMED_TASK_WORDS: KindWords<NamedTaskFacts> = {
     const when = (at: number) => formatServedLocalTime(at, options?.timeZone);
     const { key, title } = facts.task;
     // i18n-exempt: served only to the card author's model, which reads English
-    return `[fm-op] Your open card "${facts.card.title}" (${facts.card.id}) names ${key} "${title}". ${key} ${CHANGE_WORDS[facts.change]} at ${when(facts.at)}, after you last revised the card at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
+    return `[fm-op] Your open card "${facts.card.title}" (${facts.card.id}) names ${key} "${title}". At ${when(facts.at)}, ${key} ${CHANGE_WORDS[facts.change]}. You last revised the card before that, at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
   },
 };
 
+const MOVE_CHANGE: Record<StartMove["move"], NamedTaskChange> = {
+  entered: "paused",
+  left: "started",
+  queued: "queued",
+  unqueued: "unqueued",
+};
+
 /**
- * Each status change the record holds for a task, with its time: its start
- * (`startedAt`, which a later dispatch keeps), its newest move back to the
- * backlog while started (`backlogSince`), and its close by status and reason.
+ * Each status change the record holds for a task, with its time: its first
+ * start (`startedAt`, which a later dispatch keeps), each of its typed start
+ * moves (`moves`: a started task paused into the backlog or started out of
+ * it, a task queued to start by itself or moved to wait for a Start), and
+ * its close by status and reason.
  */
 export function recordedChanges(
-  record: Pick<TaskRecord, "status" | "closedReason" | "startedAt" | "closedAt" | "backlogSince">,
+  record: Pick<TaskRecord, "status" | "closedReason" | "startedAt" | "closedAt">,
+  moves: readonly StartMove[],
 ): { change: NamedTaskChange; at: number }[] {
   const changes: { change: NamedTaskChange; at: number }[] = [];
   if (record.startedAt != null) changes.push({ change: "started", at: record.startedAt });
-  // A close leaves `backlogSince` as it was, so a pause stays told after the task closes.
-  if (record.backlogSince != null) changes.push({ change: "paused", at: record.backlogSince });
+  for (const { move, at } of moves) changes.push({ change: MOVE_CHANGE[move], at });
   if (record.closedAt != null && (record.status === "done" || record.status === "dropped")) {
     const change =
       record.status === "dropped"
@@ -68,11 +88,16 @@ export function recordedChanges(
 export type CardAuthorLane = { lane: "crewmate"; taskId: string } | { lane: "firstmate" };
 
 export type NamedTaskWakesHost = {
-  /** Every open card, at the version its author last wrote. */
+  /** Every open card, as the host holds it. */
   openCards(): Iterable<Card>;
+  /** The card's body as its author wrote it, without the regions the host draws on it. */
+  writtenBody(card: Card): string;
   /** When the card's author last wrote a version of it that changed what it shows. */
   revisedAt(card: Card): number;
+  tasksById(ids: readonly string[]): TaskRecord[];
   tasksByKey(keys: readonly string[]): TaskRecord[];
+  /** The task's typed start moves after `after`, oldest first (`TaskEventStore.startMoves`). */
+  startMoves(taskId: string, after: number): StartMove[];
   /** Whether the wake named `once` about `ref` already went out (`InboxStore.woken`). */
   woken(ref: string, once: string): boolean;
   /** Queue the wake on the author's lane; it records `once` with the row. */
@@ -91,31 +116,39 @@ function authorLane(card: Card): CardAuthorLane | undefined {
 }
 
 export class NamedTaskWakes {
+  /** The keys each card version names; a revision or a host redraw is a new card object. */
+  private readonly keys = new WeakMap<Card, string[]>();
+
   constructor(private readonly host: NamedTaskWakesHost) {}
 
   /**
-   * One look: every open decision card whose text names a task by its exact
-   * recorded key, limited to cards naming one of `changed` when given. A
+   * One look: every open decision card whose author's text names a task by
+   * its exact recorded key, limited to the tasks in `changed` when given. A
    * crewmate's own task is left out of its card, since that card is about
    * the work it is doing.
    */
   look(changed?: readonly string[]): void {
+    const changedKeys = changed
+      ? new Set(this.host.tasksById(changed).map((record) => record.key))
+      : undefined;
+    if (changedKeys?.size === 0) return;
     for (const card of this.host.openCards()) {
       if (cardPresentation(card) !== "decision") continue;
       const to = authorLane(card);
       if (!to) continue;
-      const keys = taskKeysIn(`${card.title}\n${card.body}`);
+      const keys = this.keysOf(card).filter((key) => !changedKeys || changedKeys.has(key));
       if (keys.length === 0) continue;
       const named = this.host
         .tasksByKey(keys)
-        .filter((record) => keys.includes(record.key) && record.id !== card.taskId)
-        .filter((record) => !changed || changed.includes(record.id));
-      if (named.length === 0) continue;
+        .filter((record) => keys.includes(record.key) && record.id !== card.taskId);
       let revisedAt: number | undefined;
       for (const record of named) {
-        // A crewmate's row is about its own task; the first mate's about the task that changed.
-        const ref = to.lane === "crewmate" ? to.taskId : record.id;
-        for (const { change, at } of recordedChanges(record)) {
+        // A crewmate's row is about its own task. The first mate's is about
+        // the card: the named task's close purges every once-name under its
+        // own id (`InboxStore.purgeTask`), which would tell its changes again.
+        const ref = to.lane === "crewmate" ? to.taskId : card.id;
+        const moves = this.host.startMoves(record.id, card.createdAt);
+        for (const { change, at } of recordedChanges(record, moves)) {
           if (at <= card.createdAt) continue;
           const once = namedTaskOnce(card.id, record.id, change, at);
           if (this.host.woken(ref, once)) continue;
@@ -138,5 +171,14 @@ export class NamedTaskWakes {
         }
       }
     }
+  }
+
+  private keysOf(card: Card): string[] {
+    let keys = this.keys.get(card);
+    if (!keys) {
+      keys = taskKeysIn(`${card.title}\n${this.host.writtenBody(card)}`);
+      this.keys.set(card, keys);
+    }
+    return keys;
   }
 }
