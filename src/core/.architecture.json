@@ -2070,7 +2070,7 @@
     {
       "from": "pi",
       "to": "claude",
-      "why": "reads Claude Code's Amazon Bedrock setup"
+      "why": "reads Claude Code's Amazon Bedrock setup, and fingerprints a served prompt's conversation with the seat's prefix digest"
     },
     {
       "from": "pi",
