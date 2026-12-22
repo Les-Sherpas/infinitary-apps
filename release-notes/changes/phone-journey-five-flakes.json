@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "phone-journey-five-flakes",
-      "reason": "Internal: five iPhone and iPad journeys wait for what the app is really doing before acting. The secret bring waits for its card's choices to take a press, the diagram's second double-tap waits for the zoom to finish, Quick Look's Share is tapped where its steady frame read, the Tailscale switch is held past the system's touch decision, and Share's dismissing tap on the iPad stays inside Share's own sheet; nothing a person sees changes."
+      "reason": "Internal: five iPhone and iPad journeys wait for what the app is really doing before they act, so a slow moment no longer fails them; nothing a person sees changes."
     }
   ]
 }
