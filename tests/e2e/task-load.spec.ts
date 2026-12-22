@@ -10,12 +10,12 @@ import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, pressRow, recordCard, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
+  homeSchedulerOn,
   LOAD_RUN_DEMAND,
   LOAD_RUN_MARKER,
   LOAD_RUN_READY,
   LOAD_RUN_RELEASE,
   loadRun,
-  homeSchedulerOn,
 } from "./scenarios/loadRun";
 
 /**

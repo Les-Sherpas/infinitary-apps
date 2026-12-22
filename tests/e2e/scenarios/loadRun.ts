@@ -1,5 +1,5 @@
-import { LOAD_COMMAND } from "../../../src/shared/load";
 import type { Page } from "@playwright/test";
+import { LOAD_COMMAND } from "../../../src/shared/load";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 

@@ -16415,6 +16415,10 @@
                       "type": "string",
                       "const": "off"
                     },
+                    "holds": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -192446,6 +192450,10 @@
                       "type": "string",
                       "const": "off"
                     },
+                    "holds": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -214856,6 +214864,10 @@
             "scheduler": {
               "type": "string",
               "const": "off"
+            },
+            "holds": {
+              "type": "boolean",
+              "const": true
             },
             "ended": {
               "type": "array",
