@@ -559,10 +559,9 @@ async function runBoxedPair(
   await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
   try {
     const upstream = `http://127.0.0.1:${(api.address() as AddressInfo).port}`;
-    // The boxed client every seat's named client runs; each seat's own gate is written per seat below.
-    const launcher = writeMockClaudeClient(home, {
-      turns: { credential: "subscription", maxRetries: 0 },
-    });
+    // The boxed client every seat's named client runs. The factory below points it at each seat's
+    // own gate before that seat starts, so no turn reaches this address directly.
+    const launcher = writeMockClaudeClient(home, { turns: { baseUrl: upstream } });
     const sessions = join(root, "client-sessions.log");
     const named = writeNamedClient(
       join(root, "claude", "versions", NAMED_VERSION),
