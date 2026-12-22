@@ -181,7 +181,7 @@ const SSH_REACH_RULE =
  */
 const OPEN_CARDS_NOTE =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "When the captain asks to bring up, show or revisit a card, or to put one aside, it is app_change show-card or card-aside with card_id from open_cards. A card not listed, closed ones too, is found with open_work search, a few distinctive words or word stems from their ask; show-card brings a closed one back read-only. Bring up the card the captain means; when two or more fit, ask which, naming the two or three closest titles.";
+  "When the captain asks to bring up, show or revisit a card, or to put one aside, it is app_change show-card or card-aside with value.cardId set to a card_id from open_cards. A card not listed, closed ones too, is found with open_work search, a few distinctive words or word stems from their ask; show-card brings a closed one back read-only. Bring up the card the captain means; when two or more fit, ask which, naming the two or three closest titles.";
 
 /**
  * Served beside `COMPUTERS_RULE` only while every computer that runs work
