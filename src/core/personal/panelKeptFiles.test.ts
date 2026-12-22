@@ -22,7 +22,7 @@ import { PanelKeptFiles } from "./panelKeptFiles";
 /**
  * Outside issue #623's plan, part 2: a panel's `server.ts` keeps a file with
  * `context.files.keep(path, { name })` for its pages to show in the app's
- * viewer. The host refuses a link, a folder, the app's own sign-ins or keys,
+ * viewer. The host refuses a link, a folder, a place closed to the files command,
  * a file over 1 GB and a kind the viewer does not show, judged by the file's
  * own bytes; it copies the file into that panel's kept files, named by its
  * sha256; and the copies go when the panel is removed and with the purge.
