@@ -7,7 +7,7 @@ source:
   "#2-your-first-mate-takes-it":
     "d40fcd89239331ef"
   "#3-a-crewmate-does-the-work":
-    "974293cbde085de0"
+    "4659684f3091eabb"
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
@@ -49,6 +49,7 @@ Jede Bitte bekommt ein Protokoll unter „Aufgaben“, rechts im Fenster.
 Das Crewmitglied arbeitet in einer eigenen Arbeitskopie deines Projekts, deine eigenen Dateien bleiben also, wie sie sind.
 Während es arbeitet, umkreist es deinen ersten Offizier in der Mitte des Fensters.
 Bei mehr als 48 Crewmitgliedern entfalten sich ihre zwei Umlaufbahnen zu einer langsam kreisenden Galaxie.
+Bei mehr als 96 wird die Galaxie zu einem langsam kreisenden Netz aus Lichtpunkten, in dem jedes Crewmitglied mit seinen nächsten Nachbarn aus demselben Projekt verbunden ist.
 Kurze Zeilen darüber, was es gerade tut, erscheinen links unter „Aktivität“.
 
 Du musst nicht zusehen.
