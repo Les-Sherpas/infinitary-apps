@@ -102,7 +102,7 @@ export const FRAME_PRIVATE_SCRIPT = `
     document.documentElement.toggleAttribute("data-inf-private-shown", privacy.showing || privacy.elsewhere);
   }
   // A figure's text draws its fill whatever a highlight's color says, so the bar alone leaves its words readable: a
-  // figure's text line holding a hidden detail draws no words at all while its bar covers the detail.
+  // figure's text element (a <text> or its <tspan>) holding a hidden detail draws no words while its bar covers the detail.
   function privateMarkFigures(lines) {
     privacy.figures.forEach(function (line) { if (!lines.has(line)) line.removeAttribute("data-inf-private-figure"); });
     lines.forEach(function (line) { if (!line.hasAttribute("data-inf-private-figure")) line.setAttribute("data-inf-private-figure", ""); });
@@ -119,8 +119,8 @@ export const FRAME_PRIVATE_SCRIPT = `
       details.forEach(function (detail) {
         if (privacy.revealed.has(detail.text)) { showing = true; return; }
         bars.add(detail.range);
-        var line = node.parentElement instanceof SVGElement ? node.parentElement.closest("text") || node.parentElement : null;
-        if (line) lines.add(line);
+        var line = node.parentElement;
+        if (line instanceof SVGElement && line.closest("text")) lines.add(line);
       });
     });
     // Above Find's own highlights, whose current match would otherwise draw the words in its color.
@@ -291,6 +291,6 @@ export const FRAME_PRIVATE_SCRIPT = `
     if (target && target.nodeType === 1 && target.matches(PRIVATE_FIELDS)) privateMarkField(target);
   }, true);
   var privateStyle = document.createElement("style");
-  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure],[data-inf-private-figure] *{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
+  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure]{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
   document.head.appendChild(privateStyle);
 `;
