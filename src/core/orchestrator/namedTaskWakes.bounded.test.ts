@@ -2,7 +2,8 @@
  * Formal verification (bounded check, INF-16227 part card-facts-wake).
  * Rule: "While a decision card is open, each status change (started, paused,
  * queued, unqueued, merged, done, dropped) of a task the card names by its exact key, recorded
- * after the card's latest revision, wakes the card's author exactly once; a
+ * after the card's latest revision, wakes the card's author exactly once, in
+ * the order the changes happened; a
  * change before that revision, or a look after the card closed, wakes nothing,
  * whatever the order of changes, revisions, replies and closes."
  * A start out of the backlog is a start; a move of a task not yet started
@@ -18,7 +19,8 @@
  * close purging the task's inbox rows in its transaction as the real close
  * does. The expected wakes come from the rule alone: each change is owed
  * once, at the first look that finds the card open and the change newer than
- * the oracle's own record of the card's last revision.
+ * the oracle's own record of the card's last revision, and the changes one
+ * look tells are told oldest first.
  */
 import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
