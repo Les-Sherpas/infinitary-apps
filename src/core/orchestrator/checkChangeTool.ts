@@ -1,6 +1,7 @@
 import { repairTrialOf } from "@shared/batches";
 import type { CheckChangeInput, MergeRepairDeclaration } from "@shared/checkRepair";
 import { checksThatRan } from "@shared/checkSnapshot";
+import { said } from "@shared/i18n/said";
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
@@ -653,8 +654,7 @@ export class CheckChangeTool {
       if (refused) return `Batch declaration refused: ${refused}`;
       this.options.tasks.note(
         record.id,
-        // i18n-exempt: internal task timeline note for crewmate tool action
-        `Withdrew this task's fix declaration from the held batch: ${batch.evidence.trim()}`,
+        said("recordNoteMergeBatchFixWithdrawn", { evidence: batch.evidence.trim() }),
         { news: true },
       );
       return BATCH_DECLARATION_WORDS.fixWithdrawn;
@@ -709,7 +709,7 @@ export class CheckChangeTool {
       if (refused) return `Batch declaration refused: ${refused}`;
       this.options.tasks.note(
         record.id,
-        `Declared this task's change the fix of the held batch: ${batch.evidence.trim()}`,
+        said("recordNoteMergeBatchFixDeclared", { evidence: batch.evidence.trim() }),
         { news: true },
       );
       const waits = batches.record(repoId);
@@ -738,12 +738,12 @@ export class CheckChangeTool {
       at,
     );
     if (refused) return `Batch declaration refused: ${refused}`;
-    const sent = changes.length === 1 ? "one change" : `${changes.length} changes`;
+    const evidence = batch.evidence.trim();
     this.options.tasks.note(
       record.id,
       batch.fix === true
-        ? `Sent ${sent} back from the held batch and declared this task's change its fix: ${batch.evidence.trim()}`
-        : `Sent ${sent} back from the held batch: ${batch.evidence.trim()}`,
+        ? said("recordNoteMergeBatchSentBackFix", { count: changes.length, evidence })
+        : said("recordNoteMergeBatchSentBack", { count: changes.length, evidence }),
       { news: true },
     );
     return batch.fix === true

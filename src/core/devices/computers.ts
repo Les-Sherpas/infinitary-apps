@@ -861,24 +861,19 @@ export class Computers {
    * up there once it is back and learns it was removed.
    */
   private async removeNow(device: DeviceView): Promise<DeviceView> {
-    const { label } = devicePlace([device], device.id);
     const runs = this.moveProjectsHome(device.id);
     // Held while it runs, so a contact meanwhile starts no second removal.
     this.removing.set(device.id, { stage: "cleaning-up", runs });
     this.changed();
     try {
-      return await this.removeNowHeld(device, label, runs);
+      return await this.removeNowHeld(device, runs);
     } finally {
       this.removing.delete(device.id);
       this.changed();
     }
   }
 
-  private async removeNowHeld(
-    device: DeviceView,
-    label: string,
-    runs: string[],
-  ): Promise<DeviceView> {
+  private async removeNowHeld(device: DeviceView, runs: string[]): Promise<DeviceView> {
     await this.options.stopTasks(device.id);
     for (const record of this.options.tasks.list()) {
       if (record.deviceId !== device.id || record.workspaceState !== "present") continue;
@@ -886,7 +881,7 @@ export class Computers {
       this.options.tasks.placement.markWorkspaceRemoved(record.id);
       this.options.tasks.note(
         record.id,
-        `working copy left on ${label} - it was removed while out of reach, so any unmerged work stays there`,
+        said("recordNoteHostCopyLeftOn", { computer: deviceLabelSaid(device) }),
         { news: true, data: { device: device.id } },
       );
     }

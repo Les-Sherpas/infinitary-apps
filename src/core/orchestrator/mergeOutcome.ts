@@ -16,6 +16,12 @@ import type { MergeIssuer } from "./mergeIssuerWords";
 export type PrOutcome = {
   ok: boolean;
   text: string;
+  /**
+   * `text` as a fact, when the outcome's own words are the app's: a merged
+   * close saves it, so the record words its line in the reader's language
+   * while `text` stays its English (docs/i18n.md, "Saved facts").
+   */
+  textSaid?: Said;
   problem?: string;
   plain?: string;
   /** The merge was refused because current readiness was not established (no sign-in or forge failure). */

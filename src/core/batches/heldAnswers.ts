@@ -78,7 +78,7 @@ export interface HeldAnswersOwner {
   ) => Promise<BatchRecord>;
   clashesEnded: (repoId: string) => void;
   note: (fact: Said) => void;
-  taskNote: (taskId: string, text: string) => void;
+  taskNote: (taskId: string, line: string | Said) => void;
   sentBack: (change: BatchMember, sent: BatchSendBack, earlier: BatchSendBack[]) => void;
   settle: (taskIds: string[]) => void;
   repairRefused?: (refused: {

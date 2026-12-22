@@ -1,3 +1,4 @@
+import { said } from "@shared/i18n/said";
 import { TASK_BROWSER_PAGES_MAX } from "@shared/taskBrowser";
 import type { HostBrowserPage, HostFileChooser, HostPageEvents, HostPopup } from "../host";
 import {
@@ -43,10 +44,7 @@ export class PageEvents {
     const choose = this.core.options.host.chooseFiles;
     if (!choose) {
       entry.chooser = chooser;
-      this.core.options.note?.(
-        taskId,
-        "its page asked for a file, which you cannot attach to a browser on another computer; return control and its crewmate can attach one from its working copy",
-      );
+      this.core.options.note?.(taskId, said("recordNoteHostBrowserFileAskedElsewhere"));
       return;
     }
     const paths = await choose({ multiple: chooser.multiple }).catch(() => []);
@@ -117,7 +115,7 @@ export class PageEvents {
         if (entry === browser.pages[0]) {
           this.core.stop(taskId, "gone");
           this.core.stopped.set(taskId, `stopped working (${reason})`);
-          this.core.options.note?.(taskId, "its browser stopped working and was closed");
+          this.core.options.note?.(taskId, said("recordNoteHostBrowserGone"));
           return;
         }
         this.leave(taskId, browser, entry, "stopped working and was closed");

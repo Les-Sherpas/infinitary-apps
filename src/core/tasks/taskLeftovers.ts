@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
+import { type Said, said } from "@shared/i18n/said";
 import { lstat, mkdir, readdir, rename, rm } from "../plainFs";
 import {
   OLDER_TEMP_MARKER_NAME,
@@ -122,14 +123,16 @@ export async function sizeOf(path: string): Promise<number> {
   return total;
 }
 
-/** "leftover files removed: the evidence folder and 2 other things its crewmate left, 1.4 GB" */
-export function removedWords(names: readonly string[], bytes: number): string {
+/**
+ * "leftover files removed: the evidence folder and 2 other things its
+ * crewmate left, 1.4 GB", as a fact the record words in the reader's language.
+ */
+export function removedSaid(names: readonly string[], bytes: number): Said {
   const others = names.filter((name) => name !== "evidence").length;
-  const things = `${others} ${others === 1 ? "thing" : "things"} its crewmate left`;
-  const what = !names.includes("evidence")
-    ? things
-    : others > 0
-      ? `the evidence folder and ${others} other ${others === 1 ? "thing" : "things"} its crewmate left`
-      : "the evidence folder";
-  return `leftover files removed: ${what}, ${fileSizeWords(bytes)}`;
+  const size = fileSizeWords(bytes);
+  if (!names.includes("evidence"))
+    return said("recordNoteTaskLeftoversRemoved", { count: others, size });
+  return others > 0
+    ? said("recordNoteTaskLeftoversRemovedEvidenceAnd", { count: others, size })
+    : said("recordNoteTaskLeftoversRemovedEvidence", { size });
 }
