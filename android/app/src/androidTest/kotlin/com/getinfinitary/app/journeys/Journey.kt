@@ -187,6 +187,7 @@ abstract class Journey {
         if (waitFor(By.res("phone-sidebar"), 1_500) != null) {
             if (name != "home") tap(By.res("sidebar-tab-$name"))
         } else {
+            chromeBack()
             tap(By.res("tab-$name"))
         }
         CardNodes.awaitSettled()
@@ -312,12 +313,23 @@ abstract class Journey {
     protected fun tap(selector: BySelector, timeout: Long = WAIT_MS): UiObject2 = tapRedrawn(selector, timeout)
 
     /**
+     * Brings back the top bar and the bottom row where reading a card's words stepped them aside, as a person does with a
+     * tap on the card's bar, which shows the card's count while they are aside (docs/android.md, "Home").
+     */
+    protected fun chromeBack() {
+        val count = device.findObject(By.res("card-head-count")) ?: return
+        count.click()
+        if (waitFor(By.res("settings-button"), 5_000) == null) fail("A tap on the card's bar left the top bar aside\n${dump()}")
+    }
+
+    /**
      * Opens Home's message box with a tap where it rests, as a person does, which raises the keyboard. Beside a card on a
      * compact phone the box at rest draws no last turn, which shows above it only while the box is focused (docs/android.md,
      * "The message box and the Conversation"); words put in through the field's set-text action, a relaunch, a change of
      * appearance, a tab and a card reply's send all leave the box unfocused.
      */
     protected fun focusMessageBox() {
+        chromeBack()
         // The box narrows as a card arriving beside it brings the pager's pill, so the tap waits for two readings of its
         // place to agree; a tap aimed at the wider box landed on the pill.
         var last: Rect? = null
