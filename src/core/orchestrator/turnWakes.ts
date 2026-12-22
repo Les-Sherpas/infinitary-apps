@@ -395,7 +395,8 @@ export const TURN_WORDS: KindWords<TurnFacts> = {
     facts.stopped === "time-limit"
       ? timeLimitWords(facts.limit)
       : facts.stopped === "provider"
-        ? `Your last turn, one you began by yourself (such as after a background command ended), failed at its provider; this turn is the app's retry. ${RESUME_CHECK}`
+        ? // i18n-exempt: served to the crewmate, never shown to a person
+          `Your last turn, one you began by yourself (such as after a background command ended), failed at its provider; this turn is the app's retry. ${RESUME_CHECK}`
         : `${facts.stopped === "cost-limit" ? "Your last turn stopped at a safe point when this task passed its cost limit, and the captain let it go on." : facts.stopped === "update" ? updateResumedWords(facts.computer) : "Your last turn stopped part way when the app closed - a quit or an update; it is open again."} ${RESUME_CHECK}`,
 };
 
