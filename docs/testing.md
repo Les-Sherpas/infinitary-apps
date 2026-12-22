@@ -82,6 +82,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   So are the link writes split out of `TaskGraph`, `src/core/tasks/taskLinkWrites.ts`, which only `taskGraph.ts` imports, to the tests an edit to that code selected while it lived in `taskGraph.ts`.
   So are the claims split out of `LoadLine`, `src/core/placed/loadClaims.ts`, which only `loadLine.ts` imports, to the tests an edit to that code selected while it lived in `loadLine.ts`.
   So are the moves and artifact writes split out of `PlacedCopies`, `src/core/placed/placedMoves.ts` and `src/core/placed/placedArtifactWrites.ts`, which only `placedCopies.ts` imports, to the tests an edit to that code selected while it lived in `placedCopies.ts`.
+  So are the sent writes split out of `GithubGatewayService`, `src/core/orchestrator/sentWrites.ts`, which only `githubGateway.ts` imports, to the tests an edit to that code selected while it lived in `githubGateway.ts`.
   The placed-session owner `crewSessionPlacement.ts` keeps the unit readers and host-card journey fallbacks of `crewSupervisor.ts` when the owner changes by itself.
   The rows for owners split out of a file live in `scripts/unit-reach-split-links.ts`, which only `scripts/unit-reach-links.ts` imports and which is linked to the tests an edit to those rows selected while they lived there.
   The Integrations settings owners `IntegrationActions.tsx`, `IntegrationInbox.tsx`, `IntegrationKeys.tsx` and `IntegrationSignInAsides.tsx` select the tests that reach them through `IntegrationsTab.tsx`.
