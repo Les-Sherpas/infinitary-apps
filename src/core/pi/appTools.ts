@@ -295,13 +295,39 @@ async function stateOf(
     .catch(() => null);
 }
 
+/**
+ * How to read on from the index, in the reader's flags: a first mate served
+ * commands passes `--area`, where the tool takes `area`.
+ */
+function actionIndexNext(): string {
+  const flag = (name: string) => (seatTool("app_state") === "app_state" ? name : `--${name}`);
+  return `${flag("area")} <area> answers an area's actions in full, ${flag("action")} <name> one action; ${flag("area")} reads lists the reads.`;
+}
+
+/**
+ * A bare app_state read: the areas and their action names, never a value or
+ * schema. The full list ran to about 400,000 characters, more than a first
+ * mate conversation holds, and folded one mid-call.
+ */
+function actionIndex(): { areas: { area: string; actions: ActionName[] }[]; next: string } {
+  const areas = new Map<string, ActionName[]>();
+  for (const name of ACTION_NAMES) {
+    const area = ACTIONS[name].area;
+    areas.set(area, [...(areas.get(area) ?? []), name]);
+  }
+  return {
+    areas: [...areas].map(([area, actions]) => ({ area, actions })),
+    next: actionIndexNext(),
+  };
+}
+
 export function createAppTools(delegate: AppToolsDelegate) {
   return [
     boundTool({
       name: "app_state",
       label: "App actions",
       description:
-        "App actions: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, a runbook's crew part among them, which your runbook text leaves out.",
+        "App actions. Bare: each area's action names; area or action answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, a runbook's crew part among them, which your runbook text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -315,6 +341,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             "reads",
           ]),
         ),
+        action: Type.Optional(Type.String({ minLength: 1 })),
         read: Type.Optional(Type.String()),
         args: Type.Optional(Type.Unsafe<Record<string, unknown>>({ type: "object" })),
         computer: Type.Optional(
@@ -336,6 +363,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
           };
         }
         if (params.area === "reads") return { text: seatWords(appReadList()) };
+        const named = params.action as string | undefined;
+        if (named !== undefined && !ACTION_NAMES.includes(named as ActionName))
+          return { text: `No such app action "${named}". ${actionIndexNext()}` };
+        if (params.area === undefined && named === undefined)
+          return { text: JSON.stringify(actionIndex()) };
         try {
           const namedWindow =
             params.computer !== undefined
@@ -343,7 +375,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
               : undefined;
           const windowReads = namedWindow ? new Map<string, Promise<unknown>>() : undefined;
           const lines = await Promise.all(
-            ACTION_NAMES.filter((name) => !params.area || ACTIONS[name].area === params.area).map(
+            ACTION_NAMES.filter(
+              (name) =>
+                (!params.area || ACTIONS[name].area === params.area) &&
+                (named === undefined || name === named),
+            ).map(
               async (name) => {
                 const line = ACTIONS[name];
                 return {

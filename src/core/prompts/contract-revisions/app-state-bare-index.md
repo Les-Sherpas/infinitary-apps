@@ -1,0 +1,11 @@
+# A bare app_state read answers an index
+
+A nightly session audit found a first mate on a voice call read `app_state` with no area to answer whether it could change the main screen's layout.
+The read answered every action with its value schema and current value, about 400,000 characters, and the conversation folded before the spoken answer, 28 seconds after the question.
+The captain chose to build the audit's proposal: a bare read answers a short index, and an area or a named action answers in full as before.
+
+What the first mate is now told, in its one home, the `app_state` description: a bare read answers each area's action names, and `area` or `action` answers them in full with schemas, current values and who may act.
+`app_state` takes a new top-level parameter, `action`, which answers that one action's full line; an unknown name is refused with the index's own pointer.
+The index itself ends with how to read on, in the reader's own flags (`area <area>`, `action <name>`, `area reads`).
+
+The description grows by about 20 tokens and the new parameter by about 10 (`tests/firstmate-fixed-context.test.ts`).
