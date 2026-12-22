@@ -19,9 +19,9 @@ export function gateOwnerWords(
   record: Pick<TaskRecord, "gate" | "status" | "delivery">,
   reading = taskHolds(record, "close"),
 ): { owner: "captain" | "other"; text: string } | undefined {
-  // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   const { gate, captainWait, holds, decision, allowance } = reading;
   const owner = holds[0]?.endedBy === "captain" ? "captain" : "other";
+  // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   if (captainWait)
     return {
       owner,

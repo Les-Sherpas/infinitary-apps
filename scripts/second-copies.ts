@@ -49,7 +49,8 @@ import { baseRef } from "./check-changed.ts";
 /** The seven reasons a difference between the home and another computer may stand (docs/principles.md). */
 export const REASONS = ["owns", "one record", "link", "older", "nobody there", "platform", "captain"] as const;
 const HOLD_REASONS = ["hold storage", "hold writer", "hold wording"] as const;
-export type Reason = (typeof REASONS)[number] | (typeof HOLD_REASONS)[number];
+export type Reason = (typeof REASONS)[number];
+export type CopyReason = Reason | (typeof HOLD_REASONS)[number];
 
 /** The parts of INF-8661's plan that merge what is written twice, by the ids its card gave them. */
 export const PARTS = [
@@ -76,7 +77,7 @@ export const PARTS = [
 ] as const;
 export type Part = (typeof PARTS)[number];
 
-export type Owner = { merges: Part } | { stands: Reason; why: string };
+export type Owner = { merges: Part } | { stands: CopyReason; why: string };
 export type Slice = Owner & { count: number };
 /** A side of a pair: a file, and the declaration there that carries the copy, or its exact text where none does. */
 export type Side = { path: string; name: string };

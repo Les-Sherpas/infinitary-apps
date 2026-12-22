@@ -859,7 +859,10 @@ A hold that rests on a fact the app holds, on the captain's own consent or on a 
 Which level a hold takes is a judgment by the four questions above, made by its author and its reviewer, never a lint.
 `scripts/holds.ts` in `pnpm check` only keeps the list, the sites that cite it and this table in step: a kind with no site, a hold sentence written outside the registry, or a row here that differs from the entry fails the check.
 
-The actions and owners list the possible cases, not permission to bypass them. `taskHolds` in `src/core/tasks/taskHolds.ts` selects the actual wait for a task and action. An outside event includes a timer, a reset and a change at the host. The last column names exceptions, not the normal owner.
+The actions and owners list the possible cases, not permission to bypass them.
+`taskHolds` in `src/core/tasks/taskHolds.ts` selects the actual wait for a task and action.
+An outside event includes a timer, a reset and a change at the host.
+The last column names exceptions, not the normal owner.
 
 | Kind | Level | Rests on | Applies when | Ended by | What it holds | What passes it |
 |---|---|---|---|---|---|---|

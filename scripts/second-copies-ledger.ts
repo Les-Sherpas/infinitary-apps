@@ -6,10 +6,10 @@
  * change; one that `stands` names one of the seven listed reasons and why.
  * Data only, with type-only imports, so the check can load the base's copy.
  */
-import type { Ledger, Owner, Reason, Slice } from "./second-copies.ts";
+import type { CopyReason, Ledger, Owner, Slice } from "./second-copies.ts";
 
 const merges = (part: Extract<Owner, { merges: unknown }>["merges"], count: number): Slice => ({ merges: part, count });
-const stands = (reason: Reason, why: string, count: number): Slice => ({ stands: reason, why, count });
+const stands = (reason: CopyReason, why: string, count: number): Slice => ({ stands: reason, why, count });
 
 const OWN_SESSION = "a model session runs on the computer whose sign-in it uses; another computer's runs through PlacedSessions.factories";
 const BRANCH_HOME = "merges and publication happen only at the home, so a branch on another computer is brought home first";
