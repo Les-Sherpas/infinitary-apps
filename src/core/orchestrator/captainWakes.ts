@@ -905,7 +905,9 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
   // question (INF-8644), so a retry that sent it there ended the message in
   // its notice (#505).
   const typedToFirstmate = facts.refusal === "crewmate-owns" && !facts.aboutCard;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const owner = facts.ownedBy ? `the crewmate's card ${facts.ownedBy}` : "the crewmate's card";
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const refused = facts.refusal
     ? facts.refusal === "crewmate-owns"
       ? typedToFirstmate
