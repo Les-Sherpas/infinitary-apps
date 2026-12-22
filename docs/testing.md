@@ -200,6 +200,12 @@ The seed's default export takes the folder and the test's `input`, so the words 
 `subscribed(home)` is the same home with a subscription connected, so the first-run welcome gives way to the main message box.
 A card that shows pictures its crewmate wrote is stored through `storeCardWithPictures` (`tests/helpers/browserCardPictures.ts`): the seed writes real files into a working copy and the core verifies them and keeps its own copies, as it does for a crewmate's card.
 
+The browser gate also draws each seeded home's first answer at `SMALLEST_WINDOW` in `en-XA`, `ar-XB` and Polish (`tests/browser/languageFirstScreen.ts`).
+The file's `afterAll` uses a separate frame and bridge so the sweep does not change the story's language, viewport, answers or timing.
+`language-window.test.tsx` walks the Settings manifest with Secrets offered, `language-record.test.ts` walks the record's five views, and `language-panels.test.tsx` mounts the Automation and Knowledge panels the shell's scheme would leave empty.
+The sweep checks visible words and placeholders for the long pseudo-language's brackets, except author and person text, and checks overflow in all three languages.
+`docs/i18n.md`, "The checks", describes the ledger for existing findings.
+
 The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.
 Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), and boxes compared with each other (`layout.ts`).
