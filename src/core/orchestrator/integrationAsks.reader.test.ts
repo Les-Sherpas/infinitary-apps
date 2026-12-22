@@ -24,7 +24,6 @@ import {
   type IntegrationAsk,
   type WebReadAsk,
   WRITE_ASK_CAP,
-  type WriteAsk,
 } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -686,7 +685,7 @@ describe("a reader's waiting pages once its work is done", () => {
     why: "The reporter says sync stops after sleep.",
     at: 1,
   };
-  const reader = async (asks: readonly WriteAsk[]) => {
+  const reader = async (asks: readonly (ForgeWriteAsk | WebReadAsk | BuildRowAsk)[]) => {
     const sent = vi.fn(
       async (_taskId: string, taken: IntegrationAskTaken): Promise<WriteAskSent> =>
         "ask" in taken
