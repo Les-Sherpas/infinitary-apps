@@ -596,6 +596,7 @@ export function recordValidation(
           );
         const scenario = state.scenarios.find((item) => item.id === permission.request.scenario);
         if (carried && (!scenario || !sameScenario(permission.scenario, scenario)))
+          // i18n-exempt: served only to the crewmate as its report tool's refusal
           fail("The scenario changed; ask again.");
         if (
           (named !== undefined || !permission.request.preChange) &&
@@ -997,6 +998,11 @@ function holdsOpen(review: ValidationReview | undefined, finding: string): boole
 }
 
 type EffectRequest = Extract<ValidationRequest, { kind: "effect" }>;
+// The guard names forgeWrite as present so that, where it answers false, an
+// effect request stays an effect request instead of narrowing to never.
+type CarriedWriteRequest = EffectRequest & {
+  forgeWrite: NonNullable<EffectRequest["forgeWrite"]>;
+};
 
 /**
  * INF-16179: a validation write, bound to the exact call the forge gateway
@@ -1009,7 +1015,7 @@ type EffectRequest = Extract<ValidationRequest, { kind: "effect" }>;
  * On INF-16040 a commit and then another check's rewording each voided the
  * same two environment writes, and the captain approved them four times.
  */
-export function carriedWrite(request: ValidationRequest): request is EffectRequest {
+export function carriedWrite(request: ValidationRequest): request is CarriedWriteRequest {
   return (
     request.kind === "effect" &&
     request.forgeWrite !== undefined &&
