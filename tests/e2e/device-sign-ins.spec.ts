@@ -48,7 +48,7 @@ import {
   saveCustomApi,
 } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { showComputerAccounts } from "./deviceFixtures";
+import { showComputerAccounts, showHomeAccounts } from "./deviceFixtures";
 import { type GitHubStub, STUB_USER_CODE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
@@ -1375,6 +1375,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     await expect(followed.block).toContainText(
       m.accountsCustomApiHomeChanged({ home: HERE.this, who: PLACE.who }),
     );
+    await showComputerAccounts(page, deviceId);
     await followed.approveAgain.click();
     await expect(f.form).toBeVisible();
     await f.key.fill(thereKey);
@@ -1393,6 +1394,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
       .toContain("current:X-Org-Id");
 
     // Disconnected here: paused there, never deleted.
+    await showHomeAccounts(page);
     await here.block.getByRole("button", { name: "Disconnect", exact: true }).click();
     await here.block.getByRole("button", { name: "Stop work and disconnect", exact: true }).click();
     await expect
@@ -1480,12 +1482,14 @@ test("a custom API used on a computer, and approved again there, checks there on
     // Each model that took this Mac's check says so in its folded detail.
     const marks = followed.block.locator("[data-custom-checked-on-home]");
     await expect(marks).toHaveCount(2);
+    await showComputerAccounts(page, deviceId);
     await marks.first().locator("summary").click();
     await expect(marks.first()).toContainText(
       m.accountsCustomApiCheckedOnHome({ home: HERE.this }),
     );
 
     // A new header here holds it there; Approve again takes this Mac's checks as Use did.
+    await showHomeAccounts(page);
     await here.edit.click();
     await expect(customApiEditDialog(page, "Studio models")).toBeVisible();
     await addCustomHeader(page, "X-Org-Id", "synthetic-org");
@@ -1511,6 +1515,7 @@ test("a custom API used on a computer, and approved again there, checks there on
       m.accountsCustomApiHomeChanged({ home: HERE.this, who: PLACE.who }),
     );
     const fromApproval = api.requests.length;
+    await showComputerAccounts(page, deviceId);
     await followed.approveAgain.click();
     await expect(f.form).toBeVisible();
     await f.key.fill(thereKey);
@@ -1635,6 +1640,7 @@ test("a connection from the connection file here is used on a computer, and a ne
     await expect(first.block).toContainText(
       m.accountsCustomApiHomeChanged({ home: HERE.this, who: PLACE.who }),
     );
+    await showComputerAccounts(page, deviceId);
     await first.approveAgain.click();
     await expect(f.address).toHaveValue(moved.baseUrl);
     await approveHttp(moved.baseUrl);
