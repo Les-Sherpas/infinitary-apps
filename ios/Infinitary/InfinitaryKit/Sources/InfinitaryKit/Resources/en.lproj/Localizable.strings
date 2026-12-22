@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Captain: %1$@";
 "feedCaptainSet" = "Captain · %1$@";
 "feedCaptainSetInPanel" = "Captain, in the %1$@ panel · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Quick";
 "feedCareReviewed" = "Careful";
 "feedCareStandard" = "Default";
@@ -4781,6 +4782,8 @@
 "settingsAppearanceCardSizeDescription" = "Choose how cards open. You can still resize each card.";
 "settingsAppearanceCardUsual" = "Usual";
 "settingsAppearanceCardWide" = "Wide";
+"settingsAppearanceCardsList" = "Cards shown as a list";
+"settingsAppearanceCardsStack" = "Cards shown as a stack";
 "settingsAppearanceCrewGroupedByComputer" = "Crew animation grouped by computer";
 "settingsAppearanceCrewGroupedByProject" = "Crew animation grouped by project";
 "settingsAppearanceCrewGrouping" = "Group crew animation";

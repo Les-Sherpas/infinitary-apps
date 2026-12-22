@@ -2344,6 +2344,7 @@
     <string name="feedCaptainSaid">선장: %1$s</string>
     <string name="feedCaptainSet">선장 · %1$s</string>
     <string name="feedCaptainSetInPanel">선장, %1$s 패널에서 · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">빠르게</string>
     <string name="feedCareReviewed">신중하게</string>
     <string name="feedCareStandard">기본</string>
@@ -5411,6 +5412,8 @@
     <string name="settingsAppearanceCardSizeDescription">카드가 열릴 때의 크기를 골라요. 카드마다 크기를 따로 바꿀 수도 있어요.</string>
     <string name="settingsAppearanceCardUsual">보통</string>
     <string name="settingsAppearanceCardWide">넓게</string>
+    <string name="settingsAppearanceCardsList">카드를 목록으로 표시</string>
+    <string name="settingsAppearanceCardsStack">카드를 스택으로 표시</string>
     <string name="settingsAppearanceCrewGroupedByComputer">선원 애니메이션을 컴퓨터별로 묶었어요</string>
     <string name="settingsAppearanceCrewGroupedByProject">선원 애니메이션을 프로젝트별로 묶었어요</string>
     <string name="settingsAppearanceCrewGrouping">선원 애니메이션 묶기</string>

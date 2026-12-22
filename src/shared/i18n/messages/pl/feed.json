@@ -63,6 +63,7 @@
   "feedCaptainSaid": "Kapitan: {preview}",
   "feedCaptainSet": "Kapitan · {text}",
   "feedCaptainSetInPanel": "Kapitan, w panelu {panel} · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "Szybko",
   "feedCareReviewed": "Starannie",
   "feedCareStandard": "Standardowo",

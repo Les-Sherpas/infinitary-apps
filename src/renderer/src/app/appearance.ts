@@ -175,7 +175,20 @@ const NO_OWN_STYLES: SavedOwnStyle[] = [];
 /** No own color theme saved. */
 const NO_OWN_THEMES: SavedOwnTheme[] = [];
 
+/** A switch reveals the chosen view even over a notification's card or a conversation. */
+function switchCardView(s: ShellState, cardView: CardView): Partial<ShellState> {
+  if (s.conversation) forgetConversationVisit();
+  const listOpen = stackOf(s).length < LIST_LEAST;
+  return {
+    cardView,
+    listOpen,
+    conversation: null,
+    viewMove: moveTo(s, cardView === "list" && !listOpen ? "list" : "stack", "slide"),
+  };
+}
+
 export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
+  let lookLoaded = false;
   /** The choice whose write is running, so a refusal is told beside its own control. */
   let appearanceChoice: AppearanceChoice | null = null;
 
@@ -199,6 +212,13 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
           ? { appearanceError }
           : {}),
       };
+      if (!state.saving && state.value) {
+        // The first read restores the starting view without a slide. A local echo
+        // has no cardView difference, so it cannot close a later conversation.
+        if (lookLoaded && change.cardView)
+          Object.assign(change, switchCardView(s, change.cardView));
+        lookLoaded = true;
+      }
       if (Object.keys(change).length > 0) set(change);
       if (!state.saving && state.value) {
         const { washStrength } = get();
@@ -340,21 +360,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ crewGrouping });
       saveAppearance("crewGrouping", { crewGrouping });
     },
-    // A switch to the list shows it, whatever was open in front of it,
-    // the conversation included, sliding by the views' row order.
     setCardView: (cardView) => {
-      if (get().conversation) forgetConversationVisit();
-      // A lone entry stays open in front of the list (`LIST_LEAST`).
-      set((s) => ({
-        cardView,
-        listOpen: stackOf(s).length < LIST_LEAST,
-        conversation: null,
-        viewMove: moveTo(
-          s,
-          cardView === "list" && stackOf(s).length >= LIST_LEAST ? "list" : "stack",
-          "slide",
-        ),
-      }));
+      set(switchCardView(get(), cardView));
       saveAppearance("cardView", { cardView });
     },
     setSideBySideViews: (sideBySideViews) => {

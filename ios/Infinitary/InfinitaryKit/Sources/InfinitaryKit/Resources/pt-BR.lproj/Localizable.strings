@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Capitão: %1$@";
 "feedCaptainSet" = "Capitão · %1$@";
 "feedCaptainSetInPanel" = "Capitão, no painel %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Rápido";
 "feedCareReviewed" = "Cuidadoso";
 "feedCareStandard" = "Padrão";
@@ -4781,6 +4782,8 @@
 "settingsAppearanceCardSizeDescription" = "Escolha como os cartões abrem. Você ainda pode redimensionar cada cartão.";
 "settingsAppearanceCardUsual" = "Normal";
 "settingsAppearanceCardWide" = "Largo";
+"settingsAppearanceCardsList" = "Cartões em lista";
+"settingsAppearanceCardsStack" = "Cartões em pilha";
 "settingsAppearanceCrewGroupedByComputer" = "Animação da tripulação agrupada por computador";
 "settingsAppearanceCrewGroupedByProject" = "Animação da tripulação agrupada por projeto";
 "settingsAppearanceCrewGrouping" = "Agrupar a animação da tripulação";

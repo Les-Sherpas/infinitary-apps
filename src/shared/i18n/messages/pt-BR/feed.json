@@ -61,6 +61,7 @@
   "feedCaptainSaid": "Capitão: {preview}",
   "feedCaptainSet": "Capitão · {text}",
   "feedCaptainSetInPanel": "Capitão, no painel {panel} · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "Rápido",
   "feedCareReviewed": "Cuidadoso",
   "feedCareStandard": "Padrão",

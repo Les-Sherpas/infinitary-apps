@@ -2520,6 +2520,7 @@
     <string name="feedCaptainSaid">Capitán: %1$s</string>
     <string name="feedCaptainSet">Capitán · %1$s</string>
     <string name="feedCaptainSetInPanel">Capitán, en el panel %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Rápido</string>
     <string name="feedCareReviewed">Cuidadoso</string>
     <string name="feedCareStandard">Predeterminado</string>
@@ -5829,6 +5830,8 @@
     <string name="settingsAppearanceCardSizeDescription">Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.</string>
     <string name="settingsAppearanceCardUsual">Habitual</string>
     <string name="settingsAppearanceCardWide">Ancha</string>
+    <string name="settingsAppearanceCardsList">Tarjetas en lista</string>
+    <string name="settingsAppearanceCardsStack">Tarjetas en pila</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animación de la tripulación agrupada por computadora</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animación de la tripulación agrupada por proyecto</string>
     <string name="settingsAppearanceCrewGrouping">Agrupar la animación de la tripulación</string>

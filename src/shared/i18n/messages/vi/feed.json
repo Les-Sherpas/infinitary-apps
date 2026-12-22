@@ -57,6 +57,7 @@
   "feedCaptainSaid": "Thuyền trưởng: {preview}",
   "feedCaptainSet": "Thuyền trưởng · {text}",
   "feedCaptainSetInPanel": "Thuyền trưởng, trong bảng {panel} · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "Nhanh",
   "feedCareReviewed": "Cẩn thận",
   "feedCareStandard": "Mặc định",

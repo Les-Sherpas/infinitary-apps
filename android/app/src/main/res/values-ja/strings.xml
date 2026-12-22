@@ -2344,6 +2344,7 @@
     <string name="feedCaptainSaid">船長：%1$s</string>
     <string name="feedCaptainSet">船長 · %1$s</string>
     <string name="feedCaptainSetInPanel">船長（%1$s パネル）· %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">クイック</string>
     <string name="feedCareReviewed">慎重</string>
     <string name="feedCareStandard">標準</string>
@@ -5411,6 +5412,8 @@
     <string name="settingsAppearanceCardSizeDescription">カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。</string>
     <string name="settingsAppearanceCardUsual">通常</string>
     <string name="settingsAppearanceCardWide">ワイド</string>
+    <string name="settingsAppearanceCardsList">カードをリストで表示</string>
+    <string name="settingsAppearanceCardsStack">カードをスタックで表示</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションのまとめ方</string>

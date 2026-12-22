@@ -1,7 +1,10 @@
 import type { Card } from "@shared/cards";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { type Appearance, DEFAULT_APPEARANCE } from "@shared/preferences";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { appearanceSlice } from "./appearance";
 import {
   type ConversationEntry,
+  centerView,
   conversationShown,
   LIST_LEAST,
   listLines,
@@ -12,7 +15,7 @@ import {
   stackOf,
 } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell } from "./storeTestKit";
+import { card, DECIDE, resetShell, settle } from "./storeTestKit";
 
 // The card list view (the captain's ask on INF-8704: "switch between the
 // stack view and the list view ... jump straight to a card i want to handle
@@ -67,6 +70,58 @@ function heldViews(next: () => number, cards: readonly Card[]): OpenRecord[] {
 
 beforeEach(resetShell);
 afterEach(resetShell);
+
+// The approved first mate switch: a changed look lands where pressing the switch would.
+it("follows a changed card view like the switch, without writing it back", async () => {
+  const next = seededRandom(16229);
+  const write = vi.fn(async (look: Appearance) => look);
+  vi.stubGlobal("document", {
+    documentElement: { style: { setProperty: vi.fn() }, hasAttribute: () => false },
+  });
+  vi.stubGlobal("window", { infinitary: { settings: { setAppearance: write } } });
+  const result = () => {
+    const state = useShellStore.getState();
+    const { cardView, listOpen, conversation, viewMove, cardIndex } = state;
+    return { shown: centerView(state), cardView, listOpen, conversation, viewMove, cardIndex };
+  };
+  try {
+    for (let run = 0; run < CASES; run++) {
+      resetShell();
+      useShellStore.setState(appearanceSlice(useShellStore.setState, useShellStore.getState));
+      const cards = stackCards(next, Math.floor(next() * 10));
+      const records = heldViews(next, cards);
+      const from = pickFrom(next, ["stack", "list"] as const);
+      const to = from === "stack" ? "list" : "stack";
+      const initialMove = useShellStore.getState().viewMove;
+      useShellStore.getState().applyAppearance({ ...DEFAULT_APPEARANCE, cardView: from });
+      expect(useShellStore.getState().viewMove).toBe(initialMove);
+      const open = cards.find((item) => !item.minimized);
+      const conversation =
+        next() < 0.5 ? null : open && next() < 0.5 ? { opened: open.id, listOpen: true } : {};
+      useShellStore.setState({
+        cards,
+        records,
+        cardsSeeded: true,
+        conversation,
+        listOpen: next() < 0.5,
+        viewBand: pickFrom(next, [1, 2, 3] as const),
+      });
+      const start = useShellStore.getState();
+      start.applyAppearance({ ...DEFAULT_APPEARANCE, cardView: to });
+      const pushed = result();
+      await settle();
+      expect(write).not.toHaveBeenCalled();
+      useShellStore.setState(start, true);
+      start.setCardView(to);
+      const pressed = result();
+      await settle();
+      expect(pushed).toEqual(pressed);
+      write.mockClear();
+    }
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 describe("the list's order", () => {
   it("draws every entry of the stack and nothing else, each row opening the card at its pager place", async () => {

@@ -2164,6 +2164,7 @@ feedCaptainImage
 feedCaptainSaid	preview	
 feedCaptainSet	text	
 feedCaptainSetInPanel	panel,text	
+feedCardView	computer,view,who	
 feedCareQuick		
 feedCareReviewed		
 feedCareStandard		
@@ -4989,6 +4990,8 @@ settingsAppearanceCardSize
 settingsAppearanceCardSizeDescription		
 settingsAppearanceCardUsual		
 settingsAppearanceCardWide		
+settingsAppearanceCardsList		
+settingsAppearanceCardsStack		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
