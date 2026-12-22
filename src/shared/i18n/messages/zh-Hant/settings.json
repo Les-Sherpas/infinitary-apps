@@ -1552,6 +1552,7 @@
   "settingsLiveVoiceThrough": "透過 {provider} 使用 {model}",
   "settingsLiveVoiceTurnOn": "開啟",
   "settingsLiveVoiceTurnOnTitle": "透過 {model} 通話",
+  "settingsLiveVoiceUnavailable": "{model} · 其登入或金鑰已不存在",
   "settingsLiveVoiceUnlockBedrock": "連接 Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "登入 Grok",
   "settingsLiveVoiceUnlockOpenai": "新增 OpenAI 金鑰",

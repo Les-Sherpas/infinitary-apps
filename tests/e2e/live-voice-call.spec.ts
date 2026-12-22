@@ -6,6 +6,7 @@ import { coversEarlier } from "../../src/core/prompts/liveVoiceCall";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { OPENROUTER_PROVIDER_ID } from "../../src/shared/budgetProviders";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -14,10 +15,11 @@ import {
   GROK_VOICE_NAME,
   LIVE_VOICE_APPROVAL_VERSION,
 } from "../../src/shared/liveVoice";
+import { BEDROCK_PROVIDER_ID, CODEX_PROVIDER_ID } from "../../src/shared/providers";
 import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedAccountRegistry } from "./accountFixtures";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import {
   bubbleWords,
@@ -155,6 +157,23 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
       m.settingsLiveVoiceLine({ model: GROK_VOICE_NAME, provider: "Grok" }),
     );
     expect(standIn?.urls).toEqual([]);
+  });
+
+  // Settings keeps the Models heading's state only while it stays open, so ⌥⌘C is pressed there.
+  await test.step("with the Models heading closed in Settings, ⌥⌘C opens it on the first voice to pick", async () => {
+    const heading = page.locator('button[aria-controls="fm-subs-models-panel"]');
+    await expect(heading).toHaveAttribute("aria-expanded", "true");
+    await focusOn(heading);
+    await pressKey(heading, "Enter");
+    await expect(heading).toHaveAttribute("aria-expanded", "false");
+    await pressWindowKey(app.app, "C", ["meta", "alt"]);
+    const choose = page.locator("[data-live-voice-land]");
+    await expect(choose).toBeFocused();
+    await expect(heading).toHaveAttribute("aria-expanded", "true");
+    await expect(choose).toHaveAccessibleName(
+      m.settingsLiveVoiceLine({ model: GROK_VOICE_NAME, provider: "Grok" }),
+    );
+    expect(standIn?.urls).toEqual([]);
     await pressKey(choose, "Escape");
     await expect(promptInput(page)).toBeVisible();
   });
@@ -252,12 +271,35 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
 // the selection UX doesn't even tell them what providers we can work with".
 test("Live voice lists every provider with no voice to pick, and a sign-in turned on with Settings open lists its voice", async () => {
   const userDataDir = scratchDir("infinitary-live-voice-catalog-");
-  seedAccountRegistry(userDataDir, [{ ...seedGrokSubscription(userDataDir), enabled: false }]);
+  // A Codex subscription, paused so the Models board stays empty, is the sign-in people
+  // took for OpenAI's voices.
+  seedAccountStore(userDataDir, CODEX_PROVIDER_ID, "acct-codex");
+  seedAccountAuth(userDataDir, CODEX_PROVIDER_ID, "acct-codex", {
+    [CODEX_PROVIDER_ID]: {
+      type: "oauth",
+      access: "made-up-access",
+      refresh: "made-up-refresh",
+      expires: Date.now() + 60 * 60 * 1000,
+      accountId: "made-up-codex-account",
+    },
+  });
+  seedAccountRegistry(userDataDir, [
+    { ...seedGrokSubscription(userDataDir), enabled: false },
+    {
+      id: "acct-codex",
+      providerId: CODEX_PROVIDER_ID,
+      kind: "subscription_oauth",
+      label: "Work",
+      enabled: false,
+      createdAt: Date.parse("2026-08-01T00:00:00Z"),
+    },
+  ]);
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
   await keepFirstmateOnStandIn(page);
   // With its one sign-in paused, the Models board has nothing to show; Live voice still shows.
   const group = await openIntelligence(launched);
+  await expect(page.locator('button[aria-controls="fm-subs-models-panel"]')).toHaveCount(0);
   const grok = group.locator('[data-live-voice-source="xai"]');
 
   await test.step("every provider is listed, each saying what it needs, with nothing to pick", async () => {
@@ -272,8 +314,18 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await expect(grok.locator('[data-live-voice-locked="paused"]')).toContainText(
       m.settingsLiveVoiceWhyPaused({ provider: "Grok" }),
     );
+    await expect(
+      group.locator('[data-live-voice-source="openai"] [data-live-voice-locked="other-plan"]'),
+    ).toContainText(m.settingsLiveVoiceWhyOtherPlan());
     await expect(group.getByRole("radio")).toHaveCount(1);
     await regionShot(group, test.info().outputPath("live-voice-every-provider.png"));
+  });
+
+  await test.step("Grok's step, with its subscription paused, opens Grok's sign-ins in Intelligence", async () => {
+    const step = grok.locator('[data-live-voice-unlock="xai"]');
+    await focusOn(step);
+    await pressKey(step, "Enter");
+    await expect(page.locator("[data-arrived] :focus")).toHaveCount(1);
   });
 
   await test.step("turning the Grok sign-in on lists Grok Voice without reopening Settings", async () => {
@@ -292,13 +344,18 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await expect(grok).toHaveAttribute("data-state", "ready");
   });
 
-  await test.step("a locked provider's step opens its sign-in in Intelligence", async () => {
-    const bedrock = group.locator('[data-live-voice-unlock="bedrock"]');
-    await focusOn(bedrock);
-    await pressKey(bedrock, "Enter");
-    const arrived = page.locator("[data-arrived]");
-    await expect(arrived).toBeVisible();
-    await expect(arrived.locator(":focus")).toHaveCount(1);
+  await test.step("each locked provider's sign-in step opens Add account for it in Intelligence", async () => {
+    for (const [source, providerId] of [
+      ["bedrock", BEDROCK_PROVIDER_ID],
+      ["openrouter", OPENROUTER_PROVIDER_ID],
+    ] as const) {
+      const step = group.locator(`[data-live-voice-unlock="${source}"]`);
+      await focusOn(step);
+      await pressKey(step, "Enter");
+      await expect(
+        page.locator(`[data-arrived] [data-connect-provider="${providerId}"]`),
+      ).toBeFocused();
+    }
   });
 });
 

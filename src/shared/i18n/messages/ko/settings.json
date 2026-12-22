@@ -1552,6 +1552,7 @@
   "settingsLiveVoiceThrough": "{provider} 경유 {model}",
   "settingsLiveVoiceTurnOn": "켜기",
   "settingsLiveVoiceTurnOnTitle": "{model}(으)로 대화하기",
+  "settingsLiveVoiceUnavailable": "{model} · 로그인 또는 키가 없어졌어요",
   "settingsLiveVoiceUnlockBedrock": "Amazon Bedrock 연결",
   "settingsLiveVoiceUnlockGrok": "Grok에 로그인",
   "settingsLiveVoiceUnlockOpenai": "OpenAI 키 추가",

@@ -6513,6 +6513,7 @@ settingsLiveVoiceSubtitle
 settingsLiveVoiceThrough	model,provider	
 settingsLiveVoiceTurnOn		
 settingsLiveVoiceTurnOnTitle	model	
+settingsLiveVoiceUnavailable	model	
 settingsLiveVoiceUnlockBedrock		
 settingsLiveVoiceUnlockGrok		
 settingsLiveVoiceUnlockOpenai		

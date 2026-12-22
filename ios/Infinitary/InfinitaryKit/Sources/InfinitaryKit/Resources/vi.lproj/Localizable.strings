@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "%1$@ qua %2$@";
 "settingsLiveVoiceTurnOn" = "Bật";
 "settingsLiveVoiceTurnOnTitle" = "Nói chuyện qua %1$@";
+"settingsLiveVoiceUnavailable" = "%1$@ · đăng nhập hoặc khóa của nó không còn nữa";
 "settingsLiveVoiceUnlockBedrock" = "Kết nối Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Đăng nhập Grok";
 "settingsLiveVoiceUnlockOpenai" = "Thêm khóa OpenAI";

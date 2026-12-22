@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "通过 %2$@ 使用 %1$@";
 "settingsLiveVoiceTurnOn" = "打开";
 "settingsLiveVoiceTurnOnTitle" = "通过 %1$@ 通话";
+"settingsLiveVoiceUnavailable" = "%1$@ · 其登录或密钥已不存在";
 "settingsLiveVoiceUnlockBedrock" = "连接 Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "登录 Grok";
 "settingsLiveVoiceUnlockOpenai" = "添加 OpenAI 密钥";

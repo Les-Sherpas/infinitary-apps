@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "%1$@ via %2$@";
 "settingsLiveVoiceTurnOn" = "Ativar";
 "settingsLiveVoiceTurnOnTitle" = "Falar pelo %1$@";
+"settingsLiveVoiceUnavailable" = "%1$@ · o login ou a chave dele não existe mais";
 "settingsLiveVoiceUnlockBedrock" = "Conectar Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Fazer login no Grok";
 "settingsLiveVoiceUnlockOpenai" = "Adicionar uma chave da OpenAI";

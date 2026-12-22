@@ -1702,6 +1702,7 @@
   "settingsLiveVoiceThrough": "{model} عبر {provider}",
   "settingsLiveVoiceTurnOn": "تشغيل",
   "settingsLiveVoiceTurnOnTitle": "التحدث عبر {model}",
+  "settingsLiveVoiceUnavailable": "{model} · لم يعد تسجيل دخوله أو مفتاحه موجودًا",
   "settingsLiveVoiceUnlockBedrock": "ربط Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "تسجيل الدخول إلى Grok",
   "settingsLiveVoiceUnlockOpenai": "إضافة مفتاح OpenAI",

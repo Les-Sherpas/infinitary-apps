@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "%2$@ 経由の %1$@";
 "settingsLiveVoiceTurnOn" = "オンにする";
 "settingsLiveVoiceTurnOnTitle" = "%1$@ で話す";
+"settingsLiveVoiceUnavailable" = "%1$@ · サインインまたはキーがなくなりました";
 "settingsLiveVoiceUnlockBedrock" = "Amazon Bedrock を接続";
 "settingsLiveVoiceUnlockGrok" = "Grok にサインイン";
 "settingsLiveVoiceUnlockOpenai" = "OpenAI キーを追加";

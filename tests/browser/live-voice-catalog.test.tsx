@@ -191,3 +191,35 @@ test("a pick the first mate's computer refuses says so beside its row", async ()
     m.settingsLiveVoicePickFailed({ model: GROK.name }),
   );
 });
+
+// Review of INF-16364: a saved pick no row carries still says it is gone, as it did before the list.
+test("a pick its ready provider no longer lists is named as gone", async () => {
+  const kept = { source: "gemini", model: "gemini-live-2.5-flash", name: "Gemini Live 2.5 Flash" };
+  bridge.answer("inf:settings:live-voice", {
+    ...GROK_ONLY,
+    pick: { source: "gemini", model: "gemini-2.0-flash-live-001" },
+    state: "unavailable",
+    models: [GROK, kept],
+    geminiKey: "kept",
+    sources: GROK_ONLY.sources?.map((entry) =>
+      entry.source === "gemini"
+        ? {
+            source: "gemini",
+            state: "ready",
+            voices: [{ model: kept.model, name: kept.name, moves: "answers" }],
+          }
+        : entry,
+    ),
+  } satisfies LiveVoiceView);
+  root.unmount();
+  root = createRoot(mount);
+  flushSync(() => root.render(<LiveVoiceGroup />));
+  await expect
+    .poll(() => text("[data-live-voice-pick-gone]"))
+    .toBe(m.settingsLiveVoiceUnavailable({ model: "gemini-2.0-flash-live-001" }));
+  expect(
+    [...document.querySelectorAll('[role="radio"]')].map((radio) =>
+      radio.getAttribute("aria-checked"),
+    ),
+  ).toEqual(["false", "false", "false"]);
+});

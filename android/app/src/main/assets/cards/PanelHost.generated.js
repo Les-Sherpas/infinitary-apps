@@ -203906,6 +203906,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Talk through ${model}`;
   }
+  function settingsLiveVoiceUnavailable(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} · لم يعد تسجيل دخوله أو مفتاحه موجودًا`;
+      case "de":
+        return `${model} · seine Anmeldung oder sein Schlüssel ist weg`;
+      case "es":
+        return `${model} · su inicio de sesión o su clave ya no está`;
+      case "fr":
+        return `${model} · sa connexion ou sa clé a disparu`;
+      case "ja":
+        return `${model} · サインインまたはキーがなくなりました`;
+      case "ko":
+        return `${model} · 로그인 또는 키가 없어졌어요`;
+      case "pl":
+        return `${model} · logowanie lub klucz nie są już dostępne`;
+      case "pt-BR":
+        return `${model} · o login ou a chave dele não existe mais`;
+      case "ru":
+        return `Модель ${model} · её вход или ключ пропал`;
+      case "vi":
+        return `${model} · đăng nhập hoặc khóa của nó không còn nữa`;
+      case "zh-Hans":
+        return `${model} · 其登录或密钥已不存在`;
+      case "zh-Hant":
+        return `${model} · 其登入或金鑰已不存在`;
+      case "en-XA":
+        return `[${model} · îţš šîĝñ-îñ öŕ ķéý îš ĝöñé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ · its sign-in or key is gone‬`;
+    }
+    return `${model} · its sign-in or key is gone`;
+  }
   function settingsLiveVoiceUnlockBedrock() {
     switch (currentLanguage()) {
       case "ar":
@@ -293644,6 +293678,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceThrough,
     settingsLiveVoiceTurnOn,
     settingsLiveVoiceTurnOnTitle,
+    settingsLiveVoiceUnavailable,
     settingsLiveVoiceUnlockBedrock,
     settingsLiveVoiceUnlockGrok,
     settingsLiveVoiceUnlockOpenai,
@@ -300980,6 +301015,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceThrough": ["model", "provider"],
     "settingsLiveVoiceTurnOn": [],
     "settingsLiveVoiceTurnOnTitle": ["model"],
+    "settingsLiveVoiceUnavailable": ["model"],
     "settingsLiveVoiceUnlockBedrock": [],
     "settingsLiveVoiceUnlockGrok": [],
     "settingsLiveVoiceUnlockOpenai": [],

@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "Модель %1$@ через провайдера %2$@";
 "settingsLiveVoiceTurnOn" = "Включить";
 "settingsLiveVoiceTurnOnTitle" = "Говорить через модель %1$@";
+"settingsLiveVoiceUnavailable" = "Модель %1$@ · её вход или ключ пропал";
 "settingsLiveVoiceUnlockBedrock" = "Подключить Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Войти в Grok";
 "settingsLiveVoiceUnlockOpenai" = "Добавить ключ OpenAI";

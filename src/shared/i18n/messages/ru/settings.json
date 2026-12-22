@@ -1642,6 +1642,7 @@
   "settingsLiveVoiceThrough": "Модель {model} через провайдера {provider}",
   "settingsLiveVoiceTurnOn": "Включить",
   "settingsLiveVoiceTurnOnTitle": "Говорить через модель {model}",
+  "settingsLiveVoiceUnavailable": "Модель {model} · её вход или ключ пропал",
   "settingsLiveVoiceUnlockBedrock": "Подключить Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "Войти в Grok",
   "settingsLiveVoiceUnlockOpenai": "Добавить ключ OpenAI",

@@ -1612,6 +1612,7 @@
   "settingsLiveVoiceThrough": "{model} via {provider}",
   "settingsLiveVoiceTurnOn": "Ativar",
   "settingsLiveVoiceTurnOnTitle": "Falar pelo {model}",
+  "settingsLiveVoiceUnavailable": "{model} · o login ou a chave dele não existe mais",
   "settingsLiveVoiceUnlockBedrock": "Conectar Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "Fazer login no Grok",
   "settingsLiveVoiceUnlockOpenai": "Adicionar uma chave da OpenAI",

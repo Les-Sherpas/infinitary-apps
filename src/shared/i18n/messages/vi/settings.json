@@ -1552,6 +1552,7 @@
   "settingsLiveVoiceThrough": "{model} qua {provider}",
   "settingsLiveVoiceTurnOn": "Bật",
   "settingsLiveVoiceTurnOnTitle": "Nói chuyện qua {model}",
+  "settingsLiveVoiceUnavailable": "{model} · đăng nhập hoặc khóa của nó không còn nữa",
   "settingsLiveVoiceUnlockBedrock": "Kết nối Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "Đăng nhập Grok",
   "settingsLiveVoiceUnlockOpenai": "Thêm khóa OpenAI",

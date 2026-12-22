@@ -6519,6 +6519,7 @@ object PhoneMessages {
     fun `settingsLiveVoiceThrough`(`model`: String, `provider`: String): String = PhoneWords.format("settingsLiveVoiceThrough", listOf(`model`, `provider`))
     fun `settingsLiveVoiceTurnOn`(): String = PhoneWords.format("settingsLiveVoiceTurnOn", listOf())
     fun `settingsLiveVoiceTurnOnTitle`(`model`: String): String = PhoneWords.format("settingsLiveVoiceTurnOnTitle", listOf(`model`))
+    fun `settingsLiveVoiceUnavailable`(`model`: String): String = PhoneWords.format("settingsLiveVoiceUnavailable", listOf(`model`))
     fun `settingsLiveVoiceUnlockBedrock`(): String = PhoneWords.format("settingsLiveVoiceUnlockBedrock", listOf())
     fun `settingsLiveVoiceUnlockGrok`(): String = PhoneWords.format("settingsLiveVoiceUnlockGrok", listOf())
     fun `settingsLiveVoiceUnlockOpenai`(): String = PhoneWords.format("settingsLiveVoiceUnlockOpenai", listOf())

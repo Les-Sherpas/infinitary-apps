@@ -274,13 +274,20 @@ describe("OpenRouter", () => {
  * A bounded check of two rules, over every combination of the sign-in
  * states below for all five providers (5 × 4 × 5 × 5 × 3 = 1,500 homes):
  * every provider is listed once in the app's order, ready exactly when it
- * offers a voice to pick (with the reason each state gives otherwise), and
+ * offers a voice to pick (with the reason each state gives otherwise), the
+ * voices it lists ready are the ones its state offers, and
  * the voices it lists ready are the ones a pick may name; and every view the
  * home sends reads under the strict schema of a window from before the
  * catalog, while a current window gets it whole.
  */
 describe("every combination of sign-ins", () => {
-  type State = { label: string; set: () => void; expect: LiveVoiceLock | "ready" };
+  /** A state, the reason it gives, and the voices it offers to pick when ready. */
+  type State = {
+    label: string;
+    set: () => void;
+    expect: LiveVoiceLock | "ready";
+    voices?: string[];
+  };
   const GROK_STATES: State[] = [
     {
       label: "no Grok",
@@ -295,6 +302,7 @@ describe("every combination of sign-ins", () => {
         grok = [GROK_SUBSCRIPTION];
       },
       expect: "ready",
+      voices: ["xai/grok-voice-latest"],
     },
     {
       label: "paused Grok",
@@ -332,6 +340,7 @@ describe("every combination of sign-ins", () => {
         gemini = "kept";
       },
       expect: "ready",
+      voices: ["gemini/gemini-3.1-flash-live"],
     },
     {
       label: "rejected Gemini key",
@@ -372,6 +381,7 @@ describe("every combination of sign-ins", () => {
         codex = [];
       },
       expect: "ready",
+      voices: ["openai/gpt-live-1.2", "openai/gpt-realtime-2.1"],
     },
     {
       label: "paused OpenAI",
@@ -405,6 +415,7 @@ describe("every combination of sign-ins", () => {
         bedrock = [{ account: BEDROCK, env: ON_AWS }];
       },
       expect: "ready",
+      voices: ["bedrock/amazon.nova-2-5-sonic", "bedrock/amazon.nova-2-sonic-v1:0"],
     },
     {
       label: "Bedrock key",
@@ -442,6 +453,7 @@ describe("every combination of sign-ins", () => {
         openRouter = [OPENROUTER];
       },
       expect: "ready",
+      voices: ["openrouter/x-ai/grok-voice"],
     },
     {
       label: "paused OpenRouter",
@@ -484,6 +496,8 @@ describe("every combination of sign-ins", () => {
                     ? entry.voices.map((voice) => `${entry.source}/${voice.model}`)
                     : [],
                 );
+                expect(ready, named).toEqual(states.flatMap((state) => state.voices ?? []));
+                // A pick may name exactly the voices listed ready.
                 expect(ready, named).toEqual(
                   home.models().map((row) => `${row.source}/${row.model}`),
                 );

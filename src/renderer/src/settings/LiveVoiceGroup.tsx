@@ -352,6 +352,20 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
     : catalog.find((entry) => entry.state === "locked" && unlockWords(entry.source, entry.reason))
         ?.source;
 
+  // A pick no row carries - a voice its provider no longer lists, or a provider an older
+  // first mate's computer leaves out - is still named, so the list never reads as nothing picked.
+  const pickDrawn =
+    !view.pick ||
+    catalog.some((entry) =>
+      entry.state === "ready"
+        ? entry.source === view.pick?.source &&
+          entry.voices.some((voice) => voice.model === view.pick?.model)
+        : entry.source === view.pick?.source,
+    );
+  const pickName =
+    view.models.find((row) => row.source === view.pick?.source && row.model === view.pick?.model)
+      ?.name ?? view.pick?.model;
+
   return shell(
     <>
       <div
@@ -368,6 +382,11 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
           data={{ "data-live-voice-off": "" }}
           onPick={turnOff}
         />
+        {!pickDrawn && pickName && (
+          <span data-live-voice-pick-gone="" style={{ ...NOTE_STYLE, color: "var(--warn)" }}>
+            {m.settingsLiveVoiceUnavailable({ model: pickName })}
+          </span>
+        )}
         {catalog.map((entry) => {
           const provider = liveVoiceSourceName(entry.source);
           const pickedHere = view.pick?.source === entry.source;

@@ -6276,6 +6276,7 @@
 "settingsLiveVoiceThrough" = "%1$@ przez dostawcę %2$@";
 "settingsLiveVoiceTurnOn" = "Włącz";
 "settingsLiveVoiceTurnOnTitle" = "Mów przez model %1$@";
+"settingsLiveVoiceUnavailable" = "%1$@ · logowanie lub klucz nie są już dostępne";
 "settingsLiveVoiceUnlockBedrock" = "Połącz Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Zaloguj się do Grok";
 "settingsLiveVoiceUnlockOpenai" = "Dodaj klucz OpenAI";
