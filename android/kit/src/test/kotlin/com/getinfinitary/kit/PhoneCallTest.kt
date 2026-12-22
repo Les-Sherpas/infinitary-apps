@@ -268,15 +268,16 @@ class PhoneCallTest {
         bench.close()
     }
 
-    // Go to a card matches as the window does: the title holding most of the spoken words, each a word's start.
-    @Test fun goesToTheCardWhoseTitleHoldsMostOfTheSpokenWords() {
+    // SCR-2865's approved plan, part voice-picks-card: the phone brings forward the card the call names by its id, and a
+    // home that sends no id names the card by its exact title (`call-voice-card-ids`).
+    @Test fun goesToTheCardTheCallNamesByIdOrByItsWholeTitle() {
         val cards = listOf("card-footer" to "Merge the footer fix?", "card-release" to "Pick the release day", "card-day" to "Plan the day")
-        assertEquals("card-release", PhoneVoiceMoves.goTo("the release day", cards))
-        assertEquals("card-footer", PhoneVoiceMoves.goTo("footer", cards))
-        assertEquals("card-release", PhoneVoiceMoves.goTo("Rel", cards))
-        // A tie goes to the first card in the list.
-        assertEquals("card-release", PhoneVoiceMoves.goTo("day", cards))
-        assertNull(PhoneVoiceMoves.goTo("budget", cards))
+        fun move(title: String?, id: String? = null) = PhoneVoiceMove("m", "cards.go-to", title, id)
+        assertEquals("card-day", PhoneVoiceMoves.goTo(move("Pick the release day", "card-day"), cards))
+        assertNull(PhoneVoiceMoves.goTo(move("Plan the day", "card-gone"), cards))
+        assertEquals("card-release", PhoneVoiceMoves.goTo(move(" pick the RELEASE day "), cards))
+        assertNull(PhoneVoiceMoves.goTo(move("release day"), cards))
+        assertNull(PhoneVoiceMoves.goTo(move(null), cards))
     }
 
     // The home reads `inf:call:moved` strictly (`callMovedSchema`), so each answer has exactly the window's shape.
@@ -446,6 +447,10 @@ class PhoneCallTest {
         assertEquals(
             PhoneCallLive.Move(PhoneVoiceMove("m", "cards.go-to", "release")),
             read("""{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"release"}"""),
+        )
+        assertEquals(
+            PhoneCallLive.Move(PhoneVoiceMove("m", "cards.go-to", "Release", "card-r")),
+            read("""{"callId":"c","kind":"move","moveId":"m","move":"cards.go-to","card":"Release","cardId":"card-r"}"""),
         )
         assertEquals(PhoneCallLive.Move(PhoneVoiceMove("m", "cards.next")), read("""{"callId":"c","kind":"move","moveId":"m","move":"cards.next"}"""))
         assertEquals(

@@ -13,6 +13,7 @@ import { initAttachmentsDir } from "./attachments";
 import { afterDueTimers, recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
+import { homeCallCards } from "./call/callCards";
 import { openHomeCalls } from "./call/homeCalls";
 import { homeVoiceCardHost } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
@@ -1357,6 +1358,11 @@ export async function createServices(
     bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
     firstMate: () => firstmate,
     card: (cardId) => cardStore.get(cardId),
+    cards: homeCallCards({
+      places: () => supervisor.cards.places(),
+      card: (cardId) => cardStore.get(cardId),
+      task: (taskId) => tasks.get(taskId),
+    }),
     cardActs: homeVoiceCardHost({ supervisor, drafts: cardDrafts, tasks }),
     onEvent: eventSeam.listen,
     recordUsage,

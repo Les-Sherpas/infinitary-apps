@@ -82,8 +82,9 @@ export const VOICE_MOVE_REFUSALS = {
   nothingPutAside: "No card is put aside",
   // i18n-exempt: served to the call's voice, a model, never shown
   sayWhichCard: "Say which card to show",
-  // i18n-exempt: served to the call's voice, a model, never shown
-  noTitleMatches: (words: string) => `No card's title matches "${words}"`,
+  notOnThisScreen: (title: string) =>
+    // i18n-exempt: served to the call's voice, a model, never shown
+    `"${title}" is not among the cards on this screen`,
   waitsOnItsAuthor: (title: string) =>
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" is off the stack, waiting on its author; it comes back once its author answers`,

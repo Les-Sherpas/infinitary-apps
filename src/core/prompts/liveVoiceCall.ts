@@ -81,7 +81,7 @@ export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
   "cards.next": "show the next card",
   "cards.previous": "show the previous card",
   "cards.next-new": "show the next new card",
-  "cards.go-to": "go to a card by its title",
+  "cards.go-to": "go to a card by its handle from the cards list",
   "message.scroll-card-down": "scroll the card in front down",
   "message.scroll-card-up": "scroll the card in front up",
   "cards.maximize": "maximize the card in front, or restore it",
@@ -127,7 +127,8 @@ export const PRESS_TOOL: VoiceTool = {
       options: [...VOICE_MOVES, ...VOICE_CARD_ACTS],
     },
     card: {
-      description: "For cards.go-to only: words of the card's title, as the captain said them.",
+      description:
+        "For cards.go-to only: the handle of the card the captain means, as the cards list gives it, such as c4.",
       optional: true,
     },
     question: {
@@ -197,7 +198,8 @@ export const PRESS_TOOL: VoiceTool = {
  * (`CARD_ACT_REFUSALS.unanswered`).
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
-- These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card on the cards list, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- To go to a card, pick the one the captain means from the cards list by its title, its task, its key or where it is, however loosely they word it, and call press with cards.go-to and that card's handle. Never say a handle aloud; say the card's title. When their words fit two or more cards about as well, move nothing: ask which they mean, naming the two or three closest titles. When no card on the list fits, move nothing: say so and name the closest title. A card not on the list is closed, so call work for it.
 - Switching views also comes before rule 1. To show the list, stack or conversation, call press, never work, with move cards.view and value list, stack or conversation. Saying "Showing the list" does not switch views. Wait for the press result before saying what is on screen.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 
@@ -358,6 +360,14 @@ export function moveRefusedResult(refusal: string): string {
   return `Nothing moved: ${refusal}. Say so in a few words.`;
 }
 
+/** Why a go-to moved nothing before any window ran it, served to the voice and so in English. */
+export const GO_TO_REFUSALS = {
+  noHandle: (said: string) =>
+    said
+      ? `no card on the cards list has the handle "${said}". Pick the card from the cards list and press cards.go-to with its handle, such as c4; a card not on the list is closed, so call work for it`
+      : "say which card: press cards.go-to with the handle of a card on the cards list, such as c4",
+} as const;
+
 /** What the voice hears when it pressed something that is not a move on the card stack. */
 export const NOT_A_MOVE_RESULT =
   "Nothing moved: that is not a move on the card stack or an act on the card in front. If the captain asked for something else, call work with their request.";
@@ -481,6 +491,8 @@ function questionWords(question: CardNoteQuestion): string {
  */
 export function cardNoteText(card: {
   title: string;
+  /** Its handle on the cards list. */
+  handle?: string;
   version?: string;
   words: string;
   buttons: readonly CardNoteButton[];
@@ -496,7 +508,7 @@ export function cardNoteText(card: {
     ? ` Questions: ${card.questions.map(questionWords).join("; ")}.`
     : "";
   const reply = card.reply ? ` Its reply field holds: "${card.reply}".` : "";
-  return `Title: "${card.title}".${card.version ? ` Version: ${card.version}.` : ""} ${words}${buttons}${questions}${reply}`;
+  return `Title: "${card.title}".${card.handle ? ` Handle: ${card.handle}.` : ""}${card.version ? ` Version: ${card.version}.` : ""} ${words}${buttons}${questions}${reply}`;
 }
 
 /**
@@ -526,24 +538,78 @@ export function openingCard(carried: boolean): () => boolean {
   };
 }
 
-/** The call's instructions with the card in front after them, which replaces any earlier one. */
+/** The call's instructions with the card in front after them, then the cards list, each replacing any earlier one. */
 export function cardInstructions(
   instructions: string,
   note: string | undefined,
   opening = false,
+  cards?: string,
 ): string {
-  if (!note) return `${instructions}\n\nNo card is in front of the captain right now.`;
+  const list = cards ? `\n\n${cards}` : "";
+  if (!note) return `${instructions}\n\nNo card is in front of the captain right now.${list}`;
   return opening
-    ? `${instructions}\n\n${OPENING_CARD}:\n${note}`
-    : `${instructions}\n\nThe card in front of the captain right now (it replaces any earlier one):\n${note}`;
+    ? `${instructions}\n\n${OPENING_CARD}:\n${note}${list}`
+    : `${instructions}\n\nThe card in front of the captain right now (it replaces any earlier one):\n${note}${list}`;
 }
 
-/** The card in front as a silent note in the conversation, for a voice that reads one without answering. */
-export function silentCardNote(note: string | undefined, opening = false): string {
-  if (!note) return "[No card is in front of the captain now. Do not reply to this note.]";
+/**
+ * The card in front as a silent note in the conversation, for a voice that
+ * reads one without answering, with the cards list when it changed.
+ */
+export function silentCardNote(note: string | undefined, opening = false, cards?: string): string {
+  const list = cards ? ` ${cards}` : "";
+  if (!note) return `[No card is in front of the captain now. Do not reply to this note.]${list}`;
   return opening
-    ? `[${OPENING_CARD}. Do not reply to this note.] ${note}`
-    : `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}`;
+    ? `[${OPENING_CARD}. Do not reply to this note.] ${note}${list}`
+    : `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}${list}`;
+}
+
+/** One card a call's voice can bring up, as the cards list names it (docs/live-voice.md, "The cards list"). */
+export type CardsListEntry = {
+  handle: string;
+  title: string;
+  /** Its task's title, when it says something the card's title does not. */
+  task?: string;
+  key?: string;
+  /** Where it is: on the stack, put aside, waiting and for what, or the handle of the automation card drawing it. */
+  place:
+    | "on_stack"
+    | "aside"
+    | "waiting-merge"
+    | "waiting-turn"
+    | "waiting-answer"
+    | { inside: string };
+};
+
+const LIST_PLACE_WORDS = {
+  on_stack: "on the stack",
+  aside: "put aside",
+  "waiting-merge": "off the stack until its change merges",
+  "waiting-turn": "off the stack until a turn ends",
+  "waiting-answer": "off the stack until its author answers",
+} as const;
+
+/**
+ * The cards a call's voice can bring up, each by a handle that names the
+ * same card for the whole call, so a go-to names a card and never words for
+ * the app to match. Every open card and every row of an automation card is
+ * on it; a closed card is not.
+ */
+export function cardsListText(cards: readonly CardsListEntry[]): string {
+  if (cards.length === 0) return "Cards list: no card is open.";
+  const lines = cards.map((card) => {
+    const place =
+      typeof card.place === "string"
+        ? LIST_PLACE_WORDS[card.place]
+        : `a row inside ${card.place.inside}, which comes forward with it`;
+    const about = [
+      ...(card.task ? [`task "${card.task}"`] : []),
+      ...(card.key ? [card.key] : []),
+      place,
+    ].join("; ");
+    return `${card.handle} "${card.title}" (${about})`;
+  });
+  return `Cards list (the open cards the captain can bring up; a handle names the same card for the whole call, and is never said aloud):\n${lines.join("\n")}`;
 }
 
 /**

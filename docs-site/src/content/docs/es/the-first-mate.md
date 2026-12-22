@@ -117,6 +117,8 @@ Algunos botones siguen siendo tu propio clic incluso así: permitir siempre o ha
 Con los modelos en vivo de Gemini y Nova Sonic, que no marcan dónde empiezan tus turnos de habla, un botón que espera tu clic sigue siendo tu clic.
 En una llamada desde un teléfono, los botones que abren Ajustes, te pasan el navegador de una tarea o deciden una solicitud de secretos esperan tu clic en el ordenador.
 Una tarjeta que pides por su título pasa al frente esté donde esté, aunque la hayas apartado o se muestre dentro de la tarjeta de una automatización.
+No hace falta que digas el título exacto: nombra la tarjeta con tus propias palabras, por su tarea, la clave de su tarea o dónde está.
+Si tus palabras encajan con más de una tarjeta, te pregunta cuál quieres, y si no encaja ninguna, te lo dice y nombra la más parecida.
 En una llamada desde el ordenador, pide ver las tarjetas en una lista o en una pila, o ver la conversación. Si las vistas están una al lado de la otra, el foco del teclado pasa a la columna que pidas.
 Funciona con todos los modelos de voz en directo salvo GPT-Live, que solo habla.
 

@@ -202,12 +202,14 @@ try {
   // The phone lists it, so its home says the picked voice is ready whichever provider it comes from.
   const liveVoiceSourcesChange = "live-voice-sources";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${liveVoiceSourcesChange}.md`))) throw new Error(`No contract change ${liveVoiceSourcesChange}`);
-  // The phone lists them, so its call's voice moves its cards and lights a button held for the captain's yes.
+  // The phone lists them, so its call's voice moves its cards, lights a button held for the captain's yes and
+  // brings a go-to's card forward by its id.
   const callVoiceMovesChange = "call-voice-moves";
   const callVoiceHeldPressesChange = "call-voice-held-presses";
   // The phone tells where it plays the voice only to a home that lists this one.
   const callOutputChange = "call-output";
-  for (const change of [callVoiceMovesChange, callVoiceHeldPressesChange, callOutputChange])
+  const callVoiceCardIdsChange = "call-voice-card-ids";
+  for (const change of [callVoiceMovesChange, callVoiceHeldPressesChange, callOutputChange, callVoiceCardIdsChange])
     if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   const voiceMoves = await runner.import<typeof import("../src/shared/voiceMoves.ts")>(join(REPO_ROOT, "src/shared/voiceMoves.ts"));
   // The voice's English refusals: a word for each, and a function's sample words for its one argument. A refusal
@@ -410,6 +412,7 @@ public enum PhoneContract {
     public static let liveVoiceSources = ${JSON.stringify(liveVoiceSourcesChange)}
     public static let callVoiceMoves = ${JSON.stringify(callVoiceMovesChange)}
     public static let callVoiceHeldPresses = ${JSON.stringify(callVoiceHeldPressesChange)}
+    public static let callVoiceCardIds = ${JSON.stringify(callVoiceCardIdsChange)}
     public static let callOutput = ${JSON.stringify(callOutputChange)}
     public static let callLive = ${JSON.stringify(callLive)}
     public static let callAudioInRate = ${CALL_AUDIO_IN_RATE}
@@ -681,7 +684,7 @@ ${cases}
     ktConst("connectionPort", CONNECTION_PORT),
     ...Object.entries({
       callsOffered: callsOfferedChange, liveVoiceSources: liveVoiceSourcesChange, callVoiceMoves: callVoiceMovesChange,
-      callVoiceHeldPresses: callVoiceHeldPressesChange, callOutput: callOutputChange, callLive, callAudioInRate: CALL_AUDIO_IN_RATE, callAudioOutRate: CALL_AUDIO_OUT_RATE,
+      callVoiceHeldPresses: callVoiceHeldPressesChange, callOutput: callOutputChange, callVoiceCardIds: callVoiceCardIdsChange, callLive, callAudioInRate: CALL_AUDIO_IN_RATE, callAudioOutRate: CALL_AUDIO_OUT_RATE,
       takeBackMessage: takeBackChange, ownThemesWorked: ownThemesChange, crewGrouping: crewGroupingChange, crewGroupingNone: crewGroupingNoneChange,
       automationSeveralTimes: automationSeveralTimesChange, automationPreviewRule: automationPreviewRuleChange,
       projectFileRules: projectFileRulesChange, integrationUseOn: integrationUseOnChange,

@@ -27,6 +27,7 @@ import {
   cardChangedResult,
   cardPressAgainResult,
   cardPressedResult,
+  GO_TO_REFUSALS,
   MOVE_UNANSWERED_RESULT,
   MOVING_CALL_SETUP,
   movedResult,
@@ -34,6 +35,7 @@ import {
   NOT_A_MOVE_RESULT,
 } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
+import { type CallCard, CallCardHandles, callCardsText, goToCard } from "./callCards";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { type CallTurnEvent, CallTurns, ReplyClock } from "./callTurns";
 import { cardNoteOf, cardVersionOf } from "./cardNote";
@@ -78,6 +80,8 @@ export type CallListener = {
   /** It runs the voice's moves on its card stack and answers them (`call-voice-moves`). */
   moves?: boolean;
   viewSwitch?: boolean;
+  /** It brings a go-to's card forward by the id the move names (`call-voice-card-ids`). */
+  ids?: boolean;
   /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
   held?: boolean;
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
@@ -88,6 +92,7 @@ export type CallListener = {
 
 const CALL_VOICE_MOVES = contractChange("call-voice-moves");
 const CALL_VOICE_VIEW = contractChange("call-voice-view");
+const CALL_VOICE_CARD_IDS = contractChange("call-voice-card-ids");
 const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 const CALL_TURNS = contractChange("call-turns");
 
@@ -95,6 +100,7 @@ export function callCapabilities(changes: readonly string[] | null | undefined) 
   return {
     moves: listsChange(changes, CALL_VOICE_MOVES),
     viewSwitch: listsChange(changes, CALL_VOICE_VIEW),
+    ids: listsChange(changes, CALL_VOICE_CARD_IDS),
     held: listsChange(changes, CALL_VOICE_HELD_PRESSES),
     turns: listsChange(changes, CALL_TURNS),
   };
@@ -124,6 +130,12 @@ export type CallsOptions = {
   voices: Pick<LiveVoiceModels, "open">;
   firstMate: CallFirstMate;
   card(cardId: string): Card | undefined;
+  /**
+   * The cards a moving call's voice can bring up (`callCards.ts`), as the
+   * home's one place reader places them. Absent, the voice is given no cards
+   * list and a go-to moves nothing.
+   */
+  cards?(): readonly CallCard[];
   /** Every event the first mate broadcasts; answers the unsubscribe. */
   onEvent(listener: (event: FmEvent) => void): () => void;
   recordUsage(input: {
@@ -171,6 +183,10 @@ type Call = {
   cardId?: string;
   /** The card note the voice was last given, so a revision is told and nothing else twice. */
   note?: string;
+  /** Each card's handle on the cards list, for the whole call. */
+  handles: CallCardHandles;
+  /** The cards list the voice was last given, so it is told again only once it changed. */
+  cardsList?: string;
   /** Moves sent to the window and not yet answered, each with its wait. */
   moves: Map<string, { move: VoiceMove; timer: NodeJS.Timeout }>;
   bridge: CallBridge;
@@ -248,6 +264,7 @@ export class Calls {
       listener,
       ...(input.cardId ? { cardId: input.cardId } : {}),
       moves: new Map(),
+      handles: new CallCardHandles(),
       bridge: new CallBridge(),
       trace: (this.options.traces ?? NO_TRACES).open(id),
       timers: new Map(),
@@ -304,10 +321,13 @@ export class Calls {
     if (call) this.show(call, cardId);
   }
 
-  /** Some card changed: a revision of the card in front is told to the voice with its version. */
+  /**
+   * Some card changed: a revision of the card in front is told to the voice
+   * with its version, and a change to the cards list with the new list.
+   */
   cardsChanged(): void {
     const call = this.call;
-    if (call && !call.ended && call.cardId) this.show(call, call.cardId);
+    if (call && !call.ended) this.show(call, call.cardId);
   }
 
   /**
@@ -380,9 +400,22 @@ export class Calls {
     });
   }
 
-  /** Gives the voice the card in front when it or its version changed, or always at the start. */
+  /** The cards list as the voice reads it now, on a call whose window runs its moves. */
+  private cardsList(call: Call): string | undefined {
+    const cards = this.options.cards;
+    return call.listener.moves && cards ? callCardsText(cards(), call.handles) : undefined;
+  }
+
+  /**
+   * Gives the voice the card in front when it or its version changed, and
+   * the cards list when it changed, or both always at the start.
+   */
   private show(call: Call, cardId: string | undefined, always = false): void {
     const acts = this.options.cardActs;
+    const list = this.cardsList(call);
+    const listChanged = list !== undefined && (always || list !== call.cardsList);
+    // The list gives every card its handle, so the note names the card in front's.
+    const handle = cardId ? call.handles.has(cardId) : undefined;
     const card = cardId ? (acts?.card(cardId) ?? this.options.card(cardId)) : undefined;
     // A held press waits only on the card and version it was armed on.
     const arm = call.arm;
@@ -396,17 +429,18 @@ export class Calls {
               ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
               : undefined;
             return hold === "yes" && !canArm(call) ? "click" : hold;
-          })
-        : cardNoteOf(card)
+          }, handle)
+        : cardNoteOf(card, undefined, undefined, handle)
       : undefined;
-    if (!always && call.cardId === cardId && call.note === note?.text) return;
+    if (!always && !listChanged && call.cardId === cardId && call.note === note?.text) return;
     if (cardId) call.cardId = cardId;
     else delete call.cardId;
     if (note) {
       call.note = note.text;
       call.trace.card({ chars: note.chars, sent: note.text.length });
     } else delete call.note;
-    call.opened?.session.setCard(note?.text);
+    if (listChanged) call.cardsList = list;
+    call.opened?.session.setCard(note?.text, listChanged ? list : undefined);
   }
 
   private events(call: Call): VoiceEvents {
@@ -578,6 +612,23 @@ export class Calls {
       return;
     }
     const move = press.move;
+    // A go-to names a card by its handle on the cards list; the window or
+    // phone gets that card's id and exact title, never the voice's words.
+    let goTo: { id: string; title: string } | undefined;
+    if (move === "cards.go-to") {
+      const said = (press.card ?? "").trim();
+      goTo = this.options.cards
+        ? goToCard(this.options.cards(), call.handles, said)
+        : undefined;
+      if (!goTo) {
+        session?.sendResult(
+          press.id,
+          moveRefusedResult(GO_TO_REFUSALS.noHandle(said.slice(0, 40))),
+          true,
+        );
+        return;
+      }
+    }
     const value = move === "cards.view" ? voiceViewSchema.safeParse(press.value).data : undefined;
     if (move === "cards.view" && !value) {
       session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.sayWhichView), true);
@@ -597,7 +648,11 @@ export class Calls {
       moveId: press.id,
       move,
       ...(value ? { value } : {}),
-      ...(move === "cards.go-to" && press.card ? { card: press.card.slice(0, 200) } : {}),
+      // A window or phone without `call-voice-card-ids` matches title words,
+      // which the exact title fits best.
+      ...(goTo
+        ? { card: goTo.title.slice(0, 200), ...(call.listener.ids ? { cardId: goTo.id } : {}) }
+        : {}),
     });
   }
 

@@ -49,6 +49,7 @@ object PhoneContract {
     const val callVoiceMoves = "call-voice-moves"
     const val callVoiceHeldPresses = "call-voice-held-presses"
     const val callOutput = "call-output"
+    const val callVoiceCardIds = "call-voice-card-ids"
     const val callLive = "inf:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
@@ -255,7 +256,7 @@ object PhoneVoiceMoveRefusal {
     const val scrollsNoFurther = "The card scrolls no further that way"
     const val nothingPutAside = "No card is put aside"
     const val sayWhichCard = "Say which card to show"
-    fun noTitleMatches(words: String): String = "No card's title matches \"${words}\""
+    fun notOnThisScreen(words: String): String = "\"${words}\" is not among the cards on this screen"
     fun waitsOnItsAuthor(words: String): String = "\"${words}\" is off the stack, waiting on its author; it comes back once its author answers"
     fun waitsForItsMerge(words: String): String = "\"${words}\" is off the stack, waiting for its change to merge; it comes back once the change merges"
     fun notBroughtForward(words: String): String = "\"${words}\" could not be brought forward"

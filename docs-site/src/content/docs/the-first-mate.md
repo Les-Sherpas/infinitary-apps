@@ -92,6 +92,8 @@ A few buttons stay your own click even then: **Always allow**, **Yes, make it st
 On a call from a phone, buttons that open Settings, hand you a task's browser or decide a request for secrets wait for your click on your computer.
 With Gemini's live models and Nova Sonic, which do not mark where your turns start, a button that waits for your click stays your click.
 A card you name by its title comes to the front wherever it is, even when you put it aside or it is shown inside an automation's card.
+You need not say its title exactly: name the card in your own words, or by its task, its task's key or where it is.
+When your words fit more than one card, your first mate asks which one you mean, and when none fits, it says so and names the closest.
 On a call from your computer, ask to see your cards as a list or a stack, or to see the conversation. When views stand side by side, the keyboard moves to the column you ask for.
 This works with every live voice model but GPT-Live, which only talks.
 
