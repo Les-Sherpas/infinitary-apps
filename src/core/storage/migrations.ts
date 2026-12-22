@@ -129,8 +129,10 @@ export const guardStableWriteAsks = (_db: AppDatabase): void => {};
 
 export { addHousekeepingIndexes, addPluginKind };
 
-// Old receipts used the sender as attribution before the explicit bit.
-// Preserve their existing project-file semantics once, not on each read.
+// Change receipts gain approval and origin from the old attribution. A merged
+// task without its own change row gains delivery.standaloneReceipt, creating
+// delivery if absent. An older build refuses the newer migration history.
+// To undo both writes, restore the pre-upgrade record with the app stopped.
 export function MERGE_RECEIPTS(db: AppDatabase): void {
   db.exec(`
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',

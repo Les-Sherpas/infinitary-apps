@@ -11,6 +11,7 @@ import {
   runbookFolderOf,
   settingsOf,
 } from "@shared/projectFiles";
+import { resolveCommit } from "../workspace/changeReading";
 import { git } from "../workspace/git";
 import { rewrittenRange } from "../workspace/landedRange";
 
@@ -78,9 +79,11 @@ export async function commitsTouching(
 /**
  * The commits a merge that counts as the captain's brought onto the default
  * branch: for a local land or a plain Git host's push, every commit from
- * the one the branch stood at before, `from`, to `sha`; otherwise a merge
- * commit's whole second side, or the one commit a squash or a batch landed. Undefined when a commit is not in
- * this clone.
+ * the one the branch stood at before, `from`, to `sha`. For a GitHub rebase
+ * with a distinct `source`, count the matching suffix or just the confirmed
+ * tip if the source is missing or unmatched. Otherwise count a merge's
+ * second side or the single squash or batch commit. An absent tip returns
+ * undefined so the approval cache retries after a fetch.
  */
 export async function commitsLanded(
   repoDir: string,
@@ -90,10 +93,9 @@ export async function commitsLanded(
 ): Promise<string[] | undefined> {
   if (from) {
     if (source && source !== sha) {
-      // GitHub confirmed the tip independently of the activity range. A
-      // missing source or unmatched rewrite leaves only that tip certain.
       const commits = await rewrittenRange(repoDir, from, sha, source).catch(() => undefined);
-      return commits?.length ? commits : [sha];
+      if (commits?.length) return commits;
+      return (await resolveCommit(repoDir, sha)) ? [sha] : undefined;
     }
     const out = await git(repoDir, ["rev-list", `${from}..${sha}`]).catch(() => undefined);
     return out?.split("\n").filter(Boolean);

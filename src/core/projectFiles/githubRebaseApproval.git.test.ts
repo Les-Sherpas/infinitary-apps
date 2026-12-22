@@ -194,6 +194,8 @@ describe("a GitHub rebase merge's project file changes", () => {
     const missing = git(dir, "hash-object", ".git/HEAD");
     expect(await commitsLanded(dir, later, base, head)).toEqual([later]);
     expect(await commitsLanded(dir, end, base, missing)).toEqual([end]);
+    // The approval cache must retry after a fetch brings in the reported tip.
+    expect(await commitsLanded(dir, missing, base, head)).toBeUndefined();
   });
 
   it("take effect at the next read when the merge landed every commit that changed the file, over every pull request of up to two commits", {
