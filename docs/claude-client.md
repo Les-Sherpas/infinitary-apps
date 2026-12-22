@@ -126,7 +126,7 @@ The host marks each running turn before choosing a replacement, so a failure doe
 With a switch queued, the host retries the failed turn on the new account; a successful turn is not repeated.
 The first mate hears one `claude-disconnected` wake naming the tasks moving and those that could not move, such as a project with no eligible replacement.
 
-The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; only when no client file remains does it use the app's saved transcript from the session record directory, which can trail the last client lines.
+The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; only when no client file remains does a crewmate use the app's saved transcript from the session record directory, which can trail the last client lines.
 With neither source, the session starts fresh.
 
 Never let a test or probe start a real Claude sign-in.

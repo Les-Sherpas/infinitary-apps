@@ -919,7 +919,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       [from, ...(this.deps.loginFolders?.() ?? [])],
       this.spec.cwd,
       this.id,
-      this.config.store.transcriptPath(this.id),
+      this.spec.builtins === "coding" ? this.config.store.transcriptPath(this.id) : undefined,
     );
     if (!carried && this.record.clientTranscript(this.id) !== null) {
       // i18n-exempt: a log line, not shown

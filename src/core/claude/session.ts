@@ -198,7 +198,7 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
         deps.loginFolders?.() ?? [],
         spec.cwd,
         requested,
-        store.transcriptPath(requested),
+        spec.builtins === "coding" ? store.transcriptPath(requested) : undefined,
       ));
     if (requested !== undefined && !recorded) {
       noteTo(deps)(`the client has no transcript for session ${requested}; starting fresh`);
