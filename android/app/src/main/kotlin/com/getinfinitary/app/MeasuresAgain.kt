@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.Constraints
  * owner and Compose throws "LayoutNode should be attached to an owner" (INF-16622).
  *
  * The AndroidView's `onRelease` runs once Compose has applied the removal and before any later placement, so calling
- * [now] from it is the one moment that drops the child for every reason a body leaves.
+ * [now] from it drops the child whatever made the body leave.
  */
 internal class MeasuresAgain {
     private var node: MeasuresAgainNode? = null
