@@ -100,16 +100,47 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
     if (!allow) throw refused();
     return apply(own, self, args);
   });
-  replace(globalThis.MediaDevices && MediaDevices.prototype, "getUserMedia", (own) =>
-    function getUserMedia(constraints) {
-      const video = !!(constraints && constraints.video), audio = !!(constraints && constraints.audio);
-      const kind = video && audio ? "camera-microphone" : video ? "camera" : audio ? "microphone" : "";
-      if (!kind) return apply(own, this, arguments);
-      return asking(kind, own, this, arguments);
-    });
   // These run again whenever the page opens a window, while its script runs,
   // so they loop by index rather than through the page's array iterator.
   const each = (names, guard) => { for (let i = 0; i < names.length; i++) guard(names[i]); };
+  // The browser reads a camera or microphone request's audio and video once
+  // each and nothing else, as WebIDL converts them: absent asks for nothing,
+  // any object asks for that track (null and document.all included, though
+  // they read as false), and anything else counts as true or false. So the
+  // guard reads each once, asks about what it read, and gives the browser a
+  // copy holding exactly that: a getter that answers differently on a second
+  // read never reaches the browser.
+  const isObject = (value) =>
+    (typeof value === "object" && value !== null) || typeof value === "function" ||
+    (typeof value === "undefined" && value !== undefined);
+  const track = (value) => (value === undefined ? false : isObject(value) ? value : value === null || !!value);
+  const mediaAsked = (constraints) => {
+    // Without an object the browser reads nothing and refuses the call itself.
+    if (!isObject(constraints)) return { __proto__: null, kind: "", given: constraints };
+    const audio = track(constraints.audio), video = track(constraints.video);
+    const kind = video !== false && audio !== false ? "camera-microphone" : video !== false ? "camera" : audio !== false ? "microphone" : "";
+    return { __proto__: null, kind, given: { __proto__: null, audio, video } };
+  };
+  replace(globalThis.MediaDevices && MediaDevices.prototype, "getUserMedia", (own) =>
+    function getUserMedia(constraints) {
+      const { kind, given } = mediaAsked(constraints);
+      if (!kind) return apply(own, this, [given]);
+      return asking(kind, own, this, [given]);
+    });
+  // The two older callback calls Chromium still has on Navigator reach the
+  // same devices.
+  each(["getUserMedia", "webkitGetUserMedia"], (name) =>
+    replace(globalThis.Navigator && Navigator.prototype, name, (own) =>
+      ({ [name](constraints, success, failure) {
+        const { kind, given } = mediaAsked(constraints);
+        if (!kind) return apply(own, this, [given, success, failure]);
+        const self = this;
+        answeredBy(kind, (n, allow) => {
+          done(n);
+          if (allow) return apply(own, self, [given, success, failure]);
+          if (typeof failure === "function") apply(failure, undefined, [refused()]);
+        });
+      } })[name]));
   const guardReads = (owner) =>
     each(["read", "readText"], (name) =>
       replace(owner, name, (own) =>
