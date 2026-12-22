@@ -25,6 +25,7 @@ import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
+import { withPresentationReads } from "../storage/presentationReads";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
 import type {
   ConcernedTaskEvent,
@@ -431,6 +432,10 @@ export class TaskService {
     readAheadLive(this.writer, ids);
   }
 
+  presentationReads<T>(run: () => T): T {
+    return withPresentationReads(this.options.db, run);
+  }
+
   /** One synchronous projection shares task reads, never a conversation or turn's writes. */
   readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
     // A lean board row reads its left-out words through `get`, so serving it
@@ -660,6 +665,10 @@ export class TaskService {
   /** The ids of every task live work builds on, the live set included, read in one statement (INF-3641). */
   heldByLiveWork(): Set<string> {
     return this.writer.store.heldByLiveWork();
+  }
+
+  retentionHolds(candidates: readonly string[]) {
+    return this.writer.store.retentionHolds(candidates);
   }
 
   /** The closed tasks on this computer whose working copy the record still counts as present. */
