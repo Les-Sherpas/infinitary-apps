@@ -26,7 +26,7 @@ export function checkSignedUses(
       return undefined;
     if (decision.kind === "always" && broker?.shortReadEligible) return undefined;
     for (const secret of program?.secrets ?? broker?.secrets ?? [])
-      if (visible.has(secret.ref)) refs.add(secret.ref);
+      if (decision.kind !== "always" || visible.has(secret.ref)) refs.add(secret.ref);
   }
   if (decision.kind === "always" && refs.size === 0) return undefined;
   const checked = remote.consumeRows(decision, {

@@ -36144,10 +36144,6 @@
           },
           "refusal": {
             "type": "string"
-          },
-          "reason": {
-            "type": "string",
-            "const": "older"
           }
         }
       }

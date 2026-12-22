@@ -47,7 +47,7 @@ import { askingView, askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery } from "../host";
 import { hostPlatform } from "../platform";
 import { answersForRows } from "./answersForRows";
-import { allowedKept, answersForUse, withoutKept } from "./answersForUse";
+import { answersForUse } from "./answersForUse";
 import {
   checkedFacts,
   type SecretAsk,
@@ -78,6 +78,7 @@ import {
   SIGNED_SECRET_SETTINGS,
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
+import { allowedKept, withoutKept } from "./keptDecisions";
 import {
   keyringPasswordHere,
   openWithKeyringPassword,
@@ -348,6 +349,7 @@ export class SecretsSettings {
       options: this.options,
       ready: () => this.ready(),
       offering: (group) => this.offering(group),
+      namesOf: (owner, refs) => this.namesOf(owner, refs),
       offers: (group, pass, kind) => {
         const offer = this.offers.get(pass);
         return offer?.group === group && offer.place === "card" && offer.kind === `allow-${kind}`;
@@ -642,7 +644,7 @@ export class SecretsSettings {
       ...(this.options.alwaysOff?.() ? { alwaysOff: true as const } : {}),
       history,
       historyBytes: await owner.protected.storageUse(),
-      reads: owner.protected.readPermissions().map(({ confirmedOn: _computer, ...read }) => read),
+      reads: owner.protected.readPermissions(),
       allowances: owner.protected.taskAllowances().map((kept) => ({
         id: kept.id,
         program: secretProgramName(kept.program.path),
@@ -1136,7 +1138,7 @@ export class SecretsSettings {
 
   /**
    * Sets one of the captain's own secrets to Always allowed (docs/secrets.md,
-   * "Always allowed"), under this computer's fresh confirmation: never while
+   * "Always allowed"), via local confirmation or a signed offer: never while
    * the administrator's policy turns the setting off, and only for a secret
    * the crew can use. The caller has checked the window.
    */
@@ -1150,10 +1152,10 @@ export class SecretsSettings {
     const name = nameOf(identitiesOf(entries), ref);
     const remote = askingView();
     if (remote) {
-      this.authorityChanges.offerAlwaysOn(owner, ref, name, remote);
+      this.authorityChanges.offerAlwaysOn(owner, ref, name, remote, entries);
       return false;
     }
-    const stored = await this.authorityChanges.alwaysOn(owner, ref, name);
+    const stored = await this.authorityChanges.alwaysOn(owner, ref, name, entries);
     this.message = stored
       ? m.settingsSecretsAlwaysOnSaved({ name })
       : SAVED_DECISION_WORDS.unchanged;

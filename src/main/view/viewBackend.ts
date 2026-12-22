@@ -977,6 +977,11 @@ export class ViewBackend {
       typeof rawArgs[1] === "string"
     ) {
       const answered = await this.approver.act(rawArgs[0], rawArgs[1], rawArgs[3]);
+      // A stale button can survive reconnecting to a home that no longer lists its format.
+      if (answered?.reason === "older") {
+        void this.approver.refresh();
+        return { refusal: answered.refusal } as InvokeResponse<C>;
+      }
       if (answered) return answered as InvokeResponse<C>;
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.

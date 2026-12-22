@@ -2,10 +2,10 @@ import * as m from "@shared/i18n/messages.generated";
 import { secretName as nameOf } from "@shared/secretNames";
 import { SAVED_DECISION_WORDS, SECRETS_WORDS, type SecretsView } from "@shared/secrets";
 import { askingView } from "../askedFromAView";
-import { allowedKept, withoutKept } from "./answersForUse";
 import type { RemoteDecision } from "./approvals";
 import type { ApprovalDevice, Authority, AuthorityChange, Rule } from "./authority";
 import type { SecretChangeElsewhere } from "./fromAWindow";
+import { allowedKept, allowingKeys, type DecisionEntries, withoutKept } from "./keptDecisions";
 import type { ProtectedSecrets } from "./protected";
 import { alwaysOff, type RemovalQuestion, removeRule, withoutRemoval } from "./removalQuestion";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
@@ -81,25 +81,28 @@ export class SecretAuthorityChanges {
    * go, since the setting outranks them, and its Never rules stay and still
    * refuse. The caller has checked the window, the policy and the secret.
    */
-  async alwaysOn(owner: Owner, ref: string, name: string): Promise<boolean> {
+  async alwaysOn(
+    owner: Owner,
+    ref: string,
+    name: string,
+    entries: DecisionEntries,
+  ): Promise<boolean> {
     const authority = owner.protected.authority();
     if (!authority) return false;
-    return this.saveAuthority(
+    return this.confirmChange(
       owner,
-      authority.rules.filter((rule) => !(rule.effect === "ask" && rule.secret === ref)),
-      authority.devices,
+      allowingKeys(authority, [ref], entries),
       m.settingsSecretsAlwaysConfirm({ name }),
-      authority.revision,
-      [...new Set([...(authority.alwaysAllowed ?? []), ref])],
     );
   }
 
-  offerAlwaysOn(owner: Owner, ref: string, name: string, paired: string) {
+  offerAlwaysOn(owner: Owner, ref: string, name: string, paired: string, entries: DecisionEntries) {
     const signed = owner.protected.proposeAuthorityAddition(
       ref,
       paired,
       this.host.now() + SECRET_REQUEST_LIFETIME_MS,
       () => !this.host.options.alwaysOff?.() && this.host.options.approvingMac?.(paired) === true,
+      entries,
     );
     if (!signed) return;
     const saved = m.settingsSecretsAlwaysOnSaved({ name });
@@ -123,8 +126,13 @@ export class SecretAuthorityChanges {
     );
   }
 
-  private confirmed(window: string, decision: string) {
-    this.host.options.changedElsewhere?.({ kind: "decision", window, decision });
+  private confirmed(window: string, decision: string, secret?: string) {
+    this.host.options.changedElsewhere?.({
+      kind: "decision",
+      window,
+      decision,
+      ...(secret ? { secret } : {}),
+    });
   }
 
   /**
@@ -163,11 +171,19 @@ export class SecretAuthorityChanges {
     const current = owner.protected.authority();
     if (!current || (revision !== undefined && current.revision !== revision)) return false;
     const metadata = await owner.protected.metadata();
-    const proposal = owner.protected.proposeAuthority({
-      rules: withoutKept(rules, metadata),
-      devices,
-      alwaysAllowed: allowedKept(alwaysAllowed ?? current.alwaysAllowed ?? [], metadata),
-    });
+    return this.confirmChange(
+      owner,
+      {
+        rules: withoutKept(rules, metadata),
+        devices,
+        alwaysAllowed: allowedKept(alwaysAllowed ?? current.alwaysAllowed ?? [], metadata),
+      },
+      reason,
+    );
+  }
+
+  private async confirmChange(owner: Owner, change: AuthorityChange, reason: string) {
+    const proposal = owner.protected.proposeAuthority(change);
     if (!proposal) return false;
     const proof = await owner.protected.confirmAuthority(
       proposal.digest,
@@ -239,7 +255,7 @@ export class SecretAuthorityChanges {
           run: async (proof) => {
             if (target) return this.handOffRemoval(owner, target, authority, spec);
             const stored = signed ? await signed.save(proof) : await local();
-            if (stored && remote) this.confirmed(remote, saved);
+            if (stored && remote) this.confirmed(remote, saved, spec.secret);
             this.host.say(stored ? saved : unchanged);
           },
         },
@@ -292,7 +308,7 @@ export class SecretAuthorityChanges {
           label: confirm,
           run: async (proof) => {
             const stored = await signed.save(proof);
-            if (stored) this.confirmed(target.paired, saved);
+            if (stored) this.confirmed(target.paired, saved, spec.secret);
             status(stored ? saved : unchanged);
           },
         },

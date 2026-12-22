@@ -50,6 +50,10 @@ export type SecretAsk = { task: string | null; run: SecretRun; runner?: string }
  * cannot confirm the person; `nowhere` when neither can.
  */
 export type SecretAllowsWhere = "here" | "elsewhere" | "nowhere";
+export type CardAllowsWhere = SecretAllowsWhere | "computer";
+export function offersLasting(where: CardAllowsWhere) {
+  return where === "here" || where === "computer";
+}
 
 /** The card separately checks for an approving computer before offering a signed setting. */
 export async function secretAllowsWhere(
@@ -266,7 +270,7 @@ export function secretApprovalBody(
   identities: SecretIdentities,
   notice?: string,
   forTask = false,
-  confirms: SecretAllowsWhere | "computer" = "here",
+  confirms: CardAllowsWhere = "here",
   approvers: readonly string[] = [],
   noPassword = false,
   always = true,
@@ -312,7 +316,7 @@ export function secretApprovalBody(
     ...use.facts.map((fact) => row(fact.name, text(fact.value))),
   ].join("");
   const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
-  const lasting = confirms === "here" || confirms === "computer";
+  const lasting = offersLasting(confirms);
   const offersAlways = lasting && !use.shortReadEligible && always;
   const choices = [
     choice(SECRETS_WORDS.once, words.once, "once"),
@@ -438,7 +442,7 @@ export function secretRowsBody(
   rows: readonly SecretRow[],
   identities: SecretIdentities,
   notice: string | undefined,
-  confirms: SecretAllowsWhere | "computer",
+  confirms: CardAllowsWhere,
   approvers: readonly string[],
   buttons: { task: boolean; always: boolean },
   noPassword: boolean,
@@ -486,7 +490,7 @@ export function secretRowsBody(
   const many = rows.some(({ use }) => use.secrets.length > 1) || rows.length > 1;
   const line = (label: string, value: string, allow: "once" | "lasting" | "task" | "deny") =>
     `<div${allow === "deny" ? "" : ` data-secret-allow="${allow === "once" ? "once" : "lasting"}"`}${allow === "task" ? " data-secret-task" : ""}><dt>${text(label)}</dt><dd>${text(value)}</dd></div>`;
-  const lasting = confirms === "here" || confirms === "computer";
+  const lasting = offersLasting(confirms);
   const legend = [
     line(SECRETS_WORDS.once, words.once, "once"),
     buttons.task ? line(SECRETS_WORDS.eachTask, words.task, "task") : "",

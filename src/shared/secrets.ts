@@ -484,8 +484,7 @@ export const secretActionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("end-read"), id: z.string() }),
   z.strictObject({ kind: z.literal("end-allowance"), id: z.string() }),
   z.strictObject({ kind: z.literal("save-rules"), rules: z.array(secretRuleSchema) }),
-  // A secret's Always allowed setting (docs/secrets.md, "Always allowed"): on only
-  // in this computer's own window, under its fresh confirmation; off asks on its row.
+  // A linked window signs the exact setting proposed on this row.
   z.strictObject({ kind: z.literal("always-on"), ref: secretRefSchema }),
   z.strictObject({ kind: z.literal("always-off"), ref: secretRefSchema }),
   z.strictObject({ kind: z.literal("forget"), ref: secretRefSchema }),
@@ -1149,6 +1148,14 @@ export const SECRET_MAC_WORDS = {
   confirmRows: (home: string, count: number) => m.secretsMacConfirmRows({ home, count }),
   /** The same, for Allow for this task, or Allow for each task on a shared card's ticked rows. */
   confirmTask: (home: string, count: number) => m.secretsMacConfirmTask({ home, count }),
+  confirmAlways: (home: string, count: number) =>
+    m.secretsMacConfirmAlways({ home, count: formatNumber(count) }),
+  confirmShort: (home: string) =>
+    m.secretsMacConfirmShort({
+      home,
+      minutes: formatNumber(SHORT_READ_SECONDS / 60),
+      uses: formatNumber(SHORT_READ_USES),
+    }),
   /** The same, for Bring into Secrets on a bring that gives kept keys to its program. */
   confirmBring: (home: string) => m.secretsMacConfirmBring({ home }),
   /** Added to the home's enrollment card in this Mac's window, for the comparison. */

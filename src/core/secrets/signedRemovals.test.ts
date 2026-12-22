@@ -33,8 +33,8 @@ async function setup() {
     authentication: { available: async () => canConfirm, confirm: async () => true },
     now: () => now,
   });
-  async function localSave(rules: Rule[], devices: ApprovalDevice[]) {
-    const proposal = backend.proposeAuthority({ rules, devices });
+  async function localSave(rules: Rule[], devices: ApprovalDevice[], alwaysAllowed: string[] = []) {
+    const proposal = backend.proposeAuthority({ rules, devices, alwaysAllowed });
     if (!proposal) throw new Error("No local authority");
     const proof = await backend.confirmAuthority(proposal.digest, now + 1_000, "Save authority");
     expect(await backend.saveAuthority(proposal.authority, proof)).toBe("stored");
@@ -211,6 +211,7 @@ it("binds additions and removals to the current key, proposed revision, nonce an
           f.device.paired ?? "",
           f.now() + 300_000,
           () => true,
+          [{ ref: f.rule.secret, discoverable: true }],
         );
       const change = operation === "add" ? add() : f.removeRule();
       if (!change) throw new Error("No challenge for the enrolled window");
@@ -245,4 +246,28 @@ it("binds additions and removals to the current key, proposed revision, nonce an
       );
     }
   }
+});
+
+// A signed key switch prunes hidden sign-in decisions just like a local confirmation.
+it("drops a hidden key and its rules when another key becomes Always allowed", async () => {
+  const f = await setup();
+  const hidden = "calendar-sign-in";
+  await f.localSave(
+    [f.rule, { ...f.rule, id: "calendar-rule", secret: hidden }],
+    [f.device],
+    [hidden],
+  );
+  const change = f.backend.proposeAuthorityAddition(
+    f.rule.secret,
+    f.device.paired ?? "",
+    f.now() + 300_000,
+    () => true,
+    [
+      { ref: hidden, discoverable: false },
+      { ref: f.rule.secret, discoverable: true },
+    ],
+  );
+  if (!change) throw new Error("Missing key switch challenge");
+  expect(await change.save(f.signed(change.challenge))).toBe(true);
+  expect(f.backend.authority()).toMatchObject({ rules: [], alwaysAllowed: [f.rule.secret] });
 });

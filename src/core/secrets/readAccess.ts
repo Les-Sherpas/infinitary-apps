@@ -6,7 +6,6 @@ export { SHORT_READ_SECONDS, SHORT_READ_USES } from "@shared/secrets";
 export type ReadPermission = {
   id: string;
   key: string;
-  confirmedOn?: string;
   label: string;
   destination: string;
   secrets: string[];
@@ -26,9 +25,7 @@ export class ReadAccess {
 
   constructor(private readonly now: () => number) {}
 
-  grant(
-    facts: Pick<ReadPermission, "key" | "label" | "destination" | "secrets" | "confirmedOn">,
-  ): string {
+  grant(facts: Pick<ReadPermission, "key" | "label" | "destination" | "secrets">): string {
     this.endKey(facts.key);
     const id = randomUUID();
     this.permissions.set(id, {

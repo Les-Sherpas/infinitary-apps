@@ -424,8 +424,7 @@ export class RemoteApprovals {
    * `fields.uses` in their order, each with its kept, unspent, unexpired
    * nonce and its expiry, under the last line of the decision's kind. Then
    * every nonce is spent at once and each use gets its own proof, which
-   * `spend` (Only this time) or `spendTask` (Allow for this task), as the
-   * kind signed, passes once for that use and digest before its challenge's
+   * `spendKind` passes only as the signed kind, once for that use and digest before its challenge's
    * expiry; otherwise no nonce is spent and no proof
    * is made. Nothing here awaits, so no other decision runs between the
    * check and the spend.

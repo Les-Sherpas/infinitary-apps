@@ -4,8 +4,14 @@ import {
   type SecretDecisionNotKept,
   type SecretUseAnswer,
 } from "@shared/secrets";
-import { type SecretAllowsWhere, type SecretAsk, secretStillWaiting } from "./approvalCard";
-import type { Authority, Rule } from "./authority";
+import {
+  type CardAllowsWhere,
+  offersLasting,
+  type SecretAsk,
+  secretStillWaiting,
+} from "./approvalCard";
+import type { Authority } from "./authority";
+import { allowingKeys } from "./keptDecisions";
 import type { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 
@@ -29,7 +35,7 @@ export function answersForUse(context: {
   reoffer: (message: string | undefined) => Promise<void>;
   /** `always` false while the administrator's policy turns Always allowed off. */
   offers: {
-    where: SecretAllowsWhere | "computer";
+    where: CardAllowsWhere;
     short: boolean;
     forTask: boolean;
     always: boolean;
@@ -83,17 +89,7 @@ export function answersForUse(context: {
     const authority = owner.protected.authority();
     if (!authority || !ask.operation) return;
     const metadata = await owner.protected.metadata();
-    // Every secret this use names is set to Always allowed; no decision for this
-    // exact run is saved. Their Ask rules go, since the setting outranks them,
-    // and a saved Never still refuses (docs/secrets.md, "Always allowed").
-    const rules = authority.rules.filter(
-      (rule) => !(rule.effect === "ask" && refs.includes(rule.secret)),
-    );
-    const proposal = owner.protected.proposeAuthority({
-      rules: withoutKept(rules, metadata),
-      devices: authority.devices,
-      alwaysAllowed: allowedKept([...(authority.alwaysAllowed ?? []), ...refs], metadata),
-    });
+    const proposal = owner.protected.proposeAuthority(allowingKeys(authority, refs, metadata));
     if (!proposal) return;
     const proofs = await owner.protected.confirmUseAndAuthority(
       { request, digest, expires: expires() },
@@ -120,7 +116,7 @@ export function answersForUse(context: {
   const { where, short, forTask, always: offersAlways } = context.offers;
   const allow = (label: string, run: () => Promise<void>, kind: SecretUseAnswer) =>
     [{ label, run, kind }] as const;
-  const lasting = where === "here" || where === "computer";
+  const lasting = offersLasting(where);
   // The footer draws the default last, so this reads Not now, the lasting
   // allow, Allow for this task, then Only this time (INF-7339's plan).
   return [
@@ -165,32 +161,4 @@ export async function saveDecision(
   } catch {
     return words.notKept("unconfirmed");
   }
-}
-
-/**
- * The saved decisions without those naming a hidden entry (docs/secrets.md,
- * "App sign-ins", "Programs that keep running"): signing in, or giving a key
- * with a program, is its consent, so such a decision no longer applies, is
- * not shown, and the next confirmed save leaves it out.
- */
-export function withoutKept(
-  rules: readonly Rule[],
-  entries: readonly { ref: string; discoverable?: boolean }[],
-): Rule[] {
-  const kept = new Set(entries.filter((entry) => !entry.discoverable).map((entry) => entry.ref));
-  return rules.filter((rule) => !kept.has(rule.secret));
-}
-
-/**
- * The secrets set to Always allowed that still apply (docs/secrets.md, "Always
- * allowed"): each one a crew-visible entry kept now. A forgotten secret's
- * setting goes with it, and its reference is never given to a new one
- * (`namedSecrets`); a hidden entry's consent was its giving.
- */
-export function allowedKept(
-  allowed: readonly string[],
-  entries: readonly { ref: string; discoverable?: boolean }[],
-): string[] {
-  const visible = new Set(entries.filter((entry) => entry.discoverable).map((entry) => entry.ref));
-  return [...new Set(allowed)].filter((ref) => visible.has(ref));
 }

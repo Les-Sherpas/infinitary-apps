@@ -65,6 +65,8 @@ type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 const PAIRED = "studio-mac";
 
 function world(signedSettings = false) {
+  let enabled = true;
+  const reasons: string[] = [];
   const feed: unknown[] = [];
   const cards: Raised[] = [];
   const sent: string[] = [];
@@ -94,7 +96,8 @@ function world(signedSettings = false) {
     // The paired Mac's window controls the home; the phone does not.
     controller: (device) => device === PAIRED,
     approvingComputer: (device) => signedSettings && device === PAIRED,
-    approvingMac: (device) => signedSettings && device === PAIRED,
+    approvingMac: (device) =>
+      signedSettings && enabled && (device === PAIRED || device === "office-pc"),
     changedElsewhere: (change) => feed.push(change),
     homeName: () => "MacBook Pro",
   });
@@ -133,7 +136,7 @@ function world(signedSettings = false) {
     }),
   );
   /** What the view's link does: each request reaches the home as this paired Mac's. */
-  const invoke = async (channel: string, args: unknown[]): Promise<unknown> =>
+  const invoke = async (channel: string, args: unknown[], paired = PAIRED): Promise<unknown> =>
     asAView(
       () => {
         const [input] = args as [never];
@@ -147,7 +150,7 @@ function world(signedSettings = false) {
         throw new Error(`Not a Secrets request: ${channel}`);
       },
       {
-        view: PAIRED,
+        view: paired,
         changes: signedSettings ? [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS] : [],
       },
     );
@@ -162,7 +165,8 @@ function world(signedSettings = false) {
               custody,
               authentication: {
                 available: async () => true,
-                confirm: async () => {
+                confirm: async (reason) => {
+                  reasons.push(reason);
                   macConfirms += 1;
                   return touchId;
                 },
@@ -228,6 +232,10 @@ function world(signedSettings = false) {
   return {
     settings,
     feed,
+    reasons,
+    stopApproving: () => {
+      enabled = false;
+    },
     cards,
     sent,
     invoke,
@@ -250,8 +258,13 @@ function world(signedSettings = false) {
 }
 
 /** The captain turns on the Mac's switch on the home, the Mac offers its key, and the captain confirms there. */
-async function setUp(w: ReturnType<typeof world>, mac: MacApprover, label = "Studio Mac") {
-  await w.settings.action({ kind: "ask-phone", paired: PAIRED });
+async function setUp(
+  w: ReturnType<typeof world>,
+  mac: MacApprover,
+  label = "Studio Mac",
+  paired = PAIRED,
+) {
+  await w.settings.action({ kind: "ask-phone", paired });
   await mac.refresh();
   const card = w.cards.at(-1);
   expect(card?.title).toBe(SECRET_DEVICE_WORDS.enrollTitle(label));
@@ -369,6 +382,104 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     });
     return { rows, card, boxes };
   };
+
+  async function setting(w: ReturnType<typeof world>, scope: "switch" | "add") {
+    if (scope === "switch") return w.settings.action({ kind: "always-on", ref: INPUT.ref });
+    const view = await w.settings.put({
+      ...INPUT,
+      ref: "release-calendar",
+      label: "Release calendar",
+      alwaysAllowed: true,
+    });
+    expect(view.saved?.ref).toBe("release-calendar");
+    return view;
+  }
+
+  // Headless control: only the enrolled approving Mac or Windows PC whose window asked may sign this exact use or setting, including on Add secret.
+  for (const sender of ["phone", "another computer", "disabled", "older"] as const) {
+    for (const scope of ["short", "always", "rows", "switch", "add"] as const) {
+      it(`rejects a lasting ${scope} from ${sender}`, async () => {
+        const w = world(true);
+        await w.settings.put(INPUT);
+        const from = {
+          view:
+            sender === "phone"
+              ? "planning-phone"
+              : sender === "another computer"
+                ? "office-pc"
+                : PAIRED,
+          changes:
+            sender === "older"
+              ? [SIGNED_SECRET_REMOVALS]
+              : [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS],
+        };
+        let delivered = false;
+        const mac = w.approver(true, w.macCustody, async (channel, args) => {
+          if (channel !== "inf:secrets:decide") return w.invoke(channel, args);
+          delivered = true;
+          if (sender === "disabled") w.stopApproving();
+          return asAView(() => w.settings.decideRemotely(args[0] as never), from);
+        });
+        await (await setUp(w, mac)).confirm();
+        await mac.refresh();
+        const home = w.homeConfirms();
+        if (scope === "switch" || scope === "add") {
+          if (sender === "disabled") w.stopApproving();
+          const view = await asAView(() => setting(w, scope), from);
+          expect(view.question ?? null).toBeNull();
+        } else {
+          const rows = scope === "rows" ? await sharedCard(w) : undefined;
+          if (scope === "short") await w.ask();
+          if (scope === "always") await (await taskRuns(w)).run(1);
+          const pass = w.pass(scope === "short" ? SECRETS_WORDS.short : SECRETS_WORDS.always);
+          expect((await mac.act(pass.card, pass.action, rows?.boxes([])))?.refusal).toBeTruthy();
+          expect(delivered).toBe(true);
+        }
+        const view = await w.settings.view();
+        expect(view.alwaysAllowed).toEqual([]);
+        expect(view.reads).toEqual([]);
+        expect(view.uses.every((use) => use.state === "waiting")).toBe(true);
+        expect(w.homeConfirms()).toBe(home);
+        expect(w.feed).toEqual(scope === "add" ? [expect.objectContaining({ kind: "added" })] : []);
+      });
+    }
+  }
+
+  // Even a valid signature from another enrolled device cannot authorize the requesting window.
+  for (const paired of ["planning-phone", "office-pc"]) {
+    for (const scope of ["short", "always", "rows", "switch", "add"] as const) {
+      it(`rejects a ${scope} signature enrolled on ${paired} instead of this window`, async () => {
+        const w = world(true);
+        await w.settings.put(INPUT);
+        await (await setUp(w, w.approver())).confirm();
+        const custody = disposableCustody();
+        const other = w.approver(true, custody, (channel, args) => w.invoke(channel, args, paired));
+        await (await setUp(w, other, "Studio Mac", paired)).confirm();
+        const signer = w.approver(true, custody);
+        await signer.refresh();
+        const before = w.macConfirms();
+        if (scope === "switch" || scope === "add") {
+          const view = await asAView(() => setting(w, scope), {
+            view: PAIRED,
+            changes: [SIGNED_SECRET_REMOVALS, SIGNED_SECRET_SETTINGS],
+          });
+          if (!view.question) throw new Error("No switch challenge");
+          await signer.answerRemoval({ kind: "answer", pass: view.question.confirm.pass });
+        } else {
+          const rows = scope === "rows" ? await sharedCard(w) : undefined;
+          if (scope === "short") await w.ask();
+          if (scope === "always") await (await taskRuns(w)).run(1);
+          const pass = w.pass(scope === "short" ? SECRETS_WORDS.short : SECRETS_WORDS.always);
+          expect((await signer.act(pass.card, pass.action, rows?.boxes([])))?.refusal).toBeTruthy();
+        }
+        expect(w.macConfirms()).toBe(before + 1);
+        const view = await w.settings.view();
+        expect(view.alwaysAllowed).toEqual([]);
+        expect(view.reads).toEqual([]);
+        expect(w.feed).toEqual(scope === "add" ? [expect.objectContaining({ kind: "added" })] : []);
+      });
+    }
+  }
 
   it("signs a shared card's ticked rows in one list with one confirmation, and the home refuses the unticked one", async () => {
     const w = world();
@@ -693,30 +804,30 @@ function windowsHello() {
   return { api, state, keys };
 }
 
-describe("a Windows PC that approves Secrets uses for another computer", () => {
-  const PC = "Studio PC";
-  const NAME = "Infinitary Secret Approvals";
-  /** The PC's window, reaching the home as the view's link does, with signed removals listed. */
-  const pcApprover = (w: ReturnType<typeof world>, hello: WindowsHelloApi) => {
-    const custody = disposableCustody();
-    const approver = new MacApprover({
-      host: () => ({ signer: createWindowsHelloSigner(hello, custody, NAME) }),
-      label: () => PC,
-      home: () => "MacBook Pro",
-      invoke: (channel, args) =>
-        channel === "inf:secrets:view" || channel === "inf:secrets:action"
-          ? asAView(
-              () =>
-                channel === "inf:secrets:view"
-                  ? w.settings.view()
-                  : w.settings.action(args[0] as never),
-              { view: PAIRED, changes: [SIGNED_SECRET_REMOVALS] },
-            )
-          : w.invoke(channel, args),
-    });
-    return { approver, custody };
-  };
+const PC = "Studio PC";
+const NAME = "Infinitary Secret Approvals";
+/** The PC's window, reaching the home as the view's link does, with signed removals listed. */
+const pcApprover = (w: ReturnType<typeof world>, hello: WindowsHelloApi) => {
+  const custody = disposableCustody();
+  const approver = new MacApprover({
+    host: () => ({ signer: createWindowsHelloSigner(hello, custody, NAME) }),
+    label: () => PC,
+    home: () => "MacBook Pro",
+    invoke: (channel, args) =>
+      channel === "inf:secrets:view" || channel === "inf:secrets:action"
+        ? asAView(
+            () =>
+              channel === "inf:secrets:view"
+                ? w.settings.view()
+                : w.settings.action(args[0] as never),
+            { view: PAIRED, changes: [SIGNED_SECRET_REMOVALS] },
+          )
+        : w.invoke(channel, args),
+  });
+  return { approver, custody };
+};
 
+describe("lasting decisions from approving computers", () => {
   // Headless control: the enrolled computer signs the choice, even when the home could confirm.
   for (const system of ["macOS", "Windows"])
     for (const available of [false, true]) {
@@ -743,6 +854,19 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
         expect((await runs.run(1)).state).toBe("waiting");
         await press(SECRETS_WORDS.always);
         expect((await w.settings.view()).alwaysAllowed).toEqual([INPUT.ref]);
+        expect(w.feed.slice(0, 2)).toEqual(
+          [SECRETS_WORDS.short, SECRETS_WORDS.always].map((decision) => ({
+            kind: "decision",
+            window: PAIRED,
+            decision,
+            secret: INPUT.label,
+          })),
+        );
+        if (system === "macOS")
+          expect(w.reasons.slice(-2)).toEqual([
+            expect.stringContaining("MacBook Pro"),
+            expect.stringContaining("MacBook Pro"),
+          ]);
         for (const kind of ["always-off", "always-on"] as const) {
           const view = await asAView(() => w.settings.action({ kind, ref: INPUT.ref }), {
             view: PAIRED,
@@ -763,7 +887,9 @@ describe("a Windows PC that approves Secrets uses for another computer", () => {
         );
       });
     }
+});
 
+describe("a Windows PC that approves Secrets uses for another computer", () => {
   it("is set up once on the home with its Windows Hello key, and allows one use only after Windows Hello", async () => {
     const w = world();
     const hello = windowsHello();

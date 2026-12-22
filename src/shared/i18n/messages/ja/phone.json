@@ -104,6 +104,7 @@
   "phoneCardsAddPhotos": "写真を追加",
   "phoneCardsAnswerRequiredFirst": "先に必須の質問すべてに答えてください。",
   "phoneCardsApprovalAsks": "ここでの「許可」のたびに {confirmation} が求められます。",
+  "phoneCardsApprovalComputer": "シークレットの使用を承認できるよう設定した Mac または Windows PC で操作してください。",
   "phoneCardsApprovalOnDevices": "{computer} ではご本人の確認ができません。{devices} で、今回だけ許可してください。",
   "phoneCardsApprovalStillWaiting": "{computer} はこの判断を受け付けませんでした。使用はまだ待機しています。",
   "phoneCardsApprovalTurnOn": "ここで許可するには、「設定」で「シークレットの使用を承認」をオンにしてください。{computer} で許可することもできます。",

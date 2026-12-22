@@ -912,13 +912,6 @@ export class ProtectedSecrets implements SecretsBackend {
     if (shortRead && broker) {
       if (epoch !== this.readEpoch || this.now() >= expires) return false;
       broker.permission = this.readAccess.grant({
-        ...(remoteRead
-          ? {
-              confirmedOn:
-                ready.authority.authority.devices.find((one) => one.device === remoteRead)
-                  ?.paired ?? remoteRead,
-            }
-          : {}),
         key: broker.key,
         label: broker.description.facts.label,
         destination: broker.description.facts.destination,
@@ -1190,10 +1183,10 @@ export class ProtectedSecrets implements SecretsBackend {
     const checked = checkSignedUses(this, ready.remote, decision, uses, keys, computer);
     if (!checked) return undefined;
     const { proofs, refs, authority } = checked;
-    if (decision.kind !== "always" || !computer) return { proofs };
+    if (decision.kind !== "always" || !computer) return { proofs, refs };
     // Bind the setting to the signed uses before starting any program. A concurrent
     // authority write, including removing this device, invalidates the whole save.
-    const next = ready.authority.allowKeys(refs, computer);
+    const next = ready.authority.allowKeys(refs, computer, keys);
     const epoch = this.materialEpoch;
     const save = () =>
       this.writeAuthority(
@@ -1204,7 +1197,7 @@ export class ProtectedSecrets implements SecretsBackend {
           this.authorizationCurrent(epoch, authority.revision) &&
           ready.remote.launchedAlways(proofs),
       );
-    return { proofs, save };
+    return { proofs, refs, save };
   }
 
   /** The nonce an enrolled device signs with its decision on this use. */
@@ -1244,8 +1237,14 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.ready?.local.confirm("authority", digest, expires, reason);
   }
 
-  proposeAuthorityAddition(ref: string, paired: string, expires: number, permitted: () => boolean) {
-    const addition = this.ready?.authority.addition(ref, paired, expires, this.now);
+  proposeAuthorityAddition(
+    ref: string,
+    paired: string,
+    expires: number,
+    permitted: () => boolean,
+    entries: readonly Pick<VaultEntry, "ref" | "discoverable">[],
+  ) {
+    const addition = this.ready?.authority.addition(ref, paired, expires, this.now, entries);
     if (!addition) return undefined;
     const epoch = this.materialEpoch;
     return {

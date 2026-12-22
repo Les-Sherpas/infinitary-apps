@@ -628,11 +628,9 @@ export class MacApprover {
         kind,
       }),
       kind === "always"
-        ? uses.length === 1
-          ? SECRET_APPROVAL_CARD_WORDS.confirmAlways
-          : SECRET_ROWS_WORDS.confirmAlways(uses.length)
+        ? SECRET_MAC_WORDS.confirmAlways(home, uses.length)
         : kind === "short"
-          ? SECRET_APPROVAL_CARD_WORDS.confirmRead
+          ? SECRET_MAC_WORDS.confirmShort(home)
           : kind === "task"
             ? SECRET_MAC_WORDS.confirmTask(home, uses.length)
             : SECRET_MAC_WORDS.confirmRows(home, uses.length),

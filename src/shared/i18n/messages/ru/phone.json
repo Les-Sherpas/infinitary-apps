@@ -110,6 +110,7 @@
   "phoneCardsAddPhotos": "Добавить фото",
   "phoneCardsAnswerRequiredFirst": "Сначала ответьте на все обязательные вопросы.",
   "phoneCardsApprovalAsks": "Каждое нажатие «Разрешить» здесь запрашивает {confirmation}.",
+  "phoneCardsApprovalComputer": "Используйте Mac или ПК с Windows, настроенный для подтверждения использования секретов.",
   "phoneCardsApprovalOnDevices": "{computer} не может подтвердить, что это вы, поэтому разрешите это один раз на {devices}.",
   "phoneCardsApprovalStillWaiting": "Компьютер {computer} не принял это решение. Запрос на использование всё ещё ждёт.",
   "phoneCardsApprovalTurnOn": "Чтобы разрешать здесь, включите «Одобряет использование секретов» в Настройках. Разрешить можно и на компьютере {computer}.",

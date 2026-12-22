@@ -42,6 +42,7 @@ export type RemoteDecisionsHost = {
     changedElsewhere?: (change: SecretChangeElsewhere) => void;
     keyBrings?: (nonce: ChallengeNonce) => SecretApprovals["brings"];
   };
+  namesOf: (owner: Owner, refs: readonly string[]) => Promise<string>;
   /** The protected owner, opened when it is not open yet. */
   ready: () => Promise<Owner | undefined>;
   /** Whether a card of this group is up with its passes. */
@@ -269,6 +270,7 @@ export class SecretRemoteDecisions {
           if (notKept) return;
         }
         this.host.options.changedElsewhere?.({
+          secret: await this.host.namesOf(owner, checked.refs),
           kind: "decision",
           window: computer,
           decision: kind === "always" ? SECRETS_WORDS.always : SECRETS_WORDS.short,

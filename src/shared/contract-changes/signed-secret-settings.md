@@ -6,4 +6,3 @@ The window sets `signedSettingsHere` on its local Secrets view when it can sign 
 An `always-on` request from that window gets a question with the exact next revision's challenge, like `always-off`, but with a distinct addition request.
 An older home keeps the switch off in the remote window and its use cards keep only the choices the signing computer and home both support.
 A failed save after the signed run starts returns `notKept` only for the new Always allow decision, so the window can distinguish the run from the setting.
-A stale lasting press in that window returns the existing refusal and `reason: older` from `inf:cards:act` without signing.

@@ -10,6 +10,7 @@ import {
   sha256,
   writePrivateFile,
 } from "./custody";
+import { allowingKeys, type DecisionEntries } from "./keptDecisions";
 import { validRef } from "./vault";
 
 export type RuleEffect = "never" | "ask" | "allow";
@@ -210,24 +211,32 @@ export class ProtectedAuthority {
   }
 
   /** Derive the change here: no supplied rule or device can ride along with an addition. */
-  allowKeys(refs: readonly string[], paired: string) {
-    const { rules, devices, alwaysAllowed = [] } = this.current;
-    const next = this.proposal({
-      rules: rules.filter((rule) => rule.effect !== "ask" || !refs.includes(rule.secret)),
-      devices,
-      alwaysAllowed: [...new Set([...alwaysAllowed, ...refs])],
-    }).authority;
+  allowKeys(refs: readonly string[], paired: string, entries: DecisionEntries) {
+    const next = this.proposal(allowingKeys(this.current, refs, entries)).authority;
     return { ...structuredClone(next), confirmedOn: paired };
   }
 
-  addition(ref: string, paired: string, expires: number, now: () => number) {
+  addition(
+    ref: string,
+    paired: string,
+    expires: number,
+    now: () => number,
+    entries: DecisionEntries,
+  ) {
     if (
       !paired ||
+      !entries.some((entry) => entry.ref === ref && entry.discoverable) ||
       this.current.alwaysAllowed?.includes(ref) ||
       !this.current.devices.some((device) => device.paired === paired)
     )
       return undefined;
-    return this.signedChange(this.allowKeys([ref], paired), paired, expires, now, "always-on");
+    return this.signedChange(
+      this.allowKeys([ref], paired, entries),
+      paired,
+      expires,
+      now,
+      "always-on",
+    );
   }
 
   private signedChange(

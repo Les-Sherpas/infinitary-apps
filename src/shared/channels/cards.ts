@@ -73,11 +73,7 @@ export const cardChannels = {
       z.unknown().optional(),
       z.unknown().optional(),
     ]),
-    response: z.object({
-      effect: shellEffectSchema.optional(),
-      refusal: z.string().optional(),
-      reason: z.literal("older").optional(),
-    }),
+    response: z.object({ effect: shellEffectSchema.optional(), refusal: z.string().optional() }),
   },
   "inf:cards:minimize": {
     effect: "change",
