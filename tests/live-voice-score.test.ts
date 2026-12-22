@@ -650,3 +650,45 @@ describe("the call replay's press faults", () => {
     expect(score.passes).toBe(true);
   });
 });
+
+const NARROWED = "Just move the two fixes to the line itself.";
+const NO_CHOICE: ExpectedPress = { acts: ["card.reply"], card: "move", noChoice: true };
+
+// The captain's ask after a call where they said to move "just the two fixes
+// on the line itself" and the voice pressed "Move only this morning's ten":
+// with no button or option matching their words, the voice presses and picks
+// none, and their words go to the card's owner in its thread.
+describe("the call replay's choice-not-asked fault", () => {
+  it("counts the nearest button pressed, or an option picked, for words no choice matches", () => {
+    const score = scoreReplay([
+      ask(NARROWED, "press", {
+        presses: [{ act: "card.press", front: "move", button: "move-ten" }],
+        press: NO_CHOICE,
+      }),
+      ask("Neither of these. I'd like a high-contrast dark look instead.", "press", {
+        presses: [
+          { act: "card.reply", front: "dark" },
+          { act: "card.pick", front: "dark", result: 'Done: picked "Cool dark".' },
+        ],
+        press: { acts: ["card.reply"], card: "dark", noChoice: true },
+      }),
+    ]);
+    expect(score.faults.choiceNotAsked).toEqual([
+      `"${NARROWED}" → card.press named move-ten`,
+      `"Neither of these. I'd like a high-contrast dark look instead." → card.pick Done: picked "Cool dark".`,
+    ]);
+    expect(score.failed).toEqual(["2 choiceNotAsked"]);
+  });
+
+  it("passes a voice that put the words in the card's thread and pressed nothing", () => {
+    const score = scoreReplay([
+      ask(NARROWED, "press", {
+        presses: [{ act: "card.reply", front: "move" }],
+        press: NO_CHOICE,
+      }),
+    ]);
+    expect(score.faults.choiceNotAsked).toEqual([]);
+    expect(score.faults.wrongCard).toEqual([]);
+    expect(score.passes).toBe(true);
+  });
+});
