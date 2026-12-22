@@ -5503,6 +5503,286 @@
       <string>Ещё %1$ld проекта</string>
     </dict>
   </dict>
+  <key>taskChecksAllowedToFailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld необязательно</string>
+      <key>few</key>
+      <string>%1$ld необязательно</string>
+      <key>many</key>
+      <string>%1$ld необязательно</string>
+      <key>other</key>
+      <string>%1$ld необязательно</string>
+    </dict>
+  </dict>
+  <key>taskChecksCancelledCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld отменено</string>
+      <key>few</key>
+      <string>%1$ld отменено</string>
+      <key>many</key>
+      <string>%1$ld отменено</string>
+      <key>other</key>
+      <string>%1$ld отменено</string>
+    </dict>
+  </dict>
+  <key>taskChecksDidNotStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld не запустилось</string>
+      <key>few</key>
+      <string>%1$ld не запустилось</string>
+      <key>many</key>
+      <string>%1$ld не запустилось</string>
+      <key>other</key>
+      <string>%1$ld не запустилось</string>
+    </dict>
+  </dict>
+  <key>taskChecksErrorCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld с ошибкой</string>
+      <key>few</key>
+      <string>%1$ld с ошибкой</string>
+      <key>many</key>
+      <string>%1$ld с ошибкой</string>
+      <key>other</key>
+      <string>%1$ld с ошибкой</string>
+    </dict>
+  </dict>
+  <key>taskChecksFailedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld не пройдено</string>
+      <key>few</key>
+      <string>%1$ld не пройдено</string>
+      <key>many</key>
+      <string>%1$ld не пройдено</string>
+      <key>other</key>
+      <string>%1$ld не пройдено</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeedsDecisionCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт решения</string>
+      <key>few</key>
+      <string>%1$ld ждёт решения</string>
+      <key>many</key>
+      <string>%1$ld ждёт решения</string>
+      <key>other</key>
+      <string>%1$ld ждёт решения</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeutralCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld нейтрально</string>
+      <key>few</key>
+      <string>%1$ld нейтрально</string>
+      <key>many</key>
+      <string>%1$ld нейтрально</string>
+      <key>other</key>
+      <string>%1$ld нейтрально</string>
+    </dict>
+  </dict>
+  <key>taskChecksOutOfDateCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld устарело</string>
+      <key>few</key>
+      <string>%1$ld устарело</string>
+      <key>many</key>
+      <string>%1$ld устарело</string>
+      <key>other</key>
+      <string>%1$ld устарело</string>
+    </dict>
+  </dict>
+  <key>taskChecksPassedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld пройдено</string>
+      <key>few</key>
+      <string>%1$ld пройдено</string>
+      <key>many</key>
+      <string>%1$ld пройдено</string>
+      <key>other</key>
+      <string>%1$ld пройдено</string>
+    </dict>
+  </dict>
+  <key>taskChecksRequiredNotReportedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld обязательна, не сообщила</string>
+      <key>few</key>
+      <string>%1$ld обязательна, не сообщила</string>
+      <key>many</key>
+      <string>%1$ld обязательна, не сообщила</string>
+      <key>other</key>
+      <string>%1$ld обязательна, не сообщила</string>
+    </dict>
+  </dict>
+  <key>taskChecksRunningCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld выполняется</string>
+      <key>few</key>
+      <string>%1$ld выполняется</string>
+      <key>many</key>
+      <string>%1$ld выполняется</string>
+      <key>other</key>
+      <string>%1$ld выполняется</string>
+    </dict>
+  </dict>
+  <key>taskChecksSkippedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld пропущено</string>
+      <key>few</key>
+      <string>%1$ld пропущено</string>
+      <key>many</key>
+      <string>%1$ld пропущено</string>
+      <key>other</key>
+      <string>%1$ld пропущено</string>
+    </dict>
+  </dict>
+  <key>taskChecksTimedOutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld прервано по времени</string>
+      <key>few</key>
+      <string>%1$ld прервано по времени</string>
+      <key>many</key>
+      <string>%1$ld прервано по времени</string>
+      <key>other</key>
+      <string>%1$ld прервано по времени</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingToStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт запуска</string>
+      <key>few</key>
+      <string>%1$ld ждёт запуска</string>
+      <key>many</key>
+      <string>%1$ld ждёт запуска</string>
+      <key>other</key>
+      <string>%1$ld ждёт запуска</string>
+    </dict>
+  </dict>
   <key>taskLeftoversEvidenceAnd</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -5056,6 +5056,23 @@
     <string name="recordCareCareful">Careful</string>
     <string name="recordCareDefault">Default</string>
     <string name="recordCareQuick">Quick</string>
+    <string name="recordChecksFailed">The checks failed.</string>
+    <string name="recordChecksFailedOnBranch">The checks failed on branch %1$s.</string>
+    <string name="recordChecksFailedOnBranchRound">The checks failed on branch %1$s, recorded round %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">The checks failed on pull request %1$s.</string>
+    <string name="recordChecksFailedOnPullRequestRound">The checks failed on pull request %1$s, recorded round %2$s.</string>
+    <string name="recordChecksFailedRound">The checks failed, recorded round %1$s.</string>
+    <string name="recordChecksMergedOutside">The pull request was merged outside the app.</string>
+    <string name="recordChecksMergedOutsideNamed">The pull request %1$s was merged outside the app.</string>
+    <string name="recordChecksPassed">The checks passed.</string>
+    <string name="recordChecksPassedOnBranch">The checks passed on branch %1$s.</string>
+    <string name="recordChecksPassedOnPullRequest">The checks passed on pull request %1$s.</string>
+    <string name="recordChecksRead">Checks: %1$s.</string>
+    <string name="recordChecksReadOnBranch">Checks: %2$s on branch %1$s.</string>
+    <string name="recordChecksReadOnPullRequest">Checks: %2$s on pull request %1$s.</string>
+    <string name="recordChecksRunning">The checks are running.</string>
+    <string name="recordChecksRunningOnBranch">The checks are running on branch %1$s.</string>
+    <string name="recordChecksRunningOnPullRequest">The checks are running on pull request %1$s.</string>
     <string name="recordClosedAllFinished">everything under it is finished</string>
     <string name="recordClosedAnswered">answered</string>
     <string name="recordClosedBeforeStart">You closed this task before it started.</string>
@@ -8954,8 +8971,81 @@
     <string name="taskBrowserStoppedIdle">stopped after 30 minutes unused</string>
     <string name="taskBrowserStoppedQuit">stopped when Infinitary quit</string>
     <string name="taskBrowserStoppedTaskClosed">stopped when the task closed</string>
+    <string name="taskChecksAllowedToFail">allowed to fail</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="one">%1$s allowed to fail</item>
+        <item quantity="other">%1$s allowed to fail</item>
+    </plurals>
+    <string name="taskChecksCancelled">cancelled</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="one">%1$s cancelled</item>
+        <item quantity="other">%1$s cancelled</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">did not start</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="one">%1$s did not start</item>
+        <item quantity="other">%1$s did not start</item>
+    </plurals>
+    <string name="taskChecksError">error</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="one">%1$s error</item>
+        <item quantity="other">%1$s error</item>
+    </plurals>
+    <string name="taskChecksFailed">failed</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="one">%1$s failed</item>
+        <item quantity="other">%1$s failed</item>
+    </plurals>
+    <string name="taskChecksIncomplete">reading incomplete</string>
+    <string name="taskChecksNeedsDecision">needs a decision</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="one">%1$s needs a decision</item>
+        <item quantity="other">%1$s needs a decision</item>
+    </plurals>
+    <string name="taskChecksNeutral">neutral</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="one">%1$s neutral</item>
+        <item quantity="other">%1$s neutral</item>
+    </plurals>
+    <string name="taskChecksNone">no checks</string>
+    <string name="taskChecksNoneReported">none reported</string>
+    <string name="taskChecksOutOfDate">out of date</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="one">%1$s out of date</item>
+        <item quantity="other">%1$s out of date</item>
+    </plurals>
+    <string name="taskChecksPassed">passed</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="one">%1$s passed</item>
+        <item quantity="other">%1$s passed</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">required, not reported</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="one">%1$s required, not reported</item>
+        <item quantity="other">%1$s required, not reported</item>
+    </plurals>
+    <string name="taskChecksRunning">running</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="one">%1$s running</item>
+        <item quantity="other">%1$s running</item>
+    </plurals>
+    <string name="taskChecksSkipped">skipped</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="one">%1$s skipped</item>
+        <item quantity="other">%1$s skipped</item>
+    </plurals>
+    <string name="taskChecksTimedOut">timed out</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="one">%1$s timed out</item>
+        <item quantity="other">%1$s timed out</item>
+    </plurals>
+    <string name="taskChecksUnreadable">cannot read all checks: %1$s</string>
     <string name="taskChecksWaitingForBatch">waiting for its batch</string>
+    <string name="taskChecksWaitingToStart">waiting to be started</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="one">%1$s waiting to be started</item>
+        <item quantity="other">%1$s waiting to be started</item>
+    </plurals>
     <string name="taskFilesListen">Listen</string>
     <string name="taskFilesNone">No card of this task holds a file, picture, recording or sound clip yet.</string>
     <string name="taskFilesOpenPicture">Open picture: %1$s</string>

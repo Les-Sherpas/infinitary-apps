@@ -120300,6 +120300,584 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Quick`;
   }
+  function recordChecksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت الفحوصات.`;
+      case "de":
+        return `Die Überprüfungen sind fehlgeschlagen.`;
+      case "es":
+        return `Las comprobaciones fallaron.`;
+      case "fr":
+        return `Les vérifications ont échoué.`;
+      case "ja":
+        return `チェックに失敗しました。`;
+      case "ko":
+        return `검사가 실패했어요.`;
+      case "pl":
+        return `Kontrole niezaliczone.`;
+      case "pt-BR":
+        return `As verificações falharam.`;
+      case "ru":
+        return `Проверки не пройдены.`;
+      case "vi":
+        return `Các kiểm tra thất bại.`;
+      case "zh-Hans":
+        return `检查未通过。`;
+      case "zh-Hant":
+        return `檢查未通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed.‬`;
+    }
+    return `The checks failed.`;
+  }
+  function recordChecksFailedOnBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت فحوصات الفرع ${change}.`;
+      case "de":
+        return `Die Überprüfungen bei Branch ${change} sind fehlgeschlagen.`;
+      case "es":
+        return `Las comprobaciones de la rama ${change} fallaron.`;
+      case "fr":
+        return `Les vérifications de la branche ${change} ont échoué.`;
+      case "ja":
+        return `ブランチ ${change} のチェックに失敗しました。`;
+      case "ko":
+        return `분기 ${change}의 검사가 실패했어요.`;
+      case "pl":
+        return `Kontrole gałęzi ${change} niezaliczone.`;
+      case "pt-BR":
+        return `As verificações do branch ${change} falharam.`;
+      case "ru":
+        return `Проверки ветки ${change} не пройдены.`;
+      case "vi":
+        return `Các kiểm tra trên nhánh ${change} thất bại.`;
+      case "zh-Hans":
+        return `分支 ${change} 的检查未通过。`;
+      case "zh-Hant":
+        return `分支 ${change} 的檢查未通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð öñ ƀŕáñçĥ ${change}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed on branch ‬${change}‮.‬`;
+    }
+    return `The checks failed on branch ${change}.`;
+  }
+  function recordChecksFailedOnBranchRound(input2) {
+    const change = input2.change;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت فحوصات الفرع ${change}، الجولة المسجّلة ${round}.`;
+      case "de":
+        return `Die Überprüfungen bei Branch ${change} sind fehlgeschlagen; Runde ${round} erfasst.`;
+      case "es":
+        return `Las comprobaciones de la rama ${change} fallaron; ronda registrada: ${round}.`;
+      case "fr":
+        return `Les vérifications de la branche ${change} ont échoué, tour ${round} enregistré.`;
+      case "ja":
+        return `ブランチ ${change} のチェックに失敗しました（記録上の第${round}ラウンド）。`;
+      case "ko":
+        return `분기 ${change}의 검사가 실패했어요. 기록된 회차: ${round}.`;
+      case "pl":
+        return `Kontrole gałęzi ${change} niezaliczone, zapisana runda ${round}.`;
+      case "pt-BR":
+        return `As verificações do branch ${change} falharam; rodada registrada: ${round}.`;
+      case "ru":
+        return `Проверки ветки ${change} не пройдены, записан раунд ${round}.`;
+      case "vi":
+        return `Các kiểm tra trên nhánh ${change} thất bại, đã ghi nhận vòng ${round}.`;
+      case "zh-Hans":
+        return `分支 ${change} 的检查未通过，已记录第 ${round} 轮。`;
+      case "zh-Hant":
+        return `分支 ${change} 的檢查未通過，已記錄第 ${round} 輪。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð öñ ƀŕáñçĥ ${change}, ŕéçöŕðéð ŕöûñð ${round}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed on branch ‬${change}‮, recorded round ‬${round}‮.‬`;
+    }
+    return `The checks failed on branch ${change}, recorded round ${round}.`;
+  }
+  function recordChecksFailedOnPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت فحوصات طلب السحب ${change}.`;
+      case "de":
+        return `Die Überprüfungen bei Pull Request ${change} sind fehlgeschlagen.`;
+      case "es":
+        return `Las comprobaciones de la solicitud de incorporación de cambios ${change} fallaron.`;
+      case "fr":
+        return `Les vérifications de la demande de tirage ${change} ont échoué.`;
+      case "ja":
+        return `プルリクエスト ${change} のチェックに失敗しました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}의 검사가 실패했어요.`;
+      case "pl":
+        return `Kontrole pull requesta ${change} niezaliczone.`;
+      case "pt-BR":
+        return `As verificações da solicitação de pull ${change} falharam.`;
+      case "ru":
+        return `Проверки пул-реквеста ${change} не пройдены.`;
+      case "vi":
+        return `Các kiểm tra trên pull request ${change} thất bại.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 的检查未通过。`;
+      case "zh-Hant":
+        return `pull request ${change} 的檢查未通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð öñ þûļļ ŕéǫûéšţ ${change}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed on pull request ‬${change}‮.‬`;
+    }
+    return `The checks failed on pull request ${change}.`;
+  }
+  function recordChecksFailedOnPullRequestRound(input2) {
+    const change = input2.change;
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت فحوصات طلب السحب ${change}، الجولة المسجّلة ${round}.`;
+      case "de":
+        return `Die Überprüfungen bei Pull Request ${change} sind fehlgeschlagen; Runde ${round} erfasst.`;
+      case "es":
+        return `Las comprobaciones de la solicitud de incorporación de cambios ${change} fallaron; ronda registrada: ${round}.`;
+      case "fr":
+        return `Les vérifications de la demande de tirage ${change} ont échoué, tour ${round} enregistré.`;
+      case "ja":
+        return `プルリクエスト ${change} のチェックに失敗しました（記録上の第${round}ラウンド）。`;
+      case "ko":
+        return `끌어오기 요청 ${change}의 검사가 실패했어요. 기록된 회차: ${round}.`;
+      case "pl":
+        return `Kontrole pull requesta ${change} niezaliczone, zapisana runda ${round}.`;
+      case "pt-BR":
+        return `As verificações da solicitação de pull ${change} falharam; rodada registrada: ${round}.`;
+      case "ru":
+        return `Проверки пул-реквеста ${change} не пройдены, записан раунд ${round}.`;
+      case "vi":
+        return `Các kiểm tra trên pull request ${change} thất bại, đã ghi nhận vòng ${round}.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 的检查未通过，已记录第 ${round} 轮。`;
+      case "zh-Hant":
+        return `pull request ${change} 的檢查未通過，已記錄第 ${round} 輪。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð öñ þûļļ ŕéǫûéšţ ${change}, ŕéçöŕðéð ŕöûñð ${round}. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed on pull request ‬${change}‮, recorded round ‬${round}‮.‬`;
+    }
+    return `The checks failed on pull request ${change}, recorded round ${round}.`;
+  }
+  function recordChecksFailedRound(input2) {
+    const round = input2.round;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت الفحوصات، الجولة المسجّلة ${round}.`;
+      case "de":
+        return `Die Überprüfungen sind fehlgeschlagen; Runde ${round} erfasst.`;
+      case "es":
+        return `Las comprobaciones fallaron; ronda registrada: ${round}.`;
+      case "fr":
+        return `Les vérifications ont échoué, tour ${round} enregistré.`;
+      case "ja":
+        return `チェックに失敗しました（記録上の第${round}ラウンド）。`;
+      case "ko":
+        return `검사가 실패했어요. 기록된 회차: ${round}.`;
+      case "pl":
+        return `Kontrole niezaliczone, zapisana runda ${round}.`;
+      case "pt-BR":
+        return `As verificações falharam; rodada registrada: ${round}.`;
+      case "ru":
+        return `Проверки не пройдены, записан раунд ${round}.`;
+      case "vi":
+        return `Các kiểm tra thất bại, đã ghi nhận vòng ${round}.`;
+      case "zh-Hans":
+        return `检查未通过，已记录第 ${round} 轮。`;
+      case "zh-Hant":
+        return `檢查未通過，已記錄第 ${round} 輪。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš ƒáîļéð, ŕéçöŕðéð ŕöûñð ${round}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks failed, recorded round ‬${round}‮.‬`;
+    }
+    return `The checks failed, recorded round ${round}.`;
+  }
+  function recordChecksMergedOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب خارج التطبيق.`;
+      case "de":
+        return `Der Pull Request wurde außerhalb der App zusammengeführt.`;
+      case "es":
+        return `La solicitud de incorporación de cambios se fusionó fuera de la app.`;
+      case "fr":
+        return `La demande de tirage a été fusionnée en dehors de l’app.`;
+      case "ja":
+        return `プルリクエストはアプリの外でマージされました。`;
+      case "ko":
+        return `끌어오기 요청이 앱 밖에서 병합됐어요.`;
+      case "pl":
+        return `Pull request scalono poza aplikacją.`;
+      case "pt-BR":
+        return `A solicitação de pull foi mesclada fora do app.`;
+      case "ru":
+        return `Пул-реквест слит вне приложения.`;
+      case "vi":
+        return `Pull request đã được gộp bên ngoài ứng dụng.`;
+      case "zh-Hans":
+        return `拉取请求已在应用之外合并。`;
+      case "zh-Hant":
+        return `pull request 已在 Infinitary 之外合併。`;
+      case "en-XA":
+        return `[Ţĥé þûļļ ŕéǫûéšţ ŵáš ɱéŕĝéð öûţšîðé ţĥé áþþ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The pull request was merged outside the app.‬`;
+    }
+    return `The pull request was merged outside the app.`;
+  }
+  function recordChecksMergedOutsideNamed(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب ${change} خارج التطبيق.`;
+      case "de":
+        return `Der Pull Request ${change} wurde außerhalb der App zusammengeführt.`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${change} se fusionó fuera de la app.`;
+      case "fr":
+        return `La demande de tirage ${change} a été fusionnée en dehors de l’app.`;
+      case "ja":
+        return `プルリクエスト ${change} はアプリの外でマージされました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}이(가) 앱 밖에서 병합됐어요.`;
+      case "pl":
+        return `Pull request ${change} scalono poza aplikacją.`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} foi mesclada fora do app.`;
+      case "ru":
+        return `Пул-реквест ${change} слит вне приложения.`;
+      case "vi":
+        return `Pull request ${change} đã được gộp bên ngoài ứng dụng.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 已在应用之外合并。`;
+      case "zh-Hant":
+        return `pull request ${change} 已在 Infinitary 之外合併。`;
+      case "en-XA":
+        return `[Ţĥé þûļļ ŕéǫûéšţ ${change} ŵáš ɱéŕĝéð öûţšîðé ţĥé áþþ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The pull request ‬${change}‮ was merged outside the app.‬`;
+    }
+    return `The pull request ${change} was merged outside the app.`;
+  }
+  function recordChecksPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت الفحوصات.`;
+      case "de":
+        return `Die Überprüfungen waren erfolgreich.`;
+      case "es":
+        return `Las comprobaciones se superaron.`;
+      case "fr":
+        return `Les vérifications ont réussi.`;
+      case "ja":
+        return `チェックに合格しました。`;
+      case "ko":
+        return `검사를 통과했어요.`;
+      case "pl":
+        return `Kontrole zaliczone.`;
+      case "pt-BR":
+        return `As verificações passaram.`;
+      case "ru":
+        return `Проверки пройдены.`;
+      case "vi":
+        return `Các kiểm tra đã đạt.`;
+      case "zh-Hans":
+        return `检查已通过。`;
+      case "zh-Hant":
+        return `檢查已通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš þáššéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks passed.‬`;
+    }
+    return `The checks passed.`;
+  }
+  function recordChecksPassedOnBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت فحوصات الفرع ${change}.`;
+      case "de":
+        return `Die Überprüfungen bei Branch ${change} waren erfolgreich.`;
+      case "es":
+        return `Las comprobaciones de la rama ${change} se superaron.`;
+      case "fr":
+        return `Les vérifications de la branche ${change} ont réussi.`;
+      case "ja":
+        return `ブランチ ${change} のチェックに合格しました。`;
+      case "ko":
+        return `분기 ${change}의 검사를 통과했어요.`;
+      case "pl":
+        return `Kontrole gałęzi ${change} zaliczone.`;
+      case "pt-BR":
+        return `As verificações do branch ${change} passaram.`;
+      case "ru":
+        return `Проверки ветки ${change} пройдены.`;
+      case "vi":
+        return `Các kiểm tra trên nhánh ${change} đã đạt.`;
+      case "zh-Hans":
+        return `分支 ${change} 的检查已通过。`;
+      case "zh-Hant":
+        return `分支 ${change} 的檢查已通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš þáššéð öñ ƀŕáñçĥ ${change}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks passed on branch ‬${change}‮.‬`;
+    }
+    return `The checks passed on branch ${change}.`;
+  }
+  function recordChecksPassedOnPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت فحوصات طلب السحب ${change}.`;
+      case "de":
+        return `Die Überprüfungen bei Pull Request ${change} waren erfolgreich.`;
+      case "es":
+        return `Las comprobaciones de la solicitud de incorporación de cambios ${change} se superaron.`;
+      case "fr":
+        return `Les vérifications de la demande de tirage ${change} ont réussi.`;
+      case "ja":
+        return `プルリクエスト ${change} のチェックに合格しました。`;
+      case "ko":
+        return `끌어오기 요청 ${change}의 검사를 통과했어요.`;
+      case "pl":
+        return `Kontrole pull requesta ${change} zaliczone.`;
+      case "pt-BR":
+        return `As verificações da solicitação de pull ${change} passaram.`;
+      case "ru":
+        return `Проверки пул-реквеста ${change} пройдены.`;
+      case "vi":
+        return `Các kiểm tra trên pull request ${change} đã đạt.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 的检查已通过。`;
+      case "zh-Hant":
+        return `pull request ${change} 的檢查已通過。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš þáššéð öñ þûļļ ŕéǫûéšţ ${change}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks passed on pull request ‬${change}‮.‬`;
+    }
+    return `The checks passed on pull request ${change}.`;
+  }
+  function recordChecksRead(input2) {
+    const tally = input2.tally;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفحوصات: ${tally}.`;
+      case "de":
+        return `Überprüfungen: ${tally}.`;
+      case "es":
+        return `Comprobaciones: ${tally}.`;
+      case "fr":
+        return `Vérifications : ${tally}.`;
+      case "ja":
+        return `チェック：${tally}。`;
+      case "ko":
+        return `검사: ${tally}.`;
+      case "pl":
+        return `Kontrole: ${tally}.`;
+      case "pt-BR":
+        return `Verificações: ${tally}.`;
+      case "ru":
+        return `Проверки: ${tally}.`;
+      case "vi":
+        return `Các kiểm tra: ${tally}.`;
+      case "zh-Hans":
+        return `检查：${tally}。`;
+      case "zh-Hant":
+        return `檢查：${tally}。`;
+      case "en-XA":
+        return `[Çĥéçķš: ${tally}. ~~~]`;
+      case "ar-XB":
+        return `‮Checks: ‬${tally}‮.‬`;
+    }
+    return `Checks: ${tally}.`;
+  }
+  function recordChecksReadOnBranch(input2) {
+    const change = input2.change;
+    const tally = input2.tally;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحوصات الفرع ${change}: ${tally}.`;
+      case "de":
+        return `Überprüfungen bei Branch ${change}: ${tally}.`;
+      case "es":
+        return `Comprobaciones de la rama ${change}: ${tally}.`;
+      case "fr":
+        return `Vérifications de la branche ${change} : ${tally}.`;
+      case "ja":
+        return `ブランチ ${change} のチェック：${tally}。`;
+      case "ko":
+        return `분기 ${change}의 검사: ${tally}.`;
+      case "pl":
+        return `Kontrole gałęzi ${change}: ${tally}.`;
+      case "pt-BR":
+        return `Verificações do branch ${change}: ${tally}.`;
+      case "ru":
+        return `Проверки ветки ${change}: ${tally}.`;
+      case "vi":
+        return `Các kiểm tra trên nhánh ${change}: ${tally}.`;
+      case "zh-Hans":
+        return `分支 ${change} 的检查：${tally}。`;
+      case "zh-Hant":
+        return `分支 ${change} 的檢查：${tally}。`;
+      case "en-XA":
+        return `[Çĥéçķš: ${tally} öñ ƀŕáñçĥ ${change}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checks: ‬${tally}‮ on branch ‬${change}‮.‬`;
+    }
+    return `Checks: ${tally} on branch ${change}.`;
+  }
+  function recordChecksReadOnPullRequest(input2) {
+    const change = input2.change;
+    const tally = input2.tally;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحوصات طلب السحب ${change}: ${tally}.`;
+      case "de":
+        return `Überprüfungen bei Pull Request ${change}: ${tally}.`;
+      case "es":
+        return `Comprobaciones de la solicitud de incorporación de cambios ${change}: ${tally}.`;
+      case "fr":
+        return `Vérifications de la demande de tirage ${change} : ${tally}.`;
+      case "ja":
+        return `プルリクエスト ${change} のチェック：${tally}。`;
+      case "ko":
+        return `끌어오기 요청 ${change}의 검사: ${tally}.`;
+      case "pl":
+        return `Kontrole pull requesta ${change}: ${tally}.`;
+      case "pt-BR":
+        return `Verificações da solicitação de pull ${change}: ${tally}.`;
+      case "ru":
+        return `Проверки пул-реквеста ${change}: ${tally}.`;
+      case "vi":
+        return `Các kiểm tra trên pull request ${change}: ${tally}.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 的检查：${tally}。`;
+      case "zh-Hant":
+        return `pull request ${change} 的檢查：${tally}。`;
+      case "en-XA":
+        return `[Çĥéçķš: ${tally} öñ þûļļ ŕéǫûéšţ ${change}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checks: ‬${tally}‮ on pull request ‬${change}‮.‬`;
+    }
+    return `Checks: ${tally} on pull request ${change}.`;
+  }
+  function recordChecksRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفحوصات قيد التشغيل.`;
+      case "de":
+        return `Die Überprüfungen laufen.`;
+      case "es":
+        return `Las comprobaciones están en curso.`;
+      case "fr":
+        return `Les vérifications sont en cours.`;
+      case "ja":
+        return `チェックを実行中です。`;
+      case "ko":
+        return `검사가 실행 중이에요.`;
+      case "pl":
+        return `Kontrole trwają.`;
+      case "pt-BR":
+        return `As verificações estão em execução.`;
+      case "ru":
+        return `Проверки выполняются.`;
+      case "vi":
+        return `Các kiểm tra đang chạy.`;
+      case "zh-Hans":
+        return `检查正在运行。`;
+      case "zh-Hant":
+        return `檢查執行中。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš áŕé ŕûññîñĝ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks are running.‬`;
+    }
+    return `The checks are running.`;
+  }
+  function recordChecksRunningOnBranch(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحوصات الفرع ${change} قيد التشغيل.`;
+      case "de":
+        return `Die Überprüfungen bei Branch ${change} laufen.`;
+      case "es":
+        return `Las comprobaciones de la rama ${change} están en curso.`;
+      case "fr":
+        return `Les vérifications de la branche ${change} sont en cours.`;
+      case "ja":
+        return `ブランチ ${change} のチェックを実行中です。`;
+      case "ko":
+        return `분기 ${change}의 검사가 실행 중이에요.`;
+      case "pl":
+        return `Kontrole gałęzi ${change} trwają.`;
+      case "pt-BR":
+        return `As verificações do branch ${change} estão em execução.`;
+      case "ru":
+        return `Проверки ветки ${change} выполняются.`;
+      case "vi":
+        return `Các kiểm tra trên nhánh ${change} đang chạy.`;
+      case "zh-Hans":
+        return `分支 ${change} 的检查正在运行。`;
+      case "zh-Hant":
+        return `分支 ${change} 的檢查執行中。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš áŕé ŕûññîñĝ öñ ƀŕáñçĥ ${change}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks are running on branch ‬${change}‮.‬`;
+    }
+    return `The checks are running on branch ${change}.`;
+  }
+  function recordChecksRunningOnPullRequest(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحوصات طلب السحب ${change} قيد التشغيل.`;
+      case "de":
+        return `Die Überprüfungen bei Pull Request ${change} laufen.`;
+      case "es":
+        return `Las comprobaciones de la solicitud de incorporación de cambios ${change} están en curso.`;
+      case "fr":
+        return `Les vérifications de la demande de tirage ${change} sont en cours.`;
+      case "ja":
+        return `プルリクエスト ${change} のチェックを実行中です。`;
+      case "ko":
+        return `끌어오기 요청 ${change}의 검사가 실행 중이에요.`;
+      case "pl":
+        return `Kontrole pull requesta ${change} trwają.`;
+      case "pt-BR":
+        return `As verificações da solicitação de pull ${change} estão em execução.`;
+      case "ru":
+        return `Проверки пул-реквеста ${change} выполняются.`;
+      case "vi":
+        return `Các kiểm tra trên pull request ${change} đang chạy.`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 的检查正在运行。`;
+      case "zh-Hant":
+        return `pull request ${change} 的檢查執行中。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš áŕé ŕûññîñĝ öñ þûļļ ŕéǫûéšţ ${change}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks are running on pull request ‬${change}‮.‬`;
+    }
+    return `The checks are running on pull request ${change}.`;
+  }
   function recordClosedAllFinished() {
     switch (currentLanguage()) {
       case "ar":
@@ -249169,6 +249747,1491 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `stopped when the task closed`;
   }
+  function taskChecksAllowedToFail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح بفشلها`;
+      case "de":
+        return `Fehlschlag erlaubt`;
+      case "es":
+        return `fallo permitido`;
+      case "fr":
+        return `échec autorisé`;
+      case "ja":
+        return `失敗を許容`;
+      case "ko":
+        return `실패 허용`;
+      case "pl":
+        return `mogą się nie powieść`;
+      case "pt-BR":
+        return `falha permitida`;
+      case "ru":
+        return `необязательно`;
+      case "vi":
+        return `được phép thất bại`;
+      case "zh-Hans":
+        return `允许失败`;
+      case "zh-Hant":
+        return `允許失敗`;
+      case "en-XA":
+        return `[áļļöŵéð ţö ƒáîļ ~~~~~]`;
+      case "ar-XB":
+        return `‮allowed to fail‬`;
+    }
+    return `allowed to fail`;
+  }
+  function taskChecksAllowedToFailCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `مسموح بفشلها: ${count}`;
+          case "one":
+            return `مسموح بفشلها: ${count}`;
+          case "two":
+            return `مسموح بفشلها: ${count}`;
+          case "few":
+            return `مسموح بفشلها: ${count}`;
+          case "many":
+            return `مسموح بفشلها: ${count}`;
+          default:
+            return `مسموح بفشلها: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Fehlschlag erlaubt`;
+          default:
+            return `${count} Fehlschlag erlaubt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `fallo permitido: ${count}`;
+          case "many":
+            return `fallo permitido: ${count}`;
+          default:
+            return `fallo permitido: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `échec autorisé : ${count}`;
+          case "many":
+            return `échec autorisé : ${count}`;
+          default:
+            return `échec autorisé : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `失敗を許容 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `실패 허용 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} mogą się nie powieść`;
+          case "few":
+            return `${count} mogą się nie powieść`;
+          case "many":
+            return `${count} mogą się nie powieść`;
+          default:
+            return `${count} mogą się nie powieść`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `falha permitida: ${count}`;
+          case "many":
+            return `falha permitida: ${count}`;
+          default:
+            return `falha permitida: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} необязательно`;
+          case "few":
+            return `${count} необязательно`;
+          case "many":
+            return `${count} необязательно`;
+          default:
+            return `${count} необязательно`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} được phép thất bại`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项允许失败`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項允許失敗`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} áļļöŵéð ţö ƒáîļ ~~~~~~]`;
+          default:
+            return `[${count} áļļöŵéð ţö ƒáîļ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ allowed to fail‬`;
+          default:
+            return `${count}‮ allowed to fail‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} allowed to fail`;
+      default:
+        return `${count} allowed to fail`;
+    }
+  }
+  function taskChecksCancelled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغيت`;
+      case "de":
+        return `abgebrochen`;
+      case "es":
+        return `canceladas`;
+      case "fr":
+        return `annulé`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소됨`;
+      case "pl":
+        return `anulowane`;
+      case "pt-BR":
+        return `cancelado`;
+      case "ru":
+        return `отменено`;
+      case "vi":
+        return `đã hủy`;
+      case "zh-Hans":
+        return `已取消`;
+      case "zh-Hant":
+        return `已取消`;
+      case "en-XA":
+        return `[çáñçéļļéð ~~~]`;
+      case "ar-XB":
+        return `‮cancelled‬`;
+    }
+    return `cancelled`;
+  }
+  function taskChecksCancelledCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُلغيت: ${count}`;
+          case "one":
+            return `أُلغيت: ${count}`;
+          case "two":
+            return `أُلغيت: ${count}`;
+          case "few":
+            return `أُلغيت: ${count}`;
+          case "many":
+            return `أُلغيت: ${count}`;
+          default:
+            return `أُلغيت: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} abgebrochen`;
+          default:
+            return `${count} abgebrochen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `canceladas: ${count}`;
+          case "many":
+            return `canceladas: ${count}`;
+          default:
+            return `canceladas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `annulé : ${count}`;
+          case "many":
+            return `annulé : ${count}`;
+          default:
+            return `annulé : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `キャンセル ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `취소됨 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} anulowane`;
+          case "few":
+            return `${count} anulowane`;
+          case "many":
+            return `${count} anulowane`;
+          default:
+            return `${count} anulowane`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `cancelado: ${count}`;
+          case "many":
+            return `cancelado: ${count}`;
+          default:
+            return `cancelado: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} отменено`;
+          case "few":
+            return `${count} отменено`;
+          case "many":
+            return `${count} отменено`;
+          default:
+            return `${count} отменено`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đã hủy`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项已取消`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項已取消`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çáñçéļļéð ~~~~]`;
+          default:
+            return `[${count} çáñçéļļéð ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ cancelled‬`;
+          default:
+            return `${count}‮ cancelled‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} cancelled`;
+      default:
+        return `${count} cancelled`;
+    }
+  }
+  function taskChecksDidNotStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ`;
+      case "de":
+        return `nicht gestartet`;
+      case "es":
+        return `no se inició`;
+      case "fr":
+        return `non démarrée`;
+      case "ja":
+        return `開始されず`;
+      case "ko":
+        return `시작 안 됨`;
+      case "pl":
+        return `nie uruchomiła się`;
+      case "pt-BR":
+        return `não iniciou`;
+      case "ru":
+        return `не запустилось`;
+      case "vi":
+        return `chưa khởi chạy`;
+      case "zh-Hans":
+        return `未开始`;
+      case "zh-Hant":
+        return `未開始`;
+      case "en-XA":
+        return `[ðîð ñöţ šţáŕţ ~~~~~]`;
+      case "ar-XB":
+        return `‮did not start‬`;
+    }
+    return `did not start`;
+  }
+  function taskChecksDidNotStartCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لم يبدأ: ${count}`;
+          case "one":
+            return `لم يبدأ: ${count}`;
+          case "two":
+            return `لم يبدأ: ${count}`;
+          case "few":
+            return `لم يبدأ: ${count}`;
+          case "many":
+            return `لم يبدأ: ${count}`;
+          default:
+            return `لم يبدأ: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nicht gestartet`;
+          default:
+            return `${count} nicht gestartet`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `no se inició: ${count}`;
+          case "many":
+            return `no se inició: ${count}`;
+          default:
+            return `no se inició: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `non démarrée : ${count}`;
+          case "many":
+            return `non démarrée : ${count}`;
+          default:
+            return `non démarrée : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `開始されず ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `시작 안 됨 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nie uruchomiła się`;
+          case "few":
+            return `${count} nie uruchomiła się`;
+          case "many":
+            return `${count} nie uruchomiła się`;
+          default:
+            return `${count} nie uruchomiła się`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `não iniciou: ${count}`;
+          case "many":
+            return `não iniciou: ${count}`;
+          default:
+            return `não iniciou: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} не запустилось`;
+          case "few":
+            return `${count} не запустилось`;
+          case "many":
+            return `${count} не запустилось`;
+          default:
+            return `${count} не запустилось`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} chưa khởi chạy`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项未开始`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項未開始`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðîð ñöţ šţáŕţ ~~~~~]`;
+          default:
+            return `[${count} ðîð ñöţ šţáŕţ ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ did not start‬`;
+          default:
+            return `${count}‮ did not start‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} did not start`;
+      default:
+        return `${count} did not start`;
+    }
+  }
+  function taskChecksError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطأ`;
+      case "de":
+        return `Fehler`;
+      case "es":
+        return `error`;
+      case "fr":
+        return `anomalie`;
+      case "ja":
+        return `エラー`;
+      case "ko":
+        return `오류`;
+      case "pl":
+        return `błąd`;
+      case "pt-BR":
+        return `erro`;
+      case "ru":
+        return `с ошибкой`;
+      case "vi":
+        return `gặp sự cố`;
+      case "zh-Hans":
+        return `出错`;
+      case "zh-Hant":
+        return `錯誤`;
+      case "en-XA":
+        return `[éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮error‬`;
+    }
+    return `error`;
+  }
+  function taskChecksErrorCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `خطأ: ${count}`;
+          case "one":
+            return `خطأ: ${count}`;
+          case "two":
+            return `خطأ: ${count}`;
+          case "few":
+            return `خطأ: ${count}`;
+          case "many":
+            return `خطأ: ${count}`;
+          default:
+            return `خطأ: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Fehler`;
+          default:
+            return `${count} Fehler`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `error: ${count}`;
+          case "many":
+            return `error: ${count}`;
+          default:
+            return `error: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `anomalie : ${count}`;
+          case "many":
+            return `anomalie : ${count}`;
+          default:
+            return `anomalie : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `エラー ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `오류 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} błąd`;
+          case "few":
+            return `${count} błąd`;
+          case "many":
+            return `${count} błąd`;
+          default:
+            return `${count} błąd`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `erro: ${count}`;
+          case "many":
+            return `erro: ${count}`;
+          default:
+            return `erro: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} с ошибкой`;
+          case "few":
+            return `${count} с ошибкой`;
+          case "many":
+            return `${count} с ошибкой`;
+          default:
+            return `${count} с ошибкой`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} gặp sự cố`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项出错`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項錯誤`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} éŕŕöŕ ~~]`;
+          default:
+            return `[${count} éŕŕöŕ ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ error‬`;
+          default:
+            return `${count}‮ error‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} error`;
+      default:
+        return `${count} error`;
+    }
+  }
+  function taskChecksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت`;
+      case "de":
+        return `fehlgeschlagen`;
+      case "es":
+        return `fallidas`;
+      case "fr":
+        return `échoué`;
+      case "ja":
+        return `失敗`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `niezaliczone`;
+      case "pt-BR":
+        return `com falha`;
+      case "ru":
+        return `не пройдено`;
+      case "vi":
+        return `thất bại`;
+      case "zh-Hans":
+        return `未通过`;
+      case "zh-Hant":
+        return `未通過`;
+      case "en-XA":
+        return `[ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮failed‬`;
+    }
+    return `failed`;
+  }
+  function taskChecksFailedCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `فشلت: ${count}`;
+          case "one":
+            return `فشلت: ${count}`;
+          case "two":
+            return `فشلت: ${count}`;
+          case "few":
+            return `فشلت: ${count}`;
+          case "many":
+            return `فشلت: ${count}`;
+          default:
+            return `فشلت: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} fehlgeschlagen`;
+          default:
+            return `${count} fehlgeschlagen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `fallidas: ${count}`;
+          case "many":
+            return `fallidas: ${count}`;
+          default:
+            return `fallidas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `échoué : ${count}`;
+          case "many":
+            return `échoué : ${count}`;
+          default:
+            return `échoué : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `失敗 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `실패 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} niezaliczone`;
+          case "few":
+            return `${count} niezaliczone`;
+          case "many":
+            return `${count} niezaliczone`;
+          default:
+            return `${count} niezaliczone`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `com falha: ${count}`;
+          case "many":
+            return `com falha: ${count}`;
+          default:
+            return `com falha: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} не пройдено`;
+          case "few":
+            return `${count} не пройдено`;
+          case "many":
+            return `${count} не пройдено`;
+          default:
+            return `${count} не пройдено`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thất bại`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项未通过`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項未通過`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ƒáîļéð ~~~]`;
+          default:
+            return `[${count} ƒáîļéð ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ failed‬`;
+          default:
+            return `${count}‮ failed‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} failed`;
+      default:
+        return `${count} failed`;
+    }
+  }
+  function taskChecksIncomplete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة غير مكتملة`;
+      case "de":
+        return `unvollständig gelesen`;
+      case "es":
+        return `lectura incompleta`;
+      case "fr":
+        return `lecture incomplète`;
+      case "ja":
+        return `取得が不完全`;
+      case "ko":
+        return `읽기 불완전`;
+      case "pl":
+        return `odczyt niepełny`;
+      case "pt-BR":
+        return `leitura incompleta`;
+      case "ru":
+        return `данные неполные`;
+      case "vi":
+        return `đọc chưa đầy đủ`;
+      case "zh-Hans":
+        return `读取不完整`;
+      case "zh-Hant":
+        return `讀取不完整`;
+      case "en-XA":
+        return `[ŕéáðîñĝ îñçöɱþļéţé ~~~~~~]`;
+      case "ar-XB":
+        return `‮reading incomplete‬`;
+    }
+    return `reading incomplete`;
+  }
+  function taskChecksNeedsDecision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى قرار`;
+      case "de":
+        return `braucht eine Entscheidung`;
+      case "es":
+        return `necesita una decisión`;
+      case "fr":
+        return `décision requise`;
+      case "ja":
+        return `判断が必要`;
+      case "ko":
+        return `결정 필요`;
+      case "pl":
+        return `wymaga decyzji`;
+      case "pt-BR":
+        return `precisa de uma decisão`;
+      case "ru":
+        return `ждёт решения`;
+      case "vi":
+        return `cần quyết định`;
+      case "zh-Hans":
+        return `需要决定`;
+      case "zh-Hant":
+        return `需要決定`;
+      case "en-XA":
+        return `[ñééðš á ðéçîšîöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮needs a decision‬`;
+    }
+    return `needs a decision`;
+  }
+  function taskChecksNeedsDecisionCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `يحتاج إلى قرار: ${count}`;
+          case "one":
+            return `يحتاج إلى قرار: ${count}`;
+          case "two":
+            return `يحتاج إلى قرار: ${count}`;
+          case "few":
+            return `يحتاج إلى قرار: ${count}`;
+          case "many":
+            return `يحتاج إلى قرار: ${count}`;
+          default:
+            return `يحتاج إلى قرار: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} braucht eine Entscheidung`;
+          default:
+            return `${count} brauchen eine Entscheidung`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `necesita una decisión: ${count}`;
+          case "many":
+            return `necesita una decisión: ${count}`;
+          default:
+            return `necesita una decisión: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `décision requise : ${count}`;
+          case "many":
+            return `décision requise : ${count}`;
+          default:
+            return `décision requise : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `判断が必要 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `결정 필요 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wymaga decyzji`;
+          case "few":
+            return `${count} wymaga decyzji`;
+          case "many":
+            return `${count} wymaga decyzji`;
+          default:
+            return `${count} wymaga decyzji`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `precisa de uma decisão: ${count}`;
+          case "many":
+            return `precisa de uma decisão: ${count}`;
+          default:
+            return `precisa de uma decisão: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ждёт решения`;
+          case "few":
+            return `${count} ждёт решения`;
+          case "many":
+            return `${count} ждёт решения`;
+          default:
+            return `${count} ждёт решения`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} cần quyết định`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项需要决定`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項需要決定`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñééðš á ðéçîšîöñ ~~~~~~]`;
+          default:
+            return `[${count} ñééðš á ðéçîšîöñ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ needs a decision‬`;
+          default:
+            return `${count}‮ needs a decision‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} needs a decision`;
+      default:
+        return `${count} needs a decision`;
+    }
+  }
+  function taskChecksNeutral() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محايد`;
+      case "de":
+        return `neutral`;
+      case "es":
+        return `neutras`;
+      case "fr":
+        return `neutre`;
+      case "ja":
+        return `中立`;
+      case "ko":
+        return `중립`;
+      case "pl":
+        return `neutralne`;
+      case "pt-BR":
+        return `neutro`;
+      case "ru":
+        return `нейтрально`;
+      case "vi":
+        return `trung lập`;
+      case "zh-Hans":
+        return `中性`;
+      case "zh-Hant":
+        return `中性`;
+      case "en-XA":
+        return `[ñéûţŕáļ ~~~]`;
+      case "ar-XB":
+        return `‮neutral‬`;
+    }
+    return `neutral`;
+  }
+  function taskChecksNeutralCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `محايد: ${count}`;
+          case "one":
+            return `محايد: ${count}`;
+          case "two":
+            return `محايد: ${count}`;
+          case "few":
+            return `محايد: ${count}`;
+          case "many":
+            return `محايد: ${count}`;
+          default:
+            return `محايد: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} neutral`;
+          default:
+            return `${count} neutral`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `neutras: ${count}`;
+          case "many":
+            return `neutras: ${count}`;
+          default:
+            return `neutras: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `neutre : ${count}`;
+          case "many":
+            return `neutre : ${count}`;
+          default:
+            return `neutre : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `中立 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `중립 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} neutralne`;
+          case "few":
+            return `${count} neutralne`;
+          case "many":
+            return `${count} neutralne`;
+          default:
+            return `${count} neutralne`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `neutro: ${count}`;
+          case "many":
+            return `neutro: ${count}`;
+          default:
+            return `neutro: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} нейтрально`;
+          case "few":
+            return `${count} нейтрально`;
+          case "many":
+            return `${count} нейтрально`;
+          default:
+            return `${count} нейтрально`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} trung lập`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项中性`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項中性`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñéûţŕáļ ~~~]`;
+          default:
+            return `[${count} ñéûţŕáļ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ neutral‬`;
+          default:
+            return `${count}‮ neutral‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} neutral`;
+      default:
+        return `${count} neutral`;
+    }
+  }
+  function taskChecksNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا فحوصات`;
+      case "de":
+        return `keine Überprüfungen`;
+      case "es":
+        return `sin comprobaciones`;
+      case "fr":
+        return `aucune vérification`;
+      case "ja":
+        return `チェックなし`;
+      case "ko":
+        return `검사 없음`;
+      case "pl":
+        return `bez kontroli`;
+      case "pt-BR":
+        return `sem verificações`;
+      case "ru":
+        return `проверок нет`;
+      case "vi":
+        return `không có kiểm tra nào`;
+      case "zh-Hans":
+        return `没有检查`;
+      case "zh-Hant":
+        return `沒有檢查`;
+      case "en-XA":
+        return `[ñö çĥéçķš ~~~]`;
+      case "ar-XB":
+        return `‮no checks‬`;
+    }
+    return `no checks`;
+  }
+  function taskChecksNoneReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُبلَّغ عن شيء`;
+      case "de":
+        return `keine gemeldet`;
+      case "es":
+        return `ninguna informada`;
+      case "fr":
+        return `aucune signalée`;
+      case "ja":
+        return `報告なし`;
+      case "ko":
+        return `보고된 검사 없음`;
+      case "pl":
+        return `nic nie zgłoszono`;
+      case "pt-BR":
+        return `nenhuma relatada`;
+      case "ru":
+        return `сведений нет`;
+      case "vi":
+        return `chưa có báo cáo`;
+      case "zh-Hans":
+        return `未报告任何检查`;
+      case "zh-Hant":
+        return `沒有回報任何檢查`;
+      case "en-XA":
+        return `[ñöñé ŕéþöŕţéð ~~~~~]`;
+      case "ar-XB":
+        return `‮none reported‬`;
+    }
+    return `none reported`;
+  }
+  function taskChecksOutOfDate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قديم`;
+      case "de":
+        return `veraltet`;
+      case "es":
+        return `desactualizada`;
+      case "fr":
+        return `obsolète`;
+      case "ja":
+        return `最新ではない`;
+      case "ko":
+        return `최신 아님`;
+      case "pl":
+        return `nieaktualna`;
+      case "pt-BR":
+        return `desatualizado`;
+      case "ru":
+        return `устарело`;
+      case "vi":
+        return `đã cũ`;
+      case "zh-Hans":
+        return `已过时`;
+      case "zh-Hant":
+        return `已過時`;
+      case "en-XA":
+        return `[öûţ öƒ ðáţé ~~~~]`;
+      case "ar-XB":
+        return `‮out of date‬`;
+    }
+    return `out of date`;
+  }
+  function taskChecksOutOfDateCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قديم: ${count}`;
+          case "one":
+            return `قديم: ${count}`;
+          case "two":
+            return `قديم: ${count}`;
+          case "few":
+            return `قديم: ${count}`;
+          case "many":
+            return `قديم: ${count}`;
+          default:
+            return `قديم: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} veraltet`;
+          default:
+            return `${count} veraltet`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `desactualizada: ${count}`;
+          case "many":
+            return `desactualizada: ${count}`;
+          default:
+            return `desactualizada: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `obsolète : ${count}`;
+          case "many":
+            return `obsolète : ${count}`;
+          default:
+            return `obsolète : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `最新ではない ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `최신 아님 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nieaktualna`;
+          case "few":
+            return `${count} nieaktualna`;
+          case "many":
+            return `${count} nieaktualna`;
+          default:
+            return `${count} nieaktualna`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `desatualizado: ${count}`;
+          case "many":
+            return `desatualizado: ${count}`;
+          default:
+            return `desatualizado: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} устарело`;
+          case "few":
+            return `${count} устарело`;
+          case "many":
+            return `${count} устарело`;
+          default:
+            return `${count} устарело`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đã cũ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项已过时`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項已過時`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} öûţ öƒ ðáţé ~~~~]`;
+          default:
+            return `[${count} öûţ öƒ ðáţé ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ out of date‬`;
+          default:
+            return `${count}‮ out of date‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} out of date`;
+      default:
+        return `${count} out of date`;
+    }
+  }
+  function taskChecksPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت`;
+      case "de":
+        return `erfolgreich`;
+      case "es":
+        return `superadas`;
+      case "fr":
+        return `réussi`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `zaliczone`;
+      case "pt-BR":
+        return `aprovado`;
+      case "ru":
+        return `пройдено`;
+      case "vi":
+        return `đã đạt`;
+      case "zh-Hans":
+        return `已通过`;
+      case "zh-Hant":
+        return `已通過`;
+      case "en-XA":
+        return `[þáššéð ~~]`;
+      case "ar-XB":
+        return `‮passed‬`;
+    }
+    return `passed`;
+  }
+  function taskChecksPassedCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `نجحت: ${count}`;
+          case "one":
+            return `نجحت: ${count}`;
+          case "two":
+            return `نجحت: ${count}`;
+          case "few":
+            return `نجحت: ${count}`;
+          case "many":
+            return `نجحت: ${count}`;
+          default:
+            return `نجحت: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} erfolgreich`;
+          default:
+            return `${count} erfolgreich`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `superadas: ${count}`;
+          case "many":
+            return `superadas: ${count}`;
+          default:
+            return `superadas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `réussi : ${count}`;
+          case "many":
+            return `réussi : ${count}`;
+          default:
+            return `réussi : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `合格 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `통과 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} zaliczone`;
+          case "few":
+            return `${count} zaliczone`;
+          case "many":
+            return `${count} zaliczone`;
+          default:
+            return `${count} zaliczone`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `aprovado: ${count}`;
+          case "many":
+            return `aprovado: ${count}`;
+          default:
+            return `aprovado: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} пройдено`;
+          case "few":
+            return `${count} пройдено`;
+          case "many":
+            return `${count} пройдено`;
+          default:
+            return `${count} пройдено`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đã đạt`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项已通过`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項已通過`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} þáššéð ~~~]`;
+          default:
+            return `[${count} þáššéð ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ passed‬`;
+          default:
+            return `${count}‮ passed‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} passed`;
+      default:
+        return `${count} passed`;
+    }
+  }
   function taskChecksRequiredNotReported() {
     switch (currentLanguage()) {
       case "ar":
@@ -249202,6 +251265,623 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `required, not reported`;
   }
+  function taskChecksRequiredNotReportedCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+          case "one":
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+          case "two":
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+          case "few":
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+          case "many":
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+          default:
+            return `مطلوب، لم يُبلَّغ عنه: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} erforderlich, nicht gemeldet`;
+          default:
+            return `${count} erforderlich, nicht gemeldet`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `obligatoria, sin informar: ${count}`;
+          case "many":
+            return `obligatoria, sin informar: ${count}`;
+          default:
+            return `obligatoria, sin informar: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `obligatoire, non signalée : ${count}`;
+          case "many":
+            return `obligatoire, non signalée : ${count}`;
+          default:
+            return `obligatoire, non signalée : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `必須、未報告 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `필수, 보고되지 않음 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wymagane, niezgłoszone`;
+          case "few":
+            return `${count} wymagane, niezgłoszone`;
+          case "many":
+            return `${count} wymagane, niezgłoszone`;
+          default:
+            return `${count} wymagane, niezgłoszone`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `obrigatória, não relatada: ${count}`;
+          case "many":
+            return `obrigatória, não relatada: ${count}`;
+          default:
+            return `obrigatória, não relatada: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} обязательна, не сообщила`;
+          case "few":
+            return `${count} обязательна, не сообщила`;
+          case "many":
+            return `${count} обязательна, не сообщила`;
+          default:
+            return `${count} обязательна, не сообщила`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} bắt buộc, chưa báo cáo`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项必需，未报告`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項必要，未回報`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŕéǫûîŕéð, ñöţ ŕéþöŕţéð ~~~~~~~~]`;
+          default:
+            return `[${count} ŕéǫûîŕéð, ñöţ ŕéþöŕţéð ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ required, not reported‬`;
+          default:
+            return `${count}‮ required, not reported‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} required, not reported`;
+      default:
+        return `${count} required, not reported`;
+    }
+  }
+  function taskChecksRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد التشغيل`;
+      case "de":
+        return `laufend`;
+      case "es":
+        return `en curso`;
+      case "fr":
+        return `en cours`;
+      case "ja":
+        return `実行中`;
+      case "ko":
+        return `실행 중`;
+      case "pl":
+        return `trwają`;
+      case "pt-BR":
+        return `em execução`;
+      case "ru":
+        return `выполняется`;
+      case "vi":
+        return `đang chạy`;
+      case "zh-Hans":
+        return `运行中`;
+      case "zh-Hant":
+        return `執行中`;
+      case "en-XA":
+        return `[ŕûññîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮running‬`;
+    }
+    return `running`;
+  }
+  function taskChecksRunningCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قيد التشغيل: ${count}`;
+          case "one":
+            return `قيد التشغيل: ${count}`;
+          case "two":
+            return `قيد التشغيل: ${count}`;
+          case "few":
+            return `قيد التشغيل: ${count}`;
+          case "many":
+            return `قيد التشغيل: ${count}`;
+          default:
+            return `قيد التشغيل: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} laufend`;
+          default:
+            return `${count} laufend`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `en curso: ${count}`;
+          case "many":
+            return `en curso: ${count}`;
+          default:
+            return `en curso: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `en cours : ${count}`;
+          case "many":
+            return `en cours : ${count}`;
+          default:
+            return `en cours : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `実行中 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `실행 중 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trwają`;
+          case "few":
+            return `${count} trwają`;
+          case "many":
+            return `${count} trwają`;
+          default:
+            return `${count} trwają`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `em execução: ${count}`;
+          case "many":
+            return `em execução: ${count}`;
+          default:
+            return `em execução: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} выполняется`;
+          case "few":
+            return `${count} выполняется`;
+          case "many":
+            return `${count} выполняется`;
+          default:
+            return `${count} выполняется`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang chạy`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项运行中`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項執行中`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŕûññîñĝ ~~~]`;
+          default:
+            return `[${count} ŕûññîñĝ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ running‬`;
+          default:
+            return `${count}‮ running‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} running`;
+      default:
+        return `${count} running`;
+    }
+  }
+  function taskChecksSkipped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متخطّى`;
+      case "de":
+        return `übersprungen`;
+      case "es":
+        return `omitidas`;
+      case "fr":
+        return `ignoré`;
+      case "ja":
+        return `スキップ`;
+      case "ko":
+        return `건너뜀`;
+      case "pl":
+        return `pominięte`;
+      case "pt-BR":
+        return `pulado`;
+      case "ru":
+        return `пропущено`;
+      case "vi":
+        return `đã bỏ qua`;
+      case "zh-Hans":
+        return `已跳过`;
+      case "zh-Hant":
+        return `已略過`;
+      case "en-XA":
+        return `[šķîþþéð ~~~]`;
+      case "ar-XB":
+        return `‮skipped‬`;
+    }
+    return `skipped`;
+  }
+  function taskChecksSkippedCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `متخطّى: ${count}`;
+          case "one":
+            return `متخطّى: ${count}`;
+          case "two":
+            return `متخطّى: ${count}`;
+          case "few":
+            return `متخطّى: ${count}`;
+          case "many":
+            return `متخطّى: ${count}`;
+          default:
+            return `متخطّى: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} übersprungen`;
+          default:
+            return `${count} übersprungen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `omitidas: ${count}`;
+          case "many":
+            return `omitidas: ${count}`;
+          default:
+            return `omitidas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ignoré : ${count}`;
+          case "many":
+            return `ignoré : ${count}`;
+          default:
+            return `ignoré : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `スキップ ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `건너뜀 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} pominięte`;
+          case "few":
+            return `${count} pominięte`;
+          case "many":
+            return `${count} pominięte`;
+          default:
+            return `${count} pominięte`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `pulado: ${count}`;
+          case "many":
+            return `pulado: ${count}`;
+          default:
+            return `pulado: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} пропущено`;
+          case "few":
+            return `${count} пропущено`;
+          case "many":
+            return `${count} пропущено`;
+          default:
+            return `${count} пропущено`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đã bỏ qua`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项已跳过`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項已略過`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} šķîþþéð ~~~]`;
+          default:
+            return `[${count} šķîþþéð ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ skipped‬`;
+          default:
+            return `${count}‮ skipped‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} skipped`;
+      default:
+        return `${count} skipped`;
+    }
+  }
+  function taskChecksTimedOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت مهلته`;
+      case "de":
+        return `Zeit überschritten`;
+      case "es":
+        return `tiempo agotado`;
+      case "fr":
+        return `délai dépassé`;
+      case "ja":
+        return `タイムアウト`;
+      case "ko":
+        return `시간 초과`;
+      case "pl":
+        return `przekroczyła limit czasu`;
+      case "pt-BR":
+        return `tempo esgotado`;
+      case "ru":
+        return `прервано по времени`;
+      case "vi":
+        return `hết thời gian chờ`;
+      case "zh-Hans":
+        return `已超时`;
+      case "zh-Hant":
+        return `已逾時`;
+      case "en-XA":
+        return `[ţîɱéð öûţ ~~~]`;
+      case "ar-XB":
+        return `‮timed out‬`;
+    }
+    return `timed out`;
+  }
+  function taskChecksTimedOutCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `انتهت مهلته: ${count}`;
+          case "one":
+            return `انتهت مهلته: ${count}`;
+          case "two":
+            return `انتهت مهلته: ${count}`;
+          case "few":
+            return `انتهت مهلته: ${count}`;
+          case "many":
+            return `انتهت مهلته: ${count}`;
+          default:
+            return `انتهت مهلته: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Zeit überschritten`;
+          default:
+            return `${count} Zeit überschritten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `tiempo agotado: ${count}`;
+          case "many":
+            return `tiempo agotado: ${count}`;
+          default:
+            return `tiempo agotado: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `délai dépassé : ${count}`;
+          case "many":
+            return `délai dépassé : ${count}`;
+          default:
+            return `délai dépassé : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `タイムアウト ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `시간 초과 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} przekroczyła limit czasu`;
+          case "few":
+            return `${count} przekroczyła limit czasu`;
+          case "many":
+            return `${count} przekroczyła limit czasu`;
+          default:
+            return `${count} przekroczyła limit czasu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `tempo esgotado: ${count}`;
+          case "many":
+            return `tempo esgotado: ${count}`;
+          default:
+            return `tempo esgotado: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} прервано по времени`;
+          case "few":
+            return `${count} прервано по времени`;
+          case "many":
+            return `${count} прервано по времени`;
+          default:
+            return `${count} прервано по времени`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} hết thời gian chờ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项已超时`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項已逾時`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţîɱéð öûţ ~~~~]`;
+          default:
+            return `[${count} ţîɱéð öûţ ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ timed out‬`;
+          default:
+            return `${count}‮ timed out‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} timed out`;
+      default:
+        return `${count} timed out`;
+    }
+  }
+  function taskChecksUnreadable(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة كل الفحوصات: ${problem}`;
+      case "de":
+        return `nicht alle Überprüfungen lesbar: ${problem}`;
+      case "es":
+        return `no se pueden leer todas las comprobaciones: ${problem}`;
+      case "fr":
+        return `impossible de lire toutes les vérifications : ${problem}`;
+      case "ja":
+        return `一部のチェックを取得できません：${problem}`;
+      case "ko":
+        return `모든 검사를 읽을 수 없음: ${problem}`;
+      case "pl":
+        return `nie można odczytać wszystkich kontroli: ${problem}`;
+      case "pt-BR":
+        return `não é possível ler todas as verificações: ${problem}`;
+      case "ru":
+        return `не удаётся прочитать все проверки: ${problem}`;
+      case "vi":
+        return `không thể đọc hết các kiểm tra: ${problem}`;
+      case "zh-Hans":
+        return `无法读取全部检查：${problem}`;
+      case "zh-Hant":
+        return `無法讀取所有檢查：${problem}`;
+      case "en-XA":
+        return `[çáññöţ ŕéáð áļļ çĥéçķš: ${problem} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cannot read all checks: ‬${problem}`;
+    }
+    return `cannot read all checks: ${problem}`;
+  }
   function taskChecksWaitingForBatch() {
     switch (currentLanguage()) {
       case "ar":
@@ -249234,6 +251914,160 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮waiting for its batch‬`;
     }
     return `waiting for its batch`;
+  }
+  function taskChecksWaitingToStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار بدء التشغيل`;
+      case "de":
+        return `wartet auf Start`;
+      case "es":
+        return `esperando inicio`;
+      case "fr":
+        return `en attente de lancement`;
+      case "ja":
+        return `開始待ち`;
+      case "ko":
+        return `시작 대기 중`;
+      case "pl":
+        return `czekają na uruchomienie`;
+      case "pt-BR":
+        return `aguardando início`;
+      case "ru":
+        return `ждёт запуска`;
+      case "vi":
+        return `đang chờ khởi chạy`;
+      case "zh-Hans":
+        return `等待启动`;
+      case "zh-Hant":
+        return `等待啟動`;
+      case "en-XA":
+        return `[ŵáîţîñĝ ţö ƀé šţáŕţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting to be started‬`;
+    }
+    return `waiting to be started`;
+  }
+  function taskChecksWaitingToStartCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `بانتظار بدء التشغيل: ${count}`;
+          case "one":
+            return `بانتظار بدء التشغيل: ${count}`;
+          case "two":
+            return `بانتظار بدء التشغيل: ${count}`;
+          case "few":
+            return `بانتظار بدء التشغيل: ${count}`;
+          case "many":
+            return `بانتظار بدء التشغيل: ${count}`;
+          default:
+            return `بانتظار بدء التشغيل: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wartet auf Start`;
+          default:
+            return `${count} warten auf Start`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `esperando inicio: ${count}`;
+          case "many":
+            return `esperando inicio: ${count}`;
+          default:
+            return `esperando inicio: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `en attente de lancement : ${count}`;
+          case "many":
+            return `en attente de lancement : ${count}`;
+          default:
+            return `en attente de lancement : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `開始待ち ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `시작 대기 중 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} czekają na uruchomienie`;
+          case "few":
+            return `${count} czekają na uruchomienie`;
+          case "many":
+            return `${count} czekają na uruchomienie`;
+          default:
+            return `${count} czekają na uruchomienie`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `aguardando início: ${count}`;
+          case "many":
+            return `aguardando início: ${count}`;
+          default:
+            return `aguardando início: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ждёт запуска`;
+          case "few":
+            return `${count} ждёт запуска`;
+          case "many":
+            return `${count} ждёт запуска`;
+          default:
+            return `${count} ждёт запуска`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang chờ khởi chạy`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项等待启动`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項等待啟動`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŵáîţîñĝ ţö ƀé šţáŕţéð ~~~~~~~~]`;
+          default:
+            return `[${count} ŵáîţîñĝ ţö ƀé šţáŕţéð ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ waiting to be started‬`;
+          default:
+            return `${count}‮ waiting to be started‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} waiting to be started`;
+      default:
+        return `${count} waiting to be started`;
+    }
   }
   function taskFilesListen() {
     switch (currentLanguage()) {
@@ -270925,6 +273759,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCareCareful,
     recordCareDefault,
     recordCareQuick,
+    recordChecksFailed,
+    recordChecksFailedOnBranch,
+    recordChecksFailedOnBranchRound,
+    recordChecksFailedOnPullRequest,
+    recordChecksFailedOnPullRequestRound,
+    recordChecksFailedRound,
+    recordChecksMergedOutside,
+    recordChecksMergedOutsideNamed,
+    recordChecksPassed,
+    recordChecksPassedOnBranch,
+    recordChecksPassedOnPullRequest,
+    recordChecksRead,
+    recordChecksReadOnBranch,
+    recordChecksReadOnPullRequest,
+    recordChecksRunning,
+    recordChecksRunningOnBranch,
+    recordChecksRunningOnPullRequest,
     recordClosedAllFinished,
     recordClosedAnswered,
     recordClosedBeforeStart,
@@ -274538,8 +277389,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedIdle,
     taskBrowserStoppedQuit,
     taskBrowserStoppedTaskClosed,
+    taskChecksAllowedToFail,
+    taskChecksAllowedToFailCount,
+    taskChecksCancelled,
+    taskChecksCancelledCount,
+    taskChecksDidNotStart,
+    taskChecksDidNotStartCount,
+    taskChecksError,
+    taskChecksErrorCount,
+    taskChecksFailed,
+    taskChecksFailedCount,
+    taskChecksIncomplete,
+    taskChecksNeedsDecision,
+    taskChecksNeedsDecisionCount,
+    taskChecksNeutral,
+    taskChecksNeutralCount,
+    taskChecksNone,
+    taskChecksNoneReported,
+    taskChecksOutOfDate,
+    taskChecksOutOfDateCount,
+    taskChecksPassed,
+    taskChecksPassedCount,
     taskChecksRequiredNotReported,
+    taskChecksRequiredNotReportedCount,
+    taskChecksRunning,
+    taskChecksRunningCount,
+    taskChecksSkipped,
+    taskChecksSkippedCount,
+    taskChecksTimedOut,
+    taskChecksTimedOutCount,
+    taskChecksUnreadable,
     taskChecksWaitingForBatch,
+    taskChecksWaitingToStart,
+    taskChecksWaitingToStartCount,
     taskFilesListen,
     taskFilesNone,
     taskFilesOpenPicture,
@@ -278178,6 +281060,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCareCareful": [],
     "recordCareDefault": [],
     "recordCareQuick": [],
+    "recordChecksFailed": [],
+    "recordChecksFailedOnBranch": ["change"],
+    "recordChecksFailedOnBranchRound": ["change", "round"],
+    "recordChecksFailedOnPullRequest": ["change"],
+    "recordChecksFailedOnPullRequestRound": ["change", "round"],
+    "recordChecksFailedRound": ["round"],
+    "recordChecksMergedOutside": [],
+    "recordChecksMergedOutsideNamed": ["change"],
+    "recordChecksPassed": [],
+    "recordChecksPassedOnBranch": ["change"],
+    "recordChecksPassedOnPullRequest": ["change"],
+    "recordChecksRead": ["tally"],
+    "recordChecksReadOnBranch": ["change", "tally"],
+    "recordChecksReadOnPullRequest": ["change", "tally"],
+    "recordChecksRunning": [],
+    "recordChecksRunningOnBranch": ["change"],
+    "recordChecksRunningOnPullRequest": ["change"],
     "recordClosedAllFinished": [],
     "recordClosedAnswered": [],
     "recordClosedBeforeStart": [],
@@ -281791,8 +284690,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedIdle": [],
     "taskBrowserStoppedQuit": [],
     "taskBrowserStoppedTaskClosed": [],
+    "taskChecksAllowedToFail": [],
+    "taskChecksAllowedToFailCount": ["count"],
+    "taskChecksCancelled": [],
+    "taskChecksCancelledCount": ["count"],
+    "taskChecksDidNotStart": [],
+    "taskChecksDidNotStartCount": ["count"],
+    "taskChecksError": [],
+    "taskChecksErrorCount": ["count"],
+    "taskChecksFailed": [],
+    "taskChecksFailedCount": ["count"],
+    "taskChecksIncomplete": [],
+    "taskChecksNeedsDecision": [],
+    "taskChecksNeedsDecisionCount": ["count"],
+    "taskChecksNeutral": [],
+    "taskChecksNeutralCount": ["count"],
+    "taskChecksNone": [],
+    "taskChecksNoneReported": [],
+    "taskChecksOutOfDate": [],
+    "taskChecksOutOfDateCount": ["count"],
+    "taskChecksPassed": [],
+    "taskChecksPassedCount": ["count"],
     "taskChecksRequiredNotReported": [],
+    "taskChecksRequiredNotReportedCount": ["count"],
+    "taskChecksRunning": [],
+    "taskChecksRunningCount": ["count"],
+    "taskChecksSkipped": [],
+    "taskChecksSkippedCount": ["count"],
+    "taskChecksTimedOut": [],
+    "taskChecksTimedOutCount": ["count"],
+    "taskChecksUnreadable": ["problem"],
     "taskChecksWaitingForBatch": [],
+    "taskChecksWaitingToStart": [],
+    "taskChecksWaitingToStartCount": ["count"],
     "taskFilesListen": [],
     "taskFilesNone": [],
     "taskFilesOpenPicture": ["alt"],
@@ -285368,6 +288298,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return items.length ? formatList(items) : void 0;
   }
+  const SAID_TALLY = "[tally]";
+  function wordTally(fills) {
+    const given = fills ?? {};
+    const items = [];
+    for (let at = 0; given[String(at)] !== void 0; at++) {
+      const name = given[String(at)];
+      if (typeof name !== "string") return void 0;
+      const lead = `${at}.`;
+      const own2 = Object.entries(given).flatMap(
+        ([key, value]) => key.startsWith(lead) ? [[key.slice(lead.length), value]] : []
+      );
+      const item = wordSaid(own2.length ? { m: name, a: Object.fromEntries(own2) } : { m: name });
+      if (item === void 0) return void 0;
+      items.push(item);
+    }
+    return items.length ? items.join(" · ") : void 0;
+  }
   const SAID_WORDS = "[words]";
   // @__NO_SIDE_EFFECTS__
   function saidPart(m, ...args) {
@@ -285381,6 +288328,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (typeof value === "string" || typeof value === "number") return value;
     if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
     if (value.m === SAID_LIST) return wordList(value.a);
+    if (value.m === SAID_TALLY) return wordTally(value.a);
     return wordSaid(value);
   }
   function wordSaid(fact) {

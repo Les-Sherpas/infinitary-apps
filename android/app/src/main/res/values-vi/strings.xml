@@ -4876,6 +4876,23 @@
     <string name="recordCareCareful">Cẩn thận</string>
     <string name="recordCareDefault">Mặc định</string>
     <string name="recordCareQuick">Nhanh</string>
+    <string name="recordChecksFailed">Các kiểm tra thất bại.</string>
+    <string name="recordChecksFailedOnBranch">Các kiểm tra trên nhánh %1$s thất bại.</string>
+    <string name="recordChecksFailedOnBranchRound">Các kiểm tra trên nhánh %1$s thất bại, đã ghi nhận vòng %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">Các kiểm tra trên pull request %1$s thất bại.</string>
+    <string name="recordChecksFailedOnPullRequestRound">Các kiểm tra trên pull request %1$s thất bại, đã ghi nhận vòng %2$s.</string>
+    <string name="recordChecksFailedRound">Các kiểm tra thất bại, đã ghi nhận vòng %1$s.</string>
+    <string name="recordChecksMergedOutside">Pull request đã được gộp bên ngoài ứng dụng.</string>
+    <string name="recordChecksMergedOutsideNamed">Pull request %1$s đã được gộp bên ngoài ứng dụng.</string>
+    <string name="recordChecksPassed">Các kiểm tra đã đạt.</string>
+    <string name="recordChecksPassedOnBranch">Các kiểm tra trên nhánh %1$s đã đạt.</string>
+    <string name="recordChecksPassedOnPullRequest">Các kiểm tra trên pull request %1$s đã đạt.</string>
+    <string name="recordChecksRead">Các kiểm tra: %1$s.</string>
+    <string name="recordChecksReadOnBranch">Các kiểm tra trên nhánh %1$s: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">Các kiểm tra trên pull request %1$s: %2$s.</string>
+    <string name="recordChecksRunning">Các kiểm tra đang chạy.</string>
+    <string name="recordChecksRunningOnBranch">Các kiểm tra trên nhánh %1$s đang chạy.</string>
+    <string name="recordChecksRunningOnPullRequest">Các kiểm tra trên pull request %1$s đang chạy.</string>
     <string name="recordClosedAllFinished">mọi mục bên dưới đã hoàn tất</string>
     <string name="recordClosedAnswered">đã được trả lời</string>
     <string name="recordClosedBeforeStart">Bạn đã đóng tác vụ này trước khi nó bắt đầu.</string>
@@ -8679,8 +8696,67 @@
     <string name="taskBrowserStoppedIdle">đã dừng sau 30 phút không dùng</string>
     <string name="taskBrowserStoppedQuit">đã dừng khi Infinitary thoát</string>
     <string name="taskBrowserStoppedTaskClosed">đã dừng khi tác vụ đóng</string>
+    <string name="taskChecksAllowedToFail">được phép thất bại</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="other">%1$s được phép thất bại</item>
+    </plurals>
+    <string name="taskChecksCancelled">đã hủy</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="other">%1$s đã hủy</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">chưa khởi chạy</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="other">%1$s chưa khởi chạy</item>
+    </plurals>
+    <string name="taskChecksError">gặp sự cố</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="other">%1$s gặp sự cố</item>
+    </plurals>
+    <string name="taskChecksFailed">thất bại</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="other">%1$s thất bại</item>
+    </plurals>
+    <string name="taskChecksIncomplete">đọc chưa đầy đủ</string>
+    <string name="taskChecksNeedsDecision">cần quyết định</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="other">%1$s cần quyết định</item>
+    </plurals>
+    <string name="taskChecksNeutral">trung lập</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="other">%1$s trung lập</item>
+    </plurals>
+    <string name="taskChecksNone">không có kiểm tra nào</string>
+    <string name="taskChecksNoneReported">chưa có báo cáo</string>
+    <string name="taskChecksOutOfDate">đã cũ</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="other">%1$s đã cũ</item>
+    </plurals>
+    <string name="taskChecksPassed">đã đạt</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="other">%1$s đã đạt</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">bắt buộc, chưa báo cáo</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="other">%1$s bắt buộc, chưa báo cáo</item>
+    </plurals>
+    <string name="taskChecksRunning">đang chạy</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="other">%1$s đang chạy</item>
+    </plurals>
+    <string name="taskChecksSkipped">đã bỏ qua</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="other">%1$s đã bỏ qua</item>
+    </plurals>
+    <string name="taskChecksTimedOut">hết thời gian chờ</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="other">%1$s hết thời gian chờ</item>
+    </plurals>
+    <string name="taskChecksUnreadable">không thể đọc hết các kiểm tra: %1$s</string>
     <string name="taskChecksWaitingForBatch">đang chờ lô gộp</string>
+    <string name="taskChecksWaitingToStart">đang chờ khởi chạy</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="other">%1$s đang chờ khởi chạy</item>
+    </plurals>
     <string name="taskFilesListen">Nghe</string>
     <string name="taskFilesNone">Chưa có thẻ nào của tác vụ này chứa tệp, ảnh, bản ghi hay đoạn âm thanh.</string>
     <string name="taskFilesOpenPicture">Mở ảnh: %1$s</string>

@@ -4518,6 +4518,23 @@ public enum PhoneMessages {
     public static func `recordCareCareful`() -> String { PhoneWords.format("recordCareCareful", []) }
     public static func `recordCareDefault`() -> String { PhoneWords.format("recordCareDefault", []) }
     public static func `recordCareQuick`() -> String { PhoneWords.format("recordCareQuick", []) }
+    public static func `recordChecksFailed`() -> String { PhoneWords.format("recordChecksFailed", []) }
+    public static func `recordChecksFailedOnBranch`(`change`: String) -> String { PhoneWords.format("recordChecksFailedOnBranch", [`change`]) }
+    public static func `recordChecksFailedOnBranchRound`(`change`: String, `round`: String) -> String { PhoneWords.format("recordChecksFailedOnBranchRound", [`change`, `round`]) }
+    public static func `recordChecksFailedOnPullRequest`(`change`: String) -> String { PhoneWords.format("recordChecksFailedOnPullRequest", [`change`]) }
+    public static func `recordChecksFailedOnPullRequestRound`(`change`: String, `round`: String) -> String { PhoneWords.format("recordChecksFailedOnPullRequestRound", [`change`, `round`]) }
+    public static func `recordChecksFailedRound`(`round`: String) -> String { PhoneWords.format("recordChecksFailedRound", [`round`]) }
+    public static func `recordChecksMergedOutside`() -> String { PhoneWords.format("recordChecksMergedOutside", []) }
+    public static func `recordChecksMergedOutsideNamed`(`change`: String) -> String { PhoneWords.format("recordChecksMergedOutsideNamed", [`change`]) }
+    public static func `recordChecksPassed`() -> String { PhoneWords.format("recordChecksPassed", []) }
+    public static func `recordChecksPassedOnBranch`(`change`: String) -> String { PhoneWords.format("recordChecksPassedOnBranch", [`change`]) }
+    public static func `recordChecksPassedOnPullRequest`(`change`: String) -> String { PhoneWords.format("recordChecksPassedOnPullRequest", [`change`]) }
+    public static func `recordChecksRead`(`tally`: String) -> String { PhoneWords.format("recordChecksRead", [`tally`]) }
+    public static func `recordChecksReadOnBranch`(`change`: String, `tally`: String) -> String { PhoneWords.format("recordChecksReadOnBranch", [`change`, `tally`]) }
+    public static func `recordChecksReadOnPullRequest`(`change`: String, `tally`: String) -> String { PhoneWords.format("recordChecksReadOnPullRequest", [`change`, `tally`]) }
+    public static func `recordChecksRunning`() -> String { PhoneWords.format("recordChecksRunning", []) }
+    public static func `recordChecksRunningOnBranch`(`change`: String) -> String { PhoneWords.format("recordChecksRunningOnBranch", [`change`]) }
+    public static func `recordChecksRunningOnPullRequest`(`change`: String) -> String { PhoneWords.format("recordChecksRunningOnPullRequest", [`change`]) }
     public static func `recordClosedAllFinished`() -> String { PhoneWords.format("recordClosedAllFinished", []) }
     public static func `recordClosedAnswered`() -> String { PhoneWords.format("recordClosedAnswered", []) }
     public static func `recordClosedBeforeStart`() -> String { PhoneWords.format("recordClosedBeforeStart", []) }
@@ -8131,8 +8148,39 @@ public enum PhoneMessages {
     public static func `taskBrowserStoppedIdle`() -> String { PhoneWords.format("taskBrowserStoppedIdle", []) }
     public static func `taskBrowserStoppedQuit`() -> String { PhoneWords.format("taskBrowserStoppedQuit", []) }
     public static func `taskBrowserStoppedTaskClosed`() -> String { PhoneWords.format("taskBrowserStoppedTaskClosed", []) }
+    public static func `taskChecksAllowedToFail`() -> String { PhoneWords.format("taskChecksAllowedToFail", []) }
+    public static func `taskChecksAllowedToFailCount`(`count`: Int) -> String { PhoneWords.format("taskChecksAllowedToFailCount", [`count`]) }
+    public static func `taskChecksCancelled`() -> String { PhoneWords.format("taskChecksCancelled", []) }
+    public static func `taskChecksCancelledCount`(`count`: Int) -> String { PhoneWords.format("taskChecksCancelledCount", [`count`]) }
+    public static func `taskChecksDidNotStart`() -> String { PhoneWords.format("taskChecksDidNotStart", []) }
+    public static func `taskChecksDidNotStartCount`(`count`: Int) -> String { PhoneWords.format("taskChecksDidNotStartCount", [`count`]) }
+    public static func `taskChecksError`() -> String { PhoneWords.format("taskChecksError", []) }
+    public static func `taskChecksErrorCount`(`count`: Int) -> String { PhoneWords.format("taskChecksErrorCount", [`count`]) }
+    public static func `taskChecksFailed`() -> String { PhoneWords.format("taskChecksFailed", []) }
+    public static func `taskChecksFailedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksFailedCount", [`count`]) }
+    public static func `taskChecksIncomplete`() -> String { PhoneWords.format("taskChecksIncomplete", []) }
+    public static func `taskChecksNeedsDecision`() -> String { PhoneWords.format("taskChecksNeedsDecision", []) }
+    public static func `taskChecksNeedsDecisionCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeedsDecisionCount", [`count`]) }
+    public static func `taskChecksNeutral`() -> String { PhoneWords.format("taskChecksNeutral", []) }
+    public static func `taskChecksNeutralCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeutralCount", [`count`]) }
+    public static func `taskChecksNone`() -> String { PhoneWords.format("taskChecksNone", []) }
+    public static func `taskChecksNoneReported`() -> String { PhoneWords.format("taskChecksNoneReported", []) }
+    public static func `taskChecksOutOfDate`() -> String { PhoneWords.format("taskChecksOutOfDate", []) }
+    public static func `taskChecksOutOfDateCount`(`count`: Int) -> String { PhoneWords.format("taskChecksOutOfDateCount", [`count`]) }
+    public static func `taskChecksPassed`() -> String { PhoneWords.format("taskChecksPassed", []) }
+    public static func `taskChecksPassedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksPassedCount", [`count`]) }
     public static func `taskChecksRequiredNotReported`() -> String { PhoneWords.format("taskChecksRequiredNotReported", []) }
+    public static func `taskChecksRequiredNotReportedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksRequiredNotReportedCount", [`count`]) }
+    public static func `taskChecksRunning`() -> String { PhoneWords.format("taskChecksRunning", []) }
+    public static func `taskChecksRunningCount`(`count`: Int) -> String { PhoneWords.format("taskChecksRunningCount", [`count`]) }
+    public static func `taskChecksSkipped`() -> String { PhoneWords.format("taskChecksSkipped", []) }
+    public static func `taskChecksSkippedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksSkippedCount", [`count`]) }
+    public static func `taskChecksTimedOut`() -> String { PhoneWords.format("taskChecksTimedOut", []) }
+    public static func `taskChecksTimedOutCount`(`count`: Int) -> String { PhoneWords.format("taskChecksTimedOutCount", [`count`]) }
+    public static func `taskChecksUnreadable`(`problem`: String) -> String { PhoneWords.format("taskChecksUnreadable", [`problem`]) }
     public static func `taskChecksWaitingForBatch`() -> String { PhoneWords.format("taskChecksWaitingForBatch", []) }
+    public static func `taskChecksWaitingToStart`() -> String { PhoneWords.format("taskChecksWaitingToStart", []) }
+    public static func `taskChecksWaitingToStartCount`(`count`: Int) -> String { PhoneWords.format("taskChecksWaitingToStartCount", [`count`]) }
     public static func `taskFilesListen`() -> String { PhoneWords.format("taskFilesListen", []) }
     public static func `taskFilesNone`() -> String { PhoneWords.format("taskFilesNone", []) }
     public static func `taskFilesOpenPicture`(`alt`: String) -> String { PhoneWords.format("taskFilesOpenPicture", [`alt`]) }
@@ -13170,6 +13218,23 @@ extension PhoneWords {
         "recordCareCareful": [],
         "recordCareDefault": [],
         "recordCareQuick": [],
+        "recordChecksFailed": [],
+        "recordChecksFailedOnBranch": ["change"],
+        "recordChecksFailedOnBranchRound": ["change", "round"],
+        "recordChecksFailedOnPullRequest": ["change"],
+        "recordChecksFailedOnPullRequestRound": ["change", "round"],
+        "recordChecksFailedRound": ["round"],
+        "recordChecksMergedOutside": [],
+        "recordChecksMergedOutsideNamed": ["change"],
+        "recordChecksPassed": [],
+        "recordChecksPassedOnBranch": ["change"],
+        "recordChecksPassedOnPullRequest": ["change"],
+        "recordChecksRead": ["tally"],
+        "recordChecksReadOnBranch": ["change", "tally"],
+        "recordChecksReadOnPullRequest": ["change", "tally"],
+        "recordChecksRunning": [],
+        "recordChecksRunningOnBranch": ["change"],
+        "recordChecksRunningOnPullRequest": ["change"],
         "recordClosedAllFinished": [],
         "recordClosedAnswered": [],
         "recordClosedBeforeStart": [],
@@ -16783,8 +16848,39 @@ extension PhoneWords {
         "taskBrowserStoppedIdle": [],
         "taskBrowserStoppedQuit": [],
         "taskBrowserStoppedTaskClosed": [],
+        "taskChecksAllowedToFail": [],
+        "taskChecksAllowedToFailCount": ["count"],
+        "taskChecksCancelled": [],
+        "taskChecksCancelledCount": ["count"],
+        "taskChecksDidNotStart": [],
+        "taskChecksDidNotStartCount": ["count"],
+        "taskChecksError": [],
+        "taskChecksErrorCount": ["count"],
+        "taskChecksFailed": [],
+        "taskChecksFailedCount": ["count"],
+        "taskChecksIncomplete": [],
+        "taskChecksNeedsDecision": [],
+        "taskChecksNeedsDecisionCount": ["count"],
+        "taskChecksNeutral": [],
+        "taskChecksNeutralCount": ["count"],
+        "taskChecksNone": [],
+        "taskChecksNoneReported": [],
+        "taskChecksOutOfDate": [],
+        "taskChecksOutOfDateCount": ["count"],
+        "taskChecksPassed": [],
+        "taskChecksPassedCount": ["count"],
         "taskChecksRequiredNotReported": [],
+        "taskChecksRequiredNotReportedCount": ["count"],
+        "taskChecksRunning": [],
+        "taskChecksRunningCount": ["count"],
+        "taskChecksSkipped": [],
+        "taskChecksSkippedCount": ["count"],
+        "taskChecksTimedOut": [],
+        "taskChecksTimedOutCount": ["count"],
+        "taskChecksUnreadable": ["problem"],
         "taskChecksWaitingForBatch": [],
+        "taskChecksWaitingToStart": [],
+        "taskChecksWaitingToStartCount": ["count"],
         "taskFilesListen": [],
         "taskFilesNone": [],
         "taskFilesOpenPicture": ["alt"],
@@ -17582,6 +17678,20 @@ extension PhoneWords {
         "shareVotesSoFar": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
+        "taskChecksAllowedToFailCount": "count",
+        "taskChecksCancelledCount": "count",
+        "taskChecksDidNotStartCount": "count",
+        "taskChecksErrorCount": "count",
+        "taskChecksFailedCount": "count",
+        "taskChecksNeedsDecisionCount": "count",
+        "taskChecksNeutralCount": "count",
+        "taskChecksOutOfDateCount": "count",
+        "taskChecksPassedCount": "count",
+        "taskChecksRequiredNotReportedCount": "count",
+        "taskChecksRunningCount": "count",
+        "taskChecksSkippedCount": "count",
+        "taskChecksTimedOutCount": "count",
+        "taskChecksWaitingToStartCount": "count",
         "taskLeftoversEvidenceAnd": "count",
         "taskLeftoversOthers": "count",
         "uiCardListAside": "count",

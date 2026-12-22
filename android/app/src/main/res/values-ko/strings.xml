@@ -4876,6 +4876,23 @@
     <string name="recordCareCareful">신중하게</string>
     <string name="recordCareDefault">기본</string>
     <string name="recordCareQuick">빠르게</string>
+    <string name="recordChecksFailed">검사가 실패했어요.</string>
+    <string name="recordChecksFailedOnBranch">분기 %1$s의 검사가 실패했어요.</string>
+    <string name="recordChecksFailedOnBranchRound">분기 %1$s의 검사가 실패했어요. 기록된 회차: %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">끌어오기 요청 %1$s의 검사가 실패했어요.</string>
+    <string name="recordChecksFailedOnPullRequestRound">끌어오기 요청 %1$s의 검사가 실패했어요. 기록된 회차: %2$s.</string>
+    <string name="recordChecksFailedRound">검사가 실패했어요. 기록된 회차: %1$s.</string>
+    <string name="recordChecksMergedOutside">끌어오기 요청이 앱 밖에서 병합됐어요.</string>
+    <string name="recordChecksMergedOutsideNamed">끌어오기 요청 %1$s이(가) 앱 밖에서 병합됐어요.</string>
+    <string name="recordChecksPassed">검사를 통과했어요.</string>
+    <string name="recordChecksPassedOnBranch">분기 %1$s의 검사를 통과했어요.</string>
+    <string name="recordChecksPassedOnPullRequest">끌어오기 요청 %1$s의 검사를 통과했어요.</string>
+    <string name="recordChecksRead">검사: %1$s.</string>
+    <string name="recordChecksReadOnBranch">분기 %1$s의 검사: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">끌어오기 요청 %1$s의 검사: %2$s.</string>
+    <string name="recordChecksRunning">검사가 실행 중이에요.</string>
+    <string name="recordChecksRunningOnBranch">분기 %1$s의 검사가 실행 중이에요.</string>
+    <string name="recordChecksRunningOnPullRequest">끌어오기 요청 %1$s의 검사가 실행 중이에요.</string>
     <string name="recordClosedAllFinished">하위 작업이 모두 끝남</string>
     <string name="recordClosedAnswered">답변함</string>
     <string name="recordClosedBeforeStart">시작하기 전에 이 작업을 닫았어요.</string>
@@ -8679,8 +8696,67 @@
     <string name="taskBrowserStoppedIdle">30분간 쓰지 않아 중지됨</string>
     <string name="taskBrowserStoppedQuit">Infinitary가 종료될 때 중지됨</string>
     <string name="taskBrowserStoppedTaskClosed">작업이 닫히면서 중지됨</string>
+    <string name="taskChecksAllowedToFail">실패 허용</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="other">실패 허용 %1$s개</item>
+    </plurals>
+    <string name="taskChecksCancelled">취소됨</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="other">취소됨 %1$s개</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">시작 안 됨</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="other">시작 안 됨 %1$s개</item>
+    </plurals>
+    <string name="taskChecksError">오류</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="other">오류 %1$s개</item>
+    </plurals>
+    <string name="taskChecksFailed">실패</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="other">실패 %1$s개</item>
+    </plurals>
+    <string name="taskChecksIncomplete">읽기 불완전</string>
+    <string name="taskChecksNeedsDecision">결정 필요</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="other">결정 필요 %1$s개</item>
+    </plurals>
+    <string name="taskChecksNeutral">중립</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="other">중립 %1$s개</item>
+    </plurals>
+    <string name="taskChecksNone">검사 없음</string>
+    <string name="taskChecksNoneReported">보고된 검사 없음</string>
+    <string name="taskChecksOutOfDate">최신 아님</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="other">최신 아님 %1$s개</item>
+    </plurals>
+    <string name="taskChecksPassed">통과</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="other">통과 %1$s개</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">필수, 보고되지 않음</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="other">필수, 보고되지 않음 %1$s개</item>
+    </plurals>
+    <string name="taskChecksRunning">실행 중</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="other">실행 중 %1$s개</item>
+    </plurals>
+    <string name="taskChecksSkipped">건너뜀</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="other">건너뜀 %1$s개</item>
+    </plurals>
+    <string name="taskChecksTimedOut">시간 초과</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="other">시간 초과 %1$s개</item>
+    </plurals>
+    <string name="taskChecksUnreadable">모든 검사를 읽을 수 없음: %1$s</string>
     <string name="taskChecksWaitingForBatch">일괄 끌어오기 요청 대기 중</string>
+    <string name="taskChecksWaitingToStart">시작 대기 중</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="other">시작 대기 중 %1$s개</item>
+    </plurals>
     <string name="taskFilesListen">듣기</string>
     <string name="taskFilesNone">이 작업의 카드에는 아직 파일, 사진, 녹화 또는 소리 클립이 없습니다.</string>
     <string name="taskFilesOpenPicture">사진 열기: %1$s</string>
