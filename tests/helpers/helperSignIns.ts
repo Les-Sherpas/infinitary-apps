@@ -359,6 +359,9 @@ beforeEach(() => {
   // Codex's own callback page would listen on this Mac; a pasted code is the path under test.
   vi.stubEnv("PI_OAUTH_CALLBACK_HOST", "203.0.113.1");
   vi.stubEnv("PI_OFFLINE", "1");
+  // A computer started on its own clock asks the served starter list at
+  // once; an unused port, as every journey's, keeps it off the real feed.
+  vi.stubEnv("INFINITARY_STARTERS_URL", "http://127.0.0.1:9/infinitary-starters.json");
   // GitHub at its own address, which the stand-in answers.
   vi.stubEnv("INFINITARY_GITHUB_OAUTH_URL", "");
   vi.stubEnv("INFINITARY_GITHUB_API_URL", "");
