@@ -116,7 +116,7 @@ The collapse is this window's view of this card while it is up, like a dragged w
 **Working before a thread**: a crewmate's card nobody wrote under has no thread, so while that crewmate's turn runs the card draws a **working row** where the latest line would sit - between the hairline and the field, or above the buttons on a card with no field (INF-16612, the captain: "because I haven't replied to the card, so there's no thread where we show that spinner").
 It is the latest line's shape: the list's still ember dot (`StatusDot` busy, 6px), `working` in mono `--text-xs` `--fg-3`, then the crewmate's Now line once it is no older than the running turn's start, sans `--text-xs` `--fg-3`, one line cut with an ellipsis, and a 14px chevron pointing toward the trailing edge.
 It is a button named "Crewmate working, show its conversation"; a click, Enter or Space opens the task's Crewmate tab in front of the card, which Hide returns to.
-It keeps the room it reached while the same card version shows at the same width, as the status line does, so the field and buttons never jump back up as a turn ends; a card with no field gives it back.
+Unlike the status line it holds no room: when the turn ends the row goes and the field moves back up under the hairline.
 One place at a time says the answerer works: the thread's row while it is open, the latest line while it is collapsed, this row before any message; a first mate card with no thread shows none, since the composer's mark says the first mate works.
 The phones draw the same row with `working`, their own spinner and a chevron, no Now line, and a tap opens the task record's Crewmate tab.
 In the app it is `WorkingBeforeThread` (`src/renderer/src/cards/WorkingBeforeThread.tsx`), placed by `cardWorkingSign`.

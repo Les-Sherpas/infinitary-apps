@@ -758,12 +758,7 @@ internal fun CardPage(
     val firstmateBusy by session.firstmateBusy.collectAsState()
     val workActivity = card.workTaskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.activity }
     val working = card.working(firstmateBusy, workActivity)
-    // INF-16612: the card version whose working row showed; the face keeps its room while that version shows, as on the
-    // Mac (INF-7551), so the field and the choices never jump back up as a turn ends.
     val workingBefore = card.workingBeforeThread(workActivity, messages.size)
-    val cardVersion = card.offerId ?: card.id
-    var workingRoomFor by remember(card.id) { mutableStateOf<String?>(null) }
-    LaunchedEffect(workingBefore, cardVersion) { if (workingBefore) workingRoomFor = cardVersion }
     val openers = LocalCardOpeners.current
     val focusManager = LocalFocusManager.current
     // Each side's reply field, and the side whose field takes the caret once it is drawn (true for the back).
@@ -1415,7 +1410,6 @@ internal fun CardPage(
                     else if (workingBefore) WorkingCue {
                         card.workTaskId?.let { id -> RecordVoiceTabs.asked.value = id to "crewmate"; openers?.task?.invoke(id) }
                     }
-                    else if (workingRoomFor == cardVersion) Spacer(Modifier.fillMaxWidth().height(48.dp))
                     ask?.let { SecretAskFields(it, secretValues, enabled, onValue = { field, value -> secretValues = secretValues + (field to value) }, onKeep = { keepSecrets(it) }) }
                     bring?.let { b ->
                         BringRows(b, ticks, bringNote(secrets, card, computer), enabled) { row ->

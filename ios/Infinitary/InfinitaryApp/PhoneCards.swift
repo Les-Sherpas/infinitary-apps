@@ -831,7 +831,6 @@ struct PhoneCardPane: View {
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
     /// INF-16612: the card version whose working row showed, whose room the foot keeps while that version shows.
-    @State var workingRoomFor: String?
     /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
     @State var secretValues: [String: String] = [:]
     @FocusState var secretFocus: String?

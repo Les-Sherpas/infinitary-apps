@@ -31,10 +31,8 @@ extension PhoneCardPane {
 
     /// INF-16612, the captain: a card nobody replied under has no latest line, so its crewmate looked idle while it
     /// worked. While that crewmate's turn runs the row stands where the latest line would - working, the app's spinner and
-    /// a chevron - and opens the task record's Crewmate tab. Once it showed, its room stays while the same card version
-    /// shows, as on the Mac (INF-7551), so the field and the choices never jump back up as a turn ends.
+    /// a chevron - and opens the task record's Crewmate tab. Its room goes when the turn ends, as on the Mac.
     var workingBeforeThread: Bool { card.workingBeforeThread(taskActivity: task?.activity, messages: messages.count) }
-    var cardVersion: String { card.value["offerId"].text ?? card.id }
     @ViewBuilder var workingRow: some View {
         if workingBeforeThread, let task, let id = PhoneCardTask.taskID(card) {
             Button { onCrewmate(id, task.key) } label: {
@@ -49,8 +47,6 @@ extension PhoneCardPane {
             .buttonStyle(.plain)
             .accessibilityLabel(PhoneMessages.cardWorkingCueLabel())
             .accessibilityIdentifier("working-cue")
-        } else if workingRoomFor == cardVersion && messages.isEmpty {
-            Color.clear.frame(height: 44).accessibilityHidden(true)
         }
     }
 
@@ -65,10 +61,7 @@ extension PhoneCardPane {
             if let line { Text(line).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-error") }
             // INF-2565: a pane built again while its back shows starts turned, and its latest line gives way as the field does.
             if !messages.isEmpty { latestLine.modifier(PhoneFaceOnly(angle: turnAngle)) }
-            else {
-                workingRow.modifier(PhoneFaceOnly(angle: turnAngle))
-                    .onChange(of: workingBeforeThread, initial: true) { _, shows in if shows { workingRoomFor = cardVersion } }
-            }
+            else { workingRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
             // INF-3746: while a note is open the reply and the choices step aside for it; on an iPhone on its side the
             // editor takes their place in the foot.
             if pick != nil && shown && noteInFoot { noteEditor.modifier(PhoneFaceOnly(angle: turnAngle)) }

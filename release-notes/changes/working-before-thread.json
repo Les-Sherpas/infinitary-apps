@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "cards",
       "title": "A crewmate's card shows when it is working, before anyone replies",
-      "body": "A card from a crewmate that nobody has replied under now shows a working line above its field while that crewmate works, with what it is doing now. Press the line to open the crewmate's conversation. The line's room stays when the work ends, so the card's field and buttons don't jump. On iPhone, iPad and Android the card shows working with a spinner in the same place.",
+      "body": "A card from a crewmate that nobody has replied under now shows a working line above its field while that crewmate works, with what it is doing now. Press the line to open the crewmate's conversation. When the work ends, the line goes and the field moves back up. On iPhone, iPad and Android the card shows working with a spinner in the same place.",
       "picture": {
         "dark": "working-before-thread-dark.webp",
         "light": "working-before-thread-light.webp",

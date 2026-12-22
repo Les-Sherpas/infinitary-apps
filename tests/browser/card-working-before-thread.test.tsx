@@ -13,8 +13,9 @@ import { openWindow } from "./window";
  * crewmate is working. Um, because I haven't replied to the card, so there's
  * no thread where we show that spinner." A crewmate's card nobody replied
  * under shows a working row at its foot while the crewmate's turn runs, with
- * what it does in that turn; the row opens the task's Crewmate tab, and the
- * card keeps the row's room after the turn ends (INF-7551).
+ * what it does in that turn; the row opens the task's Crewmate tab. When the turn
+ * ends the row's room goes with it, the captain's reply on the change:
+ * "yeah i think we should close the gap".
  */
 
 /** The seeded crewmate task (tests/helpers/browserHomes/card-working-before-thread.ts). */
@@ -86,10 +87,10 @@ test("a crewmate's card with no thread shows its running turn at its foot and op
   const workingHeight = footRow().offsetHeight;
   expect(workingHeight).toBeGreaterThan(idleHeight);
 
-  // The turn ends: the row goes, its room stays while this card version shows.
+  // The turn ends: the row goes and the field's row closes back to its idle height.
   moveTask("idle");
   await expect.element(row).not.toBeInTheDocument();
-  expect(footRow().offsetHeight).toBe(workingHeight);
+  expect(footRow().offsetHeight).toBe(idleHeight);
 
   moveTask("running");
   await expect.element(row).toBeVisible();
