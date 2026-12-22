@@ -27,7 +27,7 @@ To change it later, open the account's menu and choose **Rename**.
 
 A Claude account is different.
 Each one signs in through Claude Code's own sign-in in your browser, into a Claude Code folder of its own in your home folder, beside Claude Code's own, so you can add more than one.
-Its row shows who is signed in and their plan, and it has no **Rename**.
+Its row is named by the email signed in, shows their plan, and has no **Rename**.
 Its row also says which login it uses: one signed in for Infinitary only, or the Claude sign-in your terminal uses.
 A subscription's limits assume ordinary use by one person.
 Each must be your own Claude subscription, and the same Claude account cannot be added twice.
