@@ -132,11 +132,15 @@ class SettingsPagesJourney : TalkJourney() {
         requireThat(summary.text == "4 accounts · 1 needs a sign-in", "Intelligence's summary reads \"${summary.text}\"")
         val accounts = listOf("personal", "work", "team", "metered").map { By.res("intelligence-account-acct_phone_$it") }
         fact("Intelligence lists the accounts in the computer's order") {
-            // A small phone shows one or two accounts at a time, so the order is read from the page's own parts, which
-            // the sheet lists in the order it draws them, on screen or not.
-            val order = sheetParts().filter { it.startsWith("intelligence-account-") }
+            // The sheet lists its parts in the order it draws them, but leaves out a part scrolled wholly out of sight,
+            // so a small phone is read at the top and again with the last account in sight.
             val expected = listOf("personal", "work", "team", "metered").map { "intelligence-account-acct_phone_$it" }
-            requireThat(order == expected, "The accounts stand in the order $order")
+            settingsToTop()
+            val top = sheetParts().filter { it.startsWith("intelligence-account-") }
+            settingsReveal(By.res(expected.last()), "the last account")
+            val bottom = sheetParts().filter { it.startsWith("intelligence-account-") }
+            for (order in listOf(top, bottom)) requireThat(order == expected.filter { it in order }, "The accounts stand in the order $order")
+            requireThat((top + bottom).toSet() == expected.toSet(), "The page lists the accounts ${(top + bottom).distinct()}")
         }
         settingsToTop()
         fact("An account names its provider, its plan and its sign-in") {
@@ -191,7 +195,7 @@ class SettingsPagesJourney : TalkJourney() {
             val home = settingsReveal(By.res("intelligence-computers-home"), "the first mate's computer's pick")
             val other = settingsReveal(By.res("intelligence-computers-dev_phone_builder"), "Builder Mac's pick")
             requireThat(home.visibleBounds.left < other.visibleBounds.left, "The first mate's computer comes first")
-            requireThat(home.isSelected, "Intelligence opened on another computer")
+            requireThat(home.isChecked, "Intelligence opened on another computer")
             requireThat(home.contentDescription == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The first mate's computer reads \"${home.contentDescription}\"")
             // Never reached since its computer started, Builder Mac reads connecting or out of reach.
             requireThat(other.contentDescription?.startsWith("Builder Mac: ") == true, "Builder Mac reads \"${other.contentDescription}\"")

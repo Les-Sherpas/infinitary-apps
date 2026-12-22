@@ -914,11 +914,12 @@ internal fun Pills(
         @Composable
         fun Pill(choice: PhoneChoice, size: Modifier) {
             val on = choice.value == value
+            val spoken = marked[choice.value]
             Box(
                 size.heightIn(min = 36.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius - 2.dp))
                     .background(if (on) palette.raised else Color.Transparent)
                     .focusProperties { canFocus = false }
-                    .semantics { selected = on }
+                    .semantics { selected = on; if (spoken != null) contentDescription = spoken }
                     .clickable(enabled = enabled, role = Role.RadioButton) { if (!on) choose(choice.value) }
                     .alpha(if (enabled) 1f else 0.45f)
                     .padding(horizontal = PhoneTheme.space2, vertical = 6.dp).testTag("$tag-${choice.value}"),
@@ -928,10 +929,10 @@ internal fun Pills(
                     Text(choice.label, style = style.copy(fontWeight = if (on) FontWeight.Medium else FontWeight.Normal),
                         color = if (on) palette.text else palette.secondary, textAlign = TextAlign.Center)
                 }
-                val spoken = marked[choice.value]
                 if (spoken == null) words()
                 else Row(
-                    Modifier.clearAndSetSemantics { contentDescription = spoken },
+                    // The pill itself reads the spoken words, so its label and mark say nothing of their own.
+                    Modifier.clearAndSetSemantics {},
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
