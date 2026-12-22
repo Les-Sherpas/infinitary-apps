@@ -1,42 +1,19 @@
-import { type ChildProcess, execFileSync, spawn } from "node:child_process";
-import { once } from "node:events";
+import { execFileSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { type LongProcessList, longProcessList } from "./longProcessList";
 import { processTable } from "./processTable";
 
 // INF-16547: on a Mac mini running about 2,650 processes, `ps` printed 1.4 MB of commands, past
-// execFileSync's 1 MiB default, and every test that read the whole list threw ENOBUFS. Shells
-// holding long arguments make any computer's list that long.
-const HOLDERS = 32;
-const ARGUMENT_BYTES = 40 * 1024;
-
+// execFileSync's 1 MiB default, and every test that read the whole list threw ENOBUFS.
 describe("processTable", () => {
-  const holders: ChildProcess[] = [];
+  let list: LongProcessList;
 
   beforeAll(async () => {
-    for (let holder = 0; holder < HOLDERS; holder++) {
-      // `read` waits on this test's pipe, so a holder ends when the test closes it or the worker
-      // exits. Even holders lead their own process group (`detached`), numbered by their own pid;
-      // odd ones stay in this worker's group.
-      const child = spawn(
-        "/bin/sh",
-        ["-c", "read line", "sh", `--holder-${holder}=${"x".repeat(ARGUMENT_BYTES)}`],
-        { stdio: ["pipe", "ignore", "ignore"], detached: holder % 2 === 0 },
-      );
-      holders.push(child);
-      await once(child, "spawn");
-    }
+    // Even shells lead their own process group; odd ones stay in this worker's group.
+    list = await longProcessList((shell) => shell % 2 === 0);
   });
 
-  afterAll(async () => {
-    await Promise.all(
-      holders.map(async (holder) => {
-        if (holder.exitCode !== null || holder.signalCode !== null) return;
-        const exited = once(holder, "exit");
-        holder.stdin?.end();
-        await exited;
-      }),
-    );
-  });
+  afterAll(() => list?.end());
 
   it("lists every process with its parent, group and whole command once the list passes 1 MiB", () => {
     const workerGroup = Number(
@@ -46,12 +23,12 @@ describe("processTable", () => {
 
     const listedBytes = table.reduce((bytes, row) => bytes + row.command.length, 0);
     expect(listedBytes).toBeGreaterThan(1024 * 1024);
-    expect(holders.map((holder) => table.find((row) => row.pid === holder.pid))).toEqual(
-      holders.map((holder, index) => ({
-        pid: holder.pid,
+    expect(list.shells.map((shell) => table.find((row) => row.pid === shell.pid))).toEqual(
+      list.shells.map((shell, index) => ({
+        pid: shell.pid,
         ppid: process.pid,
-        pgid: index % 2 === 0 ? holder.pid : workerGroup,
-        command: holder.spawnargs.join(" "),
+        pgid: index % 2 === 0 ? shell.pid : workerGroup,
+        command: shell.spawnargs.join(" "),
       })),
     );
   });
