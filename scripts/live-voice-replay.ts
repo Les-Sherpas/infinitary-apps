@@ -659,8 +659,7 @@ class Desk {
 
   private step(move: string, view?: "list" | "stack" | "conversation"): CallMoved {
     if (move === "cards.view") {
-      if (!view) return { ran: false, refusal: VOICE_MOVE_REFUSALS.sayWhichView };
-      return { ran: true, view, cardId: view === "stack" ? this.front ?? null : null };
+      return { ran: true, view, cardId: view === "conversation" ? null : this.front ?? null };
     }
     const ran = (from?: "aside"): CallMoved => ({
       ran: true,

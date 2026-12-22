@@ -502,10 +502,7 @@ export class Calls {
       this.answer(call, press.id, press.move, press);
       return;
     }
-    if (
-      press.move === "cards.view" &&
-      (!call.listener.moves || !call.listener.viewSwitch || call.listener.phone)
-    ) {
+    if (press.move === "cards.view" && (!call.listener.viewSwitch || call.listener.phone)) {
       session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.noViewSwitch), true);
       return;
     }

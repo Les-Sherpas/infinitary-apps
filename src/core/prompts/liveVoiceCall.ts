@@ -341,8 +341,9 @@ export function movedResult(
   column?: string,
 ): string {
   if (move === "cards.view" && view) {
-    const focus = column ? ` The ${column} column has the keyboard in the side-by-side view.` : "";
-    return `The ${view} is showing.${focus} Say what is showing and which column has the keyboard, if any.`;
+    if (column)
+      return `The views are side by side. The ${column} column has the keyboard. Say so in a few words.`;
+    return `The ${view} is showing. Say so in a few words.`;
   }
   const front =
     title === undefined ? "No card is in front now." : `The card in front now: "${title}".`;

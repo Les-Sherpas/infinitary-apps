@@ -687,12 +687,12 @@ describe("a call's moves on the card stack", () => {
               column: "list",
             });
             const result = await until(() => resultOf(id), "the focused column");
-            expect(result).toContain("The stack is showing");
+            expect(result).toContain("side by side");
             expect(result).toContain("list column has the keyboard");
           } else {
-            expect(await until(() => resultOf(id), "the screen refusal")).toBe(
-              moveRefusedResult("This screen has no view switch"),
-            );
+            const result = await until(() => resultOf(id), "the screen refusal");
+            // A work-only session never offers press or routes it to the move handler.
+            if (moves) expect(result).toBe(moveRefusedResult("This screen has no view switch"));
             expect(movesHeard()).toEqual([]);
           }
           expect(asked).toEqual([]);

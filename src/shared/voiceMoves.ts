@@ -101,8 +101,9 @@ export const VOICE_MOVE_REFUSALS = {
 /**
  * A phone's own refusals of a voice move it has no view or nothing for
  * (docs/live-voice.md, "From a phone"), served to the voice and so in
- * English; the phone's other refusals are `VOICE_MOVE_REFUSALS`. Both phone
- * kits read them from the generated contract.
+ * English. Both phone kits read these and the shared subset of
+ * `VOICE_MOVE_REFUSALS` from the generated contract. The home handles
+ * view-switch refusals, so the phone kits never need those words.
  */
 export const PHONE_VOICE_MOVE_REFUSALS = {
   // i18n-exempt: served to the call's voice, a model, never shown

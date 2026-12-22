@@ -39,9 +39,9 @@ const english = <T>(word: () => T): T => inLanguage(SOURCE_LANGUAGE, word);
 
 /**
  * A call's voice moving through this window's cards (docs/live-voice.md,
- * "Moving through the cards"): each move runs as its command does from a key
- * or command search, through the same refusals, so the voice can do nothing
- * the captain's own keys could not.
+ * "Moving through the cards"): the window's command refusals still apply.
+ * The voice names a specific view, so it presses the switch segment rather
+ * than toggling the saved preference with the keyboard command.
  */
 export async function runVoiceMove(
   move: VoiceMove,
