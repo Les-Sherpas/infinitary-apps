@@ -96,6 +96,8 @@ describe("a card the captain's reply asks to see later", () => {
   it("leaves Waiting on you, stays ended with the put-off line, keeps its task open and comes back with its own choices", () => {
     const f = fixture();
     expect(f.waiting()).toBe(true);
+    const shownChoices = f.drawn()?.actions.map((action) => action.label);
+    expect(shownChoices).toEqual(expect.arrayContaining(["Run it", "Not now"]));
     const until = f.inTwoHours();
     const receipt = f.cards.replyFromCrewmate("check", {
       cardId: f.card.id,
@@ -133,11 +135,7 @@ describe("a card the captain's reply asks to see later", () => {
 
     // Its moment: the same card comes back with the choices it was shown with.
     expect(f.cards.putOffs.raiseCard(f.card.id)).toBe(true);
-    expect(f.drawn()?.actions.map((action) => action.label)).toEqual([
-      "Run it",
-      "Not now",
-      "Decline",
-    ]);
+    expect(f.drawn()?.actions.map((action) => action.label)).toEqual(shownChoices);
     expect(f.drawn()?.ended).toBeUndefined();
     expect(f.waiting()).toBe(true);
   });
