@@ -365,7 +365,7 @@ export const LEDGER: Ledger = {
 
   flags: {
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
-    "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 10)],
+    "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 11)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
     "src/core/orchestrator/crewFacts.ts": [stands("link", OUT_OF_REACH, 1)],
     "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7)],

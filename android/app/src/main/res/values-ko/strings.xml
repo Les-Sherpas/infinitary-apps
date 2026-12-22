@@ -952,6 +952,9 @@
     </plurals>
     <string name="cardConsentUsesLine">%1$s 사용: %2$s</string>
     <string name="cardConsentUsesWhy">이유(패널의 말): “%1$s”</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="other">커밋 %1$s개가 누구의 기여로도 인정되지 않습니다. 작성자 또는 커미터 주소가 어떤 사람과도 연결되어 있지 않습니다</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">계속 기다리기</string>
     <string name="cardCrewRefusedHeld">다시 시작할 때까지 이 계정에서는 새 크루 작업이 시작되지 않고, 이미 이 계정에서 진행 중인 크루 작업도 기다립니다. 계정 일시 중지나 제거는 계속 설정에서 합니다.</string>
     <string name="cardCrewRefusedKeep">보류 유지</string>

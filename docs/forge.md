@@ -178,6 +178,11 @@ The host refuses both direct and reviewed merges on that contribution.
 The existing change watcher keeps reading the upstream request, records its open, merged or closed state, and steers the crewmate when the host reports new activity; while a runbook asks for the comment wake and the crewmate's conversation holds that guidance, only a change of state steers it, and new comments reach it as that wake ("Comments on a pull request").
 The crewmate reads maintainer comments through the existing host reads and pushes requested fixes to the same fork branch.
 Its waiting state says Waiting for the maintainers, and its story note's existing status line follows the confirmed external outcome.
+Before a contribution opens or answers its pull request, `open_change` reads the branch's own commits, those past where its range starts, and tests each one's author and committer address with `creditable`, the batch credit's own test (`forge/contributionCredit.ts`).
+The address is read as written, since `.mailmap` changes nothing where the project lives.
+The pull request opens whatever they credit, the captain's choice of a warning over a stop: the delivery keeps the count at that version (`contributionCredit`), the status line adds how many commits credit nobody when any do, in the reader's language, and `open_change`'s answer names the count and the addresses so the crewmate reports them.
+A project the sign-in can push to reads nothing here.
+Evidence: `forge/contributionCredit.bounded.test.ts` holds the count over every branch of up to three own commits and a merge, and `tests/e2e/fork-contribution.spec.ts` the line on the note.
 While a check still runs on its version it counts as working; once only the maintainers can move it, its posture is idle and the task rests at Working's end under waiting on others, out of the Working count.
 A confirmed external merge can close a completed contribution whose saved-story note named that exact request and head, without sending another merge.
 Checks that require upstream write access are named as not run in the story; the contributor does not attempt to start the maintainers' checks or queue.

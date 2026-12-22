@@ -58,6 +58,7 @@ export type {
   UploadAttachment,
 } from "./attachments";
 export { AttachmentUploadError, sameAttachmentDestination } from "./attachments";
+export { contributionCredit, uncreditedCommitWords } from "./contributionCredit";
 export { CONTRIBUTION_DELIVERY_WORDS } from "./contributions";
 export type {
   Forge,

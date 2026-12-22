@@ -952,6 +952,9 @@
     </plurals>
     <string name="cardConsentUsesLine">使用 %1$s：%2$s</string>
     <string name="cardConsentUsesWhy">原因，用它自己的話說：「%1$s」</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="other">%1$s 個提交未計入任何人名下：其作者或提交者地址不屬於任何人</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">繼續等待</string>
     <string name="cardCrewRefusedHeld">在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。暫停或移除帳戶仍在設定中進行。</string>
     <string name="cardCrewRefusedKeep">繼續保留</string>

@@ -1048,6 +1048,11 @@
     </plurals>
     <string name="cardConsentUsesLine">Utilise %1$s : %2$s</string>
     <string name="cardConsentUsesWhy">Pourquoi, selon lui : « %1$s »</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s commit ne crédite personne : son adresse d\'auteur ou de committer n\'appartient à aucune personne</item>
+        <item quantity="many">%1$s commits ne créditent personne : leur adresse d\'auteur ou de committer n\'appartient à aucune personne</item>
+        <item quantity="other">%1$s commits ne créditent personne : leur adresse d\'auteur ou de committer n\'appartient à aucune personne</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Continuer d\'attendre</string>
     <string name="cardCrewRefusedHeld">Aucun nouveau travail de l’équipage ne démarre sur ce compte, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas. Mettre en pause ou retirer le compte reste dans les Réglages.</string>
     <string name="cardCrewRefusedKeep">Le garder en attente</string>

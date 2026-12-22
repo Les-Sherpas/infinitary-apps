@@ -298,6 +298,12 @@
   },
   "cardConsentUsesLine": "Usa {integration}: {names}",
   "cardConsentUsesWhy": "Por qué, en sus palabras: “{why}”",
+  "cardContributionUncredited": {
+    "plural": "count",
+    "one": "{count} confirmación no acredita a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona",
+    "many": "{count} confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona",
+    "other": "{count} confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona"
+  },
   "cardCreditsKeepWaiting": "Seguir esperando",
   "cardCrewRefusedHeld": "No empieza trabajo nuevo de la tripulación en esta cuenta, y el que ya está en ella espera, hasta que la reanudes. Pausar o quitar la cuenta sigue en Ajustes.",
   "cardCrewRefusedKeep": "Mantenerla retenida",

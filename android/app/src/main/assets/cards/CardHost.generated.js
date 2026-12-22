@@ -31905,6 +31905,127 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why, in its words: “${why}”`;
   }
+  function cardContributionUncredited(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص`;
+          case "one":
+            return `${count} إيداع لا يُنسب إلى أحد: عنوان مؤلفه أو مُودِعه لا يخص أي شخص`;
+          case "two":
+            return `${count} إيداعان لا يُنسبان إلى أحد: عنوان المؤلف أو المُودِع فيهما لا يخص أي شخص`;
+          case "few":
+            return `${count} إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص`;
+          case "many":
+            return `${count} إيداعًا لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص`;
+          default:
+            return `${count} إيداع لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Commit wird niemandem gutgeschrieben: Seine Autor- oder Committer-Adresse gehört keiner Person`;
+          default:
+            return `${count} Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} confirmación no acredita a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona`;
+          case "many":
+            return `${count} confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona`;
+          default:
+            return `${count} confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit ne crédite personne : son adresse d'auteur ou de committer n'appartient à aucune personne`;
+          case "many":
+            return `${count} commits ne créditent personne : leur adresse d'auteur ou de committer n'appartient à aucune personne`;
+          default:
+            return `${count} commits ne créditent personne : leur adresse d'auteur ou de committer n'appartient à aucune personne`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `커밋 ${count}개가 누구의 기여로도 인정되지 않습니다. 작성자 또는 커미터 주소가 어떤 사람과도 연결되어 있지 않습니다`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit nie przypisuje zasługi nikomu: jego adres autora lub zatwierdzającego nie należy do żadnej osoby`;
+          case "few":
+            return `${count} commity nie przypisują zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby`;
+          case "many":
+            return `${count} commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby`;
+          default:
+            return `${count} commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit não credita ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa`;
+          case "many":
+            return `${count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa`;
+          default:
+            return `${count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} коммит никому не засчитан: его адрес автора или коммитера не принадлежит ни одному человеку`;
+          case "few":
+            return `${count} коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку`;
+          case "many":
+            return `${count} коммитов никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку`;
+          default:
+            return `${count} коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} commit không ghi công cho ai: địa chỉ tác giả hoặc người commit không thuộc về người nào`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个提交未计入任何人名下：其作者或提交者地址不属于任何人`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個提交未計入任何人名下：其作者或提交者地址不屬於任何人`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çöɱɱîţ çŕéðîţš ñöƀöðý: îţš áûţĥöŕ öŕ çöɱɱîţţéŕ áððŕéšš ƀéļöñĝš ţö ñö þéŕšöñ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çöɱɱîţš çŕéðîţ ñöƀöðý: ţĥéîŕ áûţĥöŕ öŕ çöɱɱîţţéŕ áððŕéšš ƀéļöñĝš ţö ñö þéŕšöñ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ commit credits nobody: its author or committer address belongs to no person‬`;
+          default:
+            return `${count}‮ commits credit nobody: their author or committer address belongs to no person‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} commit credits nobody: its author or committer address belongs to no person`;
+      default:
+        return `${count} commits credit nobody: their author or committer address belongs to no person`;
+    }
+  }
   function cardCreditsKeepWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -271108,6 +271229,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentUsesEvents,
     cardConsentUsesLine,
     cardConsentUsesWhy,
+    cardContributionUncredited,
     cardCreditsKeepWaiting,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
@@ -278410,6 +278532,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentUsesEvents": ["count", "integration", "names"],
     "cardConsentUsesLine": ["integration", "names"],
     "cardConsentUsesWhy": ["why"],
+    "cardContributionUncredited": ["count"],
     "cardCreditsKeepWaiting": [],
     "cardCrewRefusedHeld": [],
     "cardCrewRefusedKeep": [],
