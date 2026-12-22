@@ -380,10 +380,10 @@ class PhoneSessionTest {
 
     /**
      * #426, "Critique on plan cards", and the captain's choice to send a critiqued plan away until its critique is in:
-     * Critique's press goes as the card's `act`, and the card leaves the stage at the tap as any choice does; a refusal
-     * brings it back and says why at the card.
+     * a Critique action sent through `change` goes as the card's `act`, leaves the stage at once and a refusal brings it
+     * back with why. That the tap takes this route is `PhoneSwipeToDecideTest.critiqueIsNeverThrownAndItsTapFliesTheCardDown`'s.
      */
-    @Test fun aCritiquePressSendsItsActionAndTakesTheCardOffTheStage() = runTest {
+    @Test fun aCritiqueActThroughChangeLeavesTheStageAndARefusalBringsItBack() = runTest {
         val h = harness()
         val computer = h.computer()
         h.session.start()
