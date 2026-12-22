@@ -824,6 +824,7 @@ export class TaskEventStore {
     const rows = prepared(
       this.db,
       // The partial index's filter is repeated word for word so SQLite uses it.
+      // i18n-exempt: SQL, never shown to a person
       `SELECT at, json_extract(data_json, '$.backlog') AS backlog,
               COALESCE(json_extract(data_json, '$.startPolicy'),
                        CASE WHEN json_extract(data_json, '$.startPolicyChanged') = 1

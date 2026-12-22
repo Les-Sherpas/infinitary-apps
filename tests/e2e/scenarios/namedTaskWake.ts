@@ -1,3 +1,4 @@
+import { namedTaskLead } from "../../../src/core/orchestrator/namedTaskWakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
@@ -15,7 +16,7 @@ export const NAMED_WAKE_CARD_ID = "design-guidance-reply";
 export const NAMED_WAKE_CARD_TITLE = "Send the design guidance to the contributor?";
 export const NAMED_WAKE_REPORT = "Asked the captain whether to send the guidance.";
 export const NAMED_WAKE_HEARD = "Heard about a named task:";
-const NAMED_WAKE_LEAD = `Your open card "${NAMED_WAKE_CARD_TITLE}"`;
+const NAMED_WAKE_LEAD = namedTaskLead(NAMED_WAKE_CARD_TITLE);
 
 function namedTaskWakeMove(
   body: string,

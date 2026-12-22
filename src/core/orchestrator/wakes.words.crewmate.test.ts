@@ -1673,7 +1673,6 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
           change: "started",
           at: Date.UTC(2026, 11, 21, 4, 0),
         },
-        once: "named-task-changed:card-guidance-pr-2043-design-guidance:follow-up:started:1797825600000",
       },
       words:
         '[fm-op] Your open card "Send the design guidance to PR #2043\'s contributor?" (card-guidance-pr-2043-design-guidance) names INF-14553 "Build the design guidance the contributor asked for". At Sun, Dec 20, 8:00 PM PST, INF-14553 started. You last revised the card before that, at Sat, Dec 19, 5:00 PM PST. Re-read the card and revise it under the same id if what it says about INF-14553 no longer holds; if it still holds, leave the card as it is.',

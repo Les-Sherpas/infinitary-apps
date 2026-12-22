@@ -61,8 +61,8 @@ import {
 import type { HoldWay } from "./holds";
 import { IDLE_WORDS, type IdleFacts } from "./idleWakes";
 import { JOB_WORDS, type JobFacts } from "./jobWakes";
-import { NAMED_TASK_WORDS, type NamedTaskFacts } from "./namedTaskWakes";
 import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
+import { NAMED_TASK_WORDS, type NamedTaskFacts } from "./namedTaskWakes";
 import { NOTICE_WORDS, type NoticeFacts } from "./noticeWakes";
 import { OUTAGE_WORDS, type OutageFacts } from "./outageWakes";
 import { QUIET_LOOK_WORDS, type QuietLookFactsKind } from "./quietLook";

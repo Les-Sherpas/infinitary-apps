@@ -46,6 +46,7 @@ import {
 } from "./handedPictures";
 import { isCaptainGuidance } from "./mergeAuthorization";
 import { crewmateFiles, filesRefusal, pictureHost, pictureSetRefusal } from "./messageHandover";
+import type { CardAuthorLane } from "./namedTaskWakes";
 import { HANDOVER_UPDATE_REFUSED, handOverFiles, handOverMore } from "./pictureHandover";
 import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
@@ -70,7 +71,6 @@ import {
   withGuidanceMark,
   withHandedNamed,
 } from "./wakes";
-import type { CardAuthorLane } from "./namedTaskWakes";
 
 /**
  * Steering a crewmate (docs/inbox.md): words from the first mate, the

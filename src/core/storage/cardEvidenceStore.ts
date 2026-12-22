@@ -430,6 +430,7 @@ export class CardEvidenceStore {
   lastEmittedOfferAt(cardId: string, lifecycleId: string): number | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT MAX(recorded_at) AS at FROM card_observations
          WHERE card_id = ? AND lifecycle_id = ? AND kind = 'offer'
            AND json_extract(payload_json, '$.basis') = 'emitted'`,

@@ -32,6 +32,7 @@ export type NamedTaskFacts = {
   at: number;
 };
 
+// i18n-exempt: served only to the card author's model, which reads English
 const CHANGE_WORDS: Record<NamedTaskChange, string> = {
   started: "started",
   paused: "was paused: it went back to the backlog",
@@ -42,12 +43,18 @@ const CHANGE_WORDS: Record<NamedTaskChange, string> = {
   dropped: "was dropped",
 };
 
+/** How a named task's wake opens, which a journey's stand-in model reads to answer it. */
+export function namedTaskLead(cardTitle: string): string {
+  // i18n-exempt: served only to the card author's model, which reads English
+  return `Your open card "${cardTitle}"`;
+}
+
 export const NAMED_TASK_WORDS: KindWords<NamedTaskFacts> = {
   "named-task-changed": (facts, _wake, options) => {
     const when = (at: number) => formatServedLocalTime(at, options?.timeZone);
     const { key, title } = facts.task;
     // i18n-exempt: served only to the card author's model, which reads English
-    return `[fm-op] Your open card "${facts.card.title}" (${facts.card.id}) names ${key} "${title}". At ${when(facts.at)}, ${key} ${CHANGE_WORDS[facts.change]}. You last revised the card before that, at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
+    return `[fm-op] ${namedTaskLead(facts.card.title)} (${facts.card.id}) names ${key} "${title}". At ${when(facts.at)}, ${key} ${CHANGE_WORDS[facts.change]}. You last revised the card before that, at ${when(facts.card.revisedAt)}. Re-read the card and revise it under the same id if what it says about ${key} no longer holds; if it still holds, leave the card as it is.`;
   },
 };
 
