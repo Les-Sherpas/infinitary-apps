@@ -41,8 +41,9 @@ export type VoiceEvents = {
    * The voice pressed a move on the card stack or an act on the card in
    * front (`VoiceSetup.tools`' press): `move` is the command's or act's id
    * as the voice said it, `card` the title words Go to a card looks for, and
-   * the rest what an act on the card in front names (`VoicePressArgs`).
-   * Only a call whose setup offers press hears one.
+   * `value` the requested view or an option, and the rest what an act on
+   * the card in front names (`VoicePressArgs`). A call without press hears
+   * only an explicit view press, to refuse it.
    */
   press?(call: { id: string; move: string } & VoicePressArgs): void;
   /** What a response cost, as the provider reported it. */
@@ -185,7 +186,8 @@ const PRESS_ARGS = ["card", "question", "value", "words", "button", "version"] a
 /**
  * One tool a voice may call. `work` takes the captain's `request` and the
  * `finishes_last` flag; `press` takes a `move` and, for Go to a card, the
- * `card`'s title words, or an act on the card in front and what it names.
+ * `card`'s title words, for the view switch its `value`, or an act on the
+ * card in front and what it names.
  * Each argument is a string, or true or false when it is a `flag`; `options`
  * lists the only values it takes.
  */
@@ -235,8 +237,8 @@ export function toolParameters(tool: VoiceTool, capitals = false): Record<string
 }
 
 /**
- * Tells the call what the voice called: a press when it named the setup's
- * press tool, otherwise work, as a call with one tool always took any call.
+ * A named press goes to the offered tool, or to the view-switch refusal
+ * on a screen without it. Other unknown tool names still fall back to work.
  * OpenAI's Realtime reference lists no name on a call's arguments event, so a
  * call that names no tool is a press when the setup offers one and its
  * arguments carry a move and no request.
@@ -256,7 +258,10 @@ export function toolCalled(
             typeof call.args?.move === "string" &&
             call.args.request === undefined,
         );
-  if (tool?.kind === "press" && events.press) {
+  // A voice can name a tool it was not offered. Let Calls refuse the switch
+  // on older screens rather than reporting an empty work request as failed.
+  const unsupportedView = !tool && call.name === "press" && call.args?.move === "cards.view";
+  if ((tool?.kind === "press" || unsupportedView) && events.press) {
     const args: VoicePressArgs = {};
     for (const key of PRESS_ARGS) {
       const given = call.args?.[key];

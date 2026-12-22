@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "5af101a6ac8ac739"
+    "35e85bba896dfa0b"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -116,6 +116,7 @@ Einige Schaltflächen bleiben auch dann dein eigener Klick: immer erlauben oder 
 Mit den Live-Modellen von Gemini und Nova Sonic, die nicht markieren, wo deine Redebeiträge beginnen, bleibt eine Schaltfläche, die auf deinen Klick wartet, dein Klick.
 Bei einem Anruf vom Telefon warten Schaltflächen, die die Einstellungen öffnen, dir den Browser einer Aufgabe übergeben oder über eine Anfrage zu Geheimnissen entscheiden, auf deinen Klick am Computer.
 Eine Karte, die du nach ihrem Titel nennst, kommt nach vorn, wo immer sie ist, auch wenn du sie beiseitegelegt hast oder sie in der Karte einer Automatisierung gezeigt wird.
+Bei einem Anruf vom Computer kannst du dir die Karten als Liste oder Stapel anzeigen lassen oder das Gespräch öffnen. Stehen die Ansichten nebeneinander, wechselt der Tastaturfokus in die gewünschte Spalte.
 Das klappt mit jedem Live-Sprachmodell außer GPT-Live, das nur spricht.
 
 Wähl zuerst ein Live-Sprachmodell unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache**.

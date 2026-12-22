@@ -1,8 +1,21 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
-import type { CallEnd, CallLive, CallMoved, CallOutput, CallStarted } from "@shared/liveVoice";
-import { isVoiceCardAct, isVoiceMove, type VoiceCardAct, type VoiceMove } from "@shared/voiceMoves";
+import {
+  type CallEnd,
+  type CallLive,
+  type CallMoved,
+  type CallOutput,
+  type CallStarted,
+  voiceViewSchema,
+} from "@shared/liveVoice";
+import {
+  isVoiceCardAct,
+  isVoiceMove,
+  VOICE_MOVE_REFUSALS,
+  type VoiceCardAct,
+  type VoiceMove,
+} from "@shared/voiceMoves";
 import { asTheVoice } from "../askedFromTheCommand";
 import {
   CALL_SETUP,
@@ -62,6 +75,7 @@ export type CallListener = {
   onGone(listener: () => void): void;
   /** It runs the voice's moves on its card stack and answers them (`call-voice-moves`). */
   moves?: boolean;
+  viewSwitch?: boolean;
   /** It lights a held button while it waits for the captain's yes, and opens a hand-off's browser (`call-voice-held-presses`). */
   held?: boolean;
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
@@ -282,7 +296,11 @@ export class Calls {
     }
     this.show(call, moved.cardId ?? undefined);
     const title = call.cardId ? this.options.card(call.cardId)?.title : undefined;
-    call.opened?.session.sendResult(moveId, movedResult(pending.move, title, moved.from), true);
+    call.opened?.session.sendResult(
+      moveId,
+      movedResult(pending.move, title, moved.from, moved.view, moved.column),
+      true,
+    );
   }
 
   /**
@@ -484,11 +502,23 @@ export class Calls {
       this.answer(call, press.id, press.move, press);
       return;
     }
+    if (
+      press.move === "cards.view" &&
+      (!call.listener.moves || !call.listener.viewSwitch || call.listener.phone)
+    ) {
+      session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.noViewSwitch), true);
+      return;
+    }
     if (!call.listener.moves || !isVoiceMove(press.move)) {
       session?.sendResult(press.id, NOT_A_MOVE_RESULT, true);
       return;
     }
     const move = press.move;
+    const value = move === "cards.view" ? voiceViewSchema.safeParse(press.value).data : undefined;
+    if (move === "cards.view" && !value) {
+      session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.sayWhichView), true);
+      return;
+    }
     call.moves.set(press.id, {
       move,
       timer: setTimeout(() => {
@@ -501,6 +531,7 @@ export class Calls {
       callId: call.id,
       moveId: press.id,
       move,
+      ...(value ? { value } : {}),
       ...(move === "cards.go-to" && press.card ? { card: press.card.slice(0, 200) } : {}),
     });
   }

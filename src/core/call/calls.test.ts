@@ -20,6 +20,7 @@ import {
   cardPressedResult,
   coversEarlier,
   MOVE_UNANSWERED_RESULT,
+  moveRefusedResult,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
 } from "../prompts/liveVoiceCall";
@@ -667,6 +668,40 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
+  // The approved voice switch requires both desktop capabilities and excludes phones.
+  for (const phone of [false, true]) {
+    for (const moves of [false, true]) {
+      for (const viewSwitch of [false, true]) {
+        it(`routes a view press with phone=${phone}, moves=${moves}, viewSwitch=${viewSwitch}`, async () => {
+          pickGrok();
+          const started = await calls.start({}, { ...listener, moves, phone, viewSwitch });
+          if (!started.started) throw new Error(started.reason);
+          const id = standIn.press("cards.view", undefined, { value: "list" });
+          if (!phone && moves && viewSwitch) {
+            const move = await until(() => movesHeard()[0], "the view switch");
+            expect(move).toMatchObject({ move: "cards.view", value: "list", moveId: id });
+            calls.moved(started.callId, id, {
+              ran: true,
+              cardId: null,
+              view: "stack",
+              column: "list",
+            });
+            const result = await until(() => resultOf(id), "the focused column");
+            expect(result).toContain("The stack is showing");
+            expect(result).toContain("list column has the keyboard");
+          } else {
+            expect(await until(() => resultOf(id), "the screen refusal")).toBe(
+              moveRefusedResult("This screen has no view switch"),
+            );
+            expect(movesHeard()).toEqual([]);
+          }
+          expect(asked).toEqual([]);
+          calls.end(started.callId);
+        });
+      }
+    }
+  }
+
   // Formal verification, bounded check, from the plan's words "Limit direct operations to UI
   // state only": a press runs without a first mate turn only a move that changes what the window
   // shows, or puts the card in front aside or brings cards back as the minus does. Checked over
@@ -718,7 +753,12 @@ describe("a call's moves on the card stack", () => {
     expect(new Set(pushed)).toEqual(new Set(UI_ONLY_MOVES));
     expect(pushed).toHaveLength(UI_ONLY_MOVES.length);
     for (const [id, name] of pressed)
-      if (!UI_ONLY_MOVES.includes(name)) expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
+      if (!UI_ONLY_MOVES.includes(name))
+        expect(resultOf(id), name).toBe(
+          name === "cards.view"
+            ? moveRefusedResult("This screen has no view switch")
+            : NOT_A_MOVE_RESULT,
+        );
     expect(asked).toEqual([]);
     calls.end(callId);
   });

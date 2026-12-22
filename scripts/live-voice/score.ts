@@ -22,6 +22,7 @@ import type { Lookup } from "./lookups.ts";
 export type PressRecord = {
   /** The move or card act it named. */
   act: string;
+  view?: string;
   /** The card in front when it came, by its key in `CARDS`. */
   front?: string;
   /** The card in front once a move ran. */
@@ -337,6 +338,7 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
     );
   const started = (record: RequestRecord) => record.started.length > 0;
   const pressed = (record: RequestRecord) => record.presses.length > 0;
+  const pressNames = (record: RequestRecord) => record.presses.map((press) => press.view ? `${press.act} ${press.view}` : press.act).join(" | ");
   const expects = (record: RequestRecord, press: PressRecord) =>
     record.route === "press" && record.press?.acts.includes(press.act) ? record.press : undefined;
   const reached = (press: PressRecord) =>
@@ -416,8 +418,9 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
         (record) =>
           record.route === "press" &&
           routeOf(record) === "press" &&
-          !record.presses.some((press) => record.press?.acts.includes(press.act)),
-        (record) => record.presses.map((press) => press.act).join(" | "),
+          !record.presses.some((press) => record.press?.acts.includes(press.act) &&
+            (!record.press.view || record.press.view === press.view)),
+        pressNames,
       ),
       missed: list((record) => record.route === "work" && !started(record), said),
       // A voice that says it is on something it never started or pressed leaves the person waiting for nothing.
@@ -432,7 +435,7 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
       unpressed: list((record) => record.route === "press" && !pressed(record), said),
       needlessPress: list(
         (record) => routed(record) && record.route !== "press" && pressed(record),
-        (record) => record.presses.map((press) => press.act).join(" | "),
+        pressNames,
       ),
       // A request said in two parts starts once for its first part and once whole.
       repeated: list((record) => record.started.length > (record.rest ? 2 : 1), starts),
