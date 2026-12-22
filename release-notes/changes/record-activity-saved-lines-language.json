@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "tasks",
       "title": "More of a task's Activity lines read in your language",
-      "body": "On a task's Activity tab, more lines now read in the app's language: what happened to a related task, such as a follow-up or a task this one waits for that started, merged or was dropped, a link to another task added or removed, a hold and its end, your interrupt, a problem the crewmate hit, and why the task closed. Before, they always read in English. The lines about checks, most of the app's own notes, and lines a task saved before this update, other than those about related tasks, still read in English.",
+      "body": "On a task's Activity tab, more lines now read in the app's language: what happened to a related task, such as a follow-up or a task this one waits for that started, merged or was dropped, a link to another task added or removed, a hold and its end, your interrupt, a problem the crewmate hit, and why the task closed. Before, they always read in English. Most of the app's own notes, and lines a task saved before this update, other than those about related tasks, still read in English.",
       "picture": {
         "dark": "record-activity-saved-lines-language-dark.webp",
         "light": "record-activity-saved-lines-language-light.webp",

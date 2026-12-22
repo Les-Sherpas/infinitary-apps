@@ -4876,6 +4876,23 @@
     <string name="recordCareCareful">謹慎</string>
     <string name="recordCareDefault">預設</string>
     <string name="recordCareQuick">快速</string>
+    <string name="recordChecksFailed">檢查未通過。</string>
+    <string name="recordChecksFailedOnBranch">分支 %1$s 的檢查未通過。</string>
+    <string name="recordChecksFailedOnBranchRound">分支 %1$s 的檢查未通過，已記錄第 %2$s 輪。</string>
+    <string name="recordChecksFailedOnPullRequest">pull request %1$s 的檢查未通過。</string>
+    <string name="recordChecksFailedOnPullRequestRound">pull request %1$s 的檢查未通過，已記錄第 %2$s 輪。</string>
+    <string name="recordChecksFailedRound">檢查未通過，已記錄第 %1$s 輪。</string>
+    <string name="recordChecksMergedOutside">pull request 已在 Infinitary 之外合併。</string>
+    <string name="recordChecksMergedOutsideNamed">pull request %1$s 已在 Infinitary 之外合併。</string>
+    <string name="recordChecksPassed">檢查已通過。</string>
+    <string name="recordChecksPassedOnBranch">分支 %1$s 的檢查已通過。</string>
+    <string name="recordChecksPassedOnPullRequest">pull request %1$s 的檢查已通過。</string>
+    <string name="recordChecksRead">檢查：%1$s。</string>
+    <string name="recordChecksReadOnBranch">分支 %1$s 的檢查：%2$s。</string>
+    <string name="recordChecksReadOnPullRequest">pull request %1$s 的檢查：%2$s。</string>
+    <string name="recordChecksRunning">檢查執行中。</string>
+    <string name="recordChecksRunningOnBranch">分支 %1$s 的檢查執行中。</string>
+    <string name="recordChecksRunningOnPullRequest">pull request %1$s 的檢查執行中。</string>
     <string name="recordClosedAllFinished">底下的項目都已結束</string>
     <string name="recordClosedAnswered">已回答</string>
     <string name="recordClosedBeforeStart">你在這項任務開始前關閉了它。</string>
@@ -8679,8 +8696,67 @@
     <string name="taskBrowserStoppedIdle">閒置 30 分鐘後已停止</string>
     <string name="taskBrowserStoppedQuit">Infinitary 結束時已停止</string>
     <string name="taskBrowserStoppedTaskClosed">任務關閉時已停止</string>
+    <string name="taskChecksAllowedToFail">允許失敗</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="other">%1$s 項允許失敗</item>
+    </plurals>
+    <string name="taskChecksCancelled">已取消</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="other">%1$s 項已取消</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">未開始</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="other">%1$s 項未開始</item>
+    </plurals>
+    <string name="taskChecksError">錯誤</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="other">%1$s 項錯誤</item>
+    </plurals>
+    <string name="taskChecksFailed">未通過</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="other">%1$s 項未通過</item>
+    </plurals>
+    <string name="taskChecksIncomplete">讀取不完整</string>
+    <string name="taskChecksNeedsDecision">需要決定</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="other">%1$s 項需要決定</item>
+    </plurals>
+    <string name="taskChecksNeutral">中性</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="other">%1$s 項中性</item>
+    </plurals>
+    <string name="taskChecksNone">沒有檢查</string>
+    <string name="taskChecksNoneReported">沒有回報任何檢查</string>
+    <string name="taskChecksOutOfDate">已過時</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="other">%1$s 項已過時</item>
+    </plurals>
+    <string name="taskChecksPassed">已通過</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="other">%1$s 項已通過</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">必要，未回報</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="other">%1$s 項必要，未回報</item>
+    </plurals>
+    <string name="taskChecksRunning">執行中</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="other">%1$s 項執行中</item>
+    </plurals>
+    <string name="taskChecksSkipped">已略過</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="other">%1$s 項已略過</item>
+    </plurals>
+    <string name="taskChecksTimedOut">已逾時</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="other">%1$s 項已逾時</item>
+    </plurals>
+    <string name="taskChecksUnreadable">無法讀取所有檢查：%1$s</string>
     <string name="taskChecksWaitingForBatch">等待批次</string>
+    <string name="taskChecksWaitingToStart">等待啟動</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="other">%1$s 項等待啟動</item>
+    </plurals>
     <string name="taskFilesListen">收聽</string>
     <string name="taskFilesNone">這個任務的卡片還沒有檔案、圖片、錄影或聲音片段。</string>
     <string name="taskFilesOpenPicture">開啟圖片：%1$s</string>

@@ -5416,6 +5416,23 @@
     <string name="recordCareCareful">Тщательно</string>
     <string name="recordCareDefault">Стандартно</string>
     <string name="recordCareQuick">Быстро</string>
+    <string name="recordChecksFailed">Проверки не пройдены.</string>
+    <string name="recordChecksFailedOnBranch">Проверки ветки %1$s не пройдены.</string>
+    <string name="recordChecksFailedOnBranchRound">Проверки ветки %1$s не пройдены, записан раунд %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">Проверки пул-реквеста %1$s не пройдены.</string>
+    <string name="recordChecksFailedOnPullRequestRound">Проверки пул-реквеста %1$s не пройдены, записан раунд %2$s.</string>
+    <string name="recordChecksFailedRound">Проверки не пройдены, записан раунд %1$s.</string>
+    <string name="recordChecksMergedOutside">Пул-реквест слит вне приложения.</string>
+    <string name="recordChecksMergedOutsideNamed">Пул-реквест %1$s слит вне приложения.</string>
+    <string name="recordChecksPassed">Проверки пройдены.</string>
+    <string name="recordChecksPassedOnBranch">Проверки ветки %1$s пройдены.</string>
+    <string name="recordChecksPassedOnPullRequest">Проверки пул-реквеста %1$s пройдены.</string>
+    <string name="recordChecksRead">Проверки: %1$s.</string>
+    <string name="recordChecksReadOnBranch">Проверки ветки %1$s: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">Проверки пул-реквеста %1$s: %2$s.</string>
+    <string name="recordChecksRunning">Проверки выполняются.</string>
+    <string name="recordChecksRunningOnBranch">Проверки ветки %1$s выполняются.</string>
+    <string name="recordChecksRunningOnPullRequest">Проверки пул-реквеста %1$s выполняются.</string>
     <string name="recordClosedAllFinished">всё, что в неё входит, завершено</string>
     <string name="recordClosedAnswered">ответ дан</string>
     <string name="recordClosedBeforeStart">Вы закрыли эту задачу до её запуска.</string>
@@ -9504,8 +9521,109 @@
     <string name="taskBrowserStoppedIdle">остановлен после 30 минут простоя</string>
     <string name="taskBrowserStoppedQuit">остановлен при выходе из Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">остановлен при закрытии задачи</string>
+    <string name="taskChecksAllowedToFail">необязательно</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="one">%1$s необязательно</item>
+        <item quantity="few">%1$s необязательно</item>
+        <item quantity="many">%1$s необязательно</item>
+        <item quantity="other">%1$s необязательно</item>
+    </plurals>
+    <string name="taskChecksCancelled">отменено</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="one">%1$s отменено</item>
+        <item quantity="few">%1$s отменено</item>
+        <item quantity="many">%1$s отменено</item>
+        <item quantity="other">%1$s отменено</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">не запустилось</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="one">%1$s не запустилось</item>
+        <item quantity="few">%1$s не запустилось</item>
+        <item quantity="many">%1$s не запустилось</item>
+        <item quantity="other">%1$s не запустилось</item>
+    </plurals>
+    <string name="taskChecksError">с ошибкой</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="one">%1$s с ошибкой</item>
+        <item quantity="few">%1$s с ошибкой</item>
+        <item quantity="many">%1$s с ошибкой</item>
+        <item quantity="other">%1$s с ошибкой</item>
+    </plurals>
+    <string name="taskChecksFailed">не пройдено</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="one">%1$s не пройдено</item>
+        <item quantity="few">%1$s не пройдено</item>
+        <item quantity="many">%1$s не пройдено</item>
+        <item quantity="other">%1$s не пройдено</item>
+    </plurals>
+    <string name="taskChecksIncomplete">данные неполные</string>
+    <string name="taskChecksNeedsDecision">ждёт решения</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="one">%1$s ждёт решения</item>
+        <item quantity="few">%1$s ждёт решения</item>
+        <item quantity="many">%1$s ждёт решения</item>
+        <item quantity="other">%1$s ждёт решения</item>
+    </plurals>
+    <string name="taskChecksNeutral">нейтрально</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="one">%1$s нейтрально</item>
+        <item quantity="few">%1$s нейтрально</item>
+        <item quantity="many">%1$s нейтрально</item>
+        <item quantity="other">%1$s нейтрально</item>
+    </plurals>
+    <string name="taskChecksNone">проверок нет</string>
+    <string name="taskChecksNoneReported">сведений нет</string>
+    <string name="taskChecksOutOfDate">устарело</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="one">%1$s устарело</item>
+        <item quantity="few">%1$s устарело</item>
+        <item quantity="many">%1$s устарело</item>
+        <item quantity="other">%1$s устарело</item>
+    </plurals>
+    <string name="taskChecksPassed">пройдено</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="one">%1$s пройдено</item>
+        <item quantity="few">%1$s пройдено</item>
+        <item quantity="many">%1$s пройдено</item>
+        <item quantity="other">%1$s пройдено</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">обязательна, не сообщила</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="one">%1$s обязательна, не сообщила</item>
+        <item quantity="few">%1$s обязательна, не сообщила</item>
+        <item quantity="many">%1$s обязательна, не сообщила</item>
+        <item quantity="other">%1$s обязательна, не сообщила</item>
+    </plurals>
+    <string name="taskChecksRunning">выполняется</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="one">%1$s выполняется</item>
+        <item quantity="few">%1$s выполняется</item>
+        <item quantity="many">%1$s выполняется</item>
+        <item quantity="other">%1$s выполняется</item>
+    </plurals>
+    <string name="taskChecksSkipped">пропущено</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="one">%1$s пропущено</item>
+        <item quantity="few">%1$s пропущено</item>
+        <item quantity="many">%1$s пропущено</item>
+        <item quantity="other">%1$s пропущено</item>
+    </plurals>
+    <string name="taskChecksTimedOut">прервано по времени</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="one">%1$s прервано по времени</item>
+        <item quantity="few">%1$s прервано по времени</item>
+        <item quantity="many">%1$s прервано по времени</item>
+        <item quantity="other">%1$s прервано по времени</item>
+    </plurals>
+    <string name="taskChecksUnreadable">не удаётся прочитать все проверки: %1$s</string>
     <string name="taskChecksWaitingForBatch">ждёт своего пакета</string>
+    <string name="taskChecksWaitingToStart">ждёт запуска</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="one">%1$s ждёт запуска</item>
+        <item quantity="few">%1$s ждёт запуска</item>
+        <item quantity="many">%1$s ждёт запуска</item>
+        <item quantity="other">%1$s ждёт запуска</item>
+    </plurals>
     <string name="taskFilesListen">Слушать</string>
     <string name="taskFilesNone">Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.</string>
     <string name="taskFilesOpenPicture">Открыть изображение: %1$s</string>
