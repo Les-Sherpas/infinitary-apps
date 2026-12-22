@@ -8,11 +8,12 @@ import type { ReviewRead } from "./reviewHandoff";
  * remembers which conversation read it. A Claude conversation starts over when its stamped
  * prompt changes (`ClaudeSessionRecord.changedSinceStart`), so a fact that changes while a task
  * runs - the captain's computers, the zone's offset, the standing directions, the review
- * assignment, the pending requests - is served on a turn, held per conversation
- * (`crewDirections.ts`), and never composed into the prompt. This table is the one place a fact
- * is named: the turn hands each, the session's events mark each read, a reopened conversation
- * forgets each, and `crewPromptStability.test.ts` composes the stamp under a world that moves
- * every row and requires the same hashes. A new changing fact is a row here.
+ * assignment, the pending requests - is served on a turn and held per conversation
+ * (`crewDirections.ts`). This table names each fact's held slot, which the turn hands, the
+ * session's events mark read and a reopened conversation forgets. A new changing fact is a row
+ * here, a block the turn composes in `composePrompt` and `candidateFrameBytes`, and an entry in
+ * `crewPromptStability.test.ts`, which composes the stamp with the facts its composer takes
+ * (the computer list and the zone's offset) moved and requires the same hashes.
  */
 export const SERVED_FACTS = {
   directions: { held: "directions" },
@@ -24,8 +25,8 @@ export const SERVED_FACTS = {
 
 export type ServedFact = keyof typeof SERVED_FACTS;
 
-/** The blocks a turn serves, by fact; one it does not serve is absent. */
-export type ServedBlocks = Partial<Record<ServedFact, string>>;
+/** The blocks a turn serves, by fact; every row is named, `undefined` for one this turn does not serve. */
+export type ServedBlocks = Record<ServedFact, string | undefined>;
 
 const SERVED_NAMES = Object.keys(SERVED_FACTS) as ServedFact[];
 

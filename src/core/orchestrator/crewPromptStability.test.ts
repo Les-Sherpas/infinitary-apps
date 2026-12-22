@@ -3,8 +3,9 @@
  * crewmate's saved prompt". A Claude conversation starts over when the prompt it was stamped
  * with changes (`ClaudeSessionRecord.changedSinceStart`), so a fact that changes while a task
  * runs - a computer joining, a daylight saving shift - must ride a turn (`SERVED_FACTS`) and
- * leave the stamp alone. This composes the stamp under two worlds that differ in every
- * changing fact and requires the same hashes.
+ * leave the stamp alone. This composes the stamp under worlds that differ in the two facts the
+ * composer can be handed (the computer list and the zone's offset) and requires the same
+ * hashes; the other served facts are composed on their turn and named with where.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
@@ -23,26 +24,31 @@ type World = {
 };
 
 /**
- * How world B moves each fact the table serves on a turn. A fact with no input to the spec
- * (`null`) never reaches the stamp's composer at all: it is served from the task's own state on
- * the turn that carries it, and the reason names where.
+ * How world B moves each fact the table serves that the stamp's composer can be handed: the
+ * computer list and the clock's zone offset.
  */
-const MOVES: Record<ServedFact, { spec?: Partial<CrewmateSpec>; at?: string } | { none: string }> =
-  {
-    computers: {
-      spec: {
-        computers: {
-          here: "Work Mac",
-          workers: [{ name: "Work Mac" }, { name: "Studio PC", sameComputer: false, ssh: true }],
-          files: true,
-        } satisfies CrewmateComputers,
-      },
+const MOVES = {
+  computers: {
+    spec: {
+      computers: {
+        here: "Work Mac",
+        workers: [{ name: "Work Mac" }, { name: "Studio PC", sameComputer: false, ssh: true }],
+        files: true,
+      } satisfies CrewmateComputers,
     },
-    timeZone: { at: "2026-11-01T09:30:00Z" },
-    directions: { none: "composed per turn from the project's records (`directionsFor`)" },
-    assignment: { none: "read per turn from the review (`refreshReview`)" },
-    pending: { none: "read per turn from the task's open requests (`pendingRequestsBeside`)" },
-  };
+  },
+  timeZone: { at: "2026-11-01T09:30:00Z" },
+} satisfies Partial<Record<ServedFact, { spec?: Partial<CrewmateSpec>; at?: string }>>;
+
+/**
+ * A served fact the composer takes no input for: it is composed on the turn that serves it,
+ * so no world of the stamp can differ in it. The reason names where it is composed.
+ */
+const SERVED_OUTSIDE_THE_STAMP: Partial<Record<ServedFact, string>> = {
+  directions: "composed per turn from the project's records (`directionsFor`)",
+  assignment: "read per turn from the review (`refreshReview`)",
+  pending: "read per turn from the task's open requests (`pendingRequestsBeside`)",
+};
 
 const WORLD_A: World = {
   spec: {
@@ -79,20 +85,20 @@ describe("a crewmate's stamped prompt", () => {
     else process.env.TZ = zone;
   });
 
-  it("names a row of the table for every fact a turn serves, and every row moves a world", () => {
-    expect(Object.keys(MOVES).sort()).toEqual(Object.keys(SERVED_FACTS).sort());
+  it("names each fact the table serves as one that moves a world below or is composed outside the stamp", () => {
+    expect(Object.keys(MOVES)).not.toEqual([]);
+    expect([...Object.keys(MOVES), ...Object.keys(SERVED_OUTSIDE_THE_STAMP)].sort()).toEqual(
+      Object.keys(SERVED_FACTS).sort(),
+    );
   });
 
-  it.each(Object.entries(MOVES) as [ServedFact, (typeof MOVES)[ServedFact]][])(
+  it.each(Object.entries(MOVES) as [string, { spec?: Partial<CrewmateSpec>; at?: string }][])(
     "keeps the same hashes when only %s changes",
     (_fact, move) => {
       process.env.TZ = "America/Los_Angeles";
       vi.useFakeTimers({ toFake: ["Date"] });
       const root = scratchDir("crew-stable-prompt-");
-      const world: World =
-        "none" in move
-          ? WORLD_A
-          : { spec: { ...WORLD_A.spec, ...move.spec }, at: move.at ?? WORLD_A.at };
+      const world: World = { spec: { ...WORLD_A.spec, ...move.spec }, at: move.at ?? WORLD_A.at };
       const before = stampIn(WORLD_A, root);
       const after = stampIn(world, root);
       expect(after.promptSha).toBe(before.promptSha);
@@ -106,8 +112,10 @@ describe("a crewmate's stamped prompt", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const root = scratchDir("crew-stable-prompt-all-");
     const moved = Object.values(MOVES).reduce<World>(
-      (world, move) =>
-        "none" in move ? world : { spec: { ...world.spec, ...move.spec }, at: move.at ?? world.at },
+      (world, move: { spec?: Partial<CrewmateSpec>; at?: string }) => ({
+        spec: { ...world.spec, ...move.spec },
+        at: move.at ?? world.at,
+      }),
       WORLD_A,
     );
     const before = stampIn(WORLD_A, root);
