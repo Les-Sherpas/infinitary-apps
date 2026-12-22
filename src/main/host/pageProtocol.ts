@@ -234,11 +234,12 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   guardReads(globalThis.Clipboard && Clipboard.prototype);
   guardWrites(globalThis.Clipboard && Clipboard.prototype, true);
   guardCommands(globalThis.Document && Document.prototype);
-  // A window the page opens gets a guard of its own only once the browser
-  // reaches it, while the page reaches into it at once: until then this
-  // page's guard covers that window's clipboard reads, writes and copy
-  // commands, and the windows it opens in turn, for as long as the window
-  // keeps the globals it opened with. Its reads ask this page's host.
+  // In the built-in engine a window the page opens gets a guard of its own
+  // only once the host reaches it, while the page reaches into it at once
+  // (Chrome's engine holds each new window until its guard is in): until
+  // then this page's guard covers that window's clipboard reads, writes and
+  // copy commands, and the windows it opens in turn, for as long as the
+  // window keeps the globals it opened with. Its reads ask this page's host.
   const guardOpen = (owner) =>
     replace(owner, "open", (own) =>
       function open() {
