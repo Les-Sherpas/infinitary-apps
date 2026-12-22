@@ -194,10 +194,12 @@ export class TaskLinkStore {
       if (!shared.linksFrom.has(id)) from.set(id, []);
     }
     if (!to.size && !from.size) return;
+    // i18n-exempt: SQL, never shown to a person
     const incident = `WHERE l.to_id IN (SELECT value FROM json_each(?))
                          OR l.from_id IN (SELECT value FROM json_each(?))
                       ORDER BY l.created_at, l.to_id, l.type, l.rowid`;
     const args = [JSON.stringify([...to.keys()]), JSON.stringify([...from.keys()])];
+    // i18n-exempt: SQL, never shown to a person
     const rows: unknown[] = blockers
       ? prepared(
           this.db,
