@@ -27,7 +27,7 @@ The reader check's readings become clear sentences, oriented and next step (`car
 No new field, refusal or drawn line reads the words.
 
 Homes: the merged rule, the crew sentence and the title clause in the shared part of `CARD_AUTHORING`; the plan step sentence in the plans part.
-Token cost: the first mate's fixed context shrinks by about 4 tokens (characters / 4, the app's own count: +136 characters for the merged rule, +34 for the title clause, -66 for the note sentence, and -121 for the three trimmed sentences below, 8 to 10, which the captain chose to trim here so the change stays inside the first mate's budget).
+Token cost: the first mate's fixed context shrinks by about 3 tokens (characters / 4, the app's own count: +136 characters for the merged rule, +34 for the title clause, -66 for the note sentence, and -117 for the four trimmed sentences below, 8 to 11, which the captain chose to trim here so the change stays inside the first mate's budget).
 
 `FLEET_STARTED_ANSWER_WORDS` (`crewStartedWords.ts`) still sends a fleet-started answer's next move to its report, since that answer goes to the first mate, never the captain (INF-4574).
 
@@ -70,6 +70,11 @@ Trimmed to keep the first mate inside its budget (the captain's choice on the re
 9. Before (`FLEET_WORK`, both): "Omit an option that gets nothing the recommended one does not; state a question left with one option as a fact, not a question."
    After: "State a question left with one option as a fact, not a question."
    Mark: dropped as a true repeat - the sentence before it keeps the rule: "Every option must be one the captain would seriously consider: it gets something the others do not and gives something up".
-10. Before (the first mate's core, WHEN IN DOUBT): "Never guess or invent fleet state."
-    After: none.
-    Mark: dropped as a true repeat - the core's opening keeps it: "Before answering a factual question, look it up (the context, a typed lookup or a delegated read), or say plainly that you have not checked", with "WHEN IN DOUBT: read the record or delegate a read".
+10. Before (`CARD_AUTHORING`, both): "Every body is a semantic HTML fragment rendered in a sandboxed frame with the app stylesheet; no network."
+    After: "Every body is semantic HTML rendered in a sandboxed frame with the app stylesheet; no network."
+    Mark: kept - the emit tool's description still says "body is a raw HTML fragment".
+11. Before (the first mate's emit_card addendum): "The host runs merge or settle effects and reports the outcome; a dismissed card is not a choice and does not wake you - the next context block lists it."
+    After: "The host runs merge or settle effects and reports the outcome; a dismissed card does not wake you - the next context block lists it."
+    Mark: dropped as a true repeat - "a dismissed card is not a choice"; the core keeps it: "nothing parks or returns on its own, and closing a card is keep".
+
+The ledgers in `tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` name the text that still says each rule dropped in 5, 9 and 11.

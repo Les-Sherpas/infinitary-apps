@@ -1280,7 +1280,7 @@ The first mate and crew choose a card's words themselves, technical terms includ
 `CARD_AUTHORING` keeps two word habits that match the app's own controls: file means the backlog and start means now or with its moment, offering both for each proposed task; and a key or a file path sits in mono.
 The design skill's vocabulary governs the app's own words, not what the models write.
 
-A time of day is the captain's local time (FI3-1006): `CARD_AUTHORING` tells both personas that every time they write for the captain, on a card, in a reply or in a report, is in the captain's time zone unless the captain asks for another, converted from UTC and never UTC alone.
+A time of day is the captain's local time (FI3-1006): `CARD_AUTHORING` tells both personas that every time they write for the captain, on a card, in a reply or in a report, is in the captain's time zone unless the captain asks for another, never UTC alone.
 They are told the zone: the first mate's context block carries `captain_time_zone` each turn, and a crewmate's turns carry the same fact, held as standing directions are (`timeZoneNoteFor`, `src/core/orchestrator/promptContext.ts`): the first turn of each conversation carries it, and a later turn carries it again only when the zone or its offset changed, a fold dropped it or the conversation never read it.
 It never sits in the prompt a conversation is stamped with, so a daylight saving shift reaches a running crewmate as that one line on its next turn instead of starting its conversation over (`docs/claude-client.md`).
 It is this Mac's zone with its offset from UTC at that moment, such as `America/Los_Angeles (UTC-07:00)` (`src/core/prompts/timeZone.ts`), so a model need not know the zone's daylight-saving rules.

@@ -58,6 +58,7 @@ export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
     "says both. State a question",
     "says both. Omit an option that gets nothing the recommended one does not; state a question",
   ],
+  ["Every body is semantic HTML rendered", "Every body is a semantic HTML fragment rendered"],
 ];
 
 /** The served words an arm hands a model: `old` as they stood before the rewrite, `new` as committed. */
