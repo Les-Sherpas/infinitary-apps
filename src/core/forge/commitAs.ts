@@ -24,8 +24,9 @@ export function projectCommitAs(
 }
 
 /**
- * The same choice on a computer that runs work, from its own sign-ins and
- * the account its task's working copy was made for.
+ * Commits as on a computer that runs work, from its own sign-ins and the
+ * account its task's working copy was made for. Unlike the home's, it
+ * looks for that account on every host, not only the project's.
  */
 export function accountCommitAs(
   store: Pick<ForgeSignInStore, "accounts" | "commitIdentity">,
