@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "c918b32c4789e214"
+    "2c18959d14c9e39d"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -178,7 +178,7 @@ Du kannst deinen ersten Offizier auch um einen Computer bitten, der nur Arbeit �
 
 Jeder Computer, den du hinzufügst, kann die Arbeit eines Projekts ausführen, ohne dass dort ein Fenster offen ist.
 Er meldet sich bei seinen eigenen Abos an, und eine Aufgabe, die dort läuft, nutzt nur diese.
-Melde ihn in den Einstellungen → **Intelligenz** bei einem Abo an, wo die Anmeldungen jedes Computers unter seinem Namen stehen.
+Melde ihn in den Einstellungen → **Intelligenz** bei einem Abo an, wo die Anmeldungen jedes Computers auf einem Tab mit seinem Namen stehen.
 Gib ihm dann ein Projekt.
 
 Öffne in den Einstellungen → **Projekte** ein Projekt und stell **Läuft auf** ein: **Automatisch**, **Dieser Computer**, also der Computer, auf dem dein erster Offizier lebt, oder einen von **Deine Computer**.

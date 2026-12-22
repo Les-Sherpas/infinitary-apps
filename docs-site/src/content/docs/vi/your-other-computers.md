@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "c918b32c4789e214"
+    "2c18959d14c9e39d"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -178,7 +178,7 @@ Bạn cũng có thể nhờ thuyền phó một máy tính chỉ nhận công vi
 
 Bất kỳ máy tính nào bạn thêm cũng có thể chạy công việc của một dự án, không cần mở cửa sổ nào ở đó.
 Máy đó đăng nhập vào các gói đăng ký riêng của nó, và một tác vụ chạy ở đó chỉ dùng những gói đó.
-Hãy đăng nhập cho máy đó vào một gói đăng ký trong Cài đặt → **Trí tuệ**, nơi các đăng nhập của mỗi máy tính được liệt kê dưới tên của máy.
+Hãy đăng nhập cho máy đó vào một gói đăng ký trong Cài đặt → **Trí tuệ**, nơi các đăng nhập của mỗi máy tính nằm trong một thẻ mang tên máy.
 Sau đó giao cho nó một dự án.
 
 Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, tức là máy tính nơi thuyền phó của bạn sống, hoặc một trong **Máy tính của bạn**.

@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "c918b32c4789e214"
+    "2c18959d14c9e39d"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -178,7 +178,7 @@ Vous pouvez aussi demander à votre second un ordinateur qui ne fait que prendre
 
 Tout ordinateur que vous ajoutez peut exécuter le travail d’un projet, sans fenêtre ouverte.
 Il se connecte à ses propres abonnements, et une tâche qui s’y exécute n’utilise que ceux-là.
-Connectez-le à un abonnement dans Réglages → **Intelligence**, où les connexions de chaque ordinateur sont listées sous son nom.
+Connectez-le à un abonnement dans Réglages → **Intelligence**, où les connexions de chaque ordinateur sont dans un onglet à son nom.
 Confiez-lui ensuite un projet.
 
 Dans Réglages → **Projets**, ouvrez un projet et réglez **S’exécute sur** : **Automatiquement**, **Cet ordinateur**, c’est-à-dire l’ordinateur où vit votre second, ou l’un de **Vos ordinateurs**.

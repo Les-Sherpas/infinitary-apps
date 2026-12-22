@@ -865,6 +865,23 @@ export type SignInPlace = {
 export type PlaceWords = Pick<SignInPlace, "label" | "where" | "who">;
 
 /**
+ * The Intelligence item a host card's open effect names to show one
+ * computer's own accounts on its tab (`computer:<device id>`), as a
+ * computer's setup card's Add a subscription does.
+ */
+export const COMPUTER_ITEM_PREFIX = "computer:";
+
+export function computerItem(deviceId: string): string {
+  return `${COMPUTER_ITEM_PREFIX}${deviceId}`;
+}
+
+/** The computer an Intelligence item shows the tab of, or nothing. */
+export function computerOfItem(item: string | undefined): string | undefined {
+  if (!item?.startsWith(COMPUTER_ITEM_PREFIX)) return undefined;
+  return item.slice(COMPUTER_ITEM_PREFIX.length) || undefined;
+}
+
+/**
  * How the home names a computer that runs work in its words about sign-ins
  * (the design skill's `components/devices/SignInOnAMac`): another Mac by its
  * own name, and another macOS user on this Mac by that user. A name the

@@ -137,7 +137,7 @@ You can also ask your first mate for a computer that only takes work; its card o
 
 Any computer you add can run a project's work, with no window open there.
 It signs in to its own subscriptions, and a task that runs there uses only those.
-Sign it in to a subscription in Settings → **Intelligence**, where each computer's sign-ins are listed under its name.
+Sign it in to a subscription in Settings → **Intelligence**, where each computer's sign-ins are on a tab named after it.
 Then give it a project.
 
 In Settings → **Projects**, open a project and set **Runs on**: **Automatic**, **This computer**, which is the computer where your first mate lives, or one of **Your computers**.

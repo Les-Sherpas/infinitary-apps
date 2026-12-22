@@ -516,3 +516,21 @@ button.fm-subs-stop:hover {
     transform: none;
   }
 }
+
+/* The computer tabs' panels (`ComputerAccountGroups`): the box around them
+   draws the list's edge, so nothing inside draws a box of its own. */
+.fm-computer-head {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line-1);
+}
+.fm-computer-panel .fm-forges-box {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.fm-computer-custom:has(.fm-custom-list:not(:empty)) {
+  padding: 0 var(--space-4) var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
