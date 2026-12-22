@@ -30,6 +30,7 @@ const changed = { kind: "changed" } as const;
 
 /** The paired connection owns the grant and receipt; it never carries administrator input or SSH output. */
 export class HomeAdminSteps {
+  private keyRead: { until: number; key: Promise<AdminStep["key"]> } | undefined;
   private readonly runs = new Map<
     string,
     { view: string; kind: AdminSource["kind"]; finish: Finish }
@@ -101,6 +102,23 @@ export class HomeAdminSteps {
     return this.offer(request, view).catch(() => changed);
   }
 
+  // Each scan opens three unauthenticated connections. OpenSSH can then
+  // refuse the home's own loopback. Only the public key is reusable: every
+  // SSH session verifies it, and a grant still checks its live step owner.
+  private async serverKey() {
+    const now = performance.now();
+    if (!this.keyRead || now >= this.keyRead.until) {
+      const key = readOwnHostKey("127.0.0.1", this.options.standIns.ownSshPort)
+        .then((read) => adminKeySchema.safeParse(read).data ?? null)
+        .catch(() => null);
+      this.keyRead = { until: now + 30_000, key };
+    }
+    const reading = this.keyRead;
+    const key = await reading.key;
+    if (!key && this.keyRead === reading) this.keyRead = undefined;
+    return key;
+  }
+
   private async offer(
     request: Exclude<AdminRequest, { kind: "finish" }>,
     view: string,
@@ -114,10 +132,7 @@ export class HomeAdminSteps {
     if (request.kind === "read" && !(await this.current(source, user))) return changed;
     // Read the public key from this computer itself. An isolated test must never probe the person's server.
     const probe = platform !== "win32" && (!standIns.isolatedResources || standIns.ownSshPort);
-    const read = probe
-      ? await readOwnHostKey("127.0.0.1", standIns.ownSshPort).catch(() => null)
-      : null;
-    const key = adminKeySchema.safeParse(read).data ?? null;
+    const key = probe ? await this.serverKey() : null;
     // A card grant must reserve the step without yielding after the final check.
     const check = this.current(source, user);
     const action = check instanceof Promise ? await check : check;

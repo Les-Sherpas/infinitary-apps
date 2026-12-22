@@ -205,7 +205,33 @@ describe("the window's administrator step", () => {
         }
   });
 
+  // OpenSSH counts the three connections of each key scan against the
+  // first mate's loopback, even when different cards or windows asked.
+  it("shares a successful key read across concurrent reviews, rechecks and grants on one first mate only", async () => {
+    vi.useFakeTimers();
+    const probe = vi.spyOn(hostKey, "readOwnHostKey").mockResolvedValue(key);
+    const f = pair();
+    const [{ step }] = await Promise.all([
+      f.read(),
+      f.read({ kind: "updates" }),
+      f.read({ kind: "linger" }),
+    ]);
+    for (const exit of [17, 0]) {
+      expect((await f.read()).step).toEqual(step);
+      const grant = await f.ask({ kind: "start", step }, "second");
+      if (grant.kind !== "started") throw new Error("Missing run");
+      await f.ask({ kind: "finish", runId: grant.runId, exit }, "second");
+    }
+    expect(probe).toHaveBeenCalledTimes(1);
+    const other = pair();
+    probe.mockResolvedValueOnce({ refusal: "remote-login-off" });
+    expect(await other.ask({ kind: "start", step })).toEqual({ kind: "changed" });
+    expect((await other.read()).step.key).toEqual(key);
+    expect(probe).toHaveBeenCalledTimes(3);
+  });
+
   it("refuses every changed step, folder, computer, server key, wait and card before granting a run", async () => {
+    vi.useFakeTimers();
     const probe = vi.spyOn(hostKey, "readOwnHostKey").mockResolvedValue(key);
     const f = pair();
     const { step } = await f.read();
@@ -220,6 +246,7 @@ describe("the window's administrator step", () => {
       { ...step, source: { ...source, card: "card-earlier" } },
     ])
       expect((await f.ask({ kind: "start", step: other })).kind).toBe("changed");
+    await vi.advanceTimersByTimeAsync(30_000);
     probe.mockResolvedValueOnce({ refusal: "remote-login-off" });
     expect((await f.ask({ kind: "start", step })).kind).toBe("changed");
     for (const ready of [false, true])

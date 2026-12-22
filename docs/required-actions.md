@@ -191,6 +191,8 @@ The manual alternatives stay available without SSH and across versions that do n
 
 The window program uses the computer's own SSH in batch mode at the paired address, without forwarding, a terminal or a shared connection.
 It pins the public server key the first mate reads on its own loopback over the paired connection, not a key the address alone supplies.
+The first mate shares one successful key reading for up to 30 seconds across reviews and grants; it forgets a failed reading immediately.
+This avoids OpenSSH temporarily refusing repeated unauthenticated lookups. Every new SSH connection must still match the reviewed key before it can take a password.
 The local field clears on submission; the window, preload and main process erase their mutable password bytes, and no password enters a card, command argument, pairing message, log or saved setting.
 Only the session's `sudo -S -v` password prompt takes those bytes, at most once; a blank field skips authentication.
 Classic sudo asks with the session's random marker alone; sudo-rs includes the marker and PAM's question, so the verifier uses the C locale and waits for the whole password prompt.
