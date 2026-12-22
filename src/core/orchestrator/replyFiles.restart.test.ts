@@ -262,7 +262,9 @@ describe("a quit while a card reply's files cross to a task on this computer", (
   it.each(cases)(
     "%s cut off after %i of %i copies: the next launch copies them again before the crewmate reads it",
     async (_kind, arrived, copies, pictures, send) => {
-      await restartDuringCopies(arrived, copies, WORDS, send, (next) =>
+      // Pictures and files finish separately. Once all pictures arrived, only the files are still owed.
+      const owed = arrived >= copies - PDFS.length ? PDFS.length : copies;
+      await restartDuringCopies(arrived, owed, WORDS, send, (next) =>
         expectEveryFile(next, pictures),
       );
     },

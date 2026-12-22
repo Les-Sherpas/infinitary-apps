@@ -148,7 +148,7 @@ it("keeps a task on its clone while the next cherry-pick is still pending", asyn
   const admin = await git(copy, ["rev-parse", "--absolute-git-dir"]);
   const todo = join(admin, "sequencer", "todo");
   const pending = readFileSync(todo, "utf8");
-  expect(pending).toContain("second edit");
+  expect(pending).toContain(`pick ${await git(copy, ["rev-parse", "--short", "edits"])} `);
   await expect(packWork(copy, "inf/fix-title", {}, join(root, "task.pack"))).rejects.toThrow(
     "in the middle of a merge, rebase or similar",
   );
