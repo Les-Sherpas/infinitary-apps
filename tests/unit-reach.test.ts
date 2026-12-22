@@ -1066,9 +1066,11 @@ describe("local direct unit reach", () => {
   it("selects the tests that reach CrewmateCards when the completion card's checks gate changes", () => {
     const owner = "src/core/orchestrator/crewmateCardChecks.ts";
     // crewmateCards.test.ts is linked to the hub by name (INF-14947), not through the gate's file.
-    const hub = directUnitReach(["src/core/orchestrator/crewmateCards.ts"], unitFiles(root), root).filter(
-      (file) => file !== "src/core/orchestrator/crewmateCards.test.ts",
-    );
+    const hub = directUnitReach(
+      ["src/core/orchestrator/crewmateCards.ts"],
+      unitFiles(root),
+      root,
+    ).filter((file) => file !== "src/core/orchestrator/crewmateCards.test.ts");
     const reach = directUnitReach([owner], unitFiles(root), root);
     const readers = [
       "src/core/orchestrator/cardActions.merge.test.ts",
