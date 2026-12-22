@@ -58,7 +58,7 @@ function fill(failOn: string | null) {
     docker: [
       'echo "docker $*" >> "$CALLS"',
       'if [[ "$1" == exec && -n "$FAIL_ON" && "$*" == *"$FAIL_ON"* ]]; then exit 1; fi',
-      'if [[ "$1" == save ]]; then echo image > "$3"; fi',
+      'if [[ "$1" == save ]]; then echo image > "$4"; fi',
     ].join("\n"),
   });
   const result = spawnSync("bash", [FILL, "ubuntu", "ubuntu:26.04", packages, out], {
