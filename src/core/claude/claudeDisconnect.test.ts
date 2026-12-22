@@ -8,6 +8,7 @@ import {
   ownFolderAccount,
 } from "../../../tests/helpers/claudeAuthClient";
 import { codingSpec } from "../../../tests/helpers/codingSession";
+import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   scriptedClaudeFactory,
@@ -91,7 +92,7 @@ it("saves the client tail before removing the login folder while the turn is sti
     readStore: fakeStore,
     configDir: () => terminal,
   });
-  const started = Promise.withResolvers<void>();
+  const started = deferred<void>();
   const scripted = scriptedClaudeQuery({
     onInput: (message, emit) => {
       const path = new ClaudeTranscriptLookup(folder, cwd).expectedPath(session.sessionId);

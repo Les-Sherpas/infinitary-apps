@@ -81,7 +81,10 @@ export function claudeRunOutTarget(deps: {
 type ClaudeAccountsAt = {
   cards: ClaudeAccountCards;
   moves: ClaudeRunoutMoves;
-  disconnect: (key: string) => Promise<ClaudeDisconnect | undefined>;
+  disconnect: (
+    key: string,
+    noteDisconnect: (taskId: string) => void,
+  ) => Promise<ClaudeDisconnect | undefined>;
 };
 
 export type ClaudeDisconnect = { label: string; moving: string[]; remaining: string[] };
@@ -258,13 +261,14 @@ export function startClaudeAccountCards(deps: {
           : undefined;
       },
     });
-    const disconnect = async (key: string) => {
+    const disconnect: ClaudeAccountsAt["disconnect"] = async (key, noteDisconnect) => {
       const from = claudeAccounts().find((row) => row.id === key);
       if (!from) return;
       const tasks = startedOn(key);
       if (!tasks.length) return;
       // Mark every busy turn before yielding. Only idle moves wait for a reopen:
       // a running client must never hold up the disconnect.
+      for (const task of tasks) noteDisconnect(task.id);
       const results = await Promise.all(
         tasks.map(async ({ id }) => {
           const to = target(id, key, "disconnect");
@@ -353,7 +357,8 @@ export function startClaudeAccountCards(deps: {
   };
   return {
     sync,
-    disconnect: (key) => at(accountOnKey(key).deviceId).disconnect(key),
+    disconnect: (key, noteDisconnect) =>
+      at(accountOnKey(key).deviceId).disconnect(key, noteDisconnect),
     signInEnded: (key) =>
       guarded(() => {
         const computer = accountOnKey(key).deviceId;

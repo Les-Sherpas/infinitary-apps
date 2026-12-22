@@ -90,7 +90,8 @@ it("orders eligible switches before removal, then tells the first mate which tas
             ticker: { register: () => () => {} },
           });
           const services = {
-            moveBeforeDisconnect: host.disconnect,
+            moveBeforeDisconnect: (key: string) =>
+              host.disconnect(key, (id) => order.push(`mark:${id}`)),
             computerPort: {
               at: (id: string | null) => ({
                 signIns: {
@@ -111,6 +112,7 @@ it("orders eligible switches before removal, then tells the first mate which tas
           if (!task) throw new Error("Missing task on the selected computer");
           const wake = order.pop();
           expect(order).toEqual([
+            `mark:${task.id}`,
             ...(allowed && !spent ? [`${task.id}:${accountKeyOn(computer, "pro")}:true:true`] : []),
             `remove:${accountKeyOn(computer, "max")}`,
           ]);

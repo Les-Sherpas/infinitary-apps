@@ -455,6 +455,7 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
 }
 
 export const OUTAGE_WORDS: KindWords<OutageFacts> = {
+  // i18n-exempt: served to the first mate, never shown to a person
   "claude-disconnected": ({ label, moving, remaining }) =>
     `[fm-op] The captain disconnected the Claude account ${label} on purpose. Do not ask them to sign back in.` +
     (moving.length

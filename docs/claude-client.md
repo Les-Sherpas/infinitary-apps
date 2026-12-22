@@ -122,7 +122,8 @@ Clicking `Make B active` sets the active pin, moves the first mate's seat at its
 Disconnect uses the same target rule even when the account still has allowance, on the home and each computer that runs work.
 Before signing out and removing the folder, the host switches idle tasks and queues each busy task's switch for its idle boundary, without waiting for the turn to finish.
 The client lease mirrors the live transcript before logout, including lines written since the last tick.
-A failure on a turn with that switch queued keeps its guidance for an automatic retry on the new account instead of asking for a sign-in; a successful turn is not repeated.
+The host marks each running turn before choosing a replacement, so a failure does not ask for the deliberately removed sign-in even when no eligible account remains.
+With a switch queued, the host retries the failed turn on the new account; a successful turn is not repeated.
 The first mate hears one `claude-disconnected` wake naming the tasks moving and those that could not move, such as a project with no eligible replacement.
 
 The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; only when no client file remains does it use the app's saved transcript from the session record directory, which can trail the last client lines.

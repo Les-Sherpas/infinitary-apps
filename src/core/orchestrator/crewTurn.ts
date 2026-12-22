@@ -31,6 +31,7 @@ type Phase =
   | {
       kind: "opening" | "preparing" | "prompt" | "continuation";
       batch: Batch;
+      disconnected?: true;
       end?: End;
     };
 
@@ -101,7 +102,7 @@ export class CrewTurn {
     this.phase = {
       kind: continuation ? "continuation" : "prompt",
       batch: { ids, steers: [], prompt: ids.slice() },
-      ...(isRest(this.phase) ? {} : { end: this.phase.end }),
+      ...(isRest(this.phase) ? {} : { end: this.phase.end, disconnected: this.phase.disconnected }),
     };
   }
 
@@ -158,8 +159,12 @@ export class CrewTurn {
     if (!isRest(this.phase)) this.pendingAccountSwitch = next;
   }
 
+  noteDisconnect(): void {
+    if (!isRest(this.phase)) this.phase.disconnected = true;
+  }
+
   get disconnecting(): boolean {
-    return this.pendingAccountSwitch?.disconnect === true;
+    return !isRest(this.phase) && this.phase.disconnected === true;
   }
 
   takeAccountSwitch(): QueuedAccountSwitch | undefined {

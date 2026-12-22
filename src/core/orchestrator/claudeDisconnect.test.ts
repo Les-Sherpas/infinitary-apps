@@ -11,7 +11,7 @@ import {
 fakeCrewTimersEachTest();
 
 // Disconnect finding 1: a running turn must not ask to restore the account the person removed.
-it.each(["success", "signed_out", "unclassified"])(
+it.each(["success", "signed_out", "unclassified", "no replacement"])(
   "moves at the idle boundary and retries only a failed turn (%s)",
   async (outcome) => {
     const model = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
@@ -36,12 +36,15 @@ it.each(["success", "signed_out", "unclassified"])(
     await started;
     await vi.waitFor(() => expect(first.promptCalls).toHaveLength(1));
     const token = tasks.get(taskId)?.sessionFile;
-    const answer = await supervisor.moves.switchAccount(taskId, "pro", {
-      fromLabel: "max",
-      disconnect: true,
-      queueIfBusy: true,
-    });
-    expect(answer.ok).toBe(true);
+    supervisor.moves.noteDisconnect(taskId);
+    if (outcome !== "no replacement") {
+      const answer = await supervisor.moves.switchAccount(taskId, "pro", {
+        fromLabel: "max",
+        disconnect: true,
+        queueIfBusy: true,
+      });
+      expect(answer.ok).toBe(true);
+    }
     expect(tasks.get(taskId)?.accountId).toBe("max");
     if (outcome !== "success")
       first.emit({
@@ -51,12 +54,18 @@ it.each(["success", "signed_out", "unclassified"])(
         ...(outcome === "signed_out" ? { cutOff: { class: "signed_out" as const } } : {}),
       });
     await endTurn(first, taskId, outcome === "success" ? "I fixed the timeout." : undefined);
+    expect(ops.join("\n")).not.toContain("Not logged in");
+    expect(cards()).toHaveLength(0);
+    if (outcome === "no replacement") {
+      expect(tasks.get(taskId)?.accountId).toBe("max");
+      expect(next.promptCalls).toHaveLength(0);
+      return;
+    }
     await vi.waitFor(() => expect(tasks.get(taskId)?.accountId).toBe("pro"));
     if (outcome !== "success") await vi.waitFor(() => expect(next.promptCalls).toHaveLength(1));
     else expect(next.promptCalls).toHaveLength(0);
     expect(specs.at(-1)?.resumeToken).toBe(token);
-    expect(ops.join("\n")).not.toContain("Not logged in");
-    expect(cards()).toHaveLength(0);
+
     expect(
       tasks
         .timeline(taskId)
