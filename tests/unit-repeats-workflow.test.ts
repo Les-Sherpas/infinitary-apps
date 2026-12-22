@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { TEST_GROUPS } from "../scripts/check-lanes.mjs";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows.ts";
 
 type Job = { if?: string; strategy?: { matrix?: { shard?: number[] } } };
@@ -52,7 +53,11 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
     expect(selected(event)).toEqual(
       ["build", "code-checks", "integration-tests", "probe-tests", ...reached, "unit-tests"].sort(),
     );
-    expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual([1, 2]);
+    // A request's integration groups are the swept batch's (INF-11196): two
+    // left one past its time limit on GitHub's hosted Ubuntu.
+    expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual(
+      TEST_GROUPS.filter(({ tests }) => tests === "Integration tests").map(({ shard }) => shard),
+    );
   });
 });
 
