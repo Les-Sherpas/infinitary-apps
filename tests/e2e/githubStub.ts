@@ -68,6 +68,8 @@ export const STUB_USER_CODE = "WDJB-MJHT";
 export const STUB_LOGIN = "octo";
 /** The stand-in account's permanent number, which GitHub answers beside its login. */
 export const STUB_USER_ID = 583231;
+/** The stand-in account's display name, which GitHub answers beside its login. */
+export const STUB_NAME = "Octo Example";
 /** The one open issue every stand-in project holds, which a reader's Build row names. */
 export const STUB_OPEN_ISSUE = 14;
 /** The notification `/notifications` answers with, and the pull request on a listing's second page. */
@@ -434,7 +436,7 @@ export async function startGitHubStub(
             200,
             account
               ? { login: account.login, id: account.id }
-              : { login: STUB_LOGIN, id: STUB_USER_ID },
+              : { login: STUB_LOGIN, id: STUB_USER_ID, name: STUB_NAME },
           );
           return;
         }

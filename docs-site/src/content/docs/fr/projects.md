@@ -105,6 +105,7 @@ Si le compte d’un projet est déconnecté ou perd son accès, ses tâches atte
 
 Dans **Réglages → Intégrations**, appuyez sur **Modifier** à côté de **Commits au nom de**, sous une connexion dans le groupe d’un ordinateur, pour choisir le nom et l’adresse e-mail des nouveaux commits des tâches sur cet ordinateur.
 Choisissez **Utiliser les réglages de Git** pour conserver le comportement par défaut.
+Si aucun des deux ne donne de nom, les nouveaux commits portent l’adresse de commit privée que GitHub ou GitLab attribue à votre compte, qui vous les rattache sans montrer votre e-mail ; **Commits au nom de** l’affiche.
 Votre connexion et les commits précédents ne changent pas.
 
 ## Plusieurs dépôts dans un même projet {#several-repositories-in-one-project}

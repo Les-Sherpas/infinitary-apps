@@ -1130,6 +1130,80 @@ describe("a key sign-in to a host on the person's own server", () => {
  * and keeps its answer a minute; health asks it afresh. Over a scripted
  * GitHub CLI here, and a real program for the reader and the git helper.
  */
+// SCR-2867's approved plan, part account-address: the account's private
+// commit address is read with who the account is at sign-in and on the
+// health read, kept with the sign-in, and never read at a session's start;
+// a GitHub CLI sign-in or a failed read keeps none.
+describe("the account's private commit address", () => {
+  const ADDRESS = { name: "The Octocat", email: "583231+octocat@users.noreply.github.com" };
+  const reading: ForgeWhoAmI = {
+    state: "ok",
+    login: "octocat",
+    status: 200,
+    user: "583231",
+    address: ADDRESS,
+  };
+
+  it("is kept at sign-in and read from the file afterwards, with the host unreachable", async () => {
+    let answer: ForgeWhoAmI = reading;
+    let asked = 0;
+    const { store, pushed, service } = harness(
+      scripted({
+        whoAmI: async () => {
+          asked += 1;
+          return answer;
+        },
+        wait: async () => ({ outcome: "signed-in", token: "gho_new", scopes: ["repo"] }),
+      }),
+    );
+    const signIns = service();
+    await signIns.signIn("github.com");
+    const view = await pushedWhere(pushed, (next) => next.signIns.length === 1);
+    expect(view.signIns[0]?.accountAddress).toEqual(ADDRESS);
+    expect(store.read("github.com")).toMatchObject({ address: ADDRESS });
+    const before = asked;
+    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
+    expect(asked).toBe(before);
+    answer = { state: "unavailable", reason: "unreachable" };
+    await signIns.checkHealth();
+    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
+  });
+
+  it("is learnt by a sign-in an earlier version made, and follows a renamed account", async () => {
+    let answer: ForgeWhoAmI = reading;
+    const h = harness(scripted({ whoAmI: async () => answer }));
+    h.store.write("github.com", { token: "gho_x", scopes: [], login: "octocat", createdAt: 1 });
+    const signIns = h.service();
+    expect(signIns.accountAddress("github.com")).toBeNull();
+    await signIns.checkHealth();
+    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
+    answer = {
+      ...reading,
+      login: "octo-renamed",
+      address: { name: "The Octocat", email: "583231+octo-renamed@users.noreply.github.com" },
+    };
+    await signIns.checkHealth();
+    expect(signIns.accountAddress("github.com")).toEqual({
+      name: "The Octocat",
+      email: "583231+octo-renamed@users.noreply.github.com",
+    });
+  });
+
+  it("is none when the host could not say who the sign-in is", async () => {
+    const { pushed, service } = harness(
+      scripted({
+        whoAmI: async () => ({ state: "unavailable", reason: "unreachable" }),
+        wait: async () => ({ outcome: "signed-in", token: "gho_new", scopes: ["repo"] }),
+      }),
+    );
+    const signIns = service();
+    await signIns.signIn("github.com");
+    const view = await pushedWhere(pushed, (next) => next.signIns.length === 1);
+    expect(view.signIns[0]).not.toHaveProperty("accountAddress");
+    expect(signIns.accountAddress("github.com")).toBeNull();
+  });
+});
+
 describe("a sign-in through GitHub CLI", () => {
   const PROGRAM = "/opt/homebrew/bin/gh";
   const CLI_TOKEN = "gho_from_github_cli_0123456789";
@@ -1251,6 +1325,34 @@ describe("a sign-in through GitHub CLI", () => {
     expect(readFileSync(join(h.root, HEALTH_LOG), "utf8")).toContain(
       "github.com sign-in none -> ok (signed in through GitHub CLI, answered 200)",
     );
+  });
+
+  // SCR-2867's approved plan, part account-address: a GitHub CLI sign-in
+  // keeps Infinitary, even when GitHub answers the account's address.
+  it("keeps no private commit address, whatever GitHub answers or the file holds", async () => {
+    const h = cliHarness({
+      whoAmI: async () => ({
+        state: "ok",
+        login: "octocat",
+        status: 200,
+        user: "583231",
+        address: { name: "The Octocat", email: "583231+octocat@users.noreply.github.com" },
+      }),
+    });
+    const signIns = h.service();
+    await signIns.signInWithCli("github.com");
+    await signIns.checkHealth();
+    expect(signIns.accountAddress("github.com")).toBeNull();
+    const file = join(h.root, "github.com", "sign-in.json");
+    writeFileSync(
+      file,
+      JSON.stringify({
+        ...JSON.parse(readFileSync(file, "utf8")),
+        address: { name: "The Octocat", email: "583231+octocat@users.noreply.github.com" },
+      }),
+    );
+    expect(h.store.accountAddress("github.com")).toBeNull();
+    expect(signIns.view().signIns[0]).not.toHaveProperty("accountAddress");
   });
 
   it("asks GitHub CLI once a minute, and again at once after GitHub refuses a request", async () => {

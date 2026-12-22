@@ -22,7 +22,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
-import { accountCommitAs } from "../forge/commitAs";
+import { accountCommitNames } from "../forge/commitAs";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { PlanRefusals } from "../image/imageService";
 import { JobManager } from "../jobs/jobManager";
@@ -419,7 +419,7 @@ export async function startConversations(options: {
       sessionCommitName(
         cwd,
         { taskId },
-        accountCommitAs(forgeStore, await copies.accountOfTask(taskId)),
+        accountCommitNames(forgeStore, await copies.accountOfTask(taskId)),
       ),
     secretRunsDir,
     ...(options.commandFolders ? { commandFolders: options.commandFolders } : {}),

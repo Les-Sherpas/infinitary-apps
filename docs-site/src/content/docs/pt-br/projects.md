@@ -105,6 +105,7 @@ Se a conta de um projeto sair ou perder o acesso, as tarefas dele esperam em um 
 
 Em **Configurações → Integrações**, pressione **Alterar** em **Commits como**, abaixo de um login no grupo de um computador, para definir o nome e o e-mail dos novos commits de tarefas nesse computador.
 Escolha **Usar as configurações do Git** para manter o padrão.
+Se nenhum dos dois definir um nome, os novos commits levam o endereço privado de commit que o GitHub ou o GitLab dá à sua conta, que os vincula a você sem mostrar seu e-mail; **Commits como** mostra esse endereço.
 Isso não altera seu login nem os commits anteriores.
 
 ## Vários repositórios em um projeto {#several-repositories-in-one-project}

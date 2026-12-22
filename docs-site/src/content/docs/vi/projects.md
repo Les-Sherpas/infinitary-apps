@@ -105,6 +105,7 @@ Nếu tài khoản của một dự án bị đăng xuất hoặc mất quyền 
 
 Trong **Cài đặt → Tích hợp**, nhấn **Đổi** ở **Commit với tên**, dưới một đăng nhập trong nhóm của một máy tính, để đặt tên và email cho các commit mới của tác vụ trên máy tính đó.
 Chọn **Dùng cài đặt của Git** để giữ mặc định.
+Khi cả hai đều không đặt tên, các commit mới mang địa chỉ commit riêng tư mà GitHub hoặc GitLab cấp cho tài khoản của bạn, liên kết chúng với bạn mà không lộ email; **Commit với tên** hiển thị địa chỉ đó.
 Việc này không thay đổi đăng nhập của bạn hay các commit trước đó.
 
 ## Nhiều kho lưu trữ trong một dự án {#several-repositories-in-one-project}

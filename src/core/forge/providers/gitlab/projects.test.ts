@@ -129,6 +129,30 @@ describe("GitLab projects and key sign-in", () => {
       expect(await server.signIn(HOST).whoAmI(KEY)).toMatchObject(expected);
     }
   });
+  // SCR-2867's approved plan, part account-address: a GitLab sign-in keeps
+  // the account's private commit address, read once as the key is kept.
+  // The reading is GitLab's documented /user example; the address is
+  // GitLab's documented <id>-<username>@users.noreply.<host> form.
+  it("keeps the account's private commit address with a key sign-in", async () => {
+    const store = new ForgeSignInStore(join(scratchDir("fm-gitlab-address-"), "forges"));
+    const fetcher = responder(() =>
+      Response.json({ id: 1, username: "john_smith", name: "John Smith", state: "active" }),
+    );
+    const service = new ForgeSignIns({
+      store,
+      providers: [],
+      servers: [createGitLabServer({ apiBaseFor: () => `https://${HOST}/api/v4`, fetch: fetcher })],
+      projectsOn: () => 0,
+      push: () => {},
+    });
+    await service.signInWithKey({ kind: "gitlab", address: HOST, key: KEY });
+    const address = { name: "John Smith", email: `1-john_smith@users.noreply.${HOST}` };
+    expect(service.accountAddress(HOST)).toEqual(address);
+    expect(service.view().signIns[0]?.accountAddress).toEqual(address);
+    const asked = fetcher.mock.calls.length;
+    expect(new ForgeSignInStore(store.root).accountAddress(HOST)).toEqual(address);
+    expect(fetcher.mock.calls.length).toBe(asked);
+  });
   it("uses the host's API and ignores a development override in a packaged build", () => {
     const env = { FM3000_GITLAB_API_URL: "http://localhost:1234/api/v4/" };
     expect(gitlabApiBaseFor(HOST, { packaged: true, env })).toBe(`https://${HOST}/api/v4`);

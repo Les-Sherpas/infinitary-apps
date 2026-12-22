@@ -31,6 +31,12 @@ export type ForgeSignInRecord = {
   id?: string;
   /** The host's permanent number for the account, where the host answered one. */
   user?: string;
+  /**
+   * The account's private commit address (`accountAddress.ts`), read with
+   * the account at sign-in and on each health read, never at a session's
+   * start. GitHub CLI's sign-in keeps none.
+   */
+  address?: CommitIdentity;
   /** The token, where the file holds it; empty where it is kept elsewhere or asked of GitHub CLI. */
   token: string;
   /** The Secrets reference of the lasting value, at the home. */
@@ -149,6 +155,8 @@ export class ForgeSignInStore {
       const secret = typeof parsed.secret === "string" && parsed.secret ? parsed.secret : undefined;
       const sealed = typeof parsed.sealed === "string" && parsed.sealed ? parsed.sealed : undefined;
       const token = typeof parsed.token === "string" ? parsed.token : "";
+      const address =
+        parsed.address === undefined ? undefined : commitIdentitySchema.safeParse(parsed.address);
       if (cli) {
         if (parsed.token !== undefined) return "unreadable";
       } else if (!token && !secret && !sealed) return "unreadable";
@@ -159,6 +167,7 @@ export class ForgeSignInStore {
           : {}),
         ...(typeof parsed.id === "string" && parsed.id ? { id: parsed.id } : {}),
         ...(typeof parsed.user === "string" && parsed.user ? { user: parsed.user } : {}),
+        ...(address?.success && !cli ? { address: address.data } : {}),
         token: cli ? "" : token,
         ...(cli ? {} : { ...(secret ? { secret } : {}), ...(sealed ? { sealed } : {}) }),
         ...(!cli && parsed.renews === true ? { renews: true as const } : {}),
@@ -202,6 +211,16 @@ export class ForgeSignInStore {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
       throw new Error(`Cannot read the commit identity for ${host}.`);
     }
+  }
+
+  /**
+   * The name a crew commit through this account's sign-in carries when
+   * neither Commits as nor Git's settings give one: the account's kept
+   * private address, none for GitHub CLI's sign-in or an unreadable file.
+   */
+  accountAddress(key: string): CommitIdentity | null {
+    const record = this.read(key);
+    return record && record !== "unreadable" ? (record.address ?? null) : null;
   }
 
   setCommitIdentity(host: string, identity: CommitIdentity | null, expected: string): void {
