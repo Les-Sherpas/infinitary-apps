@@ -137,7 +137,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   ),
   // One rule for every card (INF-16227): a captain who forgot the work cannot read a card that
   // starts with a result, and a next step left to the author's report reads as a dead end.
-  "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
+  "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
   // INF-4574 change 1: what the crew decided is told, never asked; the crew's next step stays on
   // the card so the reader learns what the crew is doing.
   crewOnly(

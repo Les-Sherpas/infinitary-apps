@@ -42,7 +42,7 @@ For the crewmate and the first mate alike:
    After: the same new sentence as 1.
    Mark: moved - naming the ask and when they made it now holds on every card, not only a later turn's.
 3. Before: "An answer implying any captain next step, even optional, is a decision; only a pure fact is a note."
-   After: "End with what happens next, who acts and when: a step the crew cannot take unasked - a choice, consent, sign-in, a proposal or whether stopped work goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner."
+   After: "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner."
    Mark: moved - any step of the captain's still makes a decision; "even optional" is covered by "a choice" and "a proposal", and a note now names the crew's step instead of being a pure fact.
 4. Before: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA."
    After: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title."
