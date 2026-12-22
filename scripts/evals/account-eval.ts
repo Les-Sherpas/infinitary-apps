@@ -50,7 +50,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
   const runner = await openModuleRunner();
   try {
     const module = await runner.import<typeof Eval>(join(REPO_ROOT, "scripts/evals/runner.ts"));
-    const { hostEnv } = await runner.import<typeof import("../../src/core/hostEnv.ts")>(
+    const { hostEnv, shellScriptEnv } = await runner.import<typeof import("../../src/core/hostEnv.ts")>(
       join(REPO_ROOT, "src/core/hostEnv.ts"),
     );
     const userData = resolve(values["user-data"] ?? defaultUserDataDir());
@@ -89,7 +89,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
     if (values.module && !evaluation) throw new Error("The evaluation module has no configured cases");
     if (evaluation?.comparison) {
       const main = execFileSync("git", ["ls-remote", "origin", "refs/heads/main"], {
-        cwd: REPO_ROOT, env: hostEnv(), encoding: "utf8", timeout: 30_000,
+        cwd: REPO_ROOT, env: shellScriptEnv(), encoding: "utf8", timeout: 30_000,
       }).trim().split(/\s+/)[0];
       const continuation = evaluation.comparison.continuation;
       const ancestor = continuation && !!main && spawnSync("git", ["merge-base", "--is-ancestor", version, main], {
