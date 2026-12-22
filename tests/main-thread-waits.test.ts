@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LISTED_WAITS, readsFile, waitProblems, waitsIn } from "../scripts/main-thread-waits";
+import {
+  fileProblems,
+  LISTED_WAITS,
+  readsFile,
+  scan,
+  waitProblems,
+  waitsIn,
+} from "../scripts/main-thread-waits";
 
 /**
  * The wait check (INF-2061's approved plan: "It refuses execSync,
@@ -79,5 +86,67 @@ describe("the wait check", () => {
     expect(readsFile("src/renderer/src/app/HomeScreen.tsx")).toBe(false);
     expect(readsFile("src/preload/index.ts")).toBe(false);
     expect(readsFile("src/core/freeze/freezeRecorder.test.ts")).toBe(false);
+  });
+});
+
+// docs/freeze-recorder.md: the wait rule also covers disk waits and blocking utility stops.
+describe("main-thread file and utility waits", () => {
+  const path = "src/core/helper/serviceLifecycle.ts";
+
+  it("reads callback values and template expressions after a quote in a regex, not worker text or types", () => {
+    const source = [
+      'import { existsSync as exists, statSync } from "node:fs";',
+      'import * as fs from "node:fs";',
+      'const quoted = /["`]/;',
+      "type Facts = ReturnType<typeof statSync>;",
+      "const worker = String.raw`fs.statSync(path)`;",
+      "const found = paths.filter(exists);",
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture is TypeScript source
+      "const label = `size ${fs.statSync(path).size}`;",
+      "const access = vault.accessSync(account.id);",
+      'const { readFileSync: read } = require("node:fs");',
+      "const body = read(file);",
+    ].join("\n");
+    expect(scan(path, source).files).toEqual([
+      { path, line: 6, call: "existsSync" },
+      { path, line: 7, call: "statSync" },
+      { path, line: 10, call: "readFileSync" },
+    ]);
+  });
+
+  it("accepts only exact file counts that do not grow against the base", () => {
+    const entries = (count: number): Record<string, number> => (count ? { [path]: count } : {});
+    for (const before of [0, 1, 2])
+      for (const listed of [0, 1, 2])
+        for (const actual of [0, 1, 2]) {
+          const { files } = scan(
+            path,
+            'import { rmSync } from "node:fs";\n' +
+              "rmSync(file, { force: true });\n".repeat(actual),
+          );
+          const problems = fileProblems(files, entries(listed), entries(before));
+          expect(problems.length === 0, JSON.stringify({ before, listed, actual })).toBe(
+            actual === listed && actual <= before,
+          );
+        }
+  });
+
+  it("requires each utility process to be the child whose stop is wrapped", () => {
+    for (const receiver of ["utilityProcess", "electron.utilityProcess", "helper"]) {
+      for (const access of [".fork", '["fork"]']) {
+        const call = `${receiver}${access}(entryPath, [])`;
+        for (const [expression, refused] of [
+          [call, true],
+          [`stopsWithoutWaiting(${call})`, false],
+          [`stopsWithoutWaiting(other, ${call})`, true],
+          [`stopsWithoutWaiting(start(${call}))`, true],
+        ] as const) {
+          const source = `import { utilityProcess as helper } from "electron"; const child = ${expression};`;
+          expect(scan("src/main/host/sqlProcess.ts", source).forks.length, expression).toBe(
+            refused ? 1 : 0,
+          );
+        }
+      }
+    }
   });
 });

@@ -47,28 +47,6 @@ export function encodeClaudeProjectDir(cwd: string): string {
   return cwd.replace(/[^A-Za-z0-9-]/g, "-");
 }
 
-export function locateClaudeTranscript(input: {
-  configDir: string;
-  cwd: string;
-  sessionId: string;
-}): string | null {
-  const file = `${input.sessionId}.jsonl`;
-  const projects = join(input.configDir, "projects");
-  const direct = join(projects, encodeClaudeProjectDir(input.cwd), file);
-  if (existsSync(direct)) return direct;
-  let dirs: string[];
-  try {
-    dirs = readdirSync(projects);
-  } catch {
-    return null;
-  }
-  for (const dir of dirs) {
-    const candidate = join(projects, dir, file);
-    if (existsSync(candidate)) return candidate;
-  }
-  return null;
-}
-
 /** A rolling session's lookup: fast known paths, with no project walk on the main thread. */
 export class ClaudeTranscriptLookup {
   private readonly located = new Map<string, string>();
@@ -159,7 +137,7 @@ function writtenAt(path: string): number {
   }
 }
 
-/** Same fallback as the synchronous reader, yielding to the app between filesystem reads. */
+/** Yield between reads: the fallback can visit every project in a login folder. */
 export async function locateClaudeTranscriptAsync(input: {
   configDir: string;
   cwd: string;
