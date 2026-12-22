@@ -292,8 +292,10 @@ async function check(sequence: readonly Step[], atWork: boolean): Promise<void> 
 
 // Split by the first two steps, so each test checks 111 sequences from each
 // start well within the unit cohort's own time limit (docs/test-cohorts.md).
-// Both starts: from crew work a slow wait takes five steps to reach, past the
-// bound, while at rest a Use cell's read sets one at once.
+// Both starts: from crew work a slow wait takes three steps to set (a Use
+// cell's read, the work's end and a round), and a full-rate ask and a round
+// after it take five, past the bound, while at rest a Use cell's read sets
+// one at once.
 describe(`the resource feed keeps one round waiting at most, one while asked, and the cadence each ask holds, in every order of its ${STEPS.length} steps up to ${BOUND} long`, () => {
   let checked = 0;
   afterAll(() => {
