@@ -66,10 +66,12 @@ A copy left in `file-reach/` when the app stopped goes before the next one, and 
 A computer whose `FileReach` lists the `folder-bundle` contract change also answers three orders for adding one of its folders as a project at the home (`docs/fleet.md`, "A folder on another computer"):
 
 - `inf:files:folder` reads a folder's facts with git's read-only commands.
-- `inf:files:bundle` bundles the folder into a copy set aside in the app's own `file-reach/`, which the home reads with `inf:files:read` and lets go with `inf:files:release` as it does a file's copy. The git folder it is made in is the app's own, so nothing is written into the folder.
+- `inf:files:bundle` bundles the folder into a copy set aside in the app's own `file-reach/`, which the home reads with `inf:files:read` and lets go with `inf:files:release` as it does a file's copy.
+  The git folder it is made in is the app's own, so nothing is written into the folder.
 - `inf:files:find` names up to 16 folders there named like a project, as `locate_project` finds them.
 
-Each checks the folder as a listing is. A folder that is, or holds, one of the app's own sign-ins or keys is refused, since its bundle would carry them, and so is a folder inside another git repository.
+Each checks the folder as a listing is.
+A folder that is, or holds, one of the app's own sign-ins or keys is refused, since its bundle would carry them, and so is a folder inside another git repository.
 The home's side is `deviceFolders` over the work link and `homeFolders` on the home (`src/core/computers/folders.ts`), behind the computer port's `folders`; `FileRouter.fetchCopy` reads the copy into the home's staging folder, emptied at each start, and checks its sha256 with the same loop a copied file uses (`readCopy`, `src/core/files/fileRouter.ts`).
 
 ## Files on a card

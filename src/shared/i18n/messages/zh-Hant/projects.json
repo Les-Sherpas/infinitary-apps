@@ -5,6 +5,9 @@
     "plural": "count",
     "other": "{project} 中的 {count} 個任務現在改為在本機建置，不建立 pull request。"
   },
+  "projectsFolderHoldsSignIns": "{path} 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。",
+  "projectsFolderIsFile": "{path} 是檔案，不是資料夾：請指定專案的資料夾。",
+  "projectsFolderNotBundled": "無法打包 {path}：{reason}。",
   "projectsForgeAccountUpdate": "必須先更新 {name}，它才能處理在程式碼主機上使用多個帳號之一的專案。",
   "projectsHost": "專案的主機",
   "projectsMoveAfterNew": "單獨的專案（{key}）",

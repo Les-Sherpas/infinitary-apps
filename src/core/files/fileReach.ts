@@ -12,6 +12,7 @@ import {
   type FolderFacts,
   fileOrders,
 } from "@shared/files";
+import { englishOf, said } from "@shared/i18n/said";
 import { USER_DATA_FOLDERS } from "@shared/userDataFolders";
 import type { HostChildSpawner } from "../host";
 import { readableAppPath, readableWorkPath } from "../paths";
@@ -292,7 +293,9 @@ export class FileReach {
     } catch (error) {
       await rm(staged, { force: true });
       if (error instanceof FileRefusal) throw error;
-      throw new FileRefusal(`${path} could not be bundled: ${reasonOf(error)}.`);
+      throw new FileRefusal(
+        englishOf(said("projectsFolderNotBundled", { path, reason: reasonOf(error) })),
+      );
     }
     const { bundled, ...rest } = made;
     if (!bundled) return rest;
@@ -317,7 +320,7 @@ export class FileReach {
   private async checkedFolder(path: string): Promise<{ real: string; checked: Stats }> {
     const resolved = await this.resolve(path);
     if (!resolved.checked.isDirectory())
-      throw new FileRefusal(`${path} is a file, not a folder: name the project's folder.`);
+      throw new FileRefusal(englishOf(said("projectsFolderIsFile", { path })));
     const places = this.options.protectedPlaces;
     this.protectedReal ??= resolvedRoots(places);
     const folder = this.key(resolved.real);
@@ -587,9 +590,7 @@ export function protectedFileMessage(path: string): string {
 }
 
 function holdsProtectedRefusal(path: string): FileRefusal {
-  return new FileRefusal(
-    `${path} holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.`,
-  );
+  return new FileRefusal(englishOf(said("projectsFolderHoldsSignIns", { path })));
 }
 
 function privateRefusal(path: string): FileRefusal {

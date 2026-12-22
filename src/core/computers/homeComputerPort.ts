@@ -3,6 +3,7 @@ import { providerViewsOf } from "../accounts/providerViews";
 import type { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
+import type { FileReach } from "../files/fileReach";
 import type { FirstRunService } from "../firstRun";
 import type { ForgeSignIns } from "../forge/signIns";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -16,7 +17,6 @@ import type { HomeRouting } from "../routing/homeRouting";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { WorkspaceService } from "../workspace/workspaceService";
-import type { FileReach } from "../files/fileReach";
 import { computerPortOf, homeCopiesOf } from "./computers";
 import { homeFolders } from "./folders";
 

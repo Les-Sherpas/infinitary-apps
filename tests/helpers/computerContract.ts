@@ -11,8 +11,8 @@ import { type AccountBackend, statusFromHealth } from "../../src/core/accounts/a
 import { CUT_OFF_REFUSED } from "../../src/core/accounts/credentialHealth";
 import { heldBySignIn, withheldModelsOf } from "../../src/core/computers/accountChoice";
 import type { Computer } from "../../src/core/computers/computers";
-import { readCopy } from "../../src/core/files/fileRouter";
 import { quotaGateWhere } from "../../src/core/computers/quotaGateWhere";
+import { readCopy } from "../../src/core/files/fileRouter";
 import { landFolder } from "../../src/core/files/folderBundle";
 import { createAccountStore } from "../../src/core/models/accountStore";
 import type { AccountVault } from "../../src/core/pi/accountVault";
@@ -856,7 +856,6 @@ export function computerContract(
         copy,
         file,
         "that computer",
-        "add it again",
       );
       await w.computer.folders.release(made.copy.id);
       const target = join(landing, "bakery");

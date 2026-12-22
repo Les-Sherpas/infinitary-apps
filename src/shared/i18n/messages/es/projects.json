@@ -7,6 +7,9 @@
     "many": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios.",
     "other": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios."
   },
+  "projectsFolderHoldsSignIns": "{path} contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.",
+  "projectsFolderIsFile": "{path} es un archivo, no una carpeta: indica la carpeta del proyecto.",
+  "projectsFolderNotBundled": "No se pudo empaquetar {path}: {reason}.",
   "projectsForgeAccountUpdate": "{name} debe actualizarse antes de poder trabajar en un proyecto que usa una de varias cuentas en el sitio que aloja su código.",
   "projectsHost": "el sitio que aloja el proyecto",
   "projectsMoveAfterNew": "Un proyecto propio ({key})",

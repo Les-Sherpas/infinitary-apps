@@ -7,6 +7,9 @@
     "many": "{count} tâches de {project} se font désormais en local, sans demande de tirage.",
     "other": "{count} tâches de {project} se font désormais en local, sans demande de tirage."
   },
+  "projectsFolderHoldsSignIns": "{path} contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.",
+  "projectsFolderIsFile": "{path} est un fichier, pas un dossier : indique le dossier du projet.",
+  "projectsFolderNotBundled": "{path} n’a pas pu être empaqueté : {reason}.",
   "projectsForgeAccountUpdate": "{name} doit être mis à jour avant de pouvoir travailler sur un projet qui utilise l’un de plusieurs comptes sur son hébergeur de code.",
   "projectsHost": "l’hébergeur du projet",
   "projectsMoveAfterNew": "Un projet à part ({key})",

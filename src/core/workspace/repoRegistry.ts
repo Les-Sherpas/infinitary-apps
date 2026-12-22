@@ -599,7 +599,6 @@ export class RepoRegistry {
           (offset) => source.folders.read(copy.id, offset),
           copy,
           source.name,
-          "add it again",
         ).finally(() => source.folders.release(copy.id).catch(() => undefined));
       }
       await landFolder(target, made, file, remotesForCopy(made.facts.remotes, source.name));
@@ -661,12 +660,6 @@ export class RepoRegistry {
    * setup would refuse throws the same reason now.
    */
   async check(spec: RepoSetupSpec): Promise<RepoSetupCheck> {
-    const sameOrigin = (origin: string | null) =>
-      origin
-        ? (this.db
-            .prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE origin = ? AND kind = 'project'`)
-            .get(origin) as Row | undefined)
-        : undefined;
     const lives = async (origin: string | null) => {
       await this.options.readSshHosts?.([origin]);
       return repoHostFrom(forgeOf(origin, this.options.knownHosts?.() ?? []));
@@ -674,8 +667,8 @@ export class RepoRegistry {
     if (spec.kind === "clone") {
       const origin = spec.origin.trim();
       if (!origin) throw new Error("clone needs a remote URL in origin.");
-      const existing = sameOrigin(origin);
-      if (existing) return { existing: fromRow(existing) };
+      const existing = this.sameOrigin(origin);
+      if (existing) return { existing };
       const parent = this.newProjectParent();
       const left = await this.leftFolder(spec.name ?? nameFromOrigin(origin), parent, origin);
       if (left)
@@ -728,8 +721,8 @@ export class RepoRegistry {
       : await git(abs, ["config", "--get", "remote.origin.url"])
           .then((url) => url || null)
           .catch(() => null);
-    const existing = sameOrigin(origin);
-    if (existing) return { existing: fromRow(existing) };
+    const existing = this.sameOrigin(origin);
+    if (existing) return { existing };
     return {
       name: this.uniqueName(spec.name ?? basename(abs), undefined, left && realPath(left)),
       origin,

@@ -10,6 +10,9 @@
     "many": "{count} مهمةً في {project} تُنفَّذ الآن محليًا، دون طلب سحب.",
     "other": "{count} مهمة في {project} تُنفَّذ الآن محليًا، دون طلب سحب."
   },
+  "projectsFolderHoldsSignIns": "يحوي {path} عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.",
+  "projectsFolderIsFile": "‏{path} ملف وليس مجلدًا: سمِّ مجلد المشروع.",
+  "projectsFolderNotBundled": "تعذّر تجميع {path}: {reason}.",
   "projectsForgeAccountUpdate": "يجب تحديث {name} قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.",
   "projectsHost": "مستضيف المشروع",
   "projectsMoveAfterNew": "مشروع مستقل ({key})",

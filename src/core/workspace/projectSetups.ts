@@ -987,6 +987,7 @@ function fact(key: string, value: string, mono = false): string {
 }
 
 const NEW_PROJECT_LABEL = "A new project";
+const FACT = { folder: "Folder", from: "From", here: `On ${HERE.this}` };
 const STARTS_GIT_NOTE =
   "<p>It has no git yet, so adding it starts git in that folder with an empty first commit.</p>";
 
@@ -1002,26 +1003,23 @@ function setupFacts(
   const from = checked.from;
   const where = from
     ? [
-        fact("Folder", from.folder, true),
+        fact(FACT.folder, from.folder, true),
         fact(COMPUTER.One, from.computer),
-        ...(checked.origin ? [fact("From", checked.origin, true)] : []),
-        fact(`On ${HERE.this}`, "Copied into your projects folder"),
+        ...(checked.origin ? [fact(FACT.from, checked.origin, true)] : []),
+        fact(FACT.here, "Copied into your projects folder"),
       ]
     : folder !== undefined
       ? [
-          fact("Folder", folder, true),
-          ...(checked.origin ? [fact("From", checked.origin, true)] : []),
-          ...(offer.clone ? [] : [fact(`On ${HERE.this}`, "Linked where it is")]),
+          fact(FACT.folder, folder, true),
+          ...(checked.origin ? [fact(FACT.from, checked.origin, true)] : []),
+          ...(offer.clone ? [] : [fact(FACT.here, "Linked where it is")]),
         ]
       : setup.kind === "clone"
         ? [
-            fact("From", setup.origin, true),
-            fact(`On ${HERE.this}`, "Cloned into your projects folder"),
+            fact(FACT.from, setup.origin, true),
+            fact(FACT.here, "Cloned into your projects folder"),
           ]
-        : [
-            fact("From", NEW_PROJECT_LABEL),
-            fact(`On ${HERE.this}`, "Started in your projects folder"),
-          ];
+        : [fact(FACT.from, NEW_PROJECT_LABEL), fact(FACT.here, "Started in your projects folder")];
   // The project it joins (INF-4220), or the key Firstmate asked for, as the
   // check normalized it; neither, and the app derives a key.
   const into = checked.project;

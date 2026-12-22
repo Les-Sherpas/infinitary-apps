@@ -94,7 +94,6 @@ export async function readCopy(
   copy: CopyToRead,
   file: string,
   from: string,
-  again: string,
   refuse: (words: string) => Error = (words) => new Error(words),
 ): Promise<void> {
   const handle = await open(file, "wx", 0o600);
@@ -105,7 +104,7 @@ export async function readCopy(
       const piece = await read(offset);
       const bytes = Buffer.from(piece.data, "base64");
       if (piece.offset !== offset || bytes.length === 0)
-        throw refuse(`The copy from ${from} stopped short; ${again}.`);
+        throw refuse(`The copy from ${from} stopped short; ask for it again.`);
       await handle.write(bytes, 0, bytes.length, offset);
       hash.update(bytes);
       offset += bytes.length;
@@ -118,7 +117,7 @@ export async function readCopy(
   await handle.close();
   if (offset !== copy.size || hash.digest("hex") !== copy.sha256) {
     await rm(file, { force: true });
-    throw refuse(`The copy from ${from} did not arrive whole; ${again}.`);
+    throw refuse(`The copy from ${from} did not arrive whole; ask for it again.`);
   }
 }
 
@@ -360,21 +359,18 @@ export class FileRouter {
         ),
       snapshot,
       source.name,
-      "ask for it again",
     );
   }
 
   /**
    * Reads a copy set aside on another computer, piece by piece through
    * `read`, into a new file in the home's staging folder, and answers its
-   * path; the caller removes it once used. `again` ends each refusal with
-   * what to do, such as "ask for it again".
+   * path; the caller removes it once used.
    */
   async fetchCopy(
     read: (offset: number) => Promise<FilePiece>,
     copy: CopyToRead,
     from: string,
-    again: string,
   ): Promise<string> {
     // A copy left by an app that stopped mid-read goes before the first new one.
     this.emptied ??= (async () => {
@@ -383,7 +379,7 @@ export class FileRouter {
     })();
     await this.emptied;
     const file = join(this.options.stagingDir, randomUUID());
-    await readCopy(read, copy, file, from, again, (words) => new Refused(words));
+    await readCopy(read, copy, file, from, (words) => new Refused(words));
     return file;
   }
 

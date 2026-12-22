@@ -1,14 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { userInfo } from "node:os";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import { deviceFolders } from "../../src/core/computers/folders";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { joinHome } from "../../src/core/helper/join";
 import { helperWords } from "../../src/core/helper/words";
-import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
 import { git } from "../../src/core/workspace/git";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
 import { folderDigest } from "../helpers/folderDigest";
 import { startPlacedHome } from "../helpers/placedHome";
@@ -36,6 +37,7 @@ test.afterEach(async () => {
   await endRunWork();
 });
 
+const THERE = "Mac mini";
 const IDENTITY = ["-c", "user.name=Sam", "-c", "user.email=sam@localhost"];
 
 /** A git folder with no remote: main and idea, tag v1, an edit, an untracked file and an ignored .env. */
@@ -98,6 +100,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
   await bakeryAt(bakery);
   const notes = join(me.homeDir, "notes");
   mkdirSync(notes, { recursive: true });
+  // e2e-fixture: input -- the folder without git on that computer that this journey copies and must leave as it is.
   writeFileSync(join(notes, "plan.md"), "Open at six\n");
   // That computer answers with the folder's real path (macOS temp folders sit under /private).
   const bakeryThere = realpathSync(bakery);
@@ -178,7 +181,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
     dataDir,
     io: { say: () => {}, ask: async () => "yes" },
     device: {
-      name: "Mac mini",
+      name: THERE,
       user: { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 },
     },
     timeoutMs: 5_000,
@@ -206,7 +209,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   await test.step("a path that is not there is refused in that computer's words, and nothing is added", async () => {
     await there.click();
     const path = add.getByLabel(/^The folder's path on /);
-    await expect(add).toContainText("Files git ignores stay on");
+    await expect(add).toContainText(m.settingsAddProjectFolderCopied({ computer: THERE }));
     await path.fill(join(bakery, "..", "bagels"));
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
     await expect(add.getByRole("status")).toContainText("bagels");
@@ -221,7 +224,9 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   await test.step("the folder's path there adds its copy, and the folder there stays as it is", async () => {
     await add.getByLabel(/^The folder's path on /).fill(bakery);
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
-    await expect(add.getByRole("status")).toContainText("Added bakery: its folder on");
+    await expect(add.getByRole("status")).toContainText(
+      m.settingsAddProjectAddedCopy({ name: "bakery", computer: THERE }),
+    );
     await regionShot(add, test.info().outputPath("add-project-folder-added.png"));
     const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
       (one) => one.name === "bakery",

@@ -77,8 +77,11 @@ async function folderOf(root: string, head: Head, changes: readonly Change[]): P
   return folder;
 }
 
-const subsets = <T>(items: readonly T[]): T[][] =>
-  items.reduce<T[][]>((all, item) => [...all, ...all.map((some) => [...some, item])], [[]]);
+function subsets<T>(items: readonly T[]): T[][] {
+  const all: T[][] = [[]];
+  for (const item of items) for (const some of all.slice()) all.push([...some, item]);
+  return all;
+}
 
 const CASES: { head: Head; changes: Change[] }[] = [
   ...(["branch", "detached"] as const).flatMap((head) =>

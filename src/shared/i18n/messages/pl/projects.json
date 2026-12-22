@@ -8,6 +8,9 @@
     "many": "{count} zadań w projekcie {project} jest teraz budowanych lokalnie, bez pull requesta.",
     "other": "{count} zadania w projekcie {project} jest teraz budowane lokalnie, bez pull requesta."
   },
+  "projectsFolderHoldsSignIns": "{path} zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.",
+  "projectsFolderIsFile": "{path} to plik, nie folder: podaj folder projektu.",
+  "projectsFolderNotBundled": "Nie udało się spakować {path}: {reason}.",
   "projectsForgeAccountUpdate": "Komputer {name} wymaga aktualizacji, zanim będzie mógł pracować nad projektem, który używa jednego z kilku kont na swoim hostingu kodu.",
   "projectsHost": "hosting projektu",
   "projectsMoveAfterNew": "Własny projekt ({key})",

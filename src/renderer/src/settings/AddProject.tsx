@@ -1,8 +1,8 @@
+import { type DeviceView, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
 import { forgeOf } from "@shared/forge";
 import type { ForgeProject, ForgesView } from "@shared/forges";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type DeviceView, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
 import type { ProjectAccountRef, RepoSetupSpec, RepoView } from "@shared/repos";
 import { useEffect, useId, useState } from "react";
 import { mainMessageRefusal } from "../app/composer";

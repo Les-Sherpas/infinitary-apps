@@ -132,6 +132,7 @@ export async function bundleFolder(
         tree,
         ...(head ? ["-p", head] : []),
         "-m",
+        // i18n-exempt: a commit message in the project's own git history, which stays in one language whoever reads the app.
         facts.git ? "The folder's files that differ from its checkout" : "The folder's files",
       ]);
       if (facts.git) {

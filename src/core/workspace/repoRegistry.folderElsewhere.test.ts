@@ -65,9 +65,9 @@ function world(standing: Standing = { reach: "in-reach", lists: true }, signIns?
   const landing = scratchDir("infinitary-elsewhere-landing-");
   registry.bindFolders(
     folderComputersOf(port, () => [MINI]),
-    async (read, copy, from, again) => {
+    async (read, copy, from) => {
       const file = join(landing, String(copy.sha256));
-      await readCopy(read, copy, file, from, again);
+      await readCopy(read, copy, file, from);
       return file;
     },
   );

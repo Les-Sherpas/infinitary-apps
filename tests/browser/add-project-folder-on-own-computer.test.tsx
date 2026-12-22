@@ -68,9 +68,9 @@ test("a window on a computer that runs work adds a folder it picks with its own 
   const add = await shown("[data-add-project]");
   const own = await shown('[data-add-project-folder-on="studio"]');
   expect(own.textContent).toBe(m.settingsAddProjectFolderHere());
-  expect(
-    add.querySelector('[data-add-project-folder-on="mini"]')?.textContent,
-  ).toBe(m.settingsAddProjectFolderOn({ computer: "Mac mini" }));
+  expect(add.querySelector('[data-add-project-folder-on="mini"]')?.textContent).toBe(
+    m.settingsAddProjectFolderOn({ computer: "Mac mini" }),
+  );
   await userEvent.click(own);
 
   await expect

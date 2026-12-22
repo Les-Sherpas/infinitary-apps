@@ -56,10 +56,16 @@ A window on that computer itself shows its own folder picker in that pill's plac
 
 `RepoRegistry.setup` (`bringOver`, `src/core/workspace/repoRegistry.ts`) asks that computer through the computer port (`ComputerFoldersSide`, `src/core/computers/folders.ts`):
 
-1. `look` reads the folder with git's read-only commands: its name, whether it is a git repository's top, its branch and its remotes, each address with any sign-in taken out. A folder with the origin of a project already on the list is answered as that project.
-2. `bundle` makes a git bundle there of every branch and tag and, as one commit on `refs/infinitary/folder-worktree`, the files git does not ignore that differ from the checkout: edited, staged, untracked and deleted ones. The bundle is made in a git folder of the app's own outside the folder, so nothing is written into it, its `.git` included (`bundleFolder`, `src/core/files/folderBundle.ts`). A folder without git becomes one commit on `main`, its `.gitignore` files followed. Ignored files, such as `.env`, stay there.
+1. `look` reads the folder with git's read-only commands: its name, whether it is a git repository's top, its branch and its remotes, each address with any sign-in taken out.
+   A folder with the origin of a project already on the list is answered as that project.
+2. `bundle` makes a git bundle there of every branch and tag and, as one commit on `refs/infinitary/folder-worktree`, the files git does not ignore that differ from the checkout: edited, staged, untracked and deleted ones.
+   The bundle is made in a git folder of the app's own outside the folder, so nothing is written into it, its `.git` included (`bundleFolder`, `src/core/files/folderBundle.ts`).
+   A folder without git becomes one commit on `main`, its `.gitignore` files followed.
+   Ignored files, such as `.env`, stay there.
 3. The home reads the bundle piece by piece, as it reads a file (`docs/files.md`, "A folder added as a project"), checks its sha256 and lets it go there.
-4. `landFolder` makes the new folder in the projects folder with `git init`, a `fetch --update-head-ok` of `refs/heads/*` and `refs/tags/*` from the bundle and a checkout of the folder's branch, never `git clone`, which would keep the bundle as its origin. The changed files are laid on as uncommitted changes, and the folder's remotes are added, so a folder with a remote keeps it. A remote that is a folder path on that computer, absolute, relative or `file://`, names nothing at the home, so it is added as `<name>-on-<computer>` instead (`remotesForCopy`): such an origin never becomes the project's origin, the project starts with Local merge, and the setup card says so (`projectsSetupFolderOrigin`).
+4. `landFolder` makes the new folder in the projects folder with `git init`, a `fetch --update-head-ok` of `refs/heads/*` and `refs/tags/*` from the bundle and a checkout of the folder's branch, never `git clone`, which would keep the bundle as its origin.
+   The changed files are laid on as uncommitted changes, and the folder's remotes are added, so a folder with a remote keeps it.
+   A remote that is a folder path on that computer, absolute, relative or `file://`, names nothing at the home, so it is added as `<name>-on-<computer>` instead (`remotesForCopy`): such an origin never becomes the project's origin, the project starts with Local merge, and the setup card says so (`projectsSetupFolderOrigin`).
 5. The copy is then added as `adopt` adds a folder: under the projects folder's name for it, with Local merge when it has no origin.
 
 A computer out of reach, on a version without `folder-bundle`, or that refuses the folder answers in words that say what passes: add it once that computer is back in reach, update Infinitary there, or the reason the folder cannot be used, such as a folder that holds the app's own sign-ins or keys.

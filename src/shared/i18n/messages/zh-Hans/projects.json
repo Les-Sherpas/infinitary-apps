@@ -5,6 +5,9 @@
     "plural": "count",
     "other": "{project} 中的 {count} 个任务现在改为在本地构建，不创建拉取请求。"
   },
+  "projectsFolderHoldsSignIns": "{path} 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。",
+  "projectsFolderIsFile": "{path} 是文件，不是文件夹：请指定项目的文件夹。",
+  "projectsFolderNotBundled": "无法打包 {path}：{reason}。",
   "projectsForgeAccountUpdate": "必须先更新 {name}，它才能处理在代码托管平台上使用多个账户之一的项目。",
   "projectsHost": "项目的托管平台",
   "projectsMoveAfterNew": "单独的项目（{key}）",

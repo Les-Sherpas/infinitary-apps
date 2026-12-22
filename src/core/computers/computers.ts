@@ -33,8 +33,8 @@ import { copyKeeper } from "../workspace/copyKeeper";
 import { REMOTE_TIMEOUT_MS } from "../workspace/git";
 import type { WorkspacePaths, WorkspaceService } from "../workspace/workspaceService";
 import type { ComputerCopiesSide } from "./copies";
-import type { ComputerFoldersSide } from "./folders";
 import { type DeviceComputerOptions, deviceComputer } from "./deviceComputer";
+import type { ComputerFoldersSide } from "./folders";
 import { type HomeComputerOptions, homeComputer } from "./homeComputer";
 import { type HomeCopiesWorkspace, homeCopies, recordedCopy } from "./homeCopies";
 
