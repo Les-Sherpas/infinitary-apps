@@ -364,6 +364,8 @@ The app's OAuth App lives on github.com alone and does not exist there, so such 
 - **Which hosts it knows** (`KnownForgeHost`, `src/shared/forge.ts`): a host and the kind it runs.
   `forgeOf(origin, known)` reads a public host by its name, a `<name>.ghe.com` host as GitHub by its name alone, and any other host as the kind `known` names, else a plain Git host.
   `ForgeSignIns.knownHosts()` is every host with a key sign-in on file (its file names its kind) and every host the person's projects are stamped with, for a kind the app offers a sign-in to.
+  At home, git starts reuse the distinct stamped server names and kinds in project order until a project is added, configured, stamped or removed, or another connection commits.
+  Sign-ins on file still take precedence and are read separately.
   Nothing is guessed from a host's name beyond `.ghe.com`, and nothing asks a host what it runs: a GitHub Enterprise Server is known once the person signs in to it.
   An ssh address's host may be an alias of the person's SSH config, read as the host it names ("An SSH host alias" below).
 - **Its projects** (`RepoRegistry`): a new project on a known host is stamped that kind at setup, and `stampKnownHosts` stamps the ones already there - at a key sign-in, and at each start (a `.ghe.com` project an earlier run stamped a plain host, or an unstamped row).
