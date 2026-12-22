@@ -1,14 +1,10 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import type {
-  Options,
-  Query,
-  SDKUserMessage,
-  SpawnOptions,
-} from "@anthropic-ai/claude-agent-sdk";
+import type { Options, Query, SDKUserMessage, SpawnOptions } from "@anthropic-ai/claude-agent-sdk";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
 import { atUtilityQos } from "../utilityQos";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
+import { ClaudeClientExit } from "./claudeClientProcess";
 
 /**
  * One idle session of the installed Claude client: opened over an input
@@ -100,9 +96,13 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
     options.factory ??
     ((await import("@anthropic-ai/claude-agent-sdk"))
       .query as unknown as IdleClaudeQueryFactory<Q>);
+  // Stopped before its client spawned: start none while a sign-in waits.
+  if (options.stop?.aborted) throw new IdleClaudeQueryStopped();
   const input = idleInput();
   const output = options.output ? stderrReader(options.output) : undefined;
-  const exits = options.stop ? exitWatch() : undefined;
+  const exits = options.stop
+    ? { exit: new ClaudeClientExit(), children: [] as ChildProcess[] }
+    : undefined;
   const query = factory({
     prompt: input,
     options: {
@@ -125,7 +125,11 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
         ? {
             spawnClaudeCodeProcess: (spawned) => {
               const child = spawnClient(spawned, options.utilityQos === true, output);
-              return exits ? exits.follow(child) : child;
+              if (exits) {
+                exits.exit.watch(child);
+                exits.children.push(child);
+              }
+              return child;
             },
           }
         : {}),
@@ -157,7 +161,7 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
     if (onStop) options.stop?.removeEventListener("abort", onStop);
     input.end();
     query.close();
-    await exits?.exited();
+    if (exits) await clientsExited(exits.exit, exits.children);
     // The client's last lines can still be in the pipe when the answer
     // settles; the caller reads them right after, so wait for the end.
     await output?.ended();
@@ -172,38 +176,25 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
 export const CLIENT_STDERR_DRAIN_MS = 2_000;
 
 /**
- * The clients a session spawned, and when each has exited: one still running
+ * Resolves once every client a session spawned has exited: one still running
  * after `CLIENT_EXIT_WAIT_MS` is killed, and the wait ends after one more.
  */
-function exitWatch() {
-  const children: ChildProcess[] = [];
-  const exitOf = (child: ChildProcess, ms: number) =>
+async function clientsExited(exit: ClaudeClientExit, children: ChildProcess[]): Promise<void> {
+  const running = exit.running();
+  if (!running || (await settlesWithin(running, CLIENT_EXIT_WAIT_MS))) return;
+  for (const child of children)
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+  await settlesWithin(running, CLIENT_EXIT_WAIT_MS);
+}
+
+function settlesWithin(promise: Promise<void>, ms: number): Promise<boolean> {
+  let timer: NodeJS.Timeout | undefined;
+  return Promise.race([
+    promise.then(() => true),
     new Promise<boolean>((resolve) => {
-      if (child.exitCode !== null || child.signalCode !== null) return resolve(true);
-      const timer = setTimeout(() => resolve(false), ms);
-      const done = () => {
-        clearTimeout(timer);
-        resolve(true);
-      };
-      child.once("exit", done);
-      // A client that never started has nothing to wait for.
-      child.once("error", done);
-    });
-  return {
-    follow(child: ChildProcess): ChildProcess {
-      children.push(child);
-      return child;
-    },
-    exited: async () => {
-      await Promise.all(
-        children.map(async (child) => {
-          if (await exitOf(child, CLIENT_EXIT_WAIT_MS)) return;
-          child.kill("SIGKILL");
-          await exitOf(child, CLIENT_EXIT_WAIT_MS);
-        }),
-      );
-    },
-  };
+      timer = setTimeout(() => resolve(false), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
 }
 
 /** Forwards a spawned client's stderr to `write`, and says when it ended. */

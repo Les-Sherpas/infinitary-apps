@@ -363,7 +363,7 @@ export async function startComputerAccounts(
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // As the home's own, Claude's client lists included: a model published
       // since reaches these lists too.
-      setInterval(() => void refreshCatalogs({ clientLists: true }), CATALOG_REFRESH_EVERY_MS),
+      setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
       // Hourly, as the home's ticker asks: the reader itself asks the feed once a day.
       setInterval(() => void servedStarters.refresh(), 60 * 60 * 1000),
     ];

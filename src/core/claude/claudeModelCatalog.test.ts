@@ -345,4 +345,20 @@ describe("reading the catalog from the client", () => {
     await expect(read).rejects.toBeInstanceOf(IdleClaudeQueryStopped);
     expect(child?.exitCode).toBe(0);
   });
+
+  // INF-16348's approved plan, part 1: a read a sign-in stopped before its
+  // client spawned starts none while that sign-in waits for it.
+  it("stopped before it starts, starts no client", async () => {
+    let started = 0;
+    const factory = () => {
+      started += 1;
+      return { supportedModels: async () => [], close: () => {} };
+    };
+    const stop = new AbortController();
+    stop.abort();
+    await expect(readClaudeModelCatalog({ factory, stop: stop.signal })).rejects.toBeInstanceOf(
+      IdleClaudeQueryStopped,
+    );
+    expect(started).toBe(0);
+  });
 });

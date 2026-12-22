@@ -205,16 +205,14 @@ async function countedClaudeStore() {
 }
 
 describe("when a Claude account's list is read again", () => {
-  it("this Mac's catalog pass reads the client's list; a work computer's pass leaves it to its own schedule", async () => {
+  // INF-16348's approved plan, part 1 (4): every computer's catalog pass,
+  // this Mac's and a work computer's alike, reads the client's list.
+  it("the catalog pass reads the client's list and lists the model it gained", async () => {
     const store = await countedClaudeStore();
     await store.served.refresh(store.accountId);
     store.client.rows = [SONNET_5_6, ...CLIENT_ROWS];
 
     await store.refreshCatalogs();
-    expect(store.client.reads).toHaveLength(1);
-    expect(store.servedIds()).not.toContain("claude-sonnet-5-6");
-
-    await store.refreshCatalogs({ clientLists: true });
     expect(store.client.reads).toHaveLength(2);
     expect(store.servedIds()).toContain("claude-sonnet-5-6");
   });
@@ -227,7 +225,7 @@ describe("when a Claude account's list is read again", () => {
     store.client.rows = [SONNET_5_6, ...CLIENT_ROWS];
 
     const release = await acquireSessionLease(store.configDir);
-    await store.refreshCatalogs({ clientLists: true });
+    await store.refreshCatalogs();
     expect(store.client.reads).toHaveLength(2);
     expect(store.servedIds()).toContain("claude-sonnet-5-6");
     release();
@@ -244,7 +242,7 @@ describe("when a Claude account's list is read again", () => {
     store.client.exits = order;
     store.client.hold = true;
 
-    const pass = store.refreshCatalogs({ clientLists: true });
+    const pass = store.refreshCatalogs();
     await vi.waitFor(() => expect(store.client.reads).toHaveLength(2));
     const signIn = runExclusiveStoreTask(store.configDir, async () => {
       order.push("sign-in");
@@ -305,7 +303,7 @@ describe("when a Claude account's list is read again", () => {
           await store.readStale(TEN_MINUTES);
           expect(store.client.reads.length - before, `run ${run}, step ${step}`).toBe(due ? 1 : 0);
         } else if (pick < 0.6) {
-          await store.refreshCatalogs({ clientLists: true });
+          await store.refreshCatalogs();
         } else if (pick < 0.75) {
           if (release) {
             release();

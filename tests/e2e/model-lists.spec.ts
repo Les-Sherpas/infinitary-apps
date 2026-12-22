@@ -459,6 +459,13 @@ test("Check for new models reads a Claude account's list while the first mate ru
   const mockProvider = await startMockProvider();
   const homeDir = scratchDir("infinitary-home-");
   const listing = join(homeDir, "claude-listing.json");
+  const reads = join(homeDir, "claude-list-reads.log");
+  const readCount = () =>
+    existsSync(reads)
+      ? readFileSync(reads, "utf8")
+          .split("\n")
+          .filter((line) => line === "initialize").length
+      : 0;
   writeClaudeModelListing(listing, CLAUDE_CURRENT);
   const client = writeMockClaudeClient(homeDir, {
     turns: {
@@ -467,6 +474,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
       maxRetries: 0,
     },
     listModelsFile: listing,
+    listModelsLog: reads,
   });
   let app: LaunchedApp | undefined;
   try {
@@ -487,8 +495,12 @@ test("Check for new models reads a Claude account's list while the first mate ru
     // The first mate's client answered on this account and stays attached.
     expect(claudeSeatRequests(mockProvider).length).toBeGreaterThan(before);
 
-    writeClaudeModelListing(listing, WITH_SONNET_5_6);
     await openModels(page);
+    await expect.poll(readCount, { timeout: 25_000 }).toBeGreaterThanOrEqual(1);
+    // The account gains a model only once Settings has opened and read it, so
+    // the model can come only from the press.
+    writeClaudeModelListing(listing, WITH_SONNET_5_6);
+    const readsBefore = readCount();
     const row = page.locator(`[data-account-row="${CLAUDE_SEAT_ACCOUNT}"]`);
     const kebab = row.getByRole("button", {
       name: m.settingsSubscriptionsRowActions({ account: CLAUDE_SEAT_LABEL }),
@@ -502,9 +514,10 @@ test("Check for new models reads a Claude account's list while the first mate ru
     await pressKey(item, "Enter");
     const line = page.locator(`[data-model-check="${CLAUDE_SEAT_ACCOUNT}"]`);
     await expect(line).toBeVisible({ timeout: 25_000 });
-    await expect(line).not.toBeEmpty();
+    await expect(line).not.toHaveAttribute("data-outcome", "running", { timeout: 25_000 });
     await regionShot(row, test.info().outputPath("evidence", "check-beside-first-mate.png"));
-    await expect(line).toHaveText(m.settingsSubscriptionsModelCheckDone(), { timeout: 25_000 });
+    await expect(line).toHaveText(m.settingsSubscriptionsModelCheckDone());
+    expect(readCount()).toBe(readsBefore + 1);
     await expect
       .poll(() => claudeRows(page), { timeout: 25_000 })
       .toContain(rowKey("claude-sonnet-5-6"));
