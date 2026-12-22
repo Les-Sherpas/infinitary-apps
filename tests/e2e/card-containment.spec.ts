@@ -29,7 +29,7 @@ import {
   WEBRTC_CARD_TITLE,
   WEBRTC_REFUSED,
 } from "./scenarios/cardWebRtc";
-import { pager, showCard } from "./stack";
+import { clickInBody, pager, showCard } from "./stack";
 import { type StunStandIn, startStunStandIn } from "./stunStandIn";
 
 /**
@@ -369,7 +369,7 @@ test("a card's scripts start no sound as it arrives, in its frame or one they ma
   await expect(body.getByRole("status", { name: SOUND_ARRIVAL_LINE })).toHaveText(SOUND_REFUSED, {
     timeout: 20_000,
   });
-  await body.getByRole("button", { name: SOUND_PRESS }).click();
+  await clickInBody(body.getByRole("button", { name: SOUND_PRESS }));
   await expect(body.getByRole("status", { name: SOUND_PRESS_LINE })).toHaveText(
     SOUND_PRESS_STARTED,
   );

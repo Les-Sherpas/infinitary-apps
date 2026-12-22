@@ -21,6 +21,7 @@ import { FRAME_BRIDGE_SHA256 } from "./frameScript";
 export const FRAME_SANDBOX_TOKENS = ["allow-scripts"] as const;
 export const FRAME_SANDBOX = FRAME_SANDBOX_TOKENS.join(" ");
 
+// i18n-exempt: a permissions policy the browser reads, never shown to a person
 const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
 
 /**
@@ -43,6 +44,7 @@ const FRAME_FOCUS_POLICY = "focus-without-user-activation 'none'";
  * frame would climb to it; with it, the frame counts only its own presses,
  * and a frame it makes inherits the same `'none'`.
  */
+// i18n-exempt: a permissions policy the browser reads, never shown to a person
 export const FRAME_ALLOW = `${FRAME_FOCUS_POLICY}; autoplay 'none'`;
 
 /**
