@@ -1255,6 +1255,32 @@ describe("a task that runs on a computer that runs work", () => {
     slow.open();
   });
 
+  // A kept answer's sync to disk waits off the main thread (docs/helper.md,
+  // "Work requests"): a call asked again meanwhile is answered only once the
+  // first ask's answer is kept, never from the callback before it.
+  it("answers a call asked again while its first answer is kept only after the first ask", async () => {
+    const at = await world();
+    const slow = gate();
+    model([{ held: slow.held, text: "Finished after the repeat." }]);
+    await at.start("t-repeat");
+    await expect.poll(() => api.openRequests()).toBe(1);
+    const home = at.home();
+    const request = { task: "t-repeat", callId: "progress-twice", text: "Asked twice at once." };
+    const settled: string[] = [];
+    const ask = (name: string) =>
+      home.placed.answer(at.deviceId, "inf:work:progress", request).then((answer) => {
+        settled.push(name);
+        return answer;
+      });
+    const [first, again] = await Promise.all([ask("first"), ask("again")]);
+    expect(again).toEqual(first);
+    expect(settled).toEqual(["first", "again"]);
+    expect(
+      home.tasks.timeline("t-repeat").filter((event) => event.kind === "progress"),
+    ).toHaveLength(1);
+    slow.open();
+  });
+
   // Intent: INF-15889's approved plan, part wait-owner: a crewmate on a computer that runs work
   // names who ends its stop's wait as one on this Mac does, and the same refusal holds. The
   // report goes through the computer's own tool, the connection and this Mac's request check.

@@ -1,6 +1,8 @@
 import {
+  close,
   closeSync,
   fstatSync,
+  fsync,
   fsyncSync,
   mkdirSync,
   openSync,
@@ -21,7 +23,8 @@ import { dirname } from "node:path";
  *   short, and is read as absent.
  * - An append after a cut line starts on a fresh line, so the new line is
  *   never glued onto the cut one and lost with it at the next read.
- * - An append is synced to disk before it returns, so a line read as kept
+ * - An append is synced to disk before it returns, or before the promise
+ *   `appendThenSync` returns resolves, so a line its writer reads as kept
  *   is one a power loss keeps too.
  */
 export class AppendLog {
@@ -62,15 +65,47 @@ export class AppendLog {
   /** Appends each value as its own line, synced before it returns. */
   append(values: readonly unknown[]): void {
     if (values.length === 0) return;
+    const fd = this.write(values);
+    try {
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
+  }
+
+  /**
+   * Appends each value as its own line before it returns, in order with
+   * every other append, and resolves once they are synced to disk. The sync
+   * waits on the disk in the thread pool, not the main thread: on macOS it
+   * flushes the drive's own cache (libuv's `F_FULLFSYNC`), which takes
+   * hundreds of milliseconds while other writes are under way.
+   */
+  appendThenSync(values: readonly unknown[]): Promise<void> {
+    if (values.length === 0) return Promise.resolve();
+    const fd = this.write(values);
+    return new Promise((done, fail) => {
+      fsync(fd, (unsynced) => {
+        close(fd, (unclosed) => {
+          const failed = unsynced ?? unclosed;
+          if (failed) fail(failed);
+          else done();
+        });
+      });
+    });
+  }
+
+  /** Opens the file and writes the lines whole; the caller syncs and closes the descriptor it answers. */
+  private write(values: readonly unknown[]): number {
     mkdirSync(dirname(this.file), { recursive: true });
     const fd = openSync(this.file, "a+", this.mode);
     try {
       const lines = values.map((value) => `${JSON.stringify(value)}\n`).join("");
       writeFileSync(fd, `${!this.ended && endsCut(fd) ? "\n" : ""}${lines}`);
-      fsyncSync(fd);
       this.ended = true;
-    } finally {
+      return fd;
+    } catch (error) {
       closeSync(fd);
+      throw error;
     }
   }
 }
