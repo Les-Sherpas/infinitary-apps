@@ -30,7 +30,7 @@ const PATTERNS = JSON.stringify(
  * focus.
  */
 export const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, label: null, pointing: null, queued: false, x: 0, y: 0 };
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
   var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) { return { kind: each[0], pattern: new RegExp(each[1], each[2]) }; });
   var PRIVATE_HINT = new RegExp(${JSON.stringify(ON_SCREEN_HINT.source)});
   // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
@@ -101,18 +101,32 @@ export const FRAME_PRIVATE_SCRIPT = `
   function privateMarkShown() {
     document.documentElement.toggleAttribute("data-inf-private-shown", privacy.showing || privacy.elsewhere);
   }
+  // A figure's text draws its fill whatever a highlight's color says, so the bar alone leaves its words readable: a
+  // figure's text line holding a hidden detail draws no words at all while its bar covers the detail.
+  function privateMarkFigures(lines) {
+    privacy.figures.forEach(function (line) { if (!lines.has(line)) line.removeAttribute("data-inf-private-figure"); });
+    lines.forEach(function (line) { if (!line.hasAttribute("data-inf-private-figure")) line.setAttribute("data-inf-private-figure", ""); });
+    privacy.figures = lines;
+  }
   function privatePaint() {
     if (!globalThis.CSS || !CSS.highlights) return;
-    if (!privacy.on) { CSS.highlights.delete("inf-private"); privateShowing(false); return; }
+    if (!privacy.on) { CSS.highlights.delete("inf-private"); privateMarkFigures(new Set()); privateShowing(false); return; }
     var bars = new Highlight();
+    var lines = new Set();
     var showing = false;
     privacy.found.forEach(function (details, node) {
       if (!node.isConnected) { privacy.found.delete(node); return; }
-      details.forEach(function (detail) { if (privacy.revealed.has(detail.text)) showing = true; else bars.add(detail.range); });
+      details.forEach(function (detail) {
+        if (privacy.revealed.has(detail.text)) { showing = true; return; }
+        bars.add(detail.range);
+        var line = node.parentElement instanceof SVGElement ? node.parentElement.closest("text") || node.parentElement : null;
+        if (line) lines.add(line);
+      });
     });
     // Above Find's own highlights, whose current match would otherwise draw the words in its color.
     bars.priority = 2;
     CSS.highlights.set("inf-private", bars);
+    privateMarkFigures(lines);
     privateShowing(showing);
   }
   // A composite widget keeps the focus on itself and lights one row (aria-activedescendant): that row is the control.
@@ -277,6 +291,6 @@ export const FRAME_PRIVATE_SCRIPT = `
     if (target && target.nodeType === 1 && target.matches(PRIVATE_FIELDS)) privateMarkField(target);
   }, true);
   var privateStyle = document.createElement("style");
-  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
+  privateStyle.textContent = "::highlight(inf-private){background-color:var(--fg-3);color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}[data-inf-private-field]{-webkit-text-security:disc}[data-inf-private-figure],[data-inf-private-figure] *{fill:transparent!important;stroke:transparent!important}:root[data-inf-private-pointing],:root[data-inf-private-pointing] *{cursor:pointer}";
   document.head.appendChild(privateStyle);
 `;

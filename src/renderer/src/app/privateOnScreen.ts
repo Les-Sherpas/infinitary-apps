@@ -32,6 +32,8 @@ const SKIP = "script,style,noscript,template,textarea,input,select,[contentedita
 const FIELDS =
   "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
 const FIELD_MARK = "data-inf-private-field";
+/** A figure's text line holding a hidden detail (`private.css`). */
+const FIGURE_MARK = "data-inf-private-figure";
 
 type Hidden = OnScreenDetail & { node: Text; range: Range };
 
@@ -46,6 +48,8 @@ let hiddenCount = 0;
 /** Whether a shown detail is drawn in the window or any page, which each page hears so its Esc can hide them. */
 let anyShown = false;
 let hiding = true;
+/** The figure text lines drawn without their words now, so the next paint can give back the ones it no longer hides. */
+let figures = new Set<Element>();
 let started = false;
 /** The box a label for a bar stands on: words have no element of their own to label. */
 let anchor: HTMLElement | null = null;
@@ -124,21 +128,39 @@ function paint(): void {
   if (!highlights) return;
   if (!hiding) {
     highlights.delete(PRIVATE_HIGHLIGHT);
+    markFigures(new Set());
     noteShown();
     return;
   }
   const bars = new Highlight();
+  const lines = new Set<Element>();
   for (const [node, details] of found) {
     if (!node.isConnected) {
       found.delete(node);
       continue;
     }
-    for (const detail of details) if (!revealed.has(detail.text)) bars.add(detail.range);
+    for (const detail of details) {
+      if (revealed.has(detail.text)) continue;
+      bars.add(detail.range);
+      const parent = node.parentElement;
+      if (parent instanceof SVGElement) lines.add(parent.closest("text") ?? parent);
+    }
   }
   // Above Find's own highlights, whose current match would otherwise draw the words in its color.
   bars.priority = 2;
   highlights.set(PRIVATE_HIGHLIGHT, bars);
+  markFigures(lines);
   noteShown();
+}
+
+/**
+ * A figure's text draws its fill whatever a highlight's color says, so the bar alone leaves its words readable: a
+ * figure's text line holding a hidden detail draws no words at all while its bar covers the detail.
+ */
+function markFigures(lines: Set<Element>): void {
+  for (const line of figures) if (!lines.has(line)) line.removeAttribute(FIGURE_MARK);
+  for (const line of lines) if (!line.hasAttribute(FIGURE_MARK)) line.setAttribute(FIGURE_MARK, "");
+  figures = lines;
 }
 
 function noteShown(): void {

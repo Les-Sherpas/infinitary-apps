@@ -20,6 +20,7 @@ Every counted kind is found by its form, so the screen needs no list of identifi
 
 While details are hidden, each one sits under a bar: the `inf-private` CSS Custom Highlight (`src/renderer/src/app/private.css`), drawn in `--fg-3` over transparent words.
 The bar changes only the drawing, never the markup, so copying, selecting and screen readers keep the real words.
+A figure's text (SVG) draws its fill whatever a highlight's color says, so a figure's text line holding a hidden detail also carries `data-inf-private-figure`, which draws none of its words, the rest of the line included, until the detail shows.
 The bars sit above Find's own highlights.
 
 `privateOnScreen.ts` reads the window: the shell, Settings, the rails and the card overlay.

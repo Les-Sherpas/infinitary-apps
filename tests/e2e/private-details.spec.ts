@@ -330,6 +330,11 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     );
     await pressInPage(body, "Escape");
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
+    // The page's Esc reaches the window first, and the window's moved count comes back to the page a moment later and
+    // hides what the page shows then; a press before it arrives would be hidden again by it.
+    await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
+      "data-inf-private-shown",
+    );
 
     // Once a shown detail has left the page, Esc goes on to the page's own keys.
     await body.evaluate((element) => {
@@ -404,6 +409,9 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     const figure = cardBody(page, TITLE).locator("figure svg");
     await regionShot(figure, picture("after-svg-hidden.png"));
     const hiddenSvg = await figure.screenshot();
+    // A figure's text draws its fill whatever the bar's color says, so its line draws no words while it is hidden.
+    const figureFill = () => figure.locator("text").evaluate((line) => getComputedStyle(line).fill);
+    expect(await figureFill()).toBe("rgba(0, 0, 0, 0)");
 
     // A page's words that arrive later are hidden before the frame that draws them.
     const arrival = await cardBody(page, TITLE)
@@ -432,6 +440,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await pageBars(page)).barred).toEqual([]);
     await regionShot(entry.locator("[data-card-surface]"), picture("after-shown.png"));
     expect((await figure.screenshot()).equals(hiddenSvg)).toBe(false);
+    expect(await figureFill()).not.toBe("rgba(0, 0, 0, 0)");
     await pressWindowKey(app, "s", ["meta", "alt"]);
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
