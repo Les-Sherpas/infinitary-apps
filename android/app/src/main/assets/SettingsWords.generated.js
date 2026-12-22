@@ -29828,7 +29828,9 @@ ${events}` : prompt;
       account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0
     ].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
-      identity,
+      // The row's name already says an identity it equals, such as a Claude
+      // account named by its email; a renamed account still shows it here.
+      identity === account.label ? void 0 : identity,
       // A row signed out names no login; its state says what to do instead.
       account.claudeLogin && account.connected ? CLAUDE_LOGIN_WORDS[account.claudeLogin]() : void 0,
       account.antigravityLogin && account.connected ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]() : void 0,

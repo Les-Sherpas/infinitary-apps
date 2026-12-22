@@ -11,8 +11,10 @@
         "light": "account-email-once-light.webp",
         "alt": "A Claude account row in Settings → Intelligence: the email as its name, and under it Max and the login it uses, without the email again."
       },
-      "docsSite": ["subscriptions-and-quota"],
-      "provenance": { "origin": "change" }
+      "noDocsSite": "The AI subscriptions page already says a Claude row shows who is signed in and their plan, which stays true; the row now says the email once.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ]
 }
