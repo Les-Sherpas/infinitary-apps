@@ -23,6 +23,10 @@ A board's current cached record can seed that read, so its posture witnesses do 
 The open messages' read (`AskEnding.openThreads`) reads ahead into the projection what each message's thread walk reads, one statement per kind for each level of work instead of one per task (`AskThreads.readAhead`); the walk reads anything not read ahead itself, so each thread is the one it walks alone.
 The crew status of the first mate's context reads ahead the same way for its active tasks (`TaskService.readAheadTaskFacts`): each task's links, references, live children, last report, newest restart note and escalations, one statement per kind; the context then reads the card stack once, the shown captain resolutions in one pass and the projects of every repository in one statement.
 A presentation refresh borrows current records from the board cache, overlays pending creates, changes and removals, and reuses them in its pure metadata publication only while the task sequence remains unchanged.
+During a presentation refresh with a built board, the connection reuses unchanged inbox, card, report, incoming link and live child inputs (`presentationReads.ts`), never the posture itself.
+Temporary triggers evict both sides of a changed key, a commit on another connection clears them at the next pass, and a transaction neither uses nor populates them.
+An empty inbox window still applies only to a narrower window and no higher attempt budget.
+The card stack reads priority and parent from current kept records when available.
 Owner-derived posture, place, ask and dependency facts share the same projection through `TaskService.projectedFact`; each task's fact is derived once for that snapshot.
 The crew counts read every active row's posture in one such projection, as the presentation pass does (INF-2342).
 A tasks listing composes its page in one such projection, and each idle ladder pass reads its witnesses in one, so a row's neighbours and a task's witnesses decode a record once (INF-3412).
