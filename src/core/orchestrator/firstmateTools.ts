@@ -843,6 +843,7 @@ export function buildFirstmateTools(
           owed: (id) => supervisor.cards.owed(id),
           place: (id) => supervisor.cards.place(id),
           thread: (id) => supervisor.cards.thread(id),
+          searchCards: (words, limit, before) => supervisor.cards.search(words, limit, before),
           served: supervisor.cards.threads,
         },
         input,

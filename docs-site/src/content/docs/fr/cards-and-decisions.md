@@ -220,6 +220,7 @@ Sur une décision, le travail qui attend cette décision reste en suspens jusqu�
 
 Pour ramener une carte, cliquez sur sa tâche dans Tâches.
 Votre second ne met une carte de côté que lorsque vous le lui demandez, et peut ramener une carte ou toutes les cartes.
+Vous pouvez désigner la carte avec vos propres mots, même une carte fermée, qui revient en lecture seule ; quand vos mots correspondent à plusieurs cartes, il vous demande laquelle vous voulez dire.
 Une carte affichée dans la carte d’une automatisation se déplace avec cette carte.
 
 ## Agrandir une carte {#maximizing-a-card}

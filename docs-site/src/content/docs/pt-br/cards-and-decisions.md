@@ -220,6 +220,7 @@ Em uma decisão, o trabalho que aguarda essa decisão continua parado até você
 
 Para trazer um cartão de volta, clique na tarefa dele em Tarefas.
 Seu imediato só deixa um cartão de lado quando você pede, e pode trazer de volta um cartão ou todos.
+Você pode citar o cartão com suas próprias palavras, até um cartão fechado, que volta só para leitura; quando suas palavras servem para mais de um cartão, ele pergunta qual você quer dizer.
 Um cartão mostrado dentro do cartão de uma automação se move junto com esse cartão.
 
 ## Maximizar um cartão {#maximizing-a-card}
