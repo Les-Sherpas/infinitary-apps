@@ -80,7 +80,7 @@ const crewCase = (id: string, words: string, mark: PutOffExpected, expect: strin
   // The reply tool that carries puts_off is outside the handoff's narrow set; without every tool
   // the production crewmate binds, the model can only answer through emit_card's reply.
   crewTools: "all",
-  crewCards: [{ ...CARD, replies: [words] }],
+  crewCards: [{ ...CARD, replies: [words], awaiting: "answer" }],
 });
 
 const crewCases: PutOffCase[] = [
