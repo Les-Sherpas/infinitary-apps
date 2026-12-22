@@ -905,7 +905,8 @@ export class CrewUpdates {
    * computer's own under `LOCAL_MACHINE_ID` - read once for every
    * computer's Resuming work. The devices list reads it again on each task
    * write while a task resumes, so it reads only the inbox's turn-resumed
-   * rows (`allOfKind`), never every row on every lane.
+   * rows (`allOfKind`, kept until the next inbox write) and each task's
+   * title, never every row on every lane.
    */
   resumingByComputer(): Map<string, string[]> {
     const onByTask = new Map<string, Set<string>>();

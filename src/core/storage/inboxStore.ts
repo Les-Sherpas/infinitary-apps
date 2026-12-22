@@ -379,6 +379,12 @@ export class InboxStore {
   private changeQueued = false;
   /** Monotonic counter bumped synchronously on every inbox write, for O(1) cache checks. */
   private seq = 0;
+  /**
+   * `allOfKind`'s last statement rows for each kind, at the `seq` it ran at.
+   * They hold while `seq` stands: every write in this store bumps it, and
+   * nothing outside this store writes the inbox once the migrations ran.
+   */
+  private readonly ofKindReads = new Map<string, { seq: number; rows: Row[] }>();
   changeSeq(): number {
     return this.seq;
   }
@@ -1305,22 +1311,30 @@ export class InboxStore {
   /**
    * Every not-in-flight row whose typed facts are of this kind, on every
    * lane, by lane and then oldest first, read in one statement that decodes
-   * no row of another kind. A read repeated on every task write, such as an
-   * update's Resuming work (`CrewUpdates.resumingByComputer`), then costs
-   * what its few rows cost rather than what every lane holds.
+   * no row of another kind. The statement still reads every waiting
+   * payload, so its rows are kept until the next inbox write: a read
+   * repeated on every task write, such as an update's Resuming work
+   * (`CrewUpdates.resumingByComputer`), then decodes only its few rows.
    */
   allOfKind<K extends WakeFacts["kind"]>(
     kind: K,
   ): (InboxRow & { facts: Extract<WakeFacts, { kind: K }> })[] {
-    // Every typed payload is written by JSON.stringify (`encodeWake`), which
-    // never escapes a kind's letters or hyphens, so a row of this kind holds
-    // its name as written; `instr` keeps a superset, such as prose naming
-    // the kind, which the decode below narrows to the rows of the kind.
-    const rows = prepared(
-      this.db,
-      "SELECT * FROM inbox WHERE delivered_at IS NULL AND instr(payload, ?) > 0 ORDER BY recipient, id",
-    ).all(kind) as Row[];
-    return rows
+    let read = this.ofKindReads.get(kind);
+    if (read?.seq !== this.seq) {
+      // Every typed payload is written by JSON.stringify (`encodeWake`), which
+      // never escapes a kind's letters or hyphens, so a row of this kind holds
+      // its name as written; `instr` keeps a superset, such as prose naming
+      // the kind, which the decode below narrows to the rows of the kind.
+      const rows = prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        "SELECT * FROM inbox WHERE delivered_at IS NULL AND instr(payload, ?) > 0 ORDER BY recipient, id",
+      ).all(kind) as Row[];
+      read = { seq: this.seq, rows };
+      this.ofKindReads.set(kind, read);
+    }
+    // Decoded on each read, so no caller shares a row object another may change.
+    return read.rows
       .map(fromRow)
       .filter(
         (row): row is InboxRow & { facts: Extract<WakeFacts, { kind: K }> } =>
