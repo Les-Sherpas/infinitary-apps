@@ -68,6 +68,43 @@ async function localMergeTree(
   }
 }
 
+type MergeInput = {
+  repoDir: string;
+  branch: string;
+  into: string;
+  target: string;
+  head: string;
+  message: string;
+};
+
+export async function mergeInFolder(input: MergeInput): Promise<void> {
+  const { repoDir, branch, into, target, head, message } = input;
+  try {
+    await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
+  } catch (caught) {
+    // Older Git cannot preflight, and the branch can move after a read.
+    // Aborting removes the unmerged entries that distinguish a conflict from a hook refusal.
+    const files = await paths(repoDir, ["diff", "--name-only", "--diff-filter=U", "-z"]).catch(
+      () => [],
+    );
+    await git(repoDir, ["merge", "--abort"]).catch(() => {});
+    if (files.length) throw new LocalMergeConflict({ into, target, head, files });
+    const said = caught instanceof Error ? caught.message : String(caught);
+    throw new Error(
+      `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
+    );
+  }
+}
+
+// Keep the refusal short even when Git lists every conflicting hunk.
+function firstGitError(message: string): string {
+  const line = message
+    .split("\n")
+    .map((entry) => entry.trim())
+    .find((entry) => entry.startsWith("CONFLICT") || entry.startsWith("error:"));
+  return line ?? "";
+}
+
 /**
  * Lands `head` on the branch `into` of `repoDir` while the folder has
  * another branch checked out (INF-7250's finding 4), never touching the
@@ -77,15 +114,11 @@ async function localMergeTree(
  * runs before each write, as the in-folder merge runs it. A conflict throws
  * the same words the in-folder merge does and moves nothing.
  */
-export async function landBesideFolder(input: {
-  repoDir: string;
-  branch: string;
-  into: string;
-  target: string;
-  head: string;
-  message: string;
-  check: () => void;
-}): Promise<{ mode: "fast-forward" | "merge"; landed: LocalLanding }> {
+export async function landBesideFolder(
+  input: MergeInput & {
+    check: () => void;
+  },
+): Promise<{ mode: "fast-forward" | "merge"; landed: LocalLanding }> {
   const { repoDir, branch, into, target, head } = input;
   // Moving a branch a working copy has checked out would leave that copy's
   // files behind its branch.

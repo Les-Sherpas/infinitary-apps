@@ -46,9 +46,9 @@ import {
   checkLocalMergeTree,
   headLandedIn,
   type LocalLanding,
-  LocalMergeConflict,
   landBesideFolder,
   landingBranch,
+  mergeInFolder,
   requireFolderTakesMerge,
 } from "./localLand";
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
@@ -1172,22 +1172,7 @@ export class WorkspaceService {
         // Fall through to a real merge commit.
       }
       check();
-      try {
-        await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
-      } catch (caught) {
-        // Older Git cannot preflight, and the branch can move after a read.
-        // Aborting removes the unmerged entries that distinguish a conflict from a hook refusal.
-        const paths = await git(repoDir, ["diff", "--name-only", "--diff-filter=U", "-z"], {
-          trim: false,
-        }).catch(() => "");
-        await git(repoDir, ["merge", "--abort"]).catch(() => {});
-        const files = paths.split("\0").filter(Boolean);
-        if (files.length) throw new LocalMergeConflict({ into, target: from, head, files });
-        const said = caught instanceof Error ? caught.message : String(caught);
-        throw new Error(
-          `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
-        );
-      }
+      await mergeInFolder({ repoDir, branch, into, target: from, head, message });
       return {
         mode: "merge",
         into,
@@ -1692,13 +1677,4 @@ function installError(caught: unknown): string {
     .filter(Boolean);
   const reason = lines.find((line) => /ERR_|error/i.test(line)) ?? lines.at(-1) ?? "unknown error";
   return reason.length > 200 ? `${cutText(reason, 200)}...` : reason;
-}
-
-/** The first stderr-ish line of a git failure, for a card-sized reason. */
-function firstGitError(message: string): string {
-  const line = message
-    .split("\n")
-    .map((entry) => entry.trim())
-    .find((entry) => entry.startsWith("CONFLICT") || entry.startsWith("error:"));
-  return line ?? "";
 }
