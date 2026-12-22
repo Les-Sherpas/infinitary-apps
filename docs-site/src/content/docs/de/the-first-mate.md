@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "35e85bba896dfa0b"
+    "393e44ef19cb97f8"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -145,6 +145,7 @@ Während der Anruf läuft:
 
 Drück **Anruf beenden** oder noch einmal ⌥⌘C, um aufzulegen; Esc beendet nie einen Anruf.
 Wenn ein Anruf abbricht oder nicht starten kann, sagt eine Zeile unter dem Nachrichtenfeld, warum, mit einer Schaltfläche für den nächsten Schritt.
+Mit **Ausblenden** verschwindet die Zeile.
 Die Apps für iPhone, iPad und Android rufen deinen ersten Offizier genauso an, über deinen Computer ([iPhone und iPad](/de/iphone-and-ipad/#talk-to-your-first-mate)).
 Was ein Anruf sendet und an wen, steht unter [Was deinen Computer verlässt](/de/what-leaves-your-computer/#calls-with-your-first-mate).
 

@@ -597,6 +597,24 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(page.locator("[data-call-notice]")).toHaveCount(0);
   });
 
+  // The captain's ask of the dropped call's line: "this banner should have a dismiss button, right?"
+  await test.step("Dismiss takes a dropped call's line down, calls nobody and leaves the keyboard in the box", async () => {
+    await focusOn(call);
+    await pressKey(call, "Enter");
+    await expect(row).toHaveAttribute("data-call-row", "live");
+    voice.hangUp();
+    const notice = page.locator('[data-call-notice="dropped"]');
+    await expect(notice).toContainText(m.shellCallDropped());
+    await expect.poll(() => microphones(page)).toEqual(["ended", "ended", "ended"]);
+    const dismiss = notice.getByRole("button", { name: m.shellCallDismiss() });
+    await focusOn(dismiss);
+    await pressKey(dismiss, "Enter");
+    await expect(notice).toHaveCount(0);
+    await expect(row).toHaveCount(0);
+    await expect(promptInput(page)).toBeFocused();
+    expect(await microphones(page)).toEqual(["ended", "ended", "ended"]);
+  });
+
   await test.step("the conversation keeps the mark on what was spoken", async () => {
     await runFromSearch(app, page, "firstmate.reply");
     await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(1);

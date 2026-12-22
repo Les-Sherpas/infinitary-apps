@@ -264520,6 +264520,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A call is already on in another window.`;
   }
+  function shellCallDismiss() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاهل`;
+      case "de":
+        return `Ausblenden`;
+      case "es":
+        return `Descartar`;
+      case "fr":
+        return `Ignorer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Dispensar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Bỏ qua`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Ðîšɱîšš ~~~]`;
+      case "ar-XB":
+        return `‮Dismiss‬`;
+    }
+    return `Dismiss`;
+  }
   function shellCallDropped() {
     switch (currentLanguage()) {
       case "ar":
@@ -301240,6 +301273,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellAmbientStyleNamed,
     shellCallAgain,
     shellCallBusy,
+    shellCallDismiss,
     shellCallDropped,
     shellCallNotStarted,
     shellCallOpenSettings,
@@ -308726,6 +308760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellAmbientStyleNamed": ["name"],
     "shellCallAgain": [],
     "shellCallBusy": [],
+    "shellCallDismiss": [],
     "shellCallDropped": [],
     "shellCallNotStarted": [],
     "shellCallOpenSettings": [],

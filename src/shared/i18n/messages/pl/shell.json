@@ -5,6 +5,7 @@
   "shellAmbientStyleNamed": "Styl: {name}",
   "shellCallAgain": "Zadzwoń ponownie",
   "shellCallBusy": "W innym oknie trwa już połączenie.",
+  "shellCallDismiss": "Zamknij",
   "shellCallDropped": "Połączenie zostało przerwane.",
   "shellCallNotStarted": "Nie udało się rozpocząć połączenia.",
   "shellCallOpenSettings": "Otwórz ustawienia",

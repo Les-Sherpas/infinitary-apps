@@ -8115,6 +8115,7 @@ public enum PhoneMessages {
     public static func `shellAmbientStyleNamed`(`name`: String) -> String { PhoneWords.format("shellAmbientStyleNamed", [`name`]) }
     public static func `shellCallAgain`() -> String { PhoneWords.format("shellCallAgain", []) }
     public static func `shellCallBusy`() -> String { PhoneWords.format("shellCallBusy", []) }
+    public static func `shellCallDismiss`() -> String { PhoneWords.format("shellCallDismiss", []) }
     public static func `shellCallDropped`() -> String { PhoneWords.format("shellCallDropped", []) }
     public static func `shellCallNotStarted`() -> String { PhoneWords.format("shellCallNotStarted", []) }
     public static func `shellCallOpenSettings`() -> String { PhoneWords.format("shellCallOpenSettings", []) }
@@ -16994,6 +16995,7 @@ extension PhoneWords {
         "shellAmbientStyleNamed": ["name"],
         "shellCallAgain": [],
         "shellCallBusy": [],
+        "shellCallDismiss": [],
         "shellCallDropped": [],
         "shellCallNotStarted": [],
         "shellCallOpenSettings": [],

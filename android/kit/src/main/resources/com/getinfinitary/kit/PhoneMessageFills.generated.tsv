@@ -8109,6 +8109,7 @@ shellAmbientStop
 shellAmbientStyleNamed	name	
 shellCallAgain		
 shellCallBusy		
+shellCallDismiss		
 shellCallDropped		
 shellCallNotStarted		
 shellCallOpenSettings		
