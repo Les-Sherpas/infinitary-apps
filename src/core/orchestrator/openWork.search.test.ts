@@ -1,8 +1,8 @@
 /**
- * The first mate's card search (SCR-2865's approved plan, part
- * first-mate-bring-up; the captain: "when I ask to bring up a card I can
+ * The first mate's card search (the approved plan for bringing up a card
+ * from loose words; the captain: "when I ask to bring up a card I can
  * actually bring up precisely that card even when I don't write the title
- * exactly the same as the crew wrote it"). On Dec 18 (SCR-2687) the first
+ * exactly the same as the crew wrote it"). Before it the first
  * mate could not bring up "the card asking whether to allow this week's
  * reach audit export": a closed card was reachable only through a task
  * whose title or goal held the typed phrase whole. The search reads open

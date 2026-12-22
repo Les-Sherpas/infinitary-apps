@@ -1,6 +1,6 @@
 /**
- * The first mate's card search (SCR-2865's approved plan, part
- * first-mate-bring-up: "each word matched in the card's title or its
+ * The first mate's card search (the approved plan for bringing up a card
+ * from loose words: "each word matched in the card's title or its
  * task's title, newest first, paged"). Rule: reading every page of a
  * search lists exactly the cards, open or closed, whose title or task's
  * title holds every word, each once, newest first, whatever ties in when

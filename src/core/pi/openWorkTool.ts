@@ -22,6 +22,7 @@ export function createOpenWorkTool(read: (input: OpenWorkInput) => OpenWorkAnswe
       index: Type.Optional(Type.Boolean()),
       search: Type.Optional(
         Type.String({
+          // i18n-exempt: served to the first mate model, not shown to a person
           description:
             "Words from the captain's ask; lists cards whose title or task's title holds every word, newest first",
         }),

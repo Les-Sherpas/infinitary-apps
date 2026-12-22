@@ -110,6 +110,7 @@ export function readOpenWork(host: OpenWorkHost, input: OpenWorkInput): OpenWork
     revision = cursor.rev;
   }
   if ([target.ask, target.card, target.index, input.search].filter(Boolean).length > 1)
+    // i18n-exempt: served to the first mate model, not shown to a person
     return { text: "Read one: ask, card, index or search." };
   if (input.search && !input.next)
     return inParts({ text: searchCards(host, input.search) }, {}, 0, undefined);
@@ -201,14 +202,15 @@ function parseSearchCursor(text: string): SearchCursor | undefined {
 }
 
 /**
- * The first mate's card search (SCR-2865's plan, part first-mate-bring-up):
+ * The first mate's card search (the plan for bringing up a card from loose words):
  * open and closed cards whose title or task's title holds every word, newest
  * first, one row each with where the card stands, so show-card can bring the
  * one the captain means. Before it a closed card was found only through a
- * task whose title or goal held the typed phrase whole (SCR-2687).
+ * task whose title or goal held the typed phrase whole.
  */
 function searchCards(host: OpenWorkHost, search: string, before?: SearchCursor["before"]): string {
   const words = search.split(/\s+/).filter(Boolean).slice(0, SEARCH_WORDS);
+  // i18n-exempt: served to the first mate model, not shown to a person
   if (words.length === 0) return "Name the words to search for.";
   // One past the page says whether another page follows.
   const found = host.searchCards(words, SEARCH_PAGE + 1, before);
@@ -223,6 +225,7 @@ function searchCards(host: OpenWorkHost, search: string, before?: SearchCursor["
       ? { closed: iso(row.closedAt) }
       : { place: openPlace(host, row.id) }),
   }));
+  // i18n-exempt: served to the first mate model, not shown to a person
   const more =
     found.length > SEARCH_PAGE && last
       ? `More, older: read ${seatTool("open_work")} with next "${Buffer.from(
@@ -230,6 +233,7 @@ function searchCards(host: OpenWorkHost, search: string, before?: SearchCursor["
         ).toString("base64url")}".`
       : "No more.";
   return [
+    // i18n-exempt: served to the first mate model, not shown to a person
     `Cards open or closed whose title or task's title holds every word of "${words.join(" ")}", newest first${before ? ", continued" : ""}: ${rows.length}. ${more}`,
     ...rows.map((row) => JSON.stringify(row)),
   ].join("\n");

@@ -742,8 +742,7 @@ export class CardStore {
 
   /**
    * Cards open or closed whose title or task's title holds every word,
-   * newest first, as the first mate's card search reads them (SCR-2865's
-   * plan, part first-mate-bring-up). Words compare folded and by substring,
+   * newest first, as the first mate's card search reads them. Words compare folded and by substring,
    * as task search does (`foldForSearch`). `before` is the last row of the
    * page before, so a card that arrives between pages shifts nothing.
    */

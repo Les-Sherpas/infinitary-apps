@@ -1,8 +1,8 @@
 /**
- * SCR-2865's approved plan, part first-mate-bring-up (the captain: "when I
+ * The approved plan for bringing up a card from loose words (the captain: "when I
  * ask to bring up a card I can actually bring up precisely that card even
  * when I don't write the title exactly the same as the crew wrote it", and
- * "ask which" when two fit). On Dec 18 (SCR-2687) the first mate answered
+ * "ask which" when two fit). Before it the first mate answered
  * that it could not bring a card to the front: show-card was named only in
  * app_state's catalog. The first mate's own context and tools, as a real
  * FirstmateAgent serves them, now name the move beside its open cards and

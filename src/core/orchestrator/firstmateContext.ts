@@ -172,12 +172,13 @@ const SSH_REACH_RULE =
   "A computer_versions line with ssh is a computer your own computer reaches over SSH at ssh.address; ssh.state is that connection now. Without ssh.key, the captain's own SSH key reaches it; ssh.key infinitary means only Infinitary's own key does, which no task can use. For Infinitary there, use the app's own actions first, such as app_change device-update, device-restart and device-try-again. On one without ssh.key, a one-off step no action covers, such as reading a log there or quitting a stuck program, goes to a task on your own computer (runs_on_ask this-mac) whose brief names that computer, its SSH address, the one effect and what stays untouched. Never tell the captain you cannot reach a computer whose ssh.state is connected and that has no ssh.key.";
 
 /**
- * Served beside `open_cards` (SCR-2865's plan, part first-mate-bring-up):
- * the moves a bring-up takes, its card_id from the rows below it, and the
- * search for a card those rows do not hold. On Dec 18 the first mate told
- * the captain it could not bring a card forward (SCR-2687), since show-card
- * was named only in app_state's catalog, which keeps the move's own rule.
- * When two fit it asks, the captain's when_two_fit answer on that plan.
+ * Served beside `open_cards` (the plan for bringing up a card from loose
+ * words): the moves a bring-up takes, their card_id, and the search that
+ * comes first. The first mate once told the captain it could not bring a
+ * card forward, since show-card was named only in app_state's catalog,
+ * which keeps the move's own rule. A live check showed an open card that
+ * fits hiding a closed one that fits too, so a bring-up searches before it
+ * picks. When two fit it asks, the captain's answer on that plan.
  */
 const OPEN_CARDS_NOTE =
   // i18n-exempt: served to the first mate model, not shown to a person
@@ -893,7 +894,7 @@ export class FirstmateContext {
       // whole in each new conversation and after each fold, then as it changes.
       firstmate_tasks: rows(this.firstmateTaskRows()),
       // Beside the rows it points into, so a bring-up never browses the
-      // catalog for its move (SCR-2687; SCR-2865's plan, part first-mate-bring-up).
+      // catalog for its move.
       open_cards_note: whole(seatWords(OPEN_CARDS_NOTE)),
       open_cards: rows(this.openCardRows(stage)),
       // By ask id, so a wake sends only the messages that changed (INF-8684's
