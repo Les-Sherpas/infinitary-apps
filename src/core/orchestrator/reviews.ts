@@ -1279,12 +1279,20 @@ export class Reviews {
    * already went and nothing changed since; `again` says this version
    * already went to the reviewer since its verdict.
    */
-  async returnToReview(builder: TaskRecord, excerpt: string): Promise<ReviewReturn> {
-    const review = this.openReviewOf(builder.id);
-    if (!review || !builder.delivery?.reviewedAt) return "none";
+  async returnToReview(reported: TaskRecord, excerpt: string): Promise<ReviewReturn> {
+    if (!this.openReviewOf(reported.id) || !reported.delivery?.reviewedAt) return "none";
+    if (reported.status === "active" && reported.backlogSince != null) return "backlog";
+    const facts = await this.reviewFacts(reported);
+    this.lostReturns.delete(reported.id);
+    // The read waits on git, and the captain's merge click may land
+    // meanwhile: it takes the merge card down and keeps its approval on the
+    // record, so the record read before the read holds neither and the
+    // report would go back as a re-read of the version already judged (a
+    // held batch's Mac journey saw that fifth reviewer steer).
+    const builder = this.options.tasks.get(reported.id);
+    const review = builder ? this.openReviewOf(builder.id) : undefined;
+    if (!builder || !review || !builder.delivery?.reviewedAt) return "none";
     if (builder.status === "active" && builder.backlogSince != null) return "backlog";
-    const facts = await this.reviewFacts(builder);
-    this.lostReturns.delete(builder.id);
     const approval = currentCarefulApproval(builder);
     if (
       approval &&
