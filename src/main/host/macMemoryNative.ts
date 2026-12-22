@@ -3,11 +3,11 @@ import koffi, { type KoffiFunction } from "koffi";
 
 /**
  * The Mac memory facts `vm_stat` and `sysctl` print, read from the same
- * kernel interfaces without starting either program: each sample used to
- * start one `vm_stat` and two `sysctl`, a third of the background program's
- * CPU at rest on a stable build (INF-16323). Every call runs on Koffi's
- * worker threads, never the main thread. A read that fails or does not pass
- * its checks answers nothing, so the caller starts that field's command.
+ * kernel interfaces without starting either program, since starting them
+ * with every sample was a measured share of the background program's CPU at
+ * rest (INF-16323). Every call runs on Koffi's worker threads, never the main
+ * thread. A read that fails or does not pass its checks answers nothing, so
+ * the caller starts that field's command.
  */
 export type MacNativeMemory = {
   pages(): Promise<MacPageBytes | null>;
@@ -79,14 +79,19 @@ export function macPressureLevelFrom(level: Buffer, length: number): number | un
   return level.readInt32LE(0);
 }
 
-type Bound = {
-  hostSelf: KoffiFunction;
-  pageSize: KoffiFunction;
-  statistics: KoffiFunction;
-  deallocate: KoffiFunction;
-  sysctl: KoffiFunction;
+/** A bound C function as this reader calls it: on a worker thread, answering its callback. */
+type NativeCall = Pick<KoffiFunction, "async">;
+
+/** The libSystem calls the reader makes (`bind`), with the task port `mach_port_deallocate` names. */
+export type MacMemoryCalls = {
+  hostSelf: NativeCall;
+  pageSize: NativeCall;
+  statistics: NativeCall;
+  deallocate: NativeCall;
+  sysctl: NativeCall;
   taskSelf: number;
 };
+type Bound = MacMemoryCalls;
 
 function bind(): Bound {
   const system = koffi.load("/usr/lib/libSystem.B.dylib");
@@ -107,7 +112,7 @@ function bind(): Bound {
   };
 }
 
-function onWorker<T>(fn: KoffiFunction, ...args: unknown[]): Promise<T> {
+function onWorker<T>(fn: NativeCall, ...args: unknown[]): Promise<T> {
   return new Promise((resolve, reject) => {
     try {
       fn.async(...args, (error: unknown, value: T) => (error ? reject(error) : resolve(value)));
@@ -195,7 +200,8 @@ function bounded<T>(miss: T, read: () => Promise<T>): () => Promise<T> {
   };
 }
 
-function nativeMemory(native: Bound, arch: string): MacNativeMemory {
+/** The reader over `native`'s calls for a process built for `arch` (`process.arch`). */
+export function nativeMemoryFrom(native: Bound, arch: string): MacNativeMemory {
   const nativeHere = runsNatively(native, arch).catch(() => false);
   const whenNative =
     <T>(miss: T, read: () => Promise<T>) =>
@@ -241,7 +247,7 @@ let shared: MacNativeMemory | null | undefined;
 export function macNativeMemory(): MacNativeMemory | null {
   if (shared !== undefined) return shared;
   try {
-    shared = nativeMemory(bind(), process.arch);
+    shared = nativeMemoryFrom(bind(), process.arch);
   } catch {
     shared = null;
   }
