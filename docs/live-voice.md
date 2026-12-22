@@ -471,5 +471,11 @@ A long silence lasts until any audio plays, whichever request it answers, while 
 A voice passes when every call held, accuracy is at least `PASS_ACCURACY` (0.9) and it has none of the four press faults; the run exits with a failure otherwise.
 A voice is listed for calls only once it passes, and a listed voice must pass again when its adapter or the call instructions change.
 Its voices include Gemini's, opened as a call opens them: the app's own key broker asks Google for a one-session token from the key in the environment, and the session opens on that token.
+Grok Voice at xAI and both Nova Sonic voices take no key: they open on a sign-in the app keeps, so the replay reads the app's own account store, read-only, and reaches only the account its command line names (`scripts/live-voice/signIns.ts`, `tests/live-voice-sign-ins.test.ts`).
+`--grok-account` names a Grok subscription sign-in and `--bedrock-account` an Amazon Bedrock account; `--accounts` lists both kinds by id and label and reads none of their sign-ins.
+A named account that is off, of another provider or, for Grok, a key rather than a subscription is refused before any sign-in is read, and a voice whose account nobody named opens nothing.
+Each then opens as a call opens it: Grok on its sign-in's own runtime, Nova on the AWS profile its account names.
+`--url` sends every voice to a stand-in instead, with no key or sign-in: a Nova voice takes a Nova stand-in's `http://…` address, signed with a disposable AWS profile.
 `--muted` mutes the caller between requests, as Mute does, and `--only 7` holds Call 7 alone.
-Run it by hand when a voice, its adapter or the call instructions change: it spends money on the key in its environment, so nothing runs it in CI.
+Run it by hand when a voice, its adapter or the call instructions change: it spends money on the key in its environment or the sign-in it names, so nothing runs it in CI.
+Grok Voice runs on the person's Grok subscription and Nova Sonic bills their AWS account, so a run on someone's sign-in waits for their yes.
