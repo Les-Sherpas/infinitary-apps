@@ -12,7 +12,7 @@ export type CommitNamesOn = (host: string) => HostCommitNames;
  * that host's first account does.
  */
 export function projectCommitNames(
-  signIns: Pick<ForgeSignIns, "keyServing" | "keyOn" | "commitIdentity" | "accountAddress">,
+  signIns: Pick<ForgeSignIns, "keyServing" | "keyOn" | "commitNames">,
   project: { host?: { name: string | null } | null; forgeAccount?: string | null } | undefined,
 ): CommitNamesOn {
   return (host) => {
@@ -20,9 +20,7 @@ export function projectCommitNames(
       project?.host?.name === host
         ? signIns.keyServing({ host, account: project.forgeAccount })
         : signIns.keyOn(host);
-    return key
-      ? { commitsAs: signIns.commitIdentity(key), account: signIns.accountAddress(key) }
-      : NO_HOST_NAMES;
+    return key ? signIns.commitNames(key) : NO_HOST_NAMES;
   };
 }
 
@@ -32,13 +30,11 @@ export function projectCommitNames(
  * looks for that account on every host, not only the project's.
  */
 export function accountCommitNames(
-  store: Pick<ForgeSignInStore, "accounts" | "commitIdentity" | "accountAddress">,
+  store: Pick<ForgeSignInStore, "accounts" | "commitNames">,
   account: string | undefined,
 ): CommitNamesOn {
   return (host) => {
     const key = signInServingProject({ host, account }, store.accounts(host));
-    return key
-      ? { commitsAs: store.commitIdentity(key), account: store.accountAddress(key) }
-      : NO_HOST_NAMES;
+    return key ? store.commitNames(key) : NO_HOST_NAMES;
   };
 }

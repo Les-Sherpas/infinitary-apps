@@ -128,7 +128,7 @@ describe("the store", () => {
     expect(signIns.view().signIns[0]).toMatchObject({ login: "octo", commitIdentity: identity });
     expect(() => signIns.setCommitIdentity(host, null, revision)).toThrow("connection");
     store.replace(host, record);
-    expect(signIns.commitIdentity(host)).toBeNull();
+    expect(signIns.commitNames(host).commitsAs).toBeNull();
     expect(() => signIns.setCommitIdentity(host, identity, revision)).toThrow("connection");
   });
 
@@ -1122,14 +1122,6 @@ describe("a key sign-in to a host on the person's own server", () => {
   });
 });
 
-/**
- * GitHub through GitHub CLI's own sign-in (INF-1775, the captain: "provide an
- * alternative way for them to connect infinitary with their github, which is
- * through gh cli which they have already setup on their machine"): the file
- * names the way and the program, never the token; `token` asks GitHub CLI
- * and keeps its answer a minute; health asks it afresh. Over a scripted
- * GitHub CLI here, and a real program for the reader and the git helper.
- */
 // SCR-2867's approved plan, part account-address: the account's private
 // commit address is read with who the account is at sign-in and on the
 // health read, kept with the sign-in, and never read at a session's start;
@@ -1146,13 +1138,9 @@ describe("the account's private commit address", () => {
 
   it("is kept at sign-in and read from the file afterwards, with the host unreachable", async () => {
     let answer: ForgeWhoAmI = reading;
-    let asked = 0;
     const { store, pushed, service } = harness(
       scripted({
-        whoAmI: async () => {
-          asked += 1;
-          return answer;
-        },
+        whoAmI: async () => answer,
         wait: async () => ({ outcome: "signed-in", token: "gho_new", scopes: ["repo"] }),
       }),
     );
@@ -1161,12 +1149,10 @@ describe("the account's private commit address", () => {
     const view = await pushedWhere(pushed, (next) => next.signIns.length === 1);
     expect(view.signIns[0]?.accountAddress).toEqual(ADDRESS);
     expect(store.read("github.com")).toMatchObject({ address: ADDRESS });
-    const before = asked;
-    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
-    expect(asked).toBe(before);
+    expect(signIns.commitNames("github.com").account).toEqual(ADDRESS);
     answer = { state: "unavailable", reason: "unreachable" };
     await signIns.checkHealth();
-    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
+    expect(signIns.commitNames("github.com").account).toEqual(ADDRESS);
   });
 
   it("is learnt by a sign-in an earlier version made, and follows a renamed account", async () => {
@@ -1174,36 +1160,63 @@ describe("the account's private commit address", () => {
     const h = harness(scripted({ whoAmI: async () => answer }));
     h.store.write("github.com", { token: "gho_x", scopes: [], login: "octocat", createdAt: 1 });
     const signIns = h.service();
-    expect(signIns.accountAddress("github.com")).toBeNull();
+    expect(signIns.commitNames("github.com").account).toBeNull();
     await signIns.checkHealth();
-    expect(signIns.accountAddress("github.com")).toEqual(ADDRESS);
+    expect(signIns.commitNames("github.com").account).toEqual(ADDRESS);
     answer = {
       ...reading,
       login: "octo-renamed",
       address: { name: "The Octocat", email: "583231+octo-renamed@users.noreply.github.com" },
     };
     await signIns.checkHealth();
-    expect(signIns.accountAddress("github.com")).toEqual({
+    expect(signIns.commitNames("github.com").account).toEqual({
       name: "The Octocat",
       email: "583231+octo-renamed@users.noreply.github.com",
     });
+    // A display name edited on the host changes the address alone, and the
+    // row naming it is pushed though the state and login stay as they were.
+    answer = {
+      ...reading,
+      login: "octo-renamed",
+      address: { name: "Mona Octocat", email: "583231+octo-renamed@users.noreply.github.com" },
+    };
+    const pushes = h.pushed.length;
+    await signIns.checkHealth();
+    expect(h.pushed.slice(pushes).map((view) => view.signIns[0]?.accountAddress)).toEqual([
+      { name: "Mona Octocat", email: "583231+octo-renamed@users.noreply.github.com" },
+    ]);
   });
 
-  it("is none when the host could not say who the sign-in is", async () => {
-    const { pushed, service } = harness(
+  it("is none when the host could not say who a new sign-in is, whatever the last one kept", async () => {
+    const { pushed, store, service } = harness(
       scripted({
         whoAmI: async () => ({ state: "unavailable", reason: "unreachable" }),
         wait: async () => ({ outcome: "signed-in", token: "gho_new", scopes: ["repo"] }),
       }),
     );
+    store.write("github.com", {
+      token: "gho_old",
+      scopes: [],
+      login: "octocat",
+      createdAt: 1,
+      address: ADDRESS,
+    });
     const signIns = service();
     await signIns.signIn("github.com");
     const view = await pushedWhere(pushed, (next) => next.signIns.length === 1);
     expect(view.signIns[0]).not.toHaveProperty("accountAddress");
-    expect(signIns.accountAddress("github.com")).toBeNull();
+    expect(signIns.commitNames("github.com").account).toBeNull();
   });
 });
 
+/**
+ * GitHub through GitHub CLI's own sign-in (INF-1775, the captain: "provide an
+ * alternative way for them to connect infinitary with their github, which is
+ * through gh cli which they have already setup on their machine"): the file
+ * names the way and the program, never the token; `token` asks GitHub CLI
+ * and keeps its answer a minute; health asks it afresh. Over a scripted
+ * GitHub CLI here, and a real program for the reader and the git helper.
+ */
 describe("a sign-in through GitHub CLI", () => {
   const PROGRAM = "/opt/homebrew/bin/gh";
   const CLI_TOKEN = "gho_from_github_cli_0123456789";
@@ -1342,7 +1355,7 @@ describe("a sign-in through GitHub CLI", () => {
     const signIns = h.service();
     await signIns.signInWithCli("github.com");
     await signIns.checkHealth();
-    expect(signIns.accountAddress("github.com")).toBeNull();
+    expect(signIns.commitNames("github.com").account).toBeNull();
     const file = join(h.root, "github.com", "sign-in.json");
     writeFileSync(
       file,

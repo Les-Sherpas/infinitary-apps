@@ -15,8 +15,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * INF-6779's approved plan, part 1: a crew commit carries the name the
- * computer's saved git settings give, or Infinitary when they give none, and
- * a command that passes a stand-in name with `-c` cannot replace it.
+ * computer's saved git settings give, and a command that passes a stand-in
+ * name with `-c` cannot replace it. SCR-2867's approved plan, part
+ * account-address, puts a connection's Commits as above those settings and
+ * the account's private address below them, and Infinitary last.
  */
 describe("a crewmate session's commit name", () => {
   let home: string;

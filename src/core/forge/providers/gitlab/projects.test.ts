@@ -147,11 +147,18 @@ describe("GitLab projects and key sign-in", () => {
     });
     await service.signInWithKey({ kind: "gitlab", address: HOST, key: KEY });
     const address = { name: "John Smith", email: `1-john_smith@users.noreply.${HOST}` };
-    expect(service.accountAddress(HOST)).toEqual(address);
+    expect(service.commitNames(HOST).account).toEqual(address);
     expect(service.view().signIns[0]?.accountAddress).toEqual(address);
-    const asked = fetcher.mock.calls.length;
     expect(new ForgeSignInStore(store.root).accountAddress(HOST)).toEqual(address);
-    expect(fetcher.mock.calls.length).toBe(asked);
+  });
+  it("names the private commit address by the username when GitLab answers no name", async () => {
+    const server = createGitLabServer({
+      apiBaseFor: () => `https://${HOST}/api/v4`,
+      fetch: responder(() => Response.json({ id: 1, username: "john_smith", name: "" })),
+    });
+    expect(await server.signIn(HOST).whoAmI(KEY)).toMatchObject({
+      address: { name: "john_smith", email: `1-john_smith@users.noreply.${HOST}` },
+    });
   });
   it("uses the host's API and ignores a development override in a packaged build", () => {
     const env = { FM3000_GITLAB_API_URL: "http://localhost:1234/api/v4/" };

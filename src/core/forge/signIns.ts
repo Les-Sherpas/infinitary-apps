@@ -29,6 +29,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
+import type { HostCommitNames } from "../workspace/commitName";
 import { forgeGitHosts, forgeKnownHosts } from "./forgeHostsOnFile";
 import { GITHUB_CLI_KEPT_MS, type GitHubCli, type GitHubCliToken } from "./githubCli";
 import {
@@ -52,6 +53,7 @@ import {
   type Renewal,
   renewalNote,
   serverOf,
+  reread,
   whoAmI,
 } from "./signInReadings";
 import {
@@ -189,7 +191,6 @@ export type ForgeWhoAmI =
       gitUser?: string;
       /** The host's permanent number for the account, which a renamed login keeps. */
       user?: string;
-      /** The private commit address the host issues the account (`accountAddress.ts`); none on Bitbucket. */
       address?: CommitIdentity;
     }
   | { state: "rejected"; status?: number }
@@ -381,13 +382,8 @@ export class ForgeSignIns {
     options.cli?.onFound?.(() => this.pushView());
   }
 
-  commitIdentity(host: string): CommitIdentity | null {
-    return this.options.store.commitIdentity(host);
-  }
-
-  /** The account's kept private commit address, by its sign-in key (`ForgeSignInStore.accountAddress`). */
-  accountAddress(key: string): CommitIdentity | null {
-    return this.options.store.accountAddress(key);
+  commitNames(key: string): HostCommitNames {
+    return this.options.store.commitNames(key);
   }
 
   setCommitIdentity(key: string, identity: CommitIdentity | null, expected: string): void {
@@ -1022,6 +1018,8 @@ export class ForgeSignIns {
     const before = this.health.get(host);
     let next: Health;
     let answer: string;
+    // A new kept address (a display name edited on the host) goes out in the view.
+    let readdressed = false;
     if (record === "unreadable" || !provider) {
       next = { state: "unknown", login: before?.login ?? null };
       answer = "the sign-in file is unreadable";
@@ -1065,17 +1063,10 @@ export class ForgeSignIns {
       const login = before?.login ?? latest.login;
       if (reading.state === "ok") {
         next = { state: "ok", login: reading.login };
-        // A sign-in an earlier version made learns its account's permanent
-        // number and private address here, and a renamed account its new address.
-        const { address: _was, ...rest } = latest;
-        const named = {
-          ...rest,
-          ...(reading.user ? { user: reading.user } : latest.user ? { user: latest.user } : {}),
-          ...(reading.address ? { address: reading.address } : {}),
-        };
+        const { record: named, readdressed: moved } = reread(latest, reading);
+        readdressed = moved;
         if (reading.login !== latest.login) this.identify(host, named, reading.login);
-        else if (named.user !== latest.user || !sameAddress(named.address, latest.address))
-          this.options.store.write(host, named);
+        else if (named.user !== latest.user || readdressed) this.options.store.write(host, named);
       } else if (
         ("problem" in got && got.problem === "absent") ||
         (reading.state === "rejected" && renewal?.outcome !== "unavailable")
@@ -1094,7 +1085,7 @@ export class ForgeSignIns {
     if (before?.state !== next.state || before?.login !== next.login) {
       this.changed(host, before?.state ?? "unknown", next.state);
       this.pushView();
-    }
+    } else if (readdressed) this.pushView();
   }
 
   /**
@@ -1806,8 +1797,4 @@ export class ForgeSignIns {
   private now(): number {
     return this.options.now?.() ?? Date.now();
   }
-}
-
-function sameAddress(a: CommitIdentity | undefined, b: CommitIdentity | undefined): boolean {
-  return a?.name === b?.name && a?.email === b?.email;
 }

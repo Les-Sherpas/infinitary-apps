@@ -45,7 +45,11 @@ async function savedCommitName(cwd: string, signal?: AbortSignal): Promise<Commi
   return name && email ? { name, email } : null;
 }
 
-/** Git's saved name in `cwd`, else Infinitary's: a folder no host's sign-in reaches. */
+/**
+ * Git's saved name in `cwd`, else Infinitary's, with neither a connection's
+ * Commits as nor an account's address: a folder repair's commits and a
+ * batch's own merge commit.
+ */
 export async function resolveCommitName(cwd: string, signal?: AbortSignal): Promise<CommitName> {
   return (await savedCommitName(cwd, signal)) ?? CREW_FALLBACK_COMMIT_NAME;
 }

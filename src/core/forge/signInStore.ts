@@ -14,6 +14,7 @@ import { join } from "node:path";
 import type { ForgeKind } from "@shared/forge";
 import { type HeldAccount, hostOfSignInKey, isForgeSignInKey } from "@shared/forgeAccounts";
 import { type CommitIdentity, commitIdentitySchema } from "@shared/forges";
+import type { HostCommitNames } from "../workspace/commitName";
 import { isGitHubCliPath } from "./githubCli";
 import type { KeptSignIn } from "./signInValues";
 
@@ -221,6 +222,11 @@ export class ForgeSignInStore {
   accountAddress(key: string): CommitIdentity | null {
     const record = this.read(key);
     return record && record !== "unreadable" ? (record.address ?? null) : null;
+  }
+
+  /** Both names an account gives a crew commit (`sessionCommitName`). */
+  commitNames(key: string): HostCommitNames {
+    return { commitsAs: this.commitIdentity(key), account: this.accountAddress(key) };
   }
 
   setCommitIdentity(host: string, identity: CommitIdentity | null, expected: string): void {
