@@ -1308,6 +1308,7 @@ struct PhoneCardPane: View {
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
+        if shown { messageContext.readerScrolls = phase == .tracking || phase == .interacting || phase == .decelerating }
     }
 
     /// INF-2737: a scroller only starts a drag when its content overflows or it bounces, so while the keyboard is up a
