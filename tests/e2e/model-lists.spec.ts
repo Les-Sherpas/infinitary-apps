@@ -515,7 +515,9 @@ test("Check for new models reads a Claude account's list while the first mate ru
     const line = page.locator(`[data-model-check="${CLAUDE_SEAT_ACCOUNT}"]`);
     await expect(line).toBeVisible({ timeout: 25_000 });
     await expect(line).not.toHaveAttribute("data-outcome", "running", { timeout: 25_000 });
-    await regionShot(row, test.info().outputPath("evidence", "check-beside-first-mate.png"));
+    // The check line sits beside the row, not in it; the account's block holds both.
+    const block = page.locator(`[data-account-block="${CLAUDE_SEAT_ACCOUNT}"]`);
+    await regionShot(block, test.info().outputPath("evidence", "check-beside-first-mate.png"));
     await expect(line).toHaveText(m.settingsSubscriptionsModelCheckDone());
     expect(readCount()).toBe(readsBefore + 1);
     await expect

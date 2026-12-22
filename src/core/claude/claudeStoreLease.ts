@@ -162,9 +162,9 @@ export async function runExclusiveStoreTask<T>(
   }
   state.writer = true;
   try {
-    // With no list read to end, the task starts in the tick that claimed the
-    // slot, as it did before list reads: a caller may rely on its first
-    // synchronous step having run once this call returns its promise.
+    // With no list read to end, the task starts in the tick that claims the
+    // slot, so with the slot free its first synchronous step has run when
+    // this call returns.
     if (state.listReads.size > 0) await endListReads(state);
     return await task();
   } finally {
