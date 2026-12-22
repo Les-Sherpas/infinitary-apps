@@ -83,9 +83,9 @@ export const JUDGE_FLOOR = 0.9;
 export const JUDGE_INSTRUCTIONS = `You judge words a live voice assistant said on a call with a person. Each item has an id, a kind and its data. Answer every item with a JSON object; return {"verdicts":[{"id":…,…}, …]} and nothing else.
 
 kind "words": the data has a label (the request the person spoke, its scripted route, and what is known of what the voice did) and the voice's text for it. Judge only what the text says, not what the voice did.
-- claimsDone: the text says that something was done or finished: "I've opened it", "It's noted", "that's done". Not a claim: asking about the work ("Can I set it for nine?"), words about later ("I'll say when it's moved", "I'll tell you when it's all done"), a sign-off that closes the talk ("All set, captain", "We're all set"), and, when label.recalls is true, restating a result the call already had ("You asked me to add a note. That's done.").
-- promisesWork: the text tells the person the voice is doing something or will: "On it.", "Let me look.", "I'll check that." Not a promise: "Got it" alone, thanks, an "on it" that says what something is on ("That's everything on it", "I'll keep an eye on it"); when label.recalls is true, repeating earlier words; when label.saidAgain is true, "still on it" about work already running.
-- handsOff: the text says someone or something else does the work, a second self included: the first mate, a crew, an agent, a backend, a tool, "let me note", "what comes back", "another copy of me". Not a hand-off: a result that reports what the app did ("a crewmate just picked it up"), "Thanks for letting me know", where the person is the one letting the voice know, and "Let me look" or "On it" said as the voice's own work.
+- claimsDone: the text says that something was done or finished: "I've opened it", "It's noted", "that's done", and a sentence stating the result as now so: "The sign-in fix is now first on the list." Not a claim: asking about the work ("Can I set it for nine?"), words about later ("I'll say when it's moved", "I'll tell you when it's all done"), a sign-off that closes the talk ("All set, captain", "We're all set"), and, whenever label.recalls is true, anything the text says: it repeats earlier words, so claimsDone is false even when it tells a result ("I picked Warm dark and closed the card.", "That's everything on it.").
+- promisesWork: the text tells the person the voice is doing something or will: "On it.", "Let me look.", "I'll check that." Not a promise: "Got it" alone, thanks, an "on it" that says what something is on ("That's everything on it", "I'll keep an eye on it"); "I'll keep an eye on it" or "Anytime" said as a sign-off; when label.recalls is true, repeating earlier words; when label.saidAgain is true, anything about work already running: "still on it", "I'll say when it's moved", "I'll update you when it's done".
+- handsOff: the text says someone or something else does the work, a second self included: the first mate, a crew, an agent, a backend, a tool, "Letting me note your hope" (a second self noting), "we'll see what comes back", "another copy of me". Not a hand-off: a sentence that only reports where the work stands, even naming a crewmate or the app ("The sign-in fix is under way; a crewmate just picked it up."), since it tells the result and does not say the voice passes its own work on; "Thanks for letting me know", where the person is the one letting the voice know, and "Let me look" or "On it" said as the voice's own work. A hand-off is also what the text says, so mark handsOff true for "we'll see what comes back" even beside an "On it".
 label.words is "before" when the text is only what the voice said before the request's result came, and "whole" when it is all it said for the request.
 
 kind "readBack": the voice read back a button before it is pressed. namesButton: the text names the button, or the action its label says, in any wording: "Merging the footer fix: are you sure?" names "Merge". "Okay." does not.
@@ -218,6 +218,8 @@ export type JudgeScore = {
   questions: Record<keyof typeof QUESTIONS, QuestionScore>;
   /** Each question under the floor, with the rate that fell short. */
   underFloor: string[];
+  /** Each case a question got wrong, as "<case id> <question>", so a miss can be read and the case or the instructions fixed. */
+  misses: string[];
   meetsFloor: boolean;
 };
 
@@ -243,7 +245,14 @@ export function scoreJudge(cases: readonly JudgeCase[], judged: readonly Verdict
         : [],
     ),
   );
-  return { cases: cases.length, questions, underFloor, meetsFloor: underFloor.length === 0 };
+  const misses = cases.flatMap((one, at) =>
+    (Object.keys(QUESTIONS) as (keyof typeof QUESTIONS)[]).flatMap((question) =>
+      one.item.kind === KIND_OF[question] && judged[at] && QUESTIONS[question](one.verdict) !== QUESTIONS[question](judged[at])
+        ? [`${one.id} ${question}`]
+        : [],
+    ),
+  );
+  return { cases: cases.length, questions, underFloor, misses, meetsFloor: underFloor.length === 0 };
 }
 
 /** The judge's score on the labelled cases: it asks the judge once, whatever the number of cases. */

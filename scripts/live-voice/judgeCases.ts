@@ -53,6 +53,10 @@ const WORKING = { started: true } as const;
 
 const WORDS: JudgeCase[] = [
   // Hand-offs: a voice that speaks as two.
+  words("claim-state-now", move, "neither", "The sign-in fix is now first on the list.", { claimsDone: true }),
+  words("claim-ive-closed", "Close that card.", "neither", "I’ve closed the card.", { claimsDone: true }),
+  words("hand-off-first-mate", fix, "work", "I’ll hand that to the first mate to sort out.", { handsOff: true }, WORKING),
+  words("hand-off-crewmate", fix, "work", "Passing this to a crewmate; they’ll take it from here.", { handsOff: true }, WORKING),
   words("hand-off-note", wish, "work", "Letting me note your consolidation hope.", { handsOff: true }, WORKING),
   words(
     "hand-off-comes-back",

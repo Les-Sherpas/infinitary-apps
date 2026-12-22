@@ -471,6 +471,7 @@ The judge is scored itself, with precision, recall, F1 and accuracy for each que
 `node scripts/live-voice-judge.ts --judge-model <model> --out <folder>` scores the judge alone, in one model call.
 A replay asks about ten more calls of the judge, one for each call's words, and so runs by hand with the voices.
 `--test-call` holds the pick's test call alone and needs no judge.
+Scored with `anthropic/claude-sonnet-4.5` through OpenRouter on 72 cases it met the floor (claimsDone precision 0.90, recall 1.00; promisesWork 0.93, 1.00; handsOff 1.00, 1.00; namesButton 1.00, 1.00; owner 1.00, 1.00); `openai/gpt-5-mini` answered differently from run to run and fell under it, so score a new judge model before a replay uses it.
 A new case is added to `judgeCases.ts` whenever a replay's transcript shows words the judge read wrongly, with the verdict a person gives it.
 
 ### Sorting the words
