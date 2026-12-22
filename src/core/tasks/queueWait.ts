@@ -117,9 +117,9 @@ export type FirstmateGo = "nothing-merged" | "plan-parts" | { projects: ProjectS
 /** A start wait reads typed sources only. No scheduler decision or cached readiness. */
 export function queueWaitOf(
   record: TaskRecord,
-  blockers: readonly TaskRecord[],
+  blockers: readonly Pick<TaskRecord, "id" | "key" | "status" | "activity" | "closedAt">[],
   links: readonly { fromId: string; toId: string; type: string; createdAt: number }[],
-  parts: readonly TaskRecord[] = [],
+  parts: readonly Pick<TaskRecord, "createdAt" | "status" | "closedAt">[] = [],
   /** The ready sweep leaves it for a start of the first mate's own (`FirstmateGo`). */
   awaitsGo: boolean | FirstmateGo = false,
   /**

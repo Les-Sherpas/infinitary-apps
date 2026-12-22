@@ -76,7 +76,6 @@ export function scaleMeter(db: Database.Database) {
 type Debt = { owner: `INF-${number}`; rows: number; runs?: number };
 export const liveDebt: Record<string, Debt> = {
   "run's round": { owner: "INF-16316", rows: 47 },
-  "task board update": { owner: "INF-16319", rows: 12134 },
   "idle minute": { owner: "INF-16321", rows: 8009 },
 };
 
