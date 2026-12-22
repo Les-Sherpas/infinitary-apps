@@ -503,6 +503,12 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/crewSessionPlacement.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
+    // The reply side of a card: tests drive it through the crew harness's card actions.
+    [
+      "src/core/orchestrator/cardActions.ts",
+      "src/core/orchestrator/cardReplies.ts",
+      "src/core/orchestrator/cardActions.settle.test.ts",
+    ],
     // It pins the tests a change selects, which the split owners' rows help decide.
     [
       "scripts/unit-reach-links.ts",
