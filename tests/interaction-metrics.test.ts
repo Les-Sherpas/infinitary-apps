@@ -471,11 +471,12 @@ describe("the hand-scored copy sample", () => {
           card({ id: "b", oriented: false, nextStep: true }),
           card({ id: "c", oriented: true, nextStep: true }),
           card({ id: "d", oriented: null, nextStep: null }),
+          card({ id: "e", oriented: true, nextStep: false }),
         ],
       }),
     );
-    expect(scores.oriented_share).toEqual({ value: 2 / 3, numerator: 2, denominator: 3 });
-    expect(scores.next_step_share).toEqual({ value: 2 / 3, numerator: 2, denominator: 3 });
+    expect(scores.oriented_share).toEqual({ value: 3 / 4, numerator: 3, denominator: 4 });
+    expect(scores.next_step_share).toEqual({ value: 2 / 4, numerator: 2, denominator: 4 });
     const read = parseOrientLabels(
       [
         '{"key":"aaaaaaaaaaaa","oriented":true,"oriented_note":"names the ask"}',
