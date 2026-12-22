@@ -340,6 +340,7 @@ A code host holds several accounts, and each project uses exactly one of them fo
   A project's page shows its Account choice only while its host holds two or more accounts; changing it resumes the project's tasks waiting on the old account's sign-in.
 - **A signed-out account keeps its projects waiting.**
   A task whose project's account is signed out, or cannot reach the project, waits on a sign-in card naming the account and the computer (`accountWaitTarget`, `forge-sign-in:<host>#<user>`), and resumes when that account signs in again.
+  That start reads the project's access again, however soon after the refusal, since this computer's sign-ins are part of the placement reading it would otherwise reuse (`automaticPlacement.ts`).
   Signing out of an account from Settings -> Integrations lists the projects that use it and offers to move them to another account on the host, or leave them waiting.
 - **Computers that run work** keep their own sign-ins, one per account the same way; the home sends the project's account number with each working copy order, and the computer uses the sign-in holding that account, or waits on it.
   A computer whose version predates several accounts is refused work on a project that records one, with a card asking to update it (`ComputerBehindError`).
