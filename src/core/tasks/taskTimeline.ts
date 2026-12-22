@@ -237,9 +237,7 @@ export class TaskTimeline {
           case "task-event": {
             // A note its writer saved as a fact reads whole (`eventEntry`), and
             // its Activity line words it; a summary fact would cut it to one line.
-            const fact = savedSaid(record.event.data?.said)
-              ? undefined
-              : lineSaid.get(record.event.id);
+            const fact = readsWhole(record.event) ? undefined : lineSaid.get(record.event.id);
             return {
               entry,
               ...(record.specification
@@ -694,6 +692,15 @@ function eventRecord(tasks: TaskService, event: TaskEvent): TimelineRecord {
   };
 }
 
+/**
+ * A note its writer saved as a fact, whose summary is its whole text. Any
+ * other line saved as a fact, such as a failure naming a long error, keeps
+ * the one-line summary every reading has, worded from its fact.
+ */
+function readsWhole(event: TaskEvent): boolean {
+  return event.kind === "note" && savedSaid(event.data?.said) !== undefined;
+}
+
 function eventEntry(taskId: string, event: TaskEvent, words?: string): Placed {
   const summary =
     words ??
@@ -705,7 +712,7 @@ function eventEntry(taskId: string, event: TaskEvent, words?: string): Placed {
       at: event.at,
       actor: { kind: event.actor },
       // A note saved as a fact reads whole, so the window can word it in its own language.
-      summary: savedSaid(event.data?.said) ? summary.trim() : timelineSummaryLine(summary),
+      summary: readsWhole(event) ? summary.trim() : timelineSummaryLine(summary),
       content: {
         kind: EVENT_CONTENT[event.kind],
         version: 1,

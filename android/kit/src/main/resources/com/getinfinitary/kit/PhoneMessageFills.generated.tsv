@@ -4455,6 +4455,45 @@ projectsTagCount	count	count
 projectsTagTitle	projects	
 projectsWorkingBranchMissing	branch	
 projectsWorkingBranchUpdate	branch,name	
+recordAbout	happened,subject	
+recordAboutAnswered		
+recordAboutBlocker	key	
+recordAboutBuiltOn	key	
+recordAboutCarriedOn	key	
+recordAboutClosed		
+recordAboutCouldNotMerge		
+recordAboutDiscarded		
+recordAboutDropped		
+recordAboutDroppedFor	key	
+recordAboutDroppedWhy	why	
+recordAboutFailed		
+recordAboutFiled		
+recordAboutFiledFrom	key	
+recordAboutFinished		
+recordAboutFollowUp	key	
+recordAboutMerged		
+recordAboutMergedBranch	change	
+recordAboutMergedPullRequest	change	
+recordAboutNoLongerFiledFrom	key	
+recordAboutNoLongerRelated	key	
+recordAboutNoLongerReplaces	key	
+recordAboutNoLongerWaits	key	
+recordAboutOpenedPull		
+recordAboutOpenedPullRequest	change	
+recordAboutOrigin	key	
+recordAboutParent	key	
+recordAboutPart	key	
+recordAboutPushedBranch	change	
+recordAboutRelated	key	
+recordAboutRelatedTask	key	
+recordAboutReleased		
+recordAboutReplaced	key	
+recordAboutReplacement	key	
+recordAboutReplaces	key	
+recordAboutStarted		
+recordAboutVia	key,via	
+recordAboutWaiter	key	
+recordAboutWaits	key	
 recordAgeDays	count	count
 recordAgeHours	count	count
 recordAgeJustNow		
@@ -4463,6 +4502,7 @@ recordAgeShortDays	days
 recordAgeShortHours	hours	
 recordAgeShortMinutes	minutes	
 recordAgeShortNow		
+recordCancelRequested		
 recordCardClosed		
 recordCardDecision		
 recordCardNote		
@@ -4471,7 +4511,37 @@ recordCardPutAside
 recordCareCareful		
 recordCareDefault		
 recordCareQuick		
+recordClosedAllFinished		
+recordClosedAnswered		
 recordClosedBeforeStart		
+recordClosedBuilderClosed		
+recordClosedCancelled		
+recordClosedCardGone		
+recordClosedChose	label	
+recordClosedDiscarded		
+recordClosedDroppedWhy	why	
+recordClosedFailed	error	
+recordClosedFailedUnknown		
+recordClosedFinished		
+recordClosedFinishedWith	words	
+recordClosedLanded		
+recordClosedLandedFastForward		
+recordClosedLandedMerge		
+recordClosedLandedPr		
+recordClosedMerged		
+recordClosedNoLongerWanted		
+recordClosedNoneWentAhead		
+recordClosedParentClosed	title	
+recordClosedParentDropped	key,title	
+recordClosedProgramDropped		
+recordClosedProgramEnded		
+recordClosedProgramRead		
+recordClosedReleased		
+recordClosedScriptFinished		
+recordClosedScriptStopped	error	
+recordClosedSettled		
+recordClosedSuperseded		
+recordClosedWithdrawn		
 recordComparedComputers		
 recordContinue		
 recordCreated	title	
@@ -4528,12 +4598,18 @@ recordHandoffSized	handoff,head,lines
 recordHelperAskFirstMate		
 recordHelperClosed		
 recordHelperLocalCare		
+recordHitProblem	error	
+recordInterruptRequested		
 recordKnowledgeUsedNote		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLinkedFollowUp	key,title	
+recordLinkedRelated	key,title	
+recordLinkedReplaces	key,title	
+recordLinkedWaitsFor	key,title	
 recordMergedPullRequest	change	
 recordMergingAsksFirst		
 recordMergingOnItsOwn		
@@ -4625,6 +4701,16 @@ recordStartedCrewmate
 recordStartedCrewmateOn	model	
 recordStartedOn	model,who	
 recordStarting		
+recordStatusCardWaitLifted	event	
+recordStatusDirectionSaving		
+recordStatusHeld	reason	
+recordStatusHoldLifted		
+recordStatusOpenAgainFiled	part	
+recordStatusOpenAgainOpen		
+recordStatusProgramStarted		
+recordStatusStartWaitLifted	event	
+recordStatusStartedOnRequest		
+recordStatusStarting		
 recordSwitchKeep	running	
 recordSwitchNow		
 recordSwitchRunning	to	
@@ -4636,6 +4722,10 @@ recordToldCrewmate	words
 recordToldCrewmateSomething		
 recordTryAgain		
 recordUndated	summary	
+recordUnlinkedBlockedBy	title	
+recordUnlinkedDiscoveredFrom	title	
+recordUnlinkedRelated	title	
+recordUnlinkedReplacing	title	
 recordUnreadable		
 recordUseConcept		
 recordUseCurrentRevision	revision	
