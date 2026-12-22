@@ -247,7 +247,11 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
       m.cardPlanCritiqueRunning({ model: "" }).split(" on ")[0] ?? "",
     );
     await expect(line).toHaveAttribute("data-state", "running");
-    if (SHOTS) await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-opened-early.png`);
+    if (SHOTS) {
+      // The line sits last in a body taller than the card, so the picture scrolls to it.
+      await line.scrollIntoViewIfNeeded();
+      await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-opened-early.png`);
+    }
 
     // A reply under it reaches the planner, whose answer and turn's end leave the card up.
     await cardReply(page).field.fill(PLAN_CRITIQUE_REPLY);
@@ -293,7 +297,11 @@ test("A plan card whose critique did not run comes back at once with Critique an
         exact: true,
       }),
     ).toBeVisible();
-    if (SHOTS) await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-not-run.png`);
+    if (SHOTS) {
+      // The line sits last in a body taller than the card, so the picture scrolls to it.
+      await line.scrollIntoViewIfNeeded();
+      await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-not-run.png`);
+    }
   } finally {
     await launched.close();
   }
