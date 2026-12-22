@@ -246,7 +246,7 @@ A computer that does not list the change would run its crewmate with full access
 | Kind | What it allows |
 | --- | --- |
 | `phones` | A phone's link and the phone door, a phone's connection, built-in Tailscale for a phone away, and the phone push relay (`docs/phone-push.md`). |
-| `computer-windows` | Another computer's window controlling this first mate, and this app as a view of another (`docs/view.md`). |
+| `computer-windows` | Another computer's window controlling this first mate, a paired browser on this computer or over Tailscale and its browser door (`docs/browser-door.md`), and this app as a view of another (`docs/view.md`). |
 | `work-computers` | Another computer that runs work, paired by a link, a command or its address, its work connection, Bonjour, built-in Tailscale, standby copies, take-over and moving the home (`docs/helper.md`, `docs/devices.md`). |
 | `this-computer-users` | Another account on this computer running work, from this computer itself (its loopback or its own address), so it alone opens no network listener; from anywhere else its work counts as `work-computers`. |
 

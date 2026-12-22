@@ -1780,6 +1780,42 @@ public enum PhoneMessages {
     public static func `devicesAppWhyUnpublished`(`version`: String) -> String { PhoneWords.format("devicesAppWhyUnpublished", [`version`]) }
     public static func `devicesAwayRestarting`() -> String { PhoneWords.format("devicesAwayRestarting", []) }
     public static func `devicesAwayUpdating`() -> String { PhoneWords.format("devicesAwayUpdating", []) }
+    public static func `devicesBrowserAdd`() -> String { PhoneWords.format("devicesBrowserAdd", []) }
+    public static func `devicesBrowserCodeLabel`() -> String { PhoneWords.format("devicesBrowserCodeLabel", []) }
+    public static func `devicesBrowserConnected`() -> String { PhoneWords.format("devicesBrowserConnected", []) }
+    public static func `devicesBrowserCopy`() -> String { PhoneWords.format("devicesBrowserCopy", []) }
+    public static func `devicesBrowserExpired`() -> String { PhoneWords.format("devicesBrowserExpired", []) }
+    public static func `devicesBrowserMakeFailed`() -> String { PhoneWords.format("devicesBrowserMakeFailed", []) }
+    public static func `devicesBrowserNameOn`(`browser`: String, `system`: String) -> String { PhoneWords.format("devicesBrowserNameOn", [`browser`, `system`]) }
+    public static func `devicesBrowserNotAllowed`() -> String { PhoneWords.format("devicesBrowserNotAllowed", []) }
+    public static func `devicesBrowserOpen`() -> String { PhoneWords.format("devicesBrowserOpen", []) }
+    public static func `devicesBrowserPageExpired`() -> String { PhoneWords.format("devicesBrowserPageExpired", []) }
+    public static func `devicesBrowserPageNoKeys`() -> String { PhoneWords.format("devicesBrowserPageNoKeys", []) }
+    public static func `devicesBrowserPageNotPaired`() -> String { PhoneWords.format("devicesBrowserPageNotPaired", []) }
+    public static func `devicesBrowserPagePairing`() -> String { PhoneWords.format("devicesBrowserPagePairing", []) }
+    public static func `devicesBrowserPageRemoved`() -> String { PhoneWords.format("devicesBrowserPageRemoved", []) }
+    public static func `devicesBrowserPageUnknown`() -> String { PhoneWords.format("devicesBrowserPageUnknown", []) }
+    public static func `devicesBrowserPageUsed`() -> String { PhoneWords.format("devicesBrowserPageUsed", []) }
+    public static func `devicesBrowserPaired`(`date`: String) -> String { PhoneWords.format("devicesBrowserPaired", [`date`]) }
+    public static func `devicesBrowserPanelHere`() -> String { PhoneWords.format("devicesBrowserPanelHere", []) }
+    public static func `devicesBrowserPanelLabel`() -> String { PhoneWords.format("devicesBrowserPanelLabel", []) }
+    public static func `devicesBrowserPanelTailscale`() -> String { PhoneWords.format("devicesBrowserPanelTailscale", []) }
+    public static func `devicesBrowserPortHeld`() -> String { PhoneWords.format("devicesBrowserPortHeld", []) }
+    public static func `devicesBrowserRemove`() -> String { PhoneWords.format("devicesBrowserRemove", []) }
+    public static func `devicesBrowserRemoveFailed`() -> String { PhoneWords.format("devicesBrowserRemoveFailed", []) }
+    public static func `devicesBrowserRemoveLabel`(`browser`: String) -> String { PhoneWords.format("devicesBrowserRemoveLabel", [`browser`]) }
+    public static func `devicesBrowserTailscaleAsk`(`name`: String) -> String { PhoneWords.format("devicesBrowserTailscaleAsk", [`name`]) }
+    public static func `devicesBrowserTailscaleFailed`(`name`: String) -> String { PhoneWords.format("devicesBrowserTailscaleFailed", [`name`]) }
+    public static func `devicesBrowserTailscaleFetching`(`name`: String) -> String { PhoneWords.format("devicesBrowserTailscaleFetching", [`name`]) }
+    public static func `devicesBrowserTailscaleGet`() -> String { PhoneWords.format("devicesBrowserTailscaleGet", []) }
+    public static func `devicesBrowserTailscaleNoCertificates`() -> String { PhoneWords.format("devicesBrowserTailscaleNoCertificates", []) }
+    public static func `devicesBrowserTailscaleNone`() -> String { PhoneWords.format("devicesBrowserTailscaleNone", []) }
+    public static func `devicesBrowserTailscaleOpenConsole`() -> String { PhoneWords.format("devicesBrowserTailscaleOpenConsole", []) }
+    public static func `devicesBrowserTailscalePublic`(`name`: String) -> String { PhoneWords.format("devicesBrowserTailscalePublic", [`name`]) }
+    public static func `devicesBrowserTryAgain`() -> String { PhoneWords.format("devicesBrowserTryAgain", []) }
+    public static func `devicesBrowsersLabel`() -> String { PhoneWords.format("devicesBrowsersLabel", []) }
+    public static func `devicesBrowsersNone`() -> String { PhoneWords.format("devicesBrowsersNone", []) }
+    public static func `devicesBrowsersSay`() -> String { PhoneWords.format("devicesBrowsersSay", []) }
     public static func `devicesCarriedOn`(`to`: String) -> String { PhoneWords.format("devicesCarriedOn", [`to`]) }
     public static func `devicesCarryNotRemoved`(`from`: String, `why`: String) -> String { PhoneWords.format("devicesCarryNotRemoved", [`from`, `why`]) }
     public static func `devicesCarryRunsOn`(`from`: String, `to`: String) -> String { PhoneWords.format("devicesCarryRunsOn", [`from`, `to`]) }
@@ -10491,6 +10527,42 @@ extension PhoneWords {
         "devicesAppWhyUnpublished": ["version"],
         "devicesAwayRestarting": [],
         "devicesAwayUpdating": [],
+        "devicesBrowserAdd": [],
+        "devicesBrowserCodeLabel": [],
+        "devicesBrowserConnected": [],
+        "devicesBrowserCopy": [],
+        "devicesBrowserExpired": [],
+        "devicesBrowserMakeFailed": [],
+        "devicesBrowserNameOn": ["browser", "system"],
+        "devicesBrowserNotAllowed": [],
+        "devicesBrowserOpen": [],
+        "devicesBrowserPageExpired": [],
+        "devicesBrowserPageNoKeys": [],
+        "devicesBrowserPageNotPaired": [],
+        "devicesBrowserPagePairing": [],
+        "devicesBrowserPageRemoved": [],
+        "devicesBrowserPageUnknown": [],
+        "devicesBrowserPageUsed": [],
+        "devicesBrowserPaired": ["date"],
+        "devicesBrowserPanelHere": [],
+        "devicesBrowserPanelLabel": [],
+        "devicesBrowserPanelTailscale": [],
+        "devicesBrowserPortHeld": [],
+        "devicesBrowserRemove": [],
+        "devicesBrowserRemoveFailed": [],
+        "devicesBrowserRemoveLabel": ["browser"],
+        "devicesBrowserTailscaleAsk": ["name"],
+        "devicesBrowserTailscaleFailed": ["name"],
+        "devicesBrowserTailscaleFetching": ["name"],
+        "devicesBrowserTailscaleGet": [],
+        "devicesBrowserTailscaleNoCertificates": [],
+        "devicesBrowserTailscaleNone": [],
+        "devicesBrowserTailscaleOpenConsole": [],
+        "devicesBrowserTailscalePublic": ["name"],
+        "devicesBrowserTryAgain": [],
+        "devicesBrowsersLabel": [],
+        "devicesBrowsersNone": [],
+        "devicesBrowsersSay": [],
         "devicesCarriedOn": ["to"],
         "devicesCarryNotRemoved": ["from", "why"],
         "devicesCarryRunsOn": ["from", "to"],

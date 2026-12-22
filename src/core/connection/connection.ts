@@ -1021,7 +1021,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         return;
       }
       try {
-        devices.leave(client.device.id);
+        // A browser is on the browsers list, not the devices list.
+        if (client.browser) browsers?.remove(client.device.id);
+        else devices.leave(client.device.id);
       } catch (error) {
         onProblem(`a device could not leave: ${(error as Error).message}`);
       }

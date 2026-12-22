@@ -28,8 +28,8 @@ import { type KeptKey, signed } from "./browserKey";
 /** Where the link stands, as the window's view of this computer says it (`ThisMac`'s `contact`). */
 export type DoorContact = "reaching" | "in-reach" | "lost";
 
-/** Why the link ends for good: the first mate removed this browser, or its computer refused it. */
-export type DoorEnding = "removed" | "control-off";
+/** Why the link ends for good: the first mate removed this browser, or no longer holds it at all. */
+export type DoorEnding = "removed" | "not-paired";
 
 export type DoorLinkOptions = {
   facts: BrowserPageFacts;
@@ -38,6 +38,8 @@ export type DoorLinkOptions = {
   onPush: (channel: string, payload: unknown) => void;
   onContact: (contact: DoorContact, welcome: DoorWelcome | null) => void;
   onEnding: (ending: DoorEnding) => void;
+  /** This computer refused it control for now: it stays paired and dials again later. */
+  onControlOff: () => void;
   /** Ms before each dial after a drop: the first at once, then longer up to the last. */
   backoff?: readonly number[];
 };
@@ -136,11 +138,13 @@ export class DoorLink {
     const { facts, key } = this.options;
     let nonce: string;
     try {
-      const answer = await fetch(BROWSER_CHALLENGE_PATH, {
+      const named = new URLSearchParams({ [BROWSER_UPGRADE_QUERY.browser]: key.browserId });
+      const answer = await fetch(`${BROWSER_CHALLENGE_PATH}?${named}`, {
         method: "POST",
         cache: "no-store",
         credentials: "omit",
       });
+      if (answer.status === 404) return this.end("not-paired");
       nonce = browserChallengeSchema.parse(await answer.json()).nonce;
     } catch {
       return this.again();
@@ -191,7 +195,13 @@ export class DoorLink {
         waiting.reject(new Error("The connection to the first mate's computer went mid-request."));
       this.waiting.clear();
       if (closed.code === CONNECTION_CLOSE.unpaired) return this.end("removed");
-      if (closed.code === CONNECTION_CLOSE.controlOff) return this.end("control-off");
+      if (closed.code === CONNECTION_CLOSE.controlOff) {
+        // Still paired, with its key: this computer has not let it control the
+        // first mate yet, so it asks again only at the slowest wait.
+        this.options.onControlOff();
+        this.tries = (this.options.backoff ?? BACKOFF).length - 1;
+        return this.again();
+      }
       if (was) this.tries = 0;
       this.again();
     };

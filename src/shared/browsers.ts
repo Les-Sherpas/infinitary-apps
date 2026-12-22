@@ -99,7 +99,6 @@ export type BrowserView = z.infer<typeof browserViewSchema>;
  * - `fetching`: the certificate is being fetched;
  * - `ready`: the door serves that certificate at `name`;
  * - `failed`: Tailscale did not give the certificate;
- * - `off`: the organization's policy allows no window over a network.
  */
 export const browserTailscaleSchema = z.discriminatedUnion("state", [
   z.strictObject({ state: z.literal("none") }),
@@ -108,7 +107,6 @@ export const browserTailscaleSchema = z.discriminatedUnion("state", [
   z.strictObject({ state: z.literal("fetching"), name: z.string().min(1).max(253) }),
   z.strictObject({ state: z.literal("ready"), name: z.string().min(1).max(253) }),
   z.strictObject({ state: z.literal("failed"), name: z.string().min(1).max(253) }),
-  z.strictObject({ state: z.literal("off") }),
 ]);
 export type BrowserTailscale = z.infer<typeof browserTailscaleSchema>;
 
@@ -125,8 +123,11 @@ export type BrowsersView = z.infer<typeof browsersViewSchema>;
 export const browserInviteSchema = z.strictObject({
   handle: z.string().uuid(),
   expiresAt: z.number().int().nonnegative(),
-  /** The link on the first mate's own computer, at `http://localhost:<port>`. */
-  here: z.string().url(),
+  /**
+   * The link on the first mate's own computer, at `http://localhost:<port>`;
+   * absent while another program holds that port on this computer.
+   */
+  here: z.string().url().optional(),
   /** The link at the computer's Tailscale name, while the door serves it. */
   tailscale: z.string().url().optional(),
 });

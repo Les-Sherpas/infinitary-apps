@@ -18,8 +18,9 @@ import { shownCard } from "./stack";
  * opening the first mate in a browser: + A browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
  * shows the first mate's window and answers a card; Remove cuts it off at
- * once; and another origin, an unpaired key and a removed key are each
- * refused before any frame.
+ * once; another origin, an unpaired key and a removed key are each refused
+ * before any frame; and a page still holding a removed browser's key says it
+ * is not paired. Settings is driven by keys (docs/keyboard.md).
  */
 
 const TITLE = "Choose the harbour for Friday";
@@ -85,7 +86,8 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await openDevices(page);
     const add = page.locator('[data-device-add="browser"]');
     await add.scrollIntoViewIfNeeded();
-    await add.click();
+    await add.focus();
+    await page.keyboard.press("Enter");
     const link = page.locator("[data-browser-panel] [data-browser-link]").first();
     await expect(link).toHaveText(new RegExp(`^${origin}/pair#`));
     const pairing = (await link.textContent()) ?? "";
@@ -166,10 +168,19 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
         }),
     );
 
-    // Remove: the browser's tab is cut at once and says so.
-    await row.getByRole("button", { name: m.devicesBrowserRemove(), exact: true }).click();
+    // A second link keeps the door open once the only paired browser is gone.
+    await add.focus();
+    await page.keyboard.press("Enter");
+    const copy = page.locator("[data-browser-panel] [data-browser-copy-line] button").first();
+    await expect(copy).toBeFocused();
+
+    // Remove, from the list's one Tab stop: the browser's tab is cut at once and says so, and
+    // focus goes to the open link, since + A browser is off while it is open.
+    await row.getByRole("button", { name: m.devicesBrowserRemove(), exact: true }).focus();
+    await page.keyboard.press("Enter");
     await expect(page.locator("[data-browser-row]")).toHaveCount(0);
     await expect(tab.getByText(m.devicesBrowserPageRemoved())).toBeVisible();
+    await expect(copy).toBeFocused();
 
     // The removed key, signing a fresh challenge of the door's own origin, is refused.
     const fresh = await challenge(port, origin);
@@ -198,7 +209,23 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
         origin,
       ),
     ).toBe(401);
-    // Reopened, the page has no key left and says it is not paired.
+    // A tab closed before Remove still holds the key: put it back, and the reopened page
+    // hears the browser is not paired and says so, rather than retrying.
+    await tab.evaluate(
+      () =>
+        new Promise<void>((done, fail) => {
+          const opened = indexedDB.open("infinitary-browser", 1);
+          opened.onsuccess = () => {
+            const kept = opened.result
+              .transaction("keys", "readwrite")
+              .objectStore("keys")
+              .put((window as unknown as { heldKey: unknown }).heldKey, "door");
+            kept.onsuccess = () => done();
+            kept.onerror = () => fail(kept.error);
+          };
+          opened.onerror = () => fail(opened.error);
+        }),
+    );
     await tab.reload();
     await expect(tab.getByText(m.devicesBrowserPageNotPaired())).toBeVisible();
   } finally {

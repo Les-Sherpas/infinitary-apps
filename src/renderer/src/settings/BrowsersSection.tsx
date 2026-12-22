@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, focusWithRing } from "../design";
 import { useCopied } from "./DevicesLinks";
 import { linkTimeLeft } from "./devicesWords";
+import { rowStep } from "./panelsWords";
 import { PhoneCode } from "./PhoneCode";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 
@@ -23,6 +24,12 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const panel = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const add = useRef<HTMLButtonElement>(null);
+  // The list is one Tab stop: the row focus last rested on, or else the first.
+  const [stopAt, setStopAt] = useState<string | null>(null);
+  // Where focus goes once a removed row leaves the list: the next row, or + A browser.
+  const after = useRef<{ gone: string; next: string | null } | null>(null);
   const api = window.infinitary.devices.browsers;
 
   useEffect(() => {
@@ -67,6 +74,33 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
     void api.invite().then(setInvite, () => undefined);
   }, [stale, invite, api]);
 
+  const ids = view?.browsers.map((browser) => browser.id) ?? [];
+  const stop = stopAt !== null && ids.includes(stopAt) ? stopAt : (ids[0] ?? null);
+  const focusRow = (id: string) => {
+    const button = list.current?.querySelector<HTMLElement>(
+      `[data-browser-row="${CSS.escape(id)}"] button`,
+    );
+    if (button) focusWithRing(button);
+  };
+  const idsKey = ids.join(" ");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs as the list changes, read by its ids.
+  useEffect(() => {
+    const moving = after.current;
+    if (!moving || ids.includes(moving.gone)) return;
+    after.current = null;
+    if (moving.next && ids.includes(moving.next)) {
+      setStopAt(moving.next);
+      focusRow(moving.next);
+      return;
+    }
+    // + A browser is off while a link is open, so focus goes to that link's first button.
+    const target =
+      add.current && !add.current.disabled
+        ? add.current
+        : panel.current?.querySelector<HTMLElement>("[data-browser-copy-line] button");
+    if (target) focusWithRing(target);
+  }, [idsKey]);
+
   if (!view) return null;
 
   const make = async () => {
@@ -88,12 +122,17 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
       setBusy(false);
     }
   };
-  const stop = () => {
+  const stopLink = () => {
     if (invite) void api.stop(invite.handle).catch(() => undefined);
     setInvite(null);
   };
   const remove = (id: string) => {
-    void api.remove(id).catch(() => setProblem(m.devicesBrowserRemoveFailed()));
+    const at = ids.indexOf(id);
+    after.current = { gone: id, next: ids[at + 1] ?? null };
+    void api.remove(id).catch(() => {
+      after.current = null;
+      setProblem(m.devicesBrowserRemoveFailed());
+    });
   };
   const certificate = () => {
     void api.tailscaleCertificate().then(setView, () => undefined);
@@ -118,9 +157,14 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
             >
               <SectionLabel>{m.devicesBrowserPanelLabel()}</SectionLabel>
               {/* localhost names the computer the browser runs on, so only the first mate's own computer offers it. */}
-              {!fromAView && (
-                <BrowserLink link={invite.here} say={m.devicesBrowserPanelHere()} open />
-              )}
+              {!fromAView &&
+                (invite.here ? (
+                  <BrowserLink link={invite.here} say={m.devicesBrowserPanelHere()} open />
+                ) : (
+                  <div className="fm-devices-panel-say" data-tone="warn" data-browser-port-held="">
+                    {m.devicesBrowserPortHeld()}
+                  </div>
+                ))}
               {invite.tailscale ? (
                 <>
                   <div className="fm-devices-panel-say">{m.devicesBrowserPanelTailscale()}</div>
@@ -134,7 +178,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
                 <span className="fm-devices-count">
                   {m.settingsDevicesWorksOnce({ left: linkTimeLeft(invite.expiresAt, now) })}
                 </span>
-                <Button variant="ghost" size="sm" onClick={stop}>
+                <Button variant="ghost" size="sm" onClick={stopLink}>
                   {m.settingsDevicesStopIt()}
                 </Button>
               </div>
@@ -148,7 +192,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
               </Button>
             </div>
           )}
-          <div className="fm-devices-box" data-browsers-list="">
+          <div className="fm-devices-box" data-browsers-list="" ref={list}>
             {view.browsers.length === 0 && (
               <div className="fm-devices-row fm-devices-none" data-browsers-none="">
                 {m.devicesBrowsersNone()}
@@ -171,6 +215,15 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
                   variant="ghost"
                   size="sm"
                   aria-label={m.devicesBrowserRemoveLabel({ browser: browser.name })}
+                  tabIndex={browser.id === stop ? 0 : -1}
+                  onFocus={() => setStopAt(browser.id)}
+                  onKeyDown={(event) => {
+                    const next = rowStep(event.key, ids, browser.id);
+                    if (next === null) return;
+                    event.preventDefault();
+                    setStopAt(next);
+                    focusRow(next);
+                  }}
                   onClick={() => remove(browser.id)}
                 >
                   {m.devicesBrowserRemove()}
@@ -184,6 +237,7 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
               <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
               <button
                 type="button"
+                ref={add}
                 className="fm-connect-chip"
                 data-device-add="browser"
                 aria-expanded={invite !== null}
@@ -310,12 +364,6 @@ function TailscaleLine({
               {m.devicesBrowserTryAgain()}
             </Button>
           </div>
-        </div>
-      );
-    case "off":
-      return (
-        <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-tailscale="off">
-          {m.devicesBrowserTailscaleOff()}
         </div>
       );
   }

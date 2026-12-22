@@ -49,7 +49,8 @@ export function openHomeConnection(
     localYes: core.services.localYes,
     deviceName: (deviceId) => {
       const device = core.services.devices.list().find((each) => each.id === deviceId);
-      return device ? deviceLabel(device) || undefined : undefined;
+      if (device) return deviceLabel(device) || undefined;
+      return browsers.pairing.nameOf(deviceId);
     },
     crewAtDoor: async (ends) => {
       const groups = core.services.shellGroups;
@@ -81,6 +82,7 @@ export function openHomeConnection(
         }),
       })
     : null;
+  if (door) browsers.useDoor(door);
   // The door follows the Tailscale name and certificate, and the policy, as they change.
   const stopBrowsers = browsers.subscribe(() => void door?.reconcile());
   const stopPolicy = core.services.policy.subscribe(() => void door?.reconcile());

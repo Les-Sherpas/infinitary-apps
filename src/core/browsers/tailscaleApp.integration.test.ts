@@ -158,14 +158,19 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     return { command, asks, certAsks };
   }
 
-  function door(command: string, dir: string, network = true) {
-    return new HomeBrowserDoor({
+  function door(command: string, dir: string) {
+    const home = new HomeBrowserDoor({
       dir,
       tailscaleCommand: command,
-      allows: () => ({ here: true, network }),
+      allows: () => true,
       emit: () => {},
       port: 47_624,
     });
+    // The stand-in's Tailscale addresses are not this computer's, so no real door can listen
+    // there; a door holding every address it is asked about stands in, and the links read
+    // only what the Tailscale app said. browserDoor.test.ts owns a port another program holds.
+    home.useDoor({ reconcile: async () => {}, serves: () => true });
+    return home;
   }
 
   it("asks before the first certificate, then links at the computer's name", async () => {
@@ -177,7 +182,7 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     expect(home.tailscale()).toEqual({ state: "none" });
     expect(asks()).toEqual([]);
 
-    expect(home.invite().tailscale).toBeUndefined();
+    expect((await home.invite()).tailscale).toBeUndefined();
     await home.read();
     // The name would land in public certificate logs, so nothing is fetched before the press.
     expect(home.tailscale()).toEqual({ state: "ask", name: NAME });
@@ -186,27 +191,17 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     const view = await home.fetchTailscaleCertificate();
     expect(view.tailscale).toEqual({ state: "ready", name: NAME });
     expect(certAsks()).toEqual([`cert ${NAME}`]);
-    expect(home.invite().tailscale).toMatch(
+    expect((await home.invite()).tailscale).toMatch(
       new RegExp(`^https://${NAME.replaceAll(".", "\\.")}:47624/pair#[A-Za-z0-9_-]{43}$`),
     );
     expect(home.doorTailscale()?.addresses).toEqual(["100.101.102.103", "fd7a:115c:a1e0::1"]);
     home.close();
 
     const restarted = door(command, dir);
-    restarted.invite();
+    await restarted.invite();
     await restarted.read();
     expect(restarted.tailscale()).toEqual({ state: "ready", name: NAME });
     expect(certAsks()).toEqual([`cert ${NAME}`]);
     restarted.close();
-  });
-
-  it("serves nothing at Tailscale while the policy keeps windows off the network", async () => {
-    const { command } = tailscaleApp();
-    const home = door(command, scratchDir("browser-door-home-"), false);
-    home.invite();
-    await home.read();
-    expect(home.tailscale()).toEqual({ state: "off" });
-    expect(home.doorTailscale()).toBeNull();
-    home.close();
   });
 });

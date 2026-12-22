@@ -191,6 +191,7 @@ export type WorkDeviceVersion = {
 export type PairedBrowsers = {
   any(): boolean;
   holds(id: string): boolean;
+  remove(id: string): boolean;
   subscribe(listener: () => void): () => void;
 };
 

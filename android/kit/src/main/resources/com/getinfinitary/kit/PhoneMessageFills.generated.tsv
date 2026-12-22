@@ -1774,6 +1774,42 @@ devicesAppWhyPolicy
 devicesAppWhyUnpublished	version	
 devicesAwayRestarting		
 devicesAwayUpdating		
+devicesBrowserAdd		
+devicesBrowserCodeLabel		
+devicesBrowserConnected		
+devicesBrowserCopy		
+devicesBrowserExpired		
+devicesBrowserMakeFailed		
+devicesBrowserNameOn	browser,system	
+devicesBrowserNotAllowed		
+devicesBrowserOpen		
+devicesBrowserPageExpired		
+devicesBrowserPageNoKeys		
+devicesBrowserPageNotPaired		
+devicesBrowserPagePairing		
+devicesBrowserPageRemoved		
+devicesBrowserPageUnknown		
+devicesBrowserPageUsed		
+devicesBrowserPaired	date	
+devicesBrowserPanelHere		
+devicesBrowserPanelLabel		
+devicesBrowserPanelTailscale		
+devicesBrowserPortHeld		
+devicesBrowserRemove		
+devicesBrowserRemoveFailed		
+devicesBrowserRemoveLabel	browser	
+devicesBrowserTailscaleAsk	name	
+devicesBrowserTailscaleFailed	name	
+devicesBrowserTailscaleFetching	name	
+devicesBrowserTailscaleGet		
+devicesBrowserTailscaleNoCertificates		
+devicesBrowserTailscaleNone		
+devicesBrowserTailscaleOpenConsole		
+devicesBrowserTailscalePublic	name	
+devicesBrowserTryAgain		
+devicesBrowsersLabel		
+devicesBrowsersNone		
+devicesBrowsersSay		
 devicesCarriedOn	to	
 devicesCarryNotRemoved	from,why	
 devicesCarryRunsOn	from,to	

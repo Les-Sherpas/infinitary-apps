@@ -1,5 +1,5 @@
 import { createHash, createPublicKey, randomBytes, randomUUID } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import {
   type BrowserId,
@@ -82,8 +82,14 @@ export class BrowserPairing {
         this.browsers = savedFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).browsers;
       } catch (error) {
         // An unreadable list pairs nothing: every browser pairs again, and none
-        // is let in on a guess. The file is left for a person to look at.
+        // is let in on a guess. A copy stays beside it for a person to look at,
+        // since the next pairing or removal saves over the list itself.
         options.onProblem?.(`the browsers list could not be read: ${(error as Error).message}`);
+        try {
+          copyFileSync(path, `${path}.unreadable`);
+        } catch (copying) {
+          options.onProblem?.(`its copy could not be kept: ${(copying as Error).message}`);
+        }
       }
     }
   }

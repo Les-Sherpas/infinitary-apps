@@ -163,6 +163,7 @@ async function start(): Promise<void> {
     address: location.host,
     joinedAt: 0,
     contact,
+    ...(controlOff ? { controlOff: true as const } : {}),
     readOnly: welcome && welcome.access === "read" ? ("newer-there" as const) : null,
     // The first mate's computer leads its own updates and settings, as it does for a desktop view.
     homeUpdates: true as const,
@@ -181,6 +182,7 @@ async function start(): Promise<void> {
     onContact: (now, said) => {
       contact = now;
       if (said) {
+        controlOff = false;
         welcome = said;
         heardAt = Date.now();
         welcomes++;
@@ -189,8 +191,16 @@ async function start(): Promise<void> {
       }
       push("inf:devices:this-mac", thisMac());
     },
-    onEnding: () => {
-      void forgetKey().finally(() => say(m.devicesBrowserPageRemoved()));
+    onEnding: (ending) => {
+      void forgetKey().finally(() =>
+        say(ending === "removed" ? m.devicesBrowserPageRemoved() : m.devicesBrowserPageNotPaired()),
+      );
+    },
+    // The home still lists this browser and waits for a yes there, so the key stays and the
+    // window says Can control is off, as a computer's window does.
+    onControlOff: () => {
+      controlOff = true;
+      push("inf:devices:this-mac", thisMac());
     },
   });
   const context: StandInContext = {

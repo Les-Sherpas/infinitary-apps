@@ -14,6 +14,7 @@ import {
   BROWSER_DOOR_PORT,
   BROWSER_LINK_PATH,
   BROWSER_PAIR_PATH,
+  BROWSER_UPGRADE_QUERY,
   type BrowserId,
   type BrowserPageFacts,
   browserPairRequestSchema,
@@ -67,8 +68,8 @@ export type BrowserDoorOptions = {
     head: Buffer,
     browser: { id: BrowserId; origin: string },
   ) => void;
-  /** Whether the organization's policy allows a window here, and one over a network. */
-  allows: () => { here: boolean; network: boolean };
+  /** Whether the organization's policy allows other computers' windows, which a browser is, here or over Tailscale. */
+  allows: () => boolean;
   /** The Tailscale address and certificate to serve, while both are ready. */
   tailscale: () => { addresses: readonly string[]; certificate: DoorCertificate } | null;
   /** What the page says this home's build speaks, for the bridge's hello. */
@@ -118,6 +119,12 @@ export type BrowserDoor = {
   origins(): DoorOrigin[];
   /** Where it listens now, as `host:port`; empty while it is closed. */
   listening(): string[];
+  /**
+   * Whether a browser at `address` reaches this door and nothing else: it
+   * listens there, or, for ::1, this computer has no IPv6 loopback, so no
+   * other program can listen there either.
+   */
+  serves(address: string): boolean;
   /** Follows the pairing, the policy and Tailscale again: opens, moves or closes listeners. */
   reconcile(): Promise<void>;
   close(): Promise<void>;
@@ -176,7 +183,14 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
 
   /** A file of the window's build, never one outside its folder. */
   const fileIn = (folder: string, path: string): Buffer | null => {
-    const at = normalize(join(folder, decodeURIComponent(path)));
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(path);
+    } catch {
+      // A malformed escape such as `/%` names no file.
+      return null;
+    }
+    const at = normalize(join(folder, decoded));
     if (!at.startsWith(folder.endsWith(sep) ? folder : `${folder}${sep}`)) return null;
     try {
       if (!statSync(at).isFile()) return null;
@@ -225,8 +239,16 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
       // A change: only the door's own page asks it, so it always says where it runs.
       if (!originIsOwn(seen, own)) return send(response, 403, "");
       if (asked.method !== "POST") return send(response, 405, "");
-      if (path === BROWSER_CHALLENGE_PATH)
+      if (path === BROWSER_CHALLENGE_PATH) {
+        // A page that names a browser the home no longer holds hears so here,
+        // since a refused upgrade reads in a browser only as a dropped socket.
+        const named = new URL(asked.url ?? "/", own.origin).searchParams.get(
+          BROWSER_UPGRADE_QUERY.browser,
+        );
+        if (named !== null && !options.browsers.keyOf(named))
+          return json(response, 404, { refused: "not-paired" });
         return json(response, 200, { nonce: challenges.give(own.origin) });
+      }
       if (!String(asked.headers["content-type"] ?? "").startsWith("application/json"))
         return send(response, 415, "");
       void readJson(asked).then(
@@ -282,6 +304,8 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     options.accept(asked, socket, head, { id: admitted.browserId, origin: admitted.origin });
   };
 
+  /** Addresses this computer does not have, which the last follow could not listen at. */
+  const absent = new Set<string>();
   const bind = (address: string, certificate: DoorCertificate | null): Promise<Listening> =>
     new Promise((done, fail) => {
       const limits = { headersTimeout: 10_000, requestTimeout: 10_000 };
@@ -326,9 +350,8 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
   };
 
   const follow = async () => {
-    const allows = options.allows();
-    const open = !closed && allows.here && options.browsers.any();
-    const tailscale = open && allows.network ? options.tailscale() : null;
+    const open = !closed && options.allows() && options.browsers.any();
+    const tailscale = open ? options.tailscale() : null;
     const want = open
       ? [
           ...LOOPBACK.map((address) => ({ address, certificate: null })),
@@ -351,15 +374,26 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     listeners = keep;
     servedCert = cert;
     tailscaleName = tailscale?.certificate.name ?? null;
+    absent.clear();
     for (const wanted of want) {
       if (listeners.some((each) => each.address === wanted.address)) continue;
       try {
         listeners.push(await bind(wanted.address, wanted.certificate));
       } catch (error) {
         // Tried again at the next change; ::1 is absent where IPv6 is off.
-        if (wanted.address !== "::1")
-          onProblem(`could not listen at ${wanted.address}: ${(error as Error).message}`);
+        if ((error as NodeJS.ErrnoException).code === "EADDRNOTAVAIL") absent.add(wanted.address);
+        else onProblem(`could not listen at ${wanted.address}: ${(error as Error).message}`);
       }
+    }
+    // Loopback is held whole or not at all: a program holding one loopback address could
+    // serve a page at the door's own origin and pass it challenges from the other to sign.
+    const loopback = (each: Listening) => (LOOPBACK as readonly string[]).includes(each.address);
+    const whole = LOOPBACK.every(
+      (address) => absent.has(address) || listeners.some((each) => each.address === address),
+    );
+    if (open && !whole) {
+      await closeAll(listeners.filter(loopback));
+      listeners = listeners.filter((each) => !loopback(each));
     }
   };
 
@@ -376,6 +410,8 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     origins,
     listening: () =>
       listeners.map(({ address }) => `${address.includes(":") ? `[${address}]` : address}:${port}`),
+    serves: (address) =>
+      absent.has(address) || listeners.some((each) => each.address === address),
     reconcile,
     close: async () => {
       closed = true;

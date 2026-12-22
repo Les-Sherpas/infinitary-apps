@@ -12,7 +12,12 @@ A browser keeps its key for one origin, so the port never moves.
 - **At the computer's Tailscale name**: https with TLS 1.3 on the Tailscale app's own addresses, with the certificate that app gives for the computer's name (`Self.DNSName`, offered in `CertDomains`).
 
 It never listens on a wildcard, a public or another private address.
-An administrator's policy that allows no window over a network (`computer-windows`, `docs/managed-policy.md`) keeps the Tailscale listener closed, and one that allows no window at all keeps both closed.
+A paired browser counts as another computer's window, so an administrator's policy that allows no `computer-windows` (`docs/managed-policy.md`) keeps both listeners closed.
+
+A link is handed out only at an origin the door holds the port at once it follows the open link (`HomeBrowserDoor.invite`, `BrowserDoor.serves`): on this computer, 127.0.0.1 and ::1 both, or ::1 missing because the computer has no IPv6 loopback.
+While another program, such as another account on this computer, holds the port there, + A browser says so and offers no link on this computer, since that program's page would read the code.
+The door holds loopback whole or not at all: while another program holds 127.0.0.1 or ::1 at the port, it listens at neither, so that program cannot pass a page of its own challenges from the door to sign with a paired browser's key.
+The limit that remains: while Infinitary is closed, or while that program holds the port, a page it serves at `http://localhost:47624` is the door's own origin to the browser, and can use the key kept there, though it reaches no first mate with it.
 
 ### The Tailscale app's certificate
 
@@ -41,6 +46,9 @@ The page the link opens makes a P-256 key with WebCrypto, non-extractable, keeps
 
 Settings -> Devices lists each browser, whether a tab of it is open now, and Remove.
 Remove takes its key off the list before anything hears of it, and the connection closes its tabs in the same call with `unpaired`; the page then forgets its key and says so.
+A tab closed before Remove still holds the key: when it opens again, its challenge names its browser, the door answers `not-paired`, and the page forgets the key and says it is not paired, rather than dialing again.
+Leave in the browser's own Settings takes it off the list the same way.
+The list is one Tab stop (`docs/keyboard.md`).
 
 ## Who gets in
 
@@ -68,7 +76,8 @@ Its page (`browserPage`, `src/core/connection/browserPage.ts`) carries the windo
 Every answer says `nosniff`, `no-referrer`, and same-origin for its resources and its opener.
 
 The bridge (`src/web/bridge.ts`) runs before the window's scripts and gives them what the preload gives the desktop window: `createApi` (`src/preload/api.ts`) over the connection (`DoorLink`, `src/web/doorLink.ts`), with the hello a desktop view sends, its pushes and its `live` frames.
-A dropped connection dials again with a fresh challenge; a closed one (unpaired, or control turned off) ends the page.
+A dropped connection dials again with a fresh challenge; an `unpaired` close ends the page.
+A `controlOff` close, while an administrator's policy asks for a yes on this computer, keeps the key: the window says control is off as a computer's window does, and dials again at the slowest wait, and the yes there names the browser by its name in the list.
 
 ## What stays with the app
 

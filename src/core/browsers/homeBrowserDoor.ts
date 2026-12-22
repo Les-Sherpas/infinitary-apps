@@ -20,13 +20,16 @@ import {
 /** How often the Tailscale app is asked again whether this computer has a certificate name. */
 const TAILSCALE_READ_MS = 60_000;
 
+/** What `invite` reads of the browser door: that it followed the open link, and where it holds the port. */
+export type ServingDoor = { reconcile(): Promise<void>; serves(address: string): boolean };
+
 export type HomeBrowserDoorOptions = {
   /** `userData/browsers`: the list, and the Tailscale certificate the door serves. */
   dir: string;
   /** The Tailscale app's command on this computer, or null where none is installed. */
   tailscaleCommand: string | null;
-  /** Whether the organization's policy allows a window here, and one over a network. */
-  allows: () => { here: boolean; network: boolean };
+  /** Whether the organization's policy allows other computers' windows, which a browser is, here or over Tailscale. */
+  allows: () => boolean;
   emit: (view: BrowsersView) => void;
   port?: number;
   now?: () => number;
@@ -52,6 +55,7 @@ export class HomeBrowserDoor {
   private readonly connected = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
   private timer: ReturnType<typeof setInterval> | undefined;
+  private door: ServingDoor | null = null;
   /** The port the door listens on and every link names. */
   readonly port: number;
   private readonly now: () => number;
@@ -73,8 +77,8 @@ export class HomeBrowserDoor {
     this.timer.unref?.();
   }
 
-  /** Whether the organization's policy allows a browser here, and one over a network. */
-  allows(): { here: boolean; network: boolean } {
+  /** Whether the organization's policy allows a browser, here or over Tailscale. */
+  allows(): boolean {
     return this.options.allows();
   }
 
@@ -87,13 +91,12 @@ export class HomeBrowserDoor {
         connected: (this.connected.get(browser.id) ?? 0) > 0,
       })),
       tailscale: this.tailscale(),
-      allowed: this.options.allows().here,
+      allowed: this.options.allows(),
     };
   }
 
   /** What Settings says of the computer's Tailscale name. */
   tailscale(): BrowserTailscale {
-    if (!this.options.allows().network) return { state: "off" };
     const reading = this.reading;
     if (reading.state !== "ready") return reading;
     if (this.fetching) return { state: "fetching", name: reading.name };
@@ -109,14 +112,29 @@ export class HomeBrowserDoor {
     return { addresses: reading.addresses, certificate: this.certificate };
   }
 
-  invite(): BrowserInvite {
+  /** The door that serves this pairing, which the home starts once the window's build is found. */
+  useDoor(door: ServingDoor): void {
+    this.door = door;
+  }
+
+  /**
+   * A one-use link at each origin the door holds once it has followed the
+   * open link. A link is never handed out at a port another program holds,
+   * such as another account on this computer, which would read its code.
+   */
+  async invite(): Promise<BrowserInvite> {
     const { handle, code, expiresAt } = this.pairing.invite();
+    await this.door?.reconcile();
+    const serves = (address: string) => this.door?.serves(address) ?? false;
+    const here = serves("127.0.0.1") && serves("::1");
     const served = this.doorTailscale();
+    const tailscale = served !== null && served.addresses.every(serves);
+    if (!here && !tailscale) this.pairing.stop(handle);
     return {
       handle,
       expiresAt,
-      here: browserLink(loopbackOrigin(this.port), code),
-      ...(served
+      ...(here ? { here: browserLink(loopbackOrigin(this.port), code) } : {}),
+      ...(served && tailscale
         ? { tailscale: browserLink(tailscaleOrigin(served.certificate.name, this.port), code) }
         : {}),
     };

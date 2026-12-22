@@ -1,12 +1,13 @@
 import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { request } from "node:http";
+import { createServer, request } from "node:http";
 import { join } from "node:path";
-import { BROWSER_CHALLENGE_PATH, BROWSER_PAIR_PATH } from "@shared/browsers";
+import { BROWSER_CHALLENGE_PATH, BROWSER_PAIR_PATH, BROWSER_UPGRADE_QUERY } from "@shared/browsers";
 import { afterEach, describe, expect, it } from "vitest";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BrowserPairing } from "../browsers/browserPairing";
+import { HomeBrowserDoor } from "../browsers/homeBrowserDoor";
 import { type BrowserDoor, startBrowserDoor } from "./browserDoor";
 
 /**
@@ -67,7 +68,7 @@ afterEach(async () => {
   pairing = undefined;
 });
 
-async function opened() {
+async function opened(allows: () => boolean = () => true) {
   const port = await claimedPort();
   const root = scratchDir("browser-door-");
   const renderer = join(root, "renderer");
@@ -86,7 +87,7 @@ async function opened() {
     browsers: pairing,
     files: () => ({ renderer, web: join(root, "web") }),
     accept: (_request, socket) => socket.destroy(),
-    allows: () => ({ here: true, network: true }),
+    allows,
     tailscale: () => null,
     facts: () => ({ protocolVersion: "1.0.0", appVersion: "0.8.20" }),
     port,
@@ -108,6 +109,19 @@ describe("the browser door", () => {
     pairing.stop(link.handle);
     await door.reconcile();
     expect(door.listening()).toEqual([]);
+  });
+
+  // A paired browser is another computer's window under the organization's
+  // computer-windows policy, on this computer or over Tailscale alike.
+  it("listens nowhere while the policy allows no other computer's window", async () => {
+    let allowed = false;
+    const { port, door, pairing } = await opened(() => allowed);
+    pairing.invite();
+    await door.reconcile();
+    expect(door.listening()).toEqual([]);
+    allowed = true;
+    await door.reconcile();
+    expect(door.listening()).toContain(`127.0.0.1:${port}`);
   });
 
   it("pairs one browser per link, from its own origin only", async () => {
@@ -188,6 +202,20 @@ describe("the browser door", () => {
     expect(JSON.parse(mine.body).nonce).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });
 
+  // A browser removed while its tab was closed hears it is not paired, rather than retrying forever.
+  it("tells a page that names a browser it does not hold that it is not paired", async () => {
+    const { port, pairing } = await opened();
+    pairing.invite();
+    await door?.reconcile();
+    const gone = await ask(
+      port,
+      `${BROWSER_CHALLENGE_PATH}?${BROWSER_UPGRADE_QUERY.browser}=removed-browser`,
+      { method: "POST", headers: own(port) },
+    );
+    expect(gone.status).toBe(404);
+    expect(JSON.parse(gone.body)).toEqual({ refused: "not-paired" });
+  });
+
   it("serves the page no other page may frame, and only the build's own files", async () => {
     const { port, pairing } = await opened();
     pairing.invite();
@@ -204,5 +232,49 @@ describe("the browser door", () => {
     expect((await ask(port, "/../outside.txt")).status).toBe(404);
     expect((await ask(port, "/%2e%2e/outside.txt")).status).toBe(404);
     expect((await ask(port, "/web/../../outside.txt")).status).toBe(404);
+    expect((await ask(port, "/%")).status).toBe(404);
+  });
+
+  // The careful review of the browser door: another program, such as another account on this
+  // computer, holding the door's port would read a link's code from the page it serves.
+  it("hands out no link on this computer while another program holds the port", async () => {
+    const port = await claimedPort();
+    const squatter = createServer((_asked, answer) => answer.end("someone else"));
+    await new Promise<void>((done) => squatter.listen(port, "127.0.0.1", done));
+    const root = scratchDir("browser-door-held-");
+    const home = new HomeBrowserDoor({
+      dir: join(root, "browsers"),
+      tailscaleCommand: null,
+      allows: () => true,
+      emit: () => {},
+      port,
+      onProblem: () => {},
+    });
+    const held = startBrowserDoor({
+      browsers: home.pairing,
+      files: () => ({ renderer: join(root, "renderer"), web: join(root, "web") }),
+      accept: (_request, socket) => socket.destroy(),
+      allows: () => true,
+      tailscale: () => null,
+      facts: () => ({ protocolVersion: "1.0.0", appVersion: "0.8.20" }),
+      port,
+      onProblem: () => {},
+    });
+    home.useDoor(held);
+    try {
+      const refused = await home.invite();
+      expect(refused.here).toBeUndefined();
+      expect(home.pairing.linkOpen()).toBe(false);
+      // Nor does it listen at ::1 alone, where that program could pass it challenges to sign.
+      expect(held.listening()).toEqual([]);
+
+      await new Promise<void>((done) => squatter.close(() => done()));
+      const made = await home.invite();
+      expect(made.here).toMatch(new RegExp(`^http://localhost:${port}/pair#`));
+    } finally {
+      await held.close();
+      home.close();
+      squatter.close();
+    }
   });
 });
