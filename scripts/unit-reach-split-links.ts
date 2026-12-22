@@ -144,6 +144,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/stepWayBack.test.ts",
       "src/core/orchestrator/tagWaits.test.ts",
       "src/core/orchestrator/taskClose.placement.test.ts",
+      "src/core/orchestrator/taskHolds.bounded.test.ts",
       "src/core/orchestrator/taskMoves.test.ts",
       "src/core/orchestrator/taskOwnBranch.test.ts",
       "src/core/orchestrator/taskPlacement.test.ts",
