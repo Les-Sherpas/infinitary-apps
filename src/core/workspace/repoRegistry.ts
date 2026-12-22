@@ -19,7 +19,7 @@ import {
   contributionRouteSchema,
 } from "@shared/contributions";
 import { decisionCardsOf } from "@shared/decisionCards";
-import { type ForgeKind, forgeOf, type KnownForgeHost } from "@shared/forge";
+import { forgeOf, type KnownForgeHost } from "@shared/forge";
 import { changeRequestHost } from "@shared/forgeKinds";
 import * as m from "@shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER, placementRequirementsSchema } from "@shared/placement";
@@ -81,6 +81,7 @@ import {
   fileSettingsRefusal,
   withFileSettings,
 } from "./repoFileSettings";
+import { forgetProjectServers, type HostRow, hostOf, hostRows, projectServers } from "./repoHosts";
 import { applyRepositoryMove, planRepositoryMove, type RepositoryMove } from "./repositoryMove";
 
 /** A fleet-root link to a project folder: a junction on Windows (`folderLinkType`). */
@@ -136,15 +137,11 @@ export type RepoRegistryOptions = {
 
 export type { RepoSetupResult, RepoSetupSpec } from "@shared/repos";
 
-type Row = {
-  id: string;
+type Row = HostRow & {
   name: string;
   path: string;
   setup_kind: RepoSetupKind;
   kind: RepoKind;
-  origin: string | null;
-  forge_kind: ForgeKind | null;
-  forge_host: string | null;
   delivery: RepoDelivery;
   autonomy: number;
   rigor: Rigor | null;
@@ -173,20 +170,6 @@ const ROW_COLUMNS =
 
 /** A project's id, name and folder (`RepoRegistry.nameAndPath`). */
 type RepoNaming = Pick<RepoView, "id" | "name" | "path">;
-
-type HostRow = Pick<Row, "id" | "origin" | "forge_kind" | "forge_host">;
-
-// All registries and saveNewRepo share a connection. Its writers drop the copy;
-// data_version covers commits through another connection.
-const keptServers = new WeakMap<AppDatabase, { version: number; servers: KnownForgeHost[] }>();
-
-function hostOf(row: Pick<Row, "origin" | "forge_kind" | "forge_host">): RepoHost {
-  // Where the project lives is stamped at insert or approved address change; a row
-  // written without it reads its origin the same way the stamp would.
-  return repoHostFrom(
-    row.forge_kind ? { kind: row.forge_kind, host: row.forge_host } : forgeOf(row.origin),
-  );
-}
 
 function fromRow(
   row: Row,
@@ -353,7 +336,7 @@ export function saveNewRepo(
       projectId,
     );
   })();
-  keptServers.delete(db);
+  forgetProjectServers(db);
   return repo;
 }
 
@@ -509,39 +492,13 @@ export class RepoRegistry {
     return prepared(this.db, all).all() as RepoNaming[];
   }
 
-  private hostRows(): HostRow[] {
-    // i18n-exempt: a database statement, read by no person
-    const all = "SELECT id, origin, forge_kind, forge_host FROM repos ORDER BY added_at";
-    return prepared(this.db, all).all() as HostRow[];
-  }
-
   /** Each project's host in list order, without building project views. */
   hosts(): { id: string; host: RepoHost }[] {
-    return this.hostRows().map((row) => ({ id: row.id, host: hostOf(row) }));
+    return hostRows(this.db).map((row) => ({ id: row.id, host: hostOf(row) }));
   }
 
-  /** Git starts need only distinct candidates. The first supported kind for a name wins. */
   projectServers(): readonly KnownForgeHost[] {
-    // Never publish or reuse a snapshot inside a transaction that could roll back.
-    // i18n-exempt: a database statement, read by no person
-    const version = this.db.inTransaction
-      ? undefined
-      : (prepared(this.db, "PRAGMA data_version").pluck().get() as number);
-    const kept = keptServers.get(this.db);
-    if (kept && kept.version === version) return kept.servers;
-
-    const rows = this.hostRows();
-    const distinct = new Map<string, KnownForgeHost>();
-    for (const row of rows) {
-      const host = hostOf(row);
-      if (host?.name && host.kind !== "git")
-        distinct.set(`${host.kind}:${host.name}`, { host: host.name, kind: host.kind });
-    }
-    const servers = [...distinct.values()];
-    // Unstamped origins can resolve through a changing SSH alias without a row change.
-    if (version !== undefined && rows.every((row) => row.forge_kind))
-      keptServers.set(this.db, { version, servers });
-    return servers;
+    return projectServers(this.db);
   }
 
   list(): RepoView[] {
@@ -579,7 +536,7 @@ export class RepoRegistry {
       const where = forgeOf(row.origin, known);
       if (where.kind === "git" || where.kind === "none" || !where.host) continue;
       moved += stamp.run(where.kind, where.host, row.id).changes;
-      keptServers.delete(this.db);
+      forgetProjectServers(this.db);
       this.projection?.delete(row.id);
     }
     return moved;
@@ -977,7 +934,7 @@ export class RepoRegistry {
               : changes.scope,
             id,
           );
-        keptServers.delete(this.db);
+        forgetProjectServers(this.db);
         if (
           changes.origin !== undefined &&
           origin !== repo.origin &&
@@ -1340,7 +1297,7 @@ export class RepoRegistry {
     const drop = this.db.transaction(() => {
       const project = this.projects.forRepo(id);
       this.db.prepare("DELETE FROM repos WHERE id = ?").run(id);
-      keptServers.delete(this.db);
+      forgetProjectServers(this.db);
       this.projection?.delete(id);
       if (!project) return;
       // The project archives once its last repository leaves, never deletes:
