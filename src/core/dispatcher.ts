@@ -116,7 +116,6 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
 /** A call's voice moving through its window's cards (`call-voice-moves.md`). */
 const CALL_VOICE_MOVES = contractChange("call-voice-moves");
-const CALL_VOICE_VIEW = contractChange("call-voice-view");
 /** A call's voice pressing a button held for the click, lit in its window (`call-voice-held-presses.md`). */
 const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 
@@ -1624,7 +1623,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         hear,
         onGone: (listener) => viewer.onGone(listener),
         moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
-        viewSwitch: listsChange(viewer.changes, CALL_VOICE_VIEW),
+        viewSwitch: listsChange(viewer.changes, contractChange("call-voice-view")),
         held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
         phone: viewer.phone === true,
       });
