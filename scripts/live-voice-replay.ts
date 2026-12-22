@@ -6,23 +6,33 @@
  * mate's turn, the window's card stack and the home's side of the cards are
  * stood in for.
  *
- * It spends money at the provider, so it runs by hand with a key in the
- * environment and never in CI:
+ * It spends money at the provider, so it runs by hand and never in CI: with
+ * a key in the environment, or on a sign-in of the app's own the command line
+ * names (`./live-voice/signIns.ts`):
  *   OPENROUTER_API_KEY=… node scripts/live-voice-replay.ts --voice grok-openrouter --out <folder>
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
  *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live --out <folder>
+ *   node scripts/live-voice-replay.ts --voice grok --grok-account <id> --out <folder>
+ *   node scripts/live-voice-replay.ts --voice nova-2.5-sonic,nova-2-sonic --bedrock-account <id> --out <folder>
  *
+ * `--accounts` lists the Grok subscription sign-ins and Amazon Bedrock
+ * accounts the app keeps, by id and label, and reads none of their sign-ins.
+ * `--user-data <folder>` names the app's data folder, the installed app's by
+ * default.
  * `--test-call` holds the pick's test call alone. `--only 7` holds Call 7
  * alone, and `--only 1,7` Calls 1 and 7. `--muted` mutes the caller between
  * requests, as Mute does. `--speech <folder>` keeps the spoken requests
- * between runs. `--url <ws://…>` sends every voice to a stand-in instead. The
+ * between runs. `--url <address>` sends every voice to a stand-in instead,
+ * with no key or sign-in: a WebSocket stand-in's `ws://…`, or for Nova a
+ * Nova stand-in's `http://…` (`NovaVoiceStandIn`). The
  * folder gets one score, one transcript and one protocol log for each voice,
  * none of which holds a key, and the run exits with a failure when a voice
  * does not pass.
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Calls } from "../src/core/call/calls.ts";
@@ -30,12 +40,14 @@ import type { LiveVoiceKeys, liveVoiceKeys } from "../src/core/call/liveVoiceKey
 import type { LiveVoiceModels, LiveVoiceModelsOptions } from "../src/core/call/liveVoiceModels.ts";
 import type { VoiceCardHost } from "../src/core/call/voiceCardActs.ts";
 import type { Socket, VoicePressArgs } from "../src/core/call/voiceSession.ts";
+import type { BedrockVoicePlace, ConnectNova, NovaEvent } from "../src/core/pi/bedrockVoice.ts";
 import type { OpenAiVoice } from "../src/core/pi/openAiVoiceSocket.ts";
 import type { SecretBroker } from "../src/core/secrets/brokers.ts";
 import type { CardDraft } from "../src/shared/cardDrafts.ts";
 import type { Card, cardSchema as CardSchema } from "../src/shared/cards.ts";
 import type { FmEvent } from "../src/shared/events.ts";
 import type { CallMoved, LiveVoicePick, LiveVoiceSettings } from "../src/shared/liveVoice.ts";
+import type * as SignIns from "./live-voice/signIns.ts";
 import type { VOICE_MOVE_REFUSALS as MoveRefusals } from "../src/shared/voiceMoves.ts";
 import { Microphone, Speaker, speech } from "./live-voice/audio.ts";
 import {
@@ -53,7 +65,10 @@ const OPENROUTER_URL = "wss://openrouter.ai/api/alpha/realtime";
 
 type Voice = {
   pick: LiveVoicePick;
-  key: "OPENROUTER_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY";
+  /** The key from the environment it opens on, unless it opens on a named sign-in. */
+  key?: "OPENROUTER_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY";
+  /** The kind of the app's own sign-in it opens on, named by `--grok-account` or `--bedrock-account`. */
+  signIn?: SignIns.SignInKind;
   /** Opens an OpenAI voice through OpenRouter, under OpenRouter's name for it. */
   relay?: string;
   /** What OpenRouter wants worded otherwise in the messages the app's adapter sends. */
@@ -68,6 +83,20 @@ type Voice = {
 };
 
 const VOICES: Record<string, Voice> = {
+  grok: {
+    pick: { source: "xai", model: "grok-voice-latest" },
+    signIn: "grok",
+  },
+  "nova-2.5-sonic": {
+    pick: { source: "bedrock", model: "amazon.nova-2-5-sonic" },
+    signIn: "bedrock",
+    turnless: true,
+  },
+  "nova-2-sonic": {
+    pick: { source: "bedrock", model: "amazon.nova-2-sonic-v1:0" },
+    signIn: "bedrock",
+    turnless: true,
+  },
   "grok-openrouter": {
     pick: { source: "openrouter", model: "x-ai/grok-voice" },
     key: "OPENROUTER_API_KEY",
@@ -118,17 +147,21 @@ const { values: args } = parseArgs({
     url: { type: "string" },
     "test-call": { type: "boolean" },
     muted: { type: "boolean" },
+    "grok-account": { type: "string" },
+    "bedrock-account": { type: "string" },
+    "user-data": { type: "string" },
+    accounts: { type: "boolean" },
   },
 });
 const names = (args.voice ?? "").split(",").filter(Boolean);
 const unknown = names.find((name) => !VOICES[name]);
-if (!args.out || names.length === 0 || unknown) {
+if (!args.accounts && (!args.out || names.length === 0 || unknown)) {
   console.error(
     `${unknown ? `No voice ${unknown}. ` : ""}Name --out <folder> and --voice from: ${Object.keys(VOICES).join(", ")}`,
   );
   process.exit(2);
 }
-const out = args.out;
+const out = args.out ?? "";
 const speechFolder = args.speech ?? join(out, "speech");
 const only = args.only?.split(",").map((number) => `Call ${number.trim()}`);
 const calls = CALLS.slice(0, args.calls ? Number(args.calls) : undefined).filter(
@@ -144,13 +177,28 @@ const keys = {
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.GEMINI_API_KEY;
+/** Every key and sign-in token the run holds, so none is written out. */
+const secrets = new Set(Object.values(keys).filter((key): key is string => Boolean(key)));
 const withoutKeys = (text: string) =>
-  Object.values(keys).reduce<string>(
-    (clean, key) => (key ? clean.replaceAll(key, "<key>") : clean),
-    text,
-  );
+  [...secrets].reduce<string>((clean, key) => clean.replaceAll(key, "<key>"), text);
 
 const runner = await openModuleRunner();
+const signIns = await runner.import<typeof SignIns>("/scripts/live-voice/signIns.ts");
+const { defaultUserDataDir } = await runner.import<
+  typeof import("./dispatch-corpus/userData.ts")
+>("/scripts/dispatch-corpus/userData.ts");
+const userData = args["user-data"] ?? defaultUserDataDir();
+if (args.accounts) {
+  try {
+    for (const choice of signIns.signInChoices(signIns.accountStore(userData)))
+      console.log(
+        `${signIns.SIGN_IN_FLAGS[choice.kind]} ${choice.id}  ${choice.label}${choice.enabled ? "" : " (off)"}`,
+      );
+  } finally {
+    await runner.close();
+  }
+  process.exit(0);
+}
 const { LiveVoiceModels: Models } = await runner.import<{
   LiveVoiceModels: typeof LiveVoiceModels;
 }>("/src/core/call/liveVoiceModels.ts");
@@ -163,6 +211,10 @@ const { openSocket } = await runner.import<typeof import("../src/core/call/voice
 const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
+
+const { connectNova } = await runner.import<typeof import("../src/core/pi/bedrockVoice.ts")>(
+  "/src/core/pi/bedrockVoice.ts",
+);
 
 const { liveVoiceKeys: keysWith, GEMINI_API_URL } = await runner.import<{
   liveVoiceKeys: typeof liveVoiceKeys;
@@ -199,7 +251,7 @@ class ProtocolLog {
     const type = /"type":\s*"([^"]+)"/.exec(text)?.[1] ?? "";
     if (way === "sent" && /audio\.append|audio_buffer\.append/.test(type)) return;
     const short = text.replace(
-      /"(audio|delta)":\s*"([A-Za-z0-9+/=]{120,})"/g,
+      /"(audio|delta|content)":\s*"([A-Za-z0-9+/=]{120,})"/g,
       (_all, field: string, audio: string) => `"${field}":"<audio, peak ${peak(audio)}>"`,
     );
     this.lines.push(
@@ -234,6 +286,26 @@ class ProtocolLog {
     socket.on("error", (error: Error) => this.note("end", `failed ${error.message}`));
     return socket;
   }
+
+  /** Nova's stream, whose events carry no `type`: the speech sent is left out, as for the sockets. */
+  watchNova(connect: ConnectNova): ConnectNova {
+    const log = this;
+    return async (sent) => {
+      async function* noted(events: AsyncIterable<NovaEvent>, way: "sent" | "got") {
+        for await (const event of events) {
+          if (!(way === "sent" && "audioInput" in event)) log.note(way, JSON.stringify(event));
+          yield event;
+        }
+      }
+      try {
+        const answer = await connect(noted(sent, "sent"));
+        return noted(answer, "got");
+      } catch (error) {
+        log.note("end", `refused ${error instanceof Error ? error.message : String(error)}`);
+        throw error;
+      }
+    };
+  }
 }
 
 /**
@@ -265,9 +337,64 @@ function geminiKeys(key: string): LiveVoiceKeys {
   });
 }
 
+/**
+ * A Nova stand-in signs nothing it checks, but AWS's client still signs with
+ * a profile: a disposable one, so no AWS sign-in of this computer's is read.
+ */
+function standInProfile(): BedrockVoicePlace {
+  const folder = mkdtempSync(join(tmpdir(), "live-voice-replay-aws-"));
+  writeFileSync(
+    join(folder, "credentials"),
+    "[stand-in]\naws_access_key_id=STANDIN\naws_secret_access_key=stand-in\n",
+    { mode: 0o600 },
+  );
+  process.env.AWS_SHARED_CREDENTIALS_FILE = join(folder, "credentials");
+  process.env.AWS_CONFIG_FILE = join(folder, "config");
+  return { region: "us-east-1", profile: "stand-in" };
+}
+
+/** The Grok and Bedrock reach: the named sign-ins of the app's own, or a stand-in's. */
+function signInsFor(voice: Voice, log: ProtocolLog): ReturnType<typeof signIns.signInReach> {
+  const connect = (place: BedrockVoicePlace, model: string) =>
+    log.watchNova(connectNova(place, model, args.url));
+  if (args.url) {
+    const account = { id: "stand-in", enabled: true, kind: "subscription_oauth" };
+    const place = voice.signIn === "bedrock" ? standInProfile() : undefined;
+    return {
+      grokAccounts: () => (voice.signIn === "grok" ? [account] : []),
+      bindGrok: async () => ({
+        isUsingOAuth: () => true,
+        getAuth: async () => ({ auth: { apiKey: "stand-in" } }),
+      }),
+      bedrock: {
+        accounts: () => (place ? [account] : []),
+        place: async () => place,
+        connect,
+      },
+    };
+  }
+  const kind = voice.signIn;
+  // A voice on a key opens no account store at all.
+  if (!kind)
+    return {
+      grokAccounts: () => [],
+      bindGrok: () => Promise.reject(new Error("no sign-in here")),
+      bedrock: { accounts: () => [], place: async () => undefined, connect },
+    };
+  const named = kind === "grok" ? args["grok-account"] : args["bedrock-account"];
+  if (!named) throw new Error(`Name the sign-in with ${signIns.SIGN_IN_FLAGS[kind]} <id>; --accounts lists them`);
+  return signIns.signInReach(
+    signIns.accountStore(userData),
+    { [kind]: named },
+    connect,
+    (token) => secrets.add(token),
+  );
+}
+
 function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceModels {
-  const key = keys[voice.key] ?? (args.url ? "stand-in" : undefined);
-  if (!key) throw new Error(`Set ${voice.key} first`);
+  const found = voice.key ? (keys[voice.key] ?? (args.url ? "stand-in" : undefined)) : "";
+  if (found === undefined) throw new Error(`Set ${voice.key} first`);
+  const key = found;
   let settings: LiveVoiceSettings = { version: 1, pick: null, approvals: {} };
   let refusals: string[] = [];
   const account = { id: "replay", enabled: true, kind: "api_key" };
@@ -288,13 +415,8 @@ function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceM
         : voice.key === "GEMINI_API_KEY"
           ? ({ token: async () => ({ ok: true, value: "stand-in" }) } as LiveVoiceKeys)
           : ({ available: () => false } as LiveVoiceKeys),
-    grokAccounts: () => [],
-    bindGrok: () => Promise.reject(new Error("no sign-in here")),
-    bedrock: {
-      accounts: () => [],
-      place: async () => undefined,
-      connect: () => () => Promise.reject(new Error("no account here")),
-    },
+    ...signInsFor(voice, log),
+    ...(args.url ? { grokUrl: args.url } : {}),
     openAi: {
       accounts: () => (voice.pick.source === "openai" ? [account.id] : []),
       socket: async (_accountId: string, opened: OpenAiVoice) =>
