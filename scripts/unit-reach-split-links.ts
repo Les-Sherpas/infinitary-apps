@@ -279,6 +279,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/dispatcher/resetHandlers.test.ts",
       "src/core/dispatcher/signInActions.test.ts",
       "src/core/forge/homeForges.test.ts",
+      "src/core/forge/projectAccountChoice.test.ts",
       "src/core/homeMove/homeMove.test.ts",
       "src/core/homeMove/signInAgain.test.ts",
       "src/core/orchestrator/cardActions.merge.test.ts",
