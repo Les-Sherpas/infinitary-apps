@@ -90,6 +90,9 @@ const isolatedUnit = [
   "src/main/view/viewRecordHeld.test.ts",
   // Writes half a step-log line and fails, as on a full disk, by mocking node:fs.
   "src/core/homeMove/handOverJournal.test.ts",
+  // Holds a memory reading's append by mocking node:fs/promises, which a
+  // shared worker may already hold through the freeze recorder's importers.
+  "src/core/freeze/memoryRecorder.stop.test.ts",
   // Builds every catalog line's request from any value by mocking ../pi/appTools,
   // which a shared worker may already hold, or would leak to panelChange.test.ts.
   "src/core/personal/panelChange.place.test.ts",
