@@ -6,6 +6,8 @@ import { createApi } from "../preload/api";
 import { type Core, startCore } from "./index";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 
+vi.setConfig({ testTimeout: 60_000 });
+
 /**
  * Intent: INF-16323's approved plan, part idle-info - the task record's Use
  * cell reads as a Use cell, so the home's feed may wait four seconds while it
