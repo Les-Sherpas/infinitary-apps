@@ -99501,6 +99501,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.`;
   }
+  function mergeLocalConflict(input2) {
+    const branch = input2.branch;
+    const files = input2.files;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الدمج: تعارض مع عمل أحدث في ${branch} في الملفات التالية: ${files}. يعمل فرد الطاقم على تحديث التغيير.`;
+      case "de":
+        return `Zusammenführen nicht möglich: Konflikt mit neuerer Arbeit in ${branch} (${files}). Das Crewmitglied bringt die Änderung auf den neuesten Stand.`;
+      case "es":
+        return `No se puede fusionar: hay un conflicto con trabajo más reciente en ${branch} (${files}). El tripulante está poniendo el cambio al día.`;
+      case "fr":
+        return `Fusion impossible : conflit avec un travail plus récent dans ${branch} (${files}). L’équipier met la modification à jour.`;
+      case "ja":
+        return `マージできません。${branch} の新しい作業と競合しています（${files}）。担当の乗組員が変更を最新の状態に更新しています。`;
+      case "ko":
+        return `병합할 수 없어요. ${branch}의 최신 작업과 충돌해요(${files}). 선원이 변경 사항을 최신 상태로 맞추고 있어요.`;
+      case "pl":
+        return `Nie można scalić: konflikt z nowszą pracą w ${branch} (${files}). Członek załogi aktualizuje zmianę.`;
+      case "pt-BR":
+        return `Não é possível mesclar: há um conflito com trabalho mais recente em ${branch} (${files}). O tripulante está atualizando a alteração.`;
+      case "ru":
+        return `Не удалось слить: конфликт с более новой работой в ${branch} (${files}). Член экипажа обновляет изменение.`;
+      case "vi":
+        return `Không thể gộp: xung đột với công việc mới hơn trong ${branch} (${files}). Thủy thủ đang cập nhật thay đổi.`;
+      case "zh-Hans":
+        return `无法合并：与 ${branch} 中较新的工作有冲突（${files}）。船员正在更新这项更改。`;
+      case "zh-Hant":
+        return `無法合併：與 ${branch} 中較新的工作有衝突（${files}）。船員正在更新這項變更。`;
+      case "en-XA":
+        return `[Çáññöţ ɱéŕĝé: çöñƒļîçţ ŵîţĥ ñéŵéŕ ŵöŕķ îñ ${branch} (${files}). Ţĥé çŕéŵɱáţé îš ƀŕîñĝîñĝ ţĥé çĥáñĝé ûþ ţö ðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot merge: conflict with newer work in ‬${branch}‮ (‬${files}‮). The crewmate is bringing the change up to date.‬`;
+    }
+    return `Cannot merge: conflict with newer work in ${branch} (${files}). The crewmate is bringing the change up to date.`;
+  }
   function mergeReadingAllLow() {
     switch (currentLanguage()) {
       case "ar":
@@ -273202,6 +273237,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeHeldOther,
     mergeHeldPushed,
     mergeHeldUnpushed,
+    mergeLocalConflict,
     mergeReadingAllLow,
     mergeReadingAskAnyHigh,
     mergeReadingAskHigh,
@@ -280503,6 +280539,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeHeldOther": [],
     "mergeHeldPushed": [],
     "mergeHeldUnpushed": [],
+    "mergeLocalConflict": ["branch", "files"],
     "mergeReadingAllLow": [],
     "mergeReadingAskAnyHigh": [],
     "mergeReadingAskHigh": ["dimension"],

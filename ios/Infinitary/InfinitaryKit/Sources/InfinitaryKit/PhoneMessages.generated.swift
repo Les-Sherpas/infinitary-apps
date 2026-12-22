@@ -2967,6 +2967,7 @@ public enum PhoneMessages {
     public static func `mergeHeldOther`() -> String { PhoneWords.format("mergeHeldOther", []) }
     public static func `mergeHeldPushed`() -> String { PhoneWords.format("mergeHeldPushed", []) }
     public static func `mergeHeldUnpushed`() -> String { PhoneWords.format("mergeHeldUnpushed", []) }
+    public static func `mergeLocalConflict`(`branch`: String, `files`: String) -> String { PhoneWords.format("mergeLocalConflict", [`branch`, `files`]) }
     public static func `mergeReadingAllLow`() -> String { PhoneWords.format("mergeReadingAllLow", []) }
     public static func `mergeReadingAskAnyHigh`() -> String { PhoneWords.format("mergeReadingAskAnyHigh", []) }
     public static func `mergeReadingAskHigh`(`dimension`: String) -> String { PhoneWords.format("mergeReadingAskHigh", [`dimension`]) }
@@ -11667,6 +11668,7 @@ extension PhoneWords {
         "mergeHeldOther": [],
         "mergeHeldPushed": [],
         "mergeHeldUnpushed": [],
+        "mergeLocalConflict": ["branch", "files"],
         "mergeReadingAllLow": [],
         "mergeReadingAskAnyHigh": [],
         "mergeReadingAskHigh": ["dimension"],
