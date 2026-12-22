@@ -59,8 +59,8 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
 });
 
 // A sign-in's private commit address (`forge-account-address`): a view from
-// before reads a sign-in strictly, so it is never sent the address; a view
-// naming the change is.
+// before reads a sign-in strictly, so it is never sent the address, on a
+// read, a push or the answer to saving Commits as; a view naming the change is.
 it("leaves a connection's private commit address out of the sign-ins for a view without the change", async () => {
   const view: ForgesView = {
     signIns: [
@@ -82,7 +82,7 @@ it("leaves a connection's private commit address out of the sign-ins for a view 
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:forges:list") return view;
+      if (channel === "inf:forges:list" || channel === "inf:forges:commit-identity") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -98,8 +98,11 @@ it("leaves a connection's private commit address out of the sign-ins for a view 
     .signIns[0] as ForgesView["signIns"][number];
   const stripped = { ...view, signIns: [withoutAddress] };
 
+  const save = ["github.com", null, "c".repeat(64)];
   expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual(stripped);
+  expect(olderView.parse(await older.invoke("inf:forges:commit-identity", save))).toEqual(stripped);
   expect(await current.invoke("inf:forges:list", [])).toEqual(view);
+  expect(await current.invoke("inf:forges:commit-identity", save)).toEqual(view);
   at.events.emit("inf:forges", view);
   const pushed = await older.push((push) => push.channel === "inf:forges");
   expect(olderView.parse(pushed.payload)).toEqual(stripped);

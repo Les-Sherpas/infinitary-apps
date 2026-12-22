@@ -52,8 +52,8 @@ import {
   messageOf,
   type Renewal,
   renewalNote,
-  serverOf,
   reread,
+  serverOf,
   whoAmI,
 } from "./signInReadings";
 import {
