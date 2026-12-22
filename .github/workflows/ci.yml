@@ -149,7 +149,10 @@ jobs:
       # 27 to 41 seconds and this fetch 16. actions/checkout fetches every
       # branch or a shallow history and takes no list of refs, and deepening
       # its shallow checkout took 28 seconds, so this step fetches once with
-      # plain git. Each job of the branch check runs this same step.
+      # plain git. The fetch leaves out file contents (blob:none), as the
+      # batch's path readers do, so its time stays flat as main grows; a step
+      # that reads an older file at the change's base downloads it when read.
+      # Each job of the branch check runs this same step.
       - &branch-checkout
         name: Check out the branch with main, the batches and the release tags
         if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' && inputs.branch_check }}
@@ -168,7 +171,7 @@ jobs:
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           # Three tries, as actions/checkout makes, for a fetch the network drops.
           for try in 1 2 3; do
-            if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$GITHUB_SHA" \
+            if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules --filter=blob:none origin "$GITHUB_SHA" \
               '+refs/heads/main:refs/remotes/origin/main' \
               '+refs/heads/infinitary-batch/*:refs/remotes/origin/infinitary-batch/*' \
               '+refs/tags/v*:refs/tags/v*'; then
@@ -177,8 +180,10 @@ jobs:
             [ "$try" = 3 ] && exit 1
             sleep $((try * 10))
           done
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          # The checkout downloads the pushed commit's files, which the
+          # blobless fetch left behind, so it keeps the token for that read.
           git checkout -q --force -B "$GITHUB_REF_NAME" "$GITHUB_SHA"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
       # Where the change starts, for the notes and phone flag steps here, and
       # the paths, reader and critical-path steps of the other two jobs, which
       # each find it the same way: the base parent of a pull request's merge

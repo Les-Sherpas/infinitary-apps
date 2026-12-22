@@ -185,6 +185,15 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(pullRequestCheckout?.uses).toMatch(/^actions\/checkout@/);
     expect(pullRequestCheckout?.with).toEqual({ "fetch-depth": 2 });
     expect(branchCheckout?.name).toBe(BRANCH_CHECKOUT);
+    // INF-16338's checkout-trim: the history fetch leaves out file contents so
+    // its time does not grow with main, and the checkout that downloads the
+    // pushed commit's files runs while the token is still set.
+    const fetchScript = branchCheckout?.run ?? "";
+    expect(fetchScript).toContain("--filter=blob:none");
+    expect(fetchScript.indexOf("git checkout")).toBeGreaterThan(-1);
+    expect(fetchScript.indexOf("git checkout")).toBeLessThan(
+      fetchScript.indexOf("unset GIT_CONFIG"),
+    );
     for (const [event, branchCheck, pulled] of [
       ["pull_request", false, true],
       ["workflow_dispatch", false, true],
