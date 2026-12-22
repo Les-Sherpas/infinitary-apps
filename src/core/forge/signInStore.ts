@@ -298,57 +298,54 @@ export class ForgeSignInStore {
   }
 
   private signedOut(): Record<string, string> {
-    try {
-      const parsed: unknown = JSON.parse(readFileSync(join(this.root, SIGNED_OUT_FILE), "utf8"));
-      if (!parsed || typeof parsed !== "object") return {};
-      return Object.fromEntries(
-        Object.entries(parsed).filter(
-          (entry): entry is [string, string] => typeof entry[1] === "string",
-        ),
-      );
-    } catch {
-      return {};
-    }
+    const parsed = this.readRootJson(SIGNED_OUT_FILE);
+    if (!parsed || typeof parsed !== "object") return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        (entry): entry is [string, string] => typeof entry[1] === "string",
+      ),
+    );
   }
 
   private rememberLogin(host: string, user: string, login: string): void {
-    const file = join(this.root, SIGNED_OUT_FILE);
+    this.writeRootJson(SIGNED_OUT_FILE, { ...this.signedOut(), [`${host}#${user}`]: login });
+  }
+
+  /** A JSON file at the store's root, or nothing when it is missing or garbled. */
+  private readRootJson(name: string): unknown {
+    try {
+      return JSON.parse(readFileSync(join(this.root, name), "utf8"));
+    } catch {
+      return undefined;
+    }
+  }
+
+  /** Replaces a JSON file at the store's root whole, so a reader never meets half of it. */
+  private writeRootJson(name: string, value: unknown): void {
+    const file = join(this.root, name);
+    mkdirSync(this.root, { recursive: true, mode: 0o700 });
     const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(
-      temp,
-      `${JSON.stringify({ ...this.signedOut(), [`${host}#${user}`]: login })}\n`,
-      {
-        mode: 0o600,
-      },
-    );
+    writeFileSync(temp, `${JSON.stringify(value)}\n`, { mode: 0o600 });
     renameSync(temp, file);
   }
 
   /** The kept values a sign-out could not forget yet, tried again on each move. */
   forgetting(): KeptSignIn[] {
-    try {
-      const parsed: unknown = JSON.parse(readFileSync(join(this.root, FORGETTING_FILE), "utf8"));
-      return Array.isArray(parsed)
-        ? parsed.filter(
-            (entry): entry is { secret: string } =>
-              !!entry && typeof entry === "object" && typeof entry.secret === "string",
-          )
-        : [];
-    } catch {
-      return [];
-    }
+    const parsed = this.readRootJson(FORGETTING_FILE);
+    return Array.isArray(parsed)
+      ? parsed.filter(
+          (entry): entry is { secret: string } =>
+            !!entry && typeof entry === "object" && typeof entry.secret === "string",
+        )
+      : [];
   }
 
   setForgetting(entries: readonly KeptSignIn[]): void {
-    const file = join(this.root, FORGETTING_FILE);
     if (entries.length === 0) {
-      rmSync(file, { force: true });
+      rmSync(join(this.root, FORGETTING_FILE), { force: true });
       return;
     }
-    mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(temp, `${JSON.stringify(entries)}\n`, { mode: 0o600 });
-    renameSync(temp, file);
+    this.writeRootJson(FORGETTING_FILE, entries);
   }
 
   /**
