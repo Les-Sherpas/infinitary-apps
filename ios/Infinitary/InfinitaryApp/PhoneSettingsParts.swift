@@ -238,7 +238,15 @@ struct PhoneSegmentedControl: UIViewRepresentable {
         coordinator.choose = choose
         control.accessibilityLabel = name
         control.isEnabled = enabled && context.environment.isEnabled
-        if coordinator.segments != segments {
+        if coordinator.segments != segments, let retitled = Self.retitled(from: coordinator.segments, to: segments) {
+            // Only a named segment's words changed, as when a computer turns out of reach: retitled in place, each
+            // segment keeps its view, so VoiceOver's focus and a journey's element stay on it. Rebuilt, every
+            // segment's view went away while it was read.
+            coordinator.segments = segments
+            for (index, title) in retitled.enumerated() { control.setTitle(title, forSegmentAt: index) }
+            control.names = Self.names(segments, after: control.names)
+            control.setNeedsLayout()
+        } else if coordinator.segments != segments {
             // Segments come and go, as Panels does with the computer's panels; rebuilt, the control shows no choice
             // until the one it is given is written below.
             coordinator.segments = segments
@@ -265,6 +273,32 @@ struct PhoneSegmentedControl: UIViewRepresentable {
             coordinator.drawn = shown
             control.selectedSegmentIndex = shown
         }
+    }
+
+    /// The new titles when the segments differ only in their named segments' words, one for one; otherwise none.
+    private static func retitled(from old: [PhoneSegment], to new: [PhoneSegment]) -> [String]? {
+        guard old.count == new.count, !new.isEmpty else { return nil }
+        var titles: [String] = []
+        for (was, now) in zip(old, new) {
+            guard case .named = was, case .named(let title, _, _) = now else { return nil }
+            titles.append(title)
+        }
+        return titles
+    }
+
+    /// Each named segment's naming by its new title and spoken words, and by the words its view still reads from
+    /// before, which the next layout replaces.
+    private static func names(_ segments: [PhoneSegment], after before: [String: PhoneSegmentedUIControl.Naming])
+        -> [String: PhoneSegmentedUIControl.Naming] {
+        var names: [String: PhoneSegmentedUIControl.Naming] = [:]
+        for segment in segments {
+            guard case .named(let title, let spoken, let identifier) = segment else { continue }
+            let naming = PhoneSegmentedUIControl.Naming(identifier: identifier, spoken: spoken)
+            for (words, was) in before where was.identifier == identifier { names[words] = naming }
+            names[title] = naming
+            names[spoken] = naming
+        }
+        return names
     }
 
     /// A symbol segment's image at the size SwiftUI's segmented Picker drew it: the system's own for the default
