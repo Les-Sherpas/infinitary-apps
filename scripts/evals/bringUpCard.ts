@@ -130,20 +130,22 @@ async function serveBringUp(
       await host.close();
       throw new Error(`The case seeded no task ${card.task}`);
     }
-    cards.emitCrewmateCard(
+    cards.put({
+      id: card.id,
       taskId,
-      {
-        id: card.id,
-        title: card.title,
-        body: "<p>One question for you.</p>",
-        asking: true,
-        actions: [
-          { id: "yes", label: "Yes", default: true },
-          { id: "no", label: "No" },
-        ],
-      } as never,
-      "crewmate",
-    );
+      author: "crewmate",
+      priority: 0,
+      title: card.title,
+      meta: "evaluation",
+      body: "<p>One question for you.</p>",
+      asking: true,
+      actions: [
+        { id: "yes", label: "Yes", default: true },
+        { id: "no", label: "No" },
+      ],
+      status: "ready",
+      createdAt: Date.now() - (STACK.length - STACK.indexOf(card)) * 60_000,
+    });
     const shown = cards.get(card.id) as Card | undefined;
     if (card.place === "closed" && shown) cards.resolve(shown, "yes", "yes");
     if (card.place === "aside") cards.setMinimized(card.id, true);
