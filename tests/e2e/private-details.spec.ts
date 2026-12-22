@@ -107,6 +107,30 @@ async function middleOf(holder: Locator, words: string): Promise<{ x: number; y:
  * in the hidden test window.
  */
 async function clickWordsIn(holder: Locator, words: string): Promise<void> {
+  // A line a step just added lies below the frame until the window grows the frame to the page's new height, and a
+  // press there finds no words under it.
+  await expect
+    .poll(() =>
+      holder.evaluate((element, wanted) => {
+        const walk = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (
+          let node = walk.nextNode() as Text | null;
+          node;
+          node = walk.nextNode() as Text | null
+        ) {
+          const at = node.data.indexOf(wanted);
+          if (at < 0) continue;
+          const range = element.ownerDocument.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, at + wanted.length);
+          const [box] = range.getClientRects();
+          const view = element.ownerDocument.defaultView;
+          return !!box && !!view && box.top >= 0 && box.bottom <= view.innerHeight;
+        }
+        return false;
+      }, words),
+    )
+    .toBe(true);
   await holder.evaluate((element, wanted) => {
     const walk = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     for (let node = walk.nextNode() as Text | null; node; node = walk.nextNode() as Text | null) {
