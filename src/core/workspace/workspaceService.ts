@@ -50,7 +50,7 @@ import {
   requireFolderTakesMerge,
 } from "./localLand";
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
-import { clearOtherFormat, type ObjectFormat } from "./objectFormat";
+import { clearOtherFormat, initRepository, type ObjectFormat } from "./objectFormat";
 import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { ProjectFilesHeads } from "./projectFilesHeads";
 import { readBranchHead, readSince } from "./reviewRevision";
@@ -654,11 +654,7 @@ export class WorkspaceService {
       }
     }
     await mkdir(dir, { recursive: true });
-    await git(dir, [
-      "init",
-      "--initial-branch=main",
-      ...(format ? [`--object-format=${format}`] : []),
-    ]);
+    await initRepository(dir, format, "workspace");
     await git(dir, ["config", "user.name", APP_GIT_NAME]);
     await git(dir, ["config", "user.email", APP_GIT_EMAIL]);
     await writeFile(
