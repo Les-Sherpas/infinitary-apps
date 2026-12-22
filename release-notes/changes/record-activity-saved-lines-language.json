@@ -9,7 +9,7 @@
       "picture": {
         "dark": "record-activity-saved-lines-language-dark.webp",
         "light": "record-activity-saved-lines-language-light.webp",
-        "alt": "PLACEHOLDER"
+        "alt": "A task's Activité tab in a French window, its lines about other tasks reading SCR-3, que cette tâche attend, a fusionné la demande de tirage #77, and a removed link, an interrupt, a problem and the drop in French too, while titles and the error keep their own words"
       },
       "noDocsSite": "The docs site says a task's Activity lists every line the task wrote, and does not describe those lines' language; only their language changes.",
       "provenance": {
