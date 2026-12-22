@@ -67,7 +67,7 @@ import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
-  resumeAfterAccountChange,
+  configureWithAccount,
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
@@ -578,9 +578,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        const configured = services.repos.configure(repoId, changes);
-        resumeAfterAccountChange(services, before, configured);
-        return configured;
+        return configureWithAccount(services, before, repoId, changes);
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({

@@ -103,14 +103,19 @@ export async function withMovedAccount(
   return account ? { ...rest, forgeAccount: account } : rest;
 }
 
-/** A task held behind the account the project used goes again, and waits anew only if its account still lacks. */
-export function resumeAfterAccountChange(
-  services: Pick<CoreServices, "supervisor">,
+/**
+ * Saves the project's changes; when its account changed, a task held behind the account the
+ * project used goes again, and waits anew only if its account still lacks.
+ */
+export function configureWithAccount(
+  services: Pick<CoreServices, "repos" | "supervisor">,
   before: RepoView | undefined,
-  configured: RepoView,
-): void {
+  repoId: string,
+  changes: RepoPolicyPatch,
+): RepoView {
+  const configured = services.repos.configure(repoId, changes);
   const host = before?.host?.name;
-  if (!host || host !== configured.host?.name || before?.forgeAccount === configured.forgeAccount)
-    return;
-  void services.supervisor.resumeForgeSignInTasks(accountWaitTarget(host, before?.forgeAccount));
+  if (host && host === configured.host?.name && before?.forgeAccount !== configured.forgeAccount)
+    void services.supervisor.resumeForgeSignInTasks(accountWaitTarget(host, before?.forgeAccount));
+  return configured;
 }
