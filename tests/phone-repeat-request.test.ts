@@ -14,7 +14,10 @@ import { jobStarts, loadYamlFile, workflowValue } from "./helpers/releaseWorkflo
 // newest such request failed in a check job (docs/testing.md, "A retry after a failed phone request").
 
 type Step = { id?: string; if?: string; env?: Record<string, string>; run?: string };
-type Workflow = { "run-name": string; jobs: Record<string, { steps: Step[]; permissions?: Record<string, string> }> };
+type Workflow = {
+  "run-name": string;
+  jobs: Record<string, { steps: Step[]; permissions?: Record<string, string> }>;
+};
 const workflows = {
   phone: loadYamlFile(".github/workflows/phone.yml") as Workflow,
   android: loadYamlFile(".github/workflows/android.yml") as Workflow,
@@ -25,7 +28,12 @@ const ANDROID_AFFECTED = "android · affected request";
 const ANDROID_WHOLE = "android · whole request";
 
 // A run as GitHub's run list gives it, its title what the workflow's run-name made of the request's inputs.
-const run = (id: number, sha: string, display_title: string, conclusion: string | null): RequestRun => ({
+const run = (
+  id: number,
+  sha: string,
+  display_title: string,
+  conclusion: string | null,
+): RequestRun => ({
   id,
   head_sha: sha,
   display_title,
@@ -56,28 +64,49 @@ describe("a tmp/ branch's repeat whole phone request", () => {
   ];
 
   it("refuses run 1670, the first repeat, naming run 1668's failed job", async () => {
-    const refusal = await repeatRefusal("phone", runs, 51005194953, jobsOf({ 51000583458: jobs1668 }));
+    const refusal = await repeatRefusal(
+      "phone",
+      runs,
+      51005194953,
+      jobsOf({ 51000583458: jobs1668 }),
+    );
     expect(refusal?.run.id).toBe(51000583458);
-    expect(refusal?.failed.map((one) => one.name)).toEqual(["Manual request · Phone checks (job 10 of 12: iPhone)"]);
+    expect(refusal?.failed.map((one) => one.name)).toEqual([
+      "Manual request · Phone checks (job 10 of 12: iPhone)",
+    ]);
     const lines = refusalLines("phone", refusal!, "infinitary-labs/infinitary-apps").join(" ");
     expect(lines).toContain("run 51000583458 at 8a0b831252");
     expect(lines).toContain('{"parts":"<the failed part>","device":"<the device it failed on>"}');
-    expect(lines).toContain("POST /repos/infinitary-labs/infinitary-apps/actions/runs/51000583458/rerun-failed-jobs");
+    expect(lines).toContain(
+      "POST /repos/infinitary-labs/infinitary-apps/actions/runs/51000583458/rerun-failed-jobs",
+    );
   });
 
   it("reads a named-part run after the failure as no pass, so a later whole request is still refused", async () => {
-    const later = run(51040000000, "05471b2524eac6b9811176b3eafa367dff690a25", AFFECTED_REQUEST_TITLE, null);
+    const later = run(
+      51040000000,
+      "05471b2524eac6b9811176b3eafa367dff690a25",
+      AFFECTED_REQUEST_TITLE,
+      null,
+    );
     const refusal = await repeatRefusal(
       "phone",
       [later, ...runs],
       later.id,
-      jobsOf({ 51031183460: [job("Manual request · Phone checks (job 3 of 14: iPad)", "failure")] }),
+      jobsOf({
+        51031183460: [job("Manual request · Phone checks (job 3 of 14: iPad)", "failure")],
+      }),
     );
     expect(refusal?.run.id).toBe(51031183460);
   });
 
   it("passes over a run refused in its request job, so the failure before it stays in force", async () => {
-    const refused = run(51040000000, "05471b2524eac6b9811176b3eafa367dff690a25", PHONE_WHOLE, "failure");
+    const refused = run(
+      51040000000,
+      "05471b2524eac6b9811176b3eafa367dff690a25",
+      PHONE_WHOLE,
+      "failure",
+    );
     const next = run(51040000001, "05471b2524eac6b9811176b3eafa367dff690a25", PHONE_WHOLE, null);
     const refusal = await repeatRefusal(
       "phone",
@@ -95,12 +124,28 @@ describe("a tmp/ branch's repeat whole phone request", () => {
     // tmp/check-phone-draw-d608: 1665 (50971144134) failed, 1672 (51008148303) passed, and 1747 is the next request.
     const draw = [
       run(51155849842, "67986e109935f0fe2c8327b1cb3378135a977966", AFFECTED_REQUEST_TITLE, null),
-      run(51008148303, "0d4829edd60cf170642f614d7d49ea962911da14", AFFECTED_REQUEST_TITLE, "success"),
-      run(50971144134, "300e6b52591c347e4315efd667c0f960c657619b", AFFECTED_REQUEST_TITLE, "failure"),
+      run(
+        51008148303,
+        "0d4829edd60cf170642f614d7d49ea962911da14",
+        AFFECTED_REQUEST_TITLE,
+        "success",
+      ),
+      run(
+        50971144134,
+        "300e6b52591c347e4315efd667c0f960c657619b",
+        AFFECTED_REQUEST_TITLE,
+        "failure",
+      ),
     ];
-    const failed1665 = { 50971144134: [job("Manual request · Phone checks (job 2 of 11: iPhone, iPhone Duo)", "failure")] };
+    const failed1665 = {
+      50971144134: [
+        job("Manual request · Phone checks (job 2 of 11: iPhone, iPhone Duo)", "failure"),
+      ],
+    };
     expect(await repeatRefusal("phone", draw, 51155849842, jobsOf(failed1665))).toBeUndefined();
-    expect((await repeatRefusal("phone", draw, 51008148303, jobsOf(failed1665)))?.run.id).toBe(50971144134);
+    expect((await repeatRefusal("phone", draw, 51008148303, jobsOf(failed1665)))?.run.id).toBe(
+      50971144134,
+    );
   });
 
   it("lets a request through on a branch whose only failures named parts", async () => {
@@ -125,12 +170,19 @@ describe("a tmp/ branch's repeat whole Android request", () => {
   const jobs2296 = [
     job("Manual request · Choose the Android journeys (Linux)", "success"),
     job("Manual request · Android build, JVM tests and pictures (Linux)", "failure"),
-    ...[5, 6, 9, 2, 11].map((n) => job(`Manual request · Android journeys (emulator; job ${n}/22)`, "failure")),
+    ...[5, 6, 9, 2, 11].map((n) =>
+      job(`Manual request · Android journeys (emulator; job ${n}/22)`, "failure"),
+    ),
     job("Manual request · Android journeys (emulator; job 17/22)", "success"),
   ];
 
   it("passes over the cancelled run and refuses 2300, naming the first four failed jobs and how many more", async () => {
-    const refusal = await repeatRefusal("android", runs, 51011721908, jobsOf({ 51005199140: jobs2296 }));
+    const refusal = await repeatRefusal(
+      "android",
+      runs,
+      51011721908,
+      jobsOf({ 51005199140: jobs2296 }),
+    );
     expect(refusal?.run.id).toBe(51005199140);
     expect(refusal?.failed).toHaveLength(6);
     const lines = refusalLines("android", refusal!, "infinitary-labs/infinitary-apps");
@@ -145,62 +197,111 @@ describe("a tmp/ branch's repeat whole Android request", () => {
   });
 
   it("reads a phone run's title as no Android request", async () => {
-    const mixed = [run(51005194953, "aa81405f505e3e9001abd2cd8d3b62157e3da3cb", AFFECTED_REQUEST_TITLE, "failure")];
+    const mixed = [
+      run(
+        51005194953,
+        "aa81405f505e3e9001abd2cd8d3b62157e3da3cb",
+        AFFECTED_REQUEST_TITLE,
+        "failure",
+      ),
+    ];
     expect(await repeatRefusal("android", mixed, 51011721908, jobsOf({}))).toBeUndefined();
   });
 });
 
 describe("the titles and the guard step in phone.yml and android.yml", () => {
   const title = (check: Check, inputs: Record<string, unknown>) => {
-    const defaults = check === "phone"
-      ? { parts: "", device: "", evidence_run: "", waits: false, tools: false, affected: false }
-      : { parts: "", affected: false, journeys: true };
+    const defaults =
+      check === "phone"
+        ? { parts: "", device: "", evidence_run: "", waits: false, tools: false, affected: false }
+        : { parts: "", affected: false, journeys: true };
     return workflowValue(workflows[check]["run-name"], {
       github: { event_name: "workflow_dispatch" },
       inputs: { ...defaults, ...inputs },
     });
   };
-  const guard = (check: Check) => requestJob(check).steps.find((step) => step.id === "repeat-guard")!;
+  const guard = (check: Check) =>
+    requestJob(check).steps.find((step) => step.id === "repeat-guard")!;
   const runsGuard = (check: Check, ref: string, inputs: Record<string, unknown>) =>
-    jobStarts(guard(check).if ?? "", { github: { event_name: "workflow_dispatch", ref }, inputs }, {
-      success: true,
-      failure: false,
-      always: true,
-      cancelled: false,
-    });
+    jobStarts(
+      guard(check).if ?? "",
+      { github: { event_name: "workflow_dispatch", ref }, inputs },
+      {
+        success: true,
+        failure: false,
+        always: true,
+        cancelled: false,
+      },
+    );
 
   it("titles every phone request of no named parts as a whole request the guard reads", () => {
     expect(title("phone", { affected: true })).toBe(AFFECTED_REQUEST_TITLE);
     expect(title("phone", {})).toBe(PHONE_WHOLE);
     expect(title("phone", { affected: true, device: "iphone" })).toBe(PHONE_WHOLE);
-    for (const inputs of [{ parts: "cards" }, { waits: true }, { tools: true }, { evidence_run: "51005194953" }])
+    for (const inputs of [
+      { parts: "cards" },
+      { waits: true },
+      { tools: true },
+      { evidence_run: "51005194953" },
+    ])
       expect(title("phone", inputs), JSON.stringify(inputs)).toBe("phone");
   });
 
   it("titles every Android request of no named parts that runs journeys as a whole request", () => {
     expect(title("android", { affected: true })).toBe(ANDROID_AFFECTED);
     expect(title("android", {})).toBe(ANDROID_WHOLE);
-    for (const inputs of [{ parts: "cards" }, { parts: "play-listing" }, { journeys: false }, { affected: true, journeys: false }])
+    for (const inputs of [
+      { parts: "cards" },
+      { parts: "play-listing" },
+      { journeys: false },
+      { affected: true, journeys: false },
+    ])
       expect(title("android", inputs), JSON.stringify(inputs)).toBe("android");
   });
 
   it("runs the guard only for a tmp/ branch's request of no named parts", () => {
     for (const check of ["phone", "android"] as const) {
-      expect(runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", { affected: true, parts: "" }), check).toBe(true);
-      expect(runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", { parts: "" }), check).toBe(true);
-      expect(runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", { affected: true, parts: "cards" }), check).toBe(false);
-      expect(runsGuard(check, "refs/heads/inf/app-change-cards-read-nearly-full-screen-on-the-a072", { affected: true, parts: "" }), check).toBe(false);
+      expect(
+        runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", {
+          affected: true,
+          parts: "",
+        }),
+        check,
+      ).toBe(true);
+      expect(
+        runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", { parts: "" }),
+        check,
+      ).toBe(true);
+      expect(
+        runsGuard(check, "refs/heads/tmp/check-phone-full-screen-cards", {
+          affected: true,
+          parts: "cards",
+        }),
+        check,
+      ).toBe(false);
+      expect(
+        runsGuard(check, "refs/heads/inf/app-change-cards-read-nearly-full-screen-on-the-a072", {
+          affected: true,
+          parts: "",
+        }),
+        check,
+      ).toBe(false);
       expect(runsGuard(check, "refs/heads/main", { parts: "" }), check).toBe(false);
       expect(guard(check).env).toMatchObject({ CHECK: check });
     }
     for (const inputs of [{ waits: true }, { tools: true }, { evidence_run: "51005194953" }])
-      expect(runsGuard("phone", "refs/heads/tmp/a", { parts: "", ...inputs }), JSON.stringify(inputs)).toBe(false);
+      expect(
+        runsGuard("phone", "refs/heads/tmp/a", { parts: "", ...inputs }),
+        JSON.stringify(inputs),
+      ).toBe(false);
   });
 
   it("guards before the chooser, with a token that may read the branch's runs", () => {
     for (const check of ["phone", "android"] as const) {
       const steps = requestJob(check).steps;
-      const chooser = steps.findIndex((step) => step.id === (check === "phone" ? "request-select" : "choose"));
+      const chooser = steps.findIndex(
+        (step) => step.id === (check === "phone" ? "request-select" : "choose"),
+      );
       expect(steps.indexOf(guard(check))).toBeLessThan(chooser);
       expect(requestJob(check).permissions).toMatchObject({ actions: "read" });
     }
