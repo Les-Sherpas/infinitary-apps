@@ -169,8 +169,6 @@ internal fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measure
     val dark = LocalDark.current
     val colorTheme = LocalColorTheme.current
     val scale = PhoneTextSize.scale(LocalConfiguration.current.fontScale)
-    // A card's page released while its card stayed in the row (another card showed for a moment) comes back as a new page
-    // at generation 0: keyed on the generation alone, the old holder would keep the destroyed view and never load the new.
     PanelPageView(
         page, page.generation, modifier.testTag(tag), measuresAgain,
         make = { context -> page.makeView(context, dark, colorTheme, scale).also { (it.parent as? ViewGroup)?.removeView(it) } },
@@ -185,11 +183,13 @@ internal fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measure
  * The holder [PanelView] gives a panel's page, a new one for each [page] and [generation]. On a touch screen focus leaves
  * the page only for what the person presses (`focusLeavesPageOnPress`): a page that holds focus as it mounts again,
  * stops to Retry or is released as Home's row turns would otherwise have Compose focus the next field it finds, such as
- * a neighbouring card's reply field, and open the keyboard with nothing pressed.
+ * a neighbouring card's reply field or the message box, and open the keyboard with nothing pressed.
  */
 @Composable
 internal fun PanelPageView(page: Any, generation: Int, modifier: Modifier, measuresAgain: MeasuresAgain?, make: (Context) -> View, update: () -> Unit) {
     val inputMode = LocalInputModeManager.current
+    // A card's page released while its card stayed in the row (another card showed for a moment) comes back as a new page
+    // at generation 0: keyed on the generation alone, the old holder would keep the destroyed view and never load the new.
     key(page, generation) {
         AndroidView(
             modifier = modifier.focusLeavesPageOnPress(inputMode),
