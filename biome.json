@@ -417,6 +417,7 @@
         "!src/core/core.boot.projectFiles.test.ts",
         "!src/core/core.capture.test.ts",
         "!src/core/core.lineWait.test.ts",
+        "!src/core/core.loadSchedulerOff.integration.test.ts",
         "!src/core/core.connection.test.ts",
         "!src/core/core.connection.phonePush.test.ts",
         "!src/core/core.computersReadingsName.test.ts",

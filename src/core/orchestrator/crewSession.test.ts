@@ -155,6 +155,8 @@ it.each(["pi", "claude"] as const)(
     expect(off.instructions.base).not.toContain(CREWMATE_LOAD_LINE);
     expect(off.instructions.base).not.toContain("infinitary-load-axi");
     expect(off.instructions.base).toContain(crewmateSecretsLine(false));
+    // The session's shell keeps the command, whose cancel its job receipts name (`createEventBashTool`).
+    expect(off.load).toBe(true);
   },
 );
 

@@ -12,8 +12,10 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // or re-queues a running run.
 //
 // Bounded check: every sequence of 4 events, each one of a new task's run claiming, every
-// waiting wrapper claiming again, turning the scheduler off, turning it on, the oldest running
-// run's group ending, and a reading under critical memory pressure, run on the real line after
+// waiting wrapper claiming again (and each run an app restart ended claiming anew), turning the
+// scheduler off, turning it on, the oldest running run's group ending, a reading under critical
+// memory pressure, the task of the newest run in the line cancelling it, and an app restart
+// (a new line on the same saved file, the waiting wrappers ended), run on the real line after
 // R runs alone and A waits behind it on a computer with no idle processors. After every event:
 // each run that was running and did not end is still running, and while the scheduler is off a
 // run that claimed in that event is running.
@@ -42,8 +44,17 @@ ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
 `) ?? [];
 const demand: LoadDemand = { cpu: 4, memoryBytes: 8 * 1024 ** 3 };
 
-type Event = "new" | "again" | "off" | "on" | "end" | "pressure";
-const EVENTS: readonly Event[] = ["new", "again", "off", "on", "end", "pressure"];
+type Event = "new" | "again" | "off" | "on" | "end" | "pressure" | "cancel" | "restart";
+const EVENTS: readonly Event[] = [
+  "new",
+  "again",
+  "off",
+  "on",
+  "end",
+  "pressure",
+  "cancel",
+  "restart",
+];
 
 function sequences(length: number): Event[][] {
   if (length === 0) return [[]];
@@ -66,14 +77,24 @@ async function play(events: readonly Event[]): Promise<void> {
   let scheduler = true;
   const groups = new Map<number, { task: string; rows: ProcessReading[] }>();
   const rows = () => [...groups.values()].flatMap((group) => group.rows);
-  const line = new LoadLine({
-    stateFile: join(folder, "holds.json"),
-    now: () => clock.now,
-    processes: async () => rows(),
-    groupExists: (pid) => groups.has(pid),
-    scheduler: () => scheduler,
-  });
-  lines.push(line);
+  const open = () => {
+    const opened = new LoadLine({
+      stateFile: join(folder, "holds.json"),
+      now: () => clock.now,
+      processes: async () => rows(),
+      groupExists: (pid) => groups.has(pid),
+      // A signalled group ends at once, as a program that honours SIGTERM does.
+      stopGroup: (group) => {
+        groups.delete(group);
+      },
+      scheduler: () => scheduler,
+    });
+    lines.push(opened);
+    return opened;
+  };
+  let line = open();
+  /** Tasks whose waiting wrapper an app restart ended; each claims again with a new wrapper. */
+  const placed = new Set<string>();
   let pid = 7001;
   let tasks = 0;
   const claim = async (task: string, at?: number) => {
@@ -110,11 +131,16 @@ async function play(events: readonly Event[]): Promise<void> {
       claimed.push(`T${tasks}`);
       await claim(`T${tasks}`);
     } else if (event === "again") {
-      for (const [at, group] of groups)
+      for (const [at, group] of [...groups])
         if (state(group.task) === "waiting") {
           claimed.push(group.task);
           await claim(group.task, at);
         }
+      for (const task of [...placed]) {
+        placed.delete(task);
+        claimed.push(task);
+        await claim(task);
+      }
     } else if (event === "off" || event === "on") {
       scheduler = event === "on";
       line.reconsider();
@@ -124,6 +150,20 @@ async function play(events: readonly Event[]): Promise<void> {
         groups.delete(oldest[0]);
         ended = oldest[1].task;
       }
+    } else if (event === "cancel") {
+      const newest = line.snapshot().runs.at(-1);
+      if (newest) {
+        await line.forTask(newest.taskId).cancel(newest.id);
+        ended = newest.taskId;
+      }
+    } else if (event === "restart") {
+      for (const [at, group] of [...groups])
+        if (state(group.task) === "waiting") {
+          groups.delete(at);
+          placed.add(group.task);
+        }
+      line.dispose();
+      line = open();
     }
     clock.now += 2_000;
     line.observe(event === "pressure" ? critical : reading, rows(), clock.now);
@@ -140,7 +180,7 @@ async function play(events: readonly Event[]): Promise<void> {
 describe("the System resource scheduler", () => {
   it("starts every claim while off and never stops a running run, in every sequence of 4 events", async () => {
     const all = sequences(4);
-    expect(all).toHaveLength(6 ** 4);
+    expect(all).toHaveLength(8 ** 4);
     for (const events of all) {
       await play(events);
       for (const line of lines.splice(0)) line.dispose();

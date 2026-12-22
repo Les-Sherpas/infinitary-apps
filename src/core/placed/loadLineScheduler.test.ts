@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { afterEach, describe, expect, it } from "vitest";
@@ -6,7 +6,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { runTaskAxiCli } from "../axi/cli";
 import { loadAxi, SCHEDULER_OFF_HELP } from "../axi/loadCommands";
 import { JOURNAL_FILE, LoadLine } from "./loadLine";
+import { RESTART_PLACES_FILE } from "./loadRestartPlaces";
 import { type ProcessReading, processesFromPs } from "./processResources";
+import { SCHEDULER_FILE, SchedulerSwitches } from "./schedulerSwitches";
 
 // The captain's ask (INF-16387's approved plan, part scheduler-switch): with a computer's
 // System resource scheduler off, its line admits every claim at its first claim and runs no
@@ -31,6 +33,17 @@ const busy: Extract<ResourceObservation, { status: "sampled" }> = {
   },
 };
 const gib = 1024 ** 3;
+/** Room for one 4-processor, 8 GiB run and no second: about 5 idle processors and 12 GiB available. */
+const roomForOne: Extract<ResourceObservation, { status: "sampled" }> = {
+  ...busy,
+  cpu: { logicalCpus: 14, idleFraction: 5 / 14 },
+  memory: {
+    totalBytes: 64 * gib,
+    freeBytes: 12 * gib,
+    availableBytes: 12 * gib,
+    memoryPressure: "normal",
+  },
+};
 
 const lines: LoadLine[] = [];
 afterEach(() => {
@@ -62,7 +75,7 @@ function setup(scheduler: { on: boolean }) {
       .trim()
       .split("\n")
       .map((each) => JSON.parse(each) as Record<string, unknown>);
-  return { line, claim, journal, rows, clock };
+  return { line, claim, journal, rows, clock, folder };
 }
 
 describe("a line whose scheduler is off", () => {
@@ -87,7 +100,7 @@ describe("a line whose scheduler is off", () => {
   it("counts the runs it started once turned on, so the next claim waits its turn", async () => {
     const scheduler = { on: false };
     const { line, claim, rows, clock } = setup(scheduler);
-    line.observe(busy, rows(), clock.now);
+    line.observe(roomForOne, rows(), clock.now);
     await claim("A", 4, 8 * gib);
     scheduler.on = true;
     line.reconsider();
@@ -95,6 +108,54 @@ describe("a line whose scheduler is off", () => {
     expect(next.state).toBe("waiting");
     expect(line.snapshot()).not.toHaveProperty("scheduler");
     expect(line.forTask("B").read()).not.toHaveProperty("scheduler");
+  });
+});
+
+// The captain's update answer (existing: off-unless-busy): "Off at the update, except a
+// computer whose line holds runs then", read from the line's own saved files at first open.
+describe("the update rule on the first mate's computer", () => {
+  const firstOpen = (folder: string) =>
+    SchedulerSwitches.open({
+      path: join(folder, SCHEDULER_FILE),
+      homeBusy: () => {
+        const line = new LoadLine({
+          stateFile: join(folder, "holds.json"),
+          now: () => 0,
+          processes: async () => [],
+          groupExists: () => false,
+        });
+        lines.push(line);
+        return line.holdsRun();
+      },
+      computers: () => [],
+    });
+
+  it("keeps the switch on when the saved line holds a run an app restart ended, and off when it holds none", async () => {
+    const { line, claim, rows, clock, folder } = setup({ on: true });
+    line.observe(busy, rows(), clock.now);
+    expect((await claim("A", 4, 8 * gib)).state).toBe("waiting");
+    line.dispose();
+    expect(existsSync(join(folder, "holds.json"))).toBe(true);
+    expect((await firstOpen(folder)).isOn(null)).toBe(true);
+
+    expect((await firstOpen(scratchDir("scheduler-idle-home-"))).isOn(null)).toBe(false);
+  });
+
+  it("keeps the switch on when the line holds only a place an app restart ended", async () => {
+    const folder = scratchDir("scheduler-restart-place-");
+    writeFileSync(
+      join(folder, RESTART_PLACES_FILE),
+      JSON.stringify([
+        {
+          hold: "7d2c9e41-3b5a-4f86-9c10-e2a4b6d8f013",
+          taskId: "A",
+          demand: { cpu: 4, memoryBytes: 8 * gib },
+          joined: Date.now() - 1_200_000,
+          until: Date.now() + 600_000,
+        },
+      ]),
+    );
+    expect((await firstOpen(folder)).isOn(null)).toBe(true);
   });
 });
 
