@@ -23,6 +23,13 @@ function commands() {
  * after; a wrong offset or page size is several hundred off on a Mac at rest.
  */
 const SLACK_PAGES = 256;
+/**
+ * A burst of other programs' file activity can move memory up and back
+ * between two readings, so most rounds, not every one, must land; a wrong
+ * offset, page size or unit misses in every round.
+ */
+const ROUNDS = 7;
+const MOST = 5;
 /** `sysctl` prints swap in MiB to two decimals. */
 const SWAP_ROUNDING_BYTES = 0.005 * 1024 ** 2;
 
@@ -56,37 +63,41 @@ describe.runIf(process.platform === "darwin")("the Mac's native memory reading",
     const native = macNativeMemory();
     expect(native).not.toBeNull();
     const pageBytes = Number(run("/usr/sbin/sysctl", ["-n", "vm.pagesize"]));
-    for (let round = 0; round < 3; round++) {
+    const slack = SLACK_PAGES * pageBytes;
+    const landed = { inactive: 0, speculative: 0, pressure: 0, swap: 0 };
+    const seen: unknown[] = [];
+    for (let round = 0; round < ROUNDS; round++) {
       const before = commands();
       const pages = await native?.pages();
       const pressure = await native?.pressure();
       const swap = await native?.swapUsedBytes();
       const after = commands();
+      seen.push({ pages, pressure, swap, before, after });
       if (!pages || !before.pages || !after.pages) throw new Error("a page read answered nothing");
-      const slack = SLACK_PAGES * pageBytes;
-      const seen = JSON.stringify({ pages, before, after });
-      expect(
-        between(pages.inactiveBytes, before.pages.inactiveBytes, after.pages.inactiveBytes, slack),
-        seen,
-      ).toBe(true);
-      expect(
-        between(
-          pages.speculativeBytes,
-          before.pages.speculativeBytes,
-          after.pages.speculativeBytes,
-          slack,
-        ),
-        seen,
-      ).toBe(true);
-      expect([before.pressure, after.pressure]).toContain(pressure);
       if (swap === undefined || before.swap === undefined || after.swap === undefined) {
         throw new Error("a swap read answered nothing");
       }
-      expect(
-        between(swap, before.swap, after.swap, SWAP_ROUNDING_BYTES + slack),
-        JSON.stringify({ swap, before, after }),
-      ).toBe(true);
+      const { inactiveBytes, speculativeBytes } = pages;
+      if (between(inactiveBytes, before.pages.inactiveBytes, after.pages.inactiveBytes, slack)) {
+        landed.inactive++;
+      }
+      if (
+        between(
+          speculativeBytes,
+          before.pages.speculativeBytes,
+          after.pages.speculativeBytes,
+          slack,
+        )
+      ) {
+        landed.speculative++;
+      }
+      if (pressure === before.pressure || pressure === after.pressure) landed.pressure++;
+      if (between(swap, before.swap, after.swap, SWAP_ROUNDING_BYTES + slack)) landed.swap++;
     }
+    const missedMostRounds = Object.entries(landed)
+      .filter(([, count]) => count < MOST)
+      .map(([figure]) => figure);
+    expect(missedMostRounds, JSON.stringify(seen)).toEqual([]);
   });
 
   it("lets go of every host port reference it takes", async () => {

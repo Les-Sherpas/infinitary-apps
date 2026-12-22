@@ -91,9 +91,8 @@ export type MacMemoryCalls = {
   sysctl: NativeCall;
   taskSelf: number;
 };
-type Bound = MacMemoryCalls;
 
-function bind(): Bound {
+function bind(): MacMemoryCalls {
   const system = koffi.load("/usr/lib/libSystem.B.dylib");
   // i18n-exempt: C declarations koffi binds, read by no one. Every pointer is
   // a Buffer the call writes into; a Buffer reaches `void *` as its own bytes.
@@ -124,7 +123,7 @@ function onWorker<T>(fn: NativeCall, ...args: unknown[]): Promise<T> {
 
 /** One `sysctlbyname` read into `size` bytes: the bytes and how many the kernel wrote, or null when it refused. */
 async function sysctlBytes(
-  native: Bound,
+  native: MacMemoryCalls,
   name: string,
   size: number,
 ): Promise<{ bytes: Buffer; length: number } | null> {
@@ -142,14 +141,14 @@ async function sysctlBytes(
  * `host_statistics64` counts. `sysctl.proc_translated` is missing on Intel
  * Macs, which run nothing translated.
  */
-async function runsNatively(native: Bound, arch: string): Promise<boolean> {
+async function runsNatively(native: MacMemoryCalls, arch: string): Promise<boolean> {
   if (arch === "arm64") return true;
   if (arch !== "x64") return false;
   const translated = await sysctlBytes(native, "sysctl.proc_translated", 4);
   return translated === null || macPressureLevelFrom(translated.bytes, translated.length) === 0;
 }
 
-async function readPages(native: Bound): Promise<MacPageBytes | null> {
+async function readPages(native: MacMemoryCalls): Promise<MacPageBytes | null> {
   const host = await onWorker<number>(native.hostSelf);
   if (!host) return null;
   try {
@@ -201,7 +200,7 @@ function bounded<T>(miss: T, read: () => Promise<T>): () => Promise<T> {
 }
 
 /** The reader over `native`'s calls for a process built for `arch` (`process.arch`). */
-export function nativeMemoryFrom(native: Bound, arch: string): MacNativeMemory {
+export function nativeMemoryFrom(native: MacMemoryCalls, arch: string): MacNativeMemory {
   const nativeHere = runsNatively(native, arch).catch(() => false);
   const whenNative =
     <T>(miss: T, read: () => Promise<T>) =>
