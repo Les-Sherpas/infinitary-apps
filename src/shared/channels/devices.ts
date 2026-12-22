@@ -57,6 +57,12 @@ import { nearbyMacsViewSchema } from "../nearbyMacs";
 import { phonePushAnswerSchema, phonePushRegistrationSchema } from "../phonePush";
 import { computerDirectedSchema } from "../placement";
 import {
+  cardFrameMountRequestSchema,
+  frameMountAnswerSchema,
+  panelFrameMountRequestSchema,
+  pluginFrameMountRequestSchema,
+} from "../plugins/frameDocument";
+import {
   packageUpdateAddressQuestionSchema,
   remoteLoginAddAnswerSchema,
   remoteLoginAddOptionsSchema,
@@ -92,6 +98,17 @@ import { workSetupReportSchema } from "../workSetup";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** Your computers and phones: who is in reach, pairing, their sign-ins and joining another Mac. */
+/**
+ * A mount request as a browser's connection carries it: the window's own
+ * (`frameMountRequestSchema`), with a plugin's template written without the
+ * `kind` it never has, which JSON Schema cannot say is absent.
+ */
+const browserFrameMountRequestSchema = z.union([
+  cardFrameMountRequestSchema,
+  panelFrameMountRequestSchema,
+  pluginFrameMountRequestSchema.omit({ kind: true }),
+]);
+
 export const deviceChannels = {
   // Shared live observations carry no sign-in or device-management authority.
   "inf:computers:presence": {
@@ -1036,5 +1053,21 @@ export const deviceChannels = {
     reach: "views",
     request: z.tuple([]),
     response: browsersViewSchema,
+  },
+  // The card bodies and panels a paired browser mounts, which the door serves it under the key
+  // its welcome named (docs/browser-door.md, "Frames").
+  "inf:browsers:frame-mount": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([browserFrameMountRequestSchema]),
+    response: frameMountAnswerSchema,
+  },
+  "inf:browsers:frame-unmount": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: okSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

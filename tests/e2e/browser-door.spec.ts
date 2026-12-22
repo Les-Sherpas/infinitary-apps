@@ -9,6 +9,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices } from "./deviceFixtures";
+import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { readSavedData } from "./savedData";
 import { shownCard } from "./stack";
@@ -17,13 +18,15 @@ import { shownCard } from "./stack";
  * The browser door (docs/browser-door.md), from the approved plan for
  * opening the first mate in a browser: + A browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
- * shows the first mate's window and answers a card; Remove cuts it off at
+ * shows the first mate's window, answers a card and runs a card's own
+ * script from a frame the door serves it; Remove cuts it off at
  * once; another origin, an unpaired key and a removed key are each refused
  * before any frame; and a page still holding a removed browser's key says it
  * is not paired. Settings is driven by keys (docs/keyboard.md).
  */
 
 const TITLE = "Choose the harbour for Friday";
+const SCRIPTED = "Read the tide table";
 
 /** What the door answers an upgrade, before any frame: the status, or "open" when it let the socket in. */
 function upgrade(port: number, query: URLSearchParams, origin: string): Promise<number | "open"> {
@@ -70,6 +73,19 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
       { id: "wait", label: "Wait for the west one" },
     ],
   });
+  // The captain's choice on the review (2026-12-22): a card's own script runs in a browser too,
+  // from a frame the door serves under that browser's key.
+  new CardStore(db).upsert({
+    id: "tide-table",
+    title: SCRIPTED,
+    author: "firstmate",
+    meta: "firstmate",
+    priority: 40,
+    body: "<p role=\"status\">waiting</p><script>document.querySelector('[role=status]').textContent = 'ran';</script>",
+    status: "ready",
+    createdAt: Date.now(),
+    actions: [{ id: "done", label: "Done", default: true }],
+  });
   db.close();
   const port = await claimedPort();
   const origin = `http://localhost:${port}`;
@@ -114,6 +130,16 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
         ),
       )
       .toEqual({ chosen_action: "east" });
+
+    // The next card carries its own script: mounted at the door under this browser's key, it runs.
+    await expect(shownCard(tab, SCRIPTED)).toBeVisible();
+    await expect(cardBodyElement(tab, SCRIPTED)).toHaveAttribute(
+      "src",
+      new RegExp(`^${origin}/frame/[A-Za-z0-9_-]{32}/card-[0-9a-f-]{36}/$`),
+    );
+    await expect(cardBody(tab, SCRIPTED).getByRole("status")).toHaveText("ran", {
+      timeout: 20_000,
+    });
 
     // Another origin is refused before any frame, at the challenge and at the upgrade.
     expect((await challenge(port, "https://evil.example")).status).toBe(403);

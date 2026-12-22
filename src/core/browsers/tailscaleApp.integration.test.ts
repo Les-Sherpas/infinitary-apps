@@ -169,7 +169,7 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     // The stand-in's Tailscale addresses are not this computer's, so no real door can listen
     // there; a door holding every address it is asked about stands in, and the links read
     // only what the Tailscale app said. browserDoor.test.ts owns a port another program holds.
-    home.useDoor({ reconcile: async () => {}, serves: () => true });
+    home.attachDoor({ reconcile: async () => {}, serves: () => true });
     return home;
   }
 

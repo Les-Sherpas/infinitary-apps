@@ -193,6 +193,9 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:moved",
   "inf:call:output",
   "inf:call:end",
+  // A paired browser's frames are its own: its key, and the mounts it made (docs/browser-door.md, "Frames").
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
@@ -201,6 +204,8 @@ const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
 const WINDOW_ONLY = "Only a window says whether it is in front or someone is at its computer.";
+// i18n-exempt: a refusal only a hand-made call meets; a paired browser's own page names it
+const BROWSER_FRAMES_ONLY = "Only a paired browser draws the first mate's frames through its door.";
 // i18n-exempt: a refusal only a hand-made call meets; a window's own connection names it
 const CALL_WINDOW_ONLY = "Only a window holds a call: it plays the voice and hears the microphone.";
 
@@ -1021,6 +1026,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
+    "inf:browsers:frame-mount": refuse(BROWSER_FRAMES_ONLY),
+    "inf:browsers:frame-unmount": refuse(BROWSER_FRAMES_ONLY),
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),
@@ -1607,11 +1614,40 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   // A view's watch of a task's browser (docs/task-browser.md, "The view"):
   // the captain's alone, wherever they sit, and its pictures go back to the
   // window or connection that asked.
+  /**
+   * A paired browser's frames, asked on its own connection: a window or
+   * device that is no paired browser is refused, and a browser's mounts go
+   * when its connection does.
+   */
+  const answerBrowserFrames = async (
+    channel: "inf:browsers:frame-mount" | "inf:browsers:frame-unmount",
+    rawArgs: unknown,
+    viewer: BrowserViewer,
+  ): Promise<unknown> => {
+    const browserId = viewer.browser;
+    const frames = browserId ? services.pairedBrowsers.framesFor(browserId) : null;
+    if (!browserId || !frames) throw new Error(BROWSER_FRAMES_ONLY);
+    if (channel === "inf:browsers:frame-unmount") {
+      const [mountId] = parseInvokeRequest("inf:browsers:frame-unmount", rawArgs);
+      frames.unmount(browserId, mountId);
+      return { ok: true };
+    }
+    const [request] = parseInvokeRequest("inf:browsers:frame-mount", rawArgs);
+    const answer = await frames.mount(browserId, request);
+    if ("mountId" in answer) {
+      const { mountId } = answer;
+      viewer.onGone(() => frames.unmount(browserId, mountId));
+    }
+    return answer;
+  };
+
   const answerViewer = async (
     channel: CoreInvokeChannel,
     rawArgs: unknown,
     viewer: BrowserViewer,
   ): Promise<unknown> => {
+    if (channel === "inf:browsers:frame-mount" || channel === "inf:browsers:frame-unmount")
+      return answerBrowserFrames(channel, rawArgs, viewer);
     if (channel === "inf:browser:watch") {
       const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
       return browserViews.watch(viewer, taskId);

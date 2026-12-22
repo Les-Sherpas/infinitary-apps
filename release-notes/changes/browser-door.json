@@ -4,7 +4,7 @@
       "id": "browser-door",
       "kind": "feature",
       "title": "Open your first mate in a browser",
-      "body": "Settings -> Devices has + A browser: open its one-use link or scan its QR code, and the browser shows the same window as the desktop app, cards and all. On this computer it opens at localhost. On another computer on your Tailscale network it opens at this computer's Tailscale name over HTTPS, once you turn on HTTPS certificates for the network. Each paired browser has its own row with Remove, which shuts it out at once. Dictation, the overlay key, the Dock, Start at login and updates stay with the desktop app.",
+      "body": "Settings -> Devices has + A browser: open its one-use link or scan its QR code, and the browser shows the same window as the desktop app, with its cards, pictures and panels. On this computer it opens at localhost. On another computer on your Tailscale network it opens at this computer's Tailscale name over HTTPS, once you turn on HTTPS certificates for the network. Each paired browser has its own row with Remove, which shuts it out at once. Dictation, the overlay key, the file viewer, the Dock, Start at login and updates stay with the desktop app.",
       "area": "devices",
       "picture": {
         "dark": "browser-door-dark.webp",

@@ -193,6 +193,8 @@ export type PairedBrowsers = {
   holds(id: string): boolean;
   remove(id: string): boolean;
   subscribe(listener: () => void): () => void;
+  /** The key a paired browser's frame paths carry, or null where the home serves it no frames. */
+  frameKey?(id: string): string | null;
 };
 
 export type ConnectionOptions = {

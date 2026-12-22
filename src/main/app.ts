@@ -77,11 +77,12 @@ import { type CardOverlayHost, cardOverlayAbsence, startCardOverlay } from "./ca
 import { disableChromiumFeatures } from "./chromiumFeatures";
 import { chooseChromiumPasswordStore } from "./chromiumPasswordStore";
 import { commandStarter, letViewAgentGo, moveLoginToCommand } from "./commandStarter";
+import { BrowserFrames } from "./frames/browserFrames";
 import { windowFileViews } from "./frames/fileViews";
 import { frameFontFiles } from "./frames/fontFiles";
 import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
-import { handleFrameProtocol } from "./frames/frameProtocol";
+import { type FrameHosts, handleFrameProtocol } from "./frames/frameProtocol";
 import { armFreezeRecorder } from "./freezeArming";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
@@ -1071,6 +1072,10 @@ export async function startApp(
       };
       // Loaded by the core's start alone, so a window that starts no core never evaluates it.
       let coreCode: typeof import("./coreCode") | undefined;
+      // The frame hosts the window draws with, which the browser door also serves its paired
+      // browsers (docs/browser-door.md, "Frames"); made below, after the connection starts.
+      let frameHosts: FrameHosts | null = null;
+      const browserFrames = new BrowserFrames(() => frameHosts);
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
         keySystem: desktop.keys,
@@ -1228,6 +1233,7 @@ export async function startApp(
         startConnection: (core) => {
           // The shell opens the connection only on a core startCore returned, so the code is loaded.
           if (!coreCode) throw new Error("The connection opened before its core started.");
+          core.services.pairedBrowsers.attachFrames(browserFrames);
           return coreCode.openHomeConnection(core, () => nameNow, {
             ...(life.ownRun ? { localDoorRun: life.ownRun } : {}),
             ...(standInContract ? { protocolVersion: standInContract } : {}),
@@ -1236,6 +1242,7 @@ export async function startApp(
             ...(standInSpelling ? { speaks: standInSpelling } : {}),
             appVersion: app.getVersion(),
             browserFiles: { renderer: join(mainDir, "../renderer"), web: join(mainDir, "../web") },
+            browserFrames: (path, origin, details) => browserFrames.answer(path, origin, details),
           });
         },
         // The window here reaches its first mate through that door, as a
@@ -1464,13 +1471,14 @@ export async function startApp(
         reset: resets.inApp(shell, secrets?.authentication),
       });
       handleVoiceModelProtocol(voiceModel);
-      handleFrameProtocol({
+      frameHosts = {
         mounts: frameMounts,
         fonts: frameFontFiles,
         pictures: () => shell.pictures(),
         lib: frameLib,
         views: fileViews,
-      });
+      };
+      handleFrameProtocol(frameHosts);
       // A 5-minute setInterval fires once late after a sleep and then drifts,
       // which is exactly when a reading is most likely to be both wrong and
       // fixable. The shell owns this trigger because only the shell can see the

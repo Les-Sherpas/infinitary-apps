@@ -14,7 +14,12 @@ import { DEFAULT_CARD_OVERLAY } from "@shared/cardOverlay";
 import { CARD_MEDIA_PIECE_BYTES } from "@shared/cardPictures";
 import { HOME } from "@shared/deviceNames";
 import { type CoreInvokeChannel, invokeContract, isViewInvokeChannel } from "@shared/ipc";
-import { DEFAULT_SAVED_KEYMAP, type KeymapSnapshot, keymapSnapshot } from "@shared/keymap";
+import {
+  type KeymapSnapshot,
+  keymapSnapshot,
+  readSavedKeymap,
+  savedKeymapSchema,
+} from "@shared/keymap";
 import { DEFAULT_KEY_REMINDERS } from "@shared/keyReminders";
 import { isSafeCardHref } from "@shared/linkify";
 import { MESSAGE_FILES_MAX_BYTES } from "@shared/pictureSets";
@@ -242,9 +247,22 @@ function chooseFiles(): Promise<ChosenFile[] | null> {
   });
 }
 
+const KEYMAP_KEY = "infinitary-keymap";
+
+/** The keys saved in this origin's storage, as a desktop window keeps its keys on its own computer. */
+function savedKeys(): ReturnType<typeof readSavedKeymap> {
+  const raw = localStorage.getItem(KEYMAP_KEY);
+  if (raw === null) return readSavedKeymap(undefined);
+  try {
+    return readSavedKeymap(JSON.parse(raw));
+  } catch {
+    return readSavedKeymap(null);
+  }
+}
+
 let keymap: KeymapSnapshot | null = null;
 function keymapNow(system: KeySystem): KeymapSnapshot {
-  keymap ??= keymapSnapshot({ saved: DEFAULT_SAVED_KEYMAP, unreadable: false }, 1, [], system);
+  keymap ??= keymapSnapshot(savedKeys(), 1, [], system);
   return keymap;
 }
 
@@ -304,6 +322,14 @@ const ANSWERS: Record<string, Answer> = {
       panels as KeymapSnapshot["panels"],
       context.system,
     );
+    return keymap;
+  },
+  "inf:keyboard:save": ([saved], context) => {
+    const keys = savedKeymapSchema.parse(saved);
+    localStorage.setItem(KEYMAP_KEY, JSON.stringify(keys));
+    const now = keymapNow(context.system);
+    keymap = keymapSnapshot(savedKeys(), now.version + 1, now.panels, context.system);
+    context.push("inf:keyboard:keymap", keymap);
     return keymap;
   },
   "inf:keyboard:reminders": () => DEFAULT_KEY_REMINDERS,
@@ -385,9 +411,10 @@ const ANSWERS: Record<string, Answer> = {
   "inf:cards:view-close": () => ok,
   "inf:plugins:view-kept-file": () => ({ refused: "not-viewable" }),
 
-  // The app-frame: scheme is the desktop program's; a browser draws card bodies only in srcdoc frames.
-  "inf:frames:mount": () => ({ refused: "not-served-now" }),
-  "inf:frames:unmount": () => ok,
+  // The app-frame: scheme is the desktop program's; in a browser the door serves the frame
+  // hosts under /frame/<key>/ (docs/browser-door.md, "Frames"), and the first mate mounts them.
+  "inf:frames:mount": (args, context) => context.ask("inf:browsers:frame-mount", args),
+  "inf:frames:unmount": (args, context) => context.ask("inf:browsers:frame-unmount", args),
   "inf:frames:alive": () => ok,
   "inf:frames:focused": () => null,
 
@@ -415,6 +442,71 @@ const ANSWERS: Record<string, Answer> = {
 };
 
 /**
+ * The desktop program's requests this page answers no stand-in for, each
+ * with where the browser window leaves it: answered by the bridge itself,
+ * or reached by no control the window draws in a browser. A request named
+ * here throws in `answerHere`, as a desktop view refuses one its own
+ * program does not answer.
+ */
+export const HOST_NOT_ANSWERED_HERE: Readonly<Record<string, string>> = {
+  "inf:keyboard:offer": "The bridge matches the key itself against the installed keymap.",
+  "inf:window:fence": "The bridge answers it once every push before it was handed on.",
+  "inf:devices:first-mates":
+    "Refused, so the window keeps no first mates list: no switcher, Your first mates or Add another first mate.",
+  "inf:devices:join":
+    "Only Add another first mate and the first-run gate's own choices join, which a browser never draws.",
+  "inf:devices:join-at":
+    "Only Add another first mate and the first-run gate's own choices join, which a browser never draws.",
+  "inf:devices:join-held":
+    "Only Add another first mate and the first-run gate's own choices join, which a browser never draws.",
+  "inf:devices:set-up-here":
+    "Only Add another first mate and the first-run gate's own choices ask it, which a browser never draws.",
+  "inf:devices:take-over":
+    "Take over shows only on a first mates row or a takeOver offer, and a browser has neither.",
+  "inf:devices:reach-at":
+    "Reach another address shows only where this computer reachesAnother, which a browser never says.",
+  "inf:devices:local-tailscale:get":
+    "Refused, so built-in Tailscale's row for this computer draws nothing in a browser.",
+  "inf:devices:local-tailscale:set":
+    "Only built-in Tailscale's row for this computer asks it, which a browser never draws.",
+  "inf:devices:local-tailscale:logout":
+    "Only built-in Tailscale's row for this computer asks it, which a browser never draws.",
+  "inf:devices:confirm-move": "The window's page never asks it; the desktop program does.",
+  "inf:devices:reach": "The window's page never asks it; the desktop program does.",
+  "inf:cards:view-piece":
+    "Only the file viewer asks it, and inf:cards:view-file answers not-viewable here, so it never opens.",
+  "inf:secrets:export":
+    "The first mate refuses Secrets to a browser as to a phone, so its history and export never show.",
+  "inf:app:open-runbook-folder":
+    "Runbooks on a view open their folder in the window instead of asking.",
+  "inf:app:open-kept-files": "Kept files on a view draws no Open button.",
+  "inf:app:reset":
+    "Reset shows on a view only where the first mate's computer says homeResets, which a browser never says.",
+  "inf:overlay:settings:set":
+    "The card overlay's row draws nothing while its settings answer unsupported, as they do here.",
+  "inf:overlay:ready":
+    "Only the card overlay's own window asks it, and the door never serves that page.",
+  "inf:overlay:hide":
+    "Only the card overlay's own window asks it, and the door never serves that page.",
+  "inf:overlay:wide":
+    "Only the card overlay's own window asks it, and the door never serves that page.",
+  "inf:overlay:pointer":
+    "Only the card overlay's own window asks it, and the door never serves that page.",
+  "inf:overlay:shape":
+    "Only the card overlay's own window asks it, and the door never serves that page.",
+  "inf:voice:warm-up": "Dictation's recognizer answers none here, so the microphone never shows.",
+  "inf:voice:transcribe":
+    "Dictation's recognizer answers none here, so the microphone never shows.",
+};
+
+const LOOK_READS = new Set(["inf:settings:appearance:get", "inf:settings:layout:get"]);
+
+/** Whether this page has its own answer for a request, rather than asking the first mate. */
+export function answersHere(channel: string): boolean {
+  return channel in ANSWERS || LOOK_READS.has(channel);
+}
+
+/**
  * A request's answer in this browser, or `undefined` when the first mate
  * answers it over the connection. Throws for one neither answers.
  */
@@ -425,7 +517,7 @@ export function answerHere(
 ): { value: unknown } | undefined {
   const answer = ANSWERS[channel];
   if (answer) return { value: answer(args, context) };
-  if (channel === "inf:settings:appearance:get" || channel === "inf:settings:layout:get") {
+  if (LOOK_READS.has(channel)) {
     const look = savedLook()[channel === "inf:settings:appearance:get" ? "appearance" : "layout"];
     return look === undefined ? undefined : { value: look };
   }

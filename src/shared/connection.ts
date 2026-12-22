@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { browserFrameKeySchema } from "./browserFrames";
 import {
   automaticStartupSchema,
   deviceChipSchema,
@@ -613,6 +614,13 @@ export const homeFrameSchema = z.union([
      * docs/helper.md). Absent for a view.
      */
     takesWork: z.boolean().optional(),
+    /**
+     * For a paired browser: the key its frame paths carry on the browser door
+     * (docs/browser-door.md, "Frames"), said before any push so a card it
+     * draws already loads from them. Absent for a device, and where the home
+     * serves no frames.
+     */
+    frameKey: browserFrameKeySchema.optional(),
     /**
      * For a computer that runs work: the home's own app version, which an
      * update that waits for a yes there names beside its own (`local-yes`).

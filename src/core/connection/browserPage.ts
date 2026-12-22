@@ -1,3 +1,4 @@
+import { BROWSER_FRAME_PATH } from "@shared/browserFrames";
 import { type BrowserPageFacts, browserPageFactsSchema } from "@shared/browsers";
 import { APP_FRAME_SCHEME, APP_MODEL_SCHEME, PRODUCTION_CSP } from "@shared/csp";
 
@@ -25,21 +26,23 @@ export function pageEntryOf(html: string): PageEntry {
 
 /**
  * The page's policy: the window's own (docs/architecture.md section 4), with
- * the frame scheme's sources narrowed to the door's own origin, which a
- * browser cannot load the scheme from; the socket's address named, which
+ * the frame scheme's sources at the door's frame paths, since a browser
+ * cannot load the scheme (docs/browser-door.md, "Frames"); the socket's address named, which
  * Safari does not read into 'self'; the voice model's scheme gone; and no
  * other page may frame it, give it a base or take a form from it.
  */
 export function browserPageCsp(origin: string): string {
   const socket = origin.replace(/^http/, "ws");
+  // The desktop's frame scheme is the door's frame paths here, which answer a paired browser's key alone.
+  const frames = `${origin}${BROWSER_FRAME_PATH}`;
   return `${PRODUCTION_CSP.replace(
     `connect-src 'self' ${APP_MODEL_SCHEME}:`,
     `connect-src 'self' ${socket}`,
   )
-    .replace(`media-src 'self' ${APP_FRAME_SCHEME}://media`, "media-src 'self'")
+    .replace(`media-src 'self' ${APP_FRAME_SCHEME}://media`, `media-src 'self' ${frames}`)
     .replaceAll(
       ` ${APP_FRAME_SCHEME}:`,
-      "",
+      ` ${frames}`,
     )}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`;
 }
 

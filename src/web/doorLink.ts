@@ -1,3 +1,4 @@
+import { browserFrameKeySchema } from "@shared/browserFrames";
 import {
   BROWSER_CHALLENGE_PATH,
   BROWSER_UPGRADE_QUERY,
@@ -50,6 +51,8 @@ export type DoorWelcome = {
   access: "full" | "read";
   changes: readonly string[];
   catchUp: "replay" | "reload";
+  /** The key this browser's frame paths carry (docs/browser-door.md, "Frames"), or null where the home serves none. */
+  frameKey: string | null;
 };
 
 /** The live frames a window draws, outside the numbered pushes, as a desktop view broadcasts them. */
@@ -247,6 +250,7 @@ export class DoorLink {
           access: frame.access === "full" ? "full" : "read",
           changes,
           catchUp: frame.catchUp === "replay" ? "replay" : "reload",
+          frameKey: browserFrameKeySchema.safeParse(frame.frameKey).data ?? null,
         });
         const queued = this.queued;
         this.queued = [];

@@ -1,3 +1,4 @@
+import { windowFrameText } from "@shared/browserFrames";
 import * as m from "@shared/i18n/messages.generated";
 import type { FrameEntryRef, HostMessage } from "@shared/plugins/bridge";
 import { FRAME_ALLOW, FRAME_ALLOW_WITH_SOUND, FRAME_SANDBOX } from "@shared/plugins/containment";
@@ -621,7 +622,7 @@ export function FrameMount({
       title={title}
       sandbox={FRAME_SANDBOX}
       allow={soundHandedDown ? FRAME_ALLOW_WITH_SOUND : FRAME_ALLOW}
-      src={mount.url}
+      src={windowFrameText(mount.url)}
       data-frame-mount={mount.mountId}
       data-frame-drawn={drawn ? "" : undefined}
       data-frame-steady={steady ? "" : undefined}

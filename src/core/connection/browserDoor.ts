@@ -9,6 +9,7 @@ import { createServer as createHttpsServer } from "node:https";
 import type { Server as NetServer, Socket } from "node:net";
 import { extname, join, normalize, sep } from "node:path";
 import type { Duplex } from "node:stream";
+import { BROWSER_FRAME_PATH } from "@shared/browserFrames";
 import {
   BROWSER_CHALLENGE_PATH,
   BROWSER_DOOR_PORT,
@@ -77,6 +78,16 @@ export type BrowserDoorOptions = {
     BrowserPageFacts,
     "protocolVersion" | "appVersion" | "changes" | "laterChanges"
   >;
+  /**
+   * The answer to a path under `/frame/` at the door's origin, or null for a
+   * key no paired browser holds (docs/browser-door.md, "Frames"); absent, the
+   * door serves no frames.
+   */
+  frames?: (
+    path: string,
+    origin: string,
+    details: { method: string; range: string | null },
+  ) => Promise<Response | null>;
   port?: number;
   onProblem?: (text: string) => void;
   now?: () => number;
@@ -222,19 +233,59 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     });
   };
 
+  /** A frame's document, module, picture or font, streamed as the home's frame hosts answer it. */
+  const frame = (
+    asked: IncomingMessage,
+    response: ServerResponse,
+    path: string,
+    origin: string,
+  ) => {
+    if (asked.method !== "GET" && asked.method !== "HEAD") return send(response, 405, "");
+    if (!options.frames) return send(response, 404, "");
+    const details = { method: asked.method, range: asked.headers.range ?? null };
+    options.frames(path, origin, details).then(
+      async (answer) => {
+        if (!answer) return send(response, 404, "");
+        const headers: Record<string, string> = {};
+        answer.headers.forEach((value, name) => {
+          headers[name] = value;
+        });
+        // Every frame answer is read by the frames' opaque origin, never framed by another page.
+        response.writeHead(answer.status, {
+          ...ALWAYS,
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Cache-Control": "no-store",
+          ...headers,
+        });
+        if (asked.method === "HEAD" || !answer.body) return void response.end();
+        response.end(Buffer.from(await answer.arrayBuffer()));
+      },
+      (error: unknown) => {
+        onProblem(`a frame could not be answered: ${(error as Error).message}`);
+        if (!response.headersSent) send(response, 500, "");
+        else response.destroy();
+      },
+    );
+  };
+
   const request = (asked: IncomingMessage, response: ServerResponse) => {
     const seen = { url: asked.url, host: asked.headers.host, origin: asked.headers.origin };
     const own = ownOriginOf(seen, origins());
     // A Host not the door's own is a name pointed at this computer: nothing answers it.
     if (!own) return send(response, 421, "");
-    if (seen.origin !== undefined && !originIsOwn(seen, own))
-      return send(response, 403, "");
     let path: string;
     try {
       path = new URL(asked.url ?? "/", own.origin).pathname;
     } catch {
       return send(response, 400, "");
     }
+    // A frame has no origin of its own, so what it loads says `null`; any other page's is refused.
+    if (
+      path.startsWith(BROWSER_FRAME_PATH) &&
+      (seen.origin === "null" || seen.origin === undefined || originIsOwn(seen, own))
+    )
+      return frame(asked, response, path, own.origin);
+    if (seen.origin !== undefined && !originIsOwn(seen, own)) return send(response, 403, "");
     if (path === BROWSER_CHALLENGE_PATH || path === BROWSER_PAIR_PATH) {
       // A change: only the door's own page asks it, so it always says where it runs.
       if (!originIsOwn(seen, own)) return send(response, 403, "");
@@ -410,8 +461,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     origins,
     listening: () =>
       listeners.map(({ address }) => `${address.includes(":") ? `[${address}]` : address}:${port}`),
-    serves: (address) =>
-      absent.has(address) || listeners.some((each) => each.address === address),
+    serves: (address) => absent.has(address) || listeners.some((each) => each.address === address),
     reconcile,
     close: async () => {
       closed = true;

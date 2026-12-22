@@ -68,7 +68,10 @@ afterEach(async () => {
   pairing = undefined;
 });
 
-async function opened(allows: () => boolean = () => true) {
+async function opened(
+  allows: () => boolean = () => true,
+  frames?: NonNullable<Parameters<typeof startBrowserDoor>[0]["frames"]>,
+) {
   const port = await claimedPort();
   const root = scratchDir("browser-door-");
   const renderer = join(root, "renderer");
@@ -92,6 +95,7 @@ async function opened(allows: () => boolean = () => true) {
     facts: () => ({ protocolVersion: "1.0.0", appVersion: "0.8.20" }),
     port,
     onProblem: () => {},
+    ...(frames ? { frames } : {}),
   });
   await door.reconcile();
   return { port, door, pairing };
@@ -235,6 +239,47 @@ describe("the browser door", () => {
     expect((await ask(port, "/%")).status).toBe(404);
   });
 
+  // The captain's choice on the review (2026-12-22): cards, pictures and panels draw in a paired
+  // browser, from frames that have no origin of its own and that no other page reads.
+  it("serves a key's frames to the frames' own null origin and the page, and to no other page", async () => {
+    const key = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    const asked: string[] = [];
+    const { port, pairing } = await opened(
+      () => true,
+      async (path, origin) => {
+        asked.push(`${origin} ${path}`);
+        return path === `/frame/${key}/images/a.png`
+          ? new Response(new Uint8Array([1, 2]), { headers: { "content-type": "image/png" } })
+          : null;
+      },
+    );
+    pairing.invite();
+    await door?.reconcile();
+    const picture = `/frame/${key}/images/a.png`;
+    const fromFrame = await ask(port, picture, { headers: { origin: "null" } });
+    expect(fromFrame.status).toBe(200);
+    expect(fromFrame.headers["content-type"]).toBe("image/png");
+    expect(fromFrame.headers["cross-origin-resource-policy"]).toBe("cross-origin");
+    expect(fromFrame.headers["x-content-type-options"]).toBe("nosniff");
+    expect((await ask(port, picture)).status).toBe(200);
+    expect((await ask(port, picture, { headers: own(port) })).status).toBe(200);
+    expect(asked).toContain(`http://localhost:${port} ${picture}`);
+
+    expect(
+      (await ask(port, picture, { headers: { origin: "https://elsewhere.example" } })).status,
+    ).toBe(403);
+    expect((await ask(port, picture, { method: "POST", headers: { origin: "null" } })).status).toBe(
+      405,
+    );
+    expect((await ask(port, `/frame/${"B".repeat(32)}/images/a.png`)).status).toBe(404);
+
+    const page = await ask(port, "/pair");
+    expect(String(page.headers["content-security-policy"])).toContain(
+      `img-src 'self' data: http://localhost:${port}/frame/;`,
+    );
+    expect(String(page.headers["content-security-policy"])).not.toContain("app-frame:");
+  });
+
   // The careful review of the browser door: another program, such as another account on this
   // computer, holding the door's port would read a link's code from the page it serves.
   it("hands out no link on this computer while another program holds the port", async () => {
@@ -260,7 +305,7 @@ describe("the browser door", () => {
       port,
       onProblem: () => {},
     });
-    home.useDoor(held);
+    home.attachDoor(held);
     try {
       const refused = await home.invite();
       expect(refused.here).toBeUndefined();

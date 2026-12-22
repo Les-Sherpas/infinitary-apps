@@ -1,3 +1,4 @@
+import { BROWSER_FRAME_BASE_GLOBAL, browserFrameBase } from "@shared/browserFrames";
 import {
   BROWSER_LINK_PATH,
   BROWSER_PAIR_PATH,
@@ -184,6 +185,10 @@ async function start(): Promise<void> {
       if (said) {
         controlOff = false;
         welcome = said;
+        // Set before the welcome's pushes are handed on, so every card and panel drawn after it
+        // loads its frames from this browser's paths on the door (docs/browser-door.md, "Frames").
+        const base = said.frameKey ? browserFrameBase(page.origin, said.frameKey) : undefined;
+        Object.assign(globalThis, { [BROWSER_FRAME_BASE_GLOBAL]: base });
         heardAt = Date.now();
         welcomes++;
         if (said.catchUp === "reload") caughtUp++;

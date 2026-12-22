@@ -88,5 +88,16 @@ A request the desktop app's own program answers is answered in the page (`answer
 - the browser's own file picker and downloads in place of the desktop's dialogs and Downloads folder;
 - the keys the window takes anywhere, matched in the page.
 
-Card bodies draw in sandboxed `srcdoc` frames, their files read through the first mate.
-The `app-frame:` scheme is the desktop program's, so a mounted card body (one with a script or a project's typeface), a panel's frame and pictures, typefaces or recordings a card names by that scheme do not load in a browser.
+## Frames
+
+A browser cannot load the desktop's `app-frame:` scheme, so the door serves that scheme's hosts to each paired browser under `/frame/<key>/<host>/` (`BrowserFrames`, `src/main/frames/browserFrames.ts`), and the page's policy names `/frame/` wherever the window's names the scheme.
+The key is random, made by the home for that browser while it is paired, and said in that browser's welcome (`frameKey`), before any push, so every card drawn after it loads from it.
+Removing the browser forgets its key and ends its mounts; the app's next start makes a new one.
+
+- A card body with a script or a project's typeface, and a panel, mount through `inf:browsers:frame-mount` and `inf:browsers:frame-unmount` on the browser's own connection: the window's frame mounts (`FrameMountRegistry`), held by that browser, which alone reaches them, and ended when its connection drops.
+- A served document keeps the desktop's policy with each scheme address at the browser's base, its inline scripts' hashes made again for the addresses they now name, and `sandbox allow-scripts` in its policy, so it has no origin even opened outside its frame. Its import map keeps the scheme's addresses its modules import, which map to the base; module bytes are never changed, so their integrity pins hold.
+- A `srcdoc` card body the window writes itself (`windowFrameDocument`, `src/shared/browserFrames.ts`) loads its pictures, typefaces and policy from the base, while its scripts and `data-inf-` names stay at the scheme, so their hashes and the names they match hold.
+- A frame's message reads its addresses back at the scheme (`windowFrameMessage`), and the window maps one again only where it loads it: the picture viewer, a sound clip, a mount's frame.
+
+Every frame answer says `nosniff` and `cross-origin` for its resources, so the frames' opaque origin reads it, and comes only to a request whose `Origin` is the frames' `null`, the door's own or absent.
+The file viewer is the desktop program's still: a card file a browser opens says it cannot be viewed here.

@@ -7,6 +7,7 @@ import {
   loopbackOrigin,
   tailscaleOrigin,
 } from "@shared/browsers";
+import type { FrameMountAnswer, FrameMountRequest } from "@shared/plugins/frameDocument";
 import { BrowserPairing } from "./browserPairing";
 import {
   certificateDue,
@@ -19,6 +20,19 @@ import {
 
 /** How often the Tailscale app is asked again whether this computer has a certificate name. */
 const TAILSCALE_READ_MS = 60_000;
+
+/**
+ * The desktop's frame hosts as the browser door serves them to paired
+ * browsers (docs/browser-door.md, "Frames"), which the home's own program
+ * holds: a key per browser for its frame paths, and the mounts it made.
+ */
+export type BrowserFrameServer = {
+  keyOf(browserId: string): string;
+  mount(browserId: string, request: FrameMountRequest): Promise<FrameMountAnswer>;
+  unmount(browserId: string, mountId: string): void;
+  /** A browser no longer paired: its key opens nothing and its mounts go. */
+  forget(browserId: string): void;
+};
 
 /** What `invite` reads of the browser door: that it followed the open link, and where it holds the port. */
 export type ServingDoor = { reconcile(): Promise<void>; serves(address: string): boolean };
@@ -56,6 +70,8 @@ export class HomeBrowserDoor {
   private readonly listeners = new Set<() => void>();
   private timer: ReturnType<typeof setInterval> | undefined;
   private door: ServingDoor | null = null;
+  private frameServer: BrowserFrameServer | null = null;
+  private framed = new Set<string>();
   /** The port the door listens on and every link names. */
   readonly port: number;
   private readonly now: () => number;
@@ -68,7 +84,10 @@ export class HomeBrowserDoor {
       now: this.now,
       ...(options.onProblem ? { onProblem: options.onProblem } : {}),
     });
+    this.framed = new Set(this.pairing.list().map((browser) => browser.id));
     this.pairing.subscribe(() => {
+      for (const id of this.framed) if (!this.pairing.holds(id)) this.frameServer?.forget(id);
+      this.framed = new Set(this.pairing.list().map((browser) => browser.id));
       this.changed();
       void this.read();
     });
@@ -112,8 +131,18 @@ export class HomeBrowserDoor {
     return { addresses: reading.addresses, certificate: this.certificate };
   }
 
+  /** The frames the door serves, from the home's own program; a run with no window serves none. */
+  attachFrames(frames: BrowserFrameServer): void {
+    this.frameServer = frames;
+  }
+
+  /** The frames a paired browser draws, or null where the home serves none or it is not paired. */
+  framesFor(browserId: string): BrowserFrameServer | null {
+    return this.pairing.holds(browserId) ? this.frameServer : null;
+  }
+
   /** The door that serves this pairing, which the home starts once the window's build is found. */
-  useDoor(door: ServingDoor): void {
+  attachDoor(door: ServingDoor): void {
     this.door = door;
   }
 
@@ -128,7 +157,7 @@ export class HomeBrowserDoor {
     const serves = (address: string) => this.door?.serves(address) ?? false;
     const here = serves("127.0.0.1") && serves("::1");
     const served = this.doorTailscale();
-    const tailscale = served !== null && served.addresses.every(serves);
+    const tailscale = served?.addresses.every(serves) === true;
     if (!here && !tailscale) this.pairing.stop(handle);
     return {
       handle,

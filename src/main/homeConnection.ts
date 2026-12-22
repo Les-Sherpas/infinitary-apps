@@ -1,5 +1,9 @@
 import { openCommandDoor } from "@core/axi/commandDoor";
-import { type BrowserDoorFiles, startBrowserDoor } from "@core/connection/browserDoor";
+import {
+  type BrowserDoorFiles,
+  type BrowserDoorOptions,
+  startBrowserDoor,
+} from "@core/connection/browserDoor";
 import { type ConnectionOptions, startConnection } from "@core/connection/connection";
 import { CONTRACT_CHANGES, changeLists } from "@core/connection/contractChanges";
 import type { Core } from "@core/index";
@@ -17,9 +21,11 @@ export function openHomeConnection(
   > & {
     /** The built window and web bridge the browser door serves (docs/browser-door.md); absent, no door. */
     browserFiles?: BrowserDoorFiles;
+    /** The window's frame hosts, which the door serves its paired browsers (docs/browser-door.md, "Frames"). */
+    browserFrames?: BrowserDoorOptions["frames"];
   },
 ) {
-  const { browserFiles, ...connectionOptions } = options;
+  const { browserFiles, browserFrames, ...connectionOptions } = options;
   const browsers = core.services.pairedBrowsers;
   // The captain's own command enters at the local door, as the
   // captain, while its switch in Integrations is on (docs/axi-commands.md).
@@ -32,7 +38,14 @@ export function openHomeConnection(
     localDoor: core.paths.localDoorDir,
     ...connectionOptions,
     // A paired browser is a window held while its key is (docs/browser-door.md).
-    browsers: browsers.pairing,
+    browsers: {
+      any: () => browsers.pairing.any(),
+      holds: (id) => browsers.pairing.holds(id),
+      remove: (id) => browsers.pairing.remove(id),
+      subscribe: (listener) => browsers.pairing.subscribe(listener),
+      // The key its frame paths carry on the door (docs/browser-door.md, "Frames").
+      frameKey: (id) => browsers.framesFor(id)?.keyOf(id) ?? null,
+    },
     // Where devices find this computer: every address a link may carry.
     address: () => core.services.devices.listenHosts(),
     port: core.services.devices.port,
@@ -75,6 +88,7 @@ export function openHomeConnection(
         allows: () => browsers.allows(),
         tailscale: () => browsers.doorTailscale(),
         port: browsers.port,
+        ...(browserFrames ? { frames: browserFrames } : {}),
         facts: () => ({
           protocolVersion: connectionOptions.protocolVersion ?? PROTOCOL_VERSION,
           appVersion: connectionOptions.appVersion ?? "0.0.0",
@@ -82,7 +96,7 @@ export function openHomeConnection(
         }),
       })
     : null;
-  if (door) browsers.useDoor(door);
+  if (door) browsers.attachDoor(door);
   // The door follows the Tailscale name and certificate, and the policy, as they change.
   const stopBrowsers = browsers.subscribe(() => void door?.reconcile());
   const stopPolicy = core.services.policy.subscribe(() => void door?.reconcile());

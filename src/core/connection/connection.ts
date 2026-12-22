@@ -742,6 +742,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         get phone() {
           return client.phone === true;
         },
+        get browser() {
+          return client.browser ? client.device.id : undefined;
+        },
       };
       return client.viewer;
     };
@@ -887,6 +890,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.phone = phone;
       const name = homeName();
       const takeOverId = devices.takeOver?.() ?? null;
+      const frameKey = client.browser ? (browsers?.frameKey?.(client.device.id) ?? null) : null;
       if (client.phone)
         client.catchUp = watchCatchUp({
           lost: hello.cursor ? journal.lost(hello.cursor) : "no-place",
@@ -921,6 +925,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           // A computer that runs work takes new work only on this home's own
           // major (docs/helper.md); a view is never sent work.
           ...(role === "work" ? { takesWork: takes } : {}),
+          ...(frameKey ? { frameKey } : {}),
           // An update there asks its person, naming both versions (`local-yes`).
           ...(role === "work" && options.appVersion ? { appVersion: options.appVersion } : {}),
           // Where its work runs decides that work's priority there: the home
