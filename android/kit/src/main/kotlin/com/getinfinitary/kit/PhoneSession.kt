@@ -163,8 +163,9 @@ class PhoneSession(
      * card is shown on Home, the notice is opened or dismissed, or the connection stops (the iPhone's `notice`).
      */
     val notice: StateFlow<PhoneNotice?> = attention.notice
-    /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
+    /** How the call reaches the home, asking only what the home's welcome lists. */
     internal val callLink = PhoneSessionCallLink(::ask) { homeTakesCallOutput }
+    /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
     val call = PhoneCall(scope, callLink, now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
         call::turned)
