@@ -155,6 +155,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/tasks/taskService.graph.test.ts",
       "src/core/tasks/taskService.releases.test.ts",
       "src/core/tasks/taskService.stepDrop.test.ts",
+      "src/core/tasks/taskStarts.freedPlacement.test.ts",
       "src/core/terminalStep/terminalStepWaits.test.ts",
       "tests/e2e/scenarios/followBase.test.ts",
       "tests/intake-replay-set.test.ts",

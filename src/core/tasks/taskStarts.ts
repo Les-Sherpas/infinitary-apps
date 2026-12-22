@@ -788,6 +788,16 @@ export class TaskStarts {
             : outcome.kind === "lost" || outcome.kind === "behind"
               ? { gate: null, startNotice: null, startPolicy: "when-ready" as const }
               : {};
+      const backlog = outcome.kind === "failed" || (outcome.kind === "retry" && outcome.backlog);
+      // A start that prepared nothing lets Automatic's choice go with it, so
+      // the task reads as never started: its Runs on can change and the next
+      // start chooses afresh. Once preparation began, that computer may hold
+      // work for this order, so the order stays for the start that tries again.
+      const freesPlacement =
+        backlog &&
+        !!record.placement &&
+        !record.placement.preparationStarted &&
+        !record.sessionFile;
       const keepsWorkspace =
         outcome.kind === "retry" ||
         outcome.kind === "behind" ||
@@ -802,9 +812,8 @@ export class TaskStarts {
           ? {}
           : { repoDir: "", worktreeDir: "", branch: "", workspaceState: "none" as const }),
         ...unclaimed,
-        ...(outcome.kind === "failed" || (outcome.kind === "retry" && outcome.backlog)
-          ? { startPolicy: "on-request" as const }
-          : {}),
+        ...(backlog ? { startPolicy: "on-request" as const } : {}),
+        ...(freesPlacement ? { placement: null, deviceId: null } : {}),
         updatedAt: at,
       });
       this.writer.addEvent({
