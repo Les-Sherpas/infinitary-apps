@@ -246,11 +246,11 @@ export class FreezeTally {
     } catch {
       return;
     }
-    this.worker.unref();
     this.worker.on("message", (message: { earlier?: unknown; summaries?: unknown }) => {
       if (typeof message.earlier !== "number") return;
       const answer = this.answers.get(message.earlier);
       this.answers.delete(message.earlier);
+      if (this.answers.size === 0) this.worker?.unref();
       const summaries = z.array(summarySchema).safeParse(message.summaries);
       answer?.(summaries.success ? summaries.data : []);
     });
@@ -261,6 +261,10 @@ export class FreezeTally {
     };
     this.worker.on("error", end);
     this.worker.on("exit", end);
+    // An ask waiting keeps the process alive until it is answered, and an
+    // idle tally keeps none alive. After the listeners: adding a worker's
+    // first "message" listener refs it again in Node.
+    this.worker.unref();
   }
 
   private send(message: object): void {
@@ -290,6 +294,7 @@ export class FreezeTally {
     const asked = ++this.asked;
     return new Promise((resolve) => {
       this.answers.set(asked, resolve);
+      if (this.answers.size === 1) this.worker?.ref();
       this.send({ earlier: asked });
     });
   }
