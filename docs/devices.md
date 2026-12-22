@@ -126,6 +126,7 @@ Turning it off happens at once while nothing waits there; while runs wait, the h
 Escape or Keep it on gives focus back to the switch, which is a Tab stop answering Space like every switch.
 Activity says each change, naming the window it was changed on when that was another computer's (`device_scheduler`).
 The phone apps show no list of computers, so they show no switch.
+`tests/browser/devices-tab-scheduler.test.tsx` covers the group, Space on the switch and the question by keys; `tests/e2e/system-resource-scheduler.spec.ts` covers the switch off on a fresh launch, on by keys with its Activity line, and on again after a relaunch.
 
 ### Staying awake while it works
 

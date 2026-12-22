@@ -8,7 +8,7 @@ A crewmate's served words now follow that switch on the computer its task runs o
 - The load command itself stays in every shell that had it, so a background job's receipt keeps its cancel line, and its bare help says when the computer's scheduler is off.
 
 The first mate's fixed prompt is unchanged.
-A crewmate where it is off is served about 170 fewer tokens, the load line and the load wrapper's clause in the secrets line.
+A crewmate where it is off is served about 300 fewer tokens (about 1,250 characters), the load line and the load wrapper's clause in the secrets line.
 
 ## Served sentence ledger
 
