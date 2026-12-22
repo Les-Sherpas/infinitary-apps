@@ -162,7 +162,7 @@ describe("one computer's files", () => {
     ];
     for (const path of refusals)
       await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
-        "is protected, like the app's own sign-ins or keys, which the files command never copies.",
+        "is protected. The files command never copies the app's own sign-ins or keys.",
       );
     await expect(
       reach.answer("inf:files:list", [{ path: "~/Documents/innocent" }]),
@@ -195,9 +195,11 @@ describe("one computer's files", () => {
     ];
     for (const path of refusals)
       await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
-        "is protected, like the app's own sign-ins or keys, which the files command never copies.",
+        "is protected. The files command never copies the app's own sign-ins or keys.",
       );
-    await expect(reach.list(older)).rejects.toThrow("never copies");
+    await expect(reach.list(older)).rejects.toThrow(
+      "In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.",
+    );
     expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
   });
 
@@ -210,7 +212,7 @@ describe("one computer's files", () => {
     await expect(
       reach.answer("inf:files:snapshot", [{ path: "~/Documents/home-copy.json" }]),
     ).rejects.toThrow(
-      "is protected, like the app's own sign-ins or keys, which the files command never copies.",
+      "is protected. The files command never copies the app's own sign-ins or keys.",
     );
     const listing = await reach.answer("inf:files:list", [{ path: "~/Documents" }]);
     expect(listing.entries).toEqual([{ name: "home-copy.json", kind: "protected" }]);
@@ -234,7 +236,7 @@ describe("one computer's files", () => {
         join(aliasOf(userData), "accounts", "a1", "auth.json"),
       ])
         await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
-          "is protected, like the app's own sign-ins or keys, which the files command never copies.",
+          "is protected. The files command never copies the app's own sign-ins or keys.",
         );
       await expect(
         reach.answer("inf:files:list", [{ path: join(aliasOf(userData), "forges") }]),
@@ -247,7 +249,7 @@ describe("one computer's files", () => {
       expect(
         (await reach.closedToAnotherUser(join(aliasOf(userData), "forges", "github.com.json")))
           ?.message,
-      ).toContain("is protected, like the app's own sign-ins or keys");
+      ).toContain("is protected. The files command never copies the app's own sign-ins or keys");
       expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
       // A file outside them still copies by that path.
       const plan = join(aliasOf(home), "Projects", "plan.txt");

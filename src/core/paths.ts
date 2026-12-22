@@ -257,6 +257,7 @@ export function readableAppPath(path: string): boolean {
   const [top, ...rest] = path.split(sep);
   if (top === "work") return readableWorkPath(rest.join(sep));
   return (
+    path === local.updateFailureRecordPath ||
     path === "firstmate.db" ||
     path === "firstmate.db-wal" ||
     path === "firstmate.db-shm" ||

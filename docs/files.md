@@ -81,6 +81,7 @@ This includes moves under `moved-away/` and `home-arriving/` and every state of 
 `readableAppPath` and `readableWorkPath` in `src/core/paths.ts` declare the exceptions relative to each root:
 
 - The active record (`firstmate.db`, its `-wal` and `-shm` files), projects in `fleet/` and task folders in `crewmates/` on the home.
+- The redacted update failure record (`logs/update-failures.jsonl`, `docs/mac-installation.md`), not its containing folder.
 - Task folders in `tasks/` on a computer that runs work.
   On both sides a task's `sessions/antigravity/` stays closed because that program links to the account token there, by a hard link on Windows.
 - Working copies in `worktrees/`, the local `default-workspace/` and retained working files in `kept-files/` on both sides.

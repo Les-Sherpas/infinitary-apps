@@ -22,7 +22,7 @@ import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./file
 const MADE = ["before", "after"] as const;
 
 const REFUSED_WORDS =
-  "is protected, like the app's own sign-ins or keys, which the files command never copies.";
+  "is protected. The files command never copies the app's own sign-ins or keys.";
 
 const DOOR_ADDRESS = "127.0.0.1:47623";
 
@@ -40,6 +40,7 @@ const appReads = [
   "fleet/project/README.md",
   "default-workspace/report.txt",
   "kept-files/INF-1/report.txt",
+  "logs/update-failures.jsonl",
   "firstmate.db",
   "firstmate.db-wal",
   "firstmate.db-shm",
@@ -71,6 +72,8 @@ const workClosed = [
   "tasks/t1/sessions/antigravity/antigravity-cli",
 ];
 const appClosed = [
+  "logs",
+  "logs/update-failures.jsonl.old",
   "sign-in/ssh-key",
   "sign-in/host-trust.json",
   "joined",
@@ -140,6 +143,7 @@ describe("files command: closed app and work roots", () => {
         guardedFiles.push(join(paths.localDoorDir, LOCAL_DOOR_FILES.key));
         for (const path of Object.values(paths)) {
           const name = relative(app, path);
+          if (name === join("logs", "update-failures.jsonl")) continue;
           if (
             !["crewmates", "worktrees", "fleet", "default-workspace", "kept-files"].includes(
               name.split(sep)[0] ?? "",

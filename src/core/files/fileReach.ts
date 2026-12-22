@@ -466,7 +466,7 @@ async function closed(
 
 function protectedRefusal(path: string): FileRefusal {
   return new FileRefusal(
-    `${path} is protected, like the app's own sign-ins or keys, which the files command never copies.`,
+    `${path} is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.`,
   );
 }
 
@@ -477,8 +477,9 @@ function privateRefusal(path: string): FileRefusal {
 }
 
 /**
- * Whether a path, or a folder above it, is one of these places by device
- * and inode. A folder has more than one path - macOS reaches every one on
+ * Check closed roots by device and inode, applying each matching root's
+ * read exceptions and checking hard links to loose files in those roots.
+ * A folder has more than one path - macOS reaches every one on
  * its data volume under /System/Volumes/Data too - so a place matched by
  * its path alone could be reached by another. Each place is looked at as
  * it is now, so one made since is found too.
