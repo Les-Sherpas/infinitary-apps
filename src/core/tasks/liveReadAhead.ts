@@ -1,4 +1,4 @@
-import { START_GO_REF, type TaskWriter } from "./taskWriter";
+import type { TaskWriter } from "./taskWriter";
 
 /**
  * Reads ahead, into the current projection, what a pass over these tasks
@@ -31,6 +31,6 @@ export function readAheadLive(writer: TaskWriter, ids: readonly string[]): void 
   const lines = writer.events.latestStopLines(unstopped);
   for (const id of unstopped) projection.stopLines.set(id, lines.get(id));
   const unread = ids.filter((id) => !projection.startGoes.has(id));
-  const goes = writer.events.latestAtForRefEach(unread, START_GO_REF);
+  const goes = writer.events.startGoAtEach(unread);
   for (const id of unread) projection.startGoes.set(id, goes.get(id));
 }
