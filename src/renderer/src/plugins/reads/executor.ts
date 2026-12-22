@@ -3,6 +3,7 @@ import type { CorePushChannel } from "@shared/ipc";
 import type { FrameError } from "@shared/plugins/bridge";
 import { type ReadEntry, type ReadGrant, type ReadName, readCatalog } from "@shared/reads";
 import type { z } from "zod";
+import type { ReadRound } from "./oneTime";
 
 /**
  * Executes read-catalog subscriptions for the plugin host (docs/ui-plugins.md,
@@ -32,16 +33,22 @@ export type ReadApi = {
   onPresentation?: (listener: () => void) => () => void;
   /** `grant` is what the host adds for the plugin (src/shared/reads.ts ReadGrant). */
   /** `held` names the value the reader holds, for a read that declares `held` (src/shared/reads.ts). */
-  read: (name: ReadName, args: unknown, grant: ReadGrant, held?: string) => Promise<unknown>;
+  read: (
+    name: ReadName,
+    args: unknown,
+    grant: ReadGrant,
+    held?: string,
+    round?: ReadRound,
+  ) => Promise<unknown>;
   onEvent: (listener: (event: FmEvent) => void) => () => void;
   onPush: (
     channel: Exclude<CorePushChannel, "inf:event">,
     listener: (payload: unknown) => void,
   ) => () => void;
   /** Every read runs again: the source of truth could not replay a gap (docs/view.md). */
-  onResync?: (listener: () => void) => () => void;
+  onResync?: (listener: (round?: ReadRound) => void) => () => void;
   /** Every read whose last run failed runs again (./resync.ts): the link came back, or the person asked. */
-  onRetryFailed?: (listener: () => void) => () => void;
+  onRetryFailed?: (listener: (round?: ReadRound) => void) => () => void;
 };
 
 export type ReadListener = {
@@ -161,6 +168,7 @@ export class ReadExecutor {
     let inFlight = false;
     let inFlightLesser = false;
     let dirty = false;
+    let welcome: ReadRound | undefined;
     // The last read failed and nothing was delivered since: a retry owes the readers a value.
     let failed = false;
     // A retry came while a read was under way, which may yet be refused with the link it was asked on.
@@ -198,8 +206,18 @@ export class ReadExecutor {
       const started = epoch;
       const held = entry.held && hasValue && !heldUnfit ? entry.held.of(current) : undefined;
       heldUnfit = false;
-      this.api
-        .read(readName, readArgs(), grant, ...(held === undefined ? [] : [held]))
+      const input = readArgs();
+      const round = welcome;
+      const read = () =>
+        round
+          ? this.api.read(readName, input, grant, held, round)
+          : this.api.read(readName, input, grant, ...(held === undefined ? [] : [held]));
+      welcome = undefined;
+      // The exact wire request includes the grant (notably the SQL views). A conditional read also needs its base.
+      const result = round
+        ? round.ask(entry.channel, entry.toRequest(input as never, grant, held), read)
+        : read();
+      result
         .then((value) => {
           if (disposed) return;
           if (started !== epoch) {
@@ -320,12 +338,21 @@ export class ReadExecutor {
       const poll = setInterval(schedule, invalidate.pollMs);
       detach.push(() => clearInterval(poll));
     }
-    if (this.api.onResync) detach.push(this.api.onResync(schedule));
+    if (this.api.onResync)
+      detach.push(
+        this.api.onResync((round) => {
+          welcome = round;
+          schedule();
+        }),
+      );
     if (this.api.onRetryFailed) {
       detach.push(
-        this.api.onRetryFailed(() => {
+        this.api.onRetryFailed((round) => {
           if (inFlight) retry = true;
-          else if (failed) schedule();
+          else if (failed) {
+            welcome = round;
+            schedule();
+          }
         }),
       );
     }
