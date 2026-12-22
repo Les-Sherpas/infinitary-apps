@@ -552,7 +552,7 @@ export function setup(
       trial?: true;
     }[],
     notes: [] as Said[],
-    taskNotes: [] as { taskId: string; text: string }[],
+    taskNotes: [] as { taskId: string; text: string | Said }[],
     pushes: [] as { branch: string; head: string; expected: string | null }[],
     /** The held versions each combine was given (`CombineInput.held`). */
     combinedOn: [] as (readonly string[] | undefined)[],
