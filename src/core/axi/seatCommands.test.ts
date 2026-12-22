@@ -179,6 +179,45 @@ describe("the first mate's commands", () => {
     }
   });
 
+  // Intent: INF-15553's approved plan, part templates-show-fields: on a day of the captain's first
+  // mate on commands, 20 lines named a field the verb lacks (update given repo_id, create given
+  // repository, project search given pattern or glob, spawn given shape's review_of or
+  // runs_on_ask at its top) and 30 calls left out origin or ask_id where the turn read several
+  // sources. Each verb's template shows the fields its tool takes for these, under their own
+  // names, with no alias.
+  it("show in templates the fields a day of first mate calls guessed or left out", async () => {
+    const lines = seatCommandsNote(await firstmateTools()).split("\n");
+    const template = (tool: string) => {
+      const line = lines.find((candidate) => candidate.startsWith(`- ${tool}: \``)) ?? "";
+      return line.slice(`- ${tool}: \``.length, line.indexOf("` - "));
+    };
+    const bracketed = (tool: string) => template(tool).match(/(?<=\[)--[a-z][a-z0-9-]*/g) ?? [];
+    expect(bracketed("update_task")).toEqual(
+      expect.arrayContaining(["--project", "--repository", "--origin", "--ask-id"]),
+    );
+    expect(bracketed("create_task")).toEqual(
+      expect.arrayContaining(["--repo-id", "--origin", "--ask-id"]),
+    );
+    expect(bracketed("search_project")).toEqual(["--names", "--text", "--under"]);
+    for (const tool of ["spawn_crewmate", "steer_crewmate", "settle_task"])
+      expect(bracketed(tool), tool).toEqual(expect.arrayContaining(["--origin", "--ask-id"]));
+    expect(template("spawn_crewmate")).toContain(
+      "--shape-json <{runs_on_ask?: string; review_of?: string; ...}>",
+    );
+    // The guessed names stay refused, running nothing: no verb takes a second name for a field.
+    const { ran, run } = await recording();
+    for (const [guessed, flag] of [
+      ["infinitary-task-axi update --task INF-12 --repo-id r1", "--repo-id"],
+      ["infinitary-project-axi search --project meterlab --pattern litres", "--pattern"],
+      [
+        `infinitary-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
+        "--review-of",
+      ],
+    ] as const)
+      await expect(run(guessed), guessed).rejects.toThrow(`Unknown flag: ${flag}`);
+    expect(ran).toEqual([]);
+  });
+
   // Intent: the same card's answer. A first mate copying templates with no help read had calls
   // refused for an action without an id, a title or short title past its limit, a free constraint
   // with no text and queued work with no blocked_by, rules each field's own description gives; the

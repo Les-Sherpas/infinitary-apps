@@ -388,7 +388,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     // The approved plan's templates (INF-9709, part command-templates): a shape past it is help's.
     TEMPLATE_SHAPE_MAX: record(
-      "a longer shape shows as <json|@file> in the call template; <command> <verb> --help gives it whole",
+      "a longer shape shows as <json|@file> in the call template, or only the fields its verb names with ...; <command> <verb> --help gives it whole",
     ),
   },
   "src/core/axi/cli.ts": {
