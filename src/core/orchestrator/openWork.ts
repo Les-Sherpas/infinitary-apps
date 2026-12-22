@@ -102,7 +102,8 @@ export function readOpenWork(host: OpenWorkHost, input: OpenWorkInput): OpenWork
   let revision: string | undefined;
   if (input.next) {
     const page = parseSearchCursor(input.next);
-    if (page) return inParts({ text: searchCards(host, page.search, page.before) }, {}, 0, undefined);
+    if (page)
+      return inParts({ text: searchCards(host, page.search, page.before) }, {}, 0, undefined);
     const cursor = parseCursor(input.next);
     if (!cursor) return { text: "That next is not one this read gave." };
     target = cursor;

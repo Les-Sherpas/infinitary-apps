@@ -21,7 +21,17 @@ const SEED = 2865;
 const CASES = 200;
 
 /** Words from the card titles the plan's lab stack held, with case and a curly apostrophe. */
-const WORDS = ["Reach", "audit", "export", "week’s", "pull", "request", "corners", "Keyring", "the"];
+const WORDS = [
+  "Reach",
+  "audit",
+  "export",
+  "week’s",
+  "pull",
+  "request",
+  "corners",
+  "Keyring",
+  "the",
+];
 
 const titleOf = (rng: () => number) =>
   Array.from({ length: 1 + Math.floor(rng() * 4) }, () => pick(rng, WORDS)).join(" ");
