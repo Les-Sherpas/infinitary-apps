@@ -44,13 +44,22 @@ public final class EmulatorLoopbackBridge {
     private static final long POLL_MS = 500;
 
     private final String upstreamHost;
-    private final InetAddress loopback = InetAddress.getLoopbackAddress();
+    /**
+     * The phone dials 127.0.0.1 itself. Android's {@code InetAddress.getLoopbackAddress()} answers ::1, where nothing
+     * the journeys dial would arrive.
+     */
+    private final InetAddress loopback;
     private final Set<Integer> carried = new HashSet<>();
     private final List<ServerSocket> listeners = new ArrayList<>();
     private volatile boolean closed;
 
     public EmulatorLoopbackBridge(String upstreamHost) {
         this.upstreamHost = upstreamHost;
+        try {
+            this.loopback = InetAddress.getByAddress("localhost", new byte[] {127, 0, 0, 1});
+        } catch (java.net.UnknownHostException never) {
+            throw new IllegalStateException(never);
+        }
     }
 
     /**
