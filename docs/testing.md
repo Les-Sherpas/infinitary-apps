@@ -785,6 +785,8 @@ Run them directly, since a local `pnpm test` takes its own place in the line ("A
 Then push, read the branch checks and declare the repair; the batch's own checks run everything else beside the other changes.
 The full `pnpm check:changed` runs again when the resolution edits anything beyond the clashing files, or when the repair carries a fix for the change's own failing check.
 The trade: a break that the resolution brings into a file no focused test covers shows in the branch check or the batch, so a hold of the batch becomes more likely than with the full gate.
+A held batch's fix and the send-back of a change take the same gate ("A held batch's repair"): the focused tests run directly on the test files of the files the fix or send-back edits, then the push and the branch checks, and the batch's rebuild runs everything else.
+Neither runs `pnpm check:changed` or any other heavy run that waits in the line; INF-16147's repair waited 66.0 minutes and INF-16234's 101.3 minutes in it while the batch stayed held.
 
 ## A local heavy run's place
 
