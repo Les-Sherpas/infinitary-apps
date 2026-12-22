@@ -1,6 +1,7 @@
 import type { BatchRecord } from "@shared/batches";
 import type { DeliveryFact, DoneWhy } from "@shared/deliveryFacts";
 import { type OverridableHold, overridePasses, softHoldWords } from "@shared/holds";
+import { said } from "@shared/i18n/said";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import { seatTool, seatWords } from "../axi/appToolWords";
@@ -681,7 +682,7 @@ export class DoneClose {
       status: "done",
       reason: "finished",
       actor: input.fromRecord ? "captain" : "firstmate",
-      text: evidence ? `finished: ${evidence}` : `finished: ${words}`,
+      said: said("recordClosedFinishedWith", { words: evidence ? evidence : `${words}` }),
       data: {
         firstmateTask: true,
         ...(evidence ? { completionEvidence: evidence } : {}),

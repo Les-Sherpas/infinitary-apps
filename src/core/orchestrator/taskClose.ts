@@ -4,6 +4,7 @@ import {
   TIERED_STORY_HEADINGS,
 } from "@shared/cardHeadings";
 import type { Card, ChoiceCarriedRecord } from "@shared/cards";
+import { type Said, said } from "@shared/i18n/said";
 import { plainProblem, type TypedFailure } from "@shared/plainProblem";
 import { isPlanCritique } from "@shared/planCritique";
 import { opensPullRequest } from "@shared/repos";
@@ -64,6 +65,8 @@ export type TaskClose = {
    */
   actor: "captain" | "firstmate" | "crewmate" | "host";
   text?: string;
+  /** The line as a fact, in place of `text` (`CloseInput.said`). */
+  said?: Said;
   /** Delivery facts learned by the close; a live close carries its posture. */
   delivery?: {
     mode?: TaskDeliveryMode;
@@ -455,7 +458,7 @@ export class TaskClosing {
             status: close.status,
             reason: close.reason,
             actor: close.actor,
-            ...(close.text ? { text: close.text } : {}),
+            ...(close.said ? { said: close.said } : close.text ? { text: close.text } : {}),
             ...(close.delivery ? { delivery: close.delivery } : {}),
             ...(close.feed === false ? { feed: false } : {}),
             // The captain's choice on an answer's card is a fact of the
@@ -615,7 +618,9 @@ export class TaskClosing {
         status: "dropped",
         reason: "superseded",
         actor: "host",
-        text: `superseded - ${parentTitle ? `"${parentTitle}"` : "its builder"} closed`,
+        said: parentTitle
+          ? said("recordClosedParentClosed", { title: parentTitle })
+          : said("recordClosedBuilderClosed"),
         feed: false,
       }).catch(() => {});
     }

@@ -1,5 +1,5 @@
 import type { DropTaskReview } from "@shared/cards";
-import { type Said, said, saidLine } from "@shared/i18n/said";
+import { englishOf, type Said, said, saidLine } from "@shared/i18n/said";
 import type { TASK_CARD_VIA } from "@shared/provenance";
 import type { Reasoning } from "@shared/reasoning";
 import {
@@ -8,7 +8,6 @@ import {
   dropIneligibleRefusal,
   dropMissingRefusal,
   dropReviewKeys,
-  NO_LONGER_WANTED,
   sameDropReview,
 } from "@shared/recordDrop";
 import type { WorkShape } from "@shared/routingPolicy";
@@ -52,6 +51,9 @@ export const REQUESTED_GO_LINES = {
   captain: saidLine(said("recordGoCaptain")),
   firstmate: saidLine(said("recordGoFirstmate")),
 } as const;
+
+const PROGRAM_STARTED_SAID = said("recordStatusProgramStarted");
+const STARTING_SAID = said("recordStatusStarting");
 
 /** The record's status line when a start whose outcome is unknown goes back to the queue. */
 export const UNCONFIRMED_START_RETURNED = "returned to the queue - the start was not confirmed";
@@ -221,7 +223,10 @@ export class TaskStarts {
         status: "dropped",
         reason: "cancelled",
         actor: input.actor,
-        text: `dropped - ${input.reason ?? NO_LONGER_WANTED}`,
+        said:
+          input.reason !== undefined
+            ? said("recordClosedDroppedWhy", { why: input.reason })
+            : said("recordClosedNoLongerWanted"),
         data: {
           [DROP_BEFORE_START]: true,
           ...(input.via ? { via: input.via } : {}),
@@ -730,8 +735,8 @@ export class TaskStarts {
         at,
         actor: "host",
         kind: "status",
-        text: "program started",
-        data: { programStarted: true, journal: true },
+        text: englishOf(PROGRAM_STARTED_SAID),
+        data: { programStarted: true, journal: true, said: PROGRAM_STARTED_SAID },
       });
     });
     run();
@@ -928,9 +933,9 @@ export class TaskStarts {
         at,
         actor: from ? "captain" : "host",
         kind: "status",
-        text: "starting",
+        text: englishOf(STARTING_SAID),
         ref: START_GO_REF,
-        ...(from ? { data: { via: from, ...(panel ? { panel } : {}) } } : {}),
+        data: { said: STARTING_SAID, ...(from ? { via: from, ...(panel ? { panel } : {}) } : {}) },
       });
       return true;
     });
