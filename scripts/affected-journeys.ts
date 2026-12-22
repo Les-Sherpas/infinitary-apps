@@ -138,6 +138,25 @@ const HOST_CARD_PATHS = [
   "src/renderer/src/design/cards/",
 ];
 export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly string[]; request?: true }[] = [
+  {
+    // The Dec 21 audit (INF-16338): faults the swept batch caught in journeys no import
+    // reaches from these files. Outside intake's work items (INF-14355).
+    paths: ["src/core/orchestrator/intake.ts"],
+    specs: ["outside-work-items.spec.ts"],
+    request: true,
+  },
+  {
+    // The crew camera journeys read the saved preferences as the app applies them (INF-14939).
+    paths: ["src/shared/preferences.ts"],
+    specs: ["crew-camera-keys.spec.ts", "crew-camera-cursor.spec.ts"],
+    request: true,
+  },
+  {
+    // The terminal step journey runs the copy and press scripts inside a frame (INF-15543).
+    paths: ["src/shared/plugins/frameCopyScript.ts", "src/shared/plugins/framePressScript.ts"],
+    specs: ["terminal-step.spec.ts"],
+    request: true,
+  },
   { paths: HOST_CARD_PATHS, specs: ["card-leave.spec.ts"] },
   {
     // These journeys answer a secret's or a joined Mac's card in the running

@@ -1266,6 +1266,21 @@ describe("local direct unit reach", () => {
     expect(directUnitReach([...changed, broke], [broke], root)).toEqual([]);
   });
 
+  // The Dec 21 audit (INF-16338, the captain's pick "1. Repo rule: six rows for faults the
+  // selectors miss"): each case is the source a late fault changed and the test the batch failed.
+  it.each([
+    // @shared/keyboard has 26 test importers; INF-14512 and INF-15064 broke these.
+    ["src/shared/keyboardCommands.ts", "src/renderer/src/app/commandRows.test.ts"],
+    ["src/shared/keyboardCommands.ts", "src/renderer/src/settings/keyboardLayers.test.ts"],
+    ["src/core/orchestrator/crewmateCards.ts", "src/core/orchestrator/crewmateCards.test.ts"],
+    ["src/core/orchestrator/nextMove.ts", "src/core/orchestrator/idleLadder.reads.test.ts"],
+    ["src/core/tasks/taskStarts.ts", "src/core/orchestrator/idleLadder.reads.test.ts"],
+  ])("routes %s to %s, which a late fault broke", (file, broke) => {
+    expect(directUnitReach([file], [broke], root)).toEqual([broke]);
+    expect(selectLinuxReach([file], root).run).toContain(broke);
+    expect(directUnitReach(["src/renderer/src/design/index.ts"], [broke], root)).toEqual([]);
+  });
+
   // These paths are selector inputs, not files this test reads. Keeping the directory
   // separate avoids putting this whole suite in the reader round for each audit trigger.
   const inFolder = (folder: string, ...names: string[]) => names.map((name) => `${folder}/${name}`);
