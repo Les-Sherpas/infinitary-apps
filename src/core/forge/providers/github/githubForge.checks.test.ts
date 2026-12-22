@@ -140,7 +140,9 @@ describe("GitHubForge", () => {
           name: "ci (run 819)",
           state: "pending",
           summary: true,
-          startedAt: Date.parse(ci.run_started_at),
+          // GitHub reads the run queued: no machine has started it yet.
+          queued: true,
+          queuedAt: Date.parse(ci.run_started_at),
         },
       ],
     });
@@ -710,5 +712,83 @@ describe("GitHubForge", () => {
     const past = await forge.checks(change);
     expect(past.complete).toBe(false);
     expect(past.items.every((item) => item.state === "success")).toBe(true);
+  });
+
+  // The approved plan for a CI that takes few runs at once: a run that has not started is a typed
+  // fact. The check runs are a test repository's, three runs of one workflow whose job shares a
+  // concurrency group with queue: max: one running, two held behind it.
+  it("reads a check run its CI holds back as waiting in its queue, with no start of its own", async () => {
+    const { forge } = await stub({
+      "GET /repos/octo/meter/commits/0b91d32/check-runs": () => ({
+        json: {
+          total_count: 3,
+          check_runs: [
+            {
+              name: "test",
+              status: "in_progress",
+              conclusion: null,
+              started_at: "2026-12-22T07:09:37Z",
+              completed_at: null,
+              check_suite: { id: 137779142254 },
+            },
+            {
+              name: "test (b)",
+              status: "pending",
+              conclusion: null,
+              // GitHub sets started_at when it creates a check run, even one that waits.
+              started_at: "2026-12-22T07:09:48Z",
+              completed_at: null,
+              check_suite: { id: 137779292818 },
+            },
+            {
+              name: "test (a)",
+              status: "queued",
+              conclusion: null,
+              started_at: "2026-12-22T07:09:41Z",
+              completed_at: null,
+              check_suite: { id: 137779243621 },
+            },
+          ],
+        },
+      }),
+      "GET /repos/octo/meter/commits/0b91d32/status": () => ({ json: { statuses: [] } }),
+    });
+    const change = { number: 23, url: null, branch: "b", headSha: "0b91d32", title: "fix: x" };
+    const items = (await forge.checks(change)).items;
+    expect(items.find((item) => item.name === "test")).toMatchObject({
+      state: "pending",
+      startedAt: Date.parse("2026-12-22T07:09:37Z"),
+    });
+    expect(items.find((item) => item.name === "test")?.queued).toBeUndefined();
+    for (const [name, at] of [
+      ["test (b)", "2026-12-22T07:09:48Z"],
+      ["test (a)", "2026-12-22T07:09:41Z"],
+    ] as const) {
+      const item = items.find((each) => each.name === name);
+      expect(item).toMatchObject({ state: "pending", queued: true, queuedAt: Date.parse(at) });
+      expect(item?.startedAt).toBeUndefined();
+    }
+  });
+
+  it("lists only the project's runs that are running, one read for the whole repository", async () => {
+    const { forge, seen } = await stub({
+      "GET /repos/octo/meter/actions/runs": () => ({
+        json: {
+          total_count: 2,
+          workflow_runs: [
+            { id: 50997328318, head_sha: "0b91d3212bbff076fecde6408ec4f3a6dc393410" },
+            { id: 50997252508, head_sha: "c30a95c0b91d3212bbff076fecde6408ec4f3a6d" },
+          ],
+        },
+      }),
+    });
+    expect(await forge.runsRunning()).toEqual([
+      { id: 50997328318, head: "0b91d3212bbff076fecde6408ec4f3a6dc393410" },
+      { id: 50997252508, head: "c30a95c0b91d3212bbff076fecde6408ec4f3a6d" },
+    ]);
+    expect(seen).toHaveLength(1);
+    expect(new URL(seen[0]?.url ?? "", "https://api.github.com").searchParams.get("status")).toBe(
+      "in_progress",
+    );
   });
 });

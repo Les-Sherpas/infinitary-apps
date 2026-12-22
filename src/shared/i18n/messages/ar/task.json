@@ -152,6 +152,7 @@
   },
   "taskChecksUnreadable": "تعذّرت قراءة كل الفحوصات: {problem}",
   "taskChecksWaitingForBatch": "بانتظار دفعتها",
+  "taskChecksWaitingInQueue": "بانتظار دوره في طابور CI",
   "taskChecksWaitingToStart": "بانتظار بدء التشغيل",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

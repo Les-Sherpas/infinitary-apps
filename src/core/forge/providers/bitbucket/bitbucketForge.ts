@@ -136,7 +136,8 @@ const PIPELINE_PAGE_LENGTH = 100;
 /** A pipeline as the repository's list gives it: a push's names its branch, a pull request's its source. */
 type PipelineListJson = {
   uuid?: string;
-  state?: { name?: string } | null;
+  build_number?: number;
+  state?: { name?: string; stage?: { name?: string } | null } | null;
   target?: { ref_name?: string; source?: string; commit?: { hash?: string } | null } | null;
 };
 
@@ -407,10 +408,37 @@ export class BitbucketForge implements Forge {
     for (let page = 0; link && page < 5; page++) {
       const read: { values?: StatusJson[]; next?: string } | null = await this.read(link);
       if (!Array.isArray(read?.values)) throw unreadableError(this.place, `the checks on ${head}`);
-      for (const status of read.values) items.push(statusCheck(status));
+      for (const status of read.values) items.push(await this.withQueue(statusCheck(status)));
       link = typeof read.next === "string" && read.next ? read.next : undefined;
     }
     return { items, complete: link === undefined };
+  }
+
+  /**
+   * A running status that Bitbucket Pipelines posted for one of this
+   * repository's pipelines, by its results link, reads as waiting in the
+   * queue while no step of that pipeline runs (`BitbucketWorkflows.waiting`).
+   * A pipeline the app cannot read leaves the status running, as before.
+   */
+  private async withQueue(check: ForgeCheck): Promise<ForgeCheck> {
+    if (check.state !== "pending" || !check.link) return check;
+    const build = PIPELINE_RESULT.exec(check.link);
+    const own = `/${this.location.owner}/${this.location.name}/`.toLowerCase();
+    if (!build || !check.link.toLowerCase().includes(own)) return check;
+    let waiting: { queuedAt?: number } | undefined;
+    try {
+      waiting = await this.workflows.waiting(Number(build[1]));
+    } catch (caught) {
+      if (isSignInForgeFailure(caught)) throw caught;
+      return check;
+    }
+    if (!waiting) return check;
+    const { startedAt: _started, ...rest } = check;
+    return {
+      ...rest,
+      queued: true,
+      ...(waiting.queuedAt !== undefined ? { queuedAt: waiting.queuedAt } : {}),
+    };
   }
 
   /**
@@ -793,6 +821,27 @@ export class BitbucketForge implements Forge {
   }
 
   /**
+   * The newest page of pipelines that are in progress with a step running:
+   * Bitbucket reads a pipeline in progress while its steps wait too, and
+   * says which by the state's stage (`RUNNING`, or `PENDING` while it
+   * waits); one with no stage counts as running.
+   */
+  async runsRunning(): Promise<{ id: number; head: string }[]> {
+    const listed = await this.read<{ values?: PipelineListJson[] } | null>(
+      `${this.repositoryPath()}/pipelines?sort=-created_on&pagelen=${PIPELINE_PAGE_LENGTH}`,
+    );
+    if (!Array.isArray(listed?.values)) throw unreadableError(this.place, "its pipelines");
+    return listed.values.flatMap((pipeline) =>
+      pipeline.state?.name === "IN_PROGRESS" &&
+      (pipeline.state.stage?.name ?? "RUNNING") === "RUNNING" &&
+      typeof pipeline.build_number === "number" &&
+      typeof pipeline.target?.commit?.hash === "string"
+        ? [{ id: pipeline.build_number, head: pipeline.target.commit.hash }]
+        : [],
+    );
+  }
+
+  /**
    * The newest pipelines at the closed change's head on its own branch, by a push to it or
    * for its pull request; each one not completed is stopped. A pipeline older than the
    * newest page of the repository's pipelines has long finished.
@@ -1058,6 +1107,9 @@ function unreadableError(place: string, what: string): ForgeError {
 }
 
 /** A build status's state as a check's: a stopped build reads cancelled. */
+/** A Pipelines build status's link to its pipeline: `.../pipelines/results/12`, or the older `#!/results/12`. */
+const PIPELINE_RESULT = /\/results\/(\d+)(?:[/?#]|$)/;
+
 function statusState(state: string | undefined): ForgeCheckState {
   switch (state) {
     case "SUCCESSFUL":

@@ -25,6 +25,8 @@ import {
   checkSnapshotSummary,
   checksThatRan,
   isRedCheckState,
+  queuedSince,
+  waitsInQueue,
 } from "@shared/checkSnapshot";
 import { formatTime } from "@shared/i18n/format";
 import { englishOf, type Said, wordSaid } from "@shared/i18n/said";
@@ -457,12 +459,16 @@ export class Batches {
   private read(repoId: string, head: string, items: readonly CheckItem[]): void {
     const failed = items.filter((item) => isRedCheckState(item.state));
     const running = items.filter((item) => item.state === "pending").length;
+    const queued = items.filter(waitsInQueue).length;
+    const since = queuedSince(items);
     const reading: BatchChecksReading = {
       head,
       at: this.options.now(),
       passed: items.length - failed.length - running,
       failed: failed.length,
       running,
+      ...(queued > 0 ? { queued } : {}),
+      ...(queued > 0 && since !== undefined ? { queuedSince: since } : {}),
       failedNames: failed.map((item) => item.name),
     };
     const before = this.readings.get(repoId);

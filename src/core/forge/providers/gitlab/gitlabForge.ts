@@ -113,6 +113,7 @@ type PipelineJson = {
   ref: string;
   status: string;
   source?: string;
+  created_at?: string | null;
 };
 
 /** One note on a merge request as GitLab lists it: `system` is GitLab's own record of an event. */
@@ -128,6 +129,7 @@ type JobJson = {
   name: string;
   status: string;
   allow_failure?: boolean;
+  created_at?: string | null;
   started_at?: string | null;
   finished_at?: string | null;
 };
@@ -405,6 +407,18 @@ export class GitLabForge implements Forge {
       complete &&= read.complete;
     }
     return { items, complete };
+  }
+
+  /** The project's pipelines GitLab reads running now, one read for the project. */
+  async runsRunning(): Promise<{ id: number; head: string }[]> {
+    const read = await this.read(`${this.projectPath()}/pipelines?status=running&per_page=100`);
+    // i18n-exempt: only the app's log reads it, since a failed read of running runs answers false
+    if (!Array.isArray(read)) throw unreadable(this.place, "the project's running pipelines");
+    return (read as { id?: unknown; sha?: unknown }[]).flatMap((pipeline) =>
+      typeof pipeline.id === "number" && typeof pipeline.sha === "string"
+        ? [{ id: pipeline.id, head: pipeline.sha }]
+        : [],
+    );
   }
 
   /**
@@ -945,6 +959,7 @@ export class GitLabForge implements Forge {
         name: `pipeline #${pipeline.id} (${what})`,
         state: pipelineState(pipeline.status),
         ...(pipeline.status === "manual" ? { manual: true } : {}),
+        ...queuedOf(pipeline),
         summary: true,
         run: pipeline.id,
         event: pipeline.source,
@@ -961,6 +976,7 @@ export class GitLabForge implements Forge {
         const check = {
           ...jobCheck(job),
           ...checkTimes(job.started_at, job.finished_at),
+          ...queuedOf(job),
           run: pipeline.id,
           event: pipeline.source,
           ref: pipeline.ref,
@@ -1053,6 +1069,23 @@ function pipelineKind(ref: string): string {
 }
 
 /** A pipeline's status: finished ones decide, a blocked manual one holds, everything else runs. */
+/**
+ * GitLab's statuses for a job or pipeline no runner has taken yet: `created`
+ * before its stage comes up, `pending` waiting for a runner, and
+ * `waiting_for_resource` held by a `resource_group`.
+ */
+const QUEUED_STATUSES = new Set(["created", "pending", "waiting_for_resource"]);
+
+/** A job or pipeline that waits in GitLab's queue, since GitLab created it. */
+function queuedOf(item: { status: string; created_at?: string | null }): {
+  queued?: true;
+  queuedAt?: number;
+} {
+  if (!QUEUED_STATUSES.has(item.status)) return {};
+  const { startedAt } = checkTimes(item.created_at, null);
+  return { queued: true, ...(startedAt !== undefined ? { queuedAt: startedAt } : {}) };
+}
+
 function pipelineState(status: string): ForgeCheckState {
   switch (status) {
     case "success":

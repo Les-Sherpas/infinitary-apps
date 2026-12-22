@@ -47,6 +47,8 @@
   "batchesPanelCombining": "合成中",
   "batchesPanelCountFailed": "失败 {count}",
   "batchesPanelCountPassed": "通过 {count}",
+  "batchesPanelCountQueued": "在 CI 队列中等待 {count}",
+  "batchesPanelCountQueuedFor": "已在 CI 队列中等待 {duration}",
   "batchesPanelCountRunning": "运行中 {count}",
   "batchesPanelEmpty": "这个项目没有批量拉取请求",
   "batchesPanelEndedTook": "{time} · 用时 {took}",

@@ -14904,6 +14904,14 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "queued": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "queuedSince": {
+                                  "type": "number"
+                                },
                                 "failedNames": {
                                   "type": "array",
                                   "items": {
@@ -87561,6 +87569,13 @@
                                   },
                                   "failureAllowed": {
                                     "type": "boolean"
+                                  },
+                                  "queued": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
+                                  "queuedAt": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -90027,6 +90042,13 @@
                             },
                             "failureAllowed": {
                               "type": "boolean"
+                            },
+                            "queued": {
+                              "type": "boolean",
+                              "const": true
+                            },
+                            "queuedAt": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -92397,6 +92419,13 @@
                                   },
                                   "failureAllowed": {
                                     "type": "boolean"
+                                  },
+                                  "queued": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
+                                  "queuedAt": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -94743,6 +94772,13 @@
                                   },
                                   "failureAllowed": {
                                     "type": "boolean"
+                                  },
+                                  "queued": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
+                                  "queuedAt": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -102722,6 +102758,13 @@
                               },
                               "failureAllowed": {
                                 "type": "boolean"
+                              },
+                              "queued": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "queuedAt": {
+                                "type": "number"
                               }
                             },
                             "required": [
@@ -105090,6 +105133,13 @@
                               },
                               "failureAllowed": {
                                 "type": "boolean"
+                              },
+                              "queued": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "queuedAt": {
+                                "type": "number"
                               }
                             },
                             "required": [
@@ -180710,6 +180760,13 @@
                                   },
                                   "failureAllowed": {
                                     "type": "boolean"
+                                  },
+                                  "queued": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
+                                  "queuedAt": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [
@@ -183127,6 +183184,13 @@
                                   },
                                   "failureAllowed": {
                                     "type": "boolean"
+                                  },
+                                  "queued": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
+                                  "queuedAt": {
+                                    "type": "number"
                                   }
                                 },
                                 "required": [

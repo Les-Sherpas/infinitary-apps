@@ -87,6 +87,7 @@
   },
   "taskChecksUnreadable": "一部のチェックを取得できません：{problem}",
   "taskChecksWaitingForBatch": "一括プルリクエスト待ち",
+  "taskChecksWaitingInQueue": "CI のキューで待機中",
   "taskChecksWaitingToStart": "開始待ち",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

@@ -612,6 +612,7 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
     ...(c.manual === true ? { manual: true } : {}),
     ...(c.expected === true ? { expected: true } : {}),
     ...(c.failureAllowed === true ? { failureAllowed: true } : {}),
+    ...(c.queued === true ? { queued: true } : {}),
   }));
 
   const changeObj = isRecord(facts.change) ? facts.change : undefined;

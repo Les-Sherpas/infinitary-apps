@@ -97,6 +97,13 @@ const HEADS: Record<Change, string> = {
 const FIX_HEAD = "5555555555555555555555555555555555555555";
 const TRIAL_HEAD = "6666666666666666666666666666666666666666";
 const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }];
+/** A check run a concurrency group holds, as a test repository's run read (docs/forge.md, "The check watch"). */
+const QUEUED = (createdAt: number) => ({
+  name: "unit-tests",
+  status: "pending",
+  conclusion: null,
+  started_at: new Date(createdAt).toISOString(),
+});
 
 /** The latest report line of the held batch's repair, as the board keeps it. */
 const REPAIR_REPORT = "The parser change breaks the date tests; a fix is on its branch.";
@@ -1028,10 +1035,13 @@ async function launchChecking({
   paused = false,
   part = false,
   stacked,
+  queued = false,
 }: {
   paused?: boolean;
   part?: boolean;
   stacked?: "parser" | "dates";
+  /** The batch's unit tests have waited 40 minutes in its CI's queue and not started. */
+  queued?: boolean;
 } = {}) {
   const userDataDir = scratchDir("infinitary-batch-controls-");
   const { repoDir, branchHead } = seedRepo(userDataDir);
@@ -1051,7 +1061,12 @@ async function launchChecking({
   // #31's branch was pushed before this copy was made; every later branch is the app's own push.
   github.headOf((branch) => (branch === BRANCH ? HEAD : branchHead(branch)));
   // The batch's unit tests run as workflow run 7, which its pull request started on its branch.
-  github.setChecks(RUNNING.map((check) => ({ ...check, run: 7, branch: BRANCH })));
+  github.setChecks(
+    queued
+      ? // GitHub sets a check run's started_at when it is created, even while it waits.
+        [QUEUED(Date.now() - 40 * 60_000)].map((check) => ({ ...check, run: 7, branch: BRANCH }))
+      : RUNNING.map((check) => ({ ...check, run: 7, branch: BRANCH })),
+  );
   seedGitHubSignIn(userDataDir);
   const db = openDatabase(userDataDir);
   seedProject(db, {
@@ -1286,6 +1301,42 @@ async function launchChecking({
   });
   return { launched, github, keys };
 }
+
+// The approved plan for a CI that takes few runs at once: the Batches panel says a batch whose run
+// has not started waits in its CI's queue, with how long, never that its checks run.
+test("a batch whose checks wait in its CI's queue reads as waiting there", async () => {
+  test.setTimeout(3 * 60_000);
+  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  const { launched, github } = await launchChecking({ queued: true });
+  const { page } = launched;
+  try {
+    const panel = batchesPanel(page);
+    await expect(panel).toBeAttached({ timeout: 30_000 });
+    if ((await panel.getAttribute("data-side-panel-collapsed")) !== null)
+      await panel.getByRole("button", { name: `Expand ${batchesManifest.title}` }).click();
+    const body = panelBody(page, PANEL);
+    const count = body.locator('[data-batches-count="queued"]');
+    // Read 40 minutes after the run was created, or 41 once the launch crossed a minute.
+    await expect(count).toHaveText(
+      new RegExp(
+        // The count after the first follows its " · " separator.
+        `^( · )?(${["40m", "41m"].map((duration) => words.batchesPanelCountQueuedFor({ duration })).join("|")})$`,
+      ),
+    );
+    await expect(body.locator('[data-batches-count="running"]')).toHaveCount(0);
+    if (evidence) await regionShot(panel, join(evidence, "batches-panel-queued-after.png"));
+    await heroShot(launched.app, page, { region: panel, name: "ci-queue-waiting" });
+    await runFromSearch(launched.app, page, panelCommandId(PANEL, "open"));
+    const card = shownPanelCardBody(page, PANEL, "details");
+    // Run 7 reads as two checks: the workflow run's own row and its one check run, both held.
+    await expect(card.locator("[data-batches-details-queued]")).toHaveText(
+      words.batchesPanelCountQueued({ count: "2" }),
+    );
+  } finally {
+    await launched.close();
+    await github.close();
+  }
+});
 
 // The captain's ask for manual control of their batches - "stop current batch, start the waiting
 // batch, hold the waiting batch (past the scheduled gap)" - on the Batches panel, and their answer

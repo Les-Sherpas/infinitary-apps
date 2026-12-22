@@ -48,6 +48,8 @@
   "batchesPanelCombining": "combining",
   "batchesPanelCountFailed": "{count} failed",
   "batchesPanelCountPassed": "{count} passed",
+  "batchesPanelCountQueued": "{count} waiting in its CI's queue",
+  "batchesPanelCountQueuedFor": "waiting in its CI's queue for {duration}",
   "batchesPanelCountRunning": "{count} running",
   "batchesPanelEmpty": "No batches in this project",
   "batchesPanelEndedTook": "{time} · took {took}",

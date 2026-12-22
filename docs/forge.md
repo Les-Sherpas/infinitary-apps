@@ -2308,6 +2308,13 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   A reading at the head already watched keeps its start.
   `failureSeen` means the early wake for that head already went, or the crewmate already read a red check, so that wake is not sent again.
 - **Read** on the shared 60 s tick (`CrewWatch.pollCheckWatches`, through `ChangeChecks.readWatched`): every minute for 10 minutes, then every 2, up to the two-hour bound.
+- **Waiting in its CI's queue**: a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`, `checkItemSchema`), a typed host fact: on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created, so a waiting one carries no start); on GitLab a pipeline or job that is `created`, `pending` or `waiting_for_resource`; on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
+  GitHub's readings were confirmed on a test repository: a run held by a `concurrency` group reads `pending`, and one waiting for a missing runner reads `queued`; GitLab's and Bitbucket's follow their documentation.
+  When every own pending check waits so (`runNotStarted`), the checks line, the merge card's Checks, `check_change` and the Batches panel say `waiting in its CI's queue for 40m`, timed from the earliest `queuedAt` (`checksSpanOf`).
+  While the watched run waits, each read asks whether another run of the same project is running (`Forge.runsRunning`, one repository-wide read per project shared by every watch for 30 s, `ProjectRuns`; GitHub's reads are conditional), and the watch's `queue` (`WatchQueue`) adds the time since its last read to `waitedMs`, and to `heldMs` when another run was running.
+  The bound does not count `heldMs`, and a read that finds the run waiting behind another never ends the watch as timed out; with nothing else running a wait counts, so a run no machine takes still ends the watch at two hours, with a wake that says no check started and names the wait (`notStarted`).
+  Every watch ends 24 hours after it began (`WATCH_LIMIT_MS`, `watchTimedOut` in `src/core/orchestrator/watchQueue.ts`), and a timed-out wake names the wait apart from the run: `waited 1h 40m in its CI's queue, ran 25m` (`queueWords`).
+  A host that cannot list its running runs, or a read of them that fails, counts as nothing else running.
   Every successful reading updates the saved reading time, even when running checks keep the same status and head, so the reading time shown on rest stays current.
   A reading - the watch's, the quiet refresh's or `check_change`'s - records a `ci` event only when it changes the check state: the status, the head, or the repair ledger (a failure first seen there or a crew declaration).
   A reading that changes none of them adds no CI event; it advances the reading time and retains observation-forwarding bookkeeping (`changesCheckState`).
@@ -2436,6 +2443,7 @@ A crewmate's short `read_workflow({ runId })` of a run still going saves a watch
 The short read says the app is watching and tells the crewmate to end its turn, never sleep or loop on reads.
 The run and its latest jobs are read on the supervisor's shared 60-second tick, through the project's forge and app-owned sign-in, with no model turn and outside the gateway's 200-call budget.
 Each task watches up to five runs, each for three hours from its first read; another read preserves that start, and an over-cap read explicitly says no wake will come for that run.
+A read that finds the run queued while another run of the project runs leaves that time out of the three hours, as the check watch does ("The check watch", "Waiting in its CI's queue"), and the run watch too ends 24 hours after its first read; its timed-out wake names the wait apart from the run.
 A latest-attempt reading follows a GitHub rerun without starting another three-hour bound or adding wakes.
 GitLab has no attempt counter: its pipeline stays the same number, and its jobs list omits retried jobs.
 

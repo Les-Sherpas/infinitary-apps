@@ -126,6 +126,7 @@
   },
   "taskChecksUnreadable": "не удаётся прочитать все проверки: {problem}",
   "taskChecksWaitingForBatch": "ждёт своего пакета",
+  "taskChecksWaitingInQueue": "ждёт в очереди своей CI",
   "taskChecksWaitingToStart": "ждёт запуска",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

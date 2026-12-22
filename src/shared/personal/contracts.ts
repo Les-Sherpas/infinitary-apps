@@ -555,6 +555,13 @@ export type PanelBatchChecks = {
   failed: number;
   /** Queued or running. */
   running: number;
+  /**
+   * Of `running`, the checks their CI has not started, waiting in its own
+   * queue, and since when the first waited (epoch ms). Absent with none,
+   * and from an older home.
+   */
+  queued?: number;
+  queuedSince?: number;
   failedNames: string[];
 };
 
