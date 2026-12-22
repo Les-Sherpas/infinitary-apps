@@ -401,14 +401,18 @@ export class BesideWindow {
   private async firstWelcome(): Promise<void> {
     try {
       await this.window.ready(this.options.localWindow?.readyMs);
-      if (this.window.inReach()) await this.answering;
-      else if (!this.closed) {
-        console.warn("[shell] the command's first mate has not welcomed the window yet");
-        this.away();
+      if (this.window.inReach()) {
+        await this.answering;
+        return;
       }
     } finally {
       this.letHeldGo();
     }
+    if (this.closed) return;
+    console.warn("[shell] the command's first mate has not welcomed the window yet");
+    // Failed dials can already have started the reader during the initial wait.
+    if (this.timer) this.read();
+    else this.away();
   }
 
   /**
@@ -1427,7 +1431,11 @@ export class BesideWindow {
       const showRun =
         status.running === true &&
         since !== null &&
-        ((!open && status.run?.progress && !sameRun(status.run, this.welcomedOn?.run)) ||
+        // A modal notice would take the keys from the composer while the first send is held.
+        ((!this.held &&
+          !open &&
+          status.run?.progress &&
+          !sameRun(status.run, this.welcomedOn?.run)) ||
           now() - since >= this.answerWaitMs()) &&
         (!open || (sameRun(this.unansweredRun, open.run) && sameRun(open.run, joinedRun(status))));
       if (showRun) this.restarting = false;

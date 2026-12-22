@@ -112,6 +112,30 @@ it("checks the live step before restarting and recognizes the same stall in a di
     });
 });
 
+// At launch the composer owns the keys until the window's first join wait ends (docs/keyboard.md).
+it("keeps startup progress off the composer until the initial join wait expires", async () => {
+  vi.useFakeTimers();
+  try {
+    const since = new Date().toISOString();
+    const at = besideShell(scratchDir("cold-start-"), {
+      records: {
+        running: true,
+        lastStop: null,
+        run: { pid: process.pid, startedAt: since, progress: { step: "door", since } },
+      },
+    });
+    await at.shell.start();
+    await vi.advanceTimersByTimeAsync(9_999);
+    expect(at.shell.thisMac()).not.toHaveProperty("command");
+    await vi.advanceTimersByTimeAsync(1);
+    expect(at.shell.thisMac()).toMatchObject({
+      command: { state: "waiting", start: { phase: "moving", step: "door", onStep: 10 } },
+    });
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 // The per-step wait protects a first connection even if earlier steps took longer in all.
 it("keeps waiting when the door opens after a slow start until the first reply is overdue", async () => {
   const now = Date.now();
