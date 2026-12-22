@@ -1519,6 +1519,21 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path, root) => path.startsWith(INTAKE_SCRIPTS) || intakeSeatModules(root).has(path),
     readers: ["tests/intake-replay-set.test.ts"],
   },
+  // The Dec 21 audit (INF-16338): late faults in tests the import walk drops. @shared/keyboard
+  // has 26 test importers, one over TWO_HOP_IMPORTER_CAP, so the command table's own tests are
+  // linked by name (INF-14512, INF-15064).
+  {
+    owns: (path) => path === "src/shared/keyboardCommands.ts",
+    readers: [
+      "src/renderer/src/app/commandRows.test.ts",
+      "src/renderer/src/settings/keyboardLayers.test.ts",
+    ],
+  },
+  // CrewmateCards' own test reaches it only through a helper 263 tests import (INF-14947).
+  {
+    owns: (path) => path === "src/core/orchestrator/crewmateCards.ts",
+    readers: ["src/core/orchestrator/crewmateCards.test.ts"],
+  },
   ...SPLIT_OWNER_DEPENDENCIES,
 ];
 
