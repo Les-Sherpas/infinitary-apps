@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Thuyền phó của bạn cũng chuyển như vậy, nhưng chỉ sang tài kho�
 Khi bạn chuyển thuyền phó sang nhà cung cấp khác từ một thẻ tạm dừng, một thẻ sẽ đề nghị chuyển về khi tài khoản ban đầu có thể phục vụ trở lại; nhấn **Ở lại trên nhà cung cấp hiện tại** để giữ nhà cung cấp hiện tại, và những lần khôi phục sau sẽ không hỏi nữa.
 Nếu không tài khoản nào mà dự án được phép dùng còn hạn mức, công việc sẽ chờ đến lúc đặt lại.
 Khi thuyền phó của bạn đề nghị trên một thẻ chuyển công việc Claude đang chờ sang tài khoản khác, thẻ đếm riêng các tác vụ dừng lại cho đến khi hạn mức đặt lại và các tác vụ đang rảnh, vốn cũng chuyển theo cùng một cú nhấp.
+
+Khi bạn ngắt kết nối một tài khoản Claude, mỗi tác vụ đã bắt đầu vẫn giữ cuộc trò chuyện nếu trên máy tính đó có tài khoản Claude khác còn hạn mức mà dự án được phép dùng.
+Nếu việc ngắt kết nối làm gián đoạn một lượt, Infinitary tự động thử lại trên tài khoản kia.
 
 ## Nhiều hơn một gói đăng ký Claude {#more-than-one-claude-subscription}
 

@@ -40,6 +40,9 @@ When you move your first mate to another provider from a pause card, a card offe
 If no account the project may use has allowance, the work waits for the reset.
 When your first mate offers on a card to move waiting Claude work to another account, the card counts the tasks stopped until the reset apart from idle tasks, which move with the same click.
 
+When you disconnect a Claude account, each started task keeps its conversation if another Claude account on that computer has allowance and can serve its project.
+If the disconnect interrupts a turn, Infinitary retries it there automatically.
+
 ## More than one Claude subscription
 
 On the computer where your first mate lives, add one Claude account for each Claude subscription you have: each signs in to a folder of its own, as above, so your crew can use them side by side.

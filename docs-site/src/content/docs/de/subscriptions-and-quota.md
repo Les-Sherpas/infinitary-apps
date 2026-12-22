@@ -5,7 +5,7 @@ source:
   "#add-a-subscription":
     "94df10e72b4de4bf"
   "#name-your-accounts":
-    "3efac4dd913976b8"
+    "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
@@ -90,6 +90,9 @@ Dein erster Offizier wechselt genauso, nur zu einem Konto mit **Alle Projekte**,
 Wenn du deinen ersten Offizier über eine Pause-Karte zu einem anderen Anbieter verschiebst, bietet eine Karte die Rückkehr an, sobald das ursprüngliche Konto wieder dient; wähle **Bleiben**, um beim aktuellen Anbieter zu bleiben, damit spätere Erholungen nicht erneut fragen.
 Hat kein Konto, das das Projekt nutzen darf, noch Kontingent, wartet die Arbeit auf das Zurücksetzen.
 Bietet dein erster Offizier auf einer Karte an, wartende Claude-Arbeit auf ein anderes Konto zu verschieben, zählt die Karte die bis zum Zurücksetzen angehaltenen Aufgaben getrennt von ruhenden Aufgaben, die mit demselben Klick umziehen.
+
+Wenn du ein Claude-Konto trennst, behält jede gestartete Aufgabe ihr Gespräch, sofern ein anderes Claude-Konto auf diesem Computer noch Kontingent hat und das Projekt bedienen darf.
+Unterbricht das Trennen einen Durchgang, wiederholt Infinitary ihn dort automatisch.
 
 ## Mehr als ein Claude-Abo {#more-than-one-claude-subscription}
 

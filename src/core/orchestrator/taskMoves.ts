@@ -784,6 +784,11 @@ export class TaskMoves {
     }
   }
 
+  /** Even with no allowed replacement, the old account's failure is not a request to sign back in. */
+  noteDisconnect(taskId: string): void {
+    this.host.runtime(taskId)?.turn.noteDisconnect();
+  }
+
   switchAccount(...move: SwitchMove): ReturnType<typeof switchTaskAccount> {
     const { options, host, moving } = this;
     const effortFor = this.effortFor.bind(this);
