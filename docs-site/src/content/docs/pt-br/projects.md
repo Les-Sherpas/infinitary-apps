@@ -5,7 +5,9 @@ source:
   "#add-a-project":
     "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "8b807317fe0ac828"
+    "bb876d3cdfb6c2ce"
+  "#several-accounts-on-one-host":
+    "706bd5f27a5ff0c5"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -92,6 +94,14 @@ Seu login fica no computador onde seu imediato mora.
 
 Se um login parar de funcionar, um cartão pede que você faça login de novo.
 O trabalho que precisa dele espera até você fazer isso.
+
+### Várias contas em um host de código {#several-accounts-on-one-host}
+
+Você pode fazer login no GitHub, no GitLab, no GitHub Enterprise ou no Bitbucket com mais de uma conta, e cada projeto usa exatamente uma delas para tudo: clonar, fazer push, as solicitações de pull dele e o nome que os commits dele levam.
+Com duas ou mais contas em um host, **Adicionar projeto** tem uma escolha **Conta** que lista os projetos dessa conta, e a página de um projeto em **Ajustes → Projetos** tem uma configuração **Conta**.
+Um link colado, uma pasta adicionada ou um endereço alterado usa a conta que consegue abri-lo, ou, entre essas, a que consegue fazer push; quando isso deixa mais de uma, escolha uma em **Conta** e adicione de novo.
+Projetos que você adicionou antes da segunda conta mantêm a conta que usavam.
+Se a conta de um projeto sair ou perder o acesso, as tarefas dele esperam em um cartão que nomeia a conta e o computador, e nunca usam outra conta.
 
 Em **Configurações → Integrações**, pressione **Alterar** em **Commits como**, abaixo de um login no grupo de um computador, para definir o nome e o e-mail dos novos commits de tarefas nesse computador.
 Escolha **Usar as configurações do Git** para manter o padrão.

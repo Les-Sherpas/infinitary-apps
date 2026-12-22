@@ -51,6 +51,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | claim (a recorded relationship) | afirmação | "Afirmação registrada". |
 | clipboard | área de transferência | Where Copy value puts a secret's value. |
 | clone | clonar | "clonado", never "copiado". |
+| code host (where a project's repositories live, such as GitHub) | host de código | Masculine; matches "o host do projeto". |
 | collector (an organization's OpenTelemetry collector) | coletor | "coletor OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | busca de comandos | |
 | commit | commit | GitHub's Portuguese docs keep "commit"; masculine. |

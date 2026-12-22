@@ -66,6 +66,11 @@ import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
+import {
+  configureWithAccount,
+  setupWithAccount,
+  withMovedAccount,
+} from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -465,7 +470,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:setup": async (spec, accounts) => {
       try {
-        const result = await services.repos.setup(spec);
+        const result = await setupWithAccount(services, spec);
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
         if (result.created) {
@@ -555,6 +560,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           "Finish or drop the project’s planned and working tasks before changing its folder.",
         );
       try {
+        const before = services.repos.get(repoId);
+        changes = await withMovedAccount(services, before, changes);
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);
         if (
@@ -571,7 +578,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return services.repos.configure(repoId, changes);
+        return configureWithAccount(services, before, repoId, changes);
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({

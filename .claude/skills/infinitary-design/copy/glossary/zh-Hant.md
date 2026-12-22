@@ -57,6 +57,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | check (of a finding) | 查證 | Kept apart from 檢查, which is a pull request's checks. |
 | clipboard | 剪貼簿 | Where Copy value puts a secret's value. |
 | clone | 複製 | Microsoft Taiwan's word for git clone (複製存放庫); 克隆 reads as mainland. |
+| code host (where a project's repositories live, such as GitHub) | 程式碼主機 | Matches 專案的主機; 程式碼 is Taiwan's word for code. |
 | collector (an organization's OpenTelemetry collector) | 收集器 | OpenTelemetry Collector stays in English as the product's name. |
 | command (run in Terminal) | 指令 | The one-time command run in「終端機」, macOS's own Taiwan name for Terminal. |
 | command search | 指令搜尋 | Taiwan writes 指令 and 搜尋. |

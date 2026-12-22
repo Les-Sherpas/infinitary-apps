@@ -4727,6 +4727,7 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 個任務現在改為在本機建置，不建立 pull request。</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">必須先更新 %1$s，它才能處理在程式碼主機上使用多個帳號之一的專案。</string>
     <string name="projectsHost">專案的主機</string>
     <string name="projectsMoveAfterNew">單獨的專案（%1$s）</string>
     <string name="projectsMoveAfterRevive">重新成為單獨的專案（%1$s）</string>
@@ -5364,6 +5365,9 @@
     <plurals name="settingsAccountsWaiting">
         <item quantity="other">%1$s · %2$s 個需要登入</item>
     </plurals>
+    <string name="settingsAddProjectAccount">帳號</string>
+    <string name="settingsAddProjectAccountAutomatic">能開啟它的帳號</string>
+    <string name="settingsAddProjectAccountCheckFailed">Infinitary 無法確認你的哪個 %1$s 帳號可以開啟這個專案。請稍後再試一次。</string>
     <string name="settingsAddProjectAdd">加入</string>
     <string name="settingsAddProjectAddFolder">加入資料夾</string>
     <string name="settingsAddProjectAdded">已加入 %1$s。</string>
@@ -5372,6 +5376,7 @@
     <string name="settingsAddProjectAddedMark">已加入</string>
     <string name="settingsAddProjectAdding">正在加入…</string>
     <string name="settingsAddProjectAlreadyAdded">%1$s 已經加入過了。它的那一列已開啟。</string>
+    <string name="settingsAddProjectChooseAccount">你有多個帳號可以開啟這個專案：%1$s。請在「帳號」中選擇一個，然後再加入一次。</string>
     <string name="settingsAddProjectClose">關閉</string>
     <string name="settingsAddProjectFind">尋找存放庫</string>
     <string name="settingsAddProjectFirstmate">移轉 kunchenguid/firstmate 設定</string>
@@ -5385,6 +5390,7 @@
     <string name="settingsAddProjectName">名稱</string>
     <string name="settingsAddProjectNew">新專案</string>
     <string name="settingsAddProjectNewProject">%1$s 中的一個空專案。它的變更會在 %2$s 上合併；你可以在它的那一列中更改。</string>
+    <string name="settingsAddProjectNoAccountOpens">你的 %1$s 帳號都無法開啟這個專案。請登入一個可以開啟它的帳號，然後再試一次。</string>
     <string name="settingsAddProjectNotAllListed">並未檢查你所有的 %1$s 存放庫，因此這裡可能缺少一些。要加入其中一個，請在下方貼上它的連結。</string>
     <string name="settingsAddProjectOrPasteLink">或貼上 %1$s 連結</string>
     <string name="settingsAddProjectOtherHost">如果是其他主機，請問你的大副。</string>
@@ -6277,6 +6283,8 @@
     <string name="settingsFontReading">閱讀字體</string>
     <string name="settingsFontReadingDescription">船員在卡片上寫的內容。</string>
     <string name="settingsFontSameAsApp">與應用程式字體相同</string>
+    <string name="settingsForgeAccountSignInAgain">Infinitary 無法讀取你的專案所用的 %1$s 登入，因此不知道它們使用哪個帳號。請重新登入那個帳號，然後再試一次。</string>
+    <string name="settingsForgeAccountUnconfirmed">Infinitary 無法確認你的專案現在使用哪個 %1$s 帳號，所以沒有做任何變更。請稍後再試一次。</string>
     <string name="settingsForgeBrowserGitlabAdd">新增應用程式</string>
     <string name="settingsForgeBrowserGitlabApplicationId">應用程式 ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">機密</string>
@@ -6306,6 +6314,7 @@
     <string name="settingsForgeCommitsAs">提交身分</string>
     <string name="settingsForgeConnecting">正在連線…</string>
     <string name="settingsForgeDeviceRole">複製並推送</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI 早於 %1$s，這是第一個能用多個帳號之一登入的版本。請更新 GitHub CLI 後再試。</string>
     <string name="settingsForgeKeyDataCenterScopes">為權杖授予 Project read 和 Repository write 權限。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s 沒有像 Bitbucket Data Center 8.19 或更新版本那樣回應。請檢查位址。</string>
     <string name="settingsForgeMakeKey">在 %1$s 上產生金鑰</string>
@@ -6530,6 +6539,8 @@
     <string name="settingsImageGenerationHeading">圖像生成</string>
     <string name="settingsImageGenerationIntro">當工作需要圖片時，例如圖示、精靈圖或插圖，船員用這些來源生成圖片。</string>
     <string name="settingsImageGenerationSaveFailed">無法儲存圖像生成清單。請再試一次。</string>
+    <string name="settingsIntegrationsAccountProjects">使用 %1$s 的專案：%2$s。把它們移到另一個帳號，或讓它們的任務一直等到 %1$s 重新登入。</string>
+    <string name="settingsIntegrationsAccountRemoval">移除 %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="other">%1$s 個動作</item>
     </plurals>
@@ -6576,7 +6587,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">大副所在的電腦。</string>
     <string name="settingsIntegrationsIntro">你的大副和船員能在你的專案之外存取的內容，以及每台電腦如何存取專案所在處。</string>
+    <string name="settingsIntegrationsKeepAccount">保留帳號</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">讓它們等待並移除</string>
     <string name="settingsIntegrationsMcpAdd">MCP 伺服器</string>
+    <string name="settingsIntegrationsMoveProjects">移到 %1$s 並移除</string>
     <string name="settingsIntegrationsPauseDetail">在你繼續之前，誰都無法使用它</string>
     <string name="settingsIntegrationsPaused">已暫停</string>
     <string name="settingsIntegrationsPlace">在這裡一律允許</string>
@@ -7226,6 +7240,9 @@
     <string name="settingsProjectsFolderPickerFailed">無法開啟資料夾選擇器。請再試一次。</string>
     <string name="settingsProjectsFolderSave">儲存</string>
     <string name="settingsProjectsFolderUseDefault">使用預設</string>
+    <string name="settingsProjectsForgeAccount">帳號</string>
+    <string name="settingsProjectsForgeAccountDescription">這個專案在程式碼主機上的帳號，用來擷取、推送、開啟 pull request，並以它的名義署名提交。</string>
+    <string name="settingsProjectsForgeAccountSignedOut">已登出（任務會等待它）</string>
     <string name="settingsProjectsGroupNameDescription">你的專案會保留它的任務編號前綴 %1$s 和歷史。每個存放庫保留自己的名稱。</string>
     <string name="settingsProjectsIntegrations">整合</string>
     <string name="settingsProjectsIntegrationsDescription">受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。</string>

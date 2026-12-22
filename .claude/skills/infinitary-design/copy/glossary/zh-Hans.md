@@ -56,6 +56,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | check (of a finding) | 核实 | Kept apart from 检查, which is a pull request's checks. |
 | clipboard | 剪贴板 | Where Copy value puts a secret's value. |
 | clone | 克隆 | Never 复制. |
+| code host (where a project's repositories live, such as GitHub) | 代码托管平台 | Matches 项目的托管平台. |
 | collector (an organization's OpenTelemetry collector) | 收集器 | OpenTelemetry Collector stays in English as the product's name. |
 | command (run in Terminal) | 命令 | The one-time command run in “终端”, macOS's own name for Terminal. |
 | command search | 命令搜索 | |

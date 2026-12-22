@@ -114690,6 +114690,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} tasks in ${project} now build locally, without a pull request.`;
     }
   }
+  function projectsForgeAccountUpdate(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب تحديث ${name} قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.`;
+      case "de":
+        return `${name} muss aktualisiert werden, bevor er an einem Projekt arbeiten kann, das eines von mehreren Konten auf seinem Code-Host verwendet.`;
+      case "es":
+        return `${name} debe actualizarse antes de poder trabajar en un proyecto que usa una de varias cuentas en el sitio que aloja su código.`;
+      case "fr":
+        return `${name} doit être mis à jour avant de pouvoir travailler sur un projet qui utilise l’un de plusieurs comptes sur son hébergeur de code.`;
+      case "ja":
+        return `コードのホストで複数あるアカウントの 1 つを使うプロジェクトで作業する前に、${name} を更新する必要があります。`;
+      case "ko":
+        return `코드 호스트에서 여러 계정 중 하나를 쓰는 프로젝트에서 작업하려면 먼저 ${name}을(를) 업데이트해야 해요.`;
+      case "pl":
+        return `Komputer ${name} wymaga aktualizacji, zanim będzie mógł pracować nad projektem, który używa jednego z kilku kont na swoim hostingu kodu.`;
+      case "pt-BR":
+        return `${name} precisa ser atualizado antes de poder trabalhar em um projeto que usa uma de várias contas no host de código dele.`;
+      case "ru":
+        return `Компьютер ${name} нужно обновить, прежде чем он сможет работать над проектом, который использует один из нескольких аккаунтов на своём хостинге кода.`;
+      case "vi":
+        return `Cần cập nhật ${name} trước khi máy này có thể làm việc trên một dự án dùng một trong nhiều tài khoản trên máy chủ mã nguồn của dự án.`;
+      case "zh-Hans":
+        return `必须先更新 ${name}，它才能处理在代码托管平台上使用多个账户之一的项目。`;
+      case "zh-Hant":
+        return `必須先更新 ${name}，它才能處理在程式碼主機上使用多個帳號之一的專案。`;
+      case "en-XA":
+        return `[${name} ɱûšţ ƀé ûþðáţéð ƀéƒöŕé îţ çáñ ŵöŕķ öñ á þŕöĵéçţ ţĥáţ ûšéš öñé öƒ šéṽéŕáļ áççöûñţš öñ îţš çöðé ĥöšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ must be updated before it can work on a project that uses one of several accounts on its code host.‬`;
+    }
+    return `${name} must be updated before it can work on a project that uses one of several accounts on its code host.`;
+  }
   function projectsHost() {
     switch (currentLanguage()) {
       case "ar":
@@ -136936,6 +136970,106 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${accounts} · ${count} need a sign-in`;
     }
   }
+  function settingsAddProjectAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب`;
+      case "de":
+        return `Konto`;
+      case "es":
+        return `Cuenta`;
+      case "fr":
+        return `Compte`;
+      case "ja":
+        return `アカウント`;
+      case "ko":
+        return `계정`;
+      case "pl":
+        return `Konto`;
+      case "pt-BR":
+        return `Conta`;
+      case "ru":
+        return `Аккаунт`;
+      case "vi":
+        return `Tài khoản`;
+      case "zh-Hans":
+        return `账户`;
+      case "zh-Hant":
+        return `帳號`;
+      case "en-XA":
+        return `[Åççöûñţ ~~~]`;
+      case "ar-XB":
+        return `‮Account‬`;
+    }
+    return `Account`;
+  }
+  function settingsAddProjectAccountAutomatic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب الذي يستطيع فتحه`;
+      case "de":
+        return `Das Konto, das es öffnen kann`;
+      case "es":
+        return `La que pueda abrirlo`;
+      case "fr":
+        return `Celui qui peut l’ouvrir`;
+      case "ja":
+        return `開けるアカウント`;
+      case "ko":
+        return `열 수 있는 계정`;
+      case "pl":
+        return `To, które może go otworzyć`;
+      case "pt-BR":
+        return `A que consegue abri-lo`;
+      case "ru":
+        return `Тот, который может его открыть`;
+      case "vi":
+        return `Tài khoản mở được dự án`;
+      case "zh-Hans":
+        return `能打开它的账户`;
+      case "zh-Hant":
+        return `能開啟它的帳號`;
+      case "en-XA":
+        return `[Ţĥé öñé ţĥáţ çáñ öþéñ îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The one that can open it‬`;
+    }
+    return `The one that can open it`;
+  }
+  function settingsAddProjectAccountCheckFailed(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary التحقق من أي حساباتك على ${host} يمكنه فتح هذا المشروع. حاول مجددًا بعد لحظات.`;
+      case "de":
+        return `Infinitary konnte nicht prüfen, welches deiner Konten auf ${host} dieses Projekt öffnen kann. Versuch es gleich noch einmal.`;
+      case "es":
+        return `Infinitary no pudo comprobar cuál de tus cuentas de ${host} puede abrir este proyecto. Vuelve a intentarlo en un momento.`;
+      case "fr":
+        return `Infinitary n’a pas pu vérifier lequel de vos comptes ${host} peut ouvrir ce projet. Réessayez dans un instant.`;
+      case "ja":
+        return `Infinitary は、${host} のどのアカウントでこのプロジェクトを開けるか確認できませんでした。少ししてからもう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 이 프로젝트를 열 수 있는 ${host} 계정을 확인하지 못했어요. 잠시 후 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł sprawdzić, które z twoich kont w serwisie ${host} może otworzyć ten projekt. Spróbuj ponownie za chwilę.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu verificar qual das suas contas do ${host} pode abrir este projeto. Tente de novo em instantes.`;
+      case "ru":
+        return `Infinitary не удалось проверить, какой из ваших аккаунтов на ${host} может открыть этот проект. Попробуйте снова через минуту.`;
+      case "vi":
+        return `Infinitary không kiểm tra được tài khoản ${host} nào của bạn mở được dự án này. Hãy thử lại sau giây lát.`;
+      case "zh-Hans":
+        return `Infinitary 无法确认你的哪个 ${host} 账户可以打开这个项目。请稍后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法確認你的哪個 ${host} 帳號可以開啟這個專案。請稍後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çĥéçķ ŵĥîçĥ öƒ ýöûŕ ${host} áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not check which of your ‬${host}‮ accounts can open this project. Try again in a moment.‬`;
+    }
+    return `Infinitary could not check which of your ${host} accounts can open this project. Try again in a moment.`;
+  }
   function settingsAddProjectAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -137203,6 +137337,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ is already added. Its row is open.‬`;
     }
     return `${name} is already added. Its row is open.`;
+  }
+  function settingsAddProjectChooseAccount(input2) {
+    const accounts = input2.accounts;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن لأكثر من حساب من حساباتك فتح هذا المشروع: ${accounts}. اختر حسابًا من «الحساب»، ثم أضفه مرة أخرى.`;
+      case "de":
+        return `Mehr als eines deiner Konten kann dieses Projekt öffnen: ${accounts}. Wähl eines unter Konto und füg es dann noch einmal hinzu.`;
+      case "es":
+        return `Más de una de tus cuentas puede abrir este proyecto: ${accounts}. Elige una en Cuenta y vuelve a agregarlo.`;
+      case "fr":
+        return `Plusieurs de vos comptes peuvent ouvrir ce projet : ${accounts}. Choisissez-en un dans Compte, puis ajoutez-le à nouveau.`;
+      case "ja":
+        return `このプロジェクトを開けるアカウントが複数あります：${accounts}。「アカウント」で1つ選んでから、もう一度追加してください。`;
+      case "ko":
+        return `이 프로젝트를 열 수 있는 계정이 여러 개예요: ${accounts}. 계정에서 하나를 고른 뒤 다시 추가하세요.`;
+      case "pl":
+        return `Ten projekt może otworzyć więcej niż jedno z twoich kont: ${accounts}. Wybierz jedno w polu Konto i dodaj go ponownie.`;
+      case "pt-BR":
+        return `Mais de uma das suas contas pode abrir este projeto: ${accounts}. Escolha uma em Conta e adicione-o de novo.`;
+      case "ru":
+        return `Этот проект могут открыть несколько ваших аккаунтов: ${accounts}. Выберите один в поле «Аккаунт» и добавьте проект ещё раз.`;
+      case "vi":
+        return `Có hơn một tài khoản của bạn mở được dự án này: ${accounts}. Hãy chọn một tài khoản ở mục Tài khoản rồi thêm lại.`;
+      case "zh-Hans":
+        return `你有多个账户可以打开这个项目：${accounts}。请在“账户”中选择一个，然后再添加一次。`;
+      case "zh-Hant":
+        return `你有多個帳號可以開啟這個專案：${accounts}。請在「帳號」中選擇一個，然後再加入一次。`;
+      case "en-XA":
+        return `[Ṁöŕé ţĥáñ öñé öƒ ýöûŕ áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ: ${accounts}. Çĥööšé öñé ûñðéŕ Åççöûñţ, ţĥéñ áðð îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮More than one of your accounts can open this project: ‬${accounts}‮. Choose one under Account, then add it again.‬`;
+    }
+    return `More than one of your accounts can open this project: ${accounts}. Choose one under Account, then add it again.`;
   }
   function settingsAddProjectClose() {
     switch (currentLanguage()) {
@@ -137638,6 +137806,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮An empty project in ‬${folder}‮. Its changes merge on ‬${place}‮; you can change that in its row.‬`;
     }
     return `An empty project in ${folder}. Its changes merge on ${place}; you can change that in its row.`;
+  }
+  function settingsAddProjectNoAccountOpens(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لأي من حساباتك على ${host} فتح هذا المشروع. سجّل الدخول إلى حساب يمكنه ذلك، ثم حاول مجددًا.`;
+      case "de":
+        return `Keines deiner Konten auf ${host} kann dieses Projekt öffnen. Melde dich mit einem an, das es kann, und versuch es dann erneut.`;
+      case "es":
+        return `Ninguna de tus cuentas de ${host} puede abrir este proyecto. Inicia sesión en una que pueda y vuelve a intentarlo.`;
+      case "fr":
+        return `Aucun de vos comptes ${host} ne peut ouvrir ce projet. Connectez-vous à un compte qui le peut, puis réessayez.`;
+      case "ja":
+        return `${host} のどのアカウントでもこのプロジェクトを開けません。開けるアカウントでサインインしてから、もう一度お試しください。`;
+      case "ko":
+        return `이 프로젝트를 열 수 있는 ${host} 계정이 없어요. 열 수 있는 계정으로 로그인한 다음 다시 시도하세요.`;
+      case "pl":
+        return `Żadne z twoich kont w serwisie ${host} nie może otworzyć tego projektu. Zaloguj się na takie, które może, i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Nenhuma das suas contas do ${host} pode abrir este projeto. Faça login em uma que possa e tente de novo.`;
+      case "ru":
+        return `Ни один из ваших аккаунтов на ${host} не может открыть этот проект. Войдите в тот, который может, и попробуйте снова.`;
+      case "vi":
+        return `Không tài khoản ${host} nào của bạn mở được dự án này. Hãy đăng nhập vào một tài khoản mở được, rồi thử lại.`;
+      case "zh-Hans":
+        return `你的 ${host} 账户都无法打开这个项目。请登录一个可以打开它的账户，然后重试。`;
+      case "zh-Hant":
+        return `你的 ${host} 帳號都無法開啟這個專案。請登入一個可以開啟它的帳號，然後再試一次。`;
+      case "en-XA":
+        return `[Ñöñé öƒ ýöûŕ ${host} áççöûñţš çáñ öþéñ ţĥîš þŕöĵéçţ. Šîĝñ îñ ţö öñé ţĥáţ çáñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None of your ‬${host}‮ accounts can open this project. Sign in to one that can, then try again.‬`;
+    }
+    return `None of your ${host} accounts can open this project. Sign in to one that can, then try again.`;
   }
   function settingsAddProjectNotAllListed(input2) {
     const host = input2.host;
@@ -167694,6 +167896,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Same as the app font`;
   }
+  function settingsForgeAccountSignInAgain(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary قراءة تسجيل الدخول إلى ${host} الذي تستخدمه مشاريعك، لذا لا يعرف الحساب الذي تستخدمه. سجّل الدخول إلى ذلك الحساب مرة أخرى، ثم حاول.`;
+      case "de":
+        return `Infinitary konnte die Anmeldung bei ${host}, die deine Projekte nutzen, nicht lesen und weiß daher nicht, welches Konto sie nutzen. Melde dich bei diesem Konto erneut an und versuch es dann noch einmal.`;
+      case "es":
+        return `Infinitary no pudo leer el inicio de sesión de ${host} que usan tus proyectos, así que no sabe qué cuenta usan. Vuelve a iniciar sesión en esa cuenta e inténtalo de nuevo.`;
+      case "fr":
+        return `Infinitary n’a pas pu lire la connexion ${host} qu’utilisent vos projets, il ne sait donc pas quel compte ils utilisent. Reconnectez-vous à ce compte, puis réessayez.`;
+      case "ja":
+        return `Infinitary は、プロジェクトが使っている ${host} のサインインを読み取れなかったため、どのアカウントを使っているか分かりません。そのアカウントにもう一度サインインしてからお試しください。`;
+      case "ko":
+        return `Infinitary가 프로젝트에서 쓰는 ${host} 로그인을 읽지 못해 어떤 계정을 쓰는지 알 수 없어요. 그 계정에 다시 로그인한 뒤 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł odczytać logowania do serwisu ${host}, którego używają twoje projekty, więc nie wie, którego konta używają. Zaloguj się ponownie na to konto i spróbuj jeszcze raz.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu ler o login do ${host} que seus projetos usam, então não sabe qual conta eles usam. Entre nessa conta de novo e tente outra vez.`;
+      case "ru":
+        return `Infinitary не удалось прочитать вход на ${host}, который используют ваши проекты, поэтому неизвестно, какой аккаунт они используют. Войдите в этот аккаунт снова и повторите попытку.`;
+      case "vi":
+        return `Infinitary không đọc được lần đăng nhập ${host} mà dự án của bạn dùng, nên không biết chúng dùng tài khoản nào. Hãy đăng nhập lại tài khoản đó rồi thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法读取你的项目所用的 ${host} 登录，因此不知道它们使用哪个账户。请重新登录那个账户，然后再试。`;
+      case "zh-Hant":
+        return `Infinitary 無法讀取你的專案所用的 ${host} 登入，因此不知道它們使用哪個帳號。請重新登入那個帳號，然後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥé ${host} šîĝñ-îñ ýöûŕ þŕöĵéçţš ûšé, šö îţ çáññöţ ţéļļ ŵĥîçĥ áççöûñţ ţĥéý ûšé. Šîĝñ îñ ţö ţĥáţ áççöûñţ áĝáîñ, ţĥéñ ţŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not read the ‬${host}‮ sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.‬`;
+    }
+    return `Infinitary could not read the ${host} sign-in your projects use, so it cannot tell which account they use. Sign in to that account again, then try.`;
+  }
+  function settingsForgeAccountUnconfirmed(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary التأكد من حساب ${host} الذي تستخدمه مشاريعك الآن، لذا لم يتغيّر شيء. حاول مجددًا بعد لحظات.`;
+      case "de":
+        return `Infinitary konnte nicht bestätigen, welches Konto auf ${host} deine Projekte jetzt nutzen, deshalb hat sich nichts geändert. Versuch es gleich noch einmal.`;
+      case "es":
+        return `Infinitary no pudo confirmar qué cuenta de ${host} usan ahora tus proyectos, así que no cambió nada. Vuelve a intentarlo en un momento.`;
+      case "fr":
+        return `Infinitary n’a pas pu confirmer quel compte ${host} vos projets utilisent actuellement, donc rien n’a changé. Réessayez dans un instant.`;
+      case "ja":
+        return `Infinitary は、プロジェクトが今使っている ${host} のアカウントを確認できなかったため、何も変更しませんでした。少ししてからもう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 프로젝트에서 지금 쓰는 ${host} 계정을 확인하지 못해 아무것도 바꾸지 않았어요. 잠시 후 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mógł potwierdzić, którego konta w serwisie ${host} używają teraz twoje projekty, więc nic się nie zmieniło. Spróbuj ponownie za chwilę.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu confirmar qual conta do ${host} seus projetos usam agora, então nada mudou. Tente de novo em instantes.`;
+      case "ru":
+        return `Infinitary не удалось подтвердить, какой аккаунт на ${host} сейчас используют ваши проекты, поэтому ничего не изменилось. Попробуйте снова через минуту.`;
+      case "vi":
+        return `Infinitary không xác nhận được dự án của bạn đang dùng tài khoản ${host} nào, nên chưa có gì thay đổi. Hãy thử lại sau giây lát.`;
+      case "zh-Hans":
+        return `Infinitary 无法确认你的项目现在使用哪个 ${host} 账户，所以没有做任何更改。请稍后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法確認你的專案現在使用哪個 ${host} 帳號，所以沒有做任何變更。請稍後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ŵĥîçĥ ${host} áççöûñţ ýöûŕ þŕöĵéçţš ûšé ñöŵ, šö ñöţĥîñĝ çĥáñĝéð. Ţŕý áĝáîñ îñ á ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not confirm which ‬${host}‮ account your projects use now, so nothing changed. Try again in a moment.‬`;
+    }
+    return `Infinitary could not confirm which ${host} account your projects use now, so nothing changed. Try again in a moment.`;
+  }
   function settingsForgeBrowserGitlabAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -168668,6 +168938,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮clones and pushes‬`;
     }
     return `clones and pushes`;
+  }
+  function settingsForgeGithubCliTooOld(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار GitHub CLI أقدم من ${version2}، وهو أول إصدار يمكنه تسجيل الدخول بحساب واحد من عدة حسابات. حدّث GitHub CLI ثم حاول مجددًا.`;
+      case "de":
+        return `GitHub CLI ist älter als ${version2}, die erste Version, die sich mit einem von mehreren Konten anmelden kann. Aktualisiere GitHub CLI und versuch es dann noch einmal.`;
+      case "es":
+        return `GitHub CLI es anterior a ${version2}, la primera versión que puede iniciar sesión con una de varias cuentas. Actualiza GitHub CLI y vuelve a intentarlo.`;
+      case "fr":
+        return `GitHub CLI est antérieur à ${version2}, la première version capable de se connecter avec l’un de plusieurs comptes. Mettez à jour GitHub CLI, puis réessayez.`;
+      case "ja":
+        return `GitHub CLI が ${version2} より古いバージョンです。複数のアカウントのうち 1 つでサインインできるのは ${version2} 以降です。GitHub CLI を更新してから、もう一度お試しください。`;
+      case "ko":
+        return `GitHub CLI가 ${version2}보다 오래된 버전이에요. 여러 계정 중 하나로 로그인할 수 있는 첫 버전이 ${version2}이에요. GitHub CLI를 업데이트한 다음 다시 시도하세요.`;
+      case "pl":
+        return `GitHub CLI jest starszy niż ${version2}, pierwsza wersja, która potrafi zalogować się jednym z kilku kont. Zaktualizuj GitHub CLI i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O GitHub CLI é anterior à ${version2}, a primeira versão que consegue entrar com uma de várias contas. Atualize o GitHub CLI e tente de novo.`;
+      case "ru":
+        return `GitHub CLI старше версии ${version2}, первой, которая умеет входить в один из нескольких аккаунтов. Обновите GitHub CLI и попробуйте снова.`;
+      case "vi":
+        return `GitHub CLI cũ hơn ${version2}, phiên bản đầu tiên có thể đăng nhập bằng một trong nhiều tài khoản. Hãy cập nhật GitHub CLI rồi thử lại.`;
+      case "zh-Hans":
+        return `GitHub CLI 早于 ${version2}，这是第一个能用多个账户之一登录的版本。请更新 GitHub CLI 后再试。`;
+      case "zh-Hant":
+        return `GitHub CLI 早於 ${version2}，這是第一個能用多個帳號之一登入的版本。請更新 GitHub CLI 後再試。`;
+      case "en-XA":
+        return `[ĜîţĤûƀ ÇĻÎ îš öļðéŕ ţĥáñ ${version2}, ţĥé ƒîŕšţ ṽéŕšîöñ ţĥáţ çáñ šîĝñ îñ ŵîţĥ öñé öƒ šéṽéŕáļ áççöûñţš. Ûþðáţé ĜîţĤûƀ ÇĻÎ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub CLI is older than ‬${version2}‮, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.‬`;
+    }
+    return `GitHub CLI is older than ${version2}, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.`;
   }
   function settingsForgeKeyDataCenterScopes() {
     switch (currentLanguage()) {
@@ -176363,6 +176667,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Image generation list could not be saved. Try again.`;
   }
+  function settingsIntegrationsAccountProjects(input2) {
+    const account = input2.account;
+    const projects = input2.projects;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاريع التي تستخدم ${account}: ${projects}. انقلها إلى حساب آخر، أو اترك مهامها في الانتظار حتى يُسجَّل الدخول إلى ${account} مجددًا.`;
+      case "de":
+        return `Projekte, die ${account} verwenden: ${projects}. Verschieb sie zu einem anderen Konto oder lass ihre Aufgaben warten, bis ${account} wieder angemeldet ist.`;
+      case "es":
+        return `Proyectos que usan ${account}: ${projects}. Muévelos a otra cuenta o deja sus tareas esperando hasta que ${account} vuelva a iniciar sesión.`;
+      case "fr":
+        return `Projets qui utilisent ${account} : ${projects}. Déplacez-les vers un autre compte, ou laissez leurs tâches en attente jusqu’à ce que ${account} se reconnecte.`;
+      case "ja":
+        return `${account} を使うプロジェクト: ${projects}。別のアカウントに移すか、${account} がもう一度サインインするまでタスクを待たせてください。`;
+      case "ko":
+        return `${account} 계정을 쓰는 프로젝트: ${projects}. 다른 계정으로 옮기거나, ${account} 계정이 다시 로그인할 때까지 작업을 기다리게 두세요.`;
+      case "pl":
+        return `Projekty używające konta ${account}: ${projects}. Przenieś je na inne konto albo zostaw ich zadania w oczekiwaniu, aż ponownie zalogujesz się na konto ${account}.`;
+      case "pt-BR":
+        return `Projetos que usam ${account}: ${projects}. Mova-os para outra conta ou deixe as tarefas deles aguardando até que ${account} faça login de novo.`;
+      case "ru":
+        return `Проекты, которые используют аккаунт ${account}: ${projects}. Перенесите их на другой аккаунт или оставьте их задачи ждать, пока вы снова не войдёте в аккаунт ${account}.`;
+      case "vi":
+        return `Các dự án dùng ${account}: ${projects}. Hãy chuyển các dự án này sang tài khoản khác, hoặc để các tác vụ của chúng chờ đến khi ${account} đăng nhập lại.`;
+      case "zh-Hans":
+        return `使用 ${account} 的项目：${projects}。把它们移到另一个账户，或者让它们的任务一直等到 ${account} 重新登录。`;
+      case "zh-Hant":
+        return `使用 ${account} 的專案：${projects}。把它們移到另一個帳號，或讓它們的任務一直等到 ${account} 重新登入。`;
+      case "en-XA":
+        return `[Þŕöĵéçţš ţĥáţ ûšé ${account}: ${projects}. Ṁöṽé ţĥéɱ ţö áñöţĥéŕ áççöûñţ, öŕ ļéáṽé ţĥéîŕ ţášķš ŵáîţîñĝ ûñţîļ ${account} šîĝñš îñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Projects that use ‬${account}‮: ‬${projects}‮. Move them to another account, or leave their tasks waiting until ‬${account}‮ signs in again.‬`;
+    }
+    return `Projects that use ${account}: ${projects}. Move them to another account, or leave their tasks waiting until ${account} signs in again.`;
+  }
+  function settingsIntegrationsAccountRemoval(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${account}`;
+      case "de":
+        return `${account} entfernen`;
+      case "es":
+        return `Quitar ${account}`;
+      case "fr":
+        return `Retirer ${account}`;
+      case "ja":
+        return `${account} を削除`;
+      case "ko":
+        return `${account} 제거`;
+      case "pl":
+        return `Usuń konto ${account}`;
+      case "pt-BR":
+        return `Remover ${account}`;
+      case "ru":
+        return `Удалить аккаунт ${account}`;
+      case "vi":
+        return `Gỡ bỏ ${account}`;
+      case "zh-Hans":
+        return `移除 ${account}`;
+      case "zh-Hant":
+        return `移除 ${account}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${account} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${account}`;
+    }
+    return `Remove ${account}`;
+  }
   function settingsIntegrationsActionCount(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -177980,6 +178353,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.`;
   }
+  function settingsIntegrationsKeepAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء على الحساب`;
+      case "de":
+        return `Konto behalten`;
+      case "es":
+        return `Conservar la cuenta`;
+      case "fr":
+        return `Garder le compte`;
+      case "ja":
+        return `アカウントを残す`;
+      case "ko":
+        return `계정 유지`;
+      case "pl":
+        return `Zachowaj konto`;
+      case "pt-BR":
+        return `Manter conta`;
+      case "ru":
+        return `Оставить аккаунт`;
+      case "vi":
+        return `Giữ tài khoản`;
+      case "zh-Hans":
+        return `保留账户`;
+      case "zh-Hant":
+        return `保留帳號`;
+      case "en-XA":
+        return `[Ķééþ áççöûñţ ~~~~]`;
+      case "ar-XB":
+        return `‮Keep account‬`;
+    }
+    return `Keep account`;
+  }
+  function settingsIntegrationsLeaveProjectsWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تركها في الانتظار والإزالة`;
+      case "de":
+        return `Warten lassen und entfernen`;
+      case "es":
+        return `Dejarlos esperando y quitar`;
+      case "fr":
+        return `Les laisser en attente et retirer`;
+      case "ja":
+        return `待たせたまま削除`;
+      case "ko":
+        return `기다리게 두고 제거`;
+      case "pl":
+        return `Zostaw je w oczekiwaniu i usuń`;
+      case "pt-BR":
+        return `Deixá-los aguardando e remover`;
+      case "ru":
+        return `Оставить ждать и удалить`;
+      case "vi":
+        return `Để chúng chờ và gỡ bỏ`;
+      case "zh-Hans":
+        return `让它们等待并移除`;
+      case "zh-Hant":
+        return `讓它們等待並移除`;
+      case "en-XA":
+        return `[Ļéáṽé ţĥéɱ ŵáîţîñĝ áñð ŕéɱöṽé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Leave them waiting and remove‬`;
+    }
+    return `Leave them waiting and remove`;
+  }
   function settingsIntegrationsMcpAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -178012,6 +178451,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮MCP server‬`;
     }
     return `MCP server`;
+  }
+  function settingsIntegrationsMoveProjects(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقلها إلى ${account} والإزالة`;
+      case "de":
+        return `Zu ${account} verschieben und entfernen`;
+      case "es":
+        return `Moverlos a ${account} y quitar`;
+      case "fr":
+        return `Les déplacer vers ${account} et retirer`;
+      case "ja":
+        return `${account} に移して削除`;
+      case "ko":
+        return `${account} 계정으로 옮기고 제거`;
+      case "pl":
+        return `Przenieś je na konto ${account} i usuń`;
+      case "pt-BR":
+        return `Movê-los para ${account} e remover`;
+      case "ru":
+        return `Перенести на аккаунт ${account} и удалить`;
+      case "vi":
+        return `Chuyển sang ${account} và gỡ bỏ`;
+      case "zh-Hans":
+        return `移到 ${account} 并移除`;
+      case "zh-Hant":
+        return `移到 ${account} 並移除`;
+      case "en-XA":
+        return `[Ṁöṽé ţĥéɱ ţö ${account} áñð ŕéɱöṽé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move them to ‬${account}‮ and remove‬`;
+    }
+    return `Move them to ${account} and remove`;
   }
   function settingsIntegrationsPauseDetail() {
     switch (currentLanguage()) {
@@ -199959,6 +200432,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Use default‬`;
     }
     return `Use default`;
+  }
+  function settingsProjectsForgeAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب`;
+      case "de":
+        return `Konto`;
+      case "es":
+        return `Cuenta`;
+      case "fr":
+        return `Compte`;
+      case "ja":
+        return `アカウント`;
+      case "ko":
+        return `계정`;
+      case "pl":
+        return `Konto`;
+      case "pt-BR":
+        return `Conta`;
+      case "ru":
+        return `Аккаунт`;
+      case "vi":
+        return `Tài khoản`;
+      case "zh-Hans":
+        return `账户`;
+      case "zh-Hant":
+        return `帳號`;
+      case "en-XA":
+        return `[Åççöûñţ ~~~]`;
+      case "ar-XB":
+        return `‮Account‬`;
+    }
+    return `Account`;
+  }
+  function settingsProjectsForgeAccountDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب على مستضيف الشيفرة لهذا المشروع، الذي يجلب التغييرات ويدفعها ويفتح طلبات السحب وتحمل الإيداعات اسمه.`;
+      case "de":
+        return `Das Konto auf dem Code-Host dieses Projekts, das abruft, pusht, Pull Requests öffnet und seinen Namen in die Commits schreibt.`;
+      case "es":
+        return `La cuenta en el sitio que aloja el código de este proyecto que obtiene, inserta, abre solicitudes de incorporación de cambios y pone su nombre en las confirmaciones.`;
+      case "fr":
+        return `Le compte sur l’hébergeur de code de ce projet qui récupère, pousse, ouvre les demandes de tirage et donne son nom à ses commits.`;
+      case "ja":
+        return `このプロジェクトのコードのホストでフェッチ、プッシュ、プルリクエストの作成を行い、コミットに名前が入るアカウントです。`;
+      case "ko":
+        return `이 프로젝트의 코드 호스트에서 가져오기, 푸시, 끌어오기 요청 열기를 하고 커밋에 이름을 남기는 계정이에요.`;
+      case "pl":
+        return `Konto na hostingu kodu tego projektu, które pobiera, wypycha, otwiera pull requesty i którego nazwa trafia do commitów.`;
+      case "pt-BR":
+        return `A conta no host de código deste projeto que busca, faz push, abre solicitações de pull e põe o nome dela nos commits.`;
+      case "ru":
+        return `Аккаунт на хостинге кода этого проекта, который получает изменения, отправляет их, открывает пул-реквесты и чьё имя стоит в коммитах.`;
+      case "vi":
+        return `Tài khoản trên máy chủ mã nguồn của dự án này dùng để lấy về, đẩy lên, mở pull request và đứng tên các commit.`;
+      case "zh-Hans":
+        return `这个项目在代码托管平台上的账户，用于获取、推送、创建拉取请求，并以它的名义署名提交。`;
+      case "zh-Hant":
+        return `這個專案在程式碼主機上的帳號，用來擷取、推送、開啟 pull request，並以它的名義署名提交。`;
+      case "en-XA":
+        return `[Ţĥé áççöûñţ öñ ţĥîš þŕöĵéçţ'š çöðé ĥöšţ ţĥáţ ƒéţçĥéš, þûšĥéš, öþéñš þûļļ ŕéǫûéšţš áñð ñáɱéš îţš çöɱɱîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The account on this project's code host that fetches, pushes, opens pull requests and names its commits.‬`;
+    }
+    return `The account on this project's code host that fetches, pushes, opens pull requests and names its commits.`;
+  }
+  function settingsProjectsForgeAccountSignedOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تسجيل الخروج (تنتظره المهام)`;
+      case "de":
+        return `Abgemeldet (Aufgaben warten darauf)`;
+      case "es":
+        return `Sesión cerrada (las tareas la esperan)`;
+      case "fr":
+        return `Déconnecté (les tâches l’attendent)`;
+      case "ja":
+        return `サインアウト済み（タスクは待機します）`;
+      case "ko":
+        return `로그아웃됨(작업이 기다려요)`;
+      case "pl":
+        return `Wylogowano (zadania na nie czekają)`;
+      case "pt-BR":
+        return `Sem login (as tarefas aguardam)`;
+      case "ru":
+        return `Выход выполнен (задачи ждут его)`;
+      case "vi":
+        return `Đã đăng xuất (tác vụ chờ tài khoản này)`;
+      case "zh-Hans":
+        return `已退出登录（任务会等待它）`;
+      case "zh-Hant":
+        return `已登出（任務會等待它）`;
+      case "en-XA":
+        return `[Šîĝñéð öûţ (ţášķš ŵáîţ ƒöŕ îţ) ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Signed out (tasks wait for it)‬`;
+    }
+    return `Signed out (tasks wait for it)`;
   }
   function settingsProjectsGroupNameDescription(input2) {
     const key = input2.key;
@@ -266892,6 +267464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsAddressDiffers,
     projectsAddressKept,
     projectsContributionBuildLocally,
+    projectsForgeAccountUpdate,
     projectsHost,
     projectsMoveAfterNew,
     projectsMoveAfterRevive,
@@ -267437,6 +268010,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sentPicturesViewerTitle,
     settingsAccountsCount,
     settingsAccountsWaiting,
+    settingsAddProjectAccount,
+    settingsAddProjectAccountAutomatic,
+    settingsAddProjectAccountCheckFailed,
     settingsAddProjectAdd,
     settingsAddProjectAddFolder,
     settingsAddProjectAdded,
@@ -267445,6 +268021,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddProjectAddedMark,
     settingsAddProjectAdding,
     settingsAddProjectAlreadyAdded,
+    settingsAddProjectChooseAccount,
     settingsAddProjectClose,
     settingsAddProjectFind,
     settingsAddProjectFirstmate,
@@ -267458,6 +268035,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddProjectName,
     settingsAddProjectNew,
     settingsAddProjectNewProject,
+    settingsAddProjectNoAccountOpens,
     settingsAddProjectNotAllListed,
     settingsAddProjectOrPasteLink,
     settingsAddProjectOtherHost,
@@ -268324,6 +268902,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsFontReading,
     settingsFontReadingDescription,
     settingsFontSameAsApp,
+    settingsForgeAccountSignInAgain,
+    settingsForgeAccountUnconfirmed,
     settingsForgeBrowserGitlabAdd,
     settingsForgeBrowserGitlabApplicationId,
     settingsForgeBrowserGitlabConfidential,
@@ -268353,6 +268933,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeCommitsAs,
     settingsForgeConnecting,
     settingsForgeDeviceRole,
+    settingsForgeGithubCliTooOld,
     settingsForgeKeyDataCenterScopes,
     settingsForgeKeyNotDataCenter,
     settingsForgeMakeKey,
@@ -268555,6 +269136,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsImageGenerationHeading,
     settingsImageGenerationIntro,
     settingsImageGenerationSaveFailed,
+    settingsIntegrationsAccountProjects,
+    settingsIntegrationsAccountRemoval,
     settingsIntegrationsActionCount,
     settingsIntegrationsActionsLabel,
     settingsIntegrationsAs,
@@ -268593,7 +269176,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsHomeLine,
     settingsIntegrationsHomeLineNone,
     settingsIntegrationsIntro,
+    settingsIntegrationsKeepAccount,
+    settingsIntegrationsLeaveProjectsWaiting,
     settingsIntegrationsMcpAdd,
+    settingsIntegrationsMoveProjects,
     settingsIntegrationsPauseDetail,
     settingsIntegrationsPaused,
     settingsIntegrationsPlace,
@@ -269219,6 +269805,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsFolderPickerFailed,
     settingsProjectsFolderSave,
     settingsProjectsFolderUseDefault,
+    settingsProjectsForgeAccount,
+    settingsProjectsForgeAccountDescription,
+    settingsProjectsForgeAccountSignedOut,
     settingsProjectsGroupNameDescription,
     settingsProjectsIntegrations,
     settingsProjectsIntegrationsDescription,
@@ -274036,6 +274625,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsAddressDiffers": [],
     "projectsAddressKept": [],
     "projectsContributionBuildLocally": ["count", "project"],
+    "projectsForgeAccountUpdate": ["name"],
     "projectsHost": [],
     "projectsMoveAfterNew": ["key"],
     "projectsMoveAfterRevive": ["key"],
@@ -274581,6 +275171,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "sentPicturesViewerTitle": [],
     "settingsAccountsCount": ["count"],
     "settingsAccountsWaiting": ["accounts", "count"],
+    "settingsAddProjectAccount": [],
+    "settingsAddProjectAccountAutomatic": [],
+    "settingsAddProjectAccountCheckFailed": ["host"],
     "settingsAddProjectAdd": [],
     "settingsAddProjectAddFolder": [],
     "settingsAddProjectAdded": ["name"],
@@ -274589,6 +275182,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddProjectAddedMark": [],
     "settingsAddProjectAdding": [],
     "settingsAddProjectAlreadyAdded": ["name"],
+    "settingsAddProjectChooseAccount": ["accounts"],
     "settingsAddProjectClose": [],
     "settingsAddProjectFind": [],
     "settingsAddProjectFirstmate": [],
@@ -274602,6 +275196,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddProjectName": [],
     "settingsAddProjectNew": [],
     "settingsAddProjectNewProject": ["folder", "place"],
+    "settingsAddProjectNoAccountOpens": ["host"],
     "settingsAddProjectNotAllListed": ["host"],
     "settingsAddProjectOrPasteLink": ["host"],
     "settingsAddProjectOtherHost": [],
@@ -275468,6 +276063,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsFontReading": [],
     "settingsFontReadingDescription": [],
     "settingsFontSameAsApp": [],
+    "settingsForgeAccountSignInAgain": ["host"],
+    "settingsForgeAccountUnconfirmed": ["host"],
     "settingsForgeBrowserGitlabAdd": [],
     "settingsForgeBrowserGitlabApplicationId": [],
     "settingsForgeBrowserGitlabConfidential": [],
@@ -275497,6 +276094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeCommitsAs": [],
     "settingsForgeConnecting": [],
     "settingsForgeDeviceRole": [],
+    "settingsForgeGithubCliTooOld": ["version"],
     "settingsForgeKeyDataCenterScopes": [],
     "settingsForgeKeyNotDataCenter": ["host"],
     "settingsForgeMakeKey": ["host"],
@@ -275699,6 +276297,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsImageGenerationHeading": [],
     "settingsImageGenerationIntro": [],
     "settingsImageGenerationSaveFailed": [],
+    "settingsIntegrationsAccountProjects": ["account", "projects"],
+    "settingsIntegrationsAccountRemoval": ["account"],
     "settingsIntegrationsActionCount": ["count"],
     "settingsIntegrationsActionsLabel": ["name"],
     "settingsIntegrationsAs": ["account"],
@@ -275737,7 +276337,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsHomeLine": ["count", "hosts"],
     "settingsIntegrationsHomeLineNone": [],
     "settingsIntegrationsIntro": [],
+    "settingsIntegrationsKeepAccount": [],
+    "settingsIntegrationsLeaveProjectsWaiting": [],
     "settingsIntegrationsMcpAdd": [],
+    "settingsIntegrationsMoveProjects": ["account"],
     "settingsIntegrationsPauseDetail": [],
     "settingsIntegrationsPaused": [],
     "settingsIntegrationsPlace": [],
@@ -276363,6 +276966,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsFolderPickerFailed": [],
     "settingsProjectsFolderSave": [],
     "settingsProjectsFolderUseDefault": [],
+    "settingsProjectsForgeAccount": [],
+    "settingsProjectsForgeAccountDescription": [],
+    "settingsProjectsForgeAccountSignedOut": [],
     "settingsProjectsGroupNameDescription": ["key"],
     "settingsProjectsIntegrations": [],
     "settingsProjectsIntegrationsDescription": [],
@@ -296703,6 +297309,14 @@ ${startersHtml()}`;
   const forgeSignInViewSchema = object({
     /** The host name the sign-in is for, lower case ("github.com"). */
     host: string().min(1).max(253),
+    /**
+     * The sign-in's own key (`@shared/forgeAccounts`): the host's name for
+     * its first account, `<host>+<id>` for each further one. Absent from a
+     * home that keeps one sign-in per host.
+     */
+    key: string().min(1).max(300).optional(),
+    /** The host's permanent number for the account, which a renamed login keeps; absent where it named none. */
+    user: string().min(1).max(100).optional(),
     /** The person's word for the host ("GitHub", a GitHub Enterprise host's address). */
     name: string().min(1).max(64),
     /** Who the host says the person is; null until it has answered once. */
@@ -296760,7 +297374,9 @@ ${startersHtml()}`;
     cloneUrl: string(),
     url: string().nullable(),
     updatedAt: string().nullable(),
-    private: boolean()
+    private: boolean(),
+    /** Whether the sign-in that read it can push there, where the host says; Add project picks an account by it. */
+    canPush: boolean().optional()
   });
   object({
     projects: array(forgeProjectSchema),
@@ -296809,6 +297425,9 @@ ${startersHtml()}`;
     }).strict()
   ]);
   const FORGE_HOST_NAME = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/;
+  function isForgeHostName(host) {
+    return FORGE_HOST_NAME.test(host);
+  }
   const forgeChangeRowSchema = object({
     host: string().min(1).max(253),
     /** `owner/name`; a GitLab project's whole path, `group/subgroup/name`. */
@@ -296829,6 +297448,12 @@ ${startersHtml()}`;
     reachable: boolean(),
     changes: array(forgeChangeRowSchema)
   }).strict();
+  const FURTHER_KEY = /^([^+@]+)\+([a-z0-9]{8,32})$/;
+  function isForgeSignInKey(key) {
+    if (isForgeHostName(key)) return true;
+    const further = FURTHER_KEY.exec(key);
+    return further !== null && isForgeHostName(further[1]);
+  }
   const savedResetResultSchema = object({
     outcome: _enum(["used", "nothing-to-reset", "none-left"]),
     left: number().int().nonnegative().optional()
@@ -296841,10 +297466,18 @@ ${startersHtml()}`;
   const SIGN_IN_ANSWER_MAX_CHARS = 16384;
   const okSchema = object({ ok: literal(true) });
   const forgeHostSchema = string().min(1).max(253).regex(FORGE_HOST_NAME);
+  const forgeSignInTargetSchema = string().min(1).max(300).refine(isForgeSignInKey, "not a code-host sign-in");
   const computerForgesSchema = object({
     signIns: array(
       object({
         host: forgeHostSchema,
+        /**
+         * The sign-in's key there (`@shared/forgeAccounts`, `forge-accounts`):
+         * its host for the first account, absent from a computer before it.
+         */
+        key: string().min(1).max(300).optional(),
+        /** The host's permanent number for the account, which a project records. */
+        user: string().max(100).optional(),
         /** The person's word for the host ("GitHub"). */
         name: string().min(1).max(64),
         /** Who the host says it is signed in as; null until it has answered once. */
@@ -297053,7 +297686,7 @@ ${startersHtml()}`;
      * `inf:sign-ins:cancel` stops it.
      */
     "inf:sign-ins:forge": {
-      request: tuple([object({ signInId: signInIdSchema, host: forgeHostSchema })])
+      request: tuple([object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })])
     },
     /**
      * Signs that computer in to a GitHub host through its own GitHub CLI's
@@ -297085,11 +297718,15 @@ ${startersHtml()}`;
       request: tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })])
     },
     "inf:sign-ins:commit-identity": {
-      request: tuple([forgeHostSchema, commitIdentitySchema.nullable(), string().length(64)])
+      request: tuple([
+        forgeSignInTargetSchema,
+        commitIdentitySchema.nullable(),
+        string().length(64)
+      ])
     },
     /** Signs that computer out where a project lives: its sign-in there is deleted. */
     "inf:sign-ins:forge-out": {
-      request: tuple([object({ host: forgeHostSchema })])
+      request: tuple([object({ host: forgeSignInTargetSchema })])
     },
     /**
      * A custom API connection typed at the home and kept on this computer,
@@ -298066,7 +298703,15 @@ ${startersHtml()}`;
       origin: string().trim().min(1),
       name: string().optional(),
       key: projectKeyChoiceSchema.optional(),
-      project: projectJoinSchema.optional()
+      project: projectJoinSchema.optional(),
+      /**
+       * The host's number for the account it uses there, picked in Add
+       * project when the host holds several (`forge-accounts`); absent, the
+       * app picks the one that can open it.
+       */
+      forgeAccount: string().min(1).max(100).optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     }),
     strictObject({
       kind: literal("init"),
@@ -298079,7 +298724,9 @@ ${startersHtml()}`;
       path: string().trim().min(1),
       name: string().optional(),
       key: projectKeyChoiceSchema.optional(),
-      project: projectJoinSchema.optional()
+      project: projectJoinSchema.optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -298138,10 +298785,19 @@ ${startersHtml()}`;
      * is brought up to date with, and is offered onto. Null clears it, and
      * an empty setting keeps the host's default branch.
      */
-    workingBranch: workingBranchSchema.nullable().optional()
+    workingBranch: workingBranchSchema.nullable().optional(),
+    /**
+     * The project page's Account, shown once its host holds two accounts
+     * (docs/forge.md, "Several accounts on one host"): the host's permanent
+     * number for the account the project uses there. Null takes it back to
+     * the host's only account, or its first. Sent with an address on another
+     * host, it is the person's Account choice instead: the Add project rule
+     * picks the account, and this decides only when that rule leaves several.
+     */
+    forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
     // i18n-exempt: a tool answer served to the first mate
-    message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, or several"
+    message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
     at: number(),
@@ -298175,6 +298831,12 @@ ${startersHtml()}`;
     origin: string().nullable(),
     /** Where the project lives, read from `origin`; null = kept on this Mac. */
     host: repoHostSchema,
+    /**
+     * The host's permanent number for the code-host account the project
+     * uses for everything there (docs/forge.md, "Several accounts on one
+     * host"); absent while its host held one account, which it uses.
+     */
+    forgeAccount: string().min(1).max(100).optional(),
     contribution: contributionRouteSchema.optional(),
     /** A successful host inspection, including a direct route with no fork requirement. */
     contributionChecked: boolean().optional(),
