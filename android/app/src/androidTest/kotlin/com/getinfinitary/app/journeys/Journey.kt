@@ -36,7 +36,8 @@ import android.view.MotionEvent
  * the journey joins, the waits and the helpers the iPhone's `PhoneJourney` gives its parts. Each journey class is one
  * part of `scripts/android-test-plan.ts` and runs from its own fresh test home through `scripts/android-journeys.ts`,
  * which names the home to the test through two instrumentation arguments: `joinLink`, an `infinitary://join` link that
- * joins once, and `control`, the home's control address. Both reach the emulator through `adb reverse`.
+ * joins once, and `control`, the home's control address. Both name the emulator's 127.0.0.1, which the runner's bridge
+ * (`EmulatorLoopbackBridge` in the kit's test fixtures) carries to the computer over the emulator's network.
  *
  * The app is driven through UiAutomator, since a card's body lives in a WebView that Compose's own test rule cannot
  * read, and the app's tags are the resource names its Compose tree publishes (`testTagsAsResourceId`).

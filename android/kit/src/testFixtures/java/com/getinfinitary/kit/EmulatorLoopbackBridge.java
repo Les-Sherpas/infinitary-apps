@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 /**
  * Carries the emulator's own loopback ports to the computer's over the emulator's network, so the app and its journey
  * reach the test home at 127.0.0.1 as they did through `adb reverse`, and keep reaching it while the adb link is down
- * (docs/android.md, "The test home's ports"). The emulator names the computer's loopback 10.0.2.2.
+ * (docs/testing.md, "The Android check on request"). The emulator names the computer's loopback 10.0.2.2.
  *
  * scripts/android-journeys.ts starts it on the emulator as the shell user, from the instrumented test APK, with
  * {@code app_process}: a process of the shell user's is outside Doze's network block, as adbd's reverse was, so the
