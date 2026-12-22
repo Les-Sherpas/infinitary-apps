@@ -8,10 +8,10 @@ import {
   fetchWithin,
   gatewayAnswerBytes,
   type ReleaseUpload,
-  retryAtOf,
 } from "../../api";
 import { ForgeError, type ForgeFailure, ForgeWriteError, isSignInForgeFailure } from "../../forge";
 import { RELEASE_UPLOAD_TIMEOUT_MS } from "../../releaseFile";
+import { retryAfterSecondsOf } from "../github/failures";
 import { gitlabReleaseFileCalls } from "./api";
 
 /** The host's status and its own message, for a refusal that must not hide them. */
@@ -334,7 +334,6 @@ export class GitLabClient {
     }
     const remaining = response.headers.get("ratelimit-remaining");
     const reset = Number(response.headers.get("ratelimit-reset"));
-    const retryAfter = Number(response.headers.get("retry-after"));
     const limit = Number(response.headers.get("ratelimit-limit"));
     const answerOf = (body: string): ForgeApiResponse => ({
       status: response.status,
@@ -348,8 +347,7 @@ export class GitLabClient {
                 Number.isFinite(reset) && reset > 0 ? new Date(reset * 1000).toISOString() : null,
               ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
-      retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
-      ...retryAtOf(response.headers.get("retry-after")),
+      retryAfterSeconds: retryAfterSecondsOf(response.headers.get("retry-after"), Date.now()),
       link: response.headers.get("link"),
       body,
     });

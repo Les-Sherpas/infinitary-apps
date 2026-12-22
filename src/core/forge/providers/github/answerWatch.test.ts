@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fencedSpans } from "@shared/outsideData";
 import { afterEach, describe, expect, it } from "vitest";
+import { SECONDARY_BODY, SPENT_BODY } from "../../../../../tests/helpers/githubRateLimitAnswers";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import type { CoreServices } from "../../../coreServices";
 import { automationHandlers } from "../../../dispatcher/automationHandlers";
@@ -33,8 +34,9 @@ import { GitHubForge } from "./githubForge";
  * them on Dec 20, 2026 (`GET /repos/octocat/Hello-World/pulls?state=open`),
  * trimmed to the fields that matter here; before #12027 opened, the page of
  * three listed the next older one, #12005. The limit answers are GitHub's
- * documented shapes for a secondary limit (403 with retry-after) and a
- * spent hourly allowance (403 with remaining 0 and its reset).
+ * recorded refusals (`githubRateLimitAnswers`): its secondary limit, sent
+ * as a 403 or, as GitHub's page says it may be, a 429 or with a
+ * retry-after, and its spent hourly allowance.
  */
 
 const PATH = "/repos/octocat/Hello-World/pulls";
@@ -72,16 +74,8 @@ const PR_12005 = {
 const BEFORE = [PR_12012, PR_12011, PR_12005];
 const AFTER = [PR_12027, PR_12012, PR_12011];
 
-const SECONDARY_LIMIT = {
-  message:
-    "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. If you reach out to GitHub Support for help, please include the request ID 8C4A:3B2F:1E0D5C:1F3A2B:6765A1C0.",
-  documentation_url:
-    "https://docs.github.com/free-pro-team@latest/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits",
-};
-const SPENT = {
-  message: "API rate limit exceeded for user ID 3233006.",
-  documentation_url: "https://docs.github.com/rest/overview/rate-limits-for-the-rest-api",
-};
+const SECONDARY_LIMIT: unknown = JSON.parse(SECONDARY_BODY);
+const SPENT: unknown = JSON.parse(SPENT_BODY);
 
 type Served = { status: number; body: unknown; headers?: Record<string, string> };
 
@@ -425,7 +419,7 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
     const h = await setup();
     for (const fields of ["number", "title", "state", "created_at", "html_url"]) h.rule({ fields });
     await h.tick();
-    h.github.answer = { status: 429, body: { message: "Too Many Requests" } };
+    h.github.answer = { status: 429, body: SECONDARY_LIMIT };
     await h.tick();
     const limited = h.at();
     expect(h.reads.filter((at) => at === limited)).toHaveLength(5);
@@ -461,7 +455,7 @@ describe("every watch on a sign-in waits as long as GitHub says", () => {
     const h = await setup();
     h.rule();
     await h.tick();
-    h.github.answer = { status: 429, body: { message: "Too Many Requests" } };
+    h.github.answer = { status: 403, body: SECONDARY_LIMIT };
     const first = h.reads.length;
     const placed = h.reads[first - 1] as number;
     await h.tick(5);

@@ -7,9 +7,9 @@ import {
   type ForgeApiResponse,
   fetchWithin,
   gatewayAnswerBytes,
-  retryAtOf,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
+import { retryAfterSecondsOf } from "../github/failures";
 import { checkBeforeSend } from "./client";
 import { dataCenterNextLink } from "./dataCenterApi";
 
@@ -210,13 +210,11 @@ export class DataCenterClient {
         `${this.place} answered with a redirect, which the gateway does not follow.`,
       );
     }
-    const retryAfter = Number(response.headers.get("retry-after"));
     const answerOf = (text: string): ForgeApiResponse => ({
       status: response.status,
       requestId: response.headers.get("x-arequestid"),
       rateLimit: null,
-      retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
-      ...retryAtOf(response.headers.get("retry-after")),
+      retryAfterSeconds: retryAfterSecondsOf(response.headers.get("retry-after"), Date.now()),
       link: response.ok ? dataCenterNextLink(this.options.serverUrl, path, text) : null,
       body: text,
     });

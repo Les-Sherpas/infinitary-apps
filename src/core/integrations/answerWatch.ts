@@ -98,22 +98,6 @@ export type HostReading = {
 };
 
 /**
- * A read the host refused for now with a wait (a 429, or a 403 for a
- * secondary limit or a spent allowance): `until` is the time it named, in
- * epoch milliseconds, or null when it named none. Every watch through the
- * same sign-in waits it out (`WatchGate`).
- */
-export class HostWait extends Error {
-  constructor(
-    readonly until: number | null,
-    message: string,
-  ) {
-    super(message);
-    this.name = "HostWait";
-  }
-}
-
-/**
  * The `answer_changed` event for one connection. `filters` name its read,
  * and `read` turns a rule's filter into that read, or words saying why it
  * cannot be read, which the Scheduler refuses at save (`checkFilter`).

@@ -108,7 +108,7 @@ Every connection with a read action also tells `answer_changed`, "Its answer cha
 Its spec declares `watches`, which names the read a rule's filter makes, so the integrations service can ask the read's own rule before each save and look (`IntegrationListen.watch`).
 A forge row's filters are `path`, a path its `read` takes, and `fields`, comma-separated dot-paths it keeps as `read`'s `fields` does; its look goes through the host's own free look read (`GithubGatewayService.readForLook`), so it spends no task's or the first mate's allowance.
 Another kind's filters are `read`, the name of one of its read actions, and `input`, that action's input as JSON, which its schema checks on save; its look calls the action as the first mate would.
-A look whose read is Off, or that would ask while the rule holds no Turn on for it, is refused with words saying so; a host's limit answer is a typed wait the Scheduler keeps for every watch on that sign-in (`HostWait`).
+A look whose read is Off, or that would ask while the rule holds no Turn on for it, is refused with words saying so; a host's rate-limit refusal holds every look on that connection (`LookHolds`; `docs/automation.md`, "When the host says to wait").
 Its lines are what anyone who can write there wrote, so they arrive fenced even from a kind whose other events are the app's own facts.
 
 ## A stand-in

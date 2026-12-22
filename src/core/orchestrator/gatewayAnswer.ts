@@ -92,7 +92,6 @@ export function rendered(
       requestId: response.requestId,
       ...(response.rateLimit ? { rateLimit: response.rateLimit } : {}),
       ...(response.retryAfterSeconds ? { retryAfterSeconds: response.retryAfterSeconds } : {}),
-      ...(response.retryAt ? { retryAt: response.retryAt } : {}),
       ...(response.nearLimit ? { nearLimit: true } : {}),
       ...(response.pollIntervalSeconds
         ? { pollIntervalSeconds: response.pollIntervalSeconds }

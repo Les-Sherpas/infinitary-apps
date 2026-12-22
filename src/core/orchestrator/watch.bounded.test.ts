@@ -6,17 +6,13 @@
  * 2. "No added line of a watched answer is sent to the first mate twice."
  * 3. "No watch on a sign-in looks before the time its host named."
  *
- * Each runs the real Scheduler, `lookAtAnswer` and `WatchGate` minute by
- * minute against a watched answer that changes at chosen minutes; only
- * the host's answer is scripted.
+ * Each runs the real Scheduler, `lookAtAnswer`, `WatchGate`, `LookHolds`
+ * and `githubLimitOf` minute by minute against a watched answer that
+ * changes at chosen minutes; only the host's answer is scripted.
  */
 import { describe, expect, it } from "vitest";
-import {
-  ANSWER_CHANGED,
-  answerChangedEvent,
-  HostWait,
-  lookAtAnswer,
-} from "../integrations/answerWatch";
+import { githubLimitOf } from "../forge";
+import { ANSWER_CHANGED, answerChangedEvent, lookAtAnswer } from "../integrations/answerWatch";
 import { openInMemoryDatabase } from "../storage/db";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { type ListenedEvent, Scheduler } from "./scheduler";
@@ -35,8 +31,8 @@ const EVENT = answerChangedEvent({
 type Host = {
   /** The watched answer at each minute. */
   answer: (minute: number) => string;
-  /** A wait the host asks for at a minute, or nothing. */
-  limit?: (minute: number) => { until: number | null } | undefined;
+  /** A 429 the host answers at a minute, with the seconds its retry-after names or none, or nothing. */
+  limit?: (minute: number) => { retryAfterSeconds: number | null } | undefined;
 };
 
 /** One watch on one sign-in, ticked for `minutes`; what it read, when, and what it sent. */
@@ -68,7 +64,20 @@ async function watch(host: Host, burst: "wait-15" | "every", minutes: number) {
         const minute = (now - START) / MINUTE;
         looks.push(now);
         const limited = host.limit?.(minute);
-        if (limited) throw new HostWait(limited.until, "Too many reads.");
+        const refusal =
+          limited &&
+          githubLimitOf(
+            {
+              status: 429,
+              rateLimit: null,
+              retryAfterSeconds: limited.retryAfterSeconds,
+              body: '{"message":"Too many reads."}',
+            },
+            "GET",
+            "/x",
+            now,
+          );
+        if (refusal) throw refusal;
         return lookAtAnswer(host.answer(minute), cursor, filter);
       },
     },
@@ -162,9 +171,8 @@ describe("a host's wait (rule 3)", () => {
           limit: (minute) => {
             if (minute < at || limited >= times) return undefined;
             limited += 1;
-            const until = wait === null ? null : START + minute * MINUTE + wait * MINUTE;
             named.push(START + minute * MINUTE);
-            return { until };
+            return { retryAfterSeconds: wait === null ? null : wait * 60 };
           },
         },
         "every",

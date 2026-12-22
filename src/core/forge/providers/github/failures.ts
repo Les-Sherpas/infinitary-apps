@@ -61,6 +61,17 @@ export function retryAfterAt(header: string | null, now: number): number | undef
   return Number.isNaN(at) ? undefined : at;
 }
 
+/**
+ * A `retry-after` in whole seconds from now, from either form
+ * (`retryAfterAt`), as `ForgeApiResponse.retryAfterSeconds` carries it;
+ * null when absent, unreadable or past.
+ */
+export function retryAfterSecondsOf(header: string | null, now: number): number | null {
+  const at = retryAfterAt(header, now);
+  const seconds = at === undefined ? 0 : Math.ceil((at - now) / 1000);
+  return seconds > 0 ? seconds : null;
+}
+
 /** `x-ratelimit-reset` (epoch seconds) in epoch milliseconds, when it is one. */
 function resetOf(header: string | null | undefined): number | undefined {
   const reset = Number(header);

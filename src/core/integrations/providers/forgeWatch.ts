@@ -1,5 +1,5 @@
 import { fieldsRefusal } from "../../forge/answerFields";
-import { type HostReading, HostWait } from "../answerWatch";
+import type { HostReading } from "../answerWatch";
 import type { IntegrationEventFilter } from "../binding";
 
 /**
@@ -51,8 +51,6 @@ export function forgeWatchRead(
 type Envelope = {
   status?: unknown;
   rateLimit?: { remaining?: unknown; resetAt?: unknown; limit?: unknown } | null;
-  retryAfterSeconds?: unknown;
-  retryAt?: unknown;
   nearLimit?: unknown;
   pollIntervalSeconds?: unknown;
   body?: unknown;
@@ -63,10 +61,10 @@ const positive = (value: unknown): number | undefined =>
 
 /**
  * One rendered answer as the text a watch compares and what the host said
- * of its limits. A 429, or a 403 that says no calls are left, names a
- * retry-after or says "rate limit", is a wait every watch on the sign-in
- * keeps: until the retry-after, else the reset of a spent allowance, else
- * no named time (`HostWait`). Any other answer past 299 is a failed look.
+ * of its limits. A host's rate-limit refusal never reaches here: the look's
+ * read throws it as the wait every look on the connection keeps
+ * (`ForgeAllowanceSpent`, held by `LookHolds`). Any other answer past 299
+ * is a failed look.
  */
 export function forgeWatchAnswer(
   rendered: string,
@@ -85,35 +83,6 @@ export function forgeWatchAnswer(
   const reset =
     typeof answer.rateLimit?.resetAt === "string" ? Date.parse(answer.rateLimit.resetAt) : NaN;
   const resetAt = Number.isFinite(reset) ? reset : undefined;
-  const retryAt = typeof answer.retryAt === "string" ? Date.parse(answer.retryAt) : NaN;
-  // A retry-after is seconds or an HTTP date; either is the time the host named.
-  const retryUntil =
-    positive(answer.retryAfterSeconds) !== undefined
-      ? now + (positive(answer.retryAfterSeconds) as number) * 1000
-      : Number.isFinite(retryAt)
-        ? retryAt
-        : undefined;
-  if (status === 429 || status === 403) {
-    const said =
-      answer.body && typeof answer.body === "object" && "message" in answer.body
-        ? String((answer.body as { message?: unknown }).message ?? "")
-        : "";
-    const limited =
-      status === 429 || remaining === 0 || retryUntil !== undefined || /rate limit/i.test(said);
-    if (limited) {
-      const until =
-        retryUntil !== undefined
-          ? retryUntil
-          : remaining === 0 && resetAt !== undefined
-            ? resetAt
-            : null;
-      throw new HostWait(
-        until,
-        // i18n-exempt: the error a failed look carries, served to the first mate in English
-        `${place} answered ${status} and asked the app to wait${until === null ? "" : ` until ${new Date(until).toISOString()}`}${said ? `: ${said}` : ""}`,
-      );
-    }
-  }
   if (status < 200 || status >= 300)
     throw new Error(`${place} answered ${status || "nothing"} to the watched read.`);
   const poll = positive(answer.pollIntervalSeconds);

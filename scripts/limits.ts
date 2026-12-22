@@ -749,17 +749,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     THREAD_CONTEXT_LIMIT: physical("older threads drop out uncounted; each card's thread stays on record"),
     CARD_EXCERPT_LIMIT: physical("clipped with an ellipsis; the card itself keeps the whole body"),
   },
-  // A host's wait on a watch (docs/automation.md, "Watches"): the approved plan for outside request #422
-  // asks at least a minute, doubling while the host keeps asking; a host's allowance renews within the hour.
-  "src/core/orchestrator/watchGate.ts": {
-    HOST_WAIT_MIN_MS: {
-      rests: "consent",
-      way: "a longer time the host names is waited in full; a shorter one waits the minute",
-    },
-    HOST_WAIT_MAX_MS: outside(
-      "a host naming a later time is waited until then; the hourly allowance renews within it, so a doubled wait need not grow past it",
-    ),
-  },
   "src/core/orchestrator/githubGateway.ts": {
     READER_ANSWER_MAX: outside(
       "read again at the largest page that fits; refused in words naming per_page, one item or a narrower path",

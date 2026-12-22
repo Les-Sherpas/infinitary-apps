@@ -10,10 +10,10 @@ import {
   fetchWithin,
   gatewayAnswerBytes,
   type ReleaseUpload,
-  retryAtOf,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
 import { RELEASE_UPLOAD_TIMEOUT_MS } from "../../releaseFile";
+import { retryAfterSecondsOf } from "../github/failures";
 import { bitbucketDownloadName } from "./api";
 
 /**
@@ -334,7 +334,6 @@ export class BitbucketClient {
       );
     }
     const remaining = response.headers.get("x-ratelimit-remaining");
-    const retryAfter = Number(response.headers.get("retry-after"));
     const limit = Number(response.headers.get("x-ratelimit-limit"));
     const answerOf = (text: string): ForgeApiResponse => ({
       status: response.status,
@@ -347,8 +346,7 @@ export class BitbucketClient {
               resetAt: null,
               ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
-      retryAfterSeconds: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
-      ...retryAtOf(response.headers.get("retry-after")),
+      retryAfterSeconds: retryAfterSecondsOf(response.headers.get("retry-after"), Date.now()),
       ...(response.headers.get("x-ratelimit-nearlimit")?.trim().toLowerCase() === "true"
         ? { nearLimit: true }
         : {}),

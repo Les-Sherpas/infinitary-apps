@@ -11,7 +11,6 @@ import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import type { DecisionRecord } from "@shared/provenance";
 import { cutText } from "@shared/textCut";
 import { seatWords } from "../axi/appToolWords";
-import { HostWait } from "../integrations/answerWatch";
 import type { InboxRow } from "../storage/inboxStore";
 import type {
   CarriedNotes,
@@ -744,9 +743,6 @@ export class Scheduler {
       );
     } catch (error: unknown) {
       this.holds.refused(found, started, error);
-      // A host's limit holds every watch on its sign-in, whatever became of this rule.
-      if (found.watch && error instanceof HostWait)
-        this.gate.waited(found.watch.signIn, record.id, error.until, this.now());
       if (unchanged()) this.lookFailed(record, found, error);
       return;
     }
