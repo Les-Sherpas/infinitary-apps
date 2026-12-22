@@ -92,5 +92,7 @@ it("saves nothing when a download fails, so the last good image stays", () => {
   const { status, calls, written } = fill("update -qq");
   expect(status).not.toBe(0);
   expect(written).toBe(false);
-  expect(calls.some((call) => call.startsWith("docker commit") || call.startsWith("docker save"))).toBe(false);
+  expect(
+    calls.some((call) => call.startsWith("docker commit") || call.startsWith("docker save")),
+  ).toBe(false);
 });

@@ -101,7 +101,9 @@ it("restores the emulator action's packages from the cache before the action run
   expect(steps[restore]?.with?.fill).toBeUndefined();
   expect(steps.some((step) => step.run === "node scripts/android-sdk-install.ts")).toBe(false);
   expect(jobs.journeys.needs).toContain("sdk");
-  expect(jobs.sdk.steps.find((step) => step.uses === "./.github/actions/android-sdk")?.with?.fill).toBe(true);
+  expect(
+    jobs.sdk.steps.find((step) => step.uses === "./.github/actions/android-sdk")?.with?.fill,
+  ).toBe(true);
   // EMULATOR_PACKAGES copies this commit's install list; another commit may install other packages.
   expect(action?.uses, "read the new commit's src/sdk-installer.ts into EMULATOR_PACKAGES").toBe(
     EMULATOR_ACTION,
@@ -121,7 +123,13 @@ it("caches every folder the emulator packages install, and installs them with th
   // sdkmanager puts "build-tools;37.0.0" in build-tools/37.0.0 and a system image in system-images/<api level>.
   for (const name of EMULATOR_PACKAGES) {
     const [kind, version] = name.split(";");
-    expect(listing).toContain(version && kind !== "system-images" ? `${kind}/${version}` : kind === "system-images" ? `system-images/${version}` : kind);
+    expect(listing).toContain(
+      version && kind !== "system-images"
+        ? `${kind}/${version}`
+        : kind === "system-images"
+          ? `system-images/${version}`
+          : kind,
+    );
   }
   expect(action.runs.steps.find((step) => step.id === "install")?.run).toBe(
     "node scripts/android-sdk-install.ts",

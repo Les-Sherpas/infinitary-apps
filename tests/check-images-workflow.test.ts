@@ -27,7 +27,10 @@ it("fills the image of every container check linux-packages.yml runs, on each ch
     (entry) => `${entry.chip} ${entry.system} ${entry.image}`,
   );
   expect(filled.sort()).toEqual(
-    [...checked("x64", packages.jobs.check), ...checked("arm64", packages.jobs["check-arm64"])].sort(),
+    [
+      ...checked("x64", packages.jobs.check),
+      ...checked("arm64", packages.jobs["check-arm64"]),
+    ].sort(),
   );
 });
 
