@@ -16,8 +16,8 @@ export type RecoveryHost = {
   ready: (initialize?: boolean) => Promise<Owner | undefined>;
   /** The owner open now, without opening one. */
   owner: () => Owner | undefined;
-  /** Lets go of the open owner, as Unlock does, so the next read opens it again. */
-  letGo: () => void;
+  /** Lets go of this owner while it is the open one and opened without its store, so the next read opens it again. */
+  letGo: (owner: Owner) => void;
   /** Says a line in the status line of the window that asked. */
   say: (line: string) => void;
   /** Earlier offers no longer apply once the home is replaced, and the next read reopens. */
@@ -115,7 +115,7 @@ export class SecretsRecovery {
       // with. Open again first, as Unlock does, so a data folder or root item
       // that came back is read now, and used rather than replaced.
       const opened = owner.protected.availability === "available";
-      if (!opened && this.host.owner() === owner) this.host.letGo();
+      if (!opened) this.host.letGo(owner);
       const current = opened ? owner : await this.host.ready();
       if (!current) {
         this.host.say(SECRETS_RECOVERY_WORDS.startOver.unavailable);
