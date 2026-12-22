@@ -285076,11 +285076,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   // A lit part is a rounded tint reaching 4 px past its words on every side, inside the body's 4 px inset (the
   // card's own padding, here given to its top and foot too), so no edge cuts it and lighting moves no text; a queued
   // part's 2 px bar sits in that inset where its line starts, so it mirrors in a right-to-left language; a box-shadow
-  // has no logical side, so a queued picture's bar flips by :dir(rtl). The Mac and the phone draw both alike (INF-3746).
+  // has no logical side, so a queued picture's bar flips by :dir(rtl). A shadow takes its box's corners less its
+  // spread, so the picture's bar, spread in by --radius-s, keeps square ends on a rounded thumbnail and stops that far
+  // short of each corner. The Mac and the phone draw both alike (INF-3746).
   // A queued row's bar sits on its first cell: Chromium lays out a positioned ::before on a tr as one more cell
   // at the row's start, which pushed the row's own cells a column to the right (#1099).
   var annotationStyle = document.createElement('style');
-  annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:-4px 0 0 -2px var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:4px 0 0 -2px var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
+  annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:calc(-2px - var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:calc(2px + var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
 `;
   const FRAME_COPIED_MS = 1500;
@@ -288926,7 +288928,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-wrWk1RaCRv9y9hnvSYxr47Rcb+PQZ9uMGNnsId6ApDI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-xolwudy0YCEsCSUsIWEGW6uXN+Wnp3Vc8xZNdEFf5gc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -289133,7 +289135,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   var style = document.createElement('style');
   style.textContent = '[data-inf-vote-row]{position:relative;isolation:isolate}' +
-    '[data-inf-vote-fill]{position:absolute;inset-block:0;inset-inline-start:0;z-index:-1;background:var(--accent-dim);border-block-end:2px solid var(--accent);border-radius:inherit;pointer-events:none}' +
+    '[data-inf-vote-fill]{position:absolute;inset-block:0;inset-inline-start:0;z-index:-1;background:var(--accent-dim);border-radius:inherit;pointer-events:none}' +
     '[data-inf-vote-count]{margin-inline-start:var(--space-2);font-family:var(--font-mono);color:var(--fg-1)}' +
     '[data-inf-vote-mine]{outline:1px solid var(--accent);outline-offset:2px;border-radius:var(--radius-s)}' +
     '[data-inf-vote-under]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-block:var(--space-1) var(--space-3);font-size:var(--text-sm);color:var(--fg-3)}' +
@@ -289168,7 +289170,7 @@ ${FRAME_KEYBOARD_SCRIPT}
 })();`;
   }
   const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
-  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-/XOmkuzNg173R+sNH+pKLs0ris7qsUboCVy+1bK3BOg=";
+  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-xvVOIAcjxmObk2TiGuz8yL/JNn8aE5oWkYOqPEwNY84=";
   const voteWordSchema = string().max(VOTE_WORD_MAX);
   const frameVoteMessageSchema = discriminatedUnion("type", [
     strictObject({
@@ -295554,8 +295556,14 @@ a:hover {
   /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
   blockquote.inf-lit {
-    padding: var(--space-2) var(--space-3); border-inline-start: 2px solid var(--accent);
-    background: var(--accent-dim); border-radius: var(--radius-s); color: var(--fg-1);
+    position: relative; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px);
+    border: 0; background: var(--accent-dim); border-radius: var(--radius-s); color: var(--fg-1);
+  }
+  /* An accent edge on a rounded box is a straight bar that stops a corner's radius short of each
+     end, so the corners never bend it (design skill readme, "Accent edges"). */
+  blockquote.inf-lit::before {
+    content: ""; position: absolute; inset-block: var(--radius-s); inset-inline-start: 0; width: 2px;
+    background: var(--accent);
   }
   .inf-quote-k { display: block; font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: 2px; }
   /* Old and new wording of one passage (src/shared/wordingMarks.ts): side by side while each
@@ -295905,9 +295913,15 @@ a:hover {
      comes; an unticked row loses its bar and is struck through, and a tally under the
      rows counts the ticked ones as boxes change. */
   .inf-asks { list-style: none; margin: var(--space-3) 0; padding: 0; counter-reset: inf-runs inf-out inf-all; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .inf-ask { counter-increment: inf-runs inf-all; margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-inline-start: 3px solid var(--ok); border-radius: var(--radius-m); background: var(--bg-1); transition: opacity var(--dur-med) ease, border-color var(--dur-med) ease; }
-  .inf-ask:has(input:not(:checked)) { counter-increment: inf-out inf-all; border-inline-start-color: var(--line-2); background: transparent; }
-  .inf-ask-removes { border-inline-start-color: var(--warn); }
+  .inf-ask { --inf-ask-edge: var(--ok); position: relative; counter-increment: inf-runs inf-all; margin: 0; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px); border: 1px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-1); transition: opacity var(--dur-med) ease; }
+  /* The row's 3px edge lies over its hairline along the straight part of its leading side and stops where
+     the corners begin, so it never bends (design skill readme, "Accent edges"). */
+  .inf-ask::before, .inf-build::before {
+    content: ""; position: absolute; inset-block: calc(var(--radius-m) - 1px); inset-inline-start: -1px; width: 3px;
+    background: var(--inf-ask-edge); transition: background-color var(--dur-med) ease;
+  }
+  .inf-ask:has(input:not(:checked)) { --inf-ask-edge: var(--line-2); counter-increment: inf-out inf-all; background: transparent; }
+  .inf-ask-removes { --inf-ask-edge: var(--warn); }
   .inf-ask-removes .inf-ask-name { color: var(--warn); }
   /* A grid, not a one-line flex row: the joined tag and the Allow box cannot shrink, so beside them on one line
      the request took the whole shortfall and drew one character per line on a phone. The tag sits under the
@@ -295948,7 +295962,7 @@ a:hover {
   .inf-asks-tally::before { content: counter(inf-runs) attr(data-of) counter(inf-all) attr(data-ticked); white-space: pre; }
   /* A reader's Build row: the task it would file from an open issue, its brief whole and
      one choice of when to start it, outside the tally since it has no tick. */
-  .inf-build { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-inline-start: 3px solid var(--accent); border-radius: var(--radius-m); background: var(--bg-1); }
+  .inf-build { --inf-ask-edge: var(--accent); position: relative; margin: 0; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px); border: 1px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-1); }
   .inf-build-facts { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--fg-2); }
   .inf-build-choice { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-2) 0 0; }
   .inf-build-choice legend { font-size: var(--text-sm); }
@@ -296149,6 +296163,9 @@ a:hover {
     border-radius: var(--radius-m); padding: var(--space-1) var(--space-3); cursor: pointer;
     transition: background var(--dur-fast) var(--ease-out);
   }
+  /* A tab takes no corners from the button above: an author's underline under its words
+     would bend up at both ends (design skill readme, "Accent edges"). */
+  [role="tab"] { border-radius: 0; }
   /* A disabled button, such as one in a past card's body, dims as the
      card's disabled footer buttons do and takes no hover. :where keeps the
      hover rule's specificity, so an author's own hover still wins. */
@@ -296247,7 +296264,7 @@ a:hover {
     position: absolute; inset-inline-start: calc(var(--space-1) - 2px); width: 2px;
     top: anchor(top); bottom: anchor(bottom);
     position-visibility: anchors-visible;
-    border-radius: var(--radius-pill); background: var(--accent); pointer-events: none;
+    background: var(--accent); pointer-events: none;
   }
 `;
   const CARD_INSET_STYLE = `
