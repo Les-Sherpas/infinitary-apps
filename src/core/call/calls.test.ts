@@ -26,8 +26,8 @@ import {
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
-import { callTraces } from "./callTrace";
 import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
   LIVE_VOICE_CHECK_PURPOSE,
@@ -575,7 +575,12 @@ describe("a call", () => {
         await new Promise((resolve) => setTimeout(resolve, 5));
         const [name] = await readdir(dir);
         const text = name ? await readFile(join(dir, name), "utf8") : "";
-        lines = text.trim() ? text.trim().split("\n").map((line) => JSON.parse(line)) : [];
+        lines = text.trim()
+          ? text
+              .trim()
+              .split("\n")
+              .map((line) => JSON.parse(line))
+          : [];
       }
       expect(lines.at(-1)?.event).toBe("end");
       const outputs = lines.filter((line) => line.event === "output").map((line) => line.kind);
