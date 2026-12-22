@@ -718,6 +718,7 @@ The plain trial serves the native `claude_code` preset without an append, projec
 Its only prompt suffix asks for a commit on a new branch.
 The builder's prepared intent is fixed by the case manifest so variation in the first mate's filing is counted without changing the comparison's task.
 The first mate's isolated filing must succeed; the harness does not schedule discretionary reviews or simulate a shared approval.
+Its seat holds the case's repository as a project under the case's `project` name, with the base commit's files checked out, so its project reads find what the words name and it files the task there; the Infinitary builder's task record names the same project.
 
 Set `CLAUDE_COMPARE_CASES` to an absolute JSON manifest outside the repository, in the run's evidence.
 The manifest has:
@@ -726,7 +727,7 @@ The manifest has:
 - `root`: absolute disposable workspace folder outside the source, mirrors and real app profiles; use a dedicated folder.
 - `inputCeiling`: the hard maximum total input for this sheet, at most 100 million for the pilot and 700 million for the full run.
   Show the exact sheet before approved spend; the 100 million standing allowance is for the round, not each shard.
-- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
+- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
 - Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
   Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
   Later sheets must use the same case list, version and client.
@@ -739,6 +740,8 @@ Select work merged after the model's cutoff, with a runnable acceptance patch th
 The harness checks the mix, not the provenance or usefulness of the task's tests.
 Cases alternate which side goes first, run one at a time, and reuse the base-only restart working copy, shell pass-through and asset staging.
 The case home starts empty.
+It is the home folder of every command a builder runs, through the case's shell prefix, and the Infinitary builder's personal folder.
+Each seat's Claude client keeps the computer's own home folder, where the account's folder and its sign-in live: on a Mac the sign-in sits in that home's Keychain, and under the case home the client answers "Not logged in" before any request.
 Name an offline dependency cache in the install command when the project needs one.
 Neither working copy has a remote, normal `git push` and `gh` are refused, and only the Infinitary builder can reach its disposable task channel.
 Use reviewed local source, install commands and hidden tests.

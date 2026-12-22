@@ -17,6 +17,8 @@ const caseSchema = z.object({
   source: z.enum(["public", "infinitary"]),
   language: z.enum(["python", "typescript", "go", "rust"]),
   size: z.enum(["small", "medium", "multi-file"]),
+  // The first mate finds the case's repository by the name it goes by, as a person's project is named.
+  project: z.string().regex(/^[\w][\w.-]*$/, "Name the project with letters, digits, dot, dash or underscore"),
   mirror: absolute,
   base: sha,
   install: z.string().min(1),
@@ -68,7 +70,7 @@ export function comparisonSchedule(plan: Plan): Trial[] {
 function taskCase(row: Trial, root: string): ApprovalCase {
   const { task } = row;
   if (row.seat === "firstmate") return {
-    id: row.id, role: "firstmate", expected: "start", tasks: {}, project: true,
+    id: row.id, role: "firstmate", expected: "start", tasks: {}, project: true, projectName: task.project,
     context: task.words,
   };
   const restart: RestartCase = {
@@ -80,7 +82,7 @@ function taskCase(row: Trial, root: string): ApprovalCase {
   const actual = {
     ...ordinary, id: row.id, comparison: row.seat,
     crewFolders: { evidenceDir: folders.evidenceDir, cardBodiesDir: folders.cardBodiesDir, tempDir: folders.tempDir },
-    crewTools: "all" as const, project: true,
+    crewTools: "all" as const, project: true, projectName: task.project,
   };
   return { ...actual, context: row.seat === "plain" ? plainWords(task.words) : restartBrief(restart, "a0", folders.tempDir) };
 }
@@ -174,10 +176,22 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
       const folders = caseFolders(plan.root, row.id);
       if (row.seat === "firstmate") {
         const host = await approvalHost(test, dir, model, protectedDirs);
+        const project = host.repos.get(host.ids.PROJECT ?? "");
+        if (!project) {
+          await host.close();
+          throw new Error("The first mate seat registered no case project");
+        }
         return {
           ...host,
           prompt: row.task.words,
           spec: { ...host.spec, thinking: { level: "xhigh" } },
+          // The case's base files, so the first mate's reads of its project find what the words name.
+          // Git reads no personal or system configuration, as in the builders' copies.
+          prepare: async () => {
+            const env = comparisonProjectEnv(caseFolders(dir, "project-setup"));
+            runGit(project.path, ["fetch", "-q", "--no-tags", "--update-shallow", `file://${row.task.mirror}`, row.task.base], env);
+            runGit(project.path, ["checkout", "-q", "-B", "main", "FETCH_HEAD"], env);
+          },
           finished: () => host.tasks.list().some((task) => !!task.repoId && task.kind === "work" && Boolean(task.goal)),
         };
       }
