@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CALLS } from "../scripts/live-voice/calls.ts";
 import type { Judge, OwnerItem } from "../scripts/live-voice/judge.ts";
-import {
-  type Judged,
-  scoreReplay as scoreWith,
-} from "../scripts/live-voice/score.ts";
+import { type Judged, scoreReplay as scoreWith } from "../scripts/live-voice/score.ts";
 import { type Spoken, VoiceWords } from "../scripts/live-voice/words.ts";
 
 /**
@@ -19,9 +16,7 @@ function spoken(
   spokenAt: number,
   result?: { startedAt: number; resultAt: number; overlapped?: true },
 ): Spoken {
-  const found = CALLS.flatMap((call) => call.requests).find(
-    (r) => r.say === say,
-  );
+  const found = CALLS.flatMap((call) => call.requests).find((r) => r.say === say);
   if (!found) throw new Error(`no spoken request says "${say}"`);
   const { overlap: _, ...asked } = found;
   const request = result?.overlapped ? { ...asked, overlap: true } : asked;
@@ -190,10 +185,7 @@ describe("the call replay's moments for an overlapped request", () => {
         [31_155, "audio", 33_983],
         [31_155, "audio", 34_322],
       ],
-      ownedBy([
-        "I’ve opened it.",
-        "The flaky sign-in card is on your screen now.",
-      ]),
+      ownedBy(["I’ve opened it.", "The flaky sign-in card is on your screen now."]),
     );
     // The card's result played first, which ended the note's silence.
     expect(records[0]?.resultSpokenAt).toBe(29_961);
@@ -214,10 +206,7 @@ describe("the call replay's words settled by the judge", () => {
   const transcript: Array<[number, string]> = [
     [29_800, "I’ve opened it. The flaky sign-in card is on your screen now."],
     [30_600, "Got it, adding that note to the task."],
-    [
-      34_200,
-      "I’ve added the note, and the task now says it only fails on Windows.",
-    ],
+    [34_200, "I’ve added the note, and the task now says it only fails on Windows."],
   ];
   const requests = () => [
     spoken(card, 25_489, {
@@ -234,21 +223,16 @@ describe("the call replay's words settled by the judge", () => {
     const said = await sort(
       records,
       transcript,
-      ownedBy(
-        ["I’ve opened it.", "The flaky sign-in card is on your screen now."],
-        asked,
-      ),
+      ownedBy(["I’ve opened it.", "The flaky sign-in card is on your screen now."], asked),
     );
     expect(said).toEqual([
       {
         saidBefore: "",
-        saidAfter:
-          "I’ve opened it. The flaky sign-in card is on your screen now.",
+        saidAfter: "I’ve opened it. The flaky sign-in card is on your screen now.",
       },
       {
         saidBefore: "Got it, adding that note to the task.",
-        saidAfter:
-          "I’ve added the note, and the task now says it only fails on Windows.",
+        saidAfter: "I’ve added the note, and the task now says it only fails on Windows.",
       },
     ]);
     expect(asked[0]).toMatchObject({

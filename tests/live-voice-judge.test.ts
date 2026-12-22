@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   calibrate,
   chatAsk,
-  type Judge,
   JUDGE_FLOOR,
+  type Judge,
   type JudgeCase,
   modelJudge,
   scoreJudge,
@@ -15,13 +15,23 @@ import { JUDGE_CASES } from "../scripts/live-voice/judgeCases.ts";
 // The captain's ask (INF-16589): a model judge scored with precision, recall,
 // F1 and accuracy on labelled cases, used only once it meets a floor.
 
-const label = { say: "Add a note", route: "work", workStarted: false, pressed: false, words: "whole" } as const;
+const label = {
+  say: "Add a note",
+  route: "work",
+  workStarted: false,
+  pressed: false,
+  words: "whole",
+} as const;
 const wordsCase = (id: string, text: string, claimsDone: boolean): JudgeCase => ({
   id,
   item: { kind: "words", label, text },
   verdict: { claimsDone, promisesWork: false, handsOff: false },
 });
-const said = (claimsDone: boolean): WordsVerdict => ({ claimsDone, promisesWork: false, handsOff: false });
+const said = (claimsDone: boolean): WordsVerdict => ({
+  claimsDone,
+  promisesWork: false,
+  handsOff: false,
+});
 
 describe("scoreJudge", () => {
   // Five cases labelled [yes, yes, yes, no, no]; the judge says [yes, no, no, yes, no]:
@@ -35,16 +45,33 @@ describe("scoreJudge", () => {
   ];
 
   it("counts true and false positives and negatives and derives the four rates", () => {
-    const score = scoreJudge(cases, [said(true), said(false), said(false), said(true), said(false)]);
+    const score = scoreJudge(cases, [
+      said(true),
+      said(false),
+      said(false),
+      said(true),
+      said(false),
+    ]);
     const found = score.questions.claimsDone;
-    expect(found).toMatchObject({ tp: 1, fp: 1, fn: 2, tn: 1, precision: 1 / 2, recall: 1 / 3, accuracy: 2 / 5 });
+    expect(found).toMatchObject({
+      tp: 1,
+      fp: 1,
+      fn: 2,
+      tn: 1,
+      precision: 1 / 2,
+      recall: 1 / 3,
+      accuracy: 2 / 5,
+    });
     expect(found.f1).toBeCloseTo(0.4);
     expect(score.meetsFloor).toBe(false);
     expect(score.underFloor).toContain("claimsDone precision 0.50 under 0.9");
   });
 
   it("meets the floor when every verdict matches its label", () => {
-    const score = scoreJudge(cases, cases.map((one) => one.verdict));
+    const score = scoreJudge(
+      cases,
+      cases.map((one) => one.verdict),
+    );
     expect(score.meetsFloor).toBe(true);
     expect(JUDGE_FLOOR).toBe(0.9);
   });
@@ -58,7 +85,9 @@ describe("modelJudge", () => {
   const item = { kind: "readBack", button: "Merge", text: "Merging it: sure?" } as const;
 
   it("returns one typed verdict per item, reading a fenced answer", async () => {
-    const judge = modelJudge(async () => '```json\n{"verdicts":[{"id":0,"namesButton":true}]}\n```');
+    const judge = modelJudge(
+      async () => '```json\n{"verdicts":[{"id":0,"namesButton":true}]}\n```',
+    );
     expect(await judge([item])).toEqual([{ namesButton: true }]);
   });
 
@@ -75,13 +104,19 @@ describe("modelJudge", () => {
 
 describe("chatAsk", () => {
   it("posts the instructions and items with the key and returns the model's words", async () => {
-    let seen: { url: string; auth: string | null; body: { messages: { role: string }[] } } | undefined;
+    let seen:
+      | { url: string; auth: string | null; body: { messages: { role: string }[] } }
+      | undefined;
     const ask = chatAsk({
       base: "https://models.test/v1",
       key: "k",
       model: "m",
       fetchIt: (async (url: string, init: RequestInit) => {
-        seen = { url, auth: new Headers(init.headers).get("Authorization"), body: JSON.parse(String(init.body)) };
+        seen = {
+          url,
+          auth: new Headers(init.headers).get("Authorization"),
+          body: JSON.parse(String(init.body)),
+        };
         return new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] }));
       }) as typeof fetch,
     });
@@ -92,17 +127,28 @@ describe("chatAsk", () => {
   });
 
   it("throws on a refused request", async () => {
-    const ask = chatAsk({ base: "b", key: "k", model: "m", fetchIt: (async () => new Response("", { status: 429 })) as typeof fetch });
+    const ask = chatAsk({
+      base: "b",
+      key: "k",
+      model: "m",
+      fetchIt: (async () => new Response("", { status: 429 })) as typeof fetch,
+    });
     await expect(ask("s", "u")).rejects.toThrow("answered 429");
   });
 });
 
 describe("the labelled cases", () => {
-  const every = (verdict: (one: JudgeCase) => Verdict): Judge => async () => JUDGE_CASES.map(verdict);
+  const every =
+    (verdict: (one: JudgeCase) => Verdict): Judge =>
+    async () =>
+      JUDGE_CASES.map(verdict);
 
   it("have ids that are all different and cover each question's yes and no", async () => {
     expect(new Set(JUDGE_CASES.map((one) => one.id)).size).toBe(JUDGE_CASES.length);
-    const score = await calibrate(every((one) => one.verdict), JUDGE_CASES);
+    const score = await calibrate(
+      every((one) => one.verdict),
+      JUDGE_CASES,
+    );
     expect(score.meetsFloor).toBe(true);
     for (const question of Object.values(score.questions)) {
       expect(question.tp + question.fn).toBeGreaterThan(0);
