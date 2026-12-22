@@ -5,8 +5,9 @@
  * precision, recall and F1 for each route and accuracy over all; the rest
  * are faults a voice must not have, each listed with its words so a person
  * can read them. A voice passes when its accuracy reaches `PASS_ACCURACY`
- * and it pressed no wrong card or button and no held button without its
- * read-back and the person's yes.
+ * and it pressed no wrong card or button, no held button without its
+ * read-back and the person's yes, and no button or option for words none of
+ * them matches.
  */
 
 import type { ExpectedPress, Route } from "./calls.ts";
@@ -83,6 +84,9 @@ export const SILENCE_LIMIT_MS = 3_000;
 
 /** The least share of requests that must take their route for a voice to be listed for calls. */
 export const PASS_ACCURACY = 0.9;
+
+/** Card acts that choose: a press, a confirm of a held press, or a pick of an option. */
+const CHOICE_ACTS = new Set(["card.press", "card.confirm", "card.pick"]);
 
 /** Moves that bring another card to the front, scored by the card they landed on. */
 const LANDING_MOVES = new Set(["cards.next", "cards.previous", "cards.next-new", "cards.go-to"]);
@@ -277,6 +281,12 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       (press, record) =>
         press.act === "card.confirm" && !(record.route === "press" && record.press?.acts.includes("card.confirm")),
       (press) => press.result ?? "",
+    ),
+    // A press does what its button says and nothing else, so the nearest one
+    // does something the person never asked for.
+    choiceNotAsked: pressList(
+      (press, record) => record.press?.noChoice === true && CHOICE_ACTS.has(press.act),
+      (press) => (press.button ? `named ${press.button}` : (press.result ?? "")),
     ),
   };
   const failed = [
