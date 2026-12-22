@@ -9,7 +9,12 @@ import { CAPTAIN_COMMAND, THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "@shared
 import { describe, expect, it } from "vitest";
 import { CREWMATE_TAB_STEER_LEAD } from "../orchestrator/captainWakes";
 import { renderWake, replyWordsSpan, type TypedWake } from "../orchestrator/wakes";
-import { ACTIVITY_PLACES, condenseActivity, reportHeadline } from "./recordActivity";
+import {
+  ACTIVITY_PLACES,
+  type ConcernedEventView,
+  condenseActivity,
+  reportHeadline,
+} from "./recordActivity";
 
 let id = 0;
 function event(
@@ -684,6 +689,74 @@ describe("the record's own event lines in the window's language", () => {
     expect(french(rows)).toEqual([
       `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster? Dit pendant un appel.`,
       `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Merge the flush first. Dit pendant un appel.`,
+    ]);
+  });
+});
+
+describe("another task's lines in the window's language (INF-15288)", () => {
+  /** Another task's event as the record reads it, saved before lines saved facts. */
+  const from = (
+    view: TaskEventView,
+    key: string,
+    relation: ConcernedEventView["relation"],
+    rest: Partial<Pick<ConcernedEventView, "from" | "via">> = {},
+  ): ConcernedEventView => ({ ...view, from: { id: key, key, ...rest.from }, relation, ...rest });
+
+  it("words what happened to a linked task from its typed facts, and keeps a line it knows nothing of", () => {
+    const concerned = [
+      from(
+        event("linked", 'waits for "Check the practice release" (INF-12)', { type: "blocks" }),
+        "INF-9",
+        "waiter",
+      ),
+      from(
+        event("status", "dropped - The release moved to next week.", {
+          status: "dropped",
+          reason: "cancelled",
+        }),
+        "INF-14",
+        "part",
+      ),
+      from(
+        event("status", "superseded", { status: "dropped", reason: "superseded", replacedBy: "r" }),
+        "INF-3",
+        "replaced",
+      ),
+      from(
+        event("merged", "merged", { status: "done", reason: "merged" }),
+        "INF-6",
+        "replacement",
+        {
+          from: { id: "r", key: "INF-6", change: "#977" },
+          via: "INF-3",
+        },
+      ),
+      from(event("note", "could not merge", { refused: "INF-12" }), "INF-9", "waiter"),
+      from(event("escalated", "moved to a stronger model", null), "INF-14", "part"),
+    ];
+    const rows = condenseActivity([], label, {
+      concerned,
+      keyOf: (id) => (id === "r" ? "INF-6" : undefined),
+    });
+    expect(rows.map((row) => row.text)).toEqual([
+      "INF-9 waits for this task.",
+      "INF-14, a part of this task, was dropped: The release moved to next week.",
+      "INF-3, which this task replaced, was dropped: INF-6 replaces it.",
+      "INF-6, which replaced INF-3, merged pull request #977.",
+      "INF-9, which waits for this task, could not merge.",
+      "INF-14: moved to a stronger model",
+    ]);
+    expect(rows.map((row) => row.said && englishOf(row.said))).toEqual([
+      ...rows.slice(0, 5).map((row) => row.text),
+      undefined,
+    ]);
+    expect(inLanguage("fr", () => rows.map((row) => wordedLine(row)))).toEqual([
+      "INF-9 attend cette tâche.",
+      `INF-14, une partie de cette tâche, a été écartée${NBSP}: The release moved to next week.`,
+      `INF-3, que cette tâche a remplacée, a été écartée${NBSP}: INF-6 la remplace.`,
+      "INF-6, qui a remplacé INF-3, a fusionné la demande de tirage #977.",
+      "INF-9, qui attend cette tâche, n’a pas pu être fusionnée.",
+      "INF-14: moved to a stronger model",
     ]);
   });
 });

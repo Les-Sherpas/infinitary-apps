@@ -432,7 +432,7 @@ The displayed author distinguishes the captain, agents, the app and a card scrip
 A historical offer opens its retained words, never the latest card body, and historical actions have no live controls.
 A card that left the stage reads how it ended, as its past card's line says it, then its author's note; the reading carries that ending's fact beside its English (`textSaid`), which the window words in its own language while agents read the typed exit (docs/i18n.md, "Saved facts").
 An entry's summary and who recorded it read in the window's language, such as a card's offer, its waiting and how it closed, while agents read the same entry in English; the reading carries the summary's fact beside the English (`summarySaid`, docs/i18n.md, "Saved facts").
-So do the lines Activity words itself from an event's typed facts, such as the task's creation, its start, a move to another model, a reply and a pull request opened or merged; the checks lines and the lines a writer saved in English, such as a status or a link, read in English in every language.
+So do the lines Activity words itself from an event's typed facts, such as the task's creation, its start, a move to another model, a reply, a pull request opened or merged and another task's event that concerns this one, and the lines a writer saved as a fact, such as a status, a close, a link, an interrupt or a failure; the checks lines and the lines a writer still saves in English alone, such as most host notes, read in English in every language.
 An offer's choices close its opened words, each label as the card saved it, the default marked recommended; the window words the mark, the app's own Decline and a label the app wrote (`choicesSaid`), and keeps a label its author wrote as written.
 Revised briefs, conversation observations and script choices lead with plain text; where the source carries raw data, `TimelineReading.details` keeps it in a further keyboard-reachable disclosure.
 A closing question answer or operation result takes precedence over its status source's shorter text when no report already carries that outcome.
@@ -659,6 +659,7 @@ Such a row takes no fold, and it never stands as the task's Now line ("The Now l
 | A refused merge (`note` with `data.refused`) | each task the refusal names that a link or a parent edge joins to it | `SCR-1, which waits for this task, could not merge.` |
 
 A drop reads with its reason, and work another task carries on names that task (`SCR-3, filed by this task, closed: SCR-6 carries on its work.`).
+Each such row is worded from those typed facts in the reader's language (`concernedSaid`), its English `text` the line agents read, so a row saved before reads in the reader's language too; a drop's reason and the other task's line for an event the table does not name read as written.
 The first mate declares the replacement with `update_task`'s `replaced_by` beside `drop`, which writes a `replaced-by` link from the dropped task to its replacement before the close, or with `link_tasks` type `replaced-by` (`docs/task-graph.md`).
 
 ## One close as done

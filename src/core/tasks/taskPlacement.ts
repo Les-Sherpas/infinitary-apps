@@ -836,19 +836,23 @@ export class TaskPlacement {
     return run();
   }
 
-  /** Re-hold an open row (a captain answer routed it to another wait). */
-  setGate(id: string, gate: TaskGate | null, text?: string): void {
+  /**
+   * Re-hold an open row (a captain answer routed it to another wait), with
+   * its status line as words, or as a fact the record words in the reader's
+   * language.
+   */
+  setGate(id: string, gate: TaskGate | null, line?: string | Said): void {
     const at = this.writer.now();
     const run = this.writer.write(() => {
       this.writer.patch(id, { gate, updatedAt: at });
-      if (text) {
+      if (line) {
         this.writer.addEvent({
           taskId: id,
           at,
           actor: "host",
           kind: "status",
-          text,
-          data: { gate },
+          text: typeof line === "string" ? line : englishOf(line),
+          data: typeof line === "string" ? { gate } : { gate, said: line },
           feed: false,
         });
       }
