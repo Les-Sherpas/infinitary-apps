@@ -82,6 +82,7 @@ public enum PhoneContract {
     public static let welcomeTitle = "How we work"
     public static let cardWordsMark = "data-inf-card-words"
     public static let saidList = "[list]"
+    public static let saidTally = "[tally]"
     public static let placeOn = "placeOn"
 }
 

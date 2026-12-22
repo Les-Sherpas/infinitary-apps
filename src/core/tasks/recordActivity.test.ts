@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { BATCH_CHECK } from "@shared/batches";
 import { inLanguage } from "@shared/i18n/current";
 import { englishOf, wordedLine } from "@shared/i18n/said";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
@@ -684,6 +685,147 @@ describe("the record's own event lines in the window's language", () => {
     expect(french(rows)).toEqual([
       `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster? Dit pendant un appel.`,
       `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Merge the flush first. Dit pendant un appel.`,
+    ]);
+  });
+
+  // INF-15287: the checks lines read in the window's language too, a
+  // reading's tally included, while the line agents read stays English in a
+  // home that speaks another language.
+  const check = (name: string, state: string, more: Record<string, boolean> = {}) => ({
+    name,
+    state,
+    ...more,
+  });
+
+  it("words the checks lines of a pull request, a reading's tally included, its English kept for agents", () => {
+    const page = "https://github.com/o/r/pull/612";
+    const rows = inLanguage("fr", () =>
+      condenseActivity(
+        [
+          event("pr_opened", `PR #612 ${page}`, {
+            prNumber: 612,
+            changeLabel: "#612",
+            prUrl: page,
+          }),
+          event("ci", "CI red", {
+            ci: "red",
+            checks: {
+              headSha: "9f3c2a1",
+              prNumber: 612,
+              absenceDeclared: false,
+              items: [
+                check("unit (linux)", "success"),
+                check("unit (mac)", "success"),
+                check("lint", "success"),
+                check("journeys (linux)", "failure"),
+                check("phone", "skipped"),
+                check("android", "skipped"),
+              ],
+            },
+          }),
+          event("ci", "CI red", { ci: "red", ciRounds: 1 }),
+          event("ci", "CI pending", {
+            ci: "pending",
+            checks: {
+              headSha: "4be81d0",
+              prNumber: 612,
+              absenceDeclared: false,
+              items: [
+                check(BATCH_CHECK, "pending"),
+                check("unit (linux)", "success"),
+                check("unit (mac)", "success"),
+                check("lint", "success"),
+                check("journeys (linux)", "success"),
+                check("phone", "skipped"),
+                check("android", "skipped"),
+              ],
+            },
+          }),
+          event("ci", "CI green", { ci: "green" }),
+          event("ci", "CI merged", { ci: "merged" }),
+        ],
+        named,
+      ),
+    );
+    expect(rows.map((row) => row.text)).toEqual([
+      "Opened pull request #612.",
+      "Checks: 3 passed · 1 failed · 2 skipped on pull request #612.",
+      "The checks failed on pull request #612, recorded round 1.",
+      "Checks: waiting for its batch · 4 passed · 2 skipped on pull request #612.",
+      "The checks passed on pull request #612.",
+      "The pull request #612 was merged outside the app.",
+    ]);
+    expect(french(rows)).toEqual([
+      "Demande de tirage #612 ouverte.",
+      `Vérifications de la demande de tirage #612${NBSP}: réussi${NBSP}: 3 · échoué${NBSP}: 1 · ignoré${NBSP}: 2.`,
+      "Les vérifications de la demande de tirage #612 ont échoué, tour 1 enregistré.",
+      `Vérifications de la demande de tirage #612${NBSP}: en attente de son lot · réussi${NBSP}: 4 · ignoré${NBSP}: 2.`,
+      "Les vérifications de la demande de tirage #612 ont réussi.",
+      "La demande de tirage #612 a été fusionnée en dehors de l’app.",
+    ]);
+  });
+
+  it("words every state a reading counts on a branch, what kept it from being whole, and a reading of one check", () => {
+    const branch = condenseActivity(
+      [
+        event("pr_opened", "Pushed the branch fm/task-ab12 to origin", {
+          changeLabel: "fm/task-ab12",
+        }),
+        event("ci", "CI red", {
+          ci: "red",
+          checks: {
+            headSha: "c07d5e2",
+            absenceDeclared: false,
+            complete: false,
+            problem: "rate limited",
+            items: [
+              check("unit", "success"),
+              check("lint", "failure"),
+              check("docs", "error"),
+              check("bench", "cancelled"),
+              check("journeys", "timed_out"),
+              check("deploy approval", "action_required"),
+              check("security approval", "action_required"),
+              check("windows", "startup_failure"),
+              check("coverage", "stale"),
+              check("phone", "skipped"),
+              check("report bot", "neutral"),
+              check("android", "pending"),
+              check("build (windows)", "pending", { manual: true, expected: true }),
+              check("deploy preview", "pending", { manual: true }),
+              check("release notes", "pending", { manual: true }),
+              check("nightly", "neutral", { failureAllowed: true }),
+            ],
+          },
+        }),
+      ],
+      named,
+    );
+    expect(branch.map((row) => row.text)).toEqual([
+      "Pushed the branch fm/task-ab12.",
+      "Checks: 1 passed · 1 failed · 1 error · 1 cancelled · 1 timed out · 2 needs a decision · 1 did not start · 1 out of date · 1 skipped · 1 neutral · 1 running · 1 required, not reported · 2 waiting to be started · 1 allowed to fail · cannot read all checks: rate limited on branch fm/task-ab12.",
+    ]);
+    expect(branch.map((row) => inLanguage("de", () => wordedLine(row)))).toEqual([
+      "Branch fm/task-ab12 gepusht.",
+      "Überprüfungen bei Branch fm/task-ab12: 1 erfolgreich · 1 fehlgeschlagen · 1 Fehler · 1 abgebrochen · 1 Zeit überschritten · 2 brauchen eine Entscheidung · 1 nicht gestartet · 1 veraltet · 1 übersprungen · 1 neutral · 1 laufend · 1 erforderlich, nicht gemeldet · 2 warten auf Start · 1 Fehlschlag erlaubt · nicht alle Überprüfungen lesbar: rate limited.",
+    ]);
+    const alone = condenseActivity(
+      [
+        event("ci", "CI red", {
+          ci: "red",
+          checks: { headSha: "5a1e9b4", absenceDeclared: false, items: [check("unit", "failure")] },
+        }),
+        event("ci", "CI green", {
+          ci: "green",
+          checks: { headSha: "77d02c3", absenceDeclared: true, items: [] },
+        }),
+      ],
+      named,
+    );
+    expect(alone.map((row) => row.text)).toEqual(["Checks: failed.", "Checks: no checks."]);
+    expect(french(alone)).toEqual([
+      `Vérifications${NBSP}: échoué.`,
+      `Vérifications${NBSP}: aucune vérification.`,
     ]);
   });
 });
