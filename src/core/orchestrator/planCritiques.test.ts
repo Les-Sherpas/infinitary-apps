@@ -420,6 +420,59 @@ describe("Critique on a ready plan card", () => {
     expect(h.critiques()).toEqual([]);
   });
 
+  it("serves the constraints and delivery note a review_of spawn passed to its critic, and keeps them on its record", async () => {
+    const h = await planned();
+    const ask = "Weigh whether part two still holds once the poll starts at once.";
+    const note = "The captain wants the findings named by part.";
+    await h.supervisor.intake.commission({
+      title: "Critique the plan",
+      intent: {
+        ...intentOf("critique the meter plan before I approve it"),
+        constraints: [{ kind: "read-only" }, { kind: "free", text: ask }],
+        deliveryNote: note,
+      },
+      shape: { review_of: h.taskId },
+    });
+    await briefed(h.critic);
+    expect(h.critic.promptCalls[0]).toContain(
+      `Constraints this critique was started with:\n- ${ask}\nDelivery note this critique was started with: ${note}\n`,
+    );
+    expect(h.critiques()[0]?.intent).toMatchObject({
+      constraints: [{ kind: "read-only" }, { kind: "free", text: ask }],
+      deliveryNote: note,
+    });
+  });
+
+  it("serves no started-with lines to a critique the press started", async () => {
+    const h = await planned();
+    h.press("Look hard at part two");
+    await briefed(h.critic);
+    expect(h.critic.promptCalls[0]).not.toContain("this critique was started with");
+    expect(h.critiques()[0]?.intent).toEqual(
+      expect.objectContaining({ constraints: [{ kind: "read-only" }] }),
+    );
+    expect(h.critiques()[0]?.intent?.deliveryNote).toBeUndefined();
+  });
+
+  it("refuses a review_of spawn that asks the critique for an operation, and says what starts it", async () => {
+    const h = await planned();
+    const plannerKey = h.tasks.get(h.taskId)?.key || h.taskId;
+    await expect(
+      h.supervisor.intake.commission({
+        title: "Critique the plan",
+        intent: {
+          ...intentOf("critique the meter plan"),
+          constraints: [{ kind: "operation", text: "post the findings on the issue" }],
+        },
+        shape: { review_of: h.taskId },
+      }),
+    ).rejects.toThrow(
+      `A critique of ${plannerKey}'s plan reads it and changes nothing, so it takes no operation constraint. The same call without operation starts the critique`,
+    );
+    await tick();
+    expect(h.critiques()).toEqual([]);
+  });
+
   // As every other start (`starts.ts`): with no model routed, the runtime that serves without an account takes it.
   const UNROUTED = { routeResult: { bucket: "high" as const, rule: "R2" as const } };
 

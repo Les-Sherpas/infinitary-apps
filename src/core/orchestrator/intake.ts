@@ -302,6 +302,8 @@ export class TaskIntake {
         return this.commissionCritique(named.id, {
           started: "first-mate",
           behind: true,
+          ...(input.intent.constraints?.length ? { constraints: input.intent.constraints } : {}),
+          ...(input.intent.deliveryNote ? { deliveryNote: input.intent.deliveryNote } : {}),
           ...(input.shape.override_model_id?.trim()
             ? { named: input.shape.override_model_id.trim() }
             : {}),
