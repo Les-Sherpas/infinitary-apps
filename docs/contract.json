@@ -15780,6 +15780,12 @@
                                           }
                                         ]
                                       },
+                                      "displayName": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 255,
+                                        "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                                      },
                                       "volumeIdentity": {
                                         "type": "string",
                                         "pattern": "^[a-f0-9]{64}$"
@@ -16140,6 +16146,35 @@
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991
+                        },
+                        "disks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255,
+                                "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                              },
+                              "freeBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "totalBytes": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "freeBytes",
+                              "totalBytes"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -97416,6 +97451,12 @@
                                               }
                                             ]
                                           },
+                                          "displayName": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 255,
+                                            "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                                          },
                                           "volumeIdentity": {
                                             "type": "string",
                                             "pattern": "^[a-f0-9]{64}$"
@@ -97776,6 +97817,35 @@
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 9007199254740991
+                            },
+                            "disks": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 255,
+                                    "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                                  },
+                                  "freeBytes": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "totalBytes": {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "freeBytes",
+                                  "totalBytes"
+                                ]
+                              }
                             }
                           },
                           "required": [
@@ -191675,6 +191745,12 @@
                                           }
                                         ]
                                       },
+                                      "displayName": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 255,
+                                        "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                                      },
                                       "volumeIdentity": {
                                         "type": "string",
                                         "pattern": "^[a-f0-9]{64}$"
@@ -192035,6 +192111,35 @@
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991
+                        },
+                        "disks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255,
+                                "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                              },
+                              "freeBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "totalBytes": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "freeBytes",
+                              "totalBytes"
+                            ]
+                          }
                         }
                       },
                       "required": [
@@ -215298,6 +215403,12 @@
                               }
                             ]
                           },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 255,
+                            "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
+                          },
                           "volumeIdentity": {
                             "type": "string",
                             "pattern": "^[a-f0-9]{64}$"
@@ -216130,6 +216241,12 @@
                                 ]
                               }
                             ]
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 255,
+                            "pattern": "^(?![A-Za-z]:|\\.{1,2}$)[^\\\\/\\0]+$"
                           },
                           "volumeIdentity": {
                             "type": "string",

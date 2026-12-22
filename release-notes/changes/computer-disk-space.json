@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "computer-disk-space",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "See disk space in your own panels and cards",
+      "body": "You can ask for a panel or card that shows how much space is free on each computer’s startup disk and the disks your tasks work on. If a computer cannot report a disk, the app leaves it out instead of reporting zero space.",
+      "noPicture": "The app supplies readings to custom panels and cards without changing a built-in view.",
+      "noDocsSite": "The new disk fields belong to the panel authoring contract, not a change to how people create panels or cards.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

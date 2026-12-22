@@ -4,8 +4,27 @@
  */
 const READ_ONE = `
   const { realpathSync, statSync, statfsSync } = require("node:fs");
-  const { dirname } = require("node:path");
+  const { basename, dirname, sep } = require("node:path");
   const { createHash } = require("node:crypto");
+  // Use only the mount already found for identity. An arbitrary mount folder
+  // or drive letter is not a disk name. Mac data firmlinks can end at /Users
+  // or /private rather than the read-only system root.
+  const diskName = (mount) => {
+    const startup = { kind: "startup" };
+    if (process.platform === "win32") {
+      const drive = process.env.SystemDrive ?? process.env.SYSTEMDRIVE;
+      return drive && mount.toUpperCase() === drive.toUpperCase() + sep ? startup : undefined;
+    }
+    if (mount === "/") return startup;
+    const parent = dirname(mount);
+    if (process.platform === "darwin") {
+      if (["/Users", "/private", "/System/Volumes/Data"].includes(mount)) return startup;
+      if (parent === "/Volumes") return { kind: "named", name: basename(mount) };
+    }
+    if (process.platform === "linux" && ["/media", "/run/media"].includes(dirname(parent)))
+      return { kind: "named", name: basename(mount) };
+    return undefined;
+  };
   const read = (path) => { try {
     const meta = statSync(path, { bigint: true });
     const fs = statfsSync(path, { bigint: true });
@@ -25,7 +44,7 @@ const READ_ONE = `
     const stable = root(meta) === root(current) && root(mount) === root(currentMount);
     return stable && Number.isSafeInteger(freeBytes) && Number.isSafeInteger(totalBytes) &&
       freeBytes >= 0 && totalBytes > 0 && freeBytes <= totalBytes ? {
-        device: meta.dev, freeBytes, totalBytes,
+        device: meta.dev, freeBytes, totalBytes, diskName: diskName(mountPath),
         mountIdentity: createHash("sha256").update(JSON.stringify([mountPath, root(mount), fs.type.toString()])).digest("hex"),
         volumeIdentity: createHash("sha256").update(root(current)).digest("hex"),
       } : undefined;

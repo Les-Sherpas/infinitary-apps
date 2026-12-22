@@ -771,6 +771,10 @@ Screens, personal panels and Automatic placement share the `computers.resources`
 A paired view is sent that push as a `live` frame outside the numbering, and a phone, which never shows it, is sent none (`docs/connection.md`, "Live pushes").
 A panel must declare that read in its manifest; the frame controller and personal-panel binding refuse an undeclared subscription before making any request.
 An authenticated paired view may read it, but a work connection cannot ask it.
+A fresh reading’s optional `disks` lists only named startup and working-copy volumes that answered in the current round, never the disk watch’s retained warning evidence.
+Each entry carries `name`, `freeBytes` and `totalBytes`; a missing list or disk means unknown.
+The existing mount walk identifies the startup root (including the Mac’s data volume and Windows system drive) and recognizes disk names under `/Volumes` on a Mac and per-user media folders on Linux.
+It never adds a probe: an unwatched startup disk, a drive letter without a label or an arbitrary mount folder supplies no entry.
 Its `computers` array contains the home (`computerId: null`) and each paired work computer, with a label and the shared `ComputerResourceReading` shape from `src/shared/resources.ts`.
 Each label is the computer's own name, the home's included, since every window and panel draws the same readings: a window on another computer would read this computer as itself (`startHomeDevices`, `src/core/devices/homeDevices.ts`).
 Control-only devices are absent; an unreachable or older work computer stays present with an explicit unknown reason.

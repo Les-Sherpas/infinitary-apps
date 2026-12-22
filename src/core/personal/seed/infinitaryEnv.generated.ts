@@ -102,6 +102,8 @@ declare module "@infinitary/contracts" {
         ageMs: number;
         /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
         memoryUsedBytes?: number;
+        /** Startup disk and working-copy disks. A missing list or disk means unknown, never zero. */
+        disks?: { name: string; freeBytes: number; totalBytes: number }[];
         observation: {
           status: "sampled";
           epoch: string;

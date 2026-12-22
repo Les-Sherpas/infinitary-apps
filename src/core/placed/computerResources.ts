@@ -91,9 +91,14 @@ export class ComputerResources {
     if (ageMs < 0 || ageMs > RESOURCE_MAX_AGE_MS) return { status: "unknown", reason: "stale" };
     if (held.observation.status === "unknown") return { status: "unknown", reason: "unavailable" };
     const used = memoryUsedBytes(held.observation.memory);
+    const disks = held.observation.disk?.volumes.flatMap(
+      ({ displayName, freeBytes, totalBytes }) =>
+        displayName ? [{ name: displayName, freeBytes, totalBytes }] : [],
+    );
     return {
       status: "fresh",
       observation: held.observation,
+      ...(disks?.length ? { disks } : {}),
       ageMs,
       ...(used === undefined ? {} : { memoryUsedBytes: used }),
     };

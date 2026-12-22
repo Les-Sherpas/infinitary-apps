@@ -5,6 +5,7 @@ import { hostEnv } from "../hostEnv";
 import { READ_VOLUME, READ_VOLUMES } from "./diskVolumeProbe";
 
 export type VolumeSpace = {
+  diskName?: { kind: "startup" } | { kind: "named"; name: string };
   device: bigint;
   mountIdentity: string;
   volumeIdentity: string;
