@@ -13,7 +13,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { liveVoiceCatalogFor } from "../connection/liveVoiceCatalogCompatibility";
 import { bedrockVoiceMiss, bedrockVoicePlace } from "../pi/bedrockVoice";
 import { CustomApiAccountOwner } from "../pi/customApiAccounts";
-import { openInMemoryDatabase } from "../storage/db";
+import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type VoiceAccount } from "./liveVoiceModels";
@@ -42,8 +42,12 @@ let bedrock: { account: VoiceAccount; env: Record<string, string> }[];
 let openRouter: VoiceAccount[];
 let openAi: string[];
 let gemini: GeminiKey;
+// One migrated database per test: opening one per listing left all 1,500 of the
+// bounded check's databases open until the file ended.
+let settingsDb: AppDatabase;
 
 beforeEach(() => {
+  settingsDb = openInMemoryDatabase();
   owner = new CustomApiAccountOwner();
   accountsDir = join(scratchDir("live-voice-catalog-"), "accounts");
   grok = [];
@@ -55,6 +59,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   for (const id of openAi) owner.close(id);
+  settingsDb.close();
 });
 
 function keys(): LiveVoiceKeys {
@@ -73,7 +78,7 @@ function keys(): LiveVoiceKeys {
 
 async function listed(): Promise<LiveVoiceModels> {
   const models = new LiveVoiceModels({
-    settings: new SettingsStore(openInMemoryDatabase()),
+    settings: new SettingsStore(settingsDb),
     keys: keys(),
     grokAccounts: () => grok,
     bindGrok: () => Promise.reject(new Error("no call in this test")),
