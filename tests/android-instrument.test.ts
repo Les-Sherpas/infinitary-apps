@@ -1,13 +1,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import {
+  deviceScript,
+  instrumentPassed,
+  instrumentReport,
+  readInstrumentOutput,
+} from "../scripts/android-instrument.ts";
 import { failureLines, runUnfinished } from "../scripts/android-journeys.ts";
-import { deviceScript, instrumentPassed, instrumentReport, readInstrumentOutput } from "../scripts/android-instrument.ts";
 
 // The ask (INF-16480's answer, "let journeys run through a drop"): each class runs on the emulator detached from the adb
 // link, and the runner reads its result from `am instrument -r`'s raw output once the run is done. The capture is that
 // output from a hosted runner (tests/fixtures/android-journeys/README.md).
 const sceneTier = "com.getinfinitary.app.journeys.SceneTierJourney";
-const capture = readFileSync(new URL("./fixtures/android-journeys/scene-tier-instrument.txt", import.meta.url), "utf8");
+const capture = readFileSync(
+  new URL("./fixtures/android-journeys/scene-tier-instrument.txt", import.meta.url),
+  "utf8",
+);
 
 describe("a class's raw instrumentation output", () => {
   it("reads each test's outcome and its stack whole", () => {
@@ -43,7 +51,10 @@ describe("a class's raw instrumentation output", () => {
   });
 
   it("reads the same run passing once its test reported 0", () => {
-    const passing = capture.replace("INSTRUMENTATION_STATUS_CODE: -2", "INSTRUMENTATION_STATUS_CODE: 0");
+    const passing = capture.replace(
+      "INSTRUMENTATION_STATUS_CODE: -2",
+      "INSTRUMENTATION_STATUS_CODE: 0",
+    );
     expect(instrumentPassed(readInstrumentOutput(passing))).toBe(true);
   });
 
@@ -68,7 +79,9 @@ describe("a class's raw instrumentation output", () => {
       "INSTRUMENTATION_CODE: -1",
       "INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0",
     );
-    expect(readInstrumentOutput(crashed).runFailure).toBe("Instrumentation run failed due to 'Process crashed.'");
+    expect(readInstrumentOutput(crashed).runFailure).toBe(
+      "Instrumentation run failed due to 'Process crashed.'",
+    );
   });
 });
 

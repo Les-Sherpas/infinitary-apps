@@ -73,7 +73,8 @@ it("keeps the adb link records of a job that passed or failed, within five minut
   expect(linkRecords).toBeGreaterThan(emulator);
   expect(keeps(undefined, linkRecords)).toBe(true);
   expect(keeps(emulator, linkRecords)).toBe(true);
-  for (const index of steps.slice(0, emulator).keys())
-    if (!steps[index]!["continue-on-error"]) expect(keeps(index, linkRecords), `${steps[index]!.name} failed`).toBe(false);
+  for (const [index, step] of steps.slice(0, emulator).entries())
+    if (!step["continue-on-error"])
+      expect(keeps(index, linkRecords), `${step.name} failed`).toBe(false);
   expect(steps[linkRecords]?.["timeout-minutes"]).toBeLessThanOrEqual(5);
 });
