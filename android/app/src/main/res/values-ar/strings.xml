@@ -1192,6 +1192,14 @@
     </plurals>
     <string name="cardConsentUsesLine">يستخدم %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">السبب، بكلماتها: «%1$s»</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="zero">%1$s إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
+        <item quantity="one">%1$s إيداع لا يُنسب إلى أحد: عنوان مؤلفه أو مُودِعه لا يخص أي شخص</item>
+        <item quantity="two">%1$s إيداعان لا يُنسبان إلى أحد: عنوان المؤلف أو المُودِع فيهما لا يخص أي شخص</item>
+        <item quantity="few">%1$s إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
+        <item quantity="many">%1$s إيداعًا لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
+        <item quantity="other">%1$s إيداع لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">متابعة الانتظار</string>
     <string name="cardCrewRefusedHeld">لن يبدأ أي عمل جديد للطاقم على هذا الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه. يبقى إيقاف الحساب مؤقتًا أو إزالته في الإعدادات.</string>
     <string name="cardCrewRefusedKeep">إبقاؤه محتجزًا</string>

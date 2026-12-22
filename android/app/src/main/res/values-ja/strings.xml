@@ -952,6 +952,9 @@
     </plurals>
     <string name="cardConsentUsesLine">%1$s を使用: %2$s</string>
     <string name="cardConsentUsesWhy">理由（パネル自身の言葉）:「%1$s」</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="other">%1$s 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">このまま待つ</string>
     <string name="cardCrewRefusedHeld">再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。</string>
     <string name="cardCrewRefusedKeep">保留のままにする</string>

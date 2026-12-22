@@ -1048,6 +1048,11 @@
     </plurals>
     <string name="cardConsentUsesLine">Usa %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Por qué, en sus palabras: “%1$s”</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s confirmación no acredita a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</item>
+        <item quantity="many">%1$s confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</item>
+        <item quantity="other">%1$s confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Seguir esperando</string>
     <string name="cardCrewRefusedHeld">No empieza trabajo nuevo de la tripulación en esta cuenta, y el que ya está en ella espera, hasta que la reanudes. Pausar o quitar la cuenta sigue en Ajustes.</string>
     <string name="cardCrewRefusedKeep">Mantenerla retenida</string>

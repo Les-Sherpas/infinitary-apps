@@ -852,6 +852,7 @@ cardConsentUsesActions	count,integration,names	count
 cardConsentUsesEvents	count,integration,names	count
 cardConsentUsesLine	integration,names	
 cardConsentUsesWhy	why	
+cardContributionUncredited	count	count
 cardCreditsKeepWaiting		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		

@@ -1096,6 +1096,12 @@
     </plurals>
     <string name="cardConsentUsesLine">Używa integracji %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Dlaczego, jej słowami: „%1$s”</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s commit nie przypisuje zasługi nikomu: jego adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
+        <item quantity="few">%1$s commity nie przypisują zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
+        <item quantity="many">%1$s commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
+        <item quantity="other">%1$s commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>

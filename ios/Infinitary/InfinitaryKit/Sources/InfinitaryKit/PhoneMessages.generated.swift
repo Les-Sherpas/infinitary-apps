@@ -858,6 +858,7 @@ public enum PhoneMessages {
     public static func `cardConsentUsesEvents`(`count`: Int, `integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesEvents", [`count`, `integration`, `names`]) }
     public static func `cardConsentUsesLine`(`integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesLine", [`integration`, `names`]) }
     public static func `cardConsentUsesWhy`(`why`: String) -> String { PhoneWords.format("cardConsentUsesWhy", [`why`]) }
+    public static func `cardContributionUncredited`(`count`: Int) -> String { PhoneWords.format("cardContributionUncredited", [`count`]) }
     public static func `cardCreditsKeepWaiting`() -> String { PhoneWords.format("cardCreditsKeepWaiting", []) }
     public static func `cardCrewRefusedHeld`() -> String { PhoneWords.format("cardCrewRefusedHeld", []) }
     public static func `cardCrewRefusedKeep`() -> String { PhoneWords.format("cardCrewRefusedKeep", []) }
@@ -9401,6 +9402,7 @@ extension PhoneWords {
         "cardConsentUsesEvents": ["count", "integration", "names"],
         "cardConsentUsesLine": ["integration", "names"],
         "cardConsentUsesWhy": ["why"],
+        "cardContributionUncredited": ["count"],
         "cardCreditsKeepWaiting": [],
         "cardCrewRefusedHeld": [],
         "cardCrewRefusedKeep": [],
@@ -17137,6 +17139,7 @@ extension PhoneWords {
         "cardConsentShowsPanels": "count",
         "cardConsentUsesActions": "count",
         "cardConsentUsesEvents": "count",
+        "cardContributionUncredited": "count",
         "cardFilesAll": "count",
         "cardFilesMore": "count",
         "cardHeadMoreProjectsLabel": "count",

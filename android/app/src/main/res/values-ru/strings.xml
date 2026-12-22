@@ -1096,6 +1096,12 @@
     </plurals>
     <string name="cardConsentUsesLine">Использует %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Зачем, по собственным словам: «%1$s»</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s коммит никому не засчитан: его адрес автора или коммитера не принадлежит ни одному человеку</item>
+        <item quantity="few">%1$s коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</item>
+        <item quantity="many">%1$s коммитов никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</item>
+        <item quantity="other">%1$s коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Ждать дальше</string>
     <string name="cardCrewRefusedHeld">Пока вы не возобновите этот аккаунт, новая работа команды на нём не начнётся, а уже идущая работа команды будет ждать. Приостановить или удалить аккаунт по-прежнему можно в Настройках.</string>
     <string name="cardCrewRefusedKeep">Оставить удержанным</string>

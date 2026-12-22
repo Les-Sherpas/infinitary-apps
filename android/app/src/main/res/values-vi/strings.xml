@@ -952,6 +952,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Sử dụng %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Lý do, theo lời mô tả: “%1$s”</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="other">%1$s commit không ghi công cho ai: địa chỉ tác giả hoặc người commit không thuộc về người nào</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Tiếp tục chờ</string>
     <string name="cardCrewRefusedHeld">Không có công việc mới nào của thủy thủ đoàn bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.</string>
     <string name="cardCrewRefusedKeep">Tiếp tục giữ lại</string>

@@ -1000,6 +1000,10 @@
     </plurals>
     <string name="cardConsentUsesLine">Uses %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Why, in its words: “%1$s”</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s commit credits nobody: its author or committer address belongs to no person</item>
+        <item quantity="other">%1$s commits credit nobody: their author or committer address belongs to no person</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Keep waiting</string>
     <string name="cardCrewRefusedHeld">No new crew work starts on this account, and crew work already on it waits, until you resume it. Pausing or removing the account stays in Settings.</string>
     <string name="cardCrewRefusedKeep">Keep it held</string>

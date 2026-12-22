@@ -1155,6 +1155,30 @@
       <string>%2$@، الأحداث %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</string>
+      <key>one</key>
+      <string>%1$ld إيداع لا يُنسب إلى أحد: عنوان مؤلفه أو مُودِعه لا يخص أي شخص</string>
+      <key>two</key>
+      <string>%1$ld إيداعان لا يُنسبان إلى أحد: عنوان المؤلف أو المُودِع فيهما لا يخص أي شخص</string>
+      <key>few</key>
+      <string>%1$ld إيداعات لا تُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</string>
+      <key>many</key>
+      <string>%1$ld إيداعًا لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</string>
+      <key>other</key>
+      <string>%1$ld إيداع لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -867,6 +867,24 @@
       <string>%2$@, eventos %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld confirmación no acredita a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</string>
+      <key>many</key>
+      <string>%1$ld confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</string>
+      <key>other</key>
+      <string>%1$ld confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
