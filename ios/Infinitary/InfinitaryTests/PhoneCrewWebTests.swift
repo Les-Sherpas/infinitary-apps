@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Infinitary
 @testable import InfinitaryKit
@@ -104,5 +105,44 @@ import XCTest
                 if blend >= 1 { XCTAssertEqual(glyph.px, CharacterCatalog.shared.ring["glyphPx"]!, accuracy: 1e-9) }
             }
         }
+    }
+
+    /// The pixels `paint` draws on a clear 160-point square at two pixels a point, top down, in premultiplied BGRA.
+    private func pixels(_ paint: (inout ScenePen) -> Void) throws -> [UInt8] {
+        let side = 320
+        var bytes = [UInt8](repeating: 0, count: side * side * 4)
+        try bytes.withUnsafeMutableBytes { raw in
+            let cg = try XCTUnwrap(ScenePen.bitmap(width: side, height: side, data: raw.baseAddress, bytesPerRow: side * 4))
+            cg.translateBy(x: 0, y: CGFloat(side)); cg.scaleBy(x: 2, y: -2)
+            var pen = ScenePen(cg)
+            paint(&pen)
+        }
+        return bytes
+    }
+
+    /// INF-16390's approved plan keeps fixed stars as they are: past 96 a pinned crewmate is drawn by the web painter
+    /// exactly as the ordinary solid painter draws it in the galaxy, solid and glint, not as a point of light.
+    func testAFixedStarKeepsItsSolidInTheWeb() throws {
+        let tasks: [[String: Any]] = (0..<97).map { i in
+            var task: [String: Any] = ["id": "crew-\(i)", "key": "crew-\(i)", "projectId": "", "kind": "work", "title": "crew-\(i)",
+                                       "status": "active", "createdAt": Double(i), "blockedBy": [String](), "activity": "running"]
+            if i == 5 { task["pinnedAt"] = 100.0 }
+            return task
+        }
+        let json: [String: Any] = ["seq": 1, "tasks": tasks, "projects": [[String: Any]](), "links": [[String: Any]]()]
+        let board = try JSONDecoder().decode(PhoneBoard.self, from: JSONSerialization.data(withJSONObject: json))
+        let roster = PhoneSceneRoster(board: board, presence: [], homeName: "Mac", inReach: true, generation: 1)
+        let frame = PhoneSceneMotion().frame(roster: roster, now: 0, settled: true)
+        var star = try XCTUnwrap(frame.glyphs.first { $0.task.id == "crew-5" })
+        XCTAssertEqual(star.web, 1, accuracy: 1e-9)
+        XCTAssertGreaterThan(star.star, 0.5)
+        star.point = CGPoint(x: 80, y: 80)
+        var plain = star
+        plain.web = 0
+        let palette = CharacterPainter.Palette(.dark), held = star, solid = plain
+        let web = try pixels { pen in PhoneCrewPainter.webGlyph(held, now: 0, still: true, inspected: false, in: &pen, palette: palette) }
+        let galaxy = try pixels { pen in PhoneCrewPainter.draw(solid, now: 0, still: true, in: &pen, palette: palette) }
+        XCTAssertGreaterThan(galaxy.filter { $0 > 0 }.count, 0)
+        XCTAssertEqual(web, galaxy, "a fixed star past 96 draws as its galaxy solid and glint")
     }
 }
