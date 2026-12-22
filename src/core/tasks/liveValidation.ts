@@ -2,6 +2,7 @@ import type { CaptainAllowance } from "@shared/captainAllowances";
 import { STANDING_WORDS_FROM } from "@shared/holds";
 import {
   acceptedGap,
+  carriedWrite,
   changedShownCheck,
   checkApproval,
   checkValidationRun,
@@ -23,6 +24,7 @@ import {
   type ValidationReview,
   type ValidationRun,
   type ValidationScenario,
+  validationEffectActsAt,
   validationRevision,
   validationScenarioSchema,
   validationStateRevision,
@@ -404,10 +406,17 @@ export function recordValidation(
         );
       if (carriedWrite(request)) {
         // INF-16179: the same write asked again would only put up another card.
+        // A request that would start on a yes whose snapshot went stale, such
+        // as a direction's newer revision, cannot start; asking again takes
+        // the current snapshot and needs no card.
         const covering = state.permissions.findLast(
           (other) =>
-            (other.state === "approved" || other.state === "requested") &&
             carriedWrite(other.request) &&
+            (other.state === "approved" ||
+              (other.state === "requested" &&
+                (other.request.allowance === undefined ||
+                  other.decision !== undefined ||
+                  currentAllowance(other) !== undefined))) &&
             sameScenario(other.scenario, scenario) &&
             sameWriteRequest(other.request, request),
         );
@@ -638,7 +647,7 @@ export function recordValidation(
   return state;
 }
 
-/** An exact action for this check that acts at this version (`actsAt`); a prerequisite publication's yes is to publishing, not to the check. */
+/** An exact action for this check that acts at this version (`validationEffectActsAt`); a prerequisite publication's yes is to publishing, not to the check. */
 function checkEffects(
   state: LiveValidation,
   scenario: ValidationScenario,
@@ -649,7 +658,7 @@ function checkEffects(
       permission.request.kind === "effect" &&
       !permission.request.prerequisitePublication &&
       permission.request.scenario === scenario.id &&
-      actsAt(permission, head),
+      validationEffectActsAt(permission, head),
   );
 }
 
@@ -998,32 +1007,6 @@ function holdsOpen(review: ValidationReview | undefined, finding: string): boole
 }
 
 type EffectRequest = Extract<ValidationRequest, { kind: "effect" }>;
-// The guard names forgeWrite as present so that, where it answers false, an
-// effect request stays an effect request instead of narrowing to never.
-type CarriedWriteRequest = EffectRequest & {
-  forgeWrite: NonNullable<EffectRequest["forgeWrite"]>;
-};
-
-/**
- * INF-16179: a validation write, bound to the exact call the forge gateway
- * checks when it sends (host, method, path and body digest), that is not a
- * prerequisite publication, a pre-change reproduction or a diagnostic,
- * which keep their own versions. What it sends cannot change with the
- * code, so the reviewer's clearance and the captain's yes stay with it at
- * later versions, runs and plan revisions while its scenario reads as it
- * was asked; a request id never names changed contents (`recordValidation`).
- * On INF-16040 a commit and then another check's rewording each voided the
- * same two environment writes, and the captain approved them four times.
- */
-export function carriedWrite(request: ValidationRequest): request is CarriedWriteRequest {
-  return (
-    request.kind === "effect" &&
-    request.forgeWrite !== undefined &&
-    !request.prerequisitePublication &&
-    !request.preChange &&
-    request.diagnosticFor === undefined
-  );
-}
 
 /** Whether two write requests ask the same thing: every field but the id and the version asked at. */
 function sameWriteRequest(a: EffectRequest, b: EffectRequest): boolean {
@@ -1068,19 +1051,6 @@ function codeReviewAt(
 ): ValidationReview | undefined {
   const review = state?.reviews.findLast((item) => item.head === head);
   return review?.code === "clear" ? review : undefined;
-}
-
-/**
- * Whether an effect acts at this version: a version-bound one only at the
- * version it was asked at; a carried write once started where it started,
- * and before that at whichever version it starts.
- */
-function actsAt(permission: ValidationPermission, head: string): boolean {
-  const { request } = permission;
-  if (!carriedWrite(request) || ["declined", "expired"].includes(permission.state))
-    return request.head === head;
-  if (permission.state === "requested" || permission.state === "approved") return true;
-  return (permission.startHead ?? request.head) === head;
 }
 
 /**

@@ -37,57 +37,106 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 fakeCrewTimersEachTest();
 
+const CLEAR = {
+  code: "clear",
+  coverage: "complete",
+  coverageReason: "Both checks cover the captain's words.",
+  verdict: "inconclusive",
+  reason: "Proof runs after the code passes.",
+} as const;
+
+/**
+ * A Careful builder that planned the intake checks and asked for the environment write at the
+ * repository's first commit, and its reviewer, which cleared the code and the write there.
+ */
+async function writeClearedAtFirstCommit(repo: ReturnType<typeof gitRepo>) {
+  const builder = fakeCrewmate();
+  const reviewer = fakeCrewmate();
+  const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
+    crewmates: [reviewer],
+  });
+  const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
+  repos.configure(view.id, { delivery: "direct-pr" });
+  const { taskId } = await supervisor.intake.commission({
+    title: "Fence the intake token",
+    intent: intentOf("Create the intake environment and prove it admits only main."),
+    repoId: view.id,
+    shape: { rigor_ask: "reviewed" },
+  });
+  await tick();
+  const git = (...args: string[]) =>
+    execFileSync(
+      "git",
+      ["-C", repo.dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+      { encoding: "utf8" },
+    ).trim();
+  const asked = git("rev-parse", "HEAD");
+  vi.mocked(workspace.branchHead).mockResolvedValue(asked);
+  const report = specs[0]!.onReport!;
+  await report("Recorded the intake checks.", undefined, {
+    validation: {
+      kind: "plan",
+      previousRevision: 0,
+      reason: "The shadow needs its environment and its replay.",
+      scenarios: [environmentScopeScenario, replayAgentsScenario],
+    },
+  });
+  const request = createEnvironment(asked);
+  await report("The environment write needs review and your approval.", undefined, {
+    validation: { kind: "request", request },
+  });
+  await reportTurn(builder, taskId, "The environment write waits for review.");
+  const { taskId: reviewId } = await supervisor.intake.commission({
+    title: "Review",
+    intent: intentOf("Review the intake fence and its environment write."),
+    shape: { review_of: taskId },
+  });
+  await tick();
+  expect(tasks.get(reviewId)?.delivery?.validationAssignment?.effects).toEqual([request.id]);
+  await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "Code and the write are clear.", {
+    ...CLEAR,
+    effects: [request.id],
+  });
+  /** The builder's fix, committed while the write waits; the task reads that version next. */
+  const commitFix = () => {
+    writeFileSync(join(repo.dir, "intake.ts"), "export const environment = 'intake-agents';\n");
+    git("add", "-A");
+    git("commit", "-q", "-m", "fix: name the intake environment");
+    const later = git("rev-parse", "HEAD");
+    vi.mocked(workspace.branchHead).mockResolvedValue(later);
+    seedDelivery(tasks, taskId, { validationHead: later });
+    return later;
+  };
+  return {
+    supervisor,
+    tasks,
+    specs,
+    builder,
+    reviewer,
+    taskId,
+    reviewId,
+    request,
+    report,
+    commitFix,
+  };
+}
+
 describe("INF-16179: an approved validation write carries across changes that leave it alone", () => {
   it("counts the captain's click after a new commit and another check's rewording, and sends once the code there is cleared", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
-      const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
-        crewmates: [reviewer],
-      });
-      const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
-      repos.configure(view.id, { delivery: "direct-pr" });
-      const { taskId } = await supervisor.intake.commission({
-        title: "Fence the intake token",
-        intent: intentOf("Create the intake environment and prove it admits only main."),
-        repoId: view.id,
-        shape: { rigor_ask: "reviewed" },
-      });
-      await tick();
-      const asked = execFileSync("git", ["-C", repo.dir, "rev-parse", "HEAD"], {
-        encoding: "utf8",
-      }).trim();
-      vi.mocked(workspace.branchHead).mockResolvedValue(asked);
-      const report = specs[0]!.onReport!;
-      await report("Recorded the intake checks.", undefined, {
-        validation: {
-          kind: "plan",
-          previousRevision: 0,
-          reason: "The shadow needs its environment and its replay.",
-          scenarios: [environmentScopeScenario, replayAgentsScenario],
-        },
-      });
-      const request = createEnvironment(asked);
-      await report("The environment write needs review and your approval.", undefined, {
-        validation: { kind: "request", request },
-      });
-      await reportTurn(builder, taskId, "The environment write waits for review.");
-      const { taskId: reviewId } = await supervisor.intake.commission({
-        title: "Review",
-        intent: intentOf("Review the intake fence and its environment write."),
-        shape: { review_of: taskId },
-      });
-      await tick();
-      expect(tasks.get(reviewId)?.delivery?.validationAssignment?.effects).toEqual([request.id]);
-      await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "Code and the write are clear.", {
-        code: "clear",
-        effects: [request.id],
-        coverage: "complete",
-        coverageReason: "Both checks cover the captain's words.",
-        verdict: "inconclusive",
-        reason: "Proof runs after the code passes.",
-      });
+      const {
+        supervisor,
+        tasks,
+        specs,
+        builder,
+        reviewer,
+        taskId,
+        reviewId,
+        request,
+        report,
+        commitFix,
+      } = await writeClearedAtFirstCommit(repo);
       const cardId = String(
         await specs[0]!.onCard!({
           title: "Create the intake-agents environment?",
@@ -103,18 +152,7 @@ describe("INF-16179: an approved validation write carries across changes that le
       await reportTurn(reviewer, reviewId, "Nothing changed since my verdict.");
 
       // While the card waits, the builder commits a fix and rewords the replay check.
-      const git = (...args: string[]) =>
-        execFileSync(
-          "git",
-          ["-C", repo.dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
-          { encoding: "utf8" },
-        ).trim();
-      writeFileSync(join(repo.dir, "intake.ts"), "export const environment = 'intake-agents';\n");
-      git("add", "-A");
-      git("commit", "-q", "-m", "fix: name the intake environment");
-      const later = git("rev-parse", "HEAD");
-      vi.mocked(workspace.branchHead).mockResolvedValue(later);
-      seedDelivery(tasks, taskId, { validationHead: later });
+      const later = commitFix();
       await report("Reworded the replay check.", undefined, {
         validation: {
           kind: "plan",
@@ -162,16 +200,81 @@ describe("INF-16179: an approved validation write carries across changes that le
         reviewId,
         "The fix and the write are clear.",
         {
-          code: "clear",
+          ...CLEAR,
           effects: [request.id],
-          coverage: "complete",
-          coverageReason: "Both checks cover the captain's words.",
-          verdict: "inconclusive",
-          reason: "Proof runs after the code passes.",
         },
       );
       await supervisor.reportIntake.consumeValidationEffect(taskId, request.id, request.forgeWrite);
       expect(permission()).toMatchObject({ state: "unknown", startHead: later });
+    } finally {
+      repo.dispose();
+    }
+  });
+
+  // The review's finding version-bound-sibling-sites: a run at a version the reader already read,
+  // with a required check neither observed nor asked as a gap, waits for the builder, except while
+  // an effect waits there for the reader to clear it. A write asked at an earlier version waits at
+  // the newer one too, and only the reader can clear it there.
+  it("hands the reader a held run at a later version while a write asked earlier waits there", async () => {
+    const repo = gitRepo();
+    try {
+      const {
+        supervisor,
+        tasks,
+        specs,
+        builder,
+        reviewer,
+        taskId,
+        reviewId,
+        request,
+        report,
+        commitFix,
+      } = await writeClearedAtFirstCommit(repo);
+      const later = commitFix();
+      await supervisor.steer.steerCrewmate(reviewId, "Review the fix at its new version.");
+      await tick();
+      const assignment = () => tasks.get(reviewId)?.delivery?.validationAssignment;
+      expect(assignment()).toMatchObject({ head: later, revision: 0 });
+      await reviewTurn(
+        { tasks, specs },
+        reviewer,
+        1,
+        reviewId,
+        "The fix and the write are clear.",
+        {
+          ...CLEAR,
+          effects: [request.id],
+        },
+      );
+      const untested = (scenario: string) => ({
+        scenario,
+        result: "untested" as const,
+        live: false,
+        actual: "Not run: the environment write waits for the captain.",
+        evidence: [],
+        standIns: [],
+        unproven: ["GitHub's environment settings"],
+        attempted: ["The unit checks cannot reach GitHub's settings."],
+        missingCapability: "The approved environment write",
+        reason: "The write waits for the captain's answer.",
+      });
+      const receipt = await report("Neither check can run before the write.", undefined, {
+        validation: {
+          kind: "run",
+          id: "before-the-write",
+          head: later,
+          scenarioRevision: 1,
+          completion: "complete",
+          verdict: "inconclusive",
+          reason: "Both checks need the environment.",
+          observations: [untested(environmentScopeScenario.id), untested(replayAgentsScenario.id)],
+          evidence: [],
+        },
+      });
+      expect(receipt).toContain("Run 1 is held from the proof read");
+      // The report goes to the reader when the builder's turn ends.
+      await reportTurn(builder, taskId, "Neither check can run before the write.");
+      expect(assignment()).toMatchObject({ head: later, revision: 1 });
     } finally {
       repo.dispose();
     }

@@ -1,7 +1,8 @@
+import { carriedWrite } from "@shared/liveValidation";
 import { formatDurationShort } from "@shared/quotaSignals";
 import type { Rigor } from "@shared/rigor";
 import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
-import { carriedWrite, effectsAwaitingClearance } from "../tasks/liveValidation";
+import { effectsAwaitingClearance } from "../tasks/liveValidation";
 import { reviewCoversHead } from "./reviewCarry";
 
 /**
@@ -34,7 +35,8 @@ export type CommittedVersion = { head: string; at: number };
  * review started or a verdict recorded since the newest such effect was
  * asked has read it, so a review that left it uncleared owes nothing more
  * until the builder asks again. A write approved at an earlier version
- * waits on a review of the version it starts at.
+ * waits on a review of the version it starts at, and a review recorded at
+ * that version has read it.
  */
 export function carefulReviewOwed(input: {
   rigor: Rigor | undefined;
@@ -62,17 +64,20 @@ export function carefulReviewOwed(input: {
     return { head: committed.head };
   // A newer commit makes an effect asked at an older version one that can
   // never start, except a carried write (INF-16179), which waits on a
-  // review of the version it starts at: one read since that version was
-  // committed, not since the write was asked.
+  // review of the version it starts at. A review of the task since it was
+  // asked may have read only that older version, so the write counts as
+  // read once a review is recorded at this version; the builder's report
+  // times say nothing of when the version was committed.
   const head = committed?.head ?? delivery?.validationHead;
-  const waiting = effectsAwaitingClearance(delivery?.liveValidation, head);
+  const validation = delivery?.liveValidation;
+  const waiting = effectsAwaitingClearance(validation, head);
   if (!head || !waiting.length) return undefined;
-  const since = waiting.map((permission) =>
-    carriedWrite(permission.request) && permission.request.head !== head && committed?.head === head
-      ? Math.max(permission.at, committed.at)
-      : permission.at,
+  const read = waiting.every((permission) =>
+    carriedWrite(permission.request) && permission.request.head !== head
+      ? validation?.reviews.some((review) => review.head === head && review.at >= permission.at)
+      : readSince(permission.at),
   );
-  if (readSince(Math.max(...since))) return undefined;
+  if (read) return undefined;
   return { head, effects: waiting.map((permission) => permission.request.id) };
 }
 

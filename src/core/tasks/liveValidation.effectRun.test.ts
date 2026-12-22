@@ -12,6 +12,7 @@ import type {
   LiveValidation,
   ValidationScenario,
 } from "@shared/liveValidation";
+import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { describe, expect, it } from "vitest";
 import { decideValidation, recordValidation } from "./liveValidation";
 
@@ -337,5 +338,83 @@ describe("INF-16179: an exact write's one run is at the version it started at", 
     expect(() => observed(ran, "asked-version", { [upload.id]: "pass" })).toThrow(
       "needs your approval",
     );
+  });
+
+  // The review's finding stale-allowance-forces-card: a write asked under a direction whose revision
+  // moved before it started cannot start on its old snapshot, so asking again takes the current
+  // one and starts with no card, as the same request at a new version did before this change.
+  it("takes a fresh request for the same write once the direction it named has a newer revision", () => {
+    const yes = {
+      card: "d:d-release-internal",
+      words: "Dispatch the internal release without asking",
+      at: 2,
+      revision: 1,
+    };
+    const revised = { ...yes, revision: 2 };
+    const forgeWrite = {
+      host: "github.com",
+      method: "POST",
+      path: "/repos/octo/meter/actions/workflows/android-release.yml/dispatches",
+      bodyDigest: createHash("sha256").update('{"ref":"main"}').digest("hex"),
+    };
+    const asked = cleared(
+      recordValidation(
+        planned([upload]),
+        effect("dispatch", upload.id, { allowance: yes.card, forgeWrite }),
+        { ...ctx(), allowances: [yes] },
+      ),
+    );
+    expect(() => moved(asked, "dispatch", "started", { allowances: [revised] })).toThrow(
+      `No current consent from ${yes.card} stands on this task.`,
+    );
+    const again = cleared(
+      recordValidation(
+        asked,
+        effect("dispatch-2", upload.id, { allowance: yes.card, forgeWrite }),
+        { ...ctx(), allowances: [revised] },
+      ),
+    );
+    const started = moved(again, "dispatch-2", "started", { allowances: [revised] });
+    expect(started.permissions.find((item) => item.request.id === "dispatch-2")).toMatchObject({
+      state: "started",
+      yes: yes.card,
+    });
+  });
+
+  // The review's finding version-bound-sibling-sites: the merge card's approvals list read the
+  // version an effect was asked at, so it dropped a write started later under a kept yes.
+  it("names the kept yes a write started under, and its one run, on the merge card at the later version it started at", () => {
+    const yes = {
+      card: "d:d-release-internal",
+      words: "Dispatch the internal release without asking",
+      at: 2,
+      revision: 1,
+    };
+    const dispatch = effect("dispatch", upload.id, {
+      allowance: yes.card,
+      forgeWrite: {
+        host: "github.com",
+        method: "POST",
+        path: "/repos/octo/meter/actions/workflows/android-release.yml/dispatches",
+        bodyDigest: createHash("sha256").update('{"ref":"main"}').digest("hex"),
+      },
+    });
+    const asked = cleared(
+      recordValidation(planned([upload]), dispatch, { ...ctx(), allowances: [yes] }),
+    );
+    const ran = moved(
+      moved(cleared(asked, later), "dispatch", "started", { head: later, allowances: [yes] }),
+      "dispatch",
+      "succeeded",
+      { head: later },
+    );
+    expect(ran.permissions[0]).toMatchObject({ state: "succeeded", startHead: later });
+    expect(liveValidationSummary(ran, later, false)?.approvals).toEqual([
+      {
+        scenario: upload.action,
+        source: "Your standing direction: “Dispatch the internal release without asking”",
+        runs: 1,
+      },
+    ]);
   });
 });

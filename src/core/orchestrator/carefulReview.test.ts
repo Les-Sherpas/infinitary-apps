@@ -19,6 +19,7 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import {
+  codeClearedAt,
   environmentWriteApproved,
   internalUploadAsked,
   noSurfaceProof,
@@ -314,8 +315,7 @@ describe("Careful work committed with no review open", () => {
 
   // INF-16179: an approved write's yes carries to later versions, and it starts at one only once a
   // review of that version clears the code. The pass carried to the new commit records no review
-  // there, and the review that cleared the write read it before that commit, so only the commit's
-  // time tells the wait is new.
+  // there, and the review that cleared the write read only the version before it.
   it("wakes the first mate for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
     const b = await builder();
     b.commit();
@@ -336,6 +336,28 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).toBe(
       `waiting for its Careful review: exact effect effect-env-create-1 waiting at ${HEAD.slice(0, 7)}, which only a review at that version clears, and no review open`,
     );
+  });
+
+  // INF-16179, the review's finding carried-write-review-loop: a review recorded at the version an
+  // approved write waits at has read it there, even when it left the write out, so later reports
+  // owe no new review until the builder asks again, as an effect asked at that version owes none.
+  it("says nothing of a write approved at an earlier version once a review at the version it waits at is recorded", async () => {
+    const b = await builder();
+    b.commit();
+    const approved = environmentWriteApproved(NEWER, Date.now() - 2 * HOUR);
+    seedDelivery(b.h.tasks, b.taskId, {
+      reviewVerdict: "pass",
+      reviewSha: HEAD,
+      reviewedAt: Date.now() - HOUR,
+      validationHead: HEAD,
+      liveValidation: codeClearedAt(approved, HEAD, Date.now() - HOUR, []),
+    });
+    for (const _ of [1, 2]) {
+      await b.reports("call", REPORT);
+      expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
+      expect(b.review()).toBe(`review passed at ${HEAD.slice(0, 7)}`);
+      vi.advanceTimersByTime(60_000);
+    }
   });
 
   // INF-11936: a builder that committed early and reported "tests still

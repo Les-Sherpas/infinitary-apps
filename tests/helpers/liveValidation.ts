@@ -181,10 +181,36 @@ export const createEnvironment = (head: string, id = "effect-env-create-1") => (
 });
 
 /**
- * INF-16040's environment write planned and asked at `head` at `at`, cleared
- * by the review there and approved on its card, as the captain answered it.
+ * A code round's review of `head` at `at` that clears the code and names
+ * only `effects`, before any proof run.
  */
-export function environmentWriteApproved(head: string, at = 1): LiveValidation {
+export function codeClearedAt(
+  state: LiveValidation,
+  head: string,
+  at: number,
+  effects: string[],
+): LiveValidation {
+  const assignment = validationAssignment(state, head);
+  return recordValidation(
+    state,
+    {
+      kind: "review",
+      head,
+      revision: assignment.revision,
+      code: "clear",
+      coverage: "complete",
+      coverageReason: "Both checks cover the captain's words.",
+      effects,
+      omitted: [],
+      verdict: "inconclusive",
+      reason: "Proof runs after the code passes.",
+    },
+    { head, deviceId: null, at, reviewer: "reviewer", assignment },
+  );
+}
+
+/** INF-16040's environment write planned and asked at `head` at `at`, before any review. */
+export function environmentWriteAsked(head: string, at = 1): LiveValidation {
   const context = { head, deviceId: null, at };
   const planned = recordValidation(
     undefined,
@@ -196,25 +222,17 @@ export function environmentWriteApproved(head: string, at = 1): LiveValidation {
     },
     context,
   );
+  return recordValidation(planned, { kind: "request", request: createEnvironment(head) }, context);
+}
+
+/**
+ * INF-16040's environment write planned and asked at `head` at `at`, cleared
+ * by the review there and approved on its card, as the captain answered it.
+ */
+export function environmentWriteApproved(head: string, at = 1): LiveValidation {
+  const context = { head, deviceId: null, at };
   const request = createEnvironment(head);
-  const asked = recordValidation(planned, { kind: "request", request }, context);
-  const assignment = validationAssignment(asked, head);
-  const reviewed = recordValidation(
-    asked,
-    {
-      kind: "review",
-      head,
-      revision: assignment.revision,
-      code: "clear",
-      coverage: "complete",
-      coverageReason: "Both checks cover the captain's words.",
-      effects: [request.id],
-      omitted: [],
-      verdict: "inconclusive",
-      reason: "Proof runs after the code passes.",
-    },
-    { ...context, reviewer: "reviewer", assignment },
-  );
+  const reviewed = codeClearedAt(environmentWriteAsked(head, at), head, at, [request.id]);
   const bound = recordValidation(
     reviewed,
     { kind: "decision", request: request.id, card: "create-environment", action: "create" },
