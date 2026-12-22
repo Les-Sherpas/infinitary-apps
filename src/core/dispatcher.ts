@@ -28,7 +28,6 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import { clientSetup } from "./accounts/clientSetup";
 import {
   asAView,
   askedFromAView,
@@ -63,6 +62,7 @@ import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { macPromptHandlers } from "./dispatcher/macPromptHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
@@ -231,7 +231,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): T =>
     card.taskId && services.browserDisabled?.(card.taskId) ? withoutBrowserAttachment(card) : card;
   const browserViews = new BrowserViews(() => services.browsers);
-  const setupClients = clientSetup(services);
   const customApiFile = () => {
     if (!options.customApiFile) throw new Error("This computer reads no connection file.");
     return options.customApiFile;
@@ -671,14 +670,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Devices reads where devices find this computer: a Linux home looks at
     // its firewall again first (docs/devices.md, "A home's firewall").
     "inf:devices:addresses": () => services.devices.addressesAfterLook(),
-    "inf:devices:mac-prompt": async (taskId) => {
-      const computer = services.devices.names.own() ?? services.ownComputerName;
-      if (!taskId) return (await services.nearbyMacs.needsPermission()) ? { computer } : null;
-      const token = services.privacyWatch?.waitingOn(taskId);
-      return token && services.tasks.get(taskId)?.status === "active" ? { computer, token } : null;
-    },
-    "inf:devices:stop-command": (taskId, token) =>
-      services.privacyWatch?.stopCommand(taskId, token) ?? false,
+    ...macPromptHandlers(services),
     "inf:devices:address:set": (address) => services.devices.setAddress(address),
     "inf:devices:added-address:remove": (address) => services.devices.removeAddedAddress(address),
     // Answered below, where the window that gave it is known.
@@ -1351,8 +1343,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:auth:providers": () => services.providerViews(),
-    "inf:auth:missing-clients": setupClients.missing,
-    "inf:auth:install-client": setupClients.install,
 
     "inf:accounts:custom:prepare": (input) => services.vault.customPrepare(input),
     "inf:accounts:custom:list": () => services.vault.customViews(),
