@@ -24,16 +24,54 @@ function typeAlias(componentPath: string, name: string): ts.TypeAliasDeclaration
   return found;
 }
 
-/** The property names of a component's `type XProps = { ... }`, in declaration order. */
+/**
+ * The property names written in a component's `type XProps = { ... }`, or in
+ * the `{ ... }` part of `type XProps = { ... } & Other`, in declaration order.
+ */
 export function declaredProps(componentPath: string, propsType: string): string[] {
   const alias = typeAlias(componentPath, propsType);
-  if (!ts.isTypeLiteralNode(alias.type)) throw new Error(`${propsType} is not a type literal`);
-  return alias.type.members.map((member) => {
-    if (!ts.isPropertySignature(member) || !ts.isIdentifier(member.name)) {
-      throw new Error(`${propsType} has a member that is not a named property`);
-    }
-    return member.name.text;
+  const literals = ts.isIntersectionTypeNode(alias.type)
+    ? alias.type.types.filter(ts.isTypeLiteralNode)
+    : [alias.type];
+  return literals.flatMap((literal) => {
+    if (!ts.isTypeLiteralNode(literal)) throw new Error(`${propsType} is not a type literal`);
+    return literal.members.map((member) => {
+      if (!ts.isPropertySignature(member) || !ts.isIdentifier(member.name)) {
+        throw new Error(`${propsType} has a member that is not a named property`);
+      }
+      return member.name.text;
+    });
   });
+}
+
+/**
+ * Every prop name a component's props type admits, as the renderer's own
+ * compiler settings resolve it, so a type that takes an element's attributes
+ * from React's types (`& React.InputHTMLAttributes<...>`) counts each one.
+ */
+export function typeCheckedProps(componentPath: string, propsType: string): string[] {
+  const config = ts.getParsedCommandLineOfConfigFile(
+    resolve(repoRoot, "tsconfig.web.json"),
+    {},
+    {
+      ...ts.sys,
+      onUnRecoverableConfigFileDiagnostic: (diagnostic) => {
+        throw new Error(ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"));
+      },
+    },
+  );
+  if (!config) throw new Error("tsconfig.web.json could not be read");
+  const program = ts.createProgram([componentPath], config.options);
+  const source = program.getSourceFile(componentPath);
+  const alias = source?.statements.find(
+    (node): node is ts.TypeAliasDeclaration =>
+      ts.isTypeAliasDeclaration(node) && node.name.text === propsType,
+  );
+  if (!alias) throw new Error(`${propsType} is not declared in ${componentPath}`);
+  const checker = program.getTypeChecker();
+  return checker
+    .getPropertiesOfType(checker.getTypeAtLocation(alias.name))
+    .map((prop) => prop.name);
 }
 
 /** The string literals of a component's `type X = "a" | "b"`, in declaration order. */
