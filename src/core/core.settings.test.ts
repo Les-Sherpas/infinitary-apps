@@ -17,6 +17,7 @@ import { automationWords } from "./orchestrator/scheduler";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { NO_PLACED_TASK } from "./placed/placedWork";
+import { validateToolArgs } from "./session/toolArgs";
 import { seedTask } from "./tasks/seedTask";
 import { keptRoot } from "./tasks/taskStops";
 
@@ -631,9 +632,9 @@ describe("the core, driven with no Electron in the process", () => {
       ).text,
     ).toMatch(/extra/);
     const index = JSON.parse((await state.run({})).text) as { areas: { area: string }[] };
-    const lines = (
-      await Promise.all(index.areas.map(({ area }) => state.run({ area })))
-    ).flatMap((read) => JSON.parse(read.text));
+    const lines = (await Promise.all(index.areas.map(({ area }) => state.run({ area })))).flatMap(
+      (read) => JSON.parse(read.text),
+    );
     expect(lines.map((line: { action: string }) => line.action).sort()).toEqual(
       [...ACTION_NAMES].sort(),
     );
@@ -805,12 +806,35 @@ describe("the core, driven with no Electron in the process", () => {
     expect(lines.map((line) => line.action)).toEqual(
       ACTION_NAMES.filter((name) => ACTIONS[name].area === "general"),
     );
+    // INF-16543 finding 4, which the captain chose to add here: saving one
+    // standing direction read whole areas of about 100,000 characters, so a
+    // read naming one action answers only its value format, current value and
+    // who may act, and a refused area or read names that flag.
     const one = JSON.parse((await state.run({ action: "notifications" })).text);
-    expect(one).toEqual([lines.find((line) => line.action === "notifications")]);
-    expect(one[0].valueSchema).toBeDefined();
+    expect(Object.keys(one).sort()).toEqual([
+      "action",
+      "allowedNow",
+      "captainAllowed",
+      "current",
+      "firstmateAllowed",
+      "valueSchema",
+    ]);
+    expect(one).toMatchObject(
+      Object.fromEntries(
+        Object.entries(lines.find((line) => line.action === "notifications") ?? {}).filter(
+          ([key]) => key in one,
+        ),
+      ),
+    );
     expect((await state.run({ action: "no-such-action" })).text).toBe(
       `No such app action "no-such-action". ${index.next}`,
     );
+    const pointer =
+      "action <name> answers one action's value format, current value and who may act.";
+    expect((await state.run({ read: "no-such-read" })).text.endsWith(` ${pointer}`)).toBe(true);
+    const refusedArea = validateToolArgs(state, { area: "settings" });
+    expect(refusedArea.ok).toBe(false);
+    expect(!refusedArea.ok && refusedArea.message.endsWith(` ${pointer}`)).toBe(true);
   });
 
   it("refuses an older view a change to a rule with several times, judged on the saved rule", async () => {

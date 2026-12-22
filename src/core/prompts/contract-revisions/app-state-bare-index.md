@@ -5,10 +5,11 @@ The read answered every action with its value schema and current value, about 40
 The captain chose to build the audit's proposal: a bare read answers a short index, and an area or a named action answers in full as before.
 
 What the first mate is now told, in its one home, the `app_state` description: a bare read answers each area's action names, and `area` or `action` answers them in full with schemas, current values and who may act.
-`app_state` takes a new top-level parameter, `action`, which answers that one action's full line; an unknown name is refused with the index's own pointer.
+`app_state` takes a new top-level parameter, `action`, which answers that one action's value schema, current value and who may act, without the area's lines and tiers; an unknown name is refused with the index's own pointer.
+A later audit found that saving one standing direction read whole areas of about 100,000 characters, and the captain chose to add the one-action read here: a refused `area` or `read` now ends with how to read one action, in the reader's own flag.
 The index itself ends with how to read on, in the reader's own flags (`area <area>`, `action <name>`, `area reads`).
 
-The description grows by about 20 tokens and the new parameter by about 10 (`tests/firstmate-fixed-context.test.ts`).
+The description grows by about 30 tokens and the new parameter by about 10 (`tests/firstmate-fixed-context.test.ts`).
 
 The marked list from `node scripts/served-sentences.ts --base main`:
 
