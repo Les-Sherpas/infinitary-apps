@@ -299,6 +299,8 @@ describe("release.yml stops the cut at its first failed job", () => {
             "upload",
           ].map((id) => [id, pass]),
         ),
+        // Only a stable reads Play's production track, so an alpha skips the Play job.
+        play: { result: "skipped" },
         build: {
           ...pass,
           outputs: {

@@ -952,18 +952,70 @@ jobs:
       # queue, as its Mac jobs do.
       queue: ${{ needs.resolve.outputs.dry_run == 'false' && 'release' || '' }}
 
+  # The Android builds Play has published on its production track, which a
+  # stable waits for whatever moved them there, the Android release's move or
+  # Play Console (docs/alpha.md, "The phone goes first"). Play's service account
+  # lives only in the main-only android-release environment, so this job alone
+  # holds it and the phone job holds none: it runs the workflow's own commit,
+  # lists the track's releases without opening an edit, so nothing on Play
+  # changes, and hands the phone job what Play listed. An alpha reads no Play
+  # track here.
+  play:
+    environment: android-release
+    name: ${{ format('{0} · Read the Android builds on Play''s production track', needs.resolve.outputs.trigger) }}
+    needs: resolve
+    if: ${{ needs.resolve.outputs.skip != 'true' && needs.resolve.outputs.channel == 'stable' && github.ref == 'refs/heads/main' }}
+    # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
+    runs-on: ubuntu-24.04
+    # The read waits out Play not answering for up to 30 minutes
+    # (scripts/phone-order.ts, readPlayReleases); the limit leaves room for it.
+    timeout-minutes: 40
+    # The job that holds Play's service account reads and writes nothing on the repository.
+    permissions:
+      contents: read
+    outputs:
+      releases: ${{ steps.read.outputs.releases }}
+    steps:
+      - id: checkout
+        name: Check out this workflow's commit
+        continue-on-error: true
+        env: &play-checkout
+          TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.sha }}
+        run: *narrow-checkout
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out this workflow's commit again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env: *play-checkout
+        run: *narrow-checkout
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - id: read
+        name: List the releases on Play's production track
+        env:
+          DRY_RUN: ${{ needs.resolve.outputs.dry_run }}
+          ANDROID_PUBLISHER_CREDENTIALS: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/phone-order.ts play
+
   # The phone goes first (INF-1649; docs/alpha.md, "The phone goes first"): an
   # alpha waits for a phone build on TestFlight that keeps changing things on
   # it, and a stable for such a build live in the App Store once any version
   # of Infinitary is live there. The Android app goes first the same way, on
-  # Play's internal track and in production (docs/android.md, "Releases on
-  # Google Play"). It runs from the workflow's own commit and reads each
-  # contract from git; a rehearsal says what it would wait for.
+  # Play's internal track and, for a stable, every build Play published in
+  # production, which the Play job read (docs/android.md, "Releases on Google
+  # Play"). It runs from the workflow's own commit and reads each contract
+  # from git; a rehearsal says what it would wait for.
   phone:
     environment: desktop-release
     name: ${{ format('{0} · Check compatible phone release', needs.resolve.outputs.trigger) }}
-    needs: resolve
-    if: ${{ needs.resolve.outputs.skip != 'true' }}
+    needs: [resolve, play]
+    # An alpha skips the Play job; a stable's phone check runs only on its reading.
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && (needs.play.result == 'success' || needs.play.result == 'skipped') }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
     # Each GitHub read waits out GitHub not answering for up to 30 minutes
@@ -1003,6 +1055,7 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.COMPANY_APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.COMPANY_APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_API_KEY: ${{ secrets.COMPANY_APP_STORE_CONNECT_API_KEY }}
+          PLAY_PRODUCTION: ${{ needs.play.outputs.releases }}
         run: node scripts/phone-order.ts
 
   release:

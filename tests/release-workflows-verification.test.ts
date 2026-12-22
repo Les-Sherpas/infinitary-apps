@@ -178,6 +178,7 @@ describe("the signed channel workflow", () => {
       "linux",
       "share-page",
       "windows",
+      "play",
       "phone",
       "release",
       "zip",
