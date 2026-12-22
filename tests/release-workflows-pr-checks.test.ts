@@ -250,6 +250,15 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // waiting for the rest of code-checks.
     const journeyStatus = gate.find((step) => step.name === "Journeys the change requests");
     expect(ci.jobs["journeys-list"]?.steps).toContain(journeyStatus);
+    // INF-16338: each reading part hides origin/main, as the swept batch's checkout holds none.
+    const hides = gate.filter((step) => step.name === "Hide main's ref from the tests");
+    expect(hides.map((step) => step.run)).toEqual(
+      Array(3).fill("git update-ref -d refs/remotes/origin/main"),
+    );
+    for (const [i, reader] of [reach, later, wideLater].entries()) {
+      expect(hides[i]?.if).toBe(reader?.if);
+      expect(gate.indexOf(hides[i] ?? {})).toBe(gate.indexOf(reader ?? {}) - 1);
+    }
     const testTools = gate.filter((step) => step.uses === "./.github/actions/linux-test-tools");
     expect(testTools).toHaveLength(3);
     for (const [tools, reader] of [
@@ -307,6 +316,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       later,
       wideLater,
       ...testTools,
+      ...hides,
       ...chromium,
       browser,
       adherence,
@@ -473,6 +483,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
               // Each part that starts at once counts the parts, and a change
               // of one part runs nothing more there.
               ...AT_ONCE.map((part) => partCount?.run?.replace('"$PART"', String(part))),
+              // Only reached-tests runs here; the parts' hides wait on the part count.
+              hides[0]?.run,
               reach?.run,
               criticalPath?.run,
               skips?.run,
@@ -539,7 +551,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       trigger
         ? AT_ONCE.map((part) =>
             part <= 3
-              ? [...fetched, install, counting(part), later?.run?.replace('"$PART"', String(part))]
+              ? [
+                  ...fetched,
+                  install,
+                  counting(part),
+                  hides[1]?.run,
+                  later?.run?.replace('"$PART"', String(part)),
+                ]
               : [...fetched, install, counting(part)],
           )
         : [],
@@ -556,7 +574,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       trigger
         ? [most - 1, most].map((part) => [
             `${trigger} · Tests a change reaches (Linux; part ${part}/${most})`,
-            [...fetched, install, wideLater?.run?.replace('"$PART"', `${part}/${most}`)],
+            [
+              ...fetched,
+              install,
+              hides[2]?.run,
+              wideLater?.run?.replace('"$PART"', `${part}/${most}`),
+            ],
           ])
         : [],
     );
