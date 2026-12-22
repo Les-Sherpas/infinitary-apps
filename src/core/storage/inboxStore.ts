@@ -581,6 +581,24 @@ export class InboxStore {
     );
   }
 
+  /** A repeatable inspection uses one delivery stamp per cause across restarts, not one row per beat. */
+  noteInspection(ref: string, at: number): void {
+    prepared(
+      this.db,
+      // i18n-exempt: SQL, never displayed
+      "INSERT INTO inbox_once (ref, once_key, at) VALUES (?, 'heartbeat-inspection', ?) ON CONFLICT(ref, once_key) DO UPDATE SET at = max(at, excluded.at)",
+    ).run(ref, at);
+  }
+
+  inspectionAt(ref: string): number | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL reads an inspection timestamp, never displayed
+      "SELECT at FROM inbox_once WHERE ref = ? AND once_key = 'heartbeat-inspection'",
+    ).get(ref) as { at: number } | undefined;
+    return row?.at;
+  }
+
   /**
    * The names recorded about `ref` that start with `prefix`: the facts a
    * wake already went out once for, for an emitter that must say later
