@@ -1037,6 +1037,7 @@ export class TaskEventStore {
   firstRunNote(taskId: string): TaskEvent | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT * FROM task_events ${indexedBy(this.db, "task_events_run_order")}
        WHERE task_id = ? AND ${RUN_EVENT} ORDER BY at, id LIMIT 1`,
     ).get(taskId) as Row | undefined;
