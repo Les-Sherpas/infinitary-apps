@@ -109,6 +109,15 @@ export class SchedulerSwitches {
     return true;
   }
 
+  /**
+   * Whether a task on the computer gets the load command. A computer older than
+   * the switch never hears it and keeps its line, so it gets the command only
+   * while its switch is on; one that hears it gets the command for cancel either way.
+   */
+  grantsLoad(computerId: string, hearsSwitch: boolean): boolean {
+    return hearsSwitch || this.isOn(computerId);
+  }
+
   canTurn(): boolean {
     return !this.unreadable;
   }

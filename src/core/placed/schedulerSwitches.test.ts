@@ -60,6 +60,16 @@ describe("the System resource scheduler switches", () => {
     expect([again.isOn(null), again.isOn("mini")]).toEqual([true, false]);
   });
 
+  it("grants the load command on an older computer only while its switch is on", () => {
+    const switches = open(scratchDir("scheduler-grant-"));
+    // An older computer never hears the switch, so its line stays on there: off, its tasks get no load command.
+    expect(switches.grantsLoad("old", false)).toBe(false);
+    switches.set("old", true);
+    expect(switches.grantsLoad("old", false)).toBe(true);
+    // One that hears the switch keeps the command for cancel, on or off.
+    expect(switches.grantsLoad("new", true)).toBe(true);
+  });
+
   it("keeps every line on and turns nothing while its file cannot be read, leaving the file as it is", () => {
     const folder = scratchDir("scheduler-unreadable-");
     open(folder);

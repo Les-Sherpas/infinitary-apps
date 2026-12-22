@@ -872,8 +872,10 @@ export async function startHomeDevices(options: {
     scheduler: {
       isOn: (computerId) => switches.isOn(computerId),
       grantsLoad: (computerId) =>
-        switches.isOn(computerId) ||
-        listsChange(workDevices.version(computerId)?.changes, LOAD_SCHEDULER),
+        switches.grantsLoad(
+          computerId,
+          listsChange(workDevices.version(computerId)?.changes, LOAD_SCHEDULER),
+        ),
       set: (computerId, on, startWaiting) => {
         if (
           computerId !== null &&
