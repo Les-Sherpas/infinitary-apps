@@ -1374,7 +1374,7 @@ export async function createServices(
     policy,
     tasks,
     card: (cardId) => cardStore.get(cardId),
-    chosenAction: (cardId) => cardStore.chosenAction(cardId),
+    ending: (cardId) => cardStore.ending(cardId),
     homeKey: () => devices.identity().key,
     computerNames: () => [
       homeName(),
