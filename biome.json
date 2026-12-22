@@ -700,6 +700,7 @@
         "!src/core/plugins/installSources.installer.test.ts",
         "!src/core/sql/forkChildProcess.integration.test.ts",
         "!src/core/storage/storageThreads.integration.test.ts",
+        "!src/core/threadsEndIdle.integration.test.ts",
         "!src/core/sql/sqlService.test.ts",
         "!src/core/recordReads/recordReader.integration.test.ts",
         "!src/core/files/fileReachLocks.integration.test.ts",
