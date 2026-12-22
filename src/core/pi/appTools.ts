@@ -406,7 +406,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             );
           if (!APP_READ_NAMES.includes(params.read as AppReadName))
             return {
-              text: `${seatWords(await runAppRead(delegate.dispatch, params.read))} ${oneActionPointer()}`,
+              text: `${seatWords(await runAppRead(delegate.dispatch, params.read, undefined))} ${oneActionPointer()}`,
             };
           return {
             text: await runAppRead(delegate.dispatch, params.read, params.args, delegate),
