@@ -1,5 +1,4 @@
-import { rmSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename } from "node:path";
 import type { TestProject } from "vitest/node";
 import {
   type HeavyRunPlace,
@@ -12,7 +11,7 @@ import {
 } from "../../scripts/heavy-run-place";
 import { AXI_PROCESS_RUN_DIR } from "./axiProcessRunBundle";
 import { closeChromiumTemp, openChromiumTemp } from "./browserChromiumTemp";
-import { standInDnsSd } from "./dnsSdStandIn";
+import { closeRun } from "./closedRun";
 import { holdRunnerGitSettings } from "./runnerGitSettings";
 import { leaveRunnerSession } from "./runnerSession";
 import { closeRunTempRoot, leakReport, openRunTempRoot } from "./runTempRoot";
@@ -79,27 +78,16 @@ export default async function setup(project: TestProject): Promise<() => Promise
   process.env[OWNED] = "1";
   const run = await openRunTempRoot("unit");
   openChromiumTemp(run.root);
-  // Every home and helper a test starts reads its administrator's policy
-  // from a folder no source is in, never this computer's own profiles,
-  // policy folder or registry; a test names its own folder to read one
-  // (docs/managed-policy.md, "In a journey").
-  const previousPolicyDir = process.env.INFINITARY_MANAGED_POLICY_DIR;
-  process.env.INFINITARY_MANAGED_POLICY_DIR ??= join(run.root, "no-managed-policy");
-  // Every core a test boots looks for Macs nearby and, while a link is open,
-  // announces itself with dns-sd: a stand-in that finds nothing, never macOS's
-  // own /usr/bin/dns-sd on the captain's network; a test names its own stand-in
-  // to hear Macs (docs/devices.md, "Macs nearby").
-  const previousDnsSd = process.env.INFINITARY_DNS_SD;
-  const dnsSd = previousDnsSd === undefined ? standInDnsSd([]) : undefined;
-  if (dnsSd) process.env.INFINITARY_DNS_SD = dnsSd;
+  // Every home, helper and child a test starts is closed to the network and to this computer's
+  // own settings by one owner (tests/helpers/closedRun.ts).
+  const reopen = closeRun({ dir: run.root });
   // The command process's one build for the run (tests/helpers/axiProcessRunBundle.ts).
   const previousAxiProcessDir = process.env[AXI_PROCESS_RUN_DIR];
   const axiProcessDir = join(run.root, "axi-process");
   process.env[AXI_PROCESS_RUN_DIR] = axiProcessDir;
   return async () => {
     delete process.env[OWNED];
-    if (previousPolicyDir === undefined) delete process.env.INFINITARY_MANAGED_POLICY_DIR;
-    if (previousDnsSd === undefined) delete process.env.INFINITARY_DNS_SD;
+    reopen();
     if (previousAxiProcessDir === undefined) delete process.env[AXI_PROCESS_RUN_DIR];
     else process.env[AXI_PROCESS_RUN_DIR] = previousAxiProcessDir;
     try {
@@ -111,9 +99,7 @@ export default async function setup(project: TestProject): Promise<() => Promise
       // What a Chromium process left in its own folder goes with its browser;
       // a program still holding a file there is still found below.
       closeChromiumTemp(run.root);
-      // The stand-in and the built command process belong to the run, not a
-      // test, so neither is a leftover.
-      if (dnsSd) rmSync(dirname(dnsSd), { recursive: true, force: true });
+      // The built command process belongs to the run, not a test.
       rmSync(axiProcessDir, { recursive: true, force: true });
       const leaked = await closeRunTempRoot(run, 0, BROWSER_ENTRIES);
       const report = leakReport("unit", leaked);

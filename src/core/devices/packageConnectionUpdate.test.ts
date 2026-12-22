@@ -13,7 +13,6 @@ import {
 } from "@shared/workUpdate";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWorld";
-import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   type Account,
@@ -28,8 +27,6 @@ import * as platform from "../platform";
 import { PACKAGE_TYPE_FILE } from "../update/linuxInstall";
 import * as dial from "./dial";
 import { RemoteLoginRefusedError } from "./remoteLogin";
-
-keepCrewGroupsOff();
 
 /**
  * A joined Linux computer that runs Infinitary from its Ubuntu package, with
