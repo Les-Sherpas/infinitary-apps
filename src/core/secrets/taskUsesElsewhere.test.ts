@@ -490,13 +490,15 @@ describe("Allow for this task on a computer that runs work", () => {
       const h = home();
       await h.settings.put(secret("deploy-key", "Deploy key"));
       const f = await folder();
-      // A native program the task's own folder holds, so its own content is what changes;
-      // `false` exits 1, so the covered run ends failed, which shows it started.
+      // A native program the task's own folder holds, so its own content is what changes:
+      // `true`, then a copy of this Node, since macOS kills a copy of almost every other system
+      // program; `true` ignores the code and Node exits 3, so the exit code shows which one ran.
       const program = join(f.cwd, "tool");
       await copyFile(realpathSync("/usr/bin/true"), program);
       await chmod(program, 0o755);
       const there = workComputer(h, BUILD_MAC);
-      const asked = await there.inject(f.use("first", [program]));
+      const code = ["-e", "process.exit(3)"];
+      const asked = await there.inject(f.use("first", [program, ...code]));
       await h.click(SECRETS_WORDS.task);
       await h.settled(asked.request);
       expect(
@@ -504,11 +506,12 @@ describe("Allow for this task on a computer that runs work", () => {
       ).toMatchObject({ decision: "allow" });
       // A new file, not one rewritten in place, which macOS would kill for its cached signature.
       await rm(program);
-      await copyFile(realpathSync("/usr/bin/false"), program);
+      await copyFile(process.execPath, program);
       await chmod(program, 0o755);
       const cards = h.cards.length;
-      const other = await there.inject(f.use("other-content", [program]));
-      await vi.waitFor(async () => expect(await h.state(other.request)).toBe("failed"), BUDGET);
+      const other = await there.inject(f.use("other-content", [program, ...code]));
+      await h.settled(other.request);
+      expect((await there.status(other.request))?.exitCode).toBe(3);
       expect(h.cards).toHaveLength(cards);
       expect(h.confirms()).toBe(1);
     },
