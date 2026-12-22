@@ -588,7 +588,7 @@ INF-12070 fix 2 adds approved changes that a newer batch formed without: a kept 
 INF-12323 widens that row to approved work out of the line and the changes in line behind it: a kept merge stopped on its checks wakes no one on its own, so INF-11625's approval and five changes built on it sat out of two batches while no row listed them.
 INF-8221 part 1 adds the tasks assigned to the first mate, such as the after-merge steps a merge left to it, which no wake reports again once their filing or hand-off was named (the captain's "Keep it listed for the first mate, and on Heartbeat's list").
 The next-move check wakes no one about a part the captain stopped and asks the captain only once it is its parent's last open part ("The last part the captain stopped" above), and the first mate's context counts unstarted work per project without listing it, so a part parked half way through begun work stood with nobody reading it again.
-`standingWork(host, now)` (`src/core/orchestrator/standingWork.ts`) only reads; the heartbeat serves it (`docs/automation.md`, "The heartbeat").
+`standingWork(host, now)` (`src/core/orchestrator/standingWork.ts`) only reads; Heartbeat groups its underlying uncapped inventory with open requests into due handoffs (`docs/automation.md`, "The heartbeat").
 
 It has seven kinds of row, one per task: a task assigned to the first mate, then, in this order for a started task, the other six:
 
@@ -629,7 +629,7 @@ It has seven kinds of row, one per task: a task assigned to the first mate, then
   A request to the first mate, finished work with no card and a captain reply waiting on its crewmate leave it a row: each is a move nobody made.
   Its fields are its key and title, with when it went idle as its since.
 
-Rows marked new go first and the rest oldest first, at most 12 (`STANDING_ROW_CAP`), then the count of the rest, so a row the cap would cut still reaches the reader at each milestone.
+In the standing list, unlike the grouped Heartbeat audit, rows marked new go first and the rest oldest first, at most 12 (`STANDING_ROW_CAP`), then the count of the rest, so a row the cap would cut still reaches the reader at each milestone.
 Everything else that waits is counted, never listed: open work on request that is no row, by how long since it was filed (under 3 days, 3 to 14, over 14), and saved plans not built (open work on request whose basis is a closed task that delivers an answer), with the oldest one's filing time.
 A saved plan is not also counted as filed for later.
 

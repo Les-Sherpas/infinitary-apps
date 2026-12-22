@@ -440,6 +440,9 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   The content dedupe above cannot carry this: it sees only a lane's newest row and one ack for five minutes, and these wakes carry per-emission measurements.
   No record that already existed could either - the task timeline is the captain's history, and the whose-turn ledger names no fact and records no outage wake.
   A task's close purges its names with its rows.
+  Heartbeat updates one `heartbeat-inspection` timestamp per cause in the same table.
+  An `ask:` or `start-after:` cause is not a task ID, so a task closing does not purge that stamp.
+  It records inspection, not resolution.
   Reversible: dropping the table undoes migration 49.
   A host steer on a task lane can name one too (the check watch's, and a browser return's, by its run, browser and count of returns): `enqueueSteerOnce` records it with the row, about the task, and the emitter reads `woken` before it steers.
 - **A captain's Start is a wake (`captain-start`).**
