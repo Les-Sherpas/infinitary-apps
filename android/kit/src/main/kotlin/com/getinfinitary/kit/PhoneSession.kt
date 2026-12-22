@@ -164,7 +164,8 @@ class PhoneSession(
      */
     val notice: StateFlow<PhoneNotice?> = attention.notice
     /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
-    val call = PhoneCall(scope, PhoneSessionCallLink(::ask) { homeTakesCallOutput }, now)
+    internal val callLink = PhoneSessionCallLink(::ask) { homeTakesCallOutput }
+    val call = PhoneCall(scope, callLink, now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
         call::turned)
     /**

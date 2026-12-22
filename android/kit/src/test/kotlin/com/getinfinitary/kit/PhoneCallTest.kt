@@ -4,11 +4,13 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -120,13 +122,28 @@ class PhoneCallTest {
     // answers no such request, is never asked it.
     @Test fun tellsWhereTheVoicePlaysOnlyToAHomeThatKeepsIt() = runTest {
         for (takes in listOf(true, false)) {
-            val asked = mutableListOf<String>()
-            val link = PhoneSessionCallLink({ request, args, _ ->
-                asked += "${request.raw} ${args.joinToString(" ") { (it as JsonPrimitive).content }}"
-                PhoneJson.obj("ok" to JsonPrimitive(true))
-            }) { takes }
-            link.tellOutput("call-1", PhoneCallOutput.Earpiece)
-            assertEquals("A home that keeps it: $takes", if (takes) listOf("inf:call:output call-1 earpiece") else emptyList(), asked)
+            val computer = StandInComputer(mapOf(PhoneRequest.`callOutput`.raw to StandInComputer.json(mapOf("ok" to true))))
+            val session = PhoneSession(
+                mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
+                dialer = { computer },
+                scope = backgroundScope, appVersion = "1.0.0",
+                now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
+                decoding = StandardTestDispatcher(testScheduler),
+            )
+            session.start(); runCurrent()
+            while (computer.sent.isEmpty()) { advanceTimeBy(1_000); runCurrent() }
+            val lists = listOf(PhoneContract.callsOffered) + if (takes) listOf(PhoneContract.callOutput) else emptyList()
+            computer.welcome(seq = 0, catchUp = "reload", changes = lists); runCurrent()
+            repeat(3) { computer.answer(); runCurrent() }
+            assertTrue("Out of reach, a home that keeps it: $takes", session.reach.value == PhoneReach.InReach)
+            val told = backgroundScope.launch { session.callLink.tellOutput("call-1", PhoneCallOutput.Earpiece) }
+            runCurrent(); computer.answer(); runCurrent()
+            val asked = computer.invokes.filter { it["channel"].text == PhoneRequest.`callOutput`.raw }
+                .map { invoke -> (invoke["args"] as JsonArray).joinToString(" ") { (it as JsonPrimitive).content } }
+            assertEquals("A home that keeps it: $takes", if (takes) listOf("call-1 earpiece") else emptyList(), asked)
+            assertTrue("Still waiting, a home that keeps it: $takes", told.isCompleted)
+            computer.inbox.close(); runCurrent()
+            session.stop(); runCurrent()
         }
     }
 
