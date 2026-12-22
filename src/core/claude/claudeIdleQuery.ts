@@ -3,7 +3,6 @@ import type {
   Options,
   Query,
   SDKUserMessage,
-  SpawnedProcess,
   SpawnOptions,
 } from "@anthropic-ai/claude-agent-sdk";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
@@ -55,10 +54,27 @@ export type IdleClaudeQueryOptions<Q extends Pick<Query, "close">> = {
    * client's stderr is not read.
    */
   output?: (text: string) => void;
+  /**
+   * Ends the session early when it aborts, failing it with
+   * `IdleClaudeQueryStopped`. Given, the session settles only once the
+   * client process has exited (`CLIENT_EXIT_WAIT_MS`), on every path: the
+   * model list read holds its account's store until then
+   * (`claudeStoreLease.ts`).
+   */
+  stop?: AbortSignal;
 };
 
 /** The time limit ended the session before `ask` settled. */
 export class IdleClaudeQueryTimeout extends Error {}
+
+/** `stop` ended the session before `ask` settled. */
+export class IdleClaudeQueryStopped extends Error {}
+
+/**
+ * How long a closed client may take to exit before it is killed, and again
+ * after the kill before the session settles regardless.
+ */
+export const CLIENT_EXIT_WAIT_MS = 5_000;
 
 /** No Claude client is installed here; its message is `CLAUDE_CLIENT_MISSING_TEXT`. */
 export class ClaudeClientMissing extends Error {
@@ -86,6 +102,7 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
       .query as unknown as IdleClaudeQueryFactory<Q>);
   const input = idleInput();
   const output = options.output ? stderrReader(options.output) : undefined;
+  const exits = options.stop ? exitWatch() : undefined;
   const query = factory({
     prompt: input,
     options: {
@@ -104,15 +121,18 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
       strictMcpConfig: true,
       ...(executable ? { pathToClaudeCodeExecutable: executable } : {}),
       ...(options.output ? { extraArgs: { "debug-to-stderr": null } } : {}),
-      ...(options.utilityQos || output
+      ...(options.utilityQos || output || exits
         ? {
-            spawnClaudeCodeProcess: (spawned) =>
-              spawnClient(spawned, options.utilityQos === true, output),
+            spawnClaudeCodeProcess: (spawned) => {
+              const child = spawnClient(spawned, options.utilityQos === true, output);
+              return exits ? exits.follow(child) : child;
+            },
           }
         : {}),
     },
   });
   let timer: NodeJS.Timeout | undefined;
+  let onStop: (() => void) | undefined;
   try {
     return await Promise.race([
       ask(query),
@@ -122,11 +142,22 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
           options.timeoutMs,
         );
       }),
+      ...(options.stop
+        ? [
+            new Promise<never>((_resolve, reject) => {
+              onStop = () => reject(new IdleClaudeQueryStopped());
+              if (options.stop?.aborted) onStop();
+              else options.stop?.addEventListener("abort", onStop, { once: true });
+            }),
+          ]
+        : []),
     ]);
   } finally {
     if (timer) clearTimeout(timer);
+    if (onStop) options.stop?.removeEventListener("abort", onStop);
     input.end();
     query.close();
+    await exits?.exited();
     // The client's last lines can still be in the pipe when the answer
     // settles; the caller reads them right after, so wait for the end.
     await output?.ended();
@@ -139,6 +170,41 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
  * after the client itself exits.
  */
 export const CLIENT_STDERR_DRAIN_MS = 2_000;
+
+/**
+ * The clients a session spawned, and when each has exited: one still running
+ * after `CLIENT_EXIT_WAIT_MS` is killed, and the wait ends after one more.
+ */
+function exitWatch() {
+  const children: ChildProcess[] = [];
+  const exitOf = (child: ChildProcess, ms: number) =>
+    new Promise<boolean>((resolve) => {
+      if (child.exitCode !== null || child.signalCode !== null) return resolve(true);
+      const timer = setTimeout(() => resolve(false), ms);
+      const done = () => {
+        clearTimeout(timer);
+        resolve(true);
+      };
+      child.once("exit", done);
+      // A client that never started has nothing to wait for.
+      child.once("error", done);
+    });
+  return {
+    follow(child: ChildProcess): ChildProcess {
+      children.push(child);
+      return child;
+    },
+    exited: async () => {
+      await Promise.all(
+        children.map(async (child) => {
+          if (await exitOf(child, CLIENT_EXIT_WAIT_MS)) return;
+          child.kill("SIGKILL");
+          await exitOf(child, CLIENT_EXIT_WAIT_MS);
+        }),
+      );
+    },
+  };
+}
 
 /** Forwards a spawned client's stderr to `write`, and says when it ended. */
 function stderrReader(write: (text: string) => void) {
@@ -198,7 +264,7 @@ function spawnClient(
   options: SpawnOptions,
   utilityQos: boolean,
   output?: ReturnType<typeof stderrReader>,
-): SpawnedProcess {
+): ChildProcess {
   const command = utilityQos
     ? atUtilityQos(options.command, options.args)
     : { file: options.command, args: [...options.args] };

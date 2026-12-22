@@ -98,9 +98,10 @@ export type AccountStore = {
    * The catalog pass: a model a connected account's provider published
    * while the app stays open reaches its lists, with no restart. It asks
    * pi.dev again for every Pi account, then reads again each account's own
-   * list that narrows Pi's catalog (Codex, Grok). With `clientLists`, as on
-   * this Mac, it reads each Claude account's client list too; a computer
-   * that runs work keeps those on its own schedule. Resolves once all have
+   * list that narrows Pi's catalog (Codex, Grok). With `clientLists`, as both
+   * this Mac's pass and a computer that runs work's pass ask, it reads each
+   * Claude account's client list too, beside any work on that account.
+   * Resolves once all have
    * settled; never rejects.
    */
   refreshCatalogs: (options?: { clientLists?: boolean }) => Promise<void>;
