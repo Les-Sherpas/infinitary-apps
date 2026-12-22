@@ -16,8 +16,7 @@ import { answering } from "../providerRequest";
  */
 export const PLAN_CRITIQUE_MARKER = "plan it for critique:";
 export const PLAN_CRITIQUE_CARD_ID = "plan-meter-first-paint";
-export const PLAN_CRITIQUE_CARD_TITLE =
-  "Plan: read the meter on its first paint";
+export const PLAN_CRITIQUE_CARD_TITLE = "Plan: read the meter on its first paint";
 export const PLAN_CRITIQUE_APPROVE = "Build this plan";
 export const PLAN_CRITIQUE_REPORT =
   "The plan card is up: two parts, the read on first paint and its page in the docs.";
@@ -60,18 +59,15 @@ export const PLAN_CRITIQUE_VERDICT: PlanCritiqueVerdict = {
       where: "part first-read",
       sentence:
         "Reading on the first paint adds a second path beside the poll, so the two can disagree.",
-      instead:
-        "Start the poll at once instead of after the window shows, and keep one path.",
+      instead: "Start the poll at once instead of after the window shows, and keep one path.",
       way: "change-plan",
-      evidence:
-        "The plan's own check says the timer starts after the window shows.",
+      evidence: "The plan's own check says the timer starts after the window shows.",
     },
     {
       id: "F2",
       seriousness: "worth-raising",
       where: "part meter-page",
-      sentence:
-        "A docs page for when the meter reads is more than this fix needs.",
+      sentence: "A docs page for when the meter reads is more than this fix needs.",
       instead: "Ask whether the page is wanted at all.",
       way: "ask-captain",
       evidence: "The ask names only the dash on first paint.",
@@ -104,8 +100,7 @@ export const PLAN_CRITIQUE_HOLD_WORDS = "Take your time with the poll part";
 export const PLAN_CRITIQUE_BLOCK_WORDS = "Only read the meter's code";
 export const PLAN_CRITIQUE_BLOCKED_REASON = "the plan names no file to read";
 /** The captain's reply under the plan card while its critique runs, and the planner's answer. */
-export const PLAN_CRITIQUE_REPLY =
-  "Does the docs part need the first one done?";
+export const PLAN_CRITIQUE_REPLY = "Does the docs part need the first one done?";
 export const PLAN_CRITIQUE_REPLY_ANSWER =
   "Yes: the page says when the meter reads, which part one changes.";
 
@@ -113,11 +108,9 @@ export const planCritique: Scenario = () => {
   return ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
     if (isFirstmate) {
-      if (hasToolResults || !latestUserTail.includes(PLAN_CRITIQUE_MARKER))
-        return undefined;
+      if (hasToolResults || !latestUserTail.includes(PLAN_CRITIQUE_MARKER)) return undefined;
       const title =
-        latestUserTail.match(/plan it for critique: ([^"\\]+)/)?.[1]?.trim() ??
-        "Mock plan";
+        latestUserTail.match(/plan it for critique: ([^"\\]+)/)?.[1]?.trim() ?? "Mock plan";
       return {
         calls: [
           {
@@ -136,8 +129,7 @@ export const planCritique: Scenario = () => {
     // The critic's brief also quotes the captain's words, marker included, so it is read first.
     if (latestUserTail.includes(PLAN_CRITIQUE_BRIEF_OPENING)) {
       if (hasToolResults) return { text: "done" };
-      if (latestUserTail.includes(PLAN_CRITIQUE_HOLD_WORDS))
-        return { held: true };
+      if (latestUserTail.includes(PLAN_CRITIQUE_HOLD_WORDS)) return { held: true };
       if (latestUserTail.includes(PLAN_CRITIQUE_BLOCK_WORDS))
         return {
           calls: [
