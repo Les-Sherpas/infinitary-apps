@@ -2935,6 +2935,7 @@
   {"said":{"m":"panelChangeAutomationPauseAll"},"words":"Pause every automation"},
   {"said":{"m":"panelChangeAutomationState"},"words":"Pause or resume an automation"},
   {"said":{"m":"panelChangeCardSize"},"words":"Card size"},
+  {"said":{"m":"panelChangeCardView"},"words":"Show waiting cards as a stack or a list"},
   {"said":{"m":"panelChangeCopyStop"},"words":"Stop keeping a copy on another computer"},
   {"said":{"m":"panelChangeCostLimit"},"words":"When a task asks before it spends more"},
   {"said":{"m":"panelChangeCrewGrouping"},"words":"How the crew animation groups the crew"},

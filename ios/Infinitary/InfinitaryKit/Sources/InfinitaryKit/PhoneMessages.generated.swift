@@ -3254,6 +3254,7 @@ public enum PhoneMessages {
     public static func `panelChangeAutomationPauseAll`() -> String { PhoneWords.format("panelChangeAutomationPauseAll", []) }
     public static func `panelChangeAutomationState`() -> String { PhoneWords.format("panelChangeAutomationState", []) }
     public static func `panelChangeCardSize`() -> String { PhoneWords.format("panelChangeCardSize", []) }
+    public static func `panelChangeCardView`() -> String { PhoneWords.format("panelChangeCardView", []) }
     public static func `panelChangeCopyStop`() -> String { PhoneWords.format("panelChangeCopyStop", []) }
     public static func `panelChangeCostLimit`() -> String { PhoneWords.format("panelChangeCostLimit", []) }
     public static func `panelChangeCrewGrouping`() -> String { PhoneWords.format("panelChangeCrewGrouping", []) }
@@ -11800,6 +11801,7 @@ extension PhoneWords {
         "panelChangeAutomationPauseAll": [],
         "panelChangeAutomationState": [],
         "panelChangeCardSize": [],
+        "panelChangeCardView": [],
         "panelChangeCopyStop": [],
         "panelChangeCostLimit": [],
         "panelChangeCrewGrouping": [],

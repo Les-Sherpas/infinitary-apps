@@ -3887,6 +3887,7 @@
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
     <string name="panelChangeCardSize">Размер карточек</string>
+    <string name="panelChangeCardView">Показывать ждущие карточки стопкой или списком</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
     <string name="panelChangeCostLimit">Когда задача спрашивает, прежде чем потратить больше</string>
     <string name="panelChangeCrewGrouping">Как анимация группирует экипаж</string>

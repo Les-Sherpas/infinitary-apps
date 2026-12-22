@@ -3506,6 +3506,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
+    <string name="panelChangeCardView">Hiển thị các thẻ đang chờ dạng xếp chồng hoặc danh sách</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
     <string name="panelChangeCostLimit">Khi nào tác vụ hỏi trước khi chi thêm</string>
     <string name="panelChangeCrewGrouping">Cách hình động nhóm thủy thủ đoàn</string>

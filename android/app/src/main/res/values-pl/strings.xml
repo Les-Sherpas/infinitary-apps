@@ -3887,6 +3887,7 @@
     <string name="panelChangeAutomationPauseAll">Zapauzowanie wszystkich automatyzacji</string>
     <string name="panelChangeAutomationState">Zapauzowanie lub wznowienie automatyzacji</string>
     <string name="panelChangeCardSize">Rozmiar karty</string>
+    <string name="panelChangeCardView">Pokazuj oczekujące karty jako stos lub listę</string>
     <string name="panelChangeCopyStop">Zakończenie przechowywania kopii na innym komputerze</string>
     <string name="panelChangeCostLimit">Kiedy zadanie pyta, zanim wyda więcej</string>
     <string name="panelChangeCrewGrouping">Jak animacja załogi grupuje załogę</string>

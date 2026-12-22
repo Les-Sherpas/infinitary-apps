@@ -1,7 +1,6 @@
 import type { Card } from "@shared/cards";
 import { type Appearance, DEFAULT_APPEARANCE } from "@shared/preferences";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { appearanceSlice } from "./appearance";
 import {
   type ConversationEntry,
   centerView,
@@ -73,6 +72,7 @@ afterEach(resetShell);
 
 // The approved first mate switch: a changed look lands where pressing the switch would.
 it("follows a changed card view like the switch, without writing it back", async () => {
+  const { appearanceSlice } = await import("./appearance");
   const next = seededRandom(16229);
   const write = vi.fn(async (look: Appearance) => look);
   vi.stubGlobal("document", {
@@ -107,10 +107,25 @@ it("follows a changed card view like the switch, without writing it back", async
         viewBand: pickFrom(next, [1, 2, 3] as const),
       });
       const start = useShellStore.getState();
+      const count = records.length + cards.filter((item) => !item.minimized).length;
+      const hasList = count >= LIST_LEAST;
+      const single = start.viewBand === 1;
+      const revealList = to === "list" && hasList;
+      const shown = single && revealList ? "list" : "stack";
+      const close = single || (start.viewBand === 2 && revealList);
       start.applyAppearance({ ...DEFAULT_APPEARANCE, cardView: to });
       const pushed = result();
       await settle();
       expect(write).not.toHaveBeenCalled();
+      expect(pushed).toEqual({
+        shown,
+        cardView: to,
+        listOpen: !hasList,
+        conversation: close ? null : conversation,
+        cardIndex: start.cardIndex,
+        viewMove: single ? { seq: initialMove.seq + 1, motion: "slide", to: shown } : initialMove,
+      });
+      if (!single) continue;
       useShellStore.setState(start, true);
       start.setCardView(to);
       const pressed = result();

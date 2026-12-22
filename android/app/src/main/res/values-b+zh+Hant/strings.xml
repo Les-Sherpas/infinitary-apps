@@ -3506,6 +3506,7 @@
     <string name="panelChangeAutomationPauseAll">暫停所有自動化</string>
     <string name="panelChangeAutomationState">暫停或恢復自動化</string>
     <string name="panelChangeCardSize">卡片大小</string>
+    <string name="panelChangeCardView">以卡片堆或清單顯示等待中的卡片</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
     <string name="panelChangeCostLimit">任務何時在多花之前詢問</string>
     <string name="panelChangeCrewGrouping">船員動畫如何分組船員</string>

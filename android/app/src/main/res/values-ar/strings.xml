@@ -4141,6 +4141,7 @@
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
+    <string name="panelChangeCardView">عرض البطاقات المنتظرة في كومة أو قائمة</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>
     <string name="panelChangeCrewGrouping">كيف تجمّع رسوم الطاقم المتحركة الطاقم</string>

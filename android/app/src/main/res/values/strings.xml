@@ -3633,6 +3633,7 @@
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
     <string name="panelChangeCardSize">Card size</string>
+    <string name="panelChangeCardView">Show waiting cards as a stack or a list</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
     <string name="panelChangeCostLimit">When a task asks before it spends more</string>
     <string name="panelChangeCrewGrouping">How the crew animation groups the crew</string>

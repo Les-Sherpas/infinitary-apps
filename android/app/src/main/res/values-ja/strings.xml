@@ -3506,6 +3506,7 @@
     <string name="panelChangeAutomationPauseAll">すべての自動化を一時停止</string>
     <string name="panelChangeAutomationState">自動化の一時停止と再開</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
+    <string name="panelChangeCardView">待っているカードをスタックまたはリストで表示</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
     <string name="panelChangeCrewGrouping">乗組員のアニメーションのまとめ方</string>

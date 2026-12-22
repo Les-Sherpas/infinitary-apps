@@ -3760,6 +3760,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
+    <string name="panelChangeCardView">Mostrar os cartões em espera em pilha ou lista</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
     <string name="panelChangeCostLimit">Quando uma tarefa pergunta antes de gastar mais</string>
     <string name="panelChangeCrewGrouping">Como a animação agrupa a tripulação</string>

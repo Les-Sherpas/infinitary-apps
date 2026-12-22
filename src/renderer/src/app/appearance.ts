@@ -22,8 +22,9 @@ import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { forgetConversationVisit } from "./conversationVisit";
-import { LIST_LEAST, stackOf } from "./stack";
+import { LIST_LEAST, sideBySide, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
+import { columnChange } from "./stage/viewColumns";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
 /** One appearance choice, named as the control that writes it. */
@@ -175,10 +176,22 @@ const NO_OWN_STYLES: SavedOwnStyle[] = [];
 /** No own color theme saved. */
 const NO_OWN_THEMES: SavedOwnTheme[] = [];
 
-/** A switch reveals the chosen view even over a notification's card or a conversation. */
+/** In one view the choice must surface even over a notification’s card or a conversation. */
 function switchCardView(s: ShellState, cardView: CardView): Partial<ShellState> {
+  const count = stackOf(s).length;
+  const listOpen = count < LIST_LEAST;
+  if (sideBySide(s)) {
+    // Keep the saved choice for a narrower window without sliding the columns
+    // or disturbing the conversation unless it occupies the requested list slot.
+    const change = columnChange(
+      { band: s.viewBand, count, conversation: s.conversation != null },
+      cardView,
+    );
+    if (change !== "close") return { cardView, listOpen };
+    forgetConversationVisit();
+    return { cardView, listOpen, conversation: null };
+  }
   if (s.conversation) forgetConversationVisit();
-  const listOpen = stackOf(s).length < LIST_LEAST;
   return {
     cardView,
     listOpen,
