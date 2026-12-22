@@ -300,8 +300,9 @@ export type SetupExtras = {
   recordUsage?: (input: RecordUsageInput) => void;
   /**
    * The real usage ledger on the harness's own database: each turn's usage
-   * is recorded there as the home records it, and the quiet look reads it
-   * (`CrewSupervisorOptions.cacheReadings`). `at` stamps each row.
+   * is recorded there as the home records it, and the quiet look and the
+   * possible-repetition wake read it (`CrewSupervisorOptions.cacheReadings`,
+   * `latestUsage`). `at` stamps each row.
    */
   usageLedger?: { at: () => number };
   /** The cost limits, read off the harness's own database (docs/usage.md, "The cost limit"). */
@@ -1107,10 +1108,11 @@ export function workComputer(
 function usageLedgerOptions(
   db: ReturnType<typeof openInMemoryDatabase>,
   at: () => number,
-): Pick<CrewSupervisorOptions, "recordUsage" | "cacheReadings"> {
+): Pick<CrewSupervisorOptions, "recordUsage" | "latestUsage" | "cacheReadings"> {
   const store = new UsageStore(db);
   return {
     recordUsage: (input) => void store.record({ ...input, at: at() }),
+    latestUsage: (taskId) => store.latestForTask(taskId),
     cacheReadings: (taskId, limit) => store.cacheReadings(taskId, limit),
   };
 }

@@ -524,7 +524,7 @@ An older build refuses the profile on its migration history ("Before services st
 `usage_events.question` names the decision question a recorded request answered, by its caller's purpose, such as `action-review` (`docs/usage.md`, "What the ledger records").
 Null on every existing row and on every row of a conversation's own requests, so an older question's row reads as the task's conversation, as before.
 `UsageStore.record` is its only writer; no published view reads it.
-Dropping the column reverses it: the quiet look then reads a question asked about the task as the conversation's own request again.
+Dropping the column reverses it: the quiet look and the possible-repetition wake then read a question asked about the task as the conversation's own request again.
 An older build refuses the profile on its migration history ("Before services start").
 
 ## Grouping the crew animation
