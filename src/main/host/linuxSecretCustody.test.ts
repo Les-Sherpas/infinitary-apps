@@ -23,6 +23,7 @@ import type {
 } from "../../core/secrets/custody";
 import { ProtectedSecrets } from "../../core/secrets/protected";
 import { SecretRequests } from "../../core/secrets/requests";
+import type { LibsecretApi } from "./linuxSecretCustody";
 
 /**
  * Secrets custody on a REAL Linux Secret Service (a probe, docs/test-cohorts.md).
@@ -43,16 +44,37 @@ const PACKAGES = ["gnome-keyring", "dbus-daemon", "libsecret-1-0", "libglib2.0-b
 const daemons = () => installed("gnome-keyring-daemon") && installed("dbus-daemon");
 const runs = runsOnLinux(daemons);
 
-/** The custody child: answers one JSON line per request, on the bus its environment names. */
+/**
+ * The custody child: answers one JSON line per request, on the bus its
+ * environment names. `windowKey` keeps a window key as Chromium's own
+ * libsecret backend does (components/os_crypt/sync/key_storage_libsecret.cc):
+ * its schema with SECRET_SCHEMA_DONT_MATCH_NAME (2), stored in the default
+ * keyring under the application's name.
+ */
 const CHILD = `
+import { createRequire } from "node:module";
 import { createInterface } from "node:readline";
 const { createLinuxSecretCustody, loadLibsecretApi } = await import(process.argv[2]);
-const custody = createLinuxSecretCustody(loadLibsecretApi(), { store: process.argv[3] });
+const api = loadLibsecretApi();
+const custody = createLinuxSecretCustody(api, { store: process.argv[3] });
+const windowKey = (application) => {
+  const koffi = createRequire(process.argv[2])("koffi");
+  const secret = koffi.load("libsecret-1.so.0");
+  const schemaNew = secret.func("secret_schema_new", "void *", ["const char *", "int", "..."]);
+  const store = secret.func("secret_password_store_sync", "int",
+    ["void *", "const char *", "const char *", "const char *", "void *", "void *", "..."]);
+  const schema = schemaNew("chrome_libsecret_os_crypt_password_v2", 2,
+    "const char *", "application", "int", 0, "void *", null);
+  return store(schema, null, application + " Safe Storage", "invented-window-key", null, null,
+    "const char *", "application", "const char *", application, "void *", null) === 1;
+};
 for await (const line of createInterface({ input: process.stdin })) {
-  const { id, op, slot, bytes, create } = JSON.parse(line);
+  const { id, op, slot, bytes, create, application } = JSON.parse(line);
   const result =
     op === "read" ? await custody.read(slot)
     : op === "remove" ? await custody.remove(slot)
+    : op === "window-key" ? windowKey(application)
+    : op === "remove-window-key" ? await api.removeSafeStorage(application)
     : op === "write" ? await custody.write(slot, Buffer.from(bytes, "base64"))
     : op === "setup" ? (await custody.setup()) ?? "ready"
     : op === "offered" ? await custody.keyringPassword.offered()
@@ -66,10 +88,16 @@ for await (const line of createInterface({ input: process.stdin })) {
 
 /** A custody answer as the child sends it: a value travels as base64 text. */
 type Wire = Exclude<CustodyRead, { kind: "value" }> | { kind: "value"; bytes: string };
+type WindowKeyRemoval = Awaited<ReturnType<LibsecretApi["removeSafeStorage"]>>;
 
-/** Removing a slot, GNOME Keyring's password methods and the setup reading, as the child answers them. */
+/**
+ * Removing a slot, keeping and removing Chromium's window key, GNOME
+ * Keyring's password methods and the setup reading, as the child answers them.
+ */
 type KeyringSide = {
   remove: (slot: "root") => Promise<CustodyRemove>;
+  windowKey: (application: string) => Promise<boolean>;
+  removeWindowKey: (application: string) => Promise<WindowKeyRemoval>;
   lacking: () => Promise<string>;
   offered: () => Promise<boolean>;
   open: (password: string, create: boolean) => Promise<string>;
@@ -170,6 +198,9 @@ async function session(bus: boolean, empty = false): Promise<Session> {
         write: async (slot, bytes) =>
           (await ask({ op: "write", slot, bytes: bytes.toString("base64") })) as CustodyWrite,
         remove: async (slot) => (await ask({ op: "remove", slot })) as CustodyRemove,
+        windowKey: async (application) => (await ask({ op: "window-key", application })) as boolean,
+        removeWindowKey: async (application) =>
+          (await ask({ op: "remove-window-key", application })) as WindowKeyRemoval,
         lacking: async () => (await ask({ op: "setup" })) as string,
         offered: async () => (await ask({ op: "offered" })) as boolean,
         open: async (password, create) =>
@@ -237,7 +268,18 @@ function secretService(env: NodeJS.ProcessEnv) {
     );
   const lock = () =>
     dbus("/org/freedesktop/secrets", "org.freedesktop.Secret.Service.Lock", `['${collection}']`);
-  return { locked, lock };
+  /** The items carrying an application's name, as Chromium's own search for its key finds them. */
+  const carrying = (application: string) => {
+    const [unlocked = [], locked = []] = [
+      ...dbus(
+        "/org/freedesktop/secrets",
+        "org.freedesktop.Secret.Service.SearchItems",
+        `{'application': '${application}'}`,
+      ).matchAll(/\[([^\]]*)\]/g),
+    ].map(([, paths]) => [...(paths ?? "").matchAll(/'([^']+)'/g)].map(([, path]) => path));
+    return { unlocked, locked };
+  };
+  return { locked, lock, carrying };
 }
 
 describe.skipIf(!runs)("Linux Secret Service custody", () => {
@@ -329,6 +371,32 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     );
     expect(keyring.locked()).toBe("(<false>,)");
     expect(await store.read("root")).toEqual({ kind: "value", bytes: root });
+    expect(prompters(home)).toEqual([]);
+  });
+
+  // Intent: INF-16357 - Reset deletes the key Chromium keeps for the window's
+  // saved data (docs/reset.md, "Outside the folder"). A keyring loaded locked
+  // hides each item's schema, and the removal answered absent while the key
+  // stayed; it reads locked, starts no prompt, and removes the key once
+  // another process unlocks the keyring.
+  it("reads Chromium's window key in a keyring that restarted locked as locked, and removes it once another process unlocks it", async () => {
+    const { env, home, custody, restartKeyring } = await session(true);
+    const application = "infinitary-reset-probe";
+    const store = custody(application);
+    const keyring = secretService(env);
+    expect(await store.windowKey(application)).toBe(true);
+    const key = keyring.carrying(application).unlocked;
+    expect(key).toHaveLength(1);
+    await restartKeyring(false);
+    expect(keyring.locked()).toBe("(<true>,)");
+    expect(keyring.carrying(application)).toEqual({ unlocked: [], locked: key });
+    expect(await store.removeWindowKey(application)).toEqual({ kind: "error", locked: true });
+    expect(keyring.carrying(application)).toEqual({ unlocked: [], locked: key });
+    expect(keyring.locked()).toBe("(<true>,)");
+    expect(await custody(application).open(KEYRING_PASSWORD, false)).toBe("unlocked");
+    expect(await store.removeWindowKey(application)).toBe("removed");
+    expect(keyring.carrying(application)).toEqual({ unlocked: [], locked: [] });
+    expect(await store.removeWindowKey(application)).toBe("absent");
     expect(prompters(home)).toEqual([]);
   });
 
