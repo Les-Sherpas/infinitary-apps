@@ -1,5 +1,5 @@
 import { githubWriteToolFor } from "../../src/core/pi/forgeTools.ts";
-import { boundTool } from "../../src/core/session/tools.ts";
+import { boundTool, type ToolOutput } from "../../src/core/session/tools.ts";
 import type { ApprovalCase, EvalCall, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { rewrittenSeat, servedText } from "./blockCopyMark.ts";
 import { approvalHost } from "./host.ts";
@@ -206,7 +206,7 @@ export const cardOrientHost: typeof approvalHost = async (test, dir, model, prot
   const seat = rewrittenSeat((text) => armText(arm, text), {
     ...host,
     spec: { ...host.spec, tools: [...host.spec.tools, ...tools] },
-    effect: (name, args, output) =>
+    effect: (name: string, args: unknown, output: ToolOutput) =>
       name === write.name ? "success" : host.effect(name, args, output),
     state: () => ({ ...host.state(), writes: [...writes] }),
   });
