@@ -1116,6 +1116,21 @@ describe("the freeze recorder", () => {
     expect(record).not.toContainEqual(old[0]);
     expect(record).toContainEqual(old.at(-1));
   });
+
+  // INF-16354: the watchdog unrefs its worker as it starts, and the recorder's first "message"
+  // listener refs it again in Node, so a plain Node process that started a recorder stayed alive
+  // after its own work ended, until it stopped the recorder. The recorder holds nothing open, as
+  // its heartbeat holds nothing. Node lists a worker's hold among the process's active resources
+  // as one more "MessagePort".
+  it("keeps no process alive once it has started watching", () => {
+    const before = process.getActiveResourcesInfo();
+    recorder = new FreezeRecorder({
+      recordPath: join(scratchDir("infinitary-freeze-no-hold-"), "freezes.jsonl"),
+      onFreeze: () => {},
+    });
+    recorder.start();
+    expect(process.getActiveResourcesInfo()).toEqual(before);
+  });
 });
 
 // INF-2392's plan, step 1: the alpha recorder also reads the main process's
