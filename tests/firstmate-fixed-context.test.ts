@@ -166,38 +166,40 @@ const verdictFacts = (): WakeFacts => ({
   cards: [],
 });
 
+const LINE_WAIT = {
+  kind: "line-wait",
+  computerId: "mac-mini",
+  label: "Mac mini",
+  run: {
+    id: "6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10",
+    taskId: BUILDER.id,
+    demand: { cpu: 4, memoryBytes: 8_589_934_592 },
+    state: "waiting",
+    ahead: 1,
+    reason: "line",
+    ageMs: 1_800_000,
+    key: "INF-2413",
+    taskState: "open",
+  },
+  running: [],
+  destinations: [
+    { computerId: null, label: "This computer", room: { cpu: 8, memoryBytes: 16_000_000_000 } },
+  ],
+  card: "line-move-mac-mini",
+  movable: [
+    {
+      taskId: BUILDER.id,
+      key: "INF-2413",
+      ageMs: 1_800_000,
+      to: [{ computerId: null, label: "This computer", moveTo: "this-mac" }],
+    },
+  ],
+} satisfies WakeFacts;
+
 /** The wakes a ledger rule lives on, as the host serves them (FI3-566 cut C, INF-490). */
 const WAKES = {
   findings: verdictFacts(),
-  "line wait": {
-    kind: "line-wait",
-    computerId: "mac-mini",
-    label: "Mac mini",
-    run: {
-      id: "6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10",
-      taskId: BUILDER.id,
-      demand: { cpu: 4, memoryBytes: 8_589_934_592 },
-      state: "waiting",
-      ahead: 1,
-      reason: "line",
-      ageMs: 1_800_000,
-      key: "INF-2413",
-      taskState: "open",
-    },
-    running: [],
-    destinations: [
-      { computerId: null, label: "This computer", room: { cpu: 8, memoryBytes: 16_000_000_000 } },
-    ],
-    card: "line-move-mac-mini",
-    movable: [
-      {
-        taskId: BUILDER.id,
-        key: "INF-2413",
-        ageMs: 1_800_000,
-        to: [{ computerId: null, label: "This computer", moveTo: "this-mac" }],
-      },
-    ],
-  },
+  "line wait": LINE_WAIT,
   // Session audit finding E: the fixer preamble now reaches the builder directly.
   "builder findings": {
     kind: "review-handoff",
@@ -268,6 +270,7 @@ const WAKES = {
     moveTo: "Claude Opus 5.5",
     provider: "OpenAI",
   },
+  "line wait with a kept task": { ...LINE_WAIT, kept: ["INF-11061"] },
   "flagged correction": {
     kind: "correction-review",
     inputId: 1,
@@ -1018,6 +1021,11 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     rule: "untilTask names the task whose finish retires the rule",
     home: { wake: "flagged correction" },
     says: "offer it with untilTask: the app retires it once that task is done.",
+  },
+  {
+    rule: "a task the captain kept in its line stays off later move cards",
+    home: { wake: "line wait with a kept task" },
+    says: "Tasks under kept were already kept on this computer by the captain and stay off the card.",
   },
 ];
 
