@@ -89,8 +89,12 @@ export async function commitsLanded(
   source?: string,
 ): Promise<string[] | undefined> {
   if (from) {
-    if (source && source !== sha)
-      return rewrittenRange(repoDir, from, sha, source).catch(() => undefined);
+    if (source && source !== sha) {
+      // GitHub confirmed the tip independently of the activity range. A
+      // missing source or unmatched rewrite leaves only that tip certain.
+      const commits = await rewrittenRange(repoDir, from, sha, source).catch(() => undefined);
+      return commits?.length ? commits : [sha];
+    }
     const out = await git(repoDir, ["rev-list", `${from}..${sha}`]).catch(() => undefined);
     return out?.split("\n").filter(Boolean);
   }

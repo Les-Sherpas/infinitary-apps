@@ -568,6 +568,21 @@ export function approvalCovers(
   );
 }
 
+function ownPlace(record: TaskRecord) {
+  return {
+    own: true,
+    current:
+      currentChange(record.delivery, record.branch).branch === record.branch &&
+      !(record.delivery?.checkTarget && isForkReview(record.delivery.checkTarget)),
+  };
+}
+
+/** Upgrade a task without a change row using the same isolation of selected reviews as imports. */
+export function legacyOwnReceipt(record: TaskRecord) {
+  const delivery = record.delivery ? ownFacts(record.delivery, record.branch) : null;
+  return receiptOf(record, delivery, record.branch, ownPlace(record));
+}
+
 /** Frozen for pre-receipt imports and migration 106. New writes pass the actual merge event. */
 function receiptOf(
   record: TaskRecord,
@@ -683,20 +698,7 @@ export function projectChange(
   importing = false,
 ): ProjectedChange {
   const delivery = record.delivery ? ownFacts(record.delivery, record.branch) : null;
-  return projected(
-    record,
-    repo,
-    delivery,
-    record.branch,
-    recorded,
-    {
-      own: true,
-      current:
-        currentChange(record.delivery, record.branch).branch === record.branch &&
-        !(record.delivery?.checkTarget && isForkReview(record.delivery.checkTarget)),
-    },
-    importing,
-  );
+  return projected(record, repo, delivery, record.branch, recorded, ownPlace(record), importing);
 }
 
 function projected(

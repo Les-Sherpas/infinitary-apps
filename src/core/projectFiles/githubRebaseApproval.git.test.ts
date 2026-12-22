@@ -34,6 +34,7 @@ import { ChangeStore } from "../storage/changeStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { rewrittenRange } from "../workspace/landedRange";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { captainMergeCommits } from "./captainMerges";
@@ -188,7 +189,11 @@ describe("a GitHub rebase merge's project file changes", () => {
     if (!end) throw new Error("Missing settings commit");
     const later = commit("The harbour tide tables for winter.");
     expect(await commitsLanded(dir, end, base, head)).toEqual([end]);
-    expect(await commitsLanded(dir, later, base, head)).toEqual([]);
+    expect(await rewrittenRange(dir, base, later, head)).toEqual([]);
+    // A missing or mismatched source cannot revoke the end GitHub confirmed.
+    const missing = git(dir, "hash-object", ".git/HEAD");
+    expect(await commitsLanded(dir, later, base, head)).toEqual([later]);
+    expect(await commitsLanded(dir, end, base, missing)).toEqual([end]);
   });
 
   it("take effect at the next read when the merge landed every commit that changed the file, over every pull request of up to two commits", {

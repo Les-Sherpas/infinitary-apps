@@ -289,9 +289,8 @@ export type ForgeRuleset = {
 };
 
 /**
- * A host's answer to a merge it accepted: the commit it made where it says
- * one, or `queued` when the branch's own merge queue took the change and has
- * not merged it yet.
+ * A confirmed merge may omit its commit. A queue handoff is not a merge,
+ * and an unconfirmed send may still land: neither is permission to retry.
  */
 export type MergeAnswer = {
   unconfirmed?: { message: string; mergeTask?: string };
@@ -299,9 +298,8 @@ export type MergeAnswer = {
   /**
    * Where the branch work goes into stood before a merge that moved it
    * straight to `sha`, as a plain Git host's push, GitHub's rebase merge and
-   * GitLab's fast-forward merge do: the merge brought in every commit
-   * `git rev-list from..sha` names, which for a fast-forward or a rebase of
-   * several commits is more than `sha` alone.
+   * GitLab's fast-forward merge do. For a rebase the activity range can
+   * include adjacent pushes, so only a matching suffix extends the credit.
    */
   from?: string;
   queued?: true;
@@ -660,7 +658,8 @@ export interface Forge {
   holdsCommit?(sha: string): Promise<boolean>;
   /**
    * Put the change in, only while its head is still `headSha`. A host that
-   * confirms the merge answers its commit; one that cannot says nothing.
+   * confirms the merge names its commit when known. A send that might
+   * still land returns `unconfirmed` with the host's reference if available.
    * `queued` is a host whose branch has a merge queue of its own taking the
    * change into it instead (docs/forge.md, "The host's merge queue"): the
    * change is not merged, and the host merges or removes it later.

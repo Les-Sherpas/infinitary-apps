@@ -734,28 +734,11 @@ export type TaskDelivery = {
    * of the same change waits for its own merge.
    */
   landedHead?: string;
-  /** The resulting merge, not the proposed branch head: for a local land, the commit it left its branch at. */
+  /** Local land inputs and legacy delivery facts. Read the saved result from the receipt. */
   mergedSha?: string;
-  /**
-   * The commit the default branch stood at before a local land or a plain
-   * Git push the app sent: it brought in every commit from here to
-   * `mergedSha` (`LocalLanding`, `PrOutcome.receipt.from`).
-   */
   landedFrom?: string;
-  /**
-   * Set when the captain's own merge card click sent a local land, which
-   * the change receipt names as his (`ChangeReceipt.by`). The app's land
-   * under autonomy or a direction, and the first mate's, leave it out;
-   * project files count each of them as his too (docs/project-files.md,
-   * "Which text runs").
-   */
   landedBy?: "captain";
-  /**
-   * Set when the app itself sent the merge of a pull request that left the
-   * default branch at `mergedSha`, by any sender, as against a merge it
-   * found already made on the host. Project files count such a merge as the
-   * captain's (docs/project-files.md, "Which text runs").
-   */
+  /** Only legacy records encode attribution separately from the receipt. */
   mergedByApp?: true;
   /**
    * The pull request and version a merge the app sent with no kept approval

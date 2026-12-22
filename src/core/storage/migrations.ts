@@ -28,7 +28,7 @@ import {
 } from "./inboxMigrations";
 import { addJobEnds, addJobStoppedByQuit } from "./jobEndsMigration";
 import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
-import { migrateChanges } from "./migrateChanges";
+import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
 import { addNotesCarried } from "./notesCarriedMigration";
@@ -131,14 +131,17 @@ export { addHousekeepingIndexes, addPluginKind };
 
 // Old receipts used the sender as attribution before the explicit bit.
 // Preserve their existing project-file semantics once, not on each read.
-export const MERGE_RECEIPTS = `
+export function MERGE_RECEIPTS(db: AppDatabase): void {
+  db.exec(`
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',
     json(CASE WHEN json_extract(receipt_json,'$.by')='captain' THEN 'true' ELSE 'false' END))
   WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.approved') IS NULL;
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.origin',
     CASE WHEN json_extract(receipt_json,'$.approved')=1 THEN 'app' ELSE 'unknown' END)
   WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.origin') IS NULL;
-`;
+`);
+  migrateStandaloneReceipts(db);
+}
 
 export const MIGRATIONS: readonly Migration[] = [
   // 1: work substrate - registered repos and tasks (worktree per task).

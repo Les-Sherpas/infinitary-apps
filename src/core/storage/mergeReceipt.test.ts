@@ -9,9 +9,11 @@ import { seedTask } from "../tasks/seedTask";
 import { exportTaskRecords, parseTaskExport } from "../tasks/taskExport";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
+import { currentReceipt } from "./changeProjection";
 import { openDatabase, openInMemoryDatabase } from "./db";
 import { changeOutcome, type MergeResult, mergeResult } from "./mergeReceipt";
 import { MERGE_RECEIPTS, MIGRATIONS } from "./migrations";
+import { TaskStore } from "./taskRecords";
 
 // Approved merge-outcome plan, docs/project-files.md, “Which text runs”. The
 // versions come from the four repairs cited by the plan. Only a matching send
@@ -172,6 +174,49 @@ it("preserves old merge credits on upgrade and never grants a stripped export th
       approved: false,
     });
     imported.close();
+    db.close();
+  }
+});
+
+// An upgrade must preserve a merge even when there was never a change row to migrate.
+it("keeps a rowless task’s legacy merge on upgrade and reopen", () => {
+  const dir = tmpUserData();
+  const older = openDatabase(dir, MIGRATIONS.indexOf(MERGE_RECEIPTS));
+  const tasks = new TaskService({ db: older, strict: true, now: () => 5000 });
+  const id = "tides";
+  seedTask(tasks, {
+    id,
+    title: "Publish harbour tide tables",
+    branch: "inf/tides",
+    status: "idle",
+  });
+  tasks.close(id, { status: "done", reason: "released", actor: "captain" });
+  new TaskStore(older).update(id, {
+    delivery: {
+      mode: "direct-pr",
+      headSha: head,
+      mergedSha: end,
+      landedFrom: base,
+      mergedByApp: true,
+    },
+  });
+  older.close();
+  for (let i = 0; i < 2; i++) {
+    const db = openDatabase(dir);
+    const store = new TaskStore(db);
+    expect(store.changes.forTask(id)).toBeUndefined();
+    const task = store.get(id);
+    if (!task) throw new Error("Missing released task");
+    expect(currentReceipt(task)).toEqual({
+      outcome: "merged",
+      reason: "released",
+      head,
+      sha: end,
+      from: base,
+      at: 5000,
+      approved: true,
+      origin: "app",
+    });
     db.close();
   }
 });
