@@ -301,11 +301,16 @@ It reads the door's address, pin and key from the door's folder at each dial, as
   A first mate that starts, or starts again, so welcomes the window within a tenth of a second of opening its door (`DOOR_RETRY_MS`, `src/main/view/localWindow.ts`).
   A welcome that could not replay what the window missed makes the window read everything again, as a view's does; with nothing paired the connection keeps no pushes to replay, so a window that missed any reads everything again (`docs/connection.md`, "The handshake and the numbering").
   Every welcome after the first, replayed or not, counts in `thisMac`'s `linkBack`; `linkCameBack` also recognizes a view coming into reach, including on its first reading.
-  `OneTimeReads` holds the window’s one-time reads (`windowReads.follow`) beside the catalog’s `ReadExecutor`. On either phone `session.follow` holds reads for the lifetime of the open screen.
-  Each welcome asks again once per channel and argument list, even if the words stayed In reach. A closed reader leaves the round; a polling reader starts its interval again after the answer.
-  A live subscription retries a refused read on return; only a gap that pushes cannot replay restarts every subscription. A reload and a return in the same welcome share one round.
-  A delta that arrives while a board read is out on a phone folds onto the answer. A gap it leaves or any number of independent invalidations during a read owes one follow-up, never overlapping reads.
-  Writes such as marking a card seen keep their own reach rules. The read layer never replays them.
+  `OneTimeReads` holds the window’s one-time reads (`windowReads.follow`) beside the catalog’s `ReadExecutor`.
+  On either phone `session.follow` holds reads for the lifetime of the open screen.
+  Each welcome asks again once per channel and argument list, even if the words stayed In reach.
+  A closed reader leaves the round; a polling reader starts its interval again after the answer.
+  A live subscription retries a refused read on return; only a gap that pushes cannot replay restarts every subscription.
+  A reload and a return in the same welcome share one round.
+  A delta that arrives while a board read is out on a phone folds onto the answer.
+  A gap it leaves or any number of independent invalidations during a read owes one follow-up, never overlapping reads.
+  Writes such as marking a card seen keep their own reach rules.
+  The read layer never replays them.
 - **Beside a command.**
   The window opened while a command runs the first mate in another program is the same view of it, from a process with no core of its own, and the only window that touches this computer's desktop for that first mate: it follows the first mate's look and keys, applies its Dock choice, posts its notifications and answers what only a program in the person's session can (`docs/run.md`, "The window opened beside it").
   The command reads and changes its own startup entry; only a command without an eligible starter asks that window about its native login item.
