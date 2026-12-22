@@ -387,6 +387,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/loadEnded.test.ts",
       "src/core/placed/loadLine.crewCeiling.test.ts",
       "src/core/placed/loadLine.integration.test.ts",
+      "src/core/placed/loadLine.passReads.test.ts",
       "src/core/placed/loadLine.test.ts",
       "src/core/placed/loadLineDisk.test.ts",
       "src/core/placed/loadLineOrder.test.ts",
