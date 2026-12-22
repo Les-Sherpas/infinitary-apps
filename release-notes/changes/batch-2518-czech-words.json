@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-2518-czech-words",
+      "reason": "Adds the Czech words for 159 messages that main and three batched changes added while the Czech language waited (task Activity lines, check tallies, project account choices, the local merge conflict line and the uncredited commits line), which the Czech language's own note covers."
+    }
+  ]
+}

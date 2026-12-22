@@ -17,8 +17,123 @@
   "taskBrowserStoppedIdle": "zastaven po 30 minutách nečinnosti",
   "taskBrowserStoppedQuit": "zastaven při ukončení aplikace Infinitary",
   "taskBrowserStoppedTaskClosed": "zastaven při uzavření úkolu",
+  "taskChecksAllowedToFail": "smí selhat",
+  "taskChecksAllowedToFailCount": {
+    "plural": "count",
+    "one": "{count} smí selhat",
+    "few": "{count} smějí selhat",
+    "many": "{count} smí selhat",
+    "other": "{count} smí selhat"
+  },
+  "taskChecksCancelled": "zrušena",
+  "taskChecksCancelledCount": {
+    "plural": "count",
+    "one": "{count} zrušena",
+    "few": "{count} zrušeny",
+    "many": "{count} zrušeno",
+    "other": "{count} zrušeno"
+  },
+  "taskChecksDidNotStart": "nespustila se",
+  "taskChecksDidNotStartCount": {
+    "plural": "count",
+    "one": "{count} se nespustila",
+    "few": "{count} se nespustily",
+    "many": "{count} se nespustilo",
+    "other": "{count} se nespustilo"
+  },
+  "taskChecksError": "chyba",
+  "taskChecksErrorCount": {
+    "plural": "count",
+    "one": "{count} s chybou",
+    "few": "{count} s chybou",
+    "many": "{count} s chybou",
+    "other": "{count} s chybou"
+  },
+  "taskChecksFailed": "selhala",
+  "taskChecksFailedCount": {
+    "plural": "count",
+    "one": "{count} selhala",
+    "few": "{count} selhaly",
+    "many": "{count} selhalo",
+    "other": "{count} selhalo"
+  },
+  "taskChecksIncomplete": "načteno neúplně",
+  "taskChecksNeedsDecision": "vyžaduje rozhodnutí",
+  "taskChecksNeedsDecisionCount": {
+    "plural": "count",
+    "one": "{count} vyžaduje rozhodnutí",
+    "few": "{count} vyžadují rozhodnutí",
+    "many": "{count} vyžaduje rozhodnutí",
+    "other": "{count} vyžaduje rozhodnutí"
+  },
+  "taskChecksNeutral": "neutrální",
+  "taskChecksNeutralCount": {
+    "plural": "count",
+    "one": "{count} neutrální",
+    "few": "{count} neutrální",
+    "many": "{count} neutrální",
+    "other": "{count} neutrálních"
+  },
+  "taskChecksNone": "žádné kontroly",
+  "taskChecksNoneReported": "žádné nehlášeny",
+  "taskChecksOutOfDate": "zastaralá",
+  "taskChecksOutOfDateCount": {
+    "plural": "count",
+    "one": "{count} zastaralá",
+    "few": "{count} zastaralé",
+    "many": "{count} zastaralé",
+    "other": "{count} zastaralých"
+  },
+  "taskChecksPassed": "prošla",
+  "taskChecksPassedCount": {
+    "plural": "count",
+    "one": "{count} prošla",
+    "few": "{count} prošly",
+    "many": "{count} prošlo",
+    "other": "{count} prošlo"
+  },
   "taskChecksRequiredNotReported": "vyžadováno, bez hlášení",
+  "taskChecksRequiredNotReportedCount": {
+    "plural": "count",
+    "one": "{count} vyžadována, bez hlášení",
+    "few": "{count} vyžadovány, bez hlášení",
+    "many": "{count} vyžadováno, bez hlášení",
+    "other": "{count} vyžadováno, bez hlášení"
+  },
+  "taskChecksRunning": "běží",
+  "taskChecksRunningCount": {
+    "plural": "count",
+    "one": "{count} běží",
+    "few": "{count} běží",
+    "many": "{count} běží",
+    "other": "{count} běží"
+  },
+  "taskChecksSkipped": "přeskočena",
+  "taskChecksSkippedCount": {
+    "plural": "count",
+    "one": "{count} přeskočena",
+    "few": "{count} přeskočeny",
+    "many": "{count} přeskočeno",
+    "other": "{count} přeskočeno"
+  },
+  "taskChecksTimedOut": "vypršel časový limit",
+  "taskChecksTimedOutCount": {
+    "plural": "count",
+    "one": "{count} s vypršeným časovým limitem",
+    "few": "{count} s vypršeným časovým limitem",
+    "many": "{count} s vypršeným časovým limitem",
+    "other": "{count} s vypršeným časovým limitem"
+  },
+  "taskChecksUnreadable": "nelze přečíst všechny kontroly: {problem}",
   "taskChecksWaitingForBatch": "čeká se na dávku",
+  "taskChecksWaitingToStart": "čeká na spuštění",
+  "taskChecksWaitingToStartCount": {
+    "plural": "count",
+    "one": "{count} čeká na spuštění",
+    "few": "{count} čekají na spuštění",
+    "many": "{count} čeká na spuštění",
+    "other": "{count} čeká na spuštění"
+  },
   "taskFilesListen": "Poslechnout",
   "taskFilesNone": "Žádná karta tohoto úkolu zatím neobsahuje soubor, obrázek, záznam ani zvukový klip.",
   "taskFilesOpenPicture": "Otevřít obrázek: {alt}",

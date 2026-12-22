@@ -1096,6 +1096,12 @@
     </plurals>
     <string name="cardConsentUsesLine">Používá integraci %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Proč, jeho slovy: „%1$s“</string>
+    <plurals name="cardContributionUncredited">
+        <item quantity="one">%1$s commit není nikomu připsán: adresa jeho autora nebo commitera nepatří žádné osobě</item>
+        <item quantity="few">%1$s commity nejsou nikomu připsány: adresa jejich autora nebo commitera nepatří žádné osobě</item>
+        <item quantity="many">%1$s commitu není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</item>
+        <item quantity="other">%1$s commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</item>
+    </plurals>
     <string name="cardCreditsKeepWaiting">Čekat dál</string>
     <string name="cardCrewRefusedHeld">Na tomto účtu se nespustí žádná nová práce posádky a práce posádky, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.</string>
     <string name="cardCrewRefusedKeep">Nechat zadržené</string>
@@ -3540,6 +3546,7 @@
     <string name="mergeHeldOther">Po zobrazení této karty se aktuální změnou tohoto úkolu stal jiný pull request. Sloučení bude znovu možné, až ho karta zobrazí.</string>
     <string name="mergeHeldPushed">Po zobrazení této karty byla pushnuta novější verze. Sloučení bude znovu možné, až karta zobrazí novější verzi.</string>
     <string name="mergeHeldUnpushed">Větev tohoto úkolu má novější commity, které nebyly pushnuty. Sloučení bude znovu možné, až je člen posádky pushne a tuto kartu zobrazí znovu.</string>
+    <string name="mergeLocalConflict">Nelze sloučit: změna koliduje s novější prací ve větvi %1$s (%2$s). Člen posádky ji aktualizuje.</string>
     <string name="mergeReadingAllLow">Zásada sloučí změnu jen tehdy, když jsou všechna rizika hodnocena jako nízká.</string>
     <string name="mergeReadingAskAnyHigh">Zásada vám ponechá každou změnu, u které je některé riziko hodnoceno jako vysoké.</string>
     <string name="mergeReadingAskHigh">Zásada vám ponechá změnu, která má vysoké hodnocení v kategorii %1$s.</string>
@@ -5216,6 +5223,7 @@
         <item quantity="many">%1$s úkolu v projektu %2$s se teď zpracuje lokálně, bez pull requestu.</item>
         <item quantity="other">%1$s úkolů v projektu %2$s se teď zpracuje lokálně, bez pull requestu.</item>
     </plurals>
+    <string name="projectsForgeAccountUpdate">Počítač %1$s je třeba aktualizovat, než bude moct pracovat na projektu, který u svého hostitele používá jeden z několika účtů.</string>
     <string name="projectsHost">hostitel projektu</string>
     <string name="projectsMoveAfterNew">Samostatný projekt (%1$s)</string>
     <string name="projectsMoveAfterRevive">Znovu samostatný projekt (%1$s)</string>
@@ -5344,6 +5352,45 @@
     <string name="projectsTagTitle">Zobrazuje se jen pro %1$s</string>
     <string name="projectsWorkingBranchMissing">Větev %1$s tam, kde tento projekt sídlí, neexistuje, takže z ní nemůže začít práce.</string>
     <string name="projectsWorkingBranchUpdate">Než z větve %1$s bude moct začít nová práce, je třeba aktualizovat %2$s.</string>
+    <string name="recordAbout">%2$s %1$s</string>
+    <string name="recordAboutAnswered">byl zodpovězen.</string>
+    <string name="recordAboutBlocker">Úkol %1$s, na který tento úkol čeká,</string>
+    <string name="recordAboutBuiltOn">Úkol %1$s, který staví na tomto úkolu,</string>
+    <string name="recordAboutCarriedOn">byl uzavřen: v jeho práci pokračuje úkol %1$s.</string>
+    <string name="recordAboutClosed">byl uzavřen.</string>
+    <string name="recordAboutCouldNotMerge">se nepodařilo sloučit.</string>
+    <string name="recordAboutDiscarded">byl zahozen.</string>
+    <string name="recordAboutDropped">byl vzdán.</string>
+    <string name="recordAboutDroppedFor">byl vzdán: nahrazuje ho úkol %1$s.</string>
+    <string name="recordAboutDroppedWhy">byl vzdán: %1$s.</string>
+    <string name="recordAboutFailed">selhal.</string>
+    <string name="recordAboutFiled">byl vytvořen.</string>
+    <string name="recordAboutFiledFrom">Vytvořen při práci na úkolu %1$s.</string>
+    <string name="recordAboutFinished">byl dokončen.</string>
+    <string name="recordAboutFollowUp">Úkol %1$s, vytvořený tímto úkolem,</string>
+    <string name="recordAboutMerged">byl sloučen.</string>
+    <string name="recordAboutMergedBranch">sloučil větev %1$s.</string>
+    <string name="recordAboutMergedPullRequest">sloučil pull request %1$s.</string>
+    <string name="recordAboutNoLongerFiledFrom">Už není veden jako vytvořený při práci na úkolu %1$s.</string>
+    <string name="recordAboutNoLongerRelated">Úkol %1$s už s tímto úkolem nesouvisí.</string>
+    <string name="recordAboutNoLongerReplaces">Úkol %1$s už nenahrazuje tento úkol.</string>
+    <string name="recordAboutNoLongerWaits">Úkol %1$s už nečeká na tento úkol.</string>
+    <string name="recordAboutOpenedPull">otevřel pull request.</string>
+    <string name="recordAboutOpenedPullRequest">otevřel pull request %1$s.</string>
+    <string name="recordAboutOrigin">Úkol %1$s, při práci na kterém vznikl tento úkol,</string>
+    <string name="recordAboutParent">Úkol %1$s, jehož částí je tento úkol,</string>
+    <string name="recordAboutPart">Úkol %1$s, část tohoto úkolu,</string>
+    <string name="recordAboutPushedBranch">pushnul větev %1$s.</string>
+    <string name="recordAboutRelated">Úkol %1$s souvisí s tímto úkolem.</string>
+    <string name="recordAboutRelatedTask">Úkol %1$s, související s tímto úkolem,</string>
+    <string name="recordAboutReleased">byl vydán.</string>
+    <string name="recordAboutReplaced">Úkol %1$s, nahrazený tímto úkolem,</string>
+    <string name="recordAboutReplacement">Úkol %1$s, kterým byl tento úkol nahrazen,</string>
+    <string name="recordAboutReplaces">Úkol %1$s nahrazuje tento úkol.</string>
+    <string name="recordAboutStarted">byl spuštěn.</string>
+    <string name="recordAboutVia">Úkol %1$s, kterým byl nahrazen úkol %2$s,</string>
+    <string name="recordAboutWaiter">Úkol %1$s, který čeká na tento úkol,</string>
+    <string name="recordAboutWaits">Úkol %1$s čeká na tento úkol.</string>
     <plurals name="recordAgeDays">
         <item quantity="one">před %1$s dnem</item>
         <item quantity="few">před %1$s dny</item>
@@ -5367,6 +5414,7 @@
     <string name="recordAgeShortHours">%1$s h</string>
     <string name="recordAgeShortMinutes">%1$s min</string>
     <string name="recordAgeShortNow">teď</string>
+    <string name="recordCancelRequested">požádáno o zrušení</string>
     <string name="recordCardClosed">Zavřeno</string>
     <string name="recordCardDecision">Rozhodnutí</string>
     <string name="recordCardNote">Oznámení</string>
@@ -5375,7 +5423,54 @@
     <string name="recordCareCareful">Pečlivá</string>
     <string name="recordCareDefault">Výchozí</string>
     <string name="recordCareQuick">Rychlá</string>
+    <string name="recordChecksFailed">Kontroly selhaly.</string>
+    <string name="recordChecksFailedOnBranch">Kontroly větve %1$s selhaly.</string>
+    <string name="recordChecksFailedOnBranchRound">Kontroly větve %1$s selhaly, zaznamenané kolo %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">Kontroly pull requestu %1$s selhaly.</string>
+    <string name="recordChecksFailedOnPullRequestRound">Kontroly pull requestu %1$s selhaly, zaznamenané kolo %2$s.</string>
+    <string name="recordChecksFailedRound">Kontroly selhaly, zaznamenané kolo %1$s.</string>
+    <string name="recordChecksMergedOutside">Pull request byl sloučen mimo aplikaci.</string>
+    <string name="recordChecksMergedOutsideNamed">Pull request %1$s byl sloučen mimo aplikaci.</string>
+    <string name="recordChecksPassed">Kontroly prošly.</string>
+    <string name="recordChecksPassedOnBranch">Kontroly větve %1$s prošly.</string>
+    <string name="recordChecksPassedOnPullRequest">Kontroly pull requestu %1$s prošly.</string>
+    <string name="recordChecksRead">Kontroly: %1$s.</string>
+    <string name="recordChecksReadOnBranch">Kontroly větve %1$s: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">Kontroly pull requestu %1$s: %2$s.</string>
+    <string name="recordChecksRunning">Kontroly běží.</string>
+    <string name="recordChecksRunningOnBranch">Kontroly větve %1$s běží.</string>
+    <string name="recordChecksRunningOnPullRequest">Kontroly pull requestu %1$s běží.</string>
+    <string name="recordClosedAllFinished">vše pod ním je dokončeno</string>
+    <string name="recordClosedAnswered">zodpovězen</string>
     <string name="recordClosedBeforeStart">Tento úkol byl vámi uzavřen ještě před spuštěním.</string>
+    <string name="recordClosedBuilderClosed">nahrazen – úkol autora změny byl uzavřen</string>
+    <string name="recordClosedCancelled">zrušen</string>
+    <string name="recordClosedCardGone">jeho karta už neexistuje</string>
+    <string name="recordClosedChose">zvoleno „%1$s“</string>
+    <string name="recordClosedDiscarded">zahozen</string>
+    <string name="recordClosedDroppedWhy">vzdán – %1$s</string>
+    <string name="recordClosedFailed">selhal: %1$s</string>
+    <string name="recordClosedFailedUnknown">selhal: neznámá chyba</string>
+    <string name="recordClosedFinished">dokončen</string>
+    <string name="recordClosedFinishedWith">dokončen: %1$s</string>
+    <string name="recordClosedLanded">sloučen do hlavní větve</string>
+    <string name="recordClosedLandedFastForward">sloučen do hlavní větve (fast-forward)</string>
+    <string name="recordClosedLandedMerge">sloučen do hlavní větve (sloučení)</string>
+    <string name="recordClosedLandedPr">sloučen do hlavní větve (pr)</string>
+    <string name="recordClosedMerged">sloučen</string>
+    <string name="recordClosedNoLongerWanted">vzdán – Už není potřeba</string>
+    <string name="recordClosedNoneWentAhead">nic pod ním nepokračovalo</string>
+    <string name="recordClosedParentClosed">nahrazen – úkol „%1$s“ byl uzavřen</string>
+    <string name="recordClosedParentDropped">nahrazen – úkol „%2$s“ (%1$s) byl vzdán</string>
+    <string name="recordClosedProgramDropped">nahrazen – jeho program byl vzdán</string>
+    <string name="recordClosedProgramEnded">nahrazen – jeho program skončil, aniž na něj počkal</string>
+    <string name="recordClosedProgramRead">zodpovězen – jeho program si přečetl výsledek</string>
+    <string name="recordClosedReleased">vydán prostřednictvím externího procesu</string>
+    <string name="recordClosedScriptFinished">jeho skript skončil</string>
+    <string name="recordClosedScriptStopped">jeho skript se zastavil: %1$s</string>
+    <string name="recordClosedSettled">vyřízen</string>
+    <string name="recordClosedSuperseded">nahrazen</string>
+    <string name="recordClosedWithdrawn">stažen jako zastaralý</string>
     <string name="recordComparedComputers">Počítače porovnané při spuštění</string>
     <string name="recordContinue">Pokračovat</string>
     <string name="recordCreated">vytvořen úkol „%1$s“</string>
@@ -5447,12 +5542,18 @@
     <string name="recordHelperAskFirstMate">Pokud je chcete pro tento úkol změnit, požádejte svého prvního důstojníka.</string>
     <string name="recordHelperClosed">Tento úkol je uzavřený. Jeho nastavení zůstává zachováno jako historie.</string>
     <string name="recordHelperLocalCare">Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.</string>
+    <string name="recordHitProblem">nastal problém: %1$s</string>
+    <string name="recordInterruptRequested">požádáno o přerušení</string>
     <string name="recordKnowledgeUsedNote">Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.</string>
     <string name="recordLabelKnowledgeUsed">Použité znalosti</string>
     <string name="recordLabelLiveValidation">Ověření naživo</string>
     <string name="recordLabelMore">Více</string>
     <string name="recordLandsCare">důkladnost: %1$s</string>
     <string name="recordLandsMerged">sloučeno</string>
+    <string name="recordLinkedFollowUp">vytvořen navazující úkol: „%2$s“ (%1$s)</string>
+    <string name="recordLinkedRelated">souvisí s úkolem „%2$s“ (%1$s)</string>
+    <string name="recordLinkedReplaces">nahrazuje úkol „%2$s“ (%1$s)</string>
+    <string name="recordLinkedWaitsFor">čeká na úkol „%2$s“ (%1$s)</string>
     <string name="recordMergedPullRequest">Sloučen pull request %1$s.</string>
     <string name="recordMergingAsksFirst">Nejdřív se zeptá</string>
     <string name="recordMergingOnItsOwn">Slučuje sám</string>
@@ -5599,6 +5700,16 @@
     <string name="recordStartedCrewmateOn">Člen posádky začal pracovat na modelu %1$s.</string>
     <string name="recordStartedOn">Člen posádky %2$s začal pracovat na modelu %1$s.</string>
     <string name="recordStarting">Spouští se</string>
+    <string name="recordStatusCardWaitLifted">Jeho karta už nečeká na událost: %1$s</string>
+    <string name="recordStatusDirectionSaving">zvolená zásada čeká na ověřené uložení</string>
+    <string name="recordStatusHeld">Zadržen, dokud neskončí jeho čekání: %1$s</string>
+    <string name="recordStatusHoldLifted">Zadržení zrušeno</string>
+    <string name="recordStatusOpenAgainFiled">znovu otevřen: pod ním byla vytvořena část (%1$s)</string>
+    <string name="recordStatusOpenAgainOpen">znovu otevřen: část pod ním je stále otevřená</string>
+    <string name="recordStatusProgramStarted">program spuštěn</string>
+    <string name="recordStatusStartWaitLifted">Jeho spuštění už nečeká na událost: %1$s</string>
+    <string name="recordStatusStartedOnRequest">spuštěn na vyžádání</string>
+    <string name="recordStatusStarting">spouští se</string>
     <string name="recordSwitchKeep">Ponechat model %1$s</string>
     <string name="recordSwitchNow">Přepnout hned</string>
     <string name="recordSwitchRunning">Právě se přepíná na model %1$s. Naváže tam, kde skončilo poslední kolo.</string>
@@ -5610,6 +5721,10 @@
     <string name="recordToldCrewmateSomething">Vaše zpráva členovi posádky.</string>
     <string name="recordTryAgain">Zkusit znovu</string>
     <string name="recordUndated">Bez data · %1$s</string>
+    <string name="recordUnlinkedBlockedBy">už ho neblokuje úkol „%1$s“</string>
+    <string name="recordUnlinkedDiscoveredFrom">úkol „%1$s“ už není veden jako navazující</string>
+    <string name="recordUnlinkedRelated">už nesouvisí s úkolem „%1$s“</string>
+    <string name="recordUnlinkedReplacing">už nenahrazuje úkol „%1$s“</string>
     <string name="recordUnreadable">Tento záznam se nepodařilo přečíst.</string>
     <string name="recordUseConcept">Pojem</string>
     <string name="recordUseCurrentRevision">použita revize %1$s, aktuální</string>
@@ -5991,6 +6106,9 @@
         <item quantity="many">%1$s · %2$s potřebuje přihlášení</item>
         <item quantity="other">%1$s · %2$s potřebuje přihlášení</item>
     </plurals>
+    <string name="settingsAddProjectAccount">Účet</string>
+    <string name="settingsAddProjectAccountAutomatic">Ten, který ho může otevřít</string>
+    <string name="settingsAddProjectAccountCheckFailed">Aplikace Infinitary nemohla ověřit, který z vašich účtů ve službě %1$s může tento projekt otevřít. Zkuste to za chvíli znovu.</string>
     <string name="settingsAddProjectAdd">Přidat</string>
     <string name="settingsAddProjectAddFolder">Přidat složku</string>
     <string name="settingsAddProjectAdded">Přidáno: %1$s.</string>
@@ -5999,6 +6117,7 @@
     <string name="settingsAddProjectAddedMark">přidáno</string>
     <string name="settingsAddProjectAdding">Přidává se...</string>
     <string name="settingsAddProjectAlreadyAdded">Projekt %1$s už je přidaný. Jeho řádek je otevřený.</string>
+    <string name="settingsAddProjectChooseAccount">Tento projekt může otevřít více vašich účtů: %1$s. Vyberte jeden v poli „Účet“ a projekt přidejte znovu.</string>
     <string name="settingsAddProjectClose">Zavřít</string>
     <string name="settingsAddProjectFind">Najít repozitář</string>
     <string name="settingsAddProjectFirstmate">Převést nastavení kunchenguid/firstmate</string>
@@ -6012,6 +6131,7 @@
     <string name="settingsAddProjectName">Název</string>
     <string name="settingsAddProjectNew">Nový projekt</string>
     <string name="settingsAddProjectNewProject">Prázdný projekt ve složce %1$s. Kde se slučují jeho změny: %2$s; můžete to změnit v jeho řádku.</string>
+    <string name="settingsAddProjectNoAccountOpens">Žádný z vašich účtů ve službě %1$s tento projekt otevřít nemůže. Přihlaste se k účtu, který to umí, a zkuste to znovu.</string>
     <string name="settingsAddProjectNotAllListed">Nebyly zkontrolovány všechny repozitáře ve službě %1$s, takže některé tu mohou chybět. Chcete-li nějaký přidat, vložte níže jeho odkaz.</string>
     <string name="settingsAddProjectOrPasteLink">Nebo vložte odkaz ze služby %1$s</string>
     <string name="settingsAddProjectOtherHost">Pro jiného hostitele se zeptejte svého prvního důstojníka.</string>
@@ -6943,6 +7063,8 @@
     <string name="settingsFontReading">Písmo pro čtení</string>
     <string name="settingsFontReadingDescription">Co posádka píše na karty.</string>
     <string name="settingsFontSameAsApp">Stejné jako písmo aplikace</string>
+    <string name="settingsForgeAccountSignInAgain">Aplikace Infinitary nemohla přečíst přihlášení ke službě %1$s, které vaše projekty používají, takže nepozná, který účet používají. Přihlaste se k tomuto účtu znovu a pak to zkuste.</string>
+    <string name="settingsForgeAccountUnconfirmed">Aplikace Infinitary nemohla potvrdit, který účet ve službě %1$s teď vaše projekty používají, takže se nic nezměnilo. Zkuste to za chvíli znovu.</string>
     <string name="settingsForgeBrowserGitlabAdd">Add new application</string>
     <string name="settingsForgeBrowserGitlabApplicationId">Application ID</string>
     <string name="settingsForgeBrowserGitlabConfidential">Confidential</string>
@@ -6972,6 +7094,7 @@
     <string name="settingsForgeCommitsAs">Commituje jako</string>
     <string name="settingsForgeConnecting">Připojování...</string>
     <string name="settingsForgeDeviceRole">klonuje a pushuje</string>
+    <string name="settingsForgeGithubCliTooOld">GitHub CLI je starší než verze %1$s, první verze, která se umí přihlásit jedním z několika účtů. Aktualizujte GitHub CLI a zkuste to znovu.</string>
     <string name="settingsForgeKeyDataCenterScopes">Dejte tokenu oprávnění Project read a Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">Server %1$s neodpověděl tak, jak odpovídá Bitbucket Data Center 8.19 nebo novější. Zkontrolujte adresu.</string>
     <string name="settingsForgeMakeKey">Vytvořit klíč na %1$s</string>
@@ -7229,6 +7352,8 @@
     <string name="settingsImageGenerationHeading">Generování obrázků</string>
     <string name="settingsImageGenerationIntro">Členové posádky s nimi vytvářejí obrázky, když je jejich práce potřebuje, například ikonu, sprite nebo ilustraci.</string>
     <string name="settingsImageGenerationSaveFailed">Seznam „Generování obrázků“ se nepodařilo uložit. Zkuste to znovu.</string>
+    <string name="settingsIntegrationsAccountProjects">Projekty, které používají účet %1$s: %2$s. Přesuňte je na jiný účet, nebo nechte jejich úkoly čekat, dokud se účet %1$s znovu nepřihlásí.</string>
+    <string name="settingsIntegrationsAccountRemoval">Odebrat účet %1$s</string>
     <plurals name="settingsIntegrationsActionCount">
         <item quantity="one">%1$s akce</item>
         <item quantity="few">%1$s akce</item>
@@ -7287,7 +7412,10 @@
     </plurals>
     <string name="settingsIntegrationsHomeLineNone">Počítač prvního důstojníka.</string>
     <string name="settingsIntegrationsIntro">K čemu mají váš první důstojník a posádka přístup mimo vaše projekty a jak se každý počítač dostane tam, kde vaše projekty sídlí.</string>
+    <string name="settingsIntegrationsKeepAccount">Ponechat účet</string>
+    <string name="settingsIntegrationsLeaveProjectsWaiting">Nechat je čekat a odebrat</string>
     <string name="settingsIntegrationsMcpAdd">Server MCP</string>
+    <string name="settingsIntegrationsMoveProjects">Přesunout je na účet %1$s a odebrat</string>
     <string name="settingsIntegrationsPauseDetail">Nikdo k němu nemá přístup, dokud ho neobnovíte</string>
     <string name="settingsIntegrationsPaused">pozastaveno</string>
     <string name="settingsIntegrationsPlace">Zde vždy povoleno</string>
@@ -7973,6 +8101,9 @@
     <string name="settingsProjectsFolderPickerFailed">Výběr složky se nepodařilo otevřít. Zkuste to prosím znovu.</string>
     <string name="settingsProjectsFolderSave">Uložit</string>
     <string name="settingsProjectsFolderUseDefault">Použít výchozí</string>
+    <string name="settingsProjectsForgeAccount">Účet</string>
+    <string name="settingsProjectsForgeAccountDescription">Účet u hostitele tohoto projektu, který stahuje změny, pushuje, otevírá pull requesty a pod jehož jménem vznikají commity.</string>
+    <string name="settingsProjectsForgeAccountSignedOut">Odhlášen (úkoly na něj čekají)</string>
     <string name="settingsProjectsGroupNameDescription">Váš projekt si ponechá zkratku %1$s i svou historii. Každý repozitář si ponechá svůj vlastní název.</string>
     <string name="settingsProjectsIntegrations">Integrace</string>
     <string name="settingsProjectsIntegrationsDescription">Připojení omezená volbou „Použít pro“, ke kterým má práce tohoto projektu přístup. „Použít pro“ u připojení změníte v Nastavení → Integrace.</string>
@@ -8506,6 +8637,8 @@
     <string name="settingsSubscriptionsClaudeOwnLogin">přihlášeno jen pro aplikaci Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">Přihlášení ke Claude na počítači %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">přihlášení ke Claude, které používá váš terminál</string>
+    <string name="settingsSubscriptionsComputerMarked">%1$s: %2$s</string>
+    <string name="settingsSubscriptionsComputers">Počítače</string>
     <string name="settingsSubscriptionsConnecting">Připojování…</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailable">Využití navíc zapnuto</string>
     <string name="settingsSubscriptionsCreditsClaudeAvailableUsed">Využití navíc zapnuto · využito %1$s %% vašeho měsíčního limitu</string>
@@ -9395,8 +9528,109 @@
     <string name="taskBrowserStoppedIdle">zastaven po 30 minutách nečinnosti</string>
     <string name="taskBrowserStoppedQuit">zastaven při ukončení aplikace Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">zastaven při uzavření úkolu</string>
+    <string name="taskChecksAllowedToFail">smí selhat</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="one">%1$s smí selhat</item>
+        <item quantity="few">%1$s smějí selhat</item>
+        <item quantity="many">%1$s smí selhat</item>
+        <item quantity="other">%1$s smí selhat</item>
+    </plurals>
+    <string name="taskChecksCancelled">zrušena</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="one">%1$s zrušena</item>
+        <item quantity="few">%1$s zrušeny</item>
+        <item quantity="many">%1$s zrušeno</item>
+        <item quantity="other">%1$s zrušeno</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">nespustila se</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="one">%1$s se nespustila</item>
+        <item quantity="few">%1$s se nespustily</item>
+        <item quantity="many">%1$s se nespustilo</item>
+        <item quantity="other">%1$s se nespustilo</item>
+    </plurals>
+    <string name="taskChecksError">chyba</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="one">%1$s s chybou</item>
+        <item quantity="few">%1$s s chybou</item>
+        <item quantity="many">%1$s s chybou</item>
+        <item quantity="other">%1$s s chybou</item>
+    </plurals>
+    <string name="taskChecksFailed">selhala</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="one">%1$s selhala</item>
+        <item quantity="few">%1$s selhaly</item>
+        <item quantity="many">%1$s selhalo</item>
+        <item quantity="other">%1$s selhalo</item>
+    </plurals>
+    <string name="taskChecksIncomplete">načteno neúplně</string>
+    <string name="taskChecksNeedsDecision">vyžaduje rozhodnutí</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="one">%1$s vyžaduje rozhodnutí</item>
+        <item quantity="few">%1$s vyžadují rozhodnutí</item>
+        <item quantity="many">%1$s vyžaduje rozhodnutí</item>
+        <item quantity="other">%1$s vyžaduje rozhodnutí</item>
+    </plurals>
+    <string name="taskChecksNeutral">neutrální</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="one">%1$s neutrální</item>
+        <item quantity="few">%1$s neutrální</item>
+        <item quantity="many">%1$s neutrální</item>
+        <item quantity="other">%1$s neutrálních</item>
+    </plurals>
+    <string name="taskChecksNone">žádné kontroly</string>
+    <string name="taskChecksNoneReported">žádné nehlášeny</string>
+    <string name="taskChecksOutOfDate">zastaralá</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="one">%1$s zastaralá</item>
+        <item quantity="few">%1$s zastaralé</item>
+        <item quantity="many">%1$s zastaralé</item>
+        <item quantity="other">%1$s zastaralých</item>
+    </plurals>
+    <string name="taskChecksPassed">prošla</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="one">%1$s prošla</item>
+        <item quantity="few">%1$s prošly</item>
+        <item quantity="many">%1$s prošlo</item>
+        <item quantity="other">%1$s prošlo</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">vyžadováno, bez hlášení</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="one">%1$s vyžadována, bez hlášení</item>
+        <item quantity="few">%1$s vyžadovány, bez hlášení</item>
+        <item quantity="many">%1$s vyžadováno, bez hlášení</item>
+        <item quantity="other">%1$s vyžadováno, bez hlášení</item>
+    </plurals>
+    <string name="taskChecksRunning">běží</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="one">%1$s běží</item>
+        <item quantity="few">%1$s běží</item>
+        <item quantity="many">%1$s běží</item>
+        <item quantity="other">%1$s běží</item>
+    </plurals>
+    <string name="taskChecksSkipped">přeskočena</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="one">%1$s přeskočena</item>
+        <item quantity="few">%1$s přeskočeny</item>
+        <item quantity="many">%1$s přeskočeno</item>
+        <item quantity="other">%1$s přeskočeno</item>
+    </plurals>
+    <string name="taskChecksTimedOut">vypršel časový limit</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="one">%1$s s vypršeným časovým limitem</item>
+        <item quantity="few">%1$s s vypršeným časovým limitem</item>
+        <item quantity="many">%1$s s vypršeným časovým limitem</item>
+        <item quantity="other">%1$s s vypršeným časovým limitem</item>
+    </plurals>
+    <string name="taskChecksUnreadable">nelze přečíst všechny kontroly: %1$s</string>
     <string name="taskChecksWaitingForBatch">čeká se na dávku</string>
+    <string name="taskChecksWaitingToStart">čeká na spuštění</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="one">%1$s čeká na spuštění</item>
+        <item quantity="few">%1$s čekají na spuštění</item>
+        <item quantity="many">%1$s čeká na spuštění</item>
+        <item quantity="other">%1$s čeká na spuštění</item>
+    </plurals>
     <string name="taskFilesListen">Poslechnout</string>
     <string name="taskFilesNone">Žádná karta tohoto úkolu zatím neobsahuje soubor, obrázek, záznam ani zvukový klip.</string>
     <string name="taskFilesOpenPicture">Otevřít obrázek: %1$s</string>
