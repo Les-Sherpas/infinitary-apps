@@ -165,14 +165,16 @@ jobs:
       # Play requires 16 KB pages of an app targeting Android 15 or later; this reads every native library in the APK.
       - name: Check every native library loads on 16 KB pages
         run: node scripts/android-alignment.ts android/app/build/outputs/apk/debug/app-debug.apk
-      # The emulator jobs never write a cache and restore main's, written by this job, so the fill also builds and
-      # downloads what connectedDebugAndroidTest reads beyond the build: the instrumented test APK's libraries and AGP's
-      # test platform. Without them each emulator job fetches those from Maven Central, which can answer 429. A fill
-      # whose build failed keeps no Gradle cache, so it fetches nothing more.
-      - name: Fetch what the emulator journeys read, for main's cache
+      # The emulator jobs and the release bundle's build never write a cache and restore main's, written by this job, so
+      # the fill also builds and downloads what connectedDebugAndroidTest and bundleRelease read beyond the build: the
+      # instrumented test APK's libraries and AGP's test platform, and what only a release build resolves: the Compose
+      # group mapping produceReleaseComposeMapping reads and the lint lintVitalAnalyzeRelease runs. Without them each of
+      # those jobs fetches them from Maven Central, which can answer 429. A fill whose build failed keeps no Gradle
+      # cache, so it fetches nothing more.
+      - name: Fetch what the emulator journeys and the release bundle read, for main's cache
         if: ${{ inputs.fill && github.ref == 'refs/heads/main' && steps.build.outcome == 'success' }}
         working-directory: android
-        run: ./gradlew --stacktrace :app:fetchJourneyInputs
+        run: ./gradlew --stacktrace :app:fetchJourneyInputs :app:bundleRelease
       - name: Save the Robolectric framework from main
         # Only a build that passed ran every JVM test, so only it holds the whole framework. One that failed at a refused
         # download holds at most the framework restored from an older key, which a save would keep under this key, and
