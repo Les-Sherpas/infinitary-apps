@@ -11,7 +11,7 @@ What the first mate and every crewmate are now told (`CARD_AUTHORING`):
 - Anything waiting on the captain - a choice, a consent, a sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes the card a decision whose choices each say what follows; any other card is a note naming the crew's next step and its owner.
 - What the crew decided or does next is a fact on the card with its owner; the clause sending a recommended next move to the report is gone.
 - A card's title and body each stand alone and name the work, never only a PR number or SHA, and a task key comes with its task's title.
-- The emit tool's note sentence keeps only that a note is never an unasked FYI; what a note names is the rule above.
+- The emit tool's note sentence is gone: what a note names is the rule above, and that a card needs the captain is the card-allowed rule both are served.
 
 What answer tasks and planners are now told:
 
@@ -26,8 +26,8 @@ What tool words now say:
 The reader check's readings become clear sentences, oriented and next step (`cardReader.ts`); the replay gate's hand-scored `oriented_share` and `next_step_share` measure the rule on recorded cards (`docs/replay-harness.md`).
 No new field, refusal or drawn line reads the words.
 
-Homes: the merged rule, the crew sentence and the title clause in the shared part of `CARD_AUTHORING`; the note sentence in the emit tool's mechanics; the plan step sentence in the plans part.
-Token cost: the first mate's fixed context grows by about 34 tokens (characters / 4, the app's own count: +136 characters for the merged rule, +34 for the title clause, -34 for the note sentence). Main already read over its budget before this change, and its trim is separate work.
+Homes: the merged rule, the crew sentence and the title clause in the shared part of `CARD_AUTHORING`; the plan step sentence in the plans part.
+Token cost: the first mate's fixed context shrinks by about 4 tokens (characters / 4, the app's own count: +136 characters for the merged rule, +34 for the title clause, -66 for the note sentence, and -121 for the three trimmed sentences below, 8 to 10, which the captain chose to trim here so the change stays inside the first mate's budget).
 
 `FLEET_STARTED_ANSWER_WORDS` (`crewStartedWords.ts`) still sends a fleet-started answer's next move to its report, since that answer goes to the first mate, never the captain (INF-4574).
 
@@ -48,8 +48,8 @@ For the crewmate and the first mate alike:
    After: "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title."
    Mark: moved - the body standing alone is now the opening rule in 1; the title still names the work and gains the task key.
 5. Before (tool emit_card, and the crewmate's command infinitary-card-axi emit): "A note is one fact the user needs surfaced, never an unasked FYI."
-   After: "A note is never an unasked FYI."
-   Mark: dropped - "one fact the user needs surfaced", which the merged rule in 3 replaces with a needed fact and the crew's next step.
+   After: none.
+   Mark: dropped - "one fact the user needs surfaced", which the merged rule in 3 replaces with a needed fact and the crew's next step; "never an unasked FYI" repeats "A card is allowed only when work cannot move forward without a captain decision, or the captain cannot move forward without seeing that fact", which the first mate's output contract and the crewmate's card rule both keep.
 
 For the crewmate only:
 
@@ -61,3 +61,15 @@ For the crewmate only:
    Mark: kept - it says all it did, and adds orienting and the captain's choice.
 
 Added for the crewmate only: the stop's "When the captain ends it, your open card asks them how the work goes on.", and the integration call and ask-ahead reasons now carry the same words as 7.
+
+Trimmed to keep the first mate inside its budget (the captain's choice on the review):
+
+8. Before (`CARD_AUTHORING`, both): "Write times on cards, replies and reports in the captain's context-named local time zone (9:05 AM), converted from UTC and never UTC alone, and the text in their context-named language unless they ask otherwise; quotes keep theirs."
+   After: "Write times on cards, replies and reports in the captain's context-named local time zone (9:05 AM), never UTC alone, and the text in their context-named language unless they ask otherwise; quotes keep theirs."
+   Mark: kept - writing a time in the local zone already converts it; "never UTC alone" stays.
+9. Before (`FLEET_WORK`, both): "Omit an option that gets nothing the recommended one does not; state a question left with one option as a fact, not a question."
+   After: "State a question left with one option as a fact, not a question."
+   Mark: dropped as a true repeat - the sentence before it keeps the rule: "Every option must be one the captain would seriously consider: it gets something the others do not and gives something up".
+10. Before (the first mate's core, WHEN IN DOUBT): "Never guess or invent fleet state."
+    After: none.
+    Mark: dropped as a true repeat - the core's opening keeps it: "Before answering a factual question, look it up (the context, a typed lookup or a delegated read), or say plainly that you have not checked", with "WHEN IN DOUBT: read the record or delegate a read".

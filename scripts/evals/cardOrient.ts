@@ -45,14 +45,19 @@ export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
     "title and body each stand alone and name the work plainly, not only a PR number or SHA.",
   ],
   [
-    "A note is never an unasked FYI.",
-    "A note is one fact the user needs surfaced, never an unasked FYI.",
+    "never a revise button. An action's effect",
+    "never a revise button. A note is one fact the user needs surfaced, never an unasked FYI. An action's effect",
   ],
   [
     "What this write does and why, which the captain reads on the app's approval card as your only words there: written for a captain who has forgotten the task, naming any choice of theirs it changes and what follows it.",
     "Why this write is needed, which the captain reads on the app's approval card.",
   ],
   [" When the captain ends it, your open card asks them how the work goes on.", ""],
+  ["local time zone (9:05 AM), never UTC alone,", "local time zone (9:05 AM), converted from UTC and never UTC alone,"],
+  [
+    "says both. State a question",
+    "says both. Omit an option that gets nothing the recommended one does not; state a question",
+  ],
 ];
 
 /** The served words an arm hands a model: `old` as they stood before the rewrite, `new` as committed. */
