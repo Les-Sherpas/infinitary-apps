@@ -2944,9 +2944,17 @@
         ],
         "issues": [
           "data-projects-folder-path horizontal overflow",
-          "input horizontal overflow",
           "span vertical overflow",
           "span vertical overflow"
+        ]
+      },
+      {
+        "platform": "mac",
+        "on": [
+          "pl settings/projects"
+        ],
+        "issues": [
+          "input horizontal overflow"
         ]
       }
     ],
