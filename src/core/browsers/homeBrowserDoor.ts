@@ -64,7 +64,10 @@ export class HomeBrowserDoor {
       now: this.now,
       ...(options.onProblem ? { onProblem: options.onProblem } : {}),
     });
-    this.pairing.subscribe(() => this.changed());
+    this.pairing.subscribe(() => {
+      this.changed();
+      void this.read();
+    });
     void this.read();
     this.timer = setInterval(() => void this.read(), options.readMs ?? TAILSCALE_READ_MS);
     this.timer.unref?.();
@@ -158,10 +161,14 @@ export class HomeBrowserDoor {
     this.listeners.clear();
   }
 
-  /** Asks the Tailscale app again, and renews a kept certificate that is due. */
+  /** Asks the Tailscale app again while the door may listen, and renews a kept certificate that is due. */
   async read(): Promise<void> {
     const was = JSON.stringify(this.tailscale());
-    this.reading = await readTailscaleApp(this.options.tailscaleCommand);
+    // Only while the door may listen: a computer with no browser paired and no
+    // link open never runs the Tailscale app's command line.
+    this.reading = this.pairing.any()
+      ? await readTailscaleApp(this.options.tailscaleCommand)
+      : { state: "none" };
     const reading = this.reading;
     if (reading.state === "ready") {
       if (this.certificate?.name !== reading.name)
