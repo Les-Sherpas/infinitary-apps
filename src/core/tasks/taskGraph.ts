@@ -5,7 +5,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import { taskStatusSchema } from "@shared/tasks";
 import { seatTool } from "../axi/appToolWords";
 import type { TaskEventActor } from "../storage/taskEventStore";
-import type { TaskLink, TaskLinkType } from "../storage/taskLinkStore";
+import type { ClosedBlocker, TaskLink, TaskLinkType } from "../storage/taskLinkStore";
 import type { MergeAuthorization, TaskRecord, TaskStatus } from "../storage/taskRecords";
 import type { TaskReference, TaskReferenceKind } from "../storage/taskReferenceStore";
 import { holdingWaits } from "./holdingWaits";
@@ -292,8 +292,12 @@ export class TaskGraph {
   }
 
   /** Every edge from or to one of these tasks, in `allLinks` order. */
-  linksTouching(ids: readonly string[]): TaskLink[] {
-    return this.writer.links.listTouching(ids);
+  linksTouching(ids: readonly string[], closed?: Map<string, ClosedBlocker>): TaskLink[] {
+    return this.writer.links.listTouching(ids, closed);
+  }
+
+  shareIncoming(id: string, links: readonly TaskLink[]): void {
+    this.writer.links.shareIncoming(id, links);
   }
 
   /**
