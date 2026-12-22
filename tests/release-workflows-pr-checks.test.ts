@@ -241,19 +241,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // waiting for the rest of code-checks.
     const journeyStatus = gate.find((step) => step.name === "Journeys the change requests");
     expect(ci.jobs["journeys-list"]?.steps).toContain(journeyStatus);
-    // INF-16338: each reading part hides origin/main from its tests, as the
-    // swept batch's one-commit checkout holds none (INF-15728's fault).
+    // INF-16338: each reading part hides origin/main, as the swept batch's checkout holds none.
     const hides = gate.filter((step) => step.name === "Hide main's ref from the tests");
     expect(hides.map((step) => step.run)).toEqual(
       Array(3).fill("git update-ref -d refs/remotes/origin/main"),
     );
-    for (const [hide, reader] of [
-      [hides[0], reach],
-      [hides[1], later],
-      [hides[2], wideLater],
-    ]) {
-      expect(hide?.if).toBe(reader?.if);
-      expect(gate.indexOf(hide ?? {})).toBe(gate.indexOf(reader ?? {}) - 1);
+    for (const [i, reader] of [reach, later, wideLater].entries()) {
+      expect(hides[i]?.if).toBe(reader?.if);
+      expect(gate.indexOf(hides[i] ?? {})).toBe(gate.indexOf(reader ?? {}) - 1);
     }
     const testTools = gate.filter((step) => step.uses === "./.github/actions/linux-test-tools");
     expect(testTools).toHaveLength(3);
