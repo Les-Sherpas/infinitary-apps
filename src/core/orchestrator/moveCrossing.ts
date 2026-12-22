@@ -434,6 +434,22 @@ export const MOVE_CROSSING = {
         "nothing on a computer out of reach can be waited for; the switch waits on the task's record and goes on where the task lands",
     },
   },
+  effortSwitch: {
+    store: "A change of reasoning effort waiting for the turn's end",
+    where: { record: ["effort_switch"] },
+    computer: {
+      crosses:
+        "the task's own effort took the change at once; the first open where the task lands opens at it and spends the waiting change",
+    },
+    home: {
+      crosses:
+        "the task's own effort took the change at once; the first open where the task lands opens at it and spends the waiting change",
+    },
+    away: {
+      crosses:
+        "the task's own effort took the change at once; the first open where the task lands opens at it and spends the waiting change",
+    },
+  },
   computerChoice: {
     store: "The captain's keep in line, and the hours a direction gives the computer",
     where: { record: ["line_kept", "hours_watch"] },
