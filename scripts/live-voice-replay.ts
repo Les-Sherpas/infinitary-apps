@@ -188,10 +188,10 @@ delete process.env.OPENAI_API_KEY;
 delete process.env.GEMINI_API_KEY;
 /** Every key and sign-in token the run holds, so none is written out. */
 const secrets = new Set(Object.values(keys).filter((key): key is string => Boolean(key)));
-const judge: Judge | undefined = args["test-call"]
+const judge: Judge | undefined = args["test-call"] || args.accounts
   ? undefined
   : chatJudge(keys, args["judge-model"]);
-if (!args["test-call"] && !judge) {
+if (!args["test-call"] && !args.accounts && !judge) {
   console.error("Name --judge-model, with OPENROUTER_API_KEY or OPENAI_API_KEY set, for the words judge");
   process.exit(2);
 }
