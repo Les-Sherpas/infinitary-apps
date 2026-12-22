@@ -97,7 +97,8 @@ export function WhileItWorks({
           <Switch
             checked={on}
             aria-label={m.settingsDevicesSchedulerNamed({ device: label })}
-            disabled={pending}
+            // Not disabled while the home answers: a disabled button drops the keyboard's focus.
+            off={pending}
             onChange={(next) => turn(next, false)}
           />
           {waiting !== null && (
