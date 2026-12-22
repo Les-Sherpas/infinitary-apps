@@ -625,9 +625,14 @@ function bindLibsecret(): LibsecretService {
   ]);
 
   const schemaName = "app.infinitary.Secrets";
+  // SECRET_SCHEMA_DONT_MATCH_NAME: searches match store and slot alone. GNOME
+  // Keyring loads a keyring that is locked at its start without each item's
+  // plain xdg:schema, so a search naming the schema finds nothing there and a
+  // locked root would read absent, then lost (#1637). Writes still set
+  // xdg:schema on each item (`create`).
   const schema = schemaNew(
     schemaName,
-    0,
+    2,
     "const char *",
     "store",
     "int",

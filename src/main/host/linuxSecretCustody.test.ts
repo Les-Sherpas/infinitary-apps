@@ -15,7 +15,12 @@ import {
 } from "../../../tests/helpers/linuxSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../../core/hostEnv";
-import type { CustodyRead, CustodyWrite, SecretCustody } from "../../core/secrets/custody";
+import type {
+  CustodyRead,
+  CustodyRemove,
+  CustodyWrite,
+  SecretCustody,
+} from "../../core/secrets/custody";
 import { ProtectedSecrets } from "../../core/secrets/protected";
 import { SecretRequests } from "../../core/secrets/requests";
 
@@ -47,6 +52,7 @@ for await (const line of createInterface({ input: process.stdin })) {
   const { id, op, slot, bytes, create } = JSON.parse(line);
   const result =
     op === "read" ? await custody.read(slot)
+    : op === "remove" ? await custody.remove(slot)
     : op === "write" ? await custody.write(slot, Buffer.from(bytes, "base64"))
     : op === "setup" ? (await custody.setup()) ?? "ready"
     : op === "offered" ? await custody.keyringPassword.offered()
@@ -61,8 +67,9 @@ for await (const line of createInterface({ input: process.stdin })) {
 /** A custody answer as the child sends it: a value travels as base64 text. */
 type Wire = Exclude<CustodyRead, { kind: "value" }> | { kind: "value"; bytes: string };
 
-/** GNOME Keyring's password methods and the setup reading, as the child answers them. */
+/** Removing a slot, GNOME Keyring's password methods and the setup reading, as the child answers them. */
 type KeyringSide = {
+  remove: (slot: "root") => Promise<CustodyRemove>;
   lacking: () => Promise<string>;
   offered: () => Promise<boolean>;
   open: (password: string, create: boolean) => Promise<string>;
@@ -72,7 +79,8 @@ type Session = {
   home: string;
   env: NodeJS.ProcessEnv;
   custody: (store: string) => SecretCustody & KeyringSide;
-  restartKeyring: () => Promise<void>;
+  /** Restarts gnome-keyring, unlocking the login keyring only when `unlocked` sends its password. */
+  restartKeyring: (unlocked?: boolean) => Promise<void>;
 };
 
 const children: ChildProcess[] = [];
@@ -111,7 +119,7 @@ async function session(bus: boolean, empty = false): Promise<Session> {
   return {
     home,
     env,
-    restartKeyring: async () => {
+    restartKeyring: async (unlocked = true) => {
       // Only processes whose HOME is this test's fixture can be stopped.
       const keepers = sessionProcesses(home).filter(
         (pid) =>
@@ -123,11 +131,14 @@ async function session(bus: boolean, empty = false): Promise<Session> {
       await expect
         .poll(() => sessionProcesses(home).filter((pid) => keepers.includes(pid)))
         .toEqual([]);
-      const keyring = spawn("gnome-keyring-daemon", ["--unlock", "--components=secrets"], {
-        env,
-        stdio: ["pipe", "ignore", "inherit"],
-      });
-      keyring.stdin.end(KEYRING_PASSWORD);
+      // Without a password it starts as after an automatic login: the login
+      // keyring loads from its file still locked.
+      const keyring = spawn(
+        "gnome-keyring-daemon",
+        [unlocked ? "--unlock" : "--daemonize", "--components=secrets"],
+        { env, stdio: ["pipe", "ignore", "inherit"] },
+      );
+      keyring.stdin.end(unlocked ? KEYRING_PASSWORD : "");
       expect(await new Promise((resolve) => keyring.once("exit", resolve))).toBe(0);
     },
     custody: (store) => {
@@ -158,6 +169,7 @@ async function session(bus: boolean, empty = false): Promise<Session> {
         },
         write: async (slot, bytes) =>
           (await ask({ op: "write", slot, bytes: bytes.toString("base64") })) as CustodyWrite,
+        remove: async (slot) => (await ask({ op: "remove", slot })) as CustodyRemove,
         lacking: async () => (await ask({ op: "setup" })) as string,
         offered: async () => (await ask({ op: "offered" })) as boolean,
         open: async (password, create) =>
@@ -292,6 +304,32 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     await restartKeyring();
     expect(locked()).toBe("(<false>,)");
     expect(await store.read("root")).toEqual({ kind: "value", bytes: root });
+  });
+
+  // Intent: outside request #1637 - after a restart with automatic login the
+  // login keyring loads from its file still locked, and Secrets must read it
+  // as locked, never as a missing root (lost), then read the value once the
+  // keyring is unlocked from another process, with no restart of the app.
+  // A lock in place (the test above) keeps each item's schema in memory and
+  // does not show this; only a keyring loaded locked does.
+  it("reads a keyring that restarted locked as locked, and its items once another process unlocks it", async () => {
+    const { env, home, custody, restartKeyring } = await session(true);
+    const store = custody("infinitary-restart-probe");
+    const root = Buffer.alloc(32, 6);
+    expect(await store.write("root", root)).toBe("stored");
+    await restartKeyring(false);
+    const keyring = secretService(env);
+    expect(keyring.locked()).toBe("(<true>,)");
+    expect(await store.read("root")).toEqual({ kind: "locked" });
+    expect(await store.write("root", Buffer.alloc(32, 9))).toBe("locked");
+    expect(await store.remove("root")).toBe("locked");
+    expect(keyring.locked()).toBe("(<true>,)");
+    expect(await custody("infinitary-restart-probe").open(KEYRING_PASSWORD, false)).toBe(
+      "unlocked",
+    );
+    expect(keyring.locked()).toBe("(<false>,)");
+    expect(await store.read("root")).toEqual({ kind: "value", bytes: root });
+    expect(prompters(home)).toEqual([]);
   });
 
   // Intent: INF-10161 - a home with no screen opens or makes GNOME Keyring's
