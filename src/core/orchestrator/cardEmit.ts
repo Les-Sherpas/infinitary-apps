@@ -418,41 +418,21 @@ export class CardEmits {
     if (
       [owner, input.taskId].some((id) => id && this.host.tasks.get(id)?.delivery?.captainAction)
     ) {
-      // INF-1137 friction 2: answer on the required-action card without
-      // replacing the app's instructions, generation or completion controls.
-      const answer = input.reply?.trim();
-      if (
-        existing &&
-        existing.author === "firstmate" &&
-        owner &&
-        this.host.tasks.get(owner)?.delivery?.captainAction &&
-        (!input.taskId || input.taskId === owner) &&
-        context.author === "firstmate" &&
-        answer
-      ) {
-        if (answer.length > CARD_REPLY_MAX_CHARS)
-          throw new Error(`A reply is at most ${CARD_REPLY_MAX_CHARS} characters.`);
-        const named = this.threads.answerFacts(existing, input.answersMessage);
-        if ("refusal" in named) throw new Error(`Card refused: ${named.refusal}`);
-        const line = this.stack.addMessage(
-          existing.id,
-          "firstmate",
-          answer,
-          undefined,
-          undefined,
-          undefined,
-          false,
-          named.facts,
+      // INF-1137 friction 2: the required-action card keeps the app's
+      // instructions, generation and completion controls, so the first mate
+      // answers on it with a reply alone (`onReplyAlone`, no body). A body
+      // beside a reply is refused whole, since writing only the reply would
+      // let the first mate tell the captain the card says what it does not
+      // (INF-16311).
+      if (context.author === "firstmate") {
+        // i18n-exempt: a refusal served only to the first mate's model
+        const replied = input.reply?.trim() ? " Nothing was written, your reply included." : "";
+        throw new Error(
+          `This required-action card keeps its app-owned instructions and confirmation, so a body sent to it is refused.${replied} To answer here, ${seatTool("emit_card")} with this same id and reply, leaving body out; the host writes only the thread line. To change the step's words, such as naming a wait its thread revealed, use ${seatTool("update_task")} revise_required_action; record that wait itself with ${seatTool("link_tasks")} blocks from the task that does or watches the work, or ${seatTool("update_task")} hold with on_event for an outside event still to come. Use ${seatTool("update_task")} drop with a reason to cancel.`,
         );
-        this.noteWrite(written, existing.id, false, this.threads.lineResult(line, named));
-        return existing.id;
       }
       throw new Error(
-        `This required-action card keeps its app-owned instructions and confirmation. To answer here, ${appTool("emit_card")} with this same id and reply; the host keeps the body and controls unchanged. ${
-          context.author === "firstmate"
-            ? `To change the step's words, such as naming a wait its thread revealed, use ${seatTool("update_task")} revise_required_action; record that wait itself with ${seatTool("link_tasks")} blocks from the task that does or watches the work, or ${seatTool("update_task")} hold with on_event for an outside event still to come. Use ${seatTool("update_task")} drop with a reason to cancel.`
-            : `To change the step's words, use ${appTool("revise_required_action")}; a wait it needs goes in your report.`
-        }`,
+        `This required-action card keeps its app-owned instructions and confirmation. To answer here, ${appTool("emit_card")} with this same id and reply; the host keeps the body and controls unchanged. To change the step's words, use ${appTool("revise_required_action")}; a wait it needs goes in your report.`,
       );
     }
     if (!existing && resolved) this.refuseAnsweredRevision(resolved, input);

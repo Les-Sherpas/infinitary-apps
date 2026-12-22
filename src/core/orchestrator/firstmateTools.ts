@@ -601,9 +601,7 @@ export function buildFirstmateTools(
       supervisor.declareStandaloneRequiredActions(card, cardId);
       // A write that left the card as it was and added a line is the first
       // mate's words in the card's thread, never a card shown again, so it is
-      // a reply on that card, named or not (INF-5202). A required-action
-      // card keeps the app's own body and controls, so every write on it is
-      // one (INF-4667 finding 3).
+      // a reply on that card, named or not (INF-5202).
       const inThread = written.line !== undefined && written.changed === false;
       host.noteDelivery(
         {
