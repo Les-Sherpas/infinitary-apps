@@ -17,6 +17,7 @@ import {
   type VoiceMove,
 } from "@shared/voiceMoves";
 import { asTheVoice } from "../askedFromTheCommand";
+import { contractChange, listsChange } from "../connection/contractChanges";
 import {
   CALL_SETUP,
   CARD_ACT_REFUSALS,
@@ -81,6 +82,18 @@ export type CallListener = {
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
   phone?: boolean;
 };
+
+const CALL_VOICE_MOVES = contractChange("call-voice-moves");
+const CALL_VOICE_VIEW = contractChange("call-voice-view");
+const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
+
+export function callCapabilities(changes: readonly string[] | null | undefined) {
+  return {
+    moves: listsChange(changes, CALL_VOICE_MOVES),
+    viewSwitch: listsChange(changes, CALL_VOICE_VIEW),
+    held: listsChange(changes, CALL_VOICE_HELD_PRESSES),
+  };
+}
 
 /** What a call asks of the first mate. */
 export type CallFirstMate = {

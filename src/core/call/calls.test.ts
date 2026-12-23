@@ -27,7 +27,7 @@ import {
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
-import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { type CallFirstMate, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
 import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
@@ -674,7 +674,14 @@ describe("a call's moves on the card stack", () => {
       for (const viewSwitch of [false, true]) {
         it(`routes a view press with phone=${phone}, moves=${moves}, viewSwitch=${viewSwitch}`, async () => {
           pickGrok();
-          const started = await calls.start({}, { ...listener, moves, phone, viewSwitch });
+          const changes = [
+            ...(moves ? ["call-voice-moves"] : []),
+            ...(viewSwitch ? ["call-voice-view"] : []),
+          ];
+          const started = await calls.start(
+            {},
+            { ...listener, phone, ...callCapabilities(changes) },
+          );
           if (!started.started) throw new Error(started.reason);
           const id = standIn.press("cards.view", undefined, { value: "list" });
           if (!phone && moves && viewSwitch) {
