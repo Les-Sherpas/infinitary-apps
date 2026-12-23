@@ -312,7 +312,7 @@ describe("FirstmateAgent", () => {
     // drain's turn while it runs.
     await message;
     expect(walks).toHaveLength(1);
-    const served = [...session.prompts, ...session.steers.map((steer) => steer.text)];
+    const served = [...session.prompts, ...session.steers];
     expect(served.join("\n")).toContain("how is it going?");
     session.emitTurnEnd("Noted.");
     session.resolveNextPrompt();
