@@ -7,6 +7,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
+import { CrewToolHooks } from "./crewToolHooks";
 import {
   asksPersistent,
   persistentAskFor,
@@ -85,6 +86,29 @@ describe("a task's Persistent ask", () => {
     startPersistentBudget(core, "build", { sent: "persistent", until: sent?.until });
     expect(tasks.get("build")?.shape?.persistent_since).toBe(61_000);
     tick(60_000);
+    expect(persistentAskFor(core, "build", ASTRA)).toEqual({
+      until: 61_000 + PERSISTENT_BUDGET_MS,
+    });
+  });
+
+  it("starts the budget when the home hears of the first request sent at Persistent, and only then", () => {
+    // INF-16723 review finding F12: the deadline rides the note of what a request went at.
+    const { core, tasks, tick } = setup();
+    (core.options as { broadcastEvent?: () => void }).broadcastEvent = () => {};
+    const hooks = new CrewToolHooks(core);
+    tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
+    const refused = persistentAskFor(core, "build", ASTRA);
+    hooks.notePersistent("build", ASTRA, {
+      sent: "max",
+      until: refused?.until,
+      reason: "OpenAI refused Persistent before any output",
+    });
+    expect(tasks.get("build")?.shape?.persistent_since).toBeUndefined();
+    tick(60_000);
+    const sent = persistentAskFor(core, "build", ASTRA);
+    hooks.notePersistent("build", ASTRA, { sent: "persistent", until: sent?.until });
+    expect(tasks.get("build")?.shape?.persistent_since).toBe(61_000);
+    tick(60 * 60 * 1000);
     expect(persistentAskFor(core, "build", ASTRA)).toEqual({
       until: 61_000 + PERSISTENT_BUDGET_MS,
     });
