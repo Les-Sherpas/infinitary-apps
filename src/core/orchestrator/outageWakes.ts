@@ -30,6 +30,11 @@ export type OutageFacts =
       keptReport?: string;
       /** For a provider refusal: the other open tasks on the same account (`sameAccountWords`). */
       sameAccount?: WakeTask[];
+      /**
+       * The failure is the plan's allowance running out (`isSpentAllowance`):
+       * it waits for the reset, so no still-down wake follows.
+       */
+      spentAllowance?: true;
     }
   | {
       /** The honest retry: the lane is still failing fifteen minutes into its outage. */
@@ -147,6 +152,7 @@ export function outageFailedWake(
   keptReport?: string,
   sameAccount?: readonly WakeTask[],
   serverReason?: string,
+  options: { spentAllowance?: boolean } = {},
 ): TypedWake {
   return {
     facts: {
@@ -157,6 +163,7 @@ export function outageFailedWake(
       ...(serverReason ? { serverReason } : {}),
       ...(keptReport ? { keptReport } : {}),
       ...(sameAccount ? { sameAccount: sameAccount.map(({ id, title }) => ({ id, title })) } : {}),
+      ...(options.spentAllowance ? { spentAllowance: true as const } : {}),
     },
   };
 }
@@ -464,8 +471,9 @@ export const OUTAGE_WORDS: KindWords<OutageFacts> = {
     (remaining.length
       ? ` These tasks did not move: ${remaining.join(", ")}. Check which accounts their projects can use.`
       : ""),
+  // i18n-exempt: served to the first mate, never shown to a person
   "outage-failed": (facts) =>
-    `[fm-op] ${facts.crewmate}'s turn on task ${facts.task.id} "${facts.task.title}" failed at the provider: ${facts.error}.${serverReasonWords(facts.serverReason)}${keptReportWords(facts.keptReport)}${sameAccountWords(facts.sameAccount)} Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
+    `[fm-op] ${facts.crewmate}'s turn on task ${facts.task.id} "${facts.task.title}" failed at the provider: ${facts.error}.${serverReasonWords(facts.serverReason)}${keptReportWords(facts.keptReport)}${sameAccountWords(facts.sameAccount)} Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. ${facts.spentAllowance ? "Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits." : "You will hear when it answers again, and if it is still failing in 15 minutes."} You can still steer or interrupt it.`,
   "outage-still-down": (facts) =>
     `[fm-op] ${facts.crewmate ?? `the crewmate on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is still failing at the provider after ${Math.round(facts.downMs / 60_000)} minutes and ${facts.failures} tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
   "provider-stuck": (facts) =>
