@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "package-order-mismatch-before-answer-end",
-      "reason": "A Linux computer installing its package over the connection now counts the deb as sent when root's step had every byte and ended before the home's answer did, so a deb that failed its SHA-256 check always gives the checksum refusal. That ordering needs a package small enough to check before its answer's end arrives, as the test's few-kilobyte fixture is; a real package takes far longer to check than its answer takes to end, so people do not see a difference. The change also makes the checksum refusal test force both orders."
+      "reason": "A Linux computer installing its package over the connection now gives the checksum refusal when root's step took the whole deb and ended before the home's answer did. Only a package small enough to check before its answer ends, like the test's fixture, meets that order, so people see no difference. The checksum refusal test now forces both orders."
     }
   ]
 }
