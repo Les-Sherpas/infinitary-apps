@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "остановлен после 30 минут простоя",
   "taskBrowserStoppedQuit": "остановлен при выходе из Infinitary",
   "taskBrowserStoppedTaskClosed": "остановлен при закрытии задачи",
+  "taskCaptainPartActivity": "Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.",
   "taskChecksAllowedToFail": "необязательно",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -192,6 +193,7 @@
   "taskMoveCrashHeld": "Приложение дважды неожиданно остановилось во время её хода, поэтому ваш старпом решает, как она продолжится.",
   "taskMoveWithFirstmate": "Задача у вашего старпома.",
   "taskNextMoveCrewStopped": "Член экипажа остановил её {ago} назад и перенёс в бэклог: {why}. Она ждёт, пока {until}, и ничего не вернётся на ревью, пока её не запустят.",
+  "taskNextMoveFirstmateSilent": "Вашему старпому сообщили дважды, и он не ответил.",
   "taskNextMoveReviewStopped": "Ревью {review} остановило её {ago} назад и перенесло в бэклог: {why}. Она ждёт, пока {until}, и ничего не вернётся на ревью, пока её не запустят.",
   "taskNoteReworkHeld": "Карточка слияния «{title}» придержана до конца проверок новой версии.",
   "taskNoteSameFiles": "В версии {head} те же файлы, что и в {reviewed}, поэтому ревью и подтверждение той версии распространяются и на неё.",

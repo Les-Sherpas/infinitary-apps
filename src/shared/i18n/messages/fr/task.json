@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "arrêté après 30 min sans usage",
   "taskBrowserStoppedQuit": "arrêté quand Infinitary a quitté",
   "taskBrowserStoppedTaskClosed": "arrêté à la clôture de la tâche",
+  "taskCaptainPartActivity": "Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.",
   "taskChecksAllowedToFail": "échec autorisé",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -175,6 +176,7 @@
   "taskMoveCrashHeld": "L'app s'est arrêtée de façon inattendue deux fois pendant son tour, donc votre second choisit comment elle continue.",
   "taskMoveWithFirstmate": "Elle est entre les mains de votre second.",
   "taskNextMoveCrewStopped": "Son équipier l’a arrêtée il y a {ago} et l’a déplacée dans Réserve : {why}. Elle attend : {until}, et rien ne retourne en revue avant qu’elle démarre.",
+  "taskNextMoveFirstmateSilent": "Votre second a été prévenu deux fois et n’a pas répondu.",
   "taskNextMoveReviewStopped": "Sa revue {review} l’a arrêtée il y a {ago} et l’a déplacée dans Réserve : {why}. Elle attend : {until}, et rien ne retourne en revue avant qu’elle démarre.",
   "taskNoteReworkHeld": "Carte de fusion « {title} » gardée de côté jusqu’à la fin des vérifications de sa nouvelle version.",
   "taskNoteSameFiles": "{head} a les mêmes fichiers que {reviewed} : la revue et la preuve de cette version le couvrent.",

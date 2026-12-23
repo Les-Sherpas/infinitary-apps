@@ -10,6 +10,7 @@ import type { RequiredActionRevisionInput } from "@shared/requiredActions";
 import { type ReviewWindow, reviewWindowOf } from "@shared/reviewWindow";
 import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
+import { CAPTAIN_GIVES, type CaptainGives } from "@shared/tasks";
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS } from "@shared/taskTitle";
 import { type Static, Type } from "typebox";
 import { seatTool } from "../axi/appToolWords";
@@ -104,6 +105,8 @@ export type TaskToolsDelegate = {
     reason?: string;
     /** The captain asked for it to wait (INF-3846 piece 2): it counts as stopped by them. */
     captainStop?: boolean;
+    /** What only the captain gives, asked on an open decision card about it (`declareCaptainPart`). */
+    captainPart?: CaptainGives;
     /** Prerequisites to add. Already-linked ones stay; none are removed. */
     declaredBlockers?: string[];
     verdict?: string | null;
@@ -458,6 +461,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         stringEnum(START_POLICY_VALUES, {
           description:
             "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a captain-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
+        }),
+      ),
+      captain_part: Type.Optional(
+        stringEnum(CAPTAIN_GIVES, {
+          description:
+            "On standing work you were woken about: what only the captain gives, recorded after a decision card naming it in task_id asks them: your own, or its crewmate's you revised or steered. The app counts the wakes before that card closes as answered and raises no card of its own while it is up.",
         }),
       ),
       // What it records is said on start_policy, so it is served bare.
@@ -969,6 +978,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           ? { reason: params.reason.trim() }
           : {}),
         ...(params.captain_stop ? { captainStop: true } : {}),
+        ...(params.captain_part ? { captainPart: params.captain_part } : {}),
         ...(params.blocked_by !== undefined ? { declaredBlockers: params.blocked_by } : {}),
         ...(params.verdict !== undefined ? { verdict: params.verdict } : {}),
       };
