@@ -109,6 +109,12 @@ public enum PhoneVoiceMoves {
     }
 }
 
+/// Where the phone plays the first mate's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
+/// a device's name, which the home keeps in the call-start trace.
+public enum PhoneCallOutput: String, Sendable, CaseIterable {
+    case loudspeaker, earpiece, wired, bluetooth, other
+}
+
 /// The home's answer to a call's start.
 public struct PhoneCallStarted: Decodable, Sendable {
     public let started: Bool
@@ -130,6 +136,8 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
     func startCall(card: String?) async throws -> PhoneCallStarted
     func sendSpeech(_ callID: String, _ pcm: Data) async throws
     func showOnCall(_ callID: String, card: String?) async throws
+    /// Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing.
+    func tellOutput(_ callID: String, _ output: PhoneCallOutput) async throws
     /// What the phone's run of the voice's move came to (`inf:call:moved`).
     func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws
     func endCall(_ callID: String) async throws
@@ -140,8 +148,10 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
 @MainActor public protocol PhoneCallAudio: AnyObject {
     /// Asks once for the microphone; false while the phone keeps it shut.
     func allowed() async -> Bool
-    /// `hear` gets 16 kHz mono samples in order; `lost` runs when the phone takes the sound away, as a phone call does.
-    func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void) async throws
+    /// `hear` gets 16 kHz mono samples in order; `lost` runs when the phone takes the sound away, as a phone call does;
+    /// `played` gets where the voice plays once the sound is open and again on each change.
+    func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
+               played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws
     func play(_ pcm: Data)
     func cut()
     func stop()
@@ -280,6 +290,8 @@ struct PhoneCallCaptions {
         var card: String?
         /// Pieces of speech sent that the home has not answered.
         var unanswered = 0
+        /// Where the voice played as the home was last told.
+        var output: PhoneCallOutput?
         /// The newest move's run: moves run one after another, in the order the voice made them.
         var moving: Task<Void, Never>?
     }
@@ -349,6 +361,7 @@ struct PhoneCallCaptions {
         do {
             try await audio.start { [weak self] samples in self?.hear(call, samples) }
                 lost: { [weak self] in self?.lost(call) }
+                played: { [weak self] output in self?.played(call, output) }
         } catch {
             if !call.over { endAndFinish(call, .notStarted) }
             return
@@ -434,6 +447,12 @@ struct PhoneCallCaptions {
             try? await link?.sendSpeech(id, piece)
             call.unanswered -= 1
         }
+    }
+
+    private func played(_ call: Attempt, _ output: PhoneCallOutput) {
+        guard !call.over, let id = call.id, call.output != output else { return }
+        call.output = output
+        Task { [link] in try? await link?.tellOutput(id, output) }
     }
 
     private func lost(_ call: Attempt) { if !call.over { endAndFinish(call, .dropped) } }
