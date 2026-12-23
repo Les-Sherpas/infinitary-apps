@@ -42,8 +42,12 @@ export type ScreenGroups = Record<
   { platform?: ScreenPlatform; on: string[]; issues: string[] }[]
 >;
 
-/** A seeded home's first screen is named for its seed, tests/helpers/browserHomes/<name>.ts, which is named for its test file. */
-export const seededFirstScreen = (seed: string) => `home/${seed}`;
+/** Each seed is named for its test file (tests/helpers/browserCommands.ts, `seededHome`). */
+export const seedFolder = "tests/helpers/browserHomes";
+const seededScreen = "home/";
+
+/** A seeded home's first screen is named for its seed, `${seedFolder}/<seed>.ts`. */
+export const seededFirstScreen = (seed: string) => `${seededScreen}${seed}`;
 
 /**
  * Whether the base drew a swept screen, such as "pl home/card-place", given the seeds it holds. Only a
@@ -51,8 +55,8 @@ export const seededFirstScreen = (seed: string) => `home/${seed}`;
  */
 export function drawnBefore(seeds: ReadonlySet<string>) {
   return (screen: string) => {
-    const seed = /^\S+ home\/(.+)$/.exec(screen)?.[1];
-    return seed === undefined || seeds.has(seed);
+    const name = screen.slice(screen.indexOf(" ") + 1);
+    return !name.startsWith(seededScreen) || seeds.has(name.slice(seededScreen.length));
   };
 }
 
@@ -66,7 +70,7 @@ export function screenAdditions(
   base: ScreenGroups,
   now: ScreenGroups,
   platform: ScreenPlatform,
-  drawnBefore: (screen: string) => boolean,
+  baseDrew: (screen: string) => boolean,
 ) {
   const kind = (owner: string, screen: string, issue: string) =>
     JSON.stringify([owner, screen.split(" ")[0], issue]);
@@ -77,9 +81,9 @@ export function screenAdditions(
   const problems: string[] = [];
   const seen: ScreenGroups = {};
   for (const [owner, entries] of Object.entries(now)) {
-    seen[owner] = entries.map((entry) => ({ ...entry, on: entry.on.filter(drawnBefore) }));
+    seen[owner] = entries.map((entry) => ({ ...entry, on: entry.on.filter(baseDrew) }));
     for (const { on, issues } of onPlatform(entries, platform))
-      for (const screen of on.filter((screen) => !drawnBefore(screen)))
+      for (const screen of on.filter((screen) => !baseDrew(screen)))
         for (const issue of new Set(issues))
           if (!held.has(kind(owner, screen, issue)))
             problems.push(

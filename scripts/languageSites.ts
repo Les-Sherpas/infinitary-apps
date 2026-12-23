@@ -9,10 +9,10 @@ import {
   type ScreenGroups,
   screenAdditions,
   screenPlatforms,
+  seedFolder,
 } from "./languageDebt.ts";
 
 const path = "scripts/languageSites.json";
-const seedFolder = "tests/helpers/browserHomes";
 const sites: { turns: Ledger; fills: Ledger; screens: ScreenGroups } = JSON.parse(
   readFileSync(path, "utf8"),
 );
