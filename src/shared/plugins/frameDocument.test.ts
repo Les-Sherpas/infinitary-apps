@@ -77,6 +77,21 @@ describe("the frame document", () => {
     expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-inf-held/);
   });
 
+  // INF-16998's approved plan: a Before and After pair's words come from the catalog in the
+  // frame's language, so an Arabic card's switch and spoken value are Arabic.
+  it("carries a Before and After pair's words in the frame's language", () => {
+    const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
+    const html = buildFrameDocument({ ...parts, language: "ar" }).match(/<html[^>]*>/)?.[0] ?? "";
+    const quoted = html.match(new RegExp(`${FRAME_COMPARE_WORDS_ATTRIBUTE}="([^"]*)"`))?.[1] ?? "";
+    expect(JSON.parse(quoted.replaceAll("&quot;", '"').replaceAll("&amp;", "&"))).toMatchObject({
+      before: "قبل",
+      after: "بعد",
+      side: "جنبًا إلى جنب",
+      value: "قبل {before}، بعد {after}",
+    });
+    expect(html).toContain('dir="rtl"');
+  });
+
   // INF-3674's approved plan: a right-to-left language ships in the first round, so a frame runs the way the window does.
   it("is born speaking the window's language, running right to left in a right-to-left one", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };

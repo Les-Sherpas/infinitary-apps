@@ -264,6 +264,12 @@ test("a saved story pairs the states of each view and preserves the old drawing"
   await new Promise((done) => setTimeout(done, 300));
   expect(await lineAt(1)).toBe(75);
   expect(viewerCount()).toBeNull();
+  // A still tap opens the viewer on After, as a still click does.
+  await commands.touchPathInFrame(BODY, STAGE(1), [{ x: 0.4, y: 0.5 }]);
+  await expect.poll(viewerCount).toBe("4 / 6 · After");
+  expect(await lineAt(1)).toBe(75);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(viewerCount).toBeNull();
 
   // Section: each pair's own switch. Side by side flips only that pair and
   // stays where it was; the arrows flip it back with focus on the new mode.
