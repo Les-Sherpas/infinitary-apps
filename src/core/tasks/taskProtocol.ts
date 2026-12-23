@@ -159,15 +159,24 @@ function onNextTurn(run: () => void): () => void {
 }
 
 /**
- * A timer, not an immediate: an immediate set from the push's own timer
- * runs before that turn ends, between the same two of the freeze
+ * A timer, then an immediate. An immediate set from the push's own timer
+ * runs before the next timers do, between the same two of the freeze
  * recorder's heartbeats (`docs/freeze-recorder.md`, "How it notices a
- * freeze"), and a build that took longer than a beat leaves the next
- * heartbeat due before this timer.
+ * freeze"); a build that took longer than a beat leaves the next heartbeat
+ * due before the timer. The immediate keeps the send off the timers: sent
+ * from one, the send ran just after a heartbeat, and the turn it let a read
+ * take (`boardRead`) came before the next, the two one stall of 223 ms on
+ * hosted Linux (INF-16804).
  */
-function onTimerTurn(run: () => void): () => void {
-  const handle = setTimeout(run, 0);
-  return () => clearTimeout(handle);
+export function onTurnAfterTimers(run: () => void): () => void {
+  let immediate: ReturnType<typeof setImmediate> | undefined;
+  const timer = setTimeout(() => {
+    immediate = setImmediate(run);
+  }, 0);
+  return () => {
+    clearTimeout(timer);
+    if (immediate) clearImmediate(immediate);
+  };
 }
 
 /** The tasks whose cards are minimized: the board shows them however old. */
@@ -238,7 +247,7 @@ export class TaskProtocol {
     this.now = options.now ?? (() => Date.now());
     this.coalesceMs = options.coalesceMs ?? BOARD_PUSH_COALESCE_MS;
     this.nextTurn = options.nextTurn ?? onNextTurn;
-    this.sendTurn = options.sendTurn ?? onTimerTurn;
+    this.sendTurn = options.sendTurn ?? onTurnAfterTimers;
     this.reads = {
       options,
       touched: this.touched,

@@ -9,6 +9,7 @@ import {
 import { describe, expect, it, vi } from "vitest";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
+import { onTurnAfterTimers } from "./taskProtocol";
 
 /**
  * The task protocol (task-system P3, design section 9): the board pushes, the
@@ -594,6 +595,34 @@ describe("the delta carrier (task-system P5)", () => {
       expect(f.carried()).toEqual([]);
       f.db.close();
     });
+
+    // The freeze recorder's heartbeat is a 10 ms interval
+    // (`docs/freeze-recorder.md`): a stall is the time between two beats, so
+    // each 30 ms stretch here is one that a beat must close.
+    it("sends behind the beat the build kept waiting, and lets one run before the turn the send asks for", async () => {
+      const busy = (ms: number) => {
+        const end = performance.now() + ms;
+        while (performance.now() < end);
+      };
+      const ran: string[] = [];
+      const beat = setInterval(() => ran.push("beat"), 10);
+      await new Promise<void>((answered) => {
+        setTimeout(() => {
+          ran.push("build");
+          busy(30);
+          onTurnAfterTimers(() => {
+            ran.push("send");
+            busy(30);
+            setImmediate(() => {
+              ran.push("answer");
+              answered();
+            });
+          });
+        }, 0);
+      });
+      clearInterval(beat);
+      expect(ran.slice(ran.indexOf("build"))).toEqual(["build", "beat", "send", "beat", "answer"]);
+    });
   });
 });
 
@@ -941,6 +970,7 @@ describe("a board pushed from nothing", () => {
     expect(f.turns).toEqual([]);
     await f.settle();
     while (f.turns.length > 0) f.next();
+    await f.settle();
     expect(f.boards()).toEqual([f.fresh()]);
     expect(f.boards()[0]?.tasks).toEqual([]);
     f.protocol.dispose();
