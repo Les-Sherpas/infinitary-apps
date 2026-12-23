@@ -69,6 +69,10 @@ export function crewmateToolDelegate(): Required<
     onReply: answer("onReply", "replied"),
     onReviseRequiredAction: answer("onReviseRequiredAction", "corrected"),
     onReadCard: answer("onReadCard", "read"),
+    onReadConversation: (input) => {
+      calls.push({ callback: "onReadConversation", input });
+      return { rounds: [], more: false };
+    },
     onQueryTasks: (input) => {
       calls.push({ callback: "onQueryTasks", input });
       return { rows: [], total: 0 };

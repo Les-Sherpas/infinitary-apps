@@ -17,6 +17,7 @@ import type {
   TaskSelection,
   TaskSelectionInput,
 } from "../storage/taskSelection";
+import type { WindowUsageRow } from "../storage/usageStore";
 
 export type WarmTableInput = {
   table: WarmableTable;
@@ -31,6 +32,9 @@ export type WarmTableAnswer = {
 /** The cost limit row's count (`CostLimitStore.recent`): the limit in dollars, or null for none. */
 export type CostLimitRecentInput = { limitUsd: number | null; since: number };
 
+/** A review window's ledger read (`UsageStore.windowUsage`). */
+export type WindowUsageInput = { since: number; until: number; taskIds?: string[] };
+
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
@@ -40,6 +44,7 @@ export type RecordRead =
   | { kind: "usageTaskCosts"; input: { query: UsageTaskCostsQuery; now: number } }
   | { kind: "usageWrapped"; input: { query: UsageWrappedQuery; now: number } }
   | { kind: "costLimitRecent"; input: CostLimitRecentInput }
+  | { kind: "windowUsage"; input: WindowUsageInput }
   | { kind: "savedWork"; input: { after: number; limit: number } }
   | { kind: "warmTable"; input: WarmTableInput };
 export type RecordAnswer =
@@ -51,6 +56,7 @@ export type RecordAnswer =
   | UsageTaskCosts
   | UsageWrapped
   | RecentFamilies
+  | WindowUsageRow[]
   | SavedWorkPage
   | WarmTableAnswer;
 export type RecordParent =
