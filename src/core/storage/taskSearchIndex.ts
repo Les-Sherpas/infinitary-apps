@@ -93,6 +93,9 @@ const TRIGGERS: Record<string, string> = {
     ${queue("reply", "OLD.id")} END`,
 };
 
+/** The triggers that queue each changed row; dropping them and the four tables reverses the index. */
+export const TASK_SEARCH_TRIGGER_NAMES = Object.keys(TRIGGERS);
+
 function createTriggers(db: AppDatabase): void {
   for (const [name, body] of Object.entries(TRIGGERS))
     db.exec(`CREATE TRIGGER IF NOT EXISTS ${name} ${body}`);
@@ -217,7 +220,7 @@ export class TaskSearchIndex {
           .all() as { name: string }[]
       ).map((row) => row.name),
     );
-    if (Object.keys(TRIGGERS).every((name) => names.has(name))) return;
+    if (TASK_SEARCH_TRIGGER_NAMES.every((name) => names.has(name))) return;
     this.write(() => {
       createTriggers(this.db);
       this.empty();

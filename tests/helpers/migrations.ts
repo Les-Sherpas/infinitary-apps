@@ -1,6 +1,7 @@
 import type { AppDatabase } from "@core/storage/db";
 import { DATABASE_VERSION } from "@core/storage/db";
 import { PERMISSION_COLUMNS } from "@core/storage/taskDeliveryFields";
+import { TASK_SEARCH_TRIGGER_NAMES } from "@core/storage/taskSearchIndex";
 import { scratchDir } from "./scratchDirs";
 import { taskRecordRetirementReverseSql } from "./taskRecordRetirement";
 
@@ -13,6 +14,13 @@ import { taskRecordRetirementReverseSql } from "./taskRecordRetirement";
  */
 
 export const ALL_VERSIONS = Array.from({ length: DATABASE_VERSION }, (_, index) => index + 1);
+/**
+ * The record's word index, undone, before any reversal: its triggers name
+ * columns of the record's tables, which SQLite refuses to drop under them.
+ */
+export const REVERSE_TASK_SEARCH_INDEX = `${TASK_SEARCH_TRIGGER_NAMES.map((name) => `DROP TRIGGER ${name};`).join(" ")}
+DROP TABLE task_search; DROP TABLE task_search_parts; DROP TABLE task_search_queue; DROP TABLE task_search_fill;
+`;
 /**
  * INF-1610 piece 2's ending of each captain message, undone, with the
  * optional query indexes over its columns (INF-2061's statement check).
