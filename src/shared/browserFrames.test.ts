@@ -66,34 +66,38 @@ describe("windowFrameMessage", () => {
 });
 
 describe("windowFrameOutbound", () => {
-  // The browser door's review (frame-pictures-unmapped): the Record panel draws each proof's
-  // picture from the address its read result names.
-  it("sends a panel the addresses it loads, at the base, and a file's bytes as they are", () => {
+  // The browser door's review (frame-pictures-unmapped, outbound-depth-cap): the Record panel
+  // draws each proof's picture from the task read it subscribes to, seven levels down.
+  it("sends a panel's task read with each proof's picture and recording at the base", () => {
     inBrowser();
     const bytes = new Uint8Array([137, 80, 78, 71]);
+    const proof = { description: "Settings, Devices", picture: POSTER, media: MEDIA };
     const message = {
       fm: 1,
-      type: "result",
-      value: { proofs: [{ description: "Settings, Devices", picture: POSTER, media: MEDIA }] },
+      type: "data",
+      sub: 3,
+      value: {
+        id: "t1",
+        liveValidation: { label: "Live proof", rows: [{ scenario: "pair", evidence: [proof] }] },
+      },
       bytes,
     };
     const sent = windowFrameOutbound(message);
-    expect(sent).toEqual({
-      fm: 1,
-      type: "result",
-      value: {
-        proofs: [
-          {
-            description: "Settings, Devices",
-            picture: `${BASE}images/t1-0123456789abcdef0123456789abcdef.png`,
-            media: `${BASE}media/t1-0123456789abcdef0123456789abcdef.mp4`,
-          },
-        ],
-      },
-      bytes,
+    expect(sent.value.liveValidation.rows[0]?.evidence[0]).toEqual({
+      description: "Settings, Devices",
+      picture: `${BASE}images/t1-0123456789abcdef0123456789abcdef.png`,
+      media: `${BASE}media/t1-0123456789abcdef0123456789abcdef.mp4`,
     });
     expect(sent.bytes).toBe(bytes);
     expect(windowFrameMessage(sent)).toEqual(message);
+  });
+
+  it("maps a picture however deep the window's read holds it", () => {
+    inBrowser();
+    const deep = { a: { b: { c: { d: { e: { f: { g: { h: [{ picture: POSTER }] } } } } } } } };
+    expect(JSON.stringify(windowFrameOutbound(deep))).toBe(
+      JSON.stringify(deep).replace(POSTER, `${BASE}images/t1-0123456789abcdef0123456789abcdef.png`),
+    );
   });
 
   it("sends a desktop window's message as it is", () => {

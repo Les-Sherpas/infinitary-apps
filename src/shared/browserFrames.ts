@@ -82,7 +82,8 @@ export function windowFrameDocument(html: string): string {
  */
 export function windowFrameMessage(data: unknown): unknown {
   const base = windowFrameBase();
-  return base ? deepStrings(data, (text) => atScheme(text, base), 0) : data;
+  // A frame's message is a few levels deep; anything deeper is left for its schema to refuse.
+  return base ? deepStrings(data, (text) => atScheme(text, base), 0, 6) : data;
 }
 
 /**
@@ -92,7 +93,11 @@ export function windowFrameMessage(data: unknown): unknown {
  */
 export function windowFrameOutbound<T>(data: T): T {
   const base = windowFrameBase();
-  return base ? (deepStrings(data, (text) => atBase(text, base), 0) as T) : data;
+  // The window's own read values, which come from the core as plain data with no cycles, so every
+  // level is mapped: a task's proof picture already sits seven levels down.
+  return base
+    ? (deepStrings(data, (text) => atBase(text, base), 0, Number.POSITIVE_INFINITY) as T)
+    : data;
 }
 
 function atScheme(text: string, base: string): string {
@@ -103,16 +108,21 @@ function atBase(text: string, base: string): string {
   return text.startsWith(SCHEME_URL) ? `${base}${text.slice(SCHEME_URL.length)}` : text;
 }
 
-function deepStrings(value: unknown, map: (text: string) => string, depth: number): unknown {
+function deepStrings(
+  value: unknown,
+  map: (text: string) => string,
+  depth: number,
+  limit: number,
+): unknown {
   if (typeof value === "string") return map(value);
-  // A message is a few levels deep; anything deeper is left for its schema to refuse. Only arrays
-  // and plain objects are copied, so a transferred buffer or a typed array reaches the frame as is.
-  if (depth > 6 || value === null || typeof value !== "object") return value;
-  if (Array.isArray(value)) return value.map((each) => deepStrings(each, map, depth + 1));
+  // Only arrays and plain objects are copied, so a transferred buffer or a typed array reaches the
+  // frame as is.
+  if (depth > limit || value === null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map((each) => deepStrings(each, map, depth + 1, limit));
   const prototype = Object.getPrototypeOf(value);
   if (prototype !== Object.prototype && prototype !== null) return value;
   return Object.fromEntries(
-    Object.entries(value).map(([name, each]) => [name, deepStrings(each, map, depth + 1)]),
+    Object.entries(value).map(([name, each]) => [name, deepStrings(each, map, depth + 1, limit)]),
   );
 }
 

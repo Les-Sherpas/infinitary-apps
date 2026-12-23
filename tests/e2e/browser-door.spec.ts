@@ -23,7 +23,8 @@ import { pressKey } from "./windowKeys";
  * opening the first mate in a browser: + A browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
  * shows the first mate's window, answers a card and runs a card's own
- * script and loads its picture from a frame the door serves it; Remove cuts it off at
+ * script and loads its picture from a frame the door serves it, and its
+ * Settings leaves out what only the desktop program does; Remove cuts it off at
  * once; another origin, an unpaired key and a removed key are each refused
  * before any frame; and a page still holding a removed browser's key says it
  * is not paired. Settings is driven by keys (docs/keyboard.md).
@@ -161,6 +162,19 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBe(48);
+
+    // Settings in the browser leaves out what only the desktop program does: no dictation, Dock,
+    // update or Start at login of its own, which the first mate's computer leads, and no overlay key.
+    await tab.getByRole("button", { name: "Settings", exact: true }).click();
+    await tab.getByRole("tab", { name: "General", exact: true }).click();
+    await expect(tab.locator('[data-setting="home-update"]')).toBeVisible();
+    for (const own of ["dictation", "show-in-dock", "version"])
+      await expect(tab.locator(`[data-setting="${own}"]`)).toHaveCount(0);
+    // The one Start at login row is the first mate's computer's own.
+    await expect(tab.locator('[data-setting="start-at-login"]')).toHaveCount(1);
+    await tab.getByRole("tab", { name: "Keyboard", exact: true }).click();
+    await expect(tab.locator('[data-setting="keyboard-preset"]')).toBeVisible();
+    await expect(tab.locator('[data-setting="keyboard-card-overlay"]')).toHaveCount(0);
 
     // Another origin is refused before any frame, at the challenge and at the upgrade.
     expect((await challenge(port, "https://evil.example")).status).toBe(403);
