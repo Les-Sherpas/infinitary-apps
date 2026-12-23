@@ -116285,6 +116285,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Fix a computer that runs work`;
   }
+  function panelChangeDeviceHours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الساعات التي يأخذ فيها كمبيوتر العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "de":
+        return `Zeiten ändern, zu denen ein Computer Arbeit übernimmt, die die App von sich aus schickt`;
+      case "es":
+        return `Cambiar el horario en que una computadora acepta el trabajo que la app le envía por su cuenta`;
+      case "fr":
+        return `Modifier les horaires où un ordinateur prend le travail que l’app lui envoie d’elle-même`;
+      case "ja":
+        return `アプリが自ら送る作業をコンピューターが引き受ける時間帯を変更`;
+      case "ko":
+        return `컴퓨터가 앱이 알아서 보내는 작업을 맡는 시간 바꾸기`;
+      case "pl":
+        return `Zmiana godzin, w których komputer przyjmuje pracę, którą aplikacja sama mu wysyła`;
+      case "pt-BR":
+        return `Alterar o horário em que um computador aceita o trabalho que o app envia para ele por conta própria`;
+      case "ru":
+        return `Изменить часы, когда компьютер берёт работу, которую приложение само ему отправляет`;
+      case "vi":
+        return `Đổi khung giờ một máy tính nhận công việc ứng dụng tự gửi cho nó`;
+      case "zh-Hans":
+        return `更改电脑接应用自行发给它的工作的时段`;
+      case "zh-Hant":
+        return `變更電腦接應用程式自行傳給它的工作的時段`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥé ĥöûŕš á çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Change the hours a computer takes work the app sends it on its own‬`;
+    }
+    return `Change the hours a computer takes work the app sends it on its own`;
+  }
   function panelChangeDeviceKeep() {
     switch (currentLanguage()) {
       case "ar":
@@ -317994,6 +318027,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
     panelChangeDeviceFixWork,
+    panelChangeDeviceHours,
     panelChangeDeviceKeep,
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
@@ -326020,6 +326054,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
     "panelChangeDeviceFixWork": [],
+    "panelChangeDeviceHours": [],
     "panelChangeDeviceKeep": [],
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
