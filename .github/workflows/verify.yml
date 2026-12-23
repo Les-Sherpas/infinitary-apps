@@ -632,9 +632,9 @@ jobs:
       - id: live-catalog
         name: Live pi.dev catalog probe (warns, never holds the batch)
         if: ${{ !cancelled() && matrix.lane == 'mac-unit' && steps.install.outcome == 'success' && inputs.live_catalog == 'warn' }}
+        # The probe's own limit is a minute (piCatalogProbe.test.ts), so only
+        # a stalled runner reaches this one.
         timeout-minutes: 10
-        # A stalled pi.dev answer that outlasts the limit fails the step only.
-        continue-on-error: true
         run: |
           if ! pnpm test $(node scripts/mac-unit-tests.ts --live-catalog only); then
             echo "::warning title=Live pi.dev catalog probe failed::pi.dev's catalog no longer meets the model list contract (docs/model-lists.md); the batch goes on, and the next alpha's check fails on it until the model list is fixed."
