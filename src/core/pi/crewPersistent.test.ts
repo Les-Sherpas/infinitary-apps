@@ -486,12 +486,19 @@ describe("every case of which crew request goes at Persistent", () => {
 
   // INF-16723 review finding F14, a bounded check over the return and fallback
   // rule (plan part persistent-level, items 5, 6 and 8): once a conversation ran
-  // at Persistent, every later request keeps the earlier request's input as its
-  // start, and a refusal before any output of a body naming Persistent's effort
-  // goes once more as Pi built it; a refusal of Pi's own body is the reply.
-  it("keeps the cached start and falls back once to Pi's own body, over all 16 cases", async () => {
+  // at Persistent, each of the two later requests sent here starts with the input
+  // of the request before it and still sends Persistent's effort first, and a
+  // refusal before any output of a body naming that effort goes once more as Pi
+  // built it, as do the requests after it; a refusal of Pi's own body is the reply.
+  it("keeps the cached start on two later requests and falls back once to Pi's own body, over all 16 cases", async () => {
     const namesPersistent = (body: Record<string, unknown>) =>
       effortOf(body) === "disabled" || updatesOf(body).includes("disabled");
+    const startsWith = (body: Record<string, unknown>, before: Record<string, unknown>) => {
+      const start = (before.input as unknown[]) ?? [];
+      return (
+        JSON.stringify((body.input as unknown[]).slice(0, start.length)) === JSON.stringify(start)
+      );
+    };
     const wrong: string[] = [];
     let cases = 0;
     for (const ranBefore of [true, false])
@@ -499,7 +506,7 @@ describe("every case of which crew request goes at Persistent", () => {
         for (const refusal of [false, true]) {
           cases++;
           const endpoint = await codex(
-            refusal ? [answered, refused, answered] : [answered, answered],
+            refusal ? [answered, refused, answered, answered] : [answered, answered, answered],
           );
           let asking: "first" | "later" = "first";
           let clock = 1_000;
@@ -516,26 +523,27 @@ describe("every case of which crew request goes at Persistent", () => {
           );
           const model = astra(endpoint.baseUrl);
           await ask(runtime, model);
-          const first = (endpoint.bodies[0]?.input as unknown[]) ?? [];
           asking = "later";
           clock = later === "past" ? 6_000 : 1_000;
-          const reply = await ask(runtime, model, { on: laterStill(context) });
+          const second = laterStill(context);
+          const reply = await ask(runtime, model, { on: second });
           const named = later === "persistent" || ranBefore;
           const tried = endpoint.bodies[1] ?? {};
-          const last = endpoint.bodies.at(-1) ?? {};
-          const keptStart =
-            !ranBefore ||
-            JSON.stringify((tried.input as unknown[]).slice(0, first.length)) ===
-              JSON.stringify(first);
+          const sentBefore = endpoint.bodies.at(-1) ?? {};
+          await ask(runtime, model, { on: laterStill(second) });
+          const next = endpoint.bodies.at(-1) ?? {};
+          const fellBack = refusal && named;
           const ok =
             namesPersistent(tried) === named &&
-            keptStart &&
-            endpoint.bodies.length === (refusal && named ? 3 : 2) &&
-            (!refusal || !named || !namesPersistent(last)) &&
+            endpoint.bodies.length === (fellBack ? 4 : 3) &&
+            (!fellBack || !namesPersistent(sentBefore)) &&
+            (named && !refusal
+              ? effortOf(next) === "disabled" && startsWith(next, tried)
+              : !namesPersistent(next)) &&
             reply.stopReason === (refusal && !named ? "error" : "stop");
           if (!ok)
             wrong.push(
-              `ran ${ranBefore}, later ${later}, refused ${refusal}: sent ${effortOf(tried)} ${updatesOf(tried)}, ${endpoint.bodies.length} requests, ${reply.stopReason}`,
+              `ran ${ranBefore}, later ${later}, refused ${refusal}: sent ${effortOf(tried)} ${updatesOf(tried)}, then ${effortOf(next)} ${updatesOf(next)}, ${endpoint.bodies.length} requests, ${reply.stopReason}`,
             );
         }
     expect(cases).toBe(16);
