@@ -167032,6 +167032,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تقول ما سيحدث بعد ذلك`;
+      case "cs":
+        return `říká, co bude dál`;
       case "de":
         return `sagt, was als Nächstes passiert`;
       case "es":
@@ -167065,6 +167067,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الخطوة التالية غير مذكورة`;
+      case "cs":
+        return `další krok neuveden`;
       case "de":
         return `nächster Schritt fehlt`;
       case "es":
@@ -167098,6 +167102,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الخطوة التالية: تعذّر الحكم`;
+      case "cs":
+        return `další krok: nelze určit`;
       case "de":
         return `nächster Schritt: keine klare Antwort`;
       case "es":
@@ -167236,6 +167242,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `البداية تقول موضوعها`;
+      case "cs":
+        return `úvod říká, čeho se týká`;
       case "de":
         return `Anfang sagt, worum es geht`;
       case "es":
@@ -167269,6 +167277,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `البداية لا تقول موضوعها`;
+      case "cs":
+        return `úvod neříká, čeho se týká`;
       case "de":
         return `Anfang sagt nicht, worum es geht`;
       case "es":
@@ -167302,6 +167312,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الموضوع: تعذّر الحكم`;
+      case "cs":
+        return `čeho se týká: nelze určit`;
       case "de":
         return `Worum es geht: keine klare Antwort`;
       case "es":

@@ -5331,9 +5331,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "zjevně nesouvisí";
 "settingsDecisionsAnswerJobInside" = "v rámci povolené úlohy";
 "settingsDecisionsAnswerJobOutside" = "mimo povolenou úlohu";
+"settingsDecisionsAnswerNextStepSays" = "říká, co bude dál";
+"settingsDecisionsAnswerNextStepUnsaid" = "další krok neuveden";
+"settingsDecisionsAnswerNextStepUnsure" = "další krok: nelze určit";
 "settingsDecisionsAnswerOpeningSays" = "úvod říká, oč jde";
 "settingsDecisionsAnswerOpeningUnsaid" = "úvod neříká, oč jde";
 "settingsDecisionsAnswerOpeningUnsure" = "úvod: nelze určit";
+"settingsDecisionsAnswerOrientedSays" = "úvod říká, čeho se týká";
+"settingsDecisionsAnswerOrientedUnsaid" = "úvod neříká, čeho se týká";
+"settingsDecisionsAnswerOrientedUnsure" = "čeho se týká: nelze určit";
 "settingsDecisionsAnswerProposeNothing" = "není co navrhnout";
 "settingsDecisionsAnswerProposeWorth" = "stojí za návrh";
 "settingsDecisionsAnswerResetUse" = "uplatnit uložený reset";

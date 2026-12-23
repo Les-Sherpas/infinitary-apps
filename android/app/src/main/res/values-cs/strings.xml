@@ -6612,9 +6612,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">zjevně nesouvisí</string>
     <string name="settingsDecisionsAnswerJobInside">v rámci povolené úlohy</string>
     <string name="settingsDecisionsAnswerJobOutside">mimo povolenou úlohu</string>
+    <string name="settingsDecisionsAnswerNextStepSays">říká, co bude dál</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">další krok neuveden</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">další krok: nelze určit</string>
     <string name="settingsDecisionsAnswerOpeningSays">úvod říká, oč jde</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">úvod neříká, oč jde</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">úvod: nelze určit</string>
+    <string name="settingsDecisionsAnswerOrientedSays">úvod říká, čeho se týká</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">úvod neříká, čeho se týká</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">čeho se týká: nelze určit</string>
     <string name="settingsDecisionsAnswerProposeNothing">není co navrhnout</string>
     <string name="settingsDecisionsAnswerProposeWorth">stojí za návrh</string>
     <string name="settingsDecisionsAnswerResetUse">uplatnit uložený reset</string>
