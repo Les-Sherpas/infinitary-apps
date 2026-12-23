@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { bashQuote } from "../../../tests/helpers/generatedCalls";
+import type { RequiredAction } from "../../shared/requiredActions";
 import { seatCommandTool } from "../axi/seatCommands";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
@@ -7,17 +8,20 @@ import { createEmitCardTool, type ReplyAlone } from "./cardTool";
 import { piToolOf } from "./toolSpec";
 
 /**
- * The rule, from INF-16935 (filed from INF-16754's report) for reads, sql and files, and from
- * INF-16945 for actions: a first mate emit_card with no body that names reads, sql, files or
- * actions is refused in words naming them and writes nothing, instead of writing only the thread
- * line and dropping them with no word. One that names none still writes its line as before.
+ * The rule, from INF-16935 (filed from INF-16754's report) for reads, sql and files, from
+ * INF-16945 for actions, and from INF-17076 for required_actions and validation_request: a first
+ * mate emit_card with no body that names reads, sql, files, actions, required_actions or
+ * validation_request is refused in words naming them and writes nothing, instead of writing only
+ * the thread line and dropping them with no word. One that names none still writes its line as
+ * before.
  *
- * A bounded check: each of reads, sql, files and actions left out, given as an empty list or
- * naming entries (81 combinations), on every reply alone shape - answers_message or not, and no
- * mark, signs_off or settles - sent through each door a first mate calls emit_card by: the shared
- * argument check Claude, Antigravity and commands run, Pi's own, and a command line. A command
- * line's repeated list flag cannot give an empty list, so there an empty reads, sql or files is
- * left out; actions is one JSON flag, which gives an empty list as `[]`.
+ * A bounded check: each of reads, sql, files, actions and required_actions left out, given as an
+ * empty list or naming entries, and validation_request left out or given (486 combinations), on
+ * every reply alone shape - answers_message or not, and no mark, signs_off or settles - sent
+ * through each door a first mate calls emit_card by: the shared argument check Claude,
+ * Antigravity and commands run, Pi's own, and a command line. A command line's repeated list flag
+ * cannot give an empty list, so there an empty reads, sql or files is left out; actions and
+ * required_actions are one JSON flag each, which gives an empty list as `[]`.
  */
 
 type Reach = "absent" | "empty" | "named";
@@ -27,6 +31,8 @@ type Case = {
   sql: Reach;
   files: Reach;
   actions: Reach;
+  requiredActions: Reach;
+  validationRequest: boolean;
   answersMessage: boolean;
   mark: Mark;
 };
@@ -45,6 +51,26 @@ const ACTIONS = [
   { id: "start-check", label: "Start the check", default: true },
   { id: "wait", label: "Leave it waiting" },
 ];
+/** The step issue #1353's reporter met: publishing a release only they could publish. */
+const REQUIRED_ACTIONS: RequiredAction[] = [
+  {
+    id: "publish-release",
+    target: "the project's GitHub releases",
+    title: "Publish the 2.4.0 release on GitHub",
+    consequence: "Nobody can download 2.4.0.",
+    whyOnlyYou: "Only a maintainer can publish a release.",
+    instructions: ["Open the 2.4.0 draft release.", "Press Publish release."],
+    criterion: "The 2.4.0 release is published.",
+    prerequisites: [],
+    completion: { kind: "manual", label: "I published it" },
+  },
+];
+/** The first mate's gap card over INF-10458's three checks the wrap-up left without a live run. */
+const VALIDATION_REQUEST = {
+  request: "gap-outgoing-off",
+  action: "accept-gaps",
+  gaps: ["gap-live-suspension", "gap-local-only-start"],
+};
 
 function cases(): Case[] {
   const reach = ["absent", "empty", "named"] as const;
@@ -53,9 +79,20 @@ function cases(): Case[] {
     for (const sql of reach)
       for (const files of reach)
         for (const actions of reach)
-          for (const answersMessage of [true, false])
-            for (const mark of ["none", "signs_off", "settles"] as const)
-              out.push({ reads, sql, files, actions, answersMessage, mark });
+          for (const requiredActions of reach)
+            for (const validationRequest of [true, false])
+              for (const answersMessage of [true, false])
+                for (const mark of ["none", "signs_off", "settles"] as const)
+                  out.push({
+                    reads,
+                    sql,
+                    files,
+                    actions,
+                    requiredActions,
+                    validationRequest,
+                    answersMessage,
+                    mark,
+                  });
   return out;
 }
 
@@ -69,6 +106,7 @@ function argsOf(c: Case): Record<string, unknown> {
   const sql = listOf(c.sql, SQL);
   const files = listOf(c.files, FILES);
   const actions = listOf(c.actions, ACTIONS);
+  const requiredActions = listOf(c.requiredActions, REQUIRED_ACTIONS);
   return {
     id: CARD_ID,
     reply: REPLY,
@@ -76,6 +114,8 @@ function argsOf(c: Case): Record<string, unknown> {
     ...(sql ? { sql } : {}),
     ...(files ? { files } : {}),
     ...(actions ? { actions } : {}),
+    ...(requiredActions ? { required_actions: requiredActions } : {}),
+    ...(c.validationRequest ? { validation_request: VALIDATION_REQUEST } : {}),
     ...(c.answersMessage ? { answers_message: ASKED } : {}),
     ...(c.mark === "signs_off" ? { signs_off: true } : {}),
     ...(c.mark === "settles" ? { settles: SETTLED } : {}),
@@ -85,6 +125,8 @@ function argsOf(c: Case): Record<string, unknown> {
 function lineOf(c: Case): string {
   const repeated = (flag: string, reach: Reach, items: string[]) =>
     reach === "named" ? items.flatMap((item) => [flag, bashQuote(item)]) : [];
+  const json = (flag: string, reach: Reach, items: unknown[]) =>
+    reach === "absent" ? [] : [flag, bashQuote(JSON.stringify(reach === "empty" ? [] : items))];
   return [
     "infinitary-card-axi emit",
     "--id",
@@ -94,9 +136,11 @@ function lineOf(c: Case): string {
     ...repeated("--reads", c.reads, READS),
     ...repeated("--sql", c.sql, SQL),
     ...repeated("--files", c.files, FILES),
-    ...(c.actions === "absent"
-      ? []
-      : ["--actions", bashQuote(JSON.stringify(c.actions === "empty" ? [] : ACTIONS))]),
+    ...json("--actions", c.actions, ACTIONS),
+    ...json("--required-actions", c.requiredActions, REQUIRED_ACTIONS),
+    ...(c.validationRequest
+      ? ["--validation-request", bashQuote(JSON.stringify(VALIDATION_REQUEST))]
+      : []),
     ...(c.answersMessage ? ["--answers-message", String(ASKED)] : []),
     ...(c.mark === "signs_off" ? ["--signs-off"] : []),
     ...(c.mark === "settles" ? ["--settles", bashQuote(SETTLED)] : []),
@@ -110,6 +154,8 @@ function namedOf(c: Case): string[] {
     ...(c.sql === "named" ? ["sql"] : []),
     ...(c.files === "named" ? ["files"] : []),
     ...(c.actions === "named" ? ["actions"] : []),
+    ...(c.requiredActions === "named" ? ["required_actions"] : []),
+    ...(c.validationRequest ? ["validation_request"] : []),
   ];
 }
 
@@ -163,9 +209,9 @@ async function outcome(door: Door, c: Case) {
 
 describe("the first mate's emit_card without a body", () => {
   for (const [name, door] of Object.entries(DOORS)) {
-    it(`refuses reads, sql, files or actions in words and writes its line when it names none, through ${name}`, async () => {
+    it(`refuses reads, sql, files, actions, required_actions or validation_request in words and writes its line when it names none, through ${name}`, async () => {
       const all = cases();
-      expect(all).toHaveLength(486);
+      expect(all).toHaveLength(2916);
       for (const c of all) {
         const label = `${name}: ${lineOf(c)} (${JSON.stringify(argsOf(c))})`;
         const { answer, refused, shown, written } = await outcome(door, c);
