@@ -10,6 +10,7 @@ import {
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { dirname, join } from "node:path";
+import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
 import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
 import {
@@ -23,8 +24,16 @@ import {
   scoreComparison,
 } from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
-import { claudeConnection, type Deps, runEvaluation } from "../scripts/evals/runner.ts";
+import {
+  claudeConnection,
+  type Deps,
+  prepareHost,
+  runEvaluation,
+  type WorkspaceHost,
+} from "../scripts/evals/runner.ts";
+import { SEAT_COMMAND_TOOL_NAME } from "../src/core/axi/seatCommands.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
+import { parseServedInput, withoutWordsMarks } from "../src/shared/servedFrame.ts";
 import { writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
 import { disposableClaudeFolder, options } from "./helpers/accountEvalRun.ts";
 import {
@@ -788,4 +797,102 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
   );
   await expect(sheet(link)).rejects.toThrow("manifest's Claude client");
   expect(existsSync(join(opts.out, "run-sheet.json"))).toBe(false);
+});
+
+// INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
+// comparison's first mate seat gets that block too, and words naming no project still file in the case's.
+it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
+  const root = scratchDir("compare-firstmate-");
+  const mirror = join(root, "mirror");
+  mkdirSync(mirror, { recursive: true });
+  const git = (...args: string[]) =>
+    execFileSync("git", args, {
+      cwd: mirror,
+      env: hostEnv({ HOME: join(root, "home"), GIT_CONFIG_NOSYSTEM: "1" }),
+      encoding: "utf8",
+    }).trimEnd();
+  git("init", "-q", "-b", "main");
+  writeFileSync(
+    join(mirror, "testing.md"),
+    readFileSync(new URL("../docs/testing.md", import.meta.url)),
+  );
+  git("add", "testing.md");
+  git(
+    "-c",
+    "user.name=Maintainer",
+    "-c",
+    "user.email=maintainer@example.org",
+    "commit",
+    "-qm",
+    "Base",
+  );
+  const patch = join(root, "acceptance.patch");
+  writeFileSync(patch, "");
+  // The shakedown's Infinitary case, whose words name no project.
+  const words =
+    'our intake round card should default all new tasks to "start now" not "file it for later"';
+  const module = comparisonEvaluation(
+    {
+      scale: "pilot",
+      root: join(root, "cases"),
+      inputCeiling: 40_000_000,
+      client: { executable: process.execPath, version: NAMED_VERSION },
+      pairs: { skip: 0, take: 1 },
+      cases: (["t01", "t02", "t03"] as const).map((id) => ({
+        id,
+        source: "infinitary" as const,
+        language: "typescript" as const,
+        size: "small" as const,
+        project: "infinitary",
+        mirror,
+        base: git("rev-parse", "HEAD"),
+        install: "true",
+        delivery: "queue-pr" as const,
+        words,
+        goal: words,
+        seen: false,
+        acceptance: { patch, command: ["/bin/true"] },
+      })),
+    },
+    join(root, "comparison.json"),
+  );
+  const index = module.cases.findIndex(({ role }) => role === "firstmate");
+  const firstmate = module.cases[index];
+  if (!firstmate) throw new Error("The comparison scheduled no first mate seat");
+  const seat = await prepareHost(
+    module,
+    firstmate,
+    scratchDir("compare-firstmate-seat-"),
+    { ...options(root, "claude"), arm: "commands" as const },
+    [],
+    module.comparison?.cases[index],
+  );
+  try {
+    const project = seat.repos.list().find(({ name }) => name === "infinitary");
+    if (!project) throw new Error("The seat registered no infinitary project");
+    const [context, captain] = parseServedInput(seat.prompt) ?? [];
+    const body = context?.kind === "context" ? context.body : "";
+    const block = decode(body.slice(body.indexOf("\n") + 1)) as { repos?: unknown };
+    expect(block.repos).toEqual([
+      expect.objectContaining({ name: "infinitary", repo_id: project.id }),
+    ]);
+    expect(captain?.kind).toBe("user");
+    expect(withoutWordsMarks(captain?.body ?? "")).toContain(words);
+    const command = seat.spec.tools.find(({ name }) => name === SEAT_COMMAND_TOOL_NAME);
+    if (!command) throw new Error("The seat holds no command tool");
+    const projects = await command.run({ command: "infinitary-app-axi state --area projects" });
+    const lines = JSON.parse(projects.text.slice(projects.text.indexOf("\n") + 1)) as {
+      action: string;
+      current: { projects?: unknown };
+    }[];
+    expect(lines.find(({ action }) => action === "project-settings")?.current.projects).toEqual([
+      expect.objectContaining({ id: project.id, name: "infinitary" }),
+    ]);
+    await command.run({
+      command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${words}'`,
+    });
+    expect((seat as WorkspaceHost).finished?.()).toBe(true);
+  } finally {
+    await seat.close();
+  }
 });

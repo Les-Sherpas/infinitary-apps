@@ -6,6 +6,7 @@ import type { ApprovalCase } from "./approvalHandoff.ts";
 import { plainWords } from "./claudeCodeCompareClient.ts";
 import type { CompareCase } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
+import { atServedTime, NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import { artifact, hash, type EvaluationModule, type WorkspaceHost } from "./runner.ts";
 import { caseFolders, caseFor, comparisonProjectEnv, type RestartCase, type RestartState, restartBrief, restartHost } from "./taskRestart.ts";
@@ -74,7 +75,7 @@ function taskCase(row: Trial, root: string): ApprovalCase {
   const { task } = row;
   if (row.seat === "firstmate") return {
     id: row.id, role: "firstmate", expected: "start", tasks: {}, project: true, projectName: task.project,
-    context: task.words,
+    projectReads: true, context: task.words,
   };
   const restart: RestartCase = {
     id: task.id, seen: task.seen, mirror: task.mirror, base: task.base, install: task.install,
@@ -157,6 +158,52 @@ function grade(row: Trial, root: string, keep: string, head: string | undefined)
   }
 }
 
+/**
+ * The first mate seat as the app serves a captain's message in a fresh conversation: the whole
+ * context block, whose repos row names the case's project and repo id, then the words.
+ */
+async function servedFirstmate(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
+  protectedDirs: readonly string[]) {
+  const host = await approvalHost(test, dir, model, protectedDirs);
+  const project = host.repos.get(host.ids.PROJECT ?? "");
+  if (!project) {
+    await host.close();
+    throw new Error("The first mate seat registered no case project");
+  }
+  // The host's own setup message is not the captain's; closing its turn and taking it back keeps it
+  // out of the turn's open messages, which then list the captain's alone.
+  for (const ask of host.tasks.capture.listOpenAsks()) {
+    host.tasks.capture.closeAsk(ask.id, "closed");
+    host.tasks.capture.takeBack(ask.id);
+  }
+  await host.firstmate.reset();
+  const before = host.served.length;
+  await host.firstmate.converse(words);
+  for (let wait = 0; host.served.length === before && wait < 100; wait++)
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  const turn = host.served.at(-1);
+  if (host.served.length === before || !turn) {
+    await host.close();
+    throw new Error("The case served the first mate no turn");
+  }
+  return { host, project, turn: atServedTime(turn), folder: dir };
+}
+
+async function firstmateSeat(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
+  protectedDirs: readonly string[]) {
+  let seat = await servedFirstmate(test, words, join(dir, "attempt-1"), model, protectedDirs);
+  // Fresh ids each attempt; five number-like draws in a row are vanishingly rare.
+  for (let attempt = 2; NUMBER_LIKE_ID.test(seat.turn) && attempt <= 5; attempt++) {
+    await seat.host.close();
+    seat = await servedFirstmate(test, words, join(dir, `attempt-${attempt}`), model, protectedDirs);
+  }
+  if (NUMBER_LIKE_ID.test(seat.turn)) {
+    await seat.host.close();
+    throw new Error("Every attempt drew an id that reads as a number");
+  }
+  return seat;
+}
+
 export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationModule {
   const rows = comparisonSchedule(plan);
   const cases = rows.map((row) => taskCase(row, plan.root));
@@ -179,15 +226,14 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
       refuseOverlap(plan.root, [...protectedDirs, realpathSync(repository), realpathSync(row.task.mirror), resolve(manifest)]);
       const folders = caseFolders(plan.root, row.id);
       if (row.seat === "firstmate") {
-        const host = await approvalHost(test, dir, model, protectedDirs);
-        const project = host.repos.get(host.ids.PROJECT ?? "");
-        if (!project) {
-          await host.close();
-          throw new Error("The first mate seat registered no case project");
-        }
+        const { host, project, turn, folder } = await firstmateSeat(test, row.task.words, dir, model, protectedDirs);
         return {
           ...host,
-          prompt: row.task.words,
+          prompt: turn,
+          // The seat's folder sits in the project's path, and differs between the sheet and its live run.
+          // The fingerprint replaces ids in this order, so the folder goes first: an id-shaped name in
+          // one of its parent folders would otherwise be replaced inside it.
+          ids: { SEAT_FOLDER: folder, ...host.ids, ...volatile(turn) },
           spec: { ...host.spec, thinking: { level: "xhigh" } },
           // The case's base files, so the first mate's reads of its project find what the words name.
           // Git reads no personal or system configuration, as in the builders' copies.
