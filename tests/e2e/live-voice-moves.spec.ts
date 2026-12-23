@@ -18,7 +18,7 @@ import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "../../src/shared/liveVoice";
 import { VOICE_MOVE_REFUSALS } from "../../src/shared/voiceMoves";
-import { seedGrokSubscription } from "../helpers/liveVoiceHome";
+import { cardInFront, seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
 import { voiceSettled } from "./dictation";
@@ -186,7 +186,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     await expect(shownCard(page, NAME)).toBeVisible();
     await expect.poll(() => minimizedOf(userDataDir, "card-first")).toBe(true);
     await expect.poll(() => resultOf(voice, press)).toBe(movedResult("cards.minimize", NAME));
-    await expect.poll(() => voice.instructions()).toContain(NAME);
+    await expect.poll(() => voice.instructions()).toContain(cardInFront(NAME));
     // The stand-in speaks the result as given, where a real voice says it in its own words.
     await expect(bubbleWords(mateBubble(page))).toContainText(movedResult("cards.minimize", NAME));
     await stagePrepared(page);
