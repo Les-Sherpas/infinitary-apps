@@ -678,6 +678,7 @@ function readerWords(key: string): string {
 
 const TITLE_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.title}) <> 0`;
 const WORDS_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.words}) <> 0`;
+const ANY_HELD = (id: string) => `fm_reader_hold(${id}) <> 0`;
 // i18n-exempt: SQL, never words a person reads
 const LINKED_FROM =
   "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.fromId') END";
@@ -688,8 +689,9 @@ const FILED_FROM =
 /**
  * Each held value in an agent's form. A reader's task's every timeline text
  * goes, and so does a line on another task's timeline that points at a
- * reader's task, by its `ref` or its filing origin, since a follow-up's filing
- * note quotes the reader's why; on a task whose title a reader wrote, its
+ * held task, by its `ref` or its filing origin, since such a line quotes that
+ * task's words: a follow-up's filing note the reader's why, a move the
+ * parent's title (`now under "<title>"`); on a task whose title a reader wrote, its
  * title, goal and branch go, and so does a timeline line that names the
  * title; and a link line naming a task whose title a reader wrote goes
  * wherever it shows, as the by-key read marks it (`servedLinkEvent`).
@@ -703,7 +705,7 @@ const FOR_AGENTS: Held = {
   [TASK_BRANCH]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE NULLIF(t.branch, '') END`,
   // i18n-exempt: SQL, never words a person reads
   [EVENT_TEXT]: `CASE
-    WHEN ${WORDS_HELD("e.task_id")} OR ${WORDS_HELD("e.ref")} OR ${WORDS_HELD(FILED_FROM)} THEN ${readerWords("t.key")}
+    WHEN ${WORDS_HELD("e.task_id")} OR ${ANY_HELD("e.ref")} OR ${ANY_HELD(FILED_FROM)} THEN ${readerWords("t.key")}
     WHEN e.kind IN ('linked', 'unlinked') AND ${TITLE_HELD(LINKED_FROM)} THEN ${readerWords("t.key")}
     WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
     ELSE ${STORED[EVENT_TEXT]} END`,
@@ -749,7 +751,7 @@ export const READER_TASKS_SQL =
  * it, and task_events' ids are never reused. The core reads it with the
  * holds; the agents' query process reads it again in the same read as the
  * query, and a mark that moved means holds worked out before that read
- * (`SqlEngine.query`).
+ * (`SqlEngine.agentQuery`).
  */
 // i18n-exempt: SQL, never shown to a person
 const AGENT_HELD_MARK_SQL = `SELECT COALESCE((SELECT group_concat(task_id) FROM (${READER_TASKS_SQL} ORDER BY task_id)), '')

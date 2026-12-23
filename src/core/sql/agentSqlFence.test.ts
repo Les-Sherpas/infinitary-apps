@@ -188,8 +188,11 @@ function buildRecord(seed: number): Built {
       built.followUps.push(task.id);
     }
   }
+  // A task moved under a reader's follow-up: its move line names the parent's title.
+  const moved = pickFrom(next, built.plain);
+  tasks.setParent(moved, pickFrom(next, built.followUps), "firstmate");
   for (let move = 0; move < 12; move++) {
-    const kind = pick(5);
+    const kind = pick(6);
     const a = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
     const b = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
     if (kind === 0 && a !== b) {
@@ -203,6 +206,12 @@ function buildRecord(seed: number): Built {
       const link = links[pick(Math.max(links.length, 1))];
       if (link && link.type === "blocks")
         tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+    } else if (kind === 5 && a !== b && built.followUps.includes(b)) {
+      try {
+        tasks.setParent(a, b, "firstmate");
+      } catch {
+        // A move the graph refuses, such as one under its own child, is refused as the app refuses it.
+      }
     } else if (kind === 2 && built.followUps.includes(a) && tasks.get(a)?.status !== "dropped") {
       // Start again copies the reader's title onto a fresh task.
       tasks.close(a, { status: "dropped", reason: "discarded", actor: "captain" });

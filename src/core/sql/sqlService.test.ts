@@ -7,6 +7,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bundleSqlProcess } from "../../../tests/helpers/sqlProcessBundle";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
+import { seedTask } from "../tasks/seedTask";
+import { TaskService } from "../tasks/taskService";
 import { forkChildProcess } from "./forkChildProcess";
 import { SqlService } from "./sqlService";
 
@@ -221,41 +223,73 @@ describe("the agents' query process", () => {
     expect(agents.processesStarted).toBe(2);
   });
 
-  // Intent: the plan's reader fence, from its review: holds worked out before a follow-up was
-  // filed must not answer a read that sees the follow-up, so the query process checks the
-  // holds' mark in its own read and the service works the holds out again once.
-  it("works the holds out again when the record moved after they were read", async () => {
+  // Intent: the plan's reader fence, from its review: holds worked out before a reader's
+  // follow-up was filed must never answer a read that sees the follow-up. Bounded check over
+  // every point a filing can fall against the two reads that matter, the core's read of the
+  // holds and the process's one read of the mark and the query: before both, between them once,
+  // and between them on every try. A filing after the process's read is outside its snapshot.
+  it("never answers a reader's follow-up unheld, wherever its filing falls against the two reads", async () => {
     const agents = agentService(60_000);
-    let reads = 0;
-    const filedBetween = () => {
-      reads += 1;
-      const read = holds();
-      // A line written between the core's read and the query's, as a filing note is.
-      if (reads === 1) {
-        core
-          .prepare(
-            "INSERT INTO task_events (task_id, at, actor, kind, text) VALUES ('firstmate', 2000, 'crewmate', 'note', 'filed while working')",
-          )
-          .run();
+    const tasks = new TaskService({ db: core, strict: true });
+    const reader = seedTask(tasks, {
+      id: "reader",
+      title: "Read the outside issue",
+      goal: "Summarize what the issue asks",
+      shape: { kind: "research", unsafe_data_reader: true },
+      status: "running",
+    });
+    let filed = 0;
+    const file = () =>
+      tasks.fileFollowup({
+        id: `followup-${filed++}`,
+        originId: reader.id,
+        title: "Look into ζητα αλφα",
+        goal: "Answer ζητα αλφα",
+        why: "The page asked for ζητα αλφα",
+        prompt: "Look into what the page asked for.",
+      });
+    const query = request(
+      "SELECT text AS v FROM v_task_events_v1 UNION ALL SELECT title AS v FROM v_tasks_v1",
+      ["v_task_events_v1", "v_tasks_v1"],
+    );
+    for (const when of ["before", "between", "every try"] as const) {
+      let reads = 0;
+      const holds = () => {
+        reads += 1;
+        if (when === "before" && reads === 1) file();
+        const read = { held: tasks.graph.readerHeld(), mark: agentHeldMark(core) };
+        if ((when === "between" && reads === 1) || when === "every try") file();
+        return read;
+      };
+      const answer = await agents.query(query, holds);
+      if (when === "every try") {
+        expect(answer, when).toMatchObject({ refused: "sql_timeout" });
+        expect(reads, when).toBe(2);
+        continue;
       }
-      return read;
-    };
+      if ("refused" in answer) throw new Error(`${when}: refused ${answer.message}`);
+      const values = answer.rows.map((row) => String(row.v));
+      expect(
+        values.filter((value) => /[\u0370-\u03ff]/.test(value)),
+        when,
+      ).toEqual([]);
+      expect(
+        values.some((value) => value.includes("(reader words: read ")),
+        when,
+      ).toBe(true);
+      expect(reads, when).toBe(when === "between" ? 2 : 1);
+    }
+  });
+
+  it("answers a failure to work out the holds to its own query, and serves the next", async () => {
+    const agents = agentService(60_000);
+    await expect(
+      agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), () => {
+        throw new Error("the task graph could not be read");
+      }),
+    ).rejects.toThrow("the task graph could not be read");
     expect(
-      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), filedBetween),
+      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), holds),
     ).toMatchObject({ rows: [{ n: 1 }] });
-    expect(reads).toBe(2);
-    // A record that moves every time answers a refusal, never a read on stale holds.
-    const everyTime = () => {
-      const read = holds();
-      core
-        .prepare(
-          "INSERT INTO task_events (task_id, at, actor, kind, text) VALUES ('firstmate', 3000, 'crewmate', 'note', 'filed again')",
-        )
-        .run();
-      return read;
-    };
-    expect(
-      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), everyTime),
-    ).toMatchObject({ refused: "sql_timeout" });
   });
 });

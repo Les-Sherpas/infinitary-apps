@@ -128,6 +128,16 @@ export class SqlService {
     const child = this.child ?? this.startChild();
     if (!child?.ready) return;
     const pending = this.queue.shift() as Pending;
+    // Worked out before the query is in flight, so a failure answers its own
+    // caller rather than the process message this pump may run inside.
+    let holds: AgentHolds | undefined;
+    try {
+      holds = pending.holds?.();
+    } catch (error) {
+      pending.reject(error instanceof Error ? error : new Error(String(error)));
+      this.pump();
+      return;
+    }
     const id = this.nextId++;
     const timer = setTimeout(() => this.timerFired(id), this.timeMs);
     this.inFlight = { id, pending, timer };
@@ -135,7 +145,7 @@ export class SqlService {
       type: "query",
       id,
       request: pending.request,
-      ...(pending.holds ? { holds: pending.holds() } : {}),
+      ...(holds ? { holds } : {}),
     };
     child.process.postMessage(message);
   }
