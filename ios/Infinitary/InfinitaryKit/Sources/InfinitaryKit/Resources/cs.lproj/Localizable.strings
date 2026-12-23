@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Tajný údaj";
 "secretsApprovalSecrets" = "Tajné údaje";
 "secretsApprovalSends" = "Odesílá na";
-"secretsApprovalTaskMany" = "%1$@ s těmito tajnými údaji, s libovolným skriptem";
-"secretsApprovalTaskManyOn" = "%2$@ na počítači %1$@ s těmito tajnými údaji, s libovolným skriptem";
-"secretsApprovalTaskOne" = "%1$@ s tímto tajným údajem, s libovolným skriptem";
-"secretsApprovalTaskOneOn" = "%2$@ na počítači %1$@ s tímto tajným údajem, s libovolným skriptem";
+"secretsApprovalTaskMany" = "Jakýkoli program v tomto úkolu s těmito tajnými údaji, dokud úkol neskončí";
+"secretsApprovalTaskManyOn" = "Jakýkoli program v tomto úkolu na počítači %1$@ s těmito tajnými údaji, dokud úkol neskončí";
+"secretsApprovalTaskOne" = "Jakýkoli program v tomto úkolu s tímto tajným údajem, dokud úkol neskončí";
+"secretsApprovalTaskOneOn" = "Jakýkoli program v tomto úkolu na počítači %1$@ s tímto tajným údajem, dokud úkol neskončí";
 "secretsApprovalTitleApp" = "Předat %1$@ aplikaci Infinitary?";
 "secretsApprovalTitleProgram" = "Předat %2$@ programu %1$@?";
 "secretsApprovalTitleProgramOne" = "Předat %1$@ programu %2$@?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Jedno potvrzení otiskem prstu nebo heslem povolí všechny zaškrtnuté řádky. Použití, které dorazí až po zobrazení seznamu, se zeptá znovu.";
 "secretsRowsConfirmElsewhere" = "Tento počítač nemůže ověřit vaši totožnost, a proto to povolte ze zařízení %1$@: jedno stisknutí tam povolí všechny zaškrtnuté řádky.";
 "secretsRowsDeny" = "Odmítne všechny řádky; každý člen posádky se to dozví";
-"secretsRowsEachTask" = "Program každého zaškrtnutého řádku s jeho tajnými údaji, s libovolným skriptem, pro úkol daného řádku";
+"secretsRowsEachTask" = "Jakýkoli program v úkolu každého zaškrtnutého řádku s tajnými údaji daného řádku, dokud úkol neskončí";
 "secretsRowsJoined" = "Přibyl, zatímco tato karta čekala";
 "secretsRowsLead" = "Čekají na tomto počítači, od nejstaršího. Všechny řádky jsou zaškrtnuté; u těch, které nechcete spustit, zrušte zaškrtnutí „Povolit“.";
 "secretsRowsNoneTicked" = "Žádný řádek není zaškrtnutý, takže nic nebylo povoleno. Zaškrtněte řádek, nebo zvolte „Teď ne“.";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Povoleno vaším nastavením";
 "settingsSecretsAllowedForItsTask" = "Povoleno pro jeho úkol";
 "settingsSecretsAllowedForItsTaskOn" = "Povoleno pro jeho úkol na počítači %1$@";
-"settingsSecretsAllowedForTaskRow" = "%1$@ ho smí použít pro „%2$@“";
-"settingsSecretsAllowedForTaskRowOn" = "%2$@ na počítači %1$@ ho smí použít pro „%3$@“";
+"settingsSecretsAllowedForTaskRow" = "Jakýkoli program v úkolu „%2$@“ smí použít %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "Jakýkoli program v úkolu „%3$@“ na počítači %1$@ smí použít %2$@";
 "settingsSecretsAlwaysConfirm" = "Nastavit %1$@ na „Vždy povoleno“, aby ho bez ptaní mohl použít jakýkoli program, který posádka spustí.";
 "settingsSecretsAlwaysLabel" = "Použití posádkou";
 "settingsSecretsAlwaysNote" = "Tento klíč může bez karty použít jakýkoli program, který vaše posádka spustí, na kterémkoli z vašich počítačů. Co ho dostane, si ho může ponechat nebo poslat dál. Zvolte to jen u klíče, který má u svého poskytovatele nastavený limit útraty.";

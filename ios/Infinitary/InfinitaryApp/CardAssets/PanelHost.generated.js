@@ -144170,7 +144170,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أي برنامج في هذه المهمة مع هذه الأسرار، حتى تُغلق المهمة`;
       case "cs":
-        return `${program} s těmito tajnými údaji, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu s těmito tajnými údaji, dokud úkol neskončí`;
       case "de":
         return `Jedes Programm in dieser Aufgabe mit diesen Geheimnissen, bis die Aufgabe endet`;
       case "es":
@@ -144206,7 +144206,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أي برنامج في هذه المهمة على ${computer} مع هذه الأسرار، حتى تُغلق المهمة`;
       case "cs":
-        return `${program} na počítači ${computer} s těmito tajnými údaji, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu na počítači ${computer} s těmito tajnými údaji, dokud úkol neskončí`;
       case "de":
         return `Jedes Programm in dieser Aufgabe auf ${computer} mit diesen Geheimnissen, bis die Aufgabe endet`;
       case "es":
@@ -144241,7 +144241,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أي برنامج في هذه المهمة مع هذا السر، حتى تُغلق المهمة`;
       case "cs":
-        return `${program} s tímto tajným údajem, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu s tímto tajným údajem, dokud úkol neskončí`;
       case "de":
         return `Jedes Programm in dieser Aufgabe mit diesem Geheimnis, bis die Aufgabe endet`;
       case "es":
@@ -144277,7 +144277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أي برنامج في هذه المهمة على ${computer} مع هذا السر، حتى تُغلق المهمة`;
       case "cs":
-        return `${program} na počítači ${computer} s tímto tajným údajem, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu na počítači ${computer} s tímto tajným údajem, dokud úkol neskončí`;
       case "de":
         return `Jedes Programm in dieser Aufgabe auf ${computer} mit diesem Geheimnis, bis die Aufgabe endet`;
       case "es":
@@ -148569,7 +148569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة`;
       case "cs":
-        return `Program každého zaškrtnutého řádku s jeho tajnými údaji, s libovolným skriptem, pro úkol daného řádku`;
+        return `Jakýkoli program v úkolu každého zaškrtnutého řádku s tajnými údaji daného řádku, dokud úkol neskončí`;
       case "de":
         return `Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet`;
       case "es":
@@ -226001,7 +226001,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `يمكن لأي برنامج في «${task}» استخدام ${secrets}`;
       case "cs":
-        return `${program} ho smí použít pro „${task}“`;
+        return `Jakýkoli program v úkolu „${task}“ smí použít ${secrets}`;
       case "de":
         return `Jedes Programm in „${task}“ darf ${secrets} nutzen`;
       case "es":
@@ -226039,7 +226039,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `يمكن لأي برنامج في «${task}» على ${computer} استخدام ${secrets}`;
       case "cs":
-        return `${program} na počítači ${computer} ho smí použít pro „${task}“`;
+        return `Jakýkoli program v úkolu „${task}“ na počítači ${computer} smí použít ${secrets}`;
       case "de":
         return `Jedes Programm in „${task}“ auf ${computer} darf ${secrets} nutzen`;
       case "es":
@@ -314572,20 +314572,20 @@ ${FRAME_KEYBOARD_SCRIPT}
   const bytes$1 = number().int().nonnegative();
   const growth = number().int().positive();
   const taskId = string().min(1).max(128);
-  const program$1 = string().min(1).max(256);
+  const program = string().min(1).max(256);
   const root = _enum(["working-copy", "temp", "evidence", "task"]);
   const diskGrowthSchema = discriminatedUnion("kind", [
     object({
       kind: literal("task-file"),
       taskId,
       root,
-      program: program$1,
+      program,
       sizeBytes: bytes$1,
       path: string().min(1).max(4096).refine((path) => !/^[\\/]|^[A-Za-z]:|\0/.test(path) && !path.split(/[\\/]/).includes("..")),
       growthBytesPerMinute: growth,
       readsItToo: boolean()
     }),
-    object({ kind: literal("other-program"), program: program$1, growthBytesPerMinute: growth }),
+    object({ kind: literal("other-program"), program, growthBytesPerMinute: growth }),
     object({
       kind: literal("task-folder"),
       basis: _enum(["allocated", "logical"]),
@@ -314598,7 +314598,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const diskPauseSchema = object({
     id: uuid(),
     taskId,
-    program: program$1,
+    program,
     at: number().int().nonnegative(),
     file: diskGrowthSchema.options[0].pick({ path: true, root: true }).optional()
   });

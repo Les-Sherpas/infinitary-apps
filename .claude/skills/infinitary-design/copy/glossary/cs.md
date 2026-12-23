@@ -28,7 +28,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | agent plugins | pluginy agenta | Only the plugins turned on in the person's coding agent; a panel stays "panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent s umělou inteligencí | "agenti AI" for AI agents in general. |
 | Allow (secrets approval button) | „Povolit“ |  |
-| Allow for this task (secrets approval button) | Povolit pro tento úkol | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | Povolit pro tento úkol | Lets any program in one task use the secret until the task closes. |
 | allowance (your plan's) | limit | "zbývající limit", "limit se obnoví v pá"; never "kvóta". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | čtečka limitu | Feminine; the row's menu item and its tag's short form follow it. |
 | allowance reading, as of | stav | "Stav: před 5 min", "poslední stav je zastaralý"; the allowance itself is "načtený" ("limit nenačten"). |
