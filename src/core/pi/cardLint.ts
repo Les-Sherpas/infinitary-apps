@@ -1091,7 +1091,7 @@ function readPictureDeclaration(body: string): PictureDeclaration {
 
 /** Consent: the one refusal for a merge card that shows no picture and states no reason. */
 export const COMPLETION_PICTURES_REFUSAL =
-  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before; mark a figure data-inf-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-inf-no-picture.";
+  "the merge card shows no pictures: put at least one result picture under After and, for each existing view it changed, its picture under Before or its Before and After pictures together under After in one <figure data-inf-compare>; mark a figure data-inf-new when the view is new, so it needs no Before picture; or, when a person sees nothing different, state why in one sentence in an element marked data-inf-no-picture.";
 
 /**
  * A physical limit: the elements the New tag cannot be drawn on - the card

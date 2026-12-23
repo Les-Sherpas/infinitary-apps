@@ -334,7 +334,7 @@ A task whose crewmate runs on another computer keeps its files there, which the 
 
 ## The picture check
 
-For a crewmate card whose action merges, `lintCrewmateCard` reads only what the body declares, under the Before and After headings (`COMPLETION_PICTURES_REFUSAL`, `src/core/pi/cardLint.ts`): a `data-inf-no-picture` element with words in it passes; otherwise After holds at least one picture, and when any After picture is not inside a `data-inf-new` element Before holds at least one too.
+For a crewmate card whose action merges, `lintCrewmateCard` reads only what the body declares, under the Before and After headings (`COMPLETION_PICTURES_REFUSAL`, `src/core/pi/cardLint.ts`): a `data-inf-no-picture` element with words in it passes; otherwise After holds at least one picture, and when any After picture is not inside a `data-inf-new` element Before holds at least one too, or After holds a `<figure data-inf-compare>` pair, which shows its view's Before picture ("Before and After pictures").
 It never counts above one, never matches pictures to views and never reads the change.
 A demo counts by its poster, the one `<img>` in its figure, and only once the host verified the recording beside it ("What contains a body", "Demo recordings"), which happens before the check reads the card.
 A task at the Quick rigor level (the stamped tier on the task record) is exempt.

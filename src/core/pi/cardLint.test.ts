@@ -1120,8 +1120,9 @@ describe("lintCrewmateCard", () => {
         );
       });
 
-      it("names all three ways in the one refusal", () => {
+      it("names every way in the one refusal", () => {
         expect(COMPLETION_PICTURES_REFUSAL).toContain("Before");
+        expect(COMPLETION_PICTURES_REFUSAL).toContain("<figure data-inf-compare>");
         expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-new");
         expect(COMPLETION_PICTURES_REFUSAL).toContain("data-inf-no-picture");
       });
