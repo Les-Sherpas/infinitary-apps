@@ -65,6 +65,8 @@
   "settingsAppearanceCardSizeDescription": "Zvolte, jak se karty otevírají. Velikost každé karty můžete i tak změnit.",
   "settingsAppearanceCardUsual": "Běžná",
   "settingsAppearanceCardWide": "Široká",
+  "settingsAppearanceCardsList": "Karty zobrazené jako seznam",
+  "settingsAppearanceCardsStack": "Karty zobrazené jako stoh",
   "settingsAppearanceCrewGroupedByComputer": "Animace posádky seskupená podle počítače",
   "settingsAppearanceCrewGroupedByProject": "Animace posádky seskupená podle projektu",
   "settingsAppearanceCrewGrouping": "Seskupit animaci posádky",
