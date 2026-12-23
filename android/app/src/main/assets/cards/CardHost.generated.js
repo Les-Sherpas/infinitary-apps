@@ -258671,6 +258671,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `قيد الانتظار`;
+      case "cs":
+        return `Čeká`;
       case "de":
         return `Wartet`;
       case "es":
@@ -258704,6 +258706,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما يجيب كاتبها`;
+      case "cs":
+        return `Vrátí se, až autor odpoví`;
       case "de":
         return `Kommt zurück, sobald der Autor antwortet`;
       case "es":
@@ -258737,6 +258741,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما ينتهي عمل كاتبها`;
+      case "cs":
+        return `Vrátí se, až autor dokončí práci`;
       case "de":
         return `Kommt zurück, sobald die Arbeit des Autors endet`;
       case "es":
@@ -258770,6 +258776,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما تنتهي جولة فرد الطاقم`;
+      case "cs":
+        return `Vrátí se, až skončí kolo člena posádky`;
       case "de":
         return `Kommt zurück, sobald der Durchgang seines Crewmitglieds endet`;
       case "es":
@@ -258803,6 +258811,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما تنتهي جولة نائب القبطان`;
+      case "cs":
+        return `Vrátí se, až skončí kolo prvního důstojníka`;
       case "de":
         return `Kommt zurück, sobald der Durchgang des ersten Offiziers endet`;
       case "es":
@@ -258836,6 +258846,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعود عندما يُدمج تغييرها`;
+      case "cs":
+        return `Vrátí se, až se změna sloučí`;
       case "de":
         return `Kommt zurück, sobald seine Änderung zusammengeführt ist`;
       case "es":
