@@ -272,7 +272,7 @@ describe("answering the card in front", () => {
       "When you are unsure which button, option or question the captain means, ask before you press or pick.",
     );
     expect(instructions).toContain(
-      "card.press only gets it ready and presses nothing, so say nothing about it before that result comes.",
+      "When the captain asks for it, call press with card.press at once, before you say anything about it",
     );
     expect(instructions).toContain(
       'A button marked "stays the captain\'s click" is never pressed by voice',
