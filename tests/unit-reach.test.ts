@@ -509,6 +509,12 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/cardReplies.ts",
       "src/core/orchestrator/cardActions.settle.test.ts",
     ],
+    // It finds a dispatch's run through the gateway's harness, reaching the sent-write owner only through it.
+    [
+      "src/core/orchestrator/githubGateway.ts",
+      "src/core/orchestrator/sentWrites.ts",
+      "src/core/forge/providers/github/gateway.test.ts",
+    ],
     // It pins the tests a change selects, which the split owners' rows help decide.
     [
       "scripts/unit-reach-links.ts",

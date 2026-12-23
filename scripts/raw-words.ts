@@ -604,7 +604,9 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/firstmateLane.ts": 1,
   "src/core/orchestrator/firstmateSeat.ts": 55,
   "src/core/orchestrator/flagship.ts": 17,
-  "src/core/orchestrator/githubGateway.ts": 25,
+  "src/core/orchestrator/githubGateway.ts": 19,
+  // Split out of githubGateway.ts with the words it held.
+  "src/core/orchestrator/sentWrites.ts": 6,
   "src/core/orchestrator/holdRules.ts": 6,
   "src/core/orchestrator/holds.ts": 8,
   "src/core/orchestrator/homeCrew.ts": 1,
