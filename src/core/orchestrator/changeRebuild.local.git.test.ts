@@ -170,6 +170,23 @@ async function localTask(automatic = false) {
 
 type LocalTask = Awaited<ReturnType<typeof localTask>>;
 
+/**
+ * Waits for a landed task's close to park its working copy in the warm pool. The record reads
+ * landed before the close retires the copy, and the park creates the pool's folder under the
+ * harness's app folder. A case that ends sooner leaves the park running into the next file a
+ * shared worker runs, where it can create that folder again after this file's scratch folders
+ * are removed, and the run's temp check fails on it.
+ */
+async function parked(lab: LocalTask): Promise<void> {
+  const workspace = lab.at.realWorkspace;
+  if (!workspace) throw new Error("The task's project has no real workspace.");
+  await vi.waitFor(() => expect(lab.at.tasks.get(lab.taskId)?.workspaceState).toBe("removed"), {
+    timeout: 4000,
+  });
+  await workspace.poolSettled();
+  expect(workspace.pooledTrees()).toHaveLength(1);
+}
+
 /** main gains a newer release, and the crewmate brings its work onto it on a new branch. */
 function rebuildOnNewerMain(lab: LocalTask): { newMain: string; newHead: string } {
   const { git, dir, worktree, commit, oldHead } = lab;
@@ -230,6 +247,7 @@ describe("a task that merges locally, rebuilt on a new branch (#1119)", () => {
     expect(git(dir, "rev-parse", "main")).toBe(newHead);
     expect(git(worktree, "show", "main:meter.ts")).toBe("export const meter = 1;");
     expect(lab.forgeAsks).toEqual([]);
+    await parked(lab);
   });
 
   it("refuses the branch its local merge lands in, moving nothing", async () => {
@@ -343,6 +361,7 @@ describe("local merge conflict repair", () => {
         timeout: 4000,
       });
       expect(git(dir, "rev-parse", "main")).toBe(fixed);
+      await parked(lab);
     });
   }
 
