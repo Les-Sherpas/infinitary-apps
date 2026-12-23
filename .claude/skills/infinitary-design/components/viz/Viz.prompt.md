@@ -108,7 +108,7 @@ The script sits inside the `<figure>` it drives, one script per figure in its ow
 </figure>
 ```
 
-A script outside every figure, a `<style>` sheet or a `<canvas>` makes the whole card a preview, which loses the shape lint, the change bars and the first mate's excerpt; style a moving figure through its attributes.
+A script or a `<canvas>` outside every figure makes the whole card a playable preview, which loses the change bars and the first mate's excerpt; a moving figure keeps its script and any canvas it draws on inside its `<figure>`.
 
 Its controls are plain `<button type="button">` and `<input type="range">` inside the figure, worded by their own text or a `<label>` around the range, and carry no `name`, so the footer never sends them as answers.
 Pick the control by what moves:
