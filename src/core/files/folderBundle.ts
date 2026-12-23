@@ -1,8 +1,7 @@
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { FOLDER_WORKTREE_REF, type FolderBundle, type FolderFacts } from "@shared/files";
-import { isFolderRemote } from "@shared/forge";
-import { withoutSignIn } from "../placed/placedCopies";
+import { isFolderRemote, withoutSignIn } from "@shared/forge";
 import { git, isGitRepo } from "../workspace/git";
 
 /**

@@ -261,6 +261,20 @@ export function isFolderRemote(address: string): boolean {
   return locate(address.trim()) === undefined;
 }
 
+/** An https address with any name or password taken out; any other address as it is. */
+export function withoutSignIn(origin: string): string {
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return origin;
+    if (!url.username && !url.password) return origin;
+    url.username = "";
+    url.password = "";
+    return url.toString();
+  } catch {
+    return origin;
+  }
+}
+
 function locate(raw: string): { host: string; path: string; ssh: boolean } | undefined {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) {
     let url: URL;
