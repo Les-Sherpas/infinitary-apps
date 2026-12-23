@@ -204,7 +204,15 @@
       "name": "Linux Secrets custody",
       "in": "host",
       "about": "A selected TPM store never switches back to the keyring on a failed read",
-      "states": ["selecting", "keyring", "sealed", "seal only", "password needed", "unavailable"],
+      "states": [
+        "selecting",
+        "keyring",
+        "sealed",
+        "seal only",
+        "password needed",
+        "copy locked",
+        "unavailable"
+      ],
       "moves": [
         {
           "from": "selecting",
@@ -243,6 +251,24 @@
           "by": "core"
         },
         {
+          "from": "password needed",
+          "to": "seal only",
+          "why": "local confirmation starts a fresh home without the forgotten keyring password",
+          "by": "core"
+        },
+        {
+          "from": "sealed",
+          "to": "copy locked",
+          "why": "the keyring refuses a replacement but the TPM keeps opening the current home",
+          "by": "host"
+        },
+        {
+          "from": "copy locked",
+          "to": "sealed",
+          "why": "Unlock opens the keyring so the person can retry the replacement",
+          "by": "host"
+        },
+        {
           "from": "sealed",
           "to": "unavailable",
           "why": "the seal cannot open and password recovery is not available",
@@ -257,8 +283,14 @@
         {
           "from": "unavailable",
           "to": "seal only",
-          "why": "the computer confirms a restore or a fresh start for a store without a copy",
+          "why": "a confirmed replacement lacks a usable copy, or a new standby key supersedes a failed standalone credential",
           "by": "core"
+        },
+        {
+          "from": "unavailable",
+          "to": "sealed",
+          "why": "a confirmed replacement updates an open keyring copy or a standby slot gets a newly verified key",
+          "by": "host"
         },
         {
           "from": "unavailable",

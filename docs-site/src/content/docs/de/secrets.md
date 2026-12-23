@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "46fbbad638a21bfe"
+    "de1d590229dc4ee7"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -292,7 +292,9 @@ Wenn das TPM ausgetauscht oder gelöscht wurde, wähle auf der Karte oder unter 
 Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen.
 Bei einem falschen Passwort bleibt er gesperrt.
 Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.
-Ohne Kopie im Schlüsselbund kannst du unter Einstellungen → Geheimnisse ein Backup nutzen oder neu anfangen.
+Wenn du das Passwort vergessen hast, KWallet oder KeePassXC nutzt oder keine brauchbare Kopie hast, stelle unter Einstellungen → Geheimnisse ein Backup wieder her oder wähle **Neu anfangen**. Der Computer muss deine Identität bestätigen. Beim Neuanfang gehen die Werte verloren. Bleibt der Schlüsselbund gesperrt, enthält er keine neue Kopie.
+
+Wenn das TPM die Geheimnisse noch öffnet, aber der Schlüsselbund das Ersetzen verhindert, wähle **Entsperren** und versuche es erneut. Melde dich nach einem TPM-Ausfall auf einem Computer, der Arbeit ausführt, dort wieder bei deinem Codehost an.
 
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.

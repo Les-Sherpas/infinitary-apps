@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { canReplaceSeal } from "@shared/secretSeal";
 import { SECRETS_KEYRING_WORDS, SECRETS_RECOVERY_WORDS } from "@shared/secrets";
 import { askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery, RecoveryNoPicker } from "../host";
@@ -13,6 +14,7 @@ import type { SecretRequests } from "./requests";
 type Owner = { protected: ProtectedSecrets; requests: SecretRequests };
 
 export type SealHost = {
+  copyLocked?: () => Promise<boolean>;
   state: () => SealState | undefined;
   recover: (password: Buffer) => Promise<SealRecovery>;
 };
@@ -55,6 +57,7 @@ export class SecretsRecovery {
   /** A phone can approve a use, but has neither the picker nor the recovery signature. */
   available(owner: ProtectedSecrets): boolean {
     if (!askingViewLists(SIGNED_SECRET_UPKEEP)) return !!this.host.options.recovery;
+    if (canReplaceSeal(this.host.options.seal?.state())) return false;
     return owner
       .approvers()
       .some(({ paired }) => !!paired && this.host.options.approvingComputer?.(paired));
@@ -172,10 +175,17 @@ export class SecretsRecovery {
         }
         selected = chosen;
         restoring = true;
+        // A broken seal can leave the local history unreadable. Only the
+        // password path restores it with the old root from the keyring.
+        const replacingSeal = canReplaceSeal(this.host.options.seal?.state());
         const result = await owner.protected.restoreRecovery(selected, () =>
           owner.requests.pauseForRecovery(),
         );
-        this.host.say(SECRETS_RECOVERY_WORDS.restore[result]);
+        this.host.say(
+          replacingSeal && result === "restored"
+            ? m.secretsSealRestored()
+            : SECRETS_RECOVERY_WORDS.restore[result],
+        );
         if (result === "restored" || result === "unknown") this.host.homeReplaced();
       }
     } catch {
@@ -216,17 +226,20 @@ export class SecretsRecovery {
       }
       // The local path cannot substitute an approval from a different computer.
       const reading = await current.protected.status();
+      const replacingSeal = canReplaceSeal(this.host.options.seal?.state());
       if (
-        (reading === "lost" ||
-          reading === "tampered" ||
-          this.host.options.seal?.state() === "no-copy") &&
+        (reading === "lost" || reading === "tampered" || replacingSeal) &&
         !(await current.protected.canConfirm())
       ) {
         this.host.say(SECRETS_RECOVERY_WORDS.cannotConfirmRefused);
         return;
       }
       const result = await current.protected.startOver(() => current.requests.pauseForRecovery());
-      this.host.say(SECRETS_RECOVERY_WORDS.startOver[result]);
+      this.host.say(
+        replacingSeal && result === "started"
+          ? m.secretsSealStarted()
+          : SECRETS_RECOVERY_WORDS.startOver[result],
+      );
       if (result === "started" || result === "unknown") this.host.homeReplaced();
     } catch {
       this.host.say(SECRETS_RECOVERY_WORDS.startOver.unknown);

@@ -267,7 +267,8 @@ The format revision therefore stays at 1.
 Once Linux selects TPM custody, only the sealed credentials select the live home (`docs/secrets.md`, “Linux TPM custody”).
 The keyring root item becomes an `infinitary-secrets-copy/1` recovery copy, with no authority head.
 A build from before TPM custody that shares this flavor's keyring cannot use that item as a root and reports Secrets as lost.
-Its Start over can overwrite the recovery copy, not the sealed credentials. To keep the copy, reopen with a build that understands TPM custody instead of starting over in the older build.
+Its Start over can overwrite the recovery copy, not the sealed credentials.
+To keep the copy, reopen with a build that understands TPM custody instead of starting over in the older build.
 Neither the TPM credentials nor the keyring item is part of the database copy kept before a run from source.
 
 ## A code-host sign-in kept in Secrets

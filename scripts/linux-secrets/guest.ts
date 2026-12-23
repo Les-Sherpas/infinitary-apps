@@ -1,15 +1,19 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync, randomUUID } from "node:crypto";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { setTimeout as waitForPoll } from "node:timers/promises";
+import { sealedSignInValues, type KeptSignIn } from "@core/forge/signInValues";
 import { ProtectedAuthority } from "@core/secrets/authority";
 import { RootKeys, type SecretCustody, sha256 } from "@core/secrets/custody";
 import { ProtectedSecrets } from "@core/secrets/protected";
 import { recoverSeal } from "@core/secrets/recoverSeal";
+import { sealRecovery } from "@core/secrets/recoveryArchive";
 import { copiedRoot, openSecretHome } from "@core/secrets/recoveryHome";
 import { SecretsSettings } from "@core/secrets/settings";
 import { SecretVault } from "@core/secrets/vault";
+import { readStandbyHalf, readStandbyLock, StandbyLockKeeper } from "@core/standby/lock";
 import { probeCredentials } from "../../src/main/host/linuxCredentials";
 import { linuxSealedCustody } from "../../src/main/host/linuxSealedCustody";
 import { createLinuxSecretCustody, loadLibsecretApi } from "../../src/main/host/linuxSecretCustody";
@@ -33,7 +37,49 @@ const standby = () =>
     screen: async () => false,
   });
 const standbySlots = ["root", "post-quantum", "forge-sign-ins"] as const;
-const standbyValue = (slot: string) => Buffer.from(`standby-${slot}`);
+type StandbyProof = { lock: string; half: string; signIn: KeptSignIn };
+const proof = async (file: string): Promise<StandbyProof> =>
+  JSON.parse(await readFile(file, "utf8"));
+// Exercise the same confirmation and polling path as Keep Secrets there.
+// Only the person answering the system confirmation stands in.
+async function requestLock(custody: SecretCustody, confirmed: boolean) {
+  const keeper = new StandbyLockKeeper(
+    { custody, authentication: { available: async () => true, confirm: async () => confirmed } },
+    console.log,
+  );
+  const request = randomUUID();
+  let answer = await keeper.answer([{ request, ask: true, hybrid: true }]);
+  while (answer.state === "asking") {
+    await waitForPoll(2_000);
+    answer = await keeper.answer([{ request, ask: false }]);
+  }
+  return answer;
+}
+async function keepStandby(file: string, token: string) {
+  const target = standby();
+  const lock = await requestLock(target, true);
+  const signIn = await sealedSignInValues(target).keep(token, "GitHub");
+  assert(lock.state === "kept" && lock.key && lock.pq && signIn);
+  const saved = { lock: lock.key, half: lock.pq, signIn };
+  await writeFile(file, JSON.stringify(saved), { mode: 0o600 });
+  return saved;
+}
+async function checkStandby(saved: StandbyProof, token: string) {
+  const lock = await readStandbyLock(standby());
+  const half = await readStandbyHalf(standby());
+  assert(lock && lock !== "unavailable" && lock.publicKey === saved.lock);
+  assert(half && half !== "unavailable" && half.publicKey === saved.half);
+  assert.deepEqual(await useSignIn(saved.signIn, token), { value: true });
+}
+function useSignIn(kept: KeptSignIn, token: string) {
+  return sealedSignInValues(standby()).use({
+    host: "github.com",
+    name: "GitHub",
+    kept,
+    use: "read",
+    work: async (value) => value === token,
+  });
+}
 const dir = join(homedir(), "app-data", "secrets");
 const token = "disposable-staging-calendar-key";
 const service = await probeCredentials();
@@ -52,7 +98,11 @@ const settings = new SecretsSettings({
   open: (initialize) =>
     ProtectedSecrets.open({ dir, custody, initialize, environment: () => ({}) }),
   keyringPassword: keyring.keyringPassword,
-  seal: { state: seal.state, recover: (password) => recoverSeal(dir, seal, password) },
+  seal: {
+    state: seal.state,
+    copyLocked: seal.copyLocked,
+    recover: (password) => recoverSeal(dir, seal, password),
+  },
   homeName: () => "Build server",
   raise: () => {},
   withdraw: () => {},
@@ -108,12 +158,8 @@ if (phase === "no-chip") {
   console.log("No TPM: headless start kept the keyring.");
 } else if (phase === "alone") {
   assert.equal(await standbyKeyring.setup?.(), "no-store");
-  for (const slot of standbySlots) {
-    const bytes = standbyValue(slot);
-    assert.equal(await standby().write(slot, bytes), "stored");
-    const read = await standby().read(slot);
-    assert(read.kind === "value" && read.bytes.equals(bytes));
-  }
+  const saved = await keepStandby("before-clear.json", "old-work-sign-in");
+  await checkStandby(saved, "old-work-sign-in");
   console.log("No session store: the standalone seal reopened all standby slots.");
 } else if (phase === "migrate") {
   const desktop = store(true);
@@ -128,6 +174,12 @@ if (phase === "no-chip") {
   assert(copy.kind === "value" && copiedRoot(dir, copy.bytes)?.root.equals(original.bytes));
   const parent = join(homedir(), ".local", "share", "infinitary-credentials");
   const stores = await readdir(parent);
+  const plainKeys = [original.bytes];
+  for (const slot of standbySlots) {
+    const live = await standby().read(slot);
+    assert(live.kind === "value");
+    plainKeys.push(live.bytes);
+  }
   assert.equal(stores.length, 2);
   for (const store of stores) {
     const active = join(parent, store, "active");
@@ -137,7 +189,7 @@ if (phase === "no-chip") {
       assert.equal((await stat(path)).mode & 0o777, 0o600);
       const onDisk = await readFile(path);
       const content = Buffer.from(onDisk.toString(), "base64");
-      for (const plain of [original.bytes, ...standbySlots.map(standbyValue)]) {
+      for (const plain of plainKeys) {
         assert(!onDisk.includes(plain) && !content.includes(plain));
       }
     }
@@ -147,16 +199,29 @@ if (phase === "no-chip") {
   );
 } else {
   assert.equal((await keyring.read("root")).kind, "locked");
-  for (const slot of standbySlots) {
-    const read = await standby().read(slot);
-    if (phase === "locked") assert(read.kind === "value" && read.bytes.equals(standbyValue(slot)));
-    else assert(read.kind === "unavailable" && read.cause === "seal");
+  const previous = await proof("before-clear.json");
+  if (phase === "locked") {
+    await checkStandby(previous, "old-work-sign-in");
+    console.log("Standby reopened without a password.");
+  } else if (phase === "recover") {
+    assert.equal((await requestLock(standby(), false)).state, "refused");
+    for (const slot of standbySlots) {
+      const read = await standby().read(slot);
+      assert(read.kind === "unavailable" && read.cause === "seal");
+    }
+    assert.deepEqual(await useSignIn(previous.signIn, "old-work-sign-in"), {
+      problem: "unavailable",
+    });
+    const fresh = await keepStandby("after-clear.json", "new-work-sign-in");
+    assert(fresh.lock !== previous.lock && fresh.half !== previous.half);
+    console.log(
+      "Declining kept no new lock. Failed standby reads stayed unavailable. New lock, hybrid half and work sign-in kept.",
+    );
+  } else {
+    await checkStandby(await proof("after-clear.json"), "new-work-sign-in");
+    assert.deepEqual(await useSignIn(previous.signIn, "old-work-sign-in"), { problem: "absent" });
+    console.log("New standby keys and only the new sign-in reopened after restart.");
   }
-  console.log(
-    phase === "locked"
-      ? "Standby reopened without a password."
-      : "No-copy standby seals stayed unavailable after the clear.",
-  );
   const { restartLock } = await settings.windowStatus();
   if (phase === "recover") {
     assert.equal(restartLock?.seal, "recover");
@@ -182,4 +247,43 @@ if (phase === "no-chip") {
     assert.equal((await keyring.read("root")).kind, "locked");
     console.log("After reboot Secrets opened and the keyring stayed locked.");
   }
+}
+
+if (phase === "recovered") {
+  // Local confirmation stands in here; the locked collection and TPM are real.
+  const owner = await ProtectedSecrets.open({
+    dir,
+    custody,
+    environment: () => ({}),
+    authentication: { available: async () => true, confirm: async () => true },
+  });
+  const archive = sealRecovery({
+    format: 1,
+    sourceHome: randomUUID(),
+    createdAt: Date.now(),
+    history: [],
+    values: [
+      {
+        ref: "calendar",
+        label: "Staging calendar",
+        value: Buffer.from(token).toString("base64"),
+        discoverable: true,
+      },
+    ],
+  });
+  const restore = () => owner.restoreRecovery(archive, async () => () => {});
+  assert.equal(await restore(), "locked");
+  assert(!owner.needsRestart());
+  assert((await settings.view()).copyLocked);
+  await checkValues(true);
+  const unlocked = await settings.action({
+    kind: "unlock",
+    password: { value: await readFile(".password", "utf8"), create: false },
+  });
+  assert(!unlocked.copyLocked);
+  assert.equal(await restore(), "restored");
+  await checkValues(true);
+  console.log(
+    "Locked copy refused replacement. Unlock and a separate retry worked without restart.",
+  );
 }

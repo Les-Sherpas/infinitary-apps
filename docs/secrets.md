@@ -158,8 +158,19 @@ GNOME accepts an unchecked password on an already open collection, so an ordinar
 A wrong password leaves the collection locked.
 `recoverSeal.ts` authenticates the home and every value with that copy, then stages a fresh generation through the restore writer, retaining history but resetting saved Allows, Always allowed and approving devices.
 The writer checks the confirmed copy and the failed credential again before replacing the root and verifying the new seal.
-A locked copy can still take a password. A missing or unreadable copy instead needs a backup or Start over with the computer's own confirmation.
-Only that confirmed replacement selects the seal alone, never the failed read.
+A locked GNOME copy can still take a password.
+A missing or unreadable copy, KWallet and KeePassXC instead need a backup or Start over with the computer's own confirmation.
+The computer's own Settings also offers Start over beside Recover Secrets for a forgotten password, only where it can ask for that confirmation.
+Without the old root, restoring a backup or starting over cannot carry the local history into the new home.
+Replacing a broken seal this way refreshes an open copy.
+With no usable open copy it selects the seal alone: the old copy can never recover the new generation.
+On a healthy seal, replacing the home requires updating its copy.
+A locked write refuses the replacement with `locked`, never an unknown result, so the existing owner stays usable.
+Settings then offers Unlock without recovery; only after a separate retry does the replacement proceed.
+
+Standby slots never supply a recovery copy for the primary home.
+A failed standby read stays unavailable.
+When systemd can still seal, a request for a new lock or keeping a new sign-in may replace only the same still-failing credential with a verified fresh key (`docs/devices.md`, “Secrets on a computer that keeps a copy”; `docs/forge.md`, “Where a sign-in is kept”).
 
 #### When the store needs setting up
 
@@ -376,7 +387,8 @@ A password that leaves the keyring locked answers that it was wrong, and one sen
 For any other store the window shows Unlock off, with a line saying only that computer's own screen opens it.
 
 If the first silent open on Linux finds Secrets locked or a seal that cannot open, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
-A missing store with no TPM access or libraries is not a lock. Both the restart card and Settings show seal recovery only to the local window or a controlling computer that understands it.
+A missing store with no TPM access or libraries is not a lock.
+Both the restart card and Settings show seal recovery only to the local window or a controlling computer that understands it.
 Every controlling window and the first mate's own window show one card explaining that the crew's secrets, sign-ins made in Integrations, Google and MCP keys are unavailable.
 The card uses the same `KeyringPasswordForm` and Unlock request, or directs the person to unlock the store on the Linux computer for KWallet and KeePassXC.
 The first mate's context names that card instead of suggesting an unlock script; the password never becomes a card reply or draft.
@@ -823,7 +835,8 @@ Secrets stays on there, because its storage also keeps the app's own sign-ins, w
 - A new ask to keep a secret, from a crewmate, a computer that runs work or the first mate's `ask_secret`, and a new bring answer `unavailable` with words to say so in a report (`SECRET_ASK_WORDS.cannotConfirm`, `SECRET_BRING_WORDS.cannotConfirm`), and raise no card; asking again for one already waiting answers that it waits, since its card can still finish.
 - Settings -> Devices in this computer's own window turns off Approves secret uses with the same note, and Remove on a saved decision and Stop approvals are off too, because each saves under this computer's own confirmation; a phone's offered key raises no code card (`enroll`) unless an eligible controlling computer turned its switch on and takes the confirmation ("Setting up from a computer that controls it").
 - Where storage needs recovery, a local Restore from backup or Start over still needs local confirmation.
-  A paired Mac or Windows PC can sign instead if the running owner still holds its verified enrollment.
+  A paired Mac or Windows PC can sign instead if the running owner still holds its verified enrollment, except when replacing a failed Linux seal.
+  Replacing that seal with a backup or an empty home always needs local confirmation.
   Without trusted authority, no window can substitute a pairing or an archive for confirmation.
 
 With an enrolled phone, Mac or Windows PC that may still approve (not a computer whose Can control your first mate is off), such as one a move carried over, every use can still be allowed once from that device: Settings names it in a quieter line, and Add secret, Move from another tool and the crew's asks stay on, while Approves secret uses stays off in this computer's own window.
@@ -1185,6 +1198,7 @@ A missing or malformed selected generation refuses instead of falling back to le
 Older builds that cannot read the native envelope refuse its non-root-sized item rather than creating a new root.
 This boundary does not itself authorize restoring or delete previous history.
 `ProtectedSecrets.restoreRecovery` requires an authenticated archive and fresh local confirmation or a signed confirmation from the approving computer before pausing its request coordinator and staging.
+Replacing a failed Linux seal requires local confirmation even if the running owner still knows an approving computer.
 The pause refuses an executing effect, drains unfinished preparation and confirmation, invalidates unused approvals and blocks new submissions until it is released.
 Undelivered broker results also refuse recovery; already delivered values and external effects cannot be recalled.
 `recoveryStage.ts` creates a fresh root and empty authority, re-seals the values, and verifies their reads before syncing the value directory, generation directory, recovered parent and base on macOS and Linux.
@@ -1231,10 +1245,11 @@ A window that cannot approve sees before moving that the Secrets stay behind; an
 
 A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
-`ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over only where storage reads `lost` or `tampered`, and an available, uninitialized, locked or unavailable store is left as it is without asking anything.
+`ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over where storage reads `lost` or `tampered`, or a failed Linux seal can be replaced.
+An available, uninitialized, locked or otherwise unavailable store is left as it is without asking anything.
 An owner that opened without its records keeps that opening's reading, so Start over opens the store again before asking, as every read does ("Native custody"): a data folder or root item that came back while the app ran is used, never replaced.
 Settings → Secrets reads again when its window comes back to the front while storage reads locked, lost or unavailable, so a store unlocked in another program, such as GNOME Keyring after an automatic login, shows its secrets without reopening the window.
-It asks for fresh local or signed confirmation with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
+It asks for the same confirmation as restore with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
 The values the old root sealed stay where they were, unreadable for good; nothing is imported and no history row is marked recovered.
 Refused confirmation, running uses or uncollected results change nothing, and a changed or unknown activation is never repeated.
 A started or unknown outcome retires the old owner and invalidates earlier Settings offers, exactly as a restore does.

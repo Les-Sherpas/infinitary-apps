@@ -138658,6 +138658,10 @@
               "access"
             ]
           },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
+          },
           "copied": {
             "type": "object",
             "properties": {
@@ -139707,6 +139711,10 @@
               "libraries",
               "access"
             ]
+          },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
           },
           "copied": {
             "type": "object",
@@ -141276,6 +141284,10 @@
               "libraries",
               "access"
             ]
+          },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
           },
           "copied": {
             "type": "object",

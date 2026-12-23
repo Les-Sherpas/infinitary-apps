@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "46fbbad638a21bfe"
+    "de1d590229dc4ee7"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -292,7 +292,9 @@ Si se cambia o borra el TPM, elige **Recuperar secretos** en la tarjeta o en Aju
 Infinitary bloquea el llavero para comprobar tu contraseña.
 Si es incorrecta, queda bloqueado.
 La recuperación conserva los valores, pero restablece los permisos guardados, «Siempre permitida» y los dispositivos de aprobación.
-Si no hay copia en el llavero, usa una copia de seguridad o empieza de nuevo en Ajustes → Secretos.
+Si olvidaste la contraseña, usas KWallet o KeePassXC o no tienes una copia útil, restaura una copia de seguridad o elige **Empezar de nuevo** en Ajustes → Secretos. La computadora debe confirmar tu identidad. Empezar de nuevo borra los valores. Si el llavero sigue bloqueado, no tendrá una copia nueva.
+
+Si el TPM abre los secretos pero el llavero impide reemplazarlos, pulsa **Desbloquear** y vuelve a intentarlo. Si falla el TPM de una computadora que ejecuta trabajo, vuelve a iniciar sesión ahí en el servicio que aloja tu código.
 
 Si el almacén de secretos de tu computadora está bloqueado, Secretos muestra **Almacenamiento bloqueado**, con **Desbloquear o volver a revisar**.
 Las peticiones siguen esperando hasta que se abra.

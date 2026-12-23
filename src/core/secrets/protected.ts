@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { canReplaceSeal } from "@shared/secretSeal";
 import type { PairedCopyAnswer, PairedCopyInput } from "@shared/secrets";
 import { secretAllowsWhere } from "./approvalCard";
 import {
@@ -1645,7 +1646,8 @@ export class ProtectedSecrets implements SecretsBackend {
       if (reading === "available" || reading === "uninitialized") return "unneeded";
       if (
         reading === "locked" ||
-        (reading === "unavailable" && (window || this.options.custody.seal?.state() !== "no-copy"))
+        (reading === "unavailable" &&
+          (window || !canReplaceSeal(this.options.custody.seal?.state())))
       )
         return reading;
       const result = await this.replace({ operation: "start-over", window }, pause);

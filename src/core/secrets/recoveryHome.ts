@@ -96,8 +96,8 @@ function identity(found: Layout): string {
   }
 }
 function witness(read: CustodyRead): HomeWitness | HomeRefusal {
-  if (read.kind === "unavailable" && read.cause === "seal" && read.sealOnlyDigest)
-    return { kind: "sealed", digest: read.sealOnlyDigest };
+  if (read.kind === "unavailable" && read.cause === "seal" && read.sealDigest)
+    return { kind: "sealed", digest: read.sealDigest };
   if (read.kind === "value") return { kind: "value", digest: sha256(read.bytes) };
   return read.kind === "absent" ? { kind: "absent" } : read.kind;
 }

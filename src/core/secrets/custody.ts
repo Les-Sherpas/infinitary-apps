@@ -23,7 +23,13 @@ export type CustodyRead =
   /** The store exists but is locked; reading it would need the person. */
   | { kind: "locked" }
   /** A store that cannot be reached or a seal that cannot be opened is not an absent slot. */
-  | { kind: "unavailable"; cause?: "seal"; sealOnlyDigest?: string };
+  | {
+      kind: "unavailable";
+      cause?: "seal";
+      sealDigest?: string;
+      /** Standby only: a new lock request or sign-in can supersede this exact failed seal. */
+      renew?: (bytes: Buffer) => Promise<CustodyWrite>;
+    };
 
 export type CustodyWrite = "stored" | "locked" | "unavailable";
 
@@ -71,6 +77,7 @@ export type CustodyRemove = "removed" | "absent" | "locked" | "unavailable";
 export type { SealState };
 export type SealRecovery = "restored" | "still-locked" | "unavailable" | "changed" | "unknown";
 export type LinuxSeal = {
+  copyLocked?: () => Promise<boolean>;
   state(): SealState | undefined;
   /** Only the recovery writer receives the confirmed copy and this one replacement capability. */
   recover(

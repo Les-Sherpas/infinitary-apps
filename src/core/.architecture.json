@@ -3554,7 +3554,7 @@
         {
           "from": "seal unavailable",
           "to": "finished",
-          "why": "the seal opens or recovery activates a fresh home",
+          "why": "the seal opens or password recovery, a confirmed restore or Start over activates a fresh home",
           "by": "secrets"
         },
         {

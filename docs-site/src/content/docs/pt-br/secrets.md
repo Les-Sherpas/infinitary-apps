@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "46fbbad638a21bfe"
+    "de1d590229dc4ee7"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -292,7 +292,9 @@ Se o TPM for trocado ou apagado, escolha **Recuperar segredos** no cartão ou em
 O Infinitary bloqueia o chaveiro para verificar sua senha.
 Se ela estiver errada, ele permanece bloqueado.
 A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.
-Se não houver cópia no chaveiro, use um backup ou recomece em Ajustes → Segredos.
+Se você esqueceu a senha, usa KWallet ou KeePassXC ou não tem uma cópia válida, restaure um backup ou escolha **Recomeçar** em Ajustes → Segredos. O computador precisa confirmar sua identidade. Recomeçar apaga os valores. Se o chaveiro continuar bloqueado, ele não terá uma nova cópia.
+
+Se o TPM abre os segredos mas o chaveiro impede a substituição, escolha **Desbloquear** e tente de novo. Se o TPM falhar em um computador que executa trabalho, entre novamente no serviço de hospedagem de código nesse computador.
 
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.

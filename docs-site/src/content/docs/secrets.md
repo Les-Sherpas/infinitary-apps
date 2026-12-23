@@ -257,7 +257,9 @@ If the TPM changes or is cleared, choose **Recover Secrets** on the card or in S
 Infinitary locks the keyring to check your password.
 A wrong password leaves it locked.
 Recovery keeps your values but resets saved permissions, Always allowed and approving devices.
-If there’s no keyring copy, use a backup or start over in Settings → Secrets.
+If you forget the password, use KWallet or KeePassXC, or have no usable copy, restore a backup or choose **Start over** in Settings → Secrets. The computer must confirm it’s you. Starting over clears your values. If the keyring stays locked, the new home has no keyring copy.
+
+If the TPM still opens Secrets but the keyring blocks a replacement, choose **Unlock**, then try again. After a TPM failure on a computer that runs work, sign in to your code host again there.
 
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.

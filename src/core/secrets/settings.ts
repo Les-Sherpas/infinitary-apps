@@ -80,7 +80,13 @@ import {
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
 import { allowedKept, withoutKept } from "./keptDecisions";
-import { failedSeal, keyringPasswordHere, sealReading, unlockStorage } from "./keyringFromAWindow";
+import {
+  failedSeal,
+  keyringPasswordHere,
+  lockedCopy,
+  sealReading,
+  unlockStorage,
+} from "./keyringFromAWindow";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
 import { runsFromPrivateCopy } from "./recipient";
@@ -576,7 +582,7 @@ export class SecretsSettings {
       : false;
     if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
       const { homeName } = this.options;
-      const seal = await sealReading(this.options);
+      const seal = sealReading(this.options);
       const takesPassword =
         seal === "recover" || (await keyringPasswordHere(this.options, availability, undefined));
       // Another window may have opened Secrets during the bus read.
@@ -631,7 +637,8 @@ export class SecretsSettings {
         : undefined;
     const history = owner.protected.history();
     const historyByRequest = new Map(history.map((item) => [item.request, item]));
-    const seal = await sealReading(this.options);
+    const seal = sealReading(this.options);
+    const copyLocked = await lockedCopy(this.options, seal);
     const snapshot: SecretsView = {
       ...empty,
       availability,
@@ -709,7 +716,8 @@ export class SecretsSettings {
       ...(setup ? { setup } : {}),
       ...(owner.protected.needsRestart() ? { restart: true as const } : {}),
       ...(seal ? { seal } : {}),
-      ...((await keyringPasswordHere(this.options, availability, setup))
+      ...(copyLocked ? { copyLocked: true as const } : {}),
+      ...((await keyringPasswordHere(this.options, availability, setup, copyLocked))
         ? { keyringPassword: true }
         : {}),
     };
@@ -973,7 +981,7 @@ export class SecretsSettings {
         if (
           action.password?.recover &&
           !action.password.create &&
-          (await sealReading(this.options)) === "recover"
+          sealReading(this.options) === "recover"
         )
           await this.recovery.recoverSeal(owner, action.password.value, there);
         else

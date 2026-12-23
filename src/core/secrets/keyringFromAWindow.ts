@@ -22,9 +22,10 @@ export async function keyringPasswordHere(
   host: SecretsSettingsOptions,
   availability: SecretsView["availability"],
   setup: SecretsView["setup"],
+  copyLocked = false,
 ): Promise<boolean> {
   // A window that cannot see a seal must not get a plain Unlock instead.
-  if (sealed(host)) return false;
+  if (sealed(host)) return copyLocked && (await host.keyringPassword?.offered()) === true;
   const needed =
     setup === "no-keyring" ||
     (setup === undefined && (availability === "locked" || availability === "unavailable"));
@@ -84,13 +85,16 @@ export function failedSeal(host: SecretsSettingsOptions): boolean {
   return seal === "recover" || seal === "no-copy" || seal === "unavailable";
 }
 
-export async function sealReading(host: SecretsSettingsOptions): Promise<SecretsView["seal"]> {
+export function sealReading(host: SecretsSettingsOptions): SecretsView["seal"] {
   const seal = host.seal?.state();
   const remote = askingView();
   if (seal && remote && (!host.controller?.(remote) || !askingViewLists(LINUX_SEALED_SECRETS)))
     return undefined;
-  if (seal !== "recover") return seal;
-  return (await host.keyringPassword?.offered()) ? seal : "unavailable";
+  return seal;
+}
+
+export async function lockedCopy(host: SecretsSettingsOptions, seal: SecretsView["seal"]) {
+  return (seal === "user" || seal === "device") && (await host.seal?.copyLocked?.()) === true;
 }
 
 /** An ordinary Unlock never spends a password to replace a home. */
@@ -101,7 +105,11 @@ export async function unlockStorage(
   asked: { remote: string | undefined; there: string },
   onlyThere: () => string,
 ): Promise<string | null> {
-  if (password?.recover || sealed(host)) return SECRETS_KEYRING_WORDS.changed(asked.there);
+  if (
+    password?.recover ||
+    (sealed(host) && (password?.create || !(await lockedCopy(host, sealReading(host)))))
+  )
+    return SECRETS_KEYRING_WORDS.changed(asked.there);
   if (password) return openWithKeyringPassword(host.keyringPassword, password, asked.there);
   const lacking = await owner.setup();
   const refused = await unlockWithoutPrompt(host, { ...asked, lacking }, onlyThere);

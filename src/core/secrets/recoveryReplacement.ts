@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { canReplaceSeal } from "@shared/secretSeal";
 import type { FreshAuthentication } from "./approvals";
 import type { ProtectedAuthority } from "./authority";
 import { type StandbyFiles, takeoverStart } from "./carriedApprovers";
@@ -62,7 +63,8 @@ export async function replaceSecretHome(
     if (typeof expected === "string") return expected === "lost" ? "unavailable" : expected;
     // Neither a standby adoption without confirmation nor a remote signature
     // can replace an unreadable seal that needs confirmation on the home.
-    if (expected.kind === "sealed" && (window || standby?.reason === null)) return "unavailable";
+    const failed = expected.kind === "sealed" || canReplaceSeal(custody.seal?.state());
+    if (failed && (window || standby?.reason === null)) return "unavailable";
     try {
       if (window && input.operation !== "standby") {
         if (!ready) return "refused";

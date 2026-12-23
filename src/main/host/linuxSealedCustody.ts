@@ -23,6 +23,7 @@ import {
   writePrivateFile,
 } from "@core/secrets/custody";
 import { keyringCopy, readKeyringCopy } from "@core/secrets/recoveryHome";
+import { canReplaceSeal } from "@shared/secretSeal";
 import { type Credentials, probeCredentials, type TpmProbe } from "./linuxCredentials";
 import type { LinuxSecretCustody } from "./linuxSecretCustody";
 
@@ -137,9 +138,14 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
   );
   const active = join(parent, "active");
   const alone = join(active, "seal-only");
+  // A locked, superseded item must never restore an older generation. Unlike
+  // a computer that never had a keyring, Reset still owes its removal.
+  const obsolete = join(active, "retired-copy");
+  const withoutCopy = async () => (await present(alone)) || (await present(obsolete));
   const waiting = join(parent, "locked-start");
   const retiring = join(active, "retire-head");
   let chosen = false;
+  let copyBlocked = false;
   const observed = new Set<CustodySlot>();
   let screen: Promise<boolean> | undefined;
   let probe: TpmProbe | undefined;
@@ -163,16 +169,18 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     return probe;
   };
 
-  async function storeCopy(bytes: Buffer): Promise<void> {
+  async function storeCopy(bytes: Buffer): Promise<CustodyWrite> {
     const copy = keyringCopy(bytes);
     if (!copy) throw new Error("Invalid Secrets root.");
     try {
-      if ((await keyring.write("root", copy)) !== "stored")
-        throw new Error("Cannot keep the root copy.");
+      const result = await keyring.write("root", copy);
+      if (result !== "stored") return result;
       const saved = await keyring.read("root");
-      if (saved.kind !== "value") throw new Error("Cannot read the root copy.");
+      // A refused write is definite; a lost readback after storing is not.
+      if (saved.kind !== "value") throw new Error("Cannot verify the root copy.");
       try {
         if (!saved.bytes.equals(copy)) throw new Error("The root copy changed.");
+        return "stored";
       } finally {
         saved.bytes.fill(0);
       }
@@ -181,13 +189,13 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     }
   }
 
-  async function hasCopy(): Promise<boolean> {
-    if (await present(alone)) return false;
+  async function copyState(): Promise<"locked" | "open" | "missing"> {
+    if (await withoutCopy()) return "missing";
     const ring = await keyring.read("root");
     // A locked match is exactly the copy the password can open.
-    if (ring.kind !== "value") return ring.kind === "locked";
+    if (ring.kind !== "value") return ring.kind === "locked" ? "locked" : "missing";
     try {
-      return !!readKeyringCopy(ring.bytes);
+      return readKeyringCopy(ring.bytes) ? "open" : "missing";
     } finally {
       ring.bytes.fill(0);
     }
@@ -209,7 +217,7 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
             if (!copy.equals(ring.bytes)) {
               // The sealed head can advance while retirement waits for unlock.
               if (!original?.equals(copy)) return;
-              await storeCopy(root.bytes);
+              if ((await storeCopy(root.bytes)) !== "stored") return;
             }
           } finally {
             original?.fill(0);
@@ -298,12 +306,23 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     const { result, digest } = await inspectCredential(active, name(slot), service);
     if (result.kind === "unavailable") {
       state = "unavailable";
+      if (digest && service && standby && slot !== "authority-head") {
+        // Passive reads must remain unavailable, never absent. Only the caller
+        // making a new standby key receives the guarded replacement capability.
+        return {
+          ...CLOSED,
+          renew: (bytes) => serial(() => replace(slot, bytes, service, false, digest)),
+        };
+      }
       if (digest && service && !standby && (slot === "root" || slot === "authority-head")) {
         // Do not retarget an outstanding password request at a different seal.
         failure ??= { slot, digest };
         if (failure.slot === slot && failure.digest === digest) {
-          state = (await hasCopy()) ? "recover" : "no-copy";
-          if (slot === "root" && state === "no-copy") return { ...CLOSED, sealOnlyDigest: digest };
+          state =
+            (await copyState()) !== "missing" && (await keyring.keyringPassword.offered())
+              ? "recover"
+              : "no-copy";
+          if (slot === "root") return { ...CLOSED, sealDigest: digest };
         }
       }
     } else if (failure?.slot === slot && result.kind === "value") {
@@ -313,11 +332,11 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     return result;
   }
 
-  async function stillFailed(service: Credentials): Promise<boolean> {
-    if (!failure) return false;
-    const { result, digest } = await inspectCredential(active, name(failure.slot), service);
+  async function stillFailed(service: Credentials, expected = failure): Promise<boolean> {
+    if (!expected) return false;
+    const { result, digest } = await inspectCredential(active, name(expected.slot), service);
     if (result.kind === "value") result.bytes.fill(0);
-    return result.kind === "unavailable" && digest === failure.digest;
+    return result.kind === "unavailable" && digest === expected.digest;
   }
 
   async function replace(
@@ -325,19 +344,26 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     bytes: Buffer,
     service: Credentials,
     recovery = false,
+    renewal?: string,
   ): Promise<CustodyWrite> {
     const staging = await mkdtemp(join(parent, "write-"));
     try {
       await verified(staging, name(slot), bytes, service);
-      const fresh = !standby && slot === "root" && state === "no-copy";
+      if (renewal && !(await stillFailed(service, { slot, digest: renewal }))) return "unavailable";
+      const fresh = !standby && !recovery && slot === "root" && canReplaceSeal(state);
       if (fresh) {
-        // The root witness alone cannot detect a change to a separate failed head.
-        if ((await hasCopy()) || !(await stillFailed(service))) return "unavailable";
-        if (!(await present(alone))) {
+        // A forgotten password cannot be required to start over after local
+        // confirmation. Never use the former generation's copy for the new home.
+        const copy = await copyState();
+        if (!(await stillFailed(service))) return "unavailable";
+        if (copy === "open") {
+          const result = await storeCopy(bytes);
+          if (result !== "stored") return result;
+        } else if (!(await withoutCopy())) {
           await rm(retiring, { force: true });
-          await writePrivateFile(alone, "");
+          await writePrivateFile(obsolete, "");
         }
-      } else if (!standby && slot === "root" && !(await present(alone))) {
+      } else if (!standby && slot === "root" && !(await withoutCopy())) {
         // A recovered home stores its changing head inside root. Ordinary
         // head advances must never need to open the locked keyring again.
         const previous = recovery ? undefined : await readCredential(active, name(slot), service);
@@ -346,7 +372,11 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
         const next = keyringCopy(bytes);
         try {
           if (!next || previous?.kind === "unavailable") return "unavailable";
-          if (!before?.equals(next)) await storeCopy(bytes);
+          if (!before?.equals(next)) {
+            const result = await storeCopy(bytes);
+            copyBlocked = result === "locked";
+            if (result !== "stored") return result;
+          }
         } finally {
           before?.fill(0);
           next?.fill(0);
@@ -401,6 +431,11 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
   return {
     seal: {
       state: () => state,
+      copyLocked: () =>
+        serial(async () => {
+          if (copyBlocked) copyBlocked = (await copyState()) === "locked";
+          return copyBlocked;
+        }),
       recover: (password, stage) =>
         serial(() => recover(password, stage)).catch(() => "unavailable" as const),
     },

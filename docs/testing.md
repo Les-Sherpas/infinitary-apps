@@ -173,7 +173,9 @@ The guest program bundles the Linux adapters, protected owner and Settings contr
 The first boot has no chip; a later boot adds `swtpm`, checks a computer without a store and an unlocked desktop, then migrates without a screen.
 The next boot must open Secrets with the keyring still locked.
 After `tpm2_clear` inside the guest, another restart must offer the password card, refuse a wrong password and reseal the intact values with no saved permissions or approving devices.
-One more boot checks that the new seal works by itself.
+After the clear, a declined lock request and passive standby reads must leave the keys unavailable until a confirmed lock request and a new work sign-in renew them.
+One more boot checks that the new seals work by themselves, the former sign-in no longer opens and a locked recovery copy refuses a replacement until Unlock and a separate retry.
+The lock requests and last restore use a stand-in for local confirmation, with the guest’s real keyring and TPM credentials.
 The job log keeps the phase, boot id and outcomes, not the password or native bytes.
 
 ## Windows feasibility observations

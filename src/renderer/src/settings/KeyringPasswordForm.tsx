@@ -1,6 +1,13 @@
 import * as m from "@shared/i18n/messages.generated";
 import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
-import { type ComponentProps, type FormEvent, useId, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  type FormEvent,
+  type ReactNode,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
 
 export function sealNotice(seal: SecretsView["seal"]): string | undefined {
@@ -23,6 +30,7 @@ export function KeyringPasswordForm({
   there,
   create,
   recover,
+  children,
   busy,
   onSend,
 }: {
@@ -31,6 +39,7 @@ export function KeyringPasswordForm({
   /** No keyring yet: the password makes one, so it is asked twice. */
   create: boolean;
   recover?: boolean;
+  children?: ReactNode;
   busy: boolean;
   onSend: (password: { value: string; create: boolean; recover?: true }) => Promise<void>;
 }) {
@@ -96,8 +105,77 @@ export function KeyringPasswordForm({
         >
           {label}
         </Button>
+        {children}
       </div>
     </form>
+  );
+}
+
+export function KeyringNotice({
+  view,
+  there,
+  onlyThere,
+  busy,
+  unlock,
+}: {
+  view: SecretsView;
+  there: string | null;
+  onlyThere: string | undefined;
+  busy: boolean;
+  unlock: (password?: { value: string; create: boolean }) => Promise<void>;
+}) {
+  const { setup, copyLocked } = view;
+  const setupWords = setup ? SECRET_ASK_CARD_WORDS.setup(setup, false) : undefined;
+  const password = there !== null && view.keyringPassword;
+  return (
+    <div
+      className="fm-secrets-notice"
+      data-secrets-setup={setup}
+      data-secrets-locked-copy={copyLocked ? "" : undefined}
+    >
+      {view.seal === "libraries" && <p>{sealNotice(view.seal)}</p>}
+      {copyLocked ? (
+        <p>{m.secretsSealCopyLocked()}</p>
+      ) : setupWords ? (
+        <div className="fm-secrets-setup">
+          <p className="fm-secrets-setup-title">{setupWords.title}</p>
+          {!password && <p>{setupWords.how}</p>}
+        </div>
+      ) : (
+        <p>{m.settingsSecretsUnlockToUse()}</p>
+      )}
+      {password ? (
+        <KeyringPasswordForm
+          there={there}
+          create={setup === "no-keyring"}
+          busy={busy}
+          onSend={unlock}
+        />
+      ) : (
+        <Button
+          variant="secondary"
+          pending={busy}
+          off={there !== null}
+          note={
+            there !== null && setup !== "no-store"
+              ? SECRETS_KEYRING_WORDS.screenThere(there)
+              : onlyThere
+          }
+          onClick={() => void unlock()}
+        >
+          {copyLocked
+            ? SECRET_ASK_CARD_WORDS.unlock
+            : setupWords
+              ? setupWords.button
+              : m.settingsSecretsUnlockAgain()}
+        </Button>
+      )}
+      {view.message && (
+        <p role="status" className="fm-secrets-locked-said">
+          {view.message}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -2,15 +2,18 @@ import { generateKeyPairSync, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { asAView } from "@core/askedFromAView";
+import { type KeptSignIn, sealedSignInValues } from "@core/forge/signInValues";
 import { ProtectedAuthority } from "@core/secrets/authority";
 import { type CustodySlot, RootKeys, type SecretCustody, sha256 } from "@core/secrets/custody";
 import { LINUX_SEALED_SECRETS } from "@core/secrets/fromAWindow";
 import { ProtectedSecrets } from "@core/secrets/protected";
 import { recoverSeal } from "@core/secrets/recoverSeal";
+import { sealRecovery } from "@core/secrets/recoveryArchive";
 import { copiedRoot, openSecretHome } from "@core/secrets/recoveryHome";
 import { stageRecovery } from "@core/secrets/recoveryStage";
 import { SecretsSettings } from "@core/secrets/settings";
 import { SecretVault } from "@core/secrets/vault";
+import { keepHalf, keepStandbyLock, readStandbyHalf, readStandbyLock } from "@core/standby/lock";
 import { describe, expect, it } from "vitest";
 import { disposableCustody, standInKeyring } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -66,7 +69,7 @@ function fixture() {
       standby: store !== name,
       probe: async () => credentials,
     });
-  const settings = ({ seal, ...storage }: SecretCustody) =>
+  const settings = ({ seal, ...storage }: SecretCustody, confirm = async () => true) =>
     new SecretsSettings({
       open: (initialize) =>
         ProtectedSecrets.open({
@@ -74,10 +77,11 @@ function fixture() {
           custody: { ...storage, seal },
           initialize,
           environment: () => ({}),
-          authentication: { available: async () => true, confirm: async () => true },
+          authentication: { available: async () => true, confirm },
         }),
       seal: seal && {
         state: seal.state,
+        copyLocked: seal.copyLocked,
         recover: (typed) => recoverSeal(dir, seal, typed),
       },
       controller: (device) => device === "office-laptop",
@@ -368,6 +372,131 @@ describe("a selected Linux credential", () => {
     });
     expect(restored.availability).toBe("available");
     expect(prompt.sent).toHaveLength(1);
+  });
+
+  // The Linux recovery choices allow a forgotten password or a non-GNOME
+  // store to start over, but never from another window or without confirmation.
+  it.each([true, false])(
+    "requires local confirmation to replace a failed seal (GNOME: %s)",
+    async (gnome) => {
+      const { dir, ring, start, settings, blobs, prompt } = fixture();
+      const { vault } = await open(dir, start(true), true);
+      await vault.put("calendar", "Calendar", Buffer.from(value));
+      expect((await start().read("root")).kind).toBe("value");
+      blobs.clear();
+      prompt.gnome = gnome;
+      ring.state = "locked";
+      let confirm = false;
+      const closed = settings(start(), async () => confirm);
+      expect((await closed.windowStatus()).restartLock).toMatchObject({
+        seal: gnome ? "recover" : "no-copy",
+        takesPassword: gnome,
+      });
+      const fresh = () => closed.action({ kind: "start-over" });
+      expect((await fresh()).availability).toBe("unavailable");
+      confirm = true;
+      expect(
+        (await asAView(fresh, { view: "office-laptop", changes: [LINUX_SEALED_SECRETS] }))
+          .availability,
+      ).toBe("unavailable");
+      expect(blobs.size).toBe(0);
+      expect(await fresh()).toMatchObject({ availability: "available", entries: [] });
+      expect(await (await open(dir, start())).vault.open("calendar")).toBeUndefined();
+      expect(prompt.sent).toHaveLength(0);
+      blobs.clear();
+      ring.state = "open";
+      expect((await settings(start()).view()).seal).toBe("no-copy");
+      expect(await start().remove?.("root")).toBe("removed");
+      expect(ring.slots.has("root")).toBe(false);
+    },
+  );
+
+  // A refused recovery-copy write on a healthy TPM must be retryable without
+  // restarting or losing the old home. Unlock cannot itself activate a backup.
+  it("keeps the healthy home until Unlock and a separate restore retry", async () => {
+    const { dir, ring, start, settings, prompt } = fixture();
+    const { vault } = await open(dir, start(true), true);
+    await vault.put("calendar", "Calendar", Buffer.from(value));
+    const custody = start();
+    const home = settings(custody);
+    expect((await home.view()).availability).toBe("available");
+    const owner = (await home.ready())?.protected;
+    if (!owner) throw new Error("Missing owner");
+    ring.state = "locked";
+    const files = sealRecovery({
+      format: 1,
+      sourceHome: randomUUID(),
+      createdAt: Date.now(),
+      values: [],
+      history: [],
+    });
+    const restore = () => owner.restoreRecovery(files, async () => () => {});
+    expect(await restore()).toBe("locked");
+    expect(owner.needsRestart()).toBe(false);
+    expect(await home.view()).toMatchObject({
+      availability: "available",
+      copyLocked: true,
+      keyringPassword: true,
+    });
+    const unlock = () =>
+      home.action({ kind: "unlock", password: { value: password, create: false } });
+    for (const from of [
+      { view: "office-laptop" },
+      { view: "work-computer", changes: [LINUX_SEALED_SECRETS] },
+    ]) {
+      expect((await asAView(unlock, from)).copyLocked).toBeUndefined();
+      expect(prompt.sent).toHaveLength(0);
+    }
+    const view = await asAView(unlock, { view: "office-laptop", changes: [LINUX_SEALED_SECRETS] });
+    expect(view.copyLocked).toBeUndefined();
+    expect(prompt.sent).toHaveLength(1);
+    expect((await (await open(dir, start())).vault.open("calendar"))?.value.toString()).toBe(value);
+    expect(await restore()).toBe("restored");
+    expect(await (await open(dir, start())).vault.open("calendar")).toBeUndefined();
+  });
+
+  // A new lock request and signing in again can renew standby keys after
+  // a TPM clear. Looking up an old lock or sign-in must never do it.
+  it("renews only the requested standby keys, and never overwrites a subsequent renewal", async () => {
+    const { ring, start, blobs } = fixture();
+    ring.lacks = "no-store";
+    const standby = () => start(false, undefined, "Infinitary Standby Secrets");
+    const custody = standby();
+    const first = await keepStandbyLock(custody);
+    const oldHalf = await keepHalf(custody);
+    const oldSignIn = await sealedSignInValues(custody).keep(value, "GitHub");
+    if (first === "unavailable" || !oldSignIn) throw new Error("Missing initial keys");
+    blobs.clear();
+    const next = standby();
+    expect(await readStandbyLock(next)).toBe("unavailable");
+    if (oldHalf) expect(await readStandbyHalf(next)).toBe("unavailable");
+    const use = (kept: KeptSignIn) =>
+      sealedSignInValues(standby()).use({
+        host: "github.com",
+        name: "GitHub",
+        kept,
+        use: "read",
+        work: async (token) => token === "new-calendar-sign-in",
+      });
+    expect(await use(oldSignIn)).toEqual({ problem: "unavailable" });
+    expect(blobs.size).toBe(0);
+    const stale = await next.read("root");
+    const renewed = await keepStandbyLock(next);
+    if (renewed === "unavailable") throw new Error("Cannot renew standby lock");
+    expect(renewed.key).not.toBe(first.key);
+    if (stale.kind !== "unavailable" || !stale.renew) throw new Error("Missing renewal");
+    expect(await stale.renew(randomBytes(32))).toBe("unavailable");
+    expect(await readStandbyLock(standby())).toMatchObject({ publicKey: renewed.key });
+    const half = await keepHalf(next);
+    if (oldHalf) {
+      expect(half).not.toEqual(oldHalf);
+      expect(half).toBeTypeOf("object");
+      expect(await readStandbyHalf(standby())).toEqual(half);
+    }
+    const newSignIn = await sealedSignInValues(next).keep("new-calendar-sign-in", "GitHub");
+    if (!newSignIn) throw new Error("Cannot keep new sign-in");
+    expect(await use(newSignIn)).toEqual({ value: true });
+    expect(await use(oldSignIn)).toEqual({ problem: "absent" });
   });
 
   // A crash after publication must not require an open keyring for the next boot.

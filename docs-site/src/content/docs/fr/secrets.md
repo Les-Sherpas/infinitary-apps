@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "46fbbad638a21bfe"
+    "de1d590229dc4ee7"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -292,7 +292,9 @@ Si le TPM change ou est effacé, choisissez **Récupérer les secrets** sur la c
 Infinitary verrouille le trousseau pour vérifier votre mot de passe.
 En cas d’erreur, il reste verrouillé.
 La récupération conserve les valeurs mais réinitialise les autorisations enregistrées, « Toujours autorisée » et les appareils d’approbation.
-Sans copie dans le trousseau, utilisez une sauvegarde ou recommencez dans Réglages → Secrets.
+Si vous avez oublié le mot de passe, utilisez KWallet ou KeePassXC ou n’avez pas de copie exploitable, restaurez une sauvegarde ou choisissez **Recommencer** dans Réglages → Secrets. L’ordinateur doit confirmer votre identité. Recommencer efface les valeurs. Si le trousseau reste verrouillé, il ne contient pas de nouvelle copie.
+
+Si le TPM ouvre les secrets mais que le trousseau empêche leur remplacement, choisissez **Déverrouiller**, puis réessayez. Après une panne du TPM sur un ordinateur qui exécute du travail, reconnectez-vous sur cet ordinateur à votre hébergeur de code.
 
 Si le stockage de secrets de votre ordinateur est verrouillé, Secrets affiche **Stockage verrouillé**, avec **Déverrouiller ou revérifier**.
 Les demandes attendent jusqu’à son ouverture.

@@ -173,6 +173,7 @@ export function startSecrets(options: {
             ? {
                 seal: {
                   state: seal.state,
+                  copyLocked: seal.copyLocked,
                   recover: (password: Buffer) =>
                     recoverSeal(join(userData, "secrets"), seal, password),
                 },

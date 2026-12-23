@@ -2,7 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { sealStateSchema } from "./secretSeal.ts";
+import { canReplaceSeal, sealStateSchema } from "./secretSeal.ts";
 import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
 export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
@@ -382,6 +382,7 @@ export const secretsViewSchema = z.strictObject({
    */
   keyringPassword: z.boolean().optional(),
   seal: sealStateSchema.optional(),
+  copyLocked: z.literal(true).optional(),
   /**
    * The value Copy value last put on the clipboard, while Infinitary still
    * means to clear it: its secret and when it clears. `concealed` is false
@@ -840,7 +841,9 @@ export function secretsRecoveryCannotConfirm(
 ): boolean {
   return (
     !view.signedRecoveryHere &&
-    (view.availability === "lost" || view.availability === "tampered" || view.seal === "no-copy") &&
+    (view.availability === "lost" ||
+      view.availability === "tampered" ||
+      canReplaceSeal(view.seal)) &&
     (view.allows ?? "here") !== "here"
   );
 }
