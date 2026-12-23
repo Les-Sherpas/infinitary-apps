@@ -104,6 +104,9 @@ export class BitbucketWorkflows implements ForgeWorkflows {
     if (!states.some((state) => WAITING_STEPS.has(state))) return undefined;
     if (!states.every((state) => state === "completed" || WAITING_STEPS.has(state)))
       return undefined;
+    // A rerun keeps the pipeline's first `created_on` and names no time of its
+    // own, so it names no queued time rather than one from the first attempt.
+    if ((pipeline.run_number ?? 1) > 1) return {};
     const { startedAt } = checkTimes(pipeline.created_on, null);
     return startedAt !== undefined ? { queuedAt: startedAt } : {};
   }

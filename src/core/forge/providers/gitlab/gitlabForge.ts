@@ -983,9 +983,9 @@ export class GitLabForge implements Forge {
         };
         items.push(several ? { ...check, name: `${check.name} [${what}]` } : check);
       }
-      if (jobs.length < 100) return { items, complete: true };
+      if (jobs.length < 100) return { items: pipelineQueue(items), complete: true };
     }
-    return { items, complete: false };
+    return { items: pipelineQueue(items), complete: false };
   }
 
   private read(path: string): Promise<unknown> {
@@ -1084,6 +1084,25 @@ function queuedOf(item: { status: string; created_at?: string | null }): {
   if (!QUEUED_STATUSES.has(item.status)) return {};
   const { startedAt } = checkTimes(item.created_at, null);
   return { queued: true, ...(startedAt !== undefined ? { queuedAt: startedAt } : {}) };
+}
+
+/**
+ * A pipeline waits in its CI's queue when every unfinished job does, since
+ * its earliest waiting job. GitLab reads a pipeline whose first jobs finished
+ * while the rest wait as `running`, and a retried pipeline keeps its first
+ * `created_at`, while each retried job is a new job created at the retry.
+ */
+function pipelineQueue(items: ForgeCheck[]): ForgeCheck[] {
+  const [pipeline, ...jobs] = items;
+  if (!pipeline || pipeline.state !== "pending" || pipeline.manual) return items;
+  const unfinished = jobs.filter((job) => job.state === "pending");
+  if (unfinished.length === 0 || !unfinished.every((job) => job.queued)) return items;
+  const times = unfinished.flatMap((job) => (job.queuedAt !== undefined ? [job.queuedAt] : []));
+  const { startedAt: _started, ...rest } = pipeline;
+  return [
+    { ...rest, queued: true, ...(times.length > 0 ? { queuedAt: Math.min(...times) } : {}) },
+    ...jobs,
+  ];
 }
 
 function pipelineState(status: string): ForgeCheckState {

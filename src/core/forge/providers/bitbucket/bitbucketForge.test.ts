@@ -197,6 +197,41 @@ describe("a Bitbucket Cloud pull request", () => {
     expect(items.find((item) => item.name === "Pipeline #58 elsewhere")?.queued).toBeUndefined();
   });
 
+  // The review of the CI queue reading: a rerun keeps the pipeline's first created_on and names
+  // no time of its own, so its wait carries no queued time from the first attempt.
+  it("reads a rerun pipeline that waits as queued with no time from its first attempt", async () => {
+    const statuses = `GET ${REPO}/commit/${HEAD}/statuses?pagelen=100`;
+    const RERUN = "{3e2d0f20-8c8c-4174-9c65-2b9d4e3f1023}";
+    const { forge } = standIn({
+      [statuses]: () =>
+        Response.json({
+          values: [
+            {
+              key: "pipeline-a",
+              name: "Pipeline #58",
+              state: "INPROGRESS",
+              url: "https://bitbucket.org/field-team/field-notes/pipelines/results/58",
+            },
+          ],
+        }),
+      [`GET ${REPO}/pipelines/58`]: () =>
+        Response.json({
+          type: "pipeline",
+          uuid: RERUN,
+          build_number: 58,
+          run_number: 2,
+          state: { name: "IN_PROGRESS", stage: { name: "PENDING" } },
+          target: { type: "pipeline_ref_target", commit: { type: "commit", hash: HEAD } },
+          created_on: "2026-12-22T03:02:11.000Z",
+        }),
+      [`GET ${REPO}/pipelines/${encodeURIComponent(RERUN)}/steps?pagelen=100`]: () =>
+        Response.json({ values: [{ name: "Test", state: { name: "PENDING" } }] }),
+    });
+    const item = (await forge.checks(change)).items.find((each) => each.name === "Pipeline #58");
+    expect(item).toMatchObject({ state: "pending", queued: true });
+    expect(item?.queuedAt).toBeUndefined();
+  });
+
   it("lists only the pipelines with a step running as the project's running runs", async () => {
     const { forge } = standIn({
       [`GET ${REPO}/pipelines?sort=-created_on&pagelen=100`]: () =>

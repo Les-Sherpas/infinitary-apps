@@ -217,9 +217,9 @@ export class GitHubChecks {
           workflow: run.workflow_id,
           ...(run.name ? { workflowName: run.name } : {}),
           event: run.event,
-          ...(STARTED_RUN.has(run.status)
-            ? checkTimes(run.run_started_at, null)
-            : queuedSince(run.created_at ?? run.run_started_at)),
+          ...(QUEUED_RUN.has(run.status)
+            ? queuedSince(run.run_started_at ?? run.created_at)
+            : checkTimes(run.run_started_at, null)),
         });
       }
     }
@@ -592,9 +592,9 @@ export class GitHubChecks {
           state: (run.id === undefined ? undefined : recovered.get(run.id)) ?? runState(run),
           status: run.status,
           conclusion: run.conclusion,
-          ...(STARTED_RUN.has(run.status)
-            ? checkTimes(run.started_at, run.completed_at)
-            : queuedSince(run.started_at)),
+          ...(QUEUED_RUN.has(run.status)
+            ? queuedSince(run.started_at)
+            : checkTimes(run.started_at, run.completed_at)),
           ...(workflow
             ? {
                 run: workflow.id,
@@ -628,16 +628,16 @@ export class GitHubChecks {
         const unfinished = later.filter((next) => next.status !== "completed");
         if (unfinished.length > 0)
           return [
-            unfinished.some((next) => STARTED_RUN.has(next.status))
-              ? { name: check.name, state: "pending" }
-              : {
+            unfinished.every((next) => QUEUED_RUN.has(next.status))
+              ? {
                   name: check.name,
                   state: "pending",
                   ...queuedSince(
-                    unfinished[unfinished.length - 1]?.created_at ??
-                      unfinished[unfinished.length - 1]?.run_started_at,
+                    unfinished[unfinished.length - 1]?.run_started_at ??
+                      unfinished[unfinished.length - 1]?.created_at,
                   ),
-                },
+                }
+              : { name: check.name, state: "pending" },
           ];
         if (
           check.state === "cancelled" &&
@@ -736,14 +736,19 @@ function passed(run: SuiteRunJson): boolean {
 }
 
 /**
- * The statuses of a check run or workflow run a machine has taken, or that
- * ended. Every other one - `queued`, `pending`, `waiting`, `requested` -
- * has not started: a run a concurrency group holds reads `pending`, its job
- * and check run too, and one waiting for a runner reads `queued`.
+ * The statuses of a check run or workflow run waiting for a machine: a run
+ * a concurrency group holds reads `pending`, its job and check run too, and
+ * one waiting for a runner reads `queued`. `waiting` (an environment's
+ * approval) and `requested` wait for a person or GitHub, not a machine, and
+ * read as running.
  */
-const STARTED_RUN = new Set(["in_progress", "completed"]);
+const QUEUED_RUN = new Set(["queued", "pending"]);
 
-/** A check its CI has not started: queued since the host's time, where it gives one. */
+/**
+ * A check its CI has not started: queued since the host's time, where it
+ * gives one. A workflow run's `run_started_at` is that time: GitHub resets it
+ * on a re-run, while `created_at` stays at the first attempt.
+ */
 function queuedSince(at: string | null | undefined): { queued: true; queuedAt?: number } {
   const { startedAt } = checkTimes(at, null);
   return { queued: true, ...(startedAt !== undefined ? { queuedAt: startedAt } : {}) };

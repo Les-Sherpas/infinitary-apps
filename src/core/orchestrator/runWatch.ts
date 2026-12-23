@@ -57,6 +57,28 @@ function runChecksState(run: WorkflowRun): RunChecks["state"] {
 const STARTED_JOB_STATES = new Set(["in_progress", "running"]);
 
 /**
+ * Job states that wait for a machine: GitHub's `queued` and `pending`,
+ * GitLab's `created`, `pending` and `waiting_for_resource`, Bitbucket's
+ * `pending` and `ready`. A job waiting for a person, such as GitHub's
+ * `waiting` for an environment's approval or GitLab's `manual`, is not one.
+ */
+const QUEUED_JOB_STATES = new Set([
+  "queued",
+  "pending",
+  "created",
+  "waiting_for_resource",
+  "ready",
+]);
+
+/**
+ * Every unfinished job of the run waits for a machine, so the watch leaves
+ * the wait out; a job waiting for a person keeps the wait counted.
+ */
+function jobsQueued(jobs: readonly { status: string; conclusion: string | null }[]): boolean {
+  return jobs.every((job) => job.conclusion !== null || QUEUED_JOB_STATES.has(job.status));
+}
+
+/**
  * What a read of an unfinished run shows on the merge card's strip: its
  * version and page, and whether a machine runs any of its jobs now or every
  * unfinished job still waits for one - a run whose first jobs finished
@@ -279,7 +301,7 @@ export class RunWatcher {
       const reading = watchReadingOf(watch, read, now);
       // A run waiting in its CI's queue asks whether another run of the
       // project runs meanwhile: only then is the wait not the bound's to count.
-      const waiting = reading?.state === "queued";
+      const waiting = reading?.state === "queued" && jobsQueued(read.list.jobs);
       const held = waiting
         ? ((await this.host.othersRunning?.(taskId, { run: read.run.id }, now)) ?? false)
         : false;
@@ -335,7 +357,12 @@ export class RunWatcher {
           outcome: "timed-out",
           watchedMs: now - watch.since,
           ...(queue.waitedMs > 0
-            ? { queuedMs: queue.waitedMs, ...(waiting ? { notStarted: true as const } : {}) }
+            ? {
+                queuedMs: queue.waitedMs,
+                ...(waiting && read.list.jobs.every((job) => QUEUED_JOB_STATES.has(job.status))
+                  ? { notStarted: true as const }
+                  : {}),
+              }
             : {}),
         });
         return;

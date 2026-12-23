@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { stub } from "../../../../../tests/helpers/githubForgeStub";
-import { checkSnapshotSummary } from "../../../../shared/checkSnapshot";
+import { checkSnapshotSummary, runNotStarted } from "../../../../shared/checkSnapshot";
 import { GitHubForge } from "./githubForge";
 
 /**
@@ -768,6 +768,128 @@ describe("GitHubForge", () => {
       expect(item).toMatchObject({ state: "pending", queued: true, queuedAt: Date.parse(at) });
       expect(item?.startedAt).toBeUndefined();
     }
+  });
+
+  // The review of the CI queue reading: a re-run keeps `created_at` at its first attempt while
+  // `run_started_at` restarts, and a run waiting for an environment's approval waits for a person.
+  it("times a held re-run from its own attempt and reads a run waiting for approval as running", async () => {
+    const head = "0b91d3212bbff076fecde6408ec4f3a6dc393410";
+    const run = {
+      id: 50997290022,
+      name: "ci",
+      event: "pull_request",
+      pull_requests: [{ number: 23 }],
+      run_number: 41,
+      run_attempt: 2,
+      workflow_id: 386227718,
+      check_suite_id: 137779243621,
+      status: "pending",
+      created_at: "2026-12-22T03:02:11Z",
+      run_started_at: "2026-12-22T07:09:40Z",
+      head_sha: head,
+    };
+    let runs = [run];
+    const { forge } = await stub({
+      [`GET /repos/octo/meter/commits/${head}/check-runs`]: () => ({
+        json: { total_count: 0, check_runs: [] },
+      }),
+      [`GET /repos/octo/meter/commits/${head}/status`]: () => ({ json: { statuses: [] } }),
+      "GET /repos/octo/meter/actions/runs": (request) => ({
+        json: request.url.includes("head_sha=")
+          ? { total_count: runs.length, workflow_runs: runs }
+          : { total_count: 1, workflow_runs: [] },
+      }),
+      "GET /repos/octo/meter/pulls/23": () => ({
+        json: { mergeable: true, mergeable_state: "clean" },
+      }),
+    });
+    const change = { number: 23, url: null, branch: "b", headSha: head };
+    expect((await forge.checks(change)).items).toEqual([
+      expect.objectContaining({
+        name: "ci (run 41)",
+        queued: true,
+        queuedAt: Date.parse("2026-12-22T07:09:40Z"),
+      }),
+    ]);
+    runs = [{ ...run, status: "waiting" }];
+    const [approval] = (await forge.checks(change)).items;
+    expect(approval).toMatchObject({ name: "ci (run 41)", state: "pending" });
+    expect(approval?.queued).toBeUndefined();
+  });
+
+  // The captain's choice on the review of the CI queue reading: a run waits in its CI's queue
+  // when every unfinished job does. The shape is a test repository's two-job workflow whose
+  // heavy job shares a concurrency group with queue: max: GitHub reads the run pending once its
+  // light job passed, with the held job's check run pending.
+  it("reads a two-job run whose light job passed and heavy job is held as waiting", async () => {
+    const head = "6c88a6c0b91d3212bbff076fecde6408ec4f3a6d";
+    const { forge } = await stub({
+      [`GET /repos/octo/meter/commits/${head}/check-runs`]: () => ({
+        json: {
+          total_count: 2,
+          check_runs: [
+            {
+              id: 158163448981,
+              name: "test",
+              status: "pending",
+              conclusion: null,
+              started_at: "2026-12-23T00:19:20Z",
+              completed_at: null,
+              app: { slug: "github-actions" },
+              check_suite: { id: 138354109310 },
+            },
+            {
+              id: 158163447768,
+              name: "lint",
+              status: "completed",
+              conclusion: "success",
+              started_at: "2026-12-23T00:19:28Z",
+              completed_at: "2026-12-23T00:19:31Z",
+              app: { slug: "github-actions" },
+              check_suite: { id: 138354109310 },
+            },
+          ],
+        },
+      }),
+      [`GET /repos/octo/meter/commits/${head}/status`]: () => ({ json: { statuses: [] } }),
+      "GET /repos/octo/meter/actions/runs": (request) => ({
+        json: request.url.includes("head_sha=")
+          ? {
+              total_count: 1,
+              workflow_runs: [
+                {
+                  id: 51206868333,
+                  name: "twojob",
+                  event: "push",
+                  pull_requests: [],
+                  run_number: 2,
+                  workflow_id: 386227719,
+                  check_suite_id: 138354109310,
+                  status: "pending",
+                  created_at: "2026-12-23T00:19:19Z",
+                  run_started_at: "2026-12-23T00:19:19Z",
+                  head_sha: head,
+                },
+              ],
+            }
+          : { total_count: 1, workflow_runs: [] },
+      }),
+    });
+    const items = (
+      await forge.checks({ number: undefined, url: null, branch: "tj-2", headSha: head })
+    ).items;
+    expect(items.find((item) => item.name === "lint")).toMatchObject({ state: "success" });
+    expect(items.find((item) => item.name === "test")).toMatchObject({
+      state: "pending",
+      queued: true,
+      queuedAt: Date.parse("2026-12-23T00:19:20Z"),
+    });
+    expect(items.find((item) => item.name === "twojob (run 2)")).toMatchObject({
+      state: "pending",
+      queued: true,
+      queuedAt: Date.parse("2026-12-23T00:19:19Z"),
+    });
+    expect(runNotStarted(items)).toBe(true);
   });
 
   it("lists only the project's runs that are running, one read for the whole repository", async () => {
