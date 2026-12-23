@@ -685,6 +685,9 @@ const LINKED_FROM =
 // i18n-exempt: SQL, never words a person reads
 const FILED_FROM =
   "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.originId') END";
+// i18n-exempt: SQL, never words a person reads
+const TYPED_UNDER = `(SELECT c.task_id FROM captain_asks a JOIN cards c ON c.id = a.typed_card_id
+      WHERE e.kind = 'ask' AND a.id = e.ref)`;
 
 /**
  * Each held value in an agent's form. A reader's task's every timeline text
@@ -693,8 +696,11 @@ const FILED_FROM =
  * task's words: a follow-up's filing note the reader's why, a move the
  * parent's title (`now under "<title>"`); on a task whose title a reader wrote, its
  * title, goal and branch go, and so does a timeline line that names the
- * title; and a link line naming a task whose title a reader wrote goes
- * wherever it shows, as the by-key read marks it (`servedLinkEvent`).
+ * title; a link line naming a task whose title a reader wrote goes
+ * wherever it shows, as the by-key read marks it (`servedLinkEvent`); and
+ * the captain's message typed under a held task's card goes on whichever
+ * task it reached, since its saved text carries the excerpts of that card
+ * the captain pointed at and its settings' labels (`CardReplies`).
  */
 const FOR_AGENTS: Held = {
   // i18n-exempt: SQL, never words a person reads
@@ -705,7 +711,7 @@ const FOR_AGENTS: Held = {
   [TASK_BRANCH]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE NULLIF(t.branch, '') END`,
   // i18n-exempt: SQL, never words a person reads
   [EVENT_TEXT]: `CASE
-    WHEN ${WORDS_HELD("e.task_id")} OR ${ANY_HELD("e.ref")} OR ${ANY_HELD(FILED_FROM)} THEN ${readerWords("t.key")}
+    WHEN ${WORDS_HELD("e.task_id")} OR ${ANY_HELD("e.ref")} OR ${ANY_HELD(FILED_FROM)} OR ${ANY_HELD(TYPED_UNDER)} THEN ${readerWords("t.key")}
     WHEN e.kind IN ('linked', 'unlinked') AND ${TITLE_HELD(LINKED_FROM)} THEN ${readerWords("t.key")}
     WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
     ELSE ${STORED[EVENT_TEXT]} END`,

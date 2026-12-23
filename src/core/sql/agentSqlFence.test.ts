@@ -4,6 +4,8 @@ import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import { replyWithSettings } from "@shared/cardAnswerLines";
+import { CardStore } from "../storage/cardStore";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
 import { seedTask } from "../tasks/seedTask";
@@ -187,6 +189,36 @@ function buildRecord(seed: number): Built {
       tasks.note(task.id, "Waiting for the captain", { news: false });
       built.followUps.push(task.id);
     }
+  }
+  // The captain's reply under a reader's card, which the first mate took to another task: its
+  // saved text carries the card's option labels, the reader's words, as CardReplies saves it.
+  const cards = new CardStore(core);
+  for (const readerId of built.readers) {
+    const cardId = id("card");
+    cards.upsert({
+      id: cardId,
+      taskId: readerId,
+      author: "crewmate",
+      priority: 0,
+      title: "Which ask to answer first",
+      meta: "crewmate",
+      body: `<p>The page asks for ${reader()}.</p>`,
+      actions: [],
+      status: "ready",
+      createdAt: 1_000,
+    });
+    const typed = "file the first one as its own task";
+    const line = cards.appendMessage({ cardId, who: "captain", text: typed, at: 1_001 });
+    const askId = id("ask");
+    tasks.capture.openAsk({
+      id: askId,
+      text: replyWithSettings(typed, [
+        { name: "first", values: ["a"], labels: [reader()], changed: true },
+      ]),
+      captainText: typed,
+      typedUnder: { cardId, line: line.id },
+    });
+    tasks.capture.attachAsk(askId, pickFrom(next, built.plain), "tool:steer_crewmate");
   }
   // A task moved under a reader's follow-up: its move line names the parent's title.
   const moved = pickFrom(next, built.plain);
