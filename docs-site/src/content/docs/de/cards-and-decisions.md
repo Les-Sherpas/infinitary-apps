@@ -39,7 +39,7 @@ source:
   "#merge-cards":
     "ca9b40f4c0f82ef9"
   "#critique-a-plan":
-    "b0dd380476e9a04a"
+    "3b4c0c7a66ff6161"
   "#things-only-you-can-do":
     "ad10259ea803e191"
   "#past-cards":
@@ -330,6 +330,10 @@ Nichts wird freigegeben oder geschlossen, und die Karte bleibt mit einer Kritik-
 Ist die Kritik fertig, zählt die Zeile ihre Befunde nach Ernst, und der Planer überarbeitet dieselbe Karte: Er ändert den Plan, wo er zustimmt, fragt dich, wo nur deine Wahl entscheidet, und nimmt die Befunde zusammengeklappt in die Karte auf.
 Nachdem sich der Plan geändert hat, heißt der Knopf **Erneut kritisieren**.
 Automatisch entscheiden und Wischen drücken ihn nie.
+
+**Kritik** und **Sorgfältig prüfen** haben neben ihren Worten je einen kleinen Pfeil, der das Modell wählt, das prüft.
+**Auto**, die Voreinstellung, lässt die App wie bisher wählen; eine Stufe oder ein Modell, das du wählst, steht im Knopf, etwa **Kritik mit Grok 5 Heavy**, und startet nichts, bis du den Knopf drückst.
+Wähl wieder **Auto** oder drück Entf auf dem Pfeil, um die Wahl zu löschen.
 
 ## Dinge, die nur du tun kannst {#things-only-you-can-do}
 

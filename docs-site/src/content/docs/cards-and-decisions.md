@@ -286,6 +286,10 @@ When the critique is done, the line counts its findings by how serious they are,
 After the plan changes, the button reads **Critique again**.
 Decide automatically and swiping never press it.
 
+**Critique** and **Review carefully** each have a small arrow beside their words that chooses the model doing the review.
+**Auto**, the default, lets the app choose as before; a level or a model you pick shows in the button, such as **Critique with Grok 5 Heavy**, and starts nothing until you press the button.
+Choose **Auto** again, or press Delete on the arrow, to clear it.
+
 ## Things only you can do
 
 Sometimes a change needs something after it merges that only you can do, such as updating an app on another computer.

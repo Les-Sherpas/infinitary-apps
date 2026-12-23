@@ -474,6 +474,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         invoke("inf:cards:seen-update", cardId, lifecycleId, updateId),
       thread: (cardId) => invoke("inf:cards:thread", cardId),
       drafts: () => invoke("inf:cards:drafts"),
+      reviewModels: (cardId, actionId) => invoke("inf:cards:review-models", cardId, actionId),
       draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
       past: (cardId) => invoke("inf:cards:past", cardId),
       showPast: (cardId) => invoke("inf:cards:show-past", cardId),

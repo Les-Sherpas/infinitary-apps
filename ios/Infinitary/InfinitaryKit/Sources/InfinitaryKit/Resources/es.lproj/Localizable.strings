@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "Crítica: hecha con %1$@, sobre una versión anterior de este plan.";
 "cardPlanCritiqueFailed" = "Crítica: no se hizo, porque la app no pudo iniciarla.";
 "cardPlanCritiqueNoModel" = "Crítica: no se hizo, porque ningún modelo puede encargarse ahora.";
+"cardPlanCritiquePickedMiss" = "Crítica: no se hizo con %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Crítica: en curso con %1$@.";
 "cardPlanCritiqueStarting" = "Crítica: empezando.";
 "cardPlanCritiqueStopped" = "Crítica: no se hizo, porque se detuvo antes de informar.";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "%1$@ espera este paso.";
 "cardRequiredActionsLead" = "Después de fusionar, tienes que…";
 "cardReviewFinding" = "Hallazgo de la revisión";
+"cardReviewModelAt" = "%1$@ en %2$@";
+"cardReviewModelAutoDetail" = "La app elige, como hasta ahora";
+"cardReviewModelAutoDirection" = "La elección de la app según tu indicación permanente: %1$@";
+"cardReviewModelBuilt" = "Construyó esto";
+"cardReviewModelChevron" = "Elegir un modelo para %1$@";
+"cardReviewModelChevronPicked" = "Elegir un modelo para %1$@, ahora %2$@. Suprimir lo quita";
+"cardReviewModelHead" = "%1$@ con";
+"cardReviewModelNone" = "Ningún modelo de este nivel puede hacer esta revisión ahora";
+"cardReviewModelPlanned" = "Planificó esto";
+"cardReviewModelWith" = "%1$@ con %2$@";
 "cardRevisedRemoved" = "eliminadas: %1$@";
 "cardRevisedRevised" = "Revisada %1$@";
 "cardRevisedRewritten" = "Reescrita %1$@";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "Pestaña anterior";
 "commandCardsPreviousTabWords" = "tarea, pestaña";
 "commandCardsQuestionWords" = "decisión, elegir, opción, respuesta, saltar";
+"commandCardsReviewModel" = "Elegir un modelo para la revisión de esta tarjeta";
+"commandCardsReviewModelWords" = "modelo, criticar, revisar, con cuidado, elegir, nivel, menú";
 "commandCardsSelectWords" = "Seleccionar palabras en la tarjeta";
 "commandCardsSelectWordsWords" = "visual, vim, seleccionar, resaltar, copiar, anotar";
 "commandCardsShare" = "Compartir tarjeta como enlace";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Primero muestra una página del navegador que controles";
 "refuseShowABrowserWithControlAvailableFirst" = "Primero muestra un navegador con el control disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Primero muestra una tarjeta junto a una página del navegador";
+"refuseShowACardWithAModelMenu" = "Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión";
 "refuseShowAStartedTaskThatCanMove" = "Primero muestra una tarea iniciada que pueda pasar a otra computadora";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Primero muestra el registro de una tarea iniciada";

@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "Phản biện: xong trên %1$@, cho một phiên bản trước của kế hoạch này.";
 "cardPlanCritiqueFailed" = "Phản biện: chưa chạy, vì ứng dụng không khởi động được.";
 "cardPlanCritiqueNoModel" = "Phản biện: chưa chạy, vì hiện không mô hình nào nhận được.";
+"cardPlanCritiquePickedMiss" = "Phản biện: chưa chạy trên %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Phản biện: đang chạy trên %1$@.";
 "cardPlanCritiqueStarting" = "Phản biện: đang bắt đầu.";
 "cardPlanCritiqueStopped" = "Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "%1$@ đang chờ bước này.";
 "cardRequiredActionsLead" = "Sau khi gộp, bạn cần…";
 "cardReviewFinding" = "Phát hiện khi rà soát";
+"cardReviewModelAt" = "%1$@ ở mức %2$@";
+"cardReviewModelAutoDetail" = "Ứng dụng tự chọn, như hiện nay";
+"cardReviewModelAutoDirection" = "Lựa chọn của ứng dụng theo chỉ dẫn thường trực của bạn: %1$@";
+"cardReviewModelBuilt" = "Đã xây dựng việc này";
+"cardReviewModelChevron" = "Chọn mô hình cho %1$@";
+"cardReviewModelChevronPicked" = "Chọn mô hình cho %1$@, hiện là %2$@. Delete để xoá";
+"cardReviewModelHead" = "%1$@ bằng";
+"cardReviewModelNone" = "Không mô hình nào ở mức này nhận được lần xem xét này lúc này";
+"cardReviewModelPlanned" = "Đã lập kế hoạch này";
+"cardReviewModelWith" = "%1$@ bằng %2$@";
 "cardRevisedRemoved" = "Đã gỡ %1$@";
 "cardRevisedRevised" = "Đã sửa lại %1$@";
 "cardRevisedRewritten" = "Đã viết lại %1$@";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "Thẻ mục trước";
 "commandCardsPreviousTabWords" = "tác vụ, tab, thẻ mục";
 "commandCardsQuestionWords" = "quyết định, chọn, tùy chọn, trả lời, nhảy tới";
+"commandCardsReviewModel" = "Chọn mô hình cho lần xem xét của thẻ này";
+"commandCardsReviewModelWords" = "mô hình, phản biện, xem xét, kỹ, chọn, mức, menu";
 "commandCardsSelectWords" = "Chọn từ trong thẻ";
 "commandCardsSelectWordsWords" = "visual, vim, chọn, tô sáng, sao chép, chú thích";
 "commandCardsShare" = "Chia sẻ thẻ dưới dạng liên kết";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Hãy mở một trang trình duyệt mà bạn đang điều khiển trước";
 "refuseShowABrowserWithControlAvailableFirst" = "Hãy mở một trình duyệt có thể tiếp quản điều khiển trước";
 "refuseShowACardBesideABrowserPageFirst" = "Hãy mở một thẻ bên cạnh trang trình duyệt trước";
+"refuseShowACardWithAModelMenu" = "Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước";
 "refuseShowAStartedTaskThatCanMove" = "Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước";
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";

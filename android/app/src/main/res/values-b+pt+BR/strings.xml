@@ -1262,6 +1262,7 @@
     <string name="cardPlanCritiqueEarlier">Crítica: feita no %1$s, sobre uma versão anterior deste plano.</string>
     <string name="cardPlanCritiqueFailed">Crítica: não feita, porque o app não conseguiu iniciá-la.</string>
     <string name="cardPlanCritiqueNoModel">Crítica: não feita, porque nenhum modelo pode assumi-la agora.</string>
+    <string name="cardPlanCritiquePickedMiss">Crítica: não rodou no %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Crítica: em andamento no %1$s.</string>
     <string name="cardPlanCritiqueStarting">Crítica: começando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: não feita, porque parou antes de relatar.</string>
@@ -1347,6 +1348,16 @@
     <string name="cardRequiredActionWaits">%1$s espera por esta etapa.</string>
     <string name="cardRequiredActionsLead">Depois da mesclagem, você precisa…</string>
     <string name="cardReviewFinding">Constatação da revisão</string>
+    <string name="cardReviewModelAt">%1$s no nível %2$s</string>
+    <string name="cardReviewModelAutoDetail">O app escolhe, como hoje</string>
+    <string name="cardReviewModelAutoDirection">A escolha do app pela sua orientação permanente: %1$s</string>
+    <string name="cardReviewModelBuilt">Construiu isto</string>
+    <string name="cardReviewModelChevron">Escolher um modelo para %1$s</string>
+    <string name="cardReviewModelChevronPicked">Escolher um modelo para %1$s, agora %2$s. Delete limpa</string>
+    <string name="cardReviewModelHead">%1$s com</string>
+    <string name="cardReviewModelNone">Nenhum modelo deste nível pode fazer esta revisão agora</string>
+    <string name="cardReviewModelPlanned">Planejou isto</string>
+    <string name="cardReviewModelWith">%1$s com %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s parte nova</item>
         <item quantity="many">%1$s partes novas</item>
@@ -1665,6 +1676,8 @@
     <string name="commandCardsPreviousTab">Aba anterior</string>
     <string name="commandCardsPreviousTabWords">tarefa, aba</string>
     <string name="commandCardsQuestionWords">decisão, escolher, opção, resposta, pular</string>
+    <string name="commandCardsReviewModel">Escolher um modelo para a revisão deste cartão</string>
+    <string name="commandCardsReviewModelWords">modelo, criticar, revisar, com cuidado, escolher, nível, menu</string>
     <string name="commandCardsSelectWords">Selecionar palavras no cartão</string>
     <string name="commandCardsSelectWordsWords">visual, vim, selecionar, destacar, copiar, anotar</string>
     <string name="commandCardsShare">Compartilhar cartão como link</string>
@@ -5607,6 +5620,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Mostre primeiro uma página do navegador que você controla</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Mostre primeiro um navegador com controle disponível</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Mostre primeiro um cartão ao lado de uma página do navegador</string>
+    <string name="refuseShowACardWithAModelMenu">Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge</string>
     <string name="refuseShowAStartedTaskThatCanMove">Mostre primeiro uma tarefa iniciada que possa ir para outro computador</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Mostre primeiro o registro de uma tarefa iniciada</string>

@@ -40872,6 +40872,145 @@
         ]
       }
     },
+    "inf:cards:review-models": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "levels": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "premium",
+                        "high",
+                        "medium",
+                        "low"
+                      ]
+                    },
+                    "auto": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "name"
+                      ]
+                    },
+                    "models": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "provider": {
+                            "type": "string"
+                          },
+                          "miss": {
+                            "type": "string",
+                            "enum": [
+                              "provider",
+                              "unserved",
+                              "kept",
+                              "unplaced",
+                              "spent",
+                              "pictures",
+                              "context"
+                            ]
+                          },
+                          "tag": {
+                            "type": "string",
+                            "enum": [
+                              "planned",
+                              "built"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "name",
+                          "provider"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "level",
+                    "models"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "ok",
+              "levels"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          }
+        ]
+      }
+    },
     "inf:cards:drafts": {
       "effect": "read",
       "reach": "views",

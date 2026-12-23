@@ -37,6 +37,7 @@ import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from 
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
+import { mirrorReviewModelPicks } from "./reviewModelPicks";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { shownEntry, withoutKey } from "./stack";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
@@ -863,6 +864,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
 // every retirement the shell makes (./savedCardAnswers.ts, INF-2710).
 useShellStore.subscribe((state, previous) =>
   mirrorCardAnswers(state.cardAnswers, previous.cardAnswers),
+);
+useShellStore.subscribe((state, previous) =>
+  mirrorReviewModelPicks(state.reviewModelPicks, previous.reviewModelPicks),
 );
 
 // A card's landed sign-in lives only while Settings stays open (INF-8749):

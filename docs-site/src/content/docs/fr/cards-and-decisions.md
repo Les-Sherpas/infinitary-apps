@@ -39,7 +39,7 @@ source:
   "#merge-cards":
     "ca9b40f4c0f82ef9"
   "#critique-a-plan":
-    "b0dd380476e9a04a"
+    "3b4c0c7a66ff6161"
   "#things-only-you-can-do":
     "ad10259ea803e191"
   "#past-cards":
@@ -330,6 +330,10 @@ Rien n’est approuvé ni fermé, et la carte reste affichée avec une ligne Cri
 Quand la critique est faite, la ligne compte ses remarques selon leur gravité, et le planificateur révise la même carte : il change le plan là où il est d’accord, te demande là où seul ton choix tranche, et replie les remarques dans la carte.
 Une fois le plan changé, le bouton devient **Critiquer à nouveau**.
 Décider automatiquement et le balayage ne l’appuient jamais.
+
+**Critiquer** et **Revoir minutieusement** ont chacun une petite flèche à côté de leurs mots qui choisit le modèle qui fait la revue.
+**Auto**, le réglage par défaut, laisse l’app choisir comme avant ; un niveau ou un modèle que tu choisis s’affiche dans le bouton, comme **Critiquer avec Grok 5 Heavy**, et ne lance rien tant que tu n’appuies pas sur le bouton.
+Choisis de nouveau **Auto**, ou appuie sur Suppr sur la flèche, pour l’effacer.
 
 ## Ce que vous seul pouvez faire {#things-only-you-can-do}
 

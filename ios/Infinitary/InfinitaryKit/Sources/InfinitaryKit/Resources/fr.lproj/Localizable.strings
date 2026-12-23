@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "Critique : faite sur %1$@, sur une version antérieure de ce plan.";
 "cardPlanCritiqueFailed" = "Critique : pas faite, car l’app n’a pas pu la démarrer.";
 "cardPlanCritiqueNoModel" = "Critique : pas faite, car aucun modèle ne peut la prendre maintenant.";
+"cardPlanCritiquePickedMiss" = "Critique : non lancée sur %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Critique : en cours sur %1$@.";
 "cardPlanCritiqueStarting" = "Critique : en démarrage.";
 "cardPlanCritiqueStopped" = "Critique : pas faite, car elle s’est arrêtée avant son rapport.";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "%1$@ attend cette étape.";
 "cardRequiredActionsLead" = "Après la fusion, vous devez…";
 "cardReviewFinding" = "Constat de la revue";
+"cardReviewModelAt" = "%1$@ au niveau %2$@";
+"cardReviewModelAutoDetail" = "L’app choisit, comme aujourd’hui";
+"cardReviewModelAutoDirection" = "Le choix de l’app selon votre consigne permanente : %1$@";
+"cardReviewModelBuilt" = "A construit ceci";
+"cardReviewModelChevron" = "Choisir un modèle pour %1$@";
+"cardReviewModelChevronPicked" = "Choisir un modèle pour %1$@, actuellement %2$@. Suppr l’efface";
+"cardReviewModelHead" = "%1$@ avec";
+"cardReviewModelNone" = "Aucun modèle de ce niveau ne peut faire cette relecture maintenant";
+"cardReviewModelPlanned" = "A planifié ceci";
+"cardReviewModelWith" = "%1$@ avec %2$@";
 "cardRevisedRemoved" = "%1$@ retirées";
 "cardRevisedRevised" = "Révisée %1$@";
 "cardRevisedRewritten" = "Réécrite %1$@";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "Onglet précédent";
 "commandCardsPreviousTabWords" = "tâche, onglet";
 "commandCardsQuestionWords" = "décision, choisir, option, réponse, sauter";
+"commandCardsReviewModel" = "Choisir un modèle pour la relecture de cette carte";
+"commandCardsReviewModelWords" = "modèle, critiquer, relire, attentivement, choisir, niveau, menu";
 "commandCardsSelectWords" = "Sélectionner des mots dans la carte";
 "commandCardsSelectWordsWords" = "visuel, vim, sélectionner, surligner, copier, annoter";
 "commandCardsShare" = "Partager la carte sous forme de lien";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Affichez d’abord une page de navigateur dont vous avez le contrôle";
 "refuseShowABrowserWithControlAvailableFirst" = "Affichez d’abord un navigateur dont le contrôle est disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Affichez d’abord une carte à côté d’une page de navigateur";
+"refuseShowACardWithAModelMenu" = "Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion";
 "refuseShowAStartedTaskThatCanMove" = "Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle";
 "refuseShowAStartedTasksRecordFirst" = "Affichez d’abord la fiche d’une tâche démarrée";

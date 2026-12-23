@@ -309,6 +309,7 @@ The reviewer's brief adds the merge card the captain read, saved whole beside th
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review carefully button.
 Review and repair stopping decisions belong to agent guidance, and asking the first mate in words still works.
+A model picked on the button's menu reviews ("Choosing the model that reviews"), and the review task's record names it; a picked model that cannot review now starts no review and undoes the press as above, saying why.
 
 ### Critiquing a plan
 
@@ -326,7 +327,7 @@ A critique started with `review_of` also serves the user words that spawn carrie
 `review_of` naming a planning task starts the same critique instead of refusing a task with no commits, and is refused when no ready plan card is up.
 The constraints and delivery note that spawn passed reach the critic as lines of their own after the plan's goal, each constraint in the words a builder's brief gives it (`constraintText`, `src/core/orchestrator/briefLines.ts`), since the critique's own goal replaces the spawn's.
 The critique's record keeps them beside its own read-only constraint, which a bare read-only repeats and so adds nothing to; an operation constraint is refused, since a critique makes no effect.
-Its model is the reviewer question's (`reviewerChoice.ts`), which reads how it started and the words sent with the press, then the usual review route, which prefers another provider than the planner's (R9); a premium model only when the captain names one.
+Its model is the one picked on the button's menu ("Choosing the model that reviews"), otherwise the reviewer question's (`reviewerChoice.ts`), which reads how it started and the words sent with the press, then the usual review route, which prefers another provider than the planner's (R9); a premium model only when the captain names one.
 The critique and its findings never wait on allowance: with no model to take it, nothing starts and the card's line says so.
 
 The critique's one report carries a typed verdict, its task's result shape (`PLAN_CRITIQUE_VERDICT_SCHEMA` in `src/shared/planCritique.ts`): clear, findings or blocked, at most three findings, each serious or worth raising, each naming a part or a section of the card, its way (the planner can change the plan, or only the captain's choice settles it) and its evidence.
@@ -334,10 +335,27 @@ The host records the counts on the planner, sends the findings to the planner on
 The planner changes the plan where it agrees, asks the captain a real tradeoff with both views, says why where it disagrees, and revises the same card with a folded Critique findings section.
 The code-review machinery leaves the critique out, as it does a repair assessment (`isHostAssessment`).
 
-The card carries one Critique line once the captain pressed it, in the app's words: running with the model, done with the model and the counts by seriousness, done on an earlier version, or not run and why.
+The card carries one Critique line once the captain pressed it, in the app's words: running with the model, done with the model and the counts by seriousness, done on an earlier version, or not run and why, naming the picked model when it was one that could not take the run.
 The host draws it with the plan's own strips and redraws it with the button through `refreshPlanCard` on the press, the start, the verdict and the critique's close.
 The host sends the findings to an idle planner as a steer that starts its turn, and to a running one into that turn.
 The critic's words and its answer shape are scored by the evaluation kept in `tests/plan-critique-eval/`, so a later wording is scored the same way.
+
+### Choosing the model that reviews
+
+Critique on a ready plan card and Review carefully on a merge card are split buttons: one pill whose border wraps the words and a chevron segment, parted by a hairline (design skill Button, "A split button"; `ReviewModelSplit` in `src/renderer/src/cards/ReviewModelSplit.tsx`).
+The host marks no action for it: the two host-only buttons, `critique` and `care: reviewed`, carry the menu (`hasModelMenu` in `src/shared/reviewModels.ts`), so no agent can add one.
+The words half presses as it always has; the chevron is its own Tab stop that opens the menu, as ↓ on it and `cards.review-model` (⌥⌘2) do.
+The menu reuses the record's model menu (docs/task-record.md, "The model menu"): Auto first, checked while nothing is picked, then each Difficulty level, opening that level's Auto, which names the app's pick there now, and each model placed there with its provider.
+The host reads it where the run would go, with the start's own provider avoidance (`inf:cards:review-models`, `ReviewModelMenu` in `src/core/orchestrator/reviewModelMenu.ts`): a level's Auto adds "by your standing direction" when a direction picked it, the planner's model is tagged Planned this and the builder's Built this, and a model that cannot take the run is dim with the record menu's reason.
+The answer a direction gives is kept two minutes per card, so reopening the menu asks no model again.
+
+A pick starts nothing: the button reads "Critique with" or "Review carefully with" and the model's name in the accent color, or "at" a level for a level's Auto, and the menu checks it.
+Choosing Auto, or Delete or Backspace on the chevron, clears it.
+The pick is kept with the card's unsent answers in the window's own storage, so putting the card aside and a restart keep it, and it goes when the card leaves (`reviewModelPicks.ts`); it holds on that card only and is not shared with another window.
+The press sends it as `reviewModel` on the action's value (`review-model-menu` contract change).
+A named model runs as named, with no reviewer question; a level routes at that level, where a standing direction may still prefer a model.
+A picked model the menu no longer lists as able to take the run starts nothing: the Critique line says it did not run on that model and why, and Review carefully undoes the press as any start it cannot carry out.
+A phone, and a window controlling a first mate's computer on an older version, draw no chevron and press as Auto.
 
 ## The evidence contract
 

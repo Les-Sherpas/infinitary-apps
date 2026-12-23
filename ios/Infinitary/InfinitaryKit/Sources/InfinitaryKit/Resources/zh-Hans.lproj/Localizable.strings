@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "评审：已在 %1$@ 上完成，针对此计划的较早版本。";
 "cardPlanCritiqueFailed" = "评审：未进行，因为应用无法启动它。";
 "cardPlanCritiqueNoModel" = "评审：未进行，因为现在没有模型能接手。";
+"cardPlanCritiquePickedMiss" = "评审：未在 %1$@ 上进行。%2$@。";
 "cardPlanCritiqueRunning" = "评审：正在 %1$@ 上进行。";
 "cardPlanCritiqueStarting" = "评审：正在开始。";
 "cardPlanCritiqueStopped" = "评审：未进行，因为它在报告前停止了。";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "%1$@ 正在等待此步骤。";
 "cardRequiredActionsLead" = "合并之后，你需要……";
 "cardReviewFinding" = "审查发现";
+"cardReviewModelAt" = "以%2$@%1$@";
+"cardReviewModelAutoDetail" = "由应用选择，和现在一样";
+"cardReviewModelAutoDirection" = "按你的长期指示，应用的选择：%1$@";
+"cardReviewModelBuilt" = "构建了这个";
+"cardReviewModelChevron" = "为%1$@选择模型";
+"cardReviewModelChevronPicked" = "为%1$@选择模型，当前为 %2$@。按 Delete 清除";
+"cardReviewModelHead" = "%1$@所用模型";
+"cardReviewModelNone" = "此级别目前没有模型能接这次审查";
+"cardReviewModelPlanned" = "规划了这个";
+"cardReviewModelWith" = "用 %2$@ %1$@";
 "cardRevisedRemoved" = "移除 %1$@ 个";
 "cardRevisedRevised" = "%1$@ 修改";
 "cardRevisedRewritten" = "%1$@ 重写";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "上一个标签页";
 "commandCardsPreviousTabWords" = "任务, 标签页";
 "commandCardsQuestionWords" = "决定, 选择, 选项, 回答, 跳转";
+"commandCardsReviewModel" = "为这张卡片的审查选择模型";
+"commandCardsReviewModelWords" = "模型, 评审, 审查, 仔细, 选择, 级别, 菜单";
 "commandCardsSelectWords" = "选择卡片中的文字";
 "commandCardsSelectWordsWords" = "可视, vim, 选择, 高亮, 拷贝, 批注";
 "commandCardsShare" = "以链接分享卡片";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "请先显示你正在控制的浏览器页面";
 "refuseShowABrowserWithControlAvailableFirst" = "请先显示一个可以接管控制的浏览器";
 "refuseShowACardBesideABrowserPageFirst" = "请先在浏览器页面旁显示一张卡片";
+"refuseShowACardWithAModelMenu" = "请先显示计划卡片的评审或合并卡片的仔细审查";
 "refuseShowAStartedTaskThatCanMove" = "请先显示一个已开始且可以移到另一台电脑的任务";
 "refuseShowAStartedTaskThatCanSwitchModel" = "请先显示一个已开始且可以切换模型的任务的信息";
 "refuseShowAStartedTasksRecordFirst" = "请先显示一个已开始任务的记录";

@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "Критика: готова на %1$@, для более ранней версии этого плана.";
 "cardPlanCritiqueFailed" = "Критика: не выполнена, потому что приложение не смогло её запустить.";
 "cardPlanCritiqueNoModel" = "Критика: не выполнена, потому что сейчас ни одна модель не может её взять.";
+"cardPlanCritiquePickedMiss" = "Критика: не запускалась на %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Критика: идёт на %1$@.";
 "cardPlanCritiqueStarting" = "Критика: запускается.";
 "cardPlanCritiqueStopped" = "Критика: не выполнена, потому что остановилась до отчёта.";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "Этого шага ждёт задача «%1$@».";
 "cardRequiredActionsLead" = "После слияния вам нужно…";
 "cardReviewFinding" = "Замечание ревью";
+"cardReviewModelAt" = "%1$@ на уровне %2$@";
+"cardReviewModelAutoDetail" = "Приложение выбирает, как сейчас";
+"cardReviewModelAutoDirection" = "Выбор приложения по вашему постоянному указанию: %1$@";
+"cardReviewModelBuilt" = "Собрала это";
+"cardReviewModelChevron" = "Выбрать модель для «%1$@»";
+"cardReviewModelChevronPicked" = "Выбрать модель для «%1$@», сейчас %2$@. Delete сбрасывает";
+"cardReviewModelHead" = "%1$@ на модели";
+"cardReviewModelNone" = "Ни одна модель этого уровня сейчас не может взять эту проверку";
+"cardReviewModelPlanned" = "Спланировала это";
+"cardReviewModelWith" = "%1$@ на %2$@";
 "cardRevisedRemoved" = "удалено %1$@";
 "cardRevisedRevised" = "Изменено %1$@";
 "cardRevisedRewritten" = "Переписано %1$@";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "Перейти на предыдущую вкладку";
 "commandCardsPreviousTabWords" = "задача, вкладка";
 "commandCardsQuestionWords" = "решение, выбрать, вариант, ответ, перейти";
+"commandCardsReviewModel" = "Выбрать модель для проверки этой карточки";
+"commandCardsReviewModelWords" = "модель, критика, проверка, тщательно, выбрать, уровень, меню";
 "commandCardsSelectWords" = "Выделить текст в карточке";
 "commandCardsSelectWordsWords" = "визуальный, vim, выделить, подсветить, копировать, пометка";
 "commandCardsShare" = "Поделиться карточкой по ссылке";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Сначала покажите страницу браузера, которой вы управляете";
 "refuseShowABrowserWithControlAvailableFirst" = "Сначала покажите браузер, которым можно управлять";
 "refuseShowACardBesideABrowserPageFirst" = "Сначала покажите карточку рядом со страницей браузера";
+"refuseShowACardWithAModelMenu" = "Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния";
 "refuseShowAStartedTaskThatCanMove" = "Сначала покажите запущенную задачу, которую можно перенести на другой компьютер";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Сначала покажите сведения запущенной задачи, которая может сменить модель";
 "refuseShowAStartedTasksRecordFirst" = "Сначала покажите журнал запущенной задачи";

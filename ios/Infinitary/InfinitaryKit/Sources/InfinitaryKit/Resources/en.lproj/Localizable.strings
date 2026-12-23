@@ -959,6 +959,7 @@
 "cardPlanCritiqueEarlier" = "Critique: done on %1$@, on an earlier version of this plan.";
 "cardPlanCritiqueFailed" = "Critique: not run, because the app could not start it.";
 "cardPlanCritiqueNoModel" = "Critique: not run, because no model can take it now.";
+"cardPlanCritiquePickedMiss" = "Critique: not run on %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Critique: running on %1$@.";
 "cardPlanCritiqueStarting" = "Critique: starting.";
 "cardPlanCritiqueStopped" = "Critique: not run, because it stopped before it reported.";
@@ -1039,6 +1040,16 @@
 "cardRequiredActionWaits" = "%1$@ waits on this step.";
 "cardRequiredActionsLead" = "After merging, you need to…";
 "cardReviewFinding" = "Review finding";
+"cardReviewModelAt" = "%1$@ at %2$@";
+"cardReviewModelAutoDetail" = "The app chooses, as it does today";
+"cardReviewModelAutoDirection" = "The app's pick by your standing direction: %1$@";
+"cardReviewModelBuilt" = "Built this";
+"cardReviewModelChevron" = "Choose a model for %1$@";
+"cardReviewModelChevronPicked" = "Choose a model for %1$@, now %2$@. Delete clears it";
+"cardReviewModelHead" = "%1$@ with";
+"cardReviewModelNone" = "No model at this level can take this review now";
+"cardReviewModelPlanned" = "Planned this";
+"cardReviewModelWith" = "%1$@ with %2$@";
 "cardRevisedRemoved" = "%1$@ removed";
 "cardRevisedRevised" = "Revised %1$@";
 "cardRevisedRewritten" = "Rewritten %1$@";
@@ -1282,6 +1293,8 @@
 "commandCardsPreviousTab" = "Previous tab";
 "commandCardsPreviousTabWords" = "task, tab";
 "commandCardsQuestionWords" = "decision, pick, option, answer, jump";
+"commandCardsReviewModel" = "Choose a model for this card's review";
+"commandCardsReviewModelWords" = "model, critique, review, carefully, choose, pick, level, dropdown";
 "commandCardsSelectWords" = "Select words in the card";
 "commandCardsSelectWordsWords" = "visual, vim, select, highlight, copy, annotate";
 "commandCardsShare" = "Share card as a link";
@@ -4624,6 +4637,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Show a browser page you have control of first";
 "refuseShowABrowserWithControlAvailableFirst" = "Show a browser with control available first";
 "refuseShowACardBesideABrowserPageFirst" = "Show a card beside a browser page first";
+"refuseShowACardWithAModelMenu" = "Show a plan card's Critique or a merge card's Review carefully first";
 "refuseShowAStartedTaskThatCanMove" = "Show a started task that can move to another computer first";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Show the Info of a started task that can switch its model first";
 "refuseShowAStartedTasksRecordFirst" = "Show a started task's record first";

@@ -1,0 +1,354 @@
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
+import type { TaskView } from "../../src/shared/tasks";
+import { REVIEW_CAREFULLY_WORDS } from "../../src/shared/vocabulary";
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { cardBody } from "./frames";
+import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
+import { REVIEW_CAREFULLY_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { regionShot } from "./pictures";
+import { seedHostedOrigins, seedProject } from "./projectSeed";
+import { promptInput } from "./prompt";
+import { seedQuotaFixture } from "./quotaFixtures";
+import {
+  PLAN_CRITIQUE_CARD_TITLE,
+  PLAN_CRITIQUE_MARKER,
+  planCritique,
+} from "./scenarios/planCritique";
+import { MOCK_CAREFUL_CARD_TITLE, reviewCarefully } from "./scenarios/reviewCarefully";
+import { MOCK_REVIEWED_CHANGE, reviewedTier } from "./scenarios/reviewedTier";
+import { expectNoCard, putAwayAndRestore, shownCard } from "./stack";
+import { starterFor } from "./starters";
+import { pressKey, pressWindowKey, untilWindowCommands } from "./windowKeys";
+
+/**
+ * The model menu on Critique and Review carefully (INF-17040's plan, part
+ * review-model-menu; docs/delivery-rigor.md, "Choosing the model that
+ * reviews"). The captain's words: "i want these critique, advise and review
+ * carefully button to all have a dropdown that can allow the user to
+ * specify what model to use", and on the thread, "how do we remove the
+ * manual selection though?". The chevron beside the button opens a menu of
+ * Auto, then each Difficulty level's Auto and models; a pick only sets the
+ * model on the button, Auto and Delete clear it, ⌥⌘2 and ↓ open the menu,
+ * the pick stays while the card is put aside, and the press runs on it.
+ *
+ * Real: the app, the card footer, the menu, the keys, the press, routing,
+ * the critique's and the review's start and record. Stand-ins: the models
+ * (the mock provider, serving a stand-in xAI catalog of three models, the
+ * Mini's allowance read as used up) and GitHub (`./githubStub.ts`).
+ *
+ * Pictures land in SHOT_DIR when it is set.
+ */
+
+const SHOTS = process.env.SHOT_DIR;
+const GROK = starterFor("xai", "medium");
+const HEAVY = `${GROK}-heavy`;
+const MINI = `${GROK}-mini`;
+const RUNNING = "Grok 5";
+const HEAVY_NAME = "Grok 5 Heavy";
+/**
+ * The pick is the model the planner and the builder ran on: Auto never
+ * chooses it, since a review avoids its author's model, so only the pick
+ * can route there.
+ */
+const PICK = RUNNING;
+const SPENT = "Grok 5 Mini";
+
+let launched: LaunchedApp | undefined;
+let github: GitHubStub | undefined;
+test.afterEach(async () => {
+  await launched?.close();
+  await github?.close();
+  launched = undefined;
+  github = undefined;
+});
+
+/** One xAI key and its three models, served by the stand-in provider, the Mini's allowance used up. */
+function xaiWorld(dir: string) {
+  process.env.PI_OFFLINE = "1";
+  seedAccountStore(dir, "xai", "acct_crew");
+  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountRegistry(dir, [
+    {
+      id: "acct_crew",
+      providerId: "xai",
+      kind: "api_key",
+      label: "Crew",
+      enabled: true,
+      createdAt: 1,
+    },
+  ]);
+  const quota = join(dir, "quota");
+  const generatedAt = new Date().toISOString();
+  seedQuotaFixture(
+    quota,
+    { generatedAt, providers: [] },
+    {
+      generatedAt,
+      models: [
+        { provider: "grok", id: GROK, label: RUNNING, effectivePercentRemaining: 80 },
+        { provider: "grok", id: HEAVY, label: HEAVY_NAME, effectivePercentRemaining: 80 },
+        { provider: "grok", id: MINI, label: SPENT, effectivePercentRemaining: 0 },
+      ],
+    },
+  );
+  return {
+    modelsJson: (port: number) => {
+      const config = JSON.parse(mockModelsJson(port));
+      config.providers.xai = {
+        ...config.providers[MOCK_PROVIDER_ID],
+        models: [
+          { id: GROK, name: RUNNING, input: ["text", "image"] },
+          { id: HEAVY, name: HEAVY_NAME, input: ["text", "image"] },
+          { id: MINI, name: SPENT, input: ["text", "image"] },
+        ],
+      };
+      return JSON.stringify(config);
+    },
+    quotaDir: quota,
+  };
+}
+
+/** Settings places Grok at Normal, Heavy at Hard and On demand, and the Mini at Hard. */
+async function placeModels(page: Page): Promise<void> {
+  await page.evaluate(
+    async ([grok, heavy, mini]) => {
+      await window.infinitary.models.setSlotMembership(grok, "medium", true);
+      await window.infinitary.models.setSlotMembership(heavy, "high", true);
+      await window.infinitary.models.setSlotMembership(heavy, "premium", true);
+      await window.infinitary.models.setSlotMembership(mini, "high", true);
+    },
+    [`xai/${GROK}`, `xai/${HEAVY}`, `xai/${MINI}`] as const,
+  );
+}
+
+const menus = (page: Page) => page.getByRole("menu");
+const item = (page: Page, id: string) => page.locator(`[data-menu-item="${id}"]`);
+
+async function board(page: Page): Promise<TaskView[]> {
+  return (await page.evaluate(() => window.infinitary.tasks.board())).tasks;
+}
+
+async function taskRow(page: Page, match: (task: TaskView) => boolean): Promise<TaskView> {
+  const find = async () => (await board(page)).find(match) ?? null;
+  await expect.poll(find, { timeout: 60_000 }).not.toBeNull();
+  return (await find()) as TaskView;
+}
+
+/** The model a task runs on, as its record names it; null until it is assigned. */
+async function modelOf(page: Page, id: string): Promise<string | null> {
+  return (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id)).modelLabel;
+}
+
+/** Opens the chevron's menu by pointer, opens Normal and picks the running model there. */
+async function pickRunning(page: Page, chevron: ReturnType<Page["locator"]>): Promise<void> {
+  await chevron.click();
+  await item(page, "level:medium").hover();
+  await item(page, `model:medium:xai/${GROK}`).click();
+  await expect(menus(page)).toHaveCount(0);
+}
+
+test("Critique's model menu: a pick sets the button and starts nothing, Auto and Delete clear it, keys open it, and the press critiques on the pick", async () => {
+  test.setTimeout(240_000);
+  const userDataDir = scratchDir("infinitary-review-model-menu-plan-");
+  const repo = seedRepo(userDataDir);
+  const db = openDatabase(userDataDir);
+  seedProject(db, {
+    id: "repo-meterlab",
+    path: repo.repoDir,
+    name: "meterlab",
+    setupKind: "clone",
+    origin: null,
+    runsOn: null,
+    delivery: "local-only",
+    rigor: "standard",
+  });
+  db.close();
+  const world = xaiWorld(userDataDir);
+  launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [planCritique],
+    userDataDir,
+    modelsJson: world.modelsJson,
+    env: { INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir },
+  });
+  const { page, app } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 900 });
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${PLAN_CRITIQUE_MARKER} meterlab first paint`);
+  await input.press("Enter");
+  const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  const critique = card.getByRole("button", { name: m.cardPlanCritique(), exact: true });
+  const chevron = card.locator("[data-review-model-menu]");
+  await expect(critique).toBeVisible();
+  await expect(chevron).toHaveAccessibleName(
+    m.cardReviewModelChevron({ button: m.cardPlanCritique() }),
+  );
+  await expect(chevron).toHaveAttribute("aria-haspopup", "menu");
+  // Placed once the planner runs on the starter Grok 5: placed earlier, the planner itself would take Heavy.
+  await placeModels(page);
+  if (SHOTS) await regionShot(card, `${SHOTS}/plan-card-rest.png`);
+
+  await test.step("keys: ⌥⌘2 and ↓ open the menu with Auto checked, and Esc returns to the chevron", async () => {
+    await untilWindowCommands(page);
+    await pressWindowKey(app, "2", ["meta", "alt"]);
+    await expect(menus(page)).toHaveCount(1);
+    await expect(menus(page).first()).toHaveAccessibleName(
+      m.cardReviewModelHead({ button: m.cardPlanCritique() }),
+    );
+    await expect(item(page, "auto")).toHaveAttribute("aria-checked", "true");
+    await page.keyboard.press("Escape");
+    await expect(menus(page)).toHaveCount(0);
+    await expect(chevron).toBeFocused();
+    await pressKey(chevron, "ArrowDown");
+    await expect(menus(page)).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(chevron).toBeFocused();
+  });
+
+  await test.step("contents: the levels, each level's Auto and models, the planner's tagged and a spent one dim", async () => {
+    await chevron.click();
+    await expect(menus(page).first().locator('[data-menu-item^="level:"]')).toHaveText([
+      /On demand/,
+      /Hard/,
+      /Normal/,
+      /Simple/,
+    ]);
+    await item(page, "level:medium").hover();
+    await expect(item(page, "auto:medium")).toContainText(
+      m.recordModelMenuAutoPick({ model: RUNNING }),
+    );
+    await expect(item(page, `model:medium:xai/${GROK}`)).toContainText(m.cardReviewModelPlanned());
+    await item(page, "level:high").hover();
+    await expect(item(page, `model:high:xai/${HEAVY}`)).toContainText("Grok");
+    await expect(item(page, `model:high:xai/${HEAVY}`)).not.toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    await expect(item(page, `model:high:xai/${MINI}`)).toHaveAttribute("aria-disabled", "true");
+    await expect(item(page, `model:high:xai/${MINI}`)).toContainText(m.recordModelMenuMissSpent());
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/plan-menu-hard.png` });
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect(menus(page)).toHaveCount(0);
+  });
+
+  const picked = m.cardReviewModelWith({ button: m.cardPlanCritique(), model: PICK });
+  await test.step("a pick sets the model on the button and starts nothing", async () => {
+    await pickRunning(page, chevron);
+    await expect(card.getByRole("button", { name: picked, exact: true })).toBeVisible();
+    await expect(card.locator("[data-review-model-name]")).toHaveText(PICK);
+    await expect(chevron).toHaveAccessibleName(
+      m.cardReviewModelChevronPicked({ button: m.cardPlanCritique(), model: PICK }),
+    );
+    if (SHOTS) await regionShot(card, `${SHOTS}/plan-card-picked.png`);
+    expect((await board(page)).some((task) => task.title.startsWith("Critique:"))).toBe(false);
+  });
+
+  await test.step("Auto and Delete clear the pick", async () => {
+    await chevron.click();
+    await expect(item(page, "auto")).toHaveAttribute("aria-checked", "false");
+    await item(page, "auto").click();
+    await expect(critique).toBeVisible();
+    await pickRunning(page, chevron);
+    await expect(card.getByRole("button", { name: picked, exact: true })).toBeVisible();
+    await pressKey(chevron, "Delete");
+    await expect(critique).toBeVisible();
+    await expect(card.locator("[data-review-model-name]")).toHaveCount(0);
+  });
+
+  await test.step("the pick stays while the card is put aside", async () => {
+    await pickRunning(page, chevron);
+    await putAwayAndRestore(page, PLAN_CRITIQUE_CARD_TITLE);
+    await expect(
+      shownCard(page, PLAN_CRITIQUE_CARD_TITLE).getByRole("button", { name: picked, exact: true }),
+    ).toBeVisible();
+  });
+
+  await test.step("⌘2 critiques on the picked model, and the card stays up", async () => {
+    await untilWindowCommands(page);
+    await pressWindowKey(app, "2", ["meta"]);
+    const critic = await taskRow(page, (task) => task.title.startsWith("Critique:"));
+    await expect.poll(() => modelOf(page, critic.id), { timeout: 30_000 }).toBe(PICK);
+    await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible();
+    await expect(
+      cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]"),
+    ).toContainText(new RegExp(`${PICK}(?! Heavy| Mini)`), { timeout: 60_000 });
+  });
+});
+
+test("Review carefully's model menu: the press reviews on the picked model", async () => {
+  test.setTimeout(240_000);
+  const userDataDir = scratchDir("infinitary-review-model-menu-merge-");
+  const repo = seedRepo(userDataDir);
+  const repoDir = repo.repoDir;
+  github = await startGitHubStub();
+  github.servePull({ number: 57, ...MOCK_REVIEWED_CHANGE });
+  github.headOf((branch) =>
+    execFileSync("git", ["-C", repoDir, "rev-parse", `refs/heads/${branch}`], {
+      encoding: "utf8",
+    }).trim(),
+  );
+  seedGitHubSignIn(userDataDir);
+  const db = openDatabase(userDataDir);
+  seedProject(db, {
+    id: "repo-meterlab",
+    path: repoDir,
+    name: "meterlab",
+    setupKind: "clone",
+    origin: "https://github.com/o/meterlab.git",
+    runsOn: null,
+    delivery: "direct-pr",
+    rigor: "standard",
+  });
+  seedHostedOrigins(db, userDataDir);
+  db.close();
+  const world = xaiWorld(userDataDir);
+  launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [reviewCarefully, reviewedTier],
+    userDataDir,
+    modelsJson: world.modelsJson,
+    env: { ...github.env, INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir },
+  });
+  const { page, app } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 800 });
+  const title = `meterlab ${REVIEW_CAREFULLY_MARKER}`;
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
+  await input.press("Enter");
+  const builder = await taskRow(page, (task) => task.title === title);
+  const card = shownCard(page, MOCK_CAREFUL_CARD_TITLE);
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  const chevron = card.locator("[data-review-model-menu]");
+  await expect(chevron).toHaveAccessibleName(
+    m.cardReviewModelChevron({ button: REVIEW_CAREFULLY_WORDS }),
+  );
+  // Placed once the builder runs on the starter, as for Critique.
+  await placeModels(page);
+  await chevron.click();
+  await item(page, "level:medium").hover();
+  await expect(item(page, `model:medium:xai/${GROK}`)).toContainText(m.cardReviewModelBuilt());
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await pickRunning(page, chevron);
+  const picked = m.cardReviewModelWith({ button: REVIEW_CAREFULLY_WORDS, model: PICK });
+  await expect(card.getByRole("button", { name: picked, exact: true })).toBeVisible();
+  if (SHOTS) await regionShot(card, `${SHOTS}/merge-card-picked.png`);
+
+  await untilWindowCommands(page);
+  await pressWindowKey(app, "2", ["meta"]);
+  await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
+  const review = await taskRow(page, (task) => task.reviewOf === builder.id);
+  await expect.poll(() => modelOf(page, review.id), { timeout: 30_000 }).toBe(PICK);
+});

@@ -181,6 +181,8 @@ describe("the command catalog", () => {
       "cards.choice-2",
       "cards.choice-3",
       "cards.choice-4",
+      // INF-17040's plan: the shown card's review button's model menu.
+      "cards.review-model",
       "regions.next",
       "regions.previous",
       "regions.left",

@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "前のタブ",
   "commandCardsPreviousTabWords": "タスク, タブ",
   "commandCardsQuestionWords": "判断, 選択, 選択肢, 回答, ジャンプ",
+  "commandCardsReviewModel": "このカードのレビューに使うモデルを選ぶ",
+  "commandCardsReviewModelWords": "モデル, 批評, レビュー, 慎重, 選ぶ, レベル, メニュー",
   "commandCardsSelectWords": "カード内の言葉を選択",
   "commandCardsSelectWordsWords": "ビジュアル, vim, 選択, ハイライト, コピー, 注釈",
   "commandCardsShare": "カードをリンクで共有",

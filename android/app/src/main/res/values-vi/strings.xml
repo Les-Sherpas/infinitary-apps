@@ -1142,6 +1142,7 @@
     <string name="cardPlanCritiqueEarlier">Phản biện: xong trên %1$s, cho một phiên bản trước của kế hoạch này.</string>
     <string name="cardPlanCritiqueFailed">Phản biện: chưa chạy, vì ứng dụng không khởi động được.</string>
     <string name="cardPlanCritiqueNoModel">Phản biện: chưa chạy, vì hiện không mô hình nào nhận được.</string>
+    <string name="cardPlanCritiquePickedMiss">Phản biện: chưa chạy trên %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Phản biện: đang chạy trên %1$s.</string>
     <string name="cardPlanCritiqueStarting">Phản biện: đang bắt đầu.</string>
     <string name="cardPlanCritiqueStopped">Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.</string>
@@ -1225,6 +1226,16 @@
     <string name="cardRequiredActionWaits">%1$s đang chờ bước này.</string>
     <string name="cardRequiredActionsLead">Sau khi gộp, bạn cần…</string>
     <string name="cardReviewFinding">Phát hiện khi rà soát</string>
+    <string name="cardReviewModelAt">%1$s ở mức %2$s</string>
+    <string name="cardReviewModelAutoDetail">Ứng dụng tự chọn, như hiện nay</string>
+    <string name="cardReviewModelAutoDirection">Lựa chọn của ứng dụng theo chỉ dẫn thường trực của bạn: %1$s</string>
+    <string name="cardReviewModelBuilt">Đã xây dựng việc này</string>
+    <string name="cardReviewModelChevron">Chọn mô hình cho %1$s</string>
+    <string name="cardReviewModelChevronPicked">Chọn mô hình cho %1$s, hiện là %2$s. Delete để xoá</string>
+    <string name="cardReviewModelHead">%1$s bằng</string>
+    <string name="cardReviewModelNone">Không mô hình nào ở mức này nhận được lần xem xét này lúc này</string>
+    <string name="cardReviewModelPlanned">Đã lập kế hoạch này</string>
+    <string name="cardReviewModelWith">%1$s bằng %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">%1$s phần mới</item>
     </plurals>
@@ -1513,6 +1524,8 @@
     <string name="commandCardsPreviousTab">Thẻ mục trước</string>
     <string name="commandCardsPreviousTabWords">tác vụ, tab, thẻ mục</string>
     <string name="commandCardsQuestionWords">quyết định, chọn, tùy chọn, trả lời, nhảy tới</string>
+    <string name="commandCardsReviewModel">Chọn mô hình cho lần xem xét của thẻ này</string>
+    <string name="commandCardsReviewModelWords">mô hình, phản biện, xem xét, kỹ, chọn, mức, menu</string>
     <string name="commandCardsSelectWords">Chọn từ trong thẻ</string>
     <string name="commandCardsSelectWordsWords">visual, vim, chọn, tô sáng, sao chép, chú thích</string>
     <string name="commandCardsShare">Chia sẻ thẻ dưới dạng liên kết</string>
@@ -5215,6 +5228,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Hãy mở một trang trình duyệt mà bạn đang điều khiển trước</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Hãy mở một trình duyệt có thể tiếp quản điều khiển trước</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Hãy mở một thẻ bên cạnh trang trình duyệt trước</string>
+    <string name="refuseShowACardWithAModelMenu">Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước</string>
     <string name="refuseShowAStartedTaskThatCanMove">Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước</string>
     <string name="refuseShowAStartedTasksRecordFirst">Hãy mở hồ sơ của một tác vụ đã khởi chạy trước</string>

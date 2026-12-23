@@ -1442,6 +1442,7 @@
     <string name="cardPlanCritiqueEarlier">الانتقاد: انتهى على %1$s، على إصدار سابق من هذه الخطة.</string>
     <string name="cardPlanCritiqueFailed">الانتقاد: لم يجرِ، لأن التطبيق لم يستطع بدءه.</string>
     <string name="cardPlanCritiqueNoModel">الانتقاد: لم يجرِ، لأنه لا يوجد نموذج يمكنه تولّيه الآن.</string>
+    <string name="cardPlanCritiquePickedMiss">الانتقاد: لم يجرِ على %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">الانتقاد: يجري على %1$s.</string>
     <string name="cardPlanCritiqueStarting">الانتقاد: يبدأ.</string>
     <string name="cardPlanCritiqueStopped">الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.</string>
@@ -1530,6 +1531,16 @@
     <string name="cardRequiredActionWaits">تنتظر %1$s هذه الخطوة.</string>
     <string name="cardRequiredActionsLead">بعد الدمج، عليك أن…</string>
     <string name="cardReviewFinding">نتيجة المراجعة</string>
+    <string name="cardReviewModelAt">%1$s بمستوى %2$s</string>
+    <string name="cardReviewModelAutoDetail">يختار التطبيق، كما يفعل اليوم</string>
+    <string name="cardReviewModelAutoDirection">اختيار التطبيق بحسب توجيهك الدائم: %1$s</string>
+    <string name="cardReviewModelBuilt">بنى هذا</string>
+    <string name="cardReviewModelChevron">اختر نموذجًا لـ %1$s</string>
+    <string name="cardReviewModelChevronPicked">اختر نموذجًا لـ %1$s، الآن %2$s. يمسحه Delete</string>
+    <string name="cardReviewModelHead">%1$s باستخدام</string>
+    <string name="cardReviewModelNone">لا يوجد نموذج في هذا المستوى يمكنه تولّي هذه المراجعة الآن</string>
+    <string name="cardReviewModelPlanned">خطّط لهذا</string>
+    <string name="cardReviewModelWith">%1$s باستخدام %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="zero">%1$s جزء جديد</item>
         <item quantity="one">%1$s جزء جديد</item>
@@ -1893,6 +1904,8 @@
     <string name="commandCardsPreviousTab">علامة التبويب السابقة</string>
     <string name="commandCardsPreviousTabWords">مهمة, علامة تبويب</string>
     <string name="commandCardsQuestionWords">قرار, اختيار, خيار, إجابة, انتقال</string>
+    <string name="commandCardsReviewModel">اختر نموذجًا لمراجعة هذه البطاقة</string>
+    <string name="commandCardsReviewModelWords">نموذج، انتقاد، مراجعة، بعناية، اختيار، مستوى، قائمة</string>
     <string name="commandCardsSelectWords">تحديد كلمات في البطاقة</string>
     <string name="commandCardsSelectWordsWords">مرئي، vim، تحديد، تمييز، نسخ، ملاحظة</string>
     <string name="commandCardsShare">مشاركة البطاقة كرابط</string>
@@ -6195,6 +6208,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">اعرض أولًا صفحة متصفح تتحكم فيها</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">اعرض أولًا متصفحًا يمكن تولّي التحكم فيه</string>
     <string name="refuseShowACardBesideABrowserPageFirst">اعرض أولًا بطاقة بجانب صفحة متصفح</string>
+    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج</string>
     <string name="refuseShowAStartedTaskThatCanMove">اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
