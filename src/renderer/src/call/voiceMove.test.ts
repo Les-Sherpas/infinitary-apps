@@ -18,7 +18,8 @@ import { runVoiceMove } from "./voiceMove";
  * through the minus's own request (`cards.minimize`). SCR-2865's approved
  * plan, part voice-picks-card: the call names the card by its id, which the
  * window brings forward "through today's place rules"; the call takes a row to
- * its automation card first (`callCards.test.ts`).
+ * its automation card first (`calls.test.ts`, "lists a row inside its
+ * automation card", and `voiceGoTo.bounded.test.ts`).
  */
 
 const state = () => useShellStore.getState();

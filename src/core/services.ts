@@ -1348,7 +1348,8 @@ export async function createServices(
     card: (cardId) => cardStore.get(cardId),
     cards: homeCallCards({
       places: () => supervisor.cards.places(),
-      card: (cardId) => cardStore.get(cardId),
+      // The card service's open cards hold every card its places name, with no database read.
+      card: (cardId) => supervisor.cards.get(cardId),
       task: (taskId) => tasks.get(taskId),
     }),
     cardActs: homeVoiceCardHost({ supervisor, drafts: cardDrafts, tasks }),
