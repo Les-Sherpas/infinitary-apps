@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "spojování";
 "batchesPanelCountFailed" = "Selhalo: %1$@";
 "batchesPanelCountPassed" = "Prošlo: %1$@";
+"batchesPanelCountQueued" = "Ve frontě svého CI: %1$@";
+"batchesPanelCountQueuedFor" = "čeká ve frontě svého CI už %1$@";
 "batchesPanelCountRunning" = "Běží: %1$@";
 "batchesPanelEmpty" = "V tomto projektu nejsou žádné dávky";
 "batchesPanelEndedTook" = "%1$@ · trvání %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "vypršel časový limit";
 "taskChecksUnreadable" = "nelze přečíst všechny kontroly: %1$@";
 "taskChecksWaitingForBatch" = "čeká se na dávku";
+"taskChecksWaitingInQueue" = "čeká ve frontě svého CI";
 "taskChecksWaitingToStart" = "čeká na spuštění";
 "taskFilesListen" = "Poslechnout";
 "taskFilesNone" = "Žádná karta tohoto úkolu zatím neobsahuje soubor, obrázek, záznam ani zvukový klip.";

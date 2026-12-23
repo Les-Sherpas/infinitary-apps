@@ -53,6 +53,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |
+| CI's queue (where a check run waits) | file de sa CI | As the app says it: « en attente dans la file de sa CI »; CI is feminine. |
 | claim (a recorded relationship) | affirmation | "Affirmation enregistrée". |
 | clipboard | presse-papiers | Where Copy value puts a secret's value. |
 | clone | cloner | "cloné", never "copié". |
@@ -223,6 +224,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | rule set (the host's own) | ensemble de règles | GitHub's French docs. |
 | run (of an automation) | exécution | "Prochaine exécution", "Dernière exécution"; the verb is "s’exécuter". |
 | runbooks | procédures | The Settings section "Procédures". |
+| runner (a CI's machine that runs checks) | exécuteur | GitHub's French docs say "exécuteur". |
 | Save secret / Don't save (an ask for a secret) | Enregistrer le secret / Ne pas enregistrer | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | réinitialisation enregistrée | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
@@ -272,6 +274,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | version (replaces SHA, hash) | version | Feminine: "la version {version}", "une version plus récente". |
 | vote (on a shared card's options) | vote, voter | "Le vote est clos". |
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
+| watch (on a crewmate's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |

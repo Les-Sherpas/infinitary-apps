@@ -5223,6 +5223,24 @@
       <string>tiempo agotado: %1$ld</string>
     </dict>
   </dict>
+  <key>taskChecksWaitingInQueueCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>esperando en la cola de su CI: %1$ld</string>
+      <key>many</key>
+      <string>esperando en la cola de su CI: %1$ld</string>
+      <key>other</key>
+      <string>esperando en la cola de su CI: %1$ld</string>
+    </dict>
+  </dict>
   <key>taskChecksWaitingToStartCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

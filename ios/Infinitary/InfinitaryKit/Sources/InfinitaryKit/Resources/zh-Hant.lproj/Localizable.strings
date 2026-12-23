@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "合成中";
 "batchesPanelCountFailed" = "失敗 %1$@";
 "batchesPanelCountPassed" = "通過 %1$@";
+"batchesPanelCountQueued" = "在 CI 佇列中等待 %1$@";
+"batchesPanelCountQueuedFor" = "已在 CI 佇列中等待 %1$@";
 "batchesPanelCountRunning" = "執行中 %1$@";
 "batchesPanelEmpty" = "這個專案沒有批次";
 "batchesPanelEndedTook" = "%1$@ · 耗時 %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "已逾時";
 "taskChecksUnreadable" = "無法讀取所有檢查：%1$@";
 "taskChecksWaitingForBatch" = "等待批次";
+"taskChecksWaitingInQueue" = "在 CI 佇列中等待";
 "taskChecksWaitingToStart" = "等待啟動";
 "taskFilesListen" = "收聽";
 "taskFilesNone" = "這個任務的卡片還沒有檔案、圖片、錄影或聲音片段。";

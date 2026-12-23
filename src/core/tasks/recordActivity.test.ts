@@ -833,6 +833,50 @@ describe("the record's own event lines in the window's language", () => {
       `Vérifications${NBSP}: aucune vérification.`,
     ]);
   });
+
+  // INF-16391: a check its CI has not started reads as waiting in its CI's
+  // queue on the checks line, in the window's language too.
+  it("words checks waiting in their CI's queue apart from running ones", () => {
+    const rows = condenseActivity(
+      [
+        event("pr_opened", "Pushed the branch fm/task-ab12 to origin", {
+          changeLabel: "fm/task-ab12",
+        }),
+        event("ci", "CI pending", {
+          ci: "pending",
+          checks: {
+            headSha: "c07d5e2",
+            absenceDeclared: false,
+            items: [
+              check("lint", "success"),
+              check("unit", "pending", { queued: true }),
+              check("journeys", "pending", { queued: true }),
+              check("android", "pending"),
+            ],
+          },
+        }),
+        event("ci", "CI pending", {
+          ci: "pending",
+          checks: {
+            headSha: "5a1e9b4",
+            absenceDeclared: false,
+            items: [check("unit", "pending", { queued: true })],
+          },
+        }),
+      ],
+      named,
+    );
+    expect(rows.map((row) => row.text)).toEqual([
+      "Pushed the branch fm/task-ab12.",
+      "Checks: 1 passed · 2 waiting in its CI's queue · 1 running on branch fm/task-ab12.",
+      "Checks: waiting in its CI's queue on branch fm/task-ab12.",
+    ]);
+    expect(rows.map((row) => inLanguage("de", () => wordedLine(row)))).toEqual([
+      "Branch fm/task-ab12 gepusht.",
+      "Überprüfungen bei Branch fm/task-ab12: 1 erfolgreich · 2 warten in der Warteschlange seiner CI · 1 laufend.",
+      "Überprüfungen bei Branch fm/task-ab12: wartet in der Warteschlange seiner CI.",
+    ]);
+  });
 });
 
 describe("another task's lines in the window's language (INF-15288)", () => {

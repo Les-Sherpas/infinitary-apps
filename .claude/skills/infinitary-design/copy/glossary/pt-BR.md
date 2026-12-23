@@ -49,6 +49,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | captain | capitão | The usual word a ship's crew uses; masculine default form, see Register; lowercase in the middle of a sentence, also as a form of address. |
 | card | cartão | |
 | Chat (card button) | Chat | The established word in Brazilian software; pages name it as the button shows. |
+| CI's queue (where a check run waits) | fila do seu CI | As the app says it: “aguardando na fila do seu CI”; CI is masculine. |
 | claim (a recorded relationship) | afirmação | "Afirmação registrada". |
 | clipboard | área de transferência | Where Copy value puts a secret's value. |
 | clone | clonar | "clonado", never "copiado". |
@@ -218,6 +219,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | rule set (the host's own) | conjunto de regras | GitHub's Portuguese docs. |
 | run (an automation's) | execução, executar | "Próxima execução", "Última execução"; an automation that is on is "em execução". |
 | Runbooks | Manuais | |
+| runner (a CI's machine that runs checks) | executor | GitHub's Portuguese docs say "executor". |
 | Runs on | Roda em | |
 | Save secret / Don't save (an ask for a secret) | Salvar segredo / Não salvar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | redefinição salva | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -266,6 +268,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | version (replaces SHA, hash) | versão | Feminine, and a bare {version} takes the article: "a {version}", "uma versão mais nova". |
 | vote (on a shared card's options) | voto, votar | Voting is "a votação". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
+| watch (on a crewmate's change while its checks run) | acompanhamento, acompanhar | "A mudança é acompanhada", "o acompanhamento termina". |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
 | window wash | véu da janela | The theme color laid over the blurred background. |

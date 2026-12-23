@@ -55,6 +55,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | certificate | 证书 | Only where the person chooses an organization's CA certificate. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
 | check (of a finding) | 核实 | Kept apart from 检查, which is a pull request's checks. |
+| CI's queue (where a check run waits) | CI 队列 | As the app says it: “在 CI 队列中等待”. |
 | clipboard | 剪贴板 | Where Copy value puts a secret's value. |
 | clone | 克隆 | Never 复制. |
 | code host (where a project's repositories live, such as GitHub) | 代码托管平台 | Matches 项目的托管平台. |
@@ -226,6 +227,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | rigor levels: Quick, Default, Careful | 快速、默认、谨慎 | A record cell reads 快速把关, and a settings line reads 把关：谨慎. |
 | rule set (the host's own) | 规则集 | GitHub's Chinese docs. |
 | Runbooks | 操作手册 | |
+| runner (a CI's machine that runs checks) | 运行器 | GitHub's Simplified Chinese docs. |
 | Runs on | 运行于 | |
 | Save secret / Don't save (an ask for a secret) | 保存机密 / 不保存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已保存的重置 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -278,6 +280,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | version | 版本 | Used instead of SHA, hash or head. |
 | vote (on a shared card's options) | 投票、票 | A count takes 票: “{count} 票”. |
 | waiting on others (sub-line under Working) | 等待他人 | |
+| watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |

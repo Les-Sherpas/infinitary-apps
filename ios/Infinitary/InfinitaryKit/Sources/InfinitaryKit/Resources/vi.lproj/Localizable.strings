@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "đang kết hợp";
 "batchesPanelCountFailed" = "%1$@ thất bại";
 "batchesPanelCountPassed" = "%1$@ đạt";
+"batchesPanelCountQueued" = "%1$@ đang chờ trong hàng đợi CI";
+"batchesPanelCountQueuedFor" = "đang chờ trong hàng đợi CI %1$@";
 "batchesPanelCountRunning" = "%1$@ đang chạy";
 "batchesPanelEmpty" = "Chưa có lô nào trong dự án này";
 "batchesPanelEndedTook" = "%1$@ · mất %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "hết thời gian chờ";
 "taskChecksUnreadable" = "không thể đọc hết các kiểm tra: %1$@";
 "taskChecksWaitingForBatch" = "đang chờ lô gộp";
+"taskChecksWaitingInQueue" = "đang chờ trong hàng đợi CI";
 "taskChecksWaitingToStart" = "đang chờ khởi chạy";
 "taskFilesListen" = "Nghe";
 "taskFilesNone" = "Chưa có thẻ nào của tác vụ này chứa tệp, ảnh, bản ghi hay đoạn âm thanh.";

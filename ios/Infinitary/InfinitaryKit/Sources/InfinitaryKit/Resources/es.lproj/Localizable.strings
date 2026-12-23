@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "combinando";
 "batchesPanelCountFailed" = "%1$@ fallidas";
 "batchesPanelCountPassed" = "%1$@ superadas";
+"batchesPanelCountQueued" = "%1$@ esperando en la cola de su CI";
+"batchesPanelCountQueuedFor" = "esperando en la cola de su CI desde hace %1$@";
 "batchesPanelCountRunning" = "%1$@ en curso";
 "batchesPanelEmpty" = "No hay lotes en este proyecto";
 "batchesPanelEndedTook" = "%1$@ · duró %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "tiempo agotado";
 "taskChecksUnreadable" = "no se pueden leer todas las comprobaciones: %1$@";
 "taskChecksWaitingForBatch" = "esperando su lote";
+"taskChecksWaitingInQueue" = "esperando en la cola de su CI";
 "taskChecksWaitingToStart" = "esperando inicio";
 "taskFilesListen" = "Escuchar";
 "taskFilesNone" = "Ninguna tarjeta de esta tarea tiene todavía un archivo, una imagen, una grabación o un clip de sonido.";

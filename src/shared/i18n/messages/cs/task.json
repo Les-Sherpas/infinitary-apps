@@ -126,6 +126,14 @@
   },
   "taskChecksUnreadable": "nelze přečíst všechny kontroly: {problem}",
   "taskChecksWaitingForBatch": "čeká se na dávku",
+  "taskChecksWaitingInQueue": "čeká ve frontě svého CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "{count} čeká ve frontě svého CI",
+    "few": "{count} čekají ve frontě svého CI",
+    "many": "{count} čeká ve frontě svého CI",
+    "other": "{count} čeká ve frontě svého CI"
+  },
   "taskChecksWaitingToStart": "čeká na spuštění",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

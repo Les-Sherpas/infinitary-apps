@@ -1108,9 +1108,7 @@ export async function startGitHubStub(
             ...branchOf(number),
             pull_requests: target ? [{ number: target.number }] : [],
             head_sha: url.searchParams.get("head_sha"),
-            status: checkRuns.every((check) => check.run !== number || check.status === "completed")
-              ? "completed"
-              : "in_progress",
+            status: runStatus(checkRuns.filter((check) => check.run === number)),
           }));
           send(200, { total_count: runs.length, workflow_runs: runs });
           return;
@@ -1615,6 +1613,18 @@ export async function startGitHubStub(
     },
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
+}
+
+/**
+ * A workflow run's status from its check runs, as GitHub reads one: finished
+ * once every check run is, in progress once a machine runs one, and otherwise
+ * what its check runs say - `pending` for a run a concurrency group holds,
+ * `queued` for one waiting for a machine.
+ */
+function runStatus(checks: readonly StubCheckRun[]): string {
+  if (checks.every((check) => check.status === "completed")) return "completed";
+  if (checks.some((check) => check.status === "in_progress")) return "in_progress";
+  return checks.find((check) => check.status !== "completed")?.status ?? "in_progress";
 }
 
 /**

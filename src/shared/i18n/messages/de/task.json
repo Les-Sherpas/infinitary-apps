@@ -100,6 +100,12 @@
   },
   "taskChecksUnreadable": "nicht alle Überprüfungen lesbar: {problem}",
   "taskChecksWaitingForBatch": "wartet auf sein Bündel",
+  "taskChecksWaitingInQueue": "wartet in der Warteschlange seiner CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "{count} wartet in der Warteschlange seiner CI",
+    "other": "{count} warten in der Warteschlange seiner CI"
+  },
   "taskChecksWaitingToStart": "wartet auf Start",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

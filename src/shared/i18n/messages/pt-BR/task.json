@@ -113,6 +113,13 @@
   },
   "taskChecksUnreadable": "não é possível ler todas as verificações: {problem}",
   "taskChecksWaitingForBatch": "aguardando seu lote",
+  "taskChecksWaitingInQueue": "aguardando na fila do seu CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "aguardando na fila do seu CI: {count}",
+    "many": "aguardando na fila do seu CI: {count}",
+    "other": "aguardando na fila do seu CI: {count}"
+  },
   "taskChecksWaitingToStart": "aguardando início",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

@@ -538,6 +538,49 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(emptyDecoded.checks).toBe("0 checks");
   });
 
+  // The approved plan for a CI that takes few runs at once: check_change facts carry a check
+  // waiting in its CI's queue and since when, as the checks line says "for 40m".
+  it("keeps a check waiting in its CI's queue and since when in check_change", () => {
+    const raw = [
+      "the pushed branch inf/fix-foo head 6c88a6c0",
+      `facts: ${JSON.stringify({
+        change: { id: "3e63919a", base: "main" },
+        headSha: "6c88a6c0",
+        currentHead: "6c88a6c0",
+        moved: false,
+        complete: true,
+        problem: null,
+        repairChecksNotInReading: [],
+        checks: [
+          {
+            name: "test",
+            state: "pending",
+            status: "pending",
+            queued: true,
+            queuedAt: 1798503560000,
+            run: 51206868333,
+            event: "push",
+          },
+          {
+            name: "lint",
+            state: "success",
+            status: "completed",
+            startedAt: 1798503568000,
+            finishedAt: 1798503571000,
+            run: 51206868333,
+            event: "push",
+          },
+        ],
+        main: null,
+      })}`,
+    ].join("\n");
+    const { decoded } = renderAndDecode("infinitary-change-axi", "check", "check_change", {}, raw);
+    expect(decoded.checks).toEqual([
+      { name: "test", state: "pending", run: 51206868333, queued: true, queuedAt: 1798503560000 },
+      { name: "lint", state: "success", run: 51206868333 },
+    ]);
+  });
+
   it("preserves gatewayAnswer.render() note and retryAfterSeconds on github_read and github_write, and never invents a watch verdict", () => {
     // 404 with gateway note + retryAfterSeconds.
     const raw404 = renderGatewayAnswer(

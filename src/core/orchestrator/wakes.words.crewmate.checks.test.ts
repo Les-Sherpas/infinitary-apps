@@ -408,7 +408,40 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         facts: { kind: "run-watch", outcome: "timed-out", runId: 19_022_431_877, name: "journeys" },
       },
       words:
-        "journeys (run 19022431877) is still going after 3 hours. The app stopped watching it; take a short read with read_workflow and report a blocker if it never ends.",
+        "journeys (run 19022431877) is still going after 3h. The app stopped watching it; take a short read with read_workflow and report a blocker if it never ends.",
+    },
+    // The approved plan for reading a run waiting in its CI's queue: the timed-out wake names the
+    // wait apart from the run.
+    {
+      name: "timed out after waiting in its CI's queue",
+      wake: {
+        facts: {
+          kind: "run-watch",
+          outcome: "timed-out",
+          runId: 19_022_431_877,
+          name: "journeys",
+          watchedMs: 13_200_000,
+          queuedMs: 6_000_000,
+        },
+      },
+      words:
+        "journeys (run 19022431877) is still going after 3h 40m (waited 1h 40m in its CI's queue, ran 2h). The app stopped watching it; take a short read with read_workflow and report a blocker if it never ends.",
+    },
+    {
+      name: "timed out before it started",
+      wake: {
+        facts: {
+          kind: "run-watch",
+          outcome: "timed-out",
+          runId: 19_022_431_877,
+          name: "journeys",
+          watchedMs: 7_200_000,
+          queuedMs: 7_200_000,
+          notStarted: true,
+        },
+      },
+      words:
+        "journeys (run 19022431877) has not started after 2h: waited 2h in its CI's queue. The app stopped watching it; read the project's other runs and its runners with read_workflow, and report a blocker if no machine takes it.",
     },
     {
       name: "gone",

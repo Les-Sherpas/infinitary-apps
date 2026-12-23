@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "combining";
 "batchesPanelCountFailed" = "%1$@ failed";
 "batchesPanelCountPassed" = "%1$@ passed";
+"batchesPanelCountQueued" = "%1$@ waiting in its CI's queue";
+"batchesPanelCountQueuedFor" = "waiting in its CI's queue for %1$@";
 "batchesPanelCountRunning" = "%1$@ running";
 "batchesPanelEmpty" = "No batches in this project";
 "batchesPanelEndedTook" = "%1$@ · took %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "timed out";
 "taskChecksUnreadable" = "cannot read all checks: %1$@";
 "taskChecksWaitingForBatch" = "waiting for its batch";
+"taskChecksWaitingInQueue" = "waiting in its CI's queue";
 "taskChecksWaitingToStart" = "waiting to be started";
 "taskFilesListen" = "Listen";
 "taskFilesNone" = "No card of this task holds a file, picture, recording or sound clip yet.";

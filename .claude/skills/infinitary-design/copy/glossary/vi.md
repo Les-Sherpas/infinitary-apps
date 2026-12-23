@@ -57,6 +57,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | card | thẻ | |
 | Chat (card button) | Trò chuyện | A verb, as buttons are ("nhấn **Trò chuyện**"); pages name it as the button shows. |
 | checksum | mã kiểm tra | "mã kiểm tra SHA-256". |
+| CI's queue (where a check run waits) | hàng đợi CI | As the app says it: “đang chờ trong hàng đợi CI”. |
 | claim (a recorded relationship) | nhận định | "Đã ghi nhận nhận định". |
 | clipboard | bộ nhớ tạm | Where Copy value puts a secret's value. |
 | clone | sao chép kho (clone) | "đã clone", never "sao chép tệp". |
@@ -239,6 +240,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | rule set (the host's own) | bộ quy tắc | |
 | run (of an automation) | lần chạy | "Lần chạy tiếp theo", "Lần chạy gần nhất"; verb "chạy". |
 | runbooks | quy trình | The Settings section "Quy trình". |
+| runner (a CI's machine that runs checks) | runner | Stays in English, as "workflow" does. |
 | Runs on | Chạy trên | |
 | Save secret / Don't save (an ask for a secret) | Lưu bí mật / Không lưu | The ask card's buttons. |
 | saved reset (a provider's, refills the allowance) | lượt đặt lại đã lưu | ChatGPT's saved resets for Codex. |
@@ -296,6 +298,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | user (another user account on this computer) | người dùng | "as {user}" is "dưới tên người dùng {user}". |
 | vote (on a shared card's options) | phiếu, bình chọn | A vote is "phiếu"; voting is "bình chọn". |
 | waiting on others (sub-line under Working) | đang chờ người khác | |
+| watch (on a crewmate's change while its checks run) | theo dõi | "Việc theo dõi kết thúc". |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
 | where the project lives | nơi lưu trữ dự án | |
 | widget (Home Screen) | tiện ích | iOS's own word; Home Screen is "Màn hình chính". |

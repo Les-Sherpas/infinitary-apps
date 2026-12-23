@@ -267,19 +267,41 @@ export function holdSentence(open: Open, hold: HoldState): string {
 
 /**
  * A checks reading's counts as the bar's caption says them, in order, each
- * with its kind: passed, then failed only when one failed, then running.
+ * with its kind: passed, then failed only when one failed, then running,
+ * then those its CI has not started. When every check left waits in its
+ * CI's queue, the last says for how long: `waiting in its CI's queue for 40m`.
  */
-export function checksCounts(checks: {
-  passed: number;
-  failed: number;
-  running: number;
-}): { kind: "passed" | "failed" | "running"; text: string }[] {
+export function checksCounts(
+  checks: {
+    passed: number;
+    failed: number;
+    running: number;
+    queued?: number;
+    queuedSince?: number;
+  },
+  now: number,
+): { kind: "passed" | "failed" | "running" | "queued"; text: string }[] {
+  const queued = Math.min(checks.queued ?? 0, checks.running);
+  const started = checks.running - queued;
   return [
     { kind: "passed" as const, text: m.batchesPanelCountPassed({ count: String(checks.passed) }) },
     ...(checks.failed > 0
       ? [{ kind: "failed" as const, text: m.batchesPanelCountFailed({ count: String(checks.failed) }) }]
       : []),
-    { kind: "running" as const, text: m.batchesPanelCountRunning({ count: String(checks.running) }) },
+    ...(started > 0 || queued === 0
+      ? [{ kind: "running" as const, text: m.batchesPanelCountRunning({ count: String(started) }) }]
+      : []),
+    ...(queued > 0
+      ? [
+          {
+            kind: "queued" as const,
+            text:
+              started === 0 && checks.queuedSince !== undefined
+                ? m.batchesPanelCountQueuedFor({ duration: took(now - checks.queuedSince) })
+                : m.batchesPanelCountQueued({ count: String(queued) }),
+          },
+        ]
+      : []),
   ];
 }
 

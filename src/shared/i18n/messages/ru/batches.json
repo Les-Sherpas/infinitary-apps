@@ -50,6 +50,8 @@
   "batchesPanelCombining": "объединение",
   "batchesPanelCountFailed": "не прошло: {count}",
   "batchesPanelCountPassed": "прошло: {count}",
+  "batchesPanelCountQueued": "{count} ждут в очереди своей CI",
+  "batchesPanelCountQueuedFor": "ждёт в очереди своей CI уже {duration}",
   "batchesPanelCountRunning": "идёт: {count}",
   "batchesPanelEmpty": "В этом проекте нет пакетов",
   "batchesPanelEndedTook": "{time} · длился {took}",

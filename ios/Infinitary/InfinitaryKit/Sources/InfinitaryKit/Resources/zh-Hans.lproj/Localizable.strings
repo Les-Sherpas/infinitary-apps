@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "合成中";
 "batchesPanelCountFailed" = "失败 %1$@";
 "batchesPanelCountPassed" = "通过 %1$@";
+"batchesPanelCountQueued" = "在 CI 队列中等待 %1$@";
+"batchesPanelCountQueuedFor" = "已在 CI 队列中等待 %1$@";
 "batchesPanelCountRunning" = "运行中 %1$@";
 "batchesPanelEmpty" = "这个项目没有批量拉取请求";
 "batchesPanelEndedTook" = "%1$@ · 用时 %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "已超时";
 "taskChecksUnreadable" = "无法读取全部检查：%1$@";
 "taskChecksWaitingForBatch" = "等待这批改动";
+"taskChecksWaitingInQueue" = "在 CI 队列中等待";
 "taskChecksWaitingToStart" = "等待启动";
 "taskFilesListen" = "收听";
 "taskFilesNone" = "这个任务的卡片还没有文件、图片、录屏或声音片段。";

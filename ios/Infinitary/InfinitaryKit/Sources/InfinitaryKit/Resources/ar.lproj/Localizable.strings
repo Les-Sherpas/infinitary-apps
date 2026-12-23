@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "قيد الجمع";
 "batchesPanelCountFailed" = "فشل %1$@";
 "batchesPanelCountPassed" = "نجح %1$@";
+"batchesPanelCountQueued" = "%1$@ بانتظار دورها في طابور CI";
+"batchesPanelCountQueuedFor" = "بانتظار دوره في طابور CI منذ %1$@";
 "batchesPanelCountRunning" = "قيد التشغيل %1$@";
 "batchesPanelEmpty" = "لا توجد دفعات في هذا المشروع";
 "batchesPanelEndedTook" = "%1$@ · استغرقت %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "انتهت مهلته";
 "taskChecksUnreadable" = "تعذّرت قراءة كل الفحوصات: %1$@";
 "taskChecksWaitingForBatch" = "بانتظار دفعتها";
+"taskChecksWaitingInQueue" = "بانتظار دوره في طابور CI";
 "taskChecksWaitingToStart" = "بانتظار بدء التشغيل";
 "taskFilesListen" = "استمع";
 "taskFilesNone" = "لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.";
