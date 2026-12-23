@@ -284,7 +284,7 @@ export class Scheduler {
   private readonly failedLooks = new Map<string, FailedLooks>();
   private readonly holds = new LookHolds(() => this.now());
   /** Every watch's host limits, by sign-in (`WatchGate`). */
-  private readonly gate = new WatchGate();
+  private readonly watchGate = new WatchGate();
 
   constructor(private readonly options: SchedulerOptions) {
     const now = options.now;
@@ -546,14 +546,14 @@ export class Scheduler {
     if (!now && last !== undefined && this.ticks - last < found.every) return;
     const watch = found.watch;
     const gated =
-      watch && watchHeld(record, watch, this.gate, this.lastFiredAt(record.id), this.now());
+      watch && watchHeld(record, watch, this.watchGate, this.lastFiredAt(record.id), this.now());
     if (gated === "quiet") return;
     this.looked.set(record.id, this.ticks);
     if (gated) {
       this.lookFailed(record, found, new Error(gated.failed));
       return;
     }
-    if (watch) this.gate.started(watch.signIn, record.id, this.now());
+    if (watch) this.watchGate.started(watch.signIn, record.id, this.now());
     const cancel = new AbortController();
     const done = this.look(record, found, cancel.signal, reading, held)
       .catch((error: unknown) =>
@@ -562,7 +562,7 @@ export class Scheduler {
         ),
       )
       .finally(() => {
-        if (watch) this.gate.ended(watch.signIn);
+        if (watch) this.watchGate.ended(watch.signIn);
         this.looking.delete(record.id);
         if (!this.again.delete(record.id)) return;
         const current = this.options.store.get(record.id);
@@ -747,7 +747,7 @@ export class Scheduler {
       return;
     }
     this.holds.answered(found, started);
-    if (found.watch) this.gate.answered(found.watch.signIn, answer.reading, this.now());
+    if (found.watch) this.watchGate.answered(found.watch.signIn, answer.reading, this.now());
     let current = unchanged();
     if (!current) return;
     this.failedLooks.delete(record.id);
@@ -1342,7 +1342,7 @@ export class Scheduler {
 
   private remove(record: ScheduleRecord, options: SaysChange): boolean {
     const id = record.id;
-    this.gate.forget(id);
+    this.watchGate.forget(id);
     const inbox = this.options.inbox;
     if (inbox) {
       inbox.withdraw(
