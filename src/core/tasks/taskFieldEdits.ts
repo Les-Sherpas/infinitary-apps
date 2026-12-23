@@ -717,6 +717,10 @@ export function updateTaskFields(
       text: update.verdict ? update.verdict : `updated: ${changes.join(", ")}`,
       data: {
         changes: patch,
+        // `changes` is the whole patch, which can carry the start policy the
+        // task already had; this marks an edit that moved it
+        // (`TaskEventStore.startMoves`).
+        ...("startPolicy" in update ? { startPolicyChanged: true } : {}),
         ...(("goal" in update || "prompt" in update || "intent" in update) &&
         writer.store.specifications.exists()
           ? {

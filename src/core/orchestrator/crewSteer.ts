@@ -46,6 +46,7 @@ import {
 } from "./handedPictures";
 import { isCaptainGuidance } from "./mergeAuthorization";
 import { crewmateFiles, filesRefusal, pictureHost, pictureSetRefusal } from "./messageHandover";
+import type { CardAuthorLane } from "./namedTaskWakes";
 import { HANDOVER_UPDATE_REFUSED, handOverFiles, handOverMore } from "./pictureHandover";
 import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
@@ -223,6 +224,32 @@ export class CrewSteer {
       cardId: null,
     }).catch(() => {
       console.warn("[crew] A quiet heavy run's steer not delivered.");
+    });
+  }
+
+  /**
+   * A task an open decision card names changed after the card's latest
+   * revision (`NamedTaskWakes`): the card's crewmate hears once through its
+   * task's lane, the first mate once as a wake on its next turn. A lane
+   * that cannot take it now keeps it as its existing resume rules say.
+   */
+  cardAuthorWake(to: CardAuthorLane, wake: TypedWake & { once: string }, ref: string): void {
+    if (to.lane === "firstmate") {
+      this.core.hooks().notifyOp(wake, "agent", ref);
+      return;
+    }
+    if (this.core.options.inbox.woken(to.taskId, wake.once)) return;
+    // A started task in the backlog, or a closed one, keeps its idle clock as it stands.
+    const record = this.core.options.tasks.get(to.taskId);
+    if (record?.status === "active" && record.backlogSince == null)
+      this.core.options.tasks.turns.endIdle(to.taskId);
+    void this.steerInternal(to.taskId, wake, {
+      actor: "supervisor",
+      via: "supervision",
+      decision: null,
+      cardId: null,
+    }).catch(() => {
+      console.warn("[crew] A named task's change was not delivered to its card's author.");
     });
   }
 

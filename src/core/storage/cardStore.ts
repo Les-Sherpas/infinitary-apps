@@ -1307,6 +1307,10 @@ export class CardStore {
     return this.evidence.lastAvailableOffer(cardId, lifecycleId);
   }
 
+  lastEmittedOfferAt(cardId: string, lifecycleId: string): number | undefined {
+    return this.evidence.lastEmittedOfferAt(cardId, lifecycleId);
+  }
+
   lastSeenOffer(cardId: string, lifecycleId: string, except?: string): string | undefined {
     return this.evidence.lastSeenOffer(cardId, lifecycleId, except);
   }
