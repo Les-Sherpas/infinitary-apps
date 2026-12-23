@@ -29,6 +29,7 @@ import { defaultTaskBranch } from "../workspace/taskBranches";
 import { checkedOutHead } from "./checkedOutHead";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { type MovePath, waitsFor } from "./moveCrossing";
 import { readsBuilder } from "./reviewCopy";
 import { describeStatus } from "./settleService";
 
@@ -440,18 +441,36 @@ export class ComputerMoveEligibility {
     return record ? this.lastingBlockers(record) : [];
   }
 
-  /** The safe pause's blockers that outlast the crewmate's turn: its merge, its page and its review. */
-  private lastingBlockers(record: TaskRecord): string[] {
+  /**
+   * The safe pause's blockers that outlast the crewmate's turn: its merge,
+   * its page and its review. Off a computer out of reach, the page and the
+   * review stay behind with it, as the crossing map says of the page.
+   */
+  private lastingBlockers(record: TaskRecord, path: MovePath = this.pathOf(record)): string[] {
     const blockers: string[] = [];
     if (record.pendingSettle) blockers.push(MERGE_SETTLES);
     // A live page, or one in the captain's hands, never moves or closes under the captain.
+    const page = waitsFor("browserPage", path);
     if (
-      this.options.browsers?.fact(record.id)?.state === "open" ||
-      this.options.browsers?.withCaptain(record.id) === true
+      page &&
+      (this.options.browsers?.fact(record.id)?.state === "open" ||
+        this.options.browsers?.withCaptain(record.id) === true)
     )
-      blockers.push("its browser is closed");
-    if (reviewOpen(this.options.tasks, record.id)) blockers.push(...this.reviewWaits(record.id));
+      blockers.push(page);
+    if (path !== "away" && reviewOpen(this.options.tasks, record.id))
+      blockers.push(...this.reviewWaits(record.id));
     return blockers;
+  }
+
+  /**
+   * How the task leaves the computer it runs on, for the crossing map: off
+   * one out of reach only while a move asked that way still finds it so.
+   */
+  pathOf(record: TaskRecord): MovePath {
+    const move = record.shape?.computer_move;
+    const from = move?.from ?? this.computerOf(record);
+    if (move?.away && this.isAway(from, record.id)) return "away";
+    return from === RUNS_ON_THIS_MAC ? "home" : "computer";
   }
 
   /**
@@ -484,38 +503,37 @@ export class ComputerMoveEligibility {
     const record = this.options.tasks.get(taskId);
     if (!record) return [];
     const move = record.shape?.computer_move;
-    // Off a computer out of reach, nothing there can be waited for: its
-    // turn, its commands, its page and its review stay behind with it.
-    if (move?.away && this.isAway(move.from, taskId)) {
-      const blockers = record.pendingSettle ? [MERGE_SETTLES] : [];
-      if (
-        move.to !== RUNS_ON_THIS_MAC &&
-        (this.host.beingUpdated(move.to) || this.options.machines?.ready(move.to, taskId) !== true)
-      )
-        blockers.push(`${this.computerName(move.to)} is in reach`);
-      return blockers;
-    }
+    // What the move waits for of the task's own stores is the crossing map's;
+    // off a computer out of reach nothing there can be waited for, so its
+    // turn, its commands and its page stay behind with it.
+    const path = this.pathOf(record);
+    const away = path === "away";
     const runtime = this.host.runtime(taskId);
     const blockers: string[] = [];
     // Its heavy runs there leave that computer's line only once it answered (`SourceConfirmations`).
-    if (move?.unconfirmed)
+    if (!away && move?.unconfirmed)
       blockers.push(
         englishOf(said("crewmateMoveSourceConfirms", { computer: this.computerName(move.from) })),
       );
-    if (runtime && (runtime.turn.busy || runtime.session?.isStreaming() === true))
-      blockers.push("its crewmate's current turn ends");
+    const turn = waitsFor("crewTurn", path);
+    if (turn && runtime && (runtime.turn.busy || runtime.session?.isStreaming() === true))
+      blockers.push(turn);
     // A switch to another model goes first at a turn's end, in place; the
     // move to another computer waits for the pause after it.
-    if (record.shape?.model_switch || this.host.switchingModel(taskId))
-      blockers.push("its switch to another model ends");
+    const modelSwitch = waitsFor("modelSwitch", path);
+    if (modelSwitch && (record.shape?.model_switch || this.host.switchingModel(taskId)))
+      blockers.push(modelSwitch);
+    const commands = waitsFor("runningCommands", path);
     if (
-      this.options.hasRunningJobs?.(taskId) === true ||
-      this.host.clientJobStart(taskId) !== undefined ||
-      this.host.clientTaskCount(taskId) > 0
+      commands &&
+      (this.options.hasRunningJobs?.(taskId) === true ||
+        this.host.clientJobStart(taskId) !== undefined ||
+        this.host.clientTaskCount(taskId) > 0)
     )
-      blockers.push("the commands it started finish");
-    blockers.push(...this.lastingBlockers(record));
-    for (const id of move ? [move.from, move.to] : []) {
+      blockers.push(commands);
+    blockers.push(...this.lastingBlockers(record, path));
+    // Off a computer out of reach only the destination is waited for.
+    for (const id of move ? (away ? [move.to] : [move.from, move.to]) : []) {
       if (id === RUNS_ON_THIS_MAC) continue;
       if (this.host.beingUpdated(id) || this.options.machines?.ready(id, taskId) !== true)
         blockers.push(`${this.computerName(id)} is in reach`);

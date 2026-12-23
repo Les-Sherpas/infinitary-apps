@@ -278,6 +278,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/placedJobs.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedWorkingCopies.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s (Linux check fastest slowest case 4.9 s) |
 | `src/core/placed/placedWorkingCopies.moves.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s, as `placedWorkingCopies.test.ts` |
+| `src/core/placed/placedMoveCrossing.test.ts` | real git on both sides of one move of a placed task's working copy, at the run's own priority | 20 s (Mac slowest case 4.0 s: a move that waits for the crewmate's turn) |
 | `src/core/placed/placedRebuild.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s, as `placedWorkingCopies.test.ts` |
 | `src/core/placed/placedStuckStop.test.ts` | real git on both sides of a placed task's working copy and a computer's stop held halfway, at the run's own priority | 10 s (Mac slowest case 2.8 s) |
 | `src/core/placed/placedLostStarts.test.ts` | real git on both sides of a placed task's working copy and a connection that goes and comes back, at the run's own priority | 10 s |

@@ -685,6 +685,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/taskMoves.ts": 22,
   "src/core/orchestrator/switchLines.ts": 3,
   "src/core/orchestrator/computerMoveEligibility.ts": 19,
+  "src/core/orchestrator/moveCrossing.ts": 4,
   // Split out of taskMoves.ts with the words it held.
   "src/core/orchestrator/computerMoves.ts": 32,
   "src/core/orchestrator/taskPlacement.ts": 26,
