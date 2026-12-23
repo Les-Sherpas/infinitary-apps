@@ -85,7 +85,7 @@ describe("the home's answer to a computer that runs its work", () => {
     seedTask(tasks, {
       id: "t1",
       title: "Check the billing page",
-      status: "active",
+      status: "running",
       deviceId: "work",
     });
     const requests = new PlacedRequests(
