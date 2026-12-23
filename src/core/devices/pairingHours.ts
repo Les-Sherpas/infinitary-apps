@@ -1,10 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { WorkHours } from "@shared/workHours";
 import { seatTool } from "../axi/appToolWords";
 import { isTimeZone } from "../orchestrator/calendar";
 import { OWN_COMPUTER } from "./pairingNames";
-import { WORK_HOURS_FILE, type WorkHoursFile, workHoursFileSchema } from "./pairingRecords";
+import {
+  readSaved,
+  WORK_HOURS_FILE,
+  type WorkHoursFile,
+  workHoursFileSchema,
+} from "./pairingRecords";
 
 /**
  * The hours each computer takes work the app places on its own
@@ -14,12 +17,6 @@ import { WORK_HOURS_FILE, type WorkHoursFile, workHoursFileSchema } from "./pair
  */
 
 const EMPTY: WorkHoursFile = { version: 1, devices: {} };
-
-/** Reads a work hours file; null when it is missing, so the caller tells that from unreadable. */
-export function readWorkHours(path: string): WorkHoursFile | null {
-  if (!existsSync(path)) return null;
-  return workHoursFileSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-}
 
 /**
  * The file a new home reads once the first mate moved (docs/devices.md,
@@ -53,7 +50,7 @@ export class PairingHours {
     onProblem: (text: string) => void,
   ) {
     try {
-      this.file = readWorkHours(join(dir, WORK_HOURS_FILE)) ?? EMPTY;
+      this.file = readSaved(dir, WORK_HOURS_FILE, workHoursFileSchema) ?? EMPTY;
     } catch {
       this.unreadable = true;
       onProblem(
