@@ -153,7 +153,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // The captain's answer unasked_form, free-always (INF-16652): motion may start
   // on arrival and loop, unasked, where FI3-796 held it to one pass on a press.
   composing(
-    "A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion may start on arrival, a press or a drag, and may play once or loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut.",
+    "A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion may start on arrival, a press or a drag, and may play once or loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut and a loop or arrival motion rests on its resting markup.",
   ),
   "An answer explaining how something works, comparing options, or showing state, shape or layout is drawn: that sentence, then the figures carrying it.",
   // How a figure is drawn is the first mate's figures guide, read before a card
@@ -238,7 +238,7 @@ export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, 
  */
 export const FIRSTMATE_COMPOSITION_GUIDE = [
   renderInstructions(CARD_AUTHORING_PARTS, "composition"),
-  "For you, a picture, demo, sound, font or data file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card's files saves one for the captain. A script reads live app data only through the reads and sql views emit_card declares, passed again on each revision.",
+  "For you, a picture, demo, sound, font or data file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card's files saves one for the captain. Show a demo as <figure data-inf-demo=\"path.mp4\"><img src=\"poster.png\" alt=\"what it proves\"><figcaption>action and result</figcaption></figure>, a frame from it as poster, and a sound clip as <figure data-inf-sound=\"path.m4a\"><figcaption>what it says</figcaption></figure>. A script reads live app data only through the reads and sql views emit_card declares, passed again on each revision; write each value it fills as static markup too, so a view that mounts the card without reads still shows it.",
 ].join("\n");
 
 /**

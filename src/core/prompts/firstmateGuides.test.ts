@@ -179,5 +179,9 @@ describe("every guide the first mate is told of, its read answers whole", () => 
       "named by its absolute path in the evidence folder of a task the card names in task_id or related",
     );
     expect(text).toContain("only through the reads and sql views emit_card declares");
+    // The demo and sound markup reaches a crewmate only in its evidence paragraph, which the first mate never reads.
+    expect(text).toContain('<figure data-inf-demo="path.mp4"><img src="poster.png"');
+    expect(text).toContain('<figure data-inf-sound="path.m4a">');
+    expect(text).toContain("write each value it fills as static markup too");
   });
 });

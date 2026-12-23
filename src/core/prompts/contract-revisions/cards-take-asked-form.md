@@ -12,6 +12,7 @@ A project's own screens stay a plan, since the first mate reads no project sourc
 The GUIDES line names one more guide: "composition - before a card with its own script, style, canvas, picture, demo or live read".
 The guide (`FIRSTMATE_COMPOSITION_GUIDE`, the `composition` reader of `CARD_AUTHORING_PARTS`) holds the passages FI3-566 kept out of every first mate request, word for word as a crewmate reads them: the script line, moving figures, demos, pictures, the playable preview and a project's look and fonts.
 It adds where a first mate card's files and reads come from: a task's evidence folder the card names, and the reads and sql views `emit_card` declares (part `first-mate-card-reach`).
+It also gives the demo and sound clip markup, which a crewmate reads only in its evidence paragraph, and the rule to write each live value as static markup too.
 FI3-566's savings stay: none of those passages reaches the first mate's every-request prompt.
 
 ## What every author is now told
@@ -19,6 +20,7 @@ FI3-566's savings stay: none of those passages reaches the first mate's every-re
 - One new sentence beside the runbook override: "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold."
 - The script line reads "Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src), which may add behavior, including inf.action(id, value) for a declared action, and loads nothing.", where it allowed only an inline script.
 - The moving-figure passage opens "A figure moves only when motion shows what one still drawing cannot hold", where it said "plays only when a press shows", and "Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop;" now reads "Motion may start on arrival, a press or a drag, and may play once or loop;".
+  Its reduced-motion clause adds that a loop or arrival motion rests on its resting markup when the duration tokens read zero, so unasked motion holds still for a person who turned motion off, as the app's own loops do.
 - "Crewmate answers, plans, decisions and notes may include demos." reads "Answers, plans, decisions and notes may include demos.", since the first mate reads it too.
 - The project-look passage an answer task reads no longer grants a preview its own `<style>`, which the script line now grants every body: "It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws." became ", and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script." `inf.stage` stays the way a decision's settings are kept.
 
@@ -31,8 +33,8 @@ FI3-566's savings stay: none of those passages reaches the first mate's every-re
 
 ## Cost
 
-By the app's count (`estimateTokens`, four characters a token), the first mate's fixed context grows by about 75 tokens, and a crewmate's prompt by about 60.
-The composition guide is about 800 tokens, read only before such a card.
+By the app's count (`estimateTokens`, four characters a token), the first mate's fixed context grows by about 75 tokens, and a crewmate's prompt by about 65.
+The composition guide is about 900 tokens, read only before such a card.
 
 ## Served sentences removed or altered
 

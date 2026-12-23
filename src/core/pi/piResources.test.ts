@@ -373,8 +373,8 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
     ];
     const everyCrewmate = [
       "Declare asking true on a question card",
-      // INF-2715: the Firstmate's own cards are static, so a card script is the crew's alone.
-      "An inline <script> (no src) may add behavior",
+      // INF-16652's approved plan: the first mate reads the script line in its composition guide, not its core.
+      "Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src)",
     ];
     reaches(plannerOnly, ["planner"]);
     missing(plannerOnly, ["firstmate", "builder"]);
@@ -619,7 +619,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(CARD_AUTHORING).not.toContain("quotaMeter");
     expect(CARD_AUTHORING).toContain("Draw whatever figure the explanation calls for.");
     expect(CARD_AUTHORING).toContain(
-      "Crewmate answers, plans, decisions and notes may include demos",
+      "Answers, plans, decisions and notes may include demos",
     );
     expect(CARD_AUTHORING).toContain("Draw figures as inline <svg>");
     expect(CARD_AUTHORING).toContain("A full-width drawing is 750 units wide");
@@ -632,21 +632,21 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(CARD_AUTHORING).toContain("Each part of an explanation gets its own figure");
     expect(CARD_AUTHORING).not.toContain("an image the body carries as a data: URI renders");
     expect(CARD_AUTHORING).not.toContain("literal colors, <image>, filters");
-    // FI3-869: served guidance asks what a press adds, not the subject alone.
+    // FI3-869, reworded by INF-16652's approved plan: served guidance asks what motion adds, not the subject alone.
     for (const [name, prompt] of [
       ["crewmate/pi", buildCrewmateSystemPrompt("pi")],
       ["crewmate/claude", buildCrewmateSystemPrompt("claude")],
     ] as const) {
       for (const fact of [
-        "A figure plays only when a press shows what one still drawing cannot hold",
+        "A figure moves only when motion shows what one still drawing cannot hold",
         "a figure with one value the reader would vary takes one control that redraws it",
-        "Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop",
+        "Motion may start on arrival, a press or a drag, and may play once or loop",
         "Every other figure stays still, a timeline, a chart, numbered steps and a flow among them",
         "a cursor or highlight sweeping a drawing that already shows every state adds nothing",
         "Previews are exempt: they draw something that does not exist yet",
         "a moving figure's script sits inside its <figure>",
         "the resting markup is the whole explanation without the script",
-        "when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut",
+        "when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut and a loop or arrival motion rests on its resting markup",
       ]) {
         expect(prompt, `${name}: ${fact}`).toContain(fact);
       }
@@ -845,9 +845,11 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
   // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
+  // INF-16652's approved plan (part cards-take-asked-form, the captain's free-always) lets any body bring style, canvas and script, frees motion
+  // and lets the captain's asked form override core authoring guidance.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "32ad6f1e9120c4796cd3299db914e3dfa11d124a70f8e0bb0789b6d884bd2e37",
+    "211d1901ca7f971e008190752e19d9f50c8a3d9a35abc044258ce55675d68d9f",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

@@ -122,5 +122,6 @@ Durations come from the tokens: `--dur-med` (360 ms) for a move, `--dur-slow` (7
 The simplest move is a CSS transition on the part, `transition: opacity var(--dur-med) var(--ease-out)`, that the script sets off by changing a style or an attribute.
 A script that steps a move itself reads `getComputedStyle(document.documentElement).getPropertyValue("--dur-med")` and jumps to the end state when it reads 0.
 Under reduced motion the frame zeroes every duration token, so a move that reads them is a cut; a duration written into the script keeps moving.
+A loop or a motion that starts on arrival reads the same token and, when it reads 0, rests on its resting markup instead of starting.
 Move with transitions or `requestAnimationFrame`, never a busy loop: a script that blocks is stopped after a few seconds.
 A moving figure's script runs a few hundred bytes to about 3 KB, inside the body's 64 KB.
