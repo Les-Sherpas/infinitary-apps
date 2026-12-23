@@ -206,6 +206,9 @@ export const LEDGER: Ledger = {
     "src/renderer/src/settings/DevicesTab.tsx": [stands("link", DEVICES, 1)],
     "src/renderer/src/settings/DeviceTopology.tsx": [stands("link", DEVICES, 1)],
     "src/renderer/src/settings/HomeMove.tsx": [stands("one record", "moving the home moves the one record to another computer", 1)],
+    "src/renderer/src/settings/modelChecks.ts": [
+      stands("owns", "each computer names its own accounts, so a row's model check line is kept under its account and the computer it is on", 1),
+    ],
     "src/shared/actions.ts": [
       stands(
         "owns",
