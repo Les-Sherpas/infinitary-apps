@@ -3,7 +3,11 @@ import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { KnowledgeStore } from "../../src/core/storage/knowledgeStore";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
+import {
+  AUTOMATIC_COMPUTER,
+  directionQuote,
+  placementDirectedHoldWait,
+} from "../../src/shared/placement";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices } from "./deviceFixtures";
@@ -111,8 +115,7 @@ test("a task the directions keep off the only computer for now waits, quoting th
   const detail = () =>
     page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id) as Promise<TaskDetail>;
 
-  const held =
-    "Waiting until your standing direction lets this computer take it: “Run ledger work on this computer only between 2 and 8 AM”. Existing work stays where it started.";
+  const held = placementDirectedHoldWait(null, DIRECTION).words;
   await expect.poll(async () => (await detail()).runsOn?.reason, { timeout: 60_000 }).toBe(held);
   const waiting = await detail();
   expect(waiting).toMatchObject({ status: "open", startedAt: null });
