@@ -297,7 +297,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       doer: Type.Optional(
         stringEnum(["firstmate"], {
           description:
-            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start (start_now, the captain's Start, or blocked_by closing for when-ready) hands it to you and no crewmate starts on it. Omit for crew work.",
+            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no crewmate starts on it. Omit for crew work.",
         }),
       ),
       // Their rule is said once, in the served sequences guide (INF-799).
@@ -334,7 +334,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           type: "object",
           additionalProperties: true,
           description:
-            "A side_effect task's outside event instead of a moment, such as a deploy run: {integration, event, filter?, why}, as a plan part's waits_for.",
+            "A side_effect task's outside event instead of a moment: {integration, event, filter?, why}.",
         }),
       ),
       moment_tag: Type.Optional(
@@ -434,7 +434,6 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       "Only captain-requested start_again replaces dropped work, keeping saved work/waits and returning a new key.",
       "Drop with drop true and reason; confirm true also supersedes open children. Use replaced_by for replacement, including a required action another task already does; settle_task for started work.",
       "start_now applies edits first, stops on refusals, and starts queued work on an available model despite allowance waits.",
-      "A rejected result is the escalation guide's.",
       "Explicit captain requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
       "Local Careful = Default; keep request. No silent PR close or fallback without access. Ask only unclear task/scope/consent; refusals name blockers.",
     ].join(" "),
@@ -539,7 +538,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       unstick: Type.Optional(
         stringEnum(["restart", "move"], {
           description:
-            "Provider-stuck or crash-held tasks, or restart for one whose conversation is full: restart continues in a fresh conversation; move takes the app's pick on another provider.",
+            "Provider-stuck or crash-held tasks, or restart for one whose conversation is full: the way its wake names.",
         }),
       ),
       refusal: Type.Optional(
@@ -629,8 +628,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
             careful: Type.Optional(Type.Array(Type.String())),
           },
           {
-            description:
-              "On an approved plan's key: files every part and step its card declared, as the start-plan guide says.",
+            description: "On an approved plan's key, as the start-plan guide says.",
           },
         ),
       ),
@@ -680,7 +678,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.Unsafe<HoldParam | null>({
           anyOf: [{ type: "object", additionalProperties: true }, { type: "null" }],
           description:
-            "Hold started idle work for time, an outside event or an app update no message can speed. Fields, wake rules and when a wait is a link instead: the delivery guide. null lifts it.",
+            "Hold started idle work for time, an outside event or an app update no message can speed. Fields, wake rules and when a wait is a link instead: the delivery guide.",
         }),
       ),
       take_back_yes: Type.Optional(
