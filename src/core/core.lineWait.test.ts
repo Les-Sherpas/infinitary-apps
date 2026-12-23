@@ -23,7 +23,7 @@ import { seedTask } from "./tasks/seedTask";
 // delivery and supervisor; stand in for system sampling, peer transport and
 // the model. The crew's memory groups start off (tests/helpers/bootedCore.ts),
 // so no computer's crew ceiling caps this test's 8 GiB claim.
-it("serves one heavy-run wait and bounds the same hold by join time after admission", async () => {
+it("serves one heavy-run wait and bounds the same hold from its admission once it runs", async () => {
   const dir = scratchDir("home-line-wait-");
   const provider = await startMockProvider();
   const clock = { now: Date.parse("2026-11-30T05:59:00Z") };
@@ -210,7 +210,9 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
       { id: claim.id, state: "running" },
     ]);
     expect(core.services.tasks.get(task.id)).toMatchObject({ status: "active", activity: "idle" });
-    clock.now = joinedAt + bound - 1;
+    // INF-16813 part quiet-line-wakes: a run's bound counts from its admission, so its note
+    // means it held the line two hours, never that it waited.
+    clock.now = admittedAt + bound - 1;
     expect(core.services.supervisor.waits.witnesses(task.id, clock.now).jobsRunning).toBe(true);
     core.services.supervisor.watch.reconcileIdle(clock.now);
     expect(onceNames(task.id, "job-bound:")).toEqual([]);
@@ -224,7 +226,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
     clock.now += 5_000;
     const lineAfterAdmission = core.services.loadLine.snapshot();
     expect(lineAfterAdmission.runs).toMatchObject([
-      { id: claim.id, state: "running", ageMs: 7_205_000, runningMs: 1_805_000 },
+      { id: claim.id, state: "running", ageMs: 12_605_000, runningMs: 7_205_000 },
     ]);
     core.services.firstmate.pokeInbox();
     await waitFor(() => segments("Nothing stopped the run.").length === 1, 20_000);
