@@ -272,7 +272,7 @@ The answer names how far the message had got, and the first mate's agent runs ea
 - **Not read yet** (`withdrawn`): its words leave the lane (`InboxStore.withdraw`, `docs/inbox.md`) and the message closes on the capture floor; no wake follows.
   Its reply line becomes the typed `withdrawn` line, sent with its `askId`, since no turn will write one.
 - **Being read** (`stopping`): the running turn is told at once, and from then on every work-changing tool credited to the message is refused, beside the answer-only gate in `firstmateTools.ts`: a call whose `ask_id` names it, alone or in a list, or a call naming no message and no `origin` in a turn that read it.
-  A call naming only other messages, alone or in a list, `ask_id` "", or a filing's `origin` with no message goes through (`creditedAsks`), and the message's delivery record leaves it out too (`AskCapture.credited`), so the undo below never lists it.
+  A call naming only other messages, alone or in a list, `ask_id` "", or a filing's `origin` with no message goes through, and the message's delivery record leaves it out too (both read `AskCapture.credited`), so the undo below never lists it.
   The steer into the turn is best effort; the refusal holds without it.
 - **Already acted on** (`undoing`): once no turn holds the message, one wake of origin captain, `taken-back`, asks the first mate to undo what the message caused, listed from its delivery record by tool, and each task by the id its tools take and its key, and to close with one line saying what it undid and what it cannot undo.
   Its once-name, `taken-back:<askId>`, keeps it to one wake per message, across a restart too.

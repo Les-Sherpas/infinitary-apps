@@ -399,7 +399,7 @@ function openMoves(): string {
 /**
  * Work it waited on that closed without finishing, so that wait can never
  * end, and its start stays refused while that edge stands
- * (`HostOps.backlogStartRefusal`): a new link leaves the dead edge, so only
+ * (`HostOps.startRefusal`): a new link leaves the dead edge, so only
  * its removal or a replaced-by link, which moves the wait, frees the start.
  */
 function droppedWaitWords(key: string, dropped: readonly NamedTask[] | undefined): string {

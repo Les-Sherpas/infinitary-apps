@@ -14,6 +14,7 @@ import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { failedStartOf } from "../tasks/roomRetry";
 import type { SettleRefusal } from "../tasks/taskGraph";
+import { taskHolds } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { LocalMergeConflict } from "../workspace/localLand";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
@@ -209,7 +210,6 @@ export class SettleService {
     taskId: string,
     at: string | undefined,
   ): string | undefined {
-    if (overridePasses(record.delivery, "decisions", at)) return undefined;
     // The first mate's own cards never hold its own merge (INF-242's
     // question 9): a crewmate's question, a write request or a
     // validation question still does.
@@ -230,14 +230,15 @@ export class SettleService {
         )
         .map((card) => card.id),
     );
-    const wait = record.delivery?.captainWait;
-    const waitIsPassed = wait?.cardId && passed.has(wait.cardId);
+    const reading = taskHolds(record, "merge", { passed, head: at });
+    const { captainWait: wait, decisionsPassed } = reading;
+    if (decisionsPassed) return undefined;
     const question = decisions.find((card) => !passed.has(card.id));
     const reason = question
       ? `the open question "${question.title}" needs an answer`
-      : wait && !waitIsPassed
+      : wait
         ? `the crewmate is waiting on the captain: ${wait.reason}`
-        : gateHoldWords(record, passed);
+        : gateHoldWords(record, passed, reading);
     return reason ? `${reason}. ${seatWords(softHoldWords("decisions", "firstmate"))}` : undefined;
   }
 
@@ -1585,19 +1586,10 @@ export function gateHoldWords(
     delivery: Pick<TaskDelivery, "checkBack"> | null;
   },
   passed: ReadonlySet<string>,
+  { gate, decision, allowance } = taskHolds(record, "merge", { passed }),
 ): string | undefined {
-  const gate = record.gate;
   if (!gate) return undefined;
-  if (gate.kind === "captain")
-    return gate.ref && passed.has(gate.ref) ? undefined : "the task is parked on the captain";
-  // Only open work's start sweep ends an allowance gate (`IdleLadder.sweepGates`):
-  // on started work nothing ends it, so it holds nothing there, as the
-  // next-move check reads it. Holding on it would leave a merge that merges
-  // on its own waiting for the captain's words about no decision.
-  if (gate.kind === "quota-reset")
-    return record.status === "open" ? "the task is waiting for your plan's allowance" : undefined;
-  // A report's check-back schedules another look, not a decision.
-  const back = record.delivery?.checkBack;
-  if (back !== undefined && gate.until === back.until) return undefined;
+  if (decision) return "the task is parked on the captain";
+  if (allowance) return "the task is waiting for your plan's allowance";
   return "the task is waiting for its scheduled continuation";
 }

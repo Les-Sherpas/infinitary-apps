@@ -5,6 +5,7 @@ import { receiptAt, standing } from "../batches/line";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { liveFirstmateTask } from "../tasks/firstmateTasks";
+import { liveGate, liveGates } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { batchTakes } from "./batchMembership";
@@ -218,8 +219,8 @@ function parkedPart(tasks: TaskService, record: TaskRecord): Unmarked | undefine
 
 /**
  * A started, idle task out of the backlog whose newest report declared a
- * work wait with no end: nothing typed ends it. A gate (a dated hold, an
- * allowance, a card for the captain) is a typed end, so a gated task is not
+ * work wait with no end: nothing typed ends it. A live gate (a dated hold or
+ * a card for the captain) is a typed end, so a gated task is not
  * one. A turn that failed after that report ends the wait, as the idle
  * ladder reads a declared wait (`IdleLadder.declaredWait`). Until the idle
  * ladder reaches its last rung (its stall card) the ladder itself wakes the
@@ -227,7 +228,7 @@ function parkedPart(tasks: TaskService, record: TaskRecord): Unmarked | undefine
  * is one no wake reports.
  */
 function openEndedWait(tasks: TaskService, record: TaskRecord): Unmarked | undefined {
-  if (record.activity !== "idle" || record.backlogSince != null || record.gate) return;
+  if (record.activity !== "idle" || record.backlogSince != null || liveGate(record)) return;
   if ((record.recoveryRung ?? 0) < 3) return;
   const report = tasks.lastReportEntries(record.id).at(-1);
   const wait = report?.declared.workWait;
@@ -427,8 +428,8 @@ function passedOver(
  * its time. A shorter hold is a check-back its time soon ends.
  */
 function heldRow(tasks: TaskService, record: TaskRecord): Unmarked | undefined {
-  const gate = record.gate;
-  if (record.backlogSince != null || gate?.kind !== "at-time" || gate.until === undefined) return;
+  const gate = liveGates(record).continuation;
+  if (record.backlogSince != null || !gate || gate.until === undefined) return;
   const since = tasks.turns.holdSetAt(record);
   if (since === undefined || gate.until - since <= HELD_ROW_MS) return;
   return {
@@ -451,7 +452,7 @@ function heldRow(tasks: TaskService, record: TaskRecord): Unmarked | undefined {
  * `blocks` link, or when it went idle for a wait no link names.
  */
 function linkedWait(host: StandingWorkHost, record: TaskRecord): Unmarked | undefined {
-  if (record.activity !== "idle" || record.backlogSince != null || record.gate) return;
+  if (record.activity !== "idle" || record.backlogSince != null || liveGate(record)) return;
   const { tasks } = host;
   const waited = host.waits.unstartedWaits(record);
   if (waited.length === 0 || host.waits.underwayWaits(record).length > 0) return;
@@ -487,7 +488,7 @@ function linkedWait(host: StandingWorkHost, record: TaskRecord): Unmarked | unde
  * waiting on its crewmate are no watcher: each is a move nobody made.
  */
 function idleRow(host: StandingWorkHost, record: TaskRecord, now: number): Unmarked | undefined {
-  if (record.activity !== "idle" || record.backlogSince != null || record.gate) return;
+  if (record.activity !== "idle" || record.backlogSince != null || liveGate(record)) return;
   const since = record.idleSince;
   if (since == null || now - since < IDLE_ROW_MS) return;
   const { tasks } = host;

@@ -235,11 +235,11 @@ export class AskCapture {
    * messages; and every one `read` only when it left its source to the turn,
    * or runs outside every action's pin.
    */
-  credited(read: Iterable<string>): readonly string[] {
-    const named = this.namedAsks();
-    if (named.length) return named;
-    const scope = this.actionAsk.getStore();
-    return !scope || scope.omitted ? [...read] : [];
+  credited(
+    read: Iterable<string>,
+    source: { messages: readonly string[]; omitted: boolean } | undefined = this.actionSource(),
+  ): readonly string[] {
+    return !source || source.omitted ? [...read] : source.messages;
   }
 
   /**
