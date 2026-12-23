@@ -86,5 +86,5 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   // The conversation window: the captain's own typed message, never the first mate's reply.
   // Its rounds print as a TOON table, one row of id, at, kind and words each.
   expect(answer).toMatch(/rounds\[\d+\]\{id,at,kind,words\}:/);
-  expect(answer).toContain(`,message,"commission a crewmate: ${TITLE}"`);
+  expect(answer).toContain(`,message,"${typed}"`);
 });
