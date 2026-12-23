@@ -14,13 +14,13 @@ import {
 } from "@shared/cards";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { RUN_READER_ROW } from "@shared/outsideData";
 import { FRAME_TEMPLATE_MAX_BYTES } from "@shared/plugins/frameDocument";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { AutomationOrigin } from "../tasks/taskOrigin";
 import { TaskService } from "../tasks/taskService";
 import { RUN_CARD_PREFIX } from "./cardIds";
 import { escapeCardText } from "./cardText";
-import { RUN_READER_ROW } from "./readerData";
 import { type RowField, rowAlias, rowForm } from "./runRowForm";
 
 /** How many rows take an answer at once; the rest wait in the card's fold, never dropped. */

@@ -544,6 +544,42 @@ describe("the published views", () => {
     db.close();
   });
 
+  // Views 1.5: `action_label` is the label of the action a close names,
+  // whether the captain pressed it, the app chose it (`host:<id>`) or a
+  // script closed on it (`script:<id>`, docs/cards.md).
+  it("labels a card's closing action in every form the record stores it", () => {
+    const db = openInMemoryDatabase();
+    const cards = new CardStore(db);
+    const closes = ["approve", "host:later", "script:later", "script:settled-by-reply", "close"];
+    for (const [i, action] of closes.entries()) {
+      cards.upsert({
+        id: `card-${i}`,
+        author: "crewmate",
+        priority: 30,
+        title: "Approve the export plan",
+        meta: "crewmate",
+        body: "<p>The plan body.</p>",
+        actions: [
+          { id: "approve", label: "Approve and build", variant: "primary" },
+          { id: "later", label: "Save and defer", variant: "ghost" },
+        ],
+        status: "ready",
+        createdAt: T0 + i,
+      });
+      cards.resolve(`card-${i}`, action);
+    }
+    expect(
+      all(db, "SELECT chosen_action, action_label FROM v_cards_v1 ORDER BY created_at"),
+    ).toEqual([
+      { chosen_action: "approve", action_label: "Approve and build" },
+      { chosen_action: "host:later", action_label: "Save and defer" },
+      { chosen_action: "script:later", action_label: "Save and defer" },
+      { chosen_action: "script:settled-by-reply", action_label: null },
+      { chosen_action: "close", action_label: null },
+    ]);
+    db.close();
+  });
+
   // Part 3 of INF-8221's plan: a repository's own .infinitary/settings.json
   // sets the rigor new tasks take, so the published view reads it first.
   it("reports in v_repos_v1 the rigor a repository's own settings file applied", () => {

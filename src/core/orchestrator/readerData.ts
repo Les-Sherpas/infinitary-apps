@@ -10,7 +10,13 @@ import {
   cardAnswersSchema,
 } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import { fenced, fencedAnswer, fencedListReminder, withoutFences } from "@shared/outsideData";
+import {
+  fenced,
+  fencedAnswer,
+  fencedListReminder,
+  RUN_READER_ROW,
+  withoutFences,
+} from "@shared/outsideData";
 import { cutText } from "@shared/textCut";
 import type { TimelineEntry } from "@shared/timeline";
 import type { TaskEvent } from "../storage/taskEventStore";
@@ -80,9 +86,6 @@ export function readerSavedLine(key: string, words: string): string {
 }
 
 type Origin = { shape?: { unsafe_data_reader?: boolean } | null };
-
-/** The mark a run card's row carries when an unsafe data reader's card is drawn in it. */
-export const RUN_READER_ROW = "data-inf-run-reader";
 
 /**
  * Whether an unsafe data reader wrote this card, or a run card drew a

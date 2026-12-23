@@ -167,3 +167,10 @@ export function withoutFences(text: string, label: string): string {
   }
   return pieces.reduce((shown, piece) => shown.replace(piece, ""), text);
 }
+
+/**
+ * The mark a run card's row carries when an unsafe data reader's card is
+ * drawn in it: the app counts the run card as the reader's (`readerWroteCard`),
+ * and the agents' form of the card views holds its words.
+ */
+export const RUN_READER_ROW = "data-inf-run-reader";

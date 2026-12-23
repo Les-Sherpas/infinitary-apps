@@ -1,4 +1,5 @@
 import { taskFeedKind } from "@shared/feed";
+import { RUN_READER_ROW } from "@shared/outsideData";
 import { type PanelSignInName, panelNamer, panelSignInNameSchema } from "@shared/panelSignIns";
 import {
   READER_HOLD,
@@ -148,28 +149,13 @@ const USAGE_TITLE = "/* usage title */";
 /**
  * The card views' columns a database migrating through the versions before
  * them lacks, written in place of these markers when the views are made:
- * the column, or a null of its place (`storedViews`).
+ * the column, or a null of its place (`storedViews`). The views exist from
+ * migration 42, after the cards' author and the messages' table.
  */
-const CARD_AUTHOR = "/* card author */";
 const CARD_MODEL = "/* card model */";
 const CARD_ANSWERS = "/* card answers */";
-/**
- * `v_captain_messages_v1`'s source: each message and every task it attached
- * to, by its `ask` event or, for a message attached before those events,
- * its own row's task (docs/task-capture.md); or, before the messages'
- * table, an empty row set with its columns.
- */
-// i18n-exempt: SQL, never shown
-const MESSAGE_ROWS = "/* captain message rows */";
-// i18n-exempt: SQL, never shown
-const MESSAGE_ROWS_FROM_TABLES = `SELECT a.id AS message_id, a.at AS at, x.task_id AS task_id, t.key AS key, a.text AS text
-FROM (SELECT ref AS ask_id, task_id FROM task_events WHERE kind = 'ask' AND ref IS NOT NULL
-  UNION SELECT id, task_id FROM captain_asks WHERE task_id IS NOT NULL) x
-JOIN captain_asks a ON a.id = x.ask_id
-JOIN tasks t ON t.id = x.task_id`;
-const NO_MESSAGE_ROWS =
-  // i18n-exempt: SQL, never shown
-  "SELECT NULL AS message_id, NULL AS at, NULL AS task_id, NULL AS key, NULL AS text WHERE 0";
+/** The card a captain message was typed under (migration 89). */
+const TYPED_CARD = "/* typed card */";
 /** A card's words an agent's form holds back on a reader's card, as `TASK_TITLE` and its kind. */
 const CARD_TITLE = "/* card title */";
 const CARD_ACTION = "/* card action */";
@@ -178,6 +164,7 @@ const ANSWER_QUESTION = "/* answer question */";
 const ANSWER_VALUE = "/* answer value */";
 const ANSWER_LABEL = "/* answer label */";
 const THREAD_TEXT = "/* thread text */";
+const MESSAGE_TEXT = "/* message text */";
 
 const NO_TIME_TOTALS =
   // i18n-exempt: SQL, never shown
@@ -493,10 +480,12 @@ LEFT JOIN tasks o ON o.id = l.to_id`,
   },
   {
     // The captain's cards (docs/cards.md): one row per card, its words but
-    // no body, which is markup; `chosen_action` is the action that closed
-    // it as stored (`close` a dismissal, `host:<id>` the app's own choice)
-    // and `action_label` that action's label on the card; `replies` counts
-    // its thread lines. A card of no task has a null key.
+    // no body, which is markup; `chosen_action` is what closed it as stored:
+    // an action's id, `close` a dismissal, `host:<id>` the app's own choice
+    // of action <id>, `script:<id>` a script's close, or the words some app
+    // and agent closes record. `action_label` is the label of the action
+    // the id names, without its prefix; `replies` counts its thread lines. A
+    // card of no task has a null key.
     name: "v_cards_v1",
     columns: [
       "card_id",
@@ -517,7 +506,7 @@ LEFT JOIN tasks o ON o.id = l.to_id`,
   c.id AS card_id,
   c.task_id AS task_id,
   t.key AS key,
-  ${CARD_AUTHOR} AS author,
+  c.author AS author,
   ${CARD_TITLE} AS title,
   c.status AS status,
   c.created_at AS created_at,
@@ -577,7 +566,22 @@ LEFT JOIN tasks t ON t.id = c.task_id`,
     // not here.
     name: "v_captain_messages_v1",
     columns: ["message_id", "at", "task_id", "key", "text"],
-    select: MESSAGE_ROWS,
+    // A message is attached by its `ask` event or, for one attached before
+    // those events, its own row's task (docs/task-capture.md). The card it
+    // was typed under is joined only for the agents' hold.
+    // i18n-exempt: SQL, never shown
+    select: `SELECT
+  a.id AS message_id,
+  a.at AS at,
+  x.task_id AS task_id,
+  t.key AS key,
+  ${MESSAGE_TEXT} AS text
+FROM (SELECT ref AS ask_id, task_id FROM task_events WHERE kind = 'ask' AND ref IS NOT NULL
+  UNION SELECT id, task_id FROM captain_asks WHERE task_id IS NOT NULL) x
+JOIN captain_asks a ON a.id = x.ask_id
+JOIN tasks t ON t.id = x.task_id
+LEFT JOIN cards k ON k.id = ${TYPED_CARD}
+LEFT JOIN tasks q ON q.id = k.task_id`,
   },
 ];
 
@@ -780,7 +784,8 @@ type Held = Record<
   | typeof ANSWER_QUESTION
   | typeof ANSWER_VALUE
   | typeof ANSWER_LABEL
-  | typeof THREAD_TEXT,
+  | typeof THREAD_TEXT
+  | typeof MESSAGE_TEXT,
   string
 >;
 
@@ -795,12 +800,13 @@ const STORED: Held = {
   [CARD_TITLE]: `fm_panel_names(c.title, ${PANEL_SIGN_IN_NAMES})`,
   [CARD_ACTION]: "c.chosen_action",
   // i18n-exempt: SQL, never words a person reads
-  [CARD_ACTION_LABEL]: `CASE WHEN json_valid(c.actions_json) THEN (SELECT json_extract(x.value, '$.label') FROM json_each(c.actions_json) x WHERE json_extract(x.value, '$.id') = c.chosen_action LIMIT 1) END`,
+  [CARD_ACTION_LABEL]: `CASE WHEN json_valid(c.actions_json) THEN (SELECT json_extract(x.value, '$.label') FROM json_each(c.actions_json) x WHERE json_extract(x.value, '$.id') = CASE WHEN substr(c.chosen_action, 1, 5) = 'host:' THEN substr(c.chosen_action, 6) WHEN substr(c.chosen_action, 1, 7) = 'script:' THEN substr(c.chosen_action, 8) ELSE c.chosen_action END LIMIT 1) END`,
   [ANSWER_QUESTION]: "json_extract(a.value, '$.name')",
   [ANSWER_VALUE]: "v.value",
   // i18n-exempt: SQL, never words a person reads
   [ANSWER_LABEL]: "json_extract(a.value, '$.labels[' || v.key || ']')",
   [THREAD_TEXT]: `fm_panel_names(m.text, ${PANEL_SIGN_IN_NAMES})`,
+  [MESSAGE_TEXT]: `fm_panel_names(a.text, ${PANEL_SIGN_IN_NAMES})`,
 };
 
 /**
@@ -834,11 +840,13 @@ const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM capta
 
 /**
  * Whether a card's value holds a reader's words: every value on a reader's
- * own card, and on a card of a task whose title a reader wrote, a value that
- * names that title, as a timeline line naming it is held.
+ * own card and on a run card that draws a reader's card (`RUN_READER_ROW`,
+ * as `readerWroteCard` counts it), and on a card of a task whose title a
+ * reader wrote, a value that names that title, as a timeline line naming it
+ * is held. `card` and `task` are the card's and its task's aliases.
  */
-const CARD_HELD = (value: string) =>
-  `(${WORDS_HELD("c.task_id")} OR (${TITLE_HELD("c.task_id")} AND length(t.title) > 0 AND instr(${value}, t.title) > 0))`;
+const CARD_HELD = (value: string, card = "c", task = "t") =>
+  `(${WORDS_HELD(`${card}.task_id`)} OR (${card}.author = 'host' AND instr(${card}.body, '${RUN_READER_ROW}') > 0) OR (${TITLE_HELD(`${card}.task_id`)} AND length(${task}.title) > 0 AND instr(${value}, ${task}.title) > 0))`;
 
 const heldOnCard = (value: string) =>
   `CASE WHEN ${CARD_HELD(value)} THEN ${readerWords("t.key")} ELSE ${value} END`;
@@ -872,19 +880,24 @@ const FOR_AGENTS: Held = {
     ELSE ${STORED[EVENT_TEXT]} END`,
   // i18n-exempt: SQL, never words a person reads
   [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
-  // A card's title, its closing action and that action's label, and each
-  // answer's question, value and label are its author's words; a dismissal
-  // (`close`) and the app's own choice (`host:<id>`) are the app's.
+  // On a held card every value is its author's words or carries them: a
+  // closing action's id is the author's, `host:<id>` the app's choice of it,
+  // and a captain's thread line carries the card's settings, its question
+  // names and labels (`replyWithSettings`). Only a dismissal (`close`) stays.
   [CARD_TITLE]: heldOnCard(STORED[CARD_TITLE]),
   // i18n-exempt: SQL, never words a person reads
-  [CARD_ACTION]: `CASE WHEN c.chosen_action = 'close' OR c.chosen_action LIKE 'host:%' THEN c.chosen_action ELSE ${heldOnCard(STORED[CARD_ACTION])} END`,
+  [CARD_ACTION]: `CASE WHEN c.chosen_action = 'close' THEN c.chosen_action ELSE ${heldOnCard(STORED[CARD_ACTION])} END`,
   [CARD_ACTION_LABEL]: heldOnCard(STORED[CARD_ACTION_LABEL]),
   [ANSWER_QUESTION]: heldOnCard(STORED[ANSWER_QUESTION]),
   [ANSWER_VALUE]: heldOnCard(STORED[ANSWER_VALUE]),
   [ANSWER_LABEL]: heldOnCard(STORED[ANSWER_LABEL]),
-  // The captain's own lines stay: the words held are the card's author's and the app's.
+  [THREAD_TEXT]: heldOnCard(STORED[THREAD_TEXT]),
+  // A message's stored text carries the card it was typed under, excerpts
+  // of its body and its settings, so a message to a reader's task, typed
+  // under a held card, or naming a title a reader wrote is held, as its
+  // `ask` line on the timeline is.
   // i18n-exempt: SQL, never words a person reads
-  [THREAD_TEXT]: `CASE WHEN m.who <> 'captain' AND ${CARD_HELD(STORED[THREAD_TEXT])} THEN ${readerWords("t.key")} ELSE ${STORED[THREAD_TEXT]} END`,
+  [MESSAGE_TEXT]: `CASE WHEN ${WORDS_HELD("x.task_id")} OR (${TITLE_HELD("x.task_id")} AND length(t.title) > 0 AND instr(a.text, t.title) > 0) OR ${CARD_HELD("a.text", "k", "q")} THEN ${readerWords("t.key")} ELSE ${STORED[MESSAGE_TEXT]} END`,
 };
 
 function heldAs(select: string, held: Held): string {
@@ -958,10 +971,9 @@ function storedViews(db: SchemaReader): PublishedView[] {
     select: view.select
       .replace(TAG_ROWS, tagged ? TAG_ROWS_FROM_TABLES : NO_TAG_ROWS)
       .replace(
-        MESSAGE_ROWS,
-        hasTable(db, "captain_asks") ? MESSAGE_ROWS_FROM_TABLES : NO_MESSAGE_ROWS,
+        TYPED_CARD,
+        hasColumn(db, "captain_asks", "typed_card_id") ? "a.typed_card_id" : "NULL",
       )
-      .replace(CARD_AUTHOR, hasColumn(db, "cards", "author") ? "c.author" : "NULL")
       .replace(CARD_MODEL, hasColumn(db, "cards", "model") ? "c.model" : "NULL")
       .replaceAll(CARD_ANSWERS, hasColumn(db, "cards", "answers_json") ? "c.answers_json" : "NULL")
       .replaceAll(/(FROM|JOIN) tasks ([a-z]) /g, specified ? "$1 task_records $2 " : "$1 tasks $2 ")
