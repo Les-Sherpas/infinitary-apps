@@ -1892,8 +1892,10 @@ A move asked this way that does not finish wakes the first mate with `computer-m
 A move ignores the destination's room, as a captain's move does.
 
 A computer's own work hours (`docs/devices.md`, "Work hours") decide the same steps with no question and whichever decision model answers, `readsHours` or not (`HoursEnd.byHours`).
-Every task the app placed on a computer outside its hours is looked at on each sweep, watched or not, unless the captain named, kept or moved it: it moves at a safe pause to the first other computer inside its hours whose rehearsal takes it, or pauses where it is, and comes back once its computer's hours open again.
-A task its computer's hours keep off is never asked about, and Activity says "Moves from Mac mini to MacBook Pro at its turn's end: the hours Mac mini takes work the app sends it have ended.", "Paused on Mac mini until a computer's hours for work the app sends it open. Messages to it wait." and "Continues on Mac mini: its hours for work the app sends it are open again." (`ComputerMove.hours.workHours`, `hours_watch.paused.workHours`).
+Every task the app placed on a computer outside its hours is looked at on each sweep, watched or not, unless the captain named, kept or moved it or started it with Start now (`hours_watch.startNow`): it moves at a safe pause to the first other computer inside its hours whose rehearsal takes it, or pauses where it is, and comes back once its computer's hours open again.
+A task its computer's hours keep off is never asked about, and Activity says "Moves from Mac mini to MacBook Pro at its turn's end: the hours Mac mini takes work the app sends it have ended.", "Paused on Mac mini until a computer's hours for work the app sends it open.
+Messages to it wait." and "Continues on Mac mini: its hours for work the app sends it are open again."
+(`ComputerMove.hours.workHours`, `hours_watch.paused.workHours`).
 
 ### Moving a task off a computer that is out of reach
 
