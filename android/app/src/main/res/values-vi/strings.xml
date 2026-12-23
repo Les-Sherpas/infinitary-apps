@@ -1641,6 +1641,8 @@
     <string name="commandPanelNowGroupWords">sắp xếp, nhãn, thứ tự</string>
     <string name="commandPanelNowTagFilter">Lọc tác vụ theo nhãn</string>
     <string name="commandPanelNowTagFilterWords">nhãn</string>
+    <string name="commandPrivateToggle">Hiện hoặc ẩn thông tin cá nhân</string>
+    <string name="commandPrivateToggleWords">quyền riêng tư, email, địa chỉ, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn</string>
     <string name="commandProjectFocusClear">Hiện tất cả dự án</string>
     <string name="commandProjectFocusClearWords">lọc, tập trung, dự án, xóa lọc</string>
     <string name="commandProjectFocusOpen">Tập trung vào một dự án</string>
@@ -4652,6 +4654,15 @@
     <string name="policySourceParent">Tác vụ cha</string>
     <string name="policySourceProject">Cài đặt dự án</string>
     <string name="policySourceTask">Tác vụ này</string>
+    <string name="privateDetailsFocusAddress">Địa chỉ mạng đã ẩn. Nhấn %1$s để hiện.</string>
+    <string name="privateDetailsFocusEmail">Email đã ẩn. Nhấn %1$s để hiện.</string>
+    <string name="privateDetailsFocusKey">Khóa đã ẩn. Nhấn %1$s để hiện.</string>
+    <string name="privateDetailsPointAddress">Địa chỉ mạng đã ẩn. Bấm để hiện.</string>
+    <string name="privateDetailsPointEmail">Email đã ẩn. Bấm để hiện.</string>
+    <string name="privateDetailsPointKey">Khóa đã ẩn. Bấm để hiện.</string>
+    <string name="privateDetailsStandInAddress">Địa chỉ %1$s</string>
+    <string name="privateDetailsStandInEmail">Email %1$s</string>
+    <string name="privateDetailsStandInKey">Khóa %1$s</string>
     <string name="projectFilesAfter">Sau</string>
     <string name="projectFilesApply">Áp dụng</string>
     <string name="projectFilesApplyFailed">Không thể áp dụng thay đổi này. Vui lòng thử lại.</string>
@@ -6507,6 +6518,8 @@
     <string name="settingsGeneralModelStranded">%1$s — không thể chạy thuyền phó của bạn</string>
     <string name="settingsGeneralNotify">Thông báo khi thuyền phó cần tôi</string>
     <string name="settingsGeneralNotifyDescription">Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.</string>
+    <string name="settingsGeneralPrivateDetails">Hiện thông tin cá nhân</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Khi tắt, email, địa chỉ mạng và khóa hiện thành thanh xám, để bạn có thể chia sẻ hoặc ghi lại màn hình. Bấm vào một thanh để hiện nó. Hình ảnh không thay đổi.</string>
     <string name="settingsGeneralPurge">Xóa sạch dữ liệu tác vụ</string>
     <string name="settingsGeneralPurgeButton">Xóa sạch</string>
     <string name="settingsGeneralPurgeConfirm">Xác nhận xóa sạch</string>
@@ -6821,6 +6834,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s chuyển sang console văn bản</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s nhập một ký tự theo mã của nó</string>
     <string name="settingsKeyboardJobUndoes">%1$s hoàn tác</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl hoặc Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ hoặc ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ hoặc ⌃</string>
@@ -7152,6 +7166,7 @@
     <string name="settingsPlaceWordsInbox">hộp thư đến, ghi chú, dòng lệnh, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, phím tắt, phím</string>
     <string name="settingsPlaceWordsNotifications">thông báo, cảnh báo, biểu ngữ</string>
+    <string name="settingsPlaceWordsPrivateDetails">quyền riêng tư, email, địa chỉ IP, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn</string>
     <string name="settingsPlaceWordsPurge">xóa, xóa sạch, dọn dẹp, dung lượng ổ đĩa</string>
     <string name="settingsPlaceWordsReset">bắt đầu lại, xóa, khôi phục gốc</string>
     <string name="settingsPlaceWordsSize">thu phóng, tỉ lệ, cỡ chữ, to hơn, nhỏ hơn</string>

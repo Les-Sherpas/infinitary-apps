@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "sắp xếp, nhãn, thứ tự";
 "commandPanelNowTagFilter" = "Lọc tác vụ theo nhãn";
 "commandPanelNowTagFilterWords" = "nhãn";
+"commandPrivateToggle" = "Hiện hoặc ẩn thông tin cá nhân";
+"commandPrivateToggleWords" = "quyền riêng tư, email, địa chỉ, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn";
 "commandProjectFocusClear" = "Hiện tất cả dự án";
 "commandProjectFocusClearWords" = "lọc, tập trung, dự án, xóa lọc";
 "commandProjectFocusOpen" = "Tập trung vào một dự án";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Tác vụ cha";
 "policySourceProject" = "Cài đặt dự án";
 "policySourceTask" = "Tác vụ này";
+"privateDetailsFocusAddress" = "Địa chỉ mạng đã ẩn. Nhấn %1$@ để hiện.";
+"privateDetailsFocusEmail" = "Email đã ẩn. Nhấn %1$@ để hiện.";
+"privateDetailsFocusKey" = "Khóa đã ẩn. Nhấn %1$@ để hiện.";
+"privateDetailsPointAddress" = "Địa chỉ mạng đã ẩn. Bấm để hiện.";
+"privateDetailsPointEmail" = "Email đã ẩn. Bấm để hiện.";
+"privateDetailsPointKey" = "Khóa đã ẩn. Bấm để hiện.";
+"privateDetailsStandInAddress" = "Địa chỉ %1$@";
+"privateDetailsStandInEmail" = "Email %1$@";
+"privateDetailsStandInKey" = "Khóa %1$@";
 "projectFilesAfter" = "Sau";
 "projectFilesApply" = "Áp dụng";
 "projectFilesApplyFailed" = "Không thể áp dụng thay đổi này. Vui lòng thử lại.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — không thể chạy thuyền phó của bạn";
 "settingsGeneralNotify" = "Thông báo khi thuyền phó cần tôi";
 "settingsGeneralNotifyDescription" = "Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.";
+"settingsGeneralPrivateDetails" = "Hiện thông tin cá nhân";
+"settingsGeneralPrivateDetailsDescription" = "Khi tắt, email, địa chỉ mạng và khóa hiện thành thanh xám, để bạn có thể chia sẻ hoặc ghi lại màn hình. Bấm vào một thanh để hiện nó. Hình ảnh không thay đổi.";
 "settingsGeneralPurge" = "Xóa sạch dữ liệu tác vụ";
 "settingsGeneralPurgeButton" = "Xóa sạch";
 "settingsGeneralPurgeConfirm" = "Xác nhận xóa sạch";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ chuyển sang console văn bản";
 "settingsKeyboardJobTypesByCode" = "%1$@ nhập một ký tự theo mã của nó";
 "settingsKeyboardJobUndoes" = "%1$@ hoàn tác";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl hoặc Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ hoặc ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ hoặc ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "hộp thư đến, ghi chú, dòng lệnh, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, phím tắt, phím";
 "settingsPlaceWordsNotifications" = "thông báo, cảnh báo, biểu ngữ";
+"settingsPlaceWordsPrivateDetails" = "quyền riêng tư, email, địa chỉ IP, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn";
 "settingsPlaceWordsPurge" = "xóa, xóa sạch, dọn dẹp, dung lượng ổ đĩa";
 "settingsPlaceWordsReset" = "bắt đầu lại, xóa, khôi phục gốc";
 "settingsPlaceWordsSize" = "thu phóng, tỉ lệ, cỡ chữ, to hơn, nhỏ hơn";

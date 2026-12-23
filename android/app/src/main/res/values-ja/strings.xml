@@ -1641,6 +1641,8 @@
     <string name="commandPanelNowGroupWords">並べ替え, タグ, 順序</string>
     <string name="commandPanelNowTagFilter">タグでタスクを絞り込む</string>
     <string name="commandPanelNowTagFilterWords">タグ, ラベル</string>
+    <string name="commandPrivateToggle">個人情報を表示または非表示</string>
+    <string name="commandPrivateToggleWords">プライバシー, メール, アドレス, キー, 画面共有, 配信, 録画, 隠す</string>
     <string name="commandProjectFocusClear">すべてのプロジェクトを表示</string>
     <string name="commandProjectFocusClearWords">フィルター, 絞り込み, プロジェクト, 解除</string>
     <string name="commandProjectFocusOpen">プロジェクトに絞り込む</string>
@@ -4652,6 +4654,15 @@
     <string name="policySourceParent">親タスク</string>
     <string name="policySourceProject">プロジェクトの設定</string>
     <string name="policySourceTask">このタスク</string>
+    <string name="privateDetailsFocusAddress">非表示のネットワークアドレス。%1$s で表示します。</string>
+    <string name="privateDetailsFocusEmail">非表示のメールアドレス。%1$s で表示します。</string>
+    <string name="privateDetailsFocusKey">非表示のキー。%1$s で表示します。</string>
+    <string name="privateDetailsPointAddress">非表示のネットワークアドレス。クリックで表示します。</string>
+    <string name="privateDetailsPointEmail">非表示のメールアドレス。クリックで表示します。</string>
+    <string name="privateDetailsPointKey">非表示のキー。クリックで表示します。</string>
+    <string name="privateDetailsStandInAddress">アドレス %1$s</string>
+    <string name="privateDetailsStandInEmail">メール %1$s</string>
+    <string name="privateDetailsStandInKey">キー %1$s</string>
     <string name="projectFilesAfter">変更後</string>
     <string name="projectFilesApply">適用</string>
     <string name="projectFilesApplyFailed">この変更を適用できませんでした。もう一度お試しください。</string>
@@ -6507,6 +6518,8 @@
     <string name="settingsGeneralModelStranded">%1$s — 一等航海士を実行できません</string>
     <string name="settingsGeneralNotify">一等航海士が呼んでいるときに通知</string>
     <string name="settingsGeneralNotifyDescription">ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。</string>
+    <string name="settingsGeneralPrivateDetails">個人情報を表示</string>
+    <string name="settingsGeneralPrivateDetailsDescription">オフのとき、メールアドレス、ネットワークアドレス、キーは灰色のバーで表示されるので、画面を共有したり録画したりできます。バーをクリックすると表示されます。画像は変わりません。</string>
     <string name="settingsGeneralPurge">タスクのデータを消去</string>
     <string name="settingsGeneralPurgeButton">消去</string>
     <string name="settingsGeneralPurgeConfirm">消去を確定</string>
@@ -6821,6 +6834,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s はテキストコンソールに切り替えます</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s は文字をコードで入力します</string>
     <string name="settingsKeyboardJobUndoes">%1$s は取り消します</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl か Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃、⌥ のいずれか</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ か ⌃</string>
@@ -7152,6 +7166,7 @@
     <string name="settingsPlaceWordsInbox">受信箱, メモ, コマンドライン, ターミナル</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, ショートカット, キー</string>
     <string name="settingsPlaceWordsNotifications">通知, アラート, バナー</string>
+    <string name="settingsPlaceWordsPrivateDetails">プライバシー, メール, IP アドレス, キー, 画面共有, 配信, 録画, 隠す</string>
     <string name="settingsPlaceWordsPurge">削除, 消去, 片付け, ディスク容量</string>
     <string name="settingsPlaceWordsReset">やり直す, 消去, 初期化</string>
     <string name="settingsPlaceWordsSize">ズーム, 拡大縮小, 文字サイズ, 大きく, 小さく</string>

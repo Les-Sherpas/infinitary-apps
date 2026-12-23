@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "並べ替え, タグ, 順序";
 "commandPanelNowTagFilter" = "タグでタスクを絞り込む";
 "commandPanelNowTagFilterWords" = "タグ, ラベル";
+"commandPrivateToggle" = "個人情報を表示または非表示";
+"commandPrivateToggleWords" = "プライバシー, メール, アドレス, キー, 画面共有, 配信, 録画, 隠す";
 "commandProjectFocusClear" = "すべてのプロジェクトを表示";
 "commandProjectFocusClearWords" = "フィルター, 絞り込み, プロジェクト, 解除";
 "commandProjectFocusOpen" = "プロジェクトに絞り込む";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "親タスク";
 "policySourceProject" = "プロジェクトの設定";
 "policySourceTask" = "このタスク";
+"privateDetailsFocusAddress" = "非表示のネットワークアドレス。%1$@ で表示します。";
+"privateDetailsFocusEmail" = "非表示のメールアドレス。%1$@ で表示します。";
+"privateDetailsFocusKey" = "非表示のキー。%1$@ で表示します。";
+"privateDetailsPointAddress" = "非表示のネットワークアドレス。クリックで表示します。";
+"privateDetailsPointEmail" = "非表示のメールアドレス。クリックで表示します。";
+"privateDetailsPointKey" = "非表示のキー。クリックで表示します。";
+"privateDetailsStandInAddress" = "アドレス %1$@";
+"privateDetailsStandInEmail" = "メール %1$@";
+"privateDetailsStandInKey" = "キー %1$@";
 "projectFilesAfter" = "変更後";
 "projectFilesApply" = "適用";
 "projectFilesApplyFailed" = "この変更を適用できませんでした。もう一度お試しください。";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — 一等航海士を実行できません";
 "settingsGeneralNotify" = "一等航海士が呼んでいるときに通知";
 "settingsGeneralNotifyDescription" = "ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。";
+"settingsGeneralPrivateDetails" = "個人情報を表示";
+"settingsGeneralPrivateDetailsDescription" = "オフのとき、メールアドレス、ネットワークアドレス、キーは灰色のバーで表示されるので、画面を共有したり録画したりできます。バーをクリックすると表示されます。画像は変わりません。";
 "settingsGeneralPurge" = "タスクのデータを消去";
 "settingsGeneralPurgeButton" = "消去";
 "settingsGeneralPurgeConfirm" = "消去を確定";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ はテキストコンソールに切り替えます";
 "settingsKeyboardJobTypesByCode" = "%1$@ は文字をコードで入力します";
 "settingsKeyboardJobUndoes" = "%1$@ は取り消します";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl か Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃、⌥ のいずれか";
 "settingsKeyboardKeysCommandMac" = "⌘ か ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "受信箱, メモ, コマンドライン, ターミナル";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, ショートカット, キー";
 "settingsPlaceWordsNotifications" = "通知, アラート, バナー";
+"settingsPlaceWordsPrivateDetails" = "プライバシー, メール, IP アドレス, キー, 画面共有, 配信, 録画, 隠す";
 "settingsPlaceWordsPurge" = "削除, 消去, 片付け, ディスク容量";
 "settingsPlaceWordsReset" = "やり直す, 消去, 初期化";
 "settingsPlaceWordsSize" = "ズーム, 拡大縮小, 文字サイズ, 大きく, 小さく";

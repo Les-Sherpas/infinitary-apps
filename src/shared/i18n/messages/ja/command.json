@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "並べ替え, タグ, 順序",
   "commandPanelNowTagFilter": "タグでタスクを絞り込む",
   "commandPanelNowTagFilterWords": "タグ, ラベル",
+  "commandPrivateToggle": "個人情報を表示または非表示",
+  "commandPrivateToggleWords": "プライバシー, メール, アドレス, キー, 画面共有, 配信, 録画, 隠す",
   "commandProjectFocusClear": "すべてのプロジェクトを表示",
   "commandProjectFocusClearWords": "フィルター, 絞り込み, プロジェクト, 解除",
   "commandProjectFocusOpen": "プロジェクトに絞り込む",

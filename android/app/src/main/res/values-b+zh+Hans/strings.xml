@@ -1641,6 +1641,8 @@
     <string name="commandPanelNowGroupWords">排序, 标签, 顺序</string>
     <string name="commandPanelNowTagFilter">按标签筛选任务</string>
     <string name="commandPanelNowTagFilterWords">标签, 分类</string>
+    <string name="commandPrivateToggle">显示或隐藏个人信息</string>
+    <string name="commandPrivateToggleWords">隐私, 邮箱, 电子邮件, 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏</string>
     <string name="commandProjectFocusClear">显示所有项目</string>
     <string name="commandProjectFocusClearWords">筛选, 聚焦, 项目, 清除</string>
     <string name="commandProjectFocusOpen">聚焦于一个项目</string>
@@ -4652,6 +4654,15 @@
     <string name="policySourceParent">上层任务</string>
     <string name="policySourceProject">项目设置</string>
     <string name="policySourceTask">此任务</string>
+    <string name="privateDetailsFocusAddress">已隐藏的网络地址。按 %1$s 显示。</string>
+    <string name="privateDetailsFocusEmail">已隐藏的电子邮件地址。按 %1$s 显示。</string>
+    <string name="privateDetailsFocusKey">已隐藏的密钥。按 %1$s 显示。</string>
+    <string name="privateDetailsPointAddress">已隐藏的网络地址。点按即可显示。</string>
+    <string name="privateDetailsPointEmail">已隐藏的电子邮件地址。点按即可显示。</string>
+    <string name="privateDetailsPointKey">已隐藏的密钥。点按即可显示。</string>
+    <string name="privateDetailsStandInAddress">地址 %1$s</string>
+    <string name="privateDetailsStandInEmail">邮箱 %1$s</string>
+    <string name="privateDetailsStandInKey">密钥 %1$s</string>
     <string name="projectFilesAfter">之后</string>
     <string name="projectFilesApply">应用</string>
     <string name="projectFilesApplyFailed">无法应用此更改。请再试一次。</string>
@@ -6507,6 +6518,8 @@
     <string name="settingsGeneralModelStranded">%1$s——无法运行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我时通知我</string>
     <string name="settingsGeneralNotifyDescription">窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。</string>
+    <string name="settingsGeneralPrivateDetails">显示个人信息</string>
+    <string name="settingsGeneralPrivateDetailsDescription">关闭时，电子邮件地址、网络地址和密钥显示为灰色条，方便你共享或录制屏幕。点按灰色条即可显示。图片不会改变。</string>
     <string name="settingsGeneralPurge">清除任务数据</string>
     <string name="settingsGeneralPurgeButton">清除</string>
     <string name="settingsGeneralPurgeConfirm">确认清除</string>
@@ -6821,6 +6834,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s 用于切换到文本控制台</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s 用于按编码输入字符</string>
     <string name="settingsKeyboardJobUndoes">%1$s 用于撤销</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 或 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃ 或 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 或 ⌃</string>
@@ -7152,6 +7166,7 @@
     <string name="settingsPlaceWordsInbox">收件箱, 笔记, 命令行, 终端</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 快捷键, 按键</string>
     <string name="settingsPlaceWordsNotifications">通知, 提醒, 横幅</string>
+    <string name="settingsPlaceWordsPrivateDetails">隐私, 邮箱, 电子邮件, IP 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏</string>
     <string name="settingsPlaceWordsPurge">删除, 清除, 清理, 磁盘空间</string>
     <string name="settingsPlaceWordsReset">重新开始, 清除, 恢复出厂</string>
     <string name="settingsPlaceWordsSize">缩放, 比例, 文字大小, 放大, 缩小</string>

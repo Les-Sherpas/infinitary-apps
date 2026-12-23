@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "排序, 标签, 顺序";
 "commandPanelNowTagFilter" = "按标签筛选任务";
 "commandPanelNowTagFilterWords" = "标签, 分类";
+"commandPrivateToggle" = "显示或隐藏个人信息";
+"commandPrivateToggleWords" = "隐私, 邮箱, 电子邮件, 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏";
 "commandProjectFocusClear" = "显示所有项目";
 "commandProjectFocusClearWords" = "筛选, 聚焦, 项目, 清除";
 "commandProjectFocusOpen" = "聚焦于一个项目";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "上层任务";
 "policySourceProject" = "项目设置";
 "policySourceTask" = "此任务";
+"privateDetailsFocusAddress" = "已隐藏的网络地址。按 %1$@ 显示。";
+"privateDetailsFocusEmail" = "已隐藏的电子邮件地址。按 %1$@ 显示。";
+"privateDetailsFocusKey" = "已隐藏的密钥。按 %1$@ 显示。";
+"privateDetailsPointAddress" = "已隐藏的网络地址。点按即可显示。";
+"privateDetailsPointEmail" = "已隐藏的电子邮件地址。点按即可显示。";
+"privateDetailsPointKey" = "已隐藏的密钥。点按即可显示。";
+"privateDetailsStandInAddress" = "地址 %1$@";
+"privateDetailsStandInEmail" = "邮箱 %1$@";
+"privateDetailsStandInKey" = "密钥 %1$@";
 "projectFilesAfter" = "之后";
 "projectFilesApply" = "应用";
 "projectFilesApplyFailed" = "无法应用此更改。请再试一次。";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@——无法运行你的大副";
 "settingsGeneralNotify" = "大副需要我时通知我";
 "settingsGeneralNotifyDescription" = "窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。";
+"settingsGeneralPrivateDetails" = "显示个人信息";
+"settingsGeneralPrivateDetailsDescription" = "关闭时，电子邮件地址、网络地址和密钥显示为灰色条，方便你共享或录制屏幕。点按灰色条即可显示。图片不会改变。";
 "settingsGeneralPurge" = "清除任务数据";
 "settingsGeneralPurgeButton" = "清除";
 "settingsGeneralPurgeConfirm" = "确认清除";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ 用于切换到文本控制台";
 "settingsKeyboardJobTypesByCode" = "%1$@ 用于按编码输入字符";
 "settingsKeyboardJobUndoes" = "%1$@ 用于撤销";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 或 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃ 或 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 或 ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "收件箱, 笔记, 命令行, 终端";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, 快捷键, 按键";
 "settingsPlaceWordsNotifications" = "通知, 提醒, 横幅";
+"settingsPlaceWordsPrivateDetails" = "隐私, 邮箱, 电子邮件, IP 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏";
 "settingsPlaceWordsPurge" = "删除, 清除, 清理, 磁盘空间";
 "settingsPlaceWordsReset" = "重新开始, 清除, 恢复出厂";
 "settingsPlaceWordsSize" = "缩放, 比例, 文字大小, 放大, 缩小";

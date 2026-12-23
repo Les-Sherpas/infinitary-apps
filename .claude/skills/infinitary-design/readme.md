@@ -269,6 +269,9 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label, never the native title, for the pointer's rest and the keyboard's focus alike.
   The element that holds it is a Tab stop of its own (words cut short only while cut), and its accessible name or description carries the same words, because the label is hidden from assistive technology (`docs/keyboard.md`, "Facts shown on rest").
   A control that cannot be pressed for a reason is marked off rather than disabled - dimmed, still a Tab stop, its reason on rest and as its description - and a fact that sits inside a control rides that control's focus and description.
+- **Personal details on screen:** an email address, a network address written as numbers or a key never draws in the open while Settings → General → Show personal details is off, so a screen share, recording or stream shows none (`docs/private-details.md`).
+  Draw them as ordinary text and the window's pass covers them with a bar; a new surface that draws outside the DOM's text, such as a canvas, a native list's option or a system notification, hides them itself, with a stand-in (Email 1, Email 2) where two must be told apart (`PrivateText`, `withStandIns`).
+  Names, computer names, user names and folder paths stay drawn, and pictures stay as drawn.
 - **Transparency/blur:** overlays use `--blur-overlay` over `--bg-0` at ~80% opacity — used only for modal-level surfaces.
 - **Data viz:** thin 2–3px bars, mono numerals, semantic pace colors; no chart junk.
 
