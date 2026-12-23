@@ -34,7 +34,6 @@ import {
   git,
   gitFailure,
   inheritWorktreeRemotes,
-  isGitRepo,
   nearestAncestor,
   REMOTE_TIMEOUT_MS,
   readFilesTree,
@@ -83,6 +82,7 @@ import {
   OLDER_SEEDED_REF,
   SEEDED_REF,
 } from "./workspaceRefs";
+import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
   dropHandoverMark,
@@ -738,6 +738,8 @@ export class WorkspaceService {
     if (place.refused === "other")
       throw new Error(`Worktree path ${cwd} exists but is not on ${branch}; refuse to reuse it.`);
     if (place.place === "reuse") {
+      // Back on the branch before the move: `reset` on a detached HEAD would leave the branch behind.
+      if (place.attach) await git(cwd, ["checkout", "--quiet", branch]);
       // Only an idle copy still at its assigned base may move. --keep
       // also refuses an edit that raced the clean check in `worktreePlace`.
       if (place.reset) await git(cwd, ["reset", "--keep", place.reset]);
@@ -1606,57 +1608,11 @@ async function deleteTree(dir: string): Promise<void> {
   }
 }
 
-/**
- * What the folder `cwd` means for a task's working copy made there on
- * `branch` (`createTaskWorktree`), read without changing it: `free` with
- * nothing there; `clear` with a folder that is no git repository, which
- * goes; `reuse` with a working copy already on `branch`, moved to `at`'s
- * commit by `reset` when it is still idle at `previousHead`; `take` with a
- * copy a quit left at the task's `own` path before its branch switch, which
- * switches losing nothing (`copyToTakeBack`); else `refused`: the copy has
- * `edits` or other `commits`, or the folder holds `other` work.
- */
-async function worktreePlace(
-  repo: string,
-  cwd: string,
-  branch: string,
-  at: { headSha: string; previousHead?: string } | undefined,
-  own: boolean,
-): Promise<
-  | { place: "free" | "clear"; refused?: undefined }
-  | { place: "reuse"; reset?: string; refused?: undefined }
-  | { place: "take"; source: "pool" | "new"; refused?: undefined }
-  | { refused: "edits" | "commits" | "other"; place?: undefined }
-> {
-  if (await isMatchingWorktree(cwd, branch)) {
-    if (!at) return { place: "reuse" };
-    const head = await readBranchHead(repo, branch);
-    if (await git(cwd, ["status", "--porcelain"])) return { refused: "edits" };
-    if (head === at.headSha) return { place: "reuse" };
-    if (!at.previousHead || head !== at.previousHead) return { refused: "commits" };
-    return { place: "reuse", reset: at.headSha };
-  }
-  if (!existsSync(cwd)) return { place: "free" };
-  const source = own ? await copyToTakeBack(cwd, repo) : null;
-  if (source) return { place: "take", source };
-  if (at || (await isGitRepo(cwd))) return { refused: "other" };
-  return { place: "clear" };
-}
-
 /** What `rehearseMovingWorktree` reads: a refusal, a branch tip to read where `head` is, or nothing that refuses. */
 export type WorktreeRehearsal =
   | { refused: { kind: "path" | "branch"; text: string }; unread?: undefined }
   | { unread: { branch: string; tip: string }; refused?: undefined }
   | { refused?: undefined; unread?: undefined };
-
-async function isMatchingWorktree(cwd: string, branch: string): Promise<boolean> {
-  if (!existsSync(cwd)) return false;
-  try {
-    return (await git(cwd, ["rev-parse", "--abbrev-ref", "HEAD"])) === branch;
-  } catch {
-    return false;
-  }
-}
 
 async function branchExists(repo: string, branch: string): Promise<boolean> {
   try {
