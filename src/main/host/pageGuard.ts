@@ -36,6 +36,7 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   // while that script runs, and call only what the browser gave.
   const apply = Reflect.apply;
   const define = Object.defineProperty;
+  const inherit = Object.create;
   const lower = String.prototype.toLowerCase;
   const reject = Promise.reject;
   const Pending = Promise;
@@ -68,33 +69,6 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
     if (typeof own !== "function") return;
     define(owner, name, { __proto__: null, value: make(own), writable: true, configurable: true });
   };
-  const container = globalThis.CredentialsContainer && CredentialsContainer.prototype;
-  for (const name of ["get", "create"]) {
-    replace(container, name, (own) => ({ [name](options) {
-      if (!options || !options.publicKey || options.mediation === "conditional") {
-        return apply(own, this, arguments);
-      }
-      const self = this, args = arguments;
-      return answeredBy("passkey", (n, allow) => {
-        if (!allow) { done(n); throw refused(); }
-        const call = apply(own, self, args);
-        apply(then, call, [() => done(n), () => done(n)]);
-        return call;
-      });
-    } })[name]);
-  }
-  // The quiet request is never offered: a passkey picked from Chrome's own list
-  // would skip the ask, so a site uses its passkey button instead.
-  replace(globalThis.PublicKeyCredential, "isConditionalMediationAvailable", () =>
-    function isConditionalMediationAvailable() { return Promise.resolve(false); });
-  replace(globalThis.PublicKeyCredential, "getClientCapabilities", (own) =>
-    function getClientCapabilities() {
-      return own.call(PublicKeyCredential).then((found) => ({ ...found, conditionalGet: false, conditionalCreate: false }));
-    });
-  replace(globalThis.PublicKeyCredential, "isUserVerifyingPlatformAuthenticatorAvailable", (own) =>
-    function isUserVerifyingPlatformAuthenticatorAvailable() {
-      return answeredBy("platform", (n, allow) => { done(n); return allow ? apply(own, PublicKeyCredential, []) : false; });
-    });
   const asking = (kind, own, self, args) => answeredBy(kind, (n, allow) => {
     done(n);
     if (!allow) throw refused();
@@ -141,6 +115,59 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
           if (typeof failure === "function") apply(failure, undefined, [refused()]);
         });
       } })[name]));
+  // The browser reads each member of a passkey request once, as WebIDL
+  // converts it. So the guard reads mediation and publicKey once each,
+  // decides on what it read, and gives the browser a request whose two are
+  // fixed to that, its other members read through to the page's own: a
+  // getter or proxy that answers differently on a second read never reaches
+  // the browser unasked. A publicKey asks for a passkey when it is an object,
+  // as the browser converts it, document.all included; anything else the
+  // browser refuses before any prompt. The quiet request (mediation
+  // "conditional") is left to wait as the page made it.
+  const passkeyAsked = (options) => {
+    if (!isObject(options)) return { __proto__: null, passkey: false, given: options };
+    const read = options.mediation;
+    const mediation = read === undefined ? undefined : \`\${read}\`;
+    const publicKey = options.publicKey;
+    const given = inherit(options, {
+      __proto__: null,
+      mediation: { __proto__: null, value: mediation },
+      publicKey: { __proto__: null, value: publicKey },
+    });
+    return { __proto__: null, passkey: isObject(publicKey) && mediation !== "conditional", given };
+  };
+  const guardPasskeys = (realm) => {
+    each(["get", "create"], (name) =>
+      replace(realm.CredentialsContainer && realm.CredentialsContainer.prototype, name, (own) =>
+        ({ [name](options) {
+          let asked;
+          try { asked = passkeyAsked(options); } catch (error) { return apply(reject, Pending, [error]); }
+          const self = this, given = asked.given;
+          if (!asked.passkey) return apply(own, self, [given]);
+          return answeredBy("passkey", (n, allow) => {
+            if (!allow) { done(n); throw refused(); }
+            const call = apply(own, self, [given]);
+            apply(then, call, [() => done(n), () => done(n)]);
+            return call;
+          });
+        } })[name]));
+    // The quiet request is never offered: a passkey picked from Chrome's own
+    // list would skip the ask, so a site uses its passkey button instead.
+    const credential = realm.PublicKeyCredential;
+    replace(credential, "isConditionalMediationAvailable", () =>
+      function isConditionalMediationAvailable() { return new Pending((resolve) => resolve(false)); });
+    replace(credential, "getClientCapabilities", (own) =>
+      function getClientCapabilities() {
+        return apply(then, apply(own, credential, []), [
+          (found) => ({ ...found, conditionalGet: false, conditionalCreate: false }),
+        ]);
+      });
+    replace(credential, "isUserVerifyingPlatformAuthenticatorAvailable", (own) =>
+      function isUserVerifyingPlatformAuthenticatorAvailable() {
+        return answeredBy("platform", (n, allow) => { done(n); return allow ? apply(own, credential, []) : false; });
+      });
+  };
+  guardPasskeys(globalThis);
   const guardReads = (owner) =>
     each(["read", "readText"], (name) =>
       replace(owner, name, (own) =>
@@ -178,23 +205,32 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   guardCommands(globalThis.Document && Document.prototype);
   // A window the page opens has its own guard at once in Chrome's engine, and
   // in the built-in engine only once the host reaches it: until then this
-  // page's guard covers its clipboard reads, writes and copy commands and the
-  // windows it opens, while it keeps the globals it opened with.
-  const guardOpen = (owner) =>
+  // page's guard covers its clipboard reads, writes and copy commands, its
+  // passkey requests and the windows it opens, while it keeps the globals it
+  // opened with. document.open given three arguments opens a window, as the
+  // HTML standard makes it window.open.
+  const guardOpened = (opened) => {
+    try {
+      const clipboard = opened.Clipboard && opened.Clipboard.prototype;
+      guardReads(clipboard);
+      guardWrites(clipboard, false);
+      guardCommands(opened.Document && opened.Document.prototype);
+      guardPasskeys(opened);
+      guardOpen(opened);
+    } catch {
+      // No window, or one of another site, which the page cannot reach into.
+    }
+    return opened;
+  };
+  const guardOpen = (owner) => {
     replace(owner, "open", (own) =>
+      function open() { return guardOpened(apply(own, this, arguments)); });
+    replace(owner.Document && owner.Document.prototype, "open", (own) =>
       function open() {
-        const opened = apply(own, this, arguments);
-        try {
-          const clipboard = opened.Clipboard && opened.Clipboard.prototype;
-          guardReads(clipboard);
-          guardWrites(clipboard, false);
-          guardCommands(opened.Document && opened.Document.prototype);
-          guardOpen(opened);
-        } catch {
-          // No window, or one of another site, which the page cannot reach into.
-        }
-        return opened;
+        const made = apply(own, this, arguments);
+        return arguments.length > 2 ? guardOpened(made) : made;
       });
+  };
   guardOpen(globalThis);
   // A copy or cut is told as it starts and, once the page's handlers and the
   // browser's own copy ran, whether it put words, so the host reads its
