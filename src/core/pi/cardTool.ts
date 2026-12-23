@@ -459,15 +459,17 @@ export const REPLY_ALONE_REFUSAL =
   "Card refused: give title and body. Leave them out only to write reply alone, with id naming the card whose thread it writes on. Nothing was shown.";
 
 /**
- * The refusal of a first mate reply alone that names reads, sql or files. A write with no body
- * adds a line to the thread and leaves the card as it is, so whatever reach it named would be
- * dropped with no word; a card's reads, views and files change only with its body.
+ * The refusal of a first mate reply alone that names reads, sql, files or actions. A write with
+ * no body adds a line to the thread and leaves the card as it is, so whatever it named would be
+ * dropped with no word; a card's reads, views, files and buttons change only with its body.
+ * An empty list names nothing, so it drops nothing and the line is written.
  */
 function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
   const named = [
     params.reads?.length && "reads",
     params.sql?.length && "sql",
     params.files?.length && "files",
+    params.actions?.length && "actions",
   ].filter(Boolean);
   if (named.length === 0) return undefined;
   // i18n-exempt: a refusal served only to the first mate's model
