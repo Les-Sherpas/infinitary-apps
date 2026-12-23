@@ -3913,6 +3913,11 @@
     <string name="panelSettingsUsage">Uso</string>
     <string name="panelStillWorking">Ainda trabalhando nisso</string>
     <string name="panelStoppedLine">Este painel parou de desenhar.</string>
+    <string name="panelTitleActivity">Atividade</string>
+    <string name="panelTitleAutomation">Automação</string>
+    <string name="panelTitleBatches">Lotes</string>
+    <string name="panelTitleKnowledge">Conhecimento</string>
+    <string name="panelTitleTasks">Tarefas</string>
     <string name="panelUnresponsiveLine">Este painel parou de responder.</string>
     <string name="pastEndingAnOption">uma opção</string>
     <string name="pastEndingAuthorWithdrawal">Retirado pelo autor</string>
@@ -8104,7 +8109,6 @@
     <string name="settingsRunbookArchitectureName">Arquitetura avançada</string>
     <string name="settingsRunbookBatchesDescription">Faça o merge das suas mudanças aprovadas juntas em uma única solicitação de pull em lote, para que as verificações rodem uma vez. Ative para escolher isso em um projeto.</string>
     <string name="settingsRunbookBatchesName">Solicitações de pull em lote</string>
-    <string name="settingsRunbookBatchesPanel">Lotes</string>
     <string name="settingsRunbookBringSecretsDescription">Como um tripulante traz segredos de outra ferramenta, como Automic Vault, um arquivo .env ou as Chaves do macOS, para Segredos sem que nenhum agente veja um valor. Só é lido durante uma transferência.</string>
     <string name="settingsRunbookBringSecretsName">Trazer segredos</string>
     <string name="settingsRunbookCareDescription">O que cada nível de cuidado pede de uma mudança: Rápido, Padrão e Cuidadoso.</string>

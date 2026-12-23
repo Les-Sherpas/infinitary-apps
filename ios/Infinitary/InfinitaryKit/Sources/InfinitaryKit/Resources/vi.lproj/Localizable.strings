@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "Sử dụng";
 "panelStillWorking" = "Vẫn đang xử lý";
 "panelStoppedLine" = "Bảng này đã ngừng hiển thị.";
+"panelTitleActivity" = "Hoạt động";
+"panelTitleAutomation" = "Tự động hóa";
+"panelTitleBatches" = "Lô gộp";
+"panelTitleKnowledge" = "Kiến thức";
+"panelTitleTasks" = "Tác vụ";
 "panelUnresponsiveLine" = "Bảng này đã ngừng phản hồi.";
 "pastEndingAnOption" = "một lựa chọn";
 "pastEndingAuthorWithdrawal" = "Người tạo đã rút lại";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "Kiến trúc nâng cao";
 "settingsRunbookBatchesDescription" = "Gộp chung các thay đổi đã duyệt của bạn thành một pull request theo lô để các kiểm tra chỉ chạy một lần. Bật mục này để chọn dùng cho một dự án.";
 "settingsRunbookBatchesName" = "Pull request theo lô";
-"settingsRunbookBatchesPanel" = "Lô gộp";
 "settingsRunbookBringSecretsDescription" = "Cách một thủy thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.";
 "settingsRunbookBringSecretsName" = "Chuyển bí mật vào";
 "settingsRunbookCareDescription" = "Yêu cầu của từng mức độ kỹ lưỡng đối với một thay đổi: Nhanh, Mặc định và Cẩn thận.";

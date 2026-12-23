@@ -4043,6 +4043,11 @@
     <string name="panelSettingsUsage">Użycie</string>
     <string name="panelStillWorking">Praca nad tym nadal trwa</string>
     <string name="panelStoppedLine">Ten panel przestał się rysować.</string>
+    <string name="panelTitleActivity">Aktywność</string>
+    <string name="panelTitleAutomation">Automatyzacja</string>
+    <string name="panelTitleBatches">Pakiety</string>
+    <string name="panelTitleKnowledge">Wiedza</string>
+    <string name="panelTitleTasks">Zadania</string>
     <string name="panelUnresponsiveLine">Ten panel przestał odpowiadać.</string>
     <string name="pastEndingAnOption">opcja</string>
     <string name="pastEndingAuthorWithdrawal">Wycofana przez autora</string>
@@ -8361,7 +8366,6 @@
     <string name="settingsRunbookArchitectureName">Zaawansowana architektura</string>
     <string name="settingsRunbookBatchesDescription">Scalaj zatwierdzone zmiany razem jako jeden zbiorczy pull request, żeby ich kontrole uruchamiały się raz. Włącz, żeby móc wybrać to dla projektu.</string>
     <string name="settingsRunbookBatchesName">Zbiorcze pull requesty</string>
-    <string name="settingsRunbookBatchesPanel">Pakiety</string>
     <string name="settingsRunbookBringSecretsDescription">Jak członek załogi przenosi sekrety z innego narzędzia, na przykład Automic Vault, pliku .env albo pęku kluczy macOS, do Sekretów tak, żeby żaden agent nie zobaczył wartości. Czytana tylko podczas przenoszenia.</string>
     <string name="settingsRunbookBringSecretsName">Przenoszenie sekretów</string>
     <string name="settingsRunbookCareDescription">Czego każdy poziom staranności wymaga od zmiany: Szybko, Standardowo i Starannie.</string>

@@ -168,5 +168,10 @@
   "panelSettingsUsage": "الاستخدام",
   "panelStillWorking": "لا يزال العمل على هذا جاريًا",
   "panelStoppedLine": "توقفت هذه اللوحة عن الرسم.",
+  "panelTitleActivity": "النشاط",
+  "panelTitleAutomation": "الأتمتة",
+  "panelTitleBatches": "الدفعات",
+  "panelTitleKnowledge": "المعرفة",
+  "panelTitleTasks": "المهام",
   "panelUnresponsiveLine": "توقفت هذه اللوحة عن الاستجابة."
 }

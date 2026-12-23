@@ -2246,7 +2246,6 @@
   "settingsRunbookArchitectureName": "Architecture avancée",
   "settingsRunbookBatchesDescription": "Fusionnez vos changements approuvés ensemble dans une seule demande de tirage groupée, pour que leurs vérifications ne s’exécutent qu’une fois. Activez-le pour le choisir pour un projet.",
   "settingsRunbookBatchesName": "Demandes de tirage groupées",
-  "settingsRunbookBatchesPanel": "Lots",
   "settingsRunbookBringSecretsDescription": "Comment un équipier importe des secrets d’un autre outil, comme Automic Vault, un fichier .env ou le trousseau macOS, dans Secrets sans qu’aucun agent voie une valeur. Lu seulement pendant une importation.",
   "settingsRunbookBringSecretsName": "Importer des secrets",
   "settingsRunbookCareDescription": "Ce que chaque niveau de soin demande à un changement : Rapide, Par défaut et Minutieux.",

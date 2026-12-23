@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "الاستخدام";
 "panelStillWorking" = "لا يزال العمل على هذا جاريًا";
 "panelStoppedLine" = "توقفت هذه اللوحة عن الرسم.";
+"panelTitleActivity" = "النشاط";
+"panelTitleAutomation" = "الأتمتة";
+"panelTitleBatches" = "الدفعات";
+"panelTitleKnowledge" = "المعرفة";
+"panelTitleTasks" = "المهام";
 "panelUnresponsiveLine" = "توقفت هذه اللوحة عن الاستجابة.";
 "pastEndingAnOption" = "خيار";
 "pastEndingAuthorWithdrawal" = "سحبها كاتبها";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "البنية المتقدمة";
 "settingsRunbookBatchesDescription" = "ادمج تغييراتك الموافق عليها معًا في طلب سحب مجمّع واحد، فتعمل فحوصها مرة واحدة. فعّله لتختاره لمشروع.";
 "settingsRunbookBatchesName" = "طلبات السحب المجمّعة";
-"settingsRunbookBatchesPanel" = "الدفعات";
 "settingsRunbookBringSecretsDescription" = "كيف ينقل فرد من الطاقم الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.";
 "settingsRunbookBringSecretsName" = "نقل الأسرار";
 "settingsRunbookCareDescription" = "ما يطلبه كل مستوى عناية من التغيير: سريع وافتراضي ومتأنٍّ.";

@@ -3653,6 +3653,11 @@
     <string name="panelSettingsUsage">用量</string>
     <string name="panelStillWorking">仍在處理中</string>
     <string name="panelStoppedLine">這個面板停止繪製了。</string>
+    <string name="panelTitleActivity">動態</string>
+    <string name="panelTitleAutomation">自動化</string>
+    <string name="panelTitleBatches">批次</string>
+    <string name="panelTitleKnowledge">知識</string>
+    <string name="panelTitleTasks">任務</string>
     <string name="panelUnresponsiveLine">這個面板停止回應了。</string>
     <string name="pastEndingAnOption">一個選項</string>
     <string name="pastEndingAuthorWithdrawal">已由作者撤回</string>
@@ -7590,7 +7595,6 @@
     <string name="settingsRunbookArchitectureName">進階架構</string>
     <string name="settingsRunbookBatchesDescription">把你核准的變更合在一個批次 pull request 裡一起合併，這樣它們的檢查只執行一次。開啟後可以為專案選擇它。</string>
     <string name="settingsRunbookBatchesName">批次 pull request</string>
-    <string name="settingsRunbookBatchesPanel">批次</string>
     <string name="settingsRunbookBringSecretsDescription">船員如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。</string>
     <string name="settingsRunbookBringSecretsName">移入機密</string>
     <string name="settingsRunbookCareDescription">每個謹慎度等級對變更的要求：快速、預設和謹慎。</string>

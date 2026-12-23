@@ -2148,7 +2148,6 @@
   "settingsRunbookArchitectureName": "進階架構",
   "settingsRunbookBatchesDescription": "把你核准的變更合在一個批次 pull request 裡一起合併，這樣它們的檢查只執行一次。開啟後可以為專案選擇它。",
   "settingsRunbookBatchesName": "批次 pull request",
-  "settingsRunbookBatchesPanel": "批次",
   "settingsRunbookBringSecretsDescription": "船員如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。",
   "settingsRunbookBringSecretsName": "移入機密",
   "settingsRunbookCareDescription": "每個謹慎度等級對變更的要求：快速、預設和謹慎。",
