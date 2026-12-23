@@ -18,6 +18,7 @@ import type {
   TaskSelection,
   TaskSelectionInput,
 } from "../storage/taskSelection";
+import type { WindowUsageRow } from "../storage/usageStore";
 import type {
   CostLimitRecentInput,
   RecordAnswer,
@@ -25,6 +26,7 @@ import type {
   RecordParent,
   RecordRead,
   WarmTableAnswer,
+  WindowUsageInput,
 } from "./protocol";
 
 // Keep reader failure recoverable at attachment points. Opening uses the SQL
@@ -107,6 +109,11 @@ export class RecordReader {
    */
   costLimitRecent(input: CostLimitRecentInput): Promise<RecentFamilies> {
     return this.read({ kind: "costLimitRecent", input }) as Promise<RecentFamilies>;
+  }
+
+  /** A review window's ledger rows by task and model (`UsageStore.windowUsage`). */
+  windowUsage(input: WindowUsageInput): Promise<WindowUsageRow[]> {
+    return this.read({ kind: "windowUsage", input }) as Promise<WindowUsageRow[]>;
   }
 
   /** The commits the record says closed tasks' work was saved as, a page at a time (`savedWorkPage`). */

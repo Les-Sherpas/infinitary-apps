@@ -136,15 +136,15 @@ export function seatWords(text: string): string {
   return storedMode() === "seat" ? inSeatCommands(text) : text;
 }
 
-/** All 25 bridged crewmate app tool names, in registry order. */
+/** All 26 bridged crewmate app tool names, in registry order. */
 export const BRIDGED_APP_TOOL_NAMES: readonly BridgedAppToolName[] = APP_TOOL_COMMANDS.flatMap(
   (entry) => entry.verbs.map((verb) => verb.tool),
 );
 
 /**
  * The 20 snake_case bridged app tool names that never appear as ordinary
- * English words (`report`, `tasks`, `reply` and `knowledge` are excluded
- * because prose uses them as ordinary words too).
+ * English words (`report`, `tasks`, `reply`, `knowledge` and `conversation` are
+ * excluded because prose uses them as ordinary words too).
  */
 export const DISTINCTIVE_BRIDGED_APP_TOOLS: readonly BridgedAppToolName[] =
   BRIDGED_APP_TOOL_NAMES.filter((name) => name.includes("_"));
