@@ -183261,6 +183261,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إعدادات Git ${where}، وإلا ${address}`;
+      case "cs":
+        return `Nastavení Gitu ${where}, jinak ${address}`;
       case "de":
         return `Git-Einstellungen ${where}, sonst ${address}`;
       case "es":
