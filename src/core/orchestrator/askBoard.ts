@@ -53,6 +53,13 @@ export type AskBoardHost = {
 /** How many followed messages one turn of a build walks. */
 export const ASK_SLICE = 20;
 
+/**
+ * How many whole merged records one turn of a build reads: composing one
+ * reads several tables, and on a long record a cold page of 20 held the
+ * core thread 59 ms, mostly waiting on the disk.
+ */
+export const ASK_RECORD_SLICE = 5;
+
 /** A build the home stopped (`AskBoard.dispose`) while it walked. */
 class BuildStopped extends Error {}
 
@@ -185,9 +192,9 @@ export class AskBoard {
     // a release fact reads, and its close when it leaves.
     const mergedOwn = [...ownIds].filter((id) => merged.has(id));
     const records = new Map<string, TaskRecord>();
-    for (let from = 0; from < mergedOwn.length; from += ASK_SLICE) {
+    for (let from = 0; from < mergedOwn.length; from += ASK_RECORD_SLICE) {
       await turn();
-      for (const record of this.host.tasks.getMany(mergedOwn.slice(from, from + ASK_SLICE)))
+      for (const record of this.host.tasks.getMany(mergedOwn.slice(from, from + ASK_RECORD_SLICE)))
         records.set(record.id, record);
     }
     await turn();
