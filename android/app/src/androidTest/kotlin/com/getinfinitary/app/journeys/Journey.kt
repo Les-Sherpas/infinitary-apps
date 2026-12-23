@@ -384,6 +384,26 @@ abstract class Journey {
         fail("The Settings row $tag opened no page\n${dump()}")
     }
 
+    /**
+     * A long press as a person makes one: the finger goes down on `target` and lifts once `shows` has appeared, or once
+     * `timeout` is spent with nothing shown. Compose counts a long press from when the app's main thread reads the down,
+     * and an up it reads before then makes the press a tap. UiAutomator's `longClick` lifts one and a half long press
+     * timeouts after the down it sent, whatever the app is doing, so a main thread busy as the press went down and until
+     * past that lift read the down and the lift together and took the press for a tap (INF-16624: frames of over 700 ms on
+     * the tablet's stage).
+     */
+    protected fun longPressUntil(target: BySelector, why: String, shows: BySelector, showsWhy: String, timeout: Long = WAIT_MS) {
+        val place = requireVisible(target, why).visibleBounds
+        val down = SystemClock.uptimeMillis()
+        touch(MotionEvent.ACTION_DOWN, place, down)
+        val shown = try {
+            waitFor(shows, timeout) != null
+        } finally {
+            touch(MotionEvent.ACTION_UP, place, down)
+        }
+        if (!shown) fail("Never showed: $showsWhy\n${dump()}")
+    }
+
     /** Where what matches stands on the screen, or null while it is not shown or is drawn again. */
     private fun placeOf(selector: BySelector): Rect? = try {
         device.findObject(selector)?.visibleBounds
