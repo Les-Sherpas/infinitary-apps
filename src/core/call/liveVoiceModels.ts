@@ -46,7 +46,9 @@ import {
   openSocket,
   REFUSED_SETUP,
   type Socket,
+  type VoiceClosed,
   type VoiceEvents,
+  VoiceLimited,
   VoiceRefused,
   type VoiceSession,
   type VoiceSetup,
@@ -685,8 +687,10 @@ export class LiveVoiceModels {
     try {
       return await open();
     } catch (error) {
-      // A close during setup is also how a provider ends a session for quota
-      // or an expired token, so it says nothing about the model.
+      if (error instanceof VoiceLimited)
+        throw new NoVoice({ outcome: "unreachable", reason: "limited" }, { cause: error });
+      // Any other close during setup may be a provider ending a session for
+      // quota or an expired token, so it says nothing about the model.
       if (error instanceof VoiceRefused)
         throw new NoVoice({ outcome: "unreachable", reason: "network" }, { cause: error });
       const words = error instanceof Error ? error.message : "";
@@ -733,7 +737,8 @@ export class LiveVoiceModels {
   ): Promise<LiveVoiceCheck | "silent"> {
     let spoke = false;
     let worked = false;
-    let refused = false;
+    // Set inside `closed`, so typed as a union TypeScript does not narrow away.
+    let ended = undefined as VoiceClosed | undefined;
     let settle: () => void = () => {};
     const done = new Promise<void>((resolve) => {
       settle = resolve;
@@ -763,7 +768,7 @@ export class LiveVoiceModels {
           });
       },
       closed: (how) => {
-        refused = how === "provider-refused";
+        ended = how;
         settle();
       },
     };
@@ -792,7 +797,9 @@ export class LiveVoiceModels {
     session.close();
     if (spoke && worked) return { outcome: "passed" };
     // Unlike any other close, a refusal of what the call sent is about the model, so it marks it.
-    if (refused) return { outcome: "refused" };
+    if (ended === "provider-refused") return { outcome: "refused" };
+    // A limit is the account's, even after the model spoke, so it marks nothing.
+    if (ended === "provider-limited") return { outcome: "unreachable", reason: "limited" };
     if (silent) return "silent";
     // A call that ended with neither speech nor work says nothing about the
     // model, so it marks nothing.
