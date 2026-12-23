@@ -38,6 +38,9 @@ test.afterEach(async () => {
 });
 
 const THERE = "Mac mini";
+// That computer joins as another user on this Mac, so once the home's device
+// list reads it, every view names it by that user, not by THERE.
+const THERE_LABEL = m.placeRunningAs({ user: "Builder" });
 const IDENTITY = ["-c", "user.name=Sam", "-c", "user.email=sam@localhost"];
 
 /** A git folder with no remote: main and idea, tag v1, an edit, an untracked file and an ignored .env. */
@@ -203,13 +206,13 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   await page.getByRole("tab", { name: "Projects", exact: true }).click();
   const add = page.locator("[data-add-project]");
   const there = add.locator(`[data-add-project-folder-on="${deviceId}"]`);
-  await expect(there).toBeVisible();
+  await expect(there).toContainText(m.settingsAddProjectFolderOn({ computer: THERE_LABEL }));
   await regionShot(add, test.info().outputPath("add-project-folder-on.png"));
 
   await test.step("a path that is not there is refused in that computer's words, and nothing is added", async () => {
     await there.click();
     const path = add.getByLabel(/^The folder's path on /);
-    await expect(add).toContainText(m.settingsAddProjectFolderCopied({ computer: THERE }));
+    await expect(add).toContainText(m.settingsAddProjectFolderCopied({ computer: THERE_LABEL }));
     await path.fill(join(bakery, "..", "bagels"));
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
     await expect(add.getByRole("status")).toContainText("bagels");
@@ -225,7 +228,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
     await add.getByLabel(/^The folder's path on /).fill(bakery);
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
     await expect(add.getByRole("status")).toContainText(
-      m.settingsAddProjectAddedCopy({ name: "bakery", computer: THERE }),
+      m.settingsAddProjectAddedCopy({ name: "bakery", computer: THERE_LABEL }),
     );
     await regionShot(add, test.info().outputPath("add-project-folder-added.png"));
     const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
