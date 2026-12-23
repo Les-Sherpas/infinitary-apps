@@ -77022,6 +77022,43 @@
               ]
             }
           },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "locked"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-account",
+                    "paused",
+                    "signed-out",
+                    "no-models"
+                  ]
+                },
+                "models": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "provider",
+                "state",
+                "models"
+              ]
+            }
+          },
           "natives": {
             "type": "array",
             "items": {
@@ -77707,6 +77744,43 @@
               ]
             }
           },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "locked"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-account",
+                    "paused",
+                    "signed-out",
+                    "no-models"
+                  ]
+                },
+                "models": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "provider",
+                "state",
+                "models"
+              ]
+            }
+          },
           "natives": {
             "type": "array",
             "items": {
@@ -78272,6 +78346,43 @@
               ]
             }
           },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "locked"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-account",
+                    "paused",
+                    "signed-out",
+                    "no-models"
+                  ]
+                },
+                "models": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "provider",
+                "state",
+                "models"
+              ]
+            }
+          },
           "natives": {
             "type": "array",
             "items": {
@@ -78830,6 +78941,43 @@
                 "state",
                 "consented",
                 "last"
+              ]
+            }
+          },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "locked"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-account",
+                    "paused",
+                    "signed-out",
+                    "no-models"
+                  ]
+                },
+                "models": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "provider",
+                "state",
+                "models"
               ]
             }
           },
@@ -79411,6 +79559,43 @@
                 "state",
                 "consented",
                 "last"
+              ]
+            }
+          },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "locked"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "no-account",
+                    "paused",
+                    "signed-out",
+                    "no-models"
+                  ]
+                },
+                "models": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "provider",
+                "state",
+                "models"
               ]
             }
           },

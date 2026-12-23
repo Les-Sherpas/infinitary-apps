@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +255,14 @@ Codex와 Grok 모델은 비용을 더 들여 선원을 더 빠르게 일하게 �
 
 Grok의 각 응답은 처리한 속도를 알려 주고, 모델 패널에는 지난 하루 동안 Grok가 마지막으로 처리한 속도가 표시돼요.
 고른 속도를 쓸 수 없으면 작업은 같은 모델과 계정에서 **Standard**를 쓰고 그 이유를 활동에 남겨요.
+
+## 결정 모델 {#decision-models}
+
+설정 → **지능** → **모델** → **결정**에서 작업이 어떤 종류의 일인지 같은 Infinitary의 결정 질문에 답할 모델을 골라요.
+여기에는 모든 선택지가 그대로 보여요. 배치한 모델 중 가장 저렴한 **자동**, 배치한 모델에서 고르는 **특정 모델**, 각자 내 키로 쓰는 TypeSafe의 **Jev**와 Google의 **Gemini Decision 1**, 그리고 각각 몇 개를 제공하는지와 함께 **OpenRouter**와 **OpenCode Go**의 결정 모델이에요.
+아직 쓸 수 없는 선택지는 키나 로그인처럼 필요한 것을 알려 주고, 그 버튼으로 그 단계를 시작해요.
+저장한 선택이 아직 답할 수 없으면, 그룹 맨 위 줄이 그 사실과 그때까지 어떤 모델이 답하는지 알려 줘요.
+켠 모델에 무엇이 보내지는지는 [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#decision-models-you-turn-on)을 참고하세요.
 
 ## 사용 한도를 다 쓰면 {#when-an-allowance-runs-out}
 

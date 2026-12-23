@@ -202,6 +202,14 @@ Crew work and its conversation summaries use the choice; your first mate and Dec
 Each Grok reply names the speed it served, and the model's panel says which speed Grok last served in the past day.
 When the chosen speed is unavailable, the task uses **Standard** on the same model and account and says why in its Activity.
 
+## Decision models
+
+Settings → **Intelligence** → **Models** → **Decisions** picks the model that answers Infinitary's decision questions, such as what kind of work a task is.
+It lists every choice in the open: **Auto**, your cheapest placed model; **A specific model** from your placed models; **Jev** from TypeSafe and **Gemini Decision 1** from Google, each with your own key; and the decision models of **OpenRouter** and **OpenCode Go**, with how many each offers.
+A choice you can't use yet says what it needs, such as a key or a sign-in, and its button starts that step.
+When the choice you saved can't answer yet, the line at the top of the group says so and which model answers until then.
+See [What leaves your computer](/what-leaves-your-computer/#decision-models-you-turn-on) for what a model you turn on is sent.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

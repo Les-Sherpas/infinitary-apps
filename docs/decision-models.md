@@ -167,20 +167,42 @@ Choosing a provider's model the person has not approved opens the dialog over th
 
 Settings → **Intelligence** (retitled from "Subscriptions" on the captain's Q1 note: the tab holds accounts, the model board and this group, and only some of that is a subscription) → Models → **Decisions**, hint "Efficient decision making" (the captain's words).
 
-One row, by state: `auto · your cheapest slotted model` by default; a named offering when the captain pinned one ("Use a specific model" - naming a model is its own placement, so a premium offering, or one that is not in use, is allowed here as it is everywhere a user names one); `Jev · TypeSafe · on` or `Gemini Decision 1 · Google · on` with `last answer · Task classification: Fix · 412 tokens` when the native option is ready; `key rejected · using one of your own models` after the vendor refuses the key (a 401, and for Google a 400 naming `API_KEY_INVALID`).
+One line, by state, names what answers now: `auto · your cheapest slotted model` by default; the pinned model's name while it answers; `Jev · TypeSafe · on` or `Gemini Decision 1 · Google · on` with `last answer · Task classification: Fix · 412 tokens` when the native option is ready; the provider model and its price while a provider pick answers.
+A saved choice that does not answer yet says so, who answers in its place and until when, so a choice saved where no approval is asked, as a configuration command saves it, never reads as auto (INF-12346): `You chose Jev · your cheapest placed model answers until you turn it on`, `… until its key is added`, `… until its key is replaced` after the vendor refuses the key (a 401, and for Google a 400 naming `API_KEY_INVALID`), `… until OpenRouter is signed in`, or `… until OpenRouter lists it again`.
 The last answer is the newest call that answered, from whichever use asked: the home keeps the use and every answer of that call in memory until the app quits, and the row names the use and words each answer from the catalog in the window's language (`decisionLastAnswerLine`, `src/shared/decisionAnswerWords.ts`), on a smaller line beneath the answerer line that wraps rather than being cut, such as `last answer · Reader check on cards: sentences too long and opening says what it means · 612 tokens`, never an option id.
 A failed call leaves it as it was (rule 5), and a home that does not send the use (`src/shared/contract-changes/decision-last-use.md`) gets the tokens alone.
-The picker lists the listed models, and a pick binds from the whole signed-in pool, slot or no slot, so every model it offers can answer.
-The row names a pick only while it is the model answering: the view's `pinned` state comes from the same checks the call makes before it picks an account (`AdaptedDecisionModel.pinState`).
+The line names a pinned model only while it is the model answering: the view's `pinned` state comes from the same checks the call makes before it picks an account (`AdaptedDecisionModel.pinState`).
 A pick no signed-in account serves reads `chosen model unavailable · using your cheapest slotted model`, and the walk answers in its place; a named custom connection that cannot answer reads `chosen model unavailable · decisions go unanswered`, because it never moves to another account.
-"Use Jev (TypeSafe)" or "Use Gemini Decision 1 (Google)" opens the consent dialog with the three rows, a write-only key field inside it, and one "Turn on"; "Replace key" opens the same dialog.
-The menu offers only the native models the home sends in the view's `natives`, so a newer view on an older home never offers one the home would refuse (`src/shared/contract-changes/gemini-decision-model.md`).
+Neither names the model, since a model that is gone may have only its id left.
+
+### Every provider in the list
+
+Below the line, every choice shows in the open as one list, laid out like Live voice's (`.claude/skills/infinitary-design/components/core/SupportedChoices.prompt.md`), so a person who signed in to one provider still sees what else can answer and what each needs (INF-16365, from the captain's report that people took the providers they were signed in to as the only ones supported):
+
+- **Auto**, your cheapest placed model.
+- **A specific model**, which opens the picker of placed models; it lists the listed models, and a pick binds from the whole signed-in pool, slot or no slot, so every model it offers can answer (naming a model is its own placement, so a premium offering, or one that is not in use, is allowed here as it is everywhere a user names one).
+- **Jev** and **Gemini Decision 1**, each under its maker's name with `key kept`, `key rejected` or `not connected`.
+  Without a key the row says it needs one, kept in Secrets for Decisions (Gemini Decision 1's adds that Live voice's Gemini key, when one is kept, stays apart: each key is spent only through its own broker), and its one button, "Add a TypeSafe key" or "Add a Google key", opens the consent dialog with the three rows, a write-only key field inside it, and one "Turn on".
+  With a key kept, the row picks the model (the dialog first if it was never approved), and the maker's key menu holds "Replace key", which opens the same dialog, and "Remove".
+  The list offers only the native models the home sends in the view's `natives`, so a newer view on an older home never offers one the home would refuse (`src/shared/contract-changes/gemini-decision-model.md`).
+- **OpenRouter** and **OpenCode Go**, one row each for every decision provider (`DECISION_PROVIDERS`), named with how many decision models its catalog lists.
+  A ready one opens its grouped model list ("Decision models from a provider" below).
+  A locked one says it needs a sign-in, why when it has one (paused, signed out, or a catalog that lists no decision model), and its one button, "Connect OpenRouter", opens Add account for that provider in Intelligence.
+
+The home sends every provider in the view's `catalog`, ready or locked, each with its model count, which it reads from Pi's catalog with no sign-in (`src/core/decisions/decisionCatalog.ts`).
+One reading gives each provider's entry and the models a person can pick, so the list never shows a provider ready that a pick would refuse: ready exactly when one of its accounts is turned on and signed in and its catalog lists a decision model.
+The view reads the list again when an account changes, so a sign-in finished with Settings open turns its row ready in place.
+A view that does not list `decision-catalog` gets the view without it (`src/shared/contract-changes/decision-catalog.md`), and a home that sends none shows only its ready providers.
+
+The key dialog stays open until the key save answers, says "Keeping the key…" while it waits, and shows a refusal inside the dialog with the model left as it was.
+A refused Decisions write draws inside the group beside its line, not at the foot of Intelligence; while the group is not drawn (the Models panel closed, the Decisions view not read, or no model placed) it and a failed read show in the board's always-shown body, or beside Live voice when no board is drawn, and while any write on the Models board is out the board says "Saving…" above its levels (INF-10279).
+Secrets' Manage on a kept key opens Decisions on the key menu of the first maker whose key is kept, Jev's before Gemini Decision 1's.
 Its view records the current approval screen in the existing settings owner; the key call alone records the first.
 
 Below the row sits the **Uses** list: one row per entry of `DECISION_USES`, its name, one sentence of what it reads, and a switch.
 Task classification shows on and locked, with the note "Always on: Infinitary needs it to work.", and the home refuses to turn it off.
 A use the answering model's older approval predates shows off with the hint "Turning it on asks your OK for Jev once."; turning it on opens the consent dialog, and Allow approves the current screen and turns it on.
-An older home sends no `uses`, so the list is not drawn and only the row shows.
+An older home sends no `uses`, so the Uses list is not drawn.
 
 The board's header line grows one token: `· decisions auto` or `· decisions Jev` or `· decisions Gemini Decision 1` (or the selected provider decision model, or the pinned model's name).
 A pick that cannot answer reads `· decisions auto` while the walk answers for it, and `· decisions unanswered` while nothing does.
@@ -424,12 +446,12 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 ## Decision models from a provider
 
-Settings → Intelligence → Models → Decisions offers **Use a decision model from** a provider for each enabled, signed-in account of that provider whose Pi catalog lists a System One decision model (`DECISION_PROVIDERS`).
+Settings → Intelligence → Models → Decisions lists each provider of `DECISION_PROVIDERS` ("Every provider in the list" above); one is ready to pick for each enabled, signed-in account of that provider whose Pi catalog lists a System One decision model, and its row opens that provider's models.
 Today that is OpenRouter (FI3-505) and OpenCode Go.
 The picker lists every System One model in the provider's Pi classifier catalog, grouped under its maker, makers A to Z, a family's Latest alias (an id starting `~`) first and then by name, each row reading the model and dollars per million input tokens; output is free.
 The maker is the catalog name's `Maker: ` prefix (`LiquidAI: d1` reads LiquidAI); for an OpenCode Go row without one, the prefix of the wrap's entry of the same id ("OpenCode Go", below); else the id's owner segment, else the provider's name.
-The list scrolls like the "Use a specific model" picker, and every row is a button reached from the keyboard.
-These classifiers never appear in the chat model board or "Use a specific model".
+The list scrolls like the "A specific model" picker, and every row is a button reached from the keyboard.
+These classifiers never appear in the chat model board or under "A specific model".
 TypeSafe Jev and its separate key form remain.
 
 The accepted direction A uses `ModelRuntime.classify()` behind `src/core/pi/decisionModels.ts` (`classifyWithProvider`), with the account selected by the same `AccountSelector` as work.
