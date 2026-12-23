@@ -653,9 +653,12 @@ export class TaskCapture {
       });
   }
 
-  /** The followed messages not taken back, newest first, with their ids and times (`AskStore.listFollowedNewest`). */
-  followedAsksNewest(): Pick<AskRecord, "id" | "at">[] {
-    return this.writer.asks.listFollowedNewest();
+  /** A page of the followed messages not taken back, newest first, with their ids and times (`AskStore.listFollowedPage`). */
+  followedAsksPage(
+    after: Pick<AskRecord, "id" | "at"> | null,
+    limit: number,
+  ): Pick<AskRecord, "id" | "at">[] {
+    return this.writer.asks.listFollowedPage(after, limit);
   }
 
   /** One message's words (`AskStore.textOf`). */

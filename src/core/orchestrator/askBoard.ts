@@ -141,27 +141,32 @@ export class AskBoard {
     // A message whose own work holds no listed task may still keep merged
     // work closed before the board's week, until its change is in effect.
     const keepFrom = now - ASK_KEEP_MS;
+    await turn();
     const merged = new Set(this.host.tasks.mergedSince(now - ASK_RELEASE_LOOKBACK_MS));
-    const messages = this.host.tasks.capture.followedAsksNewest();
+    const messages: Pick<TaskAsk, "id" | "at">[] = [];
     const ownByAsk = new Map<string, TaskCoverageFields[]>();
     let holding = 0;
-    for (let from = 0; from < messages.length && holding < ASKS_LISTED; from += ASK_SLICE) {
+    while (holding < ASKS_LISTED) {
       await turn();
-      const slice = messages.slice(from, from + ASK_SLICE).map((message) => message.id);
-      for (const [id, own] of this.host.ending.ownWorkOf(slice)) {
+      const page = this.host.tasks.capture.followedAsksPage(messages.at(-1) ?? null, ASK_SLICE);
+      messages.push(...page);
+      for (const [id, own] of this.host.ending.ownWorkOf(page.map((message) => message.id))) {
         ownByAsk.set(id, own);
         if (own.some((task) => listed.has(task.id))) holding += 1;
       }
+      if (page.length < ASK_SLICE) break;
     }
-    await turn();
     const ownIds = new Set([...ownByAsk.values()].flat().map((task) => task.id));
     // Only merged work needs its whole record: its receipt names the commit
     // a release fact reads, and its close when it leaves.
-    const records = new Map(
-      this.host.tasks
-        .getMany([...ownIds].filter((id) => merged.has(id)))
-        .map((record) => [record.id, record]),
-    );
+    const mergedOwn = [...ownIds].filter((id) => merged.has(id));
+    const records = new Map<string, TaskRecord>();
+    for (let from = 0; from < mergedOwn.length; from += ASK_SLICE) {
+      await turn();
+      for (const record of this.host.tasks.getMany(mergedOwn.slice(from, from + ASK_SLICE)))
+        records.set(record.id, record);
+    }
+    await turn();
     const wants: ReleaseWant[] = [];
     for (const record of records.values()) {
       if (record.status !== "done" || !isMerge(record) || !record.repoId) continue;
@@ -197,6 +202,8 @@ export class AskBoard {
         }
       }
       if (taskIds.length === 0) continue;
+      // A message's words are a read of their own, cold after a start.
+      if (asks.length % ASK_SLICE === 0) await turn();
       const text = this.host.tasks.capture.askTextOf(message.id) ?? "";
       const words = cutText(text, ASK_WORDS);
       asks.push({
@@ -214,6 +221,7 @@ export class AskBoard {
         if (fact) releases[id] = fact;
       }
     }
+    await turn();
     const tasks = this.host.views([...kept]);
     const signature = JSON.stringify([asks, tasks, releases]);
     if (signature !== this.last?.signature) this.seq += 1;

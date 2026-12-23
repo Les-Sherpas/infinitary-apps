@@ -13,6 +13,7 @@ import {
 } from "../orchestrator/answerDelivery";
 import type { MessageFile } from "../overflow";
 import type { AppDatabase } from "./db";
+import { indexedBy } from "./indexReadiness";
 import { askFiles } from "./sentFiles";
 import { prepared } from "./statements";
 
@@ -645,17 +646,27 @@ export class AskStore {
   }
 
   /**
-   * The followed messages the captain did not take back, newest first, each
-   * with only its id and time: what Your asks walks (`AskBoard`), which
-   * reads the words of only the messages it lists (`textOf`).
+   * Up to `limit` followed messages the captain did not take back, newest
+   * first, from just before `after` (the last one a page ended on), each
+   * with only its id and time: Your asks walks them a page a turn
+   * (`AskBoard`) and reads the words of only the messages it lists
+   * (`textOf`). The index holds every field it reads, so a page never
+   * reads a message's words from a cold disk.
    */
-  listFollowedNewest(): Pick<AskRecord, "id" | "at">[] {
+  listFollowedPage(
+    after: Pick<AskRecord, "id" | "at"> | null,
+    limit: number,
+  ): Pick<AskRecord, "id" | "at">[] {
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT id, at FROM captain_asks WHERE followed = 1 AND taken_back_at IS NULL
-       ORDER BY at DESC, rowid DESC`,
-    ).all() as Pick<AskRecord, "id" | "at">[];
+      `SELECT id, at FROM captain_asks ${indexedBy(this.db, "captain_asks_followed_newest")}
+       WHERE followed = 1 AND taken_back_at IS NULL AND (at, id) < (?, ?)
+       ORDER BY at DESC, id DESC LIMIT ?`,
+    ).all(after?.at ?? Number.MAX_SAFE_INTEGER, after?.id ?? "", limit) as Pick<
+      AskRecord,
+      "id" | "at"
+    >[];
   }
 
   /** One message's words as the app recorded them. */
