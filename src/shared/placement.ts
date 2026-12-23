@@ -651,6 +651,7 @@ const REJECTION_WORDS: Record<PlacementRejection, string> = {
   "out-of-reach": "out of reach",
   "older-firstmate": "has an older Infinitary",
   "work-disabled": "not taking work",
+  // i18n-exempt: an English reason the record's candidate lines and the crew read, as this table's others are
   "outside-hours": "outside the hours it takes work the app sends it",
   "bound-elsewhere": "the task can start only on another computer",
   "platform-unknown": "system or architecture unknown",

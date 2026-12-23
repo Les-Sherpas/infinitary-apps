@@ -23,6 +23,7 @@ export const workHoursWindowSchema = z.strictObject({
     .array(z.number().int().min(0).max(6))
     .min(1)
     .max(7)
+    // i18n-exempt: a refusal the core sends the first mate in English; the editor never sends repeated days
     .refine((days) => new Set(days).size === days.length, "Each weekday once."),
   from: minuteOfDaySchema,
   to: minuteOfDaySchema,
@@ -36,6 +37,7 @@ export const workHoursSchema = z.strictObject({
 });
 export type WorkHours = z.infer<typeof workHoursSchema>;
 
+// i18n-exempt: served text and saved titles read in English (`workHoursText`)
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function clock(minute: number): string {
@@ -51,11 +53,13 @@ export function workHoursText(hours: WorkHours): string {
   const windows = hours.windows.map((window) => {
     const days =
       window.days.length === 7
-        ? "every day"
+        ? // i18n-exempt: served text, as above
+          "every day"
         : `on ${[...window.days]
             .sort((a, b) => a - b)
             .map((day) => DAY_NAMES[day])
             .join(", ")}`;
+    // i18n-exempt: served text, as above
     return `${days} from ${clock(window.from)} to ${clock(window.to)}`;
   });
   return `${windows.join(" and ")} (${hours.zone})`;
