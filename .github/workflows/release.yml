@@ -3161,13 +3161,20 @@ jobs:
   # checking every copy, or fails. A job skipped where it should have run,
   # as the stable-only Play job once skipped every alpha's Linux and Windows
   # jobs, skips the upload and the publication with nothing failed, and the
-  # run would end green without a release; this job fails it instead. Every
-  # job the publication waits for is above this one, so failure() holds when
-  # one of them failed, and the run is already red without this job.
+  # run would end green without a release; this job fails it instead. A run
+  # with a failed job is red already, so this job needs every other job and
+  # skips when any of their results is a failure. It reads those results
+  # rather than failure(): in the alpha cut of main run 249 a Linux package
+  # check failed and the watch stopped the cut, yet failure() read false and
+  # this job ran, saying no job failed. The watch fails once it stopped the
+  # cut; otherwise it ends once a reading lists the upload by its name, or
+  # once two readings in a row find every other listed job ended, as when the
+  # upload skipped and GitHub lists it under its unrendered name, so waiting
+  # for it adds at most two of its half-minute readings.
   published:
     name: ${{ format('{0} · Fail a release that skipped its publication', needs.resolve.outputs.trigger) }}
-    needs: [resolve, publish]
-    if: ${{ !cancelled() && !failure() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && needs.publish.result != 'success' }}
+    needs: [resolve, notes, verify, read-mac-retry, mac-retry, live-catalog, linux, share-page, windows, play, phone, release, zip, update, signed-installer, watch, stop, upload, publish]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && needs.publish.result != 'success' && !contains(needs.*.result, 'failure') }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
     timeout-minutes: 5
