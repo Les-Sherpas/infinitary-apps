@@ -152,6 +152,8 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
       expect(found.total).toBe(1);
       expect(getMany).toHaveBeenCalledWith(["note"]);
       expect(list).not.toHaveBeenCalled();
+      // The word index as the record process's writer holds it once caught up.
+      tasks.searchIndex?.catchUpAll();
       let selection: ReturnType<typeof selectTasks> | undefined;
       const read = rowsRead(db, () => {
         selection = selectTasks(db, { text: "what's new", limit: 1, skip: 0 });
