@@ -362,6 +362,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
 
 /** A check-back's steer under a captain gate: what still waits on them, and that this time asks them nothing. */
 function captainCardWords(card: { title?: string }): string {
+  // i18n-exempt: a wake served to the crewmate's model, never shown to a person
   const waits = card.title
     ? `Your card "${card.title}" is still up and waits on the captain`
     : "The task still waits on the captain";
