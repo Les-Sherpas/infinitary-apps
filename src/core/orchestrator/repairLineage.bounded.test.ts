@@ -5,7 +5,7 @@ import { type BatchRecord, EMPTY_BATCH_RECORD } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { keptBatchVersions } from "../batches/line";
+import { keptBatchVersions } from "../batches/branchVersions";
 import { openInMemoryDatabase } from "../storage/db";
 import type { MergeAuthorization } from "../storage/taskRecordTypes";
 import { seedTask } from "../tasks/seedTask";
