@@ -7769,6 +7769,7 @@
     <string name="settingsLiveVoiceCostGrok">Каждый звонок расходует лимит вашей подписки Grok, пока он идёт.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI выставляет счёт за каждый звонок аккаунту вашего ключа, пока звонок идёт.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Каждый звонок расходует ваш баланс OpenRouter, пока он идёт.</string>
+    <string name="settingsLiveVoiceDecisionsKeyApart">Ключ Gemini для решений хранится отдельно; живой голос использует только ключ, добавленный здесь.</string>
     <string name="settingsLiveVoiceGeminiNone">Google не предлагает для этого ключа ни одного живого голоса</string>
     <string name="settingsLiveVoiceGeminiVoices">Живые голоса Gemini</string>
     <string name="settingsLiveVoiceHeading">Живой голос</string>

@@ -7049,6 +7049,7 @@
     <string name="settingsLiveVoiceCostGrok">Mỗi cuộc gọi dùng hạn mức của gói đăng ký Grok của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI tính phí từng cuộc gọi vào tài khoản của khóa của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Mỗi cuộc gọi dùng số dư OpenRouter của bạn trong suốt thời gian gọi.</string>
+    <string name="settingsLiveVoiceDecisionsKeyApart">Khóa Gemini của Quyết định được giữ riêng; giọng nói trực tiếp chỉ dùng khóa thêm ở đây.</string>
     <string name="settingsLiveVoiceGeminiNone">Google không liệt kê giọng nói trực tiếp nào cho khóa này</string>
     <string name="settingsLiveVoiceGeminiVoices">Giọng nói trực tiếp của Gemini</string>
     <string name="settingsLiveVoiceHeading">Giọng nói trực tiếp</string>

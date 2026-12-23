@@ -193,10 +193,17 @@ export function catalogOf(view: LiveVoiceView): LiveVoiceCatalog[] {
 export function LiveVoiceGroup({
   accountsKey = "",
   onGeminiKept,
+  decisionsGeminiKept = false,
 }: {
   accountsKey?: string;
   /** Hears whether a Gemini key is kept here, each time the view is read. */
   onGeminiKept?: (kept: boolean) => void;
+  /**
+   * Whether Decisions keeps a Gemini key. The two keys stay apart, each spent
+   * only through its own broker in Secrets, so a locked Google row says so
+   * (INF-16350's plan) rather than leave that key looking like it counts.
+   */
+  decisionsGeminiKept?: boolean;
 }) {
   const callsShown = useShellStore((s) => s.callsShown);
   const [view, setView] = useState<LiveVoiceView | null>(null);
@@ -475,6 +482,9 @@ export function LiveVoiceGroup({
                   need={needOf(entry.source)}
                   warnings={[
                     whyOf(entry.source, entry.reason),
+                    entry.source === "gemini" && decisionsGeminiKept
+                      ? m.settingsLiveVoiceDecisionsKeyApart()
+                      : undefined,
                     pickedHere ? m.settingsLiveVoicePickGone() : undefined,
                   ].filter((line): line is string => Boolean(line))}
                   act={(() => {

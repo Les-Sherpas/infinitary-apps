@@ -16,7 +16,7 @@ A choice that failed its check adds one `--warn` line; the line under the row sa
 
 **Locked rows.**
 A locked provider names the choices it would offer (or a plain name for them when only a sign-in can list them), then what it needs in one `--text-xs` / `--fg-3` line.
-When the person has a sign-in or key that does not count, one `--warn` line says why in their terms: "Your Codex subscription does not include these voices."
+Each sign-in or key the person has that does not count gets one `--warn` line saying why in their terms: "Your Codex subscription does not include these voices.", or for a key another feature keeps, "Your Decisions Gemini key is kept apart; Live voice spends only a key added here."
 A pick whose sign-in is gone says so on its provider's row.
 One secondary `Button` at the row's end starts the unlock with a step the app already has: an Add-account arrival, a key dialog, or a form filled in for that provider.
 Nothing locked is a radio; a provider nothing on this computer can unlock (no protected storage for a key) shows its need and why, and no button.
