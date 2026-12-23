@@ -196,11 +196,12 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-b");
   });
 
-  it("refuses an id no open card on this screen has, a closed card and a go-to naming nothing", async () => {
+  it("refuses an id no open card on this screen has, even beside a card with its title, a closed card and a go-to naming nothing", async () => {
     useShellStore.setState({
       cards: [
         WELCOME,
         { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the first mate." } },
+        RELEASE,
       ],
       cardIndex: 0,
     });
@@ -208,9 +209,10 @@ describe("going to a card by voice", () => {
       ran: false,
       refusal: VOICE_MOVE_REFUSALS.notOnThisScreen(FIX.title),
     });
-    expect(await runVoiceMove("cards.go-to", { id: "card-gone", title: "Gone" })).toEqual({
+    // The id names the card; another open card with the title it came with is not it.
+    expect(await runVoiceMove("cards.go-to", { id: "card-gone", title: RELEASE.title })).toEqual({
       ran: false,
-      refusal: VOICE_MOVE_REFUSALS.notOnThisScreen("Gone"),
+      refusal: VOICE_MOVE_REFUSALS.notOnThisScreen(RELEASE.title),
     });
     expect(await runVoiceMove("cards.go-to", { title: "  " })).toEqual({
       ran: false,
