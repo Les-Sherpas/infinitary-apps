@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#let-heavy-runs-wait-their-turn":
@@ -185,6 +185,9 @@ Depois dê um projeto a ele.
 
 Em Ajustes → **Projetos**, abra um projeto e defina **Roda em**: **Automático**, **Este computador**, que é o computador onde seu imediato mora, ou um de **Seus computadores**.
 Enquanto aquele computador estiver fora de alcance, as tarefas do projeto esperam, e nunca rodam no computador onde seu imediato mora no lugar dele.
+
+Um projeto que existe só no computador onde seu imediato mora também pode rodar nos seus outros computadores.
+O Infinitary envia a esse computador o histórico do projeto, e o trabalho de cada tarefa volta para ser mesclado na pasta do projeto.
 
 Com **Automático**, suas diretrizes permanentes podem dizer qual computador pega trabalho, e quando, como “use o MacBook só das 2 às 8 da manhã” ou “não enquanto eu estiver usando”.
 O Automático as compara com o seu horário local e com se alguém está usando cada computador, e uma tarefa espera o horário de um computador quando uma diretriz mantém trabalho novo fora dele por enquanto.

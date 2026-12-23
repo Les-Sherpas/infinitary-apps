@@ -361,7 +361,7 @@ const actionLines = {
       repoId: z.string().min(1),
       deviceId: z.string().min(1).max(64).nullable(),
     }),
-    line: `Choose where a project's tasks run when asked, such as "run website on the mini": a work computer’s name or deviceId (duplicates need IDs), null for ${HERE.this}, or automatic to choose once for each new task from fresh compatible computers with room. Its next task starts there; one already running finishes where it started. While that computer is out of reach its tasks wait and never run here instead. A project kept on ${HERE.this} only, and the personal workspace, run here.`,
+    line: `Choose where a project's tasks run when asked, such as "run website on the mini": a work computer’s name or deviceId (duplicates need IDs), null for ${HERE.this}, or automatic to choose once for each new task from fresh compatible computers with room. Its next task starts there; one already running finishes where it started. While that computer is out of reach its tasks wait and never run here instead. The personal workspace runs here.`,
     toRequest: (v) => [v.repoId, v.deviceId],
     readValue: (c) => ({
       projects: (c as RepoView[]).map((repo) => ({

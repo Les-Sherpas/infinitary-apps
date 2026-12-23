@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { runsHereOnly } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import {
@@ -636,10 +635,11 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     });
   });
 
-  // INF-61's F2: runs_on was judged in the project a task was leaving.
+  // INF-61's F2: runs_on was judged in the project a task was leaving. A
+  // project with no origin runs on any computer now (INF-15297's approved
+  // plan, part B), so the task that leaves where it runs only here has no project.
   it("judges where a task runs in the project the same update_task moves it to", async () => {
     const { agent, specs, tasks, repos } = setup();
-    const notes = await repos.setup({ kind: "init", name: "notes", key: "NOTE" });
     const dir = scratchDir("infinitary-move-infinitary-");
     execFileSync("git", ["init", "--initial-branch=main", dir], { stdio: "pipe" });
     execFileSync(
@@ -648,7 +648,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       { stdio: "pipe" },
     );
     await repos.setup({ kind: "adopt", path: dir, name: "infinitary", key: "INF" });
-    await agent.converse("write the release checklist and run it on this Mac");
+    await agent.converse("write the release checklist and run it anywhere");
     const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as GraphTool[];
     const text = async (name: string, params: Record<string, unknown>) => {
       const tool = tools.find((entry) => entry.name === name);
@@ -659,24 +659,35 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       title: "Write the release checklist",
       goal: "The release checklist is written",
       user_words: "write the release checklist",
-      repo_id: notes.repo.id,
     });
-    const id = tasks.byKey("NOTE-1")?.id as string;
-    const keptHere = runsHereOnly(notes.repo) as string;
-    expect(await text("update_task", { task: "NOTE-1", runs_on: "this-mac" })).toContain(keptHere);
+    const id = tasks.byKey("SCR-1")?.id as string;
+    const needsProject = "Automatic needs a project that can run on another computer.";
+    expect(await text("update_task", { task: "SCR-1", runs_on: "automatic" })).toContain(
+      needsProject,
+    );
 
     const moved = await text("update_task", {
-      task: "NOTE-1",
+      task: "SCR-1",
       project: "INF",
-      runs_on: "this-mac",
+      runs_on: "automatic",
     });
     expect(moved).toMatch(/^Updated INF-1: moved to infinitary as INF-1, Runs on: /);
-    expect(tasks.get(id)).toMatchObject({ key: "INF-1", shape: { runs_on_ask: "this-mac" } });
+    expect(tasks.get(id)).toMatchObject({ key: "INF-1", shape: { runs_on_ask: "automatic" } });
 
+    // A move whose runs_on is refused where the task lands changes nothing,
+    // the move included: the refusal names the key the move gave it, so it
+    // was judged after the move, inside the same transaction.
+    const personal = repos.ensurePersonal(scratchDir("infinitary-personal-"));
     const before = tasks.get(id);
     expect(
-      await text("update_task", { task: "INF-1", project: "NOTE", runs_on: "this-mac" }),
-    ).toContain(keptHere);
+      await text("update_task", {
+        task: "INF-1",
+        project: tasks.projects.forRepo(personal.id)?.key,
+        runs_on: "automatic",
+      }),
+    ).toBe(
+      'PERS-1 "Write the release checklist" builds in your personal workspace, which stays on this computer.',
+    );
     expect(tasks.get(id)).toEqual(before);
   });
 
