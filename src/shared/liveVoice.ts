@@ -234,6 +234,14 @@ export const CALL_AUDIO_OUT_RATE = 24_000;
 export const callAudioSchema = z.string().max(Math.ceil((CALL_AUDIO_IN_RATE * 2 * 4) / 3) + 4);
 
 /**
+ * Where a phone plays the first mate's voice on a call (`call-output`): its
+ * kind alone, never a device's name, kept in the call-start trace.
+ */
+export const CALL_OUTPUTS = ["loudspeaker", "earpiece", "wired", "bluetooth", "other"] as const;
+export const callOutputSchema = z.enum(CALL_OUTPUTS);
+export type CallOutput = z.infer<typeof callOutputSchema>;
+
+/**
  * The hum a call plays under the voice from the moment it is live until it
  * ends. Many USB speakers, sound adapters and headsets switch their
  * amplifier off in quiet stretches and take a quarter to half a second to

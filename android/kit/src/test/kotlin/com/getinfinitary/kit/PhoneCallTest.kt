@@ -4,11 +4,14 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,6 +46,8 @@ class PhoneCallTest {
         override suspend fun showOnCall(callId: String, card: String?) { cards += card }
         val moved = mutableMapOf<String, PhoneVoiceMoved>()
         override suspend fun answerMove(callId: String, moveId: String, moved: PhoneVoiceMoved) { this.moved[moveId] = moved }
+        val outputs = mutableListOf<String>()
+        override suspend fun tellOutput(callId: String, output: PhoneCallOutput) { outputs += "$callId ${output.wire}" }
         override suspend fun endCall(callId: String) { ended += callId }
     }
 
@@ -53,13 +58,14 @@ class PhoneCallTest {
         var open = false
         var hear: ((FloatArray) -> Unit)? = null
         var lost: (() -> Unit)? = null
+        var output: ((PhoneCallOutput) -> Unit)? = null
         val played = mutableListOf<Int>()
         override val speaking = false
         override val level = 0.0
         override suspend fun allowed(): Boolean = CompletableDeferred<Boolean>().also(asked::add).await()
-        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit) {
+        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
             CompletableDeferred<Unit>().also(opening::add).await()
-            open = true; this.hear = hear; this.lost = lost
+            open = true; this.hear = hear; this.lost = lost; output = played
         }
         override fun play(pcm: ByteArray) { played += pcm[0].toInt() }
         override fun cut() {}
@@ -95,6 +101,51 @@ class PhoneCallTest {
     }
 
     private fun silent(pcm: ByteArray) = pcm.all { it == 0.toByte() }
+
+    // INF-16277's plan, part iphone-call-speaker: the phone tells the home "their output kind at the call's start and on
+    // each change (loudspeaker, earpiece, wired, Bluetooth, other; never a device name)".
+    @Test fun tellsTheHomeWhereTheVoicePlaysAtTheStartAndOnEachChange() {
+        val bench = Bench()
+        bench.connect()
+        bench.sound.output?.invoke(PhoneCallOutput.Loudspeaker)
+        bench.sound.output?.invoke(PhoneCallOutput.Loudspeaker)
+        bench.sound.output?.invoke(PhoneCallOutput.Bluetooth)
+        bench.settle()
+        bench.call.hangUp()
+        bench.sound.output?.invoke(PhoneCallOutput.Wired)
+        bench.settle()
+        assertEquals(listOf("call-1 loudspeaker", "call-1 bluetooth"), bench.home.outputs)
+        bench.close()
+    }
+
+    // The same part: "follow docs/contract.md for any new call field", so a home whose welcome lacks `call-output`, which
+    // answers no such request, is never asked it.
+    @Test fun tellsWhereTheVoicePlaysOnlyToAHomeThatKeepsIt() = runTest {
+        for (takes in listOf(true, false)) {
+            val computer = StandInComputer(mapOf(PhoneRequest.`callOutput`.raw to StandInComputer.json(mapOf("ok" to true))))
+            val session = PhoneSession(
+                mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
+                dialer = { computer },
+                scope = backgroundScope, appVersion = "1.0.0",
+                now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
+                decoding = StandardTestDispatcher(testScheduler),
+            )
+            session.start(); runCurrent()
+            while (computer.sent.isEmpty()) { advanceTimeBy(1_000); runCurrent() }
+            val lists = listOf(PhoneContract.callsOffered) + if (takes) listOf(PhoneContract.callOutput) else emptyList()
+            computer.welcome(seq = 0, catchUp = "reload", changes = lists); runCurrent()
+            repeat(3) { computer.answer(); runCurrent() }
+            assertTrue("Out of reach, a home that keeps it: $takes", session.reach.value == PhoneReach.InReach)
+            val told = backgroundScope.launch { session.callLink.tellOutput("call-1", PhoneCallOutput.Earpiece) }
+            runCurrent(); computer.answer(); runCurrent()
+            val asked = computer.invokes.filter { it["channel"].text == PhoneRequest.`callOutput`.raw }
+                .map { invoke -> (invoke["args"] as JsonArray).joinToString(" ") { (it as JsonPrimitive).content } }
+            assertEquals("A home that keeps it: $takes", if (takes) listOf("call-1 earpiece") else emptyList(), asked)
+            assertTrue("Still waiting, a home that keeps it: $takes", told.isCompleted)
+            computer.inbox.close(); runCurrent()
+            session.stop(); runCurrent()
+        }
+    }
 
     private enum class Event { Press, Yes, No, Named, HangUp, Left, Drop, Mute, Speak }
 
