@@ -45,3 +45,10 @@ export function seedGrokVoicePicked(userDataDir: string): void {
   settings.setFirstmateModel({ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID });
   db.close();
 }
+
+/**
+ * The card note's own title line (`cardNoteText` in `src/core/prompts/liveVoiceCall.ts`):
+ * a call in a window that runs moves also gets the cards list, which names every open
+ * card, so a title alone in the instructions no longer says which card is in front.
+ */
+export const cardInFront = (title: string): string => `Title: "${title}"`;
