@@ -35,6 +35,7 @@ import { crewmateSessionsDir } from "../paths";
 import type { SessionEvent } from "../session/session";
 import { boundTool } from "../session/tools";
 import { CrewTranscripts } from "../tasks/crewTranscript";
+import { RecordCopy } from "./recordCopy";
 
 keepCrewGroupsOff();
 
@@ -52,6 +53,28 @@ const STAGED_PLAIN = [
   "tools-plugin/hooks/hooks.json",
   "tools-plugin/hooks/register.js",
 ].map((name) => expect.stringMatching(new RegExp(`^staged/[^/]+/${name.replaceAll(".", "\\.")}$`)));
+
+/** Read once, before any case spies on it: a second spy would wrap the first. */
+const recordCopy = RecordCopy.prototype.copy;
+
+/**
+ * Counts the home's copies of a record from their start to their end. The
+ * home writes each order's files off the calling thread and forgets the
+ * staged sets that computer removed only after its last order, so no order
+ * in flight is not yet a copy's end.
+ */
+function homeCopies() {
+  let running = 0;
+  let ended = 0;
+  vi.spyOn(RecordCopy.prototype, "copy").mockImplementation(function (this: RecordCopy) {
+    running += 1;
+    return recordCopy.call(this).finally(() => {
+      running -= 1;
+      ended += 1;
+    });
+  });
+  return { ended: () => ended, settled: () => running === 0 };
+}
 
 /**
  * The session contract for a crewmate's conversation held on a computer that
@@ -163,6 +186,7 @@ vi.mock("../plainFs", async (load) => {
 
 afterEach(async () => {
   fsReads.listen = undefined;
+  vi.restoreAllMocks();
   await placedContractCleanup();
   await scriptedClaudeCleanup();
 });
@@ -879,21 +903,13 @@ async function homeReadsOverOneStep(calls: number) {
     bytesRead += took ?? 0;
   };
   const ask = devices.ask.bind(devices);
-  let copying = 0;
-  let copies = 0;
+  const home = homeCopies();
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
-    try {
-      const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") {
-        copies += 1;
-        for (const file of (answer as WorkOrderResponse<"inf:session:copy">).files)
-          if (reads) bytesCopied += Buffer.byteLength(file.data, "base64");
-      }
-      return answer;
-    } finally {
-      if (channel === "inf:session:copy") copying -= 1;
-    }
+    const answer = await ask(device, channel, args);
+    if (channel === "inf:session:copy")
+      for (const file of (answer as WorkOrderResponse<"inf:session:copy">).files)
+        if (reads) bytesCopied += Buffer.byteLength(file.data, "base64");
+    return answer;
   });
   const session = await world.factory.open({
     ...crewmateSessionSpec(
@@ -934,10 +950,10 @@ async function homeReadsOverOneStep(calls: number) {
   };
   /** One live copy and the check after it: done once the check armed or left the next copy. */
   const copyAndCheck = async () => {
-    const before = copies;
+    const before = home.ended();
     fireNext();
-    await expect.poll(() => copies > before && copying === 0, { timeout: 5_000 }).toBe(true);
-    // The check after the copy runs as the copy settles; a tick lets it finish.
+    await expect.poll(() => home.ended() > before && home.settled(), { timeout: 5_000 }).toBe(true);
+    // The check after the copy runs in the copy's settling callbacks, which end within a tick.
     await new Promise((resolve) => setImmediate(resolve));
   };
   inner.answer("loop");
@@ -1211,18 +1227,13 @@ it("brings a placed record home without the skills its session staged there", as
     { recursive: true },
   );
   const ask = devices.ask.bind(devices);
-  let copying = 0;
+  const home = homeCopies();
   const copied: string[] = [];
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
     if (channel !== "inf:session:copy") return ask(device, channel, args);
-    copying += 1;
-    try {
-      const answer = (await ask(device, channel, args)) as WorkOrderResponse<"inf:session:copy">;
-      copied.push(...answer.files.map((file) => file.name));
-      return answer;
-    } finally {
-      copying -= 1;
-    }
+    const answer = (await ask(device, channel, args)) as WorkOrderResponse<"inf:session:copy">;
+    copied.push(...answer.files.map((file) => file.name));
+    return answer;
   });
   const session = await world.factory.open({
     ...crewmateSessionSpec(
@@ -1253,9 +1264,9 @@ it("brings a placed record home without the skills its session staged there", as
       .poll(() => ({ ended: count("tool_end"), waiting: waiting.length }), { timeout: 10_000 })
       .toEqual({ ended: 1, waiting: 1 });
     await expect.poll(() => scheduled.size).toBe(1);
+    const before = home.ended();
     fireNext();
-    await expect.poll(() => copied.length > 0 && copying === 0, { timeout: 5_000 }).toBe(true);
-    await new Promise((resolve) => setImmediate(resolve));
+    await expect.poll(() => home.ended() > before && home.settled(), { timeout: 5_000 }).toBe(true);
     const record = (files: Record<string, string>) =>
       Object.fromEntries(
         Object.entries(files).filter(([name]) => !/^(staged|project-skills)\//.test(name)),
