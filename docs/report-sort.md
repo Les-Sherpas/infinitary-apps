@@ -490,7 +490,9 @@ The host does not parse a free-text "I am waiting on X until Y".
 INF-3846, the captain's ask to find why a workstream paused half way and broke continuity, and to avoid it by design.
 The ladder's rungs read started crewmates; a part of begun work that waits for a start had no reader, so a workstream whose next part was filed on request, or whose started part was parked, stopped with nobody told.
 The check (`NextMove`, `src/core/orchestrator/nextMove.ts`) is the same pass widened to those parts, run at the end of `IdleLadder.reconcileIdle` inside its projection, with no queue, timer or scheduler of its own.
-It runs before the pass writes the idle clocks it started: that write clears what the pass read ahead, so the check after it would read every open part again row by row (INF-15995).
+Any write clears what the pass read ahead, even one that changes nothing, and the check would then read every open part again row by row.
+So the check reads ahead again just before it runs, which reads only what a write earlier in the pass cleared (INF-16413), and it runs before the pass writes the idle clocks it started (INF-15995).
+Each task's start go is read through an index whose rows are the go lines alone (`task_events_start_go`), never by testing every note and status line of the task.
 
 It reads live work that waits for a start: open work on request, and started work in the backlog.
 A delivery step, a review task and a parent whose parts do the work are not read (a task that delivers an answer is read itself, since its parts are never read in its place).

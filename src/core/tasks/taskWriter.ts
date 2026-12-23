@@ -26,14 +26,6 @@ import type { TaskServiceOptions } from "./taskService";
 import { compactTimeline } from "./timelineCompaction";
 
 /**
- * The ref every go carries, so one indexed read finds it: the captain's
- * queue's line, a requested start's line when it ended short of its claim,
- * the start as is, and a claim's starting line, since a claim follows only
- * a go (`TaskStarts.recordGo`).
- */
-export const START_GO_REF = "start-go";
-
-/**
  * Who invalidated the presentation (`TaskService.invalidatePresentation`):
  * a computer's declared runs as the home reads them, this computer's own
  * heavy-run line, the card stack, or the projects the board names. The
@@ -244,7 +236,7 @@ export class TaskWriter {
   startGoAt(id: string): number | undefined {
     const goes = this.projection?.startGoes;
     if (goes?.has(id)) return goes.get(id);
-    const at = this.events.latestAtForRefEach([id], START_GO_REF).get(id);
+    const at = this.events.startGoAtEach([id]).get(id);
     goes?.set(id, at);
     return at;
   }

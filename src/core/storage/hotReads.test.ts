@@ -184,3 +184,29 @@ it("checks for a captain stop through only the stop-line index", () => {
     db.close();
   }
 });
+
+// INF-16413: the idle pass reads every live task's start go each minute, so
+// it seeks the go lines alone, never every note and status line of the task.
+it("reads a task's start go through only the start-go index", () => {
+  const db = freshDatabase();
+  try {
+    const at = Date.parse("2026-12-01T12:00:00Z");
+    const tasks = new TaskService({ db, now: () => at });
+    const task = seedTask(tasks, {
+      id: "release-notes",
+      title: "Review the release notes",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    tasks.note(task.id, "Reviewed the release draft.", { actor: "crewmate", news: false });
+    const { result, plans } = seekPlans(db, "task_events", () => tasks.starts.goAt(task.id));
+    expect(result).toBeUndefined();
+    expect(plans.flat().filter((detail) => detail.includes("task_events"))).toEqual([
+      "SEARCH task_events USING INDEX task_events_start_go (task_id=?)",
+    ]);
+    tasks.starts.recordGo(task.id, "captain", { text: "You started it." }, true);
+    expect(tasks.starts.goAt(task.id)).toBe(at);
+  } finally {
+    db.close();
+  }
+});

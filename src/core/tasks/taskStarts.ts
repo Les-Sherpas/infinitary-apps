@@ -29,7 +29,7 @@ import {
   UNQUEUED_ACTIVITY,
 } from "@shared/taskQueue";
 import { type CrewStop, crewStopSchema, isUnstartedWork } from "@shared/tasks";
-import type { TaskEventActor } from "../storage/taskEventStore";
+import { START_GO_REF, type TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import {
   noticeWithoutRoom,
@@ -40,7 +40,7 @@ import {
 } from "./roomRetry";
 import { START_AGAIN_KEY, TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
-import { keyOrId, START_GO_REF, type TaskWriter } from "./taskWriter";
+import { keyOrId, type TaskWriter } from "./taskWriter";
 
 /** Who gave a task's first start a go that outlasts a wait (`TaskStarts.recordGo`). */
 export type StartGo = "captain" | "firstmate" | "as-is";

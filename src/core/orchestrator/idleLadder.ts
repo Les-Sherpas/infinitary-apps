@@ -791,8 +791,10 @@ export class IdleLadder {
     this.host.tasks.readProjection(() => {
       // Every live task: the started ones the loop reads, and the open parts,
       // their parents and the work waiting on them the next-move check reads.
-      const live = [...this.host.tasks.listOpen(), ...this.host.tasks.listActive()];
-      this.host.tasks.readAhead(live.map((record) => record.id));
+      const live = [...this.host.tasks.listOpen(), ...this.host.tasks.listActive()].map(
+        (record) => record.id,
+      );
+      this.host.tasks.readAhead(live);
       this.checkCutOffs();
       // A clock this pass starts is its task's last act in the pass, and no
       // other task's reconcile reads it, so the pass writes them in one
@@ -803,10 +805,13 @@ export class IdleLadder {
       try {
         for (const record of this.host.tasks.listActive()) this.reconcileIdleTask(record.id, now);
         this.clocksToStart = undefined;
-        // Before the clocks' commit: a commit clears what the pass read
-        // ahead, so the check after it would read every open part again row
-        // by row (INF-15995). The check reads no idle clock, so it sees the
-        // same record either way.
+        // Any write, even one that changes nothing, clears what the pass read
+        // ahead, and the check would then read every open part again row by
+        // row. A task's reconcile above may write, so the check reads ahead
+        // again, which reads only what a write cleared. It runs before the
+        // clocks' commit for the same reason (INF-15995); it reads no idle
+        // clock, so it sees the same record either way.
+        this.host.tasks.readAhead(live);
         this.nextMove.reconcile(now);
       } finally {
         this.clocksToStart = undefined;
