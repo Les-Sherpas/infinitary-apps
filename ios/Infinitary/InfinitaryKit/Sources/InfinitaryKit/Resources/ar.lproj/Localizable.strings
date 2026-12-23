@@ -4259,6 +4259,9 @@
 "projectSummaryRepositories" = "المستودعات";
 "projectsAddressDiffers" = "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.";
 "projectsAddressKept" = "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.";
+"projectsFolderHoldsSignIns" = "يحوي %1$@ عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.";
+"projectsFolderIsFile" = "‏%1$@ ملف وليس مجلدًا: سمِّ مجلد المشروع.";
+"projectsFolderNotBundled" = "تعذّر تجميع %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "يجب تحديث %1$@ قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.";
 "projectsHost" = "مستضيف المشروع";
 "projectsMoveAfterNew" = "مشروع مستقل (%1$@)";

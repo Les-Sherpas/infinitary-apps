@@ -4422,6 +4422,9 @@ projectSummaryWorking	count	count
 projectsAddressDiffers		
 projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
+projectsFolderHoldsSignIns	path	
+projectsFolderIsFile	path	
+projectsFolderNotBundled	path,reason	
 projectsForgeAccountUpdate	name	
 projectsHost		
 projectsMoveAfterNew	key	

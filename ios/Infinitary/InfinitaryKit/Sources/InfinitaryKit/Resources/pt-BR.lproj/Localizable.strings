@@ -4259,6 +4259,9 @@
 "projectSummaryRepositories" = "Repositórios";
 "projectsAddressDiffers" = "O app encontrou na pasta deste projeto um endereço diferente do que tinha salvo.";
 "projectsAddressKept" = "Até você aplicar a mudança, o projeto mantém o endereço salvo.";
+"projectsFolderHoldsSignIns" = "%1$@ contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.";
+"projectsFolderIsFile" = "%1$@ é um arquivo, não uma pasta: indique a pasta do projeto.";
+"projectsFolderNotBundled" = "Não foi possível empacotar %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "%1$@ precisa ser atualizado antes de poder trabalhar em um projeto que usa uma de várias contas no host de código dele.";
 "projectsHost" = "o host do projeto";
 "projectsMoveAfterNew" = "Um projeto próprio (%1$@)";

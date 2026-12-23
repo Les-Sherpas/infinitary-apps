@@ -122607,6 +122607,115 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} tasks in ${project} now build locally, without a pull request.`;
     }
   }
+  function projectsFolderHoldsSignIns(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحوي ${path} عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.`;
+      case "cs":
+        return `${path} obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.`;
+      case "de":
+        return `${path} enthält eigene Anmeldungen oder Schlüssel der App, die nie kopiert werden: Nenne einen Ordner, der sie nicht enthält.`;
+      case "es":
+        return `${path} contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.`;
+      case "fr":
+        return `${path} contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.`;
+      case "ja":
+        return `${path} にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。`;
+      case "ko":
+        return `${path}에는 앱 자체의 로그인이나 키가 있으며, 이는 절대 복사되지 않습니다. 이를 포함하지 않는 폴더를 지정하세요.`;
+      case "pl":
+        return `${path} zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.`;
+      case "pt-BR":
+        return `${path} contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.`;
+      case "ru":
+        return `${path} содержит собственные входы или ключи приложения, которые никогда не копируются: укажите папку без них.`;
+      case "vi":
+        return `${path} chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.`;
+      case "zh-Hans":
+        return `${path} 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。`;
+      case "zh-Hant":
+        return `${path} 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。`;
+      case "en-XA":
+        return `[${path} ĥöļðš ţĥé áþþ'š öŵñ šîĝñ-îñš öŕ ķéýš, ŵĥîçĥ áŕé ñéṽéŕ çöþîéð: ñáɱé á ƒöļðéŕ ţĥáţ ðöéš ñöţ ĥöļð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.‬`;
+    }
+    return `${path} holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.`;
+  }
+  function projectsFolderIsFile(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `‏${path} ملف وليس مجلدًا: سمِّ مجلد المشروع.`;
+      case "cs":
+        return `${path} je soubor, ne složka: zadejte složku projektu.`;
+      case "de":
+        return `${path} ist eine Datei, kein Ordner: Nenne den Ordner des Projekts.`;
+      case "es":
+        return `${path} es un archivo, no una carpeta: indica la carpeta del proyecto.`;
+      case "fr":
+        return `${path} est un fichier, pas un dossier : indique le dossier du projet.`;
+      case "ja":
+        return `${path} はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。`;
+      case "ko":
+        return `${path}은(는) 폴더가 아니라 파일입니다. 프로젝트 폴더를 지정하세요.`;
+      case "pl":
+        return `${path} to plik, nie folder: podaj folder projektu.`;
+      case "pt-BR":
+        return `${path} é um arquivo, não uma pasta: indique a pasta do projeto.`;
+      case "ru":
+        return `${path} — это файл, а не папка: укажите папку проекта.`;
+      case "vi":
+        return `${path} là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.`;
+      case "zh-Hans":
+        return `${path} 是文件，不是文件夹：请指定项目的文件夹。`;
+      case "zh-Hant":
+        return `${path} 是檔案，不是資料夾：請指定專案的資料夾。`;
+      case "en-XA":
+        return `[${path} îš á ƒîļé, ñöţ á ƒöļðéŕ: ñáɱé ţĥé þŕöĵéçţ'š ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is a file, not a folder: name the project's folder.‬`;
+    }
+    return `${path} is a file, not a folder: name the project's folder.`;
+  }
+  function projectsFolderNotBundled(input2) {
+    const path = input2.path;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تجميع ${path}: ${reason}.`;
+      case "cs":
+        return `${path} se nepodařilo zabalit: ${reason}.`;
+      case "de":
+        return `${path} konnte nicht gebündelt werden: ${reason}.`;
+      case "es":
+        return `No se pudo empaquetar ${path}: ${reason}.`;
+      case "fr":
+        return `${path} n’a pas pu être empaqueté : ${reason}.`;
+      case "ja":
+        return `${path} をバンドルできませんでした: ${reason}。`;
+      case "ko":
+        return `${path}을(를) 번들로 만들 수 없습니다: ${reason}.`;
+      case "pl":
+        return `Nie udało się spakować ${path}: ${reason}.`;
+      case "pt-BR":
+        return `Não foi possível empacotar ${path}: ${reason}.`;
+      case "ru":
+        return `Не удалось упаковать ${path}: ${reason}.`;
+      case "vi":
+        return `Không thể đóng gói ${path}: ${reason}.`;
+      case "zh-Hans":
+        return `无法打包 ${path}：${reason}。`;
+      case "zh-Hant":
+        return `無法打包 ${path}：${reason}。`;
+      case "en-XA":
+        return `[${path} çöûļð ñöţ ƀé ƀûñðļéð: ${reason}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ could not be bundled: ‬${reason}‮.‬`;
+    }
+    return `${path} could not be bundled: ${reason}.`;
+  }
   function projectsForgeAccountUpdate(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -125271,6 +125380,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تنسخ إضافتُه المجلد من ${computer} إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على ${computer} كما هو ولا يصله شيء من عمل الطاقم.`;
+      case "cs":
+        return `Přidáním se složka z počítače ${computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači ${computer} zůstane tak, jak je, a nedostane nic z práce posádky.`;
       case "de":
         return `Beim Hinzufügen wird der Ordner von ${computer} in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf ${computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.`;
       case "es":
@@ -125305,6 +125416,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تنسخ إضافتُه المجلد من ${computer} إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على ${computer} كما هو ولا يصله شيء من عمل الطاقم.`;
+      case "cs":
+        return `Přidáním se složka z počítače ${computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači ${computer} zůstane tak, jak je, a nedostane nic z práce posádky.`;
       case "de":
         return `Beim Hinzufügen wird der Ordner von ${computer} in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf ${computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.`;
       case "es":
@@ -125341,6 +125454,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إن origin الخاص به، ${address}، مجلد على ${computer}، لذا تحتفظ به النسخة باسم المستودع البعيد ${remote} وتبدأ بوضع دمج محلي.`;
+      case "cs":
+        return `Jeho origin, ${address}, je složka na počítači ${computer}, takže si ho kopie ponechá jako vzdálený repozitář ${remote} a začne s Lokálním sloučením.`;
       case "de":
         return `Sein origin, ${address}, ist ein Ordner auf ${computer}. Die Kopie behält es deshalb als Remote ${remote} und beginnt mit „Lokal zusammengeführt“.`;
       case "es":
@@ -150677,6 +150792,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تمت إضافة ${name}: نُسخ مجلده على ${computer} إلى مجلد مشاريعك، ويبقى المجلد هناك كما هو.`;
+      case "cs":
+        return `Přidáno: ${name}. Jeho složka z počítače ${computer} je zkopírovaná do vaší složky projektů a složka tam zůstane tak, jak je.`;
       case "de":
         return `${name} hinzugefügt: Sein Ordner auf ${computer} ist in deinen Projektordner kopiert, und der Ordner dort bleibt, wie er ist.`;
       case "es":
@@ -151030,6 +151147,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تنسخ إضافتُه المجلد إلى مجلد مشاريعك مع كل فرع ووسم وكل تغيير لم يُودَع بعد. الملفات التي يتجاهلها git تبقى على ${computer}، ويبقى المجلد هناك كما هو.`;
+      case "cs":
+        return `Přidáním se složka zkopíruje do vaší složky projektů s každou větví, každým tagem a každou změnou, která ještě nemá commit. Soubory, které git ignoruje, zůstanou na počítači ${computer} a složka tam zůstane tak, jak je.`;
       case "de":
         return `Beim Hinzufügen wird der Ordner mit jedem Branch, jedem Tag und jeder noch nicht committeten Änderung in deinen Projektordner kopiert. Dateien, die git ignoriert, bleiben auf ${computer}, und der Ordner dort bleibt, wie er ist.`;
       case "es":
@@ -294232,6 +294351,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsAddressDiffers,
     projectsAddressKept,
     projectsContributionBuildLocally,
+    projectsFolderHoldsSignIns,
+    projectsFolderIsFile,
+    projectsFolderNotBundled,
     projectsForgeAccountUpdate,
     projectsHost,
     projectsMoveAfterNew,
@@ -301636,6 +301758,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsAddressDiffers": [],
     "projectsAddressKept": [],
     "projectsContributionBuildLocally": ["count", "project"],
+    "projectsFolderHoldsSignIns": ["path"],
+    "projectsFolderIsFile": ["path"],
+    "projectsFolderNotBundled": ["path", "reason"],
     "projectsForgeAccountUpdate": ["name"],
     "projectsHost": [],
     "projectsMoveAfterNew": ["key"],

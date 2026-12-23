@@ -4754,6 +4754,9 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s のタスク%1$s件は、プルリクエストを作らずにローカルで作業するようになりました。</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。</string>
+    <string name="projectsFolderIsFile">%1$s はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。</string>
+    <string name="projectsFolderNotBundled">%1$s をバンドルできませんでした: %2$s。</string>
     <string name="projectsForgeAccountUpdate">コードのホストで複数あるアカウントの 1 つを使うプロジェクトで作業する前に、%1$s を更新する必要があります。</string>
     <string name="projectsHost">プロジェクトのホスト</string>
     <string name="projectsMoveAfterNew">単独のプロジェクト（%1$s）</string>
