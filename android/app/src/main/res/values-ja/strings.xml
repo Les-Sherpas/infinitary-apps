@@ -2241,6 +2241,7 @@
     <string name="devicesSourceTooOld">%1$s の Infinitary は古すぎて、このコンピュータのコードをビルドできません。</string>
     <string name="devicesSourceTooOldNext">そちらに最新の Infinitary リリースをインストールしてから、もう一度「合わせる」を選んでください。</string>
     <string name="devicesSourceWentBack">%1$s は以前のコピーに戻りました。このコンピュータのコードからのビルドが時間内にこのコンピュータに届かなかったためです。</string>
+    <string name="devicesStartupDisk">起動ディスク</string>
     <string name="devicesTakesNoWork">%1$s は作業を引き受けません。「設定 → デバイス」で「作業を引き受けられる」をオンにしてください。</string>
     <string name="devicesTerminalControlOnly">%1$s で開いた Infinitary から一等航海士を操作でき、作業は引き受けません。</string>
     <string name="devicesTerminalJoinNotSaved">%1$s はそのコマンドで受け取った内容を保存できませんでした。コマンドはもう使われています。%2$s で新しく作成してください。</string>

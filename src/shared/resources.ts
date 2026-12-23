@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { awakeOrders } from "./awake";
-import { diskObservationSchema, diskReceiptSchema, diskResourcesSchema } from "./diskResources";
+import {
+  diskNameSchema,
+  diskObservationSchema,
+  diskReceiptSchema,
+  diskResourcesSchema,
+} from "./diskResources";
+import * as m from "./i18n/messages.generated.ts";
 import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
@@ -186,6 +192,16 @@ export const computerResourceReadingSchema = z.discriminatedUnion("status", [
      * (`validMemoryUsedBytes`).
      */
     memoryUsedBytes: bytes.optional(),
+    disks: z
+      .array(
+        z.object({
+          startup: z.literal(true).optional(),
+          name: diskNameSchema,
+          freeBytes: bytes,
+          totalBytes: bytes.positive(),
+        }),
+      )
+      .optional(),
   }),
   z.object({
     status: z.literal("unknown"),
@@ -309,7 +325,7 @@ export function validMemoryUsedBytes(
 
 /**
  * What a panel is given for `computers.resources`: installed memory, the one
- * figure and Mac pressure. The raw counts stay on the published reading and
+ * figure, Mac pressure and known disks. The raw counts stay on the published reading and
  * never reach a panel, so a panel cannot compute its own RAM used.
  */
 export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {
@@ -328,6 +344,15 @@ function panelReading(reading: ComputerResourceReading): PanelComputerResourceRe
   return {
     status: "fresh",
     ageMs: reading.ageMs,
+    ...(reading.disks
+      ? {
+          disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
+            name: startup ? m.devicesStartupDisk() : name,
+            freeBytes,
+            totalBytes,
+          })),
+        }
+      : {}),
     ...(reading.memoryUsedBytes === undefined ? {} : { memoryUsedBytes: reading.memoryUsedBytes }),
     observation: {
       status: "sampled",

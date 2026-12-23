@@ -1977,6 +1977,7 @@
 "devicesSourceTooOld" = "%1$@ の Infinitary は古すぎて、このコンピュータのコードをビルドできません。";
 "devicesSourceTooOldNext" = "そちらに最新の Infinitary リリースをインストールしてから、もう一度「合わせる」を選んでください。";
 "devicesSourceWentBack" = "%1$@ は以前のコピーに戻りました。このコンピュータのコードからのビルドが時間内にこのコンピュータに届かなかったためです。";
+"devicesStartupDisk" = "起動ディスク";
 "devicesTakesNoWork" = "%1$@ は作業を引き受けません。「設定 → デバイス」で「作業を引き受けられる」をオンにしてください。";
 "devicesTerminalControlOnly" = "%1$@ で開いた Infinitary から一等航海士を操作でき、作業は引き受けません。";
 "devicesTerminalJoinNotSaved" = "%1$@ はそのコマンドで受け取った内容を保存できませんでした。コマンドはもう使われています。%2$@ で新しく作成してください。";

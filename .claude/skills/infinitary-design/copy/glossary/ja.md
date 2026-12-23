@@ -242,6 +242,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
 | start | 開始 | Standard. |
 | starter | 書き出し | The welcome's sentence starters. |
+| Startup disk | 起動ディスク | The system volume, not a user-chosen disk name. |
 | Steer (button) | 伝える | 指示 is the Instruction kind. |
 | stop | 停止 | Standard. |
 | story (a change's) | ストーリー | |

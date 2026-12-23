@@ -258,6 +258,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |
 | start | bắt đầu / khởi chạy | "Đã khởi chạy", "Bắt đầu dự án mới". |
 | starter | gợi ý mở đầu | A sentence start the person finishes. |
+| Startup disk | Ổ đĩa khởi động | The system volume, not a user-chosen disk name. |
 | Steer (button) | Điều hướng | |
 | stop | dừng | |
 | story (a change's) | bản mô tả | |

@@ -2502,6 +2502,7 @@
     <string name="devicesSourceTooOld">Na komputerze %1$s działa Infinitary zbyt stare, aby zbudować kod tego komputera.</string>
     <string name="devicesSourceTooOldNext">Zainstaluj tam najnowsze wydanie Infinitary, a potem ponownie wybierz „Wyrównaj wersję”.</string>
     <string name="devicesSourceWentBack">Komputer %1$s wrócił do kopii, która działała na nim wcześniej, bo jego kompilacja kodu tego komputera nie połączyła się z tym komputerem na czas.</string>
+    <string name="devicesStartupDisk">Dysk startowy</string>
     <string name="devicesTakesNoWork">Komputer %1$s nie przyjmuje pracy. Włącz dla niego „Może przyjmować pracę” w sekcji Ustawienia → Urządzenia.</string>
     <string name="devicesTerminalControlOnly">Może sterować twoim pierwszym oficerem z Infinitary otwartego na komputerze %1$s i nie przyjmuje pracy.</string>
     <string name="devicesTerminalJoinNotSaved">Komputer %1$s nie mógł zapisać tego, co dało mu to polecenie, a polecenie zostało już użyte. Utwórz nowe na komputerze %2$s.</string>

@@ -2676,6 +2676,7 @@
     <string name="devicesSourceTooOld">إصدار Infinitary على %1$s أقدم من أن يبني شيفرة هذا الحاسوب.</string>
     <string name="devicesSourceTooOldNext">ثبّت أحدث إصدار من Infinitary هناك، ثم اختر «مطابقة» مرة أخرى.</string>
     <string name="devicesSourceWentBack">عاد %1$s إلى النسخة التي كان يشغّلها من قبل، لأن بناءه لشيفرة هذا الحاسوب لم يصل إلى هذا الحاسوب في الوقت المحدد.</string>
+    <string name="devicesStartupDisk">قرص بدء التشغيل</string>
     <string name="devicesTakesNoWork">لا يأخذ %1$s عملًا. فعّل يمكنه أخذ العمل له في الإعدادات ← الأجهزة.</string>
     <string name="devicesTerminalControlOnly">يمكنه التحكم في نائب القبطان من Infinitary المفتوح على %1$s، ولا يأخذ أي عمل.</string>
     <string name="devicesTerminalJoinNotSaved">تعذّر على %1$s حفظ ما قدّمه ذلك الأمر، وقد استُخدم الأمر الآن. أنشئ أمرًا جديدًا على %2$s.</string>

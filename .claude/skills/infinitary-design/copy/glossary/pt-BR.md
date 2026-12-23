@@ -233,6 +233,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | standing reply (your words kept on a task, which pass its holds) | resposta permanente | Feminine. |
 | start | iniciar, começar | |
 | starter | ponto de partida | |
+| Startup disk | Disco de inicialização | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
 | stop | parar | |
 | story (a change's) | história | |
