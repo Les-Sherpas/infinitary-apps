@@ -258,7 +258,7 @@ A card speaks only for its own task: the close line or merge line is written onl
 - Work no message of the captain's covers, such as work the fleet started, puts up a note only when it merged or released and nothing of the task is on the stack.
 
 Open-thread reads list every followed, unended message in one query (`TaskService.capture.openThreadAsks`), each message decoded once; each call reads current storage, with no retained thread cache.
-The first mate's turn facts list the open messages (`open_asks`), one per row: each one's id, when it was sent, how it stands and the work that still runs for it, newest first and bounded like the task list, with a notice still up counted as unanswered; a later turn carries only the rows that changed and the ids that left, and the note beside them (`open_asks_note`) says how many older ones are not listed; `open_work` lists every one, one per row, with its words.
+The first mate's turn facts list the open messages (`open_asks`), one per row: each one's id, when it was sent, how it stands and the work that still runs for it, newest first and bounded like the task list, with a notice still up counted as unanswered; a later turn carries only the rows that changed and the ids that left, the note beside them (`open_asks_note`) says how they read, and `open_asks_unlisted` says how many older ones are not listed, so a count that moves sends that line alone; `open_work` lists every one, one per row, with its words.
 They never repeat the captain's words, which are in its conversation.
 
 ## Taking back a message
