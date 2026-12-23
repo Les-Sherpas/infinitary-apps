@@ -530,6 +530,18 @@ Use the same task lookup as the first mate, and repeat the GitHub check when the
 It reads the code and GitHub's runs, and runs nothing from the change on the project's machines or the maintainer's computers (`docs/public-ci.md`, "How an outside pull request moves").
 When every check already passed on the newest version, it reviews the change and shows a merge card with `asks_first`.
 
+Before it shows any run card, it reads each commit of the newest version with `github_read` (`pulls/{n}/commits`: `sha`, `author.login`, `commit.author.email`).
+A commit holds the pull request when its `author.login` is empty, so GitHub links it to no account, or when its `commit.author.email` is one `creditable` (`src/shared/batches.ts`) refuses, such as `infinitary@localhost`, since a batch's commit then credits nobody.
+Then its reply, a `changes-requested` reply on a card sent only on the maintainer's click, comes first and the run card waits for the author's next version.
+It asks the author to set their commit name (Commits as in Infinitary, or `git config user.email`) and to re-author those commits, giving the command with the pull request's base branch in place of `<base>`, then a force push:
+
+```
+git rebase --exec 'git commit --amend --no-edit --reset-author' <base>
+git push --force-with-lease
+```
+
+An author who says they prefer no link is not held: the review then goes on to the run card, and its card says the commits link to no account by the author's choice.
+
 While runs wait, it reads the whole change against `main` before any check runs, and judges it as it would for a merge card: would it show the merge card for this version as it stands once every check passed?
 If it would ask for changes, it shows the maintainer a `changes-requested` reply on a card naming each change, and sends it only on their click.
 If it would merge the version as it stands, it shows a run card, which opens with "The outside pull request (#N)" ("The outside request first") and then holds:
