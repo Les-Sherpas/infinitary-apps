@@ -610,6 +610,8 @@
   "cardPlanCritiqueFailed": "الانتقاد: لم يجرِ، لأن التطبيق لم يستطع بدءه.",
   "cardPlanCritiqueNoModel": "الانتقاد: لم يجرِ، لأنه لا يوجد نموذج يمكنه تولّيه الآن.",
   "cardPlanCritiqueRunning": "الانتقاد: يجري على {model}.",
+  "cardPlanCritiqueStarted": "بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.",
+  "cardPlanCritiqueStartedWords": "بدأ الانتقاد، مع كلماتك: {words}. تعود هذه البطاقة حين يصل الانتقاد.",
   "cardPlanCritiqueStarting": "الانتقاد: يبدأ.",
   "cardPlanCritiqueStopped": "الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.",
   "cardQuickAnswer": "إجابة سريعة",

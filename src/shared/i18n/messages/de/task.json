@@ -172,6 +172,8 @@
   "taskPostureChangesRequested": "Änderungen angefordert von {who}",
   "taskPostureChangesRequestedUnnamed": "Änderungen angefordert",
   "taskPostureCrashHeld": "Die App wurde während ihres Zugs zweimal unerwartet beendet",
+  "taskPostureCritique": "Kritik läuft auf {model}",
+  "taskPostureCritiqueStarting": "Kritik startet",
   "taskPostureMaintainers": "Wartet auf die Maintainer",
   "taskPosturePutOffDate": "Bis zu einer festgelegten Zeit verschoben",
   "taskPosturePutOffEvent": "Bis zu einem Ereignis von {source} verschoben",

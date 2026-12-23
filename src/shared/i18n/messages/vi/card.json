@@ -465,6 +465,8 @@
   "cardPlanCritiqueFailed": "Phản biện: chưa chạy, vì ứng dụng không khởi động được.",
   "cardPlanCritiqueNoModel": "Phản biện: chưa chạy, vì hiện không mô hình nào nhận được.",
   "cardPlanCritiqueRunning": "Phản biện: đang chạy trên {model}.",
+  "cardPlanCritiqueStarted": "Đã bắt đầu phản biện. Thẻ này quay lại khi có kết quả phản biện.",
+  "cardPlanCritiqueStartedWords": "Đã bắt đầu phản biện, kèm lời của bạn: {words}. Thẻ này quay lại khi có kết quả phản biện.",
   "cardPlanCritiqueStarting": "Phản biện: đang bắt đầu.",
   "cardPlanCritiqueStopped": "Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.",
   "cardQuickAnswer": "Trả lời nhanh",

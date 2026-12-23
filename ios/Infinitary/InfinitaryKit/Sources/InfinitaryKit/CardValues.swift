@@ -176,6 +176,13 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     public var taskID: String? { value["taskId"].text }
     public var awaiting: String? { value["awaiting"].text }
     public var sentBackAt: Double? { value["sentBackAt"].numeric }
+    /// A plan card away for its critique, which its task names as `awayCardId`: off the stack, yet the computer's bring
+    /// forward (`ReadOnlySession.bringForward`) puts it on the stack now. Only that card, as on the Mac: another card held
+    /// for its close-out stays held.
+    public func comesForward(on board: PhoneBoard?) -> Bool {
+        guard !isPast, value["ended"] == .null, let task = taskID else { return false }
+        return board?.tasks.contains { $0.id == task && $0.awayCardId == id } == true
+    }
     public var body: String { value["body"].text! }
     public var offerID: String? { value["offerId"].text }
     public var lifecycleID: String? { value["lifecycleId"].text }

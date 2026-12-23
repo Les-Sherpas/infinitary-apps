@@ -1443,6 +1443,8 @@
     <string name="cardPlanCritiqueFailed">الانتقاد: لم يجرِ، لأن التطبيق لم يستطع بدءه.</string>
     <string name="cardPlanCritiqueNoModel">الانتقاد: لم يجرِ، لأنه لا يوجد نموذج يمكنه تولّيه الآن.</string>
     <string name="cardPlanCritiqueRunning">الانتقاد: يجري على %1$s.</string>
+    <string name="cardPlanCritiqueStarted">بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.</string>
+    <string name="cardPlanCritiqueStartedWords">بدأ الانتقاد، مع كلماتك: %1$s. تعود هذه البطاقة حين يصل الانتقاد.</string>
     <string name="cardPlanCritiqueStarting">الانتقاد: يبدأ.</string>
     <string name="cardPlanCritiqueStopped">الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.</string>
     <string name="cardQuickAnswer">إجابة سريعة</string>
@@ -9975,6 +9977,7 @@
     <string name="shellCardNotesFirst">أرسل الملاحظات كرد أولًا</string>
     <string name="shellCardResize">تغيير حجم البطاقة</string>
     <string name="shellCardSearchAside">موضوعة جانبًا</string>
+    <string name="shellCardSearchAway">بعيدة حتى يصل الانتقاد</string>
     <string name="shellCardSearchGroup">البطاقات</string>
     <string name="shellCardSearchHeld">مشروع آخر</string>
     <string name="shellCardSearchLabel">البحث عن البطاقات المفتوحة</string>
@@ -10390,6 +10393,8 @@
     <string name="taskPostureChangesRequested">طلب %1$s تغييرات</string>
     <string name="taskPostureChangesRequestedUnnamed">طُلبت تغييرات</string>
     <string name="taskPostureCrashHeld">توقّف التطبيق فجأة مرتين أثناء دورها</string>
+    <string name="taskPostureCritique">الانتقاد يجري على %1$s</string>
+    <string name="taskPostureCritiqueStarting">الانتقاد يبدأ</string>
     <string name="taskPostureMaintainers">بانتظار المشرفين على المشروع</string>
     <string name="taskPosturePutOffDate">مؤجَّلة حتى وقت محدد</string>
     <string name="taskPosturePutOffEvent">مؤجَّلة حتى حدث من %1$s</string>

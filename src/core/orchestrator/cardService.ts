@@ -287,7 +287,11 @@ export class CardService {
    * writes the task, so it runs once the change seam has finished.
    */
   private recheckAfterChange(): void {
-    if (this.recheckQueued || this.stage.forChecks().length === 0) return;
+    if (
+      this.recheckQueued ||
+      (this.stage.forChecks().length === 0 && this.stage.forCritique().length === 0)
+    )
+      return;
     this.recheckQueued = true;
     queueMicrotask(() => {
       this.recheckQueued = false;
@@ -917,7 +921,25 @@ export class CardService {
     this.requiredActions.holdForTurn(taskIds);
   }
 
-  /** Return each reworked merge card nothing holds any longer (`CardRelease`). */
+  /**
+   * The captain's Critique press sends its plan card off the stack
+   * (docs/delivery-rigor.md, "Critiquing a plan"): the card waits in its
+   * close-out wait, held for the critique (`StageHold.forCritique`), which
+   * `critiqueHold` reads from the planner's record. A reply's wait it stood
+   * in ends with it, so the card is off the stage on every view.
+   */
+  sendAwayForCritique(cardId: string): void {
+    const by = { actor: "captain" as const, source: "chrome" as const };
+    const held = this.host.cardStore.transaction(() =>
+      this.releases.writeHold(cardId, "close-out", by, { away: true }),
+    );
+    if (!held) return;
+    this.stage.release(held, "aside", "answering");
+    this.stage.hold(held, { forCritique: true });
+    this.releases.applyHold(cardId, held);
+  }
+
+  /** Return each held card nothing holds any longer: a reworked merge card or a critiqued plan (`CardRelease`). */
   recheckHeld(reason: CloseOut = "idle"): void {
     this.releases.recheckHeld(reason);
   }

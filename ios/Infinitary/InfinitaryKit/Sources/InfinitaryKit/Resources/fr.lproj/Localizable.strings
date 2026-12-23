@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "Critique : pas faite, car l’app n’a pas pu la démarrer.";
 "cardPlanCritiqueNoModel" = "Critique : pas faite, car aucun modèle ne peut la prendre maintenant.";
 "cardPlanCritiqueRunning" = "Critique : en cours sur %1$@.";
+"cardPlanCritiqueStarted" = "Critique lancée. Cette carte revient quand la critique est là.";
+"cardPlanCritiqueStartedWords" = "Critique lancée, avec vos mots : %1$@. Cette carte revient quand la critique est là.";
 "cardPlanCritiqueStarting" = "Critique : en démarrage.";
 "cardPlanCritiqueStopped" = "Critique : pas faite, car elle s’est arrêtée avant son rapport.";
 "cardQuickAnswer" = "Réponse rapide";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "Envoyez d’abord les notes en réponse";
 "shellCardResize" = "Redimensionner la carte";
 "shellCardSearchAside" = "Mise de côté";
+"shellCardSearchAway" = "Partie pour la critique";
 "shellCardSearchGroup" = "Cartes";
 "shellCardSearchHeld" = "Autre projet";
 "shellCardSearchLabel" = "Rechercher les cartes ouvertes";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "Modifications demandées par %1$@";
 "taskPostureChangesRequestedUnnamed" = "Modifications demandées";
 "taskPostureCrashHeld" = "L'app s'est arrêtée de façon inattendue deux fois pendant son tour";
+"taskPostureCritique" = "Critique en cours sur %1$@";
+"taskPostureCritiqueStarting" = "Critique en démarrage";
 "taskPostureMaintainers" = "Attend les mainteneurs";
 "taskPosturePutOffDate" = "Reporté à une heure fixée";
 "taskPosturePutOffEvent" = "Reporté jusqu'à un événement de %1$@";

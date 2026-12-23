@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "비평: 실행 안 됨. 앱이 시작하지 못했습니다.";
 "cardPlanCritiqueNoModel" = "비평: 실행 안 됨. 지금 맡을 수 있는 모델이 없습니다.";
 "cardPlanCritiqueRunning" = "비평: %1$@에서 진행 중.";
+"cardPlanCritiqueStarted" = "비평을 시작했습니다. 비평이 도착하면 이 카드가 돌아옵니다.";
+"cardPlanCritiqueStartedWords" = "비평을 시작했습니다. 함께 보낸 말: %1$@. 비평이 도착하면 이 카드가 돌아옵니다.";
 "cardPlanCritiqueStarting" = "비평: 시작하는 중.";
 "cardPlanCritiqueStopped" = "비평: 실행 안 됨. 보고 전에 멈췄습니다.";
 "cardQuickAnswer" = "빠른 답변";
@@ -7774,6 +7776,7 @@
 "shellCardNotesFirst" = "먼저 메모를 답장으로 보내세요";
 "shellCardResize" = "카드 크기 조절";
 "shellCardSearchAside" = "따로 둠";
+"shellCardSearchAway" = "비평 중이라 빠져 있음";
 "shellCardSearchGroup" = "카드";
 "shellCardSearchHeld" = "다른 프로젝트";
 "shellCardSearchLabel" = "열린 카드 검색";
@@ -8037,6 +8040,8 @@
 "taskPostureChangesRequested" = "%1$@님이 변경 요청";
 "taskPostureChangesRequestedUnnamed" = "변경 요청됨";
 "taskPostureCrashHeld" = "이 작업의 턴 중에 앱이 예기치 않게 두 번 멈췄어요";
+"taskPostureCritique" = "%1$@에서 비평 진행 중";
+"taskPostureCritiqueStarting" = "비평 시작하는 중";
 "taskPostureMaintainers" = "메인테이너 기다리는 중";
 "taskPosturePutOffDate" = "정한 시각까지 미룸";
 "taskPosturePutOffEvent" = "%1$@의 이벤트까지 미룸";

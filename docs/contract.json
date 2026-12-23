@@ -87741,6 +87741,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -88982,6 +88991,9 @@
                     }
                   ]
                 },
+                "awayCardId": {
+                  "type": "string"
+                },
                 "answerNoteId": {
                   "type": "string"
                 },
@@ -90213,6 +90225,15 @@
               "crashHeld": {
                 "type": "boolean",
                 "const": true
+              },
+              "critique": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
               },
               "batch": {
                 "type": "string",
@@ -91455,6 +91476,9 @@
               }
             ]
           },
+          "awayCardId": {
+            "type": "string"
+          },
           "answerNoteId": {
             "type": "string"
           },
@@ -92591,6 +92615,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -93831,6 +93864,9 @@
                       "type": "null"
                     }
                   ]
+                },
+                "awayCardId": {
+                  "type": "string"
                 },
                 "answerNoteId": {
                   "type": "string"
@@ -94944,6 +94980,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -96184,6 +96229,9 @@
                       "type": "null"
                     }
                   ]
+                },
+                "awayCardId": {
+                  "type": "string"
                 },
                 "answerNoteId": {
                   "type": "string"
@@ -103024,6 +103072,15 @@
                   "type": "boolean",
                   "const": true
                 },
+                "critique": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
                 "batch": {
                   "type": "string",
                   "enum": [
@@ -104264,6 +104321,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "awayCardId": {
+              "type": "string"
             },
             "answerNoteId": {
               "type": "string"
@@ -105399,6 +105459,15 @@
                   "type": "boolean",
                   "const": true
                 },
+                "critique": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
                 "batch": {
                   "type": "string",
                   "enum": [
@@ -106639,6 +106708,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "awayCardId": {
+              "type": "string"
             },
             "answerNoteId": {
               "type": "string"
@@ -170150,6 +170222,15 @@
                                       "type": "boolean",
                                       "const": true
                                     },
+                                    "critique": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      }
+                                    },
                                     "batch": {
                                       "type": "string",
                                       "enum": [
@@ -177352,6 +177433,15 @@
                     "type": "boolean",
                     "const": true
                   },
+                  "critique": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
                   "batch": {
                     "type": "string",
                     "enum": [
@@ -181505,6 +181595,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -182745,6 +182844,9 @@
                       "type": "null"
                     }
                   ]
+                },
+                "awayCardId": {
+                  "type": "string"
                 },
                 "answerNoteId": {
                   "type": "string"
@@ -183929,6 +184031,15 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -185169,6 +185280,9 @@
                       "type": "null"
                     }
                   ]
+                },
+                "awayCardId": {
+                  "type": "string"
                 },
                 "answerNoteId": {
                   "type": "string"

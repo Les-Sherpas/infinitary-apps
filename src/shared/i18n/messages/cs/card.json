@@ -552,6 +552,8 @@
   "cardPlanCritiqueFailed": "Kritika: neproběhla, protože ji aplikace nemohla spustit.",
   "cardPlanCritiqueNoModel": "Kritika: neproběhla, protože ji teď nemůže převzít žádný model.",
   "cardPlanCritiqueRunning": "Kritika: běží na modelu {model}.",
+  "cardPlanCritiqueStarted": "Kritika spuštěna. Tato karta se vrátí, až bude kritika hotová.",
+  "cardPlanCritiqueStartedWords": "Kritika spuštěna s vašimi slovy: {words}. Tato karta se vrátí, až bude kritika hotová.",
   "cardPlanCritiqueStarting": "Kritika: spouští se.",
   "cardPlanCritiqueStopped": "Kritika: neproběhla, protože se zastavila dřív, než podala hlášení.",
   "cardQuickAnswer": "Rychlá odpověď",

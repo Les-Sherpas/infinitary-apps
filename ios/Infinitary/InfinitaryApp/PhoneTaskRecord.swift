@@ -458,6 +458,16 @@ struct PhoneTaskRecord: View {
     }
 
     private func show(_ card: PhoneTask.CardRow) {
+        // A plan card away for its critique is open but off the stack: the computer brings it forward first.
+        if card.state == "open", session.cards.first(where: { $0.id == card.id })?.comesForward(on: session.board) == true {
+            guard session.canChange else { return }
+            Task {
+                guard (try? await session.bringForward(card.id)) != nil else { return }
+                messageContext.restoring = card.id
+                leave()
+            }
+            return
+        }
         if card.state == "open" {
             if card.minimized == true {
                 guard session.canChange else { return }
@@ -836,7 +846,7 @@ struct PhoneTaskRecord: View {
             do {
                 let answer: PhoneAnswer = try await session.request(.run, args: [task.id, "show-card"])
                 guard answer.ok else { problem = answer.text ?? PhoneMessages.phoneRecordShowCardRefused(computer: session.mac.name); return }
-                if let card = try await session.readDetail(task.id).waitingCardId ?? task.waitingCardId {
+                if let card = try await session.readDetail(task.id).waitingCardId ?? task.waitingCardId ?? task.awayCardId {
                     messageContext.restoring = card
                     leave()
                 }

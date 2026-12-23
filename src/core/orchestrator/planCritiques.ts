@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import type { Card } from "@shared/cards";
+import { type FactDotState, factDotSvg } from "@shared/factDot";
 import * as m from "@shared/i18n/messages.generated";
-import { said, saidMark } from "@shared/i18n/said";
+import { said, saidLine, saidMark, wordedLine } from "@shared/i18n/said";
 import {
   isPlanCritique,
   PLAN_CRITIQUE_ACTION,
@@ -17,7 +18,6 @@ import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
-import { placePlanStrips } from "./planPartsStrip";
 import { deliverableOf } from "./workShape";
 
 type Tasks = Pick<TaskService, "get" | "delivery" | "graph">;
@@ -111,7 +111,18 @@ export function withCritiqueAction<A extends { critique?: true }>(
 // i18n-exempt: the Critique line's markup attributes, never words
 const LINE_ATTRIBUTES = 'class="inf-plan-critique" data-inf-plan-critique';
 
-/** The card's one Critique line, in the app's words; empty while no critique was asked for. */
+/** The line's state dot: running, done with nothing serious, done with something serious, read an earlier version, or not run. */
+function critiqueDot(run: PlanCritiqueRun, version: string): FactDotState {
+  if (run.state === "running") return "running";
+  if (run.state === "not-run") return "warn";
+  if (run.version !== version) return "idle";
+  return (run.counts?.serious ?? 0) > 0 ? "warn" : "ok";
+}
+
+/**
+ * The card's one Critique line, in the app's words, with its state dot;
+ * empty while no critique was asked for.
+ */
 export function critiqueLine(run: PlanCritiqueRun | undefined, version: string): string {
   if (!run) return "";
   const fact = (() => {
@@ -140,13 +151,18 @@ export function critiqueLine(run: PlanCritiqueRun | undefined, version: string):
         return said("cardPlanCritiqueFailed");
     }
   })();
-  return saidMark(fact, "p", LINE_ATTRIBUTES);
+  const state = critiqueDot(run, version);
+  return `<p ${LINE_ATTRIBUTES} data-state="${state}">${factDotSvg(state)}${saidMark(fact)}</p>`;
 }
 
-/** A plan card's body with its Critique line as given: replaced where one stands, else placed with the plan's own strips. */
+/**
+ * A plan card's body with its Critique line as given, at the body's end,
+ * where it sits just above the card's reply field and buttons; a line drawn
+ * elsewhere before moves there.
+ */
 export function withCritiqueLine(body: string, line: string): string {
-  if (CRITIQUE_LINE.test(body)) return body.replace(CRITIQUE_LINE, line);
-  return line ? placePlanStrips(body, line) : body;
+  const rest = body.replace(CRITIQUE_LINE, "");
+  return line ? `${rest.replace(/\s+$/, "")}${line}` : rest;
 }
 
 /** The planner's critique record. */
@@ -214,6 +230,19 @@ function settledRun(tasks: Tasks, run: PlanCritiqueRun | undefined): PlanCritiqu
 export function recordCritiqueRun(tasks: Tasks, plannerId: string, run: PlanCritiqueRun): void {
   const current = planCritiqueOf(tasks.get(plannerId));
   tasks.delivery.recordChangeEvidence(plannerId, { planCritique: { ...current, run } });
+}
+
+/**
+ * End the Critique press's send-away for good: the card reached the stage,
+ * or the findings never reached the planner, so no turn of his answers them.
+ * Its record change rechecks the held card (`CardService.recheckHeld`).
+ */
+export function endCritiqueAway(tasks: Tasks, card: Pick<Card, "id" | "taskId">): void {
+  const record = card.taskId ? tasks.get(card.taskId) : undefined;
+  const run = planCritiqueOf(record)?.run;
+  if (!record || run?.awayAt === undefined || run.cardId !== card.id) return;
+  const { awayAt: _away, ...rest } = run;
+  recordCritiqueRun(tasks, record.id, rest);
 }
 
 /** A critique routed to no model names the one its session opened on, while it still runs. */
@@ -297,10 +326,12 @@ export class PlanCritiques {
 
   /**
    * The press: records the critique as starting, draws the card again with
-   * its line and without the button, and starts the critique behind it. A
-   * critique that cannot start says why on the line; the card stays up and
-   * its choices stay the captain's either way, and the press resolves
-   * nothing: its click answers with no choice.
+   * its line and without the button, sends it off the stack, writes its
+   * started line in the card's thread and on the feed, and starts the
+   * critique behind it. The card comes back once the critique is in
+   * (`critiqueHolds`); one that cannot start says why on the line and comes
+   * back at once. Its choices stay the captain's either way, and the press
+   * resolves nothing: its click answers with no choice.
    */
   press(card: Card, words: string | undefined): Record<string, never> {
     const planner = this.plannerOf(card);
@@ -309,14 +340,28 @@ export class PlanCritiques {
     const open = planCritiqueOf(planner)?.run;
     if (open?.state === "running") return {};
     const trimmed = words?.trim() || undefined;
+    const now = this.core.now();
     recordCritiqueRun(this.tasks, planner.id, {
       cardId: shown.cardId,
       version: shown.version,
       state: "running",
       ...(trimmed ? { words: trimmed } : {}),
-      at: this.core.now(),
+      awayAt: now,
+      at: now,
     });
     refreshPlanCard(this.tasks, this.core.cards, planner.id);
+    this.core.cards.sendAwayForCritique(card.id);
+    const line = saidLine(
+      trimmed
+        ? said("cardPlanCritiqueStartedWords", { words: trimmed })
+        : said("cardPlanCritiqueStarted"),
+    );
+    this.core.cards.addMessage(card.id, "host", wordedLine(line));
+    this.tasks.note(planner.id, line.text, {
+      news: false,
+      feed: true,
+      data: { said: line.said, feedLine: true },
+    });
     // Only a started critique records its task on the run, which its close
     // settles; a start that ends any other way leaves a run nothing settles.
     const unstarted = (why: string) => {
@@ -471,6 +516,7 @@ export class PlanCritiques {
       .steerInternal(planner.id, wake, SUPERVISOR_STEER)
       .catch((caught: unknown) => {
         console.warn("[crew] the plan critique's findings were not delivered:", caught);
+        endCritiqueAway(this.tasks, { id: run.cardId, taskId: planner.id });
       });
   }
 }

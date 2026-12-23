@@ -245,7 +245,13 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
             }
             return
         }
-        if (liveCards.firstOrNull { it.id == id }?.minimized == true) scope.launch { attempt { session.bringBack(id) } }
+        val live = liveCards.firstOrNull { it.id == id }
+        // A plan card away for its critique is open but off the stack: the computer brings it forward first.
+        if (live?.comesForward(session.taskBoard.value) == true) {
+            if (session.canChange) scope.launch { if (attempt { session.bringForward(id) }.isSuccess) session.show(id) }
+            return
+        }
+        if (live?.minimized == true) scope.launch { attempt { session.bringBack(id) } }
         session.show(id)
     }
 
@@ -361,7 +367,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
                             when (next) {
                                 PhoneRecord.Next.starting -> {}
                                 PhoneRecord.Next.showCard -> run("show-card", listOf(JsonPrimitive(task.id), JsonPrimitive("show-card"))) {
-                                    val card = attempt { PhoneTask.read(session.readDetail(task.id)).waitingCardId }.getOrNull() ?: task.waitingCardId
+                                    val card = attempt { PhoneTask.read(session.readDetail(task.id)).waitingCardId }.getOrNull() ?: task.waitingCardId ?: task.awayCardId
                                     if (card != null) { session.show(card); onClose() } else problem = PhoneMessages.`phoneRecordShowCardRefused`(`computer` = session.mac.value.name)
                                 }
                                 PhoneRecord.Next.answerDone -> change(

@@ -1203,6 +1203,8 @@
     <string name="cardPlanCritiqueFailed">Kritik: nicht gelaufen, weil die App sie nicht starten konnte.</string>
     <string name="cardPlanCritiqueNoModel">Kritik: nicht gelaufen, weil gerade kein Modell sie übernehmen kann.</string>
     <string name="cardPlanCritiqueRunning">Kritik: läuft auf %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.</string>
+    <string name="cardPlanCritiqueStartedWords">Kritik gestartet, mit deinen Worten: %1$s. Diese Karte kommt zurück, sobald die Kritik da ist.</string>
     <string name="cardPlanCritiqueStarting">Kritik: startet.</string>
     <string name="cardPlanCritiqueStopped">Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.</string>
     <string name="cardQuickAnswer">Schnelle Antwort</string>
@@ -8875,6 +8877,7 @@
     <string name="shellCardNotesFirst">Sende die Notizen zuerst als Antwort</string>
     <string name="shellCardResize">Kartengröße ändern</string>
     <string name="shellCardSearchAside">Beiseitegelegt</string>
+    <string name="shellCardSearchAway">Weg für die Kritik</string>
     <string name="shellCardSearchGroup">Karten</string>
     <string name="shellCardSearchHeld">Anderes Projekt</string>
     <string name="shellCardSearchLabel">Offene Karten suchen</string>
@@ -9214,6 +9217,8 @@
     <string name="taskPostureChangesRequested">Änderungen angefordert von %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Änderungen angefordert</string>
     <string name="taskPostureCrashHeld">Die App wurde während ihres Zugs zweimal unerwartet beendet</string>
+    <string name="taskPostureCritique">Kritik läuft auf %1$s</string>
+    <string name="taskPostureCritiqueStarting">Kritik startet</string>
     <string name="taskPostureMaintainers">Wartet auf die Maintainer</string>
     <string name="taskPosturePutOffDate">Bis zu einer festgelegten Zeit verschoben</string>
     <string name="taskPosturePutOffEvent">Bis zu einem Ereignis von %1$s verschoben</string>

@@ -83,6 +83,14 @@ export type CardServiceHost = {
    * from typed facts, never the card's words.
    */
   reworkHold?(card: Card): ReworkVerdict | undefined;
+  /**
+   * Whether a plan card the Critique press sent away still waits for its
+   * critique (`critiqueHolds` in `critiqueHold.ts`); `closeOut` says its
+   * planner's close-out asks, which ends the wait once the verdict is in.
+   */
+  critiqueHold?(card: Card, closeOut: boolean): boolean;
+  /** A plan card its Critique press sent away reached the stage: the send-away ends (`endCritiqueAway`). */
+  critiqueBack?(card: Card): void;
   /** Read the task's change now if the read after its crewmate's turn is still owed (INF-6241). */
   readAfterTurn?(taskId: string): void;
   /**

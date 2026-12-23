@@ -206,6 +206,8 @@
   "taskPostureChangesRequested": "Změny požaduje {who}",
   "taskPostureChangesRequestedUnnamed": "Požadovány změny",
   "taskPostureCrashHeld": "Aplikace se během jeho kola dvakrát nečekaně ukončila",
+  "taskPostureCritique": "Kritika běží na modelu {model}",
+  "taskPostureCritiqueStarting": "Kritika se spouští",
   "taskPostureMaintainers": "Čeká na správce",
   "taskPosturePutOffDate": "Odloženo do určeného času",
   "taskPosturePutOffEvent": "Odloženo do události ze služby {source}",

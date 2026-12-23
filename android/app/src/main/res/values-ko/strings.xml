@@ -1143,6 +1143,8 @@
     <string name="cardPlanCritiqueFailed">비평: 실행 안 됨. 앱이 시작하지 못했습니다.</string>
     <string name="cardPlanCritiqueNoModel">비평: 실행 안 됨. 지금 맡을 수 있는 모델이 없습니다.</string>
     <string name="cardPlanCritiqueRunning">비평: %1$s에서 진행 중.</string>
+    <string name="cardPlanCritiqueStarted">비평을 시작했습니다. 비평이 도착하면 이 카드가 돌아옵니다.</string>
+    <string name="cardPlanCritiqueStartedWords">비평을 시작했습니다. 함께 보낸 말: %1$s. 비평이 도착하면 이 카드가 돌아옵니다.</string>
     <string name="cardPlanCritiqueStarting">비평: 시작하는 중.</string>
     <string name="cardPlanCritiqueStopped">비평: 실행 안 됨. 보고 전에 멈췄습니다.</string>
     <string name="cardQuickAnswer">빠른 답변</string>
@@ -8600,6 +8602,7 @@
     <string name="shellCardNotesFirst">먼저 메모를 답장으로 보내세요</string>
     <string name="shellCardResize">카드 크기 조절</string>
     <string name="shellCardSearchAside">따로 둠</string>
+    <string name="shellCardSearchAway">비평 중이라 빠져 있음</string>
     <string name="shellCardSearchGroup">카드</string>
     <string name="shellCardSearchHeld">다른 프로젝트</string>
     <string name="shellCardSearchLabel">열린 카드 검색</string>
@@ -8920,6 +8923,8 @@
     <string name="taskPostureChangesRequested">%1$s님이 변경 요청</string>
     <string name="taskPostureChangesRequestedUnnamed">변경 요청됨</string>
     <string name="taskPostureCrashHeld">이 작업의 턴 중에 앱이 예기치 않게 두 번 멈췄어요</string>
+    <string name="taskPostureCritique">%1$s에서 비평 진행 중</string>
+    <string name="taskPostureCritiqueStarting">비평 시작하는 중</string>
     <string name="taskPostureMaintainers">메인테이너 기다리는 중</string>
     <string name="taskPosturePutOffDate">정한 시각까지 미룸</string>
     <string name="taskPosturePutOffEvent">%1$s의 이벤트까지 미룸</string>

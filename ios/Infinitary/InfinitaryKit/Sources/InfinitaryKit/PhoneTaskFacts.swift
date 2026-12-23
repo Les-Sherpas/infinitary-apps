@@ -102,6 +102,9 @@ public struct PhoneTaskFacts: Sendable {
     /// The words of a wait only someone outside, or the captain's own put-off, ends; they outrank the
     /// reason's words, in the order the Mac's `workPostureLabel` (src/shared/workPosture.ts) reads them.
     static func restWords(_ posture: PhoneTask.WorkPosture) -> String? {
+        if let critique = posture.critique {
+            return critique.model.map { PhoneMessages.taskPostureCritique(model: $0) } ?? PhoneMessages.taskPostureCritiqueStarting()
+        }
         if posture.maintainers == true { return PhoneMessages.taskPostureMaintainers() }
         if posture.putOff == "event", let source = posture.outside { return PhoneMessages.taskPosturePutOffEvent(source: source) }
         if posture.putOff == "date" { return PhoneMessages.taskPosturePutOffDate() }

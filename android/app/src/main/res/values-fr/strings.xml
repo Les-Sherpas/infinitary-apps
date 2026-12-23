@@ -1263,6 +1263,8 @@
     <string name="cardPlanCritiqueFailed">Critique : pas faite, car l’app n’a pas pu la démarrer.</string>
     <string name="cardPlanCritiqueNoModel">Critique : pas faite, car aucun modèle ne peut la prendre maintenant.</string>
     <string name="cardPlanCritiqueRunning">Critique : en cours sur %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Critique lancée. Cette carte revient quand la critique est là.</string>
+    <string name="cardPlanCritiqueStartedWords">Critique lancée, avec vos mots : %1$s. Cette carte revient quand la critique est là.</string>
     <string name="cardPlanCritiqueStarting">Critique : en démarrage.</string>
     <string name="cardPlanCritiqueStopped">Critique : pas faite, car elle s’est arrêtée avant son rapport.</string>
     <string name="cardQuickAnswer">Réponse rapide</string>
@@ -9150,6 +9152,7 @@
     <string name="shellCardNotesFirst">Envoyez d’abord les notes en réponse</string>
     <string name="shellCardResize">Redimensionner la carte</string>
     <string name="shellCardSearchAside">Mise de côté</string>
+    <string name="shellCardSearchAway">Partie pour la critique</string>
     <string name="shellCardSearchGroup">Cartes</string>
     <string name="shellCardSearchHeld">Autre projet</string>
     <string name="shellCardSearchLabel">Rechercher les cartes ouvertes</string>
@@ -9508,6 +9511,8 @@
     <string name="taskPostureChangesRequested">Modifications demandées par %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Modifications demandées</string>
     <string name="taskPostureCrashHeld">L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour</string>
+    <string name="taskPostureCritique">Critique en cours sur %1$s</string>
+    <string name="taskPostureCritiqueStarting">Critique en démarrage</string>
     <string name="taskPostureMaintainers">Attend les mainteneurs</string>
     <string name="taskPosturePutOffDate">Reporté à une heure fixée</string>
     <string name="taskPosturePutOffEvent">Reporté jusqu\'à un événement de %1$s</string>

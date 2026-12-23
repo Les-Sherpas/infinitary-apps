@@ -1002,12 +1002,11 @@ internal fun CardPage(
         val words = replyNow()
         // The field's photos and queued notes go in the same press, beside its answers (`choice-attachments`).
         val args = listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("chrome"), held.value(answers()), submission())
-        val critique = PhoneCard.isCritique(action)
         val kind = PhoneIntent.Kind.Choose(card.id, card.lifecycleId, card.offerId)
         return {
             CharacterReactions.pressed(card.id)
-            if (critique) session.pressInPlace(PhoneCardRequest.`act`, args, card.id, taps = true)
-            else session.change(kind, PhoneCardRequest.`act`, args, restore = { drafts.type(card.id, words) }, taps = true)
+            // A plan's Critique leaves the stage at once too: the computer sends the card away until its critique is in.
+            session.change(kind, PhoneCardRequest.`act`, args, restore = { drafts.type(card.id, words) }, taps = true)
             drafts.type(card.id, "")
             letGo(held)
         }

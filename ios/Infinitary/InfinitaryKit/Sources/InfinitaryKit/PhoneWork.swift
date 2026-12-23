@@ -107,6 +107,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         /// who it waits on, absent when the host names no one.
         public let review: Review?
         public struct Review: Decodable, Sendable { public let state: String; public let who: String? }
+        /// A plan's critique runs while its card waits off the stack for it (the Mac's `critique`), with its model once known.
+        public let critique: Critique?
+        public struct Critique: Decodable, Sendable { public let model: String? }
     }
     /// Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows send null.
     public let goal: String?
@@ -114,6 +117,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     public internal(set) var moves: [String: PhoneMove]?
     public let outcomeSummary: String?
     public let waitingCardId: String?
+    /// Its plan card away for its critique (the Mac's `awayCardId`): off the stack, though opening the task brings it
+    /// forward now. Absent from a Mac from before.
+    public let awayCardId: String?
     public let answerNoteId: String?
     public let answerSince: Double?
     public let assignee: String?
@@ -372,7 +378,8 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
 public enum PhoneRowOpening: Equatable, Sendable {
     /// This card, on Home.
     case card(String)
-    /// The card of a required step put off, which the Mac's `show-card` move puts up again.
+    /// The card of a required step put off, or a plan card away for its critique, which the Mac's `show-card` move puts
+    /// up again.
     case showCard
     case record
 }
@@ -535,6 +542,8 @@ public struct PhoneBoard: Decodable, Sendable {
            let state = task.requiredAction?.state, state == "ready" || state == "deferred" {
             return .showCard
         }
+        // A plan card away for its critique comes forward through the same move, as the Mac's row brings it.
+        if waiting == nil, canChange, task.awayCardId != nil { return .showCard }
         func created(_ card: PhoneCard) -> Double { card.value["createdAt"].numeric ?? 0 }
         let newest = stack.reduce(nil as PhoneCard?) { newest, card in
             let later = newest.map { created(card) > created($0) } ?? true

@@ -644,6 +644,12 @@ const taskViewShape = {
   outcomeSummary: z.string().nullable(),
   /** Reachable shown ready decision on a live task; not durable attention/holds. */
   waitingCardId: z.string().nullable(),
+  /**
+   * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
+   * a plan"): off the stack and not the captain's turn, though opening it
+   * brings it forward now (`inf:cards:show`). Absent otherwise.
+   */
+  awayCardId: z.string().optional(),
   /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
   answerNoteId: z.string().optional(),
   answerSince: z.number().optional(),
