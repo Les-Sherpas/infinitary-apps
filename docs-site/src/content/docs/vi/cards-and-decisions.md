@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "6e2d904686531417"
+    "67b0cfee6769e562"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -171,6 +171,7 @@ Lời bạn được giữ làm câu trả lời của thẻ, nên cùng câu h�
 
 Khi lời bạn viết trong chuỗi trao đổi muốn xem lại một thẻ sau, chẳng hạn hai giờ nữa, sáng mai hoặc khi việc khác xong, tác giả của thẻ có thể hoãn thẻ đến lúc đó.
 Thẻ rời khỏi Đang chờ bạn, và đúng lúc đó chính thẻ ấy tự quay lại cùng các lựa chọn của nó.
+Các lựa chọn của bạn và mọi thứ bạn đã gõ quay lại cùng thẻ.
 Nếu bạn đã xem thẻ, nó vẫn ở trước mặt bạn với dòng "Đã hoãn theo trả lời của bạn đến 16:30", hoặc điều sẽ đưa nó trở lại, và một nút **Đóng**.
 
 ## Chỉ vào một phần của thẻ {#pointing-at-part-of-a-card}

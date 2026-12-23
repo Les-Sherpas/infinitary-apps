@@ -23,6 +23,7 @@ import { isTurnReferencedFile } from "@shared/pictureSets";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS, SECRET_USE_CARD, secretRowsProblem } from "@shared/secrets";
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
+import { keptDraftOfAnswers } from "@shared/putOff";
 import type { MarkedThrough } from "@shared/through";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
@@ -783,7 +784,8 @@ export class CardActions {
         by,
         evidence,
         () => {
-          if (chosen.until) this.core.cards.putOffs.keep(card, actionId, chosen.until);
+          if (chosen.until)
+            this.core.cards.putOffs.keep(card, actionId, chosen.until, keptDraftOfAnswers(answers));
           // The captain's click on a merge card of the task's own change is
           // their last act there, which a returning merge card names
           // (INF-5035, `sinceSeen.ts`), with or without a sighting before it.

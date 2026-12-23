@@ -191,9 +191,13 @@ export class CardService {
       now: host.now,
       tasks: host.tasks,
       cardStore: host.cardStore,
-      // The same card, back on top: its answer was only put off.
-      raise: ({ minimized: _aside, awaiting: _held, ...card }) =>
-        this.put({ ...card, priority: this.topPriority(card.priority) }),
+      // The same card, back on top: its answer was only put off, so what the
+      // captain left on it comes back too, into the opening `put` just made.
+      raise: ({ minimized: _aside, awaiting: _held, ...card }, draft) => {
+        this.put({ ...card, priority: this.topPriority(card.priority) });
+        const back = this.cards.get(card.id);
+        if (draft && back) host.giveBackDraft?.(card.id, back.lifecycleId, draft);
+      },
     });
     this.order = new StackOrder(host, this.cards, this, {
       staged: (card) => this.stageVersion(card),
