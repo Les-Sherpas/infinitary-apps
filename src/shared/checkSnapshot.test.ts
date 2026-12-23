@@ -46,6 +46,11 @@ describe("the checks' one state as a fact", () => {
     ],
     [reading([{ name: linux, state: "pending" }]), "running", "laufend"],
     [
+      reading([{ name: linux, state: "pending", queued: true }]),
+      "waiting in its CI's queue",
+      "wartet in der Warteschlange seiner CI",
+    ],
+    [
       reading([{ name: linux, state: "success" }], { complete: false }),
       "reading incomplete",
       "unvollständig gelesen",
