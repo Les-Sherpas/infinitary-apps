@@ -16,6 +16,7 @@ import {
 import { changesWithout } from "../connection/contractChanges";
 import { PlacedTasks } from "../helper/placedTasks";
 import { crewmatePlacedDir } from "../paths";
+import { seedTask } from "../tasks/seedTask";
 import { PlacedLedger } from "./placedLedger";
 
 // Intent: the stay number (INF-15979, part "stay-number" of INF-15289's approved plan;
@@ -179,6 +180,28 @@ describe("a task's stay (INF-15979)", () => {
     const place = new PlacedLedger(crewmatePlacedDir(home.paths, TASK));
     expect(place.stay()).toBe(4);
     await expect.poll(() => place.place().kept).toBe(new PlacedTasks(at.dataDir).state(TASK).kept);
+  });
+
+  it("begins the stay of a task numbered on another computer before its start there opens the conversation, and hears its first turn end", async () => {
+    const { at, home, repo } = await startedHere();
+    model(answering);
+    // A queued task numbered on this Mac, as the upgrade numbers every task it
+    // already holds, starts on the work computer.
+    seedTask(home.tasks, {
+      id: TASK,
+      title: "website",
+      prompt: "Make the footer blue.",
+      status: "queued",
+      deviceId: at.deviceId,
+      repoId: repo.id,
+    });
+    home.tasks.starts.beginStay(TASK, null);
+    expect(home.tasks.placement.stayOf(TASK)).toEqual({ stay: 1, on: null });
+
+    await home.supervisor.starts.dispatchQueuedTask(TASK);
+    await expect.poll(() => home.tasks.get(TASK)?.outcome).toBe("Picked up the work.");
+    expect(home.tasks.placement.stayOf(TASK)).toEqual({ stay: 2, on: at.deviceId });
+    expect(new PlacedTasks(at.dataDir).state(TASK).stay).toBe(2);
   });
 
   it("names no stay to a computer built before stays, which runs the task as before", async () => {
