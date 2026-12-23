@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -68,6 +68,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Trỏ vào một thanh để xem nó ẩn gì, rồi bấm vào nó, hoặc nhấn Return trên nó, để hiện; Esc ẩn lại.
   ⌥⌘S (Ctrl+Alt+S trên Linux và Windows) bật hoặc tắt công tắc.
   Hình ảnh giữ nguyên như đã vẽ, và những gì thuyền phó và thủy thủ đoàn của bạn đọc không thay đổi.
+  Thông báo và các yêu cầu Touch ID, mật khẩu hay Windows Hello ghi [email đã ẩn] và những chữ tương tự thay vào đó.
 - **Hook** chạy hook Claude Code của riêng bạn trước và sau mỗi lệnh gọi của thủy thủ, như nhau trên các mô hình Claude, Pi và Antigravity.
   Ban đầu mục này tắt; khi bật, nó liệt kê từng hook trong cài đặt người dùng Claude Code của bạn, trong cài đặt `.claude` của các dự án và những hook bạn thêm ở đó, kèm lệnh chính xác và các tệp mà hook chạy.
   Không hook nào chạy cho đến khi bạn nhấn **Bật** của nó, và một hook có thể dừng lệnh gọi hoặc đánh dấu kết quả của nó là thất bại.

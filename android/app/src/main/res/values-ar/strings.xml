@@ -5464,6 +5464,9 @@
     <string name="privateDetailsFocusAddress">عنوان شبكة مخفي. اضغط %1$s لإظهاره.</string>
     <string name="privateDetailsFocusEmail">عنوان بريد إلكتروني مخفي. اضغط %1$s لإظهاره.</string>
     <string name="privateDetailsFocusKey">مفتاح مخفي. اضغط %1$s لإظهاره.</string>
+    <string name="privateDetailsOutsideAddress">[عنوان شبكة مخفي]</string>
+    <string name="privateDetailsOutsideEmail">[عنوان بريد إلكتروني مخفي]</string>
+    <string name="privateDetailsOutsideKey">[مفتاح مخفي]</string>
     <string name="privateDetailsPointAddress">عنوان شبكة مخفي. انقر لإظهاره.</string>
     <string name="privateDetailsPointEmail">عنوان بريد إلكتروني مخفي. انقر لإظهاره.</string>
     <string name="privateDetailsPointKey">مفتاح مخفي. انقر لإظهاره.</string>

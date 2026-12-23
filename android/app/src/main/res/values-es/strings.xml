@@ -4984,6 +4984,9 @@
     <string name="privateDetailsFocusAddress">Dirección de red oculta. Pulsa %1$s para mostrarla.</string>
     <string name="privateDetailsFocusEmail">Correo oculto. Pulsa %1$s para mostrarlo.</string>
     <string name="privateDetailsFocusKey">Clave oculta. Pulsa %1$s para mostrarla.</string>
+    <string name="privateDetailsOutsideAddress">[dirección de red oculta]</string>
+    <string name="privateDetailsOutsideEmail">[correo oculto]</string>
+    <string name="privateDetailsOutsideKey">[clave oculta]</string>
     <string name="privateDetailsPointAddress">Dirección de red oculta. Haz clic para mostrarla.</string>
     <string name="privateDetailsPointEmail">Correo oculto. Haz clic para mostrarlo.</string>
     <string name="privateDetailsPointKey">Clave oculta. Haz clic para mostrarla.</string>

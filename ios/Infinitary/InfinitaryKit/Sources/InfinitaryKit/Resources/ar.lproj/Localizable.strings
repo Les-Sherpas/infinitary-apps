@@ -4181,6 +4181,9 @@
 "privateDetailsFocusAddress" = "عنوان شبكة مخفي. اضغط %1$@ لإظهاره.";
 "privateDetailsFocusEmail" = "عنوان بريد إلكتروني مخفي. اضغط %1$@ لإظهاره.";
 "privateDetailsFocusKey" = "مفتاح مخفي. اضغط %1$@ لإظهاره.";
+"privateDetailsOutsideAddress" = "[عنوان شبكة مخفي]";
+"privateDetailsOutsideEmail" = "[عنوان بريد إلكتروني مخفي]";
+"privateDetailsOutsideKey" = "[مفتاح مخفي]";
 "privateDetailsPointAddress" = "عنوان شبكة مخفي. انقر لإظهاره.";
 "privateDetailsPointEmail" = "عنوان بريد إلكتروني مخفي. انقر لإظهاره.";
 "privateDetailsPointKey" = "مفتاح مخفي. انقر لإظهاره.";

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -70,6 +70,7 @@ description: 設定の各セクションに何があるかを説明します。�
   Esc でまた隠れます。
   ⌥⌘S（Linux と Windows では Ctrl+Alt+S）でスイッチをオンまたはオフにします。
   画像は描かれたままで、一等航海士とクルーが読む内容は何も変わりません。
+  通知や、Touch ID、パスワード、Windows Hello の確認では、代わりに［非表示のメールアドレス］などと表示されます。
 - **フック** をオンにすると、乗組員の呼び出しの前後に自分の Claude Code フックを実行します。
   Claude、Pi、Antigravity のどのモデルでも同じです。
   最初はオフです。

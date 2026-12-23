@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -68,6 +68,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Aponte para uma barra para ver o que ela oculta e clique nela, ou pressione Return sobre ela, para mostrá-la; Esc a oculta de novo.
   ⌥⌘S (Ctrl+Alt+S no Linux e no Windows) liga ou desliga a chave.
   As imagens ficam como foram desenhadas, e nada do que seu imediato e sua tripulação leem muda.
+  As notificações e os pedidos de Touch ID, senha ou Windows Hello dizem [e-mail oculto] e afins no lugar deles.
 - **Hooks** executa seus próprios hooks do Claude Code antes e depois de cada chamada de um tripulante, da mesma forma em modelos Claude, Pi e Antigravity.
   Ele começa desativado; ativado, lista cada hook das suas configurações de usuário do Claude Code, das configurações `.claude` dos seus projetos e os que você adiciona ali, com o comando exato e os arquivos que ele executa.
   Nenhum é executado até você pressionar o **Ativar** dele, e um hook pode parar uma chamada ou marcar o resultado dela como falha.

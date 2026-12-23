@@ -4340,6 +4340,9 @@ policySourceTask
 privateDetailsFocusAddress	key	
 privateDetailsFocusEmail	key	
 privateDetailsFocusKey	key	
+privateDetailsOutsideAddress		
+privateDetailsOutsideEmail		
+privateDetailsOutsideKey		
 privateDetailsPointAddress		
 privateDetailsPointEmail		
 privateDetailsPointKey		

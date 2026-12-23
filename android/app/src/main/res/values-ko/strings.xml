@@ -4664,6 +4664,9 @@
     <string name="privateDetailsFocusAddress">숨겨진 네트워크 주소입니다. %1$s 키를 눌러 표시하세요.</string>
     <string name="privateDetailsFocusEmail">숨겨진 이메일 주소입니다. %1$s 키를 눌러 표시하세요.</string>
     <string name="privateDetailsFocusKey">숨겨진 키입니다. %1$s 키를 눌러 표시하세요.</string>
+    <string name="privateDetailsOutsideAddress">[숨겨진 네트워크 주소]</string>
+    <string name="privateDetailsOutsideEmail">[숨겨진 이메일 주소]</string>
+    <string name="privateDetailsOutsideKey">[숨겨진 키]</string>
     <string name="privateDetailsPointAddress">숨겨진 네트워크 주소입니다. 클릭해서 표시하세요.</string>
     <string name="privateDetailsPointEmail">숨겨진 이메일 주소입니다. 클릭해서 표시하세요.</string>
     <string name="privateDetailsPointKey">숨겨진 키입니다. 클릭해서 표시하세요.</string>

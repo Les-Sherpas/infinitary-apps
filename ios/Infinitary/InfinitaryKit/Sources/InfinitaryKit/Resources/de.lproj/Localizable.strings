@@ -4181,6 +4181,9 @@
 "privateDetailsFocusAddress" = "Verborgene Netzwerkadresse. Drück %1$@, um sie zu zeigen.";
 "privateDetailsFocusEmail" = "Verborgene E-Mail-Adresse. Drück %1$@, um sie zu zeigen.";
 "privateDetailsFocusKey" = "Verborgener Schlüssel. Drück %1$@, um ihn zu zeigen.";
+"privateDetailsOutsideAddress" = "[verborgene Netzwerkadresse]";
+"privateDetailsOutsideEmail" = "[verborgene E-Mail-Adresse]";
+"privateDetailsOutsideKey" = "[verborgener Schlüssel]";
 "privateDetailsPointAddress" = "Verborgene Netzwerkadresse. Klick, um sie zu zeigen.";
 "privateDetailsPointEmail" = "Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.";
 "privateDetailsPointKey" = "Verborgener Schlüssel. Klick, um ihn zu zeigen.";

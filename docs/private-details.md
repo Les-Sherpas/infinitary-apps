@@ -52,6 +52,13 @@ A detail keeps its number for the window's whole run, in the order the window fi
 The real words sit beside the stand-in for screen readers, and a click shows them.
 A native list's options, which no bar can cover, draw stand-ins too (`withStandIns`).
 
+## Words the system draws
+
+Words this computer hands the system to draw outside the window carry no detail the window hides while it hides them: each email, numbered network address and key becomes words saying what it was, such as "[hidden email address]" (`withoutPrivateDetails`, `src/shared/privateOutside.ts`).
+They pass through one place in the main process (`src/main/host/outsideWords.ts`): every notification this computer posts, its title, subtitle and body, the asks-to-use-this-computer notification with Allow and Not now among them, and the reason a Touch ID, password or Windows Hello prompt shows.
+A Linux polkit prompt shows the installed policy's own words, never a reason from the app.
+They follow the window's look as it is drawn (`privateDetailsShown`); before the look is read, and in a program with no window, they hide.
+
 ## The switch
 
 Settings → General → **Show personal details** is off from the start.
@@ -62,7 +69,6 @@ Nothing stored or sent to a model changes: the switch changes only what the scre
 ## What it does not cover
 
 - Pictures: text inside a picture stays as drawn, and the switch's description says so.
-- Notifications, which the system draws.
 - The phone apps.
 - A detail split across two text nodes, such as an email with part of it in bold.
 - Text in an attribute a person reads only on pointing, such as a `title`.
