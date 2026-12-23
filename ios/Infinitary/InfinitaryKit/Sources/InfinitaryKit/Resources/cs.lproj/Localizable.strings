@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Kapitán: %1$@";
 "feedCaptainSet" = "Kapitán · %1$@";
 "feedCaptainSetInPanel" = "Kapitán, v panelu %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Rychlá";
 "feedCareReviewed" = "Pečlivá";
 "feedCareStandard" = "Výchozí";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "Pozastavit všechny automatizace";
 "panelChangeAutomationState" = "Pozastavit nebo obnovit automatizaci";
 "panelChangeCardSize" = "Velikost karet";
+"panelChangeCardView" = "Zobrazovat čekající karty jako stoh nebo seznam";
 "panelChangeCopyStop" = "Přestat uchovávat kopii na jiném počítači";
 "panelChangeCostLimit" = "Kdy se úkol zeptá, než utratí víc";
 "panelChangeCrewGrouping" = "Jak animace posádky seskupuje posádku";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "Zvolte, jak se karty otevírají. Velikost každé karty můžete i tak změnit.";
 "settingsAppearanceCardUsual" = "Běžná";
 "settingsAppearanceCardWide" = "Široká";
+"settingsAppearanceCardsList" = "Karty zobrazené jako seznam";
+"settingsAppearanceCardsStack" = "Karty zobrazené jako stoh";
 "settingsAppearanceCrewGroupedByComputer" = "Animace posádky seskupená podle počítače";
 "settingsAppearanceCrewGroupedByProject" = "Animace posádky seskupená podle projektu";
 "settingsAppearanceCrewGrouping" = "Seskupit animaci posádky";

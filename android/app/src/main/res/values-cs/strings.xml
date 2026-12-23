@@ -2614,6 +2614,7 @@
     <string name="feedCaptainSaid">Kapitán: %1$s</string>
     <string name="feedCaptainSet">Kapitán · %1$s</string>
     <string name="feedCaptainSetInPanel">Kapitán, v panelu %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Rychlá</string>
     <string name="feedCareReviewed">Pečlivá</string>
     <string name="feedCareStandard">Výchozí</string>
@@ -3893,6 +3894,7 @@
     <string name="panelChangeAutomationPauseAll">Pozastavit všechny automatizace</string>
     <string name="panelChangeAutomationState">Pozastavit nebo obnovit automatizaci</string>
     <string name="panelChangeCardSize">Velikost karet</string>
+    <string name="panelChangeCardView">Zobrazovat čekající karty jako stoh nebo seznam</string>
     <string name="panelChangeCopyStop">Přestat uchovávat kopii na jiném počítači</string>
     <string name="panelChangeCostLimit">Kdy se úkol zeptá, než utratí víc</string>
     <string name="panelChangeCrewGrouping">Jak animace posádky seskupuje posádku</string>
@@ -6163,6 +6165,8 @@
     <string name="settingsAppearanceCardSizeDescription">Zvolte, jak se karty otevírají. Velikost každé karty můžete i tak změnit.</string>
     <string name="settingsAppearanceCardUsual">Běžná</string>
     <string name="settingsAppearanceCardWide">Široká</string>
+    <string name="settingsAppearanceCardsList">Karty zobrazené jako seznam</string>
+    <string name="settingsAppearanceCardsStack">Karty zobrazené jako stoh</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animace posádky seskupená podle počítače</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animace posádky seskupená podle projektu</string>
     <string name="settingsAppearanceCrewGrouping">Seskupit animaci posádky</string>

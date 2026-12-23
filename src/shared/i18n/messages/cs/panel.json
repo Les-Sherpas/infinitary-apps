@@ -17,6 +17,7 @@
   "panelChangeAutomationPauseAll": "Pozastavit všechny automatizace",
   "panelChangeAutomationState": "Pozastavit nebo obnovit automatizaci",
   "panelChangeCardSize": "Velikost karet",
+  "panelChangeCardView": "Zobrazovat čekající karty jako stoh nebo seznam",
   "panelChangeCopyStop": "Přestat uchovávat kopii na jiném počítači",
   "panelChangeCostLimit": "Kdy se úkol zeptá, než utratí víc",
   "panelChangeCrewGrouping": "Jak animace posádky seskupuje posádku",

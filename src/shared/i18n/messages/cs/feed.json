@@ -63,6 +63,7 @@
   "feedCaptainSaid": "Kapitán: {preview}",
   "feedCaptainSet": "Kapitán · {text}",
   "feedCaptainSetInPanel": "Kapitán, v panelu {panel} · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "Rychlá",
   "feedCareReviewed": "Pečlivá",
   "feedCareStandard": "Výchozí",
