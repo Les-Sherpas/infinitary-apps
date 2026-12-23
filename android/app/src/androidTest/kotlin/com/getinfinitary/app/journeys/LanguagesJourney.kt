@@ -145,9 +145,15 @@ class LanguagesJourney : TalkJourney() {
     private fun batchesPanel(tag: String, words: JSONObject) {
         tab("panels")
         requireVisible(By.res("panel-header-batches-panel"), "the Batches panel's title", 30_000)
-        // Its two controls, in whatever words it draws them: a panel still in English is pictured too.
+        // Its controls, in whatever words it draws them, so a panel still in English is pictured too. The page's nodes sit
+        // in the panel's section under its title row, where the title row's own buttons are not.
         requireSoon("The Batches panel draws its controls", 60_000) {
-            (device.findObject(By.res("panel-body-batches-panel"))?.findObjects(By.clazz("android.widget.Button"))?.size ?: 0) >= 2
+            runCatching {
+                val section = device.findObject(By.res("panel-batches-panel"))?.visibleBounds
+                val title = device.findObject(By.res("panel-header-batches-panel"))?.visibleBounds
+                section != null && title != null &&
+                    pageParts().count { it.kind == "Button" && section.contains(it.place) && it.place.top >= title.bottom } >= 2
+            }.getOrDefault(false)
         }
         picture("language-$tag-panels")
         fact("The Batches panel's Start now and Pause in $tag") {
@@ -157,8 +163,13 @@ class LanguagesJourney : TalkJourney() {
         tap(By.res("panel-button-batches-panel-open"))
         val card = By.res("panel-card-batches-panel-details")
         requireVisible(card, "the Batches card on Home", 20_000)
+        // As in the panel: the card's page draws under its title row, which holds Hide.
         requireSoon("The Batches card draws", 30_000) {
-            device.findObject(card)?.findObject(By.clazz("android.webkit.WebView"))?.hasObject(By.textStartsWith("")) == true
+            runCatching {
+                val shown = device.findObject(card)?.visibleBounds
+                val hide = device.findObject(By.res("panel-card-hide"))?.visibleBounds
+                shown != null && hide != null && pageParts().count { shown.contains(it.place) && it.place.top >= hide.bottom } >= 2
+            }.getOrDefault(false)
         }
         picture("language-$tag-batches-card")
         fact("The Batches card's Change column in $tag") {
