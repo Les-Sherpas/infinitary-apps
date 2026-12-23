@@ -84,6 +84,7 @@ Every event also carries `version` (the app version) and the install ID.
 | `ftue_first_spawn_started` | - | The first crewmate started work |
 | `ftue_first_spawn_succeeded` | - | The first crewmate reported back |
 | `ftue_first_disposal` | `outcome`: `landed` \| `merged` \| `released` \| `answered` \| `settled` \| `finished` \| `cancelled` \| `discarded` \| `failed` \| `superseded` | The first crewmate's task closed |
+| `card_link_created` | - | Create link made a link, whichever window or phone pressed it; nothing of the card or the link ("Cards shared as links" in `docs/card-links.md`, "What is counted") |
 | `ios_launch` | `device`: `iphone` \| `ipad` \| `android_phone` \| `android_tablet` | The phone app started |
 | `ios_opened` | `device` | The phone app came to the front |
 | `ios_ftue_joined` | `device` | The phone joined its computer |

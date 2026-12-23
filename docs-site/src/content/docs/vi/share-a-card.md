@@ -86,6 +86,7 @@ Trong tuần đầu tiên bạn chia sẻ, giới hạn là 3 liên kết, mỗi
 
 Thẻ được niêm phong trên máy tính của bạn bằng một khóa là một phần của liên kết, nằm sau `#`.
 Trình duyệt không bao giờ gửi phần đó, nên dịch vụ chia sẻ chỉ giữ những gì nó không mở được.
+Lần đầu một trình duyệt mở một liên kết, trang của nó báo điều đó, và dịch vụ chia sẻ đếm một người xem, không kèm địa chỉ và không có gì chỉ ra liên kết hay trình duyệt.
 Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
 Một tổ chức có thể tắt việc chia sẻ bằng `disableCardSharing`; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).

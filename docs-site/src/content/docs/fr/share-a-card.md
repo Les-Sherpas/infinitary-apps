@@ -86,6 +86,7 @@ Pendant votre première semaine de partage, la limite est de 3 liens d’au plus
 
 La carte est scellée sur votre ordinateur avec une clé qui fait partie du lien, après le `#`.
 Les navigateurs n’envoient jamais cette partie, donc le service de partage ne garde que ce qu’il ne peut pas ouvrir.
+La première fois qu’un navigateur ouvre un lien, sa page le signale, et le service de partage compte un lecteur, sans adresse et sans rien qui nomme le lien ou le navigateur.
 Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
 Une organisation peut désactiver le partage avec `disableCardSharing` ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).

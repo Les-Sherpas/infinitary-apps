@@ -200,6 +200,7 @@ Diagnostics envoie des événements d’utilisation anonymes :
 - l’ouverture de l’app,
 - votre second qui termine ou échoue un tour, avec seulement le type d’échec,
 - l’avancement de la première configuration,
+- une carte que vous partagez avec **Créer le lien**, sans rien de la carte ni du lien,
 - et, depuis un iPhone, un iPad ou un téléphone Android que vous avez ajouté, l’ouverture de l’app, sa configuration, un message envoyé et une carte répondue.
 
 Un téléphone Android envoie aussi le niveau de qualité auquel la scène de l’équipage s’est stabilisée : complet, léger ou sobre.

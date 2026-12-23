@@ -7252,6 +7252,7 @@ object PhoneMessages {
     fun `settingsSharingDiagnosticsSent`(`destination`: String, `summary`: String): String = PhoneWords.format("settingsSharingDiagnosticsSent", listOf(`destination`, `summary`))
     fun `settingsSharingDiagnosticsSentTitle`(): String = PhoneWords.format("settingsSharingDiagnosticsSentTitle", listOf())
     fun `settingsSharingDiagnosticsWaiting`(): String = PhoneWords.format("settingsSharingDiagnosticsWaiting", listOf())
+    fun `settingsSharingEventCardLinkCreated`(): String = PhoneWords.format("settingsSharingEventCardLinkCreated", listOf())
     fun `settingsSharingEventIosSceneLevel`(): String = PhoneWords.format("settingsSharingEventIosSceneLevel", listOf())
     fun `settingsSharingEventOutputReported`(): String = PhoneWords.format("settingsSharingEventOutputReported", listOf())
     fun `settingsSharingHeading`(): String = PhoneWords.format("settingsSharingHeading", listOf())

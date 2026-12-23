@@ -200,6 +200,7 @@ Diagnósticos envía eventos de uso anónimos:
 - que se abrió la app,
 - que tu primer oficial terminó o falló un turno, solo con el tipo de fallo,
 - hasta dónde ha avanzado la configuración inicial,
+- que compartiste una tarjeta con **Crear enlace**, sin nada de la tarjeta ni del enlace,
 - y, desde un iPhone, iPad o teléfono Android que agregaste, que se abrió la app, que se configuró, que se envió un mensaje y que se respondió una tarjeta.
 
 Un teléfono Android también envía el nivel de calidad en el que se asentó la escena de la tripulación: completo, ligero o austero.
