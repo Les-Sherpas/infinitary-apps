@@ -24,6 +24,8 @@ import {
   TASK_TITLES,
   TOKEN,
 } from "../../../tests/helpers/settingsHome";
+import { asAView } from "../askedFromAView";
+import { PAIRED_SECRET_COPY } from "./fromAWindow";
 import { SHORT_READ_USES } from "./readAccess";
 import type { RecoveryFiles } from "./recoveryArchive";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -1419,6 +1421,129 @@ describe("trusted Secrets settings", () => {
     const view = await restarted.view();
     expect(view.availability).toBe("available");
     expect(view.entries.map((entry) => entry.label)).toEqual([INPUT.label]);
+  });
+
+  // Intent: outside request #1637, from the review of its fix: on a computer
+  // with no screen whose keyring is unlocked over SSH after a restart, the
+  // crew's commands, an app service's uses and the other Secrets readers read
+  // the store again once it is unlocked elsewhere, with no Settings read
+  // between. Each reader is the first to open the restarted controller's
+  // store, so no other reader's opening stands in for its own.
+  describe("a reader that opened a locked store reads it again once it is unlocked elsewhere", () => {
+    /** A real script's run that reads the kept secret, and the kept secret's row. */
+    async function work(f: ReturnType<typeof fixture>) {
+      const cwd = await realpath(f.dir);
+      const script = join(cwd, "check-planning.sh");
+      await writeFile(script, 'test -n "$SERVICE_TOKEN"\n');
+      const [kept] = (await f.settings.view()).entries;
+      if (!kept) throw new Error("Secrets kept no secret.");
+      return {
+        f,
+        run: { cwd, argv: ["/bin/sh", script], env: { SERVICE_TOKEN: INPUT.ref } },
+        row: { ref: kept.ref, version: kept.version, revision: kept.revision },
+      };
+    }
+    type Work = Awaited<ReturnType<typeof work>>;
+    type Reading = (settings: SecretsSettings, w: Work) => Promise<void>;
+    const crew = (settings: SecretsSettings) => settings.commandFor({ task: "task-a" });
+    const use = (id: string) => ({
+      id,
+      reason: "Read my next planning meeting",
+      broker: "calendar",
+      input: {},
+    });
+    const fromAMac = (settings: SecretsSettings, w: Work) =>
+      asAView(() => settings.pairedCopy(w.row), {
+        view: "paired-mac",
+        changes: [PAIRED_SECRET_COPY],
+      });
+    const READERS: [string, { locked: Reading; unlocked: Reading }][] = [
+      [
+        "the crew's list",
+        {
+          locked: async (s) => expect(await crew(s).list()).toEqual([]),
+          unlocked: async (s) =>
+            expect((await crew(s).list()).map((one) => one.label)).toEqual([INPUT.label]),
+        },
+      ],
+      [
+        "the crew's check",
+        {
+          locked: async (s, w) =>
+            expect(await crew(s).check(w.run)).toEqual({ problem: "unavailable" }),
+          unlocked: async (s, w) =>
+            expect(await crew(s).check(w.run)).toMatchObject({ decision: "ask" }),
+        },
+      ],
+      [
+        "the crew's inject",
+        {
+          locked: async (s, w) =>
+            expect(
+              (await crew(s).inject({ ...w.run, id: "before", reason: "Check the planning key" }))
+                .state,
+            ).toBe("unavailable"),
+          unlocked: async (s, w) =>
+            expect(
+              (await crew(s).inject({ ...w.run, id: "after", reason: "Check the planning key" }))
+                .state,
+            ).toBe("waiting"),
+        },
+      ],
+      [
+        "an app service's broker",
+        {
+          locked: async (s) => expect((await s.broker(use("before"))).state).toBe("unavailable"),
+          unlocked: async (s) => expect((await s.broker(use("after"))).state).toBe("waiting"),
+        },
+      ],
+      [
+        "an app service's use",
+        {
+          locked: async (s) => expect(await s.use(use("before"))).toEqual({ state: "unavailable" }),
+          unlocked: async (s, w) => {
+            const raised = w.f.cards.length;
+            const using = s.use(use("after"));
+            await vi.waitFor(() => expect(w.f.cards).toHaveLength(raised + 1));
+            await w.f.click(SECRETS_WORDS.once, w.f.cards.at(-1), s);
+            expect(await using).toMatchObject({ state: "completed" });
+          },
+        },
+      ],
+      [
+        "a rehearsal of a run",
+        {
+          locked: async (s, w) => expect(await s.rehearse(w.run)).toBeNull(),
+          unlocked: async (s, w) =>
+            expect(await s.rehearse(w.run)).toMatchObject({ effect: "ask" }),
+        },
+      ],
+      [
+        "exporting the history",
+        {
+          locked: async (s) => expect(await s.exportHistory()).toBeUndefined(),
+          unlocked: async (s) => expect(await s.exportHistory()).toBeTypeOf("string"),
+        },
+      ],
+      [
+        "a paired Mac's copy",
+        {
+          locked: async (s, w) => expect(await fromAMac(s, w)).toEqual({ state: "unavailable" }),
+          // An open store refuses a copy to a Mac it holds no approving key for.
+          unlocked: async (s, w) => expect(await fromAMac(s, w)).toEqual({ state: "refused" }),
+        },
+      ],
+    ];
+    it.each(READERS)("%s", async (_name, reader) => {
+      const f = fixture();
+      await f.settings.put(INPUT);
+      const w = await work(f);
+      f.custody.state = "locked";
+      const restarted = f.make();
+      await reader.locked(restarted, w);
+      f.custody.state = "open";
+      await reader.unlocked(restarted, w);
+    });
   });
 
   it("leaves history until an explicit delete and makes old approval cards inert after restart", async () => {
