@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Un ordinateur sans écran
 description: Démarrez Infinitary par une commande sur un serveur Linux ou un autre ordinateur devant lequel personne ne s’assoit, pour que votre second y vive, et pilotez-le depuis votre Mac, votre ordinateur Linux ou votre PC Windows.
 ---
@@ -179,6 +179,12 @@ Cela arrête Infinitary là-bas et l’empêche de redémarrer.
 Le travail enregistré de votre second reste sur cet ordinateur.
 
 ## En cas de problème {#when-something-goes-wrong}
+
+Si Secrets reste verrouillé au démarrage de votre second sous Linux, une carte apparaît dans chaque fenêtre.
+Tant que vous ne les déverrouillez pas, l’équipage ne peut pas utiliser les secrets enregistrés, les connexions des Intégrations ni les clés Google et MCP.
+Avec GNOME Keyring, saisissez le mot de passe du trousseau sur la carte, même depuis un autre ordinateur.
+Avec KWallet ou KeePassXC, déverrouillez le stockage sur l’ordinateur Linux lui-même.
+La carte disparaît de toutes les fenêtres dès que Secrets s’ouvre.
 
 - **`infinitary link` indique « Infinitary is not running here, as this user. »**
   Démarrez-le comme à l’étape 2, sous le même compte, puis créez de nouveau le lien.

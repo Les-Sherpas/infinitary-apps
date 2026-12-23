@@ -6077,6 +6077,9 @@
     <string name="secretsPcSaveOnHomeTask">Decyzję zapiszesz na komputerze %1$s. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.</string>
     <string name="secretsRecoveryNoWindow">Nie otworzyło się okno wyboru plików, bo okno Infinitary jest zamknięte. Otwórz je i spróbuj ponownie. Nic się nie zmieniło.</string>
     <string name="secretsRecoveryOldWindow">Okno Infinitary pochodzi ze starszej wersji i nie może otworzyć tych okien wyboru plików. Zamknij Infinitary, otwórz je ponownie i spróbuj jeszcze raz. Nic się nie zmieniło.</string>
+    <string name="secretsRestartThere">Odblokuj magazyn sekretów na komputerze %1$s. Tylko GNOME Keyring przyjmuje tutaj hasło. KWallet i KeePassXC go nie przyjmują.</string>
+    <string name="secretsRestartTitle">Sekrety są zablokowane na komputerze %1$s</string>
+    <string name="secretsRestartWaiting">Do czasu odblokowania załoga nie może używać zapisanych sekretów, kont połączonych w sekcji Integracje ani kluczy Google i MCP.</string>
     <string name="secretsRowsAllow">Zezwól</string>
     <string name="secretsRowsAlways">Ustawia na „Zawsze dozwolone” każdy sekret wymieniony w zaznaczonych uruchomieniach: dowolny program, dowolne zadanie, dowolny z twoich komputerów, do czasu wyłączenia w Ustawieniach</string>
     <string name="secretsRowsAskedBy">Zadanie: %1$s</string>

@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Para configurar um dispositivo que aprova, use um Mac, PC com Windows ou computa
 **Atividade** então mostra o nome do computador que confirmou.
 
 ## Quando Segredos não abre {#when-secrets-cannot-open}
+
+Se Segredos continuar bloqueado quando seu imediato iniciar no Linux, um cartão aparecerá em cada janela.
+Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.
+Com o GNOME Keyring, digite a senha do chaveiro no cartão, mesmo em outro computador.
+Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador Linux.
+O cartão desaparece de todas as janelas assim que Segredos abre.
 
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.

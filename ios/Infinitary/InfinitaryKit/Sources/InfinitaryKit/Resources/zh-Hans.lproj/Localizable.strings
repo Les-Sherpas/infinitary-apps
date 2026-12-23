@@ -4850,6 +4850,9 @@
 "secretsPcSaveOnHomeTask" = "请在 %1$@ 上保存决定。这台电脑只能允许仅此一次或在此任务中允许。";
 "secretsRecoveryNoWindow" = "Infinitary 的窗口已关闭，因此没有打开文件选择器。请打开窗口后再试一次。没有任何更改。";
 "secretsRecoveryOldWindow" = "Infinitary 的窗口来自较旧的版本，无法打开这些文件选择器。请退出 Infinitary 并重新打开，然后再试一次。没有任何更改。";
+"secretsRestartThere" = "请在 %1$@ 上解锁机密存储。只有 GNOME Keyring 接受在这里输入的密码，KWallet 和 KeePassXC 不接受。";
+"secretsRestartTitle" = "%1$@ 上的机密已锁定";
+"secretsRestartWaiting" = "解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。";
 "secretsRowsAllow" = "允许";
 "secretsRowsAlways" = "将已勾选运行所列的每个机密设为“始终允许”：任何程序、任何任务、你的任何电脑，直到在设置中关闭";
 "secretsRowsAskedBy" = "任务：%1$@";

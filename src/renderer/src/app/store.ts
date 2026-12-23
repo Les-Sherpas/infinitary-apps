@@ -318,21 +318,32 @@ function readDevicesShown(round = new ReadRound()): Promise<void> {
     .catch(() => {});
 }
 
-/**
- * Whether Settings -> Secrets is offered and what for, and whether the crew's
- * part is off (`readSecretsOffer`), at start and on each Secrets change;
- * unanswered, the last known stays.
- */
+// A system unlock outside the app sends no push. Only while a Linux start is
+// locked, repeat the small status read, never the list or history.
+const RECHECK_LOCK_MS = 5_000;
+let lockCheck: ReturnType<typeof setTimeout> | undefined;
+let secretsRead = 0;
+
 function readSecretsShown(round = new ReadRound()): Promise<void> {
+  clearTimeout(lockCheck);
+  const read = ++secretsRead;
   return readSecretsOffer(round)
-    .then(({ shown, crewOff, sitesOnly }) =>
+    .then(({ shown, crewOff, sitesOnly, restartLock }) => {
+      // An earlier read must not bring the card back after an unlock or reconnect.
+      if (read !== secretsRead) return;
       useShellStore.setState({
         secretsShown: shown,
         secretsCrewOff: crewOff,
         secretsSitesOnly: sitesOnly,
-      }),
-    )
-    .catch(() => {});
+      });
+      useShellStore.getState().showRestartLock(restartLock);
+    })
+    .catch(() => {})
+    .finally(() => {
+      const s = useShellStore.getState();
+      if (read === secretsRead && s.restartLockId && !changesOff(s.thisMac))
+        lockCheck = setTimeout(readSecretsShown, RECHECK_LOCK_MS);
+    });
 }
 
 /** Whether calls are offered (`inf:call:shown`); unanswered, the last known stays. */
@@ -548,7 +559,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // view asks that first mate, so an ask refused while it is away is asked
     // again when it comes back in reach (applyThisMac).
     readDevicesShown();
-    // Asked once too: a build keeps protected storage or not for as long as it runs.
+    // The first status read also covers a lock already present at startup.
     readSecretsShown();
     readCallsShown();
     window.infinitary.policy?.onChange(setBrowserPolicy);
