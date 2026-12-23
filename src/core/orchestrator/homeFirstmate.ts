@@ -197,6 +197,8 @@ export function startHomeFirstmate({
       }),
     runbooks,
     paths,
+    ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
+    ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),
     platform: host.app.platform,
     appToolCommands: (backend) =>
       appToolCommandsOn("firstmate", backend, { version: host.app.version, env: process.env }),

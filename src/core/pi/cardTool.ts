@@ -70,8 +70,18 @@ import {
 } from "../session/tools";
 import { parsePlanParts } from "../tasks/planChain";
 import { MAX_CARD_BODY_LENGTH, readCardBodyFile } from "./cardBodyFile";
-import { type CardFileRoot, cardFileRoot, keepCardFiles } from "./cardFiles";
-import { type CardPictureRoot, cardPictureRoot, verifyCardImages } from "./cardImages";
+import {
+  type CardFileRoot,
+  cardFileRoot,
+  keepCardFiles,
+  keepFirstmateCardFiles,
+} from "./cardFiles";
+import {
+  type CardPictureRoot,
+  cardPictureRoot,
+  type FirstmateCardFolders,
+  verifyCardImages,
+} from "./cardImages";
 
 /**
  * The card surface (decision D-9): a custom Pi tool through which an agent
@@ -745,6 +755,12 @@ const firstmateCardParams = {
   task_id: Type.Optional(Type.String()),
   review_task_id: Type.Optional(Type.String({ description: CARD_PARAMS.review_task_id })),
   related: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.related })),
+  // A crewmate card's reach (docs/live-prototype-security.md, "Who may
+  // declare"), described in a few words, since every word counts in the
+  // first mate's fixed context.
+  reads: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateReads })),
+  sql: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateSql })),
+  files: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateFiles })),
   // INF-11899 part G: the captain accepts a task's proof gaps on the first
   // mate's card, recorded on that task as its builder's gap card records them.
   validation_request: Type.Optional(
@@ -1206,6 +1222,11 @@ async function emitCard(
     pictures?: CardPictureRoot;
     /** Where a crewmate's card files are kept; absent, a card naming files is refused. */
     files?: CardFileRoot;
+    /**
+     * The first mate's: the evidence folders of the tasks a card names, by
+     * the names it gave; absent, a first mate card naming a file is refused.
+     */
+    folders?: (refs: string[]) => FirstmateCardFolders;
     cardBodiesDir?: string;
     /** The schema offered `browser_button`: the crewmate's task has its own browser. */
     browserButton?: boolean;
@@ -1347,14 +1368,22 @@ async function emitCard(
       RISK_MISSING_REFUSAL,
     );
   }
-  // Only a crewmate's schema offers live reads; the first mate's cards stay static.
-  const live = firstmate ? {} : cardReadsOf(params.reads, params.sql);
+  const live = cardReadsOf(params.reads, params.sql);
+  // A first mate card names files from the evidence folders of the tasks it
+  // names (docs/live-prototype-security.md, "Who may declare").
+  const folders = firstmate
+    ? (options.folders?.(
+        relatedOf([...(params.task_id ? [params.task_id] : []), ...(params.related ?? [])]),
+      ) ?? { tasks: [] })
+    : undefined;
   // Pictures are markup (card pictures, phase 2): every <img> naming a
   // working-copy path is verified, copied under the task and rewritten
   // before the lint reads the card, so the lint never sees a path.
-  const { body, pictures } = await verifyCardImages(sourceBody, options.pictures);
+  const { body, pictures } = await verifyCardImages(sourceBody, folders ?? options.pictures);
   // Files for the captain are kept where the crewmate runs; the card holds their references.
-  const files = firstmate ? [] : await keepCardFiles(params.files ?? [], options.files);
+  const files = folders
+    ? await keepFirstmateCardFiles(params.files ?? [], folders)
+    : await keepCardFiles(params.files ?? [], options.files);
   const planParts =
     firstmate || params.parts === undefined ? undefined : parsePlanParts(params.parts);
   if (planParts && !Array.isArray(planParts))
@@ -1541,6 +1570,8 @@ export function createEmitCardTool(
   options: {
     role?: EmitCardRole;
     pictures?: CardPictureRoot;
+    /** The first mate's: where a card's files come from (`FirstmateCardFolders`). */
+    folders?: (refs: string[]) => FirstmateCardFolders;
     cardBodiesDir?: string;
     /** The first mate's reply alone, which writes a line and no card, so no lint reads it. */
     onReplyAlone?: OnReplyAlone;
@@ -1570,6 +1601,7 @@ export function createEmitCardTool(
         cardBodiesDir: options.cardBodiesDir,
         ...(firstmate && options.onReplyAlone ? { onReplyAlone: options.onReplyAlone } : {}),
         ...(options.pictures ? { pictures: options.pictures } : {}),
+        ...(firstmate && options.folders ? { folders: options.folders } : {}),
       });
       return { text };
     },

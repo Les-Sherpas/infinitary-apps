@@ -14,8 +14,10 @@ import {
   knowledgeBinding,
   RECORD_KNOWLEDGE_TOOL,
 } from "../knowledge/knowledgeTools";
+import { crewmateCardPicturesDir, crewmateEvidenceDir } from "../paths";
 import { createAppTools } from "../pi/appTools";
 import { createSayOnCallTool } from "../pi/callTool";
+import type { FirstmateCardFolders } from "../pi/cardImages";
 import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
   createCloseCardTool,
@@ -42,7 +44,7 @@ import { createTaskTools } from "../pi/taskTools";
 import { START_DIRECTION_NOT_SPAWNED } from "../prompts/startDirection";
 import { secretAskCardId } from "../secrets/askCard";
 import { pageToolAnswers } from "../session/answerPages";
-import type { WritingModel } from "../session/session";
+import { LOCAL_MACHINE_ID, type WritingModel } from "../session/session";
 import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { SettleRefusal } from "../tasks/taskGraph";
@@ -677,6 +679,7 @@ export function buildFirstmateTools(
     },
     {
       role: "firstmate",
+      folders: (refs) => firstmateCardFolders(host, refs),
       // Its body left out, the write is a line on the card's thread alone,
       // on its own card as on anyone's, and the card stays as it is
       // (INF-6128). The id resolves as a revision's would: a card on the
@@ -1387,4 +1390,38 @@ function personalizeTitle(params: Record<string, unknown>): string {
 
 function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/**
+ * The folders a first mate card names files from (docs/live-prototype-security.md,
+ * "Who may declare"): the evidence folder of each task it names that resolves,
+ * here when its crewmate runs on this computer. A task whose crewmate runs on
+ * another computer keeps its files there, so it is named only for the refusal.
+ */
+function firstmateCardFolders(host: FirstmateToolHost, refs: string[]): FirstmateCardFolders {
+  const { paths, tasks, supervisor, mediaProbe, typefaceProbe } = host.options;
+  const seen = new Set<string>();
+  const named = refs.flatMap((ref) => {
+    const record = tasks.resolve(ref);
+    if (!record || seen.has(record.id)) return [];
+    seen.add(record.id);
+    const dir = crewmateCardPicturesDir(paths, record.id);
+    if ((record.deviceId ?? LOCAL_MACHINE_ID) === LOCAL_MACHINE_ID)
+      return [{ taskId: record.id, ref, evidenceDir: crewmateEvidenceDir(paths, record.id), dir }];
+    const place = supervisor.toolHooks.taskQueryReach().placeOf?.(record);
+    return [
+      {
+        taskId: record.id,
+        ref,
+        dir,
+        elsewhere: place?.computer ?? "another computer",
+        ...(place?.evidence_folder ? { evidenceDir: place.evidence_folder } : {}),
+      },
+    ];
+  });
+  return {
+    tasks: named,
+    ...(mediaProbe ? { probe: mediaProbe } : {}),
+    ...(typefaceProbe ? { typefaceProbe } : {}),
+  };
 }

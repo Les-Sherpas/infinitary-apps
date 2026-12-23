@@ -72,17 +72,20 @@ What changed is where a script-bearing body is served, not what the frame may do
   It sends nothing: the worst a body can do is put words in front of the captain, who reads them in the box before anything leaves, as with text the captain pastes.
   No `window.infinitary`, no parent DOM, no storage, no network, no top-level navigation, no popups, no forms.
 
-## Live reads on a crewmate's card (INF-5531)
+## Live reads on a card (INF-5531, INF-16652)
 
 The captain's ask: let cards read what the first mate, Settings and custom panels read, through the same interface and no new one.
 What a card's script may reach grows by exactly what a custom panel's manifest may name: reads from `PANEL_READ_NAMES` and published views through the `sql` read.
 The sandbox tokens, every CSP directive, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and the frame's network stays closed.
-A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`inf.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its crewmate is told what the script chose.
+A read's answer can still leave the frame by one path: the card's script may raise one of its declared actions that carries no effect, with a value of up to 4 KB and no click, while the card is shown (`inf.action`, source `frame` in `src/core/orchestrator/cardActions.ts`), and its author - the crewmate or the first mate - is told what the script chose.
 INF-5531's approved plan accepted that path, as a panel's own code has it: a crewmate's card is trusted like a panel a crewmate builds, the listed reads are tasks, pull requests and knowledge a crewmate mostly reads already or low-stakes facts such as allowances and computer load, and no published view carries an account id or a path.
+The first mate reads all of them already through its own tools, so its card reading them adds no reach beyond the frame's.
 Such an action runs no effect and authorizes nothing (script-triggered actions authorize nothing, `primitives/cards-and-consent.md`).
 
 - Who may declare.
-  Only a crewmate's `emit_card` offers `reads` and `sql`; the first mate's cards and the host's stay static.
+  A crewmate's `emit_card` and the first mate's offer `reads` and `sql`; the host's own cards stay static.
+  The first mate's reach came with INF-16652's approved plan, on the captain's "your cards should be able to, like, pretty much do everything the crewmate's cards can do", which reversed point 7 of INF-5531's plan (reads on crewmate cards only).
+  Its grant is the crewmate's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked across every declaration, author, state and ask by `tests/card-read-grant.test.ts`.
   The home checks every name against the panels' list and the published views at emit and refuses any other, so a card can never name a read a custom panel could not (account ids, paths, settings, memories and cards themselves stay unpublished, as the record's SQL section says in `docs/ui-plugins.md`).
 - Where the grant comes from.
   The window passes the card's saved lists to its frame as that mount's declared reads and `ReadGrant`, the same seam a personal panel's mount uses (`frameReads`); the script never supplies a grant, and the executor adds the views to each `sql` request as it does for a panel.
@@ -165,6 +168,32 @@ The frame's policy is unchanged: `connect-src` stays at none, no host of the fra
 - A copied address reaches only data the captain already has, as with pictures.
 - A computer that runs work checks the file there and sends it home before the card as a card's media; the phone asks its Mac for the text the same way, from its trusted parent page alone (`ios/Infinitary/CardRuntime/cardHost.ts`).
 - The bridge gained one request verb, `data`, and one refusal code, `data_failed`; `FRAME_BRIDGE_SHA256` moved with it.
+
+## Files on the first mate's cards (INF-16652)
+
+The first mate has no working copy, so until INF-16652 its cards named no file at all.
+Its body (a picture, a demo, a sound clip, a font, a JSON data block) and its `files` may now name a file by absolute path inside the evidence folder of a task the card names in `task_id` or `related`.
+That is the one new folder root; the frame, its policy, the bridge and `FRAME_BRIDGE_SHA256` are unchanged, and every file is checked by the same checks a crewmate's goes through.
+
+**Threat.**
+The first mate's model can be steered by words it reads - a crewmate's report, a web page a task fetched, an outside issue - into naming a file it should not, such as a key in the person's home folder.
+A card's copy reaches every view of the card - the person's other computers and phones, a shared link's page for a picture - so a file named there is shown well beyond the computer it came from.
+
+**Layers.**
+
+- The root is narrow by construction: only `crewmates/<taskId>/evidence/` of a task the card itself names and whose crewmate runs on this computer (`firstmateCardFolders` in `src/core/orchestrator/firstmateTools.ts`).
+  Every path goes through `realpath` and must land inside one of those folders (`firstmateEvidenceFile` in `src/core/pi/cardImages.ts`), so a symlink, a `..` or a relative path out of the folder is refused; the refusal names the folders the card may use.
+- What lies there is what that task's crewmate saved as evidence, which the crewmate could already show on its own card; nothing new becomes reachable.
+- The copy goes under the task whose folder held the file (`<taskId>-<32 hex>`), in that task's `cards` folder, as its crewmate's would; the frame scheme serves it by that minted name alone.
+- A task whose crewmate runs on another computer keeps its files there; the home never reads them, and a path in that folder is refused with the way out: that task's crewmate shows it on its own card.
+- `tests/card-read-grant.test.ts` and `src/core/pi/firstmateCardFiles.test.ts` check across every case that a card reads only what it declared while open and keeps a file only from a named task's evidence folder.
+
+**Residuals.**
+
+- R1, a named task's own evidence.
+  A crewmate steered into copying a sensitive file into its evidence folder could have the first mate show it; it could already show it on its own card, so the risk is the crewmate's file rule, not this root.
+- R2, a swap after the check.
+  As for a crewmate's card, the bytes read after `realpath` are the bytes checked and copied, but a folder replaced by a symlink between the two could point the read elsewhere; the window is a few milliseconds, inside a folder only that task's crewmate writes.
 
 ## The app's own parts in card bodies
 
@@ -465,6 +494,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
     Uncapped now; it can only hang the card's own frame, which the watchdog tears down.
 - [x] Content provenance
   - Bodies come only from the task's own crewmate session or the first mate through the emit_card tool, and are never interpreted outside the sandbox (no innerHTML in the app document).
+  - A first mate card names a file only inside the evidence folder of a task it names on this computer ("Files on the first mate's cards").
 
 ## Desktop annotation comments
 
