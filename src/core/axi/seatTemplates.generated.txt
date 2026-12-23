@@ -11,6 +11,7 @@
   - `infinitary-task-axi program`
   - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--limit <Task-list rows per page: 1 to 100, default 30>]`
   - `infinitary-task-axi conversation --since "<since>"`
+  - `infinitary-task-axi sql --query "<query>"`
 - `infinitary-card-axi`: Show cards to the captain, close your own cards, reply in card threads, and revise required actions.
   - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`
     A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.
@@ -52,6 +53,7 @@
   - `infinitary-task-axi program`
   - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--limit <Task-list rows per page: 1 to 100, default 30>]`
   - `infinitary-task-axi conversation --since "<since>"`
+  - `infinitary-task-axi sql --query "<query>"`
 - `infinitary-card-axi`: Show cards to the captain, close your own cards, reply in card threads, and revise required actions.
   - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json>] [--asking]`
     A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.
@@ -164,6 +166,7 @@ infinitary-task-axi report needs_firstmate: description 305 characters
 infinitary-task-axi report summary: description 129 characters
 infinitary-task-axi settle closing_sentence: description 247 characters
 infinitary-task-axi settle origin: description 346 characters
+infinitary-task-axi sql query: description 1440 characters
 infinitary-task-axi tasks field: description 90 characters
 infinitary-task-axi update origin: description 346 characters
 infinitary-task-axi update project: description 76 characters
