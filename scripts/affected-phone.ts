@@ -5,12 +5,14 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
+import { before, changedMessages, changedSides, diffHunks, hostCalls, hostLines, quietLine } from "./words-diff.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
   type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePasses, phoneToolEntry,
 } from "./phone-test-plan.ts";
 
 export { partTimes };
+export { before, diffHunks, type Hunk } from "./words-diff.ts";
 
 // INF-79 / INF-136: the captain requested the native gate on phone/shared-contract PRs.
 // Include the captain's approved gate setup inputs, not broad shared/core/package changes.
@@ -245,41 +247,18 @@ const PHONE_HOSTS = /^ios\/Infinitary\/InfinitaryApp\/CardAssets\/\w+Host\.gener
 export const phoneWordsFile = (path: string) =>
   path === PHONE_MESSAGES_PATH || PHONE_STRINGS.test(path) || PHONE_HOSTS.test(path);
 
-/** A host's top-level declarations by their 1-based lines, a statement outside any named "". */
-function hostDeclarations(lines: readonly string[]) {
-  const declarations: { name: string; start: number; end: number }[] = [];
-  for (const [at, line] of lines.entries()) {
-    const name = /^ {2}(?:async\s+)?(?:function\*?|const|let|var|class)\s+([\w$]+)/.exec(line)?.[1];
-    if (name) declarations.push({ name, start: at + 1, end: at + 1 });
-    // A closing line ends the declaration before it; any other top-level statement belongs to none.
-    else if (declarations.length && /^ {2}[}\])]/.test(line)) declarations.at(-1)!.end = at + 1;
-    else if (/^ {0,2}\S/.test(line)) declarations.push({ name: "", start: at + 1, end: at + 1 });
-  }
-  return declarations;
-}
-const CATALOG_TABLES = ["MESSAGES", "MESSAGE_FILLS"];
-
 /**
  * The message each changed line of a phone words file words, "" for a blank or comment line, undefined for a line
  * naming no message.
  */
 function wordsLines(path: string, text: string, changed: readonly number[]): (string | undefined)[] {
+  if (PHONE_HOSTS.test(path)) return hostLines(text, changed);
   const lines = text.split("\n");
-  const host = PHONE_HOSTS.test(path) ? hostDeclarations(lines) : [];
-  const catalog = new Set(host.filter((each) => each.name === "MESSAGES")
-    .flatMap((each) => lines.slice(each.start, each.end).map((line) => /^ {4}([\w$]+),?$/.exec(line)?.[1] ?? "")));
   return changed.map((line) => {
     const at = lines[line - 1]?.trim() ?? "";
-    if (!at || /^(\/\/|\/\*|<!--)/.test(at)) return "";
+    if (quietLine(at)) return "";
     if (path === PHONE_MESSAGES_PATH)
       return /^public static func `?(\w+)`?\(/.exec(at)?.[1] ?? /^"(\w+)": /.exec(at)?.[1];
-    if (PHONE_HOSTS.test(path)) {
-      // A host's line is in a message's function, or in a table's entry for one.
-      const around = host.findLast((each) => each.start <= line);
-      if (!around || around.end < line) return undefined;
-      if (CATALOG_TABLES.includes(around.name)) return /^"?([\w$]+)"?(?:[,:]|$)/.exec(at)?.[1];
-      return catalog.has(around.name) ? around.name : undefined;
-    }
     if (!path.endsWith("dict")) return /^"(\w+)" = /.exec(at)?.[1];
     // A plural message is the dictionary after its name, two spaces in.
     for (let each = line; each >= 1; each--) {
@@ -289,14 +268,6 @@ function wordsLines(path: string, text: string, changed: readonly number[]): (st
     }
     return undefined;
   });
-}
-
-/** Whether a host's own code calls one of the messages: a name outside its function and the catalog's tables. */
-function hostCalls(text: string, messages: ReadonlySet<string>): boolean {
-  const lines = text.split("\n");
-  const skip = hostDeclarations(lines).filter((each) => messages.has(each.name) || CATALOG_TABLES.includes(each.name));
-  const word = new RegExp(`(?<![\\w$])(?:${[...messages].map((name) => name.replaceAll("$", "\\$")).join("|")})(?![\\w$])`);
-  return lines.some((line, at) => word.test(line) && !skip.some((each) => each.start <= at + 1 && each.end >= at + 1));
 }
 
 /**
@@ -309,17 +280,9 @@ function hostCalls(text: string, messages: ReadonlySet<string>): boolean {
 export function wordsReach(
   diff: string | undefined, after: string | undefined, sources: ReadonlyMap<string, string>, path: string,
 ): string[] | undefined {
-  const hunks = diff === undefined ? undefined : diffHunks(diff).get(path);
-  if (!hunks || after === undefined) return undefined;
-  const sides = [
-    { text: after, lines: hunks.flatMap((hunk) => Array.from({ length: hunk.added }, (_, at) => hunk.newStart + at)) },
-    { text: before(after, hunks), lines: hunks.flatMap((hunk) => hunk.removed.map((_, at) => hunk.oldStart + at)) },
-  ];
-  const messages = new Set<string>();
-  for (const side of sides) for (const message of wordsLines(path, side.text, side.lines)) {
-    if (message === undefined) return undefined;
-    if (message) messages.add(message);
-  }
+  const sides = changedSides(diff, after, path);
+  const messages = sides && changedMessages(sides, (text, lines) => wordsLines(path, text, lines));
+  if (!sides || !messages) return undefined;
   if (!messages.size) return [];
   if (PHONE_HOSTS.test(path)) {
     if (!sides.some((side) => hostCalls(side.text, messages))) return [];
@@ -514,44 +477,6 @@ const SWIFT_KEYWORDS = new Set(("let var func class struct enum extension protoc
   "return if else guard in for while repeat switch case default break continue where as is try throws rethrows async " +
   "await some any inout typealias associatedtype get set willSet didSet nonisolated isolated convenience required " +
   "dynamic optional indirect MainActor").split(" "));
-
-export type Hunk = { oldStart: number; removed: string[]; newStart: number; added: number };
-
-/** Each file's hunks in a zero-context diff, by the path it had: its new one, or its old one when removed. */
-export function diffHunks(diff: string): Map<string, Hunk[]> {
-  const files = new Map<string, Hunk[]>();
-  let hunks: Hunk[] | undefined;
-  let hunk: Hunk | undefined;
-  let removedFrom = "";
-  for (const line of diff.split("\n")) {
-    if (line.startsWith("diff --git ")) { hunks = undefined; hunk = undefined; continue; }
-    if (!hunk && line.startsWith("--- ")) { removedFrom = line.slice(4).replace(/^a\//, ""); continue; }
-    if (!hunk && line.startsWith("+++ ")) {
-      const path = line.slice(4);
-      hunks = [];
-      files.set(path === "/dev/null" ? removedFrom : path.replace(/^b\//, ""), hunks);
-      continue;
-    }
-    const header = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(line);
-    if (header && hunks) {
-      // With no added lines, the new side names the line the removed ones followed.
-      const added = header[3] === undefined ? 1 : Number(header[3]);
-      hunk = { oldStart: Number(header[1]), removed: [], newStart: Number(header[2]) + (added === 0 ? 1 : 0), added };
-      hunks.push(hunk);
-      continue;
-    }
-    if (hunk && line.startsWith("-")) hunk.removed.push(line.slice(1));
-  }
-  return files;
-}
-
-/** The file as it stood before the change, from the file after it and its zero-context hunks. */
-export function before(after: string | undefined, hunks: Hunk[]): string {
-  const lines = after === undefined || after === "" ? [] : after.split("\n");
-  for (const hunk of [...hunks].sort((a, b) => b.newStart - a.newStart))
-    lines.splice(hunk.newStart - 1, hunk.added, ...hunk.removed);
-  return lines.join("\n");
-}
 
 /** `toolTests` names the rest part's tool tests whose own code changed, which every pass of the part then runs. */
 export type PartReach = { part: string; distance: 0 | 1 | 2; why: string; repeat?: boolean; repeatTests?: string[]; toolTests?: string[] };
