@@ -699,9 +699,10 @@ function windowSelection(input: TaskQueryInput): Pick<TaskSelectionInput, "since
 
 /**
  * A row in a review window: the list row (`taskListRow`), what kind of task
- * it is and where, how it closed, its change, and its decisions and rule
- * there (`taskWindow.ts`). Its goal, policies and the rest stay one by-key
- * read away, as a list row's do, so a week's pages stay few.
+ * it is and where, when it was last updated, how it closed, its change, and
+ * its decisions and rule there (`taskWindow.ts`). Its goal, policies and the
+ * rest stay one by-key read away, as a list row's do, so a week's pages stay
+ * few.
  */
 function windowRow(
   tasks: TaskService,
@@ -717,6 +718,7 @@ function windowRow(
     kind: row.kind,
     project: row.project,
     priority: row.priority,
+    updated_at: row.updated_at,
     ...taskListRow(row),
     ...(record.outcomeSummary ? { outcome_summary: record.outcomeSummary } : {}),
     ...(row.change ? { change: row.change } : {}),
