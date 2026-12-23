@@ -3395,6 +3395,11 @@ public enum PhoneMessages {
     public static func `panelSettingsUsage`() -> String { PhoneWords.format("panelSettingsUsage", []) }
     public static func `panelStillWorking`() -> String { PhoneWords.format("panelStillWorking", []) }
     public static func `panelStoppedLine`() -> String { PhoneWords.format("panelStoppedLine", []) }
+    public static func `panelTitleActivity`() -> String { PhoneWords.format("panelTitleActivity", []) }
+    public static func `panelTitleAutomation`() -> String { PhoneWords.format("panelTitleAutomation", []) }
+    public static func `panelTitleBatches`() -> String { PhoneWords.format("panelTitleBatches", []) }
+    public static func `panelTitleKnowledge`() -> String { PhoneWords.format("panelTitleKnowledge", []) }
+    public static func `panelTitleTasks`() -> String { PhoneWords.format("panelTitleTasks", []) }
     public static func `panelUnresponsiveLine`() -> String { PhoneWords.format("panelUnresponsiveLine", []) }
     public static func `pastEndingAnOption`() -> String { PhoneWords.format("pastEndingAnOption", []) }
     public static func `pastEndingAuthorWithdrawal`() -> String { PhoneWords.format("pastEndingAuthorWithdrawal", []) }
@@ -7078,7 +7083,6 @@ public enum PhoneMessages {
     public static func `settingsRunbookArchitectureName`() -> String { PhoneWords.format("settingsRunbookArchitectureName", []) }
     public static func `settingsRunbookBatchesDescription`() -> String { PhoneWords.format("settingsRunbookBatchesDescription", []) }
     public static func `settingsRunbookBatchesName`() -> String { PhoneWords.format("settingsRunbookBatchesName", []) }
-    public static func `settingsRunbookBatchesPanel`() -> String { PhoneWords.format("settingsRunbookBatchesPanel", []) }
     public static func `settingsRunbookBringSecretsDescription`() -> String { PhoneWords.format("settingsRunbookBringSecretsDescription", []) }
     public static func `settingsRunbookBringSecretsName`() -> String { PhoneWords.format("settingsRunbookBringSecretsName", []) }
     public static func `settingsRunbookCareDescription`() -> String { PhoneWords.format("settingsRunbookCareDescription", []) }
@@ -12188,6 +12192,11 @@ extension PhoneWords {
         "panelSettingsUsage": [],
         "panelStillWorking": [],
         "panelStoppedLine": [],
+        "panelTitleActivity": [],
+        "panelTitleAutomation": [],
+        "panelTitleBatches": [],
+        "panelTitleKnowledge": [],
+        "panelTitleTasks": [],
         "panelUnresponsiveLine": [],
         "pastEndingAnOption": [],
         "pastEndingAuthorWithdrawal": [],
@@ -15871,7 +15880,6 @@ extension PhoneWords {
         "settingsRunbookArchitectureName": [],
         "settingsRunbookBatchesDescription": [],
         "settingsRunbookBatchesName": [],
-        "settingsRunbookBatchesPanel": [],
         "settingsRunbookBringSecretsDescription": [],
         "settingsRunbookBringSecretsName": [],
         "settingsRunbookCareDescription": [],

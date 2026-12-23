@@ -3653,6 +3653,11 @@
     <string name="panelSettingsUsage">使用量</string>
     <string name="panelStillWorking">まだ作業中です</string>
     <string name="panelStoppedLine">このパネルは描画を停止しました。</string>
+    <string name="panelTitleActivity">アクティビティ</string>
+    <string name="panelTitleAutomation">自動化</string>
+    <string name="panelTitleBatches">一括プルリクエスト</string>
+    <string name="panelTitleKnowledge">ナレッジ</string>
+    <string name="panelTitleTasks">タスク</string>
     <string name="panelUnresponsiveLine">このパネルは応答しなくなりました。</string>
     <string name="pastEndingAnOption">選択肢</string>
     <string name="pastEndingAuthorWithdrawal">作成者が取り下げました</string>
@@ -7590,7 +7595,6 @@
     <string name="settingsRunbookArchitectureName">高度なアーキテクチャ</string>
     <string name="settingsRunbookBatchesDescription">承認した変更を1つの一括プルリクエストにまとめてマージし、チェックを1回で済ませます。オンにすると、プロジェクトでこれを選べます。</string>
     <string name="settingsRunbookBatchesName">一括プルリクエスト</string>
-    <string name="settingsRunbookBatchesPanel">一括プルリクエスト</string>
     <string name="settingsRunbookBringSecretsDescription">乗組員が、どのエージェントにも値を見せずに、別のツール（Automic Vault、.env ファイル、macOS のキーチェーンなど）からシークレットへ移す方法。移行中だけ読まれます。</string>
     <string name="settingsRunbookBringSecretsName">シークレットの移行</string>
     <string name="settingsRunbookCareDescription">慎重さのレベルごとに変更に求めること：クイック、標準、慎重。</string>

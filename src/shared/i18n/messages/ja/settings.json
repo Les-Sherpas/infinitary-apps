@@ -2148,7 +2148,6 @@
   "settingsRunbookArchitectureName": "高度なアーキテクチャ",
   "settingsRunbookBatchesDescription": "承認した変更を1つの一括プルリクエストにまとめてマージし、チェックを1回で済ませます。オンにすると、プロジェクトでこれを選べます。",
   "settingsRunbookBatchesName": "一括プルリクエスト",
-  "settingsRunbookBatchesPanel": "一括プルリクエスト",
   "settingsRunbookBringSecretsDescription": "乗組員が、どのエージェントにも値を見せずに、別のツール（Automic Vault、.env ファイル、macOS のキーチェーンなど）からシークレットへ移す方法。移行中だけ読まれます。",
   "settingsRunbookBringSecretsName": "シークレットの移行",
   "settingsRunbookCareDescription": "慎重さのレベルごとに変更に求めること：クイック、標準、慎重。",

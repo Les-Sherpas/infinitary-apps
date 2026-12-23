@@ -1,3 +1,4 @@
+import { APP_PANEL_TITLE_WORDS } from "./appPanelWords.ts";
 import * as m from "./i18n/messages.generated.ts";
 import type { RunbookView } from "./runbooks.ts";
 
@@ -93,9 +94,13 @@ export const BUILTIN_RUNBOOK_WORDS: Readonly<
   },
 };
 
-/** A built-in runbook's panels' titles in the app's words, by panel id; a panel's manifest keeps its English. */
+/**
+ * A built-in runbook's panels' titles in the app's words, by panel id, the
+ * same words its rail header shows (`APP_PANEL_TITLE_WORDS`); a panel's
+ * manifest keeps its English.
+ */
 export const BUILTIN_RUNBOOK_PANEL_TITLES: Readonly<Record<string, () => string>> = {
-  "batches-panel": m.settingsRunbookBatchesPanel,
+  "batches-panel": APP_PANEL_TITLE_WORDS["batches-panel"],
 };
 
 type ShownRunbook = Pick<RunbookView, "id" | "name" | "description" | "source" | "panels">;

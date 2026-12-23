@@ -1151,7 +1151,6 @@
           "data-crew-scene vertical overflow",
           "data-gate-title vertical overflow",
           "fm-connect-chip-note text: install Claude Code first",
-          "span text: Activity",
           "span text: Amazon Bedrock",
           "span text: Antigravity",
           "span text: Claude",
@@ -1756,7 +1755,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1873,7 +1871,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1894,7 +1891,6 @@
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
           "span horizontal overflow",
-          "span text: Activity",
           "span text: This computer",
           "span vertical overflow"
         ]
@@ -1915,7 +1911,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1942,7 +1937,6 @@
           "fm-gate-inner horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span text: Activity",
           "span text: This computer",
           "span vertical overflow"
         ]
@@ -1970,7 +1964,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1999,7 +1992,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2075,7 +2067,6 @@
           "data-pf-count vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2107,7 +2098,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2281,7 +2271,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span text: Create your own panel",
           "span text: Tell your first mate what this should show",
           "span vertical overflow",
@@ -2870,11 +2859,7 @@
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span horizontal overflow",
-          "span text: Activity",
-          "span text: Automation",
-          "span text: Knowledge",
-          "span text: Tasks"
+          "span horizontal overflow"
         ]
       }
     ],

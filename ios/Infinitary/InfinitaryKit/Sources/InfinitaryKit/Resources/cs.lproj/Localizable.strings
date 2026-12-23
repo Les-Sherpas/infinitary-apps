@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "Využití";
 "panelStillWorking" = "Ještě se na tom pracuje";
 "panelStoppedLine" = "Tento panel se přestal vykreslovat.";
+"panelTitleActivity" = "Aktivita";
+"panelTitleAutomation" = "Automatizace";
+"panelTitleBatches" = "Dávky";
+"panelTitleKnowledge" = "Znalosti";
+"panelTitleTasks" = "Úkoly";
 "panelUnresponsiveLine" = "Tento panel přestal reagovat.";
 "pastEndingAnOption" = "jedna z možností";
 "pastEndingAuthorWithdrawal" = "Staženo autorem";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "Pokročilá architektura";
 "settingsRunbookBatchesDescription" = "Slučuje vaše schválené změny společně jako jeden hromadný pull request, takže jejich kontroly proběhnou jen jednou. Po zapnutí ho můžete zvolit pro projekt.";
 "settingsRunbookBatchesName" = "Hromadné pull requesty";
-"settingsRunbookBatchesPanel" = "Dávky";
 "settingsRunbookBringSecretsDescription" = "Jak člen posádky přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.";
 "settingsRunbookBringSecretsName" = "Přesun tajných údajů";
 "settingsRunbookCareDescription" = "Co jednotlivé úrovně důkladnosti vyžadují od změny: Rychlá, Výchozí a Pečlivá.";

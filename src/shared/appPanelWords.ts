@@ -1,5 +1,29 @@
 import * as m from "./i18n/messages.generated.ts";
 import type { PanelCommandId } from "./keyboard.ts";
+import type { BuiltinFramePanel } from "./plugins/frameLib.ts";
+
+/**
+ * The app's own panels' titles in the app's words, by the panel's id
+ * (docs/i18n.md, "The app's own panels"), which no panel added from
+ * elsewhere may take. A panel's `manifest.json` keeps its English title, as
+ * any panel's does; the window reads each title from here each time it
+ * draws one, so a language change follows. `appPanelWords.test.ts` holds
+ * every app panel folder's title to this table, its English included.
+ */
+export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => string>> = {
+  activity: m.panelTitleActivity,
+  automation: m.panelTitleAutomation,
+  knowledge: m.panelTitleKnowledge,
+  now: m.panelTitleTasks,
+  "batches-panel": m.panelTitleBatches,
+};
+
+/** The words of one of the app's own panels' title, by the panel's id; none for any other panel. */
+export function appPanelTitleWords(id: string): (() => string) | undefined {
+  return Object.hasOwn(APP_PANEL_TITLE_WORDS, id)
+    ? APP_PANEL_TITLE_WORDS[id as BuiltinFramePanel]
+    : undefined;
+}
 
 /**
  * The app's own panels' commands in the app's words (docs/i18n.md, "The

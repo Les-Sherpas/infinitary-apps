@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { APP_PANEL_COMMAND_WORDS } from "./appPanelWords.ts";
+import {
+  APP_PANEL_COMMAND_WORDS,
+  APP_PANEL_TITLE_WORDS,
+  appPanelTitleWords,
+} from "./appPanelWords.ts";
 import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
@@ -63,5 +67,27 @@ describe("the app's own panels' command words", () => {
       label: board.label,
       words: board.words,
     });
+  });
+});
+
+describe("the app's own panels' titles", () => {
+  it("word every app panel's title from the catalog, its English the manifest's", () => {
+    expect(APP_PANEL_FOLDERS.length).toBeGreaterThan(0);
+    for (const folder of APP_PANEL_FOLDERS)
+      expect(inLanguage(SOURCE_LANGUAGE, APP_PANEL_TITLE_WORDS[folder.id]), folder.id).toBe(
+        folder.manifest.title,
+      );
+  });
+
+  it("read in the language of the moment, and name no other panel's title", () => {
+    for (const folder of APP_PANEL_FOLDERS) {
+      const words = appPanelTitleWords(folder.id);
+      if (!words) throw new Error(`no title words for ${folder.id}`);
+      expect(inLanguage("de", words), folder.id).not.toBe(folder.manifest.title);
+    }
+    expect(inLanguage("de", () => appPanelTitleWords("activity")?.())).toBe("Aktivität");
+    expect(inLanguage("ja", () => appPanelTitleWords("now")?.())).toBe("タスク");
+    expect(appPanelTitleWords("notes")).toBeUndefined();
+    expect(appPanelTitleWords("constructor")).toBeUndefined();
   });
 });
