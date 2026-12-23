@@ -55,70 +55,88 @@ function sequences(): Step[][] {
   return all;
 }
 
-it("leaves no message naming an erased task, and the record imports, for every sequence of up to four steps", () => {
-  const db = openInMemoryDatabase();
-  seedProject(db, {
-    id: "r1",
-    name: "nimbus-api",
-    path: "/fleet/nimbus-api",
-    delivery: "direct-pr",
-    autonomy: true,
-    addedAt: 1,
-  });
-  let now = 1_000;
-  const tasks = new TaskService({
-    db,
-    repos: { get: (id) => (id === "r1" ? { delivery: "direct-pr" as const } : undefined) },
-    now: () => now,
-    strict: true,
-  });
-  const cases = sequences();
-  const failures: string[] = [];
-  for (const [index, sequence] of cases.entries()) {
-    const task = (n: number) => `c${index}-t${n}`;
-    const ask = (n: number) => `c${index}-m${n}`;
-    for (let n = 0; n < TASKS; n += 1) {
-      if (n === OPERATION)
-        tasks.capture.fileOperation({ id: task(n), title: `Run ${n}`, outcome: "ok", tool: "x" });
-      else tasks.create({ id: task(n), title: `Task ${n}`, prompt: "p", repoId: "r1" });
-    }
-    for (let n = 0; n < ASKS; n += 1) tasks.capture.openAsk({ id: ask(n), text: `message ${n}` });
-    // Each message's attachments in the order they were made, as the steps say.
-    const made: { task: number; at: number }[][] = Array.from({ length: ASKS }, () => []);
-    const erased = new Set<number>();
-    for (const step of sequence) {
-      now += 7;
-      if (step.kind === "attach") {
-        tasks.capture.attachAsk(ask(step.ask), task(step.task), VIA[step.task] as AskAttachedVia);
-        made[step.ask]?.push({ task: step.task, at: now });
-      } else {
-        if (step.task === OPERATION) tasks.archive.withdrawOperation(task(step.task));
-        else tasks.archive.discardFailedSpawn(task(step.task));
-        erased.add(step.task);
+function named(step: Step): string {
+  return step.kind === "attach"
+    ? `message ${step.ask} attached to task ${step.task}`
+    : `task ${step.task} erased`;
+}
+
+/**
+ * One test per first step, each over its own record, so each stays well
+ * inside a unit test's time; together they cover every sequence.
+ */
+const GROUPS = new Map<string, Step[][]>();
+for (const sequence of sequences()) {
+  const first = sequence[0] ? named(sequence[0]) : "no step";
+  GROUPS.set(first, [...(GROUPS.get(first) ?? []), sequence]);
+}
+
+it.each([...GROUPS])(
+  "first step %s: no message names an erased task, and the record imports",
+  (_, cases) => {
+    const db = openInMemoryDatabase();
+    seedProject(db, {
+      id: "r1",
+      name: "nimbus-api",
+      path: "/fleet/nimbus-api",
+      delivery: "direct-pr",
+      autonomy: true,
+      addedAt: 1,
+    });
+    let now = 1_000;
+    const tasks = new TaskService({
+      db,
+      repos: { get: (id) => (id === "r1" ? { delivery: "direct-pr" as const } : undefined) },
+      now: () => now,
+      strict: true,
+    });
+    const failures: string[] = [];
+    for (const [index, sequence] of cases.entries()) {
+      const task = (n: number) => `c${index}-t${n}`;
+      const ask = (n: number) => `c${index}-m${n}`;
+      for (let n = 0; n < TASKS; n += 1) {
+        if (n === OPERATION)
+          tasks.capture.fileOperation({ id: task(n), title: `Run ${n}`, outcome: "ok", tool: "x" });
+        else tasks.create({ id: task(n), title: `Task ${n}`, prompt: "p", repoId: "r1" });
+      }
+      for (let n = 0; n < ASKS; n += 1) tasks.capture.openAsk({ id: ask(n), text: `message ${n}` });
+      // Each message's attachments in the order they were made, as the steps say.
+      const made: { task: number; at: number }[][] = Array.from({ length: ASKS }, () => []);
+      const erased = new Set<number>();
+      for (const step of sequence) {
+        now += 7;
+        if (step.kind === "attach") {
+          tasks.capture.attachAsk(ask(step.ask), task(step.task), VIA[step.task] as AskAttachedVia);
+          made[step.ask]?.push({ task: step.task, at: now });
+        } else {
+          if (step.task === OPERATION) tasks.archive.withdrawOperation(task(step.task));
+          else tasks.archive.discardFailedSpawn(task(step.task));
+          erased.add(step.task);
+        }
+      }
+      for (let n = 0; n < ASKS; n += 1) {
+        const first = made[n]?.find((attachment) => !erased.has(attachment.task));
+        const expected = first
+          ? { taskId: task(first.task), attachedVia: VIA[first.task], attachedAt: first.at }
+          : { taskId: null, attachedVia: null, attachedAt: null };
+        const record = tasks.capture.getAsk(ask(n));
+        const actual = {
+          taskId: record?.taskId,
+          attachedVia: record?.attachedVia,
+          attachedAt: record?.attachedAt,
+        };
+        if (JSON.stringify(actual) !== JSON.stringify(expected))
+          failures.push(
+            `${JSON.stringify(sequence)} message ${n}: ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`,
+          );
       }
     }
-    for (let n = 0; n < ASKS; n += 1) {
-      const first = made[n]?.find((attachment) => !erased.has(attachment.task));
-      const expected = first
-        ? { taskId: task(first.task), attachedVia: VIA[first.task], attachedAt: first.at }
-        : { taskId: null, attachedVia: null, attachedAt: null };
-      const record = tasks.capture.getAsk(ask(n));
-      const actual = {
-        taskId: record?.taskId,
-        attachedVia: record?.attachedVia,
-        attachedAt: record?.attachedAt,
-      };
-      if (JSON.stringify(actual) !== JSON.stringify(expected))
-        failures.push(
-          `${JSON.stringify(sequence)} message ${n}: ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`,
-        );
-    }
-  }
-  // Soft, so a break of the first rule still shows whether the record imports.
-  expect.soft(failures.slice(0, 5)).toEqual([]);
+    // Soft, so a break of the first rule still shows whether the record imports.
+    expect.soft(failures.slice(0, 5)).toEqual([]);
 
-  const exported = exportTaskRecords(tasks, 5_000);
-  const target = new TaskService({ db: openInMemoryDatabase(), strict: true });
-  target.archive.importRecords(parseTaskExport(exported.join("\n")));
-  expect(exportTaskRecords(target, 5_000)).toEqual(exported);
-});
+    const exported = exportTaskRecords(tasks, 5_000);
+    const target = new TaskService({ db: openInMemoryDatabase(), strict: true });
+    target.archive.importRecords(parseTaskExport(exported.join("\n")));
+    expect(exportTaskRecords(target, 5_000)).toEqual(exported);
+  },
+);
