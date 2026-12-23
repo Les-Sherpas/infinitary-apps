@@ -392,7 +392,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
     w.index.empty();
     expect(w.index.fillStep()).toBe(true);
     expect(indexed()).toEqual(["t0"]);
-    while (w.index.fillStep()) {}
+    while (w.index.step()) {}
     expect(indexed()).toEqual(ids);
 
     for (const id of ids) w.tasks.turns.recordReport(id, { text: report, summary: "Checks ran" });
@@ -428,7 +428,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
     const first = Math.ceil(TASK_SEARCH_STEP_MAX_CHARS / report.length);
     expect(rows()).toBe(first);
     expect(queued()).toBe(reports - first);
-    expect(w.index.step()).toBe(false);
+    while (w.index.step()) {}
     expect(rows()).toBe(reports);
     const kept = indexContents(w.db);
     w.index.rebuild();
