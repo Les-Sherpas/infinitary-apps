@@ -43,8 +43,8 @@ describe("the tasks search's word rules (INF-8383 part 1)", () => {
   });
 
   it("folds letter case and diacritics", () => {
-    const { db, found } = searchOf({ cafe: "Moved the meeting to the café downstairs." });
-    expect(found("CAFE")).toEqual(["cafe"]);
+    const { db, found } = searchOf({ meeting: "Moved the meeting to the café downstairs." });
+    expect(found("CAFE")).toEqual(["meeting"]);
     db.close();
   });
 
