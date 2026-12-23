@@ -53,6 +53,9 @@ export type AskBoardHost = {
 /** How many followed messages one turn of a build walks. */
 export const ASK_SLICE = 20;
 
+/** A build the home stopped (`AskBoard.dispose`) while it walked. */
+class BuildStopped extends Error {}
+
 const nextTurn = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 const isMerge = (record: Pick<TaskRecord, "closedReason">) =>
@@ -74,6 +77,9 @@ export class AskBoard {
   private last: { signature: string; value: TaskAsks; builtAt: number } | undefined;
   private trailing: (() => void) | undefined;
   private building: Promise<TaskAsks> | undefined;
+  /** A read or refresh came while a build walked, so a change it brought may be missing. */
+  private joined = false;
+  private disposed = false;
 
   constructor(private readonly host: AskBoardHost) {
     this.seq = host.now();
@@ -81,7 +87,8 @@ export class AskBoard {
 
   /**
    * The answer: the last one inside `ASKS_BUILD_MS` of its build, otherwise
-   * a new build, which every read meanwhile shares.
+   * a new build. A read while a build walks shares it, and one more build
+   * follows, since the walk may have passed what that read came for.
    */
   read(): Promise<TaskAsks> {
     const last = this.last;
@@ -95,11 +102,18 @@ export class AskBoard {
   /** Builds the answer again now, as a release fact moving does, and announces it when it moved. */
   async refresh(): Promise<void> {
     const before = this.seq;
-    await this.build();
+    try {
+      await this.build();
+    } catch (error) {
+      if (error instanceof BuildStopped) return;
+      throw error;
+    }
     if (this.seq !== before) this.host.moved(this.seq);
   }
 
+  /** Stops a build at its next turn, before it reads a record that may be closed. */
   dispose(): void {
+    this.disposed = true;
     this.trailing?.();
     this.trailing = undefined;
   }
@@ -114,8 +128,14 @@ export class AskBoard {
   }
 
   private build(): Promise<TaskAsks> {
-    this.building ??= this.buildInTurns().finally(() => {
+    if (this.building) {
+      this.joined = true;
+      return this.building;
+    }
+    this.building = this.buildInTurns().finally(() => {
       this.building = undefined;
+      if (this.joined && this.last && !this.disposed) this.catchUpLater(this.last.builtAt);
+      this.joined = false;
     });
     return this.building;
   }
@@ -126,7 +146,11 @@ export class AskBoard {
    * after a start, where the freeze line is 50 ms.
    */
   private async buildInTurns(): Promise<TaskAsks> {
-    const turn = this.host.turn ?? nextTurn;
+    const yieldTurn = this.host.turn ?? nextTurn;
+    const turn = async () => {
+      await yieldTurn();
+      if (this.disposed) throw new BuildStopped();
+    };
     const now = this.host.now();
     const board = this.host.board();
     const listed = new Set(

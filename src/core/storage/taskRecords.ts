@@ -1080,8 +1080,10 @@ export class TaskStore {
   mergedSince(from: number): string[] {
     const rows = prepared(
       this.db,
+      // Named, since SQLite prefers tasks_status for status = 'done' and
+      // walks every done task: 0.15 s on a cold disk after a start.
       // i18n-exempt: SQL, never shown to a person
-      `SELECT t.id FROM tasks t WHERE t.closed_at >= ? AND ${EVERY_STATUS} AND t.status = 'done' AND t.closed_reason IN ('merged', 'landed')`,
+      `SELECT t.id FROM tasks t ${indexedBy(this.db, "tasks_status_reads")} WHERE t.closed_at >= ? AND ${EVERY_STATUS} AND t.status = 'done' AND t.closed_reason IN ('merged', 'landed')`,
     ).all(from) as Pick<Row, "id">[];
     return rows.map((row) => row.id);
   }

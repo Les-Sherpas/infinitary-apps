@@ -1,6 +1,7 @@
 import type { ReleaseFact } from "@shared/taskAsks";
 import { afterEach, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { AskBoard } from "../orchestrator/askBoard";
 import { AskEnding } from "../orchestrator/askEnding";
@@ -47,6 +48,11 @@ function fixture() {
   /** When a merge's change took effect, where git reads a later time than its close. */
   const effects = new Map<string, number>();
   const wanted: ReleaseWant[][] = [];
+  /** What happens at each of a build's next turns, one a turn, as the core does meanwhile. */
+  const atTurns: (() => void)[] = [];
+  /** The catch-up builds the read asked to run later. */
+  const laters: (() => void)[] = [];
+  const moved: number[] = [];
   const asks = new AskBoard({
     tasks,
     ending,
@@ -66,7 +72,16 @@ function fixture() {
     },
     folder: () => "/projects/shop",
     now,
-    moved: () => {},
+    moved: (seq) => moved.push(seq),
+    later: (run) => {
+      laters.push(run);
+      return () => {};
+    },
+    // A turn ends before the core does anything else, as setImmediate does.
+    turn: async () => {
+      await new Promise<void>((resolve) => setImmediate(resolve));
+      atTurns.shift()?.();
+    },
   });
   /** A message at `at` that started `taskId` as its own work, or tied it with `tie`. */
   const message = (id: string, text: string, taskId: string, tie = false) => {
@@ -87,7 +102,23 @@ function fixture() {
     clock.t += 3_000;
     return asks.read();
   };
-  return { db, tasks, clock, message, work, merge, facts, effects, wanted, read, protocol };
+  return {
+    db,
+    tasks,
+    clock,
+    message,
+    work,
+    merge,
+    facts,
+    effects,
+    wanted,
+    read,
+    protocol,
+    asks,
+    atTurns,
+    laters,
+    moved,
+  };
 }
 
 let opened: ReturnType<typeof fixture> | undefined;
@@ -235,5 +266,55 @@ describe("Your asks' read (tasks.asks)", () => {
     h.clock.t = NOW;
 
     expect((await h.read()).asks.map((ask) => ask.id)).toEqual(["a-late"]);
+  });
+
+  // Review of the build that walks a slice a turn: a change that lands
+  // while a build walks reaches the answer through one more build.
+  it("builds once more after a read that came while a build walked, and announces the change", async () => {
+    const h = open();
+    h.work("t-dark", "Add a dark theme");
+    h.message("a-dark", "Add a dark theme to settings", "t-dark");
+    h.clock.t = NOW;
+    let joined: Promise<unknown> | undefined;
+    h.atTurns.push(() => {
+      // After the board was read: new work for a new message, and a read.
+      h.work("t-print", "Fix printing");
+      h.message("a-print", "Printing cuts the last page", "t-print");
+      joined = h.asks.read();
+    });
+    const first = await h.read();
+    await joined;
+    expect(first.asks.map((ask) => ask.id)).toEqual(["a-dark"]);
+    expect(h.laters).toHaveLength(1);
+    h.clock.t += 3_000;
+    h.laters.shift()?.();
+    await expect.poll(() => h.moved.length).toBe(1);
+    const next = await h.asks.read();
+    expect(next.seq).toBe(h.moved[0]);
+    expect(next.asks.map((ask) => ask.id)).toEqual(["a-print", "a-dark"]);
+  });
+
+  it("stops a build at its next turn once the home disposed of it", async () => {
+    const h = open();
+    h.work("t-dark", "Add a dark theme");
+    h.message("a-dark", "Add a dark theme to settings", "t-dark");
+    h.atTurns.push(() => h.asks.dispose());
+    await expect(h.read()).rejects.toThrow();
+    expect(h.moved).toEqual([]);
+  });
+
+  // Lab on a long record: SQLite read merges through tasks_status and walked
+  // every done task, 0.15 s on a cold disk; the read names its index.
+  it("seeks the merges since a time through the index on closes", () => {
+    const h = open();
+    const { result, runs } = statementsDuring(h.db, () => h.tasks.mergedSince(NOW - 30 * DAY));
+    expect(result).toEqual([]);
+    const [read] = runs;
+    const plan = (
+      h.db.prepare(`EXPLAIN QUERY PLAN ${read?.source}`).all(...(read?.args ?? [])) as {
+        detail: string;
+      }[]
+    ).map((step) => step.detail);
+    expect(plan).toEqual(["SEARCH t USING INDEX tasks_status_reads (closed_at>?)"]);
   });
 });
