@@ -185,6 +185,9 @@ class SecretsApprovalsJourney : SecretsJourney() {
         waitUntilEnabled(By.res("approval-deny"), "Not now")
         press("approval-deny", "Not now")
         cardGone(title)
+        // Revealing Not now can scroll the card's title off the screen, so the title's absence can come before the
+        // refusal reaches the computer; the computer's own end of the use is what the refusal is read from.
+        home("secrets-request-ended")
         state = secretsState()
         assertEquals("denied", ended(state, second.getString("request")).getString("state"))
         assertEquals("A refusal sends nothing", listOf(true), sent(state))
