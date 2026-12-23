@@ -50,6 +50,11 @@ export interface HeldAnswersOwner {
   repo: (repoId: string) => RepoView | undefined;
   record: (repoId: string) => BatchRecord;
   save: (repoId: string, record: BatchRecord) => BatchRecord;
+  /**
+   * A crewmate's write and turn at the record (`BatchTurns`, kind `crew`): asked inside a
+   * crewmate's request, each rejects unrun, with words saying nothing was recorded, once it
+   * waited too long for its turn or the home gave up on the request.
+   */
   write: (repoId: string, change: (record: BatchRecord) => BatchRecord) => Promise<boolean>;
   serial: <T>(repoId: string, run: () => Promise<T>) => Promise<T>;
   pass: (repoId: string) => Promise<void>;

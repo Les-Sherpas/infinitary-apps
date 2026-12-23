@@ -475,6 +475,10 @@ export function setup(
     name?: (taskId: string) => string | undefined;
     /** What a task's standing kept merge waits on, as the app reads it from its approval. */
     mergeWait?: (taskId: string) => MergeWait | undefined;
+    /** The crewmate request running now, as the app reads it from the home's request limit. */
+    request?: BatchesOptions["request"];
+    /** The timer a crewmate's write waits its turn under, which the test moves. */
+    schedule?: BatchesOptions["schedule"];
   } = {},
 ) {
   const db = openInMemoryDatabase();
@@ -652,6 +656,8 @@ export function setup(
         input.versions.find((version) => builtOn.get(input.head) === version),
       ...(opts.name ? { name: opts.name } : {}),
       ...(opts.mergeWait ? { mergeWait: opts.mergeWait } : {}),
+      ...(opts.request ? { request: opts.request } : {}),
+      ...(opts.schedule ? { schedule: opts.schedule } : {}),
       ...(opts.rebuilding
         ? {
             rebuild: ({ change, reason, told }) =>
