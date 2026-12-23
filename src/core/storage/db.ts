@@ -210,6 +210,7 @@ export function openCheckedDatabase(
 ): AppDatabase {
   mkdirSync(userDataDir, { recursive: true });
   const db = new Database(join(userDataDir, "firstmate.db"));
+  lockFirst(db);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
   // Keep hot housekeeping pages in SQLite instead of repeatedly copying
@@ -228,6 +229,20 @@ export function openCheckedDatabase(
   repairForeignHomePaths(userDataDir, db);
   recordPersistedFormat(userDataDir);
   return db;
+}
+
+/**
+ * The record process writes the word index on a connection of its own
+ * (docs/task-record.md, "Searching the record by its words"). A deferred
+ * transaction that reads before it writes is refused at once, never made to
+ * wait, when that connection holds the write lock or committed since the
+ * read began, so every transaction on the record takes the lock first and
+ * waits its turn. better-sqlite3 gives each form of a transaction the same
+ * forms, so `.immediate` stands in for the default whole.
+ */
+function lockFirst(db: AppDatabase): void {
+  const transaction = Database.prototype.transaction;
+  db.transaction = ((fn) => transaction.call(db, fn).immediate) as AppDatabase["transaction"];
 }
 
 export function openInMemoryDatabase(throughVersion?: number): AppDatabase {

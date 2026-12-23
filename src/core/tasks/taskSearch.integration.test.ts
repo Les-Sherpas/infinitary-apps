@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import type { Card, CardAnswer } from "@shared/cards";
+import Database from "better-sqlite3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
@@ -43,6 +44,7 @@ afterAll(async () => {
 
 function world() {
   const dir = scratchDir("infinitary-task-search-");
+  const path = join(dir, "firstmate.db");
   const db = openDatabase(dir);
   let at = Date.parse("2026-12-01T16:00:00.000Z");
   const now = () => (at += 1_000);
@@ -61,7 +63,7 @@ function world() {
     broadcastCards: () => {},
     broadcastThread: () => {},
   });
-  const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+  const reader = new RecordReader(forkChildProcess(entry), path);
   readers.push(reader);
   const timeline = new TaskTimeline({ tasks, cards: cardStore });
   const reach: TaskQueryReach = {
@@ -81,7 +83,7 @@ function world() {
       reach,
     ),
   );
-  return { db, tasks, cardStore, cards, tool, reach, timeline, reader };
+  return { db, path, tasks, cardStore, cards, tool, reach, timeline, reader };
 }
 
 type World = ReturnType<typeof world>;
@@ -342,6 +344,33 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       expect(reportParts()).toBe(4);
       expect(mainWrites()).toBe(queued);
     } finally {
+      w.db.close();
+    }
+  });
+
+  it("keeps a main process transaction that reads before it writes from failing beside the index's writer", () => {
+    // The lab run of the captain's choice: with the index written on the
+    // record process's connection, the main process's writes failed at once
+    // with "database is locked". A connection opened as the record process
+    // opens its writer commits between this transaction's read and write.
+    const w = world();
+    const writer = new Database(w.path, { fileMustExist: true, timeout: 0 });
+    try {
+      seedTask(w.tasks, { id: "probe", title: "Lab probe writes", status: "running" });
+      let writerCommitted = true;
+      w.db.transaction(() => {
+        w.db.prepare("SELECT COUNT(*) AS n FROM tasks").get();
+        try {
+          writer.prepare("DELETE FROM task_search_queue WHERE kind = 'none'").run();
+        } catch {
+          writerCommitted = false;
+        }
+        w.tasks.turns.recordReport("probe", { text: "Kept the wombat setting", summary: "Done" });
+      })();
+      expect(writerCommitted).toBe(false);
+      expect(w.tasks.get("probe")?.outcomeSummary).toBe("Done");
+    } finally {
+      writer.close();
       w.db.close();
     }
   });
