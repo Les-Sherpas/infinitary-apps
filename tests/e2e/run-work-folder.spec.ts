@@ -227,10 +227,12 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   await test.step("the folder's path there adds its copy, and the folder there stays as it is", async () => {
     await add.getByLabel(/^The folder's path on /).fill(bakery);
     await add.getByRole("button", { name: "Add folder", exact: true }).click();
-    await expect(add.getByRole("status")).toContainText(
+    // Once added, Settings opens the new project, whose page carries the line.
+    const notice = page.locator("[data-repository-notice]");
+    await expect(notice).toHaveText(
       m.settingsAddProjectAddedCopy({ name: "bakery", computer: THERE_LABEL }),
     );
-    await regionShot(add, test.info().outputPath("add-project-folder-added.png"));
+    await regionShot(notice, test.info().outputPath("add-project-folder-added.png"));
     const repo = (await page.evaluate(() => window.infinitary.repos.list())).find(
       (one) => one.name === "bakery",
     );
