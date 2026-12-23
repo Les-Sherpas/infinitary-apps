@@ -358,15 +358,18 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     try {
       seedTask(w.tasks, { id: "probe", title: "Lab probe writes", status: "running" });
       let writerCommitted = true;
-      w.db.transaction(() => {
+      const write = w.db.transaction(() => {
         w.db.prepare("SELECT COUNT(*) AS n FROM tasks").get();
         try {
-          writer.prepare("DELETE FROM task_search_queue WHERE kind = 'none'").run();
+          writer
+            .prepare("INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES ('task', 'probe')")
+            .run();
         } catch {
           writerCommitted = false;
         }
         w.tasks.turns.recordReport("probe", { text: "Kept the wombat setting", summary: "Done" });
-      })();
+      });
+      expect(write).not.toThrow();
       expect(writerCommitted).toBe(false);
       expect(w.tasks.get("probe")?.outcomeSummary).toBe("Done");
     } finally {
