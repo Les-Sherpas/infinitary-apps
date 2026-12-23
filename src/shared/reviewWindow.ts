@@ -4,6 +4,8 @@
  * home's record between two moments, both inclusive.
  */
 
+import type { Through } from "./through";
+
 /** A window as milliseconds since the epoch, `since` no later than `until`. */
 export type ReviewWindow = { since: number; until: number };
 
@@ -85,6 +87,8 @@ export type ConversationWindowRound = {
   replaces?: string;
   taken_back?: true;
   spoken?: true;
+  /** A message the captain's own command sent, run by them, a script or an agent of theirs (`Through`). */
+  through?: Through;
 };
 
 export type ConversationWindowPage = {

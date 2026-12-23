@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "@shared/feed";
 import { type LaunchedApp, launchApp } from "./launch";
-import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { MOCK_USAGE, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { isTaskRequest, providerMessages, servedInstructions } from "./providerRequest";
 import { reportLine } from "./rails";
 import {
@@ -79,7 +79,11 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   // The task window: this task, updated in the last day, with the window's token summary.
   expect(answer).toContain("matching:");
   expect(answer).toContain(taskKey);
-  expect(answer).toContain("first_mate");
+  // The first mate's turn that filed this task is in the usage ledger, each request at the
+  // stand-in provider's own count, which an empty or broken ledger read would not show.
+  const firstMateInput = Number(/first_mate:\n\s+input: (\d+)/.exec(answer ?? "")?.[1] ?? 0);
+  expect(firstMateInput).toBeGreaterThan(0);
+  expect(firstMateInput % MOCK_USAGE.prompt_tokens).toBe(0);
   expect(answer).toContain("by_model");
   // The conversation window: the captain's own typed message, never the first mate's reply.
   expect(answer).toContain("kind: message");

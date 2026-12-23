@@ -1465,12 +1465,20 @@ function windowParams(params: {
 function windowListPage(
   cut: { id: string; order: string[] },
   skip: number,
+  read: number,
   rows: readonly TaskQueryRow[],
   window: ReviewWindow,
   summary?: TaskWindowSummary,
 ): string {
+  // The next page starts past the cut ids this page consumed, not past as
+  // many ids as it shows: a task gone since the cut was taken shows no row,
+  // and counting rows would show the row after it twice.
+  const consumed = (count: number) => {
+    const last = rows[count - 1];
+    return count === rows.length || !last ? skip + read : cut.order.indexOf(last.task_id, skip) + 1;
+  };
   const draw = (count: number, shown: readonly unknown[]) => {
-    const after = skip + count;
+    const after = consumed(count);
     return renderWindowTasks({
       window,
       total: cut.order.length,
@@ -1563,7 +1571,7 @@ function tasksQueryRun(
             : { rows: [], total: 0 };
         if (cut.filters.since !== undefined)
           return {
-            text: windowListPage(cut, at.skip, page.rows, {
+            text: windowListPage(cut, at.skip, ids.length, page.rows, {
               since: cut.filters.since,
               until: cut.filters.until ?? Date.now(),
             }),
@@ -1600,7 +1608,9 @@ function tasksQueryRun(
           size: Math.max(1, first.rows.length),
         };
         cuts.set(query, cut);
-        return { text: windowListPage(cut, 0, first.rows, window, first.summary) };
+        return {
+          text: windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
+        };
       }
       const text = renderTasksList(first);
       const after = skip + first.rows.length;

@@ -16,7 +16,7 @@ import { fitsWindowPage } from "./windowPages";
 // page within a size cap. The rule, in one sentence: following `next` from
 // a window's first page to its last shows every task updated inside the
 // window, both ends included, exactly once, newest first, and no other,
-// even when tasks are updated while the pages are read.
+// even when tasks are updated or discarded while the pages are read.
 
 /** A small seeded generator (mulberry32), so every run tries the same cases. */
 function seededRandom(seed: number): () => number {
@@ -99,7 +99,7 @@ function world() {
   };
   const read = async (params: Record<string, unknown>) =>
     readPage((await tool.run(params as Parameters<typeof tool.run>[0])).text);
-  return { db, tasks, task, touch, read, updated, keyOf };
+  return { db, tasks, usage, task, touch, read, updated, keyOf };
 }
 
 async function followPages(
@@ -121,7 +121,8 @@ describe("a review window's task pages", () => {
     const next = seededRandom(16693);
     const CASES = 40;
     for (let run = 0; run < CASES; run++) {
-      const { db, task, touch, read, updated, keyOf } = world();
+      const { db, tasks, task, touch, read, updated, keyOf } = world();
+      const gone = new Set<string>();
       try {
         const count = Math.floor(next() * 45);
         for (let index = 0; index < count; index++) {
@@ -153,14 +154,23 @@ describe("a review window's task pages", () => {
             ...(limit !== undefined ? { limit } : {}),
           },
           // A task updated while the pages are read moves in the live order;
-          // the window still shows each of its tasks once.
+          // the window still shows each of its tasks once. A task discarded
+          // while they are read shows no row, and the rest still show once.
           () => {
             const id = ids[Math.floor(next() * ids.length)];
-            if (id && next() < 0.5) touch(id, UNTIL + HOUR);
+            const roll = next();
+            if (id && roll < 0.4) touch(id, UNTIL + HOUR);
+            else if (id && roll < 0.55 && tasks.get(id)) {
+              tasks.archive.discardFailedSpawn(id);
+              gone.add(keyOf.get(id) as string);
+            }
           },
         );
         const shown = pages.flatMap((page) => page.keys);
-        expect([...shown].sort(), `case ${run}`).toEqual(want);
+        expect(new Set(shown).size, `case ${run}`).toBe(shown.length);
+        expect([...shown].sort(), `case ${run}`).toEqual(
+          want.filter((key) => !gone.has(key) || shown.includes(key)),
+        );
         expect(newestFirst(shown, before, keyOf), `case ${run}`).toBe(true);
         expect(pages[0]?.heading, `case ${run}`).toMatch(
           new RegExp(
@@ -180,15 +190,30 @@ describe("a review window's task pages", () => {
   });
 
   it("keeps each page within the size cap when its rows would not fit one page", async () => {
-    const { db, task, read, updated, keyOf } = world();
+    const { db, usage, task, read, updated, keyOf } = world();
     try {
-      // Titles as long as a pasted report heading, so a hundred rows overflow one page.
-      for (let index = 0; index < 100; index++)
+      // Titles as long as a pasted report heading, each task run on several
+      // models, so a hundred rows overflow one page.
+      const models = [
+        { provider: "anthropic", id: "claude-opus-5-5" },
+        { provider: "anthropic", id: "claude-sonnet-5-6" },
+        { provider: "openai-codex", id: "gpt-5.5-codex" },
+        { provider: "xai", id: "grok-build-2" },
+      ];
+      for (let index = 0; index < 100; index++) {
         task(
           `long-${index}`,
           SINCE + index * HOUR,
           `Review the nightly audit of package versions and their changelogs ${"and release notes ".repeat(40)}${index}`,
         );
+        for (const model of models)
+          usage.record({
+            taskId: `long-${index}`,
+            model,
+            at: SINCE + index * HOUR,
+            usage: { input: 18_204 + index, output: 2_311, cacheRead: 120_448, cacheWrite: 9_876 },
+          });
+      }
       const want = expectedKeys(updated, keyOf);
       const pages = await followPages(read, {
         since: new Date(SINCE).toISOString(),

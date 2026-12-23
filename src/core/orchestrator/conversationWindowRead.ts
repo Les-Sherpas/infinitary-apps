@@ -48,6 +48,7 @@ export function servedConversationRounds(
       words: round.words ?? round.you,
       ...(round.replaces !== undefined ? { replaces: round.replaces } : {}),
       ...(round.takenBack ? { taken_back: true as const } : {}),
+      ...(round.through ? { through: round.through } : {}),
     };
   });
 }

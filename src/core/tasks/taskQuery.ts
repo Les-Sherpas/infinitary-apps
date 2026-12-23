@@ -697,7 +697,12 @@ function windowSelection(input: TaskQueryInput): Pick<TaskSelectionInput, "since
   return { since: input.since, ...(input.until !== undefined ? { until: input.until } : {}) };
 }
 
-/** A list row in a review window, with its decisions and rule there (`taskWindow.ts`). */
+/**
+ * A row in a review window: the list row (`taskListRow`), what kind of task
+ * it is and where, how it closed, its change, and its decisions and rule
+ * there (`taskWindow.ts`). Its goal, policies and the rest stay one by-key
+ * read away, as a list row's do, so a week's pages stay few.
+ */
 function windowRow(
   tasks: TaskService,
   record: TaskRecord,
@@ -708,10 +713,15 @@ function windowRow(
   if (!window) return row;
   const rule = windowRuleOf(tasks, record.id);
   return {
-    ...row,
+    task_id: row.task_id,
+    kind: row.kind,
+    project: row.project,
+    priority: row.priority,
+    ...taskListRow(row),
+    ...(record.outcomeSummary ? { outcome_summary: record.outcomeSummary } : {}),
+    ...(row.change ? { change: row.change } : {}),
     decisions: windowDecisions(tasks, record, window),
     ...(rule ? { rule } : {}),
-    ...(record.outcomeSummary ? { outcome_summary: record.outcomeSummary } : {}),
   };
 }
 
