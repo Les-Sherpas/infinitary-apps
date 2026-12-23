@@ -116439,9 +116439,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `اختار التلقائي ${computer} اتباعًا لتوجيهك الدائم: «${direction}».`;
       case "cs":
-        return `Režim „Automaticky“ vybral počítač ${computer} podle vaší trvalé zásady „${direction}“.`;
+        return `Režim „Automaticky“ vybral ${computer} podle vaší trvalé zásady „${direction}“.`;
       case "de":
-        return `Automatisch hat ${computer} gewählt, nach deiner dauerhaften Vorgabe „${direction}“.`;
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen, nach deiner dauerhaften Vorgabe „${direction}“.`;
       case "es":
         return `Automático eligió ${computer}, siguiendo tu directriz permanente «${direction}».`;
       case "fr":

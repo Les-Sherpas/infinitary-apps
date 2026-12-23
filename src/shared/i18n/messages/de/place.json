@@ -1,7 +1,7 @@
 {
   "placeAs": "als {user}",
   "placeDirectedAwayWait": "Wartet, bis {computer} zurück ist, wie deine dauerhafte Vorgabe sagt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
-  "placeDirectedChose": "Automatisch hat {computer} gewählt, nach deiner dauerhaften Vorgabe „{direction}“.",
+  "placeDirectedChose": "Automatisch hat die Aufgabe {computer} zugewiesen, nach deiner dauerhaften Vorgabe „{direction}“.",
   "placeDirectedHoldWait": "Wartet, bis deine dauerhafte Vorgabe {computer} die Aufgabe erlaubt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeDirectedHoldWaitHere": "Wartet, bis deine dauerhafte Vorgabe diesem Computer die Aufgabe erlaubt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeDirectedRoomWait": "Wartet auf Platz auf {computer}, wie deine dauerhafte Vorgabe sagt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",

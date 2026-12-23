@@ -1,3 +1,6 @@
+import { placesAs } from "@shared/deviceNames";
+import { inLanguage } from "@shared/i18n/current";
+import { englishOf, wordSaid } from "@shared/i18n/said";
 import type { LoadRun } from "@shared/load";
 import { describe, expect, it } from "vitest";
 import {
@@ -6,6 +9,7 @@ import {
   pickWorld,
   reading,
 } from "../../../tests/helpers/automaticPlacementWorld";
+import { taskFeedLine } from "../tasks/taskFeed";
 import { type ComputerChoiceComputer, computerChooser } from "./computerChoice";
 import type { ComputerResourceFeed } from "./computerResourceFeed";
 import { memoryUsedBytes } from "./memoryUsed";
@@ -167,6 +171,46 @@ describe("follows the hours and conditions in standing directions", () => {
       });
       expect(w.tasks.timeline(task.id).map((event) => event.text)).toContain(
         "Automatic chose Mac mini, following your standing direction “Code changes run on the Mac mini”.",
+      );
+    } finally {
+      w.dispose();
+    }
+  });
+
+  // INF-16960: Activity's line named the first mate's own computer by its
+  // row's English name, "This computer", mid-sentence in every language.
+  it("says this computer in Activity when a direction sends the task to the first mate's own computer", async () => {
+    const w = pickWorld({
+      allowed: () => true,
+      pick: async () => ({
+        pick: { computerId: null, mode: "start" },
+        depends: { clock: false, someone: false },
+        direction: "Run ledger work on the home computer.",
+      }),
+    });
+    try {
+      const task = w.task("home", "Fix the ledger footer");
+      expect(await w.start(task)).toMatchObject({ computerId: null });
+      const record = w.tasks.get(task.id);
+      if (!record) throw new Error("The task is gone.");
+      const line = w.tasks
+        .timeline(task.id)
+        .filter((event) => event.text.startsWith("Automatic chose"))
+        .map((event) => taskFeedLine(record, event))[0];
+      expect(line?.text).toBe(
+        "Automatic chose this computer, following your standing direction “Run ledger work on the home computer”.",
+      );
+      const fact = line?.said;
+      if (!fact) throw new Error("The line carries no fact.");
+      expect(inLanguage("de", () => wordSaid(fact))).toBe(
+        "Automatisch hat die Aufgabe diesem Computer zugewiesen, nach deiner dauerhaften Vorgabe „Run ledger work on the home computer“.",
+      );
+      expect(inLanguage("cs", () => wordSaid(fact))).toBe(
+        "Režim „Automaticky“ vybral tento počítač podle vaší trvalé zásady „Run ledger work on the home computer“.",
+      );
+      // Another computer's window names the first mate's computer.
+      expect(englishOf(placesAs(fact, "Mac mini"))).toBe(
+        "Automatic chose Mac mini, following your standing direction “Run ledger work on the home computer”.",
       );
     } finally {
       w.dispose();

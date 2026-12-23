@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { chipWords, HERE, SYSTEM_WORDS } from "./deviceNames";
+import { chipWords, HERE, PLACE_SAID, SYSTEM_WORDS } from "./deviceNames";
 import {
   type ComputerReach,
   computerReachSchema,
@@ -283,20 +283,26 @@ export type CommittedPlacement = z.infer<typeof committedPlacementSchema>;
 /**
  * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts"),
  * where it has one: a pick that names the standing direction that decided.
+ * The first mate's own computer (`computerId` null) fills its blank as a
+ * place (`PLACE_SAID.this`), never by its row's English name, so the line
+ * says this computer in the reader's language and another computer's window
+ * names it (`placesAs`). A caller that gives no `computerId` gets the name.
  */
 export function placementReasonSaid(
-  snapshot: Pick<PlacementSnapshot, "computerName" | "picked">,
+  snapshot: Pick<PlacementSnapshot, "computerName" | "picked"> &
+    Partial<Pick<PlacementSnapshot, "computerId">>,
 ): Said | undefined {
   return snapshot.picked?.direction
     ? said("placeDirectedChose", {
-        computer: snapshot.computerName,
+        computer: snapshot.computerId === null ? PLACE_SAID.this : snapshot.computerName,
         direction: snapshot.picked.direction,
       })
     : undefined;
 }
 
 export function placementReason(
-  snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked">,
+  snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked"> &
+    Partial<Pick<PlacementSnapshot, "computerId">>,
 ): string {
   const fact = placementReasonSaid(snapshot);
   if (fact) return englishOf(fact);
