@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import type { FolderFacts } from "@shared/files";
 import type { FolderComputer, FolderComputers } from "../computers/folders";
 import type { FileRouter } from "../files/fileRouter";
@@ -64,7 +64,7 @@ export class FolderArrivals {
       }
       await landFolder(target, made, file, remotesForCopy(made.facts.remotes, source.name));
     } finally {
-      if (file) rmSync(file, { force: true });
+      if (file) await rm(file, { force: true });
     }
     return made.facts.folder;
   }

@@ -1015,10 +1015,7 @@ function setupFacts(
           ...(offer.clone ? [] : [fact(FACT.here, "Linked where it is")]),
         ]
       : setup.kind === "clone"
-        ? [
-            fact(FACT.from, setup.origin, true),
-            fact(FACT.here, "Cloned into your projects folder"),
-          ]
+        ? [fact(FACT.from, setup.origin, true), fact(FACT.here, "Cloned into your projects folder")]
         : [fact(FACT.from, NEW_PROJECT_LABEL), fact(FACT.here, "Started in your projects folder")];
   // The project it joins (INF-4220), or the key Firstmate asked for, as the
   // check normalized it; neither, and the app derives a key.
