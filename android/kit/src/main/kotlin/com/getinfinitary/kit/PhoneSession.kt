@@ -1037,7 +1037,7 @@ class PhoneSession(
                 // Each panel's reads then run once for the whole replay rather than once a push.
                 val catchUp = held
                 if (catchUp != null) catchUp.panelPushes += push else onPanelPush?.invoke(listOf(push))
-                for ((page, _) in readPages.values.toList()) page(push)
+                if (channel in PhonePanelRequest.pagePushes) for ((page, _) in readPages.values.toList()) page(push)
             }
         } finally {
             if (seq >= welcomeSeq) { showHeld(); settleCatchUp() }

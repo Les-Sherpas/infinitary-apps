@@ -1478,7 +1478,7 @@ import Observation
                 // Each page's reads then run once for the whole replay rather than once a push.
                 if held != nil { held?.panelPushes.append(PhonePanelPush(channel: channel, payload: value)) }
                 else { onPanelPush?([PhonePanelPush(channel: channel, payload: value)]) }
-                for page in readPages.values { page.push(channel, value) }
+                if PhonePanelRequest.pagePushes.contains(channel) { for page in readPages.values { page.push(channel, value) } }
             }
             if frame["channel"] as? String == "inf:secrets:changed" { onSecretsChanged?() }
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
