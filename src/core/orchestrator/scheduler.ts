@@ -87,7 +87,6 @@ export type SchedulerInbox = {
   revise(id: number, body: TypedWake): boolean;
 };
 
-
 export type SchedulerOptions = {
   store: ScheduleStore;
   /**
