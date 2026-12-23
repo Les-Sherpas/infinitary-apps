@@ -187,6 +187,22 @@ export const ORIGIN_EVENT = `(kind = 'ask' OR (kind = 'note'
   AND CASE WHEN json_valid(data_json) THEN json_type(data_json, '$.origin') END = 'object') OR (kind = 'note'
   AND CASE WHEN json_valid(data_json) THEN json_type(data_json, '$.startedFromCard') END = 'object'))`;
 
+/**
+ * The ref every go carries, so one indexed read finds it: the captain's
+ * queue's line, a requested start's line when it ended short of its claim,
+ * the start as is, and a claim's starting line, since a claim follows only
+ * a go (`TaskStarts.recordGo`).
+ */
+export const START_GO_REF = "start-go";
+
+/**
+ * A line carrying a task's start go (`startGoAtEach`). The
+ * `task_events_start_go` index repeats this text as its filter, and SQLite
+ * uses a partial index only for a query holding that same term.
+ */
+// i18n-exempt: SQL, never shown to a person
+export const START_GO_LINE = `kind IN ('note', 'status') AND ref = '${START_GO_REF}'`;
+
 export class TaskEventStore {
   private identities: boolean | undefined;
   constructor(private readonly db: AppDatabase) {}
@@ -810,20 +826,22 @@ export class TaskEventStore {
   }
 
   /**
-   * The newest note or status line under `ref` of each of these tasks, in
-   * one read; a task with none is left out. A task's first start go is such
-   * a line (`TaskStarts.recordGo`).
+   * When each of these tasks' start go was written (`TaskStarts.recordGo`),
+   * in one read; a task with none is left out. The idle pass reads it for
+   * every live task each minute, so it names the index whose rows are the go
+   * lines alone: left to choose, SQLite seeks the task's kinds index and
+   * reads the row of every note and status line of the task to test its ref.
    */
-  latestAtForRefEach(taskIds: readonly string[], ref: string): Map<string, number> {
+  startGoAtEach(taskIds: readonly string[]): Map<string, number> {
     if (taskIds.length === 0) return new Map();
     const rows = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
       `SELECT asked.value AS task_id,
-         (SELECT MAX(at) FROM task_events
-          WHERE task_id = asked.value AND kind IN ('note', 'status') AND ref = ?) AS at
+         (SELECT MAX(at) FROM task_events ${indexedBy(this.db, "task_events_start_go")}
+          WHERE task_id = asked.value AND ${START_GO_LINE}) AS at
        FROM json_each(?) AS asked`,
-    ).all(ref, JSON.stringify(taskIds)) as { task_id: string; at: number | null }[];
+    ).all(JSON.stringify(taskIds)) as { task_id: string; at: number | null }[];
     return new Map(rows.flatMap((row) => (row.at == null ? [] : [[row.task_id, row.at] as const])));
   }
 
