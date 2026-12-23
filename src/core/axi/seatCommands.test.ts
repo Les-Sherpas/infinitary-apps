@@ -12,6 +12,7 @@ import {
 } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createProjectReadTools } from "../pi/projectReadTools";
+import { CARD_PARAMS } from "../prompts/cardContract";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import { fieldToFlag, fieldToKebab, type JsonSchema } from "./appToolCommands";
@@ -124,6 +125,18 @@ describe("the first mate's commands", () => {
     expect(line?.slice(0, line.indexOf("` - ") + 1)).toBe(
       '- use_integration: `infinitary-app-axi use-integration --name "<name>" --action "<action>"`',
     );
+  });
+
+  // Intent: a first mate on commands reads the reply alone's rules on body and title, which its
+  // prompt gives only as emit's placeholders, since it carries no field descriptions. Worded past a
+  // placeholder's limit, body's rule showed as `--body "<body>"`, and a Claude first mate on
+  // commands sent the card's body with every sign-off and settle reply (INF-16635).
+  it("show emit's body and title rules as their placeholders in its template", async () => {
+    const note = seatCommandsNote(await firstmateTools());
+    const line = note.split("\n").find((candidate) => candidate.startsWith("- emit_card: `")) ?? "";
+    const template = line.slice(0, line.indexOf("` - "));
+    expect(template).toContain(`--title "<${CARD_PARAMS.firstmateTitle}>"`);
+    expect(template).toContain(`--body "<${CARD_PARAMS.firstmateBody}>"`);
   });
 
   // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call

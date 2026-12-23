@@ -730,9 +730,7 @@ const firstmateCardParams = {
   // (`FIRSTMATE_CARD_ADDENDUM`), so id and task_id are served bare to it, and
   // body says only what leaving it out does: a reply alone (INF-6128).
   body: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateBody })),
-  // A reply alone writes a line under a card the host already titled, so it needs none; the host
-  // refuses a body without one (`FIRSTMATE_TITLE_REFUSAL`).
-  title: Type.Optional(Type.String({ description: CARD_PARAMS.title })),
+  title: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateTitle })),
   // Top-level, so a Claude first mate reads it whole (INF-6317 part 1).
   signs_off: Type.Optional(Type.Boolean({ description: CARD_PARAMS.firstmateSignsOff })),
   settles: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateSettles })),
