@@ -1,5 +1,4 @@
 import { foldForSearch } from "@shared/searchText";
-import Database from "better-sqlite3";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import {
@@ -164,12 +163,15 @@ let snippetDb: AppDatabase | undefined;
  * copy of the words, so its own `snippet()` has none to cut from. The record
  * process opens the record with `query_only`, which refuses even writes to
  * its temporary schema, so the table cannot live on the record's connection.
+ * The private database comes from the record connection's own constructor, so
+ * this module loads no native binding: helper bundles that reach it through
+ * `taskSelection` load none either.
  */
-function firstMatch(words: string, typed: string): number {
+function firstMatch(record: AppDatabase, words: string, typed: string): number {
   const phrases = searchPhrases(typed);
   if (phrases.length === 0) return 0;
   if (!snippetDb) {
-    snippetDb = new Database(":memory:");
+    snippetDb = new (record.constructor as new (path: string) => AppDatabase)(":memory:");
     snippetDb.exec(
       // i18n-exempt: SQL, never shown to a person
       `CREATE VIRTUAL TABLE task_search_snippet USING fts5 (words, tokenize = "${TASK_SEARCH_TOKENIZER}")`,
@@ -214,7 +216,7 @@ export function wordMatch(
     ...(ref ? { ref } : {}),
     ...(ranked.source === "title"
       ? {}
-      : { snippet: snippetAround(part.words, firstMatch(part.words, typed)) }),
+      : { snippet: snippetAround(part.words, firstMatch(db, part.words, typed)) }),
     ...(part.marked ? { marked: true as const } : {}),
   };
 }
