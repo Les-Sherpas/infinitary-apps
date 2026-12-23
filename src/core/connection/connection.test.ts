@@ -1116,7 +1116,9 @@ describe("the home's connection", () => {
   // The careful review of the browser door: a browser's Leave takes it off the browsers list,
   // so the home no longer admits its key, as Leave does for a computer.
   it("takes a browser that leaves off the browsers list, and cuts it as unpaired", async () => {
-    const browsers = new BrowserPairing({ dir: join(scratchDir("infinitary-browsers-"), "browsers") });
+    const browsers = new BrowserPairing({
+      dir: join(scratchDir("infinitary-browsers-"), "browsers"),
+    });
     onTestFinished(() => browsers.close());
     const { code } = browsers.invite();
     const claimed = browsers.claim({

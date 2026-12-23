@@ -1385,6 +1385,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         socket.on("error", () => {});
         // The browser door checked its Origin, Host and key; this checks it is still held.
         if (closed || remoteOff() || !browsers?.holds(id))
+          // i18n-exempt: an HTTP status line, which no person reads
           return refuse(socket, "401 Unauthorized");
         sockets.handleUpgrade(request, socket, head, (ws) =>
           attach(

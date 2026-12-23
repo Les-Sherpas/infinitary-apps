@@ -181,6 +181,7 @@ export class HomeBrowserDoor {
       this.certificate = await fetchCertificate(command, reading.name, this.options.dir);
     } catch (error) {
       this.failed = true;
+      // i18n-exempt: the home's log line, which only a developer reads
       this.options.onProblem?.(`Tailscale gave no certificate: ${(error as Error).message}`);
     } finally {
       this.fetching = false;
@@ -232,6 +233,7 @@ export class HomeBrowserDoor {
       try {
         listener();
       } catch (error) {
+        // i18n-exempt: the home's log line, which only a developer reads
         this.options.onProblem?.(`a listener failed: ${(error as Error).message}`);
       }
     }

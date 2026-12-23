@@ -84,10 +84,12 @@ export class BrowserPairing {
         // An unreadable list pairs nothing: every browser pairs again, and none
         // is let in on a guess. A copy stays beside it for a person to look at,
         // since the next pairing or removal saves over the list itself.
+        // i18n-exempt: the home's log line, which only a developer reads
         options.onProblem?.(`the browsers list could not be read: ${(error as Error).message}`);
         try {
           copyFileSync(path, `${path}.unreadable`);
         } catch (copying) {
+          // i18n-exempt: the home's log line, which only a developer reads
           options.onProblem?.(`its copy could not be kept: ${(copying as Error).message}`);
         }
       }

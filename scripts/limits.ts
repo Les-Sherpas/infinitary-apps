@@ -506,6 +506,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/connection/journal.ts": {
     DEFAULT_JOURNAL_LIMITS: physical("the oldest pushes drop; a device behind them is told to reload"),
   },
+  // The browser door keeps its open sign-in challenges in memory; a flood of
+  // asks cannot grow them past this.
+  "src/core/connection/browserAdmission.ts": {
+    CHALLENGES_MAX: physical(
+      "the oldest open challenge drops; a browser that asked it asks again, which its page does on its next connect",
+    ),
+  },
+  // Every paired browser's key is read on each connect and kept in one file.
+  "src/core/browsers/browserPairing.ts": {
+    BROWSERS_MAX: physical(
+      "+ A browser makes no link and says to remove a browser first; the person removes one they no longer use in Settings, Devices",
+    ),
+  },
   "src/core/connection/outbox.ts": {
     // Holds the longest order PACKAGE_ORDER_PASSWORD_MAX allows, each character written as six bytes.
     SECRET_ORDER_MAX_BYTES: physical(

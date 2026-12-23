@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Browser, chromium, expect, test } from "@playwright/test";
 import { BROWSER_CHALLENGE_PATH, BROWSER_UPGRADE_QUERY, browserProofText } from "@shared/browsers";
@@ -10,6 +10,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedCardMediaDirectory } from "./cardFixtures";
 import { openDevices } from "./deviceFixtures";
 import { dictationCap } from "./dictation";
 import { cardBody, cardBodyElement } from "./frames";
@@ -98,10 +99,8 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
   });
   db.close();
   // The home's own copy of the card's picture, where the card picture host keeps it.
-  const pictures = join(userDataDir, "crewmates", PICTURE_TASK, "cards");
-  mkdirSync(pictures, { recursive: true });
   writeFileSync(
-    join(pictures, PICTURE),
+    join(seedCardMediaDirectory(userDataDir, PICTURE_TASK), PICTURE),
     encodePng(48, 24, (x) => (x < 24 ? [40, 120, 200] : [230, 200, 60])),
   );
   const port = await claimedPort();

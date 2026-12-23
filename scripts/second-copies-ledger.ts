@@ -353,6 +353,7 @@ export const LEDGER: Ledger = {
       "a standby taking over the home on this computer; folderMove's TakeOver moves the data folder",
     "src/core/tasks/leftBehind.ts LeftBehindHere": "this computer's record of what finished tasks left; LeftBehind is the shape it holds",
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
+    "src/web/standIns.ts answerHere": "a request's answer in the browser page itself, not on a computer; answer is a card's or a document's answer",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",
     "src/renderer/src/settings/DeviceRow.tsx DeviceRow": "a computer's row in Settings, Devices; Row is a generic list row",
     "src/renderer/src/settings/devicesWords.ts deviceStatus": "words for a computer's state; knowledge's status reads an entry's",
@@ -558,6 +559,7 @@ export const LEDGER: Ledger = {
         "src/core/runbooks/homeRunbooks.ts": [stands("owns", OWN_POLICY, 4)],
         "src/core/services.ts": [
           stands("owns", OWN_POLICY, 1),
+          stands("owns", "the browser door listens only on the home, so the home's own policy says whether a computer window may open through it", 1),
           stands("owns", "the home's Secrets decide every crew use of a kept secret on any computer, so the home's own policy says whether a key may be used without asking", 1),
         ],
         "src/core/settingsChannels.ts": [merges("policy-shape", 2)],

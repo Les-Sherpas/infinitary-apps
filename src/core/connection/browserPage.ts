@@ -35,6 +35,7 @@ export function browserPageCsp(origin: string): string {
   const socket = origin.replace(/^http/, "ws");
   // The desktop's frame scheme is the door's frame paths here, which answer a paired browser's key alone.
   const frames = `${origin}${BROWSER_FRAME_PATH}`;
+  // i18n-exempt: the page's Content-Security-Policy, which no person reads
   return `${PRODUCTION_CSP.replace(
     `connect-src 'self' ${APP_MODEL_SCHEME}:`,
     `connect-src 'self' ${socket}`,

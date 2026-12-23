@@ -28,6 +28,7 @@ const COMMAND_PLACES: Record<string, readonly string[]> = {
     "/opt/homebrew/bin/tailscale",
   ],
   linux: ["/usr/bin/tailscale", "/usr/sbin/tailscale", "/usr/local/bin/tailscale"],
+  // i18n-exempt: the Tailscale program's install path on Windows
   win32: ["C:\\Program Files\\Tailscale\\tailscale.exe"],
 };
 

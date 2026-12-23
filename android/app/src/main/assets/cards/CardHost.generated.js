@@ -69323,6 +69323,1202 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `updating`;
   }
+  function devicesBrowserAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصفح`;
+      case "de":
+        return `Einen Browser`;
+      case "es":
+        return `Un navegador`;
+      case "fr":
+        return `Un navigateur`;
+      case "ja":
+        return `ブラウザ`;
+      case "ko":
+        return `브라우저`;
+      case "pl":
+        return `Przeglądarka`;
+      case "pt-BR":
+        return `Um navegador`;
+      case "ru":
+        return `Браузер`;
+      case "vi":
+        return `Một trình duyệt`;
+      case "zh-Hans":
+        return `一个浏览器`;
+      case "zh-Hant":
+        return `瀏覽器`;
+      case "en-XA":
+        return `[Å ƀŕöŵšéŕ ~~~]`;
+      case "ar-XB":
+        return `‮A browser‬`;
+    }
+    return `A browser`;
+  }
+  function devicesBrowserCodeLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز رابط المتصفح على اسم هذا الحاسوب في Tailscale`;
+      case "de":
+        return `Code für den Browser-Link unter dem Tailscale-Namen dieses Computers`;
+      case "es":
+        return `Código del enlace para navegador con el nombre de Tailscale de esta computadora`;
+      case "fr":
+        return `Code du lien pour navigateur au nom Tailscale de cet ordinateur`;
+      case "ja":
+        return `このコンピューターの Tailscale 名で開くブラウザ用リンクのコード`;
+      case "ko":
+        return `이 컴퓨터의 Tailscale 이름으로 여는 브라우저 링크 코드`;
+      case "pl":
+        return `Kod linku dla przeglądarki pod nazwą Tailscale tego komputera`;
+      case "pt-BR":
+        return `Código do link para navegador no nome Tailscale deste computador`;
+      case "ru":
+        return `Код ссылки для браузера по имени этого компьютера в Tailscale`;
+      case "vi":
+        return `Mã cho liên kết trình duyệt tại tên Tailscale của máy tính này`;
+      case "zh-Hans":
+        return `这台电脑 Tailscale 名称下的浏览器链接二维码`;
+      case "zh-Hant":
+        return `這台電腦 Tailscale 名稱下的瀏覽器連結條碼`;
+      case "en-XA":
+        return `[Çöðé ƒöŕ ţĥé ƀŕöŵšéŕ ļîñķ áţ ţĥîš çöɱþûţéŕ'š Ţáîļšçáļé ñáɱé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Code for the browser link at this computer's Tailscale name‬`;
+    }
+    return `Code for the browser link at this computer's Tailscale name`;
+  }
+  function devicesBrowserConnected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتوح الآن`;
+      case "de":
+        return `Gerade geöffnet`;
+      case "es":
+        return `Abierto ahora`;
+      case "fr":
+        return `Ouvert en ce moment`;
+      case "ja":
+        return `現在開いています`;
+      case "ko":
+        return `지금 열려 있음`;
+      case "pl":
+        return `Otwarta teraz`;
+      case "pt-BR":
+        return `Aberto agora`;
+      case "ru":
+        return `Открыт сейчас`;
+      case "vi":
+        return `Đang mở`;
+      case "zh-Hans":
+        return `当前已打开`;
+      case "zh-Hant":
+        return `目前已開啟`;
+      case "en-XA":
+        return `[Öþéñ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Open now‬`;
+    }
+    return `Open now`;
+  }
+  function devicesBrowserCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ الرابط`;
+      case "de":
+        return `Link kopieren`;
+      case "es":
+        return `Copiar enlace`;
+      case "fr":
+        return `Copier le lien`;
+      case "ja":
+        return `リンクをコピー`;
+      case "ko":
+        return `링크 복사`;
+      case "pl":
+        return `Skopiuj link`;
+      case "pt-BR":
+        return `Copiar link`;
+      case "ru":
+        return `Скопировать ссылку`;
+      case "vi":
+        return `Sao chép liên kết`;
+      case "zh-Hans":
+        return `复制链接`;
+      case "zh-Hant":
+        return `複製連結`;
+      case "en-XA":
+        return `[Çöþý ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Copy link‬`;
+    }
+    return `Copy link`;
+  }
+  function devicesBrowserExpired() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت صلاحية رابط المتصفح قبل أن يستخدمه أي متصفح.`;
+      case "de":
+        return `Der Browser-Link ist abgelaufen, bevor ein Browser ihn genutzt hat.`;
+      case "es":
+        return `El enlace para navegador caducó antes de que algún navegador lo usara.`;
+      case "fr":
+        return `Le lien pour navigateur a expiré avant qu’un navigateur l’utilise.`;
+      case "ja":
+        return `どのブラウザにも使われないまま、ブラウザ用リンクの期限が切れました。`;
+      case "ko":
+        return `어떤 브라우저도 사용하기 전에 브라우저 링크가 만료됐어요.`;
+      case "pl":
+        return `Link dla przeglądarki wygasł, zanim użyła go jakakolwiek przeglądarka.`;
+      case "pt-BR":
+        return `O link para navegador expirou antes de algum navegador usá-lo.`;
+      case "ru":
+        return `Срок ссылки для браузера истёк раньше, чем ею воспользовался какой-либо браузер.`;
+      case "vi":
+        return `Liên kết trình duyệt đã hết hạn trước khi trình duyệt nào kịp dùng.`;
+      case "zh-Hans":
+        return `浏览器链接在任何浏览器使用前就已过期。`;
+      case "zh-Hant":
+        return `瀏覽器連結在任何瀏覽器使用前就過期了。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕöŵšéŕ ļîñķ éẋþîŕéð ƀéƒöŕé áñý ƀŕöŵšéŕ ûšéð îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The browser link expired before any browser used it.‬`;
+    }
+    return `The browser link expired before any browser used it.`;
+  }
+  function devicesBrowserMakeFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary إنشاء رابط للمتصفح. حاول مرة أخرى.`;
+      case "de":
+        return `Infinitary konnte keinen Browser-Link erstellen. Versuch es noch einmal.`;
+      case "es":
+        return `Infinitary no pudo crear un enlace para navegador. Vuelve a intentarlo.`;
+      case "fr":
+        return `Infinitary n’a pas pu créer de lien pour navigateur. Réessayez.`;
+      case "ja":
+        return `Infinitary はブラウザ用リンクを作成できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 브라우저 링크를 만들지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Aplikacji Infinitary nie udało się utworzyć linku dla przeglądarki. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu criar um link para navegador. Tente de novo.`;
+      case "ru":
+        return `Приложению Infinitary не удалось создать ссылку для браузера. Попробуйте снова.`;
+      case "vi":
+        return `Infinitary không thể tạo liên kết trình duyệt. Hãy thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法生成浏览器链接。请重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法產生瀏覽器連結。請再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ɱáķé á ƀŕöŵšéŕ ļîñķ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not make a browser link. Try again.‬`;
+    }
+    return `Infinitary could not make a browser link. Try again.`;
+  }
+  function devicesBrowserNameOn(input2) {
+    const browser = input2.browser;
+    const system = input2.system;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${browser} على ${system}`;
+      case "de":
+        return `${browser} auf ${system}`;
+      case "es":
+        return `${browser} en ${system}`;
+      case "fr":
+        return `${browser} sur ${system}`;
+      case "ja":
+        return `${system} の ${browser}`;
+      case "ko":
+        return `${system}의 ${browser}`;
+      case "pl":
+        return `${browser} w systemie ${system}`;
+      case "pt-BR":
+        return `${browser} em ${system}`;
+      case "ru":
+        return `${browser} в системе ${system}`;
+      case "vi":
+        return `${browser} trên ${system}`;
+      case "zh-Hans":
+        return `${system} 上的 ${browser}`;
+      case "zh-Hant":
+        return `${system} 上的 ${browser}`;
+      case "en-XA":
+        return `[${browser} öñ ${system} ~~]`;
+      case "ar-XB":
+        return `${browser}‮ on ‬${system}`;
+    }
+    return `${browser} on ${system}`;
+  }
+  function devicesBrowserNotAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك لأي متصفح بفتح نائب القبطان.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt keinem Browser, deinen ersten Offizier zu öffnen.`;
+      case "es":
+        return `La directiva de tu organización no permite que ningún navegador abra a tu primer oficial.`;
+      case "fr":
+        return `La stratégie de votre organisation n’autorise aucun navigateur à ouvrir votre second.`;
+      case "ja":
+        return `組織のポリシーにより、一等航海士を開けるブラウザはありません。`;
+      case "ko":
+        return `조직 정책에 따라 어떤 브라우저도 일등항해사를 열 수 없어요.`;
+      case "pl":
+        return `Zasady twojej organizacji nie pozwalają żadnej przeglądarce otwierać twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `A política da sua organização não permite que nenhum navegador abra seu imediato.`;
+      case "ru":
+        return `Политика вашей организации не разрешает ни одному браузеру открывать вашего старпома.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn không cho trình duyệt nào mở thuyền phó của bạn.`;
+      case "zh-Hans":
+        return `你的组织的策略不允许任何浏览器打开你的大副。`;
+      case "zh-Hant":
+        return `你的組織原則不允許任何瀏覽器開啟你的大副。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñö ƀŕöŵšéŕ ţö öþéñ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows no browser to open your first mate.‬`;
+    }
+    return `Your organization's policy allows no browser to open your first mate.`;
+  }
+  function devicesBrowserOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function devicesBrowserPageExpired() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت صلاحية هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "de":
+        return `Dieser Link ist abgelaufen. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
+      case "es":
+        return `Este enlace caducó. Crea uno nuevo con + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+      case "fr":
+        return `Ce lien a expiré. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+      case "ja":
+        return `このリンクは期限切れです。一等航海士のコンピューターの「設定 → デバイス」で「+ ブラウザ」から新しく作成してください。`;
+      case "ko":
+        return `이 링크는 만료됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+      case "pl":
+        return `Ten link wygasł. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `Este link expirou. Crie um novo com + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+      case "ru":
+        return `Срок этой ссылки истёк. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+      case "vi":
+        return `Liên kết này đã hết hạn. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+      case "zh-Hans":
+        return `此链接已过期。请在你的大副所在电脑的“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+      case "zh-Hant":
+        return `這個連結已過期。請在你的大副所在電腦的「設定 → 裝置」中，用「+ 瀏覽器」產生新的連結。`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ éẋþîŕéð. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link expired. Make a new one with + A browser in Settings → Devices on your first mate's computer.‬`;
+    }
+    return `This link expired. Make a new one with + A browser in Settings → Devices on your first mate's computer.`;
+  }
+  function devicesBrowserPageNoKeys() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع هذا المتصفح الاحتفاظ بمفتاح، لذا لا يمكن إقرانه. افتح الرابط في إصدار حديث من Chrome أو Edge أو Firefox أو Safari، خارج النافذة الخاصة.`;
+      case "de":
+        return `Dieser Browser kann keinen Schlüssel aufbewahren und sich deshalb nicht koppeln. Öffne den Link in einem aktuellen Chrome, Edge, Firefox oder Safari, außerhalb eines privaten Fensters.`;
+      case "es":
+        return `Este navegador no puede guardar una clave, así que no puede vincularse. Abre el enlace en una versión actual de Chrome, Edge, Firefox o Safari, fuera de una ventana privada.`;
+      case "fr":
+        return `Ce navigateur ne peut pas conserver de clé, il ne peut donc pas être associé. Ouvrez le lien dans une version récente de Chrome, Edge, Firefox ou Safari, hors d’une fenêtre de navigation privée.`;
+      case "ja":
+        return `このブラウザはキーを保存できないため、ペアリングできません。プライベートウインドウ以外で、最新の Chrome、Edge、Firefox、Safari のいずれかでリンクを開いてください。`;
+      case "ko":
+        return `이 브라우저는 키를 보관할 수 없어서 페어링할 수 없어요. 비공개 창이 아닌 최신 Chrome, Edge, Firefox 또는 Safari에서 링크를 여세요.`;
+      case "pl":
+        return `Ta przeglądarka nie może przechować klucza, więc nie da się jej sparować. Otwórz link w aktualnej wersji Chrome, Edge, Firefox lub Safari, poza oknem prywatnym.`;
+      case "pt-BR":
+        return `Este navegador não consegue guardar uma chave, então não pode ser pareado. Abra o link em uma versão atual do Chrome, Edge, Firefox ou Safari, fora de uma janela privada.`;
+      case "ru":
+        return `Этот браузер не может хранить ключ, поэтому сопряжение невозможно. Откройте ссылку в актуальной версии Chrome, Edge, Firefox или Safari, не в приватном окне.`;
+      case "vi":
+        return `Trình duyệt này không thể giữ khóa nên không thể ghép nối. Hãy mở liên kết trong phiên bản mới của Chrome, Edge, Firefox hoặc Safari, ngoài cửa sổ riêng tư.`;
+      case "zh-Hans":
+        return `此浏览器无法保存密钥，因此无法配对。请在隐私窗口之外，用最新版的 Chrome、Edge、Firefox 或 Safari 打开此链接。`;
+      case "zh-Hant":
+        return `這個瀏覽器無法保存金鑰，所以無法配對。請在私密視窗以外，用最新版的 Chrome、Edge、Firefox 或 Safari 開啟這個連結。`;
+      case "en-XA":
+        return `[Ţĥîš ƀŕöŵšéŕ çáññöţ ķééþ á ķéý, šö îţ çáññöţ þáîŕ. Öþéñ ţĥé ļîñķ îñ á çûŕŕéñţ Çĥŕöɱé, Éðĝé, Ƒîŕéƒöẋ öŕ Šáƒáŕî, öûţšîðé á þŕîṽáţé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This browser cannot keep a key, so it cannot pair. Open the link in a current Chrome, Edge, Firefox or Safari, outside a private window.‬`;
+    }
+    return `This browser cannot keep a key, so it cannot pair. Open the link in a current Chrome, Edge, Firefox or Safari, outside a private window.`;
+  }
+  function devicesBrowserPageNotPaired() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا المتصفح غير مقترن بنائب القبطان. افتح رابطًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "de":
+        return `Dieser Browser ist nicht mit deinem ersten Offizier gekoppelt. Öffne auf dem Computer deines ersten Offiziers einen Link aus + Einen Browser in Einstellungen → Geräte.`;
+      case "es":
+        return `Este navegador no está vinculado con tu primer oficial. Abre un enlace de + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+      case "fr":
+        return `Ce navigateur n’est pas associé à votre second. Ouvrez un lien de + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+      case "ja":
+        return `このブラウザは一等航海士とペアリングされていません。一等航海士のコンピューターの「設定 → デバイス」にある「+ ブラウザ」のリンクを開いてください。`;
+      case "ko":
+        return `이 브라우저는 일등항해사와 페어링되지 않았어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 만든 링크를 여세요.`;
+      case "pl":
+        return `Ta przeglądarka nie jest sparowana z twoim pierwszym oficerem. Otwórz link z „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `Este navegador não está pareado com seu imediato. Abra um link de + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+      case "ru":
+        return `Этот браузер не сопряжён с вашим старпомом. Откройте ссылку из «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+      case "vi":
+        return `Trình duyệt này chưa được ghép nối với thuyền phó của bạn. Hãy mở một liên kết từ + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+      case "zh-Hans":
+        return `此浏览器尚未与你的大副配对。请打开你的大副所在电脑上“设置 → 设备”中“+ 一个浏览器”给出的链接。`;
+      case "zh-Hant":
+        return `這個瀏覽器尚未與你的大副配對。請開啟你的大副所在電腦上「設定 → 裝置」中「+ 瀏覽器」提供的連結。`;
+      case "en-XA":
+        return `[Ţĥîš ƀŕöŵšéŕ îš ñöţ þáîŕéð ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé. Öþéñ á ļîñķ ƒŕöɱ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This browser is not paired with your first mate. Open a link from + A browser in Settings → Devices on your first mate's computer.‬`;
+    }
+    return `This browser is not paired with your first mate. Open a link from + A browser in Settings → Devices on your first mate's computer.`;
+  }
+  function devicesBrowserPagePairing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ إقران هذا المتصفح…`;
+      case "de":
+        return `Dieser Browser wird gekoppelt…`;
+      case "es":
+        return `Vinculando este navegador…`;
+      case "fr":
+        return `Association de ce navigateur…`;
+      case "ja":
+        return `このブラウザをペアリングしています…`;
+      case "ko":
+        return `이 브라우저를 페어링하는 중…`;
+      case "pl":
+        return `Parowanie tej przeglądarki…`;
+      case "pt-BR":
+        return `Pareando este navegador…`;
+      case "ru":
+        return `Сопряжение этого браузера…`;
+      case "vi":
+        return `Đang ghép nối trình duyệt này…`;
+      case "zh-Hans":
+        return `正在配对此浏览器…`;
+      case "zh-Hant":
+        return `正在配對這個瀏覽器…`;
+      case "en-XA":
+        return `[Þáîŕîñĝ ţĥîš ƀŕöŵšéŕ… ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pairing this browser…‬`;
+    }
+    return `Pairing this browser…`;
+  }
+  function devicesBrowserPageRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيل هذا المتصفح من نائب القبطان. أقرنه مجددًا من + متصفح في الإعدادات ← الأجهزة.`;
+      case "de":
+        return `Dieser Browser wurde von deinem ersten Offizier entfernt. Kopple ihn erneut mit + Einen Browser in Einstellungen → Geräte.`;
+      case "es":
+        return `Este navegador se quitó de tu primer oficial. Vuelve a vincularlo con + Un navegador en Configuración → Dispositivos.`;
+      case "fr":
+        return `Ce navigateur a été retiré de votre second. Associez-le de nouveau avec + Un navigateur dans Réglages → Appareils.`;
+      case "ja":
+        return `このブラウザは一等航海士から削除されました。「設定 → デバイス」の「+ ブラウザ」でもう一度ペアリングしてください。`;
+      case "ko":
+        return `이 브라우저는 일등항해사에서 제거됐어요. 설정 → 기기에서 + 브라우저로 다시 페어링하세요.`;
+      case "pl":
+        return `Tę przeglądarkę usunięto z urządzeń twojego pierwszego oficera. Sparuj ją ponownie za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia.`;
+      case "pt-BR":
+        return `Este navegador foi removido do seu imediato. Pareie-o de novo com + Um navegador em Ajustes → Dispositivos.`;
+      case "ru":
+        return `Этот браузер удалён из сопряжённых с вашим старпомом. Выполните сопряжение снова с помощью «+ Браузер» в разделе Настройки → Устройства.`;
+      case "vi":
+        return `Trình duyệt này đã bị gỡ khỏi thuyền phó của bạn. Hãy ghép nối lại bằng + Một trình duyệt trong Cài đặt → Thiết bị.`;
+      case "zh-Hans":
+        return `此浏览器已从你的大副中移除。请在“设置 → 设备”中用“+ 一个浏览器”重新配对。`;
+      case "zh-Hant":
+        return `這個瀏覽器已從你的大副移除。請在「設定 → 裝置」中用「+ 瀏覽器」重新配對。`;
+      case "en-XA":
+        return `[Ţĥîš ƀŕöŵšéŕ ŵáš ŕéɱöṽéð ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé. Þáîŕ îţ áĝáîñ ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This browser was removed from your first mate. Pair it again with + A browser in Settings → Devices.‬`;
+    }
+    return `This browser was removed from your first mate. Pair it again with + A browser in Settings → Devices.`;
+  }
+  function devicesBrowserPageUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُنشئ نائب القبطان هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة.`;
+      case "de":
+        return `Dieser Link stammt nicht von deinem ersten Offizier. Erstelle einen neuen mit + Einen Browser in Einstellungen → Geräte.`;
+      case "es":
+        return `Tu primer oficial no creó este enlace. Crea uno nuevo con + Un navegador en Configuración → Dispositivos.`;
+      case "fr":
+        return `Ce lien n’a pas été créé par votre second. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils.`;
+      case "ja":
+        return `このリンクは一等航海士が作成したものではありません。「設定 → デバイス」の「+ ブラウザ」から新しく作成してください。`;
+      case "ko":
+        return `일등항해사가 만든 링크가 아니에요. 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+      case "pl":
+        return `Ten link nie pochodzi od twojego pierwszego oficera. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia.`;
+      case "pt-BR":
+        return `Seu imediato não criou este link. Crie um novo com + Um navegador em Ajustes → Dispositivos.`;
+      case "ru":
+        return `Эту ссылку создал не ваш старпом. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства.`;
+      case "vi":
+        return `Liên kết này không do thuyền phó của bạn tạo. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị.`;
+      case "zh-Hans":
+        return `此链接不是你的大副生成的。请在“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+      case "zh-Hant":
+        return `這個連結不是你的大副產生的。請在「設定 → 裝置」中用「+ 瀏覽器」產生新的連結。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ðîð ñöţ ɱáķé ţĥîš ļîñķ. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate did not make this link. Make a new one with + A browser in Settings → Devices.‬`;
+    }
+    return `Your first mate did not make this link. Make a new one with + A browser in Settings → Devices.`;
+  }
+  function devicesBrowserPageUsed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُخدم هذا الرابط من قبل. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "de":
+        return `Dieser Link wurde schon verwendet. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
+      case "es":
+        return `Este enlace ya se usó. Crea uno nuevo con + Un navegador en Configuración → Dispositivos, en la computadora de tu primer oficial.`;
+      case "fr":
+        return `Ce lien a déjà été utilisé. Créez-en un nouveau avec + Un navigateur dans Réglages → Appareils sur l’ordinateur de votre second.`;
+      case "ja":
+        return `このリンクはすでに使われています。一等航海士のコンピューターの「設定 → デバイス」で「+ ブラウザ」から新しく作成してください。`;
+      case "ko":
+        return `이 링크는 이미 사용됐어요. 일등항해사가 있는 컴퓨터의 설정 → 기기에서 + 브라우저로 새 링크를 만드세요.`;
+      case "pl":
+        return `Ten link został już użyty. Utwórz nowy za pomocą „+ Przeglądarka” w sekcji Ustawienia → Urządzenia na komputerze twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `Este link já foi usado. Crie um novo com + Um navegador em Ajustes → Dispositivos, no computador do seu imediato.`;
+      case "ru":
+        return `Эта ссылка уже использована. Создайте новую с помощью «+ Браузер» в разделе Настройки → Устройства на компьютере вашего старпома.`;
+      case "vi":
+        return `Liên kết này đã được dùng. Hãy tạo liên kết mới bằng + Một trình duyệt trong Cài đặt → Thiết bị trên máy tính của thuyền phó.`;
+      case "zh-Hans":
+        return `此链接已被使用过。请在你的大副所在电脑的“设置 → 设备”中用“+ 一个浏览器”生成新的链接。`;
+      case "zh-Hant":
+        return `這個連結已經用過了。請在你的大副所在電腦的「設定 → 裝置」中，用「+ 瀏覽器」產生新的連結。`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ ŵáš áļŕéáðý ûšéð. Ṁáķé á ñéŵ öñé ŵîţĥ + Å ƀŕöŵšéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link was already used. Make a new one with + A browser in Settings → Devices on your first mate's computer.‬`;
+    }
+    return `This link was already used. Make a new one with + A browser in Settings → Devices on your first mate's computer.`;
+  }
+  function devicesBrowserPaired(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقترن منذ ${date2}`;
+      case "de":
+        return `Gekoppelt am ${date2}`;
+      case "es":
+        return `Vinculado el ${date2}`;
+      case "fr":
+        return `Associé le ${date2}`;
+      case "ja":
+        return `${date2} にペアリング`;
+      case "ko":
+        return `${date2}에 페어링됨`;
+      case "pl":
+        return `Sparowano ${date2}`;
+      case "pt-BR":
+        return `Pareado em ${date2}`;
+      case "ru":
+        return `Сопряжён ${date2}`;
+      case "vi":
+        return `Đã ghép nối ${date2}`;
+      case "zh-Hans":
+        return `配对于 ${date2}`;
+      case "zh-Hant":
+        return `配對於 ${date2}`;
+      case "en-XA":
+        return `[Þáîŕéð ${date2} ~~~]`;
+      case "ar-XB":
+        return `‮Paired ‬${date2}`;
+    }
+    return `Paired ${date2}`;
+  }
+  function devicesBrowserPanelHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على هذا الحاسوب، افتح هذا الرابط في متصفح. يعمل مرة واحدة.`;
+      case "de":
+        return `Öffne diesen Link auf diesem Computer in einem Browser. Er funktioniert einmal.`;
+      case "es":
+        return `En esta computadora, abre este enlace en un navegador. Funciona una vez.`;
+      case "fr":
+        return `Sur cet ordinateur, ouvrez ce lien dans un navigateur. Il fonctionne une fois.`;
+      case "ja":
+        return `このコンピューターで、このリンクをブラウザで開いてください。1回だけ有効です。`;
+      case "ko":
+        return `이 컴퓨터에서 브라우저로 이 링크를 여세요. 한 번만 사용할 수 있어요.`;
+      case "pl":
+        return `Na tym komputerze otwórz ten link w przeglądarce. Działa raz.`;
+      case "pt-BR":
+        return `Neste computador, abra este link em um navegador. Ele funciona uma vez.`;
+      case "ru":
+        return `Откройте эту ссылку в браузере на этом компьютере. Она действует один раз.`;
+      case "vi":
+        return `Trên máy tính này, hãy mở liên kết này trong trình duyệt. Liên kết chỉ dùng được một lần.`;
+      case "zh-Hans":
+        return `在这台电脑上，用浏览器打开此链接。它仅可使用一次。`;
+      case "zh-Hant":
+        return `在這台電腦上，用瀏覽器開啟這個連結。它只能用一次。`;
+      case "en-XA":
+        return `[Öñ ţĥîš çöɱþûţéŕ, öþéñ ţĥîš ļîñķ îñ á ƀŕöŵšéŕ. Îţ ŵöŕķš öñçé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On this computer, open this link in a browser. It works once.‬`;
+    }
+    return `On this computer, open this link in a browser. It works once.`;
+  }
+  function devicesBrowserPanelLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إقران متصفح`;
+      case "de":
+        return `Einen Browser koppeln`;
+      case "es":
+        return `Vincular un navegador`;
+      case "fr":
+        return `Associer un navigateur`;
+      case "ja":
+        return `ブラウザをペアリング`;
+      case "ko":
+        return `브라우저 페어링`;
+      case "pl":
+        return `Sparuj przeglądarkę`;
+      case "pt-BR":
+        return `Parear um navegador`;
+      case "ru":
+        return `Сопряжение браузера`;
+      case "vi":
+        return `Ghép nối trình duyệt`;
+      case "zh-Hans":
+        return `配对浏览器`;
+      case "zh-Hant":
+        return `配對瀏覽器`;
+      case "en-XA":
+        return `[Þáîŕ á ƀŕöŵšéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Pair a browser‬`;
+    }
+    return `Pair a browser`;
+  }
+  function devicesBrowserPanelTailscale() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على جهاز آخر في شبكة Tailscale الخاصة بك، امسح الرمز أو افتح هذا الرابط.`;
+      case "de":
+        return `Scanne auf einem anderen Gerät in deinem Tailscale-Netzwerk den Code oder öffne diesen Link.`;
+      case "es":
+        return `En otro dispositivo de tu red de Tailscale, escanea el código o abre este enlace.`;
+      case "fr":
+        return `Sur un autre appareil de votre réseau Tailscale, scannez le code ou ouvrez ce lien.`;
+      case "ja":
+        return `Tailscale ネットワーク内の別のデバイスで、コードを読み取るか、このリンクを開いてください。`;
+      case "ko":
+        return `Tailscale 네트워크의 다른 기기에서 코드를 스캔하거나 이 링크를 여세요.`;
+      case "pl":
+        return `Na innym urządzeniu w twojej sieci Tailscale zeskanuj kod lub otwórz ten link.`;
+      case "pt-BR":
+        return `Em outro dispositivo da sua rede Tailscale, escaneie o código ou abra este link.`;
+      case "ru":
+        return `На другом устройстве в вашей сети Tailscale отсканируйте код или откройте эту ссылку.`;
+      case "vi":
+        return `Trên một thiết bị khác trong mạng Tailscale của bạn, hãy quét mã hoặc mở liên kết này.`;
+      case "zh-Hans":
+        return `在你的 Tailscale 网络中的另一台设备上，扫描二维码或打开此链接。`;
+      case "zh-Hant":
+        return `在你 Tailscale 網路中的另一台裝置上，掃描條碼或開啟這個連結。`;
+      case "en-XA":
+        return `[Öñ áñöţĥéŕ ðéṽîçé îñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ, šçáñ ţĥé çöðé öŕ öþéñ ţĥîš ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On another device in your Tailscale network, scan the code or open this link.‬`;
+    }
+    return `On another device in your Tailscale network, scan the code or open this link.`;
+  }
+  function devicesBrowserPortHeld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغل برنامج آخر على هذا الحاسوب المنفذ الذي يفتح عنده المتصفح نائب القبطان، لذا لا يوجد رابط لهذا الحاسوب. أغلق ذلك البرنامج، ثم أنشئ رابطًا جديدًا.`;
+      case "de":
+        return `Ein anderes Programm auf diesem Computer belegt den Port, über den ein Browser deinen ersten Offizier öffnet, deshalb gibt es keinen Link für diesen Computer. Beende das Programm und erstelle dann einen neuen Link.`;
+      case "es":
+        return `Otro programa de esta computadora ocupa el puerto en el que un navegador abre a tu primer oficial, así que esta computadora no tiene enlace. Cierra ese programa y crea un enlace nuevo.`;
+      case "fr":
+        return `Un autre programme de cet ordinateur occupe le port où un navigateur ouvre votre second, donc cet ordinateur n’a pas de lien. Quittez ce programme, puis créez un nouveau lien.`;
+      case "ja":
+        return `このコンピューターの別のプログラムが、ブラウザで一等航海士を開くポートを使っているため、このコンピューター用のリンクはありません。そのプログラムを終了してから、新しいリンクを作成してください。`;
+      case "ko":
+        return `이 컴퓨터의 다른 프로그램이 브라우저로 일등항해사를 여는 포트를 쓰고 있어서 이 컴퓨터용 링크가 없어요. 그 프로그램을 종료한 다음 새 링크를 만드세요.`;
+      case "pl":
+        return `Inny program na tym komputerze zajmuje port, przez który przeglądarka otwiera twojego pierwszego oficera, więc ten komputer nie ma linku. Zamknij ten program, a potem utwórz nowy link.`;
+      case "pt-BR":
+        return `Outro programa neste computador ocupa a porta em que um navegador abre seu imediato, então este computador não tem link. Feche esse programa e crie um novo link.`;
+      case "ru":
+        return `Другая программа на этом компьютере занимает порт, по которому браузер открывает вашего старпома, поэтому для этого компьютера ссылки нет. Закройте эту программу и создайте новую ссылку.`;
+      case "vi":
+        return `Một chương trình khác trên máy tính này đang giữ cổng mà trình duyệt dùng để mở thuyền phó của bạn, nên máy tính này không có liên kết. Hãy thoát chương trình đó rồi tạo liên kết mới.`;
+      case "zh-Hans":
+        return `这台电脑上的另一个程序占用了浏览器打开你的大副所用的端口，所以这台电脑没有链接。请退出那个程序，然后生成新的链接。`;
+      case "zh-Hant":
+        return `這台電腦上的另一個程式佔用了瀏覽器開啟你的大副所用的連接埠，所以這台電腦沒有連結。請結束那個程式，然後產生新的連結。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ þŕöĝŕáɱ öñ ţĥîš çöɱþûţéŕ ĥöļðš ţĥé þöŕţ á ƀŕöŵšéŕ öþéñš ýöûŕ ƒîŕšţ ɱáţé áţ, šö ţĥîš çöɱþûţéŕ ĥáš ñö ļîñķ. Ǫûîţ ţĥáţ þŕöĝŕáɱ, ţĥéñ ɱáķé á ñéŵ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another program on this computer holds the port a browser opens your first mate at, so this computer has no link. Quit that program, then make a new link.‬`;
+    }
+    return `Another program on this computer holds the port a browser opens your first mate at, so this computer has no link. Quit that program, then make a new link.`;
+  }
+  function devicesBrowserRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function devicesBrowserRemoveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary إزالة ذلك المتصفح. حاول مرة أخرى.`;
+      case "de":
+        return `Infinitary konnte diesen Browser nicht entfernen. Versuch es noch einmal.`;
+      case "es":
+        return `Infinitary no pudo quitar ese navegador. Vuelve a intentarlo.`;
+      case "fr":
+        return `Infinitary n’a pas pu retirer ce navigateur. Réessayez.`;
+      case "ja":
+        return `Infinitary はそのブラウザを削除できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 그 브라우저를 제거하지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Aplikacji Infinitary nie udało się usunąć tej przeglądarki. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu remover esse navegador. Tente de novo.`;
+      case "ru":
+        return `Приложению Infinitary не удалось удалить этот браузер. Попробуйте снова.`;
+      case "vi":
+        return `Infinitary không thể gỡ bỏ trình duyệt đó. Hãy thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法移除该浏览器。请重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法移除那個瀏覽器。請再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéɱöṽé ţĥáţ ƀŕöŵšéŕ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not remove that browser. Try again.‬`;
+    }
+    return `Infinitary could not remove that browser. Try again.`;
+  }
+  function devicesBrowserRemoveLabel(input2) {
+    const browser = input2.browser;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${browser}`;
+      case "de":
+        return `${browser} entfernen`;
+      case "es":
+        return `Quitar ${browser}`;
+      case "fr":
+        return `Retirer ${browser}`;
+      case "ja":
+        return `${browser} を削除`;
+      case "ko":
+        return `${browser} 제거`;
+      case "pl":
+        return `Usuń przeglądarkę ${browser}`;
+      case "pt-BR":
+        return `Remover ${browser}`;
+      case "ru":
+        return `Удалить браузер ${browser}`;
+      case "vi":
+        return `Gỡ bỏ ${browser}`;
+      case "zh-Hans":
+        return `移除 ${browser}`;
+      case "zh-Hant":
+        return `移除 ${browser}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${browser} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${browser}`;
+    }
+    return `Remove ${browser}`;
+  }
+  function devicesBrowserTailscaleAsk(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لفتحه من جهاز آخر، يحصل هذا الحاسوب من Tailscale على شهادة HTTPS للاسم ${name}.`;
+      case "de":
+        return `Damit er sich von einem anderen Gerät aus öffnen lässt, holt dieser Computer bei Tailscale ein HTTPS-Zertifikat für ${name}.`;
+      case "es":
+        return `Para abrirlo desde otro dispositivo, esta computadora obtiene de Tailscale un certificado HTTPS para ${name}.`;
+      case "fr":
+        return `Pour l’ouvrir depuis un autre appareil, cet ordinateur obtient auprès de Tailscale un certificat HTTPS pour ${name}.`;
+      case "ja":
+        return `別のデバイスから開けるように、このコンピューターは Tailscale から ${name} の HTTPS 証明書を取得します。`;
+      case "ko":
+        return `다른 기기에서 열 수 있도록 이 컴퓨터가 Tailscale에서 ${name}의 HTTPS 인증서를 받아요.`;
+      case "pl":
+        return `Aby można go było otworzyć z innego urządzenia, ten komputer pobiera z Tailscale certyfikat HTTPS dla nazwy ${name}.`;
+      case "pt-BR":
+        return `Para abri-lo de outro dispositivo, este computador obtém do Tailscale um certificado HTTPS para ${name}.`;
+      case "ru":
+        return `Чтобы его можно было открыть с другого устройства, этот компьютер получает у Tailscale сертификат HTTPS для имени ${name}.`;
+      case "vi":
+        return `Để mở từ thiết bị khác, máy tính này nhận chứng chỉ HTTPS cho ${name} từ Tailscale.`;
+      case "zh-Hans":
+        return `为了能从另一台设备打开，这台电脑会从 Tailscale 获取 ${name} 的 HTTPS 证书。`;
+      case "zh-Hant":
+        return `為了能從另一台裝置開啟，這台電腦會向 Tailscale 取得 ${name} 的 HTTPS 憑證。`;
+      case "en-XA":
+        return `[Ţö öþéñ îţ ƒŕöɱ áñöţĥéŕ ðéṽîçé, ţĥîš çöɱþûţéŕ ĝéţš áñ ĤŢŢÞŠ çéŕţîƒîçáţé ƒöŕ ${name} ƒŕöɱ Ţáîļšçáļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To open it from another device, this computer gets an HTTPS certificate for ‬${name}‮ from Tailscale.‬`;
+    }
+    return `To open it from another device, this computer gets an HTTPS certificate for ${name} from Tailscale.`;
+  }
+  function devicesBrowserTailscaleFailed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يمنح Tailscale أي شهادة للاسم ${name}.`;
+      case "de":
+        return `Tailscale hat kein Zertifikat für ${name} ausgestellt.`;
+      case "es":
+        return `Tailscale no dio ningún certificado para ${name}.`;
+      case "fr":
+        return `Tailscale n’a fourni aucun certificat pour ${name}.`;
+      case "ja":
+        return `Tailscale から ${name} の証明書が発行されませんでした。`;
+      case "ko":
+        return `Tailscale에서 ${name}의 인증서를 받지 못했어요.`;
+      case "pl":
+        return `Tailscale nie wydał certyfikatu dla nazwy ${name}.`;
+      case "pt-BR":
+        return `O Tailscale não forneceu nenhum certificado para ${name}.`;
+      case "ru":
+        return `Tailscale не выдал сертификат для имени ${name}.`;
+      case "vi":
+        return `Tailscale không cấp chứng chỉ nào cho ${name}.`;
+      case "zh-Hans":
+        return `Tailscale 没有提供 ${name} 的证书。`;
+      case "zh-Hant":
+        return `Tailscale 沒有提供 ${name} 的憑證。`;
+      case "en-XA":
+        return `[Ţáîļšçáļé ĝáṽé ñö çéŕţîƒîçáţé ƒöŕ ${name}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tailscale gave no certificate for ‬${name}‮.‬`;
+    }
+    return `Tailscale gave no certificate for ${name}.`;
+  }
+  function devicesBrowserTailscaleFetching(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحصول على الشهادة للاسم ${name}…`;
+      case "de":
+        return `Zertifikat für ${name} wird abgerufen…`;
+      case "es":
+        return `Obteniendo el certificado para ${name}…`;
+      case "fr":
+        return `Obtention du certificat pour ${name}…`;
+      case "ja":
+        return `${name} の証明書を取得しています…`;
+      case "ko":
+        return `${name}의 인증서를 받는 중…`;
+      case "pl":
+        return `Pobieranie certyfikatu dla nazwy ${name}…`;
+      case "pt-BR":
+        return `Obtendo o certificado para ${name}…`;
+      case "ru":
+        return `Получение сертификата для имени ${name}…`;
+      case "vi":
+        return `Đang lấy chứng chỉ cho ${name}…`;
+      case "zh-Hans":
+        return `正在获取 ${name} 的证书…`;
+      case "zh-Hant":
+        return `正在取得 ${name} 的憑證…`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ ţĥé çéŕţîƒîçáţé ƒöŕ ${name}… ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Getting the certificate for ‬${name}‮…‬`;
+    }
+    return `Getting the certificate for ${name}…`;
+  }
+  function devicesBrowserTailscaleGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحصول على الشهادة`;
+      case "de":
+        return `Zertifikat abrufen`;
+      case "es":
+        return `Obtener el certificado`;
+      case "fr":
+        return `Obtenir le certificat`;
+      case "ja":
+        return `証明書を取得`;
+      case "ko":
+        return `인증서 받기`;
+      case "pl":
+        return `Pobierz certyfikat`;
+      case "pt-BR":
+        return `Obter o certificado`;
+      case "ru":
+        return `Получить сертификат`;
+      case "vi":
+        return `Lấy chứng chỉ`;
+      case "zh-Hans":
+        return `获取证书`;
+      case "zh-Hant":
+        return `取得憑證`;
+      case "en-XA":
+        return `[Ĝéţ ţĥé çéŕţîƒîçáţé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Get the certificate‬`;
+    }
+    return `Get the certificate`;
+  }
+  function devicesBrowserTailscaleNoCertificates() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل Tailscale على هذا الحاسوب، لكن شبكة Tailscale الخاصة بك ليس فيها شهادات HTTPS. فعّل MagicDNS وHTTPS في إعدادات DNS في Tailscale لفتحه من جهاز آخر.`;
+      case "de":
+        return `Tailscale läuft auf diesem Computer, aber dein Tailscale-Netzwerk hat keine HTTPS-Zertifikate. Schalte MagicDNS und HTTPS in den DNS-Einstellungen von Tailscale ein, um ihn von einem anderen Gerät aus zu öffnen.`;
+      case "es":
+        return `Tailscale funciona en esta computadora, pero tu red de Tailscale no tiene certificados HTTPS. Activa MagicDNS y HTTPS en los ajustes DNS de Tailscale para abrirlo desde otro dispositivo.`;
+      case "fr":
+        return `Tailscale fonctionne sur cet ordinateur, mais votre réseau Tailscale n’a pas de certificats HTTPS. Activez MagicDNS et HTTPS dans les réglages DNS de Tailscale pour l’ouvrir depuis un autre appareil.`;
+      case "ja":
+        return `このコンピューターでは Tailscale が動いていますが、Tailscale ネットワークに HTTPS 証明書がありません。別のデバイスから開くには、Tailscale の DNS 設定で MagicDNS と HTTPS をオンにしてください。`;
+      case "ko":
+        return `이 컴퓨터에서 Tailscale이 실행 중이지만 Tailscale 네트워크에 HTTPS 인증서가 없어요. 다른 기기에서 열려면 Tailscale의 DNS 설정에서 MagicDNS와 HTTPS를 켜세요.`;
+      case "pl":
+        return `Tailscale działa na tym komputerze, ale twoja sieć Tailscale nie ma certyfikatów HTTPS. Włącz MagicDNS i HTTPS w ustawieniach DNS w Tailscale, aby otwierać go z innego urządzenia.`;
+      case "pt-BR":
+        return `O Tailscale está rodando neste computador, mas sua rede Tailscale não tem certificados HTTPS. Ative MagicDNS e HTTPS nas configurações de DNS do Tailscale para abri-lo de outro dispositivo.`;
+      case "ru":
+        return `Tailscale работает на этом компьютере, но в вашей сети Tailscale нет сертификатов HTTPS. Включите MagicDNS и HTTPS в настройках DNS в Tailscale, чтобы открывать его с другого устройства.`;
+      case "vi":
+        return `Tailscale đang chạy trên máy tính này, nhưng mạng Tailscale của bạn không có chứng chỉ HTTPS. Hãy bật MagicDNS và HTTPS trong cài đặt DNS của Tailscale để mở từ thiết bị khác.`;
+      case "zh-Hans":
+        return `这台电脑上正在运行 Tailscale，但你的 Tailscale 网络没有 HTTPS 证书。要从另一台设备打开，请在 Tailscale 的 DNS 设置中开启 MagicDNS 和 HTTPS。`;
+      case "zh-Hant":
+        return `這台電腦上正在執行 Tailscale，但你的 Tailscale 網路沒有 HTTPS 憑證。若要從另一台裝置開啟，請在 Tailscale 的 DNS 設定中開啟 MagicDNS 與 HTTPS。`;
+      case "en-XA":
+        return `[Ţáîļšçáļé ŕûñš öñ ţĥîš çöɱþûţéŕ, ƀûţ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ ĥáš ñö ĤŢŢÞŠ çéŕţîƒîçáţéš. Ţûŕñ öñ ṀáĝîçÐÑŠ áñð ĤŢŢÞŠ îñ Ţáîļšçáļé'š ÐÑŠ šéţţîñĝš ţö öþéñ îţ ƒŕöɱ áñöţĥéŕ ðéṽîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tailscale runs on this computer, but your Tailscale network has no HTTPS certificates. Turn on MagicDNS and HTTPS in Tailscale's DNS settings to open it from another device.‬`;
+    }
+    return `Tailscale runs on this computer, but your Tailscale network has no HTTPS certificates. Turn on MagicDNS and HTTPS in Tailscale's DNS settings to open it from another device.`;
+  }
+  function devicesBrowserTailscaleNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لفتحه من جهاز آخر، شغّل تطبيق Tailscale على هذا الحاسوب وفعّل شهادات HTTPS في إعدادات DNS في Tailscale.`;
+      case "de":
+        return `Um ihn von einem anderen Gerät aus zu öffnen, starte die Tailscale-App auf diesem Computer und schalte HTTPS-Zertifikate in den DNS-Einstellungen von Tailscale ein.`;
+      case "es":
+        return `Para abrirlo desde otro dispositivo, ejecuta la app de Tailscale en esta computadora y activa los certificados HTTPS en los ajustes DNS de Tailscale.`;
+      case "fr":
+        return `Pour l’ouvrir depuis un autre appareil, lancez l’app Tailscale sur cet ordinateur et activez les certificats HTTPS dans les réglages DNS de Tailscale.`;
+      case "ja":
+        return `別のデバイスから開くには、このコンピューターで Tailscale アプリを実行し、Tailscale の DNS 設定で HTTPS 証明書をオンにしてください。`;
+      case "ko":
+        return `다른 기기에서 열려면 이 컴퓨터에서 Tailscale 앱을 실행하고 Tailscale의 DNS 설정에서 HTTPS 인증서를 켜세요.`;
+      case "pl":
+        return `Aby otwierać go z innego urządzenia, uruchom aplikację Tailscale na tym komputerze i włącz certyfikaty HTTPS w ustawieniach DNS w Tailscale.`;
+      case "pt-BR":
+        return `Para abri-lo de outro dispositivo, rode o app do Tailscale neste computador e ative os certificados HTTPS nas configurações de DNS do Tailscale.`;
+      case "ru":
+        return `Чтобы открывать его с другого устройства, запустите приложение Tailscale на этом компьютере и включите сертификаты HTTPS в настройках DNS в Tailscale.`;
+      case "vi":
+        return `Để mở từ thiết bị khác, hãy chạy ứng dụng Tailscale trên máy tính này và bật chứng chỉ HTTPS trong cài đặt DNS của Tailscale.`;
+      case "zh-Hans":
+        return `要从另一台设备打开，请在这台电脑上运行 Tailscale 应用，并在 Tailscale 的 DNS 设置中开启 HTTPS 证书。`;
+      case "zh-Hant":
+        return `若要從另一台裝置開啟，請在這台電腦上執行 Tailscale App，並在 Tailscale 的 DNS 設定中開啟 HTTPS 憑證。`;
+      case "en-XA":
+        return `[Ţö öþéñ îţ ƒŕöɱ áñöţĥéŕ ðéṽîçé, ŕûñ ţĥé Ţáîļšçáļé áþþ öñ ţĥîš çöɱþûţéŕ áñð ţûŕñ öñ ĤŢŢÞŠ çéŕţîƒîçáţéš îñ Ţáîļšçáļé'š ÐÑŠ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To open it from another device, run the Tailscale app on this computer and turn on HTTPS certificates in Tailscale's DNS settings.‬`;
+    }
+    return `To open it from another device, run the Tailscale app on this computer and turn on HTTPS certificates in Tailscale's DNS settings.`;
+  }
+  function devicesBrowserTailscaleOpenConsole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح إعدادات DNS في Tailscale`;
+      case "de":
+        return `Tailscale-DNS-Einstellungen öffnen`;
+      case "es":
+        return `Abrir ajustes DNS de Tailscale`;
+      case "fr":
+        return `Ouvrir les réglages DNS de Tailscale`;
+      case "ja":
+        return `Tailscale の DNS 設定を開く`;
+      case "ko":
+        return `Tailscale DNS 설정 열기`;
+      case "pl":
+        return `Otwórz ustawienia DNS w Tailscale`;
+      case "pt-BR":
+        return `Abrir configurações de DNS do Tailscale`;
+      case "ru":
+        return `Открыть настройки DNS в Tailscale`;
+      case "vi":
+        return `Mở cài đặt DNS của Tailscale`;
+      case "zh-Hans":
+        return `打开 Tailscale 的 DNS 设置`;
+      case "zh-Hant":
+        return `開啟 Tailscale 的 DNS 設定`;
+      case "en-XA":
+        return `[Öþéñ Ţáîļšçáļé'š ÐÑŠ šéţţîñĝš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Tailscale's DNS settings‬`;
+    }
+    return `Open Tailscale's DNS settings`;
+  }
+  function devicesBrowserTailscalePublic(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيظهر الاسم ${name} في سجلات الشهادات العامة التي يستطيع أي شخص قراءتها.`;
+      case "de":
+        return `Der Name ${name} erscheint in öffentlichen Zertifikatsprotokollen, die jeder lesen kann.`;
+      case "es":
+        return `El nombre ${name} aparecerá en registros públicos de certificados, que cualquiera puede leer.`;
+      case "fr":
+        return `Le nom ${name} apparaîtra dans les journaux publics de certificats, que tout le monde peut lire.`;
+      case "ja":
+        return `${name} という名前は公開の証明書ログに記録され、誰でも閲覧できます。`;
+      case "ko":
+        return `${name} 이름은 누구나 볼 수 있는 공개 인증서 로그에 나타나요.`;
+      case "pl":
+        return `Nazwa ${name} pojawi się w publicznych dziennikach certyfikatów, które każdy może przeczytać.`;
+      case "pt-BR":
+        return `O nome ${name} vai aparecer em registros públicos de certificados, que qualquer pessoa pode ler.`;
+      case "ru":
+        return `Имя ${name} появится в публичных журналах сертификатов, которые может прочитать кто угодно.`;
+      case "vi":
+        return `Tên ${name} sẽ xuất hiện trong nhật ký chứng chỉ công khai mà ai cũng đọc được.`;
+      case "zh-Hans":
+        return `${name} 这个名称会出现在公开的证书日志中，任何人都能查看。`;
+      case "zh-Hant":
+        return `${name} 這個名稱會出現在公開的憑證紀錄中，任何人都能讀取。`;
+      case "en-XA":
+        return `[Ţĥé ñáɱé ${name} ŵîļļ áþþéáŕ îñ þûƀļîç çéŕţîƒîçáţé ļöĝš, ŵĥîçĥ áñýöñé çáñ ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The name ‬${name}‮ will appear in public certificate logs, which anyone can read.‬`;
+    }
+    return `The name ${name} will appear in public certificate logs, which anyone can read.`;
+  }
+  function devicesBrowserTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحاولة مجددًا`;
+      case "de":
+        return `Erneut versuchen`;
+      case "es":
+        return `Volver a intentar`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `再試行`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Повторить`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
+  }
+  function devicesBrowsersLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المتصفحات`;
+      case "de":
+        return `Browser`;
+      case "es":
+        return `Navegadores`;
+      case "fr":
+        return `Navigateurs`;
+      case "ja":
+        return `ブラウザ`;
+      case "ko":
+        return `브라우저`;
+      case "pl":
+        return `Przeglądarki`;
+      case "pt-BR":
+        return `Navegadores`;
+      case "ru":
+        return `Браузеры`;
+      case "vi":
+        return `Trình duyệt`;
+      case "zh-Hans":
+        return `浏览器`;
+      case "zh-Hant":
+        return `瀏覽器`;
+      case "en-XA":
+        return `[Ɓŕöŵšéŕš ~~~]`;
+      case "ar-XB":
+        return `‮Browsers‬`;
+    }
+    return `Browsers`;
+  }
+  function devicesBrowsersNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد متصفح مقترن بعد.`;
+      case "de":
+        return `Noch ist kein Browser gekoppelt.`;
+      case "es":
+        return `Todavía no hay ningún navegador vinculado.`;
+      case "fr":
+        return `Aucun navigateur n’est encore associé.`;
+      case "ja":
+        return `ペアリングしたブラウザはまだありません。`;
+      case "ko":
+        return `아직 페어링된 브라우저가 없어요.`;
+      case "pl":
+        return `Nie sparowano jeszcze żadnej przeglądarki.`;
+      case "pt-BR":
+        return `Nenhum navegador pareado ainda.`;
+      case "ru":
+        return `Пока нет сопряжённых браузеров.`;
+      case "vi":
+        return `Chưa có trình duyệt nào được ghép nối.`;
+      case "zh-Hans":
+        return `还没有配对的浏览器。`;
+      case "zh-Hant":
+        return `還沒有配對的瀏覽器。`;
+      case "en-XA":
+        return `[Ñö ƀŕöŵšéŕ îš þáîŕéð ýéţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No browser is paired yet.‬`;
+    }
+    return `No browser is paired yet.`;
+  }
+  function devicesBrowsersSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح المتصفح الذي تقرنه نائب القبطان كما تفعل هذه النافذة: على هذا الحاسوب، أو على جهاز آخر في شبكة Tailscale الخاصة بك.`;
+      case "de":
+        return `Ein Browser, den du koppelst, öffnet deinen ersten Offizier so wie dieses Fenster: auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk.`;
+      case "es":
+        return `Un navegador que vincules abre a tu primer oficial como lo hace esta ventana: en esta computadora o en otro dispositivo de tu red de Tailscale.`;
+      case "fr":
+        return `Un navigateur que vous associez ouvre votre second comme le fait cette fenêtre : sur cet ordinateur, ou sur un autre appareil de votre réseau Tailscale.`;
+      case "ja":
+        return `ペアリングしたブラウザでは、このウインドウと同じように一等航海士を開けます。このコンピューター上でも、Tailscale ネットワーク内の別のデバイスからでも開けます。`;
+      case "ko":
+        return `페어링한 브라우저는 이 창처럼 일등항해사를 열어요. 이 컴퓨터에서, 또는 Tailscale 네트워크의 다른 기기에서 열 수 있어요.`;
+      case "pl":
+        return `Sparowana przeglądarka otwiera twojego pierwszego oficera tak jak to okno: na tym komputerze lub na innym urządzeniu w twojej sieci Tailscale.`;
+      case "pt-BR":
+        return `Um navegador que você parear abre seu imediato como esta janela faz: neste computador ou em outro dispositivo da sua rede Tailscale.`;
+      case "ru":
+        return `Сопряжённый вами браузер открывает вашего старпома так же, как это окно: на этом компьютере или на другом устройстве в вашей сети Tailscale.`;
+      case "vi":
+        return `Trình duyệt bạn ghép nối sẽ mở thuyền phó của bạn giống như cửa sổ này: trên máy tính này, hoặc trên một thiết bị khác trong mạng Tailscale của bạn.`;
+      case "zh-Hans":
+        return `你配对的浏览器会像这个窗口一样打开你的大副：在这台电脑上，或在你的 Tailscale 网络中的另一台设备上。`;
+      case "zh-Hant":
+        return `你配對的瀏覽器會像這個視窗一樣開啟你的大副：在這台電腦上，或在你 Tailscale 網路中的另一台裝置上。`;
+      case "en-XA":
+        return `[Å ƀŕöŵšéŕ ýöû þáîŕ öþéñš ýöûŕ ƒîŕšţ ɱáţé áš ţĥîš ŵîñðöŵ ðöéš: öñ ţĥîš çöɱþûţéŕ, öŕ öñ áñöţĥéŕ ðéṽîçé îñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A browser you pair opens your first mate as this window does: on this computer, or on another device in your Tailscale network.‬`;
+    }
+    return `A browser you pair opens your first mate as this window does: on this computer, or on another device in your Tailscale network.`;
+  }
   function devicesCarriedOn(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
@@ -289085,6 +290281,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesAppWhyUnpublished,
     devicesAwayRestarting,
     devicesAwayUpdating,
+    devicesBrowserAdd,
+    devicesBrowserCodeLabel,
+    devicesBrowserConnected,
+    devicesBrowserCopy,
+    devicesBrowserExpired,
+    devicesBrowserMakeFailed,
+    devicesBrowserNameOn,
+    devicesBrowserNotAllowed,
+    devicesBrowserOpen,
+    devicesBrowserPageExpired,
+    devicesBrowserPageNoKeys,
+    devicesBrowserPageNotPaired,
+    devicesBrowserPagePairing,
+    devicesBrowserPageRemoved,
+    devicesBrowserPageUnknown,
+    devicesBrowserPageUsed,
+    devicesBrowserPaired,
+    devicesBrowserPanelHere,
+    devicesBrowserPanelLabel,
+    devicesBrowserPanelTailscale,
+    devicesBrowserPortHeld,
+    devicesBrowserRemove,
+    devicesBrowserRemoveFailed,
+    devicesBrowserRemoveLabel,
+    devicesBrowserTailscaleAsk,
+    devicesBrowserTailscaleFailed,
+    devicesBrowserTailscaleFetching,
+    devicesBrowserTailscaleGet,
+    devicesBrowserTailscaleNoCertificates,
+    devicesBrowserTailscaleNone,
+    devicesBrowserTailscaleOpenConsole,
+    devicesBrowserTailscalePublic,
+    devicesBrowserTryAgain,
+    devicesBrowsersLabel,
+    devicesBrowsersNone,
+    devicesBrowsersSay,
     devicesCarriedOn,
     devicesCarryNotRemoved,
     devicesCarryRunsOn,
@@ -296396,6 +297628,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesAppWhyUnpublished": ["version"],
     "devicesAwayRestarting": [],
     "devicesAwayUpdating": [],
+    "devicesBrowserAdd": [],
+    "devicesBrowserCodeLabel": [],
+    "devicesBrowserConnected": [],
+    "devicesBrowserCopy": [],
+    "devicesBrowserExpired": [],
+    "devicesBrowserMakeFailed": [],
+    "devicesBrowserNameOn": ["browser", "system"],
+    "devicesBrowserNotAllowed": [],
+    "devicesBrowserOpen": [],
+    "devicesBrowserPageExpired": [],
+    "devicesBrowserPageNoKeys": [],
+    "devicesBrowserPageNotPaired": [],
+    "devicesBrowserPagePairing": [],
+    "devicesBrowserPageRemoved": [],
+    "devicesBrowserPageUnknown": [],
+    "devicesBrowserPageUsed": [],
+    "devicesBrowserPaired": ["date"],
+    "devicesBrowserPanelHere": [],
+    "devicesBrowserPanelLabel": [],
+    "devicesBrowserPanelTailscale": [],
+    "devicesBrowserPortHeld": [],
+    "devicesBrowserRemove": [],
+    "devicesBrowserRemoveFailed": [],
+    "devicesBrowserRemoveLabel": ["browser"],
+    "devicesBrowserTailscaleAsk": ["name"],
+    "devicesBrowserTailscaleFailed": ["name"],
+    "devicesBrowserTailscaleFetching": ["name"],
+    "devicesBrowserTailscaleGet": [],
+    "devicesBrowserTailscaleNoCertificates": [],
+    "devicesBrowserTailscaleNone": [],
+    "devicesBrowserTailscaleOpenConsole": [],
+    "devicesBrowserTailscalePublic": ["name"],
+    "devicesBrowserTryAgain": [],
+    "devicesBrowsersLabel": [],
+    "devicesBrowsersNone": [],
+    "devicesBrowsersSay": [],
     "devicesCarriedOn": ["to"],
     "devicesCarryNotRemoved": ["from", "why"],
     "devicesCarryRunsOn": ["from", "to"],
@@ -324697,6 +325965,7 @@ ${startersHtml()}`;
       tasks: number().optional()
     })
   });
+  const browserFrameKeySchema = string().regex(/^[A-Za-z0-9_-]{32}$/);
   const localYesKindSchema = _enum(["session", "files", "update", "control"]);
   const LOCAL_YES_ASKS_MAX = 32;
   const nameSchema = string().min(1).max(256);
@@ -325114,6 +326383,13 @@ ${startersHtml()}`;
        * docs/helper.md). Absent for a view.
        */
       takesWork: boolean().optional(),
+      /**
+       * For a paired browser: the key its frame paths carry on the browser door
+       * (docs/browser-door.md, "Frames"), said before any push so a card it
+       * draws already loads from them. Absent for a device, and where the home
+       * serves no frames.
+       */
+      frameKey: browserFrameKeySchema.optional(),
       /**
        * For a computer that runs work: the home's own app version, which an
        * update that waits for a yes there names beside its own (`local-yes`).

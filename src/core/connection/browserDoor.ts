@@ -96,6 +96,7 @@ export type BrowserDoorOptions = {
 /** The loopback addresses `localhost` may name: a browser may try either. */
 const LOOPBACK = ["127.0.0.1", "::1"] as const;
 
+// i18n-exempt: HTTP header values and status lines, which no person reads
 const TYPES: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
@@ -221,12 +222,14 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
           read: pageEntryOf(readFileSync(join(files.renderer, "index.html"), "utf8")),
         };
       } catch (error) {
+        // i18n-exempt: the home's log line, which only a developer reads
         onProblem(`the window's page could not be read: ${(error as Error).message}`);
         return send(response, 503, "");
       }
     }
     const made = browserPage(entry.read, own.origin, options.facts());
     send(response, 200, made.html, {
+      // i18n-exempt: HTTP header values and status lines, which no person reads
       "Content-Type": "text/html; charset=utf-8",
       "Content-Security-Policy": made.csp,
       "X-Frame-Options": "DENY",
@@ -261,6 +264,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
         response.end(Buffer.from(await answer.arrayBuffer()));
       },
       (error: unknown) => {
+        // i18n-exempt: the home's log line, which only a developer reads
         onProblem(`a frame could not be answered: ${(error as Error).message}`);
         if (!response.headersSent) send(response, 500, "");
         else response.destroy();
@@ -346,9 +350,11 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
       { origins: origins(), challenges, keyOf: (id) => options.browsers.keyOf(id) },
     );
     if (!admitted.ok) {
+      // i18n-exempt: HTTP header values and status lines, which no person reads
       const words = { 401: "401 Unauthorized", 403: "403 Forbidden", 404: "404 Not Found" }[
         admitted.status
       ];
+      // i18n-exempt: HTTP header values and status lines, which no person reads
       socket.end(`HTTP/1.1 ${words}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
       return;
     }
@@ -383,6 +389,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
       server.once("error", fail);
       server.listen({ host: address, port, exclusive: true }, () => {
         server.off("error", fail);
+        // i18n-exempt: the home's log line, which only a developer reads
         server.on("error", (error) => onProblem(`a listener failed: ${error.message}`));
         done({ address, server, secure: certificate !== null, sockets });
       });
@@ -433,6 +440,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
       } catch (error) {
         // Tried again at the next change; ::1 is absent where IPv6 is off.
         if ((error as NodeJS.ErrnoException).code === "EADDRNOTAVAIL") absent.add(wanted.address);
+        // i18n-exempt: the home's log line, which only a developer reads
         else onProblem(`could not listen at ${wanted.address}: ${(error as Error).message}`);
       }
     }
@@ -451,6 +459,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
   const reconcile = () => {
     tail = tail
       .then(follow)
+      // i18n-exempt: the home's log line, which only a developer reads
       .catch((error) => onProblem(`stopped following: ${(error as Error).message}`));
     return tail;
   };
