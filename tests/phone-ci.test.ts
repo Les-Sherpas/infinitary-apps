@@ -7,6 +7,7 @@ import { importsOf } from "../scripts/affected-journeys";
 import {
   chooseRequest,
   GENERATED_CONTRACT,
+  packageTestJob,
   phoneDecision,
   type RequestSelection,
   requestJobs,
@@ -1129,6 +1130,27 @@ describe("affected request routing", () => {
     expect(requestJobs(named, TIMES).flatMap((job) => job.passes)).toEqual([
       { device: "iphone", part: "cards-form", round: 1 },
     ]);
+  });
+  // INF-16773's fix 2: the chooser's package test job takes a phone Mac and its gate, names its suites to the gate and
+  // builds and shares no app; a dealt job names none.
+  it("starts the gate of a package test job with its suites and no shared build", () => {
+    const job = packageTestJob(["InfinitaryKitTests/PhoneWordsTests"]);
+    expect(
+      holds(gateCondition(), {
+        github: { event_name: "workflow_dispatch" },
+        needs: { request: { outputs: { jobs: JSON.stringify([job]) } } },
+        matrix: job,
+        inputs: { evidence_run: "", affected: true, parts: "" },
+      }),
+    ).toBe(true);
+    expect(workflowString(gate.env!.PHONE_PACKAGE_TESTS!, { matrix: job })).toBe(
+      "InfinitaryKitTests/PhoneWordsTests",
+    );
+    for (const dealt of FULL_JOBS)
+      expect(workflowString(gate.env!.PHONE_PACKAGE_TESTS!, { matrix: dealt })).toBe("");
+    const ran = names(stepsThatRun(OFF, false, { affected: true }, BRANCH_REQUEST, {}, job));
+    for (const step of SHARED_BUILD_STEPS) expect(ran).not.toContain(step);
+    expect(ran).toContain(BOTH);
   });
   // INF-2970's fix 1 with INF-2582's "iPhone only; iPad waits for the release check": no iPad pass is dealt when
   // every kept part runs on the iPhone alone.
