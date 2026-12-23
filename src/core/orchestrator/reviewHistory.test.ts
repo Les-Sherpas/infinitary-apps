@@ -281,7 +281,7 @@ describe("the review history the app writes (INF-993)", () => {
     seedTask(tasks, {
       id: "replay-failures",
       title: "Find why Gemini and OpenRouter Grok fail the call replay",
-      status: "done",
+      status: "completed",
       shape: { kind: "work", basis: "builder" } as never,
     });
     const title = "Gemini and OpenRouter Grok replay failures predate the view switch";
