@@ -1,7 +1,7 @@
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
 import { estimateTokens } from "../routing/capability";
-import { firstSentence, type JsonSchema, verbCallTemplate } from "./appToolCommands";
+import { firstSentence, type JsonSchema, type TemplateDrop, verbCallTemplate } from "./appToolCommands";
 import {
   APP_TOOL_COMMANDS,
   type AppToolVerbDef,
@@ -151,7 +151,11 @@ export const CLAUDE_TASK_COMMAND_DESCRIPTION_LINE =
  * template, as a tools session reads it; every other verb's help carries the
  * rest, so the prompt carries none of it.
  */
-export function appCommandLines(held: readonly HeldAppTool[], files = true): string[] {
+export function appCommandLines(
+  held: readonly HeldAppTool[],
+  files = true,
+  dropped?: TemplateDrop[],
+): string[] {
   const byName = new Map(held.map((tool) => [tool.name, tool]));
   return APP_TOOL_COMMANDS.flatMap((def) => {
     const entries: readonly AppToolVerbDef[] = def.verbs;

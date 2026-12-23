@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
@@ -11,6 +11,7 @@ import {
   serializeAppToolCall,
 } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { dropLine, SEAT_TEMPLATES_FILE, seatTemplates } from "../../../tests/helpers/seatTemplates";
 import { createProjectReadTools } from "../pi/projectReadTools";
 import { CARD_PARAMS } from "../prompts/cardContract";
 import { validateToolArgs } from "../session/toolArgs";
@@ -137,6 +138,25 @@ describe("the first mate's commands", () => {
     const template = line.slice(0, line.indexOf("` - "));
     expect(template).toContain(`--title "<${CARD_PARAMS.firstmateTitle}>"`);
     expect(template).toContain(`--body "<${CARD_PARAMS.firstmateBody}>"`);
+  });
+
+  // Intent: INF-16308's approved plan, part `template-words-check`: a description past
+  // TEMPLATE_PLACEHOLDER_MAX showed as its bare name with no warning, and INF-16278's body words
+  // reached no check on their way there. Every seat's served templates are listed in a generated
+  // file, so a template change shows in review and fails here until the list is regenerated.
+  it("match the generated list of every seat's served call templates", async () => {
+    const built = await seatTemplates();
+    const listed = readFileSync(join(process.cwd(), SEAT_TEMPLATES_FILE), "utf8");
+    const was = new Set(listed.split("\n"));
+    const bare = built.drops
+      .map(dropLine)
+      .filter((line) => !was.has(line))
+      .map((line) => `${line}: its words became its bare name`);
+    expect(
+      built.text === listed ? [] : [...new Set(bare)],
+      `${SEAT_TEMPLATES_FILE} is out of step with the built templates; run node scripts/generate-seat-templates.ts`,
+    ).toEqual([]);
+    expect(built.text).toBe(listed);
   });
 
   // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call
