@@ -62,7 +62,7 @@ export const APP_TOOL_COMMANDS = [
     command: TASK_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record, in SQL too.",
+      "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
@@ -98,7 +98,6 @@ export const APP_TOOL_COMMANDS = [
         verb: "sql",
         tool: "sql",
         does: "count with SQL",
-        showsWhenNeeded: ["param", "out"],
       },
     ],
   },

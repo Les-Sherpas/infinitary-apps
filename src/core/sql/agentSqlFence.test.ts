@@ -215,13 +215,17 @@ function buildRecord(seed: number): Built {
     } else if (kind === 2 && built.followUps.includes(a) && tasks.get(a)?.status !== "dropped") {
       // Start again copies the reader's title onto a fresh task.
       tasks.close(a, { status: "dropped", reason: "discarded", actor: "captain" });
-      const fresh = tasks.starts.startAgain(a, {
-        id: id("again"),
-        shape: { kind: "unclear" },
-        actor: "captain",
-        via: "task-card",
-      });
-      built.again.push(fresh.id);
+      try {
+        const fresh = tasks.starts.startAgain(a, {
+          id: id("again"),
+          shape: { kind: "unclear" },
+          actor: "captain",
+          via: "task-card",
+        });
+        built.again.push(fresh.id);
+      } catch {
+        // A follow-up with parts moved under it starts again only through a part, as the app refuses it.
+      }
     } else {
       usage.run(a, 100 + pick(900), 10 + pick(90), 1_000 + move);
     }
