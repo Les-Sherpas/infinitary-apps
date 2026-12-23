@@ -2,7 +2,7 @@ import type { AppDatabase } from "./db";
 import { feedGroups } from "./feedProjection";
 import { indexedBy } from "./indexReadiness";
 import { presentationRead } from "./presentationReads";
-import { runTaskIds } from "./runTasks";
+import { RUN_EVENT, runTaskIds } from "./runTasks";
 import { prepared } from "./statements";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
 import { taskReadTable } from "./taskRecordFields";
@@ -1050,6 +1050,16 @@ export class TaskEventStore {
   /** The tasks run `run` of rule `ruleId` started, as each one's first run note and program parent say (`runTaskIds`). */
   runTaskIds(ruleId: string, run: number, partsInProgramTable: boolean): string[] {
     return runTaskIds(this.db, ruleId, run, partsInProgramTable);
+  }
+
+  firstRunNote(taskId: string): TaskEvent | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_run_order")}
+       WHERE task_id = ? AND ${RUN_EVENT} ORDER BY at, id LIMIT 1`,
+    ).get(taskId) as Row | undefined;
+    return row ? fromRow(row) : undefined;
   }
 
   listFor(taskId: string): TaskEvent[] {
