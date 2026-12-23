@@ -62,6 +62,10 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Counts the app's disk writes with a spying mock of node:fs, which wraps Node's
+  // own stream prototypes in place; in a shared worker a later file's stream read
+  // then never ends.
+  "src/core/integrations/savedOutsideData.test.ts",
   // Reads as Windows by mocking ../platform, which a shared worker may
   // already hold through another file's import.
   "src/core/claude/claudeCli.windowsHome.test.ts",

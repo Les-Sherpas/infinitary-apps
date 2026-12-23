@@ -1,4 +1,4 @@
-import { afterAll, afterEach, expect } from "vitest";
+import { afterAll, afterEach, expect, vi } from "vitest";
 
 // Shared-code unit and contract/math tests are allowed to reuse module loading, not mutate
 // process state. Report changed names only: environment values can be secrets.
@@ -20,6 +20,39 @@ const globals = {
   prepareStackTrace: Error.prepareStackTrace,
 };
 
+// vi.mock("node:fs", { spy: true }) wraps Node's own fs functions and every method
+// along its stream classes' prototype chains in place, and nothing unwraps them
+// after the file: a later file in the worker then waits forever on a file
+// stream's for-await. getBuiltinModule reads the real objects, past any mock.
+const nodeFs = process.getBuiltinModule("node:fs");
+const nodeStream = process.getBuiltinModule("node:stream");
+const nodeObjects = new Map<object, string>([
+  [nodeFs, "node:fs"],
+  [nodeFs.promises, "node:fs/promises"],
+]);
+for (const type of [
+  nodeFs.ReadStream,
+  nodeFs.WriteStream,
+  nodeFs.Stats,
+  nodeFs.Dirent,
+  nodeFs.Dir,
+  nodeStream.PassThrough,
+]) {
+  for (let proto = type.prototype; proto !== Object.prototype; proto = Object.getPrototypeOf(proto))
+    if (!nodeObjects.has(proto)) nodeObjects.set(proto, `${proto.constructor.name}.prototype`);
+}
+
+function nodeObjectsHoldingMocks() {
+  return [...nodeObjects]
+    .filter(([object]) =>
+      Reflect.ownKeys(object).some((key) => {
+        const property = Object.getOwnPropertyDescriptor(object, key);
+        return property !== undefined && "value" in property && vi.isMockFunction(property.value);
+      }),
+    )
+    .map(([, name]) => name);
+}
+
 function assertNoLeaks() {
   const names = new Set([...Object.keys(environment), ...Object.keys(process.env)]);
   expect([...names].filter((name) => process.env[name] !== environment[name])).toEqual([]);
@@ -32,6 +65,10 @@ function assertNoLeaks() {
     Error.prepareStackTrace,
     "this file replaced Error.prepareStackTrace for the whole worker: list it in vitest.config.ts's isolatedUnit",
   ).toBe(globals.prepareStackTrace);
+  expect(
+    nodeObjectsHoldingMocks(),
+    "this file left mocks on Node's own fs or stream objects for the whole worker: list it in vitest.config.ts's isolatedUnit",
+  ).toEqual([]);
 }
 
 afterEach(assertNoLeaks);

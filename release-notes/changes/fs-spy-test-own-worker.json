@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fs-spy-test-own-worker",
+      "reason": "Test-run change only: the unit test that counts disk writes with a spying mock of node:fs runs in its own worker, and the shared-worker guard refuses mocks left on Node's own fs and stream objects, so later files' file-stream reads stop timing out; nothing in the app changes."
+    }
+  ]
+}

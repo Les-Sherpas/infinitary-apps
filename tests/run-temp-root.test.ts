@@ -413,6 +413,20 @@ describe("shared-code process-state guard", () => {
     expect(run.output).toContain("Error.prepareStackTrace");
   }, 120_000);
 
+  // A shared unit file's vi.mock("node:fs", { spy: true }) left spies on Node's own
+  // stream prototypes, and every later file in its worker that read a file stream
+  // timed out on the Linux branch check; the guard fails the file that spies.
+  it("refuses a file that leaves spies on Node's own fs and stream objects", () => {
+    const run = runFixture(
+      scratchDir("infinitary-shared-code-"),
+      { INFINITARY_FIXTURE_STATE_LEAK: "fs-spy" },
+      sharedConfig,
+    );
+    expect(run.status).toBe(1);
+    expect(run.output).toContain("left mocks on Node's own fs or stream objects");
+    expect(run.output).toContain('"ReadStream.prototype"');
+  }, 120_000);
+
   // A crew computer's shell already holds the value the Claude SDK writes on import
   // (INF-9787, fix 8): the guard still refuses the write there, as it does on CI.
   it("refuses the Claude SDK's directory write when the shell already holds it", () => {
