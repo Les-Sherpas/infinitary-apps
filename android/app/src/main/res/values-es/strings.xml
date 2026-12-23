@@ -7485,8 +7485,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Quitar la clave de Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Reemplazar la clave de Gemini</string>
-    <string name="settingsLiveVoiceShared">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a %1$s de %2$s. El audio nunca se guarda en esta computadora.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$s de xAI. El audio nunca se guarda en esta computadora.</string>
+    <string name="settingsLiveVoiceShared">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van a %1$s de %2$s. El audio nunca se guarda en esta computadora.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$s de xAI. El audio nunca se guarda en esta computadora.</string>
     <string name="settingsLiveVoiceStateLocked">sin conectar</string>
     <string name="settingsLiveVoiceStateReady">listo</string>
     <string name="settingsLiveVoiceSubtitle">La voz con la que habla tu primer oficial en una llamada</string>

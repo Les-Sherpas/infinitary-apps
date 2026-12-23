@@ -6287,8 +6287,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "移除 Gemini 密钥";
 "settingsLiveVoiceReplaceKey" = "替换 Gemini 密钥";
-"settingsLiveVoiceShared" = "通话期间，你说的话、你面前卡片的标题、文字和选项，以及你的大副的语音回复，都会发送给 %2$@ 的 %1$@。音频绝不会保存在这台电脑上。";
-"settingsLiveVoiceSharedOpenrouter" = "通话期间，你说的话、你面前卡片的标题、文字和选项，以及你的大副的语音回复，都会发送给 OpenRouter，再由它转交给 xAI 的 %1$@。音频绝不会保存在这台电脑上。";
+"settingsLiveVoiceShared" = "通话期间，你说的话、你面前卡片的标题、文字和选项，你每张打开的卡片的标题、任务标题和任务编号，以及你的大副的语音回复，都会发送给 %2$@ 的 %1$@。音频绝不会保存在这台电脑上。";
+"settingsLiveVoiceSharedOpenrouter" = "通话期间，你说的话、你面前卡片的标题、文字和选项，你每张打开的卡片的标题、任务标题和任务编号，以及你的大副的语音回复，都会发送给 OpenRouter，再由它转交给 xAI 的 %1$@。音频绝不会保存在这台电脑上。";
 "settingsLiveVoiceStateLocked" = "未连接";
 "settingsLiveVoiceStateReady" = "就绪";
 "settingsLiveVoiceSubtitle" = "大副在通话中使用的声音";

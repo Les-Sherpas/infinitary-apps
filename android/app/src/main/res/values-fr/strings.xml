@@ -7485,8 +7485,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Retirer la clé Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Remplacer la clé Gemini</string>
-    <string name="settingsLiveVoiceShared">Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à %1$s de %2$s. L’audio n’est jamais gardé sur cet ordinateur.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à OpenRouter, qui les transmet à %1$s de xAI. L’audio n’est jamais gardé sur cet ordinateur.</string>
+    <string name="settingsLiveVoiceShared">Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont à %1$s de %2$s. L’audio n’est jamais gardé sur cet ordinateur.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont à OpenRouter, qui les transmet à %1$s de xAI. L’audio n’est jamais gardé sur cet ordinateur.</string>
     <string name="settingsLiveVoiceStateLocked">non connecté</string>
     <string name="settingsLiveVoiceStateReady">prêt</string>
     <string name="settingsLiveVoiceSubtitle">La voix de votre second pendant un appel</string>

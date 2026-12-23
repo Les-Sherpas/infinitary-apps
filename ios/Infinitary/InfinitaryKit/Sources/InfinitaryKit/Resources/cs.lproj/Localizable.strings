@@ -6287,8 +6287,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Odebrat klíč Gemini";
 "settingsLiveVoiceReplaceKey" = "Nahradit klíč Gemini";
-"settingsLiveVoiceShared" = "Během hovoru se modelu %1$@ od poskytovatele %2$@ posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.";
-"settingsLiveVoiceSharedOpenrouter" = "Během hovoru se službě OpenRouter posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka; OpenRouter je předá modelu %1$@ od společnosti xAI. Zvuk se na tomto počítači nikdy neuchovává.";
+"settingsLiveVoiceShared" = "Během hovoru se modelu %1$@ od poskytovatele %2$@ posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, nadpis, název úkolu a klíč úkolu každé vaší otevřené karty, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.";
+"settingsLiveVoiceSharedOpenrouter" = "Během hovoru se službě OpenRouter posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, nadpis, název úkolu a klíč úkolu každé vaší otevřené karty, a mluvené odpovědi vašeho prvního důstojníka; OpenRouter je předá modelu %1$@ od společnosti xAI. Zvuk se na tomto počítači nikdy neuchovává.";
 "settingsLiveVoiceStateLocked" = "nepřipojeno";
 "settingsLiveVoiceStateReady" = "připraveno";
 "settingsLiveVoiceSubtitle" = "Hlas, kterým váš první důstojník mluví při hovoru";

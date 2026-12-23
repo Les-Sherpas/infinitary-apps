@@ -6287,8 +6287,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Quitar la clave de Gemini";
 "settingsLiveVoiceReplaceKey" = "Reemplazar la clave de Gemini";
-"settingsLiveVoiceShared" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a %1$@ de %2$@. El audio nunca se guarda en esta computadora.";
-"settingsLiveVoiceSharedOpenrouter" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$@ de xAI. El audio nunca se guarda en esta computadora.";
+"settingsLiveVoiceShared" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van a %1$@ de %2$@. El audio nunca se guarda en esta computadora.";
+"settingsLiveVoiceSharedOpenrouter" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$@ de xAI. El audio nunca se guarda en esta computadora.";
 "settingsLiveVoiceStateLocked" = "sin conectar";
 "settingsLiveVoiceStateReady" = "listo";
 "settingsLiveVoiceSubtitle" = "La voz con la que habla tu primer oficial en una llamada";

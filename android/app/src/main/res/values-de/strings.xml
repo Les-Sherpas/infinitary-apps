@@ -7246,8 +7246,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Gemini-Schlüssel entfernen</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini-Schlüssel ersetzen</string>
-    <string name="settingsLiveVoiceShared">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an %1$s von %2$s. Audio wird nie auf diesem Computer aufbewahrt.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$s von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.</string>
+    <string name="settingsLiveVoiceShared">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers an %1$s von %2$s. Audio wird nie auf diesem Computer aufbewahrt.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$s von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.</string>
     <string name="settingsLiveVoiceStateLocked">nicht verbunden</string>
     <string name="settingsLiveVoiceStateReady">bereit</string>
     <string name="settingsLiveVoiceSubtitle">Die Stimme, mit der dein erster Offizier bei einem Anruf spricht</string>

@@ -8202,8 +8202,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">إزالة مفتاح Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">استبدال مفتاح Gemini</string>
-    <string name="settingsLiveVoiceShared">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى %1$s من %2$s. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى OpenRouter، الذي يمررها إلى %1$s من xAI. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
+    <string name="settingsLiveVoiceShared">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وعنوان كل بطاقة مفتوحة لديك وعنوان مهمتها ورمزها، وردود نائب القبطان المنطوقة إلى %1$s من %2$s. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وعنوان كل بطاقة مفتوحة لديك وعنوان مهمتها ورمزها، وردود نائب القبطان المنطوقة إلى OpenRouter، الذي يمررها إلى %1$s من xAI. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
     <string name="settingsLiveVoiceStateLocked">غير متصل</string>
     <string name="settingsLiveVoiceStateReady">جاهز</string>
     <string name="settingsLiveVoiceSubtitle">الصوت الذي يتحدث به نائب القبطان في المكالمة</string>
