@@ -833,7 +833,7 @@ class Replay {
       this.observed.guidanceQueuedWakes += 1;
     }
     const taskId = facts
-      ? TASK_WAKE_KINDS.has(facts.kind) && "task" in facts
+      ? TASK_WAKE_KINDS.has(facts.kind) && "task" in facts && "id" in facts.task
         ? facts.task.id
         : undefined
       : /escalated to you|reported on task|'s turn on task/.test(payload)
