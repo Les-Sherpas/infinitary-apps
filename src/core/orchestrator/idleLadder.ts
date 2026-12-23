@@ -39,6 +39,8 @@ import {
   checkBackBoundOnce,
   checkBackBoundWake,
   checkBackPastBound,
+  checkBackUnderCardOnce,
+  checkBackUnderCardWake,
   jobBoundOnce,
   jobBoundWake,
   type RunningJob,
@@ -1664,6 +1666,8 @@ export class IdleLadder {
       const gate = liveGates(tasks.get(record.id)).continuation;
       if (gate && gate.until !== undefined && gate.until <= now) {
         this.endTimedWait(record.id, gate, now);
+      } else if (gate?.kind === "captain") {
+        this.endCheckBackUnderCard(record.id, gate, now);
       }
       // The part under a part built on it says more than its wait's close does.
       const told = this.steers.followBase(record);
@@ -1728,6 +1732,29 @@ export class IdleLadder {
     void this.host.steer(taskId, timedWaitOver(gate, job, now, event)).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.
       console.warn("[crew] timed wait's steer not delivered:", caught);
+    });
+  }
+
+  /**
+   * A check-back due while a captain gate holds the task (#1318): the gate
+   * is one slot and the card's, so the check-back's time is read beside it
+   * from `delivery.checkBack`. Its crewmate hears one `timed-wait-over`
+   * steer naming the card that still waits, once per check-back even across
+   * a restart; the gate and the card stay as they are.
+   */
+  private endCheckBackUnderCard(taskId: string, gate: TaskGate, now: number): void {
+    const back = this.host.tasks.get(taskId)?.delivery?.checkBack;
+    if (!back || back.until > now) return;
+    if (this.host.inbox.woken(taskId, checkBackUnderCardOnce(taskId, back))) return;
+    const card = this.decisionCardsFor(taskId).find((entry) => entry.id === gate.ref);
+    this.host.tasks.turns.endIdle(taskId);
+    const job = this.host.hasRunningJobs?.(taskId)
+      ? this.host.oldestRunningJob?.(taskId)
+      : undefined;
+    const wake = checkBackUnderCardWake(taskId, back, card, job, now);
+    void this.host.steer(taskId, wake).catch((caught: unknown) => {
+      // No conversation to resume: the ladder reads the task on its own clock.
+      console.warn("[crew] check-back's steer under a card not delivered:", caught);
     });
   }
 

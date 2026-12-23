@@ -460,6 +460,8 @@ A bound wake for a declared run names the hold, so a new age sample cannot repea
 **A check-back on a running job** (INF-1244): a silent job counts as moving for its whole bound, so a crewmate whose turn ends with one running names when it looks again.
 Its report's `check_back` carries the minutes until then and what it waits for; the host keeps it on the record (`delivery.checkBack`) and sets the task's `at-time` gate, so the task reads as moving until then (row 3) while its job runs.
 At that time the sweep ends the wait with one steer that names the task's oldest running job, its command and how long it has run (`timed-wait-over`); a check-back with no job behind it ends with the same steer, without a job ("Self-resolving work waits" above).
+A check-back reported while a card of the task waits on the captain still wakes its crewmate at its time (#1318): the gate is one slot and stays the card's, so the sweep reads the check-back's time beside it from `delivery.checkBack` and sends the same `timed-wait-over` steer, saying the card still waits on the captain and asks nothing of them (`IdleLadder.endCheckBackUnderCard`).
+It goes once per check-back, even across a restart (`check-back-under-card`, `docs/inbox.md`, "Once per fact"), and the card, its gate and the task's Waiting on you stay as they are: a check-back hides no card.
 A job that ends first, or any other turn, clears it with the rest of the report's declaration.
 A turn that ends with a job running, no `check_back` and no wait on the captain or finished work gets one steer asking for a time, once per job (`check-back-ask`, `CrewTurns.askForCheckBack`).
 A check-back later than the bound never silences it: the job bound stays the backstop.

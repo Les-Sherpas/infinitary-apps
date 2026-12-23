@@ -69,6 +69,11 @@ export type JobFacts =
        * (INF-1244): its command, already capped, and how long it has run.
        */
       job?: { command: string; runMs: number; jobId?: string };
+      /**
+       * A check-back that came due under a captain gate (#1318): the card
+       * that still waits on the captain, by its title when it is up.
+       */
+      captainCard?: { title?: string };
     }
   | {
       /**
@@ -123,12 +128,14 @@ export function timedWaitOver(
   job?: RunningJob,
   now?: number,
   event?: string,
+  captainCard?: { title?: string },
 ): TypedWake {
   return {
     facts: {
       kind: "timed-wait-over",
       ...(gate.reason ? { reason: gate.reason } : {}),
       ...(event !== undefined ? { event } : {}),
+      ...(captainCard ? { captainCard } : {}),
       ...(job && now !== undefined
         ? {
             job: {
@@ -139,6 +146,30 @@ export function timedWaitOver(
           }
         : {}),
     },
+  };
+}
+
+/** The name a check-back's wake under a captain gate goes out once for: the check-back. */
+export function checkBackUnderCardOnce(taskId: string, back: { at: number }): string {
+  return `check-back-under-card:${taskId}:${back.at}`;
+}
+
+/**
+ * A crewmate's check-back came due while a card of its task waits on the
+ * captain (#1318): its time steers it as a timed wait's end does, saying
+ * the card still waits, so the turn it starts asks the captain nothing new.
+ */
+export function checkBackUnderCardWake(
+  taskId: string,
+  back: { at: number; waitingFor: string },
+  card: { title: string } | undefined,
+  job: RunningJob | undefined,
+  now: number,
+): TypedWake {
+  const gate = { kind: "at-time" as const, reason: back.waitingFor };
+  return {
+    ...timedWaitOver(gate, job, now, undefined, card ? { title: card.title } : {}),
+    once: checkBackUnderCardOnce(taskId, back),
   };
 }
 
@@ -321,13 +352,22 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "timed-wait-over": (facts) =>
     facts.event !== undefined
       ? `The event this task was waiting for came${facts.reason ? ` (${facts.reason})` : ""}:\n${facts.event}\nCarry on from where you stopped.`
-      : `The time this task was waiting for has come${facts.reason ? ` (${facts.reason})` : ""}.${facts.job ? ` Your ${jobWords(facts.job)} Read its output so far: if it is stuck or waiting on something that will not come, ${stopWords(facts.job.jobId)}; if it is still making progress, report again with check_back for your next look.` : ""} Carry on from where you stopped.`,
+      : `The time this task was waiting for has come${facts.reason ? ` (${facts.reason})` : ""}.${facts.job ? ` Your ${jobWords(facts.job)} Read its output so far: if it is stuck or waiting on something that will not come, ${stopWords(facts.job.jobId)}; if it is still making progress, report again with check_back for your next look.` : ""}${facts.captainCard ? ` ${captainCardWords(facts.captainCard)}` : ""} Carry on from where you stopped.`,
   "check-back-ask": (facts) =>
     `Your turn ended while your ${jobWords(facts)} Nothing tells you if it stalls until it ends or runs for ${formatDurationShort(facts.boundMs)}. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.`,
   "job-exit": (facts) => renderJobExit(facts),
   "heavy-run-quiet": (facts) => renderQuietRun(facts),
   "crew-memory": (facts) => renderCrewMemory(facts),
 };
+
+/** A check-back's steer under a captain gate: what still waits on them, and that this time asks them nothing. */
+function captainCardWords(card: { title?: string }): string {
+  const waits = card.title
+    ? `Your card "${card.title}" is still up and waits on the captain`
+    : "The task still waits on the captain";
+  // i18n-exempt: a wake served to the crewmate's model, never shown to a person
+  return `${waits}: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits.`;
+}
 
 const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 

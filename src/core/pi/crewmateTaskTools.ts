@@ -383,7 +383,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait.",
+              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait. It wakes you even while your card waits on the captain: a check-back hides no card.",
           },
         ),
       ),
