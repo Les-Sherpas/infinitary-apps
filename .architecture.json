@@ -120,7 +120,7 @@
     },
     {
       "name": "the system",
-      "about": "The Keychain, notifications, the login item, the microphone and macOS services"
+      "about": "Native password stores, Linux TPM credentials, notifications, the login item, the microphone and macOS services"
     },
     {
       "name": "release feeds",

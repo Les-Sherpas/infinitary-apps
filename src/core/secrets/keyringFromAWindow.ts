@@ -1,5 +1,10 @@
-import { SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
+import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
+import { askingView, askingViewLists } from "../askedFromAView";
+import { hostPlatform } from "../platform";
 import type { CustodySetup, KeyringPassword } from "./custody";
+import { LINUX_SEALED_SECRETS } from "./fromAWindow";
+import type { ProtectedSecrets } from "./protected";
+import type { SecretsSettingsOptions } from "./settings";
 
 /**
  * Unlock and Set up keyring where the store's prompt cannot help: from a
@@ -65,4 +70,37 @@ export async function openWithKeyringPassword(
   } finally {
     bytes.fill(0);
   }
+}
+
+export async function sealReading(host: SecretsSettingsOptions): Promise<SecretsView["seal"]> {
+  const seal = host.seal?.state();
+  if (seal !== "recover") return seal;
+  const remote = askingView();
+  if (remote && (!host.controller?.(remote) || !askingViewLists(LINUX_SEALED_SECRETS)))
+    return "unavailable";
+  return (await host.keyringPassword?.offered()) ? seal : "unavailable";
+}
+
+/** An ordinary Unlock never spends a password to replace a home. */
+export async function unlockStorage(
+  host: SecretsSettingsOptions,
+  owner: ProtectedSecrets,
+  password: { value: string; create: boolean; recover?: true } | undefined,
+  asked: { remote: string | undefined; there: string },
+  onlyThere: () => string,
+): Promise<string | null> {
+  const seal = host.seal?.state();
+  if (password?.recover || (seal && seal !== "access" && seal !== "libraries"))
+    return SECRETS_KEYRING_WORDS.changed(asked.there);
+  if (password) return openWithKeyringPassword(host.keyringPassword, password, asked.there);
+  const lacking = await owner.setup();
+  const refused = await unlockWithoutPrompt(host, { ...asked, lacking }, onlyThere);
+  if (refused !== undefined) return refused;
+  const unlocked = lacking === "no-store" ? false : host.unlock ? await host.unlock() : true;
+  const setup = unlocked ? undefined : await owner.setup();
+  return unlocked
+    ? null
+    : setup
+      ? SECRET_ASK_CARD_WORDS.setup(setup, true).title
+      : SECRET_ASK_CARD_WORDS.stillLocked(hostPlatform() === "darwin");
 }

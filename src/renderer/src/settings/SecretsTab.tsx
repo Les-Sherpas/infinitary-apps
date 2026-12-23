@@ -54,7 +54,7 @@ import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
 import { ReadRound, windowReads } from "../plugins/reads/oneTime";
 import { ActionRule } from "./IntegrationRule";
-import { KeyringPasswordForm } from "./KeyringPasswordForm";
+import { KeyringPasswordForm, SealRecoveryNotice, sealNotice } from "./KeyringPasswordForm";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
 import { SecretQuestion } from "./SecretQuestion";
 import { startSecretsMove } from "./secretsMove";
@@ -402,7 +402,9 @@ function SecretsPage() {
       (view?.availability === "uninitialized" && !setUpThere)) &&
     !setup;
   const notEnabled = view?.availability === "not-enabled";
-  const recoveryNeeded = view?.availability === "lost" || view?.availability === "tampered";
+  const recover = view?.seal === "recover";
+  const recoveryNeeded =
+    view?.availability === "lost" || view?.availability === "tampered" || view?.seal === "no-copy";
   const recoveryCannotConfirm = view ? secretsRecoveryCannotConfirm(view) : false;
   const problem = setup ? SETUP_PROBLEM[setup]() : view ? PROBLEM[view.availability] : undefined;
   const setupWords = setup ? SECRET_ASK_CARD_WORDS.setup(setup, false) : undefined;
@@ -455,6 +457,7 @@ function SecretsPage() {
           )}
           {recoveryNeeded ? (
             <div className="fm-secrets-notice">
+              {view.seal === "no-copy" && <p>{sealNotice(view.seal)}</p>}
               {recoveryCannotConfirm ? (
                 <p data-secrets-recovery-cannot-confirm="">
                   {SECRETS_RECOVERY_WORDS.cannotConfirm(there)}{" "}
@@ -497,6 +500,12 @@ function SecretsPage() {
                 {SECRETS_RECOVERY_WORDS.startOverNote}
               </p>
             </div>
+          ) : (recover || view.seal === "unavailable") && !view.restart ? (
+            <SealRecoveryNotice
+              view={view}
+              busy={busy}
+              onSend={(password) => act({ kind: "unlock", password })}
+            />
           ) : view.restart ? (
             // Only Infinitary's next start reconciles the write that stopped Secrets, so no Unlock is offered.
             <div className="fm-secrets-notice" data-secrets-restart="">
@@ -515,6 +524,7 @@ function SecretsPage() {
                 className="fm-secrets-notice"
                 {...(setup ? { "data-secrets-setup": setup } : {})}
               >
+                {view.seal === "libraries" && <p>{sealNotice(view.seal)}</p>}
                 {setupWords ? (
                   <div className="fm-secrets-setup">
                     <p className="fm-secrets-setup-title">{setupWords.title}</p>
@@ -604,11 +614,13 @@ function SecretsPage() {
             </SectionLabel>
             {!problem && (
               <p className="fm-secrets-muted">
-                {crewOff
-                  ? hereAs(SECRETS_CREW_OFF_WORDS.custody, there)
-                  : there !== null
-                    ? m.settingsSecretsCustodyThere({ mac: there })
-                    : SECRETS_WORDS.custody(thisDesktop().mac)}
+                {view.seal === "user" || view.seal === "device"
+                  ? sealNotice(view.seal)
+                  : crewOff
+                    ? hereAs(SECRETS_CREW_OFF_WORDS.custody, there)
+                    : there !== null
+                      ? m.settingsSecretsCustodyThere({ mac: there })
+                      : SECRETS_WORDS.custody(thisDesktop().mac)}
               </p>
             )}
             {confirmsElsewhere && (

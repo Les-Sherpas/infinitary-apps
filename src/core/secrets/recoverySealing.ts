@@ -127,32 +127,7 @@ export class RecoverySealing {
         .filter((item) => !item.counted)
         .map(({ computer: _, brought: __, copied: ___, ...item }) => item),
     };
-    try {
-      const entries = await ready.vault.recoveryEntries();
-      if (!entries) throw new Error("Secrets could not be listed.");
-      for (const entry of entries) {
-        const opened = await ready.vault.open(entry.ref);
-        try {
-          if (!opened || opened.entry.revision !== entry.revision)
-            throw new Error("A secret changed while it was read.");
-          contents.values.push({
-            ref: entry.ref,
-            label: entry.label,
-            discoverable: entry.discoverable,
-            ...(entry.environment !== undefined ? { environment: entry.environment } : {}),
-            ...(entry.forProgram ? { forProgram: true as const } : {}),
-            ...(entry.consumer ? { consumer: entry.consumer } : {}),
-            value: opened.value.toString("base64"),
-          });
-        } finally {
-          opened?.value.fill(0);
-        }
-      }
-      return contents;
-    } catch {
-      clearRecovery(contents);
-      return undefined;
-    }
+    return collectRecoveryValues(ready.vault, contents);
   }
 
   /**
@@ -274,5 +249,38 @@ export class RecoverySealing {
         return "unavailable" as const;
       return seal(files, home, pass.lock, authority?.devices ?? []);
     });
+  }
+}
+
+/** Both the archive and a confirmed keyring copy must carry every intact value. */
+export async function collectRecoveryValues(
+  vault: SecretVault,
+  contents: RecoveryContents,
+): Promise<RecoveryContents | undefined> {
+  try {
+    const entries = await vault.recoveryEntries();
+    if (!entries) throw new Error("Secrets could not be listed.");
+    for (const entry of entries) {
+      const opened = await vault.open(entry.ref);
+      try {
+        if (!opened || opened.entry.revision !== entry.revision)
+          throw new Error("A secret changed while it was read.");
+        contents.values.push({
+          ref: entry.ref,
+          label: entry.label,
+          discoverable: entry.discoverable,
+          ...(entry.environment !== undefined ? { environment: entry.environment } : {}),
+          ...(entry.forProgram ? { forProgram: true as const } : {}),
+          ...(entry.consumer ? { consumer: entry.consumer } : {}),
+          value: opened.value.toString("base64"),
+        });
+      } finally {
+        opened?.value.fill(0);
+      }
+    }
+    return contents;
+  } catch {
+    clearRecovery(contents);
+    return undefined;
   }
 }

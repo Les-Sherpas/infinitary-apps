@@ -1,7 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { SECRETS_RECOVERY_WORDS } from "@shared/secrets";
+import { SECRETS_KEYRING_WORDS, SECRETS_RECOVERY_WORDS } from "@shared/secrets";
 import { askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery, RecoveryNoPicker } from "../host";
+import type { SealRecovery, SealState } from "./custody";
 import { SIGNED_SECRET_UPKEEP } from "./fromAWindow";
 import type { ProtectedSecrets, RecoveryRestore } from "./protected";
 import type { RecoveryFiles } from "./recoveryArchive";
@@ -11,10 +12,16 @@ import type { SecretRequests } from "./requests";
 /** What recovery reads of Secrets' protected owner (`SecretsSettings`' own). */
 type Owner = { protected: ProtectedSecrets; requests: SecretRequests };
 
+export type SealHost = {
+  state: () => SealState | undefined;
+  recover: (password: Buffer) => Promise<SealRecovery>;
+};
+
 /** What `SecretsSettings` lends its recovery. */
 export type RecoveryHost = {
   /** The controller's options (`SecretsSettingsOptions`, where each is described). */
   options: {
+    seal?: SealHost;
     recovery?: HostSecretsRecovery;
     approvingComputer?: (id: string) => boolean;
     changed: () => void;
@@ -90,6 +97,42 @@ export class SecretsRecovery {
       );
       return false;
     } finally {
+      this.choosingRecovery = false;
+    }
+  }
+
+  async recoverSeal(owner: Owner, value: string, there: string): Promise<void> {
+    const seal = this.host.options.seal;
+    if (
+      this.choosingRecovery ||
+      !seal ||
+      seal.state() !== "recover" ||
+      owner.protected.availability !== "unavailable" ||
+      !value ||
+      value.includes("\0")
+    ) {
+      this.host.say(SECRETS_KEYRING_WORDS.changed(there));
+      return;
+    }
+    this.choosingRecovery = true;
+    const password = Buffer.from(value);
+    let resume: (() => void) | undefined;
+    try {
+      resume = await owner.requests.pauseForRecovery();
+      if (!resume) {
+        this.host.say(SECRETS_RECOVERY_WORDS.restore.busy);
+        return;
+      }
+      const result = await seal.recover(password);
+      if (result === "restored" || result === "unknown") this.host.homeReplaced();
+      this.host.say(
+        result === "still-locked"
+          ? SECRETS_KEYRING_WORDS.wrong(there)
+          : SECRETS_RECOVERY_WORDS.restore[result],
+      );
+    } finally {
+      password.fill(0);
+      resume?.();
       this.choosingRecovery = false;
     }
   }
@@ -174,7 +217,9 @@ export class SecretsRecovery {
       // The local path cannot substitute an approval from a different computer.
       const reading = await current.protected.status();
       if (
-        (reading === "lost" || reading === "tampered") &&
+        (reading === "lost" ||
+          reading === "tampered" ||
+          this.host.options.seal?.state() === "no-copy") &&
         !(await current.protected.canConfirm())
       ) {
         this.host.say(SECRETS_RECOVERY_WORDS.cannotConfirmRefused);

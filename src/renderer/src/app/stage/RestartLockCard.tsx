@@ -4,7 +4,7 @@ import { SECRETS_KEYRING_WORDS } from "@shared/secrets";
 import { type CSSProperties, useEffect, useState } from "react";
 import { ResponseCard } from "../../design/cards/ResponseCard";
 import { changesOff, changesOffWords, isView } from "../../devices/viewWords";
-import { KeyringPasswordForm } from "../../settings/KeyringPasswordForm";
+import { KeyringPasswordForm, sealNotice } from "../../settings/KeyringPasswordForm";
 import { LABEL_GAP, ROW_GAP } from "../../settings/settingRows";
 import { useShellStore } from "../store";
 import "../../settings/secrets.css";
@@ -35,7 +35,8 @@ export function RestartLockCard({ lock, onDrawn }: { lock: RestartLock; onDrawn:
         }
       >
         <div>{m.secretsRestartWaiting()}</div>
-        {!lock.takesPassword ? (
+        {sealNotice(lock.seal) && <div>{sealNotice(lock.seal)}</div>}
+        {lock.seal === "no-copy" || lock.seal === "unavailable" ? null : !lock.takesPassword ? (
           <div>{m.secretsRestartThere({ computer })}</div>
         ) : isView(mac) && changesOff(mac) ? (
           <div role="status">{changesOffWords(mac)}</div>
@@ -43,7 +44,9 @@ export function RestartLockCard({ lock, onDrawn }: { lock: RestartLock; onDrawn:
           <>
             <KeyringPasswordForm
               there={computer}
+              key={lock.seal ?? "unlock"}
               create={false}
+              recover={lock.seal === "recover"}
               busy={busy}
               onSend={async (password) => {
                 setBusy(true);

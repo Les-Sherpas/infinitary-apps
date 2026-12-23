@@ -1,6 +1,16 @@
-import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS } from "@shared/secrets";
-import { type FormEvent, useId, useRef, useState } from "react";
+import * as m from "@shared/i18n/messages.generated";
+import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
+import { type ComponentProps, type FormEvent, useId, useRef, useState } from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
+
+export function sealNotice(seal: SecretsView["seal"]): string | undefined {
+  if (seal === "libraries") return m.secretsSealLibraries();
+  if (seal === "unavailable") return m.secretsSealUnavailable();
+  if (seal === "no-copy") return m.secretsSealNoCopy();
+  if (seal === "user" || seal === "device")
+    return [m.secretsSealStorage(), ...(seal === "device" ? [m.secretsSealGroup()] : [])].join(" ");
+  return undefined;
+}
 
 /**
  * Unlock and Set up keyring in a window on another computer, for a first
@@ -12,24 +22,28 @@ import { Button, SecretField, type SecretFieldHandle } from "../design";
 export function KeyringPasswordForm({
   there,
   create,
+  recover,
   busy,
   onSend,
 }: {
   /** The first mate's computer, which keeps the keyring. */
-  there: string;
+  there?: string;
   /** No keyring yet: the password makes one, so it is asked twice. */
   create: boolean;
+  recover?: boolean;
   busy: boolean;
-  onSend: (password: { value: string; create: boolean }) => Promise<void>;
+  onSend: (password: { value: string; create: boolean; recover?: true }) => Promise<void>;
 }) {
   const prefix = useId();
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
   const field = useRef<SecretFieldHandle>(null);
   const differ = create && again !== "" && password !== again;
-  const label = create
-    ? SECRET_ASK_CARD_WORDS.setup("no-keyring", false).button
-    : SECRET_ASK_CARD_WORDS.unlock;
+  const label = recover
+    ? m.secretsSealAction()
+    : create
+      ? SECRET_ASK_CARD_WORDS.setup("no-keyring", false).button
+      : SECRET_ASK_CARD_WORDS.unlock;
   const send = async (event: FormEvent) => {
     event.preventDefault();
     if (busy || differ) return;
@@ -40,7 +54,7 @@ export function KeyringPasswordForm({
     const value = password;
     setPassword("");
     setAgain("");
-    await onSend({ value, create });
+    await onSend({ value, create, ...(recover ? { recover: true as const } : {}) });
   };
   return (
     <form
@@ -48,9 +62,9 @@ export function KeyringPasswordForm({
       onSubmit={(event) => void send(event)}
       autoComplete="off"
       aria-label={label}
-      data-secrets-keyring={create ? "create" : "unlock"}
+      data-secrets-keyring={recover ? "recover" : create ? "create" : "unlock"}
     >
-      <p>{SECRETS_KEYRING_WORDS.how(there, create)}</p>
+      <p>{recover ? m.secretsSealRecover() : SECRETS_KEYRING_WORDS.how(there ?? "", create)}</p>
       <label htmlFor={`${prefix}-password`}>
         {SECRETS_KEYRING_WORDS.password}
         <SecretField
@@ -84,5 +98,30 @@ export function KeyringPasswordForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+export function SealRecoveryNotice({
+  view,
+  busy,
+  onSend,
+}: {
+  view: SecretsView;
+  busy: boolean;
+  onSend: ComponentProps<typeof KeyringPasswordForm>["onSend"];
+}) {
+  return (
+    <div className="fm-secrets-notice">
+      {view.seal === "recover" ? (
+        <KeyringPasswordForm create={false} recover busy={busy} onSend={onSend} />
+      ) : (
+        <p>{sealNotice(view.seal)}</p>
+      )}
+      {view.message && (
+        <p role="status" className="fm-secrets-locked-said">
+          {view.message}
+        </p>
+      )}
+    </div>
   );
 }

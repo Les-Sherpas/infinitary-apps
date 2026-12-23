@@ -137697,6 +137697,18 @@
               },
               "takesPassword": {
                 "type": "boolean"
+              },
+              "seal": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "device",
+                  "recover",
+                  "no-copy",
+                  "unavailable",
+                  "libraries",
+                  "access"
+                ]
               }
             },
             "required": [
@@ -138633,6 +138645,18 @@
           },
           "keyringPassword": {
             "type": "boolean"
+          },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
           },
           "copied": {
             "type": "object",
@@ -139672,6 +139696,18 @@
           "keyringPassword": {
             "type": "boolean"
           },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
+          },
           "copied": {
             "type": "object",
             "properties": {
@@ -139911,6 +139947,10 @@
                       },
                       "create": {
                         "type": "boolean"
+                      },
+                      "recover": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -141224,6 +141264,18 @@
           },
           "keyringPassword": {
             "type": "boolean"
+          },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
           },
           "copied": {
             "type": "object",

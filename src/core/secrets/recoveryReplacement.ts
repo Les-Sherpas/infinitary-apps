@@ -60,6 +60,9 @@ export async function replaceSecretHome(
         : undefined;
     const expected = await observeSecretHome(custody);
     if (typeof expected === "string") return expected === "lost" ? "unavailable" : expected;
+    // Neither a standby adoption without confirmation nor a remote signature
+    // can replace an unreadable seal that needs confirmation on the home.
+    if (expected.kind === "sealed" && (window || standby?.reason === null)) return "unavailable";
     try {
       if (window && input.operation !== "standby") {
         if (!ready) return "refused";
@@ -105,9 +108,12 @@ export async function replaceSecretHome(
     resume = await host.pause();
     if (!resume || host.busy()) return "busy";
     host.begin();
-    const history = ready
-      ? await ready.journal.snapshot()
-      : await openRecoveryHistory(dir, custody, now);
+    const history =
+      expected.kind === "sealed"
+        ? { entries: [], recovered: [] }
+        : ready
+          ? await ready.journal.snapshot()
+          : await openRecoveryHistory(dir, custody, now);
     if (typeof history === "string") return history;
     stage = await stageRecovery(dir, contents, history, now(), standby?.devices);
     if (window && !window.active()) return "refused";

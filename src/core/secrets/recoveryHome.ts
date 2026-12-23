@@ -26,7 +26,7 @@ type Envelope = z.infer<typeof envelopeSchema>;
 type Layout = { kind: "legacy"; root: Buffer } | { kind: "recovered"; envelope: Envelope };
 
 /** An exact native-root observation, not authority to change it. It contains no key. */
-export type HomeWitness = { kind: "absent" } | { kind: "value"; digest: string };
+export type HomeWitness = { kind: "absent" } | { kind: "value" | "sealed"; digest: string };
 export type SecretHome = { dir: string; custody: SecretCustody };
 export type HomeRefusal = "locked" | "unavailable" | "lost";
 
@@ -51,6 +51,36 @@ function layout(bytes: Buffer): Layout | undefined {
     return undefined;
   }
 }
+const copySchema = envelopeSchema.omit({ head: true, generation: true }).extend({
+  format: z.literal("infinitary-secrets-copy/1"),
+  generation: z.uuid().optional(),
+});
+
+/** A copy cannot serve as a native home, even to a build predating sealed custody. */
+export function keyringCopy(bytes: Buffer): Buffer | undefined {
+  const found = layout(bytes);
+  if (!found) return undefined;
+  const root = found.kind === "legacy" ? found.root.toString("base64") : found.envelope.root;
+  const generation = found.kind === "recovered" ? found.envelope.generation : undefined;
+  return Buffer.from(canonical({ format: "infinitary-secrets-copy/1", generation, root }));
+}
+
+/** A crash after selecting the seal can leave the original item in the keyring. */
+export function copiedRoot(base: string, bytes: Buffer): { dir: string; root: Buffer } | undefined {
+  const original = keyringCopy(bytes);
+  try {
+    const copy = copySchema.parse(JSON.parse((original ?? bytes).toString("utf8")));
+    return {
+      dir: copy.generation ? join(base, "recovered", copy.generation) : base,
+      root: Buffer.from(copy.root, "base64"),
+    };
+  } catch {
+    return undefined;
+  } finally {
+    original?.fill(0);
+  }
+}
+
 function identity(found: Layout): string {
   if (found.kind === "legacy") return sha256(found.root);
   const root = Buffer.from(found.envelope.root, "base64");
@@ -61,13 +91,15 @@ function identity(found: Layout): string {
   }
 }
 function witness(read: CustodyRead): HomeWitness | HomeRefusal {
+  if (read.kind === "unavailable" && read.cause === "seal" && read.sealOnlyDigest)
+    return { kind: "sealed", digest: read.sealOnlyDigest };
   if (read.kind === "value") return { kind: "value", digest: sha256(read.bytes) };
   return read.kind === "absent" ? { kind: "absent" } : read.kind;
 }
 function sameWitness(left: HomeWitness, right: HomeWitness): boolean {
   return (
     left.kind === right.kind &&
-    (left.kind === "absent" || (right.kind === "value" && left.digest === right.digest))
+    (left.kind === "absent" || (right.kind !== "absent" && left.digest === right.digest))
   );
 }
 
