@@ -283,6 +283,12 @@ describe("the presentation pass (INF-1073)", () => {
         cards: { listOpen: () => [], snapshot: () => [] },
         broadcastEvent: (event) => broadcast(event),
         emit: (channel) => pushes.push(channel),
+        // Each push is sent as it is built: the turn it waits for is the push tests'
+        // (`taskProtocol.push.test.ts`).
+        sendTurn: (run) => {
+          run();
+          return () => {};
+        },
       });
       const broadcast = (event: FmEvent) => {
         events.push(event);
