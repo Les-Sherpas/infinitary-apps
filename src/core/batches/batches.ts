@@ -91,6 +91,7 @@ import {
   hasMemberRefusal,
   heldVersions,
   hold,
+  keptBatchVersions,
   type LinePlace,
   namesChange,
   nextBatchAt,
@@ -1739,9 +1740,12 @@ export class Batches {
   }
 
   private save(repoId: string, record: BatchRecord): BatchRecord {
+    // Every write passes here, so whichever step moves the open batch's branch, the version it
+    // moved from stays named while the batch is open.
+    const kept = keptBatchVersions(this.record(repoId), record);
     // A batch that ended takes its checks reading with it.
-    if (!record.open && this.readings.delete(repoId)) this.options.checksRead?.(repoId);
-    this.options.repos.recordBatch(repoId, record);
-    return record;
+    if (!kept.open && this.readings.delete(repoId)) this.options.checksRead?.(repoId);
+    this.options.repos.recordBatch(repoId, kept);
+    return kept;
   }
 }

@@ -5177,6 +5177,39 @@
                         "head",
                         "since"
                       ]
+                    },
+                    "earlier": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "head": {
+                            "type": "string"
+                          },
+                          "members": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "taskId": {
+                                  "type": "string"
+                                },
+                                "head": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "taskId",
+                                "head"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "head",
+                          "members"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -7816,6 +7849,39 @@
                           "head",
                           "since"
                         ]
+                      },
+                      "earlier": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "head": {
+                              "type": "string"
+                            },
+                            "members": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string"
+                                  },
+                                  "head": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "taskId",
+                                  "head"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "head",
+                            "members"
+                          ]
+                        }
                       }
                     },
                     "required": [
@@ -10832,6 +10898,39 @@
                       "head",
                       "since"
                     ]
+                  },
+                  "earlier": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "head": {
+                          "type": "string"
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "head": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "head"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "head",
+                        "members"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -13339,6 +13438,39 @@
                       "head",
                       "since"
                     ]
+                  },
+                  "earlier": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "head": {
+                          "type": "string"
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "head": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "head"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "head",
+                        "members"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -27304,6 +27436,39 @@
                       "head",
                       "since"
                     ]
+                  },
+                  "earlier": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "head": {
+                          "type": "string"
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string"
+                              },
+                              "head": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "taskId",
+                              "head"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "head",
+                        "members"
+                      ]
+                    }
                   }
                 },
                 "required": [
