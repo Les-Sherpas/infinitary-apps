@@ -363,8 +363,6 @@ test("a saved story pairs the states of each view and preserves the old drawing"
     captionAfter: "figcaption",
   });
   // The line's own keys stay in the card; only the lone Shift reached the window's keys.
-  expect(
-    bridge.requests("inf:keyboard:offer").map((request) => (request as [{ key: string }])[0].key),
-  ).toEqual(["Shift"]);
+  expect(bridge.requests("inf:keyboard:offer").map((request) => request[0].key)).toEqual(["Shift"]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

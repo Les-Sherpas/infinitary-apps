@@ -110,7 +110,19 @@ export default async function seed(userDataDir: string, words: Words): Promise<v
         actions: [],
       });
     }
-    const pair = presentationCardBody({ ...staged, version: 2 }).match(/<img [^>]*>/g) ?? [];
+    const pair =
+      presentationCardBody({
+        ...staged,
+        version: 2,
+        taskId: TASK_ID,
+        revision: 1,
+        destination: {
+          host: "github.com",
+          projectId: 1,
+          fullName: "octo/meterlab",
+          visibility: "private",
+        },
+      }).match(/<img [^>]*>/g) ?? [];
     new CardStore(db).upsert({
       id: FIGURE_ID,
       title: words.figure,
