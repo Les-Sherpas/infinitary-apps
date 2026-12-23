@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { OUTSIDE_CARD_FOLDERS } from "../../src/core/pi/cardImages";
 import { CARD_PICTURE_HOST } from "../../src/shared/cardPictures";
 import { APP_FRAME_SCHEME } from "../../src/shared/csp";
 import { DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
@@ -92,6 +93,7 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
     mkdirSync(join(folder, "temp"), { recursive: true });
     const png = encodePng(320, 200, (x) => [40 + (x % 200), 90, 160]);
     writeFileSync(join(evidence, FM_REACH_PICTURE), png);
+    // e2e-fixture: input -- the crewmate's own evidence and temp files, which the first mate's card names.
     writeFileSync(join(folder, "temp", FM_REACH_PICTURE), png);
     writeFileSync(join(evidence, FM_REACH_LOG), "run 1: 12 passed, 0 failed\n");
     writeFileSync(join(evidence, FM_REACH_DEMO), DEMO_RECORDING.bytes);
@@ -160,7 +162,7 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
     await send(page, `${FM_REACH_OUTSIDE_MARKER} ${taskId} in ${evidence}.`);
     await expect(() => showCard(page, FM_REACH_REFUSED_TITLE)).toPass({ timeout: 45_000 });
     const refusal = cardBody(page, FM_REACH_REFUSED_TITLE).locator("[data-refusal]");
-    await expect(refusal).toContainText("is outside every folder this card may name");
+    await expect(refusal).toContainText(OUTSIDE_CARD_FOLDERS);
     await expect(refusal).toContainText(`${taskId} (${evidence})`);
     await expect(shownCard(page, "A stray picture")).toHaveCount(0);
   });

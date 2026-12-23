@@ -474,12 +474,18 @@ export async function resolvedTasks(
   );
 }
 
+/** The words a first mate card's refusal says of a path outside every folder it may name. */
+// i18n-exempt: a refusal served only to the model that emits the card
+export const OUTSIDE_CARD_FOLDERS = "is outside every folder this card may name";
+
 /** The sentence naming where a first mate card may name files from. */
 function acceptedFolders(tasks: readonly ResolvedTask[]): string {
   const here = tasks.filter((task) => task.elsewhere === undefined && task.evidenceDir);
+  // i18n-exempt: refusal words served only to the model that emits the card
   return here.length > 0
     ? `A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related: ${here.map((task) => `${task.ref} (${task.evidenceDir})`).join(", ")}.`
-    : "A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related, and this card names none on this computer.";
+    : // i18n-exempt: refusal words served only to the model that emits the card
+      "A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related, and this card names none on this computer.";
 }
 
 /**
@@ -502,9 +508,11 @@ export async function firstmateEvidenceFile(
   );
   if (elsewhere)
     throw new Error(
+      // i18n-exempt: a refusal served only to the model that emits the card
       `${what}: ${src} is kept on ${elsewhere.elsewhere}, where ${elsewhere.ref}'s crewmate runs; ask that task's crewmate to show it on its own card.`,
     );
   if (!isAbsolute(src))
+    // i18n-exempt: a refusal served only to the model that emits the card
     throw new Error(`${what}: ${src} is not an absolute path. ${acceptedFolders(tasks)}`);
   const file = await realpath(src).catch(() => undefined);
   const owner =
@@ -514,10 +522,12 @@ export async function firstmateEvidenceFile(
   if (file !== undefined && owner) return { file, owner };
   const away = tasks.filter((task) => task.elsewhere !== undefined);
   const wayOut = away.length
-    ? ` ${away.map((task) => task.ref).join(", ")} runs on another computer, where its files are kept: ask that task's crewmate to show them on its own card.`
+    ? // i18n-exempt: refusal words served only to the model that emits the card
+      ` ${away.map((task) => task.ref).join(", ")} runs on another computer, where its files are kept: ask that task's crewmate to show them on its own card.`
     : "";
   throw new Error(
-    `${what}: ${file === undefined ? `file not found: ${src}` : `${src} is outside every folder this card may name`}. ${acceptedFolders(tasks)}${wayOut}`,
+    // i18n-exempt: a refusal served only to the model that emits the card
+    `${what}: ${file === undefined ? `file not found: ${src}` : `${src} ${OUTSIDE_CARD_FOLDERS}`}. ${acceptedFolders(tasks)}${wayOut}`,
   );
 }
 

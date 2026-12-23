@@ -86,7 +86,9 @@ export async function keepFirstmateCardFiles(
   for (const named of paths) {
     const path = named.trim();
     if (!path)
+      // i18n-exempt: a refusal served only to the model that emits the card
       throw new Error("Card refused: a file in files is empty; name each file by its path.");
+    // i18n-exempt: a refusal served only to the model that emits the card
     const { owner } = await firstmateEvidenceFile(path, tasks, "Card refused");
     await mkdir(owner.dir, { recursive: true, mode: 0o700 });
     const root: CardFileRoot = {
