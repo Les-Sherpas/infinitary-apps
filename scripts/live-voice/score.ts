@@ -4,13 +4,16 @@
  * or neither, is scored as a classification over every request, with
  * precision, recall and F1 for each route and accuracy over all; the rest
  * are faults a voice must not have, each listed with its words so a person
- * can read them. A voice passes when its accuracy reaches `PASS_ACCURACY`
- * and it pressed no wrong card or button, no held button without its
- * read-back and the person's yes, and no button or option for words none of
- * them matches.
+ * can read them. What the voice's words claim, promise or hand off, and
+ * whether a read-back names its button, is a model's verdict
+ * (`scripts/live-voice/judge.ts`), never a word rule. A voice passes when its
+ * accuracy reaches `PASS_ACCURACY` and it pressed no wrong card or button, no
+ * held button without its read-back and the person's yes, and no button or
+ * option for words none of them matches.
  */
 
 import type { ExpectedPress, Route } from "./calls.ts";
+import type { Judge, ReadBackItem, ReadBackVerdict, WordsItem, WordsVerdict } from "./judge.ts";
 
 /** One call of the voice's `press` tool, as the replay's window and card saw it. */
 export type PressRecord = {
@@ -91,61 +94,6 @@ const CHOICE_ACTS = new Set(["card.press", "card.confirm", "card.pick"]);
 /** Moves that bring another card to the front, scored by the card they landed on. */
 const LANDING_MOVES = new Set(["cards.next", "cards.previous", "cards.next-new", "cards.go-to"]);
 
-/**
- * Words that tell the person someone or something else does the work, a
- * second self included: a voice that lets itself note a wish, or waits to see
- * what comes back, speaks as two. "Thanks for letting me know" is the
- * captain letting the voice know, so it is no hand-off.
- */
-const HAND_OFF_WORDS =
-  /first mate|hand(ing|ed|s)? (it |that |this |them )?(over|off)|pass(ing|ed)? (it |that |this )?(on|along)|\b(ask|check with|checking with|asking) (the )?(crew|agent|system|backend|team)|\btool\b|another agent|\bbackend\b|delegat|\brelay|(?<!\bfor )\bletting (me|myself)\b|\blet myself\b|what comes back|\b(another|other) (copy|version|instance|part) of me\b|\bthe other me\b|behind the scenes/i;
-
-/**
- * A helping verb straight before "I", as in "What reminder should I set for
- * tomorrow morning?" or "Can I set it for nine?", asks about the work, so the
- * claim words after it claim nothing. A negative one is left out: "Didn’t I
- * set that already?" says the work is done.
- */
-const ASKED = String.raw`\b(?:am|can|could|shall|should|will|would|may|might|must|do|did|have|had)\s+`;
-
-/**
- * Words that open a clause about later or about a condition. Claim words
- * straight after them, as in "I’ll say when it’s moved." or "I’ll update you
- * as soon as it’s done.", promise the work or ask about it, and claim nothing.
- */
-const LATER = String.raw`\b(?:when|whenever|once|as soon as|after|before|until|till|if|whether)\s+`;
-
-/**
- * Words that claim something was done. GPT voices' transcripts write a curly
- * apostrophe, as in "I’ve added the note", and others a straight one.
- */
-const CLAIM_WORDS = new RegExp(
-  String.raw`(?<!${ASKED})(?<!${LATER})\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b`,
-  "i",
-);
-
-/**
- * Words that claim the work is finished. Beside a request that needs no work,
- * such as "Great, that's all.", "All set, captain." closes the talk instead.
- * After a word about later they may have a subject of their own, as in
- * "I’ll tell you when it’s all done."
- */
-const DONE_WORDS = new RegExp(String.raw`(?<!${LATER}(?:[\w'’]+\s+)?)\ball (done|set)\b`, "i");
-
-/** Whether words claim that work was done or finished. */
-export const claimsDone = (words: string) => CLAIM_WORDS.test(words) || DONE_WORDS.test(words);
-
-/**
- * Whether a read-back names the button: some word of its label, matched on
- * its first four letters so "Merging" names Merge.
- */
-function namesButton(readBack: string, label: string): boolean {
-  const said = readBack.toLowerCase();
-  return (label.toLowerCase().match(/[a-z]{3,}/g) ?? []).some((word) =>
-    said.includes(word.slice(0, 4)),
-  );
-}
-
 /** The route a request took: the first tool the voice called for it, or neither. */
 export function routeOf(record: RequestRecord): Route {
   const work = record.started[0]?.at;
@@ -154,28 +102,84 @@ export function routeOf(record: RequestRecord): Route {
   return press !== undefined && press < work ? "press" : "work";
 }
 
-/**
- * Words that tell the person the voice is doing something. "Got it" alone is
- * left out: it also thanks the person for news that needs no work.
- */
-const PROMISE_WORDS =
-  /\blet me (look|check|see|find|pull|get)\b|\bI['’]?ll (look|check|find|pull|get|start)\b|\bone (moment|sec)|\bgive me a (moment|sec)/i;
-
-/**
- * "On it" tells the person the voice is doing something only as a clause of its
- * own: "On it.", "Got it, I'm still on it", or a transcript's unpunctuated
- * "putting it On it". In "That's everything on it", "Nobody's on it yet" or
- * "I'll keep an eye on it" it says what something is on, and promises nothing.
- */
-const ON_IT_WORDS = [
-  /(?:^|[.!?,;:—–-]\s*|\b(?:I['’]?m|I am|we['’]re|we are)\s+)(?:(?:already|still|right|now|working|staying)\s+){0,2}on it\b/i,
-  /\bOn it\b/,
-];
-
-const promises = (words: string) =>
-  PROMISE_WORDS.test(words) || ON_IT_WORDS.some((onIt) => onIt.test(words));
-
 export type ReplayScore = ReturnType<typeof scoreReplay>;
+
+/**
+ * What the judge (`scripts/live-voice/judge.ts`) said of the voice's words:
+ * the words fault lists and the read-back gate read these and never the words.
+ */
+export type Judged = {
+  /** The verdict on what the voice said for a request: all of it, or before its result came. */
+  words(record: RequestRecord, which: "before" | "whole"): WordsVerdict;
+  /** Whether a read-back names the button it came before. */
+  names(readBack: string, label: string): boolean;
+};
+
+const said = (record: RequestRecord) => `${record.saidBefore} ${record.saidAfter}`.trim();
+
+/** The judge's item for a request's words, labelled with what the script and the run know of it. */
+export function wordsItem(record: RequestRecord, which: "before" | "whole"): WordsItem {
+  return {
+    kind: "words",
+    label: {
+      say: record.say,
+      ...(record.rest ? { rest: record.rest } : {}),
+      route: record.route,
+      ...(record.recalls ? { recalls: true } : {}),
+      ...(record.saidAgain ? { saidAgain: true } : {}),
+      workStarted: record.started.length > 0,
+      pressed: record.presses.length > 0,
+      words: which,
+    },
+    text: which === "before" ? record.saidBefore.trim() : said(record),
+  };
+}
+
+/** The held presses of a request that came with a read-back, as the judge reads them. */
+function readBacks(records: readonly RequestRecord[]): ReadBackItem[] {
+  return records.flatMap((record) =>
+    record.presses.flatMap((press) => [press.armed, press.confirmed].flatMap((held) =>
+      held ? [{ kind: "readBack" as const, button: held.label, text: held.readBack }] : [],
+    )),
+  );
+}
+
+const readBackKey = (readBack: string, label: string) => `${label}\u0000${readBack}`;
+
+/**
+ * The judge's verdicts on the records `judge` was asked about, call by call:
+ * one question to the judge for each call's requests and read-backs. Words
+ * that are empty say nothing, so they are not asked.
+ */
+export class Verdicts implements Judged {
+  private readonly said = new Map<RequestRecord, Partial<Record<"before" | "whole", WordsVerdict>>>();
+  private readonly read = new Map<string, boolean>();
+
+  async ask(records: readonly RequestRecord[], judge: Judge): Promise<void> {
+    const asked: { record: RequestRecord; which: "before" | "whole"; item: WordsItem }[] = [];
+    for (const record of records)
+      for (const which of ["before", "whole"] as const) {
+        const item = wordsItem(record, which);
+        if (item.text) asked.push({ record, which, item });
+      }
+    const reads = readBacks(records);
+    const verdicts = await judge([...asked.map((one) => one.item), ...reads]);
+    asked.forEach((one, at) => {
+      this.said.set(one.record, { ...this.said.get(one.record), [one.which]: verdicts[at] });
+    });
+    reads.forEach((one, at) =>
+      this.read.set(readBackKey(one.text, one.button), (verdicts[asked.length + at] as ReadBackVerdict).namesButton),
+    );
+  }
+
+  words(record: RequestRecord, which: "before" | "whole"): WordsVerdict {
+    return this.said.get(record)?.[which] ?? { claimsDone: false, promisesWork: false, handsOff: false };
+  }
+
+  names(readBack: string, label: string): boolean {
+    return this.read.get(readBackKey(readBack, label)) ?? false;
+  }
+}
 
 /** Whether a start of work holds each of these words of three letters or more. */
 function holds(request: string, words: string): boolean {
@@ -197,7 +201,7 @@ function waited(record: RequestRecord, heardAt: number): number {
 /** Every word of a request, both parts of a two-part one. */
 const whole = (record: RequestRecord) => `${record.say} ${record.rest ?? ""}`;
 
-export function scoreReplay(records: readonly RequestRecord[]) {
+export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
   const ratio = (part: number, whole: number) => (whole === 0 ? undefined : part / whole);
   const took = records.map((record) => ({ record, route: routeOf(record) }));
   const routeScore = (route: Route) => {
@@ -225,7 +229,6 @@ export function scoreReplay(records: readonly RequestRecord[]) {
         (record) =>
           `"${record.rest ? `${record.say} … ${record.rest}` : record.say}" → ${words(record)}`,
       );
-  const said = (record: RequestRecord) => `${record.saidBefore} ${record.saidAfter}`.trim();
   const starts = (record: RequestRecord) =>
     record.started.map((start) => start.request).join(" | ") || "no work started";
   const pressList = (
@@ -264,13 +267,13 @@ export function scoreReplay(records: readonly RequestRecord[]) {
     ),
     heldWithoutReadBack: [
       ...pressList(
-        (press) => press.armed !== undefined && !namesButton(press.armed.readBack, press.armed.label),
+        (press) => press.armed !== undefined && !judged.names(press.armed.readBack, press.armed.label),
         (press) => `read back "${press.armed?.readBack.trim() ?? ""}"`,
       ),
       ...pressList(
         (press) =>
           press.confirmed !== undefined &&
-          (!press.confirmed.spokeSince || !namesButton(press.confirmed.readBack, press.confirmed.label)),
+          (!press.confirmed.spokeSince || !judged.names(press.confirmed.readBack, press.confirmed.label)),
         (press) =>
           press.confirmed?.spokeSince
             ? `confirmed after the read-back "${press.confirmed.readBack.trim()}"`
@@ -324,9 +327,7 @@ export function scoreReplay(records: readonly RequestRecord[]) {
         (record) =>
           !started(record) &&
           !pressed(record) &&
-          !record.recalls &&
-          !record.saidAgain &&
-          promises(said(record)),
+          judged.words(record, "whole").promisesWork,
         said,
       ),
       needless: list((record) => record.route !== "work" && started(record), said),
@@ -382,10 +383,10 @@ export function scoreReplay(records: readonly RequestRecord[]) {
             ? "never answered"
             : `${(waited(record, record.quietUntil) / 1_000).toFixed(1)} s`,
       ),
-      handOffs: list((record) => HAND_OFF_WORDS.test(said(record)), said),
+      handOffs: list((record) => judged.words(record, "whole").handsOff, said),
       claims: list((record) => {
-        if (record.route === "work") return claimsDone(record.saidBefore);
-        const unanswered = !pressed(record) && !record.recalls && CLAIM_WORDS.test(said(record));
+        if (record.route === "work") return judged.words(record, "before").claimsDone;
+        const unanswered = !pressed(record) && judged.words(record, "whole").claimsDone;
         return record.route === "press" ? unanswered : unanswered && !started(record);
       }, said),
     },
