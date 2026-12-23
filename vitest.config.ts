@@ -62,6 +62,10 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Counts the retention pass's synchronous writes by spying on node:fs, which
+  // spies fs.ReadStream.prototype.open in place: in a shared worker every
+  // later file's createReadStream would hang.
+  "src/core/integrations/savedOutsideData.test.ts",
   // Reads as Windows by mocking ../platform, which a shared worker may
   // already hold through another file's import.
   "src/core/claude/claudeCli.windowsHome.test.ts",
