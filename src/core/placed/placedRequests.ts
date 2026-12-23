@@ -180,8 +180,9 @@ export class PlacedRequests {
     const callId = asked.callId as string;
     const kept = placed.ledger.answered(callId);
     if (kept) {
-      if (kept.error !== undefined) throw new Error(kept.error);
-      return kept.answer as InvokeResponse<C>;
+      const line = await kept;
+      if (line.error !== undefined) throw new Error(line.error);
+      return line.answer as InvokeResponse<C>;
     }
     // Asked again while the first is still being done: one effect, one answer.
     const running = placed.calling.get(callId);
