@@ -595,8 +595,9 @@ describe("refusal-counts on answers that come after their call", () => {
   });
 
   it("counts once a refusal both a job's receipt and its exit tail show, even when the tail was cut", () => {
-    const tasksThenTests = `${TASKS_LIMIT_ZERO}; pnpm build; ${CLOSE_UNKNOWN}`;
-    const soFar = `${TASKS_LIMIT_ZERO_ANSWER}\n$ electron-vite build`;
+    const tasksThenTests = `git fetch origin main; ${TASKS_LIMIT_ZERO}; pnpm build; ${CLOSE_UNKNOWN}`;
+    const fetched = "From https://github.com/infinitary-labs/infinitary-apps\n";
+    const soFar = `${fetched} * branch            main       -> FETCH_HEAD\n${TASKS_LIMIT_ZERO_ANSWER}\n$ electron-vite build`;
     const lines = [
       // The receipt shows the refusal printed before the line became a job, and the whole tail
       // holds it again.
@@ -611,7 +612,7 @@ describe("refusal-counts on answers that come after their call", () => {
         `[job] background job 1a2b3c4d finished: "${tasksThenTests.slice(0, 80)}..." exited 1 after 41s. Output tail:\n${soFar}\nbuilt in 38.2s\n${CLOSE_UNKNOWN_ANSWER}`,
         "2026-12-20T09:10:44Z",
       ),
-      // This tail was cut inside the receipt's own output, which it repeats from there.
+      // This tail was cut inside the receipt's own output, before the refusal it repeats.
       piShellCall("w2", tasksThenTests, "2026-12-20T09:20:00Z"),
       piToolResult(
         "w2",
@@ -620,7 +621,7 @@ describe("refusal-counts on answers that come after their call", () => {
         "2026-12-20T09:20:03Z",
       ),
       piUserText(
-        `[job] background job 5e6f7a8b finished: "${tasksThenTests.slice(0, 80)}..." exited 1 after 41s. Output tail:\n[truncated 24 earlier characters; full text: $TMP/job-exit-tail-0c1d2e3f.txt]\n${soFar.slice(24)}\nbuilt in 38.2s\n${CLOSE_UNKNOWN_ANSWER}`,
+        `[job] background job 5e6f7a8b finished: "${tasksThenTests.slice(0, 80)}..." exited 1 after 41s. Output tail:\n[truncated ${fetched.length} earlier characters; full text: $TMP/job-exit-tail-0c1d2e3f.txt]\n${soFar.slice(fetched.length)}\nbuilt in 38.2s\n${CLOSE_UNKNOWN_ANSWER}`,
         "2026-12-20T09:20:44Z",
       ),
     ].join("\n");
@@ -671,9 +672,10 @@ describe("refusal-counts on answers that come after their call", () => {
       piShellCall("n2", REPORT_LINE, "2026-12-18T10:02:40Z"),
       piToolResult("n2", keptRefusalOf("report"), false, "2026-12-18T10:02:41Z"),
       piShellCall("n3", REPORT_LINE, "2026-12-18T10:03:10Z"),
+      // Run this time, it was refused in its own words.
       piToolResult(
         "n3",
-        `exit 1\n${keptRefusalOf("report").split("\n").slice(1).join("\n")}`,
+        `exit 1\nerror: "${ONCE_WORDS}"\ncode: REFUSED`,
         false,
         "2026-12-18T10:03:12Z",
       ),
