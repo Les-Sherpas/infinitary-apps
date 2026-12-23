@@ -46,7 +46,7 @@ describe("whether a pull request is someone else's", () => {
   // Bitbucket Data Center's numbers are user names, which it matches in any
   // case, so a number in another case is still the author's.
   it("holds for every author and every list of up to three sign-ins (bounded check)", () => {
-    const authors = [undefined, { id: "" }, { id: THEIRS }, { id: MINE }, { id: "Kun.Chen" }];
+    const authors = [undefined, { id: "" }, { id: THEIRS }, { id: MINE }, { id: "Marta.Okafor" }];
     const sign = [
       account(HOST, MINE, 1),
       account(HOST, undefined, 2),
@@ -54,7 +54,7 @@ describe("whether a pull request is someone else's", () => {
       account(ELSEWHERE, MINE, 4),
       account(ELSEWHERE, THEIRS, 5),
       account(HOST, "", 6),
-      account(HOST, "kun.chen", 7),
+      account(HOST, "marta.okafor", 7),
     ];
     const lists = listsOf(sign, 3);
     expect(lists).toHaveLength(1 + 7 + 49 + 343);

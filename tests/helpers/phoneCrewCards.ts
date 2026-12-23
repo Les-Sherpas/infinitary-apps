@@ -167,7 +167,8 @@ async function raiseCopyCard(core: Core): Promise<{ title: string; text: string 
  */
 async function raiseTheirCard(core: Core): Promise<{ title: string; handle: string }> {
   await clearPhoneCards(core);
-  // GitHub's number for the captain's own sign-in; the token is invented and never sent.
+  // GitHub's number for the captain's own sign-in. The token is invented; the phone home points GitHub at a closed
+  // local port (scripts/test-phone.ts, scripts/phone-test-home.ts), so its health tick never sends it.
   const forges = join(core.paths.userData, "forges");
   mkdirSync(join(forges, "github.com"), { recursive: true, mode: 0o700 });
   chmodSync(forges, 0o700);
