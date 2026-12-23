@@ -362,8 +362,13 @@ function swipePlanCritique(core: Core): { critique: string | null; line: string 
   const element = body ? CRITIQUE_LINE.exec(body)?.[0] : undefined;
   return {
     critique: planCritiqueOf(core.services.tasks.get(planner.id))?.run?.state ?? null,
+    // textOf joins a node's children with a space, so the empty dot before the words leaves blanks the phone never shows.
     line: element
-      ? parseDocument(element, { decodeEntities: true }).children.map(textOf).join("")
+      ? parseDocument(element, { decodeEntities: true })
+          .children.map(textOf)
+          .join("")
+          .replace(/\s+/g, " ")
+          .trim()
       : null,
   };
 }
