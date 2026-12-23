@@ -6,6 +6,7 @@ import { type CardFileKind, VIEWABLE_HEAD_BYTES, viewableType } from "@shared/vi
 import { isProtectedFile, type ProtectedPlaces, protectedFileMessage } from "../files/fileReach";
 import { HANDOVER_FILE_BYTES, sha256OfFile } from "../tasks/handoverFiles";
 import { git, writeGitBlob } from "../workspace/git";
+import { type FirstmateCardFolders, firstmateEvidenceFile, resolvedTasks } from "./cardImages";
 
 /**
  * Files for the captain on a card (docs/card-authoring.md, "Files for the
@@ -70,7 +71,40 @@ export async function keepCardFiles(
   return kept;
 }
 
-// i18n-exempt: refusal words served only to the crewmate's model
+/**
+ * Keeps the files a first mate card names, each by its absolute path in the
+ * evidence folder of a task the card names (`firstmateEvidenceFile`), under
+ * that task's id and in its `cards` folder, as its crewmate's card would.
+ */
+export async function keepFirstmateCardFiles(
+  paths: readonly string[],
+  folders: Pick<FirstmateCardFolders, "tasks" | "protectedPlaces">,
+): Promise<CardFile[]> {
+  if (paths.length === 0) return [];
+  const tasks = await resolvedTasks(folders);
+  const kept: CardFile[] = [];
+  for (const named of paths) {
+    const path = named.trim();
+    if (!path)
+      // i18n-exempt: a refusal served only to the model that emits the card
+      throw new Error("Card refused: a file in files is empty; name each file by its path.");
+    // i18n-exempt: a refusal served only to the model that emits the card
+    const { owner } = await firstmateEvidenceFile(path, tasks, "Card refused");
+    await mkdir(owner.dir, { recursive: true, mode: 0o700 });
+    const root: CardFileRoot = {
+      worktree: owner.realEvidence ?? owner.dir,
+      dir: owner.dir,
+      taskId: owner.taskId,
+      protectedPlaces: folders.protectedPlaces ?? [],
+    };
+    // The path as written: keepNamedFile resolves it again for its own checks,
+    // and its refusals and the file's name then say what the first mate wrote.
+    kept.push(await keepNamedFile(path, root, kept, CARD_REFUSED));
+  }
+  return kept;
+}
+
+// i18n-exempt: refusal words served only to the model that emits the card
 const CARD_REFUSED = {
   prefix: "Card refused:",
   again: "emit the card again",

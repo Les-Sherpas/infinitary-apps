@@ -307,12 +307,20 @@ Saved rows then offer Open and name the folder, while the counting row offers Op
 A revision passes its files again, and its list replaces the card's; a revision with none draws none.
 Files ride only the crewmate's own task's card, never a contribution to someone else's.
 A saved-story merge card takes its files only from its story's `files`, never from emit_card's, and each of its rows also says whether the file is in the change, made from this version or made from an earlier one (`docs/forge.md`, "Files on a merge card").
-The first mate's cards carry none, except a required step's card, which the host builds with the files of the card that declared the step (`docs/required-actions.md`, "The step's own card").
+The first mate's cards carry files only from a task they name ("A first mate card's files", below); a required step's card carries the files of the card that declared the step, which the host builds (`docs/required-actions.md`, "The step's own card").
 A past card draws the same rows from the card's latest version, matching what `inf:cards:file` serves, and bytes still move only on the click (INF-9315 part 1).
 The task record's Files tab gathers every card's files, pictures, recordings and sound clips in one list, each once, with the same rows and a Save all across cards that saves into one folder named for the task (`docs/task-card-tabs.md`, "The Files tab").
 A desktop older than major 16 whose hello does not list `card-files` gets the card without them (`legacyCardSnapshot`, `src/core/connection/cardCompatibility.ts`), and a computer that runs work sends a card's files to every home it takes work from.
 The crewmate's instructions tell it to hand the captain files on its card only where its computer takes work on the home's own major, and the first mate's sends a file for the captain back to its card only while every computer that runs work does (`computersFor`, `everyComputerTakesCardFiles`, `src/core/orchestrator/taskPlacement.ts`).
 On the iPhone and iPad (INF-7850 part 2) each file is a row with Open in place of Save, folding at five as the window's do, with no Save all; Open reads the file a piece at a time through the same `inf:cards:file` read and shows it in the system viewer, whose Share hands it on, keeping its copy only while the viewer shows it (`docs/ios.md`, "Files on a card").
+
+## A first mate card's files
+
+The first mate has no working copy, so its card names a file only by absolute path inside the evidence folder of a task it names in `task_id` or `related` (INF-16652's approved plan, part 1): a picture, a demo and its poster, a sound clip, a font, a JSON data block in its body, and its `files` for the captain.
+`firstmateCardFolders` (`src/core/orchestrator/firstmateTools.ts`) resolves each named task to `userData/crewmates/<taskId>/evidence/`, and `firstmateEvidenceFile` (`src/core/pi/cardImages.ts`) holds each path, through every symlink, to one of those folders.
+Every file then goes through the checks a crewmate's goes through, and its copy is kept in that task's `cards` folder under that task's id, as its crewmate's would be, so it is served, saved and purged with that task's own.
+A relative path, a path in a task the card does not name and a path out of a named folder are refused in words naming the folders the card may use.
+A task whose crewmate runs on another computer keeps its files there, which the home never reads: a path in its folder is refused with the way out, that task's crewmate shows it on its own card.
 
 ## The picture check
 
@@ -492,7 +500,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   The frame scheme's `images` host serves exactly those names (`src/main/frames/frameProtocol.ts`), so no picture's bytes ride the body, SQLite or the `inf:cards` push, and the card row records each picture's id, alt, size and group (`cards.pictures`).
   A `data:` picture and any other URL are left as written; the frame loads the first and nothing else.
   A scheme is two characters or more, so a Windows path such as `C:\...\evidence\shot.png` is a path the rules above judge, never a URL left as written, which the frame would show blank with no refusal (INF-9011).
-  The first mate has no working copy, so a path in one of its cards is refused.
+  A first mate card names one only from a task it names ("A first mate card's files", above).
 - **Groups.**
   Several `<img>` inside `<figure class="inf-pictures">` are one group, laid out by the frame stylesheet alone (`FRAME_BASE_STYLE`): the first leads under the plain `img` rule (never past the body's width; over 360 px tall, shrunk to fit 360 px and letterboxed on `--bg-1`, whole), the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile counting the rest, and the author's `<figcaption>` is the group's caption.
   A lone picture is a group of its own; a card holds as many groups as the answer needs.
@@ -539,7 +547,8 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   An MP4 plays in the viewer's `<video>` with Play, Pause, Replay and a seek slider, with its sound when it keeps one; a demo with sound starting to play stops any card's sound clip, so one sound plays at a time.
   A GIF is drawn only once Play is pressed, as an `<img>` of the served copy laid over its poster, at a fresh address each press so it starts from its first frame; its control reads Play, Stop and Replay, Stop takes the animation away, and once its verified length has played the poster returns with Replay.
   The viewer plays only a recording the card's body names, starts it at once only on the captain's own press (the window's user activation, which a body's script cannot give), pauses an MP4 and stops a GIF when the window is hidden and never loops either; its keys are its controls' own (the design skill's `PictureViewer.prompt.md`, "A demo").
-  The first mate has no working copy, so a demo in one of its cards is refused like a picture; an `app-frame://media/` address copied from another card is refused too, since a demo names a file, never a URL.
+  A first mate card names one only from a task it names ("A first mate card's files", above).
+  An `app-frame://media/` address copied from another card is refused, since a demo names a file, never a URL.
 - **Sound clips.**
   A crewmate may attach sound to any card when what it shows needs to be heard, such as narration a local voice tool made: `<figure data-inf-sound="<path to the clip>">` holding a `<figcaption>` that says what the clip is, and nothing that plays.
   Its path follows the picture rules - relative to the working copy, or absolute inside the task's evidence folder - and is never a URL.
@@ -568,7 +577,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   A font named by a URL - `data:`, `https:` or another card's `app-frame://typefaces/` address - is left as written; the frame loads only the last, which reaches a font the captain already has.
   The copies never ride the body, SQLite, the `inf:cards` push or the human-supervision export, which copies pictures only; they stay beside the task's pictures until the Settings purge.
   Only a preview carries one, since an `@font-face` needs a `<style>` sheet and a sheet makes a body a preview.
-  The first mate has no working copy, so a path in one of its cards is refused.
+  A first mate card names one only from a task it names ("A first mate card's files", above).
   A crewmate on a computer that runs work has its fonts checked and loaded there, and each kept copy goes home before the card (`inf:work:typeface`, `docs/helper.md`), to a home on protocol 8.9 or later; a paired view asks the home for one by name (`inf:cards:typeface`, `docs/view.md`).
   A system typeface a project names but does not ship (Apple's rounded face, say) is not a file, so a preview cannot load it.
 - **Data by reference.**
@@ -579,7 +588,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   No host of the frame scheme serves that address: the window answers the bridge's `data` request only for a name the card's own body carries (`FrameMountSpec.data`), reading the home's copy by its name (`inf:cards:data`), and refuses anything else with `capability_not_granted`, or a file the home cannot hand over with `data_failed`.
   A JSON block named by a URL, such as another card's `app-frame://data/` address, is left as written, and the bridge answers it as a name the body carries, as with pictures.
   The copies never ride the body, SQLite or the `inf:cards` push; they stay beside the task's pictures until the Settings purge.
-  The first mate has no working copy, so a path in one of its cards is refused.
+  A first mate card names one only from a task it names ("A first mate card's files", above).
   A crewmate on a computer that runs work has each file checked there and sent home before the card as a card's media (`inf:work:media`).
   A paired view and the phone read the home's copy by name (`inf:cards:data`, `docs/view.md`, `docs/ios.md`); a view or phone too old to know the verb draws the card with its script unable to read the file.
 - **Parts by reference.**
@@ -723,7 +732,7 @@ A script is for behavior - drawing a `<canvas>`, toggling a view, wiring a contr
   The app may load a card's page before it is shown and holds its scripts and its CSS and SVG animations until then, so nothing of the card's own plays unseen.
   A `DOMContentLoaded` or `load` listener a script adds still runs once; `document.write` does not work.
 - The bridge is `window.inf`: `inf.action(id, value?)` raises a declared action (the same ids as the card's `actions`; anything else is refused, and a value may be 4KB); `inf.theme` is the current theme and `inf.onTheme(listener)` fires when it changes - read token colors from `getComputedStyle(document.body)` again then; `inf.data(src)` answers the text of a data file the body names (Data by reference, above).
-  A crewmate's card may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
+  A card, the crewmate's or the first mate's, may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
   There is no drawing helper: a script that wants a figure writes the SVG itself.
