@@ -1059,6 +1059,26 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       wake: { facts: { kind: "timed-wait-over" } },
       words: "The time this task was waiting for has come. Carry on from where you stopped.",
     },
+    // #1318, INF-13176's plan part check-back-wakes-under-card: a check-back
+    // due while a card waits on the captain says the card still waits.
+    {
+      name: "under a card that waits on the captain",
+      wake: {
+        facts: {
+          kind: "timed-wait-over",
+          reason: "the captain's see-it-later ask",
+          captainCard: { title: "Run the Windows check on your runner?" },
+        },
+      },
+      words:
+        'The time this task was waiting for has come (the captain\'s see-it-later ask). Your card "Run the Windows check on your runner?" is still up and waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.',
+    },
+    {
+      name: "under a declared wait on the captain",
+      wake: { facts: { kind: "timed-wait-over", captainCard: {} } },
+      words:
+        "The time this task was waiting for has come. The task still waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.",
+    },
   ],
   "check-back-ask": [
     {
