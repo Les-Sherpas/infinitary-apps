@@ -61,18 +61,30 @@ export function retryAfterAt(header: string | null, now: number): number | undef
   return Number.isNaN(at) ? undefined : at;
 }
 
+/**
+ * A `retry-after` in whole seconds from now, from either form
+ * (`retryAfterAt`), as `ForgeApiResponse.retryAfterSeconds` carries it;
+ * null when absent, unreadable or past.
+ */
+export function retryAfterSecondsOf(header: string | null, now: number): number | null {
+  const at = retryAfterAt(header, now);
+  const seconds = at === undefined ? 0 : Math.ceil((at - now) / 1000);
+  return seconds > 0 ? seconds : null;
+}
+
 /** `x-ratelimit-reset` (epoch seconds) in epoch milliseconds, when it is one. */
 function resetOf(header: string | null | undefined): number | undefined {
   const reset = Number(header);
   return header && Number.isFinite(reset) && reset > 0 ? reset * 1000 : undefined;
 }
 
-/** GitHub's answer in a sentence, with the message it gave. */
+/** The host's answer in a sentence, with the message it gave; `place` names the host. */
 function answerWords(
   status: number,
   method: string,
   path: string,
   text: string,
+  place = "GitHub",
 ): { said: string; what: string } {
   let said = "";
   try {
@@ -85,7 +97,7 @@ function answerWords(
   } catch {
     said = cutText(text, 200);
   }
-  const what = `GitHub answered ${status} to ${method} ${path.split("?")[0]}${said ? `: ${said}` : ""}`;
+  const what = `${place} answered ${status} to ${method} ${path.split("?")[0]}${said ? `: ${said}` : ""}`;
   return { said, what };
 }
 
@@ -100,18 +112,20 @@ function allowanceSpent(facts: LimitFacts, what: string, now: number) {
 }
 
 /**
- * A raw API answer (`ForgeApi.call`, which answers every status) that
- * GitHub refused for its rate limit, as the wait a timed read keeps;
- * undefined for any other answer.
+ * A raw API answer (`ForgeApi.call`, which answers every status) that its
+ * host refused for its rate limit, as the wait a timed read keeps; `place`
+ * names the host in its words (`ForgeApi.place`). Undefined for any other
+ * answer.
  */
 export function githubLimitOf(
   response: Pick<ForgeApiResponse, "status" | "rateLimit" | "retryAfterSeconds" | "body">,
   method: string,
   path: string,
   now: number,
+  place = "GitHub",
 ): ForgeAllowanceSpent | undefined {
   if (response.status !== 403 && response.status !== 429) return undefined;
-  const { said, what } = answerWords(response.status, method, path, response.body);
+  const { said, what } = answerWords(response.status, method, path, response.body, place);
   const reset = response.rateLimit?.resetAt ? Date.parse(response.rateLimit.resetAt) : Number.NaN;
   return allowanceSpent(
     {

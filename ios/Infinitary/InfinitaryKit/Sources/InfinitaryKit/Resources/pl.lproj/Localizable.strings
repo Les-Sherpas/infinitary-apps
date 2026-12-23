@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "Wersja robocza nigdy się nie uruchamia. Wybierz „Włącz”, aby ją sprawdzić i włączyć.";
 "settingsAutomationEmpty" = "Nie ma jeszcze automatyzacji. Utwórz ją tutaj albo powiedz pierwszemu oficerowi, co i kiedy ma uruchamiać.";
 "settingsAutomationEnable" = "Włącz…";
+"settingsAutomationEventAnswerChanged" = "Jego odpowiedź się zmienia";
 "settingsAutomationEventIn" = "%1$@ w integracji %2$@";
 "settingsAutomationEventNotConnected" = "Integracja, która nie jest teraz połączona";
 "settingsAutomationEventReleasePublished" = "Zostaje opublikowane wydanie";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Wątek (link do wiadomości w Slacku)";
 "settingsAutomationFilterTaggedTag" = "Wzorzec nazwy tagu, na przykład ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Zadania (jedno lub więcej, oddzielone przecinkami)";
+"settingsAutomationFilterWatchBurst" = "Po uruchomieniu";
+"settingsAutomationFilterWatchFields" = "Pola (puste – wszystkie)";
+"settingsAutomationFilterWatchInput" = "Dane wejściowe";
+"settingsAutomationFilterWatchPath" = "Ścieżka do odczytu";
+"settingsAutomationFilterWatchRead" = "Odczyt";
+"settingsAutomationFilterWatchTell" = "Powiadom, gdy";
 "settingsAutomationFilterXFrom" = "Od (nazwa użytkownika w X, np. @handle, puste – ktokolwiek)";
 "settingsAutomationFirstMateGets" = "Twój pierwszy oficer dostaje";
 "settingsAutomationFri" = "pt.";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "Ustawienie „Używaj w” jej integracji w sekcji Ustawienia → Integracje pomija projekt tej reguły, więc nie odczytuje ona zdarzeń, dopóki „Używaj w” nie obejmie projektu albo reguła nie przejdzie do objętego projektu.";
 "settingsAutomationUseOnWhen" = "Czeka, aż „Używaj w” jej integracji obejmie jej projekt";
 "settingsAutomationVersion" = "wersja %1$@";
+"settingsAutomationWatchBurstEvery" = "Powiadamiaj o każdej zmianie";
+"settingsAutomationWatchBurstWait" = "Czekaj 15 minut";
+"settingsAutomationWatchPreviewEmpty" = "Odpowiedź nie ma teraz żadnych wierszy.";
+"settingsAutomationWatchPreviewLines" = "Wiersze odpowiedzi teraz: %1$@ z %2$@";
+"settingsAutomationWatchReadOnce" = "Odczytaj raz";
+"settingsAutomationWatchTellAny" = "Cokolwiek się zmieni";
+"settingsAutomationWatchTellNew" = "Pojawią się nowe wiersze";
 "settingsAutomationWed" = "śr.";
 "settingsAutomationWednesday" = "Środa";
 "settingsAutomationWhatHappens" = "Co się wydarzy";

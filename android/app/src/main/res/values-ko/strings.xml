@@ -5610,6 +5610,7 @@
     <string name="settingsAutomationDraftNote">초안은 실행되지 않아요. 확인하고 켜려면 켜기를 고르세요.</string>
     <string name="settingsAutomationEmpty">아직 자동화가 없어요. 여기서 만들거나, 일등항해사에게 무엇을 언제 실행할지 말해 주세요.</string>
     <string name="settingsAutomationEnable">켜기…</string>
+    <string name="settingsAutomationEventAnswerChanged">응답이 바뀔 때</string>
     <string name="settingsAutomationEventIn">%2$s의 %1$s</string>
     <string name="settingsAutomationEventNotConnected">지금 연결되지 않은 연동</string>
     <string name="settingsAutomationEventReleasePublished">릴리스가 게시됨</string>
@@ -5633,6 +5634,12 @@
     <string name="settingsAutomationFilterSlackThread">스레드(Slack 메시지 링크)</string>
     <string name="settingsAutomationFilterTaggedTag">태그 이름 패턴(예: ^v[0-9])</string>
     <string name="settingsAutomationFilterTaggedTasks">작업(하나 이상, 쉼표로 구분)</string>
+    <string name="settingsAutomationFilterWatchBurst">실행 후</string>
+    <string name="settingsAutomationFilterWatchFields">필드(비워 두면 전체)</string>
+    <string name="settingsAutomationFilterWatchInput">입력</string>
+    <string name="settingsAutomationFilterWatchPath">읽을 경로</string>
+    <string name="settingsAutomationFilterWatchRead">읽기</string>
+    <string name="settingsAutomationFilterWatchTell">알릴 때</string>
     <string name="settingsAutomationFilterXFrom">보낸 사람(@handle 같은 X 핸들, 비우면 누구나)</string>
     <string name="settingsAutomationFirstMateGets">일등항해사가 받는 것</string>
     <string name="settingsAutomationFri">금</string>
@@ -5767,6 +5774,13 @@
     <string name="settingsAutomationUseOnNote">설정 → 연동에서 이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서, 사용 범위에 프로젝트가 들어가거나 규칙이 포함된 프로젝트로 옮겨질 때까지 이벤트를 읽지 않아요.</string>
     <string name="settingsAutomationUseOnWhen">연동의 사용 범위에 프로젝트가 들어가기를 기다리는 중</string>
     <string name="settingsAutomationVersion">버전 %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">바뀔 때마다 알리기</string>
+    <string name="settingsAutomationWatchBurstWait">15분 기다리기</string>
+    <string name="settingsAutomationWatchPreviewEmpty">지금은 응답에 줄이 없습니다.</string>
+    <string name="settingsAutomationWatchPreviewLines">지금 응답의 줄: %2$s줄 중 %1$s줄</string>
+    <string name="settingsAutomationWatchReadOnce">한 번 읽기</string>
+    <string name="settingsAutomationWatchTellAny">무엇이든 바뀔 때</string>
+    <string name="settingsAutomationWatchTellNew">새 줄이 생길 때</string>
     <string name="settingsAutomationWed">수</string>
     <string name="settingsAutomationWednesday">수요일</string>
     <string name="settingsAutomationWhatHappens">일어나는 일</string>

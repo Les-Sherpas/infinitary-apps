@@ -372,11 +372,12 @@ export class GithubGatewayService {
   }
 
   /**
-   * An Automation rule's look at GitHub's events through the same sign-in
-   * (docs/integrations.md, "GitHub's events"): a read, under the same shape
+   * An Automation rule's timed look through a forge sign-in, at GitHub's
+   * events or a watch's read on any forge (docs/integrations.md, "GitHub's
+   * events", "A watch"): a read, under the same shape
    * checks and answer cap, that throws when it cannot read, so the rule
-   * keeps its place and waits; a rate-limit refusal throws the host's wait
-   * (`ForgeAllowanceSpent`), which holds the rule's looks until then.
+   * keeps its place and waits; any forge's rate-limit refusal throws the
+   * host's wait (`ForgeAllowanceSpent`), which holds the rule's looks until then.
    */
   readForLook(input: GithubReadInput, host?: string): Promise<string> {
     return this.answerWith(
@@ -521,11 +522,11 @@ export class GithubGatewayService {
       let outcome: string | OversizedAnswer;
       try {
         const response = fromPlace(await this.send(caller, api, route.method, path), skip);
-        // A look is the host's own timed read: GitHub refusing it for its
+        // A look is the host's own timed read: any forge refusing it for its
         // rate limit is a wait the rule keeps, never an answer to read.
         const limited =
           caller === LOOK_CALLS
-            ? githubLimitOf(response, route.method, path, this.options.now())
+            ? githubLimitOf(response, route.method, path, this.options.now(), api.place)
             : undefined;
         if (limited) throw limited;
         outcome = serve(response);

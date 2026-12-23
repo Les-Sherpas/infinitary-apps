@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "下書きは実行されません。「オンにする」を選ぶと確認してオンにできます。";
 "settingsAutomationEmpty" = "自動化はまだありません。ここで作るか、何をいつ実行するかを一等航海士に伝えてください。";
 "settingsAutomationEnable" = "オンにする…";
+"settingsAutomationEventAnswerChanged" = "応答が変わったとき";
 "settingsAutomationEventIn" = "%2$@ の %1$@";
 "settingsAutomationEventNotConnected" = "現在接続されていない連携";
 "settingsAutomationEventReleasePublished" = "リリースが公開される";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "スレッド（Slack のメッセージリンク）";
 "settingsAutomationFilterTaggedTag" = "タグ名のパターン（例：^v[0-9]）";
 "settingsAutomationFilterTaggedTasks" = "タスク（1 つ以上をカンマ区切りで）";
+"settingsAutomationFilterWatchBurst" = "実行のあと";
+"settingsAutomationFilterWatchFields" = "フィールド（空欄ならすべて）";
+"settingsAutomationFilterWatchInput" = "入力";
+"settingsAutomationFilterWatchPath" = "読み取るパス";
+"settingsAutomationFilterWatchRead" = "読み取り";
+"settingsAutomationFilterWatchTell" = "知らせる条件";
 "settingsAutomationFilterXFrom" = "送信者（X のハンドル。例: @handle。空なら誰でも）";
 "settingsAutomationFirstMateGets" = "一等航海士が受け取る内容";
 "settingsAutomationFri" = "金";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。";
 "settingsAutomationUseOnWhen" = "連携の使用先にこのプロジェクトが加わるのを待っています";
 "settingsAutomationVersion" = "バージョン %1$@";
+"settingsAutomationWatchBurstEvery" = "変わるたびに知らせる";
+"settingsAutomationWatchBurstWait" = "15 分待つ";
+"settingsAutomationWatchPreviewEmpty" = "現在、応答に行はありません。";
+"settingsAutomationWatchPreviewLines" = "現在の応答の行：%2$@ 行中 %1$@ 行";
+"settingsAutomationWatchReadOnce" = "一度読む";
+"settingsAutomationWatchTellAny" = "何かが変わったとき";
+"settingsAutomationWatchTellNew" = "新しい行が増えたとき";
 "settingsAutomationWed" = "水";
 "settingsAutomationWednesday" = "水曜日";
 "settingsAutomationWhatHappens" = "起きること";

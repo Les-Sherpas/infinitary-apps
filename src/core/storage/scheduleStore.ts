@@ -85,6 +85,13 @@ export type ScheduleRecord = {
    * text it runs. Absent on a rule saved in the app.
    */
   source?: RuleSource;
+  /**
+   * The read a watch was saved or turned on for in Settings, by its hash
+   * (`watchReadKey`, docs/automation.md "Watches"): the captain's yes to a
+   * read that asks. Absent on a rule the first mate saved and on every
+   * other rule.
+   */
+  readYes?: string;
 };
 
 export type RuleSource = { repoId: string; key: string; commit: string };
@@ -198,6 +205,7 @@ type Row = {
   source_repo: string | null;
   source_key: string | null;
   source_commit: string | null;
+  event_read_yes?: string | null;
 };
 
 type RunRow = {
@@ -354,6 +362,7 @@ function fromRow(row: Row): ScheduleRecord {
     ...(row.task_id !== null ? { task: row.task_id } : {}),
     ...standingStartsOf(row.standing_starts),
     ...(row.id === HEARTBEAT_RULE_ID ? { brought: "heartbeat" as const } : {}),
+    ...(row.event_read_yes ? { readYes: row.event_read_yes } : {}),
     ...(row.source_repo && row.source_key && row.source_commit
       ? { source: { repoId: row.source_repo, key: row.source_key, commit: row.source_commit } }
       : {}),
@@ -395,6 +404,27 @@ function sourceColumns(record: ScheduleRecord): {
   };
 }
 
+/**
+ * A watch's yes column, named and valued, written only where the rule has
+ * one, so every other rule's statements stay the ones a profile from
+ * before the column takes, as `sourceColumns` keeps its own.
+ */
+function readYesColumns(record: ScheduleRecord): {
+  names: string;
+  marks: string;
+  set: string;
+  values: string[];
+} {
+  if (!record.readYes) return { names: "", marks: "", set: "", values: [] };
+  return {
+    // i18n-exempt: SQL, never shown to a person
+    names: ", event_read_yes",
+    marks: ", ?",
+    set: ", event_read_yes = ?",
+    values: [record.readYes],
+  };
+}
+
 function standingStartsColumn(record: ScheduleRecord): string | null {
   const answers = record.standingStarts;
   return answers && Object.keys(answers).length > 0 ? JSON.stringify(answers) : null;
@@ -405,10 +435,11 @@ export class ScheduleStore {
 
   insert(record: ScheduleRecord): void {
     const source = sourceColumns(record);
+    const yes = readYesColumns(record);
     this.db
       .prepare(
-        `INSERT INTO schedules (id, spec_kind, interval_minutes, hour, minute, at, days, time_zone, event_integration, event_name, event_filter, event_waits_for, also_at, prompt, next_fire, created_at, captain_requested, name, state, revision, project_id, event_cursor, event_connection, card_id, task_id, standing_starts${source.names})
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${source.marks})`,
+        `INSERT INTO schedules (id, spec_kind, interval_minutes, hour, minute, at, days, time_zone, event_integration, event_name, event_filter, event_waits_for, also_at, prompt, next_fire, created_at, captain_requested, name, state, revision, project_id, event_cursor, event_connection, card_id, task_id, standing_starts${source.names}${yes.names})
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${source.marks}${yes.marks})`,
       )
       .run(
         record.id,
@@ -427,16 +458,20 @@ export class ScheduleStore {
         record.task ?? null,
         standingStartsColumn(record),
         ...source.values,
+        ...yes.values,
       );
   }
 
   save(record: ScheduleRecord): void {
     const source = sourceColumns(record);
+    // A yes stays once kept: it names the read it was given for, so it never
+    // covers another one (`watchReadKey`).
+    const yes = readYesColumns(record);
     this.db
       .prepare(
         `UPDATE schedules SET spec_kind = ?, interval_minutes = ?, hour = ?, minute = ?, at = ?, days = ?, time_zone = ?,
            event_integration = ?, event_name = ?, event_filter = ?, event_waits_for = ?, also_at = ?, prompt = ?, next_fire = ?, captain_requested = ?, name = ?, state = ?,
-           revision = ?, project_id = ?, event_cursor = ?, event_connection = ?, card_id = ?, task_id = ?, standing_starts = ?${source.set}
+           revision = ?, project_id = ?, event_cursor = ?, event_connection = ?, card_id = ?, task_id = ?, standing_starts = ?${source.set}${yes.set}
            WHERE id = ?`,
       )
       .run(
@@ -454,6 +489,7 @@ export class ScheduleStore {
         record.task ?? null,
         standingStartsColumn(record),
         ...source.values,
+        ...yes.values,
         record.id,
       );
   }

@@ -5192,6 +5192,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationDraftNote`() -> String { PhoneWords.format("settingsAutomationDraftNote", []) }
     public static func `settingsAutomationEmpty`() -> String { PhoneWords.format("settingsAutomationEmpty", []) }
     public static func `settingsAutomationEnable`() -> String { PhoneWords.format("settingsAutomationEnable", []) }
+    public static func `settingsAutomationEventAnswerChanged`() -> String { PhoneWords.format("settingsAutomationEventAnswerChanged", []) }
     public static func `settingsAutomationEventIn`(`event`: String, `integration`: String) -> String { PhoneWords.format("settingsAutomationEventIn", [`event`, `integration`]) }
     public static func `settingsAutomationEventNotConnected`() -> String { PhoneWords.format("settingsAutomationEventNotConnected", []) }
     public static func `settingsAutomationEventReleasePublished`() -> String { PhoneWords.format("settingsAutomationEventReleasePublished", []) }
@@ -5215,6 +5216,12 @@ public enum PhoneMessages {
     public static func `settingsAutomationFilterSlackThread`() -> String { PhoneWords.format("settingsAutomationFilterSlackThread", []) }
     public static func `settingsAutomationFilterTaggedTag`() -> String { PhoneWords.format("settingsAutomationFilterTaggedTag", []) }
     public static func `settingsAutomationFilterTaggedTasks`() -> String { PhoneWords.format("settingsAutomationFilterTaggedTasks", []) }
+    public static func `settingsAutomationFilterWatchBurst`() -> String { PhoneWords.format("settingsAutomationFilterWatchBurst", []) }
+    public static func `settingsAutomationFilterWatchFields`() -> String { PhoneWords.format("settingsAutomationFilterWatchFields", []) }
+    public static func `settingsAutomationFilterWatchInput`() -> String { PhoneWords.format("settingsAutomationFilterWatchInput", []) }
+    public static func `settingsAutomationFilterWatchPath`() -> String { PhoneWords.format("settingsAutomationFilterWatchPath", []) }
+    public static func `settingsAutomationFilterWatchRead`() -> String { PhoneWords.format("settingsAutomationFilterWatchRead", []) }
+    public static func `settingsAutomationFilterWatchTell`() -> String { PhoneWords.format("settingsAutomationFilterWatchTell", []) }
     public static func `settingsAutomationFilterXFrom`() -> String { PhoneWords.format("settingsAutomationFilterXFrom", []) }
     public static func `settingsAutomationFirstMateGets`() -> String { PhoneWords.format("settingsAutomationFirstMateGets", []) }
     public static func `settingsAutomationFri`() -> String { PhoneWords.format("settingsAutomationFri", []) }
@@ -5343,6 +5350,13 @@ public enum PhoneMessages {
     public static func `settingsAutomationUseOnNote`() -> String { PhoneWords.format("settingsAutomationUseOnNote", []) }
     public static func `settingsAutomationUseOnWhen`() -> String { PhoneWords.format("settingsAutomationUseOnWhen", []) }
     public static func `settingsAutomationVersion`(`version`: String) -> String { PhoneWords.format("settingsAutomationVersion", [`version`]) }
+    public static func `settingsAutomationWatchBurstEvery`() -> String { PhoneWords.format("settingsAutomationWatchBurstEvery", []) }
+    public static func `settingsAutomationWatchBurstWait`() -> String { PhoneWords.format("settingsAutomationWatchBurstWait", []) }
+    public static func `settingsAutomationWatchPreviewEmpty`() -> String { PhoneWords.format("settingsAutomationWatchPreviewEmpty", []) }
+    public static func `settingsAutomationWatchPreviewLines`(`shown`: String, `total`: String) -> String { PhoneWords.format("settingsAutomationWatchPreviewLines", [`shown`, `total`]) }
+    public static func `settingsAutomationWatchReadOnce`() -> String { PhoneWords.format("settingsAutomationWatchReadOnce", []) }
+    public static func `settingsAutomationWatchTellAny`() -> String { PhoneWords.format("settingsAutomationWatchTellAny", []) }
+    public static func `settingsAutomationWatchTellNew`() -> String { PhoneWords.format("settingsAutomationWatchTellNew", []) }
     public static func `settingsAutomationWed`() -> String { PhoneWords.format("settingsAutomationWed", []) }
     public static func `settingsAutomationWednesday`() -> String { PhoneWords.format("settingsAutomationWednesday", []) }
     public static func `settingsAutomationWhatHappens`() -> String { PhoneWords.format("settingsAutomationWhatHappens", []) }
@@ -13971,6 +13985,7 @@ extension PhoneWords {
         "settingsAutomationDraftNote": [],
         "settingsAutomationEmpty": [],
         "settingsAutomationEnable": [],
+        "settingsAutomationEventAnswerChanged": [],
         "settingsAutomationEventIn": ["event", "integration"],
         "settingsAutomationEventNotConnected": [],
         "settingsAutomationEventReleasePublished": [],
@@ -13994,6 +14009,12 @@ extension PhoneWords {
         "settingsAutomationFilterSlackThread": [],
         "settingsAutomationFilterTaggedTag": [],
         "settingsAutomationFilterTaggedTasks": [],
+        "settingsAutomationFilterWatchBurst": [],
+        "settingsAutomationFilterWatchFields": [],
+        "settingsAutomationFilterWatchInput": [],
+        "settingsAutomationFilterWatchPath": [],
+        "settingsAutomationFilterWatchRead": [],
+        "settingsAutomationFilterWatchTell": [],
         "settingsAutomationFilterXFrom": [],
         "settingsAutomationFirstMateGets": [],
         "settingsAutomationFri": [],
@@ -14122,6 +14143,13 @@ extension PhoneWords {
         "settingsAutomationUseOnNote": [],
         "settingsAutomationUseOnWhen": [],
         "settingsAutomationVersion": ["version"],
+        "settingsAutomationWatchBurstEvery": [],
+        "settingsAutomationWatchBurstWait": [],
+        "settingsAutomationWatchPreviewEmpty": [],
+        "settingsAutomationWatchPreviewLines": ["shown", "total"],
+        "settingsAutomationWatchReadOnce": [],
+        "settingsAutomationWatchTellAny": [],
+        "settingsAutomationWatchTellNew": [],
         "settingsAutomationWed": [],
         "settingsAutomationWednesday": [],
         "settingsAutomationWhatHappens": [],

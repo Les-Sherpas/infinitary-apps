@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -415,6 +415,7 @@ MCP 伺服器標為「**破壞性**」的動作保留各自的規則；傳送會
 - Gmail：**收到郵件**。
 - 日曆：**日曆活動有變更**。
 - 有提供這項功能的 MCP 伺服器：**資源有變更**。
+- GitHub、GitLab、Bitbucket、Google 以及 MCP 伺服器的唯讀工具：你指定的一次讀取（例如 GitHub 路徑）「**其回答有所變化**」。
 - X：來自任何人或來自你指定的某個 X 使用者名稱的「**有人提及你**」。
 - Slack：在你用連結指定的討論串中「**有人在討論串中回覆**」，在你用 ID 或連結指定的對話中「**有訊息發布到對話中**」，以及在任何地方或某個對話中「**有人提及你**」，傳給你的私訊也算作提及。
 

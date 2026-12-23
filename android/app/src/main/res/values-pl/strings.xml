@@ -6240,6 +6240,7 @@
     <string name="settingsAutomationDraftNote">Wersja robocza nigdy się nie uruchamia. Wybierz „Włącz”, aby ją sprawdzić i włączyć.</string>
     <string name="settingsAutomationEmpty">Nie ma jeszcze automatyzacji. Utwórz ją tutaj albo powiedz pierwszemu oficerowi, co i kiedy ma uruchamiać.</string>
     <string name="settingsAutomationEnable">Włącz…</string>
+    <string name="settingsAutomationEventAnswerChanged">Jego odpowiedź się zmienia</string>
     <string name="settingsAutomationEventIn">%1$s w integracji %2$s</string>
     <string name="settingsAutomationEventNotConnected">Integracja, która nie jest teraz połączona</string>
     <string name="settingsAutomationEventReleasePublished">Zostaje opublikowane wydanie</string>
@@ -6263,6 +6264,12 @@
     <string name="settingsAutomationFilterSlackThread">Wątek (link do wiadomości w Slacku)</string>
     <string name="settingsAutomationFilterTaggedTag">Wzorzec nazwy tagu, na przykład ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Zadania (jedno lub więcej, oddzielone przecinkami)</string>
+    <string name="settingsAutomationFilterWatchBurst">Po uruchomieniu</string>
+    <string name="settingsAutomationFilterWatchFields">Pola (puste – wszystkie)</string>
+    <string name="settingsAutomationFilterWatchInput">Dane wejściowe</string>
+    <string name="settingsAutomationFilterWatchPath">Ścieżka do odczytu</string>
+    <string name="settingsAutomationFilterWatchRead">Odczyt</string>
+    <string name="settingsAutomationFilterWatchTell">Powiadom, gdy</string>
     <string name="settingsAutomationFilterXFrom">Od (nazwa użytkownika w X, np. @handle, puste – ktokolwiek)</string>
     <string name="settingsAutomationFirstMateGets">Twój pierwszy oficer dostaje</string>
     <string name="settingsAutomationFri">pt.</string>
@@ -6406,6 +6413,13 @@
     <string name="settingsAutomationUseOnNote">Ustawienie „Używaj w” jej integracji w sekcji Ustawienia → Integracje pomija projekt tej reguły, więc nie odczytuje ona zdarzeń, dopóki „Używaj w” nie obejmie projektu albo reguła nie przejdzie do objętego projektu.</string>
     <string name="settingsAutomationUseOnWhen">Czeka, aż „Używaj w” jej integracji obejmie jej projekt</string>
     <string name="settingsAutomationVersion">wersja %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Powiadamiaj o każdej zmianie</string>
+    <string name="settingsAutomationWatchBurstWait">Czekaj 15 minut</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Odpowiedź nie ma teraz żadnych wierszy.</string>
+    <string name="settingsAutomationWatchPreviewLines">Wiersze odpowiedzi teraz: %1$s z %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Odczytaj raz</string>
+    <string name="settingsAutomationWatchTellAny">Cokolwiek się zmieni</string>
+    <string name="settingsAutomationWatchTellNew">Pojawią się nowe wiersze</string>
     <string name="settingsAutomationWed">śr.</string>
     <string name="settingsAutomationWednesday">Środa</string>
     <string name="settingsAutomationWhatHappens">Co się wydarzy</string>
