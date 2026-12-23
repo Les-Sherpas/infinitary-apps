@@ -147,6 +147,12 @@ import XCTest
     /// the Settings button's value names before its reach; piece 2 takes the top bar's computer button away, so a step
     /// reaches the page through Settings.
     func computerDetails(repeatDiscarded: Bool = true) {
+        // Beside a card the message box keeps the keyboard after a send, and the keyboard's Done stands where Settings sits.
+        let done = app.navigationBars.buttons["dismiss-phone-keyboard"]
+        if done.exists {
+            tapOnPhone(done)
+            XCTAssertTrue(done.waitForAbsence(timeout: 10), app.debugDescription)
+        }
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
         let shown = (settings.value as? String)?.components(separatedBy: " · ").first ?? ""
