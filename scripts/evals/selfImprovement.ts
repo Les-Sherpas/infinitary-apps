@@ -201,4 +201,6 @@ export const evaluation = {
   name: "self-improvement-guide",
   cases: selfImprovementCases,
   host: selfImprovementHost,
+  // Add these saves up to six reviews after reading the guide, the projects and the automations.
+  firstmateCalls: 12,
 };
