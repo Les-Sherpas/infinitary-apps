@@ -4101,7 +4101,7 @@
 "phoneWorkspaceTabs" = "Záložky";
 "placeAs" = "jako %1$@";
 "placeDirectedAwayWait" = "Čeká, až se počítač %1$@ vrátí, jak říká vaše trvalá zásada: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
-"placeDirectedChose" = "Režim „Automaticky“ vybral počítač %1$@ podle vaší trvalé zásady „%2$@“.";
+"placeDirectedChose" = "Režim „Automaticky“ vybral %1$@ podle vaší trvalé zásady „%2$@“.";
 "placeDirectedHoldWait" = "Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač %1$@: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeDirectedHoldWaitHere" = "Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „%1$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeDirectedRoomWait" = "Čeká na volnou kapacitu na počítači %1$@, jak říká vaše trvalá zásada: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";

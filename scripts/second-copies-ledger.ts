@@ -418,7 +418,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
     "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
-    "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 1)],
+    "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],
   },
 
   twins: {

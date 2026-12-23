@@ -5064,7 +5064,7 @@
     <string name="phoneWorkspaceTabs">Záložky</string>
     <string name="placeAs">jako %1$s</string>
     <string name="placeDirectedAwayWait">Čeká, až se počítač %1$s vrátí, jak říká vaše trvalá zásada: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
-    <string name="placeDirectedChose">Režim „Automaticky“ vybral počítač %1$s podle vaší trvalé zásady „%2$s“.</string>
+    <string name="placeDirectedChose">Režim „Automaticky“ vybral %1$s podle vaší trvalé zásady „%2$s“.</string>
     <string name="placeDirectedHoldWait">Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač %1$s: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeDirectedHoldWaitHere">Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „%1$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeDirectedRoomWait">Čeká na volnou kapacitu na počítači %1$s, jak říká vaše trvalá zásada: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
