@@ -6,6 +6,7 @@ import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import type { Spelling } from "@shared/codeNames";
 import {
   type DecisionsView,
+  decisionsViewBeforeCatalog,
   decisionsViewBeforeChecks,
   decisionsViewBeforeGemini,
   decisionsViewBeforeLastUse,
@@ -914,6 +915,8 @@ export const DECISION_CHECKS = contractChange("decision-checks");
 export const DECISION_GEMINI = contractChange("gemini-decision-model");
 /** A last answer that names its use and every answer of its call (`decision-last-use.md`). */
 export const DECISION_LAST_USE = contractChange("decision-last-use");
+/** Every decision provider, ready or locked, with its model count (`decision-catalog.md`). */
+export const DECISION_CATALOG = contractChange("decision-catalog");
 /** The answers that carry the Decisions view, which an older view reads strictly. */
 const DECISIONS_CHANNELS = new Set([
   "inf:settings:decisions",
@@ -923,16 +926,17 @@ const DECISIONS_CHANNELS = new Set([
   "inf:decisions:use:set",
 ]);
 
-/** The Decisions view as a view from before `decision-checks`, `decision-providers` or `decision-last-use` reads it. */
+/** The Decisions view as a view from before `decision-catalog`, `decision-checks`, `decision-providers` or `decision-last-use` reads it. */
 export function decisionsFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
 ): unknown {
   if (!DECISIONS_CHANNELS.has(channel)) return value;
-  const gemini = listsChange(changes, DECISION_GEMINI)
+  const listed = listsChange(changes, DECISION_CATALOG)
     ? (value as DecisionsView)
-    : decisionsViewBeforeGemini(value as DecisionsView);
+    : decisionsViewBeforeCatalog(value as DecisionsView);
+  const gemini = listsChange(changes, DECISION_GEMINI) ? listed : decisionsViewBeforeGemini(listed);
   const known = listsChange(changes, DECISION_LAST_USE)
     ? gemini
     : decisionsViewBeforeLastUse(gemini);

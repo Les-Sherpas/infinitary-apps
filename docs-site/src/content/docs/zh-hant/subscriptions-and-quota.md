@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -252,6 +254,14 @@ Codex 和 Grok 模型可以讓船員以較高的花費更快地工作。
 
 Grok 的每則回覆都會說明處理時使用的速度，模型面板會顯示過去一天內 Grok 最近一次處理的速度。
 所選速度無法使用時，任務會在同一模型和帳號上使用 **Standard**，並在活動中說明原因。
+
+## 決定模型 {#decision-models}
+
+在設定 → **智慧** → **模型** → **決定** 中，你可以選擇回答 Infinitary 決定問題的模型，例如一個任務屬於哪類工作。
+那裡會列出每個選項：**自動**，也就是你放置的最便宜的模型；從你放置的模型中挑選的**指定模型**；各用你自己的金鑰的 TypeSafe 的 **Jev** 和 Google 的 **Gemini Decision 1**；以及 **OpenRouter** 和 **OpenCode Go** 的決定模型，並標出各自提供的數量。
+還不能使用的選項會說明它需要什麼，例如一把金鑰或一次登入，它的按鈕會開始這一步。
+當你儲存的選擇還不能回答時，該組頂部的那一行會說明這一點，以及在那之前由哪個模型回答。
+你開啟的模型會收到什麼，請參閱[哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#decision-models-you-turn-on)。
 
 ## 額度用完時 {#when-an-allowance-runs-out}
 

@@ -4283,6 +4283,26 @@
       <string>hodí se %1$ld štítků</string>
     </dict>
   </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld model pro rozhodování</string>
+      <key>few</key>
+      <string>%1$ld modely pro rozhodování</string>
+      <key>many</key>
+      <string>%1$ld modelu pro rozhodování</string>
+      <key>other</key>
+      <string>%1$ld modelů pro rozhodování</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
