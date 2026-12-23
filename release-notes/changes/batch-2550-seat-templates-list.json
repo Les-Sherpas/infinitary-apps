@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-2550-seat-templates-list",
+      "reason": "Regenerates the checked list of every seat's served call templates so it carries the open_work wording the bring-up-any-card change added beside the change that introduced the list; the bring-up change's own note covers what people notice."
+    }
+  ]
+}
