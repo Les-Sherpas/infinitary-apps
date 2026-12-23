@@ -102,13 +102,6 @@ extension PhoneJourney {
         XCTAssertTrue(send.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-16351's approved plan, the captain: "allow the cards to be more "full screen" and those persistent elements
-    /// become more floating and can disappear when not needed" (`docs/ios.md`, "Reading a card nearly full screen").
-    /// On the long card beside its short neighbour, at rest the pager's pill stands at the left of the bottom row with the
-    /// message box after it, reading Ask first mate; a slow swipe through the words steps the top bar and that row aside and
-    /// shows the count in the card's head, a tap just under the card's edge presses nothing of the foot standing there,
-    /// and a short swipe back brings them in. A tap on the head brings them back with a line of the words where it stood,
-    /// the end of the words brings everything back, and on its side the phone keeps the row. The card is left at its top.
     /// Drags the card's words up a third of the scroller, which steps the top bar aside, or down a sixth, which brings it
     /// back, and says whether a line in view moved by the finger's travel alone.
     private func fingerHoldsTheLine(scroll: XCUIElement, body: XCUIElement, tabs: XCUIElement, up: Bool) -> [String] {
@@ -141,6 +134,14 @@ extension PhoneJourney {
         return problems
     }
 
+    /// INF-16351's approved plan, the captain: "allow the cards to be more "full screen" and those persistent elements
+    /// become more floating and can disappear when not needed" (`docs/ios.md`, "Reading a card nearly full screen").
+    /// On the long card beside its short neighbour, at rest the pager's pill stands at the left of the bottom row with the
+    /// message box after it, reading Ask first mate; a slow swipe through the words steps the top bar and that row aside and
+    /// shows the count in the card's head, a tap just under the card's edge presses nothing of the foot standing there,
+    /// and a short swipe back brings them in. A tap on the head brings them back with a line of the words where it stood,
+    /// a drag as the bar leaves and as it returns moves a line by the finger's travel alone (`fingerHoldsTheLine`), the
+    /// end of the words brings everything back, and on its side the phone keeps the row. The card is left at its top.
     private func readingFullScreenProblems() -> [String] {
         let tabs = app.descendants(matching: .any).matching(identifier: "phone-tabs").firstMatch
         let pager = app.buttons["card-pager"]

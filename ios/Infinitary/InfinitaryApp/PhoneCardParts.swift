@@ -738,17 +738,18 @@ struct PhonePaneClip: Shape {
     /// end once the edge was seen moving; an edge that never moved owes nothing.
     private var move: CGFloat = 0
     private var owed: CGFloat = 0
-    private var done: (() -> Void)?
+    private var tick: Tick?
 
     /// Holds the words for `seconds` while the edge moves `by` points down the screen (up when negative); `done` runs once
     /// the hold ends, or is replaced by a later move.
     func hold(by: CGFloat, for seconds: Double, done: @escaping () -> Void) {
         finish()
         guard let scroller, let top = top(of: scroller) else { done(); return }
-        self.done = done
         move = by; owed = by; lastTop = top
         until = CACurrentMediaTime() + seconds
-        let link = CADisplayLink(target: Tick(self), selector: #selector(Tick.tick(_:)))
+        let tick = Tick(self, done: done)
+        self.tick = tick
+        let link = CADisplayLink(target: tick, selector: #selector(Tick.tick(_:)))
         // Every frame the display draws, so the words keep step with an edge moving at 120 a second.
         let most = Float(scroller.window?.windowScene?.screen.maximumFramesPerSecond ?? 120)
         link.preferredFrameRateRange = CAFrameRateRange(minimum: 1, maximum: most, preferred: most)
@@ -784,16 +785,25 @@ struct PhonePaneClip: Shape {
     private func finish() {
         link?.invalidate(); link = nil
         lastTop = nil; move = 0; owed = 0
-        let done = self.done
-        self.done = nil
+        let done = tick?.done
+        tick?.done = nil; tick = nil
         done?()
     }
 
-    /// The display link holds its target strongly, so it holds this instead.
+    /// The display link holds its target strongly, so it holds this instead, with the hold's `done`: a hold freed with
+    /// its card's pane mid-move still ends its link and runs `done`, or the chrome's settle count would never return to
+    /// zero and no later read would step the chrome aside.
     @MainActor private final class Tick: NSObject {
         weak var owner: PhoneWordsHold?
-        init(_ owner: PhoneWordsHold) { self.owner = owner }
-        @objc func tick(_ link: CADisplayLink) { owner?.advance(at: link.timestamp) }
+        var done: (() -> Void)?
+        init(_ owner: PhoneWordsHold, done: @escaping () -> Void) { self.owner = owner; self.done = done }
+        @objc func tick(_ link: CADisplayLink) {
+            if let owner { return owner.advance(at: link.timestamp) }
+            link.invalidate()
+            let done = self.done
+            self.done = nil
+            done?()
+        }
     }
 }
 
