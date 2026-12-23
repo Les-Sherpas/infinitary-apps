@@ -179,7 +179,11 @@ describe("a task's stay (INF-15979)", () => {
     expect(state.seq).toBeLessThan(1_000);
     const place = new PlacedLedger(crewmatePlacedDir(home.paths, TASK));
     expect(place.stay()).toBe(4);
-    await expect.poll(() => place.place().kept).toBe(new PlacedTasks(at.dataDir).state(TASK).kept);
+    // Both sides are read on every try: that computer saves its state off its main
+    // thread, so a count read once can trail the place the home then reaches.
+    await vi.waitFor(() =>
+      expect(place.place().kept).toBe(new PlacedTasks(at.dataDir).state(TASK).kept),
+    );
   });
 
   it("begins the stay of a task numbered on another computer before its start there opens the conversation, and hears its first turn end", async () => {
