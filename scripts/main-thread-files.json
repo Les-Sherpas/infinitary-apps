@@ -122,7 +122,7 @@
   "src/core/hooks/hookCommand.ts": 2,
   "src/core/hooks/hookRunner.ts": 1,
   "src/core/hooks/hookSources.ts": 1,
-  "src/core/integrations/outsideDataFiles.ts": 10,
+  "src/core/integrations/outsideDataFiles.ts": 7,
   "src/core/integrations/outsideReads.ts": 4,
   "src/core/integrations/panelAsks.ts": 4,
   "src/core/integrations/panelGrants.ts": 5,
