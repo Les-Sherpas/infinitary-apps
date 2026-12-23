@@ -1,5 +1,4 @@
 import { taskFeedKind } from "@shared/feed";
-import { drawsReaderCard } from "@shared/outsideData";
 import { type PanelSignInName, panelNamer, panelSignInNameSchema } from "@shared/panelSignIns";
 import {
   READER_HOLD,
@@ -580,8 +579,7 @@ FROM (SELECT ref AS ask_id, task_id FROM task_events WHERE kind = 'ask' AND ref 
   UNION SELECT id, task_id FROM captain_asks WHERE task_id IS NOT NULL) x
 JOIN captain_asks a ON a.id = x.ask_id
 JOIN tasks t ON t.id = x.task_id
-LEFT JOIN cards k ON k.id = ${TYPED_CARD}
-LEFT JOIN tasks q ON q.id = k.task_id`,
+LEFT JOIN cards k ON k.id = ${TYPED_CARD}`,
   },
 ];
 
@@ -835,24 +833,28 @@ const LINKED_FROM =
 // i18n-exempt: SQL, never words a person reads
 const FILED_FROM =
   "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.originId') END";
+// An automation run's card, by its id: it counts whole, not only while its
+// body draws a reader's row (`readerWroteCard`), since a row leaves the body
+// once answered while the card's answers, thread and the replies typed under
+// it keep that row's words.
+const RUN_CARD = (card: string) =>
+  `substr(${card}.id, 1, ${RUN_CARD_PREFIX.length}) = '${RUN_CARD_PREFIX}'`;
+// A card the captain's reply typed under it carries a reader's words from:
+// a held task's card or a run card. The timeline's ask line and the
+// messages view both read this one rule.
+const READER_CARD = (card: string) => `(${ANY_HELD(`${card}.task_id`)} OR ${RUN_CARD(card)})`;
 // i18n-exempt: SQL, never words a person reads
-// A run card counts whole, not only while its body draws a reader's row
-// (`readerWroteCard`): a row leaves the body once answered, while a reply
-// typed when it was drawn keeps that row's excerpts.
 const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM captain_asks a JOIN cards c ON c.id = a.typed_card_id
-      WHERE a.id = e.ref AND (${ANY_HELD("c.task_id")}
-        OR substr(c.id, 1, ${RUN_CARD_PREFIX.length}) = '${RUN_CARD_PREFIX}')))`;
+      WHERE a.id = e.ref AND ${READER_CARD("c")}))`;
 
 /**
  * Whether a card's value holds a reader's words: every value on a reader's
- * own card and on a run card that draws a reader's card
- * (`fm_run_reader_card`, the rule `readerWroteCard` reads), and on a card of
- * a task whose title a reader wrote, a value that names that title, as a
- * timeline line naming it is held. `card` and `task` are the card's and its
- * task's aliases.
+ * own card and on a run card (`RUN_CARD`), and on a card of a task whose
+ * title a reader wrote, a value that names that title, as a timeline line
+ * naming it is held.
  */
-const CARD_HELD = (value: string, card = "c", task = "t") =>
-  `(${WORDS_HELD(`${card}.task_id`)} OR fm_run_reader_card(${card}.author, ${card}.body) = 1 OR (${TITLE_HELD(`${card}.task_id`)} AND length(${task}.title) > 0 AND instr(${value}, ${task}.title) > 0))`;
+const CARD_HELD = (value: string) =>
+  `(${WORDS_HELD("c.task_id")} OR ${RUN_CARD("c")} OR (${TITLE_HELD("c.task_id")} AND length(t.title) > 0 AND instr(${value}, t.title) > 0))`;
 
 /** A held card's marker: its task's by-key read, or for a card of no task, such as a run card, the card's own read. */
 const heldOnCard = (value: string) =>
@@ -901,9 +903,10 @@ const FOR_AGENTS: Held = {
   [THREAD_TEXT]: heldOnCard(STORED[THREAD_TEXT]),
   // A message's stored text carries the card it was typed under, excerpts
   // of its body and its settings, so a message to a reader's task, typed
-  // under a held card, or naming a title a reader wrote is held.
+  // under a reader's card (`READER_CARD`) or naming a title a reader wrote
+  // is held, as its ask line on the timeline is.
   // i18n-exempt: SQL, never words a person reads
-  [MESSAGE_TEXT]: `CASE WHEN ${WORDS_HELD("x.task_id")} OR (${TITLE_HELD("x.task_id")} AND length(t.title) > 0 AND instr(a.text, t.title) > 0) OR ${CARD_HELD("a.text", "k", "q")} THEN ${readerWords("t.key")} ELSE ${STORED[MESSAGE_TEXT]} END`,
+  [MESSAGE_TEXT]: `CASE WHEN ${WORDS_HELD("x.task_id")} OR (${TITLE_HELD("x.task_id")} AND length(t.title) > 0 AND instr(a.text, t.title) > 0) OR ${READER_CARD("k")} THEN ${readerWords("t.key")} ELSE ${STORED[MESSAGE_TEXT]} END`,
 };
 
 function heldAs(select: string, held: Held): string {
@@ -958,20 +961,11 @@ export function agentHeldMark(db: { prepare(sql: string): { get(): unknown } }):
 /**
  * `fm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held
  * ids the core worked out for this query (`held`), or 0. Not deterministic:
- * its answer moves with the record. `fm_run_reader_card(author, body)`: 1
- * when the card is a run card that draws a reader's card (`drawsReaderCard`).
+ * its answer moves with the record.
  */
 export function registerAgentViewFunctions(db: ViewConnection, held: () => AgentHeld): void {
   db.function("fm_reader_hold", { deterministic: false }, (id: unknown) =>
     typeof id === "string" ? (held().get(id) ?? 0) : 0,
-  );
-  db.function("fm_run_reader_card", { deterministic: true }, (author: unknown, body: unknown) =>
-    drawsReaderCard({
-      author: typeof author === "string" ? author : null,
-      body: typeof body === "string" ? body : null,
-    })
-      ? 1
-      : 0,
   );
 }
 

@@ -1,12 +1,12 @@
 import { join } from "node:path";
 import { replyWithSettings } from "@shared/cardAnswerLines";
-import { RUN_READER_ROW } from "@shared/outsideData";
 import type { SqlAnswer, SqlRows, SqlValue } from "@shared/personal/contracts";
 import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import { readerWroteCard } from "../orchestrator/readerData";
+import { RUN_CARD_PREFIX } from "../orchestrator/cardIds";
+import { RUN_READER_ROW, readerWroteCard } from "../orchestrator/readerData";
 import { runCardIdOf } from "../orchestrator/runCards";
 import { CardStore } from "../storage/cardStore";
 import { CardThreadStore } from "../storage/cardThreadStore";
@@ -286,7 +286,7 @@ function buildRecord(seed: number): Built {
     words: () => string,
     author: "crewmate" | "host" = "crewmate",
   ) => {
-    const cardId = id("card");
+    const cardId = author === "host" ? runCardIdOf(id("rule")) : id("card");
     const [first, second] = [words(), words()];
     const actionIds = [first.split(" ")[0] ?? "go", "later"];
     cards.upsert({
@@ -501,8 +501,10 @@ describe("the agents' reader fence", () => {
         );
       }
       // A card's title is held exactly when the app counts the card as a
-      // reader's (`readerWroteCard`) or, on a reader's follow-up, it names
-      // the title the reader wrote; a card of no task points at its own read.
+      // reader's (`readerWroteCard`), when it is an automation run's card,
+      // held whole since an answered row leaves its body, or when, on a
+      // reader's follow-up, it names the title the reader wrote; a card of no
+      // task points at its own read.
       const titles = "SELECT card_id, title FROM v_cards_v1";
       for (const row of rowsOf(await sql.query({ query: titles }), titles).rows) {
         const stored = cards.get(String(row.card_id));
@@ -510,7 +512,7 @@ describe("the agents' reader fence", () => {
         const quotesTitle = Boolean(stored.taskId && followUps.has(stored.taskId));
         const held = String(row.title).startsWith("(reader words: read ");
         expect(held, `seed ${seed}: ${stored.id}`).toBe(
-          readerWroteCard(tasks, stored) || quotesTitle,
+          readerWroteCard(tasks, stored) || stored.id.startsWith(RUN_CARD_PREFIX) || quotesTitle,
         );
         if (held && !stored.taskId)
           expect(row.title).toBe(`(reader words: read card ${stored.id} by id)`);

@@ -167,18 +167,3 @@ export function withoutFences(text: string, label: string): string {
   }
   return pieces.reduce((shown, piece) => shown.replace(piece, ""), text);
 }
-
-/** The mark a run card's row carries when an unsafe data reader's card is drawn in it. */
-export const RUN_READER_ROW = "data-inf-run-reader";
-
-/**
- * Whether a card is a run card that draws a reader's card among its rows
- * (docs/automation.md, "A run's card"): the one rule `readerWroteCard` and
- * the agents' form of the card views (`fm_run_reader_card`) both read.
- */
-export function drawsReaderCard(card: {
-  author?: string | null | undefined;
-  body?: string | null | undefined;
-}): boolean {
-  return card.author === "host" && (card.body?.includes(RUN_READER_ROW) ?? false);
-}
