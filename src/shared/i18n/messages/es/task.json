@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "se detuvo tras 30 minutos sin uso",
   "taskBrowserStoppedQuit": "se detuvo al cerrarse Infinitary",
   "taskBrowserStoppedTaskClosed": "se detuvo al cerrarse la tarea",
+  "taskCaptainPartActivity": "Tu primer oficial te planteó la pregunta de esta tarea en una tarjeta: solo tú puedes responderla.",
   "taskChecksAllowedToFail": "fallo permitido",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -175,6 +176,7 @@
   "taskMoveCrashHeld": "La app se cerró de forma inesperada dos veces durante su turno, así que tu primer oficial decide cómo sigue.",
   "taskMoveWithFirstmate": "Está con tu primer oficial.",
   "taskNextMoveCrewStopped": "Su tripulante la detuvo hace {ago} y la movió a Pendientes: {why}. Espera a: {until}, y nada vuelve a revisión hasta que se inicie.",
+  "taskNextMoveFirstmateSilent": "Se avisó dos veces a tu primer oficial y no respondió.",
   "taskNextMoveReviewStopped": "Su revisión {review} la detuvo hace {ago} y la movió a Pendientes: {why}. Espera a: {until}, y nada vuelve a revisión hasta que se inicie.",
   "taskNoteReworkHeld": "Retuve la tarjeta de fusión «{title}» hasta que terminen las comprobaciones de su nueva versión.",
   "taskNoteSameFiles": "{head} tiene los mismos archivos que {reviewed}, así que la revisión y la prueba de esa versión lo cubren.",

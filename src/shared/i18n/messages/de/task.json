@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "nach 30 Minuten ohne Nutzung gestoppt",
   "taskBrowserStoppedQuit": "beim Beenden von Infinitary gestoppt",
   "taskBrowserStoppedTaskClosed": "beim Schließen der Aufgabe gestoppt",
+  "taskCaptainPartActivity": "Dein erster Offizier hat dir die Frage dieser Aufgabe auf einer Karte gestellt: Nur du kannst sie beantworten.",
   "taskChecksAllowedToFail": "Fehlschlag erlaubt",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -158,6 +159,7 @@
   "taskMoveCrashHeld": "Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb entscheidet dein erster Offizier, wie es weitergeht.",
   "taskMoveWithFirstmate": "Sie liegt bei deinem ersten Offizier.",
   "taskNextMoveCrewStopped": "Ihr Crewmitglied hat sie vor {ago} gestoppt und ins Backlog verschoben: {why}. Sie wartet auf: {until}, und nichts geht zurück ins Review, bis sie startet.",
+  "taskNextMoveFirstmateSilent": "Dein erster Offizier wurde zweimal informiert und hat nicht geantwortet.",
   "taskNextMoveReviewStopped": "Ihr Review {review} hat sie vor {ago} gestoppt und ins Backlog verschoben: {why}. Sie wartet auf: {until}, und nichts geht zurück ins Review, bis sie startet.",
   "taskNoteReworkHeld": "Die Karte zum Zusammenführen „{title}“ zurückgehalten, bis die Überprüfungen ihrer neuen Version fertig sind.",
   "taskNoteSameFiles": "{head} hat dieselben Dateien wie {reviewed}, daher gelten das Review und der Nachweis dort auch hierfür.",

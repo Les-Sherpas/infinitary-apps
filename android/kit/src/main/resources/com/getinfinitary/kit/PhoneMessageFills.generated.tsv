@@ -8662,6 +8662,7 @@ taskBrowserStoppedGone
 taskBrowserStoppedIdle		
 taskBrowserStoppedQuit		
 taskBrowserStoppedTaskClosed		
+taskCaptainPartActivity		
 taskChecksAllowedToFail		
 taskChecksAllowedToFailCount	count	count
 taskChecksCancelled		
@@ -8735,6 +8736,7 @@ taskLeftoversOthers	count,size	count
 taskMoveCrashHeld		
 taskMoveWithFirstmate		
 taskNextMoveCrewStopped	ago,until,why	
+taskNextMoveFirstmateSilent		
 taskNextMoveReviewStopped	ago,review,until,why	
 taskNoteReworkHeld	title	
 taskNoteSameFiles	head,reviewed	

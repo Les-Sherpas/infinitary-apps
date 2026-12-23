@@ -476,6 +476,23 @@ export const crewStopViewSchema = z.strictObject({
 });
 export type CrewStopView = z.infer<typeof crewStopViewSchema>;
 
+/**
+ * What only the captain gives (INF-15889's plan, part owner-first): the one
+ * reason the first mate may leave standing work to the captain.
+ */
+export const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"] as const;
+export type CaptainGives = (typeof CAPTAIN_GIVES)[number];
+
+/** A captain outcome on standing work: what only the captain gives, and the card asking it. */
+export const captainPartSchema = z.strictObject({
+  gives: z.enum(CAPTAIN_GIVES),
+  card: z.string(),
+});
+export type CaptainPart = z.infer<typeof captainPartSchema>;
+
+/** The timeline ref of a captain outcome's line (`TaskStarts.declareCaptainPart`). */
+export const CAPTAIN_PART_REF = "captain-part";
+
 /** The stop as its saved line holds it. */
 export const crewStopSchema = crewStopViewSchema.extend({
   /** A stop saved before owners were typed has none. */

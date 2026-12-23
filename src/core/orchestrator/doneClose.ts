@@ -26,6 +26,7 @@ import { changeName, mergedInLine } from "./settleWords";
 import { type TaskClose, type TaskClosing, workspaceOf } from "./taskClose";
 import { dropWaiting, waitingGuidance } from "./waitingGuidance";
 import { waitingWords } from "./waitingWords";
+import { keptFor } from "./waitOwner";
 import { taskContributesUpstream } from "./workShape";
 
 /** What a done close is asked to record (`settle_task` mode done). */
@@ -296,7 +297,11 @@ export class DoneClose {
     dropping: ReadonlySet<number> = new Set(),
   ): DoneCloseResult | undefined {
     const reading = taskHolds(record, "close");
-    const gate = gateOwnerWords(record, reading);
+    const gate = gateOwnerWords(
+      record,
+      keptFor(record.id, (id) => this.host.cards.place?.(id)),
+      reading,
+    );
     const decision = reading.decisionsPassed
       ? undefined
       : this.openDecision(
