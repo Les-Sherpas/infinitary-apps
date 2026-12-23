@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "de1d590229dc4ee7"
+    "a294734523c7b55a"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -292,7 +292,7 @@ Nếu TPM bị thay hoặc xóa, hãy chọn **Khôi phục Bí mật** trên th
 Infinitary khóa chuỗi khóa để kiểm tra mật khẩu của bạn.
 Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa.
 Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.
-Nếu bạn quên mật khẩu, dùng KWallet hoặc KeePassXC hay không có bản sao dùng được, hãy khôi phục từ bản sao lưu hoặc chọn **Bắt đầu lại** trong Cài đặt → Bí mật. Máy tính phải xác nhận danh tính của bạn. Bắt đầu lại sẽ xóa các giá trị. Nếu chuỗi khóa vẫn khóa, chuỗi khóa sẽ không có bản sao mới.
+Nếu bạn quên mật khẩu, dùng KWallet hoặc KeePassXC hay không có bản sao dùng được, hãy khôi phục từ bản sao lưu hoặc chọn **Bắt đầu lại** trong Cài đặt → Bí mật. Máy tính phải xác nhận danh tính của bạn. Bắt đầu lại sẽ xóa các giá trị. Nếu máy tính dùng chuỗi khóa, Infinitary sẽ lưu bản sao khôi phục mới ở đó. Nếu chuỗi khóa đang bị khóa, Infinitary sẽ lưu bản sao vào lần đọc bí mật tiếp theo sau khi mở khóa.
 
 Nếu TPM vẫn mở được Bí mật nhưng chuỗi khóa chặn việc thay thế, hãy chọn **Mở khóa** rồi thử lại. Nếu TPM gặp lỗi trên máy tính chạy công việc, hãy đăng nhập lại vào dịch vụ lưu trữ mã trên máy đó.
 

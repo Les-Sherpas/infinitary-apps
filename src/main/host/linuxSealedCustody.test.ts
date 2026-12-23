@@ -300,6 +300,22 @@ describe("a selected Linux credential", () => {
       expect((await home.action({ kind: "start-over" })).availability).toBe("available");
       expect((await settings(start()).view()).availability).toBe("available");
       expect(prompt.sent).toHaveLength(0);
+      // The copy belongs to the new home even if its predecessor was absent
+      // or unreadable. An unavailable store can rejoin on the next open.
+      ring.state = "open";
+      const next = await open(dir, start());
+      await next.vault.put("calendar", "Calendar", Buffer.from(value));
+      blobs.clear();
+      const again = settings(start());
+      expect((await again.view()).seal).toBe("recover");
+      const recovered = await again.action({
+        kind: "unlock",
+        password: { value: password, create: false, recover: true },
+      });
+      expect(recovered.availability).toBe("available");
+      expect((await (await open(dir, start())).vault.open("calendar"))?.value.toString()).toBe(
+        value,
+      );
     },
   );
 
@@ -403,13 +419,66 @@ describe("a selected Linux credential", () => {
       expect(await fresh()).toMatchObject({ availability: "available", entries: [] });
       expect(await (await open(dir, start())).vault.open("calendar")).toBeUndefined();
       expect(prompt.sent).toHaveLength(0);
+      // A second fault before refresh must not offer the superseded copy.
+      const stillSealed = new Map(blobs);
       blobs.clear();
       ring.state = "open";
       expect((await settings(start()).view()).seal).toBe("no-copy");
+      for (const [slot, bytes] of stillSealed) blobs.set(slot, bytes);
+      const root = await start().read("root");
+      if (root.kind !== "value") throw new Error("Missing replacement root");
+      const { generation, root: expected } = JSON.parse(root.bytes.toString());
+      expect(JSON.parse(ring.slots.get("root")?.toString() ?? "null")).toEqual({
+        format: "infinitary-secrets-copy/1",
+        root: expected,
+        generation,
+      });
+      blobs.clear();
+      expect((await settings(start()).view()).seal).toBe(gnome ? "recover" : "no-copy");
       expect(await start().remove?.("root")).toBe("removed");
       expect(ring.slots.has("root")).toBe(false);
     },
   );
+
+  // Restore shares the fresh-home copy rule with Start over. A failed
+  // readback cannot make the former key usable, even across a restart.
+  it("retries a restored home's keyring copy until it verifies", async () => {
+    const { dir, ring, start, settings, blobs, keyring } = fixture();
+    await open(dir, start(true), true);
+    expect((await start().read("root")).kind).toBe("value");
+    const stale = ring.slots.get("root");
+    if (!stale) throw new Error("Missing first copy");
+    blobs.clear();
+    ring.state = "locked";
+    const closed = settings(start());
+    const owner = (await closed.ready())?.protected;
+    if (!owner) throw new Error("Missing owner");
+    const files = sealRecovery({
+      format: 1,
+      sourceHome: randomUUID(),
+      createdAt: Date.now(),
+      values: [],
+      history: [],
+    });
+    expect(await owner.restoreRecovery(files, async () => () => {})).toBe("restored");
+    expect(ring.slots.get("root")).toEqual(stale);
+    ring.state = "open";
+    const write = keyring.write;
+    keyring.write = async () => "stored";
+    expect((await start().read("root")).kind).toBe("value");
+    keyring.write = write;
+    const current = await open(dir, start());
+    await current.vault.put("calendar", "Calendar", Buffer.from(value));
+    expect(ring.slots.get("root")).not.toEqual(stale);
+    blobs.clear();
+    const again = settings(start());
+    expect((await again.view()).seal).toBe("recover");
+    await again.action({
+      kind: "unlock",
+      password: { value: password, create: false, recover: true },
+    });
+    expect((await (await open(dir, start())).vault.open("calendar"))?.value.toString()).toBe(value);
+  });
 
   // A refused recovery-copy write on a healthy TPM must be retryable without
   // restarting or losing the old home. Unlock cannot itself activate a backup.

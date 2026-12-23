@@ -162,8 +162,11 @@ A locked GNOME copy can still take a password.
 A missing or unreadable copy, KWallet and KeePassXC instead need a backup or Start over with the computer's own confirmation.
 The computer's own Settings also offers Start over beside Recover Secrets for a forgotten password, only where it can ask for that confirmation.
 Without the old root, restoring a backup or starting over cannot carry the local history into the new home.
-Replacing a broken seal this way refreshes an open copy.
-With no usable open copy it selects the seal alone: the old copy can never recover the new generation.
+On a keyring-backed home, a confirmed replacement marks the former copy unusable before activating the new seal.
+It then writes the active root and generation to the open keyring, even if the former item is missing or malformed.
+If the keyring is locked or unreachable, retirement retries on later reads and drops the marker only after the copy matches the active seal.
+Until then the TPM opens the new home, but a second TPM failure cannot offer the former copy for recovery.
+A home selected without a secret store keeps the seal alone.
 On a healthy seal, replacing the home requires updating its copy.
 A locked write refuses the replacement with `locked`, never an unknown result, so the existing owner stays usable.
 Settings then offers Unlock without recovery; only after a separate retry does the replacement proceed.

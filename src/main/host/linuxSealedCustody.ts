@@ -138,10 +138,9 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
   );
   const active = join(parent, "active");
   const alone = join(active, "seal-only");
-  // A locked, superseded item must never restore an older generation. Unlike
-  // a computer that never had a keyring, Reset still owes its removal.
-  const obsolete = join(active, "retired-copy");
-  const withoutCopy = async () => (await present(alone)) || (await present(obsolete));
+  // This marker disqualifies the old item until the keyring holds a
+  // verified copy of the newly selected home, even across restarts.
+  const pendingCopy = join(active, "retired-copy");
   const waiting = join(parent, "locked-start");
   const retiring = join(active, "retire-head");
   let chosen = false;
@@ -190,7 +189,6 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
   }
 
   async function copyState(): Promise<"locked" | "open" | "missing"> {
-    if (await withoutCopy()) return "missing";
     const ring = await keyring.read("root");
     // A locked match is exactly the copy the password can open.
     if (ring.kind !== "value") return ring.kind === "locked" ? "locked" : "missing";
@@ -202,22 +200,29 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
   }
 
   async function retire(service: Credentials): Promise<void> {
-    if (!(await present(retiring))) return;
+    const refresh = !standby && (await present(pendingCopy));
+    if (!refresh && !(await present(retiring))) return;
     const ring = await keyring.read("root");
-    if (ring.kind !== "value") return;
+    if (ring.kind !== "value" && !(refresh && ring.kind === "absent")) return;
+    const item = ring.kind === "value" ? ring.bytes : undefined;
     try {
       const root = await readCredential(active, name("root"), service);
       if (root.kind !== "value") return;
       try {
         if (!standby) {
           const copy = keyringCopy(root.bytes);
-          const original = keyringCopy(ring.bytes);
+          const original = item && keyringCopy(item);
           try {
             if (!copy) return;
-            if (!copy.equals(ring.bytes)) {
-              // The sealed head can advance while retirement waits for unlock.
-              if (!original?.equals(copy)) return;
+            if (!item?.equals(copy)) {
+              // Migration accepts an advanced head, not a different root.
+              // Only a confirmed replacement can supersede a missing or stale item.
+              if (!refresh && !original?.equals(copy)) return;
               if ((await storeCopy(root.bytes)) !== "stored") return;
+            }
+            if (refresh) {
+              await rm(pendingCopy, { force: true });
+              await syncDirectory(active);
             }
           } finally {
             original?.fill(0);
@@ -230,7 +235,7 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
         root.bytes.fill(0);
       }
     } finally {
-      ring.bytes.fill(0);
+      item?.fill(0);
     }
   }
 
@@ -319,7 +324,10 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
         failure ??= { slot, digest };
         if (failure.slot === slot && failure.digest === digest) {
           state =
-            (await copyState()) !== "missing" && (await keyring.keyringPassword.offered())
+            !(await present(alone)) &&
+            !(await present(pendingCopy)) &&
+            (await copyState()) !== "missing" &&
+            (await keyring.keyringPassword.offered())
               ? "recover"
               : "no-copy";
           if (slot === "root") return { ...CLOSED, sealDigest: digest };
@@ -352,18 +360,11 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
       if (renewal && !(await stillFailed(service, { slot, digest: renewal }))) return "unavailable";
       const fresh = !standby && !recovery && slot === "root" && canReplaceSeal(state);
       if (fresh) {
-        // A forgotten password cannot be required to start over after local
-        // confirmation. Never use the former generation's copy for the new home.
-        const copy = await copyState();
         if (!(await stillFailed(service))) return "unavailable";
-        if (copy === "open") {
-          const result = await storeCopy(bytes);
-          if (result !== "stored") return result;
-        } else if (!(await withoutCopy())) {
-          await rm(retiring, { force: true });
-          await writePrivateFile(obsolete, "");
-        }
-      } else if (!standby && slot === "root" && !(await withoutCopy())) {
+        // Invalidate the old copy before publication. Retirement copies only
+        // the active root, so a locked keyring need not block a fresh start.
+        if (!(await present(alone))) await writePrivateFile(pendingCopy, "");
+      } else if (!standby && slot === "root" && !(await present(alone))) {
         // A recovered home stores its changing head inside root. Ordinary
         // head advances must never need to open the locked keyring again.
         const previous = recovery ? undefined : await readCredential(active, name(slot), service);
@@ -387,6 +388,7 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
       if (fresh) {
         failure = undefined;
         state = service.kind;
+        await retire(service).catch(() => {});
       }
       return "stored";
     } finally {
