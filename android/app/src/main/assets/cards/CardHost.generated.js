@@ -328930,7 +328930,7 @@ svg { ${pinned} }
   let frame;
   let documentID;
   let input;
-  let previewing = false;
+  let previewRevision;
   let voteInput;
   const sendVotes = () => {
     if (!voteInput || !input?.votes) return;
@@ -328976,7 +328976,7 @@ svg { ${pinned} }
     const parsed = frameMessageSchema.safeParse(event.data);
     if (!parsed.success) return;
     const message = parsed.data;
-    if (previewing) {
+    if (previewRevision !== void 0) {
       previewHeard(message);
       return;
     }
@@ -329181,7 +329181,7 @@ svg { ${pinned} }
     if (message.type === "resize") {
       if (message.width === 0 || !frame) return;
       frame.style.height = `${Math.max(48, Math.min(1e6, message.height))}px`;
-      if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {
+      if (message.initialized) void native({ type: "drawn", revision: previewRevision, height: message.height }).catch(() => {
       });
     } else if (message.type === "annotate" && message.target.span) {
       void native({ type: "preview-selection", text: message.target.excerpt.trim() }).catch(() => {
@@ -329199,7 +329199,7 @@ svg { ${pinned} }
       const worded = app === void 0 ? wordSaidBody(given.body) : { body: app, at: () => 0 };
       const value = worded.body === given.body ? given : { ...given, body: worded.body, ...given.marks ? { marks: given.marks.map(worded.at) } : {} };
       input = value;
-      previewing = false;
+      previewRevision = void 0;
       if (!value.votes) voteInput = void 0;
       scale = textScale(value.textScale);
       subscriptions.drop();
@@ -329354,7 +329354,7 @@ svg { ${pinned} }
     },
     async preview(value) {
       setCurrentLanguage(value.language ?? "en");
-      previewing = true;
+      previewRevision = value.revision ?? 0;
       documentID = void 0;
       voteInput = void 0;
       input = { body: "", theme: value.theme, fill: [], readOnly: true, actions: [], width: "regular" };

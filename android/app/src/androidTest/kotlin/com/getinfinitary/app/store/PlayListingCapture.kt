@@ -129,7 +129,7 @@ class PlayListingCapture {
         if (body != null) {
             assertTrue("The sample card body is visible: $name", device.wait(Until.hasObject(By.text(body)), 15_000))
             // Accessibility can see the text before Compose applies the height reported by the WebView.
-            val layout = compose.onNode(hasTestTag("card-body-laid-out") and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+            val layout = compose.onNode(hasTestTag(tag) and hasAnyAncestor(hasTestTag("frame-drawn")), useUnmergedTree = true)
             compose.waitUntil(15_000) { layout.isDisplayed() }
         }
         instrumentation.uiAutomation.waitForIdle(250, 5_000)

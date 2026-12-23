@@ -801,6 +801,7 @@ struct PhoneCardSide: Equatable {
 }
 
 struct PhoneCardPane: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     let card: PhoneCard
     let session: ReadOnlySession
     /// INF-3460: the row's kept bodies; none for a past card, which stands alone.
@@ -1088,6 +1089,15 @@ struct PhoneCardPane: View {
         ZStack(alignment: .top) {
             front.modifier(PhoneCardTurn(angle: turnAngle, back: false))
             if backMounted && hasBack { back.modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
+        }
+        // A container identifier can replace the face’s card-frame or card-scroll. Keep the journey marker
+        // beside the face, outside its measurements and out of VoiceOver’s focus order.
+        .overlay {
+            if shown && host.cardReady && !voiceOver {
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement().accessibilityIdentifier("frame-drawn")
+                    .allowsHitTesting(false)
+            }
         }
         // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in
@@ -1715,7 +1725,7 @@ struct PhoneCardPane: View {
                         } catch {}
                     }
                 }.buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("answer-done")
-                    .disabled(host.changing || !session.canChange || !footReady)
+                    .disabled(host.changing || !session.canChange || !host.cardReady)
             }
         }
     }
