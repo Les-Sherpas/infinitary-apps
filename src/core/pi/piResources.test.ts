@@ -375,11 +375,12 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
       "The builder records and acknowledges the resolved implementation spec",
       "A saved build first checks the plan against the current code",
     ];
-    const everyCrewmate = [
-      "Declare asking true on a question card",
-      // INF-16652's approved plan: the first mate reads the script line in its composition guide, not its core.
-      "Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src)",
-    ];
+    const everyCrewmate = ["Declare asking true on a question card"];
+    // INF-16652's approved plan: the first mate reads the script line in its composition guide, as every crewmate does in its prompt.
+    reaches(
+      ["Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src)"],
+      ["firstmate", "planner", "builder"],
+    );
     reaches(plannerOnly, ["planner"]);
     missing(plannerOnly, ["firstmate", "builder"]);
     reaches(builderOnly, ["builder"]);
