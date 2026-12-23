@@ -16,6 +16,7 @@ import { openOpenAiVoiceSocket } from "../pi/openAiVoiceSocket";
 import { CALL_SETUP } from "../prompts/liveVoiceCall";
 import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
+import type { ProviderEvent } from "./callTrace";
 import { type GeminiStandInClose, GeminiVoiceStandIn } from "./geminiVoiceStandIn";
 import { LiveVoiceModels, type LiveVoiceModelsOptions, type VoiceAccount } from "./liveVoiceModels";
 import { NovaVoiceStandIn } from "./novaVoiceStandIn";
@@ -273,6 +274,7 @@ describe("a provider's own terms", () => {
     source: LiveVoiceSource,
     model: string,
     closed: VoiceEvents["closed"] = () => {},
+    provider: VoiceEvents["provider"] = () => {},
   ) => {
     withEvery();
     settings.setLiveVoice({
@@ -283,7 +285,7 @@ describe("a provider's own terms", () => {
     const silent = () => {};
     const events = { audio: silent, cut: silent, heard: silent, said: silent, work: silent };
     const models = new LiveVoiceModels(options);
-    return models.open(CALL_SETUP, { ...events, usage: silent, closed });
+    return models.open(CALL_SETUP, { ...events, usage: silent, closed, provider });
   };
 
   // INF-16639: the call's trace keeps how a provider closed its session.
@@ -303,6 +305,30 @@ describe("a provider's own terms", () => {
       ]);
     },
   );
+
+  // INF-16701: the call's trace keeps a provider's error whenever it comes.
+  it.each([
+    ["openai", GPT_LIVE_MODEL],
+    ["openai", "gpt-realtime-2.1"],
+    ["openrouter", "x-ai/grok-voice"],
+  ] as const)("tells a call on %s's %s the error its provider sent", async (source, model) => {
+    const events: ProviderEvent[] = [];
+    await open(source, model, undefined, (event) => events.push(event));
+    voice.sendsError({
+      type: "invalid_request_error",
+      code: "session_expired",
+      message: "Your session hit the maximum duration of 60 minutes.",
+      event_id: "event_9f2",
+    });
+    expect(await until(() => events.find((event) => event.type === "error"), "the error")).toEqual({
+      type: "error",
+      error: {
+        type: "invalid_request_error",
+        code: "session_expired",
+        message: "Your session hit the maximum duration of 60 minutes.",
+      },
+    });
+  });
 
   // A real GPT-Live session stayed silent at the test call's words, and answered in the next one.
   it.each([

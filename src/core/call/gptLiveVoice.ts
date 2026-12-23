@@ -14,6 +14,7 @@ import {
   type Carry,
   count,
   parse,
+  providerError,
   REFUSED_SETUP,
   RETOLD_BYTES,
   recentTurns,
@@ -274,6 +275,7 @@ export async function openGptLiveVoice(input: {
         ...(count(message.offset_ms) !== undefined
           ? { audioStartMs: count(message.offset_ms) }
           : {}),
+        ...(message.type === "error" ? { error: providerError(message.error) } : {}),
       });
     switch (message.type) {
       case "session.output_audio.delta": {
