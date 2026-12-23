@@ -1004,7 +1004,13 @@ describe("the cards list a call's voice picks from", () => {
 
   it("gives a window that runs no moves no cards list", async () => {
     const callId = await startCall(MERGE_CARD.id);
-    const text = await until(() => standIn.instructions(), "the session's instructions");
+    const text = await until(
+      () =>
+        standIn.instructions()?.includes('Title: "Merge the footer fix?"')
+          ? standIn.instructions()
+          : undefined,
+      "the card note",
+    );
     expect(text).not.toContain("Cards list");
     expect(text).not.toContain("Handle:");
     calls.end(callId);
