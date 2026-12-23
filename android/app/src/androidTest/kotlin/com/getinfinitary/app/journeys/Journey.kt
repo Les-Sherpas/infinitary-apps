@@ -347,6 +347,17 @@ abstract class Journey {
         if (device.hasObject(By.res("photos-button"))) return
         tap(By.res("message-input"))
         assertTrue("The message box never took focus\n${dump()}", device.wait(Until.hasObject(By.res("message-input").focused(true)), WAIT_MS))
+        // Focus brings the keyboard up under the row and Photos back into it, so the row rises while Photos appears; a
+        // press sent before both settled reached the button's earlier place, and the Photo Picker never opened.
+        if (!CardNodes.waitUntil(WAIT_MS) { imeUp() }) fail("The keyboard never came up for the focused box\n${dump()}")
+        var place: Rect? = null
+        val settled = SystemClock.uptimeMillis() + WAIT_MS
+        while (SystemClock.uptimeMillis() < settled) {
+            val now = runCatching { device.findObject(By.res("photos-button"))?.visibleBounds }.getOrNull() ?: break
+            if (now == place) break
+            place = now
+            SystemClock.sleep(300)
+        }
     }
 
     /**
