@@ -174,7 +174,8 @@ export const PRESS_TOOL: VoiceTool = {
  * asked again.
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
-- These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: switch the main screen to the list of cards, the stack or the conversation (cards.view with value list, stack or conversation), show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- Switching views also comes before rule 1. To show the list, stack or conversation, call press, never work, with move cards.view and value list, stack or conversation. Saying "Showing the list" does not switch views. Wait for the press result before saying what is on screen.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 
 Answering the card in front:
