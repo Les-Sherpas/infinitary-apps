@@ -43,6 +43,14 @@ export type TaskExecution = {
    * `repairLane.ts`); null until then.
    */
   conversations: ConversationLane | null;
+  /**
+   * The task's stay: one task's time on one computer, numbered from 1 by
+   * this home alone (docs/helper.md, "A task's stay"); 0 before its first
+   * start, and on a task from before stays were numbered until it starts.
+   */
+  stay: number;
+  /** The computer the stay is on, by its device id; null for the first mate's own. */
+  stayOn: string | null;
 };
 
 /**
@@ -86,6 +94,8 @@ type Row = {
   backlog_since?: number | null;
   turn_json: string | null;
   conversations_json?: string | null;
+  stay?: number | null;
+  stay_on?: string | null;
 };
 
 export const NO_EXECUTION: TaskExecution = {
@@ -102,6 +112,8 @@ export const NO_EXECUTION: TaskExecution = {
   backlogSince: null,
   turn: null,
   conversations: null,
+  stay: 0,
+  stayOn: null,
 };
 
 function parseObject<T>(text: string | null): T | null {
@@ -128,6 +140,8 @@ function fromRow(row: Row): TaskExecution {
     backlogSince: row.backlog_since ?? null,
     turn: parseObject<Record<string, unknown>>(row.turn_json),
     conversations: parseObject<ConversationLane>(row.conversations_json ?? null),
+    stay: row.stay ?? 0,
+    stayOn: row.stay_on ?? null,
   };
 }
 
@@ -217,7 +231,10 @@ export class TaskExecutionStore {
    * records one for this task, and none otherwise: a token no conversation
    * records stays resumable without a conversation made up for it.
    */
-  update(taskId: string, patch: Partial<Omit<TaskExecution, "conversation">>): void {
+  update(
+    taskId: string,
+    patch: Partial<Omit<TaskExecution, "conversation" | "stay" | "stayOn">>,
+  ): void {
     const sets: string[] = [];
     const values: unknown[] = [];
     for (const [field, column] of Object.entries(EXECUTION_COLUMNS) as [ExecutionField, string][]) {
@@ -247,6 +264,24 @@ export class TaskExecutionStore {
     this.db
       .prepare(`UPDATE task_execution SET ${sets.join(", ")} WHERE task_id = ?`)
       .run(...values, taskId);
+  }
+
+  /**
+   * Starts the task's next stay, on `on` (a device id, null for the first
+   * mate's own computer), and answers its number. Its callers are the
+   * moments a stay begins: a task's first start, a move's one commit and a
+   * home move's take-over; nothing else moves it, so a number names one
+   * stay for good.
+   */
+  advanceStay(taskId: string, on: string | null): number {
+    prepared(this.db, "INSERT INTO task_execution (task_id) VALUES (?) ON CONFLICT DO NOTHING").run(
+      taskId,
+    );
+    prepared(
+      this.db,
+      "UPDATE task_execution SET stay = COALESCE(stay, 0) + 1, stay_on = ? WHERE task_id = ?",
+    ).run(on, taskId);
+    return this.get(taskId).stay;
   }
 
   private conversationFor(taskId: string, sessionFile: string | null): string | null {

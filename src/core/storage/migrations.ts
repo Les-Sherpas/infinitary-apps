@@ -28,6 +28,7 @@ import {
 } from "./inboxMigrations";
 import { addJobEnds, addJobStoppedByQuit } from "./jobEndsMigration";
 import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
+import { addTaskStays } from "./taskStayMigration";
 import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
@@ -1782,4 +1783,7 @@ export const MIGRATIONS: readonly Migration[] = [
        WHERE offer.id = press.offer_id AND json_extract(button.value, '$.id') = json_extract(press.payload_json, '$.actionId'))`,
   // The runbook a rule comes with; its own comment says what and how to undo it.
   addRunbookRuleColumns,
+  // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
+  // own comment says what and how to undo it.
+  addTaskStays,
 ];

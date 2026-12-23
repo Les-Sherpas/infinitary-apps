@@ -1777,8 +1777,8 @@ The app asks a move itself only when the hours a standing direction gives a comp
   A pack that cannot be made changes nothing: the move waits again and says why.
 - **One commit.**
   Once the destination holds the work, `TaskService.placement.commitComputerMove` writes the record once: the computer it runs on, its working copy there, and phase `retiring`, with one quiet timeline line ("the captain moved it from this computer to Mac mini"), never news or a feed line: a move that lands is the app's own step, which the person does not need to read about.
-  Once the record is written, what this computer kept of the task's conversation on another computer, its place in that computer's events included, is set aside (`PlacedSessions.forgetExecution`) at every move, one off this computer included, since a home move's hand-over can leave a place from an earlier conversation; so the new one there starts fresh.
-  Just before the commit, a conversation still held here refuses the move; a commit that fails keeps the place, so the computer the task stays on is read on from its next event.
+  The commit begins the task's next stay ("A task's stay", below): what this computer kept of the stay that ended, its place in that computer's events included, is set aside at its next read (`loadPlaced`), at every move, one off this computer included, so the new conversation there starts fresh.
+  Just before the commit, a conversation still held here refuses the move (`PlacedSessions.heldForMove`); a commit that fails begins no stay, so the computer the task stays on is read on from its next event.
   The commit also writes the conversation it left (`restartFrom`), so whichever path resumes the task first - the move itself, the next tick or a quit's reopen - opens a new conversation on the destination through the same session factory, told it moved, with its brief and where its earlier conversation is (`conversationRestartWake`, `changed: "computer"`), and never the old one.
   It keeps the model it had only while a level that the destination's accounts serve holds it, or the task names it; otherwise it routes again there first (docs/routing.md, "A model that left every level").
   The account it binds there is written on the task with no feed line or note (`CrewSessions.openResumed`), since the move chose it; a reopen that finds the account it ran on gone still says so.
@@ -1799,6 +1799,27 @@ The app asks a move itself only when the hours a standing direction gives a comp
   As the move ends, before that removal, and also when a cancel counts, the crewmate is woken once, saying the move did not finish or was called off and that the task stays where it was, with each heavy run that kept its place in line, whose places go back to that computer's line (`MovedPlaces`).
   A task branch there with no folder beside it stays, since it may hold work that never moved, such as a branch the move refused to replace; the leftover rule saves its unmerged work here before it goes (above, "Leftovers").
   The first mate hears it once as a typed fact (`computer-move-unfinished`, with the task, both computers, the reason, who asked and the card it was asked on), and answers in that card's thread, or tells the captain where they asked when no card names it.
+
+### A task's stay
+
+A stay is one task's time on one computer, numbered by the home alone (`task_execution.stay`, `stay_on`; `src/shared/workStay.ts`).
+The first start of a task on a computer begins stay 1, or the next stay when it last ran on another; each move's commit begins the next stay, a move off a computer out of reach included, and so does a home move's take-over (`TaskStarts.dispatch`, `TaskPlacement.commitComputerMove`, `takeOverHere`).
+A task with no number, as one a record import brought, reads as before stays were numbered until its next start.
+
+- **The home names it.**
+  Every order about a task to a computer that lists `stay-numbers.md` names the stay it is about, stamped in one place, `WorkDevices.ask` (`stayFor`, `src/core/placed/stays.ts`): the current stay on the computer the task is on, the stay it lands as on a move's destination before the commit, and the stay that ended on a retiring move's source, so the old copy's close and removal pass there.
+  A place the home gives back to a computer's heavy-run line after a move names the stay too.
+- **The computer keeps it.**
+  The computer keeps the stay in the task's `state.json` and names it on every work request, batch of events and roster row about the task (`SessionHost.call`, `SessionHostOutbox.pump`, `roster`).
+  It judges each order's stay in one place, `SessionHost.heldStay`: an earlier stay's order is refused, typed (`StaleStay`), before anything is done; a later stay first ends what it holds of the one before, which is that stay's to clear, never a reason to refuse the new one: its conversation, commands, jobs and stops close as a close that keeps the task's keeps does, its unsent events go, and the new stay counts its turns and events from the start.
+  The working copy stays for the move's seed, and the heavy-run line lets go of the places it kept for the ended stay (`LoadLine.beganStay`).
+  A task this computer held before stays were numbered takes the first stay named to it as its own.
+- **The home judges what it hears.**
+  `PlacedRequests.answer` judges the stay each work request names (`heardStay`): an ended stay's events are taken and dropped, so the computer lets them go, and any other request of an ended stay is refused, typed.
+  A roster row of another stay holds nothing of the current one: no conversation, turn, events or account (`rosterRowOfStay`).
+  The home's place in a computer's events is kept per stay (`PlacedLedger.stay`): a place of another stay is set aside whole at its next read, and a new stay's place starts at that stay's first event.
+- **An older computer.**
+  A computer without `stay-numbers.md` is sent no stay and names none, so it works as before stays were numbered, including the home's check that a place it kept is an earlier conversation's (`PlacedSessions.earlierPlace`), which a computer that numbers stays never needs.
 
 ### What a move does with each thing a task holds
 
@@ -1821,7 +1842,8 @@ The typecheck fails on a record field about a stay that no row names, and on a f
 | Temporary folder and other files in the task's folder | **Ends, told**: the task's folder there is removed with the old copy; only handed files cross | **Stays behind**: the task's folder on the first mate's computer stays as its record's folder; its temporary folder goes at the task's close | **Stays behind**: they stay in the task's folder kept there |
 | Conversation | **Made again**: a new conversation opens there, told it moved; the earlier one's transcript crosses with the task folders | **Made again**: a new conversation opens there, told it moved; the earlier one's transcript crosses with the task folders | **Made again**: a new conversation opens there, told what stayed behind; the earlier one closes there once that computer is back |
 | The conversation's orders, outbox, state and command key there | **Made again**: the new conversation keeps its own; the old ones go with the task's folder there | **Made again**: the new conversation keeps its own there | **Made again**: the new conversation keeps its own there; the old ones stay with the copy kept there |
-| The first mate's computer's place in that computer's events | **Made again**: set aside at the move's commit, so the new conversation counts from its start | **Made again**: set aside at the move's commit, so the new conversation counts from its start | **Made again**: set aside at the move's commit, so the new conversation counts from its start |
+| The first mate's computer's place in that computer's events | **Made again**: the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start | **Made again**: the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start | **Made again**: the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start |
+| The task's stay | **Made again**: the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped | **Made again**: the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped | **Made again**: the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped |
 | Model account | **Made again**: bound to an account of the destination that serves the task's model | **Made again**: bound to an account of the destination that serves the task's model | **Made again**: bound to an account of the destination that serves the task's model |
 | The crewmate's turn under way | **Waits**: its crewmate's current turn ends | **Waits**: its crewmate's current turn ends | **Ends, told**: nothing on a computer out of reach can be waited for; a turn still running there ends when its conversation closes once that computer is back |
 | Running commands and heavy runs | **Waits**: the commands it started finish | **Waits**: the commands it started finish | **Ends, told**: nothing on a computer out of reach can be waited for; what still runs there ends when its conversation closes once that computer is back |
@@ -2140,6 +2162,8 @@ A feature that touches what a computer holds, its sign-ins, allowance, models, c
    What differs between computers is a fact on the port, which the rule reads for every computer: the computer is out of reach, its report has an age, its contract is older and lacks a change, or nobody sits at it to answer a prompt or a browser.
    Even the first mate's own computer may be unattended, so every window that controls the first mate draws the step (`docs/principles.md`, "A first mate's computer may be one nobody visits").
    The rule handles each fact the same way wherever the work runs and never asks whether it runs at the home.
+
+A computer on a build without a change keeps today's behavior: the home sends it nothing the change adds and reads nothing from it, as for a task's stay ("A task's stay", above).
 
 Pieces already built once for every computer: an account owner (`createOwnAccounts`, above, "Its own sign-ins"), the receive of a task's evidence, source and handed files, a card's recording and a working copy's seed, artifact and bundle, with its gap, overrun and short-write guards (`writePiece`, `src/core/files/pieces.ts`), one queue of turns per key (`KeyedTurns`, `src/core/keyedTurns.ts`), the administrator policy (`createManagedPolicy`, `docs/managed-policy.md`), the git hosts a sign-in answers (`forgeGitHosts`), a secret request's one operation (`oneOperation`), whether a run reaches the real fseventsd (`reachesNoFseventsd`) and a crewmate turn's retry count (`CREWMATE_RETRIES`).
 

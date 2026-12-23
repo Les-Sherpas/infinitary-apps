@@ -148,6 +148,26 @@ export class PlacedLedger {
     writeFileSync(file, "");
   }
 
+  /**
+   * The task's stay this ledger counts (docs/helper.md, "A task's stay"):
+   * a ledger kept before stays were numbered counts the stay a record from
+   * then reads as, the first.
+   */
+  stay(): number {
+    try {
+      const stay = Number.parseInt(readFileSync(join(this.dir, "stay"), "utf8"), 10);
+      return Number.isSafeInteger(stay) && stay > 0 ? stay : 1;
+    } catch {
+      return 1;
+    }
+  }
+
+  /** Marks the ledger as `stay`'s, before anything of that stay is kept in it. */
+  keepStay(stay: number): void {
+    mkdirSync(this.dir, { recursive: true });
+    writeFileSync(join(this.dir, "stay"), `${stay}\n`);
+  }
+
   /** Whether the conversation held there was refused words here (`keepRefused`). */
   refused(): boolean {
     return existsSync(join(this.dir, "refused"));

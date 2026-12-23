@@ -1021,6 +1021,14 @@ export class TaskStarts {
         startedAt: record.startedAt ?? at,
         updatedAt: at,
       });
+      // A task's first start on a computer begins its stay there; a start
+      // again on the same one, such as a reopen, is the same stay.
+      const execution = this.writer.store.execution;
+      if (execution.exists()) {
+        const { stay, stayOn } = execution.get(id);
+        const on = record.deviceId ?? null;
+        if (stay === 0 || stayOn !== on) execution.advanceStay(id, on);
+      }
       this.writer.addEvent({
         taskId: id,
         at,

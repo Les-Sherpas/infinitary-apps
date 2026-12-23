@@ -1,3 +1,4 @@
+import { existsSync, renameSync } from "node:fs";
 import type { ServedRunbook } from "@shared/runbooks";
 import type { PlacedRosterTask, PlacedSpec } from "@shared/work";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
@@ -60,6 +61,12 @@ export type Device = {
 export type Placed = {
   readonly task: string;
   readonly deviceId: string;
+  /**
+   * The task's stay this place counts (`TaskPlacement.stayOf`), 0 for a task
+   * with no number: a place of another stay is an ended stay's, never read
+   * again (`loadPlaced`).
+   */
+  readonly stay: number;
   /** The newest event taken in. */
   through: number;
   /**
@@ -214,14 +221,28 @@ export function loadPlaced(
   deviceId: string,
   home: PlacedHome,
   log: (line: string) => void,
+  stay: number,
 ): Placed {
   const held = known.get(task);
-  if (held) return held;
-  const ledger = new PlacedLedger(crewmatePlacedDir(home.paths, task));
+  if (held?.stay === stay) return held;
+  // A stay ends at a move's commit: what was kept of it is set aside whole,
+  // in memory and on disk, and the new stay counts from its first event.
+  if (held) known.delete(task);
+  const dir = crewmatePlacedDir(home.paths, task);
+  let ledger = new PlacedLedger(dir);
+  if (stay > 0 && ledger.stay() !== stay) {
+    if (existsSync(dir)) {
+      renameSync(dir, `${dir}-before-${home.now()}`);
+      log(`${task}'s place here was its stay ${ledger.stay()}'s; set aside for stay ${stay}`);
+    }
+    ledger = new PlacedLedger(dir);
+    ledger.keepStay(stay);
+  }
   const kept = ledger.place();
   const placed: Placed = {
     task,
     deviceId,
+    stay,
     through: kept.kept,
     placeFrom: ledger.counted() ? "count" : "disk",
     observationsLost: ledger.observationsLost(),

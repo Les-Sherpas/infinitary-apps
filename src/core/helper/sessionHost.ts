@@ -27,6 +27,7 @@ import {
   placedSecretUseAnswerSchema,
 } from "@shared/workSecrets";
 import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
+import { judgeStay, StaleStay } from "@shared/workStay";
 import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
@@ -496,7 +497,9 @@ export class SessionHost {
       );
       return { answered: answered.slice(0, 100) } as WorkOrderResponse<C>;
     }
-    const [fields] = request as [{ task: string; orderId?: string }];
+    const [fields] = request as [{ task: string; orderId?: string; stay?: number }];
+    if (typeof fields.task === "string" && fields.stay !== undefined)
+      await this.heldStay(this.hold(fields.task), fields.stay);
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
@@ -527,6 +530,62 @@ export class SessionHost {
     });
     held.chain = run.catch(() => undefined);
     return run as Promise<WorkOrderResponse<C>>;
+  }
+
+  /**
+   * This computer's one judgment of the stay an order names (docs/helper.md,
+   * "A task's stay"): an earlier stay's order is refused, typed, before
+   * anything is done; a later stay ends what this computer holds of the
+   * one before, which is that stay's to clear, then begins; the current
+   * stay passes. A task held from before stays were numbered takes the
+   * named stay as its own, as it held it before.
+   */
+  private async heldStay(held: Held, named: number): Promise<void> {
+    const verdict = judgeStay(held.state.stay ?? 0, named);
+    if (verdict.kind === "earlier") throw new StaleStay(held.task, verdict);
+    if (verdict.kind === "current") return;
+    if (held.state.stay === undefined) {
+      held.state = { ...held.state, stay: named };
+      // Kept with the task's folder once there is one: an order before it,
+      // such as a move's seed, makes none.
+      if (this.options.tasks.has(held.task)) this.outbox.writeOut(held);
+      this.options.stayBegan?.(held.task, named);
+      return;
+    }
+    const begin = held.chain.then(() => this.beginStay(held, named));
+    held.chain = begin.catch(() => undefined);
+    await begin;
+  }
+
+  /**
+   * Ends what this computer holds of a task's stay before `stay`, as a close
+   * that keeps the task's keeps does, since the task goes on: its
+   * conversation, commands, jobs and stops. The ended stay's unsent events
+   * go, since its home takes none of them, and the new stay numbers its
+   * turns and events from the start, as on a computer that held nothing.
+   * The working copy stays: a move's seed owns it.
+   */
+  private async beginStay(held: Held, stay: number): Promise<void> {
+    if ((held.state.stay ?? 0) >= stay) return;
+    if (!held.state.closed) {
+      await this.closeTask(held);
+      await this.options
+        .leftovers?.(held.task, { keeps: "keep" })
+        .catch((error: unknown) =>
+          this.options.log?.(`could not stop what ${held.task}'s ended stay left running: ${messageOf(error)}`),
+        );
+    }
+    this.outbox.letGoOfEvents(held);
+    held.orders.clear();
+    held.account = undefined;
+    held.refused = false;
+    held.state = { turn: 0, seq: 0, kept: 0, closed: false, stay };
+    held.synced = 0;
+    held.through = 0;
+    this.outbox.writeOut(held);
+    await this.options.tasks.outboxWritten(held.task);
+    this.options.stayBegan?.(held.task, stay);
+    this.options.log?.(`${held.task} began stay ${stay} here; what its earlier stay held here ended`);
   }
 
   /**
@@ -727,6 +786,7 @@ export class SessionHost {
             ? { running: { turn: held.state.running.turn, orderId: held.state.running.orderId } }
             : {}),
           seq: held.state.seq,
+          ...stayOf(held),
           ...(state ? { state } : {}),
           ...(account ? { accountId: account } : {}),
           ...(copies ? { workingCopy: copies.has(task) || copies.leftover(task) } : {}),
@@ -1654,7 +1714,7 @@ export class SessionHost {
     await this.outbox.flushed(held, signal);
     signal.throwIfAborted();
     try {
-      return await this.options.ask(channel, [{ task: held.task, ...fields }], signal);
+      return await this.options.ask(channel, [{ task: held.task, ...stayOf(held), ...fields }], signal);
     } catch (error) {
       const finalRequest = !requestRepeatsSafely(channel);
       if (error instanceof HomeLinkStoppedError)
@@ -1779,4 +1839,13 @@ export class SessionHost {
       error: "Work stopped before the turn finished.",
     });
   }
+}
+
+/**
+ * The stay a task's conversation here belongs to, named on everything this
+ * computer sends about it (docs/helper.md, "A task's stay"); nothing for a
+ * task it holds no number of.
+ */
+export function stayOf(held: { state: { stay?: number } }): { stay?: number } {
+  return held.state.stay === undefined ? {} : { stay: held.state.stay };
 }

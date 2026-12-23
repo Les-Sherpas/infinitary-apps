@@ -74,6 +74,7 @@ import {
 import type { PlacedWork } from "./placedWork";
 import { RecordCopy } from "./recordCopy";
 import { sendSourceFile } from "./sourceFiles";
+import { rosterRowOfStay, STAY_NUMBERS, stayOn } from "./stays";
 import type { WorkDevices } from "./workDevices";
 
 /**
@@ -362,6 +363,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       settleSaid: (placed) => this.settleSaid(placed),
       reopenIfOwed: (placed) => this.reopenIfOwed(placed),
       recount: (placed, first, wholly) => this.recount(placed, first, wholly),
+      numbersStays: (deviceId) => this.listsChange(deviceId, STAY_NUMBERS),
     });
     this.stopContacts = options.devices.onWorkDevice((contact) => this.contact(contact));
     // A record that closes closes its conversation there; one that goes - a start that failed,
@@ -758,7 +760,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   private ledgerOf(taskId: string): PlacedLedger {
     const dir = crewmatePlacedDir(this.options.paths, taskId);
-    return this.placed.get(taskId)?.ledger ?? new PlacedLedger(dir);
+    return this.current(taskId)?.ledger ?? new PlacedLedger(dir);
   }
 
   servingAccount(session: ModelSession): string | undefined {
@@ -766,7 +768,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   accountOf(machine: string, taskId: string): string | undefined {
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     const roster = this.devices.get(machine)?.roster;
     const listed = roster?.tasks.get(taskId);
     const accountId =
@@ -778,7 +780,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   personalOf(taskId: string): PersonalVersion | undefined {
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     return placed ? heldSession(placed)?.personalVersion() : undefined;
   }
 
@@ -814,7 +816,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!this.options.devices.inReach(machine)) return false;
     const roster = this.devices.get(machine)?.roster;
     if (!roster) return false;
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     if (placed?.adopting) return false;
     const there = roster.tasks.get(taskId);
     if (!there) return true;
@@ -828,7 +830,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   conversationOpen(machine: string, taskId: string): boolean {
     const roster = this.devices.get(machine)?.roster;
-    if (!roster || this.placed.get(taskId)?.adopting) return true;
+    if (!roster || this.current(taskId)?.adopting) return true;
     const there = roster.tasks.get(taskId);
     return there?.open === true || there?.running !== undefined;
   }
@@ -840,7 +842,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   catchingUpSince(machine: string, taskId: string): number | undefined {
     if (!this.options.devices.inReach(machine) || this.ready(machine, taskId)) return undefined;
     const back = this.devices.get(machine)?.reachedAt ?? this.startedAt;
-    return Math.max(back, this.placed.get(taskId)?.adoptingSince ?? back);
+    return Math.max(back, this.current(taskId)?.adoptingSince ?? back);
   }
 
   refusingSince(machine: string): number | undefined {
@@ -1439,7 +1441,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         await this.options.devices.ask(deviceId, "inf:session:roster", []),
       );
       if (device.contact === contact) device.refusedAt = undefined;
-      return roster;
+      return {
+        ...roster,
+        tasks: roster.tasks.map((row) =>
+          rosterRowOfStay(row, stayOn(this.options.tasks, row.task, deviceId)),
+        ),
+      };
     } catch (caught) {
       if (device.contact === contact && this.options.devices.inReach(deviceId))
         device.refusedAt ??= this.options.now();
@@ -1457,7 +1464,20 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   private load(task: string, deviceId: string): Placed {
-    return loadPlaced(this.placed, task, deviceId, this.options, this.log);
+    return loadPlaced(
+      this.placed,
+      task,
+      deviceId,
+      this.options,
+      this.log,
+      this.options.tasks.placement.stayOf(task).stay,
+    );
+  }
+
+  /** The place this Mac holds of the task's current stay, if any (`loadPlaced`). */
+  private current(task: string): Placed | undefined {
+    const placed = this.placed.get(task);
+    return placed?.stay === this.options.tasks.placement.stayOf(task).stay ? placed : undefined;
   }
 
   private devicesWithWork(): Set<string> {

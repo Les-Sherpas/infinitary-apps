@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "task-stay-numbers",
+      "reason": "Numbers each stay of a task on a computer so the first mate's computer and the computer running the work refuse or drop what an ended stay left behind; moves work as before, so nobody sees a change."
+    }
+  ]
+}
