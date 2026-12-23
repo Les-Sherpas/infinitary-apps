@@ -1064,7 +1064,7 @@ describe("a wake's changes carry what moved, never what only the clock moved (IN
     });
     const first = await turn("what is parked?");
     expect(rowOf(first, "parked")?.gate).toBe(
-      `started, in the backlog since ${new Date(movedAt).toISOString()}; start_now picks it up`,
+      `started, in the backlog since ${new Date(movedAt).toISOString()}`,
     );
 
     vi.setSystemTime(Date.now() + 7 * 60_000);
