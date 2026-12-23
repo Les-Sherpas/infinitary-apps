@@ -62,8 +62,11 @@ export const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
  * card's own script cancelled, and one on something that takes its own
  * touches - a text field, a select, a canvas, a media element, a draggable
  * element, or anything under a `touch-action` that is neither `auto` nor
- * `manipulation` - stays the browser's. So does a press outside a control or
- * picture that selected words: holding a finger on text selects it. A
+ * `manipulation` - stays the browser's. A Before and After pair's stage
+ * (./frameCompareScript.ts) is not such an element: its `pan-y` only lets an
+ * up-down drag scroll, a sideways drag marks the press as moved there, and a
+ * still press opens the viewer on After, as its click does. So does a press
+ * outside a control or picture that selected words: holding a finger on text selects it. A
  * mouse's click is untouched.
  *
  * `press.clicking` is the click this script is sending for a person's held
@@ -76,6 +79,7 @@ export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, a
   var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
   function takesOwnTouches(element) {
     for (var at = element; at && at.nodeType === 1; at = at.parentElement) {
+      if (at.classList.contains("inf-compare-stage")) return false;
       var action = getComputedStyle(at).touchAction;
       if (action && action !== "auto" && action !== "manipulation") return true;
     }

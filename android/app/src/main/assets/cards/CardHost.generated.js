@@ -334054,10 +334054,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       before.style.height = fit.before.h + "px";
       after.style.width = fit.after.w + "px";
       after.style.height = fit.after.h + "px";
+      // The words show only where the gap below the shorter picture holds them
+      // whole: the stage hides what overflows it, so a thinner gap would cut them.
       [["before", fit.before.h], ["after", fit.after.h]].forEach(function (drawn) {
         var note = ends[drawn[0]];
-        note.hidden = !(drawn[1] < fit.height - 1);
         note.style.top = Math.round(drawn[1]) + "px";
+        note.hidden = false;
+        var needs = note.offsetHeight + (parseFloat(getComputedStyle(note).marginTop) || 0);
+        note.hidden = !(fit.height - drawn[1] >= needs);
       });
     }
     function show(next) {
@@ -334189,7 +334193,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     show("slider");
   }
   function drawCompares() {
-    if (!document.body) return;
+    // A pair is read once, so it waits for the whole body: mid-parse, a figure may
+    // hold only its first picture and a table only its first rows.
+    if (!document.body || document.readyState === "loading") return;
     var pairs = comparePairs();
     if (!pairs.length) return;
     var words = compareWords();
@@ -336312,6 +336318,7 @@ ${FRAME_TAG_SCRIPT}
   var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
   function takesOwnTouches(element) {
     for (var at = element; at && at.nodeType === 1; at = at.parentElement) {
+      if (at.classList.contains("inf-compare-stage")) return false;
       var action = getComputedStyle(at).touchAction;
       if (action && action !== "auto" && action !== "manipulation") return true;
     }
@@ -338371,7 +338378,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-EgZY8x65Lx+EyeeHi1fgYFr6GsCkPVmBGhdj2pbZ8EY=";
+  const FRAME_BRIDGE_SHA256 = "sha256-3phJcNajp9WCzluIQMfBI6cR8HjNFK3pxWIALpNLYW8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

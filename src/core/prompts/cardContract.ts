@@ -184,7 +184,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // marked pair as one picture split by a line, and the card check refuses a
   // marked figure that is not exactly two pictures.
   crewOnly(
-    "A view's Before and After pictures sit in one <figure data-inf-compare> of exactly two <img>, Before first; the app draws them as one picture split by a line.",
+    "A view's Before and After pictures sit in one <figure data-inf-compare> of exactly two <img>, Before first; the app draws them as one picture split by a line. On a merge card the pair sits under After and stands for that view's Before picture.",
   ),
   "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
   // INF-6293: the tradeoff chart is one shared block, said here once for

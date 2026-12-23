@@ -169,6 +169,55 @@ class CardsDiagramJourney : Journey() {
         facts.requireAll()
     }
 
+    /**
+     * INF-16998's approved plan, what the iPhone's `verifyCompareDrag` checks: a finger dragged sideways on a Before and
+     * After pair moves its line, and the pair's stage claims `pan-y`, so a finger dragged up from the pair scrolls the
+     * card and leaves the line where it was. Data: a first mate card holding one pair with words under it, whose own
+     * script writes where the line stands. Completion: the sideways drag moves the line toward where the finger rests;
+     * the drag up moves the pair up the screen, the words still say where the sideways drag left the line, and no
+     * picture viewer opened.
+     */
+    @Test fun compareLineFollowsASidewaysDrag() {
+        launchFresh()
+        join()
+        cardTitle("Your phone is reading your Mac")
+        val fixture = home("compare-card")
+        val title = fixture.getString("title")
+        val pair = fixture.getString("pair")
+        requireVisible(By.res("card-title").text(title), "the Before and After card", REACH_MS)
+        // The page names the pair's stage by its label; the phone's reader may put the label in either field.
+        val stage = { CardNodes.read(instrumentation).firstOrNull { it.description == pair || it.text == pair }?.bounds }
+        val lineAt = { CardNodes.read(instrumentation).firstOrNull { it.label.startsWith("Line at ") }?.label }
+        if (!CardNodes.waitUntil(20_000) { stage() != null && lineAt() == fixture.getString("line") }) {
+            fail("The card never drew its pair as one picture\n${tree()}")
+        }
+        val facts = Facts(::tree)
+        var dragged = ""
+        facts.check("A finger dragged sideways on the pair moves its line") {
+            CardNodes.reveal(device, stage) ?: run { fail("The card never shows its pair\n${tree()}"); error("unreachable") }
+            val shown = steady(stage) ?: run { fail("The pair never stood still\n${tree()}"); error("unreachable") }
+            picture("7-compare-in-card")
+            val to = shown.left + shown.width() * 85 / 100
+            device.swipe(shown.centerX(), shown.centerY(), to, shown.centerY(), DRAG_STEPS)
+            val rightward = { lineAt()?.removePrefix("Line at ")?.toIntOrNull()?.let { it > 65 } == true }
+            if (!CardNodes.waitUntil(WAIT_MS, rightward)) fail("A sideways drag moves the line: ${lineAt()}\n${tree()}")
+            dragged = lineAt().orEmpty()
+            picture("8-compare-dragged")
+        }
+        facts.check("A finger dragged up from the pair scrolls the card and leaves the line where it was") {
+            val before = steady(stage) ?: run { fail("The pair never stood still\n${tree()}"); error("unreachable") }
+            val x = before.left + before.width() * 30 / 100
+            val y = before.top + before.height() * 70 / 100
+            device.swipe(x, y, x, y - DRAG_UP, DRAG_STEPS)
+            val after = steady(stage) ?: run { fail("The pair went from the page after a drag up\n${tree()}"); error("unreachable") }
+            assertTrue("A drag up on the pair scrolls the card: $before to $after\n${tree()}", after.top < before.top - 60)
+            assertEquals("A drag up on the pair leaves the line where it was", dragged, lineAt())
+            requireAbsent(By.text(PICTURE_TITLE), "A drag on the pair opens no picture viewer")
+            picture("9-compare-scrolled")
+        }
+        facts.requireAll()
+    }
+
     /** The node in the cover's window that `test` names, or null while no cover shows it. */
     private fun inCover(test: (CardNode) -> Boolean): CardNode? {
         val nodes = CardNodes.topmost(instrumentation)
@@ -228,6 +277,8 @@ class CardsDiagramJourney : Journey() {
 
     private companion object {
         const val COVER_TITLE = "Card diagram"
+        /** The picture viewer's title, as `CardsMediaJourney` reads it. */
+        const val PICTURE_TITLE = "Card picture"
         const val DRAG_UP = 240
         /** About five milliseconds a step: 240 pixels over a second and a half. */
         const val DRAG_STEPS = 300

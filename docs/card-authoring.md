@@ -695,7 +695,7 @@ The card frame's bridge draws it (`FRAME_COMPARE_SCRIPT`, `src/shared/plugins/fr
 It reads two marks and nothing else:
 
 - a saved story's changed view whose pictures are all still pictures: the host marks its table `data-inf-compare` (`picturesOnly`, `src/core/forge/presentationTiers.ts`), and each row of two lone pictures becomes a pair; a recording, a new view, a map view and the pull request's description keep their tables;
-- `<figure data-inf-compare>` around exactly two `<img>`, Before first, with an optional `<figcaption>`, which any author may write; the shape lint refuses a marked figure of another shape and names the repair (`unpairedCompareRefusal`, `src/core/pi/cardLint.ts`), and the crewmate's card rules say how (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`).
+- `<figure data-inf-compare>` around exactly two `<img>`, Before first, with an optional `<figcaption>`, which any author may write; on a hand-written merge card the pair sits under After and the merge card's picture check counts it as that view's Before picture (`readPictureDeclaration`); the shape lint refuses a marked figure of another shape and names the repair (`unpairedCompareRefusal`, `src/core/pi/cardLint.ts`), and the crewmate's card rules say how (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`).
 
 The bridge waits until both pictures decode; a pair whose picture fails to load stays as it was written.
 The same picture elements move into the pair, so the viewer's order and a note's place on a picture stay theirs, and the viewer names each by its side (`whereOf`).

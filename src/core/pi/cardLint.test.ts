@@ -1090,6 +1090,14 @@ describe("lintCrewmateCard", () => {
         );
       });
 
+      // INF-16998's approved plan: a hand-written merge card compares a view's
+      // Before and After as the host's story does, in one marked pair under After.
+      it("takes a marked Before and After pair under After as that view's Before picture", () => {
+        const pair = `<figure data-inf-compare>${PICTURE}${PICTURE}</figure>`;
+        expect(lintCrewmateCard(completion(body("", pair)))).toBeUndefined();
+        expect(lintCrewmateCard(completion(body(pair, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
+      });
+
       it("refuses a card with no After picture, even with a Before picture", () => {
         expect(lintCrewmateCard(completion(body("", "")))).toBe(COMPLETION_PICTURES_REFUSAL);
         expect(lintCrewmateCard(completion(body(PICTURE, "")))).toBe(COMPLETION_PICTURES_REFUSAL);

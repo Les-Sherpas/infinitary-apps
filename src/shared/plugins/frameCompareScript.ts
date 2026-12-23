@@ -40,7 +40,7 @@ import { FRAME_COMPARE_MAX_HEIGHT, FRAME_COMPARE_WORDS_ATTRIBUTE } from "./bridg
 
 /**
  * How the two pictures of a pair are fitted, as source the bridge runs and a
- * test evaluates as written (`frameCompareScale.test.ts`): `compareScale(before,
+ * test evaluates as written (`frameCompareScript.test.ts`): `compareScale(before,
  * after, room, maxHeight)` takes each picture's natural `{ w, h }`, the width
  * the stage may take and its tallest height, and answers each picture's drawn
  * `{ w, h }` and the stage's `width` and `height`.
@@ -259,10 +259,14 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
       before.style.height = fit.before.h + "px";
       after.style.width = fit.after.w + "px";
       after.style.height = fit.after.h + "px";
+      // The words show only where the gap below the shorter picture holds them
+      // whole: the stage hides what overflows it, so a thinner gap would cut them.
       [["before", fit.before.h], ["after", fit.after.h]].forEach(function (drawn) {
         var note = ends[drawn[0]];
-        note.hidden = !(drawn[1] < fit.height - 1);
         note.style.top = Math.round(drawn[1]) + "px";
+        note.hidden = false;
+        var needs = note.offsetHeight + (parseFloat(getComputedStyle(note).marginTop) || 0);
+        note.hidden = !(fit.height - drawn[1] >= needs);
       });
     }
     function show(next) {
@@ -394,7 +398,9 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     show("slider");
   }
   function drawCompares() {
-    if (!document.body) return;
+    // A pair is read once, so it waits for the whole body: mid-parse, a figure may
+    // hold only its first picture and a table only its first rows.
+    if (!document.body || document.readyState === "loading") return;
     var pairs = comparePairs();
     if (!pairs.length) return;
     var words = compareWords();

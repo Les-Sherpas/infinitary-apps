@@ -1046,17 +1046,21 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
 }
 
 type PictureDeclaration = {
-  /** Pictures under each completion heading (lowercase) and how many are tagged new. */
-  sections: Map<string, { pictures: number; fresh: number }>;
+  /**
+   * Pictures under each completion heading (lowercase), how many are tagged
+   * new, and how many marked Before and After pairs it holds, each of which
+   * shows its view's Before picture where it sits.
+   */
+  sections: Map<string, { pictures: number; fresh: number; pairs: number }>;
   /** A no-picture sentence with words in it. */
   noPictureSentence: boolean;
 };
 
 function readPictureDeclaration(body: string): PictureDeclaration {
   const document = parseDocument(body, { decodeEntities: true });
-  const sections = new Map<string, { pictures: number; fresh: number }>();
+  const sections = new Map<string, { pictures: number; fresh: number; pairs: number }>();
   let noPictureSentence = false;
-  let current: { pictures: number; fresh: number } | undefined;
+  let current: { pictures: number; fresh: number; pairs: number } | undefined;
   const walk = (nodes: DomNode[], fresh: boolean): void => {
     for (const node of nodes) {
       if (!ELEMENT_TYPES.has(node.type)) continue;
@@ -1066,12 +1070,13 @@ function readPictureDeclaration(body: string): PictureDeclaration {
       const attribs = element.attribs ?? {};
       if (HEADING_TAGS.has(name)) {
         const heading = textOf(node).replace(/\s+/g, " ").trim().toLowerCase();
-        current = sections.get(heading) ?? { pictures: 0, fresh: 0 };
+        current = sections.get(heading) ?? { pictures: 0, fresh: 0, pairs: 0 };
         sections.set(heading, current);
       }
       if (hasHook(attribs, "no-picture") && textOf(node).trim()) {
         noPictureSentence = true;
       }
+      if (name === "figure" && hasHook(attribs, "compare") && current) current.pairs += 1;
       const marked = fresh || hasHook(attribs, "new");
       if (name === "img" && current) {
         current.pictures += 1;
@@ -1185,7 +1190,7 @@ export function lintCrewmateCard(
   const before = section(COMPLETION_CARD_HEADINGS[2], inLanguage?.[2]);
   const after = section(COMPLETION_CARD_HEADINGS[3], inLanguage?.[3]);
   if (!after || after.pictures === 0) return COMPLETION_PICTURES_REFUSAL;
-  if (after.fresh < after.pictures && (before?.pictures ?? 0) === 0) {
+  if (after.fresh < after.pictures && (before?.pictures ?? 0) + after.pairs === 0) {
     return COMPLETION_PICTURES_REFUSAL;
   }
   return undefined;
