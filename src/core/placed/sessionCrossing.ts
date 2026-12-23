@@ -87,6 +87,7 @@ export const PLACED_SPEC_FIELDS = {
   binding: { carries: ["binding"] },
   model: { carries: ["model"] },
   speed: { carries: ["speed"] },
+  persistent: { carries: ["persistent"] },
   thinking: { carries: ["thinking"] },
   instructions: { carries: ["instructions"] },
   builtins: { home: "the home refuses any but the coding set before it sends (`refuseUnheld`)" },

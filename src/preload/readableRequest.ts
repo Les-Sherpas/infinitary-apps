@@ -41,6 +41,10 @@ export const REQUEST_COPY = {
     fallback: "Could not save reasoning. Please try again.",
     prefix: "",
   },
+  "inf:models:reasoning:persistent:set": {
+    fallback: "Could not save reasoning. Please try again.",
+    prefix: "",
+  },
   "inf:automation:save": {
     fallback: "Could not save this automation. Please try again.",
     prefix: "",

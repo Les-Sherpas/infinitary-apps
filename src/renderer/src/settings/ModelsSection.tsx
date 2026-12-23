@@ -10,7 +10,7 @@ import type { DecisionUseRequest } from "@shared/decisionUses";
 import * as m from "@shared/i18n/messages.generated";
 import { levelWordInSentence } from "@shared/levelWords";
 import { modelNames } from "@shared/modelDisplayName";
-import type { ModelSlotsView, ReasoningChoice, Slot } from "@shared/modelSlots";
+import type { ModelSlotsView, ReasoningPick, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
 import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
@@ -108,7 +108,7 @@ export function ModelsSection({
    */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
-  onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
+  onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
   onResetSlots: () => void;
   /** The row, never a key. */
   onSetDecisions: (decisions: DecisionsSettings) => unknown;

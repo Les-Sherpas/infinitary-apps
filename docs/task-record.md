@@ -1058,10 +1058,12 @@ Each note carries the typed requested, sent and provider-confirmed service with 
 
 ## Requested reasoning
 
-A reasoning effort the captain names for a task - low, medium, high, extra high or max - is its shape's `override_reasoning`: `spawn_crewmate.shape.override_reasoning` at the start, or `update_task reasoning` on open or started work, which null clears.
+A reasoning effort the captain names for a task - low, medium, high, extra high, max or Persistent - is its shape's `override_reasoning`: `spawn_crewmate.shape.override_reasoning` at the start, or `update_task reasoning` on open or started work, which null clears.
 It is the captain's own word for that task, never the first mate's judgment, and never inherited from a parent, basis or failed attempt; start again copies it with the task's other asks.
 Its crewmate opens at it in place of the model's Settings → Models choice and the level's default, capped to what the model offers and not stepped down for Quick care (`docs/routing.md`, "Reasoning effort"); the Settings choice is unchanged.
 Every reopen of a conversation reads it again, so a started task takes it at its next reopen, and one whose conversation is open reopens at it when its turn ends ("Changing a started task's effort" below).
+Persistent is kept as `override_reasoning` max plus `override_persistent`, so a version without it runs Max (`docs/model-lists.md`, "Persistent"); naming it again keeps its 24-hour budget's start (`persistent_since`), and naming any other effort ends the budget.
+A change between Max and Persistent reopens nothing: the conversation's next request takes it.
 Finished and dropped work, and a question, decision or operation, refuse the edit in words that say which tasks take it.
 The task query names it as `reasoning`; the crewmate summary shows the level the session opened at, or the level the newest reopen for a change of effort opened at.
 

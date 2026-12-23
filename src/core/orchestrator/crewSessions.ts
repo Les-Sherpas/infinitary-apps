@@ -16,7 +16,7 @@ import { capWithOverflow } from "../overflow";
 import { crewmateSessionsDir } from "../paths";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
-import { sameModel } from "../placed/placedSpecs";
+import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
 import { runbooksUnder, sessionPolicy } from "../policy/sessionPolicy";
 import { crewRunbookText, crewServing } from "../runbooks/runbooks";
 import { compactionNow, SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
@@ -276,6 +276,9 @@ export class CrewSessions {
         });
       delete spec.speed;
     }
+    // What an earlier conversation sent says nothing of this one.
+    task.persistentSent = undefined;
+    await this.settlePersistent(spec, binding, crewmate.machineId);
     // A fenced session's reads stop at its working copy, so skills staged
     // outside it would be offered and then refused.
     const optedIn = this.core.options.personalResourcesEnabled?.() === true;
@@ -421,6 +424,43 @@ export class CrewSessions {
       );
       this.recordRestart(task.id, task.key, machine, restart);
     }
+  }
+
+  /**
+   * Persistent rides only a Pi conversation on an OpenAI model, on a
+   * computer that sends it (docs/model-lists.md, "Persistent"). Anywhere
+   * else a task that asks for it opens at Max, and the record says why. A
+   * conversation that will send its first request at Persistent says so
+   * from its open (`SessionSpec.persistent.opens`).
+   */
+  private async settlePersistent(
+    spec: SessionSpec,
+    binding: SessionBinding,
+    machine: string,
+  ): Promise<void> {
+    const policy = spec.persistent;
+    if (!policy) return;
+    const model = spec.model;
+    const instead =
+      binding.backend !== "pi" || model?.provider !== "openai-codex"
+        ? "this model does not offer Persistent"
+        : machine !== LOCAL_MACHINE_ID &&
+            !this.core.options.machines?.listsChange?.(machine, PERSISTENT_REASONING)
+          ? "the computer that runs it must be updated to send Persistent"
+          : undefined;
+    const ask = await policy.ask(model ?? { provider: "anthropic-claude", id: "This model" });
+    if (instead) {
+      if (ask)
+        policy.record(model ?? { provider: "anthropic-claude", id: "This model" }, {
+          sent: "max",
+          ...("until" in ask ? { until: ask.until } : {}),
+          reason: instead,
+        });
+      delete spec.persistent;
+      return;
+    }
+    if (ask && "until" in ask && ask.until > this.core.now() && spec.thinking.level === "max")
+      policy.opens = true;
   }
 
   /**

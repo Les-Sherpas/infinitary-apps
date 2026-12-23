@@ -9030,6 +9030,7 @@
     <string name="settingsReasoningMinimal">Минимальный</string>
     <string name="settingsReasoningModelsOwn">Как у модели</string>
     <string name="settingsReasoningNone">Нет</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Не удалось сохранить настройку рассуждений. Показан ваш прежний выбор. Попробуйте снова.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · сохранено, недоступно</string>
     <string name="settingsReasoningUnavailable">Варианты рассуждений недоступны</string>

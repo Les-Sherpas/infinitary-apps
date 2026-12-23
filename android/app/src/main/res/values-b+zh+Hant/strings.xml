@@ -8208,6 +8208,7 @@
     <string name="settingsReasoningMinimal">極低</string>
     <string name="settingsReasoningModelsOwn">模型預設</string>
     <string name="settingsReasoningNone">無</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">無法儲存推理設定。仍顯示你先前的選擇。請再試一次。</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · 已儲存，無法使用</string>
     <string name="settingsReasoningUnavailable">無法使用推理選項</string>

@@ -134,7 +134,7 @@ import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrc
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
-import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
+import type { ModelSlotsView, ReasoningPick, Slot } from "./modelSlots";
 import type { SwitchOptions } from "./modelSwitch";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
@@ -1202,10 +1202,11 @@ export type FirstmateApi = {
     /** Adds or removes one slot from an offering's membership; returns the refreshed view. */
     setSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
+    /** Persistent goes as its own request, so a home that knows none refuses it rather than misreading it. */
     setReasoning: (
       key: string,
       slot: Slot,
-      level: ReasoningChoice | null,
+      level: ReasoningPick | null,
     ) => Promise<ModelSlotsView>;
     /** Reset offerings to the starter map; omit providerId for every provider. */
     resetSlots: (providerId?: string) => Promise<ModelSlotsView>;

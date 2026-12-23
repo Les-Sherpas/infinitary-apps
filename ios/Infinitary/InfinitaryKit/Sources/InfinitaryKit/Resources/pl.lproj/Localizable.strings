@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Minimalne";
 "settingsReasoningModelsOwn" = "Własne modelu";
 "settingsReasoningNone" = "Brak";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Nie udało się zapisać rozumowania. Nadal widać twój poprzedni wybór. Spróbuj ponownie.";
 "settingsReasoningSavedUnavailable" = "%1$@ · zapisane, niedostępne";
 "settingsReasoningUnavailable" = "Opcje rozumowania niedostępne";

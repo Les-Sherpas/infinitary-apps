@@ -9578,6 +9578,7 @@
     <string name="settingsReasoningMinimal">أدنى</string>
     <string name="settingsReasoningModelsOwn">افتراضي النموذج</string>
     <string name="settingsReasoningNone">لا شيء</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">تعذّر حفظ الاستدلال. لا يزال اختيارك السابق معروضًا. أعِد المحاولة.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · محفوظ، غير متاح</string>
     <string name="settingsReasoningUnavailable">خيارات الاستدلال غير متاحة</string>

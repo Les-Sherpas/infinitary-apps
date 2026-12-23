@@ -4,6 +4,7 @@ import { basename, join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
 import type { CrewApproval } from "@shared/approvalMode";
 import { crewSpeedSchema } from "@shared/crewSpeed";
+import { persistentAskSchema } from "@shared/reasoning";
 import { HOME } from "@shared/deviceNames";
 import type { HookRun } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
@@ -984,6 +985,30 @@ export class SessionHost {
             );
           },
         },
+        // The home holds the task's Persistent choice and its time budget;
+        // this computer's own list says whether its account offers it.
+        ...(spec.persistent
+          ? {
+              persistent: {
+                ask: async (model) =>
+                  persistentAskSchema.parse(
+                    await this.call(held, "inf:work:persistent", {
+                      callId: randomUUID(),
+                      model: { provider: model.provider, id: model.id },
+                    }),
+                  ) ?? undefined,
+                record: (model, selection) => {
+                  void this.call(held, "inf:work:persistent-note", {
+                    callId: randomUUID(),
+                    model: { provider: model.provider, id: model.id },
+                    selection,
+                  }).catch((error: unknown) =>
+                    this.log(`Persistent could not be recorded: ${messageOf(error)}`),
+                  );
+                },
+              },
+            }
+          : {}),
         thinking: {
           level: spec.thinking.level,
           ...(spec.thinking.quick ? { quick: true } : {}),

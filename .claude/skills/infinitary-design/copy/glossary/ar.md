@@ -196,6 +196,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | panel | لوحة | Plural "لوحات"; "لوحة المفاتيح" stays the keyboard. |
 | part (of a task) | جزء | Plural "أجزاء"; the task that holds them is "المهمة الحاوية". |
 | passcode (iOS) | رمز الدخول | Apple's Arabic word. |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | personal context | السياق الشخصي | |
 | phone | هاتف | |
 | pin / unpin (a task) | تثبيت / إلغاء التثبيت | |

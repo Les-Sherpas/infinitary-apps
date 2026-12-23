@@ -296,6 +296,28 @@ export class TaskPlacement {
     })();
   }
 
+  /**
+   * The start of the task's Persistent time budget (`persistent_since`):
+   * `at` on the first ask, the saved start on every later one, so the
+   * deadline never moves while Persistent stays named.
+   */
+  persistentSince(id: string, at: number): number {
+    let since = at;
+    this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      const saved = record.shape?.persistent_since;
+      if (saved !== undefined) {
+        since = saved;
+        return;
+      }
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "persistent_since", at),
+        updatedAt: at,
+      });
+    })();
+    return since;
+  }
+
   /** Marks a move confirmed once the computer it leaves answered for it, when it is still the move `at` names. */
   confirmComputerMove(id: string, at: number): boolean {
     let confirmed = false;

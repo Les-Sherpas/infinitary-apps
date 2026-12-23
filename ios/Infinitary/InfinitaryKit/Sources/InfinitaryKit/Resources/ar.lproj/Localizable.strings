@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "أدنى";
 "settingsReasoningModelsOwn" = "افتراضي النموذج";
 "settingsReasoningNone" = "لا شيء";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "تعذّر حفظ الاستدلال. لا يزال اختيارك السابق معروضًا. أعِد المحاولة.";
 "settingsReasoningSavedUnavailable" = "%1$@ · محفوظ، غير متاح";
 "settingsReasoningUnavailable" = "خيارات الاستدلال غير متاحة";

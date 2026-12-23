@@ -8208,6 +8208,7 @@
     <string name="settingsReasoningMinimal">最小</string>
     <string name="settingsReasoningModelsOwn">モデルの既定値</string>
     <string name="settingsReasoningNone">なし</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">推論を保存できませんでした。以前の選択が表示されたままです。もう一度お試しください。</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · 保存済み、利用不可</string>
     <string name="settingsReasoningUnavailable">推論の選択肢を利用できません</string>

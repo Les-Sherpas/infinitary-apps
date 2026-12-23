@@ -379,6 +379,33 @@ The home sends a chosen request through the existing placed-session spec, and th
 Only new crew conversations read these choices; resumed and running conversations, the first mate, Decisions, routing, pins and account selection retain their existing behavior.
 A reasoning effort the captain names for one task (`spawn_crewmate.shape.override_reasoning`, `update_task reasoning`) takes that task's place in this menu: its crewmate opens at it, under the same cap and exact for Quick care, and the saved choice stays as it was (`docs/task-record.md`, "Requested reasoning").
 
+## Persistent
+
+Persistent is OpenAI's reasoning level above Max for long-running work, run for crewmates through Pi on a GPT model whose ChatGPT sign-in's list offers it.
+There is no Codex crew: the model, the account and Pi stay as they are, and only the request's effort changes.
+
+- **Offer.** `parseCodexModelList` marks a row whose `supported_reasoning_levels` names effort `persistent`.
+  `ServedModels.persistent` reads that mark while the list is under 24 hours old, as speeds are read, and the sign-ins report carries it as `persistentUntil` for a model served on another computer.
+  The Models board offers Persistent after Max in a model's reasoning menu, per level, when any fresh account names it and the model offers Max.
+- **Save.** Persistent is saved as that level's Max choice plus the level in the offering's `persistent` mark (`ModelSlots.setReasoning`), and a task's named Persistent is its shape's `override_reasoning` max plus `override_persistent` (`docs/task-record.md`, "Requested reasoning").
+  A version without Persistent reads Max, drops the mark when it next saves, and runs Max.
+  Only the captain sets it, in Settings or by naming it for a task; the first mate's settings action does not take it.
+- **Send.** The crew conversation opens at Max, and Pi records every turn at Max.
+  A per-session runtime facade (`src/core/pi/crewPersistent.ts`, beside `crewSpeed.ts`) asks the home before each request whether the task asks for Persistent, and sends each Max effort of the request - `reasoning.effort` and every `configuration_update` item - as `disabled`, the value Codex takes for Persistent; it refuses the value `persistent` itself.
+  Summaries (`cacheRetention` none), the first mate and Decisions keep Max, and a request at any other level goes as Pi built it.
+  Quick care steps a Settings Persistent down to Max; a Persistent the captain named stays.
+- **Time budget.** The task runs at Persistent for 24 hours from its first Persistent ask (`persistent_since`, `PERSISTENT_BUDGET_MS`).
+  Each Persistent turn carries an English block naming the deadline and the time now (`crewmateTimeBudgetNote`): read the time with `date`, keep improving and verifying, end the turn to wait since the app wakes you, stay in scope, and report before the deadline.
+  Codex's own Persistent block is never served.
+  Past the deadline a conversation that ran at Persistent keeps its cached start and returns to Max with one `configuration_update` where it stood; one that never ran at Persistent sends Max.
+- **Fallback.** A refusal of the effort before any output - an HTTP 4xx, or Codex's in-stream `invalid_request_error` naming `reasoning.effort` - runs the same request again at Max on the same model and account, and the conversation stays at Max.
+  A list that no longer names Persistent sends Max.
+  Each change of what a request went at is a line on the task's Activity with its reason, and the record's reasoning and the crew status name what the conversation runs at.
+- **Other computers.** A computer that lists the `persistent-reasoning` change takes the open order's `persistent`, asks the home before each request (`inf:work:persistent`), checks its own account's list, and sends each outcome home (`inf:work:persistent-note`).
+  A computer without the change, and a model or backend other than a Pi conversation on OpenAI, runs Max with the reason on the record.
+
+`src/core/pi/crewPersistent.test.ts` holds Pi's real Codex client to the effort sent, the summary left at Max, the one retry and the return to Max.
+
 ## Amazon Bedrock
 
 The built-in agent lists Claude offerings only after the connected Bedrock account can use them in its chosen AWS region.

@@ -2349,6 +2349,7 @@
   "settingsReasoningMinimal": "Minimalne",
   "settingsReasoningModelsOwn": "Własne modelu",
   "settingsReasoningNone": "Brak",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "Nie udało się zapisać rozumowania. Nadal widać twój poprzedni wybór. Spróbuj ponownie.",
   "settingsReasoningSavedUnavailable": "{reasoning} · zapisane, niedostępne",
   "settingsReasoningUnavailable": "Opcje rozumowania niedostępne",
