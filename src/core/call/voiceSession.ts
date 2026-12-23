@@ -7,7 +7,7 @@ import {
   retoldInstructions,
   silentCardNote,
 } from "../prompts/liveVoiceCall";
-import type { ProviderEvent, Reopened } from "./callTrace";
+import type { ProviderError, ProviderEvent, Reopened } from "./callTrace";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
@@ -60,8 +60,9 @@ export type VoiceEvents = {
   /** The provider took the captain's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
   taken?(item?: string): void;
   /**
-   * An event from the provider, by its type and the audio times it names, for
-   * the call trace; audio, transcript and argument deltas are left out.
+   * An event from the provider, by its type and the audio times it names, and
+   * an error event's error, for the call trace; audio, transcript and argument
+   * deltas are left out.
    */
   provider?(event: ProviderEvent): void;
   /** The speech detector's highest score in the next piece of the person's audio it read. */
@@ -109,6 +110,20 @@ export function failureOf(error: unknown): string {
     at = at.cause;
   }
   return words.join(": ");
+}
+
+/**
+ * The error a realtime or Live `error` event carries, as the call trace keeps
+ * it: OpenAI's and xAI's protocols name its kind, code and words.
+ */
+export function providerError(value: unknown): ProviderError {
+  const error = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const kept: ProviderError = {};
+  for (const field of ["type", "code", "message"] as const) {
+    const text = error[field];
+    if (typeof text === "string" && text) kept[field] = text;
+  }
+  return kept;
 }
 
 /** One side's words on the call, as a new session is told them. */
@@ -554,6 +569,7 @@ export async function openRealtimeVoice(input: {
         ...(count(message.audio_end_ms) !== undefined
           ? { audioEndMs: count(message.audio_end_ms) }
           : {}),
+        ...(message.type === "error" ? { error: providerError(message.error) } : {}),
       });
     switch (message.type) {
       case "response.created":
