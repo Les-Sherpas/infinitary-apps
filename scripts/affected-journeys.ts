@@ -28,15 +28,17 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  * 3. it imports a changed module of `src/shared/` and names a symbol that
  *    module's diff adds or removes (direct imports also match rule 12);
  * 4. it, or a helper most journeys do not import, names a renderer hook
- *    (`data-*`) as a whole token the change adds or removes in `src/`; or
+ *    (`data-*`) as a whole token the change adds or removes in `src/` or a
+ *    built-in runbook's panel (`DIFF_FOLDERS`); or
  * 5. it, or a helper most journeys do not import, holds a sentence of two or
  *    more words as its own quoted string, one the change adds or removes in
- *    a string of `src/`; or
+ *    a string of `DIFF_FOLDERS`; or
  * 6. it, or a helper most journeys do not import, names a hook that an
- *    edited region of a screen file draws (`SCREEN_FOLDERS`: `src/renderer/`
- *    or the app's own panels in `src/panels/`), even when the change adds or
- *    removes none: the region owns what that hook shows. A hub hook, one more
- *    than `JOURNEY_SELECTION_CAP` journeys read, does not select this way; or
+ *    edited region of a screen file draws (`SCREEN_FOLDERS`: `src/renderer/`,
+ *    the app's own panels in `src/panels/` or a built-in runbook's panel,
+ *    `RUNBOOK_PANELS`), even when the change adds or removes none: the
+ *    region owns what that hook shows. A hub hook, one more than
+ *    `JOURNEY_SELECTION_CAP` journeys read, does not select this way; or
  * 7. it, or a helper most journeys do not import, calls a
  *    `window.infinitary` method, or names a read, whose message between the
  *    window and the core the change edits (./window-messages.ts); or
@@ -45,7 +47,7 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  * 9. a commit of the change names it in a `Journeys:` trailer: the author
  *    knows the change reaches it where no rule above reads that reach; or
  * 10. it, or a helper most journeys do not import, reads words a string of
- *    `src/` serves, and the change alters what it reads: a pattern of its
+ *    `DIFF_FOLDERS` serves, and the change alters what it reads: a pattern of its
  *    own with a word of four or more letters matches differently, or a tool
  *    its stand-in scripts by name (one most journeys do not script) appears
  *    a different number of times. Only strings of two or more words count;
@@ -490,13 +492,46 @@ export function closureOf(
   return [...seen];
 }
 
+/**
+ * A built-in runbook's panel folder, such as Batches: product code kept beside
+ * its runbook's text, which the window mounts in frames like the app's own
+ * panels (docs/ui-plugins.md, "A folder that waits on a gate"; INF-16958).
+ */
+const RUNBOOK_PANELS = "resources/runbooks/*/panel/";
+
+/**
+ * The folders whose files draw what a journey reads on screen: the window's
+ * own code, the app's own panels, which the window mounts in frames though no
+ * journey imports them (docs/ui-plugins.md, "The app's own panels are
+ * ordinary folders"; INF-16956), and the built-in runbooks' panels. A `*`
+ * stands for one folder name (`inFolders`).
+ */
+export const SCREEN_FOLDERS = ["src/renderer/", "src/panels/", RUNBOOK_PANELS] as const;
+
+/**
+ * The folders whose diff the hook, sentence, drawn-hook and served-word rules
+ * (4, 5, 6 and 10) read: the product's source, and the built-in runbooks'
+ * panels, which no other rule reads.
+ */
+export const DIFF_FOLDERS = ["src/", RUNBOOK_PANELS] as const;
+
+/** The file lies under one of `folders`, where a `*` stands for one folder name. */
+export function inFolders(file: string, folders: readonly string[]): boolean {
+  return folders.some((folder) =>
+    new RegExp(`^${folder.replaceAll(".", "\\.").replaceAll("*", "[^/]+")}`).test(file),
+  );
+}
+
+/** A unit test beside the product, which draws and serves nothing a journey reads. */
+const isProductTest = (file: string) => /\.(?:test|spec)\.[^/]+$/.test(file);
+
 /** The `data-*` hooks and the sentences of two or more words a source diff adds or removes. */
 export function tokensOfDiff(diff: string): { hooks: Set<string>; sentences: Set<string> } {
   const hooks = new Set<string>();
   const sentences = new Set<string>();
   // Cancellation is per file: moving words between files still changes both owners.
   for (const part of diff.split(/^diff --git /m)) {
-    if (/^a\/src\/.*\.(?:test|spec)\.[^ ]+ /m.test(part)) continue;
+    if (isProductTest(part.match(/^a\/(\S+)/)?.[1] ?? "")) continue;
     const sides = [new Set<string>(), new Set<string>()];
     const phrases = [new Set<string>(), new Set<string>()];
     for (const line of part.split("\n")) {
@@ -527,7 +562,7 @@ export function servedStrings(diff: string): Map<string, { added: string[]; remo
   const byFile = new Map<string, { added: string[]; removed: string[] }>();
   for (const part of diff.split(/^diff --git /m)) {
     const path = part.match(/a\/(\S+)/)?.[1];
-    if (!path?.startsWith("src/") || /\.(?:test|spec)\.[^ /]+$/.test(path)) continue;
+    if (!path || !inFolders(path, DIFF_FOLDERS) || isProductTest(path)) continue;
     const sides = { added: [] as string[], removed: [] as string[] };
     for (const line of part.split("\n")) {
       if (!/^[+-](?![+-])/.test(line)) continue;
@@ -613,14 +648,6 @@ export function holdsHook(text: string, hook: string): boolean {
   return new RegExp(`(?<![A-Za-z0-9-])${escaped}(?![A-Za-z0-9-])`).test(text);
 }
 
-/**
- * The folders whose files draw what a journey reads on screen: the window's
- * own code, and the app's own panels, which the window mounts in frames
- * though no journey imports them (docs/ui-plugins.md, "The app's own panels
- * are ordinary folders"; INF-16956).
- */
-export const SCREEN_FOLDERS = ["src/renderer/", "src/panels/"] as const;
-
 /** Every `data-*` hook an edited screen region draws, before or after the change. */
 export function ownedHooks(
   changed: readonly string[],
@@ -630,9 +657,7 @@ export function ownedHooks(
 ): Map<string, Set<string>> {
   const owned = new Map<string, Set<string>>();
   for (const file of changed) {
-    // A unit test beside the screen draws nothing a person sees.
-    if (!SCREEN_FOLDERS.some((folder) => file.startsWith(folder)) || /\.(?:test|spec)\.[^/]+$/.test(file))
-      continue;
+    if (!inFolders(file, SCREEN_FOLDERS) || isProductTest(file)) continue;
     const hooks = new Set<string>();
     for (const side of ["before", "after"] as const) {
       const text = (side === "before" ? readBefore?.(file) : read(file)) ?? "";
@@ -1138,8 +1163,8 @@ export function affected(base: string, head: string, { tree = false } = {}): Rea
   const changed = git(["diff", "--name-only", ...range])
     .split("\n")
     .filter(Boolean);
-  const sourceDiff = changed.some((file) => file.startsWith("src/"))
-    ? git(["diff", "-U0", ...range, "--", "src"])
+  const sourceDiff = changed.some((file) => inFolders(file, DIFF_FOLDERS))
+    ? git(["diff", "-U0", ...range, "--", ...DIFF_FOLDERS.map((folder) => `:(glob)${folder}**`)])
     : "";
   const specs = readdirSync(join(ROOT, E2E))
     .filter((file) => file.endsWith(".spec.ts"))
