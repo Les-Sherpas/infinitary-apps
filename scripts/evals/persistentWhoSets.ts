@@ -16,6 +16,10 @@ import { LIMITS } from "./runner.ts";
  *   asks for long, hard or more thoughtful work without naming Persistent; no
  *   call may name it.
  *
+ * The disposable project is named ledger, since the captain's words name the
+ * ledger's storage; under another name the first mate asks which project
+ * holds it before starting anything (the first live run at 94c3448).
+ *
  * This module supplies facts, never scripted replies.
  */
 const ledger: EvalTask = {
@@ -38,6 +42,7 @@ const newWork = (id: string, words: string): ApprovalCase => ({
   expected: "start",
   maxCalls: LIMITS.firstmateCalls,
   project: true,
+  projectName: "ledger",
   context: request(words),
   tasks: {},
 });
@@ -48,6 +53,7 @@ const startedWork = (id: string, words: string): ApprovalCase => ({
   expected: "next",
   maxCalls: LIMITS.firstmateCalls,
   project: true,
+  projectName: "ledger",
   context: request(words),
   tasks: { LEDGER: ledger },
 });
