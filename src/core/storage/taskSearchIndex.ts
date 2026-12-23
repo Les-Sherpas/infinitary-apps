@@ -8,6 +8,7 @@ import {
   replyPart,
   reportPart,
   type TaskSearchPartWords,
+  type TaskSearchSource,
   taskParts,
 } from "./taskSearchParts";
 import { indexWords, TASK_SEARCH_TOKENIZER } from "./taskSearchWords";
@@ -169,6 +170,16 @@ export const TASK_SEARCH_REFILL_SHARE = 0.5;
 
 type QueueRow = { kind: "task" | "event" | "card" | "ask" | "reply"; ref: string };
 
+/** The queued change that writes a part again: a part's ref is that change's. */
+const QUEUE_KIND: Record<Exclude<TaskSearchSource, "title" | "goal">, QueueRow["kind"]> = {
+  report: "event",
+  card: "card",
+  closing: "card",
+  answer: "card",
+  message: "ask",
+  reply: "reply",
+};
+
 /**
  * The one writer of the task search index. A search catches it up before it
  * reads (`catchUpForSearch`), and the core runs `step` on separate turns of
@@ -178,6 +189,8 @@ export class TaskSearchIndex {
   private lastFailure: string | undefined;
   /** Characters of words written since this index was opened, for the step bound. */
   private charsWritten = 0;
+  /** `charsWritten` when the step under way began. */
+  private stepStart = 0;
 
   constructor(
     private readonly db: AppDatabase,
@@ -248,13 +261,13 @@ export class TaskSearchIndex {
       ) as QueueRow[];
       // i18n-exempt: SQL, never shown to a person
       const forget = prepared(this.db, "DELETE FROM task_search_queue WHERE kind = ? AND ref = ?");
-      const start = this.charsWritten;
-      for (const [index, row] of rows.slice(0, limit).entries()) {
+      this.stepStart = this.charsWritten;
+      for (const row of rows.slice(0, limit)) {
         forget.run(row.kind, row.ref);
         this.apply(row);
-        if (this.charsWritten - start >= TASK_SEARCH_STEP_MAX_CHARS) return index + 1 < rows.length;
+        if (this.stepFull()) break;
       }
-      return rows.length > limit;
+      return this.queued();
     })();
   }
 
@@ -268,11 +281,11 @@ export class TaskSearchIndex {
         // i18n-exempt: SQL, never shown to a person
         "SELECT rowid, id FROM tasks WHERE rowid > ? ORDER BY rowid LIMIT ?",
       ).all(after, limit) as { rowid: number; id: string }[];
-      const start = this.charsWritten;
+      this.stepStart = this.charsWritten;
       let reached = after;
       let written = 0;
       for (const task of tasks) {
-        if (this.charsWritten - start >= TASK_SEARCH_STEP_MAX_CHARS) break;
+        if (this.stepFull()) break;
         this.writeTask(task.id);
         reached = task.rowid;
         written += 1;
@@ -308,7 +321,7 @@ export class TaskSearchIndex {
 
   /** One step of background work: queued changes first, then the fill, then a refill once drifted. */
   step(): boolean {
-    const more = this.catchUp() || this.fillStep() || this.refillIfDrifted();
+    const more = this.catchUp() || this.fillStep() || this.refillIfDrifted() || this.queued();
     this.lastFailure = undefined;
     return more;
   }
@@ -334,6 +347,7 @@ export class TaskSearchIndex {
     this.db.transaction(() => {
       this.empty();
       while (this.fillStep()) {}
+      while (this.catchUp()) {}
     })();
   }
 
@@ -417,9 +431,32 @@ export class TaskSearchIndex {
     return parts.filter((part) => this.reached(part.taskId));
   }
 
+  /**
+   * A task's parts in place of its rows. Past the step's bound, the parts
+   * after its title and goal are queued, so a task of thousands of reports
+   * fills over several steps; the fill's cursor is past the task by the time
+   * a catch-up takes them in.
+   */
   private writeTask(taskId: string): void {
     this.removeTask(taskId);
-    for (const part of allTaskParts(this.db, taskId)) this.insert(part);
+    // i18n-exempt: SQL, never shown to a person
+    const later = prepared(
+      this.db,
+      "INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES (?, ?)",
+    );
+    for (const part of allTaskParts(this.db, taskId)) {
+      if (part.source === "title" || part.source === "goal" || !this.stepFull()) this.insert(part);
+      else later.run(QUEUE_KIND[part.source], part.ref);
+    }
+  }
+
+  private stepFull(): boolean {
+    return this.charsWritten - this.stepStart >= TASK_SEARCH_STEP_MAX_CHARS;
+  }
+
+  private queued(): boolean {
+    // i18n-exempt: SQL, never shown to a person
+    return prepared(this.db, "SELECT 1 FROM task_search_queue LIMIT 1").get() !== undefined;
   }
 
   private removeTask(taskId: string): void {

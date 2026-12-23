@@ -407,6 +407,34 @@ describe("the record's word index (INF-8383 part 1)", () => {
     expect(kept).toEqual(indexContents(w.db));
   });
 
+  it("fills a task whose words pass the step bound over several steps", () => {
+    const w = world();
+    const log = "The release check ran on the Mac and the batch held at the journey step. ";
+    const report = log.repeat(Math.ceil(40_000 / log.length));
+    const reports = 5;
+    seedTask(w.tasks, { id: "long", title: "Run the checks again", status: "running" });
+    for (let n = 0; n < reports; n++)
+      w.tasks.turns.recordReport("long", { text: report, summary: "Checks ran" });
+    const rows = () =>
+      (
+        w.db
+          .prepare("SELECT COUNT(*) AS n FROM task_search_parts WHERE source = 'report'")
+          .get() as { n: number }
+      ).n;
+    const queued = () =>
+      (w.db.prepare("SELECT COUNT(*) AS n FROM task_search_queue").get() as { n: number }).n;
+    w.index.empty();
+    w.index.fillStep();
+    const first = Math.ceil(TASK_SEARCH_STEP_MAX_CHARS / report.length);
+    expect(rows()).toBe(first);
+    expect(queued()).toBe(reports - first);
+    expect(w.index.step()).toBe(false);
+    expect(rows()).toBe(reports);
+    const kept = indexContents(w.db);
+    w.index.rebuild();
+    expect(kept).toEqual(indexContents(w.db));
+  });
+
   it("reads a report and a card body up to the part bound, never half an entity", () => {
     const w = world();
     seedTask(w.tasks, { id: "logs", title: "Paste the release log", status: "running" });
