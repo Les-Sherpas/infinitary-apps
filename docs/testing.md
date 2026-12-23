@@ -207,7 +207,7 @@ The browser gate also draws each seeded home's first answer at `SMALLEST_WINDOW`
 The file's `afterAll` uses a separate frame and bridge so the sweep does not change the story's language, viewport, answers or timing.
 `language-window.test.tsx` walks the Settings manifest with Secrets offered, `language-record.test.ts` walks the record's five views, and `language-panels.test.tsx` mounts the Automation and Knowledge panels the shell's scheme would leave empty.
 The sweep checks visible words and placeholders for the long pseudo-language's brackets, except author and person text, and checks overflow in all three languages.
-`docs/i18n.md`, "The checks", describes the ledger for existing findings.
+`docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 
 The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.

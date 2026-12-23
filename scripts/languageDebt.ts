@@ -42,6 +42,57 @@ export type ScreenGroups = Record<
   { platform?: ScreenPlatform; on: string[]; issues: string[] }[]
 >;
 
+/** A seeded home's first screen is named for its seed, tests/helpers/browserHomes/<name>.ts, which is named for its test file. */
+export const seededFirstScreen = (seed: string) => `home/${seed}`;
+
+/**
+ * Whether the base drew a swept screen, such as "pl home/card-place", given the seeds it holds. Only a
+ * seed says a screen is new; every other sweep's screen keeps the rule that its findings only shrink.
+ */
+export function drawnBefore(seeds: ReadonlySet<string>) {
+  return (screen: string) => {
+    const seed = /^\S+ home\/(.+)$/.exec(screen)?.[1];
+    return seed === undefined || seeds.has(seed);
+  };
+}
+
+/**
+ * Screen findings the branch adds against its base on one platform. A screen the base never drew,
+ * such as a new seeded home's first screen, may list any number of findings its owner already holds
+ * in its language on that platform, since fixing the owner's fault fixes it there too; a kind its
+ * owner does not hold is growth. Every screen the base drew keeps `additions`' rule.
+ */
+export function screenAdditions(
+  base: ScreenGroups,
+  now: ScreenGroups,
+  platform: ScreenPlatform,
+  drawnBefore: (screen: string) => boolean,
+) {
+  const kind = (owner: string, screen: string, issue: string) =>
+    JSON.stringify([owner, screen.split(" ")[0], issue]);
+  const held = new Set<string>();
+  for (const [owner, entries] of Object.entries(base))
+    for (const { on, issues } of onPlatform(entries, platform))
+      for (const screen of on) for (const issue of issues) held.add(kind(owner, screen, issue));
+  const problems: string[] = [];
+  const seen: ScreenGroups = {};
+  for (const [owner, entries] of Object.entries(now)) {
+    seen[owner] = entries.map((entry) => ({ ...entry, on: entry.on.filter(drawnBefore) }));
+    for (const { on, issues } of onPlatform(entries, platform))
+      for (const screen of on.filter((screen) => !drawnBefore(screen)))
+        for (const issue of new Set(issues))
+          if (!held.has(kind(owner, screen, issue)))
+            problems.push(
+              `${owner}: ${screen}: ${issue} is new to ${owner} in this language; fix it rather than growing the language ledger`,
+            );
+  }
+  return [...additions(screenLedger(base, platform), screenLedger(seen, platform)), ...problems];
+}
+
+function onPlatform(entries: ScreenGroups[string], platform: ScreenPlatform) {
+  return entries.filter((entry) => !entry.platform || entry.platform === platform);
+}
+
 /** Identical layouts share the listing, not their allowance: a fix on one screen cannot pay for a fault on another. */
 export function screenLedger(
   groups: ScreenGroups,
@@ -51,12 +102,11 @@ export function screenLedger(
   return Object.fromEntries(
     Object.entries(groups).map(([owner, entries]) => [
       owner,
-      entries
-        .filter((entry) => !entry.platform || entry.platform === platform)
-        .flatMap(({ on, issues }) =>
-          on.filter((screen) => !visited || visited.has(screen))
-            .flatMap((screen) => issues.map((issue) => `${screen}: ${issue}`)),
-        ),
+      onPlatform(entries, platform).flatMap(({ on, issues }) =>
+        on
+          .filter((screen) => !visited || visited.has(screen))
+          .flatMap((screen) => issues.map((issue) => `${screen}: ${issue}`)),
+      ),
     ]),
   );
 }
