@@ -1,3 +1,4 @@
+import { automationRuleSchema } from "@shared/automation";
 import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -64,6 +65,18 @@ function railTitles(): Record<string, { header: string; name: string }> {
   );
 }
 
+const SAVED_RULE = automationRuleSchema.parse({
+  id: "rule_weekly",
+  revision: 1,
+  name: "Check for outdated packages",
+  state: "paused",
+  spec: { kind: "weekly", days: [1], hour: 9, minute: 30, timeZone: "America/Los_Angeles" },
+  prompt: "List the packages with a newer version. It is {{scheduled time}}.",
+  nextFire: null,
+  lastFired: null,
+  captainRequested: true,
+});
+
 const drawn = (titles: Record<Panel, string>) =>
   Object.fromEntries(PANELS.map((id) => [id, { header: titles[id], name: titles[id] }]));
 
@@ -72,7 +85,6 @@ test("the app's own panels' titles read in the window's language, and follow a l
   const home = freshHome();
   const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
   const runbooks = home["inf:settings:runbooks:get"] as InvokeResponse<"inf:settings:runbooks:get">;
-  const automation = home["inf:automation:list"] as InvokeResponse<"inf:automation:list">;
   const language = (tag: string) => ({
     ...prefs,
     appearance: { ...prefs.appearance, language: tag },
@@ -84,7 +96,7 @@ test("the app's own panels' titles read in the window's language, and follow a l
     "inf:settings:runbooks:get": runbooks.map((book) =>
       book.id === "batches" ? { ...book, enabled: true } : book,
     ),
-    "inf:automation:list": { ...automation, state: "ready" },
+    "inf:automation:list": { state: "ready", rules: [SAVED_RULE] },
   });
   await openWindow(bridge);
   const showAll = async () => {
