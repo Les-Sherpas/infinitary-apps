@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "sortuj, etykiety, kolejność";
 "commandPanelNowTagFilter" = "Filtruj zadania według etykiety";
 "commandPanelNowTagFilterWords" = "etykiety, etykieta, tag";
+"commandPrivateToggle" = "Pokaż lub ukryj dane osobowe";
+"commandPrivateToggleWords" = "prywatność, e-mail, adres, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj";
 "commandProjectFocusClear" = "Pokaż wszystkie projekty";
 "commandProjectFocusClearWords" = "filtr, skupienie, projekt, wyczyść";
 "commandProjectFocusOpen" = "Skup się na projekcie";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Zadanie nadrzędne";
 "policySourceProject" = "Ustawienie projektu";
 "policySourceTask" = "To zadanie";
+"privateDetailsFocusAddress" = "Ukryty adres sieciowy. Naciśnij %1$@, aby go pokazać.";
+"privateDetailsFocusEmail" = "Ukryty adres e-mail. Naciśnij %1$@, aby go pokazać.";
+"privateDetailsFocusKey" = "Ukryty klucz. Naciśnij %1$@, aby go pokazać.";
+"privateDetailsPointAddress" = "Ukryty adres sieciowy. Kliknij, aby go pokazać.";
+"privateDetailsPointEmail" = "Ukryty adres e-mail. Kliknij, aby go pokazać.";
+"privateDetailsPointKey" = "Ukryty klucz. Kliknij, aby go pokazać.";
+"privateDetailsStandInAddress" = "Adres %1$@";
+"privateDetailsStandInEmail" = "E-mail %1$@";
+"privateDetailsStandInKey" = "Klucz %1$@";
 "projectFilesAfter" = "Po";
 "projectFilesApply" = "Zastosuj";
 "projectFilesApplyFailed" = "Nie udało się zastosować tej zmiany. Spróbuj ponownie.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ – nie może obsługiwać twojego pierwszego oficera";
 "settingsGeneralNotify" = "Powiadamiaj mnie, gdy pierwszy oficer mnie potrzebuje";
 "settingsGeneralNotifyDescription" = "Ciche powiadomienie na twoich komputerach o decyzjach i raportach, gdy okno jest w tle. Telefony i tablety korzystają z własnych ustawień powiadomień.";
+"settingsGeneralPrivateDetails" = "Pokazuj dane osobowe";
+"settingsGeneralPrivateDetailsDescription" = "Po wyłączeniu adresy e-mail, adresy sieciowe i klucze są widoczne jako szare paski, więc możesz udostępniać lub nagrywać ekran. Kliknij pasek, aby go pokazać. Obrazy się nie zmieniają.";
 "settingsGeneralPurge" = "Usuń trwale dane zadań";
 "settingsGeneralPurgeButton" = "Usuń trwale";
 "settingsGeneralPurgeConfirm" = "Potwierdź trwałe usunięcie";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "Skrót %1$@ przełącza na konsolę tekstową";
 "settingsKeyboardJobTypesByCode" = "Skrót %1$@ wpisuje znak według jego kodu";
 "settingsKeyboardJobUndoes" = "Skrót %1$@ cofa";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl lub Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ lub ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ lub ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "skrzynka odbiorcza, notatki, wiersz poleceń, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, skróty, klawisze";
 "settingsPlaceWordsNotifications" = "powiadomienia, alerty, banery";
+"settingsPlaceWordsPrivateDetails" = "prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj";
 "settingsPlaceWordsPurge" = "usuń, wymaż, wyczyść, miejsce na dysku";
 "settingsPlaceWordsReset" = "zacznij od nowa, wymaż, reset, ustawienia fabryczne";
 "settingsPlaceWordsSize" = "zoom, skala, rozmiar tekstu, powiększ, pomniejsz, większy, mniejszy";

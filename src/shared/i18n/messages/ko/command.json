@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "정렬, 태그, 순서",
   "commandPanelNowTagFilter": "태그로 작업 필터링",
   "commandPanelNowTagFilterWords": "태그, 라벨",
+  "commandPrivateToggle": "개인 정보 표시 또는 숨기기",
+  "commandPrivateToggleWords": "개인정보, 이메일, 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기",
   "commandProjectFocusClear": "모든 프로젝트 보기",
   "commandProjectFocusClearWords": "필터, 집중, 프로젝트, 지우기",
   "commandProjectFocusOpen": "프로젝트에 집중",

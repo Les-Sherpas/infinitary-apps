@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "řadit, štítky, pořadí",
   "commandPanelNowTagFilter": "Filtrovat úkoly podle štítku",
   "commandPanelNowTagFilterWords": "štítky, označení",
+  "commandPrivateToggle": "Zobrazit nebo skrýt osobní údaje",
+  "commandPrivateToggleWords": "soukromí, e-mail, adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt",
   "commandProjectFocusClear": "Zobrazit všechny projekty",
   "commandProjectFocusClearWords": "filtr, zaměření, projekt, zrušit",
   "commandProjectFocusOpen": "Zaměřit se na projekt",

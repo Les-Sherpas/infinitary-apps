@@ -1869,6 +1869,8 @@
     <string name="commandPanelNowGroupWords">сортировка, метки, порядок</string>
     <string name="commandPanelNowTagFilter">Отфильтровать задачи по метке</string>
     <string name="commandPanelNowTagFilterWords">метки, ярлык</string>
+    <string name="commandPrivateToggle">Показать или скрыть личные данные</string>
+    <string name="commandPrivateToggleWords">конфиденциальность, почта, адрес, ключ, демонстрация экрана, трансляция, запись, скрыть</string>
     <string name="commandProjectFocusClear">Показать все проекты</string>
     <string name="commandProjectFocusClearWords">фильтр, фокус, проект, сбросить</string>
     <string name="commandProjectFocusOpen">Показать только один проект</string>
@@ -5132,6 +5134,15 @@
     <string name="policySourceParent">Родительская задача</string>
     <string name="policySourceProject">Настройка проекта</string>
     <string name="policySourceTask">Эта задача</string>
+    <string name="privateDetailsFocusAddress">Скрытый сетевой адрес. Нажмите %1$s, чтобы показать его.</string>
+    <string name="privateDetailsFocusEmail">Скрытый адрес почты. Нажмите %1$s, чтобы показать его.</string>
+    <string name="privateDetailsFocusKey">Скрытый ключ. Нажмите %1$s, чтобы показать его.</string>
+    <string name="privateDetailsPointAddress">Скрытый сетевой адрес. Нажмите, чтобы показать его.</string>
+    <string name="privateDetailsPointEmail">Скрытый адрес почты. Нажмите, чтобы показать его.</string>
+    <string name="privateDetailsPointKey">Скрытый ключ. Нажмите, чтобы показать его.</string>
+    <string name="privateDetailsStandInAddress">Адрес %1$s</string>
+    <string name="privateDetailsStandInEmail">Почта %1$s</string>
+    <string name="privateDetailsStandInKey">Ключ %1$s</string>
     <string name="projectFilesAfter">После</string>
     <string name="projectFilesApply">Применить</string>
     <string name="projectFilesApplyFailed">Не удалось применить это изменение. Попробуйте снова.</string>
@@ -7188,6 +7199,8 @@
     <string name="settingsGeneralModelStranded">%1$s — не подходит для вашего старпома</string>
     <string name="settingsGeneralNotify">Уведомлять, когда я нужен моему старпому</string>
     <string name="settingsGeneralNotifyDescription">Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.</string>
+    <string name="settingsGeneralPrivateDetails">Показывать личные данные</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Когда выключено, адреса почты, сетевые адреса и ключи видны как серые полосы, и экран можно показывать или записывать. Нажмите на полосу, чтобы показать её. Изображения не меняются.</string>
     <string name="settingsGeneralPurge">Безвозвратно удалить данные задач</string>
     <string name="settingsGeneralPurgeButton">Удалить безвозвратно</string>
     <string name="settingsGeneralPurgeConfirm">Подтвердить удаление</string>
@@ -7538,6 +7551,7 @@
     <string name="settingsKeyboardJobTextConsole">Сочетание %1$s переключает на текстовую консоль</string>
     <string name="settingsKeyboardJobTypesByCode">Сочетание %1$s вводит символ по его коду</string>
     <string name="settingsKeyboardJobUndoes">Сочетание %1$s отменяет действие</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl или Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ или ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ или ⌃</string>
@@ -7884,6 +7898,7 @@
     <string name="settingsPlaceWordsInbox">входящие, заметки, командная строка, терминал</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, сочетания, клавиши</string>
     <string name="settingsPlaceWordsNotifications">уведомления, оповещения, баннеры</string>
+    <string name="settingsPlaceWordsPrivateDetails">конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть</string>
     <string name="settingsPlaceWordsPurge">удалить, стереть, очистить, место на диске</string>
     <string name="settingsPlaceWordsReset">начать заново, стереть, заводские</string>
     <string name="settingsPlaceWordsSize">масштаб, увеличение, размер текста, больше, меньше</string>
