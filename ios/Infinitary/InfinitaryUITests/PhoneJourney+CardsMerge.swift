@@ -26,7 +26,7 @@ extension PhoneJourney {
     /// PR, not mine", and on its card, that Review carefully on a pull request the author already reviewed carefully
     /// "should display a confirmation". Data: the home's `their-card`, a merge card about a contributor's pull request
     /// whose author's own Careful record covers the version, the author's handle GitHub's longest at 39 characters.
-    /// Completion: the bar shows the chip naming the author beside the task's key and a minus that can still be pressed;
+    /// Completion: the head's first line, under the bar, shows the chip naming the author, and the minus can still be pressed;
     /// a press of Review carefully shows the question with Cancel instead of sending; Cancel brings the choices back.
     private func verifyTheirPullRequest() async throws {
         let fixture = try await home("their-card")
@@ -39,7 +39,7 @@ extension PhoneJourney {
         XCTAssertEqual(chip.label, "@\(handle)'s pull request")
         let minus = app.buttons["put-aside-card"]
         XCTAssertTrue(minus.isHittable, "The long handle left the minus pressable")
-        XCTAssertLessThanOrEqual(chip.frame.maxX, minus.frame.minX, "The chip stays clear of the bar's controls")
+        XCTAssertGreaterThanOrEqual(chip.frame.minY, minus.frame.maxY, "The chip sits under the bar, clear of its controls")
         picture("their-pull-request-bar")
         let careful = app.buttons["card-action-review-carefully"]
         reveal(careful); tapOnPhone(careful)

@@ -81,17 +81,6 @@ internal fun CardBar(
                     modifier = Modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-quick"),
                 )
             }
-            // INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it.
-            PhoneTheirs.of(card.value)?.let { theirs ->
-                Text(
-                    theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-                    // It shortens beside the place, in the middle as the iPhone's does, so a long handle keeps "pull
-                    // request" and leaves the task's key its width.
-                    modifier = Modifier.weight(1f, fill = false).border(1.dp, palette.line, CircleShape)
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                        .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
-                )
-            }
             // The key of a task on the board opens its record, as the iPhone's does; a key the board does not hold reads as words.
             val openTask = LocalCardOpeners.current?.task
             (key ?: card.value["taskKey"].text)?.let {
@@ -122,6 +111,21 @@ internal fun CardBar(
             Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
         }
     }
+}
+
+/**
+ * INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it. It leads
+ * the head's first line, under the bar, since a 320-wide bar's kind, key and controls leave it no width; it shortens in
+ * the middle, as the iPhone's does, so a long handle keeps "pull request".
+ */
+@Composable
+internal fun CardTheirsChip(theirs: PhoneTheirs, modifier: Modifier = Modifier) {
+    val palette = LocalPalette.current
+    Text(
+        theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        modifier = modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp)
+            .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
+    )
 }
 
 /** The kind of card in the Mac's chip: Past, Ended, Attention in the danger color, Note or Decision, as the iPhone's `kind`. */

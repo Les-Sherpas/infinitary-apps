@@ -1296,11 +1296,14 @@ internal fun CardPage(
                 if (!barStays) bar()
                 Column(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)
                     .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2)) {
-                    // The model chip and, on a merge card, its risk dots share the head's first line, as on the iPhone.
+                    // Someone else's pull request, the model chip and, on a merge card, its risk dots share the head's first
+                    // line, as on the iPhone.
                     val risk = card.value["risk"]["declared"]
-                    if (card.firstmateModelChip != null || !risk.isNull) {
+                    val theirs = PhoneTheirs.of(card.value)
+                    if (card.firstmateModelChip != null || !risk.isNull || theirs != null) {
                         Row(Modifier.padding(bottom = PhoneTheme.space2), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
                             verticalAlignment = Alignment.CenterVertically) {
+                            theirs?.let { CardTheirsChip(it, Modifier.weight(1f, fill = false)) }
                             card.firstmateModelChip?.let { label ->
                                 Text(label, style = PhoneFonts.micro, color = palette.secondary, modifier = Modifier
                                     .border(1.dp, palette.line, RoundedCornerShape(50))

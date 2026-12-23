@@ -56,9 +56,9 @@ class CardsMergeJourney : Journey() {
     }
 
     /**
-     * INF-16705's approved plan, part 1, what the iPhone's `verifyTheirPullRequest` checks: the bar of a merge card about
-     * a contributor's pull request names its author, GitHub's longest handle at 39 characters, beside a minus that can
-     * still be pressed, and Review carefully asks first since the author's own Careful record covers the version; Cancel
+     * INF-16705's approved plan, part 1, what the iPhone's `verifyTheirPullRequest` checks: the head of a merge card about
+     * a contributor's pull request names its author, GitHub's longest handle at 39 characters, on its first line under
+     * the bar, whose minus can still be pressed, and Review carefully asks first since the author's own Careful record covers the version; Cancel
      * brings the choices back and sends nothing.
      */
     private fun theirPullRequest() {
@@ -71,7 +71,7 @@ class CardsMergeJourney : Journey() {
         val chip = requireVisible(inCard(page, "card-theirs"), "the chip naming whose pull request it is")
         assertTrue("The chip names the author\n${dump()}", chip.contentDescription.startsWith("@$handle's pull request"))
         val minus = requireVisible(inCard(page, "card-aside"), "the card's minus")
-        assertTrue("The chip stays clear of the bar's controls\n${dump()}", chip.visibleBounds.right <= minus.visibleBounds.left)
+        assertTrue("The chip sits under the bar, clear of its controls\n${dump()}", chip.visibleBounds.top >= minus.visibleBounds.bottom)
         picture("their-pull-request-bar")
         tap(By.res("card-action-review-carefully"))
         requireVisible(By.res("card-careful-cancel"), "the question's Cancel")
