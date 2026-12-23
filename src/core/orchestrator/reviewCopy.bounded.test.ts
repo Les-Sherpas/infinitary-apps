@@ -8,14 +8,8 @@ import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
 import type { TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
-import {
-  holdsUnmergedWork,
-  type UnmergedWork,
-} from "../workspace/unmergedWork";
-import {
-  type TaskWorkspace,
-  WorkspaceService,
-} from "../workspace/workspaceService";
+import { holdsUnmergedWork, type UnmergedWork } from "../workspace/unmergedWork";
+import { type TaskWorkspace, WorkspaceService } from "../workspace/workspaceService";
 import { ownWork } from "./reviewCopy";
 
 /**
@@ -43,9 +37,7 @@ import { ownWork } from "./reviewCopy";
 vi.setConfig({ testTimeout: 90_000 });
 
 vi.mock("../utilityQos", async (importOriginal) =>
-  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(
-    importOriginal,
-  ),
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
 type Case = {
@@ -117,13 +109,7 @@ function expected(c: Case): UnmergedWork {
 async function project() {
   const root = scratchDir("infinitary-review-copy-rule-");
   const origin = join(root, "origin.git");
-  await git(root, [
-    "init",
-    "--quiet",
-    "--bare",
-    "--initial-branch=main",
-    origin,
-  ]);
+  await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   const seed = join(root, "seed");
   await git(root, ["clone", "--quiet", origin, seed]);
   writeFileSync(join(seed, "README.md"), "# meter\n");
@@ -149,11 +135,7 @@ async function commitAll(dir: string, message: string): Promise<string> {
   return git(dir, ["rev-parse", "HEAD"]);
 }
 
-async function commitFile(
-  dir: string,
-  file: string,
-  text: string,
-): Promise<string> {
+async function commitFile(dir: string, file: string, text: string): Promise<string> {
   writeFileSync(join(dir, file), text);
   return commitAll(dir, `feat: write ${file}`);
 }
@@ -161,12 +143,7 @@ async function commitFile(
 /** Where a side makes copies: the builder's own, and a copy started at one of its versions. */
 type Side = {
   builder(task: string): Promise<string>;
-  startFrom(
-    task: string,
-    builder: string,
-    headSha: string,
-    previousHead?: string,
-  ): Promise<string>;
+  startFrom(task: string, builder: string, headSha: string, previousHead?: string): Promise<string>;
   /** The ordinary reading of a task's copy, as the close and the discard take it. */
   read(record: TaskRecord): Promise<UnmergedWork | null>;
   record(
@@ -192,28 +169,15 @@ async function checkCase(c: Case, n: string, side: Side): Promise<void> {
     );
   let assigned = builderHead;
   const cwd = await side.startFrom(task, builder, assigned);
-  const later = await commitFile(
-    builderDir,
-    "meter-later.ts",
-    'export const later = "kWh";\n',
-  );
+  const later = await commitFile(builderDir, "meter-later.ts", 'export const later = "kWh";\n');
   if (c.refreshed) {
     await side.startFrom(task, builder, later, assigned);
     assigned = later;
   }
   for (let at = 1; at <= c.ownCommits; at++)
-    await commitFile(
-      cwd,
-      `review-${at}.test.ts`,
-      `// the task's own check ${at}\n`,
-    );
-  if (c.edit)
-    writeFileSync(join(cwd, "draft.txt"), "a note left uncommitted\n");
-  const repo = await git(cwd, [
-    "rev-parse",
-    "--path-format=absolute",
-    "--git-common-dir",
-  ]);
+    await commitFile(cwd, `review-${at}.test.ts`, `// the task's own check ${at}\n`);
+  if (c.edit) writeFileSync(join(cwd, "draft.txt"), "a note left uncommitted\n");
+  const repo = await git(cwd, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
   const main = await git(repo, ["rev-parse", "refs/heads/main"]);
   // Merged: the repository's main line reaches the builder's latest version.
   if (c.merged) await git(repo, ["update-ref", "refs/heads/main", later]);
@@ -223,13 +187,8 @@ async function checkCase(c: Case, n: string, side: Side): Promise<void> {
     if (!work) throw new Error(`${named(c)}: the copy could not be read`);
     const own = await side.own(record, work);
     const want = expected(c);
-    expect(
-      { dirty: own.dirty, unlandedCommits: own.unlandedCommits },
-      named(c),
-    ).toEqual(want);
-    expect(holdsUnmergedWork(own), named(c)).toBe(
-      want.dirty || want.unlandedCommits > 0,
-    );
+    expect({ dirty: own.dirty, unlandedCommits: own.unlandedCommits }, named(c)).toEqual(want);
+    expect(holdsUnmergedWork(own), named(c)).toBe(want.dirty || want.unlandedCommits > 0);
   } finally {
     // The next case starts from the project's main line as it was.
     await git(repo, ["update-ref", "refs/heads/main", main]);
@@ -272,8 +231,7 @@ function standing(c: Case): string {
 /** Every case, each in the one group its standing names. */
 function groups(side: "home" | "there"): Map<string, Case[]> {
   const by = new Map<string, Case[]>();
-  for (const c of cases(side))
-    by.set(standing(c), [...(by.get(standing(c)) ?? []), c]);
+  for (const c of cases(side)) by.set(standing(c), [...(by.get(standing(c)) ?? []), c]);
   return by;
 }
 
@@ -304,8 +262,7 @@ describe("a close and discard hold only on the work a task made past the version
           );
           const made = new Map<string, TaskWorkspace>();
           const side: Side = {
-            builder: async (task) =>
-              (await workspace.createTaskWorktree(task, home)).cwd,
+            builder: async (task) => (await workspace.createTaskWorktree(task, home)).cwd,
             startFrom: async (task, _builder, headSha, previousHead) => {
               const copy = await workspace.createTaskWorktree(task, home, {
                 headSha,
@@ -316,9 +273,7 @@ describe("a close and discard hold only on the work a task made past the version
             },
             read: async (record) => {
               const copy = made.get(record.id);
-              return copy
-                ? workspace.taskWorkStatus(copy, { strict: true })
-                : null;
+              return copy ? workspace.taskWorkStatus(copy, { strict: true }) : null;
             },
             record: (task, builder, kind, headSha, cwd) =>
               recordOf(task, builder, kind, headSha, { worktreeDir: cwd }),
@@ -334,9 +289,7 @@ describe("a close and discard hold only on the work a task made past the version
           const { origin } = await project();
           const dataDir = scratchDir("infinitary-review-copy-rule-there-");
           const copies = new WorkingCopies(dataDir, { pool: false });
-          const older = CONTRACT_CHANGES.names.filter(
-            (name) => name !== "working-copy-unpushed",
-          );
+          const older = CONTRACT_CHANGES.names.filter((name) => name !== "working-copy-unpushed");
           const records = new Map<string, TaskRecord>();
           const placed = {
             current: copiesThere({
@@ -355,8 +308,7 @@ describe("a close and discard hold only on the work a task made past the version
           for (const c of lane) {
             const there = c.readsPast ? placed.current : placed.older;
             const side: Side = {
-              builder: async (task) =>
-                (await copies.prepare(task, { origin })).dir,
+              builder: async (task) => (await copies.prepare(task, { origin })).dir,
               startFrom: async (task, builder, headSha, previousHead) =>
                 (
                   await copies.prepare(task, undefined, undefined, {
@@ -375,8 +327,7 @@ describe("a close and discard hold only on the work a task made past the version
               },
               own: (record, work) =>
                 ownWork(record, work, {
-                  unpushed: (taskId, pushed) =>
-                    there.unpushedThere(taskId, pushed),
+                  unpushed: (taskId, pushed) => there.unpushedThere(taskId, pushed),
                 }),
             };
             await checkCase(c, `t${index}-${++n}`, side);
