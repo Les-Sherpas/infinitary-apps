@@ -85,8 +85,8 @@ internal fun CardBar(
             PhoneTheirs.of(card.value)?.let { theirs ->
                 Text(
                     theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
-                    // It shortens in the middle as the place does, keeping "pull request" as the iPhone does, so a long
-                    // handle leaves the task's key its width.
+                    // It shortens beside the place, in the middle as the iPhone's does, so a long handle keeps "pull
+                    // request" and leaves the task's key its width.
                     modifier = Modifier.weight(1f, fill = false).border(1.dp, palette.line, CircleShape)
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                         .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
@@ -104,7 +104,7 @@ internal fun CardBar(
             }
             card.value["place"].text?.let {
                 Text(
-                    it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                    it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false).testTag("card-place"),
                 )
             }
