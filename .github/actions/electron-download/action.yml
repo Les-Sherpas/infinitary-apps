@@ -30,14 +30,14 @@ runs:
     #
     # Both folders sit under the job's workspace and are named to the cache
     # by a path relative to it, never under RUNNER_TEMP: actions/cache ties
-    # an entry to the path as written, and the runner's temporary folder is
-    # /Users/runner/work/_temp on GitHub's Macs but
-    # /Users/admin/actions-runner/_work/_temp on the placement service's
-    # virtual Macs, so a batch's lanes on GitHub's Macs never read the entry
-    # main's virtual Macs saved and downloaded Electron again; one such
-    # download failed a batch. The relative path is the same on every runner,
-    # and actions/cache keeps an entry's files relative to the workspace too,
-    # so any runner restores them where its own install reads them.
+    # an entry to the path as written, and the runner's temporary folder sits
+    # elsewhere on GitHub's Macs than on the placement service's virtual
+    # Macs, so a batch's lanes on GitHub's Macs would never read the entries
+    # main's virtual Macs save and would download Electron from the release
+    # server again, where one fetch failure fails the install. The relative
+    # path is the same on every runner, and actions/cache keeps an entry's
+    # files relative to the workspace too, so any runner restores them where
+    # its own install reads them.
     - id: electron
       shell: bash
       working-directory: ${{ inputs.working-directory }}
