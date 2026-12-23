@@ -39,7 +39,8 @@ describe("a contributor review's update declared from a computer that runs work"
     const home = at.task.repoDir as string;
     const scratch = scratchDir("inf-fork-update-");
     const host = join(scratch, "host.git");
-    execFileSync("git", ["init", "--quiet", "--bare", host]);
+    // Named, so its clone checks out main where git's default branch is still master.
+    execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", host]);
     git(home, "remote", "add", "origin", host);
     git(home, "push", "--quiet", "origin", "main");
     const there = join(scratch, "working-copy");
