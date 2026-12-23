@@ -466,6 +466,7 @@ The home checks both when the card is emitted (`cardReadsOf` in `src/core/pi/car
 The first mate's schema describes the two in a few words, since they count in its fixed context; its refusals name the lists.
 The host's own cards declare none.
 The card keeps both on its row (`cards.live_reads_json`), and a revision passes them again, as it passes its actions.
+A write on someone else's card passes neither: it is refused naming the card's own, which stay (`docs/card-threads.md`, "Shared cards").
 
 The window grants them only while the card is open: the stack passes a card's reads to its body through `openCardGrant` (`src/shared/cardReads.ts`), then `cardFrameSpec` in `PrototypeBody.tsx` through `frameReads` in `src/shared/reads.ts`, the same helper a personal panel's mount uses, and an ended card or a past card passes none.
 `tests/card-read-grant.test.ts` runs that path for every declaration of three reads and two views, both authors, open and ended, and every ask.

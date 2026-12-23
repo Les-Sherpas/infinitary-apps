@@ -229,11 +229,9 @@ export class CrewmateCards {
     // its own card shown: it is refused before anything is written.
     const machine = this.host.machineOf(task.id);
     if (input.files?.length) {
-      if (target.kind !== "new" && target.kind !== "own")
-        throw new Error(
-          `Card refused: files ride only your own task's card; card ${target.id} is not this task's.`,
-        );
-      // The home names the computer holding each kept copy: the one this task runs on.
+      // A write on someone else's card naming files is refused where every
+      // writer's is (`CardThreads.contribute`). The home names the computer
+      // holding each kept copy: the one this task runs on.
       input = {
         ...input,
         files: input.files.map(({ computer: _claimed, ...file }) =>
