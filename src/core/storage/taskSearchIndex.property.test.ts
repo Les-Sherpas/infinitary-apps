@@ -102,8 +102,10 @@ function world(options: { sameMoment?: boolean } = {}) {
     firstOffers: new Map<string, Card>(),
     /** Cards a captain's message waits on, which their author may not raise again. */
     replyWaiting: new Set<string>(),
+    /** Open cards whose body a revision changed. */
+    revised: new Set<string>(),
     /** What the generated writes reached, so a test can show it reached them. */
-    reached: { revisions: 0 },
+    reached: { revisions: 0, earlierChoices: 0 },
   };
 }
 
@@ -218,15 +220,26 @@ function write(w: World, rng: () => number, ids: string[]): void {
     );
     // The service's own card carries the offer it was raised with; the saved row does not.
     const raised = w.cards.snapshot().find((open) => open.id === `card-${id}-${cardId}`);
-    if (revised && w.cardStore.get(revised.id)?.body !== bodyBefore) w.reached.revisions++;
+    if (revised && w.cardStore.get(revised.id)?.body !== bodyBefore) {
+      w.reached.revisions++;
+      w.revised.add(revised.id);
+      // Half the revised cards are chosen at once from the offer first raised,
+      // as a captain who clicked before the revision reached them.
+      const earlier = w.firstOffers.get(revised.id);
+      if (earlier && rng() < 0.5) {
+        w.cards.resolve(earlier, "yes", "yes", ANSWER(rng));
+        w.reached.earlierChoices++;
+      }
+    }
     if (raised && !w.firstOffers.has(raised.id)) w.firstOffers.set(raised.id, raised);
   } else if (choice < 0.56) {
     const open = w.cardStore.listOpen().filter((card) => card.taskId === id);
-    const card = open[0];
+    const card = open.find((entry) => w.revised.has(entry.id)) ?? open[0];
     // A choice from the card as first raised closes on that earlier offer's body.
     const earlier = card ? w.firstOffers.get(card.id) : undefined;
-    if (card)
-      w.cards.resolve(earlier && rng() < 0.5 ? earlier : (card as Card), "yes", "yes", ANSWER(rng));
+    const from = earlier && rng() < 0.7 ? earlier : (card as Card | undefined);
+    if (card && from) w.cards.resolve(from, "yes", "yes", ANSWER(rng));
+    if (card && from === earlier && w.revised.has(card.id)) w.reached.earlierChoices++;
   } else if (choice < 0.68) {
     const card = w.cardStore.listOpen().find((open) => open.taskId === id);
     const by = rng() < 0.5 ? "captain" : "crewmate";
@@ -255,6 +268,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
     const rng = mulberry32(SEED);
     let revisions = 0;
     let closings = 0;
+    let earlierChoices = 0;
     for (let round = 0; round < 40; round++) {
       const w = world();
       const ids: string[] = [];
@@ -269,10 +283,12 @@ describe("the record's word index (INF-8383 part 1)", () => {
       w.index.rebuild();
       expect(kept, `round ${round}`).toEqual(indexContents(w.db));
       revisions += w.reached.revisions;
+      earlierChoices += w.reached.earlierChoices;
       closings += kept.filter((row) => row.includes("|closing|")).length;
     }
     // The writes revised open cards and closed some on an earlier offer than the newest.
     expect(revisions).toBeGreaterThan(0);
+    expect(earlierChoices).toBeGreaterThan(0);
     expect(closings).toBeGreaterThan(0);
   });
 
