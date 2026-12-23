@@ -69,7 +69,7 @@ import {
 } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { served } from "./providerRequest";
+import { latestServedTurn, served } from "./providerRequest";
 import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
 import { expectNoCard, showCard, shownCard, shownCardFrame } from "./stack";
@@ -915,6 +915,17 @@ test("a computer's Claude row checks for new models there while a session uses t
     const pressed = listed.folders.length;
     await ask(page, "models-check", { accountId, deviceId });
     await expect.poll(() => listed.folders.length, { timeout: 25_000 }).toBeGreaterThan(pressed);
+    // The first mate is told what the row was: the read there landed, asked as Claude Code 2.1.356.
+    const answered = () =>
+      (app.mockProvider?.requestBodies() ?? [])
+        .flatMap((body) => latestServedTurn(body)?.toolResults ?? [])
+        .some(
+          (text) =>
+            /"outcome":\s*"checked"/.test(text) &&
+            /"client":\s*"claude-code"/.test(text) &&
+            /"clientVersion":\s*"2\.1\.356"/.test(text),
+        );
+    await expect.poll(answered, { timeout: 25_000 }).toBe(true);
   } finally {
     release();
   }

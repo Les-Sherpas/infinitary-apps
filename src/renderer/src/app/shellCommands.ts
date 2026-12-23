@@ -48,7 +48,7 @@ import {
   LIVE_VOICE_KEY_MENU,
   LIVE_VOICE_LANDING,
 } from "../settings/liveVoiceLanding";
-import { checkModels, offersModelCheck } from "../settings/modelChecks";
+import { checkModels, computerModelCheck, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
 import { cardReadyForCommands, cardStage } from "./cardStage";
@@ -682,7 +682,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     );
   },
   // Every row that offers Check for new models checks, this Mac's and each
-  // computer that runs work's that can take it, and Subscriptions opens on
+  // computer that runs work's that offers it, and Subscriptions opens on
   // the first so each row's line is in view.
   "models.check": () => {
     openSettingsAt("subscriptions", "[data-account-row]");
@@ -694,9 +694,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     );
     void window.infinitary.devices.signIns().then(
       (devices) => {
-        for (const device of devices.filter((entry) => entry.modelCheck))
-          for (const account of (device.signIns?.accounts ?? []).filter(offersModelCheck))
-            void checkModels(account, device.deviceId);
+        for (const device of devices)
+          for (const account of device.signIns?.accounts ?? []) {
+            const offer = computerModelCheck({ ...device, who: device.name }, account);
+            if (offer && "on" in offer) void checkModels(account, device.deviceId);
+          }
       },
       () => {},
     );

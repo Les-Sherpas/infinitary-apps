@@ -735,9 +735,9 @@ export class DeviceSignIns {
    * (docs/model-lists.md, "Checking one account now"): the account's list
    * is read there now, as its own row's press reads one, and this resolves
    * once that computer's rows have come back with what the read put in its
-   * lists. A computer too old to take the order is sent nothing and is
-   * refused in the update line; one out of reach, or whose link drops,
-   * answers `failed`, as a read that could not answer does.
+   * lists. A computer out of reach, or whose link drops, answers `failed`,
+   * as a read that could not answer does; one in reach too old to take the
+   * order is sent nothing and is refused in the update line.
    */
   async checkModels(deviceId: string, accountId: string): Promise<ModelCheck> {
     this.computer(deviceId);
@@ -745,9 +745,11 @@ export class DeviceSignIns {
       .get(deviceId)
       ?.signIns?.accounts.find((entry) => entry.id === accountId);
     if (!account?.enabled || !checksModelsFree(account.providerId)) return { outcome: "none" };
+    // Reach first: the home forgets a computer's version when its last
+    // connection closes, so one away would read as too old.
+    if (!this.options.work.inReach(deviceId)) return { outcome: "failed" };
     if (!this.takesModelCheck(deviceId))
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.who(deviceId) }));
-    if (!this.options.work.inReach(deviceId)) return { outcome: "failed" };
     let answer: unknown;
     try {
       answer = await this.options.work.ask(deviceId, "inf:sign-ins:model-check", [{ accountId }]);

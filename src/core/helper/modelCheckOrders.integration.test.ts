@@ -136,7 +136,8 @@ async function world(options: { changes?: readonly string[] } = {}) {
       },
       onWorkDevice: () => () => {},
       inReach: () => reach.inReach,
-      version: () => version,
+      // As `WorkDevices` keeps it: a computer's version goes when its last connection closes.
+      version: () => (reach.inReach ? version : undefined),
     },
     emit: () => {},
     broadcastEvent: () => {},
@@ -171,7 +172,7 @@ async function world(options: { changes?: readonly string[] } = {}) {
     {
       signIns: there,
       reachOf: () => "in-reach",
-      versions: { version: () => version },
+      versions: { version: () => (reach.inReach ? version : undefined) },
       copies: { copiesOn: () => ({}) as never },
       policies: { of: () => undefined } as never,
       newModels: async (providerId) => {
@@ -216,7 +217,7 @@ describe("Check for new models on a computer that runs work", () => {
     expect(w.client.reads).toBe(1);
   });
 
-  it("answers failed for a computer out of reach, and sends it nothing", async () => {
+  it("answers failed for a computer out of reach, whose version the home no longer knows, and sends it nothing", async () => {
     const w = await world();
     w.reach.inReach = false;
     expect((await w.computer.signIns.checkModels(w.accountId)).outcome).toBe("failed");
