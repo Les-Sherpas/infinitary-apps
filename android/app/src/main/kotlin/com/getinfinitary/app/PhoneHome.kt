@@ -64,6 +64,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -726,7 +727,9 @@ class PhoneHome(
 
     /**
      * Writes the widget's record of `session`, the computer shown, each time what Home shows of it changes: its board,
-     * its cards, its name or the app's colors. The sample writes nothing.
+     * its cards, its name or the app's colors. The sample writes nothing. The board changes at every push while the crew
+     * works, and the record is worked out over every task, so it is worked out and compared off the main thread, which
+     * `scope` runs on (docs/android.md, "The home screen widget").
      */
     private fun watchGlance(session: PhoneSession) {
         glancing?.cancel(); glancing = null
@@ -735,7 +738,7 @@ class PhoneHome(
         glancing = scope.launch {
             combine(session.taskBoard, session.cards, session.mac, glanceColors) { board, cards, mac, colors ->
                 board?.let { PhoneGlance.of(PhoneGlance.Computer(mac.pin, mac.name), it, cards, at = 0.0, colors = colors) }
-            }.distinctUntilChanged().collect { facts -> facts?.let { writer.shown(it, session.heardAt.value) } }
+            }.distinctUntilChanged().flowOn(Dispatchers.Default).collect { facts -> facts?.let { writer.shown(it, session.heardAt.value) } }
         }
     }
 
