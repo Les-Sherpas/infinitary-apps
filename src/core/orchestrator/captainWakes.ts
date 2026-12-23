@@ -900,9 +900,19 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
     : facts.filedOn
       ? ` It was filed on task ${facts.filedOn.id} "${facts.filedOn.title}".`
       : "";
+  // A message typed in the main input is answered only by the first mate's
+  // own card: a line on the crewmate's card is a comment that ends no
+  // question (INF-8644), so a retry that sent it there ended the message in
+  // its notice (#505).
+  const typedToFirstmate = facts.refusal === "crewmate-owns" && !facts.aboutCard;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const owner = facts.ownedBy ? `the crewmate's card ${facts.ownedBy}` : "the crewmate's card";
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const refused = facts.refusal
     ? facts.refusal === "crewmate-owns"
-      ? ` Your card was refused because ${facts.ownedBy ? `the crewmate's card ${facts.ownedBy}` : "the crewmate's card"} is already on screen for that work: write on it with ${seatTool("emit_card")} and its id.`
+      ? typedToFirstmate
+        ? ` Your card was refused because ${owner} is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with ${seatTool("emit_card")} and answering true.`
+        : ` Your card was refused because ${owner} is already on screen for that work: write on it with ${seatTool("emit_card")} and its id.`
       : " Your card was refused."
     : "";
   // A message typed outside any card has no thread line, so answers_message
@@ -926,7 +936,9 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
   const answer =
     facts.aboutCard && !facts.refusal
       ? ` Answer it once, in that card's thread: ${seatTool("emit_card")} with id ${facts.aboutCard.id}, reply and answers_message ${facts.aboutCard.messageId ?? "naming their message"}. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing.`
-      : ` Show them the answer now with ${seatTool("emit_card")} and answering true, or answer in the card's thread; a reaction may stand in only when the message asks for nothing.`;
+      : typedToFirstmate
+        ? " A reaction may stand in only when the message asks for nothing."
+        : ` Show them the answer now with ${seatTool("emit_card")} and answering true, or answer in the card's thread; a reaction may stand in only when the message asks for nothing.`;
   return `[fm-op] ${ANSWER_MISSING_OPENING}, so they have no answer yet. Their words, verbatim: "${facts.excerpt}".${about}${refused}${answer}${noNumber} Starting, steering, stopping or closing work and changing settings are refused this turn.`;
 }
 

@@ -898,9 +898,10 @@ describe("the answer-delivery wake", () => {
     );
     expect(text).toContain('Their words, verbatim: "is PR 58 merged?"');
     expect(text).toContain('filed on task t58 "Check PR 58"');
-    // Shared cards (INF-2214): the retry names the card to write on.
+    // Shared cards (INF-2214): the retry names the card that owns the work. A
+    // message typed in the main input is not answered by a line on it (#505).
     expect(text).toContain(
-      "the crewmate's card card-t58-1 is already on screen for that work: write on it with emit_card and its id",
+      "the crewmate's card card-t58-1 is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
     );
     expect(text).toContain("refused this turn");
   });
