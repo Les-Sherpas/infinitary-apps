@@ -430,7 +430,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/batch-read.test.ts` | real git: a project served from a folder, fetched by the merge batch's `Read the batch` step in bash as a check inside GitHub Actions runs it | 5 s default (Mac fastest 0.36 s) |
 | `tests/batch-confirm-action.test.ts` | the merge batch confirm's browser step in bash, as a check inside GitHub Actions runs it | 5 s default |
 | `tests/android-gradle-retries.test.ts` | each Android workflow's Gradle retries step in bash, as a check inside GitHub Actions runs it | 5 s default |
-| `tests/android-emulator-stop.test.ts` | node stand-ins for the emulator's programs, a stand-in adb and `ps`, as the Android journeys job's emulator stop reads and kills them | 5 s default (Mac fastest 0.46 s) |
+| `tests/android-emulator-stop.test.ts` | node stand-ins for the emulator's programs, a stand-in adb and `ps`, as the Android journeys job's emulator stop reads and kills them, and 32 real shells holding 40 KiB arguments that make that list pass 1 MiB | 5 s default (Mac fastest 0.46 s) |
 | `tests/android-sdk-install.test.ts` | a stand-in sdkmanager in sh that prints a corrupt download's warning and exits 1, as the Android journeys job's SDK install runs it | 5 s default |
 | `tests/linux-check-image.test.ts` | `.github/actions/linux-check-image/pull.sh` in bash with a stand-in docker that refuses a Docker Hub pull as alpha.211's runners were refused, and a stand-in sleep | 5 s default (Mac whole file 0.8 s of tests) |
 | `tests/journey-groups.test.ts` | node running the journey groups command with a stand-in pnpm, and playwright --list over one spec | 5 s default; 60 s on the listing |
