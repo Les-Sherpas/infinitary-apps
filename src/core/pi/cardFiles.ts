@@ -87,7 +87,7 @@ export async function keepFirstmateCardFiles(
     const path = named.trim();
     if (!path)
       throw new Error("Card refused: a file in files is empty; name each file by its path.");
-    const { file, owner } = await firstmateEvidenceFile(path, tasks, "Card refused");
+    const { owner } = await firstmateEvidenceFile(path, tasks, "Card refused");
     await mkdir(owner.dir, { recursive: true, mode: 0o700 });
     const root: CardFileRoot = {
       worktree: owner.realEvidence ?? owner.dir,
@@ -95,7 +95,9 @@ export async function keepFirstmateCardFiles(
       taskId: owner.taskId,
       protectedPlaces: folders.protectedPlaces ?? [],
     };
-    kept.push(await keepNamedFile(file, root, kept, CARD_REFUSED));
+    // The path as written: keepNamedFile resolves it again for its own checks,
+    // and its refusals and the file's name then say what the first mate wrote.
+    kept.push(await keepNamedFile(path, root, kept, CARD_REFUSED));
   }
   return kept;
 }
