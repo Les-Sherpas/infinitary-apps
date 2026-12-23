@@ -153600,6 +153600,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تتغيّر إجابته`;
+      case "cs":
+        return `Jeho odpověď se změní`;
       case "de":
         return `Die Antwort ändert sich`;
       case "es":
@@ -154440,6 +154442,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `بعد التشغيل`;
+      case "cs":
+        return `Po spuštění`;
       case "de":
         return `Nach einem Lauf`;
       case "es":
@@ -154473,6 +154477,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الحقول (اتركه فارغًا للكل)`;
+      case "cs":
+        return `Pole (prázdné pro všechna)`;
       case "de":
         return `Felder (leer für alle)`;
       case "es":
@@ -154506,6 +154512,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المدخلات`;
+      case "cs":
+        return `Vstup`;
       case "de":
         return `Eingabe`;
       case "es":
@@ -154539,6 +154547,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المسار المراد قراءته`;
+      case "cs":
+        return `Cesta ke čtení`;
       case "de":
         return `Zu lesender Pfad`;
       case "es":
@@ -154572,6 +154582,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `القراءة`;
+      case "cs":
+        return `Čtení`;
       case "de":
         return `Lesen`;
       case "es":
@@ -154605,6 +154617,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أبلغ عندما`;
+      case "cs":
+        return `Oznámit, když`;
       case "de":
         return `Melden, wenn`;
       case "es":
@@ -159445,6 +159459,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أبلغ عن كل تغيير`;
+      case "cs":
+        return `Oznamovat každou změnu`;
       case "de":
         return `Jede Änderung melden`;
       case "es":
@@ -159478,6 +159494,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `انتظر 15 دقيقة`;
+      case "cs":
+        return `Počkat 15 minut`;
       case "de":
         return `15 Minuten warten`;
       case "es":
@@ -159511,6 +159529,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا تحتوي إجابتها على أسطر الآن.`;
+      case "cs":
+        return `Jeho odpověď teď nemá žádné řádky.`;
       case "de":
         return `Die Antwort hat gerade keine Zeilen.`;
       case "es":
@@ -159546,6 +159566,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أسطر إجابتها الآن: ${shown} من ${total}`;
+      case "cs":
+        return `Řádky jeho odpovědi teď: ${shown} z ${total}`;
       case "de":
         return `Zeilen der Antwort jetzt: ${shown} von ${total}`;
       case "es":
@@ -159579,6 +159601,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `اقرأها مرة واحدة`;
+      case "cs":
+        return `Přečíst jednou`;
       case "de":
         return `Einmal lesen`;
       case "es":
@@ -159612,6 +159636,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يتغيّر أي شيء`;
+      case "cs":
+        return `Cokoli se změní`;
       case "de":
         return `Sich etwas ändert`;
       case "es":
@@ -159645,6 +159671,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تظهر أسطر جديدة`;
+      case "cs":
+        return `Objeví se nové řádky`;
       case "de":
         return `Neue Zeilen erscheinen`;
       case "es":
