@@ -1663,11 +1663,11 @@ export class IdleLadder {
     for (const record of tasks.listActive()) {
       if (record.kind !== "work") continue;
       this.syncCaptainGate(record.id, now);
-      const gate = liveGates(tasks.get(record.id)).continuation;
+      const { continuation: gate, decision } = liveGates(tasks.get(record.id));
       if (gate && gate.until !== undefined && gate.until <= now) {
         this.endTimedWait(record.id, gate, now);
-      } else if (gate?.kind === "captain") {
-        this.endCheckBackUnderCard(record.id, gate, now);
+      } else if (decision) {
+        this.endCheckBackUnderCard(record.id, decision, now);
       }
       // The part under a part built on it says more than its wait's close does.
       const told = this.steers.followBase(record);
