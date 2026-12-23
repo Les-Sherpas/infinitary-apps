@@ -15,9 +15,10 @@ import { ContextDelivery, type ContextSection, DELIVERY_COMPLETE } from "./conte
  * running or idle and a report time of two values; and one row with a status
  * of absent or running, two report times and a check-back absent or of two
  * times and two words. Every sequence of three states, the middle one read,
- * left unread, or built before the last and read just ahead of it; read that
- * late, the rule holds the decision fields exactly once one more wake settles
- * what the earlier input put back.
+ * left unread, built before the last and read just ahead of it, or built
+ * before the last and read just after it; read late or reversed, the rule
+ * holds the decision fields exactly once one more wake settles what the
+ * out-of-order input put back.
  */
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
