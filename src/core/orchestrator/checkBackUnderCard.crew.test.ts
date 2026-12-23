@@ -72,10 +72,9 @@ describe("a crewmate's check-back while its decision card waits on the captain",
       await settle();
     };
     const heard = () =>
-      [
-        ...crewmate.promptCalls,
-        ...crewmate.steer.mock.calls.map((call) => String(call[0])),
-      ].filter((words) => words.includes(TIME_HAS_COME));
+      [...crewmate.promptCalls, ...crewmate.steer.mock.calls.map((call) => String(call[0]))].filter(
+        (words) => words.includes(TIME_HAS_COME),
+      );
     const protocol = new TaskProtocol({
       tasks: h.tasks,
       repos: h.repos,
@@ -116,7 +115,9 @@ describe("a crewmate's check-back while its decision card waits on the captain",
     await sweep(reportedAt + minutes(120));
     expect(heard()).toHaveLength(1);
     expect(heard()[0]).toContain(`${TIME_HAS_COME} (the captain's see-it-later ask).`);
-    expect(heard()[0]).toContain(`Your card "${QUESTION.title}" is still up and waits on the captain`);
+    expect(heard()[0]).toContain(
+      `Your card "${QUESTION.title}" is still up and waits on the captain`,
+    );
     expect(heard()[0]).toContain("asks nothing of them");
     // The gate and the card stay the captain's.
     expect(h.tasks.get(taskId)?.gate).toMatchObject({ kind: "captain", ref: card.id });
