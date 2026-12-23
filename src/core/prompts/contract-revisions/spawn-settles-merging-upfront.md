@@ -12,3 +12,10 @@ What the first mate is now served:
 Homes: the two top-level parameters of `spawn_crewmate` (`src/core/pi/crewTools.ts`); the refusal is `START_DIRECTION_UNSET` (`src/core/prompts/startDirection.ts`), raised by `TaskIntake.commission`.
 The shape's field rules, every other tool, the core and every wake's words are unchanged.
 The two parameter descriptions add about 150 tokens to the fixed context.
+
+Served sentences removed or altered (`node scripts/served-sentences.ts`): crewmate 0, first mate 1.
+
+1. tool spawn_crewmate · direction
+   - Before: The standing direction behind autonomy_ask; while the merge decision use is on, only as update_task's direction says, with direction_item.
+   - After: The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.
+   - Mark: kept (says all it did). It still stands behind autonomy_ask as update_task's direction says, with direction_item, and adds the three other asks.
