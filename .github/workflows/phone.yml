@@ -176,6 +176,9 @@ jobs:
   # sweep does, and is refused on a light Linux machine before it waits for a phone guest
   # (docs/testing.md, "What a task branch requests"). A call and every narrower request pass.
   # INF-3205: every route refuses a device other than the ones here, before a phone Mac is taken.
+  # Fix 1 of INF-16742's phone queue review (the captain's pick "a tmp/ diagnostic phone run names its parts and
+  # device"): on a tmp/ branch, a request of product parts that leaves out its parts or its device is a sweep, which
+  # names its task and reason too; a wait-clock or tool request runs one job and passes.
   request:
     name: ${{ format('{0} · Check phone check request', inputs.trigger || 'Manual request') }}
     # The phone release's call, which passes its resolved source, runs it on GitHub's hosted Ubuntu. INF-5387's plan,
@@ -199,6 +202,7 @@ jobs:
           MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.evidence_run == '' }}
           BRANCH: ${{ github.ref != 'refs/heads/main' }}
           EVERY_PART: ${{ !inputs.affected && inputs.parts == '' && !inputs.waits && !inputs.tools }}
+          DIAGNOSTIC_SWEEP: ${{ startsWith(github.ref, 'refs/heads/tmp/') && !inputs.waits && !inputs.tools && (inputs.parts == '' || inputs.device == '') }}
           AFFECTED: ${{ inputs.affected }}
           PARTS: ${{ inputs.parts }}
           DEVICE: ${{ inputs.device }}
@@ -218,6 +222,11 @@ jobs:
           if [ "$BRANCH" = true ] && [ "$EVERY_PART" = true ]; then
             [ -n "$TASK" ] && [ -n "$REASON" ] || {
               echo 'A branch request for every phone part requires a task and reason; send affected "true" or name parts instead'; exit 1;
+            }
+          fi
+          if [ "$DIAGNOSTIC_SWEEP" = true ]; then
+            [ -n "$TASK" ] && [ -n "$REASON" ] || {
+              echo 'A tmp/ diagnostic request names its parts and device, such as {"parts":"<the part>","device":"iphone"}; a sweep of more requires a task and reason'; exit 1;
             }
           fi
           printf 'Phone request: every_part=%s affected=%s parts=%s device=%s%s task=%s reason=%s\n' "$EVERY_PART" "$AFFECTED" "$PARTS" "${DEVICE:-every}" "${LAST_PASS:+ last_pass=$LAST_PASS}" "$TASK" "$REASON" >> "$GITHUB_STEP_SUMMARY"
