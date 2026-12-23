@@ -153,6 +153,13 @@ export const TASK_SEARCH_FILL_TASKS = 25;
 /** Queued changes one catch-up step reads. */
 export const TASK_SEARCH_DRAIN_ROWS = 200;
 /**
+ * Characters of words one step writes before it stops at the end of a task
+ * or a queued change: FTS5 takes about ten megabytes a second, so a step
+ * stays well under the freeze line (docs/freeze-recorder.md) however long
+ * the tasks it reaches are.
+ */
+export const TASK_SEARCH_STEP_MAX_CHARS = 100_000;
+/**
  * How far the rows written since the index was emptied may pass the rows it
  * holds, as a share of those, before it fills again from nothing. FTS5 keeps
  * every deleted row in the row and word totals bm25 ranks by, so the ranking
@@ -169,6 +176,8 @@ type QueueRow = { kind: "task" | "event" | "card" | "ask" | "reply"; ref: string
  */
 export class TaskSearchIndex {
   private lastFailure: string | undefined;
+  /** Characters of words written since this index was opened, for the step bound. */
+  private charsWritten = 0;
 
   constructor(
     private readonly db: AppDatabase,
@@ -239,9 +248,11 @@ export class TaskSearchIndex {
       ) as QueueRow[];
       // i18n-exempt: SQL, never shown to a person
       const forget = prepared(this.db, "DELETE FROM task_search_queue WHERE kind = ? AND ref = ?");
-      for (const row of rows.slice(0, limit)) {
+      const start = this.charsWritten;
+      for (const [index, row] of rows.slice(0, limit).entries()) {
         forget.run(row.kind, row.ref);
         this.apply(row);
+        if (this.charsWritten - start >= TASK_SEARCH_STEP_MAX_CHARS) return index + 1 < rows.length;
       }
       return rows.length > limit;
     })();
@@ -257,13 +268,21 @@ export class TaskSearchIndex {
         // i18n-exempt: SQL, never shown to a person
         "SELECT rowid, id FROM tasks WHERE rowid > ? ORDER BY rowid LIMIT ?",
       ).all(after, limit) as { rowid: number; id: string }[];
-      for (const task of tasks) this.writeTask(task.id);
-      const last = tasks.at(-1);
+      const start = this.charsWritten;
+      let reached = after;
+      let written = 0;
+      for (const task of tasks) {
+        if (this.charsWritten - start >= TASK_SEARCH_STEP_MAX_CHARS) break;
+        this.writeTask(task.id);
+        reached = task.rowid;
+        written += 1;
+      }
+      const more = written < tasks.length || tasks.length === limit;
       // i18n-exempt: SQL, never shown to a person
       prepared(this.db, "UPDATE task_search_fill SET after_rowid = ? WHERE id = 1").run(
-        tasks.length < limit || !last ? null : last.rowid,
+        more ? reached : null,
       );
-      return tasks.length === limit;
+      return more;
     })();
   }
 
@@ -461,6 +480,7 @@ export class TaskSearchIndex {
       // i18n-exempt: SQL, never shown to a person
       "INSERT INTO task_search_parts (task_id, source, ref, digest) VALUES (?, ?, ?, ?)",
     ).run(part.taskId, part.source, part.ref, digest(part.taskId, words));
+    this.charsWritten += words.length;
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT INTO task_search (rowid, words) VALUES (?, ?)").run(
       lastInsertRowid,

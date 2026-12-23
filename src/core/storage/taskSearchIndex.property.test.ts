@@ -9,7 +9,12 @@ import { exportTaskRecords, parseTaskExport } from "../tasks/taskExport";
 import { TaskService } from "../tasks/taskService";
 import { CardStore } from "./cardStore";
 import type { AppDatabase } from "./db";
-import { TASK_SEARCH_REFILL_SHARE, type TaskSearchIndex } from "./taskSearchIndex";
+import {
+  TASK_SEARCH_REFILL_SHARE,
+  TASK_SEARCH_STEP_MAX_CHARS,
+  type TaskSearchIndex,
+} from "./taskSearchIndex";
+import { TASK_SEARCH_PART_MAX_CHARS } from "./taskSearchParts";
 import { selectTasks } from "./taskSelection";
 
 /**
@@ -361,6 +366,80 @@ describe("the record's word index (INF-8383 part 1)", () => {
       w.index.rebuild();
       expect(kept, `round ${round}`).toEqual(indexContents(w.db));
     }
+  });
+
+  // A lab run on a real record found single steps of 1.4 s: tasks holding
+  // megabytes of pasted logs, written whole on the main thread.
+  it("stops a step at the end of the task or change whose words pass the step bound", () => {
+    const w = world();
+    const log = "The release check ran on the Mac and the batch held at the journey step. ";
+    const report = log.repeat(Math.ceil(40_000 / log.length));
+    const perTask = 3;
+    expect(report.length).toBeLessThan(TASK_SEARCH_PART_MAX_CHARS);
+    expect(perTask * report.length).toBeGreaterThanOrEqual(TASK_SEARCH_STEP_MAX_CHARS);
+    const ids = ["t0", "t1", "t2", "t3"];
+    for (const id of ids) {
+      seedTask(w.tasks, { id, title: `Run the checks ${id}`, status: "running" });
+      for (let n = 0; n < perTask; n++)
+        w.tasks.turns.recordReport(id, { text: report, summary: "Checks ran" });
+    }
+    const indexed = () =>
+      (
+        w.db.prepare("SELECT DISTINCT task_id FROM task_search_parts ORDER BY task_id").all() as {
+          task_id: string;
+        }[]
+      ).map((row) => row.task_id);
+    w.index.empty();
+    expect(w.index.fillStep()).toBe(true);
+    expect(indexed()).toEqual(["t0"]);
+    while (w.index.fillStep()) {}
+    expect(indexed()).toEqual(ids);
+
+    for (const id of ids) w.tasks.turns.recordReport(id, { text: report, summary: "Checks ran" });
+    expect(w.index.catchUp()).toBe(true);
+    const queued = w.db.prepare("SELECT COUNT(*) AS n FROM task_search_queue").get() as {
+      n: number;
+    };
+    expect(queued.n).toBe(ids.length - Math.ceil(TASK_SEARCH_STEP_MAX_CHARS / report.length));
+    w.index.catchUpAll();
+    const kept = indexContents(w.db);
+    w.index.rebuild();
+    expect(kept).toEqual(indexContents(w.db));
+  });
+
+  it("reads a report and a card body up to the part bound, never half an entity", () => {
+    const w = world();
+    seedTask(w.tasks, { id: "logs", title: "Paste the release log", status: "running" });
+    const filler = "the batch held again ";
+    const pad = (length: number) =>
+      filler.repeat(Math.ceil(length / filler.length)).slice(0, length);
+    w.tasks.turns.recordReport("logs", {
+      text: `zebrafish ${pad(TASK_SEARCH_PART_MAX_CHARS)} quokka`,
+      summary: "Log pasted",
+    });
+    // The bound falls inside "&hellip;", after its first five characters.
+    const head = "<p>narwhal</p><pre>";
+    w.cards.emitCrewmateCard(
+      "logs",
+      {
+        id: "log",
+        title: "Keep the log",
+        body: `${head}${pad(TASK_SEARCH_PART_MAX_CHARS - head.length - "&hell".length)}&hellip; wombat</pre>`,
+        actions: [
+          { id: "yes", label: "Approve", default: true },
+          { id: "no", label: "Not now" },
+        ],
+      },
+      "Card",
+      "GPT-6 Sol",
+    );
+    w.index.catchUpAll();
+    const found = (text: string) => selectTasks(w.db, { text, limit: 10, skip: 0 }).ids;
+    expect(found("zebrafish")).toEqual(["logs"]);
+    expect(found("quokka")).toEqual([]);
+    expect(found("narwhal")).toEqual(["logs"]);
+    expect(found("hell")).toEqual([]);
+    expect(found("wombat")).toEqual([]);
   });
 });
 

@@ -950,6 +950,7 @@ Once the start claims the row it is no longer open work, so a basis is refused i
 
 The `tasks` query's `text`, for the first mate and every crewmate, finds earlier work by words anywhere in its record, not only its title and goal.
 It reads seven sources from the record's own rows: the title and goal, reports, card bodies as words (`cardWords`, drawings left out; the newest body and a closing offer's body when it differs), card answers (option labels and written-in words), the captain's messages attached to the task (`captain_asks`) and thread replies (`card_messages`).
+A part other than the title and goal is read up to its first 50,000 characters (`TASK_SEARCH_PART_MAX_CHARS`): a few cards hold megabytes of pasted logs, and indexing one whole keeps the main thread past the freeze line (`docs/freeze-recorder.md`); a card body's cut moves back out of an entity, so no half entity is read as words.
 
 The words live in one FTS5 index in the record database, `task_search`, which keeps no copy of the text (`contentless_delete`): one row per part, with its task, source and reference in `task_search_parts` (`src/core/storage/taskSearchIndex.ts`).
 It tokenizes with `porter unicode61`, quotes and diacritics folded as `foldForSearch` folds them; `#` stays with the number after it and the bare number is indexed beside it, so `#878` finds only the pull request while `878` finds both; each Chinese or Japanese character is its own token, so a typed word matches as a phrase inside a longer run (`src/core/storage/taskSearchWords.ts`).
@@ -958,6 +959,7 @@ The index has one writer, `TaskSearchIndex`, in the main process.
 Triggers on the record's own tables only queue the changed row's kind and id in `task_search_queue`; the writer reads each queued part again from its rows and replaces the index rows whose task or words changed, so every write, erase and import reaches it the same way and the index holds what one rebuilt from the record holds once the queue is drained.
 The purge empties the index in its own write.
 A search first takes in up to 200 queued changes (`catchUpForSearch`); the background steps take in the rest within a second.
+Each step, a search's catch-up among them, stops at the end of the task or change that brings its words past 100,000 characters (`TASK_SEARCH_STEP_MAX_CHARS`), and the next step goes on from there.
 A failed catch-up or word search is logged once, and the search answers the key and the title and goal finds alone.
 FTS5 never lowers the row and word totals bm25 ranks by when a row is deleted, so the ranking drifts from a fresh build's as parts are rewritten; once the rows written since the index was last emptied pass the rows it holds by half (`TASK_SEARCH_REFILL_SHARE`), it empties and fills again from the record, and meanwhile a task not yet filled again is found only by its title and goal.
 A first start, or a record whose triggers are missing, fills the index from the record a few tasks a step on separate turns (`scheduleTaskSearchIndex`), behind a cursor on the tasks' row order; a task past the cursor is not yet searched by its words, and today's title and goal search answers meanwhile.

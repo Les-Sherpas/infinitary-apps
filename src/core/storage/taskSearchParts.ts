@@ -60,9 +60,41 @@ export type TaskSearchPartWords = TaskSearchPartKey & {
   cardId?: string;
 };
 
+/**
+ * Characters of one report, message, reply, answer or card body the index
+ * reads. A few cards hold megabytes of pasted logs, and indexing one whole
+ * keeps the main thread past the freeze line (docs/freeze-recorder.md); a
+ * search finds the words in a part's first characters. A title and a goal
+ * stay whole, since today's title and goal search reads them whole.
+ */
+export const TASK_SEARCH_PART_MAX_CHARS = 50_000;
+
 function plain(text: string): { words: string; marked: boolean } {
   const marked = text.includes(`[[${READER_DATA_LABEL} fence=`) || text.includes(RUN_READER_ROW);
   return { words: marked ? withoutFences(text, READER_DATA_LABEL) : text, marked };
+}
+
+/** `plain`, then cut to the part's bound at the last space before it. */
+function bounded(text: string): { words: string; marked: boolean } {
+  const part = plain(text);
+  if (part.words.length <= TASK_SEARCH_PART_MAX_CHARS) return part;
+  let cut = part.words.slice(0, TASK_SEARCH_PART_MAX_CHARS);
+  const space = cut.search(/\s\S*$/);
+  if (space > 0) cut = cut.slice(0, space);
+  // A cut between a surrogate pair leaves half a character.
+  else if (/[\uD800-\uDBFF]$/.test(cut)) cut = cut.slice(0, -1);
+  return { ...part, words: cut };
+}
+
+/**
+ * A card body's words within the part's bound. htmlparser2 drops a tag the
+ * cut leaves unclosed but reads half an entity as text (`&hell` of
+ * `&hellip;`), so a cut inside an entity moves back to its start.
+ */
+function boundedCardWords(body: string): string {
+  if (body.length <= TASK_SEARCH_PART_MAX_CHARS) return cardWords(body);
+  const cut = body.slice(0, TASK_SEARCH_PART_MAX_CHARS).replace(/&[#\w]*$/, "");
+  return bounded(cardWords(cut)).words;
 }
 
 type TaskRow = { id: string; title: string; goal: string | null };
@@ -109,7 +141,7 @@ export function reportPart(db: AppDatabase, eventId: number): TaskSearchPartWord
     | { id: number; task_id: string; text: string }
     | undefined;
   return row
-    ? { taskId: row.task_id, source: "report", ref: String(row.id), ...plain(row.text) }
+    ? { taskId: row.task_id, source: "report", ref: String(row.id), ...bounded(row.text) }
     : undefined;
 }
 
@@ -169,7 +201,7 @@ export function cardParts(db: AppDatabase, cardId: string): TaskSearchPartWords[
     ref: cardId,
     cardId,
     ...body,
-    words: cardWords(body.words),
+    words: boundedCardWords(body.words),
   });
   const closing = closingOffer(db, card);
   if (closing && closing.body !== card.body) {
@@ -180,11 +212,11 @@ export function cardParts(db: AppDatabase, cardId: string): TaskSearchPartWords[
       ref: cardId,
       cardId,
       ...words,
-      words: cardWords(words.words),
+      words: boundedCardWords(words.words),
     });
   }
   const answers = answerWords(card.answers_json);
-  if (answers) parts.push({ taskId, source: "answer", ref: cardId, cardId, ...plain(answers) });
+  if (answers) parts.push({ taskId, source: "answer", ref: cardId, cardId, ...bounded(answers) });
   return parts.filter((part) => part.words.trim());
 }
 
@@ -194,7 +226,7 @@ export function messagePart(db: AppDatabase, askId: string): TaskSearchPartWords
     | { id: string; task_id: string; text: string }
     | undefined;
   return row
-    ? { taskId: row.task_id, source: "message", ref: row.id, ...plain(row.text) }
+    ? { taskId: row.task_id, source: "message", ref: row.id, ...bounded(row.text) }
     : undefined;
 }
 
@@ -209,7 +241,7 @@ export function replyPart(db: AppDatabase, messageId: number): TaskSearchPartWor
         source: "reply",
         ref: String(row.id),
         cardId: row.card_id,
-        ...plain(row.text),
+        ...bounded(row.text),
       }
     : undefined;
 }
