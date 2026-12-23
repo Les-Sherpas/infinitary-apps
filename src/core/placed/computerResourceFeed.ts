@@ -3,6 +3,7 @@ import {
   type ComputerResourcesView,
   RESOURCE_DEMAND_LEASE_MS,
   RESOURCE_REFRESH_MS,
+  RESOURCE_TASK_USE_DEMAND,
   RESOURCE_TASK_USE_REFRESH_MS,
 } from "@shared/resources";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
@@ -126,6 +127,11 @@ export class ComputerResourceFeed {
       if (!this.timer) this.tick();
     }
     return this.snapshot();
+  }
+
+  /** The window's request names the Use cell's read; any other read is full rate. */
+  readAs(demand: typeof RESOURCE_TASK_USE_DEMAND | undefined): ComputerResourcesView {
+    return demand === RESOURCE_TASK_USE_DEMAND ? this.readForUse() : this.read();
   }
 
   /** A start needs this shared round's answer, not its initial empty cache. */

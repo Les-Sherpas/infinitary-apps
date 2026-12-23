@@ -26,7 +26,6 @@ import { type AuthPromptView, providerServesRole } from "@shared/providers";
 import { releaseNoteToShow } from "@shared/releaseTracking";
 import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
-import { RESOURCE_TASK_USE_DEMAND } from "@shared/resources";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
 import {
@@ -605,10 +604,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:folder:set": (path) => services.repos.setProjectsFolder(path),
 
-    "inf:computers:resources": (...demand) =>
-      demand[0] === RESOURCE_TASK_USE_DEMAND
-        ? services.computerResourceFeed.readForUse()
-        : services.computerResourceFeed.read(),
+    "inf:computers:resources": (...demand) => services.computerResourceFeed.readAs(demand[0]),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
     "inf:computers:directions": () => services.computerDirections(),
 
