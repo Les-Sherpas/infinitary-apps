@@ -1,5 +1,5 @@
 import { cardFormKey } from "./cardQuestions";
-import { type CardAction, isPreviewBody } from "./cards";
+import { type CardAction, isPlayableBody } from "./cards";
 
 /**
  * A card's buttons as one string to compare two versions by: each one's id, words, default and effect. The
@@ -43,7 +43,7 @@ export function askedChange(
   after: AskedVersion,
 ): { title: boolean; question: boolean; choices: boolean; subject: boolean } | undefined {
   if (!plainDecision(before) || !plainDecision(after)) return undefined;
-  const preview = isPreviewBody(before.body) || isPreviewBody(after.body);
+  const preview = isPlayableBody(before.body) || isPlayableBody(after.body);
   const asked = [cardFormKey(before.body), cardFormKey(after.body)] as const;
   return {
     title: before.title !== after.title,
