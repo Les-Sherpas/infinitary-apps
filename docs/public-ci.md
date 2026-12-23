@@ -101,6 +101,8 @@ Keep fork workflow write tokens and secrets restricted at the host: an outside p
 It starts when `ci`, `contributors` or `docs-site` finishes a run for a pull request from another copy of the project; the project's own branches start nothing here.
 
 - It reads every job of that version's newest run of each of the three workflows and keeps the failed and timed-out ones; a run GitHub marked failed without starting a job, such as an unapproved run of a closed pull request, names nothing.
+- A run cancelled after one of its jobs failed is read as a failed run: `contributor-stop.yml` cancels the rest of a `contributors` attempt once a job fails, so such a run usually ends cancelled.
+  A cancelled run with no failed job, such as a rerun stopped before any job ended, checked nothing and writes nothing, so it leaves an earlier run's comment and label as they were; main's reading below passes over such a run by the same rule.
 - It leaves out a job whose check also failed in main's newest finished run of `main.yml` that checked something, matching the check by the innermost level of the job's name without its trigger (`scripts/ci-job-names.mjs`), so the contributor's `Integration tests (Linux; group 1/2)` and main's are one check.
   A cancelled run with no failed job, such as a paused run or one that left an outside merge to the next batch, checked nothing and is passed over; a run cancelled after a job failed, so a newer run could start, still counts.
   Only the jobs `contributors` runs through `verify.yml` and `linux-startup.yml` have a counterpart on main; main runs none of the jobs `ci` and `docs-site` run on a pull request, so those are never left out.
