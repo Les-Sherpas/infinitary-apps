@@ -34,7 +34,7 @@ import {
   timelineConversationSaid,
   timelineSummaryLine,
 } from "@shared/timelineWords";
-import { withoutReaderMarks } from "../orchestrator/readerData";
+import { withoutReaderMarks, withoutReaderMarksIn } from "../orchestrator/readerData";
 import type { CardStore } from "../storage/cardStore";
 import {
   type ConcernedTaskEvent,
@@ -1083,10 +1083,15 @@ function countByFile(actions: readonly SourcedAction[]): Record<string, number> 
   return counts;
 }
 
-/** A task event as the person's history shows it: a reader's words without their marks. */
+/**
+ * A task event as the person's history shows it: a reader's words without
+ * their marks, in its text and in the saved fact its line is worded from,
+ * whose English replaces the text (`retainedLine`).
+ */
 function shownEvent<T extends TaskEvent>(event: T): T {
   const text = withoutReaderMarks(event.text);
-  return text === event.text ? event : { ...event, text };
+  const data = event.data && withoutReaderMarksIn(event.data);
+  return text === event.text && data === event.data ? event : { ...event, text, data };
 }
 
 function cursorOf(cut: TimelineCut, after: SortKey): string {
