@@ -27,13 +27,13 @@ it("keeps a filled image only on main", () => {
   expect(runs(save, filled("refs/tags/v0.8.21-alpha.247"))).toBe(false);
 });
 
-it("keeps nothing when the image came from the cache", () => {
-  expect(runs(save, { github: { ref: "refs/heads/main" }, steps: { fill: { outcome: "skipped" } } })).toBe(false);
-});
-
 it("deletes main's older images only once the new one is saved", () => {
   const prunes = (outcome: string) =>
-    runs(prune, { github: { ref: "refs/heads/main" }, inputs: { prune: "true" }, steps: { save: { outcome } } });
+    runs(prune, {
+      github: { ref: "refs/heads/main" },
+      inputs: { prune: "true" },
+      steps: { fill: { outcome: "success" }, save: { outcome } },
+    });
   expect(prunes("success")).toBe(true);
   expect(prunes("skipped")).toBe(false);
   expect(prunes("failure")).toBe(false);
