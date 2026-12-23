@@ -84367,6 +84367,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${who}${computer} · ${view}`;
+      case "cs":
+        return `${who}${computer} · ${view}`;
       case "de":
         return `${who}${computer} · ${view}`;
       case "es":
@@ -110406,6 +110408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عرض البطاقات المنتظرة في كومة أو قائمة`;
+      case "cs":
+        return `Zobrazovat čekající karty jako stoh nebo seznam`;
       case "de":
         return `Wartende Karten als Stapel oder Liste anzeigen`;
       case "es":
@@ -151566,6 +151570,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عرض البطاقات في قائمة`;
+      case "cs":
+        return `Karty zobrazené jako seznam`;
       case "de":
         return `Karten als Liste angezeigt`;
       case "es":
@@ -151599,6 +151605,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عرض البطاقات في كومة`;
+      case "cs":
+        return `Karty zobrazené jako stoh`;
       case "de":
         return `Karten als Stapel angezeigt`;
       case "es":

@@ -1331,7 +1331,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const event = payload as FmEvent;
       if (channel !== "inf:event" || event.type !== "personalized") return;
       const line = feedLineFrom(event);
-      if (line) activity.push(inLanguage("de", () => wordedLine(line)));
+      // Czech too: the switch reached a batch without its Czech words once Czech was on main.
+      if (line)
+        activity.push(...["de", "cs"].map((tag) => inLanguage(tag, () => wordedLine(line))));
     });
     const before = operations().length;
     try {
@@ -1356,7 +1358,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           .slice(before)
           .map((row) => row.title),
       ).toEqual(["Cards shown as a list on Studio"]);
-      expect(activity).toEqual(["Erster Offizier · Studio · Karten als Liste angezeigt"]);
+      expect(activity).toEqual([
+        "Erster Offizier · Studio · Karten als Liste angezeigt",
+        "První důstojník · Studio · Karty zobrazené jako seznam",
+      ]);
     } finally {
       detach();
       window.mockRestore();
