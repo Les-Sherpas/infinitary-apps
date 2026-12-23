@@ -149,6 +149,7 @@ export async function measureLogins(
     writeFileSync(file, `${line}\n`);
     return file;
   });
+  const logged: string[] = [];
   const saved = new SavedOutsideData({
     paths,
     reads,
@@ -163,9 +164,7 @@ export async function measureLogins(
     runs: { rewrite: () => 0 },
     inbox: { rewrite: () => 0 },
     now: () => Date.now(),
-    log: (line) => {
-      throw new Error(line);
-    },
+    log: (line) => logged.push(line),
   });
   const builds = vi.spyOn(ClaudeFiles, "list");
   try {
@@ -176,6 +175,11 @@ export async function measureLogins(
     });
     expect(builds).toHaveBeenCalledExactlyOnceWith(logins);
     for (const file of files) expect(readFileSync(file, "utf8")).not.toContain(text);
+    // Every copy is the live first mate conversation's own transcript, so the
+    // sweep lets go of it once and says so; any other line is a failure.
+    expect(logged).toEqual([
+      `[outside-data] ${FIRSTMATE_READER}: let go of its conversation to rewrite ${files.length} of its files (${files.length} due)`,
+    ]);
   } finally {
     builds.mockRestore();
   }
