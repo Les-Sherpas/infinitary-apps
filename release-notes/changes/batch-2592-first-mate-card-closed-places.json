@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-2592-first-mate-card-closed-places",
+      "reason": "Fixes checks where changes in one batch met: first mate card files now take the files reach's closed places as that reach returns them, and their refusal test expects the closed-folder words the files change brought; the unit reach split list names the work helper's private network test among the line claims' readers. Nothing people see changes; the changes' own notes cover what people notice."
+    }
+  ]
+}
