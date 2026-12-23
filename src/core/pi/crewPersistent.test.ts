@@ -483,4 +483,62 @@ describe("every case of which crew request goes at Persistent", () => {
     expect(cases).toBe(64);
     expect(wrong).toEqual([]);
   });
+
+  // INF-16723 review finding F14, a bounded check over the return and fallback
+  // rule (plan part persistent-level, items 5, 6 and 8): once a conversation ran
+  // at Persistent, every later request keeps the earlier request's input as its
+  // start, and a refusal before any output of a body naming Persistent's effort
+  // goes once more as Pi built it; a refusal of Pi's own body is the reply.
+  it("keeps the cached start and falls back once to Pi's own body, over all 16 cases", async () => {
+    const namesPersistent = (body: Record<string, unknown>) =>
+      effortOf(body) === "disabled" || updatesOf(body).includes("disabled");
+    const wrong: string[] = [];
+    let cases = 0;
+    for (const ranBefore of [true, false])
+      for (const later of ["persistent", "none", "past", "unoffered"] as const)
+        for (const refusal of [false, true]) {
+          cases++;
+          const endpoint = await codex(
+            refusal ? [answered, refused, answered] : [answered, answered],
+          );
+          let asking: "first" | "later" = "first";
+          let clock = 1_000;
+          const { runtime } = session(
+            () =>
+              asking === "first"
+                ? ranBefore
+                  ? { until: 5_000 }
+                  : undefined
+                : later === "none"
+                  ? undefined
+                  : { until: 5_000 },
+            { offered: () => asking === "first" || later !== "unoffered", now: () => clock },
+          );
+          const model = astra(endpoint.baseUrl);
+          await ask(runtime, model);
+          const first = (endpoint.bodies[0]?.input as unknown[]) ?? [];
+          asking = "later";
+          clock = later === "past" ? 6_000 : 1_000;
+          const reply = await ask(runtime, model, { on: laterStill(context) });
+          const named = later === "persistent" || ranBefore;
+          const tried = endpoint.bodies[1] ?? {};
+          const last = endpoint.bodies.at(-1) ?? {};
+          const keptStart =
+            !ranBefore ||
+            JSON.stringify((tried.input as unknown[]).slice(0, first.length)) ===
+              JSON.stringify(first);
+          const ok =
+            namesPersistent(tried) === named &&
+            keptStart &&
+            endpoint.bodies.length === (refusal && named ? 3 : 2) &&
+            (!refusal || !named || !namesPersistent(last)) &&
+            reply.stopReason === (refusal && !named ? "error" : "stop");
+          if (!ok)
+            wrong.push(
+              `ran ${ranBefore}, later ${later}, refused ${refusal}: sent ${effortOf(tried)} ${updatesOf(tried)}, ${endpoint.bodies.length} requests, ${reply.stopReason}`,
+            );
+        }
+    expect(cases).toBe(16);
+    expect(wrong).toEqual([]);
+  });
 });
