@@ -393,9 +393,7 @@ export type CrewmateToolDelegate = {
   ) => void;
   requestedSpeed?: (model: { provider: string; id: string }) => CrewSpeed | Promise<CrewSpeed>;
   /** The task's Persistent reasoning, read from the home before each request (`SessionSpec.persistent`). */
-  persistent?: (
-    model: { provider: string; id: string },
-  ) => PersistentAsk | Promise<PersistentAsk>;
+  persistent?: (model: { provider: string; id: string }) => PersistentAsk | Promise<PersistentAsk>;
   onPersistent?: (
     model: { provider: string; id: string; name?: string },
     selection: PersistentSelection,

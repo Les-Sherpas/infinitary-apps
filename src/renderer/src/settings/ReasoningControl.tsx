@@ -1,10 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import {
-  offeringKey,
-  type ReasoningPick,
-  type Slot,
-  type SlotModelView,
-} from "@shared/modelSlots";
+import { offeringKey, type ReasoningPick, type Slot, type SlotModelView } from "@shared/modelSlots";
 import { reasoningWord } from "@shared/reasoning";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
@@ -69,9 +64,7 @@ export function ReasoningControl({
           aria-label={reasoningLabel(model, slot)}
           value={chosen ?? ""}
           aria-busy={saving}
-          onChange={(event) =>
-            void save((event.currentTarget.value as ReasoningPick | "") || null)
-          }
+          onChange={(event) => void save((event.currentTarget.value as ReasoningPick | "") || null)}
         >
           <option value="">{REASONING_WORDS.useLevelDefault}</option>
           {unavailable && (

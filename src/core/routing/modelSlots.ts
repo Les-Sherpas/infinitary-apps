@@ -16,9 +16,9 @@ import {
   SLOTS,
   type Slot,
   type SlotModelView,
+  savedPick,
   sortModelRows,
   starterMap,
-  savedPick,
   starterSlots,
 } from "@shared/modelSlots";
 import { catalogEntry, providerServesRole, speedOfferFor } from "@shared/providers";
@@ -592,8 +592,15 @@ export class ModelSlots {
         if (previous) {
           if (speeds) previous.speeds = [...new Set([...(previous.speeds ?? []), ...speeds])];
           // Any account whose list names Persistent offers it, as speeds are offered.
-          if (persistent && previous.reasoningCapabilities && !previous.reasoningCapabilities.persistent)
-            previous.reasoningCapabilities = { ...previous.reasoningCapabilities, persistent: true };
+          if (
+            persistent &&
+            previous.reasoningCapabilities &&
+            !previous.reasoningCapabilities.persistent
+          )
+            previous.reasoningCapabilities = {
+              ...previous.reasoningCapabilities,
+              persistent: true,
+            };
           if (served && served.at > (servedAt.get(key) ?? -1)) {
             previous.servedSpeed = served.speed;
             servedAt.set(key, served.at);
@@ -605,7 +612,9 @@ export class ModelSlots {
         const own = model.reasoningCapabilities ?? this.options.reasoningCapabilities?.(model);
         // Persistent rides on Max: a model that cannot open at Max offers none.
         const capabilities =
-          own && persistent && own.levels.includes("max") ? { ...own, persistent: true as const } : own;
+          own && persistent && own.levels.includes("max")
+            ? { ...own, persistent: true as const }
+            : own;
         const choices = state.reasoning?.[key];
         const reasoning =
           capabilities || choices

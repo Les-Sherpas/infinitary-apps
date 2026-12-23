@@ -4,12 +4,12 @@ import { basename, join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
 import type { CrewApproval } from "@shared/approvalMode";
 import { crewSpeedSchema } from "@shared/crewSpeed";
-import { persistentAskSchema } from "@shared/reasoning";
 import { HOME } from "@shared/deviceNames";
 import type { HookRun } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 import { invokeContract, type WorkInvokeChannel } from "@shared/ipc";
 import { NO_POLICY } from "@shared/managedPolicy";
+import { persistentAskSchema } from "@shared/reasoning";
 import {
   isWorkOrderChannel,
   type PlacedEvent,

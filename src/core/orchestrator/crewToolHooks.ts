@@ -37,7 +37,6 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
-import type { PersistentSelection } from "../session/session";
 import {
   forOlderComputer,
   withoutAllowedBy,
@@ -53,6 +52,7 @@ import {
   throwIfGivenUp,
   untilLimit,
 } from "../session/requestLimit";
+import type { PersistentSelection } from "../session/session";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { wrapToolSlots } from "../session/toolCrossing";
 import type { SecretUsesElsewhere } from "../session/tools";

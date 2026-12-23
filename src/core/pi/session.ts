@@ -147,7 +147,10 @@ export type PiSessionDeps = {
     modelId: string,
   ) => readonly CrewSpeed[] | undefined | Promise<readonly CrewSpeed[] | undefined>;
   /** Whether an account's own list here names Persistent for a model now (`ServedModels.persistent`). */
-  persistentOffered?: (accountId: string | undefined, modelId: string) => boolean | Promise<boolean>;
+  persistentOffered?: (
+    accountId: string | undefined,
+    modelId: string,
+  ) => boolean | Promise<boolean>;
   /** Keeps what a reply to a faster crew request served, where replies are the provider's availability. */
   onServedSpeed?: (accountId: string, modelId: string, speed: CrewSpeed) => void;
   /**
@@ -1667,7 +1670,9 @@ async function openCoding(
     stamp: record.stamp,
     instructions: { current: undefined },
     ...(reasoning ? { reasoning } : {}),
-    ...(persistent ? { persistent: { state: persistent, opens: spec.persistent?.opens === true } } : {}),
+    ...(persistent
+      ? { persistent: { state: persistent, opens: spec.persistent?.opens === true } }
+      : {}),
     shellCalls,
   });
 }
@@ -1722,12 +1727,7 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
           binding: {
             ...originalBinding,
             runtime: persistent
-              ? persistentRuntime(
-                  fast,
-                  spec,
-                  persistent,
-                  deps.persistentOffered ?? (() => false),
-                )
+              ? persistentRuntime(fast, spec, persistent, deps.persistentOffered ?? (() => false))
               : fast,
           },
         };

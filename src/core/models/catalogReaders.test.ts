@@ -297,7 +297,12 @@ describe("the Codex and Grok account lists", () => {
       ),
     };
     expect(parseCodexModelList({ models: [PERSISTENT_ROW, without] })).toEqual([
-      { id: "gpt-6.3-astra", name: "GPT-6.3-Astra", speeds: ["standard", "fast"], persistent: true },
+      {
+        id: "gpt-6.3-astra",
+        name: "GPT-6.3-Astra",
+        speeds: ["standard", "fast"],
+        persistent: true,
+      },
       { id: "gpt-6.1-sol", name: "GPT-6.1-Sol", speeds: ["standard", "fast"] },
     ]);
   });

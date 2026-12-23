@@ -1252,7 +1252,9 @@ function shapeAskFrom(params: {
     ...(params.override_reasoning
       ? {
           override_reasoning: savedPick(params.override_reasoning).level,
-          ...(params.override_reasoning === "persistent" ? { override_persistent: true as const } : {}),
+          ...(params.override_reasoning === "persistent"
+            ? { override_persistent: true as const }
+            : {}),
         }
       : {}),
     ...(escalateFrom ? { escalate_from: escalateFrom } : {}),

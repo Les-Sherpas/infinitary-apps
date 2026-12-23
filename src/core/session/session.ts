@@ -4,9 +4,9 @@ import type { CutOff } from "@shared/authFailure";
 import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
 import type { FmEvent } from "@shared/events";
 import type { PersistentSelection, persistentAskSchema, Reasoning } from "@shared/reasoning";
-import type { z } from "zod";
 import type { SourceIdentity } from "@shared/selfSource";
 import type { ToolObservation } from "@shared/toolCompletion";
+import type { z } from "zod";
 import type { RunbookSkillFiles, ServedRunbook } from "../../shared/runbooks";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import type { ModelRuntime } from "../pi/types";
@@ -280,7 +280,10 @@ export type SessionSpec = {
    */
   persistent?: {
     ask: (model: { provider: string; id: string }) => PersistentAsk | Promise<PersistentAsk>;
-    record: (model: { provider: string; id: string; name?: string }, selection: PersistentSelection) => void;
+    record: (
+      model: { provider: string; id: string; name?: string },
+      selection: PersistentSelection,
+    ) => void;
     /** The session opens with Persistent in force, so its reasoning names Persistent from the start. */
     opens?: true;
   };

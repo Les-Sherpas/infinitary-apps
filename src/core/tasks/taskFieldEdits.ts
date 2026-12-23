@@ -1,8 +1,8 @@
 import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
 import { fixedHoldWords } from "@shared/holds";
 import { said, saidLine } from "@shared/i18n/said";
-import { placementRequirementsSchema } from "@shared/placement";
 import { savedPick } from "@shared/modelSlots";
+import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
 import { tagExpressionRefusal } from "@shared/tagExpression";
 import {

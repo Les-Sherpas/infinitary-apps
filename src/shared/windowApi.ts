@@ -1203,11 +1203,7 @@ export type FirstmateApi = {
     setSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
     /** Persistent goes as its own request, so a home that knows none refuses it rather than misreading it. */
-    setReasoning: (
-      key: string,
-      slot: Slot,
-      level: ReasoningPick | null,
-    ) => Promise<ModelSlotsView>;
+    setReasoning: (key: string, slot: Slot, level: ReasoningPick | null) => Promise<ModelSlotsView>;
     /** Reset offerings to the starter map; omit providerId for every provider. */
     resetSlots: (providerId?: string) => Promise<ModelSlotsView>;
     /**

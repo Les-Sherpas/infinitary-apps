@@ -81,7 +81,11 @@ const answered: Answer = (reply) =>
     reply,
     [
       { type: "response.created", response: { id: "resp_1", status: "in_progress" } },
-      { type: "response.output_item.added", output_index: 0, item: { ...item, status: "in_progress" } },
+      {
+        type: "response.output_item.added",
+        output_index: 0,
+        item: { ...item, status: "in_progress" },
+      },
       {
         type: "response.output_text.delta",
         output_index: 0,
@@ -114,7 +118,11 @@ const refusedAfterOutput: Answer = (reply) =>
     reply,
     [
       { type: "response.created", response: { id: "resp_1", status: "in_progress" } },
-      { type: "response.output_item.added", output_index: 0, item: { ...item, status: "in_progress" } },
+      {
+        type: "response.output_item.added",
+        output_index: 0,
+        item: { ...item, status: "in_progress" },
+      },
       {
         type: "response.output_text.delta",
         output_index: 0,
