@@ -200,34 +200,41 @@ const AUTOMATIC_READS_NO_HOURS =
   "Automatic reads no hours in these directions now, so apply one about where or when work runs yourself: update_task runs_on for where, start_policy on-request for when.";
 
 /**
- * One open card under its task in the context block (WI-12): id, kind, who
- * emitted it, title, the first 200 characters of its visible text, and the
- * choices it offers - enough to revise it or tell it apart, never the whole body.
+ * The first 200 characters of a card body's visible text, unmarked; a
+ * preview's body is markup, not copy, and gives none.
  */
-function openCardContextLine(
-  card: {
-    id: string;
-    title: string;
-    body: string;
-    actions: { id: string }[];
-    emitter: "firstmate" | "crewmate" | "host";
-  },
-  mark: (words: string) => string,
-): string {
-  const text = card.body
+function openCardDigest(body: string): string {
+  if (isPreviewBody(body)) return "";
+  const text = body
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const digest =
-    text.length <= OPEN_CARD_DIGEST_CHARS
-      ? text
-      : `${cutText(text, OPEN_CARD_DIGEST_CHARS).trimEnd()}…`;
+  return text.length <= OPEN_CARD_DIGEST_CHARS
+    ? text
+    : `${cutText(text, OPEN_CARD_DIGEST_CHARS).trimEnd()}…`;
+}
+
+/**
+ * One open card under its task in the context block (WI-12): id, kind, who
+ * emitted it, title, its body's digest (`openCardDigest`), and the choices it
+ * offers - enough to revise it or tell it apart, never the whole body.
+ */
+function openCardContextLine(
+  card: {
+    id: string;
+    title: string;
+    digest: string;
+    actions: { id: string }[];
+    emitter: "firstmate" | "crewmate" | "host";
+  },
+  mark: (words: string) => string,
+): string {
   const choices = card.actions.map((action) => action.id);
   const by =
     card.emitter === "host" ? "the app" : card.emitter === "firstmate" ? "you" : "its crewmate";
-  return `open card ${card.id} (${cardWord(card)}, from ${by}) "${mark(card.title)}"${digest ? `: ${mark(digest)}` : ""}${
+  return `open card ${card.id} (${cardWord(card)}, from ${by}) "${mark(card.title)}"${card.digest ? `: ${mark(card.digest)}` : ""}${
     choices.length > 0 ? ` [actions: ${choices.join(", ")}]` : ""
   }`;
 }
@@ -258,6 +265,12 @@ export class FirstmateContext {
   private folds = 0;
   /** Prepared source facts for fold recovery; ordinary turns pass their own fresh reading. */
   private source: SelfSourceFacts | undefined;
+  /**
+   * Each open card's digest by card id, with the body it was read from. A
+   * context reads every open card, and on a record the captain's size its 40
+   * open cards held 970 KB of markup to strip at each read (INF-16816).
+   */
+  private readonly openCardDigests = new Map<string, { body: string; digest: string }>();
 
   constructor(
     private readonly options: FirstmateAgentOptions,
@@ -1362,6 +1375,9 @@ export class FirstmateContext {
    */
   private openCardRows(stage: readonly Card[]): { id: string; value: Record<string, unknown> }[] {
     const supervisor = this.options.supervisor;
+    const open = new Set(stage.map((card) => card.id));
+    for (const id of this.openCardDigests.keys())
+      if (!open.has(id)) this.openCardDigests.delete(id);
     return stage.map((card) => {
       const task = card.taskId ? this.options.tasks.get(card.taskId) : undefined;
       const emitter =
@@ -1377,13 +1393,8 @@ export class FirstmateContext {
         value: {
           card_id: card.id,
           ...(card.taskId ? { task: task?.key || card.taskId, task_id: card.taskId } : {}),
-          // A preview's body is markup, not copy: its line stops at the title.
           line: openCardContextLine(
-            {
-              ...card,
-              body: isPreviewBody(card.body) ? "" : card.body,
-              emitter,
-            },
+            { ...card, digest: this.openCardDigest(card), emitter },
             this.readerMark(card),
           ),
           ...(place && place.place !== "on_stack"
@@ -1400,6 +1411,15 @@ export class FirstmateContext {
         },
       };
     });
+  }
+
+  /** `openCardDigest` of the card's body, read again only once its body changed. */
+  private openCardDigest(card: Pick<Card, "id" | "body">): string {
+    const known = this.openCardDigests.get(card.id);
+    if (known?.body === card.body) return known.digest;
+    const digest = openCardDigest(card.body);
+    this.openCardDigests.set(card.id, { body: card.body, digest });
+    return digest;
   }
 
   /**
