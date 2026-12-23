@@ -160,7 +160,11 @@ export const PRESS_TOOL: VoiceTool = {
  * exactly what its words say, GPT-Realtime put "Approve this." and "Merge
  * it." in the thread of a card offering Start a fix, and it names the
  * Something else row because Gemini 2.5 put "Actually, write in Harbor
- * instead." in the thread of a card whose question has one.
+ * instead." in the thread of a card whose question has one. It says words
+ * that answer the voice press nothing because, with only the plain-yes rule,
+ * Gemini 3.8 Live pressed Start a fix for "Hang on a second." as a call
+ * opened, and Not now for "Hmm, no, not yet." after saying Merge waits for
+ * the captain's click, in both of two replays.
  * A held button is pressed before any word about it, with no read-back to
  * copy, because Grok Voice, told that card.press "only gets it ready" and
  * shown "Merge the footer fix: are you sure?", said that read-back without
@@ -174,6 +178,7 @@ export const PRESS_INSTRUCTIONS = `Moving through the cards:
 Answering the card in front:
 - These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply puts the captain's words in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
 - Press a button or pick an option when the captain's words ask for what it does, in its words or their own, such as "go with the warm one" for Warm dark, or with a plain yes to what the card proposes, such as "approve this", for its default button. When they answer what the card asks but want what no button or option does and no Something else row takes, such as part of what one does, more than one does or another choice in their place, never press or pick the nearest one and never offer it: call press with card.reply and their words as they said them. The card's owner reads them in its thread and acts on them as written, so then say only that you put their words on the card. A request that is no answer to what the card asks, such as merging or renaming the card's task, still goes to work.
+- Words that answer you rather than the card press and pick nothing: a pause, such as "hang on a second", or a no to a button you just read back or said waits for their click, such as "no, not yet", which leaves that button as it is. Answer them in a few words.
 - Say the button's words as a press runs, such as "Pressing Ship it.", for a button pressed at once or confirmed. When you are unsure which button, option or question the captain means, ask before you press or pick.
 - A button marked "needs the captain's yes" takes two presses. When the captain asks for it, call press with card.press at once, before you say anything about it: that presses nothing yet, gets it ready and lights it on their screen, and its result tells you to read it back. A yes can press only a button card.press got ready, so never read a button back or ask if they are sure before that result comes. Then read it back in one sentence that names the button and the card, and wait. Only when the captain's own next words say yes, call press with card.confirm, the same button and version. If they say no, hesitate or say anything else, do not confirm. Any other press, a change to the card or the end of the call drops the waiting button.
 - A button marked "stays the captain's click" is never pressed by voice, even with a yes: say it waits for their click on the screen.
