@@ -2,10 +2,19 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { MergeRepairDeclaration } from "@shared/checkRepair";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { onGitHub, openPull } from "../../../tests/helpers/mergeReviewsHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+
+// Each case chains the product's git and is not about the utility-QoS clamp, so what the
+// product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+// docs/test-cohorts.md, "Budgets": five times the whole file's 2.6 s on a Mac.
+vi.setConfig({ testTimeout: 15_000 });
 
 // Intent: INF-10872, found on INF-10827's review of an outside pull request. A review task
 // on a computer that runs work merged main into the contributor's approved version and
@@ -103,11 +112,15 @@ describe("a contributor review's update declared from a computer that runs work"
   it("keeps the captain's approval for the update, read from the pull request's head where the project lives", async () => {
     const { at, home, approved, update, newBase, repair, branchHeads } = await placedForkReview();
     const branchesBefore = branchHeads();
-    expect(spawnSync("git", ["-C", home, "cat-file", "-e", `${update}^{commit}`]).status).not.toBe(0);
+    expect(spawnSync("git", ["-C", home, "cat-file", "-e", `${update}^{commit}`]).status).not.toBe(
+      0,
+    );
 
     const said = await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair });
 
-    expect(said).toContain(`Repair accepted: the captain's kept merge approval now covers ${update}`);
+    expect(said).toContain(
+      `Repair accepted: the captain's kept merge approval now covers ${update}`,
+    );
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toMatchObject([
       { fromHead: approved, toHead: update, newBase, impact: "none" },
     ]);
