@@ -1,5 +1,7 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Point
+import android.graphics.Rect
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -9,6 +11,7 @@ import androidx.test.uiautomator.Until
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
@@ -135,6 +138,10 @@ class CardsTopBarJourney : CardLayoutJourney() {
         if (!device.wait(Until.hasObject(By.res("settings-button")), 5_000)) say("the top bar did not come back on a drag back")
         if (!device.wait(Until.hasObject(By.res("message-box")), 5_000)) say("the message box did not come back on a drag back")
         picture("full-screen 3 back")
+        // The plan's "the words do not move on screen while the edges move": a line under the finger travels as far as the
+        // finger, as the drag steps the top bar aside and as a drag back brings it again, rather than the bar's height further.
+        problems += fingerHoldsTheLine(area, up = true)
+        problems += fingerHoldsTheLine(area, up = false)
         // At the end of the words everything is back: the top bar and the row.
         for (attempt in 0 until 12) {
             device.swipe(area.centerX(), area.top + area.height() * 4 / 5, area.centerX(), area.top + area.height() / 5, 10)
@@ -153,6 +160,41 @@ class CardsTopBarJourney : CardLayoutJourney() {
         picture("full-screen 5 on its side")
         device.setOrientationNatural()
         device.wait(Until.hasObject(By.res("card-pager-pill")), 10_000)
+        return problems
+    }
+
+    /**
+     * Drags the card's words up a third of [area], which steps the top bar aside, or down a sixth, which brings it back, and
+     * says whether a line in view moved by the finger's travel alone. The finger holds still before it lifts, so no fling
+     * moves the words after it.
+     */
+    private fun fingerHoldsTheLine(area: Rect, up: Boolean): List<String> {
+        val step = if (up) "the drag that stepped the top bar aside" else "the drag back that brought the top bar again"
+        val barShows = device.wait(Until.hasObject(By.res("settings-button")), 5_000)
+        if (barShows != up) return listOf("full screen: the top bar was ${if (up) "away" else "there"} before $step")
+        val travel = area.height() / if (up) 3 else 6
+        val line = device.findObjects(By.text(Pattern.compile("\\S.{3,}"))).firstOrNull { node ->
+            val at = runCatching { node.visibleBounds }.getOrNull() ?: return@firstOrNull false
+            at.height() > 0 && at.left >= area.left && at.right <= area.right && at.bottom < area.bottom - travel - dp(20f)
+                && (if (up) at.top > area.centerY() else at.top > area.top + dp(100f))
+        } ?: return listOf("full screen: no line of the words stood in view before $step")
+        val words = line.text
+        val before = line.visibleBounds
+        val x = area.centerX()
+        val from = area.top + area.height() * (if (up) 3 else 1) / 4
+        val to = if (up) from - travel else from + travel
+        device.swipe(arrayOf(Point(x, from), Point(x, to), Point(x, to)), 60)
+        steady(area)
+        val problems = mutableListOf<String>()
+        if (device.wait(Until.hasObject(By.res("settings-button")), 5_000) == up) problems += "full screen: $step left the top bar as it was"
+        val after = device.findObjects(By.text(words)).mapNotNull { runCatching { it.visibleBounds }.getOrNull() }
+            .minByOrNull { abs(it.centerX() - before.centerX()) }
+        // Compose takes its few dp of touch slop from the travel; the bar's height is several times that.
+        val moved = after?.let { it.top - before.top }
+        if (moved == null) problems += "full screen: the line \"$words\" left the screen under $step"
+        else if (abs(abs(moved) - travel) > dp(16f) || (moved < 0) != up) {
+            problems += "full screen: under $step a line moved $moved px for the finger's ${if (up) -travel else travel}"
+        }
         return problems
     }
 

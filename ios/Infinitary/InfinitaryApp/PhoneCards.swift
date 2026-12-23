@@ -719,6 +719,9 @@ struct PhoneCardPane: View {
     @State var voiceScroll = PhoneVoiceScroll()
     /// The back's thread, scrolled by the top bar's leaving and return as the face's words are.
     @State var backPosition = ScrollPosition()
+    /// Keep each side's words still while the top bar's leaving or return moves the card's top (`PhoneWordsHold`).
+    @State var frontHold = PhoneWordsHold()
+    @State var backHold = PhoneWordsHold()
     @State var backScroll = PhoneVoiceScroll()
     var turned: Bool {
         get { side.turned }
@@ -1157,8 +1160,7 @@ struct PhoneCardPane: View {
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
         if shown {
-            messageContext.readerTouches = phase == .tracking || phase == .interacting
-            messageContext.readerScrolls = messageContext.readerTouches || phase == .decelerating
+            messageContext.readerScrolls = phase == .tracking || phase == .interacting || phase == .decelerating
         }
     }
 
@@ -1232,6 +1234,7 @@ struct PhoneCardPane: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if hasFoot && !pinsFrame { PhoneCardFoot(pane: self) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
+                            .background { PhoneWordsHoldFinder(hold: frontHold).accessibilityHidden(true) }
                         // INF-3468: the reply, or a text box at the body's foot, sits a little less than the margin above
                         // the end of the card's content, so while a card's box types in a card that runs past its scroller,
                         // the content runs the margin further and the box can rest with the margin under it. A card that
@@ -1249,18 +1252,15 @@ struct PhoneCardPane: View {
                 .contentMargins(.bottom, tucked && messageContext.chromeHidden ? endZone : 0, for: .scrollContent)
                 .scrollPosition($voicePosition)
                 // The captain's full-screen cards: the top bar's leaving or return moves the stage's top, and the side
-                // that shows scrolls by as much, so the words being read keep their place while the edges move. A thread
-                // resting at its foot keeps the foot by itself.
+                // that shows scrolls by as much frame by frame, under a finger, in a coast or at rest, so the words being
+                // read keep their place while the edges move (`PhoneWordsHold`). A thread resting at its foot keeps the
+                // foot by itself. The hold runs a tenth of a second past the move's own curve, so its last frame lands.
                 .onChange(of: messageContext.topShift) { _, shift in
-                    // Under the finger the scroller sets the offset from where the drag began every frame, so a scroll of
-                    // the app's own fought it, the words flicking between the two each frame; the words ride with the edge
-                    // instead, and the finger's travel stays the reader's.
-                    guard tucked, !messageContext.readerTouches else { return }
+                    guard tucked, !showsBack || backScroll.offset < backScroll.end - 1 else { return }
                     messageContext.chromeSettles()
-                    withAnimation(messageContext.chromeAnimation(hiding: shift.by < 0), completionCriteria: .logicallyComplete) {
-                        if !showsBack { voicePosition.scrollTo(y: max(voiceScroll.offset + shift.by, voiceScroll.top)) }
-                        else if backScroll.offset < backScroll.end - 1 { backPosition.scrollTo(y: max(backScroll.offset + shift.by, backScroll.top)) }
-                    } completion: { messageContext.chromeSettled() }
+                    (showsBack ? backHold : frontHold).hold(by: shift.by, for: messageContext.chromeSeconds(hiding: shift.by < 0) + 0.1) {
+                        messageContext.chromeSettled()
+                    }
                 }
                 // The captain's full-screen cards: each reading of the shown card's words feeds the chrome's rule.
                 .onScrollGeometryChange(for: [Double].self) { geometry in
@@ -1394,7 +1394,7 @@ struct PhoneCardPane: View {
             PhoneThreadScroller(messages: messages, working: working, bounce: bounce,
                                 onHeight: { threadHeight = $0 }, onPhase: scrolled,
                                 onNote: card.isPast ? nil : { note in await revealNote(note) },
-                                position: $backPosition) { offset, travel, at in
+                                position: $backPosition, hold: backHold) { offset, travel, at in
                 // The back's thread feeds the same rule. Its foot is its reply field and stays, so it has no end zone;
                 // a thread resting at its foot is at its end, where the chrome shows.
                 backScroll = at

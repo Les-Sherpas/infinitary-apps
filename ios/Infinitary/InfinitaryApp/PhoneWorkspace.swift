@@ -191,8 +191,6 @@ extension EnvironmentValues {
     @ObservationIgnored private var lastReading: (offset: Double, at: CFTimeInterval)?
     /// The shown card's scroller is under the reader's finger or coasting from it, as its scroll phase says.
     @ObservationIgnored var readerScrolls = false
-    /// The reader's finger is on the shown card's scroller.
-    @ObservationIgnored var readerTouches = false
 
     /// The card's own scrolls by the room the top bar leaves or takes back that are still under way. They run over the
     /// chrome's animation, one reading a frame, so the rule reads none of them: counted, the 54 or so points of a hide's
@@ -229,8 +227,10 @@ extension EnvironmentValues {
     /// under Reduce Motion.
     func chromeAnimation(hiding: Bool) -> Animation {
         let glide = PhoneTheme.glide
-        return .timingCurve(glide.0, glide.1, glide.2, glide.3,
-                            duration: reduceMotion ? PhoneTheme.fadeSeconds : hiding ? PhoneTheme.surfaceSeconds : PhoneTheme.quickSeconds)
+        return .timingCurve(glide.0, glide.1, glide.2, glide.3, duration: chromeSeconds(hiding: hiding))
+    }
+    func chromeSeconds(hiding: Bool) -> Double {
+        reduceMotion ? PhoneTheme.fadeSeconds : hiding ? PhoneTheme.surfaceSeconds : PhoneTheme.quickSeconds
     }
 
     /// A change to the chrome's rule, drawn as the rule's outputs change: stepping aside over `--dur-med`, coming back

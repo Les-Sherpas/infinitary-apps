@@ -109,6 +109,38 @@ extension PhoneJourney {
     /// shows the count in the card's head, a tap just under the card's edge presses nothing of the foot standing there,
     /// and a short swipe back brings them in. A tap on the head brings them back with a line of the words where it stood,
     /// the end of the words brings everything back, and on its side the phone keeps the row. The card is left at its top.
+    /// Drags the card's words up a third of the scroller, which steps the top bar aside, or down a sixth, which brings it
+    /// back, and says whether a line in view moved by the finger's travel alone.
+    private func fingerHoldsTheLine(scroll: XCUIElement, body: XCUIElement, tabs: XCUIElement, up: Bool) -> [String] {
+        let step = up ? "the drag that stepped the top bar aside" : "the drag back that brought the top bar again"
+        if up ? !tabs.waitForPresence(timeout: 5) : !tabs.waitForAbsence(timeout: 5) {
+            return ["full screen: the top bar was \(up ? "away" : "there") before \(step)"]
+        }
+        let travel = (scroll.frame.height * (up ? 1.0 / 3 : 1.0 / 6)).rounded()
+        let from: CGFloat = up ? 0.75 : 0.35
+        let line = body.staticTexts.allElementsBoundByIndex.first { element in
+            let frame = element.frame
+            return frame.height > 0 && (up ? frame.minY > scroll.frame.midY : frame.minY > scroll.frame.minY + 100)
+                && frame.maxY < scroll.frame.maxY - travel - 20
+        }
+        guard let line else { return ["full screen: no line of the words stood in view before \(step)"] }
+        let before = line.frame.minY
+        let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: up ? -travel : travel)),
+                    withVelocity: XCUIGestureVelocity(rawValue: 300), thenHoldForDuration: 0.6)
+        waitForSteadyTarget(scroll)
+        var problems: [String] = []
+        if up ? !tabs.waitForAbsence(timeout: 5) : !tabs.waitForPresence(timeout: 5) {
+            problems.append("full screen: \(step) left the top bar as it was")
+        }
+        // UIKit's pan takes up to its few points of slop from the travel; the bar's height is ten times that.
+        let moved = line.frame.minY - before
+        if abs(abs(moved) - travel) > 16 || (moved < 0) != up {
+            problems.append("full screen: under \(step) a line moved \(moved) points for the finger's \(up ? -travel : travel)")
+        }
+        return problems
+    }
+
     private func readingFullScreenProblems() -> [String] {
         let tabs = app.descendants(matching: .any).matching(identifier: "phone-tabs").firstMatch
         let pager = app.buttons["card-pager"]
@@ -164,6 +196,11 @@ extension PhoneJourney {
         } else {
             say("a second read did not step the top bar aside")
         }
+        // The plan's "the words do not move on screen while the edges move": a line under the finger travels as far as
+        // the finger, as the drag steps the top bar aside and as a drag back brings it again, rather than the bar's
+        // height further. Each drag holds before it lifts, so no coast moves the words after it.
+        problems += fingerHoldsTheLine(scroll: scroll, body: body, tabs: tabs, up: true)
+        problems += fingerHoldsTheLine(scroll: scroll, body: body, tabs: tabs, up: false)
         // At the end of the words everything is back: the top bar, the row and the foot.
         for _ in 0..<12 where !(tabs.exists && box.isHittable) { scroll.swipeUp(velocity: .fast); waitForSteadyTarget(scroll) }
         if !tabs.exists || !box.isHittable { say("the end of the words did not bring the top bar and the row back") }

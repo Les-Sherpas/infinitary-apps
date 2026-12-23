@@ -1,5 +1,7 @@
 import InfinitaryKit
+import QuartzCore
 import SwiftUI
+import UIKit
 
 /// The card's rounded frame, its bottom edge `bottomInset` above its view's: the captain's full-screen cards raise the
 /// edge as the bottom row rides back in at the end of the words, while the scroller under it keeps its frame.
@@ -339,6 +341,8 @@ struct PhoneThreadScroller: View {
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
     /// Where the thread stands, which the card scrolls as the top bar leaves and returns (`PhoneTopShift`).
     var position: Binding<ScrollPosition> = .constant(ScrollPosition())
+    /// Keeps the thread's lines still while the top bar's leaving or return moves the card's top.
+    var hold: PhoneWordsHold? = nil
     /// Each reading: the offset from the top and the travel, in points, for the full-screen chrome's rule, and the
     /// scroller's raw offsets for `position`.
     var onReading: ((Double, Double, PhoneVoiceScroll) -> Void)? = nil
@@ -368,6 +372,7 @@ struct PhoneThreadScroller: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { onHeight($0) }
+                    .background { if let hold { PhoneWordsHoldFinder(hold: hold).accessibilityHidden(true) } }
             }
             .defaultScrollAnchor(.bottom, for: .initialOffset)
             // A following thread holds its foot through every change of size, its content's or its room's: the keyboard,
@@ -716,5 +721,101 @@ struct PhonePaneClip: Shape {
 
     func path(in rect: CGRect) -> Path {
         Path(clips ? rect.insetBy(dx: -rect.width, dy: 0) : rect.insetBy(dx: -rect.width, dy: -max(rect.width, rect.height)))
+    }
+}
+
+/// Keeps a card's words still on screen while its scroller's top moves, as the top bar's leaving or return moves the
+/// stage's top (`PhoneTopShift`): each frame it scrolls by as far as the scroller's top moved on screen, read from the
+/// presentation layers, so it follows whatever curve moves the edge, under a finger, in a coast or at rest. UIKit's
+/// pan adds the finger's travel to the offset it finds each frame, so the finger keeps the line it touched; SwiftUI's
+/// animated `scrollTo` set the offset from its own start each frame instead, which fought the pan and flickered.
+@MainActor final class PhoneWordsHold {
+    fileprivate weak var scroller: UIScrollView?
+    private var link: CADisplayLink?
+    private var lastTop: CGFloat?
+    private var until: CFTimeInterval = 0
+    /// The whole move and what is still owed of it, so a frame the edge moved before the hold began is made up at its
+    /// end once the edge was seen moving; an edge that never moved owes nothing.
+    private var move: CGFloat = 0
+    private var owed: CGFloat = 0
+    private var done: (() -> Void)?
+
+    /// Holds the words for `seconds` while the edge moves `by` points down the screen (up when negative); `done` runs once
+    /// the hold ends, or is replaced by a later move.
+    func hold(by: CGFloat, for seconds: Double, done: @escaping () -> Void) {
+        finish()
+        guard let scroller, let top = top(of: scroller) else { done(); return }
+        self.done = done
+        move = by; owed = by; lastTop = top
+        until = CACurrentMediaTime() + seconds
+        let link = CADisplayLink(target: Tick(self), selector: #selector(Tick.tick(_:)))
+        // Every frame the display draws, so the words keep step with an edge moving at 120 a second.
+        let most = Float(scroller.window?.windowScene?.screen.maximumFramesPerSecond ?? 120)
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 1, maximum: most, preferred: most)
+        link.add(to: .main, forMode: .common)
+        self.link = link
+    }
+
+    private func top(of scroller: UIScrollView) -> CGFloat? {
+        guard let window = scroller.window else { return nil }
+        let layer = scroller.layer.presentation() ?? scroller.layer
+        return layer.convert(layer.bounds.origin, to: window.layer.presentation() ?? window.layer).y
+    }
+
+    /// Scrolls by `moved` points, never past the words' top or end.
+    private func scroll(_ scroller: UIScrollView, by moved: CGFloat) {
+        guard moved != 0 else { return }
+        let lowest = -scroller.adjustedContentInset.top
+        let highest = max(lowest, scroller.contentSize.height + scroller.adjustedContentInset.bottom - scroller.bounds.height)
+        scroller.contentOffset.y = min(max(scroller.contentOffset.y + moved, lowest), highest)
+    }
+
+    fileprivate func advance(at time: CFTimeInterval) {
+        guard let scroller, let now = top(of: scroller), let last = lastTop else { return finish() }
+        let moved = now - last
+        scroll(scroller, by: moved)
+        owed -= moved; lastTop = now
+        if time >= until {
+            if abs(owed) >= 0.5 && abs(move - owed) >= 0.5 { scroll(scroller, by: owed) }
+            finish()
+        }
+    }
+
+    private func finish() {
+        link?.invalidate(); link = nil
+        lastTop = nil; move = 0; owed = 0
+        let done = self.done
+        self.done = nil
+        done?()
+    }
+
+    /// The display link holds its target strongly, so it holds this instead.
+    @MainActor private final class Tick: NSObject {
+        weak var owner: PhoneWordsHold?
+        init(_ owner: PhoneWordsHold) { self.owner = owner }
+        @objc func tick(_ link: CADisplayLink) { owner?.advance(at: link.timestamp) }
+    }
+}
+
+/// Finds the scroller its content stands in for a `PhoneWordsHold`.
+struct PhoneWordsHoldFinder: UIViewRepresentable {
+    let hold: PhoneWordsHold
+    func makeUIView(context: Context) -> Finder { Finder(hold) }
+    func updateUIView(_ view: Finder, context: Context) {}
+
+    final class Finder: UIView {
+        private let hold: PhoneWordsHold
+        init(_ hold: PhoneWordsHold) {
+            self.hold = hold
+            super.init(frame: .zero)
+            isUserInteractionEnabled = false
+        }
+        required init?(coder: NSCoder) { nil }
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            var parent = superview
+            while let view = parent, !(view is UIScrollView) { parent = view.superview }
+            hold.scroller = parent as? UIScrollView
+        }
     }
 }
