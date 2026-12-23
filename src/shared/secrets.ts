@@ -275,6 +275,14 @@ export type SecretsInstall = (typeof SECRETS_INSTALLS)[number];
  */
 export const SECRETS_DESKTOPS = ["none", "remote"] as const;
 export type SecretsDesktop = (typeof SECRETS_DESKTOPS)[number];
+/** A Linux start that found the store locked. The id lasts for that start, not for each read. */
+export const restartLockSchema = z.object({
+  id: z.string(),
+  computer: z.string(),
+  takesPassword: z.boolean(),
+});
+export type RestartLock = z.infer<typeof restartLockSchema>;
+
 export const secretsViewSchema = z.strictObject({
   availability: z.enum([
     "not-enabled",

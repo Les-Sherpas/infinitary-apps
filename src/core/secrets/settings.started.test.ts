@@ -236,7 +236,7 @@ describe("a waiting crewmate hears its secret run start", () => {
 
     f.custody.state = "locked";
     const later = f.make(crashed);
-    expect(await later.crewOff()).toBe(false);
+    expect((await later.windowStatus()).crewOff).toBe(false);
     expect(f.told).toEqual([]);
 
     f.custody.state = "open";

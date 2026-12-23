@@ -3,6 +3,7 @@ import { secretBringInputSchema, secretBringSchema } from "../secretBring";
 import {
   pairedCopyAnswerSchema,
   pairedCopyInputSchema,
+  restartLockSchema,
   secretActionSchema,
   secretApprovalsInputSchema,
   secretApprovalsSchema,
@@ -94,7 +95,11 @@ export const secretsChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: z.object({ shown: z.boolean(), crewOff: z.boolean().optional() }),
+    response: z.object({
+      shown: z.boolean(),
+      crewOff: z.boolean().optional(),
+      restartLock: restartLockSchema.optional(),
+    }),
   },
   "inf:secrets:view": {
     effect: "read",

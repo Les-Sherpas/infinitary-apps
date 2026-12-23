@@ -136017,6 +136017,25 @@
           },
           "crewOff": {
             "type": "boolean"
+          },
+          "restartLock": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "computer": {
+                "type": "string"
+              },
+              "takesPassword": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "computer",
+              "takesPassword"
+            ]
           }
         },
         "required": [

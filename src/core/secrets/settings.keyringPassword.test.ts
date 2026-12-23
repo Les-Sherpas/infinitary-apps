@@ -32,24 +32,25 @@ function fixture(options: { screen?: boolean } = {}) {
     custody.state = "open";
     return true;
   });
-  const settings = new SecretsSettings({
-    open: (initialize) =>
-      ProtectedSecrets.open({
-        dir,
-        custody,
-        initialize,
-        environment: () => ({}),
-        authentication: { available: async () => true, confirm: async () => true },
-      }),
-    unlock: prompt,
-    keyringPassword: keyring,
-    ...(options.screen === undefined ? {} : { screen: async () => options.screen === true }),
-    raise: () => {},
-    withdraw: () => {},
-    changed: () => {},
-    homeName: () => HOME_NAME,
-  });
-  return { custody, keyring, prompt, settings };
+  const start = (linux = true) =>
+    new SecretsSettings({
+      open: (initialize) =>
+        ProtectedSecrets.open({
+          dir,
+          custody,
+          initialize,
+          environment: () => ({}),
+          authentication: { available: async () => true, confirm: async () => true },
+        }),
+      unlock: prompt,
+      ...(linux ? { keyringPassword: keyring } : {}),
+      ...(options.screen === undefined ? {} : { screen: async () => options.screen === true }),
+      raise: () => {},
+      withdraw: () => {},
+      changed: () => {},
+      homeName: () => HOME_NAME,
+    });
+  return { custody, keyring, prompt, settings: start(), start };
 }
 
 const unlockWith = (value: string, create = false) =>
@@ -157,4 +158,39 @@ describe("Unlock with the keyring password from a window on another computer", (
     expect(own.message).toBeNull();
     expect(own.availability).toBe("available");
   });
+});
+
+// Approved Linux restart card: only a still-locked Linux start offers a card,
+// and only GNOME Keyring can take its password. Exercise every pair of the
+// disposable store's states over an existing secret, for each host capability.
+it("offers the same restart step to each window only while the startup lock lasts", async () => {
+  const states = ["open", "locked", "unavailable"] as const;
+  for (const store of ["gnome", "other-linux", "no-linux-probe"]) {
+    const f = fixture({ screen: false });
+    await f.settings.put(INPUT);
+    f.keyring.gnome = store === "gnome";
+    for (const first of states) {
+      for (const next of states) {
+        f.custody.state = first;
+        const home = f.start(store !== "no-linux-probe");
+        await home.resumeUses();
+        f.custody.state = next;
+        const own = await home.windowStatus();
+        const paired = await fromAir(() => home.windowStatus());
+        const reading = `${store}: ${first} then ${next}`;
+        if (first === "locked" && next === "locked" && store !== "no-linux-probe") {
+          expect(own.restartLock, reading).toEqual({
+            id: expect.any(String),
+            computer: HOME_NAME,
+            takesPassword: store === "gnome",
+          });
+        } else {
+          expect(own.restartLock, reading).toBeUndefined();
+        }
+        expect(paired.restartLock, reading).toEqual(own.restartLock);
+        expect(home.firstMateAsks().restartLocked(), reading).toBe(!!own.restartLock);
+      }
+    }
+    expect(f.prompt).not.toHaveBeenCalled();
+  }
 });

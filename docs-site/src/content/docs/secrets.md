@@ -239,6 +239,12 @@ To set up an approving device, use a Mac, Windows PC or Linux computer that cont
 
 ## When Secrets cannot open
 
+If Secrets is still locked when your first mate starts on Linux, a card appears in every window.
+Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.
+With GNOME Keyring, enter the keyring password on the card, even from another computer.
+With KWallet or KeePassXC, unlock the store on the Linux computer itself.
+The card disappears from every window as soon as Secrets opens.
+
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.
 

@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: 화면이 없는 컴퓨터
 description: Linux 서버나 아무도 앞에 앉지 않는 다른 컴퓨터에서 명령으로 Infinitary를 시작해 일등항해사가 그곳에 있게 하고, Mac, Linux 컴퓨터, Windows PC에서 제어하세요.
 ---
@@ -179,6 +179,12 @@ infinitary start-at-boot --off
 일등항해사가 저장한 일은 그 컴퓨터에 남아요.
 
 ## 문제가 생기면 {#when-something-goes-wrong}
+
+Linux에서 일등항해사가 시작할 때 비밀 정보가 여전히 잠겨 있으면 모든 창에 카드가 나타나요.
+잠금을 해제할 때까지 선원들은 저장한 비밀 정보, 연동에서 로그인한 계정, Google 및 MCP 키를 사용할 수 없어요.
+GNOME Keyring을 사용한다면 다른 컴퓨터에서도 카드에 키링 비밀번호를 입력할 수 있어요.
+KWallet이나 KeePassXC를 사용한다면 Linux 컴퓨터에서 직접 저장소의 잠금을 해제하세요.
+비밀 정보가 열리면 모든 창에서 카드가 사라져요.
 
 - **`infinitary link`가 "Infinitary is not running here, as this user."라고 해요.**
   같은 계정으로 2단계처럼 시작한 다음, 링크를 다시 만드세요.

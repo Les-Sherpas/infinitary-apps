@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Infinitary 使用它們時不會問你，因為登入或加入帶有金鑰的伺
 之後，**動態** 會寫明確認的電腦。
 
 ## 機密無法開啟時 {#when-secrets-cannot-open}
+
+如果大副在 Linux 上啟動後機密仍然鎖著，每個視窗都會顯示一張卡片。
+解鎖前，船員無法使用已儲存的機密、在「整合」中登入的帳號，以及 Google 和 MCP 金鑰。
+如果使用 GNOME Keyring，你可以在卡片上輸入金鑰圈密碼，即使在另一台電腦上也可以。
+如果使用 KWallet 或 KeePassXC，請在那台 Linux 電腦上解鎖儲存區。
+機密一開啟，所有視窗中的卡片就會消失。
 
 如果電腦的機密儲存區被鎖定，「機密」會顯示 **儲存空間已鎖定**，並附上 **解鎖或再檢查一次**。
 請求會一直等到它開啟為止。

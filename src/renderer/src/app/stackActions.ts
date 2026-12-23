@@ -6,6 +6,7 @@ import {
   DEFAULT_PANEL_CARD_WIDTH,
   PANEL_OPEN_CARDS_MAX,
 } from "@shared/plugins/panelCards";
+import type { RestartLock } from "@shared/secrets";
 import { dockedCardOf } from "../cards/browserRequest";
 import {
   forgetReadingPlace,
@@ -83,6 +84,9 @@ export type StackSlice = {
   cards: Card[];
   /** Open shell-held records, newest opened first (one per task). */
   records: OpenRecord[];
+  /** Hide applies to this window and this start, not to other windows or later restarts. */
+  restartLockId: string | null;
+  showRestartLock: (lock: RestartLock | undefined) => void;
   cardIndex: number;
   /** A task or record pointed at a card: focus the new visit once its body is ready. */
   cardFocusRequest: number;
@@ -524,6 +528,32 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
   return {
     cards: [],
     records: [],
+    restartLockId: null,
+    showRestartLock: (lock) =>
+      set((s) => {
+        if (!lock)
+          return s.restartLockId === null
+            ? s
+            : {
+                ...closeHeld(s, (held) => "restartLock" in held),
+                restartLockId: null,
+              };
+        if (s.restartLockId !== lock.id)
+          return {
+            ...toFront(s, { restartLock: lock }, (held) => "restartLock" in held),
+            restartLockId: lock.id,
+          };
+        // A status refresh neither brings a hidden card back nor takes the reader's place.
+        const current = s.records.find((held) => "restartLock" in held)?.restartLock;
+        if (
+          !current ||
+          (current.computer === lock.computer && current.takesPassword === lock.takesPassword)
+        )
+          return s;
+        return {
+          records: s.records.map((held) => ("restartLock" in held ? { restartLock: lock } : held)),
+        };
+      }),
     cardIndex: 0,
     cardFocusRequest: 0,
     cardFocusTarget: null,
