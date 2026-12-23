@@ -2,8 +2,10 @@
 import type { Migration } from "./migration";
 import { migration as cardRowEndingsStep } from "./migration-steps/card-row-endings";
 import { migration as cardLinkUnlimitedStep } from "./migration-steps/card-link-unlimited";
+import { migration as taskMarkersStep } from "./migration-steps/task-markers";
 
 export const MIGRATION_STEPS: readonly Migration[] = [
   cardRowEndingsStep,
   cardLinkUnlimitedStep,
+  taskMarkersStep,
 ];

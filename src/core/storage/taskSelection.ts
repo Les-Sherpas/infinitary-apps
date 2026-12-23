@@ -3,12 +3,13 @@ import { taskStatusSchema } from "@shared/tasks";
 import type { TaskQueryInput } from "../tasks/taskQuery";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { markerSelectionClause } from "./taskMarkerStore";
 
 /** The compact selection for `tasks`; bodies are loaded only for its page. */
 export type TaskSelection = { ids: string[]; total: number; order?: string[] };
 export type TaskSelectionInput = Pick<
   TaskQueryInput,
-  "status" | "text" | "side_effect" | "snapshot" | "since" | "until"
+  "status" | "text" | "side_effect" | "snapshot" | "since" | "until" | "marker" | "marker_prefix"
 > & {
   projectId?: string;
   parentId?: string;
@@ -76,6 +77,13 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
   if (input.until !== undefined) {
     where.push("updated_at <= ?");
     params.push(input.until);
+  }
+  if (input.marker !== undefined || input.marker_prefix !== undefined) {
+    const clause = markerSelectionClause(
+      input.marker !== undefined ? { marker: input.marker } : { prefix: input.marker_prefix ?? "" },
+    );
+    where.push(clause.sql);
+    params.push(...clause.params);
   }
   const needle = input.text?.trim();
   if (needle) {

@@ -1,5 +1,11 @@
 /** Each limit that rests on a number the app made up, by file, with its way out ("none yet" when it has none). */
 export const BASELINE: Record<string, Record<string, string>> = {
+  // 64 characters holds a short name with its number, such as item:2065, and 20 keeps a task's
+  // markers a short list.
+  "src/core/tasks/taskMarkers.ts": {
+    MARKER_MAX_CHARS: "the filer is refused naming what passes and files a shorter marker",
+    MARKERS_MAX: "the filer is refused naming the count and files fewer markers",
+  },
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
   },
