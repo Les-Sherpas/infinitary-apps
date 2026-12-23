@@ -313,6 +313,12 @@ jobs:
       - uses: ./Application Support/firstmate/.github/actions/linux-desktop
         with:
           working-directory: Application Support/firstmate
+      # The browser door's journey opens the app in a plain headless Chromium
+      # beside the Electron window (docs/browser-door.md); Electron's own
+      # Chromium cannot stand in, since Playwright launches only its own build.
+      - uses: ./Application Support/firstmate/.github/actions/browser-chromium
+        with:
+          working-directory: Application Support/firstmate
       # The pinned encoder a demo journey records with, from the Actions cache.
       - uses: ./Application Support/firstmate/.github/actions/demo-encoder
         with:
