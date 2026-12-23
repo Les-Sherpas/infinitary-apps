@@ -11,7 +11,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices } from "./deviceFixtures";
-import { dictationCap, voiceSettled } from "./dictation";
+import { dictationCap } from "./dictation";
 import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { encodePng } from "./pictureFixtures";
@@ -167,8 +167,13 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
       .toBe(48);
 
     // The main window offers no dictation in a browser: the page says no recognizer runs here, so
-    // the message box's hint never names the dictation key.
-    await voiceSettled(tab);
+    // the message box's hint never names the dictation key. The window decides from that one read,
+    // as it opens; the dictation choice `voiceSettled` also reads is the desktop program's alone,
+    // and the page refuses it. One read after the window's own comes back once the window took its.
+    await tab.evaluate(async () => {
+      await window.infinitary.voice.recognizer();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     await expect(promptInput(tab)).toHaveAttribute("placeholder", /.+/);
     expect(await promptInput(tab).getAttribute("placeholder")).not.toContain(dictationCap());
 
