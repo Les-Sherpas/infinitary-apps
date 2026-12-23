@@ -59,6 +59,8 @@
   "settingsAppearanceCardSizeDescription": "選擇卡片開啟時的大小。你仍然可以調整每張卡片的大小。",
   "settingsAppearanceCardUsual": "一般",
   "settingsAppearanceCardWide": "寬",
+  "settingsAppearanceCardsList": "卡片以清單顯示",
+  "settingsAppearanceCardsStack": "卡片以卡片堆顯示",
   "settingsAppearanceCrewGroupedByComputer": "船員動畫已按電腦分組",
   "settingsAppearanceCrewGroupedByProject": "船員動畫已按專案分組",
   "settingsAppearanceCrewGrouping": "分組船員動畫",

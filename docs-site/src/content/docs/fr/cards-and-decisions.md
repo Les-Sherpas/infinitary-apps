@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "6996f6c16f6be832"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -82,6 +82,7 @@ Pointez un projet, ou rejoignez-le avec Tab, pour voir son résumé ; un clic de
 ## La liste {#the-list}
 
 Pour voir toutes les cartes en attente d’un coup, appuie sur **Liste** dans le sélecteur de vues à gauche des numéros de carte, ou sur ⇧⌘U (Ctrl+Shift+U sous Linux et Windows).
+Tu peux aussi demander à ton second de passer de la liste à la pile ou inversement.
 Le sélecteur a trois parties, **Liste**, **Pile** et **Conversation**, et éclaire la vue affichée ; ⌥⌘← et ⌥⌘→ montrent la vue à sa gauche ou à sa droite.
 Au repos, il ne montre que la vue où tu es ; les deux autres apparaissent quand le pointeur ou le clavier l’atteint.
 Chaque carte devient une ligne, dans le même ordre que la pile, avec son type, la clé de sa tâche, son titre et son heure d’arrivée ; un point bleu signale une carte que tu n’as pas lue, et un point orange signale une carte dont l’équipier travaille en ce moment (il remplace le point bleu tandis que le titre reste vif et en gras).

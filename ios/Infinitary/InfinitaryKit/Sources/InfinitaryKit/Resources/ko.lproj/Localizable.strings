@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "선장: %1$@";
 "feedCaptainSet" = "선장 · %1$@";
 "feedCaptainSetInPanel" = "선장, %1$@ 패널에서 · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "빠르게";
 "feedCareReviewed" = "신중하게";
 "feedCareStandard" = "기본";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "모든 자동화 일시 중지";
 "panelChangeAutomationState" = "자동화 일시 중지 또는 재개";
 "panelChangeCardSize" = "카드 크기";
+"panelChangeCardView" = "대기 중인 카드를 스택이나 목록으로 표시";
 "panelChangeCopyStop" = "다른 컴퓨터의 사본 보관 중지";
 "panelChangeCostLimit" = "작업이 더 쓰기 전에 묻는 시점";
 "panelChangeCrewGrouping" = "선원 애니메이션이 선원을 묶는 방식";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "카드가 열릴 때의 크기를 골라요. 카드마다 크기를 따로 바꿀 수도 있어요.";
 "settingsAppearanceCardUsual" = "보통";
 "settingsAppearanceCardWide" = "넓게";
+"settingsAppearanceCardsList" = "카드를 목록으로 표시";
+"settingsAppearanceCardsStack" = "카드를 스택으로 표시";
 "settingsAppearanceCrewGroupedByComputer" = "선원 애니메이션을 컴퓨터별로 묶었어요";
 "settingsAppearanceCrewGroupedByProject" = "선원 애니메이션을 프로젝트별로 묶었어요";
 "settingsAppearanceCrewGrouping" = "선원 애니메이션 묶기";

@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "船長：%1$@";
 "feedCaptainSet" = "船長 · %1$@";
 "feedCaptainSetInPanel" = "船長（%1$@ パネル）· %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "クイック";
 "feedCareReviewed" = "慎重";
 "feedCareStandard" = "標準";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
 "panelChangeCardSize" = "カードのサイズ";
+"panelChangeCardView" = "待っているカードをスタックまたはリストで表示";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
 "panelChangeCostLimit" = "タスクが追加の支出前に確認するタイミング";
 "panelChangeCrewGrouping" = "乗組員のアニメーションのまとめ方";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。";
 "settingsAppearanceCardUsual" = "通常";
 "settingsAppearanceCardWide" = "ワイド";
+"settingsAppearanceCardsList" = "カードをリストで表示";
+"settingsAppearanceCardsStack" = "カードをスタックで表示";
 "settingsAppearanceCrewGroupedByComputer" = "乗組員のアニメーションをコンピューターごとにまとめました";
 "settingsAppearanceCrewGroupedByProject" = "乗組員のアニメーションをプロジェクトごとにまとめました";
 "settingsAppearanceCrewGrouping" = "乗組員のアニメーションのまとめ方";

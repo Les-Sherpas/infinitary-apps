@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Thuyền trưởng: %1$@";
 "feedCaptainSet" = "Thuyền trưởng · %1$@";
 "feedCaptainSetInPanel" = "Thuyền trưởng, trong bảng %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Nhanh";
 "feedCareReviewed" = "Cẩn thận";
 "feedCareStandard" = "Mặc định";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeCardSize" = "Kích thước thẻ";
+"panelChangeCardView" = "Hiển thị các thẻ đang chờ dạng xếp chồng hoặc danh sách";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
 "panelChangeCostLimit" = "Khi nào tác vụ hỏi trước khi chi thêm";
 "panelChangeCrewGrouping" = "Cách hình động nhóm thủy thủ đoàn";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.";
 "settingsAppearanceCardUsual" = "Thường";
 "settingsAppearanceCardWide" = "Rộng";
+"settingsAppearanceCardsList" = "Hiển thị thẻ dưới dạng danh sách";
+"settingsAppearanceCardsStack" = "Hiển thị thẻ dạng xếp chồng";
 "settingsAppearanceCrewGroupedByComputer" = "Hình động thủy thủ đoàn nhóm theo máy tính";
 "settingsAppearanceCrewGroupedByProject" = "Hình động thủy thủ đoàn nhóm theo dự án";
 "settingsAppearanceCrewGrouping" = "Nhóm hình động thủy thủ đoàn";

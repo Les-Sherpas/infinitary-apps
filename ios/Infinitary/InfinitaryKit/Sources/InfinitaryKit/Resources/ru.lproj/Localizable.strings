@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Капитан: %1$@";
 "feedCaptainSet" = "Капитан · %1$@";
 "feedCaptainSetInPanel" = "Капитан, в панели %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Быстро";
 "feedCareReviewed" = "Тщательно";
 "feedCareStandard" = "Стандартно";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
 "panelChangeCardSize" = "Размер карточек";
+"panelChangeCardView" = "Показывать ждущие карточки стопкой или списком";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
 "panelChangeCostLimit" = "Когда задача спрашивает, прежде чем потратить больше";
 "panelChangeCrewGrouping" = "Как анимация группирует экипаж";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.";
 "settingsAppearanceCardUsual" = "Обычный";
 "settingsAppearanceCardWide" = "Широкий";
+"settingsAppearanceCardsList" = "Карточки показаны списком";
+"settingsAppearanceCardsStack" = "Карточки показаны стопкой";
 "settingsAppearanceCrewGroupedByComputer" = "Анимация экипажа сгруппирована по компьютерам";
 "settingsAppearanceCrewGroupedByProject" = "Анимация экипажа сгруппирована по проектам";
 "settingsAppearanceCrewGrouping" = "Группировать анимацию экипажа";

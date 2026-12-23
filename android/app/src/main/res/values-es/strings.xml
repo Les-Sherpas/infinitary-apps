@@ -2525,6 +2525,7 @@
     <string name="feedCaptainSaid">Capitán: %1$s</string>
     <string name="feedCaptainSet">Capitán · %1$s</string>
     <string name="feedCaptainSetInPanel">Capitán, en el panel %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Rápido</string>
     <string name="feedCareReviewed">Cuidadoso</string>
     <string name="feedCareStandard">Predeterminado</string>
@@ -3765,6 +3766,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas las automatizaciones</string>
     <string name="panelChangeAutomationState">Pausar o reanudar una automatización</string>
     <string name="panelChangeCardSize">Tamaño de las tarjetas</string>
+    <string name="panelChangeCardView">Mostrar las tarjetas en espera en una pila o una lista</string>
     <string name="panelChangeCopyStop">Dejar de guardar una copia en otra computadora</string>
     <string name="panelChangeCostLimit">Cuándo una tarea pregunta antes de gastar más</string>
     <string name="panelChangeCrewGrouping">Cómo agrupa la animación a la tripulación</string>
@@ -5953,6 +5955,8 @@
     <string name="settingsAppearanceCardSizeDescription">Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.</string>
     <string name="settingsAppearanceCardUsual">Habitual</string>
     <string name="settingsAppearanceCardWide">Ancha</string>
+    <string name="settingsAppearanceCardsList">Tarjetas en lista</string>
+    <string name="settingsAppearanceCardsStack">Tarjetas en pila</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animación de la tripulación agrupada por computadora</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animación de la tripulación agrupada por proyecto</string>
     <string name="settingsAppearanceCrewGrouping">Agrupar la animación de la tripulación</string>

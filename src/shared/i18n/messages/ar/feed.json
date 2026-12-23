@@ -67,6 +67,7 @@
   "feedCaptainSaid": "القبطان: {preview}",
   "feedCaptainSet": "القبطان · {text}",
   "feedCaptainSetInPanel": "القبطان، في لوحة {panel} · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "سريع",
   "feedCareReviewed": "متأنٍّ",
   "feedCareStandard": "افتراضي",

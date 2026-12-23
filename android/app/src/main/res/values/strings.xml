@@ -2436,6 +2436,7 @@
     <string name="feedCaptainSaid">Captain: %1$s</string>
     <string name="feedCaptainSet">Captain · %1$s</string>
     <string name="feedCaptainSetInPanel">Captain, in the %1$s panel · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Quick</string>
     <string name="feedCareReviewed">Careful</string>
     <string name="feedCareStandard">Default</string>
@@ -3637,6 +3638,7 @@
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
     <string name="panelChangeCardSize">Card size</string>
+    <string name="panelChangeCardView">Show waiting cards as a stack or a list</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
     <string name="panelChangeCostLimit">When a task asks before it spends more</string>
     <string name="panelChangeCrewGrouping">How the crew animation groups the crew</string>
@@ -5743,6 +5745,8 @@
     <string name="settingsAppearanceCardSizeDescription">Choose how cards open. You can still resize each card.</string>
     <string name="settingsAppearanceCardUsual">Usual</string>
     <string name="settingsAppearanceCardWide">Wide</string>
+    <string name="settingsAppearanceCardsList">Cards shown as a list</string>
+    <string name="settingsAppearanceCardsStack">Cards shown as a stack</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew animation grouped by computer</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew animation grouped by project</string>
     <string name="settingsAppearanceCrewGrouping">Group crew animation</string>
