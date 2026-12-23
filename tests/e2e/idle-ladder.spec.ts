@@ -359,10 +359,19 @@ test("a standing task's card comes only after the first mate let two wakes go, a
   const db = openDatabase(userDataDir);
   const parkedAt = Date.now() - 100 * 60_000;
   const tasks = new TaskService({ db, now: () => parkedAt });
+  // Each has its working copy: started work with neither a working copy nor
+  // a conversation is a start that never began, which the launch returns to
+  // its line and starts afresh.
+  const workingCopy = (id: string) => {
+    const dir = join(userDataDir, "worktrees", id);
+    mkdirSync(dir, { recursive: true });
+    return dir;
+  };
   const silent = seedTask(tasks, {
     id: "silent-task",
     title: "Tidy the export",
     status: "idle",
+    worktreeDir: workingCopy("silent-task"),
     createdAt: parkedAt,
   });
   tasks.starts.setQueued("silent-task", "unqueue-task", {
@@ -373,6 +382,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     id: "owned-task",
     title: "Review outside pull request #519",
     status: "idle",
+    worktreeDir: workingCopy("owned-task"),
     createdAt: parkedAt,
   });
   tasks.starts.setQueued("owned-task", "unqueue-task", {
