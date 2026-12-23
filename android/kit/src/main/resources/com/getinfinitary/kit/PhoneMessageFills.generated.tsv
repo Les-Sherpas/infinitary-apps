@@ -3417,6 +3417,10 @@ panelTitleBatches
 panelTitleKnowledge		
 panelTitleTasks		
 panelUnresponsiveLine		
+panelViewCaptainMessages		
+panelViewCardAnswers		
+panelViewCardThreads		
+panelViewCards		
 pastEndingAnOption		
 pastEndingAuthorWithdrawal		
 pastEndingChosenAutomatically	label	

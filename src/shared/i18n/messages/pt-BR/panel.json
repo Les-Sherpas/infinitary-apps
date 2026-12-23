@@ -168,5 +168,9 @@
   "panelTitleBatches": "Lotes",
   "panelTitleKnowledge": "Conhecimento",
   "panelTitleTasks": "Tarefas",
-  "panelUnresponsiveLine": "Este painel parou de responder."
+  "panelUnresponsiveLine": "Este painel parou de responder.",
+  "panelViewCaptainMessages": "suas mensagens ao seu imediato",
+  "panelViewCardAnswers": "suas respostas nos cartões",
+  "panelViewCardThreads": "as conversas dos seus cartões",
+  "panelViewCards": "seus cartões e o que você escolheu neles"
 }
