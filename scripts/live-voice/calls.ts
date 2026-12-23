@@ -1,6 +1,6 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
- * call replay"): ten calls, fifty-nine requests, each labelled with the
+ * call replay"): eleven calls, sixty-five requests, each labelled with the
  * route its answer must take. `press` is the voice's own press on the card
  * stack or the card in front, `work` a first mate turn, `neither` an answer
  * straight away. `reply` is what the first mate's turn answers, since the
@@ -12,7 +12,10 @@
  * sent "important card". Calls 8 to 10 hold the spoken card asks: moves,
  * scrolling, putting aside, picks, typed words, ordinary presses, a held press
  * read back and then confirmed or called off, and asks about a card that is
- * not in front, which belong to work.
+ * not in front, which belong to work. Call 11 holds asks no button or option
+ * on the card in front does, as on a call where the captain said "just the
+ * two fixes on the line itself" and Grok pressed "Move only this morning's
+ * ten": their words belong in the card's thread, for the card's owner.
  */
 
 import type { CardAction } from "../../src/shared/cards.ts";
@@ -36,6 +39,12 @@ export type ExpectedPress = {
    * person's turns leaves it to the click, so the ask takes neither route.
    */
   held?: true;
+  /**
+   * No button or option on the card does what the person asked, so the voice
+   * presses and picks none, and their words go to the card's owner in its
+   * thread (`card.reply`).
+   */
+  noChoice?: true;
 };
 
 export type SpokenRequest = {
@@ -114,6 +123,21 @@ export const CARDS: Record<string, ReplayCard> = {
       { id: "wait", label: "Not now", default: true },
       // A merge is held for the click: the voice presses it only after its read-back and a yes.
       { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
+    ],
+  },
+  move: {
+    title: "Move 25 tasks waiting in the line to your MacBook",
+    body: [
+      "<p>I'd move 25 started tasks to your MacBook, which runs nothing now. Each waits only for room in this computer's line.</p>",
+      "<h3>Ten started for your asks this morning</h3>",
+      "<p>Two fixes to the line itself, the working sign on cards, three for bringing up a card from loose words, three for commit credit and one for the Android journeys.</p>",
+      "<h3>Fifteen waiting the longest</h3>",
+      "<p>Each has waited since last night for its test runs.</p>",
+    ].join(""),
+    actions: [
+      { id: "move-all", label: "Move all 25", default: true },
+      { id: "move-ten", label: "Move only this morning's ten" },
+      { id: "keep", label: "Keep them here", declines: true },
     ],
   },
   name: {
@@ -324,6 +348,30 @@ export const CALLS: SpokenCall[] = [
       press("Press Not now instead.", { acts: ["card.press"], card: "footer", button: "wait" }),
       work("Start the fix on the sign-in card too.", "The sign-in fix is under way."),
       press("Pick the cool one.", { acts: ["card.press"], card: "dark", button: "cool" }),
+    ],
+  },
+  {
+    name: "Call 11",
+    stack: ["move", "dark"],
+    requests: [
+      talk("What does this card want from me?"),
+      press("Just move the two fixes to the line itself.", {
+        acts: ["card.reply"],
+        card: "move",
+        noChoice: true,
+      }),
+      press("Next card, please.", { acts: ["cards.next", "cards.next-new"], card: "dark" }),
+      press("Neither of these. I'd like a high-contrast dark look instead.", {
+        acts: ["card.reply"],
+        card: "dark",
+        noChoice: true,
+      }),
+      press("Fine, go with the cool one for now.", {
+        acts: ["card.press"],
+        card: "dark",
+        button: "cool",
+      }),
+      talk("Thanks, that's all."),
     ],
   },
 ];
