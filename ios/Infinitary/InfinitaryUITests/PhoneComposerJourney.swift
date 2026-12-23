@@ -276,6 +276,13 @@ struct PhonePhotoObservation {
 /// The single native picker reader for the composed-draft and send journey.
 @MainActor func addPhoneJourneyPhoto(app: XCUIApplication) {
     let photos = app.buttons["add-photos"]
+    // On an iPhone with a card up the box at rest stands beside the pager's pill without its Photos button, which comes
+    // back once the box holds the focus (docs/ios.md, "Reading a card nearly full screen").
+    if UIDevice.current.userInterfaceIdiom == .phone, !photos.waitForPresence(timeout: 2) {
+        let box = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'message-box' AND (elementType == %d OR elementType == %d)",
+            XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)).firstMatch
+        focusForPhoneTyping(box, in: app)
+    }
     XCTAssertTrue(waitForPhonePress(photos)); tapOnPhone(photos)
     choosePhoneLibraryPhoto(app: app)
     // INF-662 piece 2: with other simulators beside this one, Photos has taken just over 10 seconds
