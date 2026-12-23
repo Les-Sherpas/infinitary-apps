@@ -814,14 +814,15 @@ const STORED: Held = {
  * over the column can recover any of it.
  */
 // i18n-exempt: served to agents in English, inside SQL
-function readerCardWords(id: string): string {
-  // i18n-exempt: served to agents in English, inside SQL
-  return `'(reader words: read card ' || ${id} || ' by id)'`;
-}
-
 function readerWords(key: string): string {
   // i18n-exempt: served to agents in English, inside SQL
   return `'(reader words: read ' || COALESCE(${key}, '?') || ' by key)'`;
+}
+
+/** The same for a card of no task, such as a run card: the card read by its id serves them marked. */
+function readerCardWords(id: string): string {
+  // i18n-exempt: served to agents in English, inside SQL
+  return `'(reader words: read card ' || ${id} || ' by id)'`;
 }
 
 const TITLE_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.title}) <> 0`;
