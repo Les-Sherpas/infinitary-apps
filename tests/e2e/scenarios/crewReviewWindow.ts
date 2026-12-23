@@ -6,7 +6,8 @@ import type { Scenario } from "../mockProvider";
  * the captain's conversation in one `bash` call, then reports once both answers come back.
  */
 export const REVIEW_WINDOW_MARKER = "through the review window reads";
-export const REVIEW_WINDOW_SUMMARY = "Read the last day's tasks and conversation.";
+// No apostrophe: the report command quotes it in single quotes for the shell.
+export const REVIEW_WINDOW_SUMMARY = "Read the tasks and conversation of the last day.";
 export const REVIEW_WINDOW_READS =
   "infinitary-task-axi tasks --since 1; infinitary-task-axi conversation --since 1";
 

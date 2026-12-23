@@ -86,6 +86,7 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
   expect(firstMateInput % MOCK_USAGE.prompt_tokens).toBe(0);
   expect(answer).toContain("by_model");
   // The conversation window: the captain's own typed message, never the first mate's reply.
-  expect(answer).toContain("kind: message");
-  expect(answer).toContain(TITLE);
+  // Its rounds print as a TOON table, one row of id, at, kind and words each.
+  expect(answer).toMatch(/rounds\[\d+\]\{id,at,kind,words\}:/);
+  expect(answer).toContain(`,message,"commission a crewmate: ${TITLE}"`);
 });
