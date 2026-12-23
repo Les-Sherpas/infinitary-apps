@@ -17,7 +17,7 @@ import { formatDurationShort } from "../../src/shared/quotaSignals";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { cardBody } from "./frames";
-import { launchApp } from "./launch";
+import { launchApp, SHORT_TICK } from "./launch";
 import { taskKey, taskKeyLinks } from "./rails";
 import {
   STUCK_ALERT_ANSWER,
@@ -414,7 +414,9 @@ test("a standing task's card comes only after the first mate let two wakes go, a
   sent(owned, nextMoveOnce(parkedAt), parkedAt + 10 * 60_000);
   db.close();
 
-  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  // The card goes up on a pass of the app's tick after the boot sweep, which
+  // runs once a minute unless shortened.
+  const launched = await launchApp({ userDataDir, withMockProvider: true, env: SHORT_TICK });
   try {
     const { page } = launched;
     const title = nextMoveCardTitle("Tidy the export");
