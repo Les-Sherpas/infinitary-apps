@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "決策模型",
   "panelChangeDecisionUseOff": "關閉決策模型的一項用途",
   "panelChangeDeviceFixWork": "修復執行工作的電腦",
+  "panelChangeDeviceHours": "變更電腦接應用程式自行傳給它的工作的時段",
   "panelChangeDeviceKeep": "將電腦保留在列表中",
   "panelChangeDeviceRename": "重新命名裝置",
   "panelChangeDeviceTryAgain": "重試電腦",

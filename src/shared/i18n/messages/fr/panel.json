@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "Le modèle de décision",
   "panelChangeDecisionUseOff": "Désactiver un usage du modèle de décision",
   "panelChangeDeviceFixWork": "Réparer un ordinateur qui exécute du travail",
+  "panelChangeDeviceHours": "Modifier les horaires où un ordinateur prend le travail que l’app lui envoie d’elle-même",
   "panelChangeDeviceKeep": "Garder un ordinateur dans la liste",
   "panelChangeDeviceRename": "Renommer un appareil",
   "panelChangeDeviceTryAgain": "Réessayer un ordinateur",

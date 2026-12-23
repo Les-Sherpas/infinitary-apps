@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "Модель решений",
   "panelChangeDecisionUseOff": "Выключить одно из применений модели решений",
   "panelChangeDeviceFixWork": "Исправить компьютер, который выполняет работу",
+  "panelChangeDeviceHours": "Изменить часы, когда компьютер берёт работу, которую приложение само ему отправляет",
   "panelChangeDeviceKeep": "Оставить компьютер в списке",
   "panelChangeDeviceRename": "Переименовать устройство",
   "panelChangeDeviceTryAgain": "Повторить попытку для компьютера",

@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "The decision model",
   "panelChangeDecisionUseOff": "Turn off one use of the decision model",
   "panelChangeDeviceFixWork": "Fix a computer that runs work",
+  "panelChangeDeviceHours": "Change the hours a computer takes work the app sends it on its own",
   "panelChangeDeviceKeep": "Keep a computer on the list",
   "panelChangeDeviceRename": "Rename a device",
   "panelChangeDeviceTryAgain": "Try a computer again",

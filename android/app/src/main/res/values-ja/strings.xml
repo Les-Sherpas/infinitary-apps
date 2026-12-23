@@ -3680,6 +3680,7 @@
     <string name="panelChangeDecisionModel">判断モデル</string>
     <string name="panelChangeDecisionUseOff">判断モデルの用途を一つオフにする</string>
     <string name="panelChangeDeviceFixWork">作業を実行するコンピュータを直す</string>
+    <string name="panelChangeDeviceHours">アプリが自ら送る作業をコンピューターが引き受ける時間帯を変更</string>
     <string name="panelChangeDeviceKeep">コンピュータを一覧に残す</string>
     <string name="panelChangeDeviceRename">デバイスの名前を変更</string>
     <string name="panelChangeDeviceTryAgain">コンピュータを再試行</string>

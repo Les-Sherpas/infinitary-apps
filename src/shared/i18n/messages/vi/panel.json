@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "Mô hình quyết định",
   "panelChangeDecisionUseOff": "Tắt một công dụng của mô hình quyết định",
   "panelChangeDeviceFixWork": "Sửa máy tính đang chạy công việc",
+  "panelChangeDeviceHours": "Đổi khung giờ một máy tính nhận công việc ứng dụng tự gửi cho nó",
   "panelChangeDeviceKeep": "Giữ máy tính trong danh sách",
   "panelChangeDeviceRename": "Đổi tên thiết bị",
   "panelChangeDeviceTryAgain": "Thử lại một máy tính",

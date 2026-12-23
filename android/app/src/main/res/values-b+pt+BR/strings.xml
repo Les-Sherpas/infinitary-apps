@@ -3938,6 +3938,7 @@
     <string name="panelChangeDecisionModel">O modelo de decisões</string>
     <string name="panelChangeDecisionUseOff">Desativar um uso do modelo de decisões</string>
     <string name="panelChangeDeviceFixWork">Corrigir um computador que executa trabalho</string>
+    <string name="panelChangeDeviceHours">Alterar o horário em que um computador aceita o trabalho que o app envia para ele por conta própria</string>
     <string name="panelChangeDeviceKeep">Manter um computador na lista</string>
     <string name="panelChangeDeviceRename">Renomear um dispositivo</string>
     <string name="panelChangeDeviceTryAgain">Tentar um computador de novo</string>

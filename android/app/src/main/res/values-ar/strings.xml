@@ -4325,6 +4325,7 @@
     <string name="panelChangeDecisionModel">نموذج القرارات</string>
     <string name="panelChangeDecisionUseOff">إيقاف أحد استخدامات نموذج القرارات</string>
     <string name="panelChangeDeviceFixWork">إصلاح حاسوب ينفّذ العمل</string>
+    <string name="panelChangeDeviceHours">تغيير الساعات التي يأخذ فيها كمبيوتر العمل الذي يرسله التطبيق إليه من تلقاء نفسه</string>
     <string name="panelChangeDeviceKeep">إبقاء حاسوب في القائمة</string>
     <string name="panelChangeDeviceRename">إعادة تسمية جهاز</string>
     <string name="panelChangeDeviceTryAgain">إعادة محاولة حاسوب</string>

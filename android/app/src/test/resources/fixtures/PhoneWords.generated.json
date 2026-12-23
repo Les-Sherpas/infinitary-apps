@@ -3109,6 +3109,7 @@
   {"said":{"m":"panelChangeDecisionModel"},"words":"The decision model"},
   {"said":{"m":"panelChangeDecisionUseOff"},"words":"Turn off one use of the decision model"},
   {"said":{"m":"panelChangeDeviceFixWork"},"words":"Fix a computer that runs work"},
+  {"said":{"m":"panelChangeDeviceHours"},"words":"Change the hours a computer takes work the app sends it on its own"},
   {"said":{"m":"panelChangeDeviceKeep"},"words":"Keep a computer on the list"},
   {"said":{"m":"panelChangeDeviceRename"},"words":"Rename a device"},
   {"said":{"m":"panelChangeDeviceTryAgain"},"words":"Try a computer again"},

@@ -4067,6 +4067,7 @@
     <string name="panelChangeDecisionModel">Model decyzji</string>
     <string name="panelChangeDecisionUseOff">Wyłączenie jednego zastosowania modelu decyzji</string>
     <string name="panelChangeDeviceFixWork">Naprawa komputera, który wykonuje pracę</string>
+    <string name="panelChangeDeviceHours">Zmiana godzin, w których komputer przyjmuje pracę, którą aplikacja sama mu wysyła</string>
     <string name="panelChangeDeviceKeep">Zachowanie komputera na liście</string>
     <string name="panelChangeDeviceRename">Zmiana nazwy urządzenia</string>
     <string name="panelChangeDeviceTryAgain">Ponowna próba z komputerem</string>

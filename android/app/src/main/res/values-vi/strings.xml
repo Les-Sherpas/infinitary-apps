@@ -3680,6 +3680,7 @@
     <string name="panelChangeDecisionModel">Mô hình quyết định</string>
     <string name="panelChangeDecisionUseOff">Tắt một công dụng của mô hình quyết định</string>
     <string name="panelChangeDeviceFixWork">Sửa máy tính đang chạy công việc</string>
+    <string name="panelChangeDeviceHours">Đổi khung giờ một máy tính nhận công việc ứng dụng tự gửi cho nó</string>
     <string name="panelChangeDeviceKeep">Giữ máy tính trong danh sách</string>
     <string name="panelChangeDeviceRename">Đổi tên thiết bị</string>
     <string name="panelChangeDeviceTryAgain">Thử lại một máy tính</string>

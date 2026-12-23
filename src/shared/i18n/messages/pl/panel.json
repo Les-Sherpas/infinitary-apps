@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "Model decyzji",
   "panelChangeDecisionUseOff": "Wyłączenie jednego zastosowania modelu decyzji",
   "panelChangeDeviceFixWork": "Naprawa komputera, który wykonuje pracę",
+  "panelChangeDeviceHours": "Zmiana godzin, w których komputer przyjmuje pracę, którą aplikacja sama mu wysyła",
   "panelChangeDeviceKeep": "Zachowanie komputera na liście",
   "panelChangeDeviceRename": "Zmiana nazwy urządzenia",
   "panelChangeDeviceTryAgain": "Ponowna próba z komputerem",

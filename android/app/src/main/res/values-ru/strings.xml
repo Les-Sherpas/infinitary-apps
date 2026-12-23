@@ -4067,6 +4067,7 @@
     <string name="panelChangeDecisionModel">Модель решений</string>
     <string name="panelChangeDecisionUseOff">Выключить одно из применений модели решений</string>
     <string name="panelChangeDeviceFixWork">Исправить компьютер, который выполняет работу</string>
+    <string name="panelChangeDeviceHours">Изменить часы, когда компьютер берёт работу, которую приложение само ему отправляет</string>
     <string name="panelChangeDeviceKeep">Оставить компьютер в списке</string>
     <string name="panelChangeDeviceRename">Переименовать устройство</string>
     <string name="panelChangeDeviceTryAgain">Повторить попытку для компьютера</string>

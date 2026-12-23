@@ -3809,6 +3809,7 @@
     <string name="panelChangeDecisionModel">Entscheidungsmodell</string>
     <string name="panelChangeDecisionUseOff">Eine Verwendung des Entscheidungsmodells ausschalten</string>
     <string name="panelChangeDeviceFixWork">Arbeitscomputer reparieren</string>
+    <string name="panelChangeDeviceHours">Zeiten ändern, zu denen ein Computer Arbeit übernimmt, die die App von sich aus schickt</string>
     <string name="panelChangeDeviceKeep">Computer auf der Liste behalten</string>
     <string name="panelChangeDeviceRename">Ein Gerät umbenennen</string>
     <string name="panelChangeDeviceTryAgain">Computer erneut versuchen</string>

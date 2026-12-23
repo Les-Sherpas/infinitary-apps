@@ -3680,6 +3680,7 @@
     <string name="panelChangeDecisionModel">판단 모델</string>
     <string name="panelChangeDecisionUseOff">판단 모델의 용도 하나 끄기</string>
     <string name="panelChangeDeviceFixWork">작업 실행 컴퓨터 고치기</string>
+    <string name="panelChangeDeviceHours">컴퓨터가 앱이 알아서 보내는 작업을 맡는 시간 바꾸기</string>
     <string name="panelChangeDeviceKeep">목록에 컴퓨터 유지</string>
     <string name="panelChangeDeviceRename">기기 이름 바꾸기</string>
     <string name="panelChangeDeviceTryAgain">컴퓨터 다시 시도</string>

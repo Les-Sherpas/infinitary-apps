@@ -3809,6 +3809,7 @@
     <string name="panelChangeDecisionModel">The decision model</string>
     <string name="panelChangeDecisionUseOff">Turn off one use of the decision model</string>
     <string name="panelChangeDeviceFixWork">Fix a computer that runs work</string>
+    <string name="panelChangeDeviceHours">Change the hours a computer takes work the app sends it on its own</string>
     <string name="panelChangeDeviceKeep">Keep a computer on the list</string>
     <string name="panelChangeDeviceRename">Rename a device</string>
     <string name="panelChangeDeviceTryAgain">Try a computer again</string>

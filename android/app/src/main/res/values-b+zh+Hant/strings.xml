@@ -3680,6 +3680,7 @@
     <string name="panelChangeDecisionModel">決策模型</string>
     <string name="panelChangeDecisionUseOff">關閉決策模型的一項用途</string>
     <string name="panelChangeDeviceFixWork">修復執行工作的電腦</string>
+    <string name="panelChangeDeviceHours">變更電腦接應用程式自行傳給它的工作的時段</string>
     <string name="panelChangeDeviceKeep">將電腦保留在列表中</string>
     <string name="panelChangeDeviceRename">重新命名裝置</string>
     <string name="panelChangeDeviceTryAgain">重試電腦</string>

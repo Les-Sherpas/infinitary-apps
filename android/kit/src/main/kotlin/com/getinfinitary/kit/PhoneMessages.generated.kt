@@ -3424,6 +3424,7 @@ object PhoneMessages {
     fun `panelChangeDecisionModel`(): String = PhoneWords.format("panelChangeDecisionModel", listOf())
     fun `panelChangeDecisionUseOff`(): String = PhoneWords.format("panelChangeDecisionUseOff", listOf())
     fun `panelChangeDeviceFixWork`(): String = PhoneWords.format("panelChangeDeviceFixWork", listOf())
+    fun `panelChangeDeviceHours`(): String = PhoneWords.format("panelChangeDeviceHours", listOf())
     fun `panelChangeDeviceKeep`(): String = PhoneWords.format("panelChangeDeviceKeep", listOf())
     fun `panelChangeDeviceRename`(): String = PhoneWords.format("panelChangeDeviceRename", listOf())
     fun `panelChangeDeviceTryAgain`(): String = PhoneWords.format("panelChangeDeviceTryAgain", listOf())
