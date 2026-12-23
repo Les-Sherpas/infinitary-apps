@@ -312,7 +312,8 @@ The list holds every open card and every row inside an automation card, read fro
 An ended card is left out.
 The card note names the handle of the card in front.
 The served words (`PRESS_INSTRUCTIONS`) tell the voice to pick the card the person means from the list by its title, task, key or place, however loosely they word it, and to press `cards.go-to` with its handle, which it never says aloud.
-When the words fit two or more cards about as well, it moves nothing and asks which, naming the two or three closest titles; when none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
+When the words fit two or more cards about as well, it moves nothing and asks which, naming the two or three closest titles; since titles often share most of their words, the served words have it look down the whole list for a second card that fits as well before it goes to one.
+When none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
 A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.
 `voiceGoTo.bounded.test.ts` runs every stack of three cards, each absent, on the stack, put aside, waiting three ways, ended or a row, after an opening list that gave the handles in another order, and checks that a go-to pushes only the card the handle named, or its row's automation card, or pushes nothing and tells the voice why.
 
