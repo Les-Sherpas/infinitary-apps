@@ -215,8 +215,9 @@ export type PlacedHome = Pick<RecordCopyOptions, "devices" | "now" | "schedule">
  * The ledger the home keeps of `task`'s stay `stay`: one kept of another
  * stay is set aside first, renamed beside it. A rename that fails is
  * logged and the ledger is emptied in place, so a failure there never
- * stops the reach that loads it; one that cannot be emptied or marked is
- * logged and tried again at the next load.
+ * stops the reach that loads it. The new stay is marked only once the
+ * old folder is gone: a folder that can be neither renamed nor emptied
+ * keeps its ended stay's mark, so the next load tries again.
  */
 export function ledgerOfStay(
   task: string,
@@ -244,6 +245,7 @@ export function ledgerOfStay(
     }
   }
   const fresh = new PlacedLedger(dir);
+  if (existsSync(dir)) return fresh;
   try {
     fresh.keepStay(stay);
   } catch (caught) {
