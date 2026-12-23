@@ -55,11 +55,11 @@ export function deriveWorkPosture(record: TaskRecord, gather: () => PostureFacts
   if (facts.liveJobs || (facts.clientJobs ?? 0) > 0) return { state: "active", reason: "job" };
   if (facts.pendingSettle) return { state: "active", reason: "settlement" };
   // A held lane is not evidence that its queued delivery can proceed.
-  if (facts.accountHeld || record.gate?.kind === "quota-reset")
+  if (facts.accountHeld)
     return {
       state: "paused",
       reason: "access",
-      ...(facts.accountHeld && facts.hold ? { hold: facts.hold } : {}),
+      ...(facts.hold ? { hold: facts.hold } : {}),
     };
   // Stuck at its provider: nothing moves until the first mate answers.
   if (facts.atProvider === "stuck")

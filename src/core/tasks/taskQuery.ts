@@ -21,6 +21,7 @@ import { crewFilingStateOf, queueWaitOf } from "./queueWait";
 import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
+import { gateFacts, liveGate } from "./taskHolds";
 import { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
 
@@ -667,12 +668,13 @@ function toRow(
   const openFollowUps = followUps.filter((followUp) => !TaskService.isClosed(followUp));
   const repo = record.repoId ? repoName(record.repoId) : undefined;
   const change = record.delivery ? taskChangeOf(record.delivery) : null;
+  const gate = liveGate(record);
   const waiting =
     (record.status === "open" && record.kind === "work" && !tasks.starts.startAttemptOf(record.id)
       ? inLanguage(SOURCE_LANGUAGE, () =>
           queueWaitOf(
             record,
-            tasks.graph.blockers(record.id),
+            tasks.graph.requestedStartHolds(record, "tool").queueWaits,
             tasks.graph.linksTo(record.id),
             children,
             tasks.graph.awaitsFirstmateGo(record),
@@ -683,11 +685,11 @@ function toRow(
           ),
         )?.line
       : undefined) ??
-    (record.gate
-      ? record.gate.kind === "captain"
-        ? (record.gate.reason ?? "waiting on you")
-        : record.gate.kind === "quota-reset"
-          ? `quota (${record.gate.ref ?? "unknown scope"})`
+    (gate
+      ? gateFacts(gate).decision !== null
+        ? (gate.reason ?? "waiting on you")
+        : gateFacts(gate).allowance !== null
+          ? `quota (${gate.ref ?? "unknown scope"})`
           : "a set time"
       : flags.blocked && blockedBy.length > 0
         ? `blocked by ${blockedBy.join(", ")}${flags.deadBlocker ? " (dropped - cannot clear)" : ""}`

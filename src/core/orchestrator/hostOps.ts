@@ -41,6 +41,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
+import { liveGate } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { QUEUED_GO_LINE } from "../tasks/taskStarts";
 import type { TerminalStepRefusal, TerminalSteps } from "../terminalStep/terminalSteps";
@@ -884,25 +885,20 @@ export class HostOps {
    * makes before its first await. `handle` names the task as the one the
    * answer goes to reads it.
    */
-  /**
-   * Why the first mate's start of started work in the backlog is refused:
-   * an uncleared wait holds it, as it holds open work's start (INF-15889,
-   * part backlog-waits). The captain's own Start is never refused here.
-   */
-  backlogStartRefusal(record: TaskRecord, handle: string): string | undefined {
-    const blockers = this.core.options.tasks.graph
-      .blockers(record.id)
-      .filter((blocker) => !TaskService.blockerCleared(blocker));
-    return blockers.length > 0
-      ? startWaitRefusal(record, handle, blockers, "tool", true)
-      : undefined;
-  }
-
   startRefusal(
     record: TaskRecord,
     audience: "tool" | "captain",
     handle = `${record.key || record.id} "${record.title}"`,
   ): string | undefined {
+    const graph = this.core.options.tasks.graph;
+    const backlog = record.status === "active" && record.backlogSince != null;
+    const waits = () => graph.requestedStartHolds(record, audience);
+    if (backlog) {
+      const { blockers } = waits();
+      return blockers.length
+        ? startWaitRefusal(record, handle, blockers, audience, true)
+        : undefined;
+    }
     if (
       record.status === "open" &&
       assignedToFirstmate(record) &&
@@ -922,16 +918,9 @@ export class HostOps {
       (this.core.options.tasks.starts.startAttemptOf(record.id) && !awaitsFirstmate)
     )
       return `${handle} is already starting.`;
-    const blockers = this.core.options.tasks.graph
-      .blockers(record.id)
-      .filter((blocker) => !TaskService.blockerCleared(blocker));
-    // The ready query starts a part whose only waits are its approved prerequisite and what that
-    // base carries (`approvedBase`). Refused here, the ready-start wake's start_now could not
-    // start it, and the turn's end started it without the captain's directions (INF-16076).
-    if (blockers.length > 0 && !this.core.options.tasks.graph.approvedBase(record))
-      return startWaitRefusal(record, handle, blockers, audience);
-    if (!this.core.options.tasks.graph.tagStartable(record))
-      return tagWaitRefusal(handle, audience);
+    const { blockers, holds } = waits();
+    if (blockers.length) return startWaitRefusal(record, handle, blockers, audience);
+    if (holds.some((hold) => hold.reason === "tag")) return tagWaitRefusal(handle, audience);
     return undefined;
   }
 
@@ -999,7 +988,7 @@ export class HostOps {
     // ask, and the task follows the ready query from here, as start_now's
     // start does: the sweep's gate cases start it whatever its policy or
     // waits say, so a hold would never hold and the ask would repeat.
-    if (record.gate) this.core.options.tasks.placement.setGate(record.id, null);
+    if (liveGate(record)) this.core.options.tasks.placement.setGate(record.id, null);
     if (record.startPolicy !== "when-ready")
       this.core.options.tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
     const waits = this.unfinishedWaits(record.id);
@@ -1051,7 +1040,7 @@ export class HostOps {
   private stillReady(taskId: string, asked: { waits: string[] }): boolean {
     const record = this.core.options.tasks.get(taskId);
     if (record?.status !== "open" || record.kind !== "work") return false;
-    if (record.startPolicy !== "when-ready" || record.gate) return false;
+    if (record.startPolicy !== "when-ready" || liveGate(record)) return false;
     if (this.unfinishedWaits(taskId).some((wait) => !asked.waits.includes(wait))) return false;
     return !this.cardQuestionHolds(taskId);
   }

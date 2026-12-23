@@ -1,5 +1,6 @@
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { liveGates } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import type { AskEnding } from "./askEnding";
@@ -155,7 +156,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         task.status === "active" &&
         task.activity === "idle" &&
         task.backlogSince == null &&
-        task.gate?.kind === "captain" &&
+        liveGates(task).decision &&
         now - (task.idleSince ?? task.updatedAt) >= IDLE_ROW_MS &&
         host.waits.witnesses(id, now).captainGateOwed
       ) {
