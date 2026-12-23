@@ -5,9 +5,9 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "ea93e138e9c5a831"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
@@ -60,7 +60,7 @@ Chọn một tự động hóa để đọc hoặc thay đổi nó.
 5. Dưới **Yêu cầu gửi thuyền phó**, viết yêu cầu.
 6. Chọn **Lưu bản nháp** để giữ lại cho sau, hoặc **Bật…** để kiểm tra và bật nó.
 
-**Xem trước** hiện ba thời điểm chạy tiếp theo, và yêu cầu đúng như thuyền phó sẽ nhận được.
+**Xem trước** hiện ba thời điểm chạy tiếp theo, và yêu cầu đúng như thuyền phó sẽ nhận được. Với tự động hóa dùng **Câu trả lời của nó thay đổi**, **Đọc một lần** trong **Xem trước** đọc một lần và hiện 10 dòng đầu của câu trả lời cùng tổng số dòng; không lưu gì cả.
 Không có gì được gửi đi.
 
 ## Khi nào nó chạy {#when-it-runs}
@@ -73,6 +73,8 @@ Không có gì được gửi đi.
 - **Khi có sự kiện xảy ra** chạy mỗi khi có điều gì mới xảy ra, chẳng hạn **Một tác vụ đóng lại**, **Công việc đạt tới một tag**, hoặc một sự kiện từ thứ bạn đã kết nối trong Cài đặt.
 
 **Công việc đạt tới một tag** xảy ra khi một trong các tag của dự án chứa toàn bộ công việc đã gộp của các tác vụ bạn nêu tên, và nó cho biết đó là tag nào. Bạn có thể đưa ra một mẫu tên tag, chẳng hạn `^v[0-9]`, để chỉ những tag có tên khớp mới được tính. Infinitary kiểm tra mỗi 5 phút, và một tag được tạo khi ứng dụng đang đóng sẽ được tính ở lần kiểm tra tiếp theo.
+
+**Câu trả lời của nó thay đổi** theo dõi một lần đọc từ thứ bạn đã kết nối, như một đường dẫn GitHub, một công cụ của máy chủ MCP hay một lần đọc Google, và chỉ chạy khi câu trả lời khác với lần xem trước. Mỗi lần chạy liệt kê các dòng được thêm và số dòng đã mất. **Báo khi** chọn mọi thay đổi hoặc chỉ dòng mới, và **Sau một lần chạy** chờ 15 phút trước lần xem tiếp theo hoặc báo mọi thay đổi. Infinitary xem mỗi phút trên GitHub và GitLab, mỗi 5 phút trên Bitbucket và Google, và chờ lâu như dịch vụ yêu cầu. Một lần đọc cần hỏi bạn trước chỉ được thực hiện khi bạn bật tự động hóa.
 
 Một tự động hóa hằng ngày hoặc hằng tuần giữ **Múi giờ** bạn chọn, để nó chạy cùng một giờ dù máy tính của bạn ở đâu.
 

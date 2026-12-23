@@ -6240,6 +6240,7 @@
     <string name="settingsAutomationDraftNote">Koncept se nikdy nespustí. Zvolte „Zapnout“, aby se zkontroloval a zapnul.</string>
     <string name="settingsAutomationEmpty">Zatím žádné automatizace. Vytvořte si ji tady, nebo řekněte svému prvnímu důstojníkovi, co a kdy má spouštět.</string>
     <string name="settingsAutomationEnable">Zapnout…</string>
+    <string name="settingsAutomationEventAnswerChanged">Jeho odpověď se změní</string>
     <string name="settingsAutomationEventIn">%1$s v integraci %2$s</string>
     <string name="settingsAutomationEventNotConnected">Integrace, která teď není připojená</string>
     <string name="settingsAutomationEventReleasePublished">Je zveřejněno vydání</string>
@@ -6263,6 +6264,12 @@
     <string name="settingsAutomationFilterSlackThread">Vlákno (odkaz na zprávu ve Slacku)</string>
     <string name="settingsAutomationFilterTaggedTag">Vzor názvu tagu, např. ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Úkoly (jeden nebo více, oddělené čárkami)</string>
+    <string name="settingsAutomationFilterWatchBurst">Po spuštění</string>
+    <string name="settingsAutomationFilterWatchFields">Pole (prázdné pro všechna)</string>
+    <string name="settingsAutomationFilterWatchInput">Vstup</string>
+    <string name="settingsAutomationFilterWatchPath">Cesta ke čtení</string>
+    <string name="settingsAutomationFilterWatchRead">Čtení</string>
+    <string name="settingsAutomationFilterWatchTell">Oznámit, když</string>
     <string name="settingsAutomationFilterXFrom">Od (uživatelské jméno na X, např. @handle, prázdné pro kohokoli)</string>
     <string name="settingsAutomationFirstMateGets">Váš první důstojník dostane</string>
     <string name="settingsAutomationFri">Pá</string>
@@ -6406,6 +6413,13 @@
     <string name="settingsAutomationUseOnNote">Volba „Použít pro“ jeho integrace v Nastavení → Integrace projekt tohoto pravidla vylučuje, takže pravidlo nečte žádné události, dokud „Použít pro“ projekt neuvede nebo se pravidlo nepřesune do uvedeného projektu.</string>
     <string name="settingsAutomationUseOnWhen">Čeká, až volba „Použít pro“ jeho integrace uvede jeho projekt</string>
     <string name="settingsAutomationVersion">verze %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Oznamovat každou změnu</string>
+    <string name="settingsAutomationWatchBurstWait">Počkat 15 minut</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Jeho odpověď teď nemá žádné řádky.</string>
+    <string name="settingsAutomationWatchPreviewLines">Řádky jeho odpovědi teď: %1$s z %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Přečíst jednou</string>
+    <string name="settingsAutomationWatchTellAny">Cokoli se změní</string>
+    <string name="settingsAutomationWatchTellNew">Objeví se nové řádky</string>
     <string name="settingsAutomationWed">St</string>
     <string name="settingsAutomationWednesday">Středa</string>
     <string name="settingsAutomationWhatHappens">Co se stane</string>

@@ -23630,6 +23630,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   strictObject({ rule: string().min(1) });
   strictObject({ dates: array(number()) });
+  strictObject({
+    projectId: string().min(1).optional()
+  });
+  strictObject({
+    lines: array(string()),
+    total: number().int().nonnegative()
+  });
   const SCHEDULE_DETAILS = [
     {
       id: "time",
@@ -31297,10 +31304,13 @@ ${events}` : prompt;
     return [
       { term: settingsAutomationWhen(), value: automationWhenWords(spec, listened?.when) },
       ...spec.kind === "daily" || spec.kind === "weekly" ? [zoneFact()] : [],
-      ...spec.kind === "event" ? (listened?.filters ?? []).map((field) => ({
-        term: field.label,
-        value: spec.filter?.[field.name] || field.defaultValue || settingsAutomationNotSpecified()
-      })) : [],
+      ...spec.kind === "event" ? (listened?.filters ?? []).map((field) => {
+        const value = spec.filter?.[field.name] || field.defaultValue;
+        return {
+          term: field.label,
+          value: field.choices?.find((choice) => choice.value === value)?.label ?? value ?? settingsAutomationNotSpecified()
+        };
+      }) : [],
       ...spec.kind === "event" && spec.waitsFor ? [{ term: automationWaitsFor(), value: `${spec.waitsFor}. ${automationWaitsForNote()}` }] : [],
       { term: settingsAutomationProject(), value: ruleProjectWords(review.projectId, projects) },
       spec.kind === "event" ? { term: settingsAutomationRuns(), value: eventRunsWords(listened?.every) } : {

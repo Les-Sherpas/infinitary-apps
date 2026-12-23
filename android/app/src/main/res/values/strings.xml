@@ -5820,6 +5820,7 @@
     <string name="settingsAutomationDraftNote">A draft never runs. Choose Turn on to check it and turn it on.</string>
     <string name="settingsAutomationEmpty">No automations yet. Make one here, or tell your first mate what to run and when.</string>
     <string name="settingsAutomationEnable">Turn on…</string>
+    <string name="settingsAutomationEventAnswerChanged">Its answer changes</string>
     <string name="settingsAutomationEventIn">%1$s in %2$s</string>
     <string name="settingsAutomationEventNotConnected">An integration not connected now</string>
     <string name="settingsAutomationEventReleasePublished">A release is published</string>
@@ -5843,6 +5844,12 @@
     <string name="settingsAutomationFilterSlackThread">Thread (a Slack message link)</string>
     <string name="settingsAutomationFilterTaggedTag">Tag name pattern, such as ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tasks (one or more, separated by commas)</string>
+    <string name="settingsAutomationFilterWatchBurst">After a run</string>
+    <string name="settingsAutomationFilterWatchFields">Fields (empty for all)</string>
+    <string name="settingsAutomationFilterWatchInput">Input</string>
+    <string name="settingsAutomationFilterWatchPath">Path to read</string>
+    <string name="settingsAutomationFilterWatchRead">Read</string>
+    <string name="settingsAutomationFilterWatchTell">Tell when</string>
     <string name="settingsAutomationFilterXFrom">From (an X handle, such as @handle, empty for anyone)</string>
     <string name="settingsAutomationFirstMateGets">Your first mate gets</string>
     <string name="settingsAutomationFri">Fri</string>
@@ -5980,6 +5987,13 @@
     <string name="settingsAutomationUseOnNote">Its integration\'s Use on in Settings → Integrations keeps this rule\'s project out, so it reads no events until Use on lists the project or the rule moves to a listed one.</string>
     <string name="settingsAutomationUseOnWhen">Waiting for its integration\'s Use on to list its project</string>
     <string name="settingsAutomationVersion">version %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Tell every change</string>
+    <string name="settingsAutomationWatchBurstWait">Wait 15 minutes</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Its answer has no lines now.</string>
+    <string name="settingsAutomationWatchPreviewLines">Lines of its answer now: %1$s of %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Read it once</string>
+    <string name="settingsAutomationWatchTellAny">Anything changes</string>
+    <string name="settingsAutomationWatchTellNew">New lines appear</string>
     <string name="settingsAutomationWed">Wed</string>
     <string name="settingsAutomationWednesday">Wednesday</string>
     <string name="settingsAutomationWhatHappens">What happens</string>

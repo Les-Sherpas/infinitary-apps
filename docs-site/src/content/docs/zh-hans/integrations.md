@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -415,6 +415,7 @@ MCP 服务器标为“**破坏性**”的操作保留各自的规则；发送会
 - Gmail：“**收到邮件**”。
 - Calendar：“**日历日程有变化**”。
 - 提供此功能的 MCP 服务器：“**资源已更改**”。
+- GitHub、GitLab、Bitbucket、Google 以及 MCP 服务器的只读工具：你指定的一次读取（例如 GitHub 路径）“**其回答发生变化**”。
 - X：来自任何人或来自你指定的某个 X 用户名的“**有人提及你**”。
 - Slack：在你用链接指定的帖子中“**有人在帖子中回复**”，在你用 ID 或链接指定的对话中“**有消息发布到对话中**”，以及在任何地方或某个对话中“**有人提及你**”，发给你的私信也算作提及。
 

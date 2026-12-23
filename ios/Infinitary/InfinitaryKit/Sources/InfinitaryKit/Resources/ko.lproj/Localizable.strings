@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "초안은 실행되지 않아요. 확인하고 켜려면 켜기를 고르세요.";
 "settingsAutomationEmpty" = "아직 자동화가 없어요. 여기서 만들거나, 일등항해사에게 무엇을 언제 실행할지 말해 주세요.";
 "settingsAutomationEnable" = "켜기…";
+"settingsAutomationEventAnswerChanged" = "응답이 바뀔 때";
 "settingsAutomationEventIn" = "%2$@의 %1$@";
 "settingsAutomationEventNotConnected" = "지금 연결되지 않은 연동";
 "settingsAutomationEventReleasePublished" = "릴리스가 게시됨";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "스레드(Slack 메시지 링크)";
 "settingsAutomationFilterTaggedTag" = "태그 이름 패턴(예: ^v[0-9])";
 "settingsAutomationFilterTaggedTasks" = "작업(하나 이상, 쉼표로 구분)";
+"settingsAutomationFilterWatchBurst" = "실행 후";
+"settingsAutomationFilterWatchFields" = "필드(비워 두면 전체)";
+"settingsAutomationFilterWatchInput" = "입력";
+"settingsAutomationFilterWatchPath" = "읽을 경로";
+"settingsAutomationFilterWatchRead" = "읽기";
+"settingsAutomationFilterWatchTell" = "알릴 때";
 "settingsAutomationFilterXFrom" = "보낸 사람(@handle 같은 X 핸들, 비우면 누구나)";
 "settingsAutomationFirstMateGets" = "일등항해사가 받는 것";
 "settingsAutomationFri" = "금";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "설정 → 연동에서 이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서, 사용 범위에 프로젝트가 들어가거나 규칙이 포함된 프로젝트로 옮겨질 때까지 이벤트를 읽지 않아요.";
 "settingsAutomationUseOnWhen" = "연동의 사용 범위에 프로젝트가 들어가기를 기다리는 중";
 "settingsAutomationVersion" = "버전 %1$@";
+"settingsAutomationWatchBurstEvery" = "바뀔 때마다 알리기";
+"settingsAutomationWatchBurstWait" = "15분 기다리기";
+"settingsAutomationWatchPreviewEmpty" = "지금은 응답에 줄이 없습니다.";
+"settingsAutomationWatchPreviewLines" = "지금 응답의 줄: %2$@줄 중 %1$@줄";
+"settingsAutomationWatchReadOnce" = "한 번 읽기";
+"settingsAutomationWatchTellAny" = "무엇이든 바뀔 때";
+"settingsAutomationWatchTellNew" = "새 줄이 생길 때";
 "settingsAutomationWed" = "수";
 "settingsAutomationWednesday" = "수요일";
 "settingsAutomationWhatHappens" = "일어나는 일";

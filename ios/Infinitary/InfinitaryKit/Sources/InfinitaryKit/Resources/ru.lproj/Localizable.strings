@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "Черновик никогда не запускается. Нажмите «Включить…», чтобы проверить и включить его.";
 "settingsAutomationEmpty" = "Автоматизаций пока нет. Создайте её здесь или скажите старпому, что и когда запускать.";
 "settingsAutomationEnable" = "Включить…";
+"settingsAutomationEventAnswerChanged" = "Его ответ меняется";
 "settingsAutomationEventIn" = "%1$@ в %2$@";
 "settingsAutomationEventNotConnected" = "Интеграция, которая сейчас не подключена";
 "settingsAutomationEventReleasePublished" = "Опубликован релиз";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Ветка (ссылка на сообщение Slack)";
 "settingsAutomationFilterTaggedTag" = "Шаблон имени тега, например ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Задачи (одна или несколько, через запятую)";
+"settingsAutomationFilterWatchBurst" = "После запуска";
+"settingsAutomationFilterWatchFields" = "Поля (пусто — все)";
+"settingsAutomationFilterWatchInput" = "Входные данные";
+"settingsAutomationFilterWatchPath" = "Путь для чтения";
+"settingsAutomationFilterWatchRead" = "Чтение";
+"settingsAutomationFilterWatchTell" = "Сообщать, когда";
 "settingsAutomationFilterXFrom" = "От кого (имя пользователя в X, например @handle, пусто — от любого)";
 "settingsAutomationFirstMateGets" = "Ваш старпом получит";
 "settingsAutomationFri" = "Пт";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.";
 "settingsAutomationUseOnWhen" = "Ждёт, пока «Использовать в» её интеграции включит её проект";
 "settingsAutomationVersion" = "версия %1$@";
+"settingsAutomationWatchBurstEvery" = "Сообщать о каждом изменении";
+"settingsAutomationWatchBurstWait" = "Ждать 15 минут";
+"settingsAutomationWatchPreviewEmpty" = "Сейчас в ответе нет строк.";
+"settingsAutomationWatchPreviewLines" = "Строки ответа сейчас: %1$@ из %2$@";
+"settingsAutomationWatchReadOnce" = "Прочитать один раз";
+"settingsAutomationWatchTellAny" = "Что-то меняется";
+"settingsAutomationWatchTellNew" = "Появляются новые строки";
 "settingsAutomationWed" = "Ср";
 "settingsAutomationWednesday" = "Среда";
 "settingsAutomationWhatHappens" = "Что происходит";

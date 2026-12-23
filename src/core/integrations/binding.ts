@@ -12,6 +12,7 @@ import type { McpServerFacts } from "@shared/mcpPolicy";
 import type { PanelIntegrationUse } from "@shared/personal/contracts";
 import type { IntegrationScope } from "@shared/writeAsk";
 import type { z } from "zod";
+import type { HostReading } from "./answerWatch";
 
 /**
  * What one kind of integration declares and does (docs/integrations.md,
@@ -169,6 +170,14 @@ export type IntegrationEventSpec = {
    * finds its place the moment it listens and the next arrival fires it.
    */
   atOnce?: boolean;
+  /**
+   * The event is a watch (`answer_changed`, `./answerWatch.ts`): the read a
+   * rule's filter names, which the service checks against the read's rule
+   * before every look; undefined for a filter that names no read.
+   */
+  watches?: (
+    filter: Record<string, string> | undefined,
+  ) => { action: string; input: unknown } | undefined;
 };
 
 export type IntegrationEventFilter = {
@@ -186,7 +195,13 @@ export type IntegrationEventItem = { id: string; summary: string };
  * next time. `resynced` says the place could not answer from that cursor -
  * what happened in between is not known - so the rule starts again from now.
  */
-export type IntegrationLook = { cursor: string; items: IntegrationEventItem[]; resynced?: boolean };
+export type IntegrationLook = {
+  cursor: string;
+  items: IntegrationEventItem[];
+  resynced?: boolean;
+  /** What the host said of its limits beside a watch's answer (`HostReading`). */
+  reading?: HostReading;
+};
 
 /** One connection of a kind that exists now: a sign-in there, or a server it runs. */
 export type IntegrationConnection = {

@@ -361,6 +361,18 @@ export type AutomationPreviewOptions = z.infer<typeof automationPreviewOptionsSc
 export const automationPreviewSchema = z.strictObject({ dates: z.array(z.number()) });
 export type AutomationPreview = z.infer<typeof automationPreviewSchema>;
 
+/** The project a watch's Preview reads for, which the connection's Use on must name. */
+export const automationWatchPreviewOptionsSchema = z.strictObject({
+  projectId: z.string().min(1).optional(),
+});
+export type AutomationWatchPreviewOptions = z.infer<typeof automationWatchPreviewOptionsSchema>;
+/** A watch's read made once: its first lines, and how many lines the whole answer has. */
+export const automationWatchPreviewSchema = z.strictObject({
+  lines: z.array(z.string()),
+  total: z.number().int().nonnegative(),
+});
+export type AutomationWatchPreview = z.infer<typeof automationWatchPreviewSchema>;
+
 /**
  * Schedule details a saved prompt may hold, filled in when it runs (Insert
  * schedule detail in Settings → Automation): each is a fixed placeholder
