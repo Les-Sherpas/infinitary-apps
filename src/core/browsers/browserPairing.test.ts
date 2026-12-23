@@ -90,6 +90,8 @@ describe("browser pairing", () => {
       name: "Chrome on a Mac",
     });
     if (!claim.ok) throw new Error(claim.refused);
+    // The pairing reaches the file first, so the removal must write the emptied list over it.
+    await pairing.saved();
     const heard: (string | undefined)[] = [];
     pairing.subscribe(() => {
       throw new Error("a listener that fails");

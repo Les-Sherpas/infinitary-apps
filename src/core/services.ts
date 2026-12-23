@@ -1663,6 +1663,9 @@ export async function createServices(
       awake.stop();
       stopPolicyPush();
       stopBrowsersPolicy();
+      // A removal changes the list at once and its file after; the quit and a home move wait for it,
+      // so a removed browser never comes back paired.
+      const browsersSaved = pairedBrowsers.pairing.saved();
       pairedBrowsers.close();
       yesAtHome.stop();
       stopTailscalePolicy();
@@ -1672,7 +1675,10 @@ export async function createServices(
       notifier.stop();
       // Each shared card's owner connection to the share service.
       cardLinkInput.stop();
-      return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
+      const usageStopped = usageRoutes.stop(() =>
+        usage.usageReporter.stop().then(() => org.telemetry.stop()),
+      );
+      return Promise.all([usageStopped, browsersSaved]).then(() => {});
     },
     stopWorkPresentation: () => workPresentation.dispose(),
     stopGitRoute: () => gitRoute.close(),
