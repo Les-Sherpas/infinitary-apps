@@ -19,7 +19,6 @@ import { phoneTailscaleSchema } from "./tailscale";
 import { updateLetGoSchema, updateWorkSchema } from "./update";
 import { deviceWorkSetupSchema } from "./workSetup";
 
-export { deviceJoinedLine } from "./deviceJoined";
 export { dialAddressSchema, splitDialAddress, typedDialAddress } from "./dialAddress";
 
 /**
