@@ -6,6 +6,7 @@ import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
 import { catalogEntry, isComingSoonProvider, isProviderOff } from "@shared/providers";
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
@@ -761,6 +762,15 @@ export class CrewSessions {
             changed: "computer",
             to: this.core.moves.computerName(this.core.moves.computerOf(record)),
             ...(moved?.joined ? { joined: true as const } : {}),
+            ...(moved && !moved.away && !moved.joined
+              ? {
+                  // The crewmate now runs elsewhere, so the first mate's computer is never "this computer" to it.
+                  left:
+                    moved.from === RUNS_ON_THIS_MAC
+                      ? { on: HOME.the, home: true as const }
+                      : { on: this.core.moves.computerName(moved.from) },
+                }
+              : {}),
             ...(moved?.away
               ? {
                   leftBehind: {
