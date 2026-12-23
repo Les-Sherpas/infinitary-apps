@@ -11,10 +11,10 @@ import {
 } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  drawsReaderCard,
   fenced,
   fencedAnswer,
   fencedListReminder,
-  RUN_READER_ROW,
   withoutFences,
 } from "@shared/outsideData";
 import { cutText } from "@shared/textCut";
@@ -95,7 +95,7 @@ export function readerWroteCard(
   tasks: { get(id: string): Origin | undefined },
   card: Pick<Card, "author" | "taskId"> & Partial<Pick<Card, "body">>,
 ): boolean {
-  if (card.author === "host" && card.body?.includes(RUN_READER_ROW)) return true;
+  if (drawsReaderCard(card)) return true;
   if (card.author !== "crewmate" || !card.taskId) return false;
   return tasks.get(card.taskId)?.shape?.unsafe_data_reader === true;
 }

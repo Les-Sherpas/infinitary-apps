@@ -6,6 +6,7 @@ import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import { readerWroteCard } from "../orchestrator/readerData";
 import { runCardIdOf } from "../orchestrator/runCards";
 import { CardStore } from "../storage/cardStore";
 import { CardThreadStore } from "../storage/cardThreadStore";
@@ -460,11 +461,14 @@ describe("the agents' reader fence", () => {
     const PROBES = 40;
     let heldSeen = 0;
     let panelLeaks = 0;
+    // Each case adds to one record, so the follow-ups of every case so far.
+    const followUps = new Set<string>();
     for (let c = 0; c < CASES; c++) {
       const seed = SEED + c;
-      // Each case its own record.
+      // Each case adds to the record; only its usage starts empty.
       core.exec("DELETE FROM usage_events");
       const built = buildRecord(seed);
+      for (const followUp of built.followUps) followUps.add(followUp);
       const next = seededRandom(seed * 31);
       const sql = agentSql();
       for (let p = 0; p < PROBES; p++) {
@@ -495,6 +499,21 @@ describe("the agents' reader fence", () => {
         expect(rowsOf(await sql.query({ query: count }), count).rows, view).toEqual(
           rowsOf(panels.query({ sql: count, views: [view] }), count).rows,
         );
+      }
+      // A card's title is held exactly when the app counts the card as a
+      // reader's (`readerWroteCard`) or, on a reader's follow-up, it names
+      // the title the reader wrote; a card of no task points at its own read.
+      const titles = "SELECT card_id, title FROM v_cards_v1";
+      for (const row of rowsOf(await sql.query({ query: titles }), titles).rows) {
+        const stored = cards.get(String(row.card_id));
+        if (!stored) throw new Error(`no card ${String(row.card_id)}`);
+        const quotesTitle = Boolean(stored.taskId && followUps.has(stored.taskId));
+        const held = String(row.title).startsWith("(reader words: read ");
+        expect(held, `seed ${seed}: ${stored.id}`).toBe(
+          readerWroteCard(tasks, stored) || quotesTitle,
+        );
+        if (held && !stored.taskId)
+          expect(row.title).toBe(`(reader words: read card ${stored.id} by id)`);
       }
       expect(built.readers.length).toBeGreaterThan(0);
     }

@@ -1,5 +1,5 @@
 import { taskFeedKind } from "@shared/feed";
-import { RUN_READER_ROW } from "@shared/outsideData";
+import { drawsReaderCard } from "@shared/outsideData";
 import { type PanelSignInName, panelNamer, panelSignInNameSchema } from "@shared/panelSignIns";
 import {
   READER_HOLD,
@@ -816,6 +816,11 @@ const STORED: Held = {
  * over the column can recover any of it.
  */
 // i18n-exempt: served to agents in English, inside SQL
+function readerCardWords(id: string): string {
+  // i18n-exempt: served to agents in English, inside SQL
+  return `'(reader words: read card ' || ${id} || ' by id)'`;
+}
+
 function readerWords(key: string): string {
   // i18n-exempt: served to agents in English, inside SQL
   return `'(reader words: read ' || COALESCE(${key}, '?') || ' by key)'`;
@@ -840,16 +845,18 @@ const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM capta
 
 /**
  * Whether a card's value holds a reader's words: every value on a reader's
- * own card and on a run card that draws a reader's card (`RUN_READER_ROW`,
- * as `readerWroteCard` counts it), and on a card of a task whose title a
- * reader wrote, a value that names that title, as a timeline line naming it
- * is held. `card` and `task` are the card's and its task's aliases.
+ * own card and on a run card that draws a reader's card
+ * (`fm_run_reader_card`, the rule `readerWroteCard` reads), and on a card of
+ * a task whose title a reader wrote, a value that names that title, as a
+ * timeline line naming it is held. `card` and `task` are the card's and its
+ * task's aliases.
  */
 const CARD_HELD = (value: string, card = "c", task = "t") =>
-  `(${WORDS_HELD(`${card}.task_id`)} OR (${card}.author = 'host' AND instr(${card}.body, '${RUN_READER_ROW}') > 0) OR (${TITLE_HELD(`${card}.task_id`)} AND length(${task}.title) > 0 AND instr(${value}, ${task}.title) > 0))`;
+  `(${WORDS_HELD(`${card}.task_id`)} OR fm_run_reader_card(${card}.author, ${card}.body) = 1 OR (${TITLE_HELD(`${card}.task_id`)} AND length(${task}.title) > 0 AND instr(${value}, ${task}.title) > 0))`;
 
+/** A held card's marker: its task's by-key read, or for a card of no task, such as a run card, the card's own read. */
 const heldOnCard = (value: string) =>
-  `CASE WHEN ${CARD_HELD(value)} THEN ${readerWords("t.key")} ELSE ${value} END`;
+  `CASE WHEN ${CARD_HELD(value)} THEN CASE WHEN c.task_id IS NULL THEN ${readerCardWords("c.id")} ELSE ${readerWords("t.key")} END ELSE ${value} END`;
 
 /**
  * Each held value in an agent's form. A reader's task's every timeline text
@@ -894,8 +901,7 @@ const FOR_AGENTS: Held = {
   [THREAD_TEXT]: heldOnCard(STORED[THREAD_TEXT]),
   // A message's stored text carries the card it was typed under, excerpts
   // of its body and its settings, so a message to a reader's task, typed
-  // under a held card, or naming a title a reader wrote is held, as its
-  // `ask` line on the timeline is.
+  // under a held card, or naming a title a reader wrote is held.
   // i18n-exempt: SQL, never words a person reads
   [MESSAGE_TEXT]: `CASE WHEN ${WORDS_HELD("x.task_id")} OR (${TITLE_HELD("x.task_id")} AND length(t.title) > 0 AND instr(a.text, t.title) > 0) OR ${CARD_HELD("a.text", "k", "q")} THEN ${readerWords("t.key")} ELSE ${STORED[MESSAGE_TEXT]} END`,
 };
@@ -952,11 +958,20 @@ export function agentHeldMark(db: { prepare(sql: string): { get(): unknown } }):
 /**
  * `fm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held
  * ids the core worked out for this query (`held`), or 0. Not deterministic:
- * its answer moves with the record.
+ * its answer moves with the record. `fm_run_reader_card(author, body)`: 1
+ * when the card is a run card that draws a reader's card (`drawsReaderCard`).
  */
 export function registerAgentViewFunctions(db: ViewConnection, held: () => AgentHeld): void {
   db.function("fm_reader_hold", { deterministic: false }, (id: unknown) =>
     typeof id === "string" ? (held().get(id) ?? 0) : 0,
+  );
+  db.function("fm_run_reader_card", { deterministic: true }, (author: unknown, body: unknown) =>
+    drawsReaderCard({
+      author: typeof author === "string" ? author : null,
+      body: typeof body === "string" ? body : null,
+    })
+      ? 1
+      : 0,
   );
 }
 
