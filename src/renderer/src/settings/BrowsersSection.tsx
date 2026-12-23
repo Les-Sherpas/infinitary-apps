@@ -81,7 +81,13 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
       .catch(() => undefined);
     void browsersApi()
       .invite()
-      .then(setInvite, () => undefined);
+      .then(
+        (made) => {
+          setNow(Date.now());
+          setInvite(made);
+        },
+        () => undefined,
+      );
   }, [stale, invite]);
 
   const ids = view?.browsers.map((browser) => browser.id) ?? [];
