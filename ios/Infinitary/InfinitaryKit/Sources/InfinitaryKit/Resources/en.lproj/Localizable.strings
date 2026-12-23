@@ -3211,6 +3211,7 @@
 "panelFailingHeading" = "Background reads are failing";
 "panelFailingLooking" = "The first mate is looking into it.";
 "panelFailingStillShows" = "The panel still shows what it last read.";
+"panelHeaderSearchTasks" = "Search tasks";
 "panelHide" = "Hide";
 "panelIntegrationAskAgain" = "Ask again";
 "panelIntegrationAsking" = "This panel asks to %1$@ on %2$@. Its approval card is up.";

@@ -3211,6 +3211,7 @@
 "panelFailingHeading" = "Načítání na pozadí selhává";
 "panelFailingLooking" = "První důstojník to zkoumá.";
 "panelFailingStillShows" = "Panel dál ukazuje, co naposledy načetl.";
+"panelHeaderSearchTasks" = "Hledat úkoly";
 "panelHide" = "Skrýt";
 "panelIntegrationAskAgain" = "Zeptat se znovu";
 "panelIntegrationAsking" = "Tento panel žádá o svolení %1$@ ve službě %2$@. Jeho karta ke schválení je zobrazená.";

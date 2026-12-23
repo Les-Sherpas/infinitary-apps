@@ -108,6 +108,7 @@
     "other": "Las lecturas de {place} fallan desde las {time}, {count} intentos seguidos."
   },
   "panelFailingStillShows": "El panel sigue mostrando lo último que leyó.",
+  "panelHeaderSearchTasks": "Buscar tareas",
   "panelHide": "Ocultar",
   "panelIntegrationAskAgain": "Volver a preguntar",
   "panelIntegrationAsking": "Este panel pide permiso para {action} en {place}. Su tarjeta de aprobación está abierta.",

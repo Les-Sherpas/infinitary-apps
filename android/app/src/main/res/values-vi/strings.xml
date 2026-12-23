@@ -3604,6 +3604,7 @@
         <item quantity="other">Các lần đọc từ %2$s đã thất bại từ %3$s, liên tiếp %1$s lần thử.</item>
     </plurals>
     <string name="panelFailingStillShows">Bảng vẫn hiển thị dữ liệu lần đọc gần nhất.</string>
+    <string name="panelHeaderSearchTasks">Tìm kiếm tác vụ</string>
     <string name="panelHide">Ẩn</string>
     <string name="panelIntegrationAskAgain">Hỏi lại</string>
     <string name="panelIntegrationAsking">Bảng này xin phép %1$s trên %2$s. Thẻ phê duyệt đang mở.</string>

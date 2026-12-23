@@ -3734,6 +3734,7 @@
         <item quantity="other">Reads from %2$s have failed since %3$s, %1$s tries in a row.</item>
     </plurals>
     <string name="panelFailingStillShows">The panel still shows what it last read.</string>
+    <string name="panelHeaderSearchTasks">Search tasks</string>
     <string name="panelHide">Hide</string>
     <string name="panelIntegrationAskAgain">Ask again</string>
     <string name="panelIntegrationAsking">This panel asks to %1$s on %2$s. Its approval card is up.</string>

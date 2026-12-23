@@ -3994,6 +3994,7 @@
         <item quantity="other">Odczyty z %2$s nie udają się od %3$s – %1$s nieudanej próby z rzędu.</item>
     </plurals>
     <string name="panelFailingStillShows">Panel nadal pokazuje to, co odczytał ostatnio.</string>
+    <string name="panelHeaderSearchTasks">Szukaj zadań</string>
     <string name="panelHide">Ukryj</string>
     <string name="panelIntegrationAskAgain">Zapytaj ponownie</string>
     <string name="panelIntegrationAsking">Ten panel prosi o zgodę na działanie „%1$s” w %2$s. Karta z prośbą o zatwierdzenie jest już widoczna.</string>

@@ -3346,6 +3346,7 @@ object PhoneMessages {
     fun `panelFailingLooking`(): String = PhoneWords.format("panelFailingLooking", listOf())
     fun `panelFailingPlace`(`count`: Int, `place`: String, `time`: String): String = PhoneWords.format("panelFailingPlace", listOf(`count`, `place`, `time`), count = `count`)
     fun `panelFailingStillShows`(): String = PhoneWords.format("panelFailingStillShows", listOf())
+    fun `panelHeaderSearchTasks`(): String = PhoneWords.format("panelHeaderSearchTasks", listOf())
     fun `panelHide`(): String = PhoneWords.format("panelHide", listOf())
     fun `panelIntegrationAskAgain`(): String = PhoneWords.format("panelIntegrationAskAgain", listOf())
     fun `panelIntegrationAsking`(`action`: String, `place`: String): String = PhoneWords.format("panelIntegrationAsking", listOf(`action`, `place`))

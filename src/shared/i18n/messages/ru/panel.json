@@ -110,6 +110,7 @@
     "other": "Чтение из {place} не удаётся с {time}: {count} попытки подряд."
   },
   "panelFailingStillShows": "Панель по-прежнему показывает то, что прочитала в последний раз.",
+  "panelHeaderSearchTasks": "Поиск задач",
   "panelHide": "Скрыть",
   "panelIntegrationAskAgain": "Спросить снова",
   "panelIntegrationAsking": "Эта панель просит разрешения на действие «{action}» в {place}. Карточка с запросом уже показана.",

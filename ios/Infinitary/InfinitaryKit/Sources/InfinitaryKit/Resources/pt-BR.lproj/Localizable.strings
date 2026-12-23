@@ -3211,6 +3211,7 @@
 "panelFailingHeading" = "As leituras em segundo plano estão falhando";
 "panelFailingLooking" = "O imediato está verificando.";
 "panelFailingStillShows" = "O painel continua mostrando o que leu por último.";
+"panelHeaderSearchTasks" = "Buscar tarefas";
 "panelHide" = "Ocultar";
 "panelIntegrationAskAgain" = "Perguntar de novo";
 "panelIntegrationAsking" = "Este painel pede para %1$@ no %2$@. O cartão de aprovação está aberto.";

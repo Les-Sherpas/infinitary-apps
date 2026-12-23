@@ -104,6 +104,7 @@
     "other": "{place}에서 읽기가 {time}부터 실패하고 있어요. {count}번 연속이에요."
   },
   "panelFailingStillShows": "패널은 마지막으로 읽은 내용을 계속 보여 줘요.",
+  "panelHeaderSearchTasks": "작업 검색",
   "panelHide": "숨기기",
   "panelIntegrationAskAgain": "다시 요청",
   "panelIntegrationAsking": "이 패널이 {place}에서 다음을 하려고 요청해요: {action}. 승인 카드가 올라와 있어요.",

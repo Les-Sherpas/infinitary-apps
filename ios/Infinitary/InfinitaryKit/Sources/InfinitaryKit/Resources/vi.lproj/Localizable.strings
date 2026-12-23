@@ -3211,6 +3211,7 @@
 "panelFailingHeading" = "Các lần đọc nền đang thất bại";
 "panelFailingLooking" = "Thuyền phó đang kiểm tra việc này.";
 "panelFailingStillShows" = "Bảng vẫn hiển thị dữ liệu lần đọc gần nhất.";
+"panelHeaderSearchTasks" = "Tìm kiếm tác vụ";
 "panelHide" = "Ẩn";
 "panelIntegrationAskAgain" = "Hỏi lại";
 "panelIntegrationAsking" = "Bảng này xin phép %1$@ trên %2$@. Thẻ phê duyệt đang mở.";

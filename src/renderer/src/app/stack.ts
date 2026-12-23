@@ -1,3 +1,4 @@
+import { appPanelCardTitleWords } from "@shared/appPanelWords";
 import { type Card, onStage } from "@shared/cards";
 import type { RestartLock } from "@shared/channels/secrets";
 import type { PanelCardHeight, PanelCardWidth, StoreValue } from "@shared/personal/contracts";
@@ -39,6 +40,17 @@ export type PanelCardEntry = {
    */
   aim: string | null;
 };
+
+/**
+ * The title a panel's card shows on the stage and in the card list. A card
+ * one of the app's own panels names reads the app's words of the moment
+ * (`APP_PANEL_CARD_TITLE_WORDS`), whatever language it was put up in, so
+ * an open task board or Knowledge follows a language change; any other card
+ * reads the title it was put up with.
+ */
+export function panelCardTitle(card: Pick<PanelCardEntry, "panel" | "id" | "title">): string {
+  return appPanelCardTitleWords(card.panel, card.id)?.() ?? card.title;
+}
 
 /**
  * The conversation the window holds (docs/composer.md "The conversation"),

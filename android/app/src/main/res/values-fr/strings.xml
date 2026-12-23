@@ -3864,6 +3864,7 @@
         <item quantity="other">Les lectures depuis %2$s échouent depuis %3$s, %1$s essais d’affilée.</item>
     </plurals>
     <string name="panelFailingStillShows">Le panneau affiche toujours ce qu’il a lu en dernier.</string>
+    <string name="panelHeaderSearchTasks">Rechercher des tâches</string>
     <string name="panelHide">Masquer</string>
     <string name="panelIntegrationAskAgain">Redemander</string>
     <string name="panelIntegrationAsking">Ce panneau demande l’autorisation de %1$s sur %2$s. Sa carte d’approbation est affichée.</string>

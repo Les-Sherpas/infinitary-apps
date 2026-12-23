@@ -3604,6 +3604,7 @@
         <item quantity="other">%2$s에서 읽기가 %3$s부터 실패하고 있어요. %1$s번 연속이에요.</item>
     </plurals>
     <string name="panelFailingStillShows">패널은 마지막으로 읽은 내용을 계속 보여 줘요.</string>
+    <string name="panelHeaderSearchTasks">작업 검색</string>
     <string name="panelHide">숨기기</string>
     <string name="panelIntegrationAskAgain">다시 요청</string>
     <string name="panelIntegrationAsking">이 패널이 %2$s에서 다음을 하려고 요청해요: %1$s. 승인 카드가 올라와 있어요.</string>

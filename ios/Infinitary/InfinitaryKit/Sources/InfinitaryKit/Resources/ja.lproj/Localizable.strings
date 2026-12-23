@@ -3211,6 +3211,7 @@
 "panelFailingHeading" = "バックグラウンドの読み込みが失敗しています";
 "panelFailingLooking" = "一等航海士が調べています。";
 "panelFailingStillShows" = "パネルには最後に読み込んだ内容が表示されたままです。";
+"panelHeaderSearchTasks" = "タスクを検索";
 "panelHide" = "隠す";
 "panelIntegrationAskAgain" = "もう一度尋ねる";
 "panelIntegrationAsking" = "このパネルが %2$@ で「%1$@」の許可を求めています。承認カードが表示されています。";
