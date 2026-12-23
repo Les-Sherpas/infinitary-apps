@@ -80269,6 +80269,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `قرص بدء التشغيل`;
+      case "cs":
+        return `Spouštěcí disk`;
       case "de":
         return `Startvolume`;
       case "es":
@@ -85406,6 +85408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مجدول موارد النظام على ${name} متوقف: تبدأ تشغيلاته الثقيلة فورًا.${where}`;
+      case "cs":
+        return `Plánovač systémových prostředků na počítači ${name} je vypnutý: jeho náročné běhy se spouštějí hned.${where}`;
       case "de":
         return `Der Systemressourcen-Planer von ${name} ist aus: Seine aufwendigen Läufe starten sofort.${where}`;
       case "es":
@@ -85441,6 +85445,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مجدول موارد النظام على ${name} يعمل: تنتظر تشغيلاته الثقيلة دورها.${where}`;
+      case "cs":
+        return `Plánovač systémových prostředků na počítači ${name} je zapnutý: jeho náročné běhy čekají, až na ně přijde řada.${where}`;
       case "de":
         return `Der Systemressourcen-Planer von ${name} ist an: Seine aufwendigen Läufe warten, bis sie an der Reihe sind.${where}`;
       case "es":
@@ -177084,6 +177090,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مجدول موارد النظام`;
+      case "cs":
+        return `Plánovač systémových prostředků`;
       case "de":
         return `Systemressourcen-Planer`;
       case "es":
@@ -177118,6 +177126,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تنتظر التشغيلات الثقيلة لطاقمك دورها كي يحتفظ ${device} بما يكفي من المعالجات والذاكرة.`;
+      case "cs":
+        return `Náročné běhy vaší posádky čekají, až na ně přijde řada, aby počítači ${device} zůstalo dost procesorů a paměti.`;
       case "de":
         return `Die aufwendigen Läufe deiner Crew warten, bis sie an der Reihe sind, damit ${device} genug Prozessoren und Arbeitsspeicher behält.`;
       case "es":
@@ -177152,6 +177162,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مجدول موارد النظام على ${device}`;
+      case "cs":
+        return `Plánovač systémových prostředků na počítači ${device}`;
       case "de":
         return `Systemressourcen-Planer auf ${device}`;
       case "es":
@@ -177186,6 +177198,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إيقاف مجدول موارد النظام على ${device}؟`;
+      case "cs":
+        return `Vypnout plánovač systémových prostředků na počítači ${device}?`;
       case "de":
         return `Systemressourcen-Planer auf ${device} ausschalten?`;
       case "es":
@@ -177219,6 +177233,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `التشغيلات الجارية بالفعل تستمر.`;
+      case "cs":
+        return `Běhy, které už probíhají, poběží dál.`;
       case "de":
         return `Läufe, die schon laufen, laufen weiter.`;
       case "es":
@@ -177265,6 +177281,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             return `${count} تشغيلًا تنتظر هناك تبدأ فورًا.`;
           default:
             return `${count} تشغيل ينتظر هناك يبدأ فورًا.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} běh, který tam čeká, se spustí hned.`;
+          case "few":
+            return `${count} běhy, které tam čekají, se spustí hned.`;
+          case "many":
+            return `${count} běhu, které tam čekají, se spustí hned.`;
+          default:
+            return `${count} běhů, které tam čekají, se spustí hned.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
@@ -177373,6 +177400,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكن قراءة حالة مجدول موارد النظام لكل حاسوب الآن، لذا لم يتغير شيء.`;
+      case "cs":
+        return `Stav plánovače systémových prostředků jednotlivých počítačů teď nelze načíst, takže se nic nezměnilo.`;
       case "de":
         return `Wie der Systemressourcen-Planer jedes Computers steht, kann gerade nicht gelesen werden, daher hat sich nichts geändert.`;
       case "es":
@@ -181909,6 +181938,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أثناء عمله`;
+      case "cs":
+        return `Během práce`;
       case "de":
         return `Während er arbeitet`;
       case "es":
