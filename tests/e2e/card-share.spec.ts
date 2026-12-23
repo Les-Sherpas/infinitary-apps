@@ -172,13 +172,13 @@ const copies = (sent: Sent[]) =>
       (one.method === "PUT" && one.path.endsWith("/card")),
   );
 
-/** The data of each `card_link_created` Diagnostics recorded, waiting or sent, as the body it goes as. */
-async function shareEvents(page: Page): Promise<unknown[]> {
+/** The install ID and data of each `card_link_created` Diagnostics recorded, waiting or sent, as the body it goes as. */
+async function shareEvents(page: Page): Promise<{ id: unknown; data: unknown }[]> {
   const preview = await page.evaluate(() => window.infinitary.settings.sharingPreview());
   return [...preview.diagnostics.sent, ...preview.diagnostics.pending]
-    .map((record) => record.body.payload as { name: string; data: unknown })
+    .map((record) => record.body.payload as { name: string; id: unknown; data: unknown })
     .filter((payload) => payload.name === "card_link_created")
-    .map((payload) => payload.data);
+    .map(({ id, data }) => ({ id, data }));
 }
 
 test("Share opens the panel from the card's menu and the command, and Create link sends only what the panel shows", async () => {
@@ -319,7 +319,10 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       );
       // INF-16627, the captain's choice "Yes: a Diagnostics event per share, under its install ID".
       const version = (await page.evaluate(() => window.infinitary.app.healthcheck())).version;
-      await expect.poll(() => shareEvents(page)).toEqual([{ version }]);
+      const installId = (await page.evaluate(() => window.infinitary.settings.getSharing()))
+        .diagnostics.installId;
+      expect(installId).toEqual(expect.any(String));
+      await expect.poll(() => shareEvents(page)).toEqual([{ id: installId, data: { version } }]);
     });
 
     await test.step("End link ends it at the service and the panel offers Create link again", async () => {
@@ -335,6 +338,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await panel(page).locator("[data-share-create]").click();
       const again = (await panel(page).locator("[data-share-link-url]").textContent()) ?? "";
       await expect.poll(async () => (await shareEvents(page)).length).toBe(2);
+      expect(new Set((await shareEvents(page)).map((event) => event.id)).size).toBe(1);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await page.getByRole("button", { name: "Settings" }).click();
       const row = page.locator("[data-card-links] [data-card-link]");
