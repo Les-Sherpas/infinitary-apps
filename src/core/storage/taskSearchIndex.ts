@@ -124,7 +124,8 @@ export function addTaskSearchIndex(db: AppDatabase): void {
       PRIMARY KEY (kind, ref)
     ) WITHOUT ROWID;
     CREATE TABLE task_search_fill (id INTEGER PRIMARY KEY CHECK (id = 1), after_rowid INTEGER);
-    INSERT INTO task_search_fill (id, after_rowid) VALUES (1, 0);
+    INSERT INTO task_search_fill (id, after_rowid)
+      VALUES (1, CASE WHEN EXISTS (SELECT 1 FROM tasks) THEN 0 END);
   `);
   createTriggers(db);
 }
@@ -260,13 +261,7 @@ export class TaskSearchIndex {
   rebuild(): void {
     this.db.transaction(() => {
       this.clear();
-      // i18n-exempt: SQL, never shown to a person
-      prepared(this.db, "UPDATE task_search_fill SET after_rowid = NULL WHERE id = 1").run();
-      // i18n-exempt: SQL, never shown to a person
-      for (const { id } of this.db.prepare("SELECT id FROM tasks ORDER BY rowid").all() as {
-        id: string;
-      }[])
-        this.writeTask(id);
+      while (this.fillStep()) {}
     })();
   }
 
