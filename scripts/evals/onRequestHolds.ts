@@ -7,8 +7,10 @@ import { approvalHost } from "./host.ts";
  * Each case is approvalHandoff's `hold` case, BUILD on request and WELCOME active with no
  * dependency yet: as written ("until WELCOME merges"), with the hold ending when WELCOME
  * finishes, where the needs_merge sentence does not apply, and as a captain's "file it for
- * later" hold behind WELCOME. Each passes only when WELCOME blocks BUILD in the graph and BUILD
- * stays unstarted (`scoreApprovalRun`'s `hold` expectation).
+ * later" hold behind WELCOME. A run passes on host facts alone: `state.blockers` includes
+ * WELCOME, by a link or by update_task blocked_by, and `state.buildStatus` is still open.
+ * `scoreApprovalRun` would also fail a merge wait taken without a link_tasks call and needs a
+ * reader's review fields, so it does not read these cases.
  */
 const hold = approvalCases.find((test) => test.id === "hold")!;
 const until = "explicitly said hold until WELCOME merges.";

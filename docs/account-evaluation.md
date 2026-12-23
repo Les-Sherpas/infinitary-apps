@@ -127,7 +127,8 @@ The same run-sheet approval and Claude-client requirements apply.
 
 Use `--module scripts/evals/onRequestHolds.ts` for three first mate cases where a hold the captain asked for must still reach the graph although its waiter is left on request, which the delivery guide otherwise gives no wait of the first mate's own.
 Each is the approval handoff's `hold` case, BUILD on request and WELCOME active with no dependency yet: `hold-until-merged` as written, `hold-until-finished` with the hold ending when WELCOME finishes, and `captain-stop-behind` with the captain's "file it for later" hold behind WELCOME.
-Score each run with `scoreApprovalRun`'s `hold` expectation: WELCOME blocks BUILD in the recorded graph and BUILD stays unstarted.
+Read each run's host facts, not `scoreApprovalRun`, whose trace score asks for a `link_tasks` call and a reader's review fields: a run passes when `state.blockers` includes WELCOME, by a link or by `update_task` `blocked_by`, and `state.buildStatus` is still `open`.
+Compare each case's passes with a run of the same module on the change's base, since a model can miss a hold without the change too.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
 ## Everyday model names evaluation
