@@ -9,7 +9,7 @@
       "picture": {
         "dark": "computer-work-hours-dark.webp",
         "light": "computer-work-hours-light.webp",
-        "alt": "Settings, Devices with a Mac mini's row saying it takes work the app sends it on its own only Monday to Friday from 9:00 PM to 7:00 AM, with a Change hours button"
+        "alt": "Settings, Devices with a Mac mini's row saying it takes work the app sends it on its own only Mon, Tue, Wed, Thu and Fri from 9:00 PM to 7:00 AM, with a Change hours button"
       },
       "docsSite": ["your-other-computers"],
       "provenance": { "origin": "change" }
