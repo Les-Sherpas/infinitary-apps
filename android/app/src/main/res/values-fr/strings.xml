@@ -1355,8 +1355,11 @@
     <string name="cardReviewModelChevron">Choisir un modèle pour %1$s</string>
     <string name="cardReviewModelChevronPicked">Choisir un modèle pour %1$s, actuellement %2$s. Suppr l’efface</string>
     <string name="cardReviewModelHead">%1$s avec</string>
+    <string name="cardReviewModelNoMenu">Ce bouton ne propose pas de menu de modèles pour l’instant</string>
+    <string name="cardReviewModelNoRouting">Impossible de lire les modèles là où cette relecture tournerait</string>
     <string name="cardReviewModelNone">Aucun modèle de ce niveau ne peut faire cette relecture maintenant</string>
     <string name="cardReviewModelPlanned">A planifié ceci</string>
+    <string name="cardReviewModelStarted">La relecture %2$s tourne sur %1$s, choisi sur la carte</string>
     <string name="cardReviewModelWith">%1$s avec %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s partie nouvelle</item>

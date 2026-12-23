@@ -130,8 +130,9 @@ describe("Critique's model menu", () => {
 
   it("answers why for a button that offers no menu", async () => {
     const h = await planned();
-    expect(await h.supervisor.cardActions.reviewModels.read(h.cardId(), "build")).toMatchObject({
+    expect(await h.supervisor.cardActions.reviewModels.read(h.cardId(), "build")).toEqual({
       ok: false,
+      reason: "no-menu",
     });
   });
 

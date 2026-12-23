@@ -1113,8 +1113,11 @@ public enum PhoneMessages {
     public static func `cardReviewModelChevron`(`button`: String) -> String { PhoneWords.format("cardReviewModelChevron", [`button`]) }
     public static func `cardReviewModelChevronPicked`(`button`: String, `model`: String) -> String { PhoneWords.format("cardReviewModelChevronPicked", [`button`, `model`]) }
     public static func `cardReviewModelHead`(`button`: String) -> String { PhoneWords.format("cardReviewModelHead", [`button`]) }
+    public static func `cardReviewModelNoMenu`() -> String { PhoneWords.format("cardReviewModelNoMenu", []) }
+    public static func `cardReviewModelNoRouting`() -> String { PhoneWords.format("cardReviewModelNoRouting", []) }
     public static func `cardReviewModelNone`() -> String { PhoneWords.format("cardReviewModelNone", []) }
     public static func `cardReviewModelPlanned`() -> String { PhoneWords.format("cardReviewModelPlanned", []) }
+    public static func `cardReviewModelStarted`(`model`: String, `review`: String) -> String { PhoneWords.format("cardReviewModelStarted", [`model`, `review`]) }
     public static func `cardReviewModelWith`(`button`: String, `model`: String) -> String { PhoneWords.format("cardReviewModelWith", [`button`, `model`]) }
     public static func `cardRevisedPartsNew`(`count`: Int) -> String { PhoneWords.format("cardRevisedPartsNew", [`count`]) }
     public static func `cardRevisedPartsRemoved`(`count`: Int) -> String { PhoneWords.format("cardRevisedPartsRemoved", [`count`]) }
@@ -9928,8 +9931,11 @@ extension PhoneWords {
         "cardReviewModelChevron": ["button"],
         "cardReviewModelChevronPicked": ["button", "model"],
         "cardReviewModelHead": ["button"],
+        "cardReviewModelNoMenu": [],
+        "cardReviewModelNoRouting": [],
         "cardReviewModelNone": [],
         "cardReviewModelPlanned": [],
+        "cardReviewModelStarted": ["model", "review"],
         "cardReviewModelWith": ["button", "model"],
         "cardRevisedPartsNew": ["count"],
         "cardRevisedPartsRemoved": ["count"],

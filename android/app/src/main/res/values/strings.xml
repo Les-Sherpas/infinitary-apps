@@ -1294,8 +1294,11 @@
     <string name="cardReviewModelChevron">Choose a model for %1$s</string>
     <string name="cardReviewModelChevronPicked">Choose a model for %1$s, now %2$s. Delete clears it</string>
     <string name="cardReviewModelHead">%1$s with</string>
+    <string name="cardReviewModelNoMenu">This button offers no model menu now</string>
+    <string name="cardReviewModelNoRouting">Nothing can read the models where this review would run</string>
     <string name="cardReviewModelNone">No model at this level can take this review now</string>
     <string name="cardReviewModelPlanned">Planned this</string>
+    <string name="cardReviewModelStarted">Review %2$s runs on %1$s, picked on the card</string>
     <string name="cardReviewModelWith">%1$s with %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s part new</item>

@@ -43754,6 +43754,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${button} with`;
   }
+  function cardReviewModelNoMenu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يقدّم هذا الزر قائمة نماذج الآن`;
+      case "cs":
+        return `Toto tlačítko teď nenabízí nabídku modelů`;
+      case "de":
+        return `Diese Schaltfläche bietet jetzt kein Modellmenü`;
+      case "es":
+        return `Este botón no ofrece ahora un menú de modelos`;
+      case "fr":
+        return `Ce bouton ne propose pas de menu de modèles pour l’instant`;
+      case "ja":
+        return `このボタンには今モデルのメニューがありません`;
+      case "ko":
+        return `이 버튼은 지금 모델 메뉴를 제공하지 않습니다`;
+      case "pl":
+        return `Ten przycisk nie ma teraz menu modeli`;
+      case "pt-BR":
+        return `Este botão não oferece um menu de modelos agora`;
+      case "ru":
+        return `У этой кнопки сейчас нет меню моделей`;
+      case "vi":
+        return `Nút này hiện không có menu mô hình`;
+      case "zh-Hans":
+        return `此按钮目前不提供模型菜单`;
+      case "zh-Hant":
+        return `此按鈕目前不提供模型選單`;
+      case "en-XA":
+        return `[Ţĥîš ƀûţţöñ öƒƒéŕš ñö ɱöðéļ ɱéñû ñöŵ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This button offers no model menu now‬`;
+    }
+    return `This button offers no model menu now`;
+  }
+  function cardReviewModelNoRouting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء يستطيع قراءة النماذج حيث ستجري هذه المراجعة`;
+      case "cs":
+        return `Modely tam, kde by tato kontrola běžela, nelze přečíst`;
+      case "de":
+        return `Die Modelle dort, wo diese Prüfung liefe, lassen sich nicht lesen`;
+      case "es":
+        return `No se pueden leer los modelos donde se haría esta revisión`;
+      case "fr":
+        return `Impossible de lire les modèles là où cette relecture tournerait`;
+      case "ja":
+        return `このレビューを実行する場所のモデルを読み取れません`;
+      case "ko":
+        return `이 검토가 실행될 곳의 모델을 읽을 수 없습니다`;
+      case "pl":
+        return `Nie można odczytać modeli tam, gdzie działałby ten przegląd`;
+      case "pt-BR":
+        return `Não é possível ler os modelos onde esta revisão rodaria`;
+      case "ru":
+        return `Не удаётся прочитать модели там, где шла бы эта проверка`;
+      case "vi":
+        return `Không đọc được các mô hình ở nơi lần xem xét này sẽ chạy`;
+      case "zh-Hans":
+        return `无法读取这次审查将运行之处的模型`;
+      case "zh-Hant":
+        return `無法讀取這次審查將執行之處的模型`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ çáñ ŕéáð ţĥé ɱöðéļš ŵĥéŕé ţĥîš ŕéṽîéŵ ŵöûļð ŕûñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing can read the models where this review would run‬`;
+    }
+    return `Nothing can read the models where this review would run`;
+  }
   function cardReviewModelNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -43823,6 +43893,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Planned this‬`;
     }
     return `Planned this`;
+  }
+  function cardReviewModelStarted(input2) {
+    const model = input2.model;
+    const review = input2.review;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراجعة ${review} تجري على ${model}، المختار على البطاقة`;
+      case "cs":
+        return `Kontrola ${review} běží na modelu ${model} vybraném na kartě`;
+      case "de":
+        return `Prüfung ${review} läuft auf ${model}, auf der Karte gewählt`;
+      case "es":
+        return `La revisión ${review} se hace con ${model}, elegido en la tarjeta`;
+      case "fr":
+        return `La relecture ${review} tourne sur ${model}, choisi sur la carte`;
+      case "ja":
+        return `レビュー ${review} はカードで選んだ ${model} で実行します`;
+      case "ko":
+        return `검토 ${review}은(는) 카드에서 고른 ${model}(으)로 실행됩니다`;
+      case "pl":
+        return `Przegląd ${review} działa na modelu ${model} wybranym na karcie`;
+      case "pt-BR":
+        return `A revisão ${review} roda no ${model}, escolhido no cartão`;
+      case "ru":
+        return `Проверка ${review} идёт на ${model}, выбранной на карточке`;
+      case "vi":
+        return `Lần xem xét ${review} chạy trên ${model}, được chọn trên thẻ`;
+      case "zh-Hans":
+        return `审查 ${review} 使用卡片上选的 ${model} 运行`;
+      case "zh-Hant":
+        return `審查 ${review} 使用卡片上選的 ${model} 執行`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ ${review} ŕûñš öñ ${model}, þîçķéð öñ ţĥé çáŕð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Review ‬${review}‮ runs on ‬${model}‮, picked on the card‬`;
+    }
+    return `Review ${review} runs on ${model}, picked on the card`;
   }
   function cardReviewModelWith(input2) {
     const button = input2.button;
@@ -292219,8 +292326,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardReviewModelChevron,
     cardReviewModelChevronPicked,
     cardReviewModelHead,
+    cardReviewModelNoMenu,
+    cardReviewModelNoRouting,
     cardReviewModelNone,
     cardReviewModelPlanned,
+    cardReviewModelStarted,
     cardReviewModelWith,
     cardRevisedPartsNew,
     cardRevisedPartsRemoved,
@@ -299632,8 +299742,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardReviewModelChevron": ["button"],
     "cardReviewModelChevronPicked": ["button", "model"],
     "cardReviewModelHead": ["button"],
+    "cardReviewModelNoMenu": [],
+    "cardReviewModelNoRouting": [],
     "cardReviewModelNone": [],
     "cardReviewModelPlanned": [],
+    "cardReviewModelStarted": ["model", "review"],
     "cardReviewModelWith": ["button", "model"],
     "cardRevisedPartsNew": ["count"],
     "cardRevisedPartsRemoved": ["count"],
@@ -328524,11 +328637,17 @@ ${startersHtml()}`;
     key: string().min(1),
     name: string(),
     provider: string(),
-    miss: switchMissSchema.optional()
+    miss: switchMissSchema.optional(),
+    tag: _enum(["planned", "built"]).optional()
   });
   const switchLevelSchema = object({
     level: slotSchema,
-    auto: object({ key: string().min(1), name: string() }).optional(),
+    auto: object({
+      key: string().min(1),
+      name: string(),
+      /** A review button's menu only: a standing direction decided this pick. */
+      direction: literal(true).optional()
+    }).optional(),
     models: array(switchModelSchema)
   });
   discriminatedUnion("ok", [

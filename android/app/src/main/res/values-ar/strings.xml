@@ -1538,8 +1538,11 @@
     <string name="cardReviewModelChevron">اختر نموذجًا لـ %1$s</string>
     <string name="cardReviewModelChevronPicked">اختر نموذجًا لـ %1$s، الآن %2$s. يمسحه Delete</string>
     <string name="cardReviewModelHead">%1$s باستخدام</string>
+    <string name="cardReviewModelNoMenu">لا يقدّم هذا الزر قائمة نماذج الآن</string>
+    <string name="cardReviewModelNoRouting">لا شيء يستطيع قراءة النماذج حيث ستجري هذه المراجعة</string>
     <string name="cardReviewModelNone">لا يوجد نموذج في هذا المستوى يمكنه تولّي هذه المراجعة الآن</string>
     <string name="cardReviewModelPlanned">خطّط لهذا</string>
+    <string name="cardReviewModelStarted">المراجعة %2$s تجري على %1$s، المختار على البطاقة</string>
     <string name="cardReviewModelWith">%1$s باستخدام %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="zero">%1$s جزء جديد</item>

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
-import type { SwitchMiss } from "@shared/modelSwitch";
+import { SWITCH_MISS_MESSAGES, type SwitchMiss } from "@shared/modelSwitch";
 import {
   isPlanCritique,
   PLAN_CRITIQUE_ACTION,
@@ -11,7 +11,6 @@ import {
 } from "@shared/planCritique";
 import type { PlanPart } from "@shared/planParts";
 import { CRITIQUE_LINE } from "@shared/quietRevision";
-import { SWITCH_MISS_MESSAGES } from "@shared/reviewModels";
 import type { EmittedAction } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { PlanCritique, PlanCritiqueRun } from "../storage/taskRecordTypes";

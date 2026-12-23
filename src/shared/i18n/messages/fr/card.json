@@ -616,8 +616,11 @@
   "cardReviewModelChevron": "Choisir un modèle pour {button}",
   "cardReviewModelChevronPicked": "Choisir un modèle pour {button}, actuellement {model}. Suppr l’efface",
   "cardReviewModelHead": "{button} avec",
+  "cardReviewModelNoMenu": "Ce bouton ne propose pas de menu de modèles pour l’instant",
+  "cardReviewModelNoRouting": "Impossible de lire les modèles là où cette relecture tournerait",
   "cardReviewModelNone": "Aucun modèle de ce niveau ne peut faire cette relecture maintenant",
   "cardReviewModelPlanned": "A planifié ceci",
+  "cardReviewModelStarted": "La relecture {review} tourne sur {model}, choisi sur la carte",
   "cardReviewModelWith": "{button} avec {model}",
   "cardRevisedPartsNew": {
     "plural": "count",

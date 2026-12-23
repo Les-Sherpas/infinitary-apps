@@ -1355,8 +1355,11 @@
     <string name="cardReviewModelChevron">Elegir un modelo para %1$s</string>
     <string name="cardReviewModelChevronPicked">Elegir un modelo para %1$s, ahora %2$s. Suprimir lo quita</string>
     <string name="cardReviewModelHead">%1$s con</string>
+    <string name="cardReviewModelNoMenu">Este botón no ofrece ahora un menú de modelos</string>
+    <string name="cardReviewModelNoRouting">No se pueden leer los modelos donde se haría esta revisión</string>
     <string name="cardReviewModelNone">Ningún modelo de este nivel puede hacer esta revisión ahora</string>
     <string name="cardReviewModelPlanned">Planificó esto</string>
+    <string name="cardReviewModelStarted">La revisión %2$s se hace con %1$s, elegido en la tarjeta</string>
     <string name="cardReviewModelWith">%1$s con %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s parte nueva</item>

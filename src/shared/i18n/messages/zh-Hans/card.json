@@ -556,8 +556,11 @@
   "cardReviewModelChevron": "为{button}选择模型",
   "cardReviewModelChevronPicked": "为{button}选择模型，当前为 {model}。按 Delete 清除",
   "cardReviewModelHead": "{button}所用模型",
+  "cardReviewModelNoMenu": "此按钮目前不提供模型菜单",
+  "cardReviewModelNoRouting": "无法读取这次审查将运行之处的模型",
   "cardReviewModelNone": "此级别目前没有模型能接这次审查",
   "cardReviewModelPlanned": "规划了这个",
+  "cardReviewModelStarted": "审查 {review} 使用卡片上选的 {model} 运行",
   "cardReviewModelWith": "用 {model} {button}",
   "cardRevisedPartsNew": {
     "plural": "count",

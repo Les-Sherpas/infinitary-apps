@@ -556,8 +556,11 @@
   "cardReviewModelChevron": "{button}のモデルを選ぶ",
   "cardReviewModelChevronPicked": "{button}のモデルを選ぶ。現在は{model}。Deleteで解除",
   "cardReviewModelHead": "{button}に使うモデル",
+  "cardReviewModelNoMenu": "このボタンには今モデルのメニューがありません",
+  "cardReviewModelNoRouting": "このレビューを実行する場所のモデルを読み取れません",
   "cardReviewModelNone": "このレベルでこのレビューを引き受けられるモデルは今ありません",
   "cardReviewModelPlanned": "これを計画",
+  "cardReviewModelStarted": "レビュー {review} はカードで選んだ {model} で実行します",
   "cardReviewModelWith": "{model}で{button}",
   "cardRevisedPartsNew": {
     "plural": "count",

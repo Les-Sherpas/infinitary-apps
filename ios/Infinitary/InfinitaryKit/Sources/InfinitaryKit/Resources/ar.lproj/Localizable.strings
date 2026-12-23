@@ -1047,8 +1047,11 @@
 "cardReviewModelChevron" = "اختر نموذجًا لـ %1$@";
 "cardReviewModelChevronPicked" = "اختر نموذجًا لـ %1$@، الآن %2$@. يمسحه Delete";
 "cardReviewModelHead" = "%1$@ باستخدام";
+"cardReviewModelNoMenu" = "لا يقدّم هذا الزر قائمة نماذج الآن";
+"cardReviewModelNoRouting" = "لا شيء يستطيع قراءة النماذج حيث ستجري هذه المراجعة";
 "cardReviewModelNone" = "لا يوجد نموذج في هذا المستوى يمكنه تولّي هذه المراجعة الآن";
 "cardReviewModelPlanned" = "خطّط لهذا";
+"cardReviewModelStarted" = "المراجعة %2$@ تجري على %1$@، المختار على البطاقة";
 "cardReviewModelWith" = "%1$@ باستخدام %2$@";
 "cardRevisedRemoved" = "حُذف %1$@";
 "cardRevisedRevised" = "عُدّلت %1$@";

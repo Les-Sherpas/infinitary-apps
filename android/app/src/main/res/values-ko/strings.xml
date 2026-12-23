@@ -1233,8 +1233,11 @@
     <string name="cardReviewModelChevron">%1$s에 쓸 모델 선택</string>
     <string name="cardReviewModelChevronPicked">%1$s에 쓸 모델 선택, 현재 %2$s. Delete로 해제</string>
     <string name="cardReviewModelHead">%1$s에 쓸 모델</string>
+    <string name="cardReviewModelNoMenu">이 버튼은 지금 모델 메뉴를 제공하지 않습니다</string>
+    <string name="cardReviewModelNoRouting">이 검토가 실행될 곳의 모델을 읽을 수 없습니다</string>
     <string name="cardReviewModelNone">지금 이 수준에서 이 검토를 맡을 수 있는 모델이 없습니다</string>
     <string name="cardReviewModelPlanned">이것을 계획함</string>
+    <string name="cardReviewModelStarted">검토 %2$s은(는) 카드에서 고른 %1$s(으)로 실행됩니다</string>
     <string name="cardReviewModelWith">%2$s(으)로 %1$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">새 부분 %1$s개</item>

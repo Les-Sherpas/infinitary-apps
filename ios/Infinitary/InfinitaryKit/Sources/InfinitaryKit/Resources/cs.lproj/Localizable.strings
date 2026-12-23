@@ -1047,8 +1047,11 @@
 "cardReviewModelChevron" = "Vybrat model pro %1$@";
 "cardReviewModelChevronPicked" = "Vybrat model pro %1$@, teď %2$@. Delete jej zruší";
 "cardReviewModelHead" = "%1$@ s modelem";
+"cardReviewModelNoMenu" = "Toto tlačítko teď nenabízí nabídku modelů";
+"cardReviewModelNoRouting" = "Modely tam, kde by tato kontrola běžela, nelze přečíst";
 "cardReviewModelNone" = "Tuto kontrolu teď nemůže převzít žádný model na této úrovni";
 "cardReviewModelPlanned" = "Naplánoval toto";
+"cardReviewModelStarted" = "Kontrola %2$@ běží na modelu %1$@ vybraném na kartě";
 "cardReviewModelWith" = "%1$@ s modelem %2$@";
 "cardRevisedRemoved" = "Odebráno: %1$@";
 "cardRevisedRevised" = "Upraveno %1$@";

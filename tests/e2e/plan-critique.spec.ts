@@ -102,7 +102,7 @@ test("Critique on a ready plan card starts a critique, closes nothing, and the p
       (m.cardPlanCritiqueEarlier({ model: "" }).split(",")[1] ?? "").trim(),
     );
     await expect(
-      shownEntry(page).getByRole("button", { name: m.cardPlanCritiqueAgain() }),
+      shownEntry(page).getByRole("button", { name: m.cardPlanCritiqueAgain(), exact: true }),
     ).toBeVisible();
     if (SHOTS) await regionShot(card, `${SHOTS}/after-plan-card-revised.png`);
 

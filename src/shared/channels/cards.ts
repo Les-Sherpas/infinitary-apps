@@ -138,9 +138,6 @@ export const cardChannels = {
     request: z.tuple([z.string()]),
     response: cardThreadSchema,
   },
-  // Each open card's unsent draft (`card-drafts.md`; docs/card-authoring.md,
-  // "Unsent picks follow you"): a window reads every one at each welcome,
-  // then follows the `inf:cards:draft` live frame.
   // The model menu on a card's review button (`review-model-menu.md`;
   // docs/delivery-rigor.md, "Choosing the model that reviews"): what it
   // lists, read where the run would go. Reading starts nothing.
@@ -151,6 +148,9 @@ export const cardChannels = {
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(256)]),
     response: reviewModelsSchema,
   },
+  // Each open card's unsent draft (`card-drafts.md`; docs/card-authoring.md,
+  // "Unsent picks follow you"): a window reads every one at each welcome,
+  // then follows the `inf:cards:draft` live frame.
   "inf:cards:drafts": {
     effect: "read",
     surface: "core",

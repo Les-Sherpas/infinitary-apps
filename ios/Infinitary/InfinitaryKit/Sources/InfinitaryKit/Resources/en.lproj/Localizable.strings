@@ -1047,8 +1047,11 @@
 "cardReviewModelChevron" = "Choose a model for %1$@";
 "cardReviewModelChevronPicked" = "Choose a model for %1$@, now %2$@. Delete clears it";
 "cardReviewModelHead" = "%1$@ with";
+"cardReviewModelNoMenu" = "This button offers no model menu now";
+"cardReviewModelNoRouting" = "Nothing can read the models where this review would run";
 "cardReviewModelNone" = "No model at this level can take this review now";
 "cardReviewModelPlanned" = "Planned this";
+"cardReviewModelStarted" = "Review %2$@ runs on %1$@, picked on the card";
 "cardReviewModelWith" = "%1$@ with %2$@";
 "cardRevisedRemoved" = "%1$@ removed";
 "cardRevisedRevised" = "Revised %1$@";

@@ -1233,8 +1233,11 @@
     <string name="cardReviewModelChevron">為%1$s選擇模型</string>
     <string name="cardReviewModelChevronPicked">為%1$s選擇模型，目前為 %2$s。按 Delete 清除</string>
     <string name="cardReviewModelHead">%1$s所用模型</string>
+    <string name="cardReviewModelNoMenu">此按鈕目前不提供模型選單</string>
+    <string name="cardReviewModelNoRouting">無法讀取這次審查將執行之處的模型</string>
     <string name="cardReviewModelNone">此級別目前沒有模型能接這次審查</string>
     <string name="cardReviewModelPlanned">規劃了這個</string>
+    <string name="cardReviewModelStarted">審查 %2$s 使用卡片上選的 %1$s 執行</string>
     <string name="cardReviewModelWith">用 %2$s %1$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">新增 %1$s 個部分</item>

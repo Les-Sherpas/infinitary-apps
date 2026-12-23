@@ -1416,8 +1416,11 @@
     <string name="cardReviewModelChevron">Выбрать модель для «%1$s»</string>
     <string name="cardReviewModelChevronPicked">Выбрать модель для «%1$s», сейчас %2$s. Delete сбрасывает</string>
     <string name="cardReviewModelHead">%1$s на модели</string>
+    <string name="cardReviewModelNoMenu">У этой кнопки сейчас нет меню моделей</string>
+    <string name="cardReviewModelNoRouting">Не удаётся прочитать модели там, где шла бы эта проверка</string>
     <string name="cardReviewModelNone">Ни одна модель этого уровня сейчас не может взять эту проверку</string>
     <string name="cardReviewModelPlanned">Спланировала это</string>
+    <string name="cardReviewModelStarted">Проверка %2$s идёт на %1$s, выбранной на карточке</string>
     <string name="cardReviewModelWith">%1$s на %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s новая часть</item>

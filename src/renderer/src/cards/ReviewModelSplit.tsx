@@ -1,16 +1,16 @@
 import type { CardAction } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import type { Slot } from "@shared/modelSlots";
-import { type ReviewModels, SWITCH_MISS_MESSAGES } from "@shared/reviewModels";
+import type { ReviewModels } from "@shared/reviewModels";
 import type React from "react";
 import { useCallback, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import type { StoredReviewModelPick } from "../app/reviewModelPicks";
 import { useShellStore } from "../app/store";
 import { type CascadeItem, MenuCascade } from "../design/core/MenuCascade";
-import type { RowMenuItem } from "../design/core/MenuPanel";
 import { useRestLabelWith } from "../design/core/restLabel";
-import { SlotBars, slotWords } from "../design/quota/SlotBadge";
+import { slotWords } from "../design/quota/SlotBadge";
+import { modelMenuItems } from "./RecordModelMenu";
 
 /** Where the model's or level's name sits in the button's words, whatever the language's order. */
 const NAME_MARK = "\u0000";
@@ -46,14 +46,23 @@ function pickName(pick: StoredReviewModelPick): string {
   return "level" in pick.pick ? slotWords(pick.pick.level) : (pick.name ?? pick.pick.model);
 }
 
+/** What the menu read: the host's answer, or a read that failed with its raw error. */
+type MenuRead = ReviewModels | { ok: false; error: string };
+
+/** Why a card's button lists no models now, in the catalog's words. */
+const UNREAD_WORDS: Record<Extract<ReviewModels, { ok: false }>["reason"], () => string> = {
+  "no-menu": () => m.cardReviewModelNoMenu(),
+  "no-routing": () => m.cardReviewModelNoRouting(),
+};
+
 /**
- * The menu's items: Auto first, checked while nothing is picked, then one
- * row per Difficulty level, each opening that level's Auto, which names the
- * app's pick there now, and every model placed there with its provider or
- * whose model it is, a dim one saying why it cannot take the run.
+ * The menu's items: Auto first, checked while nothing is picked, then the
+ * record menu's levels (`modelMenuItems`), the planner's or builder's model
+ * tagged in place of its provider and a level's Auto naming a standing
+ * direction's pick.
  */
 export function reviewModelItems(
-  read: ReviewModels | null,
+  read: MenuRead | null,
   actionId: string,
   pick: StoredReviewModelPick | undefined,
   choose: (next: StoredReviewModelPick | null) => void,
@@ -75,85 +84,44 @@ export function reviewModelItems(
     return [
       auto,
       { separator: true },
-      { id: "unread", label: m.recordModelMenuUnread(), detail: read.text, disabled: true },
+      {
+        id: "unread",
+        label: m.recordModelMenuUnread(),
+        detail: "reason" in read ? UNREAD_WORDS[read.reason]() : read.error,
+        disabled: true,
+      },
     ];
-  const pickedLevel: Slot | undefined = pick
+  const level: Slot | undefined = pick
     ? "level" in pick.pick
       ? pick.pick.level
       : pick.level
     : undefined;
-  const named = pick && "model" in pick.pick ? pick.pick.model : undefined;
   return [
     auto,
     { separator: true },
-    ...read.levels.map((each): CascadeItem => {
-      const here = pickedLevel === each.level;
-      const models: RowMenuItem[] = each.models.map((model) => {
-        const chosen = here && named === model.key;
-        const tag =
+    ...modelMenuItems(
+      read.levels,
+      { level, model: pick && "model" in pick.pick ? pick.pick.model : undefined },
+      (to, at) =>
+        choose(
+          "model" in to
+            ? { actionId, pick: to, ...(at.name ? { name: at.name } : {}), level: at.level }
+            : { actionId, pick: to },
+        ),
+      {
+        tag: (model) =>
           model.tag === "planned"
-            ? m.cardReviewModelPlanned()
+            ? { kind: "planned", words: m.cardReviewModelPlanned() }
             : model.tag === "built"
-              ? m.cardReviewModelBuilt()
-              : undefined;
-        return {
-          id: `model:${each.level}:${model.key}`,
-          label: model.name,
-          chosen,
-          trailing: (
-            <span
-              data-menu-model-tag={model.tag ?? "provider"}
-              style={{
-                fontSize: "var(--text-xs)",
-                color: tag ? "var(--accent)" : "var(--fg-3)",
-              }}
-            >
-              {tag ?? model.provider}
-            </span>
-          ),
-          ...(model.miss ? { disabled: true, detail: m[SWITCH_MISS_MESSAGES[model.miss]]() } : {}),
-          ...(chosen
-            ? {}
-            : {
-                onSelect: () =>
-                  choose({
-                    actionId,
-                    pick: { model: model.key },
-                    name: model.name,
-                    level: each.level,
-                  }),
-              }),
-        };
-      });
-      const levelChosen = here && named === undefined;
-      return {
-        id: `level:${each.level}`,
-        label: slotWords(each.level),
-        leading: <SlotBars slot={each.level} />,
-        chosen: here,
-        submenu: {
-          label: m.recordModelMenuLevel({ level: slotWords(each.level) }),
-          items: [
-            {
-              id: `auto:${each.level}`,
-              label: m.recordModelMenuAuto(),
-              chosen: levelChosen,
-              ...(each.auto
-                ? {
-                    detail: each.auto.direction
-                      ? m.cardReviewModelAutoDirection({ model: each.auto.name })
-                      : m.recordModelMenuAutoPick({ model: each.auto.name }),
-                  }
-                : { disabled: true, detail: m.cardReviewModelNone() }),
-              ...(levelChosen
-                ? {}
-                : { onSelect: () => choose({ actionId, pick: { level: each.level } }) }),
-            },
-            ...(models.length > 0 ? [{ separator: true as const }, ...models] : []),
-          ],
-        },
-      };
-    }),
+              ? { kind: "built", words: m.cardReviewModelBuilt() }
+              : undefined,
+        autoDetail: (each) =>
+          each.direction
+            ? m.cardReviewModelAutoDirection({ model: each.name })
+            : m.recordModelMenuAutoPick({ model: each.name }),
+        autoNone: m.cardReviewModelNone(),
+      },
+    ),
   ];
 }
 
@@ -189,7 +157,7 @@ export function ReviewModelSplit({
   const pick = stored?.actionId === action.id ? stored : undefined;
   const setPick = useShellStore((s) => s.setReviewModelPick);
   const [open, setOpen] = useState(false);
-  const [read, setRead] = useState<ReviewModels | null>(null);
+  const [read, setRead] = useState<MenuRead | null>(null);
   const [lit, setLit] = useState<"words" | "chevron" | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const asked = useRef(0);
@@ -207,7 +175,7 @@ export function ReviewModelSplit({
       })
       .catch((caught: unknown) => {
         if (asked.current === ask)
-          setRead({ ok: false, text: caught instanceof Error ? caught.message : String(caught) });
+          setRead({ ok: false, error: caught instanceof Error ? caught.message : String(caught) });
       });
   }, [cardId, action.id]);
 

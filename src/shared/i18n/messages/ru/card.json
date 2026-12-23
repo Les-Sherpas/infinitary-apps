@@ -646,8 +646,11 @@
   "cardReviewModelChevron": "Выбрать модель для «{button}»",
   "cardReviewModelChevronPicked": "Выбрать модель для «{button}», сейчас {model}. Delete сбрасывает",
   "cardReviewModelHead": "{button} на модели",
+  "cardReviewModelNoMenu": "У этой кнопки сейчас нет меню моделей",
+  "cardReviewModelNoRouting": "Не удаётся прочитать модели там, где шла бы эта проверка",
   "cardReviewModelNone": "Ни одна модель этого уровня сейчас не может взять эту проверку",
   "cardReviewModelPlanned": "Спланировала это",
+  "cardReviewModelStarted": "Проверка {review} идёт на {model}, выбранной на карточке",
   "cardReviewModelWith": "{button} на {model}",
   "cardRevisedPartsNew": {
     "plural": "count",

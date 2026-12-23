@@ -1416,8 +1416,11 @@
     <string name="cardReviewModelChevron">Vybrat model pro %1$s</string>
     <string name="cardReviewModelChevronPicked">Vybrat model pro %1$s, teď %2$s. Delete jej zruší</string>
     <string name="cardReviewModelHead">%1$s s modelem</string>
+    <string name="cardReviewModelNoMenu">Toto tlačítko teď nenabízí nabídku modelů</string>
+    <string name="cardReviewModelNoRouting">Modely tam, kde by tato kontrola běžela, nelze přečíst</string>
     <string name="cardReviewModelNone">Tuto kontrolu teď nemůže převzít žádný model na této úrovni</string>
     <string name="cardReviewModelPlanned">Naplánoval toto</string>
+    <string name="cardReviewModelStarted">Kontrola %2$s běží na modelu %1$s vybraném na kartě</string>
     <string name="cardReviewModelWith">%1$s s modelem %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s nová část</item>

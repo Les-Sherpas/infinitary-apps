@@ -1294,8 +1294,11 @@
     <string name="cardReviewModelChevron">Modell für %1$s wählen</string>
     <string name="cardReviewModelChevronPicked">Modell für %1$s wählen, jetzt %2$s. Entf löscht es</string>
     <string name="cardReviewModelHead">%1$s mit</string>
+    <string name="cardReviewModelNoMenu">Diese Schaltfläche bietet jetzt kein Modellmenü</string>
+    <string name="cardReviewModelNoRouting">Die Modelle dort, wo diese Prüfung liefe, lassen sich nicht lesen</string>
     <string name="cardReviewModelNone">Kein Modell auf dieser Stufe kann diese Prüfung jetzt übernehmen</string>
     <string name="cardReviewModelPlanned">Hat das geplant</string>
+    <string name="cardReviewModelStarted">Prüfung %2$s läuft auf %1$s, auf der Karte gewählt</string>
     <string name="cardReviewModelWith">%1$s mit %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s Teil neu</item>
