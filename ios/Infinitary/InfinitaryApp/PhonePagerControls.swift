@@ -2,7 +2,7 @@ import InfinitaryKit
 import SwiftUI
 import UIKit
 
-/// The stage pager's UIKit controls: the count's menu button and the page chords. Split from PhoneCards.swift.
+/// The stage pager's UIKit controls: the count's menu button and the page chords.
 
 /// The count, in the stage's mono words and the app's text color, as SwiftUI's menu drew it, opening the menu of the
 /// stack's cards on a tap. INF-2095 and INF-4536: the count is a UIKit button whose menu is set only when the stack's
