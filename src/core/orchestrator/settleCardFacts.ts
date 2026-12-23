@@ -23,6 +23,7 @@ import type { ChangeReceipt, ChangeRecord } from "@shared/change";
 import {
   CHECKS_ABSENT_WORDS,
   CHECKS_UNREADABLE_WORDS,
+  checkQueuedWords,
   checkSnapshotState,
   currentCheckSummary,
   ownChecks,
@@ -596,7 +597,8 @@ export class SettleFacts {
           ? own.checks
           : undefined;
       const word = reading ? checkSnapshotState(reading) : counts;
-      const words = span && word === CHECK_WORDS.pending ? checksSpanWords(word, span, now) : word;
+      const timed = word === CHECK_WORDS.pending || word === checkQueuedWords();
+      const words = span && timed ? checksSpanWords(word, span, now) : word;
       const detail = span ? checksSpanWords(counts, span, now) : counts;
       const age =
         span?.finishedAt != null

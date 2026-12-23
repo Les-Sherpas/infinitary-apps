@@ -126,6 +126,14 @@
   },
   "taskChecksUnreadable": "nie można odczytać wszystkich kontroli: {problem}",
   "taskChecksWaitingForBatch": "czekają na swój pakiet",
+  "taskChecksWaitingInQueue": "czeka w kolejce swojego CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "{count} czeka w kolejce swojego CI",
+    "few": "{count} czekają w kolejce swojego CI",
+    "many": "{count} czeka w kolejce swojego CI",
+    "other": "{count} czeka w kolejce swojego CI"
+  },
   "taskChecksWaitingToStart": "czekają na uruchomienie",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

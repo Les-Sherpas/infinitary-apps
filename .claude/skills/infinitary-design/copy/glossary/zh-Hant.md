@@ -56,6 +56,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
 | check (of a finding) | 查證 | Kept apart from 檢查, which is a pull request's checks. |
+| CI's queue (where a check run waits) | CI 佇列 | As the app says it: 「在 CI 佇列中等待」. |
 | clipboard | 剪貼簿 | Where Copy value puts a secret's value. |
 | clone | 複製 | Microsoft Taiwan's word for git clone (複製存放庫); 克隆 reads as mainland. |
 | code host (where a project's repositories live, such as GitHub) | 程式碼主機 | Matches 專案的主機; 程式碼 is Taiwan's word for code. |
@@ -229,6 +230,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | rigor levels (Quick, Default, Careful) | 快速、預設、謹慎 | The dimension itself is 謹慎度, as in 謹慎度：快速. |
 | rule set (the host's own) | 規則集 | |
 | Runbooks | 作業手冊 | Plain word for the guidance folder. |
+| runner (a CI's machine that runs checks) | 執行器 | GitHub's Traditional Chinese docs. |
 | save point (never said) | 提交 | Never 存檔點. |
 | Save secret / Don't save (an ask for a secret) | 儲存機密 / 不儲存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已儲存的重設 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -287,6 +289,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | user (another user account on this computer) | 使用者 | "as {user}" is 以 {user} 身分, as in 以另一位使用者身分執行. |
 | vote (on a shared card's options) | 投票、票 | A count takes 票: 「{count} 票」. |
 | waiting on others (sub-line under Working) | 等待他人 | |
+| watch (on a crewmate's change while its checks run) | 關注 | 「結束關注」. |
 | web search (Settings > Intelligence list) | 網頁搜尋 | Exa Free keeps its own name. |
 | where the project lives | 專案所在處 | Used for the host in general; a named host follows 在, as in 在 GitHub 合併. |
 | workflow run (GitHub Actions) | 工作流程執行 | 「工作流程執行失敗」; the workflow itself is 工作流程. |

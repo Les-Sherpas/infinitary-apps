@@ -12,6 +12,7 @@ import {
   waitsOnRulesAt,
 } from "./mergeAuthorization";
 import type { TypedWake, WakeFacts } from "./wakes";
+import { queueAfter, watchTimedOut } from "./watchQueue";
 
 /**
  * The check watch (docs/forge.md, "The check watch"): the host reads a
@@ -34,7 +35,9 @@ import type { TypedWake, WakeFacts } from "./wakes";
  *   that first sees a failure and also sees the checks finished sends
  *   only the end wake.
  * - Bounded: it reads on the shared tick, every minute for ten minutes
- *   and then every two, and stops at `CHECK_WATCH_BOUND_MS`.
+ *   and then every two, and stops at `CHECK_WATCH_BOUND_MS`, leaving out
+ *   time its run waited in its CI's queue while another run of the same
+ *   project was running (`watchQueue.ts`), and always by `WATCH_LIMIT_MS`.
  * - Finished checks on live pull requests refresh quietly every five minutes
  *   through the same reader, and on the first tick after the crewmate's
  *   turn ends, since that turn may have pushed a new version.
@@ -48,7 +51,12 @@ import type { TypedWake, WakeFacts } from "./wakes";
  * ladder reads the task as moving (`Witnesses.checksWatched`).
  */
 
-/** How long a watch reads one head before it wakes the crewmate that its checks are still running. */
+/**
+ * How long a watch reads one head before it wakes the crewmate that its
+ * checks are still running, not counting time its run waits in its CI's
+ * queue while another run of the project runs; every watch ends by
+ * `WATCH_LIMIT_MS` (`./watchQueue.ts`).
+ */
 export const CHECK_WATCH_BOUND_MS = 2 * 60 * 60 * 1000;
 
 /** How long finished checks on a live pull request stand before the quiet refresh reads them again. */
@@ -91,7 +99,15 @@ function legacyEndOnce(watch: CiWatch): string {
  * A check a wake names; `manual` waits for a person to start it and holds,
  * and `expected`, also `manual`, is required by a rule and never reported.
  */
-export type WatchedCheck = { name: string; state: string; manual?: boolean; expected?: boolean };
+export type WatchedCheck = {
+  name: string;
+  state: string;
+  manual?: boolean;
+  expected?: boolean;
+  /** A `pending` check its CI has not started (`@shared/checkSnapshot`'s `queued`). */
+  queued?: true;
+  queuedAt?: number;
+};
 
 /**
  * What one read of a watched change found (`ChangeChecks.readWatched`).
@@ -107,6 +123,11 @@ export type WatchedReading =
       pending: WatchedCheck[];
       /** A complete reading where no check ran: none reported, or every one skipped. */
       noneStarted?: boolean;
+      /**
+       * A check of the version's own, not the batch's, already finished, so
+       * its run started even while every pending check waits in its CI's queue.
+       */
+      someFinished?: true;
       /** The change is a pushed branch with no pull request of its own, which joins a batch. */
       branch?: true;
       /** Red checks seen while others still run. Absent when none are red. */
@@ -166,6 +187,17 @@ export type CheckWatcherHost = {
   reconcileMerged?(taskId: string): Promise<boolean>;
   /** The supervisor's own steer on the task's durable lane. */
   steer(taskId: string, wake: TypedWake): Promise<unknown>;
+  /**
+   * Whether another run of the task's project runs now, not one at `own`'s
+   * version (`Forge.runsRunning`): asked only while the watched run waits in
+   * its CI's queue, and read once a tick per project. A read that fails
+   * answers false, so the wait counts as it always did. Absent = never.
+   */
+  othersRunning?(
+    taskId: string,
+    own: { head?: string; run?: number },
+    now: number,
+  ): Promise<boolean>;
   /**
    * Run the task's kept merge approval (INF-4018): the passed checks at a
    * version it covers send the crewmate no wake, so no turn's end runs it;
@@ -585,17 +617,33 @@ export class CheckWatcher {
         ...(retryAt !== undefined ? { retryAt } : {}),
       };
     }
+    // A run waiting in its CI's queue asks whether another run of the
+    // project runs meanwhile: only then is the wait not the watch's to count.
+    const waiting = read.kind === "pending" && waitsInItsQueue(read);
+    const held =
+      waiting && read.kind === "pending"
+        ? ((await this.host.othersRunning?.(taskId, { head: read.head }, now)) ?? false)
+        : false;
     // The task closed while the read was out: nothing wakes a closed task.
     const after = this.host.tasks.get(taskId);
     if (!after || TaskService.isClosed(after)) return;
     // A reading taken meanwhile re-armed or ended the watch: that one is in charge.
     if (!sameWatch(after.delivery?.ciWatch, watch)) return;
     // A new push re-arms the watch for the new head.
-    const current =
+    const rearmed =
       (read.kind === "pending" || read.kind === "finished") && read.head !== watch.head
         ? { head: read.head, since: now, nextAt: now, tries: 0 }
         : watch;
-    const inBound = now - current.since < CHECK_WATCH_BOUND_MS;
+    const queue = queueAfter(rearmed.queue, rearmed.since, now, waiting, held);
+    const current: CiWatch = { ...rearmed, queue };
+    const inBound = !watchTimedOut({
+      since: current.since,
+      now,
+      boundMs: CHECK_WATCH_BOUND_MS,
+      queue,
+      waiting,
+      held,
+    });
     switch (read.kind) {
       case "pending": {
         if (!inBound) {
@@ -608,6 +656,12 @@ export class CheckWatcher {
               head: read.head,
               checks: read.pending,
               waitedMs: now - current.since,
+              ...(queue.waitedMs > 0
+                ? {
+                    queuedMs: queue.waitedMs,
+                    ...(waiting && !read.someFinished ? { notStarted: true } : {}),
+                  }
+                : {}),
               ...(read.noneStarted ? { noneStarted: true } : {}),
               ...(read.branch ? { branch: true } : {}),
               ...(read.batch ? { batch: read.batch } : {}),
@@ -752,6 +806,15 @@ export class CheckWatcher {
   private watchOf(taskId: string): CiWatch | undefined {
     return this.host.tasks.get(taskId)?.delivery?.ciWatch;
   }
+}
+
+/**
+ * Whether the watched reading's run has not started: every check still
+ * pending, the app's own batch check aside, waits in its CI's queue.
+ */
+function waitsInItsQueue(read: Extract<WatchedReading, { kind: "pending" }>): boolean {
+  const own = read.pending.filter((check) => check.manual !== true && check.name !== BATCH_CHECK);
+  return !read.noneStarted && own.length > 0 && own.every((check) => check.queued === true);
 }
 
 /** A check the reading saw running or queued, not one waiting for a person to start it. */

@@ -5803,6 +5803,26 @@
       <string>%1$ld прервано по времени</string>
     </dict>
   </dict>
+  <key>taskChecksWaitingInQueueCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт в очереди своей CI</string>
+      <key>few</key>
+      <string>%1$ld ждут в очереди своей CI</string>
+      <key>many</key>
+      <string>%1$ld ждут в очереди своей CI</string>
+      <key>other</key>
+      <string>%1$ld ждут в очереди своей CI</string>
+    </dict>
+  </dict>
   <key>taskChecksWaitingToStartCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

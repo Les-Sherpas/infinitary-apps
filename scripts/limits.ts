@@ -359,6 +359,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a session whose tool list the program would cut refuses to open naming the tools, and a call of a cut tool stops the turn naming it; the app's tools are made smaller in a change",
     ),
   },
+  // The approved plan for reading a run waiting in its CI's queue (outside request #422) ends every check
+  // watch and run watch 24 hours after it began, however long its run waits behind another.
+  "src/core/orchestrator/watchQueue.ts": {
+    WATCH_LIMIT_MS: {
+      rests: "consent",
+      way: "the watch ends as timed out with a wake naming how long the run waited in its CI's queue; the crewmate reads the run again, which watches it anew, or reports the wait",
+    },
+  },
   // GitHub registers a pull request's workflow runs within seconds of it opening (outside issue #355).
   "src/core/batches/noChecks.ts": {
     BATCH_EMPTY_READING_MIN_MS: outside(

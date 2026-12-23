@@ -539,6 +539,8 @@
     <string name="batchesPanelCombining">wird zusammengestellt</string>
     <string name="batchesPanelCountFailed">%1$s fehlgeschlagen</string>
     <string name="batchesPanelCountPassed">%1$s erfolgreich</string>
+    <string name="batchesPanelCountQueued">%1$s warten in der Warteschlange seiner CI</string>
+    <string name="batchesPanelCountQueuedFor">wartet seit %1$s in der Warteschlange seiner CI</string>
     <string name="batchesPanelCountRunning">%1$s laufen</string>
     <string name="batchesPanelEmpty">Keine Bündel in diesem Projekt</string>
     <string name="batchesPanelEndedTook">%1$s · Dauer %2$s</string>
@@ -9144,6 +9146,11 @@
     </plurals>
     <string name="taskChecksUnreadable">nicht alle Überprüfungen lesbar: %1$s</string>
     <string name="taskChecksWaitingForBatch">wartet auf sein Bündel</string>
+    <string name="taskChecksWaitingInQueue">wartet in der Warteschlange seiner CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">%1$s wartet in der Warteschlange seiner CI</item>
+        <item quantity="other">%1$s warten in der Warteschlange seiner CI</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">wartet auf Start</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">%1$s wartet auf Start</item>

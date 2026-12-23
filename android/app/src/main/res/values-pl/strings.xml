@@ -569,6 +569,8 @@
     <string name="batchesPanelCombining">łączenie</string>
     <string name="batchesPanelCountFailed">niezaliczone: %1$s</string>
     <string name="batchesPanelCountPassed">zaliczone: %1$s</string>
+    <string name="batchesPanelCountQueued">%1$s czeka w kolejce swojego CI</string>
+    <string name="batchesPanelCountQueuedFor">czeka w kolejce swojego CI od %1$s</string>
     <string name="batchesPanelCountRunning">w toku: %1$s</string>
     <string name="batchesPanelEmpty">Brak pakietów w tym projekcie</string>
     <string name="batchesPanelEndedTook">%1$s · trwało %2$s</string>
@@ -9724,6 +9726,13 @@
     </plurals>
     <string name="taskChecksUnreadable">nie można odczytać wszystkich kontroli: %1$s</string>
     <string name="taskChecksWaitingForBatch">czekają na swój pakiet</string>
+    <string name="taskChecksWaitingInQueue">czeka w kolejce swojego CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">%1$s czeka w kolejce swojego CI</item>
+        <item quantity="few">%1$s czekają w kolejce swojego CI</item>
+        <item quantity="many">%1$s czeka w kolejce swojego CI</item>
+        <item quantity="other">%1$s czeka w kolejce swojego CI</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">czekają na uruchomienie</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">%1$s czekają na uruchomienie</item>

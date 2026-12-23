@@ -58,6 +58,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
 | Chat (card button) | Chat | The established German word (der Chat); pages name it as the button shows. |
+| CI's queue (where a check run waits) | Warteschlange seiner CI | As the app says it: „wartet in der Warteschlange seiner CI“; CI is feminine. |
 | claim (recorded claim) | Aussage | "Festgehaltene Aussage" |
 | clipboard | Zwischenablage | Where Copy value puts a secret's value. |
 | clone | klonen | "geklont", never "kopiert". |
@@ -225,6 +226,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | rule set (the host's own) | Regelsatz | GitHub's German docs. |
 | run (of an automation) | Lauf, laufen | "Nächster Lauf", "Zuletzt gelaufen", "Läuft". |
 | Runbooks | Leitfäden | Plain word for a settings section a non-developer reads. |
+| runner (a CI's machine that runs checks) | Runner | Masculine, plural "Runner", as GitHub's German docs keep it. |
 | Runs on | Läuft auf | |
 | Save secret / Don't save (an ask for a secret) | Geheimnis speichern / Nicht speichern | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | gespeicherter Reset | ChatGPT's saved resets for Codex; one is „eingelöst“ (einlösen), by Infinitary only when the person chooses it, through Codex. |
@@ -275,6 +277,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | vote (on a shared card's options) | Stimme, abstimmen | Voting is "die Abstimmung". |
 | waiting on others (sub-line under Working) | wartet auf andere | |
 | Waiting on you (board lane) | Wartet auf dich | |
+| watch (on a crewmate's change while its checks run) | Beobachtung, beobachten | "Die Beobachtung endet". |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
 | workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |

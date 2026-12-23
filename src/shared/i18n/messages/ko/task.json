@@ -87,6 +87,11 @@
   },
   "taskChecksUnreadable": "모든 검사를 읽을 수 없음: {problem}",
   "taskChecksWaitingForBatch": "일괄 끌어오기 요청 대기 중",
+  "taskChecksWaitingInQueue": "CI 대기열에서 대기 중",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "other": "CI 대기열에서 대기 중 {count}개"
+  },
   "taskChecksWaitingToStart": "시작 대기 중",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

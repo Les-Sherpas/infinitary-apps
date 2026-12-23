@@ -54,6 +54,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | certificate | 証明書 | Only where the person chooses an organization's CA certificate. |
 | Chat (card button) | チャット | Plain loanword; pages name it as the button shows. |
 | check (of a finding) | 検証 | 「検証済み」「再検証が必要」; チェック stays for a pull request's checks. |
+| CI's queue (where a check run waits) | CI のキュー | As the app says it: 「CI のキューで待機中」. |
 | clipboard | クリップボード | Where Copy value puts a secret's value. |
 | clone | クローン | 「クローン済み」, never コピー. |
 | code host (where a project's repositories live, such as GitHub) | コードのホスト | Matches プロジェクトのホスト. |
@@ -226,6 +227,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | rigor (the level) | 慎重さ | 「慎重さ：{care}」 replaces "{care} rigor". |
 | rule set (the host's own) | ルールセット | GitHub Japanese docs. |
 | Runbooks | ランブック | Settings section name. |
+| runner (a CI's machine that runs checks) | ランナー | GitHub Japanese docs. |
 | Runs on | 実行先 | Record label. |
 | Save secret / Don't save (an ask for a secret) | シークレットを保存 / 保存しない | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 保存済みのリセット | ChatGPT's saved resets for Codex, counted with 回分; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -277,6 +279,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | version (for a SHA) | バージョン | Never ハッシュ or SHA in a sentence. |
 | vote (on a shared card's options) | 投票、票 | A count takes 票 with no space: 「{count}票」. |
 | waiting on others (sub-line under Working) | 他の人待ち | |
+| watch (on a crewmate's change while its checks run) | 見守り | 「見守りが終わる」. |
 | web search (Settings > Intelligence list) | ウェブ検索 | Exa Free keeps its own name. |
 | Where changes go | 変更の届け先 | Row title in Settings → Projects; pairs with 届け方 for Delivery. |
 | where the project lives | プロジェクトの保管先 | Plain phrase for the remote; never リモート or オリジン. |

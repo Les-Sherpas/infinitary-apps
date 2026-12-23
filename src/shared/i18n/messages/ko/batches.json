@@ -47,6 +47,8 @@
   "batchesPanelCombining": "묶는 중",
   "batchesPanelCountFailed": "실패 {count}",
   "batchesPanelCountPassed": "통과 {count}",
+  "batchesPanelCountQueued": "CI 대기열에서 대기 중 {count}",
+  "batchesPanelCountQueuedFor": "CI 대기열에서 {duration}째 대기 중",
   "batchesPanelCountRunning": "실행 중 {count}",
   "batchesPanelEmpty": "이 프로젝트에 일괄 끌어오기 요청이 없어요",
   "batchesPanelEndedTook": "{time} · {took} 걸림",

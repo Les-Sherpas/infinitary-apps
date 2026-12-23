@@ -271,6 +271,10 @@ export type DeliveryFacts =
       checks?: { name: string; state: string; manual?: boolean; expected?: boolean }[];
       /** timed-out: how long the host watched. */
       waitedMs?: number;
+      /** timed-out: how much of that the run waited in its CI's queue, by the app's reads. */
+      queuedMs?: number;
+      /** timed-out while the run still waits in its CI's queue, no check of it started. */
+      notStarted?: true;
       /** timed-out with no check started: none reported, or every one skipped. */
       noneStarted?: boolean;
       /** timed-out on a pushed branch with no pull request of its own, which joins a batch. */
@@ -495,6 +499,12 @@ export type DeliveryFacts =
       problem?: string;
       /** The run checks a batch of the captain's approved changes the watcher is not part of (INF-4574). */
       batch?: RunBatchFacts;
+      /** timed-out: how long the app watched the run. */
+      watchedMs?: number;
+      /** timed-out: how much of that the run waited in its CI's queue, by the app's reads. */
+      queuedMs?: number;
+      /** timed-out while every unfinished job still waits in its CI's queue. */
+      notStarted?: true;
     };
 
 /** What a check watch reports: the first red check, the finish, or the host stopping. */
@@ -816,8 +826,15 @@ function renderRunWatch(facts: Extract<WakeFacts, { kind: "run-watch" }>): strin
       if (facts.batch && !facts.batch.current)
         return `${run} was cancelled because the app replaced its version with a newer version of the same batch of the captain's approved changes, ${facts.batch.change} at ${facts.batch.head}${facts.batch.url ? ` (${facts.batch.url})` : ""}, whose checks run now. Nothing stopped your work: find the run for that version where the project lives, then read or watch it instead.`;
       return `${run} was cancelled. The app stopped watching it; read the run and report what stopped your work.`;
-    case "timed-out":
-      return `${run} is still going after 3 hours. The app stopped watching it; take a short read with ${appTool("read_workflow")} and report a blocker if it never ends.`;
+    case "timed-out": {
+      // A row an older build queued names no time: its watch ended at three hours.
+      const watchedMs = facts.watchedMs ?? 3 * 60 * 60_000;
+      const watched = formatDurationShort(watchedMs);
+      if (facts.notStarted)
+        // i18n-exempt: a wake served to the crewmate, never shown to a person
+        return `${run} has not started after ${watched}: ${queueWords(watchedMs, facts.queuedMs ?? 0)}. The app stopped watching it; read the project's other runs and its runners with ${appTool("read_workflow")}, and report a blocker if no machine takes it.`;
+      return `${run} is still going after ${watched}${facts.queuedMs ? ` (${queueWords(watchedMs, facts.queuedMs)})` : ""}. The app stopped watching it; take a short read with ${appTool("read_workflow")} and report a blocker if it never ends.`;
+    }
     case "gone":
       return `${run} is no longer available, so the app stopped watching it. Read the run and report what stopped your work.`;
     case "unreadable":
@@ -826,6 +843,19 @@ function renderRunWatch(facts: Extract<WakeFacts, { kind: "run-watch" }>): strin
 }
 
 type ChecksSettledFacts = Extract<WakeFacts, { kind: "checks-settled" }>;
+
+/**
+ * A timed-out watch's wait told apart from its run, in the crew's words:
+ * `waited 1h 40m in its CI's queue, ran 25m`, or only the wait for a run
+ * that ran less than a minute.
+ */
+export function queueWords(watchedMs: number, queuedMs: number): string {
+  const ran = Math.max(0, watchedMs - queuedMs);
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  const waited = `waited ${formatDurationShort(queuedMs)} in its CI's queue`;
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  return ran < 60_000 ? waited : `${waited}, ran ${formatDurationShort(ran)}`;
+}
 
 /**
  * What holds a change whose checks wait for a person to start them, such as
@@ -883,7 +913,10 @@ function renderChecksSettled(facts: ChecksSettledFacts): string {
         return `No check started on ${change}${head} in ${formatDurationShort(facts.waitedMs ?? 0)}, and nothing declares that it has none.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching it. If the project runs no checks on a pushed branch, declare that with ${appTool("check_change")} absentChecks (its version, the evidence and the local gate run at it). That declaration covers this branch only: its batch pull request runs the project's pull request checks. Add project true only when the evidence shows the project's pull requests run none either. If you have no such evidence, report that it has no checks and nothing to declare.`;
       if (facts.noneStarted)
         return `No check started on ${change}${head} in ${formatDurationShort(facts.waitedMs ?? 0)}, and nothing declares that it has none.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching it. If this pull request runs no checks, declare that with ${appTool("check_change")} absentChecks (its version, the evidence and the local gate run at it), adding project true when the project's default branch runs none; if you have no such evidence, report that it has no checks and nothing to declare.`;
-      return `The checks on ${change}${head} are still running after ${formatDurationShort(facts.waitedMs ?? 0)}${named ? `: ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read them with ${appTool("check_change")}, and report a blocker if they never finish.`;
+      if (facts.notStarted)
+        // i18n-exempt: a wake served to the crewmate, never shown to a person
+        return `The checks on ${change}${head} have not started after ${formatDurationShort(facts.waitedMs ?? 0)}: ${queueWords(facts.waitedMs ?? 0, facts.queuedMs ?? 0)}${named ? `; ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read the project's runs and runners with ${appTool("read_workflow")}, and report a blocker if no machine takes them.`;
+      return `The checks on ${change}${head} are still running after ${formatDurationShort(facts.waitedMs ?? 0)}${facts.queuedMs ? ` (${queueWords(facts.waitedMs ?? 0, facts.queuedMs)})` : ""}${named ? `: ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read them with ${appTool("check_change")}, and report a blocker if they never finish.`;
     case "gone":
       return `${change.charAt(0).toUpperCase()}${change.slice(1)} is no longer open where the project lives, so the app stopped watching its checks. Read it with ${appTool("check_change")} and carry on.`;
     case "unreadable":

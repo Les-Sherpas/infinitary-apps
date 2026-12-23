@@ -249,6 +249,11 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                   })}
                 </p>
               )}
+              {open.checks?.queued ? (
+                <p data-batches-details-queued="">
+                  {m.batchesPanelCountQueued({ count: String(open.checks.queued) })}
+                </p>
+              ) : null}
               {open.hold && open.hold.checks.length > 0 && (
                 <p>
                   {hold === "passed"

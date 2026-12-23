@@ -465,7 +465,7 @@ export default function BatchesPanel({
                   onOpen={openTask}
                 />
               )}
-              <OpenDetail open={open} />
+              <OpenDetail open={open} now={now} />
               {(repairCardId || showsTryAgain || answersInSettings(hold)) && (
                 <div className="fm-batches-panel-controls" data-batches-hold-controls="">
                   {repairCardId && (
@@ -794,7 +794,7 @@ function HoldLine({
  * nothing shows: the hold's sentence says who has it and how the run with a
  * fix ended, and the details card names each failed check and the fix.
  */
-function OpenDetail({ open }: { open: NonNullable<PanelBatchRepo["open"]> }) {
+function OpenDetail({ open, now }: { open: NonNullable<PanelBatchRepo["open"]>; now: number }) {
   const checks = open.checks;
   const total = checks ? checks.passed + checks.failed + checks.running : 0;
   if (!checks || total === 0) {
@@ -806,7 +806,7 @@ function OpenDetail({ open }: { open: NonNullable<PanelBatchRepo["open"]> }) {
     );
   }
   if (checks.running === 0) return null;
-  const counts = checksCounts(checks);
+  const counts = checksCounts(checks, now);
   const said = counts.map((count) => count.text).join(" · ");
   return (
     <div className="fm-batches-panel-detail" data-batches-checks="">

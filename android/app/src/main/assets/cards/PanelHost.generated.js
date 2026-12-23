@@ -270966,6 +270966,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `waiting for its batch`;
   }
+  function taskChecksWaitingInQueue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار دوره في طابور CI`;
+      case "cs":
+        return `čeká ve frontě svého CI`;
+      case "de":
+        return `wartet in der Warteschlange seiner CI`;
+      case "es":
+        return `esperando en la cola de su CI`;
+      case "fr":
+        return `en attente dans la file de sa CI`;
+      case "ja":
+        return `CI のキューで待機中`;
+      case "ko":
+        return `CI 대기열에서 대기 중`;
+      case "pl":
+        return `czeka w kolejce swojego CI`;
+      case "pt-BR":
+        return `aguardando na fila do seu CI`;
+      case "ru":
+        return `ждёт в очереди своей CI`;
+      case "vi":
+        return `đang chờ trong hàng đợi CI`;
+      case "zh-Hans":
+        return `在 CI 队列中等待`;
+      case "zh-Hant":
+        return `在 CI 佇列中等待`;
+      case "en-XA":
+        return `[ŵáîţîñĝ îñ îţš ÇÎ'š ǫûéûé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting in its CI's queue‬`;
+    }
+    return `waiting in its CI's queue`;
+  }
+  function taskChecksWaitingInQueueCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `بانتظار دورها في طابور CI: ${count}`;
+          case "one":
+            return `بانتظار دورها في طابور CI: ${count}`;
+          case "two":
+            return `بانتظار دورها في طابور CI: ${count}`;
+          case "few":
+            return `بانتظار دورها في طابور CI: ${count}`;
+          case "many":
+            return `بانتظار دورها في طابور CI: ${count}`;
+          default:
+            return `بانتظار دورها في طابور CI: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} čeká ve frontě svého CI`;
+          case "few":
+            return `${count} čekají ve frontě svého CI`;
+          case "many":
+            return `${count} čeká ve frontě svého CI`;
+          default:
+            return `${count} čeká ve frontě svého CI`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wartet in der Warteschlange seiner CI`;
+          default:
+            return `${count} warten in der Warteschlange seiner CI`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `esperando en la cola de su CI: ${count}`;
+          case "many":
+            return `esperando en la cola de su CI: ${count}`;
+          default:
+            return `esperando en la cola de su CI: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `en attente dans la file de sa CI : ${count}`;
+          case "many":
+            return `en attente dans la file de sa CI : ${count}`;
+          default:
+            return `en attente dans la file de sa CI : ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `CI のキューで待機中 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `CI 대기열에서 대기 중 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} czeka w kolejce swojego CI`;
+          case "few":
+            return `${count} czekają w kolejce swojego CI`;
+          case "many":
+            return `${count} czeka w kolejce swojego CI`;
+          default:
+            return `${count} czeka w kolejce swojego CI`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `aguardando na fila do seu CI: ${count}`;
+          case "many":
+            return `aguardando na fila do seu CI: ${count}`;
+          default:
+            return `aguardando na fila do seu CI: ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ждёт в очереди своей CI`;
+          case "few":
+            return `${count} ждут в очереди своей CI`;
+          case "many":
+            return `${count} ждут в очереди своей CI`;
+          default:
+            return `${count} ждут в очереди своей CI`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang chờ trong hàng đợi CI`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项在 CI 队列中等待`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項在 CI 佇列中等待`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŵáîţîñĝ îñ îţš ÇÎ'š ǫûéûé ~~~~~~~~~]`;
+          default:
+            return `[${count} ŵáîţîñĝ îñ îţš ÇÎ'š ǫûéûé ~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ waiting in its CI's queue‬`;
+          default:
+            return `${count}‮ waiting in its CI's queue‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} waiting in its CI's queue`;
+      default:
+        return `${count} waiting in its CI's queue`;
+    }
+  }
   function taskChecksWaitingToStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -297742,6 +297909,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskChecksTimedOutCount,
     taskChecksUnreadable,
     taskChecksWaitingForBatch,
+    taskChecksWaitingInQueue,
+    taskChecksWaitingInQueueCount,
     taskChecksWaitingToStart,
     taskChecksWaitingToStartCount,
     taskFilesListen,
@@ -305139,6 +305308,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskChecksTimedOutCount": ["count"],
     "taskChecksUnreadable": ["problem"],
     "taskChecksWaitingForBatch": [],
+    "taskChecksWaitingInQueue": [],
+    "taskChecksWaitingInQueueCount": ["count"],
     "taskChecksWaitingToStart": [],
     "taskChecksWaitingToStartCount": ["count"],
     "taskFilesListen": [],
@@ -317882,6 +318053,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     failed: number().int().nonnegative(),
     /** Checks that are queued or running. */
     running: number().int().nonnegative(),
+    /**
+     * Of `running`, the checks its CI has not started, waiting in its own
+     * queue (`@shared/checkSnapshot`'s `queued`), and since when the first of
+     * them waited. Absent with none, and from an older home.
+     */
+    queued: number().int().nonnegative().optional(),
+    queuedSince: number().optional(),
     /** The failed checks' names, as the host reads them. */
     failedNames: array(string())
   });
@@ -322283,7 +322461,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     state: checkStateSchema,
     manual: boolean().optional(),
     expected: boolean().optional(),
-    failureAllowed: boolean().optional()
+    failureAllowed: boolean().optional(),
+    queued: literal(true).optional(),
+    queuedAt: number().optional()
   });
   const checkSnapshotSchema = object({
     headSha: string(),
