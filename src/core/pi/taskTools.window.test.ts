@@ -105,11 +105,11 @@ function world() {
 async function followPages(
   read: (params: Record<string, unknown>) => Promise<Page>,
   first: Record<string, unknown>,
-  between?: (page: number) => void,
+  between?: (page: number, shown: readonly Page[]) => void,
 ): Promise<Page[]> {
   const pages = [await read(first)];
   for (let index = 1; pages.at(-1)?.next; index++) {
-    between?.(index);
+    between?.(index, pages);
     pages.push(await read({ next: pages.at(-1)?.next }));
     if (index > 500) throw new Error("the window's pages never ended");
   }
@@ -190,7 +190,7 @@ describe("a review window's task pages", () => {
   });
 
   it("keeps each page within the size cap when its rows would not fit one page", async () => {
-    const { db, usage, task, read, updated, keyOf } = world();
+    const { db, tasks, usage, task, read, updated, keyOf } = world();
     try {
       // Titles as long as a pasted report heading, each task run on several
       // models, so a hundred rows overflow one page.
@@ -215,14 +215,30 @@ describe("a review window's task pages", () => {
           });
       }
       const want = expectedKeys(updated, keyOf);
-      const pages = await followPages(read, {
-        since: new Date(SINCE).toISOString(),
-        until: new Date(UNTIL).toISOString(),
-        limit: 100,
-      });
-      expect(pages.length).toBeGreaterThan(1);
+      const idOf = new Map([...keyOf].map(([id, key]) => [key, id]));
+      const gone = new Set<string>();
+      const pages = await followPages(
+        read,
+        {
+          since: new Date(SINCE).toISOString(),
+          until: new Date(UNTIL).toISOString(),
+          limit: 100,
+        },
+        // The task just past a full page's last row is discarded before the
+        // next page reads it, so that page shows one row fewer than it read.
+        (index, shown) => {
+          const last = idOf.get(shown[index - 1]?.keys.at(-1) ?? "");
+          const after = last ? `long-${Number(last.slice("long-".length)) - 1}` : undefined;
+          if (!after || !tasks.get(after)) return;
+          tasks.archive.discardFailedSpawn(after);
+          gone.add(keyOf.get(after) as string);
+        },
+      );
+      expect(pages.length).toBeGreaterThan(2);
+      expect(gone.size).toBeGreaterThan(0);
       const shown = pages.flatMap((page) => page.keys);
-      expect([...shown].sort()).toEqual(want);
+      expect(new Set(shown).size).toBe(shown.length);
+      expect([...shown].sort()).toEqual(want.filter((key) => !gone.has(key)));
       expect(newestFirst(shown, updated, keyOf)).toBe(true);
       for (const page of pages) expect(fitsWindowPage(page.text)).toBe(true);
       // A crewmate on commands reads each page through its shell, whose cut is the smaller band.

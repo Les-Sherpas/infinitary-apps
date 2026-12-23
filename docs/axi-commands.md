@@ -322,7 +322,7 @@ The first page also carries `summary`: every usage ledger row dated inside the w
 Each total counts a ledger row once, and `cost` sums only the priced rows (`PRICED_RECORD`), null when none was priced.
 A row too long for a page alone names each field it leaves out with the by-key read that gives it whole (`windowRowThatFits`).
 
-`conversation --since` pages the person's own side of their conversation with the first mate in the window, newest first: their messages (with `replaces` and `taken_back` where they edited or took one back), their presses of a card's buttons and the lines they typed under cards, read from the conversation's own read (`readConversationWindow`, `src/core/storage/conversationWindow.ts`, over `readConversation`).
+`conversation --since` pages the person's own side of their conversation with the first mate in the window, newest first: their messages (with `replaces` and `taken_back` where they edited or took one back, and `through: command` on one their own command sent, which a script or an agent of theirs may have run), their presses of a card's buttons and the lines they typed under cards, read from the conversation's own read (`readConversationWindow`, `src/core/storage/conversationWindow.ts`, over `readConversation`).
 Nobody else's words are rounds: the first mate's replies, a crewmate's lines under a card and a choice a card made itself stay out.
 Its `next` carries the window and where its last page ended, so it continues with no state kept; a round too long for a page alone keeps its start and says how long it was.
 A card's title and button words on an unsafe data reader's task are marked as every agent read of a reader's card marks them (`servedConversationRounds`).
