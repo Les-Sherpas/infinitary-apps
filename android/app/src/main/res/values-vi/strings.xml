@@ -3653,6 +3653,11 @@
     <string name="panelSettingsUsage">Sử dụng</string>
     <string name="panelStillWorking">Vẫn đang xử lý</string>
     <string name="panelStoppedLine">Bảng này đã ngừng hiển thị.</string>
+    <string name="panelTitleActivity">Hoạt động</string>
+    <string name="panelTitleAutomation">Tự động hóa</string>
+    <string name="panelTitleBatches">Lô gộp</string>
+    <string name="panelTitleKnowledge">Kiến thức</string>
+    <string name="panelTitleTasks">Tác vụ</string>
     <string name="panelUnresponsiveLine">Bảng này đã ngừng phản hồi.</string>
     <string name="pastEndingAnOption">một lựa chọn</string>
     <string name="pastEndingAuthorWithdrawal">Người tạo đã rút lại</string>
@@ -7590,7 +7595,6 @@
     <string name="settingsRunbookArchitectureName">Kiến trúc nâng cao</string>
     <string name="settingsRunbookBatchesDescription">Gộp chung các thay đổi đã duyệt của bạn thành một pull request theo lô để các kiểm tra chỉ chạy một lần. Bật mục này để chọn dùng cho một dự án.</string>
     <string name="settingsRunbookBatchesName">Pull request theo lô</string>
-    <string name="settingsRunbookBatchesPanel">Lô gộp</string>
     <string name="settingsRunbookBringSecretsDescription">Cách một thủy thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.</string>
     <string name="settingsRunbookBringSecretsName">Chuyển bí mật vào</string>
     <string name="settingsRunbookCareDescription">Yêu cầu của từng mức độ kỹ lưỡng đối với một thay đổi: Nhanh, Mặc định và Cẩn thận.</string>

@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "Uso";
 "panelStillWorking" = "Todavía trabajando en esto";
 "panelStoppedLine" = "Este panel dejó de dibujarse.";
+"panelTitleActivity" = "Actividad";
+"panelTitleAutomation" = "Automatización";
+"panelTitleBatches" = "Lotes";
+"panelTitleKnowledge" = "Conocimiento";
+"panelTitleTasks" = "Tareas";
 "panelUnresponsiveLine" = "Este panel dejó de responder.";
 "pastEndingAnOption" = "una opción";
 "pastEndingAuthorWithdrawal" = "Retirada por su autor";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "Arquitectura avanzada";
 "settingsRunbookBatchesDescription" = "Fusiona tus cambios aprobados juntos en una sola solicitud de incorporación de cambios por lotes, para que sus comprobaciones se ejecuten una vez. Actívalo para elegirlo en un proyecto.";
 "settingsRunbookBatchesName" = "Solicitudes de incorporación de cambios por lotes";
-"settingsRunbookBatchesPanel" = "Lotes";
 "settingsRunbookBringSecretsDescription" = "Cómo un tripulante trae secretos de otra herramienta, como Automic Vault, un archivo .env o el Llavero de macOS, a Secretos sin que ningún agente vea un valor. Solo se lee durante un traslado.";
 "settingsRunbookBringSecretsName" = "Traer secretos";
 "settingsRunbookCareDescription" = "Lo que cada nivel de cuidado pide a un cambio: Rápido, Predeterminado y Cuidadoso.";

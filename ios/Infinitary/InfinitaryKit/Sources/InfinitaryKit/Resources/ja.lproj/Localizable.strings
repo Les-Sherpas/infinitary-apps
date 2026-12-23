@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "使用量";
 "panelStillWorking" = "まだ作業中です";
 "panelStoppedLine" = "このパネルは描画を停止しました。";
+"panelTitleActivity" = "アクティビティ";
+"panelTitleAutomation" = "自動化";
+"panelTitleBatches" = "一括プルリクエスト";
+"panelTitleKnowledge" = "ナレッジ";
+"panelTitleTasks" = "タスク";
 "panelUnresponsiveLine" = "このパネルは応答しなくなりました。";
 "pastEndingAnOption" = "選択肢";
 "pastEndingAuthorWithdrawal" = "作成者が取り下げました";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "高度なアーキテクチャ";
 "settingsRunbookBatchesDescription" = "承認した変更を1つの一括プルリクエストにまとめてマージし、チェックを1回で済ませます。オンにすると、プロジェクトでこれを選べます。";
 "settingsRunbookBatchesName" = "一括プルリクエスト";
-"settingsRunbookBatchesPanel" = "一括プルリクエスト";
 "settingsRunbookBringSecretsDescription" = "乗組員が、どのエージェントにも値を見せずに、別のツール（Automic Vault、.env ファイル、macOS のキーチェーンなど）からシークレットへ移す方法。移行中だけ読まれます。";
 "settingsRunbookBringSecretsName" = "シークレットの移行";
 "settingsRunbookCareDescription" = "慎重さのレベルごとに変更に求めること：クイック、標準、慎重。";

@@ -4303,6 +4303,11 @@
     <string name="panelSettingsUsage">الاستخدام</string>
     <string name="panelStillWorking">لا يزال العمل على هذا جاريًا</string>
     <string name="panelStoppedLine">توقفت هذه اللوحة عن الرسم.</string>
+    <string name="panelTitleActivity">النشاط</string>
+    <string name="panelTitleAutomation">الأتمتة</string>
+    <string name="panelTitleBatches">الدفعات</string>
+    <string name="panelTitleKnowledge">المعرفة</string>
+    <string name="panelTitleTasks">المهام</string>
     <string name="panelUnresponsiveLine">توقفت هذه اللوحة عن الاستجابة.</string>
     <string name="pastEndingAnOption">خيار</string>
     <string name="pastEndingAuthorWithdrawal">سحبها كاتبها</string>
@@ -8875,7 +8880,6 @@
     <string name="settingsRunbookArchitectureName">البنية المتقدمة</string>
     <string name="settingsRunbookBatchesDescription">ادمج تغييراتك الموافق عليها معًا في طلب سحب مجمّع واحد، فتعمل فحوصها مرة واحدة. فعّله لتختاره لمشروع.</string>
     <string name="settingsRunbookBatchesName">طلبات السحب المجمّعة</string>
-    <string name="settingsRunbookBatchesPanel">الدفعات</string>
     <string name="settingsRunbookBringSecretsDescription">كيف ينقل فرد من الطاقم الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.</string>
     <string name="settingsRunbookBringSecretsName">نقل الأسرار</string>
     <string name="settingsRunbookCareDescription">ما يطلبه كل مستوى عناية من التغيير: سريع وافتراضي ومتأنٍّ.</string>

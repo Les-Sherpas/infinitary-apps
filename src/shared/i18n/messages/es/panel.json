@@ -162,5 +162,10 @@
   "panelSettingsUsage": "Uso",
   "panelStillWorking": "Todavía trabajando en esto",
   "panelStoppedLine": "Este panel dejó de dibujarse.",
+  "panelTitleActivity": "Actividad",
+  "panelTitleAutomation": "Automatización",
+  "panelTitleBatches": "Lotes",
+  "panelTitleKnowledge": "Conocimiento",
+  "panelTitleTasks": "Tareas",
   "panelUnresponsiveLine": "Este panel dejó de responder."
 }

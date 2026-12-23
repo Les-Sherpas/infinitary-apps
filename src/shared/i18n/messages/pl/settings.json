@@ -2295,7 +2295,6 @@
   "settingsRunbookArchitectureName": "Zaawansowana architektura",
   "settingsRunbookBatchesDescription": "Scalaj zatwierdzone zmiany razem jako jeden zbiorczy pull request, żeby ich kontrole uruchamiały się raz. Włącz, żeby móc wybrać to dla projektu.",
   "settingsRunbookBatchesName": "Zbiorcze pull requesty",
-  "settingsRunbookBatchesPanel": "Pakiety",
   "settingsRunbookBringSecretsDescription": "Jak członek załogi przenosi sekrety z innego narzędzia, na przykład Automic Vault, pliku .env albo pęku kluczy macOS, do Sekretów tak, żeby żaden agent nie zobaczył wartości. Czytana tylko podczas przenoszenia.",
   "settingsRunbookBringSecretsName": "Przenoszenie sekretów",
   "settingsRunbookCareDescription": "Czego każdy poziom staranności wymaga od zmiany: Szybko, Standardowo i Starannie.",

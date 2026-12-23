@@ -3260,6 +3260,11 @@
 "panelSettingsUsage" = "用量";
 "panelStillWorking" = "仍在处理";
 "panelStoppedLine" = "这个面板停止绘制了。";
+"panelTitleActivity" = "动态";
+"panelTitleAutomation" = "自动化";
+"panelTitleBatches" = "批量拉取请求";
+"panelTitleKnowledge" = "知识";
+"panelTitleTasks" = "任务";
 "panelUnresponsiveLine" = "这个面板停止响应了。";
 "pastEndingAnOption" = "一个选项";
 "pastEndingAuthorWithdrawal" = "已由发起者撤回";
@@ -6816,7 +6821,6 @@
 "settingsRunbookArchitectureName" = "高级架构";
 "settingsRunbookBatchesDescription" = "把你批准的改动合在一个批量拉取请求里一起合并，这样它们的检查只运行一次。开启后可以为项目选择它。";
 "settingsRunbookBatchesName" = "批量拉取请求";
-"settingsRunbookBatchesPanel" = "批量拉取请求";
 "settingsRunbookBringSecretsDescription" = "船员如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。";
 "settingsRunbookBringSecretsName" = "迁入机密";
 "settingsRunbookCareDescription" = "每个把关级别对改动的要求：快速、默认和谨慎。";
