@@ -59,6 +59,44 @@ const forkContributorsJobs = [
     "Pull request · Contributor's desktop checks / Pull request · Code checks and build (Linux)",
   ),
 ];
+// contributor-stop.yml cancels the rest of a contributors attempt once one of
+// its jobs fails, so a contributor's failed run usually ends cancelled. Run
+// 47508721654's second attempt at version c4d1fbf1, as its job list returns
+// it, trimmed to one or two jobs of each outcome.
+const stoppedSha = "c4d1fbf1b6495584a0bdff70f0ce1b75f5255813";
+const stopped = { id: 47508721654, name: "contributors", event: "pull_request" };
+const stoppedJobs = [
+  job(
+    47508721654,
+    145978977758,
+    "failure",
+    "Pull request · Contributor's desktop checks / Pull request · Linux journeys / Pull request · App journeys (Linux; parallel group 6/6)",
+  ),
+  job(
+    47508721654,
+    145978977704,
+    "cancelled",
+    "Pull request · Contributor's desktop checks / Pull request · Linux journeys / Pull request · App journeys (Linux; parallel group 5/6)",
+  ),
+  job(
+    47508721654,
+    145978977345,
+    "cancelled",
+    "Pull request · Contributor's desktop checks / Pull request · Parallel journeys (Mac; group 1/4)",
+  ),
+  job(
+    47508721654,
+    145978977516,
+    "success",
+    "Pull request · Contributor's desktop checks / Pull request · Integration tests (Linux; group 1/2)",
+  ),
+  job(
+    47508721654,
+    145978977738,
+    "skipped",
+    "Pull request · Contributor's desktop checks / Pull request · Signed installer checks",
+  ),
+];
 // Main's newest finished main.yml runs: one all passed (run 45563913917), one
 // with a failed integration group (run 45473377937), as their job lists return them.
 const mainPassed = [
@@ -219,6 +257,7 @@ function core() {
 }
 
 const finished = ({
+  id = forkCi.id,
   conclusion = "failure",
   sha = forkSha,
   fork = "kunchenguid/infinitary-apps",
@@ -229,7 +268,7 @@ const finished = ({
   eventName: "workflow_run",
   payload: {
     action: "completed",
-    workflow_run: { event, conclusion, head_sha: sha, head_repository: { full_name: fork } },
+    workflow_run: { id, event, conclusion, head_sha: sha, head_repository: { full_name: fork } },
   },
 });
 const log = (each: Job) =>
@@ -804,9 +843,55 @@ describe("the failed-check note", () => {
     expect(passing.comments[0]?.body).not.toContain("`main`'s newest check");
   });
 
-  it("writes nothing for a cancelled run, the project's own branch, an older version or a push", async () => {
+  // A bug fix (docs/public-ci.md, "The failed-check note"): a contributor run
+  // that contributor-stop.yml cancelled after a job failed is named as a
+  // failed run is.
+  it("names the failed job of a run cancelled after that job failed, as for a failed run", async () => {
+    const api = gitHub({
+      pulls: [pullRequest({ sha: stoppedSha, number: 251 })],
+      runs: [stopped],
+      jobs: { [stopped.id]: stoppedJobs },
+      version: stoppedSha,
+    });
+    const context = finished({ id: stopped.id, conclusion: "cancelled", sha: stoppedSha });
+    expect(await noteFailedChecks({ github: api.github, context, core: core() })).toBe("named 1");
+    const failure = stoppedJobs[0] as Job;
+    const listed = (api.comments[0]?.body ?? "")
+      .split("\n")
+      .filter((line) => line.startsWith("- "));
+    expect(listed).toEqual([`- \`${failure.name}\`: [log](${log(failure)})`]);
+    expect([...(api.labels.get(251) ?? [])]).toEqual([WAITING]);
+  });
+
+  // A cancelled run with no failed job checked nothing, as main's reading
+  // passes such a run over (docs/public-ci.md, "The failed-check note"): a
+  // rerun stopped before any job ended leaves what an earlier run named.
+  it("writes nothing for a run cancelled with no failed job, keeping an earlier run's note and label", async () => {
+    const api = gitHub();
+    await noteFailedChecks({ github: api.github, context: finished(), core: core() });
+    const named = api.comments[0]?.body;
+    const writes = api.writes();
+    api.setJobs({
+      [forkCi.id]: forkCiJobs.map((each) => ({
+        ...each,
+        id: each.id + 1000,
+        conclusion: each.conclusion === "skipped" ? "skipped" : "cancelled",
+      })),
+    });
+    expect(
+      await noteFailedChecks({
+        github: api.github,
+        context: finished({ conclusion: "cancelled" }),
+        core: core(),
+      }),
+    ).toBe("cancelled");
+    expect(api.writes()).toBe(writes);
+    expect(api.comments[0]?.body).toBe(named);
+    expect([...(api.labels.get(35) ?? [])]).toEqual([WAITING]);
+  });
+
+  it("writes nothing for the project's own branch, an older version or a push", async () => {
     for (const context of [
-      finished({ conclusion: "cancelled" }),
       finished({ fork: "infinitary-labs/infinitary-apps" }),
       finished({ event: "push" }),
       finished({ sha: "0a1ef3ec3c1f1d6c1b1d8f1e2b3a4c5d6e7f8091" }),

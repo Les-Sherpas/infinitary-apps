@@ -5,7 +5,11 @@
  * any review starts:
  *
  * - it reads every job of that version's runs of WORKFLOWS and keeps the
- *   failed ones;
+ *   failed ones, once a run of them fails, passes, or is cancelled after a
+ *   job failed, as contributor-stop.yml cancels the rest of a failed
+ *   contributors attempt; a run cancelled with no failed job checked
+ *   nothing and writes nothing, so it never clears what an earlier run
+ *   named;
  * - it leaves out a job whose check also failed in main's newest finished
  *   run of main.yml that is not a cancelled run with no failed job, since
  *   the contributor did not break it; such a run, a paused one or one that
@@ -80,6 +84,15 @@ const waitsOf = (body) =>
 
 /** Whether a job finished failed. */
 export const failed = (job) => job.status === "completed" && FAILED.has(job.conclusion);
+
+/**
+ * Whether a finished run checked something, from its latest attempt's jobs:
+ * a cancelled run with no failed job, such as a paused one or a rerun stopped
+ * before any job ended, checked nothing, while a run cancelled after a job
+ * failed, so a newer one could start or the rest stopped, did. Main's run
+ * and the pull request's own are read by this one rule.
+ */
+const checkedSomething = (run, jobs) => run.conclusion !== "cancelled" || jobs.some(failed);
 
 /**
  * The check a job runs, with what started it taken off: the innermost level
@@ -243,7 +256,7 @@ async function mainJobs(github, owner, repo) {
   });
   for (const run of data.workflow_runs ?? []) {
     const jobs = await jobsOf(github, owner, repo, [run]);
-    if (run.conclusion !== "cancelled" || jobs.some(failed)) return jobs;
+    if (checkedSomething(run, jobs)) return jobs;
   }
   return [];
 }
@@ -272,8 +285,12 @@ export async function noteFailedChecks({ github, context, core, pullNumber }) {
     if (run?.event !== "pull_request") return "not a pull request";
     if (run.head_repository?.full_name === project) return "own branch";
     // A passing run, such as a maintainer's rerun, may clear what an earlier
-    // run of the version named.
-    if (!FAILED.has(run.conclusion) && run.conclusion !== "success") return run.conclusion ?? "unfinished";
+    // run of the version named; a cancelled one is read only once a job of it
+    // failed.
+    if (!FAILED.has(run.conclusion) && !["success", "cancelled"].includes(run.conclusion))
+      return run.conclusion ?? "unfinished";
+    const stopped = run.conclusion === "cancelled";
+    if (stopped && !checkedSomething(run, await jobsOf(github, owner, repo, [run]))) return "cancelled";
     sha = run.head_sha;
     // GitHub leaves workflow_run.pull_requests empty for a pull request from
     // another copy of the project, so the open pull request at this version
