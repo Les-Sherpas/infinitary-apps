@@ -482,3 +482,13 @@ jobs:
           path: android/app/build/journey-results/
           retention-days: 3
           if-no-files-found: ignore
+      # A class runs on through an adb drop, so a job that passed keeps each drop's record too (scripts/android-journeys.ts).
+      - name: Keep the adb link records
+        if: ${{ always() && (steps.emulator.outcome == 'success' || steps.emulator.outcome == 'failure') }}
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ format('android-adb-link-job-{0}', matrix.number) }}
+          path: android/app/build/adb-link-records/
+          retention-days: 3
+          if-no-files-found: ignore

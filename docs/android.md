@@ -627,7 +627,7 @@ Another key reads as `other-key`, a refused or dropped connection as `refused` a
 Out of reach, the computer's row on Your computer offers Reach <name> at another address under the out-of-reach line (`ReachAnother.kt`): the link opens a field, Cancel and Try it, where a host alone takes port 47623.
 Try it dials that address once and keeps it first in the saved addresses only where the computer answered with its own key, then dials again at once; another key, no answer or text that names no address keeps nothing, and the line above the field says which.
 Once in reach there, the phone gives the computer the address by `inf:devices:added-address:add` when its welcome lists `home-added-addresses`.
-The `move-reach` part (`MoveReachJourney`) has the test home's computers a move could go to listen; the journey runner forwards each port `reach-listens` names and tells the home with `reach-forwarded-<port>`, since the first ask dials them at once.
+The `move-reach` part (`MoveReachJourney`) has the test home's computers a move could go to listen; the journey runner's bridge carries each port `reach-listens` names and tells the home with `reach-forwarded-<port>`, since the first ask dials them at once.
 
 ### Keyboard
 
