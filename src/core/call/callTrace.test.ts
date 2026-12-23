@@ -41,10 +41,10 @@ function tone(amplitude: number): Buffer {
   return pcm;
 }
 
-async function lines(): Promise<Record<string, unknown>[]> {
-  const [name] = await readdir(dir);
+async function lines(folder = dir): Promise<Record<string, unknown>[]> {
+  const [name] = await readdir(folder);
   if (!name) return [];
-  const text = await readFile(join(dir, name), "utf8");
+  const text = await readFile(join(folder, name), "utf8");
   return text
     .trim()
     .split("\n")
@@ -226,6 +226,26 @@ describe("call trace", () => {
       callMs: 61_000,
       errorsLeftOut: 3,
     });
+  });
+
+  it("writes a computer's first call into a traces folder its trace has to make", async () => {
+    // Ten computers' first calls, so a trace that opened its file before its folder existed would lose one.
+    const folders = Array.from({ length: 10 }, (_, n) => join(dir, String(n), "call-traces"));
+    await Promise.all(
+      folders.map(async (folder, n) => {
+        let now = 0;
+        const trace = callTraces(folder, () => now).open(`9c6e0fd${n}-0000-4000-8000-000000000000`);
+        trace.live();
+        now = 4_000;
+        await trace.end("hung-up");
+      }),
+    );
+    for (const folder of folders)
+      expect(await lines(folder)).toEqual([
+        { ms: 0, event: "call" },
+        { ms: 0, event: "live" },
+        { ms: 4_000, event: "end", why: "hung-up", callMs: 4_000 },
+      ]);
   });
 
   it("deletes traces older than a week and keeps newer ones and other logs", async () => {

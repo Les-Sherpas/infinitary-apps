@@ -174,7 +174,12 @@ export function callTraces(dir: string, clock: () => number = Date.now): CallTra
       const startedAt = clock();
       const stamp = new Date(startedAt).toISOString().replace(/[-:]/g, "").replace(/\..*$/, "");
       const path = join(dir, `call-${stamp}-${callId.slice(0, 8)}.jsonl`);
-      let stream: WriteStream | undefined;
+      /**
+       * The trace's file, opened once its folder is made: a computer's first
+       * call finds no traces folder, and a file opened before it exists fails
+       * and loses every line.
+       */
+      let stream: Promise<WriteStream> | undefined;
       const opened = mkdir(dir, { recursive: true }).then(
         () => pruneCallTraces(dir, startedAt),
         () => {},
@@ -189,14 +194,14 @@ export function callTraces(dir: string, clock: () => number = Date.now): CallTra
       /** The side speaking now: its words so far stay in memory, and only their count is written. */
       let turn: { who: "heard" | "said"; at: number; text: string } | undefined;
       const line = (event: string, fields: Record<string, unknown>, at: number) => {
-        if (!stream) {
-          stream = createWriteStream(path, { flags: "a" });
+        stream ??= opened.then(() => {
+          const file = createWriteStream(path, { flags: "a" });
           // A trace that cannot be written never touches the call it traces.
-          stream.on("error", () => {});
-        }
+          file.on("error", () => {});
+          return file;
+        });
         const text = `${JSON.stringify({ ms: at - from, event, ...fields })}\n`;
-        const target = stream;
-        void opened.then(() => target.write(text));
+        void stream.then((file) => file.write(text));
       };
       const write = (event: string, fields: Record<string, unknown> = {}, at = clock()) => {
         if (!ended && at - from < TRACE_MS) line(event, fields, at);
@@ -272,8 +277,8 @@ export function callTraces(dir: string, clock: () => number = Date.now): CallTra
           const target = stream;
           stream = undefined;
           if (!target) return;
-          await opened;
-          await new Promise<void>((resolve) => target.end(resolve));
+          const file = await target;
+          await new Promise<void>((resolve) => file.end(resolve));
         },
       };
     },
