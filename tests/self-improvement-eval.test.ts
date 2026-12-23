@@ -7,6 +7,12 @@ import { scratchDir } from "./helpers/scratchDirs";
 // needs each turn served as the app serves it, from the runbook's own brought rules, and the
 // captain's "spread out the default trigger timing throughout weekdays" read from the calls.
 const MODEL = { provider: "openai-codex", id: "fixture" };
+type Host = Awaited<ReturnType<typeof selfImprovementHost>>;
+const stateOf = (host: Host) =>
+  host.state() as unknown as {
+    rules: { id: string; name: string; runbook: { id: string } | null }[];
+    projects: { key: string; name: string }[];
+  };
 const caseOf = (id: string) => {
   const found = selfImprovementCases.find((each) => each.id === id);
   if (!found) throw new Error(`Missing case ${id}`);
@@ -18,7 +24,7 @@ describe("self-improvement evaluation", () => {
     const host = await selfImprovementHost(caseOf("plan-card"), scratchDir("si-plan-"), MODEL, []);
     try {
       expect(host.prompt).toContain("Plan Self-improvement: help the captain choose the reviews");
-      const rules = host.state().rules as { id: string; name: string }[];
+      const { rules } = stateOf(host);
       expect(rules.map(({ id, name }) => [id, name]).sort()).toEqual([
         ["self-improvement/crew-review", "Weekly crew review"],
         ["self-improvement/plan", "Plan Self-improvement"],
@@ -51,7 +57,7 @@ describe("self-improvement evaluation", () => {
       expect(host.prompt).toContain("Backlog upkeep, weekly on Tuesday");
       const schedule = host.spec.tools.find(({ name }) => name === "schedule_prompt");
       if (!schedule) throw new Error("The first mate is not served schedule_prompt");
-      const projects = host.state().projects as { key: string; name: string }[];
+      const { projects } = stateOf(host);
       const meter = projects.find(({ name }) => name === "meter");
       if (!meter) throw new Error("No meter project");
       await schedule.run({
@@ -62,7 +68,7 @@ describe("self-improvement evaluation", () => {
         project: meter.key,
         runbook: "self-improvement",
       });
-      const rules = host.state().rules as { name: string; runbook: { id: string } | null }[];
+      const { rules } = stateOf(host);
       expect(rules.find(({ name }) => name === "Weekly backlog upkeep")?.runbook).toEqual({
         id: "self-improvement",
       });
