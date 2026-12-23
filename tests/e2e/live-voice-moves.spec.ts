@@ -95,19 +95,23 @@ const resultOf = (voice: VoiceStandIn, callId: string) =>
 
 /**
  * The handle the cards list in the voice's newest instructions gives the card
- * titled `title`, as a real voice reads it there.
+ * titled `title`, as a real voice reads it there. The list reaches the voice in
+ * an update after the call's tools do, so this waits for it.
  */
-function handleOf(voice: VoiceStandIn, title: string): string {
+async function handleOf(voice: VoiceStandIn, title: string): Promise<string> {
   const quoted = `"${title}"`;
-  const line = (voice.instructions() ?? "").split("\n").find((one) => one.includes(` ${quoted} (`));
-  const handle = line?.split(" ")[0];
-  if (!handle) throw new Error(`the cards list names no card ${quoted}`);
-  return handle;
+  const read = () =>
+    (voice.instructions() ?? "")
+      .split("\n")
+      .find((one) => one.includes(` ${quoted} (`))
+      ?.split(" ")[0] ?? "";
+  await expect.poll(read, { message: `the cards list names the card ${quoted}` }).not.toBe("");
+  return read();
 }
 
 /** The voice goes to the card titled `title` by its handle on the cards list. */
-const goTo = (voice: VoiceStandIn, title: string) =>
-  voice.press("cards.go-to", handleOf(voice, title));
+const goTo = async (voice: VoiceStandIn, title: string) =>
+  voice.press("cards.go-to", await handleOf(voice, title));
 
 const minimizedOf = (userDataDir: string, id: string) =>
   readSavedData(userDataDir, (db) => new CardStore(db).get(id)?.minimized === true);
@@ -200,7 +204,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
   });
 
   await test.step("going to the card put aside brings it forward and says where it was", async () => {
-    const press = goTo(voice, LAUNCH);
+    const press = await goTo(voice, LAUNCH);
     await expect(shownCard(page, LAUNCH)).toBeVisible();
     await expect.poll(() => minimizedOf(userDataDir, "card-first")).toBe(false);
     await expect
@@ -233,7 +237,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
   });
 
   await test.step("the voice scrolls a long card's body", async () => {
-    const go = goTo(voice, LONG);
+    const go = await goTo(voice, LONG);
     await expect(shownCard(page, LONG)).toBeVisible();
     await expect.poll(() => resultOf(voice, go)).toBeDefined();
     const top = () => cardScroller(page).evaluate((element) => element.scrollTop);
@@ -280,7 +284,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     await expect
       .poll(() => resultOf(voice, other))
       .toBe(moveRefusedResult(m.refuseThisCardIsNotAboutATask()));
-    const go = goTo(voice, CHART);
+    const go = await goTo(voice, CHART);
     await expect(shownCard(page, CHART)).toBeVisible();
     await expect.poll(() => resultOf(voice, go)).toBe(movedResult("cards.go-to", CHART));
     const tab = voice.press("cards.show-timeline");
@@ -289,7 +293,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
   });
 
   await test.step("going to a card waiting on its author moves nothing and says when it comes back", async () => {
-    const go = goTo(voice, BUDGET);
+    const go = await goTo(voice, BUDGET);
     await expect
       .poll(() => resultOf(voice, go))
       .toBe(moveRefusedResult(VOICE_MOVE_REFUSALS.waitsOnItsAuthor(BUDGET)));
@@ -300,7 +304,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     const general = page.locator("[data-settings-column]");
     await runFromSearch(app, page, "settings.open");
     await expect(general).toBeVisible();
-    const go = goTo(voice, LONG);
+    const go = await goTo(voice, LONG);
     await expect(general).toHaveCount(0);
     await expect(shownCard(page, LONG)).toBeVisible();
     await expect.poll(() => resultOf(voice, go)).toBe(movedResult("cards.go-to", LONG));
@@ -393,7 +397,7 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
   await expect.poll(() => voice.tools()).toEqual(["work", "press"]);
 
   await test.step("going to the row by its handle shows its automation card", async () => {
-    const go = goTo(voice, "Send this week's reach export?");
+    const go = await goTo(voice, "Send this week's reach export?");
     await expect(shownCard(page, runTitle)).toBeVisible();
     await expect.poll(() => resultOf(voice, go)).toBe(movedResult("cards.go-to", runTitle));
   });
@@ -412,7 +416,7 @@ test("a call's voice goes to a row by its handle, bringing the automation card t
   });
 
   await test.step("going to the row again brings its automation card forward and says it was aside", async () => {
-    const go = goTo(voice, "Send this week's reach export?");
+    const go = await goTo(voice, "Send this week's reach export?");
     await expect(shownCard(page, runTitle)).toBeVisible();
     await expect.poll(() => placeOf(runCard)).toEqual({ place: "on_stack" });
     await expect
