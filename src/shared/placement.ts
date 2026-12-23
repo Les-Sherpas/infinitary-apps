@@ -281,37 +281,36 @@ export const committedPlacementSchema = z.object({
 export type CommittedPlacement = z.infer<typeof committedPlacementSchema>;
 
 /**
- * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts"),
- * where it has one: a pick that names the standing direction that decided.
- * The first mate's own computer (`computerId` null) fills its blank as a
- * place (`PLACE_SAID.this`), never by its row's English name, so the line
- * says this computer in the reader's language and another computer's window
- * names it (`placesAs`). A caller that gives no `computerId` gets the name.
+ * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts"): a
+ * pick that names the standing direction that decided, the decision
+ * model's pick, or the ordinary rules' choice, beside its basis when one
+ * kept it there. The first mate's own computer (`computerId` null) fills its
+ * blank as a place (`PLACE_SAID.this`), never by its row's English name, so
+ * the line says this computer in the reader's language and another
+ * computer's window names it (`placesAs`). A caller that gives no
+ * `computerId` gets the name.
  */
 export function placementReasonSaid(
-  snapshot: Pick<PlacementSnapshot, "computerName" | "picked"> &
+  snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked"> &
     Partial<Pick<PlacementSnapshot, "computerId">>,
-): Said | undefined {
-  return snapshot.picked?.direction
-    ? said("placeDirectedChose", {
-        computer: snapshot.computerId === null ? PLACE_SAID.this : snapshot.computerName,
-        direction: snapshot.picked.direction,
-      })
-    : undefined;
+): Said {
+  const computer = snapshot.computerId === null ? PLACE_SAID.this : snapshot.computerName;
+  if (snapshot.picked?.direction)
+    return said("placeDirectedChose", { computer, direction: snapshot.picked.direction });
+  if (snapshot.picked)
+    return snapshot.picked.source
+      ? said("recordNoteTaskPlacedPickedBy", { computer, source: snapshot.picked.source })
+      : said("recordNoteTaskPlacedPicked", { computer });
+  return snapshot.basis
+    ? said("recordNoteTaskPlacedRoomBesideBasis", { computer, key: snapshot.basis.taskKey })
+    : said("recordNoteTaskPlacedRoom", { computer });
 }
 
 export function placementReason(
   snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked"> &
     Partial<Pick<PlacementSnapshot, "computerId">>,
 ): string {
-  const fact = placementReasonSaid(snapshot);
-  if (fact) return englishOf(fact);
-  if (snapshot.picked)
-    return `Automatic chose ${snapshot.computerName}: the decision model picked it, reading your standing directions${snapshot.picked.source ? ` (answered by ${snapshot.picked.source})` : ""}.`;
-  const beside = snapshot.basis
-    ? ` This kept the task beside its basis, ${snapshot.basis.taskKey}, without changing model preference.`
-    : "";
-  return `Automatic chose ${snapshot.computerName}: it can run this project and had room to start.${beside}`;
+  return englishOf(placementReasonSaid(snapshot));
 }
 /**
  * A wait saved as a fact beside its English (docs/i18n.md, "Saved facts").

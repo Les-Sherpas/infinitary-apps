@@ -1,4 +1,4 @@
-import { englishOf, type Said } from "@shared/i18n/said";
+import { englishOf, type Said, said, saidLine } from "@shared/i18n/said";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { EffortSwitch, ModelSwitch } from "@shared/modelSwitch";
 import {
@@ -12,7 +12,6 @@ import {
   type MoveCancel,
   type PlacementSnapshot,
   type PlacementWait,
-  placementReason,
   placementReasonSaid,
   placementSnapshotSchema,
   UNCOMPARED_WAIT,
@@ -516,12 +515,13 @@ export class TaskPlacement {
   /**
    * What the task left on computers it moved off while they were out of
    * reach, as it stands now (`WorkShape.away_copies`); an empty list clears
-   * it. A `line` is one timeline row, and a feed line with `feed`.
+   * it. A `line` is one timeline row, and a feed line with `feed`; a line in
+   * the app's words keeps its fact beside its English (docs/i18n.md, "Saved facts").
    */
   setAwayCopies(
     id: string,
     entries: readonly AwayCopy[],
-    line?: { text: string; feed?: boolean },
+    line?: { text: string; said?: Said; feed?: boolean },
   ): void {
     const at = this.writer.now();
     this.writer.write(() => {
@@ -536,7 +536,7 @@ export class TaskPlacement {
           actor: "host",
           kind: "note",
           text: line.text,
-          data: { news: line.feed === true },
+          data: { news: line.feed === true, ...(line.said ? { said: line.said } : {}) },
           feed: line.feed === true,
         });
     })();
@@ -664,17 +664,17 @@ export class TaskPlacement {
           : {}),
         updatedAt: this.writer.now(),
       });
-      const reasonSaid = placementReasonSaid(snapshot);
+      const reason = saidLine(placementReasonSaid(snapshot));
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: placementReason(snapshot),
-        // Activity says a reason with a fact as that fact (`feedLine`), since
+        text: reason.text,
+        // Activity says the reason as its fact (`feedLine`), since
         // "Noted: {text}" would hold it two levels deep, past what a fact
         // fills (docs/i18n.md, "Saved facts").
-        data: { news: true, ...(reasonSaid ? { said: reasonSaid, feedLine: true } : {}) },
+        data: { news: true, said: reason.said, feedLine: true },
         feed: true,
       });
       return placement;
@@ -780,6 +780,7 @@ export class TaskPlacement {
    */
   forgetRunsOn(deviceId: string): string[] {
     const at = this.writer.now();
+    const line = saidLine(said("recordNoteTaskRunsOnRemoved"));
     const run = this.writer.write(() =>
       this.writer.store.listByStatus("open", "active").flatMap((record) => {
         if (!record.shape || record.shape.runs_on_ask !== deviceId) return [];
@@ -792,8 +793,8 @@ export class TaskPlacement {
           at,
           actor: "host",
           kind: "note",
-          text: "Runs on: the computer it named was removed, so it runs where its parent or project says",
-          data: { news: true },
+          text: line.text,
+          data: { news: true, said: line.said },
         });
         return [record.id];
       }),
@@ -812,7 +813,7 @@ export class TaskPlacement {
     from: string,
     into: string,
     words: string,
-    line: string | Said = `Runs on: ${words}, the one row its computer keeps now`,
+    line: string | Said = said("recordNoteTaskRunsOnOneRow", { computer: words }),
   ): string[] {
     // A line in the app's words is saved as a fact beside its English (docs/i18n.md, "Saved facts").
     const text = typeof line === "string" ? line : englishOf(line);
@@ -870,13 +871,14 @@ export class TaskPlacement {
       const placement = this.writer.mustGet(id).placement;
       if (placement) this.releasePlacement(id, placement.snapshot.orderId, "ended");
       this.writer.patch(id, { workspaceState: "removed", updatedAt: at });
+      const line = saidLine(said("recordNoteTaskWorkingCopyRemoved"));
       this.writer.addEvent({
         taskId: id,
         at,
         actor: "host",
         kind: "note",
-        text: "working copy removed",
-        data: { news: false },
+        text: line.text,
+        data: { news: false, said: line.said },
         feed: false,
       });
     });

@@ -892,6 +892,8 @@ describe("TaskService (task-system P0)", () => {
       firstAt: createdAt,
       lastAt: again[0]?.at,
       kinds: { created: 1, progress: foldedCount - 1 + secondFold - 1 },
+      // Its line as a fact, worded in the reader's language.
+      said: { m: "recordCompacted", a: { count: foldedCount + secondFold - 1 } },
     });
     expect(tasks.get("t")?.status).toBe("active");
   });

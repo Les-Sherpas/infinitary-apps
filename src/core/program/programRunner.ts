@@ -488,12 +488,16 @@ class RunningProgram {
       return;
     }
     if (this.ended) return;
-    this.host.tasks.note(this.programId, `asked: ${cutText(prompt, 200)}`, {
-      news: false,
-      actor: "host",
-      // A journal event: compaction never folds an answer a replay takes back.
-      data: { programAsk: { hash, value: value ?? null }, journal: true } satisfies AskNote,
-    });
+    this.host.tasks.note(
+      this.programId,
+      said("recordNoteHostProgramAsked", { prompt: cutText(prompt, 200) }),
+      {
+        news: false,
+        actor: "host",
+        // A journal event: compaction never folds an answer a replay takes back.
+        data: { programAsk: { hash, value: value ?? null }, journal: true } satisfies AskNote,
+      },
+    );
     this.answer(call, value);
   }
 
@@ -908,11 +912,11 @@ export class CrewPrograms {
     const bound = program.shape?.program?.bound ?? 0;
     if (this.boundTold.get(program.id) === bound) return;
     this.boundTold.set(program.id, bound);
-    this.options.tasks.note(program.id, `held at its bound of ${bound} parts`, {
-      news: true,
-      actor: "host",
-      feed: true,
-    });
+    this.options.tasks.note(
+      program.id,
+      said("recordNoteHostProgramBound", { bound: String(bound) }),
+      { news: true, actor: "host", feed: true },
+    );
     const facts = {
       kind: "program-bound" as const,
       task: { id: program.id, title: program.title },

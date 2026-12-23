@@ -4347,6 +4347,30 @@
       <string>قبل %1$ld دقيقة</string>
     </dict>
   </dict>
+  <key>recordCompacted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>طُوي %1$ld حدث سابق</string>
+      <key>one</key>
+      <string>طُوي %1$ld حدث سابق</string>
+      <key>two</key>
+      <string>طُوي %1$ld حدثان سابقان</string>
+      <key>few</key>
+      <string>طُوي %1$ld أحداث سابقة</string>
+      <key>many</key>
+      <string>طُوي %1$ld حدثًا سابقًا</string>
+      <key>other</key>
+      <string>طُوي %1$ld حدث سابق</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4441,6 +4465,270 @@
       <string>المعرفة: %1$ld</string>
       <key>other</key>
       <string>المعرفة: %1$ld</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولة فاشلة لدى مزوّده</string>
+      <key>one</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولة فاشلة لدى مزوّده</string>
+      <key>two</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولتين فاشلتين لدى مزوّده</string>
+      <key>few</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولات فاشلة لدى مزوّده</string>
+      <key>many</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولةً فاشلةً لدى مزوّده</string>
+      <key>other</key>
+      <string>جارٍ الرد من جديد بعد %1$ld محاولة فاشلة لدى مزوّده</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفة - %2$@</string>
+      <key>one</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفة - %2$@</string>
+      <key>two</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفتان - %2$@</string>
+      <key>few</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفات - %2$@</string>
+      <key>many</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفةً - %2$@</string>
+      <key>other</key>
+      <string>تدقيق الشيفرة عند الإيداع: %1$ld مخالفة - %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إرشاد غير مقروء</string>
+      <key>one</key>
+      <string>%1$ld إرشاد غير مقروء</string>
+      <key>two</key>
+      <string>%1$ld إرشادان غير مقروءين</string>
+      <key>few</key>
+      <string>%1$ld إرشادات غير مقروءة</string>
+      <key>many</key>
+      <string>%1$ld إرشادًا غير مقروء</string>
+      <key>other</key>
+      <string>%1$ld إرشاد غير مقروء</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد</string>
+      <key>one</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد</string>
+      <key>two</key>
+      <string>%1$ld إيداعين لها لم يُدمجا بعد</string>
+      <key>few</key>
+      <string>%1$ld إيداعات لها لم تُدمج بعد</string>
+      <key>many</key>
+      <string>%1$ld إيداعًا لها لم تُدمج بعد</string>
+      <key>other</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommitsAndEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة</string>
+      <key>one</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة</string>
+      <key>two</key>
+      <string>%1$ld إيداعين لها لم يُدمجا بعد وتعديلاتها غير المودَعة</string>
+      <key>few</key>
+      <string>%1$ld إيداعات لها لم تُدمج بعد وتعديلاتها غير المودَعة</string>
+      <key>many</key>
+      <string>%1$ld إيداعًا لها لم تُدمج بعد وتعديلاتها غير المودَعة</string>
+      <key>other</key>
+      <string>%1$ld إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أرجعت %1$ld تغيير من الدفعة المعلّقة: %2$@</string>
+      <key>one</key>
+      <string>أرجعت تغييرًا واحدًا من الدفعة المعلّقة: %2$@</string>
+      <key>two</key>
+      <string>أرجعت %1$ld تغييرين من الدفعة المعلّقة: %2$@</string>
+      <key>few</key>
+      <string>أرجعت %1$ld تغييرات من الدفعة المعلّقة: %2$@</string>
+      <key>many</key>
+      <string>أرجعت %1$ld تغييرًا من الدفعة المعلّقة: %2$@</string>
+      <key>other</key>
+      <string>أرجعت %1$ld تغيير من الدفعة المعلّقة: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBackFix</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أرجعت %1$ld تغيير من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+      <key>one</key>
+      <string>أرجعت تغييرًا واحدًا من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+      <key>two</key>
+      <string>أرجعت %1$ld تغييرين من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+      <key>few</key>
+      <string>أرجعت %1$ld تغييرات من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+      <key>many</key>
+      <string>أرجعت %1$ld تغييرًا من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+      <key>other</key>
+      <string>أرجعت %1$ld تغيير من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverKeepsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>انتقلت عملياتها المُبقاة الـ %1$ld إلى %2$@</string>
+      <key>one</key>
+      <string>انتقلت عمليتها المُبقاة إلى %2$@</string>
+      <key>two</key>
+      <string>انتقلت عمليتاها المُبقاتان إلى %2$@</string>
+      <key>few</key>
+      <string>انتقلت عملياتها المُبقاة الـ %1$ld إلى %2$@</string>
+      <key>many</key>
+      <string>انتقلت عملياتها المُبقاة الـ %1$ld إلى %2$@</string>
+      <key>other</key>
+      <string>انتقلت عملياتها المُبقاة الـ %1$ld إلى %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverStopsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>انتقلت أوامر إيقافها الـ %1$ld إلى %2$@</string>
+      <key>one</key>
+      <string>انتقل أمر إيقافها إلى %2$@</string>
+      <key>two</key>
+      <string>انتقل أمرا إيقافها إلى %2$@</string>
+      <key>few</key>
+      <string>انتقلت أوامر إيقافها الـ %1$ld إلى %2$@</string>
+      <key>many</key>
+      <string>انتقلت أوامر إيقافها الـ %1$ld إلى %2$@</string>
+      <key>other</key>
+      <string>انتقلت أوامر إيقافها الـ %1$ld إلى %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+      <key>one</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+      <key>two</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيئان تركهما فرد طاقمها، %2$@</string>
+      <key>few</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld أشياء تركها فرد طاقمها، %2$@</string>
+      <key>many</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيئًا تركه فرد طاقمها، %2$@</string>
+      <key>other</key>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
+      <key>one</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
+      <key>two</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئان آخران تركهما فرد طاقمها، %2$@</string>
+      <key>few</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld أشياء أخرى تركها فرد طاقمها، %2$@</string>
+      <key>many</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئًا آخر تركه فرد طاقمها، %2$@</string>
+      <key>other</key>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>

@@ -1,4 +1,4 @@
-import { type SaidPart, saidPart } from "@shared/i18n/said";
+import { type SaidPart, said, saidPart } from "@shared/i18n/said";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
@@ -765,7 +765,9 @@ export class TaskMoves {
       // that, and the wait already said so (`CrewUpdates.waitForUpdate`).
       if (computerBehind(caught) && this.host.waitsForUpdate(taskId)) return;
       const message = caught instanceof Error ? caught.message : String(caught);
-      this.options.tasks.note(taskId, `its move could not reopen it: ${message}`, { news: true });
+      this.options.tasks.note(taskId, said("recordNoteCrewMoveNotReopened", { message }), {
+        news: true,
+      });
       this.options.broadcastEvent({
         type: "firstmate_note",
         text: `Task ${this.options.tasks.get(taskId)?.title ?? taskId} could not move: ${message}`,
