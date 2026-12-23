@@ -5520,6 +5520,7 @@ settingsDecisionsLastAnswerSaid	answer,tokens,use
 settingsDecisionsLastAnswerTokens	tokens	
 settingsDecisionsLastAnswerUse	tokens,use	
 settingsDecisionsLineNative	model,vendor	
+settingsDecisionsLiveVoiceKeyApart		
 settingsDecisionsModelCount	count	count
 settingsDecisionsModelPrice	model,price	
 settingsDecisionsNativeAbout	vendor	

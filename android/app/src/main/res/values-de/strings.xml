@@ -6166,6 +6166,7 @@
     <string name="settingsDecisionsLastAnswerTokens">letzte Antwort · %1$s Tokens</string>
     <string name="settingsDecisionsLastAnswerUse">letzte Antwort · %2$s · %1$s Tokens</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · an</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Der Gemini-Schlüssel für Live-Sprache bleibt getrennt; Entscheidungen nutzen nur einen hier hinzugefügten Schlüssel</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="one">%1$s Entscheidungsmodell</item>
         <item quantity="other">%1$s Entscheidungsmodelle</item>

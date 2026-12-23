@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "dernière réponse · %1$@ jetons";
 "settingsDecisionsLastAnswerUse" = "dernière réponse · %2$@ · %1$@ jetons";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · activé";
+"settingsDecisionsLiveVoiceKeyApart" = "Votre clé Gemini de Voix en direct est gardée à part ; les décisions n’utilisent qu’une clé ajoutée ici";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / million de jetons en entrée";
 "settingsDecisionsNativeAbout" = "Répond avec votre propre clé %1$@";
 "settingsDecisionsNeedKey" = "Nécessite une clé API %1$@, gardée dans Secrets pour les décisions";

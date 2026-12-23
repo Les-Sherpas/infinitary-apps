@@ -7022,6 +7022,7 @@
     <string name="settingsDecisionsLastAnswerTokens">آخر إجابة · %1$s رمز</string>
     <string name="settingsDecisionsLastAnswerUse">آخر إجابة · %2$s · %1$s رمز</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · مفعّل</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">مفتاح Gemini المحفوظ للصوت المباشر منفصل؛ تستخدم القرارات المفتاح المضاف هنا فقط</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="zero">%1$s نموذج قرارات</item>
         <item quantity="one">نموذج قرارات واحد</item>

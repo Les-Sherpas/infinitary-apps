@@ -5952,6 +5952,7 @@
     <string name="settingsDecisionsLastAnswerTokens">câu trả lời gần nhất · %1$s token</string>
     <string name="settingsDecisionsLastAnswerUse">câu trả lời gần nhất · %2$s · %1$s token</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · đang bật</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Khóa Gemini của Giọng nói trực tiếp được giữ riêng; quyết định chỉ dùng khóa thêm ở đây</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="other">%1$s mô hình quyết định</item>
     </plurals>

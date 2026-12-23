@@ -80,6 +80,7 @@ export function DecisionsGroup({
   slots,
   saving = false,
   error = null,
+  liveVoiceGeminiKept = false,
   onSetDecisions,
   onSetDecisionKey,
   onRemoveDecisionKey,
@@ -91,6 +92,11 @@ export function DecisionsGroup({
   saving?: boolean;
   /** A refused decisions write's words, drawn beside the group (INF-10279). */
   error?: string | null;
+  /**
+   * Whether Live voice keeps a Gemini key. The two keys stay apart, each spent only through its
+   * own broker in Secrets, so Gemini Decision 1's locked row says so (INF-16350's plan).
+   */
+  liveVoiceGeminiKept?: boolean;
   /** Settles once the home answered, a provider pick's test question included. */
   onSetDecisions: (decisions: DecisionsSettings) => unknown;
   onSetDecisionKey: (id: DecisionModelId, key: string) => Promise<boolean>;
@@ -246,7 +252,8 @@ export function DecisionsGroup({
         ? "ok"
         : "ring";
   // Secrets sends a person here to replace or remove a kept key, so focus
-  // lands on that key's menu; otherwise on the saved choice's own row.
+  // lands on the first kept key's menu (the landing does not name which
+  // key); otherwise on the saved choice's own row.
   const keptKey = natives.find((entry) => entry.native.keyStored);
   const landOn = keptKey
     ? `key-${keptKey.row.id}`
@@ -592,7 +599,11 @@ export function DecisionsGroup({
                 <LockedChoice
                   names={row.name}
                   need={m.settingsDecisionsNeedKey({ vendor: row.vendor })}
-                  warnings={[]}
+                  warnings={
+                    row.id === "gemini" && liveVoiceGeminiKept
+                      ? [m.settingsDecisionsLiveVoiceKeyApart()]
+                      : []
+                  }
                   act={{
                     label: m.settingsDecisionsAddKey({ vendor: row.vendor }),
                     data: { "data-decision-unlock": row.id },

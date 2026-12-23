@@ -490,6 +490,7 @@
   "settingsDecisionsLastAnswerTokens": "última respuesta · {tokens} tokens",
   "settingsDecisionsLastAnswerUse": "última respuesta · {use} · {tokens} tokens",
   "settingsDecisionsLineNative": "{model} · {vendor} · activado",
+  "settingsDecisionsLiveVoiceKeyApart": "Tu clave de Gemini de Voz en vivo se guarda aparte; las decisiones solo usan una clave añadida aquí",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "one": "{count} modelo de decisiones",

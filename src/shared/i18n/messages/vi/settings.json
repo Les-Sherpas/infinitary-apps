@@ -478,6 +478,7 @@
   "settingsDecisionsLastAnswerTokens": "câu trả lời gần nhất · {tokens} token",
   "settingsDecisionsLastAnswerUse": "câu trả lời gần nhất · {use} · {tokens} token",
   "settingsDecisionsLineNative": "{model} · {vendor} · đang bật",
+  "settingsDecisionsLiveVoiceKeyApart": "Khóa Gemini của Giọng nói trực tiếp được giữ riêng; quyết định chỉ dùng khóa thêm ở đây",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "other": "{count} mô hình quyết định"

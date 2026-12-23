@@ -484,6 +484,7 @@
   "settingsDecisionsLastAnswerTokens": "letzte Antwort · {tokens} Tokens",
   "settingsDecisionsLastAnswerUse": "letzte Antwort · {use} · {tokens} Tokens",
   "settingsDecisionsLineNative": "{model} · {vendor} · an",
+  "settingsDecisionsLiveVoiceKeyApart": "Der Gemini-Schlüssel für Live-Sprache bleibt getrennt; Entscheidungen nutzen nur einen hier hinzugefügten Schlüssel",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "one": "{count} Entscheidungsmodell",

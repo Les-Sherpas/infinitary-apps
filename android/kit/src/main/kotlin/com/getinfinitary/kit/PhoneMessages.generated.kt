@@ -5526,6 +5526,7 @@ object PhoneMessages {
     fun `settingsDecisionsLastAnswerTokens`(`tokens`: String): String = PhoneWords.format("settingsDecisionsLastAnswerTokens", listOf(`tokens`))
     fun `settingsDecisionsLastAnswerUse`(`tokens`: String, `use`: String): String = PhoneWords.format("settingsDecisionsLastAnswerUse", listOf(`tokens`, `use`))
     fun `settingsDecisionsLineNative`(`model`: String, `vendor`: String): String = PhoneWords.format("settingsDecisionsLineNative", listOf(`model`, `vendor`))
+    fun `settingsDecisionsLiveVoiceKeyApart`(): String = PhoneWords.format("settingsDecisionsLiveVoiceKeyApart", listOf())
     fun `settingsDecisionsModelCount`(`count`: Int): String = PhoneWords.format("settingsDecisionsModelCount", listOf(`count`), count = `count`)
     fun `settingsDecisionsModelPrice`(`model`: String, `price`: String): String = PhoneWords.format("settingsDecisionsModelPrice", listOf(`model`, `price`))
     fun `settingsDecisionsNativeAbout`(`vendor`: String): String = PhoneWords.format("settingsDecisionsNativeAbout", listOf(`vendor`))

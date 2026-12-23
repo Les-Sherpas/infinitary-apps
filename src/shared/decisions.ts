@@ -385,7 +385,7 @@ export const decisionRowStateSchema = z.enum(["absent", "off", "ready", "key-rej
 export type DecisionRowState = z.infer<typeof decisionRowStateSchema>;
 
 /**
- * What a pinned offering ("Use a specific model") comes to right now:
+ * What a pinned offering ("A specific model") comes to right now:
  * `ready` while it can answer, `fallback` when it cannot and the cheapest
  * slotted model answers in its place, `held` when it cannot and nothing
  * does - a named custom connection never moves to another account.

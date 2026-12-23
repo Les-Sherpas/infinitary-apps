@@ -5952,6 +5952,7 @@
     <string name="settingsDecisionsLastAnswerTokens">마지막 답 · 토큰 %1$s개</string>
     <string name="settingsDecisionsLastAnswerUse">마지막 답 · %2$s · 토큰 %1$s개</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · 켜짐</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">실시간 음성의 Gemini 키는 따로 보관돼요. 결정에는 여기서 추가한 키만 써요</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="other">결정 모델 %1$s개</item>
     </plurals>

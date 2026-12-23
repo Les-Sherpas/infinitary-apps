@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "câu trả lời gần nhất · %1$@ token";
 "settingsDecisionsLastAnswerUse" = "câu trả lời gần nhất · %2$@ · %1$@ token";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · đang bật";
+"settingsDecisionsLiveVoiceKeyApart" = "Khóa Gemini của Giọng nói trực tiếp được giữ riêng; quyết định chỉ dùng khóa thêm ở đây";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / triệu token đầu vào";
 "settingsDecisionsNativeAbout" = "Trả lời bằng khóa %1$@ của riêng bạn";
 "settingsDecisionsNeedKey" = "Cần một khóa API %1$@, được giữ trong Bí mật cho quyết định";

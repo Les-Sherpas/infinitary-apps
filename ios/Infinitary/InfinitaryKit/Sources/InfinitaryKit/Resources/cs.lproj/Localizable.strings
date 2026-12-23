@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "poslední odpověď · tokeny: %1$@";
 "settingsDecisionsLastAnswerUse" = "poslední odpověď · %2$@ · tokeny: %1$@";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · zapnuto";
+"settingsDecisionsLiveVoiceKeyApart" = "Klíč Gemini pro Živý hlas je uložený zvlášť; rozhodování používá jen klíč přidaný zde";
 "settingsDecisionsModelPrice" = "%1$@ · %2$@ $ / milion vstupních tokenů";
 "settingsDecisionsNativeAbout" = "Odpovídá s vaším vlastním klíčem od %1$@";
 "settingsDecisionsNeedKey" = "Potřebuje klíč API od %1$@ uložený v Tajných údajích pro rozhodování";

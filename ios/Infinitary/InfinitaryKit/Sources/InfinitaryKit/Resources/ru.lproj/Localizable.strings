@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "последний ответ · токенов: %1$@";
 "settingsDecisionsLastAnswerUse" = "последний ответ · %2$@ · токенов: %1$@";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · вкл.";
+"settingsDecisionsLiveVoiceKeyApart" = "Ключ Gemini для Живого голоса хранится отдельно; решения используют только ключ, добавленный здесь";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / млн входных токенов";
 "settingsDecisionsNativeAbout" = "Отвечает с вашим собственным ключом %1$@";
 "settingsDecisionsNeedKey" = "Нужен ключ API %1$@, сохранённый в Секретах для решений";

@@ -6594,6 +6594,7 @@
     <string name="settingsDecisionsLastAnswerTokens">последний ответ · токенов: %1$s</string>
     <string name="settingsDecisionsLastAnswerUse">последний ответ · %2$s · токенов: %1$s</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · вкл.</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Ключ Gemini для Живого голоса хранится отдельно; решения используют только ключ, добавленный здесь</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="one">%1$s модель решений</item>
         <item quantity="few">%1$s модели решений</item>

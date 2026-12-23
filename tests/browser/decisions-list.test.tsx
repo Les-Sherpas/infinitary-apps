@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { DecisionsGroup } from "../../src/renderer/src/settings/DecisionsGroup";
+import { ModelsSection } from "../../src/renderer/src/settings/ModelsSection";
 import { DECISION_USES_WORDS } from "../../src/renderer/src/settings/modelsWords";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
@@ -215,3 +216,68 @@ test("a refused decisions write is said inside the group", async () => {
     "The first mate's computer refused the change.",
   );
 });
+
+/**
+ * INF-16350's approved plan: "The Gemini keys for Decisions and Live voice stay two keys, because
+ * each is spent only through its own broker in Secrets. Google's row says so when the other is
+ * kept." Drawn through the Models board, which hears Live voice's key from Live voice's own view.
+ */
+test.each([
+  ["kept", [m.settingsDecisionsLiveVoiceKeyApart()]],
+  ["rejected", [m.settingsDecisionsLiveVoiceKeyApart()]],
+  ["none", []],
+] as const)(
+  "with Live voice's Gemini key %s, Gemini Decision 1's locked row says so",
+  async (geminiKey, said) => {
+    useShellStore.setState({ callsShown: true });
+    bridge.answer("inf:settings:live-voice", {
+      pick: null,
+      state: "none",
+      models: [],
+      geminiKey,
+      approvals: {},
+      approvalVersion: 1,
+      sources: [],
+    });
+    flushSync(() =>
+      root.render(
+        <ModelsSection
+          saving={false}
+          slots={{
+            models: [
+              {
+                provider: "openai-codex",
+                providerLabel: "Codex",
+                id: "gpt-5.6-sol",
+                label: "GPT 5.6 Sol",
+                slots: ["high"],
+              },
+            ],
+            byName: [],
+            usingDefaults: false,
+          }}
+          routing={{ dynamicRouting: true, pins: [] }}
+          decisions={CODEX_ONLY}
+          open={true}
+          onToggle={() => {}}
+          accountsKey=""
+          focusAccountId={null}
+          onFocused={() => {}}
+          onSaveRouting={() => {}}
+          onSetSlotMembership={() => Promise.resolve(true)}
+          onResetSlots={() => {}}
+          onSetDecisions={() => {}}
+          onSetDecisionKey={() => Promise.resolve(true)}
+          onRemoveDecisionKey={() => {}}
+          onSetDecisionUse={() => {}}
+        />,
+      ),
+    );
+    await shown("[data-live-voice-list]");
+    const apart = m.settingsDecisionsLiveVoiceKeyApart();
+    const says = (provider: string) =>
+      text(`[data-decision-provider="${provider}"]`).includes(apart) ? [apart] : [];
+    await expect.poll(() => says("gemini")).toEqual(said);
+    expect(says("jev")).toEqual([]);
+  },
+);

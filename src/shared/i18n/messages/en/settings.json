@@ -484,6 +484,7 @@
   "settingsDecisionsLastAnswerTokens": "last answer · {tokens} tokens",
   "settingsDecisionsLastAnswerUse": "last answer · {use} · {tokens} tokens",
   "settingsDecisionsLineNative": "{model} · {vendor} · on",
+  "settingsDecisionsLiveVoiceKeyApart": "Your Live voice Gemini key is kept apart; Decisions spends only a key added here",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "one": "{count} decision model",

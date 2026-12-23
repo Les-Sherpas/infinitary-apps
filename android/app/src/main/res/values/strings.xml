@@ -6166,6 +6166,7 @@
     <string name="settingsDecisionsLastAnswerTokens">last answer · %1$s tokens</string>
     <string name="settingsDecisionsLastAnswerUse">last answer · %2$s · %1$s tokens</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · on</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Your Live voice Gemini key is kept apart; Decisions spends only a key added here</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="one">%1$s decision model</item>
         <item quantity="other">%1$s decision models</item>

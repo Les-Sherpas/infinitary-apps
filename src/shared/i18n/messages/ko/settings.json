@@ -478,6 +478,7 @@
   "settingsDecisionsLastAnswerTokens": "마지막 답 · 토큰 {tokens}개",
   "settingsDecisionsLastAnswerUse": "마지막 답 · {use} · 토큰 {tokens}개",
   "settingsDecisionsLineNative": "{model} · {vendor} · 켜짐",
+  "settingsDecisionsLiveVoiceKeyApart": "실시간 음성의 Gemini 키는 따로 보관돼요. 결정에는 여기서 추가한 키만 써요",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "other": "결정 모델 {count}개"

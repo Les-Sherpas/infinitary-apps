@@ -4535,6 +4535,7 @@
   {"said":{"m":"settingsDecisionsLastAnswerTokens","a":{"tokens":"‹tokens›"}},"words":"last answer · ‹tokens› tokens"},
   {"said":{"m":"settingsDecisionsLastAnswerUse","a":{"tokens":"‹tokens›","use":"‹use›"}},"words":"last answer · ‹use› · ‹tokens› tokens"},
   {"said":{"m":"settingsDecisionsLineNative","a":{"model":"‹model›","vendor":"‹vendor›"}},"words":"‹model› · ‹vendor› · on"},
+  {"said":{"m":"settingsDecisionsLiveVoiceKeyApart"},"words":"Your Live voice Gemini key is kept apart; Decisions spends only a key added here"},
   {"said":{"m":"settingsDecisionsModelCount","a":{"count":0}},"words":"0 decision models"},
   {"said":{"m":"settingsDecisionsModelCount","a":{"count":1}},"words":"1 decision model"},
   {"said":{"m":"settingsDecisionsModelCount","a":{"count":2}},"words":"2 decision models"},

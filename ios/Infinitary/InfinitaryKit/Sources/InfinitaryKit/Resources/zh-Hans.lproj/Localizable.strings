@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "上次回答 · %1$@ 个 token";
 "settingsDecisionsLastAnswerUse" = "上次回答 · %2$@ · %1$@ 个 token";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · 已开启";
+"settingsDecisionsLiveVoiceKeyApart" = "实时语音的 Gemini 密钥单独保存；决定只使用在这里添加的密钥";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / 百万输入 token";
 "settingsDecisionsNativeAbout" = "用你自己的 %1$@ 密钥回答";
 "settingsDecisionsNeedKey" = "需要一个 %1$@ API 密钥，保存在机密中供决定使用";

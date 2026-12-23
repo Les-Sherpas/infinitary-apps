@@ -5952,6 +5952,7 @@
     <string name="settingsDecisionsLastAnswerTokens">上次回覆 · %1$s 個 token</string>
     <string name="settingsDecisionsLastAnswerUse">上次回覆 · %2$s · %1$s 個 token</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · 已開啟</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">即時語音的 Gemini 金鑰另外保存；決定只使用在這裡新增的金鑰</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="other">%1$s 個決定模型</item>
     </plurals>

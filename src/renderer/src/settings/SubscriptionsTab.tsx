@@ -226,7 +226,7 @@ function webSearchAccountsKey(accounts: readonly AccountView[]): string {
     .join(",");
 }
 
-/** The Live voice list's reason to read again: an account, its switch or its sign-in changed. */
+/** Live voice's and Decisions' reason to read again: an account, its switch or its sign-in changed. */
 function liveVoiceAccountsKey(accounts: readonly AccountView[]): string {
   return accounts
     .map(

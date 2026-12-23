@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "마지막 답 · 토큰 %1$@개";
 "settingsDecisionsLastAnswerUse" = "마지막 답 · %2$@ · 토큰 %1$@개";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · 켜짐";
+"settingsDecisionsLiveVoiceKeyApart" = "실시간 음성의 Gemini 키는 따로 보관돼요. 결정에는 여기서 추가한 키만 써요";
 "settingsDecisionsModelPrice" = "%1$@ · 입력 토큰 100만 개당 $%2$@";
 "settingsDecisionsNativeAbout" = "내 %1$@ 키로 답해요";
 "settingsDecisionsNeedKey" = "결정용으로 비밀 정보에 보관한 %1$@ API 키가 필요해요";

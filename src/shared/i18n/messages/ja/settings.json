@@ -478,6 +478,7 @@
   "settingsDecisionsLastAnswerTokens": "前回の応答 · {tokens}トークン",
   "settingsDecisionsLastAnswerUse": "前回の応答 · {use} · {tokens}トークン",
   "settingsDecisionsLineNative": "{model} · {vendor} · オン",
+  "settingsDecisionsLiveVoiceKeyApart": "ライブ音声の Gemini キーは別に保管されます。判断ではここで追加したキーだけを使います",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "other": "判断用モデル {count} 個"

@@ -496,6 +496,7 @@
   "settingsDecisionsLastAnswerTokens": "poslední odpověď · tokeny: {tokens}",
   "settingsDecisionsLastAnswerUse": "poslední odpověď · {use} · tokeny: {tokens}",
   "settingsDecisionsLineNative": "{model} · {vendor} · zapnuto",
+  "settingsDecisionsLiveVoiceKeyApart": "Klíč Gemini pro Živý hlas je uložený zvlášť; rozhodování používá jen klíč přidaný zde",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "one": "{count} model pro rozhodování",

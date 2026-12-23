@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "前回の応答 · %1$@トークン";
 "settingsDecisionsLastAnswerUse" = "前回の応答 · %2$@ · %1$@トークン";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · オン";
+"settingsDecisionsLiveVoiceKeyApart" = "ライブ音声の Gemini キーは別に保管されます。判断ではここで追加したキーだけを使います";
 "settingsDecisionsModelPrice" = "%1$@ · 入力100万トークンあたり $%2$@";
 "settingsDecisionsNativeAbout" = "あなた自身の %1$@ キーで答えます";
 "settingsDecisionsNeedKey" = "判断用にシークレットに保管した %1$@ API キーが必要です";

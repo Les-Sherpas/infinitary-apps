@@ -5952,6 +5952,7 @@
     <string name="settingsDecisionsLastAnswerTokens">前回の応答 · %1$sトークン</string>
     <string name="settingsDecisionsLastAnswerUse">前回の応答 · %2$s · %1$sトークン</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · オン</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">ライブ音声の Gemini キーは別に保管されます。判断ではここで追加したキーだけを使います</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="other">判断用モデル %1$s 個</item>
     </plurals>

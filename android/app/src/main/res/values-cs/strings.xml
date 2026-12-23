@@ -6594,6 +6594,7 @@
     <string name="settingsDecisionsLastAnswerTokens">poslední odpověď · tokeny: %1$s</string>
     <string name="settingsDecisionsLastAnswerUse">poslední odpověď · %2$s · tokeny: %1$s</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · zapnuto</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Klíč Gemini pro Živý hlas je uložený zvlášť; rozhodování používá jen klíč přidaný zde</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="one">%1$s model pro rozhodování</item>
         <item quantity="few">%1$s modely pro rozhodování</item>

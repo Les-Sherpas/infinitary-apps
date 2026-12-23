@@ -496,6 +496,7 @@
   "settingsDecisionsLastAnswerTokens": "последний ответ · токенов: {tokens}",
   "settingsDecisionsLastAnswerUse": "последний ответ · {use} · токенов: {tokens}",
   "settingsDecisionsLineNative": "{model} · {vendor} · вкл.",
+  "settingsDecisionsLiveVoiceKeyApart": "Ключ Gemini для Живого голоса хранится отдельно; решения используют только ключ, добавленный здесь",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "one": "{count} модель решений",

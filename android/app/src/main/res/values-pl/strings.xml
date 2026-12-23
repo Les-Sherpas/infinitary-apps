@@ -6594,6 +6594,7 @@
     <string name="settingsDecisionsLastAnswerTokens">ostatnia odpowiedź · tokeny: %1$s</string>
     <string name="settingsDecisionsLastAnswerUse">ostatnia odpowiedź · %2$s · tokeny: %1$s</string>
     <string name="settingsDecisionsLineNative">%1$s · %2$s · włączony</string>
+    <string name="settingsDecisionsLiveVoiceKeyApart">Klucz Gemini dla Głosu na żywo jest przechowywany osobno; decyzje używają tylko klucza dodanego tutaj</string>
     <plurals name="settingsDecisionsModelCount">
         <item quantity="one">%1$s model decyzji</item>
         <item quantity="few">%1$s modele decyzji</item>

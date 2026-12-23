@@ -44,6 +44,7 @@ function render(
   decisions: DecisionsView | null = DECISIONS,
   routing: RoutingSettings = ROUTING,
   saving = false,
+  { open = true, decisionsError }: { open?: boolean; decisionsError?: string } = {},
 ) {
   return renderToStaticMarkup(
     <ModelsSection
@@ -51,7 +52,8 @@ function render(
       slots={slots}
       routing={routing}
       decisions={decisions}
-      open={true}
+      decisionsError={decisionsError}
+      open={open}
       onToggle={() => {}}
       accountsKey=""
       focusAccountId={null}
@@ -645,5 +647,51 @@ describe("ModelsSection - a write still out", () => {
   it("says Saving while a write is out, and nothing once it answered", () => {
     expect(status(render(slots, DECISIONS, ROUTING, true))).toBe("Saving…");
     expect(status(render(slots, DECISIONS, ROUTING, false))).toBe("");
+  });
+});
+
+// INF-16365's review: the Decisions group draws its own save error, but it mounts only with the
+// panel open and both views read, so the error must still show when the group is not there.
+describe("ModelsSection - a decisions error with the group not drawn", () => {
+  const slots: ModelSlotsView = {
+    models: [
+      {
+        provider: "openai-codex",
+        providerLabel: "Codex",
+        id: "gpt-5.6-sol",
+        label: "GPT 5.6 Sol",
+        slots: ["high"],
+      },
+    ],
+    byName: [],
+    usingDefaults: false,
+  };
+  const REFUSAL = "Could not read the decision model settings.";
+  const errors = (html: string) =>
+    [...html.matchAll(/data-settings-error="decisions"[^>]*>([^<]*)</g)].map((match) => match[1]);
+
+  it("shows a failed read of the Decisions view in the board, once", () => {
+    expect(errors(render(slots, null, ROUTING, false, { decisionsError: REFUSAL }))).toEqual([
+      REFUSAL,
+    ]);
+  });
+
+  it("shows a refusal that lands with the panel closed in the board, once", () => {
+    expect(
+      errors(render(slots, DECISIONS, ROUTING, false, { open: false, decisionsError: REFUSAL })),
+    ).toEqual([REFUSAL]);
+  });
+
+  it("shows it beside Live voice when no model is placed and the board is not drawn, once", () => {
+    const empty: ModelSlotsView = { models: [], byName: [], usingDefaults: false };
+    expect(errors(render(empty, DECISIONS, ROUTING, false, { decisionsError: REFUSAL }))).toEqual([
+      REFUSAL,
+    ]);
+  });
+
+  it("leaves it to the group when the group is drawn, once", () => {
+    expect(errors(render(slots, DECISIONS, ROUTING, false, { decisionsError: REFUSAL }))).toEqual([
+      REFUSAL,
+    ]);
   });
 });

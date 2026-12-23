@@ -478,6 +478,7 @@
   "settingsDecisionsLastAnswerTokens": "上次回覆 · {tokens} 個 token",
   "settingsDecisionsLastAnswerUse": "上次回覆 · {use} · {tokens} 個 token",
   "settingsDecisionsLineNative": "{model} · {vendor} · 已開啟",
+  "settingsDecisionsLiveVoiceKeyApart": "即時語音的 Gemini 金鑰另外保存；決定只使用在這裡新增的金鑰",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "other": "{count} 個決定模型"

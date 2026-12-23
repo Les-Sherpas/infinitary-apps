@@ -508,6 +508,7 @@
   "settingsDecisionsLastAnswerTokens": "آخر إجابة · {tokens} رمز",
   "settingsDecisionsLastAnswerUse": "آخر إجابة · {use} · {tokens} رمز",
   "settingsDecisionsLineNative": "{model} · {vendor} · مفعّل",
+  "settingsDecisionsLiveVoiceKeyApart": "مفتاح Gemini المحفوظ للصوت المباشر منفصل؛ تستخدم القرارات المفتاح المضاف هنا فقط",
   "settingsDecisionsModelCount": {
     "plural": "count",
     "zero": "{count} نموذج قرارات",

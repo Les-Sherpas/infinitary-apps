@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "last answer · %1$@ tokens";
 "settingsDecisionsLastAnswerUse" = "last answer · %2$@ · %1$@ tokens";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · on";
+"settingsDecisionsLiveVoiceKeyApart" = "Your Live voice Gemini key is kept apart; Decisions spends only a key added here";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / million input tokens";
 "settingsDecisionsNativeAbout" = "Answers with your own %1$@ key";
 "settingsDecisionsNeedKey" = "Needs a %1$@ API key, kept in Secrets for Decisions";

@@ -190,7 +190,14 @@ export function catalogOf(view: LiveVoiceView): LiveVoiceCatalog[] {
  * one back. The list is read again when the accounts change (`accountsKey`),
  * when the key changes and when an unlock step closes.
  */
-export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
+export function LiveVoiceGroup({
+  accountsKey = "",
+  onGeminiKept,
+}: {
+  accountsKey?: string;
+  /** Hears whether a Gemini key is kept here, each time the view is read. */
+  onGeminiKept?: (kept: boolean) => void;
+}) {
   const callsShown = useShellStore((s) => s.callsShown);
   const [view, setView] = useState<LiveVoiceView | null>(null);
   const [checking, setChecking] = useState<LiveVoiceModel | null>(null);
@@ -220,11 +227,14 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
   }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of accounts is the reason to read again
   useEffect(read, [read, accountsKey]);
+  const geminiKept = view?.geminiKey === "kept" || view?.geminiKey === "rejected";
+  useEffect(() => {
+    if (view) onGeminiKept?.(geminiKept);
+  }, [view, geminiKept, onGeminiKept]);
 
   if (!view) return null;
-  const keyKept = view.geminiKey === "kept" || view.geminiKey === "rejected";
   // Secrets sends a person here to remove a key kept on an alpha, whatever build runs now.
-  if (!callsShown && !keyKept) return null;
+  if (!callsShown && !geminiKept) return null;
 
   const removeKey: RowMenuItem = {
     id: "remove-key",
@@ -401,7 +411,7 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
               }
               tone={entry.state === "ready" ? "ok" : "muted"}
               menu={
-                entry.source === "gemini" && keyKept
+                entry.source === "gemini" && geminiKept
                   ? keyMenu([
                       {
                         id: "key",

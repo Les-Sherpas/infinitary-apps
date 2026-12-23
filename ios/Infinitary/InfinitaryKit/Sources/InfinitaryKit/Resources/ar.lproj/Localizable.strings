@@ -5307,6 +5307,7 @@
 "settingsDecisionsLastAnswerTokens" = "آخر إجابة · %1$@ رمز";
 "settingsDecisionsLastAnswerUse" = "آخر إجابة · %2$@ · %1$@ رمز";
 "settingsDecisionsLineNative" = "%1$@ · %2$@ · مفعّل";
+"settingsDecisionsLiveVoiceKeyApart" = "مفتاح Gemini المحفوظ للصوت المباشر منفصل؛ تستخدم القرارات المفتاح المضاف هنا فقط";
 "settingsDecisionsModelPrice" = "%1$@ · $%2$@ / مليون رمز إدخال";
 "settingsDecisionsNativeAbout" = "يجيب بمفتاحك الخاص من %1$@";
 "settingsDecisionsNeedKey" = "يحتاج إلى مفتاح API لـ %1$@ محفوظ في الأسرار للقرارات";
