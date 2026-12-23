@@ -1,7 +1,7 @@
 {
   "placeAs": "jako {user}",
   "placeDirectedAwayWait": "Čeká, až se počítač {computer} vrátí, jak říká vaše trvalá zásada: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",
-  "placeDirectedChose": "Režim „Automaticky“ vybral počítač {computer} podle vaší trvalé zásady „{direction}“.",
+  "placeDirectedChose": "Režim „Automaticky“ vybral {computer} podle vaší trvalé zásady „{direction}“.",
   "placeDirectedHoldWait": "Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač {computer}: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",
   "placeDirectedHoldWaitHere": "Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",
   "placeDirectedRoomWait": "Čeká na volnou kapacitu na počítači {computer}, jak říká vaše trvalá zásada: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",

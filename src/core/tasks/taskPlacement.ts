@@ -671,7 +671,10 @@ export class TaskPlacement {
         actor: "host",
         kind: "note",
         text: placementReason(snapshot),
-        data: { news: true, ...(reasonSaid ? { said: reasonSaid } : {}) },
+        // Activity says a reason with a fact as that fact (`feedLine`), since
+        // "Noted: {text}" would hold it two levels deep, past what a fact
+        // fills (docs/i18n.md, "Saved facts").
+        data: { news: true, ...(reasonSaid ? { said: reasonSaid, feedLine: true } : {}) },
         feed: true,
       });
       return placement;
