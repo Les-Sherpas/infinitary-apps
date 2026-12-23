@@ -146727,6 +146727,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `السماح بـ ${count} من الاستخدامات على ${home} والسماح دائمًا لأي برنامج باستخدام أسرارها`;
+      case "cs":
+        return `povolit vybraná použití (${count}) na počítači ${home} a vždy povolit všem programům používat příslušné tajné údaje`;
       case "de":
         return `${count} Verwendungen auf ${home} und deren Geheimnisse für jedes Programm immer erlauben`;
       case "es":
@@ -146932,6 +146934,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `السماح بهذه القراءة على ${home} لمدة ${minutes} دقيقة أو ${uses} من الاستخدامات، أيهما أسبق`;
+      case "cs":
+        return `povolit toto čtení na počítači ${home} na dobu ${minutes} minut nebo do dosažení počtu použití ${uses}, podle toho, co nastane dříve`;
       case "de":
         return `diesen Lesezugriff auf ${home} für höchstens ${minutes} Minuten oder ${uses} Zugriffe erlauben, je nachdem, was zuerst eintritt`;
       case "es":
@@ -148766,6 +148770,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تأكيد على ${computer}: ${decision}`;
+      case "cs":
+        return `Potvrzeno na počítači ${computer}: ${decision}`;
       case "de":
         return `Auf ${computer} bestätigt: ${decision}`;
       case "es":
@@ -148912,6 +148918,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تأكيد على ${computer}: ${secret} — ${decision}`;
+      case "cs":
+        return `Potvrzeno na počítači ${computer}: ${secret} — ${decision}`;
       case "de":
         return `Auf ${computer} bestätigt: ${secret} — ${decision}`;
       case "es":
