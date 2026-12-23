@@ -426,6 +426,9 @@ case "$SYSTEM" in
     in_box "command -v git"
     journey_in_box /usr/bin/infinitary
     package_in_box "apt-get install -y --no-download --no-install-recommends sudo"
+    # The install again takes the package from apt's archives folder, where
+    # the no-store case's install in this container put it under apt's name
+    # (scripts/linux-store-case.sh).
     password_free "apt-get remove -y infinitary" "apt-get install -y --no-download '$DEB'" "dpkg -i '$DEB'"
     ;;
   fedora)
