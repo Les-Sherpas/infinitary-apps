@@ -128,7 +128,7 @@ describe("an unsafe data reader's command tool", () => {
         .filter((verb) => !READER_HOLDS.includes(verb.tool))
         .map((verb) => `${def.command} ${verb.verb} --text 'x' --id 'x' --name 'x'`),
     );
-    expect(others).toHaveLength(15);
+    expect(others).toHaveLength(16);
     for (const line of others) {
       const answer = await run(tool, line);
       expect(calls, `${line}: ${answer}`).toEqual([]);
