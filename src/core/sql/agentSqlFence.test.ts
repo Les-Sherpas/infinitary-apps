@@ -8,6 +8,7 @@ import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { RUN_READER_ROW } from "../orchestrator/readerData";
 import { runCardIdOf } from "../orchestrator/runCards";
 import { CardStore } from "../storage/cardStore";
+import { CardThreadStore } from "../storage/cardThreadStore";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
 import { seedTask } from "../tasks/seedTask";
@@ -21,7 +22,10 @@ import { SqlEngine } from "./sqlEngine";
  * in the agents' form every value drawn from an unsafe data reader's words,
  * or from a title written in one, reads `(reader words: read <KEY> by key)`
  * while its row still counts (docs/agents-reach.md, "An unsafe data
- * reader"). The agents' list is typed here from that plan.
+ * reader"). Part 2 (`card-views`) adds the captain's cards, answers,
+ * threads and attached messages, and the same rule covers a reader's card
+ * titles, action and option labels and thread replies. The agents' list is
+ * typed here from that plan.
  */
 const AGENT_VIEWS = [
   "v_placements_v1",
@@ -36,6 +40,10 @@ const AGENT_VIEWS = [
   "v_task_time_v1",
   "v_task_links_v1",
   "v_task_tags_v1",
+  "v_cards_v1",
+  "v_card_answers_v1",
+  "v_card_threads_v1",
+  "v_captain_messages_v1",
 ];
 
 let dir: string;
@@ -43,11 +51,15 @@ let core: AppDatabase;
 let agents: SqlEngine;
 let panels: SqlEngine;
 let tasks: TaskService;
+let cards: CardStore;
+let thread: CardThreadStore;
 
 beforeEach(() => {
   dir = scratchDir("infinitary-agent-sql-");
   core = openDatabase(dir);
   tasks = new TaskService({ db: core, strict: true });
+  cards = new CardStore(core);
+  thread = new CardThreadStore(core, { messageById: () => undefined });
   agents = new SqlEngine(join(dir, "firstmate.db"), { form: "agents" });
   panels = new SqlEngine(join(dir, "firstmate.db"));
 });
@@ -194,7 +206,6 @@ function buildRecord(seed: number): Built {
   }
   // The captain's reply under a reader's card, which the first mate took to another task: its
   // saved text carries the card's option labels, the reader's words, as CardReplies saves it.
-  const cards = new CardStore(core);
   for (const readerId of built.readers) {
     const cardId = id("card");
     cards.upsert({
@@ -260,6 +271,47 @@ function buildRecord(seed: number): Built {
   });
   tasks.capture.attachAsk(runAsk, pickFrom(next, built.plain), "tool:steer_crewmate");
   runCardAt('<ol class="inf-asks inf-run-rows"></ol>', 1_004);
+  // Cards as their authors emit them and the captain answers them: a
+  // reader's card in its own words, a follow-up's card naming the title a
+  // reader wrote, and a plain task's card. The captain's own lines, written
+  // words and messages are theirs and stay ASCII.
+  const card = (taskId: string, title: string, words: () => string) => {
+    const cardId = id("card");
+    const [first, second] = [words(), words()];
+    const actionIds = [first.split(" ")[0] ?? "go", "later"];
+    cards.upsert({
+      id: cardId,
+      taskId,
+      author: "crewmate",
+      priority: 30,
+      title,
+      meta: "crewmate",
+      body: `<p>${words()}</p>`,
+      actions: [
+        { id: actionIds[0] ?? "go", label: first, variant: "primary" },
+        { id: "later", label: second, variant: "ghost" },
+      ],
+      status: "ready",
+      createdAt: 1_000 + n,
+    });
+    thread.appendMessage({ cardId, who: "captain", text: "Why this one?" });
+    thread.appendMessage({ cardId, who: "crewmate", text: `Because ${words()}` });
+    thread.appendMessage({ cardId, who: "host", text: `The card now reads ${title}` });
+    if (next() < 0.8)
+      cards.resolve(cardId, pickFrom(next, actionIds), [
+        { name: words(), values: [words(), words()], labels: [words(), words()], changed: true },
+        { name: "anything_else", values: [], changed: true, written: "Keep it short" },
+      ]);
+    const ask = id("ask");
+    tasks.capture.openAsk({ id: ask, text: "What did the issue ask?" });
+    tasks.capture.attachAsk(ask, taskId, "tool:steer_crewmate");
+  };
+  for (const readerId of built.readers) card(readerId, `Read ${reader()}`, reader);
+  for (const followUp of built.followUps) {
+    const title = tasks.get(followUp)?.title ?? "";
+    card(followUp, `Done: ${title}`, () => `${pickFrom(next, ["ship", "hold"])} ${title}`);
+  }
+  for (const plain of built.plain.slice(0, 2)) card(plain, "Merge the fix", () => "merge now");
   // A task moved under a reader's follow-up: its move line names the parent's title.
   const moved = pickFrom(next, built.plain);
   tasks.setParent(moved, pickFrom(next, built.followUps), "firstmate");
@@ -312,6 +364,15 @@ const TEXT_COLUMNS = [
   { view: "v_task_events_v1", column: "text" },
   { view: "v_usage_v1", column: "title" },
   { view: "v_task_links_v1", column: "from_key" },
+  { view: "v_cards_v1", column: "title" },
+  { view: "v_cards_v1", column: "chosen_action" },
+  { view: "v_cards_v1", column: "action_label" },
+  { view: "v_card_answers_v1", column: "question" },
+  { view: "v_card_answers_v1", column: "value" },
+  { view: "v_card_answers_v1", column: "label" },
+  { view: "v_card_answers_v1", column: "written" },
+  { view: "v_card_threads_v1", column: "text" },
+  { view: "v_captain_messages_v1", column: "text" },
 ] as const;
 
 type Probe = { sql: string; leaks: (value: SqlValue) => boolean };
@@ -352,6 +413,10 @@ function probe(next: () => number): Probe {
       sql: `SELECT e.text || t.title AS v FROM v_task_events_v1 e JOIN v_tasks_v1 t ON t.task_id = e.task_id`,
       leaks: greekIn,
     },
+    {
+      sql: `SELECT c.title || ' ' || c.action_label || ' ' || a.question || ' ' || a.label || ' ' || m.text AS v FROM v_cards_v1 c JOIN v_card_answers_v1 a ON a.card_id = c.card_id JOIN v_card_threads_v1 m ON m.card_id = c.card_id`,
+      leaks: greekIn,
+    },
   ];
   return pickFrom(next, probes);
 }
@@ -389,10 +454,18 @@ describe("the agents' reader fence", () => {
         if (raw.rows.some((row) => leaks(row.v ?? null))) panelLeaks++;
       }
       // Held rows still count, as the stored rows do.
-      const count = "SELECT COUNT(*) AS n FROM v_task_events_v1";
-      expect(rowsOf(await sql.query({ query: count }), count).rows).toEqual(
-        rowsOf(panels.query({ sql: count, views: ["v_task_events_v1"] }), count).rows,
-      );
+      for (const view of [
+        "v_task_events_v1",
+        "v_cards_v1",
+        "v_card_answers_v1",
+        "v_card_threads_v1",
+        "v_captain_messages_v1",
+      ] as const) {
+        const count = `SELECT COUNT(*) AS n FROM ${view}`;
+        expect(rowsOf(await sql.query({ query: count }), count).rows, view).toEqual(
+          rowsOf(panels.query({ sql: count, views: [view] }), count).rows,
+        );
+      }
       expect(built.readers.length).toBeGreaterThan(0);
     }
     expect(heldSeen).toBeGreaterThan(0);

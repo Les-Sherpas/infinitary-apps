@@ -151,6 +151,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     restart: false,
     readBack: (store) => expect(store.get("card-new")?.pictures).toEqual(PICTURES),
     // Dropping the column (and 52's, 54's and 55's after it) restores the v40 shape.
+    dropViews: true,
     reverse:
       dropCardColumns("pictures_json", "awaiting", "answers_json", "width", "model") +
       REVERSE_THROUGH_57,
@@ -167,6 +168,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     legacy: (old) => expect(old).not.toHaveProperty("awaiting"),
     write: (old, store) => store.upsert({ ...old, id: "card-held", awaiting: "answer" }),
     readBack: (store) => expect(store.get("card-held")?.awaiting).toBe("answer"),
+    dropViews: true,
     reverse: dropCardColumns("awaiting", "answers_json", "width", "model") + REVERSE_THROUGH_57,
     rows: 2,
   },
@@ -192,6 +194,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
       expect(
         store.resolvedSince(0, 5).find((entry) => entry.card.id === "card-new")?.answers,
       ).toEqual(ANSWERS),
+    dropViews: true,
     reverse: dropCardColumns("answers_json", "width", "model") + REVERSE_THROUGH_57,
     rows: 2,
   },
@@ -205,6 +208,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     legacy: (old) => expect(old).not.toHaveProperty("width"),
     write: (old, store) => store.upsert({ ...old, id: "card-wide", width: "wide" }),
     readBack: (store) => expect(store.get("card-wide")?.width).toBe("wide"),
+    dropViews: true,
     reverse: dropCardColumns("width", "model") + REVERSE_THROUGH_57,
     rows: 2,
   },
@@ -223,6 +227,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
       store.upsert({ ...old, id: "card-new", meta: "Build it", model: "GPT-6 Sol", createdAt: 3 }),
     readBack: (store) =>
       expect(store.get("card-new")).toMatchObject({ meta: "Build it", model: "GPT-6 Sol" }),
+    dropViews: true,
     reverse: dropCardColumns("model") + REVERSE_THROUGH_57,
     rows: 2,
   },

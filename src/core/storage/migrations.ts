@@ -812,9 +812,10 @@ export const MIGRATIONS: readonly Migration[] = [
   // own form (inline decisions, contract 4.22; docs/card-authoring.md
   // "Questions in the body"): the serialised form the footer click carried,
   // JSON, written when the click resolves the card. Null on every card
-  // resolved without answers and on every card written before it. No
-  // published view reads the table. Additive and reversible: dropping the
-  // column undoes it.
+  // resolved without answers and on every card written before it.
+  // `v_card_answers_v1` reads it (views 1.5), so dropping the column means
+  // re-creating that view. Additive and reversible: dropping the column
+  // undoes it.
   (db) => addColumn(db, "cards", "answers_json", "TEXT"),
   // 55: how wide a card is (the captain's Q5 to Q7 A of 2026-09-28;
   // docs/card-authoring.md "Card width"). `width` is `wide` or `full`, which
@@ -826,7 +827,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // 56: the model a card's author ran on, as the chip its chrome paints
   // beside the meta line (the captain's 1C, 2026-09-28). A crewmate's card
   // used to carry it inside `meta`; null on every card written before it,
-  // which keeps its meta as it was. No published view reads the column.
+  // which keeps its meta as it was. `v_cards_v1` reads it (views 1.5).
   // Additive and reversible: dropping the column undoes it.
   (db) => addColumn(db, "cards", "model", "TEXT"),
   // 57: the card evidence (the human-supervision capture; docs/card-evidence.md).
