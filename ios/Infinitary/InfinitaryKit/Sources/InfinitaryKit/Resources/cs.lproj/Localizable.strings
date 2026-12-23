@@ -8640,6 +8640,8 @@
 "taskKeptTemp" = "dočasné soubory uchovávané zvlášť do %2$@, %1$@";
 "taskKeptTempForever" = "dočasné soubory uchovávané zvlášť, dokud je neodstraníte, %1$@";
 "taskLeftoversEvidence" = "složka s důkazy, %1$@";
+"taskMarkersAdded" = "Markery přidané k tomuto úkolu: %1$@.";
+"taskMarkersRemoved" = "Markery odebrané z tohoto úkolu: %1$@.";
 "taskMoveCrashHeld" = "Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.";
 "taskMoveWithFirstmate" = "Je u vašeho prvního důstojníka.";
 "taskNextMoveCrewStopped" = "Jeho člen posádky ho před %1$@ zastavil a přesunul do backlogu: %3$@. Čeká na: %2$@. Dokud se nespustí, nic se k posouzení nevrátí.";

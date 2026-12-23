@@ -190,6 +190,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | managed settings (Claude Code's) | spravovaná nastavení | Plural; "soubor spravovaných nastavení" for managed-settings.json. |
 | manifest (a runbook's runbook.json) | manifest | Masculine. |
 | mark (a place marked on a picture or a page) | značka | "Značka {mark}", "Obrázek se značkami". |
+| marker (a short string a task carries so later work finds it, such as item:2065) | marker | Masculine, plural "markery". Distinct from značka, a place marked on a picture, and štítek, a project's tag. |
 | match (a search result) | shoda | "Žádné shody". |
 | matcher (a Claude Code hook's) | matcher | Masculine; Claude Code's own field name, kept. |
 | maximize (a card) | maximalizovat | "Maximalizovat kartu"; a maximized card is "maximalizovaná karta". |

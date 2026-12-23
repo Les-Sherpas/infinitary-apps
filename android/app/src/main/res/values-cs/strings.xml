@@ -10545,6 +10545,8 @@
         <item quantity="many">%1$s věci, které zanechal jeho člen posádky, %2$s</item>
         <item quantity="other">%1$s věcí, které zanechal jeho člen posádky, %2$s</item>
     </plurals>
+    <string name="taskMarkersAdded">Markery přidané k tomuto úkolu: %1$s.</string>
+    <string name="taskMarkersRemoved">Markery odebrané z tohoto úkolu: %1$s.</string>
     <string name="taskMoveCrashHeld">Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.</string>
     <string name="taskMoveWithFirstmate">Je u vašeho prvního důstojníka.</string>
     <string name="taskNextMoveCrewStopped">Jeho člen posádky ho před %1$s zastavil a přesunul do backlogu: %3$s. Čeká na: %2$s. Dokud se nespustí, nic se k posouzení nevrátí.</string>
