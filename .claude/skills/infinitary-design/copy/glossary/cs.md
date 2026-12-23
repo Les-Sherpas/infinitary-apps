@@ -69,6 +69,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | captain | kapitán | Vocative "kapitáne"; masculine default, see the register. |
 | card | karta | |
 | certificate | certifikát | "certifikát CA" for an organization certificate. |
+| CI's queue (where a check run waits) | fronta svého CI | As the app says it: „čeká ve frontě svého CI“; CI stays as written. |
 | Chat (card button) | Chat | Masculine; pages name it as the button shows. |
 | choice (on a card) | volba | "Vaše volba: {label}" keeps the person's past tense out. |
 | claim (recorded claim) | tvrzení | "Zaznamenané tvrzení" |
@@ -259,6 +260,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | rule (an automation's or an integration's) | pravidlo | |
 | rule set (the host's own) | sada pravidel | Feminine, plural "sady pravidel". |
 | run (of an automation) | běh, spustit | "Další běh", "Naposledy spuštěno", "Běží". |
+| runner (a CI's machine that runs checks) | runner | Masculine, plural "runnery", as Czech developers say it. |
 | runbook (one of them) | postup | |
 | Runbooks | Postupy | Plain word for a settings section a non-developer reads. |
 | Runs on | Běží na | |
@@ -314,6 +316,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | version (replaces SHA, hash) | verze | |
 | vote (on a shared card's options) | hlas, hlasovat | "hlasy", "hlasů"; voting is "hlasování". |
 | waiting on others (sub-line under Working) | čeká na ostatní | |
+| watch (on a crewmate's change while its checks run) | sledování, sledovat | "Sledování končí". |
 | Waiting on you (board lane) | Čeká na vás | |
 | web search (Settings > Intelligence list) | vyhledávání na webu | Exa Free keeps its own name. |
 | welcome screen | uvítací obrazovka | |

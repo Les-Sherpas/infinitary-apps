@@ -397,6 +397,11 @@ const REQUIRED_SAID: StateSaid = {
   one: () => saidPart("taskChecksRequiredNotReported"),
   counted: (count) => saidPart("taskChecksRequiredNotReportedCount", { count }),
 };
+const QUEUED_SAID: StateSaid = {
+  one: () => saidPart("taskChecksWaitingInQueue"),
+  counted: (count) => saidPart("taskChecksWaitingInQueueCount", { count }),
+};
+
 const WAITING_TO_START_SAID: StateSaid = {
   one: () => saidPart("taskChecksWaitingToStart"),
   counted: (count) => saidPart("taskChecksWaitingToStartCount", { count }),
@@ -411,6 +416,7 @@ function itemSaid(check: Parameters<typeof itemWords>[0]): StateSaid {
   if (check.expected === true) return REQUIRED_SAID;
   if (waitsToStart(check)) return WAITING_TO_START_SAID;
   if (failsAllowed(check)) return FAILURE_ALLOWED_SAID;
+  if (waitsInQueue(check)) return QUEUED_SAID;
   return STATE_SAID[check.state];
 }
 
