@@ -57,7 +57,7 @@ Views are derived, so they are re-created rather than altered: every migration a
 ## Authority
 
 Reads are read-only; no read changes state.
-Access is declared, and the host enforces it: a plugin manifest's `capabilities.reads`, a panel `manifest.json`'s `reads` (a subset of `PANEL_READ_NAMES`), a card's `reads` and `sql` on `emit_card`, the crewmate's or the first mate's (the same subset and published views, checked when the card is emitted and granted only while it is open), and the `sql` grant naming the views a query may reach.
+Access is declared, and the host enforces it: a plugin manifest's `capabilities.reads`, a panel `manifest.json`'s `reads` (a subset of `PANEL_READ_NAMES`), a card's `reads` and `sql` on `emit_card`, the crewmate's or the first mate's (the same subset and published views, checked when the card is emitted, declared only by the card's author and granted only while it is open), and the `sql` grant naming the views a query may reach.
 The grant is added by the host from the manifest or the card's saved lists (`ReadGrant`, passed to `toRequest`), never by the subscriber, whose args are strict.
 The host also marks every frame that is not the app's own (`panel`), and its `feed.recent` and `tasks.detail` then name each Claude account without its sign-in email, as `v_feed_v1` does.
 An undeclared read throws at the call in one wording for both realms (`undeclaredReadMessage`), and a frame's undeclared read is refused as `read_not_declared`.

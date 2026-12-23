@@ -307,7 +307,7 @@ Each file is read and checked as a single Save is; one that cannot be saved is n
 Saved rows then offer Open and name the folder, while the counting row offers Open folder.
 
 A revision passes its files again, and its list replaces the card's; a revision with none draws none.
-Files ride only the crewmate's own task's card, never a contribution to someone else's.
+Files ride only their author's own card, the crewmate's or the first mate's: a write on someone else's card that names files is refused, and the card keeps its own (`docs/card-threads.md`, "Shared cards").
 A saved-story merge card takes its files only from its story's `files`, never from emit_card's, and each of its rows also says whether the file is in the change, made from this version or made from an earlier one (`docs/forge.md`, "Files on a merge card").
 The first mate's cards carry files only from a task they name ("A first mate card's files", below); a required step's card carries the files of the card that declared the step, which the host builds (`docs/required-actions.md`, "The step's own card").
 A past card draws the same rows from the card's latest version, matching what `inf:cards:file` serves, and bytes still move only on the click (INF-9315 part 1).

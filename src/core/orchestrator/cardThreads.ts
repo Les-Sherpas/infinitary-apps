@@ -848,7 +848,8 @@ export class CardThreads {
    * its author, task, lifecycle, source offer and answerer, the write
    * records who really made it, and nothing transfers responsibility,
    * attaches the card to the writer's task, approves, completes or settles.
-   * A revision names the revision it read; a stale one, a closed card, a
+   * A write naming reads, views or files is refused (`reachRefusal`). A
+   * revision names the revision it read; a stale one, a closed card, a
    * card the host owns or a choice that carries an effect is refused with
    * nothing written. Without a revision named, it is a reply alone.
    */
@@ -870,6 +871,8 @@ export class CardThreads {
     const repeated = this.repeatedContribution(facts.operationId, target.id, contributor);
     if (repeated) return repeated;
     const card = target.card;
+    const reach = reachRefusal(card, raw);
+    if (reach) return this.refusedOn(card, contributor, reach);
     if (facts.expectedRevision === undefined) {
       const text = raw.reply?.trim();
       if (!text) {
@@ -1450,6 +1453,36 @@ export class CardThreads {
 /** What a receipt adds when another card's thread still waits on its author. */
 function stillWaitingWords(cards: readonly { id: string; title: string }[]): string {
   return `The captain's reply under ${waitingCardWords(cards)} still waits on your answer: answer it there with ${appTool("reply")}, or in that card's ${appTool("emit_card")} revision, naming their message in answers_message.`;
+}
+
+/**
+ * Why a write on someone else's card that names reads, views or files is
+ * refused (docs/card-threads.md, "Shared cards"), on a revision and a reply
+ * alike. What a card's script may read is its author's grant, and its
+ * author hears what that script chooses; the files it hands the captain are
+ * its author's too. So the card keeps its own, and a write naming any is
+ * refused rather than having them dropped with no word.
+ */
+function reachRefusal(card: Card, raw: EmittedCardInput): string | undefined {
+  const named = [
+    raw.reads?.length && "reads",
+    raw.sql?.length && "sql",
+    raw.files?.length && "files",
+  ].filter(Boolean);
+  if (named.length === 0) return undefined;
+  const declared = [...(card.reads ?? []), ...(card.sql ?? [])];
+  // i18n-exempt: a refusal served only to the writer's model, never shown to a person
+  return [
+    `${named.join(", ")} belong to the card's own author; leave them out of a contribution.`,
+    raw.reads?.length || raw.sql?.length
+      ? declared.length
+        ? `Its body may use the reads and views the card declares: ${declared.join(", ")}.`
+        : "The card declares no reads or views; a live card goes up as your own."
+      : "",
+    raw.files?.length ? "A file for the captain goes on a card of your own." : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function ownedBy(card: Card, caller: CardCaller): boolean {
