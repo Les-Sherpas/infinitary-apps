@@ -67,6 +67,7 @@ Una tarjeta que recomienda a favor o en contra de un cambio dice junto a su reco
 
 Pide un prototipo o una maqueta, y la tarjeta contiene una vista previa que puedes probar y ajustar antes de que se construya nada.
 Para comparar, pide varios prototipos uno al lado del otro y, si quieres, nombra el modelo de cada uno: «Muéstrame dos versiones de la página de registro, una de Claude y otra de Codex».
+Cualquier tarjeta puede tomar la forma que pidas: pide a tu primer oficial o a un tripulante una tarjeta que se mueva, responda a tus clics o siga el aspecto que describas, y construirá toda la tarjeta así.
 Tu primer oficial también planea primero por su cuenta cuando un pedido no está claro o toca varias pantallas.
 
 ## Investigación {#research}

@@ -70,12 +70,13 @@ Draw only the marks the point needs.
 
 ## Motion
 
-A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places, as a card moving through a stack or crew arriving on a ring, or more states than panels would fit.
+A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places, as a card moving through a stack or crew arriving on a ring, or more states than panels would fit.
 A figure with one value the reader would vary - a width, a count, a moment - takes one control that redraws it.
 Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
 Previews are exempt: they draw something that does not exist yet.
 
-Motion runs on the captain's press or drag, one pass from one state to the next, never on arrival, never in a loop and never on a timer.
+Motion may start on arrival, on the captain's press or drag, or on a timer, and may play one pass from one state to the next or loop.
+The captain's ask for a figure's look, motion or interaction overrides everything in this section except the frame's limits.
 The figure rests showing what the still drawing would show, and that resting markup is the whole explanation without the script.
 Its labels are SVG text in the markup, where the 11px check reads them; the script changes their words and attributes, and never draws type the check cannot see.
 Each state keeps the color rules: one accent, on what the press just changed.

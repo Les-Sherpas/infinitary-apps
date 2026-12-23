@@ -472,6 +472,21 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(ANSWER_CARD_AUTHORING).toContain("A preview ships nothing");
   });
 
+  // INF-16652's plan, part cards-take-asked-form: the captain's words, "I can
+  // ask for whatever I want, without us resorting to a few prescribed
+  // primitives", and their answer free-always on unasked motion.
+  it("tells every persona that the captain's asked form overrides core authoring, within the card's limits", () => {
+    const override =
+      "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.";
+    for (const [name, prompt] of personas) {
+      expect(prompt.split(override).length - 1, name).toBe(1);
+      expect(prompt, name).not.toContain("never on arrival and never in a loop");
+    }
+    expect(buildCrewmateSystemPrompt()).toContain(
+      "Motion may start on arrival, a press or a drag, and may play once or loop;",
+    );
+  });
+
   it("gives every persona the five sentence habits for card copy, once (contract v4.58)", () => {
     // FI3-542: the habits are the project's own words. No persona is told to
     // write in an outside standard, and none carries a word list for it.
@@ -659,9 +674,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(buildCrewmateSystemPrompt("pi")).not.toContain(
       "or Verified says in one sentence why not",
     );
-    expect(FIRSTMATE_PROMPT_CORE).toContain(
-      "Your own cards carry static SVG figures, and you draw them",
-    );
+    expect(FIRSTMATE_PROMPT_CORE).toContain("Your cards carry anything a crewmate's can");
     expect(FIRSTMATE_PROMPT_CORE).not.toContain("are yours to draw");
   });
 

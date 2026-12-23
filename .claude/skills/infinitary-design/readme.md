@@ -193,7 +193,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
   Every other figure stays still, including timelines, charts, numbered steps and flows; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
   Previews are exempt: they draw something that does not exist yet.
-  A moving figure moves only on a press or a drag, one pass, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion).
+  A moving figure may start on arrival, a press or a drag, and may play once or loop, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion); the captain's ask for a card's look, layout, motion or interaction overrides these defaults.
   A card whose script stops answering is replaced by one quiet line in the body (`--fg-3`, `--text-sm`: "This card stopped responding.") with a secondary small "Retry" Button beside it; the card chrome stays.
 
 ## VISUAL FOUNDATIONS

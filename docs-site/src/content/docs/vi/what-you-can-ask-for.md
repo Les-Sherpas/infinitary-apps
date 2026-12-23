@@ -67,6 +67,7 @@ Thẻ đề xuất nên hay không nên làm một thay đổi sẽ nói ngay c�
 
 Hãy yêu cầu một bản mẫu hoặc một bản phác thảo, và thẻ sẽ chứa một bản xem trước mà bạn có thể thử và điều chỉnh trước khi bất cứ thứ gì được xây dựng.
 Để so sánh, hãy yêu cầu nhiều bản mẫu đặt cạnh nhau, và nêu tên mô hình cho từng bản nếu bạn muốn: “Cho tôi xem hai cách làm trang đăng ký, một từ Claude và một từ Codex.”
+Mọi thẻ đều có thể mang hình thức bạn yêu cầu: hãy nhờ thuyền phó hoặc một thủy thủ làm thẻ biết chuyển động, phản hồi khi bạn nhấp hoặc theo giao diện bạn mô tả, và cả thẻ sẽ được dựng như vậy.
 Thuyền phó cũng tự lên kế hoạch trước tiên khi một yêu cầu chưa rõ ràng hoặc chạm đến nhiều màn hình.
 
 ## Nghiên cứu {#research}
