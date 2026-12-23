@@ -96,8 +96,13 @@ function home(atWork = true) {
   let sends = 0;
   const rounds: number[] = [];
   const asked: (string | null)[] = [];
-  /** Each round that went on: the computers listed as it began, and those it asked. */
-  const roundsAsked: { listed: (string | null)[]; asked: (string | null)[] }[] = [];
+  /** When a sample last began on each computer, on the feed's clock. */
+  const lastAsked = new Map<string | null, number>();
+  /**
+   * Each round its timer started that went on: the listed computers no sample
+   * began on since the round was due, and the computers it asked.
+   */
+  const roundsAsked: { due: (string | null)[]; asked: (string | null)[] }[] = [];
   /** The rounds the feed set and that have not yet run or been cancelled. */
   const waiting = new Set<() => void>();
   const listed = () => [
@@ -110,6 +115,7 @@ function home(atWork = true) {
       read: () => ({ status: "unknown", reason: "missing" }),
       refresh: async (computerId) => {
         asked.push(computerId);
+        lastAsked.set(computerId, performance.now());
         if (computerId === null) rounds.push(Date.now());
         return { status: "unknown", reason: "missing" };
       },
@@ -129,18 +135,17 @@ function home(atWork = true) {
       crewAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
     load: (computerId) => loads.read(computerId),
     refreshLoad: (computerId) => loads.refresh(computerId),
-    // A round that goes on pushes before it asks; one that finds nothing asking ends silent.
-    step: (name, run) => {
-      if (name !== "resource-feed") return run();
-      const [sent, from, at] = [sends, asked.length, listed().map(({ computerId }) => computerId)];
-      const ran = run();
-      if (sends > sent) roundsAsked.push({ listed: at, asked: asked.slice(from) });
-      return ran;
-    },
     setTimer: (run, ms) => {
+      const dueAt = performance.now() + ms;
       const timer = setTimeout(() => {
         waiting.delete(cancel);
+        const due = listed()
+          .map(({ computerId }) => computerId)
+          .filter((computerId) => (lastAsked.get(computerId) ?? -Infinity) < dueAt);
+        const [sent, from] = [sends, asked.length];
         run();
+        // A round that goes on pushes before it asks; one that finds nothing asking ends silent.
+        if (sends > sent) roundsAsked.push({ due, asked: asked.slice(from) });
       }, ms);
       const cancel = () => {
         waiting.delete(cancel);
@@ -241,7 +246,8 @@ describe("a task change heard inside a resource round", () => {
 // round follows within two seconds, and while only a Use cell asks, within
 // four. INF-16779's, from a lab trial on a Mac where two rounds in a minute
 // took no sample, finding the last one 1,999.3 and 1,999.1 ms old: every round
-// the timer starts that goes on asks every listed computer for a new reading.
+// the timer starts that goes on asks every listed computer no sample began on
+// since the round was due.
 // A bounded check rather than a spec check, though the rules are about orders:
 // every order up to BOUND runs on the real feed, task record and loads, so no
 // written copy of the design stands between the check and the code. A
@@ -290,7 +296,7 @@ async function check(sequence: readonly Step[], atWork: boolean): Promise<void> 
   const holds = (after: string) => {
     for (const round of h.roundsAsked().slice(roundsSeen))
       expect(new Set(round.asked), `computers a round asked ${where(after)}`).toEqual(
-        new Set(round.listed),
+        new Set(round.due),
       );
     roundsSeen = h.roundsAsked().length;
     const waiting = h.roundsWaiting();

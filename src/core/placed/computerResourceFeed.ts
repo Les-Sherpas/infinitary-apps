@@ -30,6 +30,8 @@ export class ComputerResourceFeed {
   /** When the waiting round was set, and how long it waits, so a full-rate ask can bring it forward. */
   private timerSet = 0;
   private timerWait = 0;
+  /** When the waiting round's timer was set to fire. */
+  private due = 0;
   private readonly refreshing = new Map<string | null, Promise<void>>();
   private readonly started = new Map<string | null, number>();
   private readonly sampling = new Set<() => void>();
@@ -205,6 +207,8 @@ export class ComputerResourceFeed {
   }
 
   private tick(): void {
+    // A round its timer started is due when that timer was set to fire; one started directly, now.
+    const due = this.timer ? this.due : this.now();
     this.timer = undefined;
     if (!this.demanded()) return;
     // The next round is set before this one pushes and refreshes: a task
@@ -215,13 +219,14 @@ export class ComputerResourceFeed {
     this.wait(this.onlyUseCellsAsk() ? RESOURCE_TASK_USE_REFRESH_MS : RESOURCE_REFRESH_MS);
     // Re-publish ages even when a silent peer's request is still held single-flight.
     this.publish();
-    this.refresh(true);
+    this.refresh(due);
   }
 
   /** Sets the one waiting round, `ms` after now. */
   private wait(ms: number): void {
     this.timerSet = this.now();
     this.timerWait = ms;
+    this.due = this.timerSet + ms;
     this.timer = (this.options.setTimer ?? unrefTimer)(
       () => this.step("resource-feed", () => this.tick(), { tally: true }),
       ms,
@@ -246,7 +251,8 @@ export class ComputerResourceFeed {
     (this.options.step ?? unstepped)(name, run, options);
   }
 
-  private refresh(round = false): void {
+  /** Asks the computers due a sample: in a round due at `roundDue`, or between rounds. */
+  private refresh(roundDue?: number): void {
     const computers = this.options.computers();
     const known = new Set(computers.map(({ computerId }) => computerId));
     for (const computerId of this.started.keys()) {
@@ -259,15 +265,19 @@ export class ComputerResourceFeed {
     const now = this.now();
     const due = computers.filter(({ computerId }) => {
       if (this.refreshing.has(computerId)) return false;
-      // A round asks every computer not still answering. Its timer counts from
-      // before the last round's push and samples began, and can fire up to a
-      // millisecond short of its wait, so testing a round against the two
-      // seconds would find the last sample a hair too recent, skip it, and
-      // leave the reading four seconds old. Between rounds, a contact or task
-      // change asks only a computer no sample began on in the last two seconds.
-      if (round) return true;
       const started = this.started.get(computerId);
-      return started === undefined || now < started || now - started >= RESOURCE_REFRESH_MS;
+      if (started === undefined || now < started) return true;
+      // A round asks every computer no sample began on since the round was due.
+      // Its timer counts from before the last round's push and samples began,
+      // and can fire up to a millisecond short of its wait, so testing a round
+      // against the two seconds would find the last sample a hair too recent,
+      // skip it, and leave the reading four seconds old. A sample begun since
+      // the round was due, as when a turn that starts brings a slow wait's
+      // round forward and asks at once, is already current.
+      if (roundDue !== undefined) return started < roundDue;
+      // Between rounds, a contact or task change asks only a computer no sample
+      // began on in the last two seconds.
+      return now - started >= RESOURCE_REFRESH_MS;
     });
     if (due.length === 0) return;
     for (const listener of this.sampling) listener();
