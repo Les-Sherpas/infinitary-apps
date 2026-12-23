@@ -278,7 +278,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | standing reply (your words kept on a task, which pass its holds) | trvalá odpověď | |
 | start | spustit | |
 | starter | námět | A button that begins a sentence in the message box. |
-| Startup disk | Startovací disk | The system volume, not a user-chosen disk name. |
+| Startup disk | Spouštěcí disk | The system volume, not a user-chosen disk name. |
 | Steer (button) | Nasměrovat |  |
 | stop | zastavit | |
 | story (a change's) | příběh | |

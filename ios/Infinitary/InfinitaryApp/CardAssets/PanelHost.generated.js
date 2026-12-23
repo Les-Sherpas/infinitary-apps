@@ -80270,7 +80270,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `قرص بدء التشغيل`;
       case "cs":
-        return `Startovací disk`;
+        return `Spouštěcí disk`;
       case "de":
         return `Startvolume`;
       case "es":
