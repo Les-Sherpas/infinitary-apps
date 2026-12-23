@@ -105,8 +105,11 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
   );
   const port = await claimedPort();
   const origin = `http://localhost:${port}`;
+  // A model to talk to closes the first-run gate, so the message box is enabled and its hint is
+  // the one dictation decides, not the gate's.
   const launched = await launchApp({
     userDataDir,
+    withMockProvider: true,
     env: { INFINITARY_BROWSER_DOOR_PORT: String(port) },
   });
   let browser: Browser | undefined;
