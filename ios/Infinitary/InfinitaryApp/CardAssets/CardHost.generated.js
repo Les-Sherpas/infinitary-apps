@@ -34339,6 +34339,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجّلها ردّك حتى تُغلق ${task}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do uzavření úkolu ${task}. Pak se vrátí.`;
       case "de":
         return `Durch deine Antwort verschoben, bis ${task} abgeschlossen ist. Dann kommt sie wieder.`;
       case "es":
@@ -34373,6 +34375,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجّلها ردّك حتى حدث من ${source}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do události ze služby ${source}. Pak se vrátí.`;
       case "de":
         return `Durch deine Antwort verschoben bis zu einem Ereignis von ${source}. Dann kommt sie wieder.`;
       case "es":
@@ -34407,6 +34411,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجّلها ردّك حتى ${time2}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do ${time2}. Pak se vrátí.`;
       case "de":
         return `Durch deine Antwort verschoben bis ${time2}. Dann kommt sie wieder.`;
       case "es":
@@ -34440,6 +34446,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.`;
+      case "cs":
+        return `Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.`;
       case "de":
         return `Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.`;
       case "es":
@@ -116586,6 +116594,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجّلها ردّك`;
+      case "cs":
+        return `Odloženo vaší odpovědí`;
       case "de":
         return `Durch deine Antwort verschoben`;
       case "es":
