@@ -58848,6 +58848,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إظهار البيانات الشخصية أو إخفاؤها`;
+      case "cs":
+        return `Zobrazit nebo skrýt osobní údaje`;
       case "de":
         return `Persönliche Angaben zeigen oder verbergen`;
       case "es":
@@ -58881,6 +58883,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الخصوصية, بريد إلكتروني, عنوان, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء`;
+      case "cs":
+        return `soukromí, e-mail, adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt`;
       case "de":
         return `Datenschutz, E-Mail, Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen`;
       case "es":
@@ -119042,6 +119046,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عنوان شبكة مخفي. اضغط ${key} لإظهاره.`;
+      case "cs":
+        return `Skrytá síťová adresa. Stisknutím ${key} ji zobrazíte.`;
       case "de":
         return `Verborgene Netzwerkadresse. Drück ${key}, um sie zu zeigen.`;
       case "es":
@@ -119076,6 +119082,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عنوان بريد إلكتروني مخفي. اضغط ${key} لإظهاره.`;
+      case "cs":
+        return `Skrytá e-mailová adresa. Stisknutím ${key} ji zobrazíte.`;
       case "de":
         return `Verborgene E-Mail-Adresse. Drück ${key}, um sie zu zeigen.`;
       case "es":
@@ -119110,6 +119118,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مفتاح مخفي. اضغط ${key} لإظهاره.`;
+      case "cs":
+        return `Skrytý klíč. Stisknutím ${key} ho zobrazíte.`;
       case "de":
         return `Verborgener Schlüssel. Drück ${key}, um ihn zu zeigen.`;
       case "es":
@@ -119143,6 +119153,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عنوان شبكة مخفي. انقر لإظهاره.`;
+      case "cs":
+        return `Skrytá síťová adresa. Kliknutím ji zobrazíte.`;
       case "de":
         return `Verborgene Netzwerkadresse. Klick, um sie zu zeigen.`;
       case "es":
@@ -119176,6 +119188,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عنوان بريد إلكتروني مخفي. انقر لإظهاره.`;
+      case "cs":
+        return `Skrytá e-mailová adresa. Kliknutím ji zobrazíte.`;
       case "de":
         return `Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.`;
       case "es":
@@ -119209,6 +119223,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مفتاح مخفي. انقر لإظهاره.`;
+      case "cs":
+        return `Skrytý klíč. Kliknutím ho zobrazíte.`;
       case "de":
         return `Verborgener Schlüssel. Klick, um ihn zu zeigen.`;
       case "es":
@@ -119243,6 +119259,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `العنوان ${number2}`;
+      case "cs":
+        return `Adresa ${number2}`;
       case "de":
         return `Adresse ${number2}`;
       case "es":
@@ -119277,6 +119295,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `البريد ${number2}`;
+      case "cs":
+        return `E-mail ${number2}`;
       case "de":
         return `E-Mail ${number2}`;
       case "es":
@@ -119311,6 +119331,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المفتاح ${number2}`;
+      case "cs":
+        return `Klíč ${number2}`;
       case "de":
         return `Schlüssel ${number2}`;
       case "es":
@@ -186821,6 +186843,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إظهار البيانات الشخصية`;
+      case "cs":
+        return `Zobrazovat osobní údaje`;
       case "de":
         return `Persönliche Angaben zeigen`;
       case "es":
@@ -186854,6 +186878,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عند الإيقاف، تظهر عناوين البريد الإلكتروني وعناوين الشبكة والمفاتيح كأشرطة رمادية، لتتمكن من مشاركة شاشتك أو تسجيلها. انقر على شريط لإظهاره. الصور لا تتغير.`;
+      case "cs":
+        return `Po vypnutí se e-maily, síťové adresy a klíče zobrazují jako šedé pruhy, takže můžete sdílet nebo nahrávat obrazovku. Kliknutím na pruh ho zobrazíte. Obrázky se nemění.`;
       case "de":
         return `Wenn aus, erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, damit du deinen Bildschirm teilen oder aufnehmen kannst. Klick auf einen Balken, um ihn zu zeigen. Bilder bleiben unverändert.`;
       case "es":
@@ -210185,6 +210211,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء`;
+      case "cs":
+        return `soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt`;
       case "de":
         return `Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen`;
       case "es":
