@@ -4,7 +4,7 @@ Outside report #564, reproduced by INF-11798: a first mate started a review with
 The review's record kept both, but its brief (`reviewBriefParts`) was built from the user's words and the builder's goal only, and the review's own goal replaces the one the spawn carried.
 `spawn_crewmate` took both fields beside `review_of` without a word, so the first mate reasonably thought the reviewer had them.
 
-- The reviewer's brief serves them as a part of their own after the goal: "Constraints this review was started with:", one line per constraint in the words a builder's brief gives it (`constraintText`, now shared from `briefLines.ts`), and "Delivery note this review was started with: <note>".
+- The reviewer's brief serves them as a part of their own after the goal: "Constraints this review was started with:", one line per constraint in the words a builder's brief gives it (`constraintText` in `briefLines.ts`, which a plan critique's brief already shares), and "Delivery note this review was started with: <note>".
   A review started with neither serves no such part, so its brief is unchanged.
 - A later handoff inside the same reviewer conversation serves that part again whole when its words changed since the conversation read it, and otherwise names "the constraints and delivery note this review was started with" among the parts left out as unchanged (`renderReviewHandoff`).
 
