@@ -1,3 +1,4 @@
+import { APP_PANEL_TITLE_WORDS } from "@shared/appPanelWords";
 import type { AutomationList } from "@shared/automation";
 import type { KeptJobsView } from "@shared/keptJobs";
 import type { FrameTemplate } from "@shared/plugins/frameDocument";
@@ -77,7 +78,10 @@ export function appPanelContent({ id, manifest, gate }: AppPanelFolder): FramedP
   return {
     id,
     pluginId: gate ? gatedPluginId(gate) : BUILTIN_PLUGIN_ID,
-    title: surface?.title ?? id,
+    // Its frame's name, worded when it draws, as its header's title is.
+    get title() {
+      return APP_PANEL_TITLE_WORDS[id]();
+    },
     size: surface?.size ?? "content",
     code: { source: "builtin" },
     reads: [...(manifest.reads ?? [])],

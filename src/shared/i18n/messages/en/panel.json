@@ -160,5 +160,10 @@
   "panelSettingsUsage": "Usage",
   "panelStillWorking": "Still working on this",
   "panelStoppedLine": "This panel stopped drawing.",
+  "panelTitleActivity": "Activity",
+  "panelTitleAutomation": "Automation",
+  "panelTitleBatches": "Batches",
+  "panelTitleKnowledge": "Knowledge",
+  "panelTitleTasks": "Tasks",
   "panelUnresponsiveLine": "This panel stopped responding."
 }

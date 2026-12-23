@@ -115504,6 +115504,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This panel stopped drawing.`;
   }
+  function panelTitleActivity() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النشاط`;
+      case "cs":
+        return `Aktivita`;
+      case "de":
+        return `Aktivität`;
+      case "es":
+        return `Actividad`;
+      case "fr":
+        return `Activité`;
+      case "ja":
+        return `アクティビティ`;
+      case "ko":
+        return `활동`;
+      case "pl":
+        return `Aktywność`;
+      case "pt-BR":
+        return `Atividade`;
+      case "ru":
+        return `Активность`;
+      case "vi":
+        return `Hoạt động`;
+      case "zh-Hans":
+        return `动态`;
+      case "zh-Hant":
+        return `動態`;
+      case "en-XA":
+        return `[Åçţîṽîţý ~~~]`;
+      case "ar-XB":
+        return `‮Activity‬`;
+    }
+    return `Activity`;
+  }
+  function panelTitleAutomation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأتمتة`;
+      case "cs":
+        return `Automatizace`;
+      case "de":
+        return `Automatisierung`;
+      case "es":
+        return `Automatización`;
+      case "fr":
+        return `Automatisation`;
+      case "ja":
+        return `自動化`;
+      case "ko":
+        return `자동화`;
+      case "pl":
+        return `Automatyzacja`;
+      case "pt-BR":
+        return `Automação`;
+      case "ru":
+        return `Автоматизация`;
+      case "vi":
+        return `Tự động hóa`;
+      case "zh-Hans":
+        return `自动化`;
+      case "zh-Hant":
+        return `自動化`;
+      case "en-XA":
+        return `[Åûţöɱáţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Automation‬`;
+    }
+    return `Automation`;
+  }
+  function panelTitleBatches() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدفعات`;
+      case "cs":
+        return `Dávky`;
+      case "de":
+        return `Bündel`;
+      case "es":
+        return `Lotes`;
+      case "fr":
+        return `Lots`;
+      case "ja":
+        return `一括プルリクエスト`;
+      case "ko":
+        return `일괄 끌어오기 요청`;
+      case "pl":
+        return `Pakiety`;
+      case "pt-BR":
+        return `Lotes`;
+      case "ru":
+        return `Пакеты`;
+      case "vi":
+        return `Lô gộp`;
+      case "zh-Hans":
+        return `批量拉取请求`;
+      case "zh-Hant":
+        return `批次`;
+      case "en-XA":
+        return `[Ɓáţçĥéš ~~~]`;
+      case "ar-XB":
+        return `‮Batches‬`;
+    }
+    return `Batches`;
+  }
+  function panelTitleKnowledge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المعرفة`;
+      case "cs":
+        return `Znalosti`;
+      case "de":
+        return `Wissen`;
+      case "es":
+        return `Conocimiento`;
+      case "fr":
+        return `Connaissances`;
+      case "ja":
+        return `ナレッジ`;
+      case "ko":
+        return `지식`;
+      case "pl":
+        return `Wiedza`;
+      case "pt-BR":
+        return `Conhecimento`;
+      case "ru":
+        return `Знания`;
+      case "vi":
+        return `Kiến thức`;
+      case "zh-Hans":
+        return `知识`;
+      case "zh-Hant":
+        return `知識`;
+      case "en-XA":
+        return `[Ķñöŵļéðĝé ~~~]`;
+      case "ar-XB":
+        return `‮Knowledge‬`;
+    }
+    return `Knowledge`;
+  }
+  function panelTitleTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام`;
+      case "cs":
+        return `Úkoly`;
+      case "de":
+        return `Aufgaben`;
+      case "es":
+        return `Tareas`;
+      case "fr":
+        return `Tâches`;
+      case "ja":
+        return `タスク`;
+      case "ko":
+        return `작업`;
+      case "pl":
+        return `Zadania`;
+      case "pt-BR":
+        return `Tarefas`;
+      case "ru":
+        return `Задачи`;
+      case "vi":
+        return `Tác vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Ţášķš ~~]`;
+      case "ar-XB":
+        return `‮Tasks‬`;
+    }
+    return `Tasks`;
+  }
   function panelUnresponsiveLine() {
     switch (currentLanguage()) {
       case "ar":
@@ -225501,41 +225676,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Batched pull requests`;
   }
-  function settingsRunbookBatchesPanel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الدفعات`;
-      case "cs":
-        return `Dávky`;
-      case "de":
-        return `Bündel`;
-      case "es":
-        return `Lotes`;
-      case "fr":
-        return `Lots`;
-      case "ja":
-        return `一括プルリクエスト`;
-      case "ko":
-        return `일괄 끌어오기 요청`;
-      case "pl":
-        return `Pakiety`;
-      case "pt-BR":
-        return `Lotes`;
-      case "ru":
-        return `Пакеты`;
-      case "vi":
-        return `Lô gộp`;
-      case "zh-Hans":
-        return `批量拉取请求`;
-      case "zh-Hant":
-        return `批次`;
-      case "en-XA":
-        return `[Ɓáţçĥéš ~~~]`;
-      case "ar-XB":
-        return `‮Batches‬`;
-    }
-    return `Batches`;
-  }
   function settingsRunbookBringSecretsDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -293564,6 +293704,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelSettingsUsage,
     panelStillWorking,
     panelStoppedLine,
+    panelTitleActivity,
+    panelTitleAutomation,
+    panelTitleBatches,
+    panelTitleKnowledge,
+    panelTitleTasks,
     panelUnresponsiveLine,
     pastEndingAnOption,
     pastEndingAuthorWithdrawal,
@@ -296404,7 +296549,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookArchitectureName,
     settingsRunbookBatchesDescription,
     settingsRunbookBatchesName,
-    settingsRunbookBatchesPanel,
     settingsRunbookBringSecretsDescription,
     settingsRunbookBringSecretsName,
     settingsRunbookCareDescription,
@@ -300957,6 +301101,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelSettingsUsage": [],
     "panelStillWorking": [],
     "panelStoppedLine": [],
+    "panelTitleActivity": [],
+    "panelTitleAutomation": [],
+    "panelTitleBatches": [],
+    "panelTitleKnowledge": [],
+    "panelTitleTasks": [],
     "panelUnresponsiveLine": [],
     "pastEndingAnOption": [],
     "pastEndingAuthorWithdrawal": [],
@@ -303797,7 +303946,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookArchitectureName": [],
     "settingsRunbookBatchesDescription": [],
     "settingsRunbookBatchesName": [],
-    "settingsRunbookBatchesPanel": [],
     "settingsRunbookBringSecretsDescription": [],
     "settingsRunbookBringSecretsName": [],
     "settingsRunbookCareDescription": [],

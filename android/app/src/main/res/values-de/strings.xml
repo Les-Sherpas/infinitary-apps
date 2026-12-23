@@ -3783,6 +3783,11 @@
     <string name="panelSettingsUsage">Nutzung</string>
     <string name="panelStillWorking">Arbeitet noch daran</string>
     <string name="panelStoppedLine">Dieses Panel zeichnet nicht mehr.</string>
+    <string name="panelTitleActivity">Aktivität</string>
+    <string name="panelTitleAutomation">Automatisierung</string>
+    <string name="panelTitleBatches">Bündel</string>
+    <string name="panelTitleKnowledge">Wissen</string>
+    <string name="panelTitleTasks">Aufgaben</string>
     <string name="panelUnresponsiveLine">Dieses Panel reagiert nicht mehr.</string>
     <string name="pastEndingAnOption">eine Option</string>
     <string name="pastEndingAuthorWithdrawal">Vom Verfasser zurückgezogen</string>
@@ -7847,7 +7852,6 @@
     <string name="settingsRunbookArchitectureName">Erweiterte Architektur</string>
     <string name="settingsRunbookBatchesDescription">Merge deine freigegebenen Änderungen zusammen als einen gebündelten Pull Request, damit ihre Prüfungen einmal laufen. Schalte es ein, um es für ein Projekt zu wählen.</string>
     <string name="settingsRunbookBatchesName">Gebündelte Pull Requests</string>
-    <string name="settingsRunbookBatchesPanel">Bündel</string>
     <string name="settingsRunbookBringSecretsDescription">Wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.</string>
     <string name="settingsRunbookBringSecretsName">Geheimnisse übernehmen</string>
     <string name="settingsRunbookCareDescription">Was jede Sorgfaltsstufe von einer Änderung verlangt: Schnell, Standard und Sorgfältig.</string>

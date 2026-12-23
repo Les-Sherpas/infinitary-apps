@@ -162,5 +162,10 @@
   "panelSettingsUsage": "Uso",
   "panelStillWorking": "Ainda trabalhando nisso",
   "panelStoppedLine": "Este painel parou de desenhar.",
+  "panelTitleActivity": "Atividade",
+  "panelTitleAutomation": "Automação",
+  "panelTitleBatches": "Lotes",
+  "panelTitleKnowledge": "Conhecimento",
+  "panelTitleTasks": "Tarefas",
   "panelUnresponsiveLine": "Este painel parou de responder."
 }

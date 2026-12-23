@@ -2142,7 +2142,6 @@
   "settingsRunbookArchitectureName": "고급 아키텍처",
   "settingsRunbookBatchesDescription": "승인한 변경을 하나의 일괄 끌어오기 요청으로 함께 병합해서 검사를 한 번만 실행해요. 켜면 프로젝트에서 이 방식을 고를 수 있어요.",
   "settingsRunbookBatchesName": "일괄 끌어오기 요청",
-  "settingsRunbookBatchesPanel": "일괄 끌어오기 요청",
   "settingsRunbookBringSecretsDescription": "선원이 어떤 에이전트에게도 값을 보이지 않고 다른 도구(Automic Vault, .env 파일, macOS 키체인 등)에서 비밀 정보로 옮기는 방법. 옮기는 동안에만 읽어요.",
   "settingsRunbookBringSecretsName": "비밀 정보 옮겨 오기",
   "settingsRunbookCareDescription": "주의 수준마다 변경에 요구하는 것: 빠르게, 기본, 신중하게.",

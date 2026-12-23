@@ -164,5 +164,10 @@
   "panelSettingsUsage": "Использование",
   "panelStillWorking": "Работа ещё идёт",
   "panelStoppedLine": "Эта панель перестала отображаться.",
+  "panelTitleActivity": "Активность",
+  "panelTitleAutomation": "Автоматизация",
+  "panelTitleBatches": "Пакеты",
+  "panelTitleKnowledge": "Знания",
+  "panelTitleTasks": "Задачи",
   "panelUnresponsiveLine": "Эта панель перестала отвечать."
 }

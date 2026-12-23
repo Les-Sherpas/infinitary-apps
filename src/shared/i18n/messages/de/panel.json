@@ -160,5 +160,10 @@
   "panelSettingsUsage": "Nutzung",
   "panelStillWorking": "Arbeitet noch daran",
   "panelStoppedLine": "Dieses Panel zeichnet nicht mehr.",
+  "panelTitleActivity": "Aktivität",
+  "panelTitleAutomation": "Automatisierung",
+  "panelTitleBatches": "Bündel",
+  "panelTitleKnowledge": "Wissen",
+  "panelTitleTasks": "Aufgaben",
   "panelUnresponsiveLine": "Dieses Panel reagiert nicht mehr."
 }

@@ -4043,6 +4043,11 @@
     <string name="panelSettingsUsage">Využití</string>
     <string name="panelStillWorking">Ještě se na tom pracuje</string>
     <string name="panelStoppedLine">Tento panel se přestal vykreslovat.</string>
+    <string name="panelTitleActivity">Aktivita</string>
+    <string name="panelTitleAutomation">Automatizace</string>
+    <string name="panelTitleBatches">Dávky</string>
+    <string name="panelTitleKnowledge">Znalosti</string>
+    <string name="panelTitleTasks">Úkoly</string>
     <string name="panelUnresponsiveLine">Tento panel přestal reagovat.</string>
     <string name="pastEndingAnOption">jedna z možností</string>
     <string name="pastEndingAuthorWithdrawal">Staženo autorem</string>
@@ -8361,7 +8366,6 @@
     <string name="settingsRunbookArchitectureName">Pokročilá architektura</string>
     <string name="settingsRunbookBatchesDescription">Slučuje vaše schválené změny společně jako jeden hromadný pull request, takže jejich kontroly proběhnou jen jednou. Po zapnutí ho můžete zvolit pro projekt.</string>
     <string name="settingsRunbookBatchesName">Hromadné pull requesty</string>
-    <string name="settingsRunbookBatchesPanel">Dávky</string>
     <string name="settingsRunbookBringSecretsDescription">Jak člen posádky přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.</string>
     <string name="settingsRunbookBringSecretsName">Přesun tajných údajů</string>
     <string name="settingsRunbookCareDescription">Co jednotlivé úrovně důkladnosti vyžadují od změny: Rychlá, Výchozí a Pečlivá.</string>

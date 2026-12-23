@@ -158,5 +158,10 @@
   "panelSettingsUsage": "사용량",
   "panelStillWorking": "아직 작업 중이에요",
   "panelStoppedLine": "이 패널이 그리기를 멈췄어요.",
+  "panelTitleActivity": "활동",
+  "panelTitleAutomation": "자동화",
+  "panelTitleBatches": "일괄 끌어오기 요청",
+  "panelTitleKnowledge": "지식",
+  "panelTitleTasks": "작업",
   "panelUnresponsiveLine": "이 패널이 응답을 멈췄어요."
 }

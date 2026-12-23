@@ -3653,6 +3653,11 @@
     <string name="panelSettingsUsage">用量</string>
     <string name="panelStillWorking">仍在处理</string>
     <string name="panelStoppedLine">这个面板停止绘制了。</string>
+    <string name="panelTitleActivity">动态</string>
+    <string name="panelTitleAutomation">自动化</string>
+    <string name="panelTitleBatches">批量拉取请求</string>
+    <string name="panelTitleKnowledge">知识</string>
+    <string name="panelTitleTasks">任务</string>
     <string name="panelUnresponsiveLine">这个面板停止响应了。</string>
     <string name="pastEndingAnOption">一个选项</string>
     <string name="pastEndingAuthorWithdrawal">已由发起者撤回</string>
@@ -7590,7 +7595,6 @@
     <string name="settingsRunbookArchitectureName">高级架构</string>
     <string name="settingsRunbookBatchesDescription">把你批准的改动合在一个批量拉取请求里一起合并，这样它们的检查只运行一次。开启后可以为项目选择它。</string>
     <string name="settingsRunbookBatchesName">批量拉取请求</string>
-    <string name="settingsRunbookBatchesPanel">批量拉取请求</string>
     <string name="settingsRunbookBringSecretsDescription">船员如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。</string>
     <string name="settingsRunbookBringSecretsName">迁入机密</string>
     <string name="settingsRunbookCareDescription">每个把关级别对改动的要求：快速、默认和谨慎。</string>

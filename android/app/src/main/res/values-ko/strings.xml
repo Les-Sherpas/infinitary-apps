@@ -3653,6 +3653,11 @@
     <string name="panelSettingsUsage">사용량</string>
     <string name="panelStillWorking">아직 작업 중이에요</string>
     <string name="panelStoppedLine">이 패널이 그리기를 멈췄어요.</string>
+    <string name="panelTitleActivity">활동</string>
+    <string name="panelTitleAutomation">자동화</string>
+    <string name="panelTitleBatches">일괄 끌어오기 요청</string>
+    <string name="panelTitleKnowledge">지식</string>
+    <string name="panelTitleTasks">작업</string>
     <string name="panelUnresponsiveLine">이 패널이 응답을 멈췄어요.</string>
     <string name="pastEndingAnOption">선택지 하나</string>
     <string name="pastEndingAuthorWithdrawal">작성자가 거둬들임</string>
@@ -7590,7 +7595,6 @@
     <string name="settingsRunbookArchitectureName">고급 아키텍처</string>
     <string name="settingsRunbookBatchesDescription">승인한 변경을 하나의 일괄 끌어오기 요청으로 함께 병합해서 검사를 한 번만 실행해요. 켜면 프로젝트에서 이 방식을 고를 수 있어요.</string>
     <string name="settingsRunbookBatchesName">일괄 끌어오기 요청</string>
-    <string name="settingsRunbookBatchesPanel">일괄 끌어오기 요청</string>
     <string name="settingsRunbookBringSecretsDescription">선원이 어떤 에이전트에게도 값을 보이지 않고 다른 도구(Automic Vault, .env 파일, macOS 키체인 등)에서 비밀 정보로 옮기는 방법. 옮기는 동안에만 읽어요.</string>
     <string name="settingsRunbookBringSecretsName">비밀 정보 옮겨 오기</string>
     <string name="settingsRunbookCareDescription">주의 수준마다 변경에 요구하는 것: 빠르게, 기본, 신중하게.</string>

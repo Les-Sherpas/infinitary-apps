@@ -2197,7 +2197,6 @@
   "settingsRunbookArchitectureName": "Advanced architecture",
   "settingsRunbookBatchesDescription": "Merge your approved changes together as one batch pull request, so their checks run once. Turn it on to choose it for a project.",
   "settingsRunbookBatchesName": "Batched pull requests",
-  "settingsRunbookBatchesPanel": "Batches",
   "settingsRunbookBringSecretsDescription": "How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.",
   "settingsRunbookBringSecretsName": "Moving secrets in",
   "settingsRunbookCareDescription": "What each rigor level asks of a change: Quick, Default and Careful.",

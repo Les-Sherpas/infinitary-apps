@@ -3913,6 +3913,11 @@
     <string name="panelSettingsUsage">Utilisation</string>
     <string name="panelStillWorking">Toujours en cours</string>
     <string name="panelStoppedLine">Ce panneau a cessé de s’afficher.</string>
+    <string name="panelTitleActivity">Activité</string>
+    <string name="panelTitleAutomation">Automatisation</string>
+    <string name="panelTitleBatches">Lots</string>
+    <string name="panelTitleKnowledge">Connaissances</string>
+    <string name="panelTitleTasks">Tâches</string>
     <string name="panelUnresponsiveLine">Ce panneau ne répond plus.</string>
     <string name="pastEndingAnOption">une option</string>
     <string name="pastEndingAuthorWithdrawal">Retirée par son auteur</string>
@@ -8104,7 +8109,6 @@
     <string name="settingsRunbookArchitectureName">Architecture avancée</string>
     <string name="settingsRunbookBatchesDescription">Fusionnez vos changements approuvés ensemble dans une seule demande de tirage groupée, pour que leurs vérifications ne s’exécutent qu’une fois. Activez-le pour le choisir pour un projet.</string>
     <string name="settingsRunbookBatchesName">Demandes de tirage groupées</string>
-    <string name="settingsRunbookBatchesPanel">Lots</string>
     <string name="settingsRunbookBringSecretsDescription">Comment un équipier importe des secrets d’un autre outil, comme Automic Vault, un fichier .env ou le trousseau macOS, dans Secrets sans qu’aucun agent voie une valeur. Lu seulement pendant une importation.</string>
     <string name="settingsRunbookBringSecretsName">Importer des secrets</string>
     <string name="settingsRunbookCareDescription">Ce que chaque niveau de soin demande à un changement : Rapide, Par défaut et Minutieux.</string>

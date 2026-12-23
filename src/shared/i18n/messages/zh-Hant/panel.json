@@ -158,5 +158,10 @@
   "panelSettingsUsage": "用量",
   "panelStillWorking": "仍在處理中",
   "panelStoppedLine": "這個面板停止繪製了。",
+  "panelTitleActivity": "動態",
+  "panelTitleAutomation": "自動化",
+  "panelTitleBatches": "批次",
+  "panelTitleKnowledge": "知識",
+  "panelTitleTasks": "任務",
   "panelUnresponsiveLine": "這個面板停止回應了。"
 }
