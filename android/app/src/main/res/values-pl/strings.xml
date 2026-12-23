@@ -8461,8 +8461,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Usuń klucz Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Zastąp klucz Gemini</string>
-    <string name="settingsLiveVoiceShared">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu %1$s od %2$s. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu %1$s od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
+    <string name="settingsLiveVoiceShared">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, tytuł, tytuł zadania i klucz zadania każdej twojej otwartej karty, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu %1$s od %2$s. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, tytuł, tytuł zadania i klucz zadania każdej twojej otwartej karty, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu %1$s od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
     <string name="settingsLiveVoiceStateLocked">niepołączony</string>
     <string name="settingsLiveVoiceStateReady">gotowy</string>
     <string name="settingsLiveVoiceSubtitle">Głos, którym twój pierwszy oficer mówi podczas połączenia</string>

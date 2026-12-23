@@ -179,7 +179,8 @@ Infinitary 每隔几个小时会从发布版本的地方检查是否有新版本
 ## 与大副通话 {#calls-with-your-first-mate}
 
 通话是你的声音离开你的电脑的唯一情况。
-在你发起的通话期间，你说的话、你面前卡片的标题、文字和选项，以及你的大副的语音回复，会凭你自己的登录或密钥发送给你选择的实时语音模型：Grok Voice 发送到 xAI，Gemini 发送到 Google，GPT-Live 和 GPT-Realtime 发送到 OpenAI，Nova Sonic 发送到 Amazon，或者发送到 OpenRouter，再由它转交给 xAI。
+在你发起的通话期间，你说的话、你面前卡片的标题、文字和选项，你每张打开的卡片的标题、任务标题和任务编号，以及你的大副的语音回复，会凭你自己的登录或密钥发送给你选择的实时语音模型：Grok Voice 发送到 xAI，Gemini 发送到 Google，GPT-Live 和 GPT-Realtime 发送到 OpenAI，Nova Sonic 发送到 Amazon，或者发送到 OpenRouter，再由它转交给 xAI。
+只会说话的 GPT-Live 不会收到你打开的卡片列表。
 选择模型时还会进行一次简短的测试通话，发送的是固定的文字，而不是你的声音。
 在你于设置 → **智能** → **模型** → **实时语音**中接受该服务商的批准界面之前，什么都不会发送。
 从手机或平板电脑发起的通话，会通过与它其他工作相同的连接把你的声音发送到你的电脑（[你的其他电脑和手机](#your-other-computers-and-your-phone)），再由你的电脑转发出去。

@@ -7945,8 +7945,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Remove the Gemini key</string>
     <string name="settingsLiveVoiceReplaceKey">Replace the Gemini key</string>
-    <string name="settingsLiveVoiceShared">While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate\'s spoken replies go to %2$s\'s %1$s. Audio is never kept on this computer.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate\'s spoken replies go to OpenRouter, which passes them on to xAI\'s %1$s. Audio is never kept on this computer.</string>
+    <string name="settingsLiveVoiceShared">While a call is on, what you say, the title, words and choices of the card in front of you, the title, task title and task key of each of your open cards, and your first mate\'s spoken replies go to %2$s\'s %1$s. Audio is never kept on this computer.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">While a call is on, what you say, the title, words and choices of the card in front of you, the title, task title and task key of each of your open cards, and your first mate\'s spoken replies go to OpenRouter, which passes them on to xAI\'s %1$s. Audio is never kept on this computer.</string>
     <string name="settingsLiveVoiceStateLocked">not connected</string>
     <string name="settingsLiveVoiceStateReady">ready</string>
     <string name="settingsLiveVoiceSubtitle">The voice your first mate talks in on a call</string>

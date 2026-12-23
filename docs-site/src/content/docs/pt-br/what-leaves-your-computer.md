@@ -178,7 +178,8 @@ Na primeira vez que você o usa, ele pergunta antes de baixar, uma única vez, o
 ## Ligações com o seu imediato {#calls-with-your-first-mate}
 
 Uma ligação é a única vez em que a sua voz sai do seu computador.
-Durante uma ligação que você iniciou, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o modelo de voz ao vivo que você escolheu, com o seu próprio login ou chave: para a xAI no Grok Voice, o Google no Gemini, a OpenAI no GPT-Live e no GPT-Realtime, a Amazon no Nova Sonic, ou o OpenRouter, que os repassa à xAI.
+Durante uma ligação que você iniciou, o que você diz, o título, o texto e as opções do cartão à sua frente, o título, o título da tarefa e a chave da tarefa de cada cartão aberto e as respostas faladas do seu imediato vão para o modelo de voz ao vivo que você escolheu, com o seu próprio login ou chave: para a xAI no Grok Voice, o Google no Gemini, a OpenAI no GPT-Live e no GPT-Realtime, a Amazon no Nova Sonic, ou o OpenRouter, que os repassa à xAI.
+O GPT-Live, que só conversa, não recebe a lista dos seus cartões abertos.
 Escolher um modelo também faz uma breve ligação de teste, que envia palavras fixas, não a sua voz.
 Nada vai até você aceitar a tela de aprovação desse provedor em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.
 Uma ligação do seu celular ou tablet envia a sua voz ao seu computador pela mesma conexão que o resto do trabalho dele ([Seus outros computadores e seu celular](#your-other-computers-and-your-phone)), e o seu computador a repassa.

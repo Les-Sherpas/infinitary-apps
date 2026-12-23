@@ -8461,8 +8461,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Odebrat klíč Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Nahradit klíč Gemini</string>
-    <string name="settingsLiveVoiceShared">Během hovoru se modelu %1$s od poskytovatele %2$s posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Během hovoru se službě OpenRouter posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka; OpenRouter je předá modelu %1$s od společnosti xAI. Zvuk se na tomto počítači nikdy neuchovává.</string>
+    <string name="settingsLiveVoiceShared">Během hovoru se modelu %1$s od poskytovatele %2$s posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, nadpis, název úkolu a klíč úkolu každé vaší otevřené karty, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Během hovoru se službě OpenRouter posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, nadpis, název úkolu a klíč úkolu každé vaší otevřené karty, a mluvené odpovědi vašeho prvního důstojníka; OpenRouter je předá modelu %1$s od společnosti xAI. Zvuk se na tomto počítači nikdy neuchovává.</string>
     <string name="settingsLiveVoiceStateLocked">nepřipojeno</string>
     <string name="settingsLiveVoiceStateReady">připraveno</string>
     <string name="settingsLiveVoiceSubtitle">Hlas, kterým váš první důstojník mluví při hovoru</string>

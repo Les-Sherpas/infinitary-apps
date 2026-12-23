@@ -6910,8 +6910,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Gemini-Schlüssel entfernen";
 "settingsLiveVoiceReplaceKey" = "Gemini-Schlüssel ersetzen";
-"settingsLiveVoiceShared" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an %1$@ von %2$@. Audio wird nie auf diesem Computer aufbewahrt.";
-"settingsLiveVoiceSharedOpenrouter" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$@ von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.";
+"settingsLiveVoiceShared" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers an %1$@ von %2$@. Audio wird nie auf diesem Computer aufbewahrt.";
+"settingsLiveVoiceSharedOpenrouter" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$@ von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.";
 "settingsLiveVoiceStateLocked" = "nicht verbunden";
 "settingsLiveVoiceStateReady" = "bereit";
 "settingsLiveVoiceSubtitle" = "Die Stimme, mit der dein erster Offizier bei einem Anruf spricht";

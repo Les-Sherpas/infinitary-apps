@@ -6910,8 +6910,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Gemini 키 제거";
 "settingsLiveVoiceReplaceKey" = "Gemini 키 바꾸기";
-"settingsLiveVoiceShared" = "통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 %2$@의 %1$@에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.";
-"settingsLiveVoiceSharedOpenrouter" = "통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 %1$@에 넘겨요. 음성은 이 컴퓨터에 절대 보관하지 않아요.";
+"settingsLiveVoiceShared" = "통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 열려 있는 모든 카드의 제목·작업 제목·작업 키, 일등항해사가 말로 한 답이 %2$@의 %1$@에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.";
+"settingsLiveVoiceSharedOpenrouter" = "통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 열려 있는 모든 카드의 제목·작업 제목·작업 키, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 %1$@에 넘겨요. 음성은 이 컴퓨터에 절대 보관하지 않아요.";
 "settingsLiveVoiceStateLocked" = "연결 안 됨";
 "settingsLiveVoiceStateReady" = "준비됨";
 "settingsLiveVoiceSubtitle" = "통화에서 일등항해사가 말하는 목소리";

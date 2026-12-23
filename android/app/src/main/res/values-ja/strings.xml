@@ -7687,8 +7687,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Gemini キーを削除</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini キーを置き換える</string>
-    <string name="settingsLiveVoiceShared">通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が %2$s の %1$s に送られます。音声がこのコンピューターに保存されることはありません。</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の %1$s に渡されます。音声がこのコンピューターに保存されることはありません。</string>
+    <string name="settingsLiveVoiceShared">通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が %2$s の %1$s に送られます。音声がこのコンピューターに保存されることはありません。</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の %1$s に渡されます。音声がこのコンピューターに保存されることはありません。</string>
     <string name="settingsLiveVoiceStateLocked">未接続</string>
     <string name="settingsLiveVoiceStateReady">準備完了</string>
     <string name="settingsLiveVoiceSubtitle">通話で一等航海士が話す声</string>

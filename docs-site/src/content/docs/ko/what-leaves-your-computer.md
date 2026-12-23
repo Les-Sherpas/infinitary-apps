@@ -186,7 +186,8 @@ Infinitary는 몇 시간마다 릴리스가 게시되는 곳에서 새 버전이
 ## 일등항해사와의 통화 {#calls-with-your-first-mate}
 
 통화는 선장님의 목소리가 컴퓨터 밖으로 나가는 유일한 때예요.
-선장님이 시작한 통화가 이어지는 동안에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 선장님 자신의 로그인이나 키로 선장님이 고른 실시간 음성 모델에 가요: Grok Voice는 xAI로, Gemini는 Google로, GPT-Live와 GPT-Realtime은 OpenAI로, Nova Sonic은 Amazon으로, 또는 OpenRouter로 가고 OpenRouter는 이를 xAI에 넘겨요.
+선장님이 시작한 통화가 이어지는 동안에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 열려 있는 모든 카드의 제목·작업 제목·작업 키, 일등항해사가 말로 한 답이 선장님 자신의 로그인이나 키로 선장님이 고른 실시간 음성 모델에 가요: Grok Voice는 xAI로, Gemini는 Google로, GPT-Live와 GPT-Realtime은 OpenAI로, Nova Sonic은 Amazon으로, 또는 OpenRouter로 가고 OpenRouter는 이를 xAI에 넘겨요.
+말만 하는 GPT-Live에는 열려 있는 카드 목록이 가지 않아요.
 모델을 고를 때도 짧은 테스트 통화를 한 번 거는데, 이때는 선장님의 목소리가 아니라 정해진 말을 보내요.
 설정 → **지능** → **모델** → **실시간 음성**에서 그 제공자의 승인 화면을 수락하기 전까지는 아무것도 가지 않아요.
 휴대폰이나 태블릿에서 건 통화는 그 기기의 다른 작업과 같은 연결로 선장님의 목소리를 컴퓨터에 보내고([다른 컴퓨터와 휴대폰](#your-other-computers-and-your-phone)), 컴퓨터가 이를 넘겨요.

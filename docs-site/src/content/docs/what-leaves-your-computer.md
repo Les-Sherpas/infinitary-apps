@@ -139,7 +139,8 @@ The first time you use it, it asks before a one-time download of its speech mode
 ## Calls with your first mate
 
 A call is the one time your voice leaves your computer.
-While a call you started is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to the live voice model you picked, with your own sign-in or key: to xAI for Grok Voice, Google for Gemini, OpenAI for GPT-Live and GPT-Realtime, Amazon for Nova Sonic, or OpenRouter, which passes them on to xAI.
+While a call you started is on, what you say, the title, words and choices of the card in front of you, the title, task title and task key of each of your open cards, and your first mate's spoken replies go to the live voice model you picked, with your own sign-in or key: to xAI for Grok Voice, Google for Gemini, OpenAI for GPT-Live and GPT-Realtime, Amazon for Nova Sonic, or OpenRouter, which passes them on to xAI.
+GPT-Live, which only talks, gets no list of your open cards.
 Picking a model also holds one short test call, which sends fixed words, not your voice.
 Nothing goes until you accept that provider's approval screen in Settings → **Intelligence** → **Models** → **Live voice**.
 A call from your phone or tablet sends your voice to your computer over the same connection as the rest of its work ([Your other computers and your phone](#your-other-computers-and-your-phone)), and your computer sends it on.

@@ -6910,8 +6910,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Retirer la clé Gemini";
 "settingsLiveVoiceReplaceKey" = "Remplacer la clé Gemini";
-"settingsLiveVoiceShared" = "Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à %1$@ de %2$@. L’audio n’est jamais gardé sur cet ordinateur.";
-"settingsLiveVoiceSharedOpenrouter" = "Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à OpenRouter, qui les transmet à %1$@ de xAI. L’audio n’est jamais gardé sur cet ordinateur.";
+"settingsLiveVoiceShared" = "Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont à %1$@ de %2$@. L’audio n’est jamais gardé sur cet ordinateur.";
+"settingsLiveVoiceSharedOpenrouter" = "Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont à OpenRouter, qui les transmet à %1$@ de xAI. L’audio n’est jamais gardé sur cet ordinateur.";
 "settingsLiveVoiceStateLocked" = "non connecté";
 "settingsLiveVoiceStateReady" = "prêt";
 "settingsLiveVoiceSubtitle" = "La voix de votre second pendant un appel";

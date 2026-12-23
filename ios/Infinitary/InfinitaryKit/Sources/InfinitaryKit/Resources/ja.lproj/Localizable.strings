@@ -6910,8 +6910,8 @@
 "settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Gemini キーを削除";
 "settingsLiveVoiceReplaceKey" = "Gemini キーを置き換える";
-"settingsLiveVoiceShared" = "通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が %2$@ の %1$@ に送られます。音声がこのコンピューターに保存されることはありません。";
-"settingsLiveVoiceSharedOpenrouter" = "通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の %1$@ に渡されます。音声がこのコンピューターに保存されることはありません。";
+"settingsLiveVoiceShared" = "通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が %2$@ の %1$@ に送られます。音声がこのコンピューターに保存されることはありません。";
+"settingsLiveVoiceSharedOpenrouter" = "通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、開いているすべてのカードのタイトル・タスク名・タスクのキー、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の %1$@ に渡されます。音声がこのコンピューターに保存されることはありません。";
 "settingsLiveVoiceStateLocked" = "未接続";
 "settingsLiveVoiceStateReady" = "準備完了";
 "settingsLiveVoiceSubtitle" = "通話で一等航海士が話す声";

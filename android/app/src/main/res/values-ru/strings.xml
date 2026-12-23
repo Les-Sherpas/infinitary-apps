@@ -8461,8 +8461,8 @@
     <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Удалить ключ Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Заменить ключ Gemini</string>
-    <string name="settingsLiveVoiceShared">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в модель %1$s провайдера %2$s. Звук никогда не хранится на этом компьютере.</string>
-    <string name="settingsLiveVoiceSharedOpenrouter">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в OpenRouter, который передаёт их модели %1$s от xAI. Звук никогда не хранится на этом компьютере.</string>
+    <string name="settingsLiveVoiceShared">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, заголовок, название задачи и номер задачи каждой вашей открытой карточки, а также устные ответы вашего старпома уходят в модель %1$s провайдера %2$s. Звук никогда не хранится на этом компьютере.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, заголовок, название задачи и номер задачи каждой вашей открытой карточки, а также устные ответы вашего старпома уходят в OpenRouter, который передаёт их модели %1$s от xAI. Звук никогда не хранится на этом компьютере.</string>
     <string name="settingsLiveVoiceStateLocked">не подключён</string>
     <string name="settingsLiveVoiceStateReady">готов</string>
     <string name="settingsLiveVoiceSubtitle">Голос, которым ваш старпом говорит во время звонка</string>

@@ -300,6 +300,8 @@ A move the window does not answer within `MOVE_WAIT_MS` is answered that the scr
 
 The voice picks the card a person asks for; no code matches their words to titles.
 On a call that runs the voice's moves, `Calls` gives the voice the cards it can bring up beside the card note, through each voice's `setCard`, as the call opens and whenever the list changes (`Calls.cardsChanged`); an unchanged list is not told again.
+GPT-Live, which calls no tool and so never presses a handle, gets no cards list: its `setCard` drops it.
+OpenAI's approval screen still names the list, since one approval covers its source and GPT-Realtime gets it.
 The list holds every open card and every row inside an automation card, read from the home's one place reader (`CardService.places`, through `homeCallCards`), each with:
 
 - a handle, `c1`, `c2` and on, which names the same card for the whole call and never another, even once its card closed (`CallCardHandles`);
