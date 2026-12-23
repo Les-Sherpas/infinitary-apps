@@ -369,7 +369,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSSHKey.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/SSHJoin.swift",
   ] },
-  { parts: family("keyboard"), files: [
+  { parts: [...family("keyboard"), "cards-top-bar"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneHideKeyboard.swift",
   ] },
   { parts: family("google"), files: [
