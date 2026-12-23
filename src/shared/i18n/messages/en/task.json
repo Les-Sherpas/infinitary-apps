@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "stopped after 30 minutes unused",
   "taskBrowserStoppedQuit": "stopped when Infinitary quit",
   "taskBrowserStoppedTaskClosed": "stopped when the task closed",
-  "taskCaptainPartActivity": "Your first mate put this task's question to you on its own card: only you can answer it.",
+  "taskCaptainPartActivity": "Your first mate put this task's question to you on a card: only you can answer it.",
   "taskChecksAllowedToFail": "allowed to fail",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

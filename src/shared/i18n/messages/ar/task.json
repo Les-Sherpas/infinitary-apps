@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "أُوقف بعد 30 دقيقة دون استخدام",
   "taskBrowserStoppedQuit": "توقف عند إغلاق Infinitary",
   "taskBrowserStoppedTaskClosed": "أُوقف عند إغلاق المهمة",
-  "taskCaptainPartActivity": "طرح نائب القبطان سؤال هذه المهمة عليك في بطاقته: أنت وحدك من يستطيع الإجابة عنه.",
+  "taskCaptainPartActivity": "طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.",
   "taskChecksAllowedToFail": "مسموح بفشلها",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

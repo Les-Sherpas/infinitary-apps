@@ -3,6 +3,7 @@ import { seatTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
 import { taskHolds } from "../tasks/taskHolds";
 import { levelGateEnd } from "./intake";
+import { gateOwner } from "./waitOwner";
 
 /**
  * Whose a task's gate is, for a refusal served to the first mate
@@ -13,10 +14,12 @@ import { levelGateEnd } from "./intake";
  * check-back and an allowance reset on open work each ends by itself, so the
  * refusal names that owner and the first mate's way instead of the captain's
  * decision.
- * Undefined when no gate holds the task.
+ * Undefined when no gate holds the task, or a parked decision whose card no
+ * longer holds the captain's turn (`kept`, as `WaitOwners` reads it).
  */
 export function gateOwnerWords(
   record: Pick<TaskRecord, "gate" | "status" | "delivery">,
+  kept: (cardId: string) => boolean,
   reading = taskHolds(record, "close"),
 ): { owner: "captain" | "other"; text: string } | undefined {
   const { gate, captainWait, holds, decision, allowance } = reading;
@@ -28,8 +31,13 @@ export function gateOwnerWords(
       text: `its crewmate's last report waits on the captain's decision. If the record or the captain's earlier answers already settle what it asks, give its crewmate that answer with ${seatTool("steer_crewmate")}, which ends the wait; only a question the captain alone can answer goes to them on a card.`,
     };
   if (!gate) return undefined;
-  // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
-  if (decision) return { owner, text: "it still waits on the captain's decision." };
+  // A parked decision is the captain's only while its card still holds their
+  // turn, read as the next-move check and the ladder read it (`gateOwner`).
+  if (decision)
+    return !decision.ref || kept(decision.ref)
+      ? // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
+        { owner, text: "it still waits on the captain's decision." }
+      : undefined;
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   const after =
     record.status === "open"

@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "se detuvo tras 30 minutos sin uso",
   "taskBrowserStoppedQuit": "se detuvo al cerrarse Infinitary",
   "taskBrowserStoppedTaskClosed": "se detuvo al cerrarse la tarea",
-  "taskCaptainPartActivity": "Tu primer oficial te planteó la pregunta de esta tarea en su propia tarjeta: solo tú puedes responderla.",
+  "taskCaptainPartActivity": "Tu primer oficial te planteó la pregunta de esta tarea en una tarjeta: solo tú puedes responderla.",
   "taskChecksAllowedToFail": "fallo permitido",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

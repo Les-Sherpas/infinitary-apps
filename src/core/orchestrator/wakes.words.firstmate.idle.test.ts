@@ -53,6 +53,26 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
         '[fm-op] the crewmate on INF-2696 on task 479823ee "Restructure the wakes file" has been idle for 25m since the captain wrote under card "Guardrails ready" (card-a), without answering them, and nothing queued will. Its last turn failed: the provider refused the request\n```json\n{\n  "held": "idle-stall",\n  "task": {\n    "id": "479823ee",\n    "title": "Restructure the wakes file"\n  },\n  "ways": [\n    {\n      "label": "Tell it what to do next",\n      "tool": "steer_crewmate",\n      "args": {\n        "task_id": "479823ee"\n      },\n      "hold": "waits",\n      "basis": "record",\n      "approach": "workaround",\n      "needsConsent": false\n    },\n    {\n      "label": "Link it to the task whose close it waits on",\n      "tool": "link_tasks",\n      "args": {\n        "from": "<task whose close it waits on>",\n        "to": "479823ee",\n        "type": "blocks"\n      },\n      "hold": "waits",\n      "basis": "record",\n      "approach": "workaround",\n      "needsConsent": false\n    },\n    {\n      "label": "Park it in the backlog until something changes",\n      "tool": "update_task",\n      "args": {\n        "task": "479823ee",\n        "start_policy": "on-request"\n      },\n      "hold": "waits",\n      "basis": "record",\n      "approach": "workaround",\n      "needsConsent": false\n    },\n    {\n      "label": "Hold it until its wait ends",\n      "tool": "update_task",\n      "args": {\n        "task": "479823ee",\n        "hold": {\n          "until": "<ISO time>",\n          "reason": "<what it waits for>"\n        }\n      },\n      "hold": "waits",\n      "basis": "record",\n      "approach": "workaround",\n      "needsConsent": false\n    },\n    {\n      "label": "Drop task",\n      "tool": "interrupt_crewmate",\n      "args": {\n        "task_id": "479823ee",\n        "mode": "cancel"\n      },\n      "hold": "asks-first",\n      "basis": "consent",\n      "approach": "pass-hold",\n      "needsConsent": true\n    },\n    {\n      "label": "Discard the work",\n      "tool": "settle_task",\n      "args": {\n        "task_id": "479823ee",\n        "mode": "discard"\n      },\n      "hold": "asks-first",\n      "basis": "consent",\n      "approach": "pass-hold",\n      "needsConsent": true\n    }\n  ]\n}\n```',
     },
     {
+      // INF-15889: the host never cards a wait the first mate owns, so its
+      // repeats do not warn of one.
+      name: "a repeat on a wait the first mate owns",
+      wake: {
+        facts: {
+          kind: "idle-stall",
+          task: TASK,
+          crewmate: "crewmate 61",
+          key: "INF-2696",
+          idleMs: 4_500_000,
+          thread: false,
+          nudged: true,
+          wakes: 3,
+          yours: true,
+        },
+      },
+      words:
+        '[fm-op] crewmate 61 on task 479823ee "Restructure the wakes file" has been idle for 1h 15m with nothing running, nothing queued and no card up; the host\'s nudge did not move it.\n```json\n{\n  "held": "idle-stall",\n  "task": {\n    "id": "479823ee",\n    "title": "Restructure the wakes file"\n  },\n  "ways": []\n}\n```',
+    },
+    {
       name: "a thread naming none",
       wake: {
         facts: {

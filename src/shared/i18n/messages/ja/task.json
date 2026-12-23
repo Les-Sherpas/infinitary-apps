@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "30分間使われず停止しました",
   "taskBrowserStoppedQuit": "Infinitary の終了時に停止しました",
   "taskBrowserStoppedTaskClosed": "タスクの終了とともに停止しました",
-  "taskCaptainPartActivity": "一等航海士がこのタスクの質問を自分のカードであなたに尋ねました。答えられるのはあなただけです。",
+  "taskCaptainPartActivity": "一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。",
   "taskChecksAllowedToFail": "失敗を許容",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

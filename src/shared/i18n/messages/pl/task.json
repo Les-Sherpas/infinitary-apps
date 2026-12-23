@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "zatrzymana po 30 minutach nieużywania",
   "taskBrowserStoppedQuit": "zatrzymana przy zamknięciu Infinitary",
   "taskBrowserStoppedTaskClosed": "zatrzymana przy zamknięciu zadania",
-  "taskCaptainPartActivity": "Twój pierwszy oficer zadał ci pytanie tego zadania na swojej karcie: tylko ty możesz na nie odpowiedzieć.",
+  "taskCaptainPartActivity": "Twój pierwszy oficer zadał ci pytanie tego zadania na karcie: tylko ty możesz na nie odpowiedzieć.",
   "taskChecksAllowedToFail": "mogą się nie powieść",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

@@ -338,7 +338,7 @@ test("a crewmate stopped behind its outcome note is nudged about that note, and 
 
 /**
  * INF-15889's plan, part owner-first, from the captain's chair: a question
- * reaches him only when the wait is his, and the first mate is asked first
+ * reaches them only when the wait is theirs, and the first mate is asked first
  * and again before any card ("in general, the first mate needs to try to
  * resolve such gaps by itself here, not letting a meaningless decision
  * reach the user"). The captain's safety-net answer: a card after two

@@ -1,4 +1,4 @@
-import { keepsCaptainTurn } from "@shared/cardPlace";
+import { type CardPlace, keepsCaptainTurn } from "@shared/cardPlace";
 import { cardWord } from "@shared/cards";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
@@ -16,11 +16,15 @@ import { asksAbout, questionsNaming } from "./reviewCard";
  * the idle ladder's third rung and the start path read.
  *
  * - `captain`: they stopped it, a card of it asks them, a first mate question
- *   names it, they put it off, or their hands hold its browser.
+ *   names it, they put it off, their hands hold its browser, or the plan it
+ *   waits on was saved for later, which only their Start on its saved build
+ *   files.
  * - `task`: it waits on other work; `head` is the end of that chain, the
  *   task whose own move ends every wait behind it.
  * - `timer`: a time, a quota reset or an app update ends its gate.
- * - `job`: a running job's end, or the check-back that watches it, ends it.
+ * - `job`: a running job's end, or a check-back inside the bound a job has,
+ *   ends it; a check-back past that bound with nothing running has no owner,
+ *   so the ladder's backstop still reaches it (`checkBackPastBound`).
  * - `outside`: its crew stop said someone outside the captain and crew ends it.
  * - `firstmate`: the first mate's own move ends it - work assigned to it, a
  *   crew stop naming it, or the go a queued task waits for.
@@ -69,13 +73,14 @@ export function ownerPass(): OwnerPass {
 
 /**
  * Whose a task's gate is: the captain's for a parked decision, a timer's for
- * a time, a quota reset or an app update, and a job's for a check-back on a
- * running job. A quota reset on started work has no owner, since only open
- * work's start sweep reads one. `kept` says whether the card a captain gate
- * names is still held for the captain; a gate naming a card off their stack
- * is no next move they can take, so it has no owner.
+ * a time, a quota reset or an app update, and a job's for a check-back. A
+ * quota reset on started work has no owner, since only open work's start
+ * sweep reads one. `kept` says whether the card a captain gate names is
+ * still held for the captain; a gate naming a card off their stack is no
+ * next move they can take, so it has no owner. The one reading of a gate's
+ * owner: the close refusals word it (`gateOwnerWords`).
  */
-function gateOwner(
+export function gateOwner(
   record: Pick<TaskRecord, "gate" | "status" | "delivery">,
   kept: (cardId: string) => boolean,
 ): "captain" | "timer" | "job" | undefined {
@@ -130,11 +135,23 @@ export class WaitOwners {
     private readonly host: IdleLadderHost,
     /** A job runs for the task inside its bound (`IdleLadder.jobInBound`). */
     private readonly jobRuns: (taskId: string, now: number) => boolean = () => false,
+    /** Its crewmate's check-back stood past the bound a job has (`checkBackPastBound`). */
+    private readonly checkBackPast: (record: TaskRecord, now: number) => boolean = () => false,
   ) {}
 
   /** The task's owner, or undefined when nothing but a first mate move will end its wait. */
   ownerOf(record: TaskRecord, pass: OwnerPass, now: number): WaitOwner | undefined {
     if (this.stopped(record, pass) || this.captainHolds(record, pass)) return { kind: "captain" };
+    // The go is read before its waits: the waits of work that awaits it
+    // closed, or merged apart, so only the go still holds it.
+    const go =
+      record.status === "open" && record.startPolicy === "when-ready"
+        ? this.host.tasks.graph.awaitsFirstmateGo(record)
+        : undefined;
+    if (go !== undefined)
+      return go === "plan-parts" && this.savedForLater(record)
+        ? { kind: "captain" }
+        : { kind: "firstmate", why: "go" };
     const others = this.othersOwn(record, now);
     if (others) return others;
     const stop = this.host.tasks.starts.crewStopOf(record);
@@ -144,13 +161,28 @@ export class WaitOwners {
     // only once a card asks them (`captainHolds`), so until the first mate
     // puts the question up the stop has no owner and wakes it.
     if (assignedToFirstmate(record)) return { kind: "firstmate", why: "assigned" };
-    if (
-      record.status === "open" &&
-      record.startPolicy === "when-ready" &&
-      this.host.tasks.graph.awaitsFirstmateGo(record) !== undefined
-    )
-      return { kind: "firstmate", why: "go" };
     return undefined;
+  }
+
+  /**
+   * Every unfiled plan the work waits on was saved for later: an open build
+   * on request names it as its basis, and only the captain's Start on that
+   * build files the plan's parts (docs/task-graph.md, "A wait on a later
+   * plan"), so the first mate has no move to make there.
+   */
+  private savedForLater(record: TaskRecord): boolean {
+    const graph = this.host.tasks.graph;
+    const plans = graph.awaitingPlanParts(record);
+    return (
+      plans.length > 0 &&
+      plans.every(
+        (plan) =>
+          !plan.delivery?.requiredActionOffer?.chain?.filed &&
+          graph
+            .builtOn(plan.id)
+            .some((build) => build.status === "open" && build.startPolicy === "on-request"),
+      )
+    );
   }
 
   /**
@@ -168,14 +200,13 @@ export class WaitOwners {
     if (first && (record.status === "open" || live.length > 0))
       return { kind: "task", head: chainHead(graph, record) ?? first };
     // The ladder gates started work on every decision card about it
-    // (`IdleLadder.syncCaptainGate`), the host's own next-move and last-part
-    // cards included; those are the question this reading decides, so a gate
-    // naming one has no owner, or the card would withdraw itself.
-    const own = ownCards(record.id);
-    const gate = gateOwner(
-      record,
-      (ref) => !own.has(ref) && keepsCaptainTurn(this.host.place?.(ref)),
-    );
+    // (`IdleLadder.syncCaptainGate`), the host's own cards included (`keptFor`).
+    const gate = this.checkBackPast(record, now)
+      ? undefined
+      : gateOwner(
+          record,
+          keptFor(record.id, (id) => this.host.place?.(id)),
+        );
     if (gate) return gate === "captain" ? { kind: "captain" } : { kind: gate };
     return this.jobRuns(record.id, now) ? { kind: "job" } : undefined;
   }
@@ -288,6 +319,20 @@ export class WaitOwners {
     pass.putOffs = index;
     return index;
   }
+}
+
+/**
+ * Whether a captain gate's card still holds the captain's turn: the host's
+ * own next-move and last-part cards are the question the owner reading
+ * decides, so a gate naming one has no owner, or the card would withdraw
+ * itself.
+ */
+export function keptFor(
+  taskId: string,
+  place: ((cardId: string) => CardPlace | undefined) | undefined,
+): (cardId: string) => boolean {
+  const own = ownCards(taskId);
+  return (ref) => !own.has(ref) && keepsCaptainTurn(place?.(ref));
 }
 
 function ownCards(taskId: string): Set<string> {

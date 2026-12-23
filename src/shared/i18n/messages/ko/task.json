@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "30분간 쓰지 않아 중지됨",
   "taskBrowserStoppedQuit": "Infinitary가 종료될 때 중지됨",
   "taskBrowserStoppedTaskClosed": "작업이 닫히면서 중지됨",
-  "taskCaptainPartActivity": "일등항해사가 이 작업의 질문을 자신의 카드로 물었어요. 답할 수 있는 사람은 당신뿐이에요.",
+  "taskCaptainPartActivity": "일등항해사가 이 작업의 질문을 카드로 물었어요. 답할 수 있는 사람은 당신뿐이에요.",
   "taskChecksAllowedToFail": "실패 허용",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

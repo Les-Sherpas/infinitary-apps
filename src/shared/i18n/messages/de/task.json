@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "nach 30 Minuten ohne Nutzung gestoppt",
   "taskBrowserStoppedQuit": "beim Beenden von Infinitary gestoppt",
   "taskBrowserStoppedTaskClosed": "beim Schließen der Aufgabe gestoppt",
-  "taskCaptainPartActivity": "Dein erster Offizier hat dir die Frage dieser Aufgabe auf seiner eigenen Karte gestellt: Nur du kannst sie beantworten.",
+  "taskCaptainPartActivity": "Dein erster Offizier hat dir die Frage dieser Aufgabe auf einer Karte gestellt: Nur du kannst sie beantworten.",
   "taskChecksAllowedToFail": "Fehlschlag erlaubt",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

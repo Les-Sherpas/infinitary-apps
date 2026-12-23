@@ -1,4 +1,3 @@
-import { keepsCaptainTurn } from "@shared/cardPlace";
 import { type Card, cardWord } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { formatDurationShort } from "@shared/quotaSignals";
@@ -14,7 +13,7 @@ import { HOST_CARD_PRIORITY } from "./hostCards";
 import type { IdleLadderHost } from "./idleLadder";
 import type { NextMoveBegun } from "./idleWakes";
 import { type ClosedParts, lastPartCard, lastPartCardId } from "./lastPartCard";
-import { asksAbout, questionsNaming } from "./reviewCard";
+import { questionsNaming } from "./reviewCard";
 import { NET_WAKES, nextMoveCardId, type OwnerPass, ownerPass, type WaitOwners } from "./waitOwner";
 import type { TypedWake } from "./wakes";
 
@@ -36,7 +35,7 @@ export { nextMoveCardId };
  * captain gets one host card saying so, which comes down as soon as the part
  * moves. A wait the first mate owns wakes it the same way and never becomes
  * a card. A state answers a wake - a start, a link, a settle or the captain's
- * part on the first mate's own card - never a turn ending. It adds no queue,
+ * part on a card - never a turn ending. It adds no queue,
  * timer or scheduler: the ladder's pass runs it, the inbox's once-names and
  * their times count the wakes, and the card's own raised line keeps the card
  * to one.
@@ -177,18 +176,14 @@ export class NextMove {
       found.at,
       tasks.graph.latestBlockerClose(record.id) ?? 0,
     );
-    // A captain outcome the first mate recorded in this stay answers the
-    // wakes before it once its card has closed (`captainPartOf`): the
-    // captain's answer is news the first mate acts on before any card of
-    // the host's, so the count of unanswered wakes starts again there.
-    const part = tasks.starts.captainPartOf(record.id);
+    // The close of the card a captain outcome named (`captainPartOf`) is
+    // one of these ends: the captain's answer is news the first mate acts
+    // on before any card of the host's, so the count of unanswered wakes
+    // starts again there.
     const settledFrom = Math.max(
       since,
       tasks.capture.cardResolvedAt(record.id, nextMoveCardId(record.id)) ?? 0,
       ...questionsNaming(record.id, tasks).map((asking) => asking.closedAt ?? 0),
-      part && part.at >= since
-        ? (tasks.capture.cardResolvedAt(record.id, part.card) ?? part.at)
-        : 0,
     );
     const stands = !open ? "backlog" : begun ? "on-request" : "filing";
     const stop = open ? undefined : tasks.starts.crewStopOf(record);

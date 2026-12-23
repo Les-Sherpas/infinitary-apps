@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "闲置 30 分钟后已停止",
   "taskBrowserStoppedQuit": "Infinitary 退出时已停止",
   "taskBrowserStoppedTaskClosed": "任务关闭时已停止",
-  "taskCaptainPartActivity": "你的大副已在它自己的卡片上向你提出这项任务的问题：只有你能回答。",
+  "taskCaptainPartActivity": "你的大副已在一张卡片上向你提出这项任务的问题：只有你能回答。",
   "taskChecksAllowedToFail": "允许失败",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

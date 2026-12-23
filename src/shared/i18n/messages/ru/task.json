@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "остановлен после 30 минут простоя",
   "taskBrowserStoppedQuit": "остановлен при выходе из Infinitary",
   "taskBrowserStoppedTaskClosed": "остановлен при закрытии задачи",
-  "taskCaptainPartActivity": "Ваш старпом задал вам вопрос этой задачи на своей карточке: ответить на него можете только вы.",
+  "taskCaptainPartActivity": "Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.",
   "taskChecksAllowedToFail": "необязательно",
   "taskChecksAllowedToFailCount": {
     "plural": "count",

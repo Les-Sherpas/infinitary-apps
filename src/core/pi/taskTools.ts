@@ -105,7 +105,7 @@ export type TaskToolsDelegate = {
     reason?: string;
     /** The captain asked for it to wait (INF-3846 piece 2): it counts as stopped by them. */
     captainStop?: boolean;
-    /** What only the captain gives, asked on the first mate's own open card about it (`declareCaptainPart`). */
+    /** What only the captain gives, asked on an open decision card about it (`declareCaptainPart`). */
     captainPart?: CaptainGives;
     /** Prerequisites to add. Already-linked ones stay; none are removed. */
     declaredBlockers?: string[];

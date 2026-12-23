@@ -483,7 +483,7 @@ export type CrewStopView = z.infer<typeof crewStopViewSchema>;
 export const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"] as const;
 export type CaptainGives = (typeof CAPTAIN_GIVES)[number];
 
-/** A captain outcome on standing work: what only the captain gives, and the first mate's card asking it. */
+/** A captain outcome on standing work: what only the captain gives, and the card asking it. */
 export const captainPartSchema = z.strictObject({
   gives: z.enum(CAPTAIN_GIVES),
   card: z.string(),

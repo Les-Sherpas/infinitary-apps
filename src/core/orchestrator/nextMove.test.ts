@@ -600,7 +600,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
 
   // INF-15889's plan, part owner-first: a captain outcome names what only the
   // captain gives, and the first mate's own card carries the question.
-  it("raises no card while the first mate's card asks the captain's part, and counts the wakes again from its close", async () => {
+  it("raises no card while the first mate's card about the part asks the captain, and counts the wakes again from its close", async () => {
     const h = harness();
     const { part } = workstream(h);
     await h.at(STALL_WAKE_MS);
@@ -615,11 +615,6 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       ],
     });
     h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
-    expect(
-      h.tasks.starts.declareCaptainPart(part.id, { gives: "consent", card: asked }, "firstmate"),
-    ).toEqual({
-      ok: true,
-    });
     for (const later of [60, 120, 300]) await h.at(minutes(later));
     expect(h.told(part.id)).toHaveLength(1);
     expect(h.card(part.id)).toBeUndefined();

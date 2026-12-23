@@ -17,7 +17,7 @@
 
 import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { endTurn, fakeCrewmate, fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   idleWakes,
@@ -35,6 +35,8 @@ fakeCrewTimersEachTest();
 const SEED = 0x15900;
 const NEXT_MOVE_CASES = 160;
 const LADDER_CASES = 48;
+/** Past the job bound, then two ignored wakes and the card. */
+const LADDER_HORIZON_MINUTES = 330;
 
 /** A small seeded generator (mulberry32), so every run tries the same cases. */
 function random(seed: number) {
@@ -274,51 +276,78 @@ describe("no card asks the captain about a wait another owner holds (property, I
     expect(found).toEqual([]);
   });
 
-  type LadderCase = { blocker: boolean; job: boolean; timed: boolean; passes: number[] };
+  type LadderCase = {
+    /** Work it waits on: running, or filed on request and never started, which only a start begins. */
+    blocker: "none" | "running" | "unstarted";
+    job: boolean;
+    /** Its gate: a time, or its crewmate's own check-back, which a job's bound ends (INF-1244). */
+    gate: "none" | "timed" | "check-back";
+    passes: number[];
+  };
 
   function ladderCases(): LadderCase[] {
     const r = random(SEED + 1);
     return Array.from({ length: LADDER_CASES }, () => ({
-      blocker: r.chance(0.3),
-      job: r.chance(0.3),
-      timed: r.chance(0.3),
-      passes: passTimes(r, 180),
+      blocker: r.chance(0.5) ? "none" : r.pick(["running", "unstarted"] as const),
+      job: r.chance(0.25),
+      gate: r.chance(0.4) ? "none" : r.pick(["timed", "check-back"] as const),
+      passes: passTimes(r, LADDER_HORIZON_MINUTES),
     }));
   }
+
+  /**
+   * Another owner holds the idle task: live work it waits on, a running job,
+   * or a time. A check-back with nothing running is the job's only inside
+   * the bound a job has, and nothing reaches rung 3 inside it, so past it the
+   * task has no owner and the captain's backstop stands.
+   */
+  const othersHold = (c: LadderCase) => c.blocker !== "none" || c.job || c.gate === "timed";
 
   it(`raises the stall card only when no owner but the captain holds an idle task, in ${LADDER_CASES} generated cases (seed ${SEED + 1})`, async () => {
     const found: string[] = [];
     for (const [index, c] of ladderCases().entries()) {
       const running = new Set<string>();
       const h = await stopped({ hasRunningJobs: (taskId) => running.has(taskId) });
-      if (c.blocker) {
+      if (c.blocker !== "none") {
         seedTask(h.tasks, {
           id: "blocker",
           title: "Publish the release",
-          status: "running",
+          status: c.blocker === "running" ? "running" : "queued",
+          ...(c.blocker === "unstarted" ? { startPolicy: "on-request" as const } : {}),
           createdAt: clock.now,
         });
         h.tasks.graph.link("blocker", h.taskId, "blocks", "firstmate");
       }
-      if (c.timed)
+      if (c.gate === "timed")
         h.tasks.placement.setGate(h.taskId, {
           kind: "at-time",
           until: h.idleSince + 24 * 60 * minutes(1),
           reason: "the nightly run",
         });
+      if (c.gate === "check-back")
+        h.tasks.turns.recordReport(h.taskId, {
+          text: "Waiting on the nightly run.",
+          declared: { checkBack: { minutes: 24 * 60, waitingFor: "the nightly run" } },
+        });
       if (c.job) running.add(h.taskId);
-      const others = c.blocker || c.job || c.timed;
       let card: { at: number; wakes: number } | undefined;
       for (const pass of c.passes) {
+        const prompts = h.crewmate.promptCalls.length;
         await h.at(minutes(pass));
+        // The nudge's own turn ends silently, as a crewmate's does.
+        if (h.crewmate.promptCalls.length > prompts) await endTurn(h.crewmate, h.taskId);
         if (!card && h.cards().some((shown) => shown.id === `card-stall-${h.taskId}`))
           card = { at: pass, wakes: idleWakes(h.ops).length };
       }
       const label = `case ${index} ${JSON.stringify({ ...c, passes: c.passes.length })}`;
-      if (others && card)
+      if (othersHold(c) && card)
         found.push(`${label}: stall card at ${card.at}m though another owner holds it`);
-      if (!others && card && card.wakes < 2)
+      if (!othersHold(c) && card && card.wakes < 2)
         found.push(`${label}: stall card at ${card.at}m after ${card.wakes} wake(s)`);
+      // The other side: with no other owner, a check-back past a job's
+      // bound included, the captain's backstop card comes (INF-1244).
+      if (!othersHold(c) && !card)
+        found.push(`${label}: no stall card by ${c.passes.at(-1)}m though no other owner holds it`);
     }
     expect(found).toEqual([]);
   });

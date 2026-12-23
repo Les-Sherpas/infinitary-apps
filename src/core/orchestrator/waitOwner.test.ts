@@ -74,6 +74,43 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
     expect(h.cardsAbout("tell-item")).toEqual([]);
   });
 
+  // Review finding at the first version: the go's repeats ignored the owner,
+  // so they went on while the captain held the question.
+  it("stops waking the first mate about a task's go once its card asks the captain", async () => {
+    const h = harness();
+    seedTask(h.tasks, {
+      id: "plan",
+      title: "Plan the negative reading fix",
+      status: "queued",
+      startPolicy: "on-request",
+      createdAt: h.start,
+    });
+    seedTask(h.tasks, {
+      id: "tell-item",
+      title: "Tell the issue how the fix ended",
+      status: "queued",
+      blockedBy: ["plan"],
+      shape: { kind: "unclear", side_effect: true },
+      createdAt: h.start,
+    });
+    h.tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
+    const told = () => h.inbox.wokenTimes("tell-item", "nothing-merged:plan").length;
+    await h.at(0);
+    expect(told()).toBe(1);
+    h.supervisor.cards.addFirstmateCard({
+      taskId: "tell-item",
+      title: "Tell the issue the plan ended with nothing merged?",
+      body: "<p>The plan was answered without a fix.</p>",
+      actions: [
+        { id: "tell", label: "Tell the issue", default: true },
+        { id: "drop", label: "Drop it" },
+      ],
+    });
+    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    for (const later of [30, 60, 120, 240, 600]) await h.at(minutes(later));
+    expect(told()).toBe(1);
+  });
+
   it("wakes the first mate about a crew stop it owns each repeat time, with no card", async () => {
     const h = harness();
     seedTask(h.tasks, {

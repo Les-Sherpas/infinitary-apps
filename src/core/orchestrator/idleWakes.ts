@@ -66,8 +66,10 @@ export type IdleFacts =
       nudged: boolean;
       /** The work wait with an end its newest report declared, which is why no nudge went (INF-2600). */
       wait?: WorkWait;
-      /** 1 for the first wake, 2 for its repeat. */
+      /** 1 for the first wake, 2 for its repeat, and on for each repeat of a wait the first mate owns. */
       wakes: number;
+      /** The wait is the first mate's own (`WaitOwners`), so no card of the host's follows it. */
+      yours?: true;
       /** The task's newest report or failure, already capped for a wake. */
       last?: { kind: "report" | "failed"; excerpt: string };
       /** The newest note up on the task, when one is: never "no card up" beside it (FI3-438). */
@@ -576,7 +578,7 @@ export const IDLE_WORDS: KindWords<IdleFacts> = {
         "idle-stall",
         facts.task,
         wake.ways,
-        `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" has been idle for ${formatDurationShort(facts.idleMs)} ${state}${facts.nudged ? "; the host's nudge did not move it" : facts.wait ? "; it reported a wait with an end, so the host did not nudge it" : unstarted.unnudged}.${unstarted.review}${noted}${facts.wait && !facts.nudged ? ` Work wait: ${JSON.stringify(facts.wait)}.` : ""}${repeat(facts.wakes)}${last}${heldMergeWords(facts.heldMerge)}`,
+        `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" has been idle for ${formatDurationShort(facts.idleMs)} ${state}${facts.nudged ? "; the host's nudge did not move it" : facts.wait ? "; it reported a wait with an end, so the host did not nudge it" : unstarted.unnudged}.${unstarted.review}${noted}${facts.wait && !facts.nudged ? ` Work wait: ${JSON.stringify(facts.wait)}.` : ""}${facts.yours ? "" : repeat(facts.wakes)}${last}${heldMergeWords(facts.heldMerge)}`,
       ),
     );
   },

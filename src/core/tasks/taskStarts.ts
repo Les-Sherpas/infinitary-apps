@@ -541,11 +541,11 @@ export class TaskStarts {
   /**
    * The first mate's captain outcome on standing work (INF-15889's plan,
    * part owner-first, `update_task` `captain_part`): what only the captain
-   * gives - a choice, consent, a sign-in, money or a device - and the first
-   * mate's own card that asks it. One line on its timeline, which the
-   * next-move check reads: the wakes it counted before that card closed are
-   * answered. The caller has read that the card is the first mate's, up,
-   * and about this task.
+   * gives - a choice, consent, a sign-in, money or a device - and the card
+   * that asks it, the first mate's own or the task's crewmate card. One line
+   * on its timeline; the card itself holds the part for the captain while
+   * it is up, and its close restarts the next-move check's count. The caller
+   * has read that the card is a decision, up, and about this task.
    */
   declareCaptainPart(
     id: string,

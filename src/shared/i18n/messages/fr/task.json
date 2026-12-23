@@ -17,7 +17,7 @@
   "taskBrowserStoppedIdle": "arrêté après 30 min sans usage",
   "taskBrowserStoppedQuit": "arrêté quand Infinitary a quitté",
   "taskBrowserStoppedTaskClosed": "arrêté à la clôture de la tâche",
-  "taskCaptainPartActivity": "Votre second vous a posé la question de cette tâche sur sa propre carte : vous seul pouvez y répondre.",
+  "taskCaptainPartActivity": "Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.",
   "taskChecksAllowedToFail": "échec autorisé",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
