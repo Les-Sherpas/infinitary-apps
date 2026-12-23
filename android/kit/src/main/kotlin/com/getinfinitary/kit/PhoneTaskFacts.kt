@@ -271,6 +271,9 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 "blocked" to PhoneMessages.phoneReviewBlocked(),
             )
         internal val notReadWords: String get() = PhoneMessages.phoneTaskFactsChecksNotRead()
+        /** A review's risk level in the words the desktop's feed says it with (`riskWords` in src/core/tasks/taskFeed.ts). */
+        internal val riskWords: Map<String, String>
+            get() = mapOf("low" to PhoneMessages.riskLow(), "medium" to PhoneMessages.riskMedium(), "high" to PhoneMessages.riskHigh())
 
         /** The change and its checks while the work is live, and a review's verdict whether or not it is. */
         fun delivery(task: PhoneTask): Delivery? {
@@ -294,7 +297,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             val review = facts.reviewVerdict?.let { verdict ->
                 Review(
                     reviewDot[verdict] ?: "idle",
-                    facts.reviewRisk?.let { PhoneMessages.phoneReviewWithRisk(risk = it, words = reviewWords[verdict] ?: verdict) }
+                    facts.reviewRisk?.let { PhoneMessages.phoneReviewWithRisk(risk = riskWords[it] ?: it, words = reviewWords[verdict] ?: verdict) }
                         ?: reviewWords[verdict] ?: verdict,
                 )
             }
