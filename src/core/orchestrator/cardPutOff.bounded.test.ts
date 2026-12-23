@@ -59,7 +59,12 @@ function cardOf(kind: CardKind, merge: boolean): Card | undefined {
 }
 
 /** The record of the card's own task, which is what the host reads beside a card. */
-function recordOf(kind: RecordKind, captainAction: boolean, standing: boolean, taskId: string): TaskRecord {
+function recordOf(
+  kind: RecordKind,
+  captainAction: boolean,
+  standing: boolean,
+  taskId: string,
+): TaskRecord {
   return {
     id: taskId,
     key: "INF-2",
@@ -137,7 +142,12 @@ describe("who may put a card off by a reply", () => {
                           const refusal = putOffRefusal({
                             caller,
                             card: cardOf(card, merge),
-                            record: recordOf(record, captainAction, standing, card === "other-task" ? OTHER : TASK),
+                            record: recordOf(
+                              record,
+                              captainAction,
+                              standing,
+                              card === "other-task" ? OTHER : TASK,
+                            ),
                             answersMessage,
                             waitingOn,
                             interim,
