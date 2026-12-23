@@ -269,7 +269,10 @@ Each span is dated by the moment in its own opening mark, so an older answer goe
 An answer saved before the fence existed carries no marks: a delete finds it by the call that fetched it, the first mate's `use_integration` or a crewmate's `infinitary-integrations-axi call` naming that integration, and replaces the whole answer.
 A kept conversation is rewritten line by line, keeping every other line byte for byte, through a temporary file and one rename, and keeps its file times: the live copy of a Claude conversation left in several login folders is the one written last (`docs/claude-client.md`), so a rewrite never dates a frozen copy now.
 A pass lists each Claude login folder's `projects/` once, the first time a conversation on this computer needs it, a folder at a time with the app's other work let in between reads, and asks whether a conversation is working before it lists anything (`ClaudeFiles.list`).
-A pass reads a conversation in steps of about 1 MiB, letting the app's other work run between them, and keeps what it would write; once the conversation is let go, it writes that if the file is still the size and change time it read, and otherwise reads and replaces it again in one go (`src/core/integrations/outsideDataFiles.ts`).
+A pass reads a conversation in steps of about 1 MiB, letting the app's other work run between them, and keeps what it would write (`src/core/integrations/outsideDataFiles.ts`).
+Once the conversation is let go, it writes each file's replacement beside it, letting the app's other work run between writes: what it kept while the file is still the size and change time it read, and otherwise the file read and replaced again (`writeDue`).
+Only then does it ask whether a turn holds the conversation, and from that check to the last rename it reads only each file's size and change time and renames, so no turn opens a file between its check and its rename.
+A file written since its replacement was read keeps what was written: it is read and replaced again, up to three times in a pass, and otherwise the conversation is read again on a later sweep.
 A line the client is still writing is left as it is.
 
 It reaches, on this computer:

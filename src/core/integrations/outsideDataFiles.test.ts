@@ -93,7 +93,7 @@ describe("the Claude client's files of a session", () => {
 // "Moving work between Claude accounts"), so a scrub must not date a frozen
 // copy newer than the live one.
 describe("replacing due words in a Claude transcript", () => {
-  it("keeps the file's times, so a frozen copy stays older than the live one", () => {
+  it("keeps the file's times, so a frozen copy stays older than the live one", async () => {
     const day = 24 * 60 * 60 * 1000;
     const read = Date.UTC(2026, 8, 20, 16, 5);
     const now = read + 31 * day;
@@ -120,7 +120,7 @@ describe("replacing due words in a Claude transcript", () => {
     const writtenAt = new Date(read + day);
     utimesSync(frozen, writtenAt, writtenAt);
 
-    const replaced = rewrite(
+    const replaced = await rewrite(
       frozen,
       { due: (label, at) => label === "google-data" && at <= now - 30 * day, note: () => note },
       [],
