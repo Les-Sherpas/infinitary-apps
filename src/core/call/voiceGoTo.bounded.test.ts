@@ -65,7 +65,10 @@ function ownPlace(spot: Spot): OwnCardPlace {
   if (spot === "waiting-merge") return { place: "waiting", wait: { for: "merge" } };
   if (spot === "waiting-answer") return { place: "waiting", wait: { for: "answer" } };
   if (spot === "waiting-close-out")
-    return { place: "waiting", wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t1" } } };
+    return {
+      place: "waiting",
+      wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t1" } },
+    };
   return { place: "on_stack" };
 }
 
@@ -115,14 +118,23 @@ function expectedOf(stack: Stack, said: string): Id | undefined {
 type Outcome = { pushed?: { card?: string; cardId?: string }; result?: string };
 
 async function run(stack: Stack, ids: boolean): Promise<{ outcomes: Outcome[]; lists: string[] }> {
-  let listed: CallCard[] = OPENING.map((id) => ({ id, title: TITLES[id], place: { place: "on_stack" } }));
+  let listed: CallCard[] = OPENING.map((id) => ({
+    id,
+    title: TITLES[id],
+    place: { place: "on_stack" },
+  }));
   const results = new Map<string, string>();
   const lists: string[] = [];
   const host: VoiceCardHost = {
     card: () => undefined,
     draft: (cardId) => ({ cardId, revision: 0, answers: [], words: "", notes: [] }),
     changeDraft: () => ({ refused: "closed" }),
-    holds: () => ({ allowanceActions: [], validationDecision: false, stepCard: false, skippingReviews: [] }),
+    holds: () => ({
+      allowanceActions: [],
+      validationDecision: false,
+      stepCard: false,
+      skippingReviews: [],
+    }),
     press: () => ({}),
     pressNote: () => ({}),
     reply: () => ({}),
@@ -155,7 +167,12 @@ async function run(stack: Stack, ids: boolean): Promise<{ outcomes: Outcome[]; l
   const moves: CallLive[] = [];
   const started = await calls.start(
     {},
-    { hear: (live) => void (live.kind === "move" && moves.push(live)), onGone: () => {}, moves: true, ids },
+    {
+      hear: (live) => void (live.kind === "move" && moves.push(live)),
+      onGone: () => {},
+      moves: true,
+      ids,
+    },
   );
   if (!started.started || !events) throw new Error("the call did not start");
   listed = listOf(stack);

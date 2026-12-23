@@ -106,7 +106,8 @@ function handleOf(voice: VoiceStandIn, title: string): string {
 }
 
 /** The voice goes to the card titled `title` by its handle on the cards list. */
-const goTo = (voice: VoiceStandIn, title: string) => voice.press("cards.go-to", handleOf(voice, title));
+const goTo = (voice: VoiceStandIn, title: string) =>
+  voice.press("cards.go-to", handleOf(voice, title));
 
 const minimizedOf = (userDataDir: string, id: string) =>
   readSavedData(userDataDir, (db) => new CardStore(db).get(id)?.minimized === true);

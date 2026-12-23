@@ -423,13 +423,18 @@ export class Calls {
       this.disarm(call);
     const note = card
       ? acts
-        ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
-            const action = card.actions.find((one) => one.id === actionId);
-            const hold = action
-              ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
-              : undefined;
-            return hold === "yes" && !canArm(call) ? "click" : hold;
-          }, handle)
+        ? cardNoteOf(
+            card,
+            acts.draft(card.id),
+            (actionId) => {
+              const action = card.actions.find((one) => one.id === actionId);
+              const hold = action
+                ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
+                : undefined;
+              return hold === "yes" && !canArm(call) ? "click" : hold;
+            },
+            handle,
+          )
         : cardNoteOf(card, undefined, undefined, handle)
       : undefined;
     if (!always && !listChanged && call.cardId === cardId && call.note === note?.text) return;
@@ -617,9 +622,7 @@ export class Calls {
     let goTo: { id: string; title: string } | undefined;
     if (move === "cards.go-to") {
       const said = (press.card ?? "").trim();
-      goTo = this.options.cards
-        ? goToCard(this.options.cards(), call.handles, said)
-        : undefined;
+      goTo = this.options.cards ? goToCard(this.options.cards(), call.handles, said) : undefined;
       if (!goTo) {
         session?.sendResult(
           press.id,

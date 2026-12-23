@@ -21,9 +21,7 @@ export type CallCard = {
 /** The card a go-to brings forward: its id and exact title, as the window and phones find it. */
 export type GoToCard = { id: string; title: string };
 
-function placeOf(
-  place: OwnCardPlace,
-): Exclude<CardsListEntry["place"], { inside: string }> {
+function placeOf(place: OwnCardPlace): Exclude<CardsListEntry["place"], { inside: string }> {
   if (place.place !== "waiting") return place.place;
   return place.wait.for === "merge"
     ? "waiting-merge"
