@@ -9,8 +9,9 @@
  * app wires it, and reads the draft every window and phone reads
  * (`inf:cards:drafts`) once the card is back.
  */
-import type { Card } from "@shared/cards";
+
 import type { CardNote } from "@shared/cardNotes";
+import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import {
   askedOn,
