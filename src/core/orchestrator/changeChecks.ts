@@ -522,6 +522,7 @@ export class ChangeChecks {
             words: status.words,
             ...(status.link ? { link: status.link } : {}),
             ...(status.leftOut ? { leftOut: true as const } : {}),
+            ...(status.startsAt !== undefined ? { startsAt: status.startsAt } : {}),
           }
         : {}),
       ...(sentBack.length ? { sentBack } : {}),

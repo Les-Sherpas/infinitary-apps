@@ -1389,3 +1389,10 @@ A migration adds `forge_account` to `repos`, null on every existing project, whi
 The project view reads it as an optional `forgeAccount`, so an older build reads past it; undoing the migration drops the column.
 A further account's sign-in sits in its own folder, `forges/<host>+<id>/`, which an older build never lists, so it still reads the host's first account from `forges/<host>/` as before.
 The format revision stays at 1.
+
+## The next batch's time on a kept batch check
+
+A task's kept batch check (`queueStatus` on its delivery facts) may carry an optional `startsAt`, when the next batch starts while the change waits in line under the project's batch gap (`docs/forge.md`, "The batch gap"); `ChangeChecks` is its only writer.
+It is saved inside the delivery evidence's JSON, so no migration adds it, and a batch check saved before it reads its kept words as before.
+Its kept words now name that time in the served locale; an older build reads past `startsAt` and shows those words on the merge card's Batch check, so a person there reads the time in the served form until the next check reading.
+The format revision stays at 1.

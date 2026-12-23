@@ -2192,6 +2192,7 @@ The pass on the tick forms it on its first run once the gap has passed (`forms`,
 A held batch's repair never waits for the gap: a declared fix, Try again and a send-back each combine the open batch again with its held changes and approved fixes alone, which forms no new batch and moves no `formed`.
 A held batch leaves every change waiting in line there, however it merges, and they form the next batch once the gap has passed since the held batch formed ("A held batch").
 While a change waits in line under a gap, its batch check says when the next batch starts (`BATCH_STATUS_WORDS.waitingUntil`, `Batches.status`).
+Its words reach the crew in English, the time in the served locale whatever the captain's language, and the change's merge card says the same time in the person's own form, worded from the kept `startsAt` (`waitingUntilWords`).
 The captain's Pause holds the line past the gap until Resume, and Start now forms the waiting batch before the gap has passed and moves `formed` to now, so the gap counts from it ("Batch controls").
 
 Evidence: `src/core/batches/line.test.ts` and `batches.test.ts` ("the batch gap"), and the journey `tests/e2e/batch-gap.spec.ts`, which sets it by keys.
@@ -2417,6 +2418,7 @@ The crew summary says the checks as one state with that time beside the pull req
 A reading of an earlier version of the change says `not read for this version` there, as the task record does, never that version's result (`currentCheckState`, INF-2538).
 Checks that have not started, not read yet or merged outside the app show no time.
 The first mate's own facts keep the reading's age (`ciFact.ts`), because it judges a reading's freshness by it; Activity and the Now line keep each reading's own time.
+Those facts, in `crew_status` and at the end of a crewmate's report wake, word the reading in English whatever the captain's language, while the task record, the crew summary and the merge card word it in the person's.
 
 A task with no change yet shows the run it started by hand instead, when the app watches one (INF-594, "The run watch" below).
 The run reader keeps the host's times (`WorkflowRun.startedAt`, `finishedAt`): a GitHub run's `run_started_at`, the latest attempt's start, and once completed its `updated_at`, because a run has no `completed_at`; a GitLab pipeline's `started_at` and `finished_at`.

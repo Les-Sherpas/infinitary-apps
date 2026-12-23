@@ -26,8 +26,10 @@ import {
   type MergeWays,
   mergeWayFor,
   type OpenBatch,
+  waitingUntilWords,
   waitsByItself,
 } from "./batches";
+import { inLanguage } from "./i18n/current";
 import type { PanelBatchRepo, PanelTaskRow } from "./personal/contracts";
 import { ownsBatches, type RepoView } from "./repos";
 
@@ -36,6 +38,28 @@ import { ownsBatches, type RepoView } from "./repos";
 // merge commit otherwise; a project that allows only squash merges is not offered them.
 
 const EVERY_WAY: MergeWays = { squash: true, rebase: true, merge: true };
+
+// Intent: a batch check's words are served to the crew, which reads English whatever the
+// captain's language (INF-16706, docs/i18n.md, "What stays English"), and a person keeps
+// reading the next batch's time in their own form.
+describe("when the next batch starts, as the batch check says it", () => {
+  const startsAt = new Date(2026, 11, 22, 14, 5).getTime();
+
+  it.each(["zh-Hant", "ar", "de"])("serves the time in English in %s", (tag) => {
+    expect(inLanguage(tag, () => waitingUntilWords(startsAt, "served"))).toBe(
+      "Waiting for the batch check; the next batch starts at 2:05 PM",
+    );
+  });
+
+  it("shows a person the time as their language writes it", () => {
+    expect(inLanguage("zh-Hant", () => waitingUntilWords(startsAt, "shown"))).toBe(
+      "Waiting for the batch check; the next batch starts at 下午2:05",
+    );
+    expect(inLanguage("de", () => waitingUntilWords(startsAt, "shown"))).toBe(
+      "Waiting for the batch check; the next batch starts at 14:05",
+    );
+  });
+});
 
 describe("the merge a batch takes, from what the project's host allows", () => {
   it("keeps one commit per change by a rebase merge where the project allows it", () => {
