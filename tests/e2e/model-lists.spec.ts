@@ -499,7 +499,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
     await expect.poll(readCount, { timeout: 25_000 }).toBeGreaterThanOrEqual(1);
     // The account gains a model only once Settings has opened and read it, so
     // the model can come only from the press.
-    writeClaudeModelListing(listing, WITH_SONNET_5_6);
+    writeClaudeModelListing(listing, WITH_SONNET_5_7);
     const readsBefore = readCount();
     const row = page.locator(`[data-account-row="${CLAUDE_SEAT_ACCOUNT}"]`);
     const kebab = row.getByRole("button", {
@@ -522,7 +522,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
     expect(readCount()).toBe(readsBefore + 1);
     await expect
       .poll(() => claudeRows(page), { timeout: 25_000 })
-      .toContain(rowKey("claude-sonnet-5-6"));
+      .toContain(rowKey("claude-sonnet-5-7"));
   } finally {
     await app?.close();
     await mockProvider.close();
