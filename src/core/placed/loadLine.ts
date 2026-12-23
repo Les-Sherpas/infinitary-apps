@@ -30,6 +30,7 @@ import {
   type LoadClaimAnswer,
   LoadClaims,
   type LoadLarge,
+  type LoadListener,
   MOVING_KEEPS_PLACE,
   MOVING_REFUSAL,
 } from "./loadClaims";
@@ -312,7 +313,7 @@ export class LoadLine {
    */
   private table: { rows: ProcessReading[]; at: number } | undefined;
   /** Held claims, each told when the line changes so it can see whether its run did. */
-  private readonly listeners = new Set<() => void>();
+  private readonly listeners = new Set<LoadListener>();
   /** Runs that left the line, oldest first, until the home keeps them (`loadEnded.ts`). */
   private readonly unkept: EndedRuns;
   private readonly runCalls: LoadRunCalls;
@@ -414,7 +415,7 @@ export class LoadLine {
       jobs: () => this.jobs(),
       keptPlace: (taskId, demand) => this.keptPlace(taskId, demand),
       priorityOf: (taskId) => this.priorityOf(taskId),
-      ranksBefore: (a, b) => this.ranksBefore(a, b),
+      aheadOf: (run) => this.aheadOf(run),
       leaveForMoves: () => this.leaveForMoves(),
       listeners: this.listeners,
       left: this.left,
@@ -736,8 +737,7 @@ export class LoadLine {
             taskId: held.taskId,
             demand: held.demand,
             state: held.state,
-            ahead: order.filter((other) => this.ranksBefore(other, held, priorities, holdings))
-              .length,
+            ahead: this.aheadOf(held, priorities, holdings),
             ...level(held),
             reason: "unavailable",
             ...age(held),
@@ -783,8 +783,26 @@ export class LoadLine {
     this.notify();
   }
 
+  /**
+   * Every held claim told in one round reads one snapshot, made at the first read:
+   * telling a claim changes nothing in the line, and each making its own read
+   * re-read every task's priority once per claim, tens of milliseconds a pass
+   * with a hundred claims held (INF-16412).
+   */
   private notify(): void {
-    for (const listener of [...this.listeners]) listener();
+    if (this.listeners.size === 0) return;
+    let read: { snapshot: LoadSnapshot } | { error: unknown } | undefined;
+    const shared = (): LoadSnapshot => {
+      if (!read)
+        try {
+          read = { snapshot: this.snapshot() };
+        } catch (error) {
+          read = { error };
+        }
+      if ("error" in read) throw read.error;
+      return read.snapshot;
+    };
+    for (const listener of [...this.listeners]) listener(shared);
   }
 
   /**
@@ -806,9 +824,8 @@ export class LoadLine {
 
   /** Takes every moving task's runs that no wrapper was told to start out of the line. */
   private leaveForMoves(): void {
-    const leaving = this.held.filter(
-      (held) => !this.granted.has(held.id) && this.options.moving?.(held.taskId) === true,
-    );
+    const moving = oncePerTask((taskId) => this.options.moving?.(taskId) === true);
+    const leaving = this.held.filter((held) => !this.granted.has(held.id) && moving(held.taskId));
     // Only a waiting run keeps its place: an admission no wrapper collected
     // was never started, and leaves as any other uncollected admission does.
     if (leaving.length)
@@ -999,14 +1016,13 @@ export class LoadLine {
   private admit(): void {
     this.check();
     this.lapseUncollected();
+    const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
     const most = this.most();
     if (most !== undefined) {
       // Saved before refusals existed, or claimed without a fresh reading: it can never start.
       const never = this.held.filter(
         (held) =>
-          held.state === "waiting" &&
-          held.demand.memoryBytes > most &&
-          !this.options.overridden?.(held.taskId),
+          held.state === "waiting" && held.demand.memoryBytes > most && !overridden(held.taskId),
       );
       if (never.length)
         this.commit(
@@ -1018,7 +1034,9 @@ export class LoadLine {
         );
     }
     this.leaveForMoves();
-    this.markFront();
+    // Read once for the whole pass: its commits only take runs out or start them.
+    const priorities = this.priorities();
+    this.markFront(priorities);
     const remaining = this.capacity();
     const outside = this.outsideUsed();
     let running = 0;
@@ -1071,7 +1089,6 @@ export class LoadLine {
     let room: { id: string; free: LoadDemand } | undefined;
     const entries: Omit<LoadJournalEntry, "at">[] = [];
     const pressure = this.observation()?.value.memory.memoryPressure;
-    const priorities = this.priorities();
     // Counted on as this pass starts runs: only a task holding no more than the front's passes it.
     const holdings = this.holdings();
     const order = this.ordered(priorities, holdings);
@@ -1089,9 +1106,9 @@ export class LoadLine {
     // Most urgent first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
-      const overridden = this.options.overridden?.(held.taskId) === true;
+      const overrides = overridden(held.taskId);
       // A disk-held run keeps its place, holds back no other run and starts in this order once its disk is free.
-      const diskFreeBytes = overridden ? undefined : disk.held(held.taskId);
+      const diskFreeBytes = overrides ? undefined : disk.held(held.taskId);
       if (diskFreeBytes !== undefined) {
         diskHeld.set(held.id, diskFreeBytes);
         if (!this.diskHeld.has(held.id))
@@ -1124,7 +1141,7 @@ export class LoadLine {
         ...(pressure ? { pressure } : {}),
         running,
       };
-      if (!overridden && !fits) {
+      if (!overrides && !fits) {
         if (front === undefined) {
           front = held.id;
           frontPriority = priority;
@@ -1185,7 +1202,7 @@ export class LoadLine {
       if (!this.granted.has(held.id) && !this.admittedAt.has(held.id))
         this.admittedAt.set(held.id, now);
     }
-    this.markFront();
+    this.markFront(priorities);
     this.blocked = blocked;
     this.diskHeld = diskHeld;
     this.room = room;
@@ -1239,8 +1256,8 @@ export class LoadLine {
    * window time it used before a more urgent run put it back; a first run put
    * back keeps the time it used until it is first again, starts or leaves.
    */
-  private markFront(): void {
-    const order = this.ordered();
+  private markFront(priorities = this.priorities()): void {
+    const order = this.ordered(priorities);
     const waiting = new Set(order.map((held) => held.id));
     for (const id of this.used.keys()) if (!waiting.has(id)) this.used.delete(id);
     const first = order[0];
@@ -1287,19 +1304,21 @@ export class LoadLine {
       .map(({ held }) => held);
   }
 
-  /** Whether `a` starts ahead of `b` in `ordered`'s order. */
-  private ranksBefore(
-    a: Held,
-    b: Held,
-    priorities = this.priorities(),
-    holdings = this.holdings(),
-  ): boolean {
-    const ranked = (run: Held): InLine => ({
-      priority: priorities.get(run.taskId) ?? this.priorityOf(run.taskId),
-      holding: holdings.get(run.taskId) ?? 0,
-      index: this.held.indexOf(run),
+  /** How many waiting runs in line start ahead of `run` in `ordered`'s order. */
+  private aheadOf(run: Held, priorities = this.priorities(), holdings = this.holdings()): number {
+    const index = new Map(this.held.map((held, at) => [held, at]));
+    const ranked = (held: Held): InLine => ({
+      priority: priorities.get(held.taskId) ?? this.priorityOf(held.taskId),
+      holding: holdings.get(held.taskId) ?? 0,
+      index: index.get(held) ?? -1,
     });
-    return compareInLine(ranked(a), ranked(b)) < 0;
+    const own = ranked(run);
+    return this.held.filter(
+      (other) =>
+        other.state === "waiting" &&
+        !this.uncollected.has(other.id) &&
+        compareInLine(ranked(other), own) < 0,
+    ).length;
   }
 
   /**
@@ -1483,6 +1502,20 @@ export class LoadLine {
   private wallNow(): number {
     return Math.floor((this.options.wallClock ?? Date.now)());
   }
+}
+
+/**
+ * A task fact read at most once per task for one pass: the home answers each
+ * from its task record, and a line holds several runs of most tasks.
+ */
+function oncePerTask<T>(read: (taskId: string) => T): (taskId: string) => T {
+  const known = new Map<string, T>();
+  return (taskId) => {
+    if (known.has(taskId)) return known.get(taskId) as T;
+    const value = read(taskId);
+    known.set(taskId, value);
+    return value;
+  };
 }
 
 /**
