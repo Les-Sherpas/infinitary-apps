@@ -341,6 +341,7 @@
           "ar-XB home/card-overlay-width",
           "ar-XB home/card-stack-peeks",
           "ar-XB home/card-width",
+          "ar-XB home/card-working-before-thread",
           "ar-XB home/crewmate-tab-clear-of-pager",
           "ar-XB home/focus-recovery-stack",
           "ar-XB home/keep-cards-maximized",
@@ -364,6 +365,7 @@
           "pl home/card-overlay-width",
           "pl home/card-stack-peeks",
           "pl home/card-width",
+          "pl home/card-working-before-thread",
           "pl home/crewmate-tab-clear-of-pager",
           "pl home/focus-recovery-stack",
           "pl home/keep-cards-maximized",
@@ -1323,6 +1325,7 @@
       {
         "on": [
           "en-XA home/card-width",
+          "en-XA home/card-working-before-thread",
           "en-XA home/phase4-cards"
         ],
         "issues": [
