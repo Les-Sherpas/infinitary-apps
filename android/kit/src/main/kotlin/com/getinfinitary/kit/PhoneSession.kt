@@ -208,6 +208,8 @@ class PhoneSession(
     var onReached: (() -> Unit)? = null
     var cardNotes = false; private set
     private var homeKeepsDrafts = false
+    /** The computer stamps each push that changes Activity (`feed-push-stamp`), so its own rule decides when Activity reads again. */
+    private var homeStampsFeed = false
     /** The computer's contract major is below this phone's, so a reads-only phone names the computer as the side to update. */
     private var olderComputer = false
     private var homeHearsShown = false
@@ -890,6 +892,7 @@ class PhoneSession(
         homeHoldsTranscripts = PhoneContract.crewmateTranscriptHeld in changes
         homeReadsSkips = PhoneContract.cardAnswerSkipped in changes
         homeKeepsDrafts = PhoneContract.cardDrafts in changes
+        homeStampsFeed = PhoneContract.feedPushStamp in changes
         homeHearsShown = PhoneContract.catchUpShown in changes
         homeTakesSceneLevel = PhoneContract.androidSystem in changes && PhoneContract.phoneSceneLevel in changes
         _homeGroupsCrew.value = PhoneContract.crewGrouping in changes
@@ -1004,7 +1007,7 @@ class PhoneSession(
                     syncedThreads = syncedThreads + (id to payload)
                     saw(PhoneSnapshot.Thread(id, payload), show = !holding)
                 }
-                channel == "inf:event" && payload != null -> event(payload, replayed, holding, socket)
+                channel == "inf:event" && payload != null -> event(payload, replayed, holding, socket, changesFeed(frame, homeStampsFeed))
                 // A page opens only as it is asked; an ending still ends the wait after a reconnect.
                 channel == "inf:app:sign-in-page" && !replayed -> PhoneSignInPage.read(payload)?.let { onSignInPage?.invoke(it) }
                 channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
@@ -1036,7 +1039,7 @@ class PhoneSession(
         }
     }
 
-    private suspend fun event(event: JsonElement, replayed: Boolean, holding: Boolean, socket: PhoneSocket) {
+    private suspend fun event(event: JsonElement, replayed: Boolean, holding: Boolean, socket: PhoneSocket, feedChanged: Boolean) {
         val type = event["type"].text ?: return
         if (type == "firstmate_state") event["busy"].bool?.let { busy ->
             if (holding) held?.busy = busy else { _firstmateBusy.value = busy; _firstmateObserved.value = true }
@@ -1056,10 +1059,8 @@ class PhoneSession(
                 show(id)
             }
         }
-        // The computer owns the feed's wording; only the kinds that can change it are read again.
-        if (FeedChange.entries.any { it.raw == type } && (type != "task_event" || event["feed"].flag)) {
-            refresh(PhoneContract.feed, socket)
-        }
+        // The computer owns Activity's wording and which events change it.
+        if (feedChanged) refresh(PhoneContract.feed, socket)
     }
 
     private suspend fun result(decoded: PhoneFrame, socket: PhoneSocket) {
@@ -1762,6 +1763,28 @@ class PhoneSession(
         const val LEAVE_WAIT_MS = 15_000L
         /** How long a session the app left keeps its connection: about the background time iOS gives the iPhone app. */
         const val AWAY_KEEP_MS = 30_000L
+
+        /**
+         * The event types that changed Activity when computers began stamping pushes (`feed-push-stamp`), read only for
+         * a computer from before then. Frozen: a later kind of Activity line comes with the stamp.
+         */
+        internal val FEED_EVENTS_BEFORE_STAMP = setOf(
+            "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
+            "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
+            "device_left", "device_ability", "device_reset_removal", "device_signed_in", "device_signed_out", "turn_failed",
+        )
+
+        /**
+         * Whether a numbered push makes Activity read again: the computer's stamp, or for a computer from before the
+         * stamp the event types it changed Activity on.
+         */
+        internal fun changesFeed(frame: JsonObject, stamped: Boolean): Boolean {
+            if (stamped) return frame["changesFeed"].flag
+            if (frame["channel"].text != "inf:event") return false
+            val event = frame["payload"]
+            val type = event["type"].text ?: return false
+            return type in FEED_EVENTS_BEFORE_STAMP && (type != "task_event" || event["feed"].flag)
+        }
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */
         internal fun plainWords(channel: String, args: List<JsonElement>): Boolean {

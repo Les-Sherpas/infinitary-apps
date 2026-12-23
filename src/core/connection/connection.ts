@@ -41,6 +41,7 @@ import {
   isPhoneSystem,
 } from "@shared/devices";
 import { type FmEvent, isStreamedEvent } from "@shared/events";
+import { changesFeed } from "@shared/feed";
 import { HOME_MOVED_LIVE } from "@shared/homeMove";
 import {
   type CoreInvokeChannel,
@@ -631,15 +632,20 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // Kept for catch-up only while something is paired: with nothing
         // paired only the local door's clients, on this computer, dial, and
         // one that dropped reads everything again (docs/connection.md).
+        // The phones read Activity again on this stamp alone (`feed-push-stamp.md`).
+        const stamp =
+          channel === "inf:event" && changesFeed(payload as FmEvent)
+            ? ({ changesFeed: true } as const)
+            : {};
         const entry = journal.record(
-          (seq) => JSON.stringify({ t: "push", seq, channel, payload }),
+          (seq) => JSON.stringify({ t: "push", seq, channel, payload, ...stamp }),
           channel,
           devices.any(),
         );
         // A whole list pushed is what a reload would read of it now.
         const read = WHOLE_LIST_READS[channel];
         if (read) reloadWeights.set(read, Buffer.byteLength(entry.frame));
-        const terminalSteps = terminalStepFrames(entry, { payload });
+        const terminalSteps = terminalStepFrames(entry, { payload, ...stamp });
         for (const client of clients)
           if (client.welcomed && client.role === "view")
             send(

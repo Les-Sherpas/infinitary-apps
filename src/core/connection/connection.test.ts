@@ -495,6 +495,36 @@ describe("the home's connection", () => {
     expect(back.pushes).toHaveLength(3);
   });
 
+  // INF-16773's fix 3, the captain's "the computer marks which events refresh
+  // Activity, so phones keep no list of their own": the stamp comes from the
+  // computer's own rule, live and on a replay.
+  it("stamps the event pushes that change Activity, live and on a replay", async () => {
+    const at = await home();
+    const grant = await at.join();
+    const first = await connectClient(grant);
+    changed(at.events);
+    await first.push(() => true);
+    const cursor = first.cursor();
+    const step = {
+      type: "personalized",
+      actor: "captain",
+      text: "window wash 48% → 76%",
+      run: { id: "run-1" },
+    } as const;
+    at.events.emit("inf:event", step);
+    at.events.emit("inf:event", { ...step, run: { id: "run-1", withdrawn: true } });
+    at.events.emit("inf:event", { type: "past_card_shown", cardId: "card-1" });
+    await first.push((push) => push.seq === cursor.seq + 3);
+    const stamps = (pushes: { seq: number; changesFeed?: true }[]) =>
+      pushes.filter((push) => push.seq > cursor.seq).map((push) => push.changesFeed ?? false);
+    expect(stamps(first.pushes)).toEqual([true, true, false]);
+    await first.close();
+
+    const back = await connectClient(grant, { cursor });
+    expect(back.welcome.catchUp).toBe("replay");
+    expect(stamps(back.pushes)).toEqual([true, true, false]);
+  });
+
   // INF-3750's option C, the captain's "Start all four": a returning view is sent only the
   // newest whole card list, or reads everything again when that weighs less than the replay.
   describe("catching up on what a whole list replaces", () => {

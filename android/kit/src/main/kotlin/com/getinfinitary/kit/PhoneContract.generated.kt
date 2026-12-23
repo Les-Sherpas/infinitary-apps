@@ -23,6 +23,7 @@ object PhoneContract {
     const val cardAnsweredByCrewmate = "card-answered-by-crewmate"
     const val settingsCurrent = "settings-current"
     const val cardDrafts = "card-drafts"
+    const val feedPushStamp = "feed-push-stamp"
     const val choiceAttachments = "choice-attachments"
     const val catchUpShown = "catch-up-shown"
     const val removalNotice = "removal-notice"
@@ -91,34 +92,6 @@ object PhoneContract {
     const val saidList = "[list]"
     const val saidTally = "[tally]"
     const val placeOn = "placeOn"
-}
-
-enum class FeedChange(val raw: String) {
-    `task_event`("task_event"),
-    `firstmate_note`("firstmate_note"),
-    `memory_noted`("memory_noted"),
-    `personalized`("personalized"),
-    `user_turn`("user_turn"),
-    `repo_setup`("repo_setup"),
-    `repo_configured`("repo_configured"),
-    `repo_runs_on`("repo_runs_on"),
-    `repo_unregistered`("repo_unregistered"),
-    `device_joined`("device_joined"),
-    `device_setup`("device_setup"),
-    `device_update`("device_update"),
-    `device_connection`("device_connection"),
-    `device_left`("device_left"),
-    `device_ability`("device_ability"),
-    `device_scheduler`("device_scheduler"),
-    `device_reset_removal`("device_reset_removal"),
-    `device_signed_in`("device_signed_in"),
-    `device_signed_out`("device_signed_out"),
-    `turn_failed`("turn_failed"),
-    ;
-
-    companion object {
-        fun of(raw: String): FeedChange? = entries.firstOrNull { it.raw == raw }
-    }
 }
 
 enum class PhoneCardRequest(val raw: String) {

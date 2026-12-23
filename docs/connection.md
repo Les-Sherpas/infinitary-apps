@@ -140,6 +140,7 @@ A cursor is replayed when its epoch is this journal's and its `seq` is no newer 
 A home restart, or a pause in listening, starts a new epoch, so every returning device reloads.
 While the local door is open the run never pauses: a change to the addresses devices are listened on closes their connections but keeps the run and its epoch, so they come back and replay.
 Pushes made while nothing listens are not kept.
+An `inf:event` push whose event changes what Activity holds carries `changesFeed: true` beside its payload, from the home's own `changesFeed` (`src/shared/feed.ts`, `feed-push-stamp`), in the journal and so on a replay too; a phone reads Activity again on that stamp alone, so a new kind of Activity line needs no new phone build (`docs/ios.md`, "Reading and returning").
 
 ### Catching up
 

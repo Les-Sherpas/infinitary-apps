@@ -119,6 +119,23 @@ import Observation
     private static let settingsEvents: Set<String> = [
         "firstmate_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
     ]
+    /// The event types that changed Activity when computers began stamping pushes (`feed-push-stamp`), read only for a
+    /// computer from before then. Frozen: a later kind of Activity line comes with the stamp.
+    nonisolated static let feedEventsBeforeStamp: Set<String> = [
+        "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
+        "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
+        "device_left", "device_ability", "device_reset_removal", "device_signed_in", "device_signed_out", "turn_failed",
+    ]
+
+    /// Whether a numbered push makes Activity read again: the computer's stamp, or for a computer from before the
+    /// stamp the event types it changed Activity on.
+    nonisolated static func changesFeed(_ frame: [String: Any], stamped: Bool) -> Bool {
+        if stamped { return frame["changesFeed"] as? Bool == true }
+        guard frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any],
+              let type = event["type"] as? String, feedEventsBeforeStamp.contains(type) else { return false }
+        return type != "task_event" || event["feed"] as? Bool == true
+    }
+
     public private(set) var access = "read"
     /// The contract the computer's welcome said it speaks, which names the side a reads-only phone updates.
     public private(set) var homeVersion: String?
@@ -156,6 +173,8 @@ import Observation
     /// (docs/ios.md, "Unsent picks on the phone"); a computer without it leaves them on this phone, in memory, as before.
     @ObservationIgnored public private(set) var cardDrafts: PhoneCardDrafts!
     @ObservationIgnored private var homeKeepsDrafts = false
+    /// The computer stamps each push that changes Activity (`feed-push-stamp`), so its own rule decides when Activity reads again.
+    @ObservationIgnored private var homeStampsFeed = false
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
@@ -1324,6 +1343,7 @@ import Observation
             homeLeavesClosed = folded || homeChanges.contains(PhoneContract.boardWithoutClosed)
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
+            homeStampsFeed = homeChanges.contains(PhoneContract.feedPushStamp)
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)
@@ -1513,11 +1533,8 @@ import Observation
                     Task { try? await self.readPast(id); self.showCardID = id }
                 } else if event["type"] as? String == "open_card_shown" { showCardID = id }
             }
-            // The Mac still owns feed wording. Only types that can change it cause a read.
-            if frame["channel"] as? String == "inf:event",
-               let event = frame["payload"] as? [String: Any], let type = event["type"] as? String,
-               FeedChange(rawValue: type) != nil,
-               type != "task_event" || event["feed"] as? Bool == true {
+            // The computer owns Activity's wording and which events change it.
+            if Self.changesFeed(frame, stamped: homeStampsFeed) {
                 try await refresh(PhoneContract.feed, on: socket)
             }
         case "result":

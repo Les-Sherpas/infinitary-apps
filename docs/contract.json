@@ -650,7 +650,11 @@
             "channel": {
               "type": "string"
             },
-            "payload": {}
+            "payload": {},
+            "changesFeed": {
+              "type": "boolean",
+              "const": true
+            }
           },
           "required": [
             "t",

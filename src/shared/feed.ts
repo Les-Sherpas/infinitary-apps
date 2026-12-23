@@ -88,7 +88,7 @@ export function reportSummary(text: string, limit = FEED_REPORT_LIMIT): string {
   return sentence.length <= limit ? sentence : cutText(sentence, limit).trimEnd();
 }
 
-/** Event types that can change Activity; also generates the native reader's refresh filter. */
+/** Event types that can change Activity. */
 export const FEED_EVENT_TYPES = [
   "task_event",
   "firstmate_note",
@@ -358,3 +358,11 @@ export function feedRunOf(event: FmEvent): { id: string; withdrawn?: boolean } |
 export function changesFeed(event: FmEvent): boolean {
   return (isFeedEvent(event) && writesFeedLine(event)) || feedRunOf(event)?.withdrawn === true;
 }
+
+/**
+ * The contract change whose home stamps each numbered `inf:event` push that
+ * changes Activity with `changesFeed: true`, from `changesFeed`, so a phone
+ * reads Activity again on the stamp and keeps no list of event types
+ * (`src/shared/contract-changes/feed-push-stamp.md`).
+ */
+export const FEED_PUSH_STAMP = "feed-push-stamp";
