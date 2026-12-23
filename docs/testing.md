@@ -294,7 +294,9 @@ Only the live-work comparison has exceptions (`liveDebt` in `tests/helpers/scale
 The list only shrinks: a higher count fails, and a read back within its limit fails until its owner removes the exception.
 The answer is a read that seeks only the rows it needs, never a bigger number in the test.
 It counts work, never time (captain's B1), and a walk that returns no rows is the statement check's to catch.
-The fixture seeds through `outsideCensus` (`tests/helpers/statementCheck.ts`), so the statement check does not read a stack for each of the seeding's prepares; the reads it measures are still recorded and planned.
+The fixture seeds through `seedOutsideCensus` (`tests/helpers/statementCheck.ts`), so the statement check does not read a stack for each of the seeding's prepares; the reads it measures are still recorded and planned.
+It also compiles each statement text once per seeding batch: the app's writers compile about 120 statements for each closed task, and compiling and collecting them was most of the file's time on a hosted Linux runner, past its limit on a slow one.
+The records and the readings are the same either way, and the reads it measures compile as the app does.
 
 ## A failed check says why
 
