@@ -3,6 +3,7 @@ import { type BatchChange, type BatchRecord, repairTrialOf } from "@shared/batch
 import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import { gitFailure } from "../workspace/git";
+import { KeptAncestry } from "../workspace/projectTags";
 import type { BatchesOptions } from "./batches";
 import {
   combine as combineChanges,
@@ -35,6 +36,14 @@ import { BATCH_WORDS } from "./words";
 /** Where a practice combine keeps the default branch it read and the version it wrote. */
 const PRACTICE_BASE_REF = "refs/infinitary/practice/base";
 const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
+
+/**
+ * How many clash answers `BatchPractice.clash` keeps: about twice the reads one practice of a
+ * 60-change line asks (each clashing change against the default branch, every earlier clashing
+ * change and every change ahead), so a pass that size still finds the last pass's answers,
+ * while keys of about 250 bytes keep it near two megabytes.
+ */
+const CLASH_ANSWERS_KEPT = 8_192;
 
 /**
  * `waiting-base`: practice skipped it because of another change it is built on, named by
@@ -118,6 +127,29 @@ export class BatchPractice {
   >();
 
   private readonly snapshots = new Map<string, BatchPracticeSnapshot>();
+
+  /**
+   * Clash answers by folder, commit pair, base and regenerate setting, for this app run. Both
+   * versions and the base are commits, which never change, so a practice repeated for a moved
+   * default branch or a new approval asks git only about pairs it has not read; a failed read
+   * is kept nowhere, so the next pass reads it again.
+   */
+  private readonly clashes = new KeptAncestry(CLASH_ANSWERS_KEPT);
+
+  private async clash(
+    repoDir: string,
+    ours: string,
+    theirs: string,
+    from: string | undefined,
+    regenerates: boolean,
+  ): Promise<boolean> {
+    const key = JSON.stringify([repoDir, ours, theirs, from ?? null, regenerates]);
+    const known = this.clashes.get(key);
+    if (known !== undefined) return known;
+    const answer = await versionsClash(repoDir, ours, theirs, from, regenerates);
+    this.clashes.keep(key, answer);
+    return answer;
+  }
 
   snapshot(repoId: string, record: BatchRecord): BatchPracticeSnapshot | undefined {
     const kept = this.snapshots.get(repoId);
@@ -421,7 +453,7 @@ export class BatchPractice {
         !left.stackFrom &&
         !open &&
         !change.onBatch &&
-        (await versionsClash(repo.path, main, change.head, from, regenerates));
+        (await this.clash(repo.path, main, change.head, from, regenerates));
       const ahead = mainClash
         ? []
         : result.members.filter((member) =>
@@ -451,7 +483,7 @@ export class BatchPractice {
       // rebuild, so its crewmate rebuilds once, on a version that carries both.
       let waitsOnEarlier: BatchChange | undefined;
       for (const before of mainClash ? [] : earlier)
-        if (await versionsClash(repo.path, before.head, change.head, from, regenerates)) {
+        if (await this.clash(repo.path, before.head, change.head, from, regenerates)) {
           waitsOnEarlier = before;
           break;
         }
@@ -515,7 +547,7 @@ export class BatchPractice {
           );
           if (
             !inVersion &&
-            (await versionsClash(repo.path, member.head, change.head, from, regenerates))
+            (await this.clash(repo.path, member.head, change.head, from, regenerates))
           ) {
             reason = LEFT_OUT_WORDS.aheadInLine(member.title);
             break;
