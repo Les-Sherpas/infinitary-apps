@@ -1,7 +1,8 @@
 import type { Slot } from "@shared/modelSlots";
-import { PERSISTENT_BUDGET_MS } from "@shared/reasoning";
+import { PERSISTENT_BUDGET_MS, reasoningWord } from "@shared/reasoning";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
 import { crewmateTimeBudgetNote } from "../pi/piResources";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -112,6 +113,29 @@ describe("a task's Persistent ask", () => {
     expect(persistentAskFor(core, "build", ASTRA)).toEqual({
       until: 61_000 + PERSISTENT_BUDGET_MS,
     });
+  });
+
+  it("names Persistent in the task's record and crew status while its requests go at Persistent, and Max once it stops", () => {
+    // Plan part persistent-level, item 7: "the task record and crew status name the reasoning Persistent".
+    const { tasks, protocol } = taskProtocolFixture();
+    seedTask(tasks, { id: "run", title: "Run the export", status: "running", model: ASTRA });
+    const core = {
+      options: { tasks, broadcastEvent: () => {} },
+      now: () => 1_000,
+    } as unknown as CrewCore;
+    const hooks = new CrewToolHooks(core);
+    const astra = { ...ASTRA, name: "GPT-6.3 Astra" };
+    hooks.notePersistent("run", astra, { sent: "persistent", until: 5_000 });
+    const atPersistent = protocol.detail("run");
+    expect(atPersistent.reasoning).toEqual({ level: "max", persistent: true });
+    expect(reasoningWord(atPersistent.reasoning ?? { level: "off" })).toBe("Persistent");
+    expect(tasks.timeline("run").at(-1)?.text).toMatch(
+      /^GPT-6\.3 Astra: Persistent reasoning until /,
+    );
+    hooks.notePersistent("run", astra, { sent: "max" });
+    const stopped = protocol.detail("run");
+    expect(stopped.reasoning).toEqual({ level: "max" });
+    expect(reasoningWord(stopped.reasoning ?? { level: "off" })).toBe("Max");
   });
 
   it("records what a request went at, with the reason for Max", () => {
