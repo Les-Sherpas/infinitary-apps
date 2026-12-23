@@ -2347,6 +2347,7 @@
     <string name="feedCaptainSaid">船长：%1$s</string>
     <string name="feedCaptainSet">船长 · %1$s</string>
     <string name="feedCaptainSetInPanel">船长，在 %1$s 面板中 · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">快速</string>
     <string name="feedCareReviewed">谨慎</string>
     <string name="feedCareStandard">默认</string>
@@ -3509,6 +3510,7 @@
     <string name="panelChangeAutomationPauseAll">暂停所有自动化</string>
     <string name="panelChangeAutomationState">暂停或恢复自动化</string>
     <string name="panelChangeCardSize">卡片大小</string>
+    <string name="panelChangeCardView">以卡片堆或列表显示等待中的卡片</string>
     <string name="panelChangeCopyStop">停止在另一台电脑上保留副本</string>
     <string name="panelChangeCostLimit">任务何时在多花之前询问</string>
     <string name="panelChangeCrewGrouping">船员动画如何分组船员</string>
@@ -5533,6 +5535,8 @@
     <string name="settingsAppearanceCardSizeDescription">选择卡片打开时的大小。你仍可以单独调整每张卡片的大小。</string>
     <string name="settingsAppearanceCardUsual">常规</string>
     <string name="settingsAppearanceCardWide">宽</string>
+    <string name="settingsAppearanceCardsList">卡片以列表显示</string>
+    <string name="settingsAppearanceCardsStack">卡片以卡片堆显示</string>
     <string name="settingsAppearanceCrewGroupedByComputer">船员动画已按电脑分组</string>
     <string name="settingsAppearanceCrewGroupedByProject">船员动画已按项目分组</string>
     <string name="settingsAppearanceCrewGrouping">分组船员动画</string>

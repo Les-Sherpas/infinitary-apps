@@ -59,6 +59,8 @@
   "settingsAppearanceCardSizeDescription": "Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.",
   "settingsAppearanceCardUsual": "Thường",
   "settingsAppearanceCardWide": "Rộng",
+  "settingsAppearanceCardsList": "Hiển thị thẻ dưới dạng danh sách",
+  "settingsAppearanceCardsStack": "Hiển thị thẻ dạng xếp chồng",
   "settingsAppearanceCrewGroupedByComputer": "Hình động thủy thủ đoàn nhóm theo máy tính",
   "settingsAppearanceCrewGroupedByProject": "Hình động thủy thủ đoàn nhóm theo dự án",
   "settingsAppearanceCrewGrouping": "Nhóm hình động thủy thủ đoàn",

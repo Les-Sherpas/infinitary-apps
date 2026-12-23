@@ -2347,6 +2347,7 @@
     <string name="feedCaptainSaid">Thuyền trưởng: %1$s</string>
     <string name="feedCaptainSet">Thuyền trưởng · %1$s</string>
     <string name="feedCaptainSetInPanel">Thuyền trưởng, trong bảng %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Nhanh</string>
     <string name="feedCareReviewed">Cẩn thận</string>
     <string name="feedCareStandard">Mặc định</string>
@@ -3509,6 +3510,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
+    <string name="panelChangeCardView">Hiển thị các thẻ đang chờ dạng xếp chồng hoặc danh sách</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
     <string name="panelChangeCostLimit">Khi nào tác vụ hỏi trước khi chi thêm</string>
     <string name="panelChangeCrewGrouping">Cách hình động nhóm thủy thủ đoàn</string>
@@ -5533,6 +5535,8 @@
     <string name="settingsAppearanceCardSizeDescription">Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.</string>
     <string name="settingsAppearanceCardUsual">Thường</string>
     <string name="settingsAppearanceCardWide">Rộng</string>
+    <string name="settingsAppearanceCardsList">Hiển thị thẻ dưới dạng danh sách</string>
+    <string name="settingsAppearanceCardsStack">Hiển thị thẻ dạng xếp chồng</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Hình động thủy thủ đoàn nhóm theo máy tính</string>
     <string name="settingsAppearanceCrewGroupedByProject">Hình động thủy thủ đoàn nhóm theo dự án</string>
     <string name="settingsAppearanceCrewGrouping">Nhóm hình động thủy thủ đoàn</string>

@@ -37,6 +37,7 @@ Point at a project, or move to it with Tab, to see its summary; clicking it open
 ## The list
 
 To see every waiting card at once, press **List** in the switch to the left of the card numbers, or ⇧⌘U (Ctrl+Shift+U on Linux and Windows).
+You can also ask your first mate to switch between the list and the stack.
 The switch has three parts, **List**, **Stack** and **Conversation**, and lights the view you see; ⌥⌘← and ⌥⌘→ show the view on its left or right.
 At rest it shows only the view you are on; the other two appear when the pointer or the keyboard reaches it.
 Each card becomes one row, in the same order as the stack, with its kind, its task key, its title and when it arrived; a blue dot marks a card you have not read, and an orange dot marks one whose crewmate is working now (replacing the blue dot while its title stays bright and bold).

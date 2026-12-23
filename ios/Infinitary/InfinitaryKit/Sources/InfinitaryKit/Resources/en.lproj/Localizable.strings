@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Captain: %1$@";
 "feedCaptainSet" = "Captain · %1$@";
 "feedCaptainSetInPanel" = "Captain, in the %1$@ panel · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Quick";
 "feedCareReviewed" = "Careful";
 "feedCareStandard" = "Default";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "Pause every automation";
 "panelChangeAutomationState" = "Pause or resume an automation";
 "panelChangeCardSize" = "Card size";
+"panelChangeCardView" = "Show waiting cards as a stack or a list";
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
 "panelChangeCostLimit" = "When a task asks before it spends more";
 "panelChangeCrewGrouping" = "How the crew animation groups the crew";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "Choose how cards open. You can still resize each card.";
 "settingsAppearanceCardUsual" = "Usual";
 "settingsAppearanceCardWide" = "Wide";
+"settingsAppearanceCardsList" = "Cards shown as a list";
+"settingsAppearanceCardsStack" = "Cards shown as a stack";
 "settingsAppearanceCrewGroupedByComputer" = "Crew animation grouped by computer";
 "settingsAppearanceCrewGroupedByProject" = "Crew animation grouped by project";
 "settingsAppearanceCrewGrouping" = "Group crew animation";

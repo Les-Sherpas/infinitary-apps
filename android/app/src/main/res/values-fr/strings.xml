@@ -2525,6 +2525,7 @@
     <string name="feedCaptainSaid">Capitaine : %1$s</string>
     <string name="feedCaptainSet">Capitaine · %1$s</string>
     <string name="feedCaptainSetInPanel">Capitaine, dans le panneau %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Rapide</string>
     <string name="feedCareReviewed">Minutieux</string>
     <string name="feedCareStandard">Par défaut</string>
@@ -3765,6 +3766,7 @@
     <string name="panelChangeAutomationPauseAll">Mettre en pause toutes les automatisations</string>
     <string name="panelChangeAutomationState">Mettre en pause ou reprendre une automatisation</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
+    <string name="panelChangeCardView">Afficher les cartes en attente en pile ou en liste</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
     <string name="panelChangeCostLimit">Quand une tâche demande avant de dépenser plus</string>
     <string name="panelChangeCrewGrouping">Comment l’animation groupe l’équipage</string>
@@ -5953,6 +5955,8 @@
     <string name="settingsAppearanceCardSizeDescription">Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.</string>
     <string name="settingsAppearanceCardUsual">Habituelle</string>
     <string name="settingsAppearanceCardWide">Large</string>
+    <string name="settingsAppearanceCardsList">Cartes affichées en liste</string>
+    <string name="settingsAppearanceCardsStack">Cartes affichées en pile</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animation de l’équipage groupée par ordinateur</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animation de l’équipage groupée par projet</string>
     <string name="settingsAppearanceCrewGrouping">Grouper l’animation de l’équipage</string>

@@ -2436,6 +2436,7 @@
     <string name="feedCaptainSaid">Kapitän: %1$s</string>
     <string name="feedCaptainSet">Kapitän · %1$s</string>
     <string name="feedCaptainSetInPanel">Kapitän, im Panel %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Schnell</string>
     <string name="feedCareReviewed">Sorgfältig</string>
     <string name="feedCareStandard">Standard</string>
@@ -3637,6 +3638,7 @@
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
     <string name="panelChangeCardSize">Kartengröße</string>
+    <string name="panelChangeCardView">Wartende Karten als Stapel oder Liste anzeigen</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
     <string name="panelChangeCostLimit">Wann eine Aufgabe fragt, bevor sie mehr ausgibt</string>
     <string name="panelChangeCrewGrouping">Wie die Crew-Animation die Crew gruppiert</string>
@@ -5743,6 +5745,8 @@
     <string name="settingsAppearanceCardSizeDescription">Wähle, wie Karten sich öffnen. Du kannst die Größe jeder Karte trotzdem ändern.</string>
     <string name="settingsAppearanceCardUsual">Normal</string>
     <string name="settingsAppearanceCardWide">Breit</string>
+    <string name="settingsAppearanceCardsList">Karten als Liste angezeigt</string>
+    <string name="settingsAppearanceCardsStack">Karten als Stapel angezeigt</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew-Animation nach Computer gruppiert</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation gruppieren</string>
