@@ -45,7 +45,12 @@ if [[ -f /etc/apt/apt-mirrors.txt ]]; then
   mirrors="$(echo "$mirrors" | xargs)"
 fi
 
-docker run -d --name "$box" --network host -e "UBUNTU_MIRRORS=$mirrors" \
+# pacman downloads as its own user inside a Landlock sandbox, which a process
+# may enter only with no_new_privs or CAP_SYS_ADMIN. Arch's official image
+# turns that part off (DisableSandboxFilesystem); menci/archlinuxarm leaves it
+# on, so in a container with neither every download fails with "the Landlock
+# ruleset could not be applied: Operation not permitted".
+docker run -d --name "$box" --network host --security-opt no-new-privileges -e "UBUNTU_MIRRORS=$mirrors" \
   -v "$tooling/scripts:/fill/scripts:ro" -v "$packages:$packages:ro" \
   "$image" sleep infinity >/dev/null
 
