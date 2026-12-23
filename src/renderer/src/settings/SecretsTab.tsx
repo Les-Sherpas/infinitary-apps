@@ -39,6 +39,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useCommandKeys } from "../app/keyHints";
 import {
   openDecisionModels,
   openIntegrations,
@@ -46,7 +47,6 @@ import {
   openUsageConnection,
   openWebSearchServices,
 } from "../app/shellCommands";
-import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { Badge, Button, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
