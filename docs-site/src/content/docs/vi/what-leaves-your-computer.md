@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -200,6 +200,7 @@ Chẩn đoán gửi các sự kiện sử dụng ẩn danh:
 - việc mở ứng dụng,
 - thuyền phó của bạn hoàn tất hoặc thất bại một lượt, chỉ kèm loại thất bại,
 - tiến độ của lần thiết lập đầu tiên,
+- việc bạn chia sẻ một thẻ bằng **Tạo liên kết**, không kèm gì của thẻ hay liên kết,
 - và, từ iPhone, iPad hoặc điện thoại Android bạn đã thêm, việc mở ứng dụng, việc thiết lập, một tin nhắn được gửi và một thẻ được trả lời.
 
 Điện thoại Android còn gửi mức chất lượng mà cảnh thủy thủ đoàn đã ổn định: đầy đủ, nhẹ hoặc tiết kiệm.

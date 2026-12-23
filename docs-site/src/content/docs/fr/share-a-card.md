@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Partager une carte sous forme de lien
 description: Envoyez une carte à qui vous voulez, sous forme de page web qu’on peut lire, où l’on peut voter et laisser des notes, voyez ce qu’on y a dit dans Infinitary, et mettez fin au lien quand vous avez terminé.
 ---
@@ -86,6 +86,7 @@ Pendant votre première semaine de partage, la limite est de 3 liens d’au plus
 
 La carte est scellée sur votre ordinateur avec une clé qui fait partie du lien, après le `#`.
 Les navigateurs n’envoient jamais cette partie, donc le service de partage ne garde que ce qu’il ne peut pas ouvrir.
+La première fois qu’un navigateur ouvre un lien, sa page le signale, et le service de partage compte un lecteur, sans adresse et sans rien qui nomme le lien ou le navigateur.
 Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
 Une organisation peut désactiver le partage avec `disableCardSharing` ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
