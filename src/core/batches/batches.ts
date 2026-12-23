@@ -82,6 +82,7 @@ import {
   declarationsOf,
   type EndedClash,
   enqueue,
+  fixLeft,
   fixWaits,
   forms,
   hasJoinedFixRefusal,
@@ -444,8 +445,10 @@ export class Batches {
     const record = this.record(repoId);
     const open = record.open;
     const trial = repairTrialOf(record);
-    // An early run with a held batch's fix is read at its own commit (`repairSet.fixes[].trial`).
-    return reading && (reading.head === open?.head || reading.head === trial?.head)
+    // An early run with a held batch's fix is read at its own commit (`repairSet.fixes[].trial`),
+    // and a held batch waiting for its fix at whatever its pull request carries (`follow`).
+    const awaitsFix = open?.hold !== undefined && record.repairSet?.awaits !== undefined;
+    return reading && (reading.head === open?.head || reading.head === trial?.head || awaitsFix)
       ? reading
       : undefined;
   }
@@ -1166,17 +1169,17 @@ export class Batches {
     if (open.hold && record.repairSet?.awaits !== undefined) {
       if (awaitedJoins(record)) return this.recombine(repo, record, "fixes");
       // Its checks are still read while it waits, so the panel's "a check still runs" stays
-      // true only while one does, and a restart's unread checks end at this pass.
-      if (pull.headSha === open.head) {
-        const checks = await forge.checks({
-          number: pull.number,
-          url: open.url ?? null,
-          branch: open.branch,
-          headSha: open.head,
-          title: pull.title ?? this.stories.title(open.members),
-        });
-        this.read(repo.id, open.head, checks.items);
-      }
+      // true only while one does, and a restart's unread checks end at this pass. They are
+      // read at whatever its pull request carries: its held version, or the commit of an
+      // early run dropped by the send-back, which nothing pushes over until the fix joins.
+      const checks = await forge.checks({
+        number: pull.number,
+        url: open.url ?? null,
+        branch: open.branch,
+        headSha: pull.headSha,
+        title: pull.title ?? this.stories.title(open.members),
+      });
+      this.read(repo.id, pull.headSha, checks.items);
       return record;
     }
     if (sent) return this.merges.settleUnconfirmed(repo, record, forge, open);
@@ -1409,6 +1412,10 @@ export class Batches {
         (join !== "retry" && (hasMemberRefusal(record, "combine") || hasJoinedFixRefusal(record))))
     )
       return record;
+    // A batch that held never combines again without the fix that joined it while that fix's
+    // next version is not yet in line, as while it is still in its own branch check: its held
+    // changes would only fail again. Try again is the repair's own call.
+    if (join !== "retry" && fixLeft(record) !== undefined) return record;
     // A change waits for its base while that task is live; once it closed, merged or not, the combine decides.
     const changes = carried(
       record,
