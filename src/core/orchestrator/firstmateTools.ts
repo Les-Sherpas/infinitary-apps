@@ -26,6 +26,7 @@ import {
   createCloseCardTool,
   createEmitCardTool,
   type EmittedCard,
+  type NotedMutation,
   resolveFirstmateCardId,
 } from "../pi/cardTool";
 import { createCorrectionTool } from "../pi/correctionTool";
@@ -70,7 +71,7 @@ import {
 } from "./cancelledOnCard";
 import { captainWordsIn, heardDirection, OVERRIDE_REFUSED } from "./captainOverrides";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
-import { ownCardLineWords } from "./cardMutationText";
+import { answeringOnCommentWords, isCommentLine, ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
 import type { DecisionCapture } from "./decisionCapture";
 import { refuseStepDone } from "./doneClose";
@@ -585,6 +586,23 @@ export function buildFirstmateTools(
       );
     }
   };
+  // A comment on someone else's card ignores answering true, so its receipt
+  // says so and names each message the write was read for that the captain
+  // typed in the main message box and that nothing answers yet (INF-16917).
+  const answeringNoted = (
+    mutation: CardMutation,
+    answering: boolean | undefined,
+  ): CardMutation | NotedMutation => {
+    if (answering !== true || !isCommentLine(mutation)) return mutation;
+    const ending = supervisor.askEnding;
+    const open = host.asks.credited(host.turn.read).flatMap((askId) => {
+      const thread = ending.thread(askId);
+      return thread && !thread.ask.typedUnder && ending.state(thread).kind === "missing"
+        ? [{ id: askId, excerpt: excerptOf(thread.ask.text) }]
+        : [];
+    });
+    return { mutation, note: answeringOnCommentWords(open) };
+  };
   const emitCard = createEmitCardTool(
     (card) => {
       // A write on someone else's card is a contribution
@@ -593,7 +611,7 @@ export function buildFirstmateTools(
       const contribution = supervisor.contributeAsFirstmate(card);
       if (contribution) {
         noteTyped(contribution, true);
-        return contribution;
+        return answeringNoted(contribution, card.answering);
       }
       const written: OwnCardWrite = {};
       const cardId = supervisor.addFirstmateCard(
@@ -688,7 +706,7 @@ export function buildFirstmateTools(
       // on its own card as on anyone's, and the card stays as it is
       // (INF-6128). The id resolves as a revision's would: a card on the
       // record by its own id, else its own card under that stable id.
-      onReplyAlone: (reply) => {
+      onReplyAlone: ({ answering, ...reply }) => {
         const target = supervisor.cards.targetOf({ actor: "firstmate" }, reply.cardId);
         const cardId = target.kind === "new" ? resolveFirstmateCardId(reply.cardId) : target.id;
         const others = target.kind !== "new" && target.kind !== "own";
@@ -712,7 +730,7 @@ export function buildFirstmateTools(
         }
         const mutation = supervisor.cards.replyAs({ actor: "firstmate" }, { ...reply, cardId });
         noteTyped(mutation, others);
-        return mutation;
+        return others ? answeringNoted(mutation, answering) : mutation;
       },
     },
   );
