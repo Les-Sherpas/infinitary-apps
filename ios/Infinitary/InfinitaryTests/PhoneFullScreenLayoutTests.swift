@@ -17,15 +17,17 @@ import XCTest
 
     private let width: CGFloat = 393, room: CGFloat = 852 - 59 - 34, bottomSafe: CGFloat = 34
     /// A one-line message box with its 8-point gaps above and below, and the pill's chevrons around a count.
-    private let boxHeight: CGFloat = 64, pill = CGSize(width: 120, height: 48)
+    private let boxHeight: CGFloat = 64, standardPill = CGSize(width: 120, height: 48)
     /// What the workspace hands the layout as the row's travel: the row and the bottom safe area, less the card's
     /// 8 points (`PhoneMessageContext.chromeSpan`).
     private var span: CGFloat { boxHeight + bottomSafe - 8 }
 
-    private func drawn(hidden: Bool, ride: CGFloat = 0, slides: Bool = true, size: CGSize? = nil, span: CGFloat? = nil) async throws -> Frames {
+    private func drawn(hidden: Bool, ride: CGFloat = 0, slides: Bool = true, size: CGSize? = nil, span: CGFloat? = nil,
+                       pill: CGSize? = nil, call: Bool = false) async throws -> Frames {
         let frames = Frames()
+        let pill = pill ?? standardPill
         let width = size?.width ?? self.width, room = size?.height ?? self.room
-        let view = PhonePagesLayout(pages: .column, besideRow: true, chromeHidden: hidden, chromeRide: ride,
+        let view = PhonePagesLayout(pages: .column, besideRow: true, call: call, chromeHidden: hidden, chromeRide: ride,
                                     chromeSpan: span ?? self.span, slides: slides) {
             Color.clear
                 .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frames.stage = $0 }
@@ -103,5 +105,25 @@ import XCTest
         let hidden = try await drawn(hidden: true, size: size, span: sideSpan)
         XCTAssertEqual(hidden.stage.maxY, rest.stage.maxY + sideSpan, accuracy: 0.5, "Hidden, the card runs the row's room further")
         XCTAssertGreaterThanOrEqual(hidden.composer.minY, size.height, "Hidden, the row stands past the room's foot")
+    }
+
+    /// Android's least box widths on the iPhone: 104 points for the box's capsule beside the pill, 200 during a call.
+    /// Where the pill leaves less, as a pill grown by a large text size on a 320-point phone, the pager stands above a
+    /// whole-width box under the card rather than crushing the box.
+    func testAPillTooWideLeavesThePagerAboveAWholeWidthBox() async throws {
+        let narrow = CGSize(width: 320, height: 568 - 20)
+        // 320 less the 16-point gutters leaves 288: a 200-point pill and 8 points leave the capsule 80, under 104.
+        let crowded = try await drawn(hidden: false, size: narrow, pill: CGSize(width: 200, height: 48))
+        XCTAssertEqual(crowded.composer.minX, 0, accuracy: 0.5, "The box takes the whole width")
+        XCTAssertEqual(crowded.composer.maxX, 320, accuracy: 0.5)
+        XCTAssertLessThanOrEqual(crowded.pager.maxY, crowded.composer.minY + 0.5, "The pager stands above the box")
+        XCTAssertLessThanOrEqual(crowded.stage.maxY, crowded.pager.minY + 0.5, "The card ends above the pager")
+        // A 176-point pill leaves exactly 104: the row holds.
+        let fits = try await drawn(hidden: false, size: narrow, pill: CGSize(width: 176, height: 48))
+        XCTAssertEqual(fits.composer.minX + 16, fits.pager.maxX + 8, accuracy: 0.5, "At 104 points the box stands beside the pill")
+        // During a call the same phone keeps 200 points for the call's row, so the standard pill leaves too little.
+        let call = try await drawn(hidden: false, size: narrow, call: true)
+        XCTAssertEqual(call.composer.minX, 0, accuracy: 0.5, "During a call the box takes the whole width")
+        XCTAssertLessThanOrEqual(call.pager.maxY, call.composer.minY + 0.5)
     }
 }

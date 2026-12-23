@@ -141,6 +141,9 @@ extension EnvironmentValues {
     /// The bottom row's height and the bottom safe area, which the card's end zone rides over.
     var rowHeight: CGFloat = 0
     var bottomSafe: CGFloat = 0
+    /// Home's width and the stage pager's own width, which decide whether the pill and the box share one row.
+    var homeWidth: CGFloat = 0
+    var pagerWidth: CGFloat = 0
     /// Reduce Motion turns every chrome move into a fade.
     var reduceMotion = false
     /// The shown card's count, which its head shows while the pager pill has stepped aside.
@@ -416,6 +419,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var besideRow: Bool {
         shown == .home && pages == .column && (horizontalSize == .compact || phoneOnItsSide(verticalSize)) && !composerOnTop
             && messageContext.cardShown && composer != nil && !maximized
+            // The pager's own width, the same under the card or in the pill, so the answer cannot flip as it moves.
+            && PhoneLayout.besideRowFits(width: messageContext.homeWidth, pill: messageContext.pagerWidth + 2 * PhoneLayout.pillPadding,
+                                         call: session.call.on)
     }
     /// The top bar steps aside: on Home while a card is read, on Panels while a panel is read.
     private var barStepsAside: Bool {
@@ -837,7 +843,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhonePagesLayout(pages: pages, composerUnderPanel: composerUnderPanel, composerOnTop: composerOnTop, maximized: maximized,
                          folds: heeded(room).folds, panelsFolded: panelsFolded, openDuo: openDuo,
                          cardWidth: openDuo && !wide ? nil : PhoneLayout.readingWidth(messageContext.cardWidth),
-                         besideRow: besideRow && !messageContext.composerFocused,
+                         besideRow: besideRow && !messageContext.composerFocused, call: session.call.on,
                          chromeHidden: besideRow && messageContext.chromeHidden, chromeRide: messageContext.chromeRide,
                          chromeSpan: messageContext.chromeSpan, slides: !reduceMotion) {
             if paged {
@@ -885,10 +891,13 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     .layoutValue(key: PhonePagesRole.self, value: .composer)
             }
         }.phoneReadsRoom($room)
-            // Home's insets: the bottom one the card's end zone rides over, and the top one the top bar's leaving and return
-            // move (`PhoneMessageContext.topShift`). One reader for both: a second geometry reader around the cards left
-            // an iPad's card body read by assistive tech through a stale transform, at places the body no longer drew.
-            .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { insets in
+            // Home's insets and width: the bottom inset the card's end zone rides over, the top one the top bar's leaving
+            // and return move (`PhoneMessageContext.topShift`), and the width the bottom row fits in. One reader for all:
+            // a second geometry reader around the cards left an iPad's card body read by assistive tech through a stale
+            // transform, at places the body no longer drew.
+            .onGeometryChange(for: HomeGeometry.self) { HomeGeometry(insets: $0.safeAreaInsets, width: $0.size.width) } action: { home in
+                let insets = home.insets
+                if messageContext.homeWidth != home.width { messageContext.homeWidth = home.width }
                 if messageContext.bottomSafe != insets.bottom { messageContext.bottomSafe = insets.bottom }
                 let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow)
                 messageContext.homeTopChanged(insets.top, windowTop: window?.safeAreaInsets.top ?? 0)
@@ -1297,4 +1306,10 @@ private struct PhoneActivitySummary: View {
 struct PhoneTopShift: Equatable {
     var count = 0
     var by: CGFloat = 0
+}
+
+/// Home's one geometry reading: its safe-area insets and its width.
+private struct HomeGeometry: Equatable {
+    var insets: EdgeInsets
+    var width: CGFloat
 }

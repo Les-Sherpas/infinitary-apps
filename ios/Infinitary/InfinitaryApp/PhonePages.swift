@@ -126,6 +126,8 @@ struct PhonePagesLayout: Layout {
     /// The captain's full-screen cards: the pager's pill at the left of one bottom row and the message box beside it,
     /// the card from under the top bar to the box's own 8-point gap above the row.
     var besideRow = false
+    /// A call is on, so the box beside the pill keeps the wider least width its call row needs.
+    var call = false
     /// Reading stepped the row aside: the stage runs `chromeSpan` further down, to 8 points above the screen's edge,
     /// and the row stands that far down, less what it has ridden back in at the end of the words (`chromeRide`).
     var chromeHidden = false
@@ -187,7 +189,8 @@ struct PhonePagesLayout: Layout {
                 }
                 return
             }
-            if besideRow {
+            // A pill that leaves the box less than its least width keeps the column's pager above a whole-width box.
+            if besideRow, PhoneLayout.besideRowFits(width: frame.width, pill: pagerSize.width, call: call) {
                 let pagerX = frame.minX + PhoneTheme.space4
                 // The box keeps its own 16-point gutters, so it starts 8 points after the pill.
                 let boxX = pagerSize.width > 0 ? pagerX + pagerSize.width + PhoneTheme.space2 - PhoneTheme.space4 : frame.minX

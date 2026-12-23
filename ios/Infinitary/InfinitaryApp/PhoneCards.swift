@@ -78,7 +78,7 @@ struct PhoneCards<Content: View>: View {
     /// The pager as the bottom row's pill (`PhoneMessageContext.besideRow`): its chevrons close around the count on the
     /// message box's glass, 48 points tall as the box is; under Reduce Motion it fades where the row would slide.
     private var pagerPill: some View {
-        pager.padding(.horizontal, 4).frame(minHeight: 48).phoneInput(floating: true)
+        pager.padding(.horizontal, PhoneLayout.pillPadding).frame(minHeight: 48).phoneInput(floating: true)
             .opacity(reduceMotion && messageContext.chromeHidden ? messageContext.chromeRide : 1)
             .accessibilityHidden(messageContext.chromeHidden && messageContext.chromeRide < 1)
     }
@@ -572,6 +572,10 @@ struct PhoneCards<Content: View>: View {
                         .accessibilityLabel(words)
                 }.accessibilityIdentifier("card-new")
             }
+        }
+        // Measured as it stands, under the card or in the pill, for the bottom row's fit (`PhoneLayout.besideRowFits`).
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+            if messageContext.pagerWidth != width { messageContext.pagerWidth = width }
         }
         .background {
             PhonePagerKeys(previous: canPagePrevious ? { page(-1) } : nil, next: canPageNext ? { page(1) } : nil,
