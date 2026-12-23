@@ -6029,6 +6029,7 @@ settingsForgeCommitChangeLabel	host,where
 settingsForgeCommitDefault		
 settingsForgeCommitEmail		
 settingsForgeCommitGit	where	
+settingsForgeCommitGitElse	address,where	
 settingsForgeCommitHint	where	
 settingsForgeCommitSaveFailed		
 settingsForgeCommitUnreadable		

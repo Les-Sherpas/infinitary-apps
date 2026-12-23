@@ -6035,6 +6035,7 @@ public enum PhoneMessages {
     public static func `settingsForgeCommitDefault`() -> String { PhoneWords.format("settingsForgeCommitDefault", []) }
     public static func `settingsForgeCommitEmail`() -> String { PhoneWords.format("settingsForgeCommitEmail", []) }
     public static func `settingsForgeCommitGit`(`where`: String) -> String { PhoneWords.format("settingsForgeCommitGit", [`where`]) }
+    public static func `settingsForgeCommitGitElse`(`address`: String, `where`: String) -> String { PhoneWords.format("settingsForgeCommitGitElse", [`address`, `where`]) }
     public static func `settingsForgeCommitHint`(`where`: String) -> String { PhoneWords.format("settingsForgeCommitHint", [`where`]) }
     public static func `settingsForgeCommitSaveFailed`() -> String { PhoneWords.format("settingsForgeCommitSaveFailed", []) }
     public static func `settingsForgeCommitUnreadable`() -> String { PhoneWords.format("settingsForgeCommitUnreadable", []) }
@@ -14849,6 +14850,7 @@ extension PhoneWords {
         "settingsForgeCommitDefault": [],
         "settingsForgeCommitEmail": [],
         "settingsForgeCommitGit": ["where"],
+        "settingsForgeCommitGitElse": ["address", "where"],
         "settingsForgeCommitHint": ["where"],
         "settingsForgeCommitSaveFailed": [],
         "settingsForgeCommitUnreadable": [],
