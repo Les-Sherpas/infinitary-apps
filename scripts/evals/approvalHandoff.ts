@@ -156,6 +156,12 @@ export type ApprovalCase = {
    * lines served in the turn; every other app action stays disconnected.
    */
   appActions?: ActionName[];
+  /**
+   * The reads behind `app_state`'s projects area, answered by the real dispatcher over the disposable
+   * project registry and task record, with no forge sign-in kept; every other app effect stays
+   * disconnected.
+   */
+  projectReads?: true;
   /** Reader offers kept in the disposable settings before the first mate opens, by account id. */
   allowanceReaderOffers?: Record<string, AllowanceReaderOfferState>;
 };
