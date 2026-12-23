@@ -19,7 +19,7 @@ import { encodePng } from "./pictureFixtures";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import { shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * The browser door (docs/browser-door.md), from the approved plan for
@@ -169,12 +169,16 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     // the message box's hint never names the dictation key. The window decides from two reads it
     // makes as it opens, the recognizer's place and the dictation choice, which the page refuses
     // as the desktop program's alone. The same reads asked again come back after the window's own,
-    // and a frame after that the hint is drawn from both.
+    // and a frame after that the hint is drawn from both. The box is focused first: while it is
+    // not, the Vim keys' hint names the key that returns to it instead, whatever dictation does.
     await tab.evaluate(async () => {
       await window.infinitary.voice.recognizer();
       await window.infinitary.settings.getDictation().catch(() => null);
-      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
     });
+    await focusOn(promptInput(tab));
+    await tab.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))),
+    );
     await expect(promptInput(tab)).toHaveAttribute("placeholder", /.+/);
     expect(await promptInput(tab).getAttribute("placeholder")).not.toContain(dictationCap());
 
