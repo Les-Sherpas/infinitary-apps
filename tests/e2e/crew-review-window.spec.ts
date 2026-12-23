@@ -1,5 +1,3 @@
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "@shared/feed";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -72,10 +70,10 @@ test("a crewmate reads the last day's tasks and the captain's conversation throu
     .map((message) => message.text)
     .find((text) => text.includes("rounds"));
   expect(answer).toBeDefined();
-  writeFileSync(
-    join(test.info().outputDir, "review-window-answer.txt"),
-    `$ ${REVIEW_WINDOW_READS}\n${answer}\n`,
-  );
+  await test.info().attach("Review window answer", {
+    body: `$ ${REVIEW_WINDOW_READS}\n${answer}\n`,
+    contentType: "text/plain",
+  });
   // The task window: this task, updated in the last day, with the window's token summary.
   expect(answer).toContain("matching:");
   expect(answer).toContain(taskKey);
