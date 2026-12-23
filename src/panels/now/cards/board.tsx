@@ -84,7 +84,7 @@ import {
   type TilePoint,
 } from "../boardTiles";
 import * as m from "../messages.generated";
-import { BoardAsksView } from "./boardAsksView";
+import { BoardAsksView } from "../boardAsksView";
 
 /**
  * The task board (docs/task-board.md; the design skill's

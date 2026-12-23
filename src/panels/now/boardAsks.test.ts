@@ -74,7 +74,7 @@ describe("Your asks' rows", () => {
     const tasks = [
       task({ id: "plan", status: "done", closedReason: "finished", closedAt: 50 }),
       task({ id: "hours", status: "active", activity: "running", createdAt: 10 }),
-      task({ id: "clock", status: "open", startPolicy: "auto", createdAt: 20 }),
+      task({ id: "clock", status: "open", startPolicy: "when-ready", createdAt: 20 }),
       done("setup", 60, "merged"),
       done("lasting", 70, "merged"),
     ];
@@ -126,7 +126,7 @@ describe("Your asks' rows", () => {
 
   it("keeps an ask when one of its tasks passes the project chip or the tag, and Find matches its words", () => {
     const tasks = [
-      task({ id: "fm", projectId: "proj-fm", tags: [{ id: "tag-ui", name: "ui", color: null }] }),
+      task({ id: "fm", projectId: "proj-fm", tags: [{ id: "tag-ui", name: "ui", by: "captain" }] }),
       task({ id: "web", projectId: "proj-web" }),
     ] as PanelTaskRow[];
     const answer = read([
@@ -183,7 +183,7 @@ describe("Your asks' rows", () => {
     type State = { name: string; row: (id: string) => PanelTaskRow; fact?: PanelReleaseFact; own: boolean };
     const states: State[] = [
       { name: "backlog", row: (id) => task({ id }), own: true },
-      { name: "queued", row: (id) => task({ id, startPolicy: "auto" }), own: true },
+      { name: "queued", row: (id) => task({ id, startPolicy: "when-ready" }), own: true },
       { name: "working", row: (id) => task({ id, status: "active", activity: "running" }), own: true },
       { name: "finished", row: (id) => done(id, 5), own: false },
       { name: "merged-in-app", row: (id) => done(id, 5, "merged"), fact: { kind: "build", holds: true, version: "1", lacking: [] }, own: false },

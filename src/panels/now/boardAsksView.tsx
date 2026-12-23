@@ -7,8 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { type AskLine, type AskPage, askLinesOf } from "../boardAsks";
-import * as m from "../messages.generated";
+import { type AskLine, type AskPage, askLinesOf } from "./boardAsks";
+import * as m from "./messages.generated";
 
 /**
  * Your asks as the board draws it (docs/task-board.md, "Your asks"): a page
@@ -56,11 +56,19 @@ export function BoardAsksView({
     if (!landing) return;
     const id =
       landing.at === "first" ? lines[0]?.id : landing.at === "last" ? lines.at(-1)?.id : landing.at;
-    const element = id ? lineOf(id) : null;
-    if (element) {
+    if (!id || !lineOf(id)) return;
+    setLanding(null);
+    // A page just put up cannot take focus until its frame can; the board's
+    // other landings try again each frame the same way.
+    const land = (frames: number) => {
+      const element = lineOf(id);
+      if (!element) return;
       focusWithRing(element);
-      setLanding(null);
-    }
+      if (element.ownerDocument.activeElement !== element && frames > 0) {
+        requestAnimationFrame(() => land(frames - 1));
+      }
+    };
+    land(120);
   }, [landing, page]);
 
   const onKey = (event: ReactKeyboardEvent<HTMLElement>) => {
