@@ -413,6 +413,21 @@ describe("shared-code process-state guard", () => {
     expect(run.output).toContain("Error.prepareStackTrace");
   }, 120_000);
 
+  // A shared unit file that autospied node:fs left ReadStream's open spied, and
+  // later files in its worker hung on a file hash whose read stream never
+  // opened (replyFiles.restart and crewSteer.pictures on Linux); the guard
+  // fails the file that leaves the spies.
+  it("refuses a file that leaves Vitest spies on node:fs's own objects", () => {
+    const run = runFixture(
+      scratchDir("infinitary-shared-code-"),
+      { INFINITARY_FIXTURE_STATE_LEAK: "fs-spy" },
+      sharedConfig,
+    );
+    expect(run.status).toBe(1);
+    expect(run.output).toContain("isolatedUnit");
+    expect(run.output).toContain('"fs.ReadStream.prototype.open"');
+  }, 120_000);
+
   // A crew computer's shell already holds the value the Claude SDK writes on import
   // (INF-9787, fix 8): the guard still refuses the write there, as it does on CI.
   it("refuses the Claude SDK's directory write when the shell already holds it", () => {
