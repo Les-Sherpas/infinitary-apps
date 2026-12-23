@@ -849,15 +849,13 @@ test("a computer's Claude row checks for new models there while a session uses t
   // The client there before and after a new Sonnet shipped: the shipped
   // catalog, by id alone as model-lists.spec.ts's stand-in answers.
   const current: ClaudeModelRow[] = CLAUDE_MODELS.map((model) => ({ value: model.id }));
-  // The next Sonnet after the catalog's newest, which the catalog cannot name yet.
+  // The next Sonnet after the catalog's newest, which the catalog cannot
+  // name yet, so the row names it by its id as a home row does.
   const sonnet = CLAUDE_MODELS.find((model) => model.id.includes("sonnet"));
-  const [major, minor] = (sonnet?.name.match(/(\d+)\.(\d+)$/) ?? []).slice(1).map(Number);
+  const [major, minor] = (sonnet?.id.match(/(\d+)-(\d+)$/) ?? []).slice(1).map(Number);
   if (!sonnet || major === undefined || minor === undefined)
     throw new Error("the shipped catalog names no Sonnet");
-  const gained = {
-    id: sonnet.id.replace(/\d+-\d+$/, `${major}-${minor + 1}`),
-    name: sonnet.name.replace(/\d+\.\d+$/, `${major}.${minor + 1}`),
-  };
+  const gained = { id: sonnet.id.replace(/\d+-\d+$/, `${major}-${minor + 1}`) };
   const listed = { rows: current, folders: [] as string[] };
   const { app, page, deviceId } = await homeAndComputer({
     claude: claude.options,
@@ -898,7 +896,7 @@ test("a computer's Claude row checks for new models there while a session uses t
       { timeout: 25_000 },
     );
     await expect(line).toContainText(
-      m.settingsSubscriptionsModelCheckNewNotInUse({ model: gained.name }),
+      m.settingsSubscriptionsModelCheckNewNotInUse({ model: gained.id }),
     );
     expect(listed.folders.length).toBeGreaterThan(before);
     // Focus returns to the row's menu button when the menu closes, and its
