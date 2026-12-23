@@ -32,6 +32,9 @@ const planSchema = z.object({
   scale: z.enum(["pilot", "full"]),
   root: absolute,
   inputCeiling: z.number().int().min(1).max(700_000_000),
+  // The client updates itself: every shard of a round names the same executable and the version it
+  // must still report, so no shard or seat runs another one (`comparisonClientHolds`).
+  client: z.object({ executable: absolute, version: z.string().regex(/^\d+\.\d+\.\d+$/, "Name the version as x.y.z") }),
   cases: z.array(caseSchema),
   pairs: z.object({ skip: z.number().int().min(0), take: z.number().int().min(1) }).optional(),
 });
@@ -163,6 +166,7 @@ export function comparisonEvaluation(plan: Plan, manifest: string): EvaluationMo
     name: "claude-code-compare", cases, workspace: COMPARE_LIMITS,
     providerReruns: 0, runCalls: trialCount * COMPARE_LIMITS.requests, runInputTokens: plan.inputCeiling,
     comparison: {
+      client: plan.client,
       roundInput: plan.inputCeiling,
       design: hash({ scale: plan.scale, tasks: plan.cases.map((task) => ({ task, patch: hash(readFileSync(task.acceptance.patch).toString("utf8")) })) }),
       expectedPairs: plan.scale === "full" ? 36 : 6,

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { EvalCall, EvalRun } from "./approvalHandoff.ts";
-import { type ComparisonCall, type ComparisonTrial, COMPARE_LIMITS, groupBy } from "./claudeCodeCompareScore.ts";
+import { type ComparisonCall, type ComparisonTrial, COMPARE_CLIENT_CHANGED, COMPARE_LIMITS, groupBy } from "./claudeCodeCompareScore.ts";
 import type { GateRequest } from "./inputGate.ts";
 import type { Sheet } from "./runner.ts";
 
@@ -13,6 +13,7 @@ type GateReading = { requests: GateRequest[]; trialMs: number; totals: { overBou
 const interrupted = new Set([
   "provider failure", "no observed model request", "signed_out", "no_headroom", "refused",
   "infrastructure failure", "Claude crewmate client ended", "run budget", "missing served-model evidence", "round input limit",
+  COMPARE_CLIENT_CHANGED,
 ]);
 const bounded = new Set(["case call limit", "model call limit", "input token limit", "trial time limit"]);
 

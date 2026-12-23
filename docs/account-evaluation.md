@@ -706,7 +706,7 @@ It also counts, per arm, briefs recorded before the first edit, Before pictures 
 `--module scripts/evals/claudeCodeCompare.ts --arm commands` compares two development runs on the same local base, with the existing run sheet, account lease, isolated host and usage artifacts.
 Fetch `origin/main` and start the round on its exact clean head.
 Continue later shards from that same commit after fetching again; it must still be in the live default branch’s history.
-Every sheet binds that source and the installed Claude client version.
+Every sheet binds that source and the manifest's Claude client: the executable every seat runs and the version it reports.
 Name the same Claude account and `claude-opus-5-5` for both roles.
 Both sides use `xhigh` effort and no retries.
 The Infinitary trial runs a fresh first mate filing turn with the original words and the production prompt, then the production Default builder on the task's prepared intent brief, ending at the first accepted story.
@@ -727,6 +727,9 @@ The manifest has:
 - `root`: absolute disposable workspace folder outside the source, mirrors and real app profiles; use a dedicated folder.
 - `inputCeiling`: the hard maximum total input for this sheet, at most 100 million for the pilot and 700 million for the full run.
   Show the exact sheet before approved spend; the 100 million standing allowance is for the round, not each shard.
+- `client`: `{ "executable": ..., "version": "x.y.z" }`, the absolute path of the Claude Code client every seat runs and the version its `--version` reports.
+  Name the version's own file, such as `~/.local/share/claude/versions/2.1.356` written out in full, rather than a link the client's updater moves.
+  The sheet, its live run and each seat check that the file is there and reports that version: a sheet or run that fails is refused, and a seat that fails does not open, so the run stops and its pair reads interrupted (`Claude client changed`).
 - `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
 - Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
   Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
@@ -742,6 +745,8 @@ Cases alternate which side goes first, run one at a time, and reuse the base-onl
 The case home starts empty.
 It is the home folder of every command a builder runs, through the case's shell prefix, and the Infinitary builder's personal folder.
 Each seat's Claude client keeps the computer's own home folder, where the account's folder and its sign-in live: on a Mac the sign-in sits in that home's Keychain, and under the case home the client answers "Not logged in" before any request.
+Every seat, the first mate's included, runs the manifest's client with its advisor off (`CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`, `comparisonClientEnv` in `scripts/evals/runner.ts`).
+Claude Code 2.1.356 adds the advisor to every Opus 5.5 request as a server tool without `max_uses`, the only bound the API gives a server tool's calls, so the input gate would refuse each request; with it off on both sides the pair stays matched, and the comparison does not measure the advisor.
 Name an offline dependency cache in the install command when the project needs one.
 Neither working copy has a remote, normal `git push` and `gh` are refused, and only the Infinitary builder can reach its disposable task channel.
 Use reviewed local source, install commands and hidden tests.
