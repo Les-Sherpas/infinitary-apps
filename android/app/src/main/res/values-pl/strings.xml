@@ -9933,6 +9933,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">zalogowano wczoraj</string>
     <string name="settingsWebsiteSignInsStorage">Pozostają w profilu przeglądarki tego komputera, a nie w chronionym magazynie.</string>
     <string name="settingsWebsiteSignInsUnreachable">Nie udało się teraz zapytać komputera %1$s o jego strony.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">%1$s d temu</item>
+        <item quantity="few">%1$s d temu</item>
+        <item quantity="many">%1$s d temu</item>
+        <item quantity="other">%1$s d temu</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">%1$s godz. temu</item>
+        <item quantity="few">%1$s godz. temu</item>
+        <item quantity="many">%1$s godz. temu</item>
+        <item quantity="other">%1$s godz. temu</item>
+    </plurals>
+    <string name="settleAgoJustNow">przed chwilą</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">%1$s min temu</item>
+        <item quantity="few">%1$s min temu</item>
+        <item quantity="many">%1$s min temu</item>
+        <item quantity="other">%1$s min temu</item>
+    </plurals>
     <string name="settleApprovalChanges">poproszono o zmiany</string>
     <string name="settleApprovalChangesBy">o zmiany prosi: %1$s</string>
     <string name="settleApprovalDraftAsks">twoje kliknięcie wyśle prośbę o zatwierdzenie do: %1$s, a po zatwierdzeniu scali zmianę</string>
@@ -9948,6 +9967,32 @@
     <string name="settleApprovalWaitsOn">czeka na: %1$s</string>
     <string name="settleApprovalWaitsOnOwners">czeka na: %1$s (właściciele kodu)</string>
     <string name="settleApprovalWaitsOnSomeOwners">czeka na: %2$s (właściciele kodu: %1$s)</string>
+    <string name="settleBatchFailed">niezaliczona</string>
+    <string name="settleBatchInBatch">w przebiegu pakietu</string>
+    <string name="settleBatchLabel">Kontrola pakietu</string>
+    <string name="settleBatchNeverRan">Nigdy tam nie uruchomiono: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Nie wiadomo, których kontroli nigdy tam nie uruchomiono.</string>
+    <string name="settleBatchOpenRun">Otwórz przebieg</string>
+    <string name="settleBatchPassed">zaliczona</string>
+    <string name="settleBatchPaused">wstrzymana</string>
+    <string name="settleBatchSentBackOnce">odesłano raz</string>
+    <string name="settleBatchSentBackSummaryOnce">Odesłano z pakietu raz</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">Odesłano z pakietu %1$s raz</item>
+        <item quantity="few">Odesłano z pakietu %1$s razy</item>
+        <item quantity="many">Odesłano z pakietu %1$s razy</item>
+        <item quantity="other">Odesłano z pakietu %1$s razy</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Odesłano z pakietu dwa razy</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">odesłano %1$s raz</item>
+        <item quantity="few">odesłano %1$s razy</item>
+        <item quantity="many">odesłano %1$s razy</item>
+        <item quantity="other">odesłano %1$s razy</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">odesłano dwa razy</string>
+    <string name="settleBatchWaiting">oczekuje</string>
+    <string name="settleBatchWaitingUntil">Czeka na kontrolę pakietu; następny pakiet startuje o %1$s</string>
     <string name="settleBranchOpenElsewhere">gałąź, z którą zmiana ma zostać scalona, jest otwarta w innym folderze – najpierw przełącz ten folder na inną gałąź</string>
     <string name="settleCannotMerge">Nie można scalić: %1$s</string>
     <string name="settleCare">Staranność: %1$s</string>
@@ -9956,24 +10001,64 @@
     <string name="settleChangeDraftUnanswered">prośba o oznaczenie jako gotowy pozostała bez odpowiedzi i pull request nadal jest wersją roboczą</string>
     <string name="settleChecksLabel">Kontrole</string>
     <string name="settleChecksNotRead">jeszcze nie odczytano</string>
+    <string name="settleChecksQueuedFor">czeka w kolejce swojego CI od %1$s</string>
+    <string name="settleChecksRestAfter">%1$s po %2$s · start %4$s · odczyt %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · odczyt %2$s</string>
+    <string name="settleChecksRestFor">%1$s od %2$s · start %4$s · odczyt %3$s</string>
+    <string name="settleChecksRestIn">%1$s w %2$s · start %4$s · odczyt %3$s</string>
+    <string name="settleChecksRestRead">odczyt %1$s</string>
+    <string name="settleChecksRestStarted">start %2$s · odczyt %1$s</string>
     <string name="settleCouldNotDiscard">Nie udało się odrzucić: %1$s</string>
     <string name="settleDiscardedPullOpen">Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: %2$s. %1$s</string>
     <string name="settleDiscarding">Odrzucanie</string>
     <string name="settleDiscardingAfterTurn">Odrzucenie nastąpi, gdy członek załogi skończy to, co teraz robi</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$s godz. %2$s min</item>
+        <item quantity="few">%1$s godz. %2$s min</item>
+        <item quantity="many">%1$s godz. %2$s min</item>
+        <item quantity="other">%1$s godz. %2$s min</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$s min</item>
+        <item quantity="few">%1$s min</item>
+        <item quantity="many">%1$s min</item>
+        <item quantity="other">%1$s min</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">poniżej 1 min</string>
     <string name="settleFollowupDeferred">po scaleniu tej zmiany czeka na twoje „Uruchom”</string>
     <string name="settleFollowupDeferredSentence">Czeka na scalenie tej zmiany, a potem na twoje „Uruchom”. Nie blokuje tego scalenia.</string>
     <string name="settleFollowupFilingVerdict">Werdykt twojego pierwszego oficera: %1$s</string>
     <string name="settleIntoBranch">do gałęzi %1$s</string>
     <string name="settleLinesGenerated">wygenerowane: %1$s</string>
     <string name="settleLinesGeneratedRest">w plikach wygenerowanych: %1$s</string>
+    <string name="settleLinesRest">dodano +%1$s · usunięto −%2$s</string>
     <string name="settleMerging">Scalanie</string>
     <string name="settleMergingAfterTurn">Scalenie nastąpi, gdy członek załogi skończy to, co teraz robi</string>
     <string name="settleMergingChange">Scalanie: %1$s</string>
     <string name="settleMergingChangeAfterTurn">Scalenie (%1$s) nastąpi, gdy członek załogi skończy to, co teraz robi</string>
+    <string name="settleOverrideLabel">Wyjątek</string>
     <string name="settleProjectAddressChanged">Adres projektu się zmienił. Pokaż nową kartę scalenia.</string>
+    <string name="settleQueuedFor">w kolejce od %1$s</string>
+    <string name="settleReviewBlocked">zablokowana</string>
+    <string name="settleReviewEarlier">zaliczona w starszej wersji</string>
+    <string name="settleReviewFindings">ustalenia</string>
+    <string name="settleReviewLabel">Recenzja</string>
+    <string name="settleReviewOpen">trwa</string>
+    <string name="settleReviewPassed">zaliczona</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · ryzyko %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · ryzyko %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · ryzyko %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · ryzyko %1$s.</string>
+    <string name="settleReviewUncovered">Nie obejmuje %1$s, czyli proponowanej wersji.</string>
+    <string name="settleRunRest">Zlecony przebieg %3$s na %2$s, który aplikacja obserwuje; odczyt %1$s</string>
+    <string name="settleRunningFor">w toku od %1$s</string>
     <string name="settleVerdictBaselineBlocked">Zepsute także na gałęzi głównej</string>
     <string name="settleVerdictFailsOnMain">Nie przechodzi także na gałęzi głównej</string>
+    <string name="settleVerdictMainLine">Najnowszy przebieg tej kontroli na gałęzi głównej też się nie powiódł, na %2$s, odczyt %1$s, więc błąd leży poza tą zmianą; aplikacja obserwuje przebieg na gałęzi głównej.</string>
     <string name="settleVerdictMissing">Jeszcze nie zdiagnozowano</string>
     <string name="settleVerdictOwnRegression">Spowodowane tą zmianą</string>
     <string name="settleVerdictSuspectedFlake">Podejrzenie sporadycznego błędu</string>
@@ -10353,6 +10438,7 @@
         <item quantity="other">%1$s niezaliczonej</item>
     </plurals>
     <string name="taskChecksIncomplete">odczyt niepełny</string>
+    <string name="taskChecksMergedOutside">scalono poza aplikacją</string>
     <string name="taskChecksNeedsDecision">wymaga decyzji</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s wymaga decyzji</item>
@@ -10367,8 +10453,10 @@
         <item quantity="many">%1$s neutralnych</item>
         <item quantity="other">%1$s neutralnej</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">nie ma jeszcze pull requesta</string>
     <string name="taskChecksNone">bez kontroli</string>
     <string name="taskChecksNoneReported">nic nie zgłoszono</string>
+    <string name="taskChecksOtherVersion">nie odczytano dla tej wersji</string>
     <string name="taskChecksOutOfDate">nieaktualna</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s nieaktualna</item>

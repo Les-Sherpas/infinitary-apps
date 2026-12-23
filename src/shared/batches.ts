@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { formatTime, servedDateTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { type Said, said } from "./i18n/said.ts";
 
 /**
  * Batches of your own (docs/forge.md, "Batches of your own"): one person's
@@ -915,7 +916,7 @@ export type BatchStatus = {
   /**
    * When the next batch starts, epoch ms, while the change waits in line under
    * the project's batch gap: a person's card words this time in their own form
-   * (`waitingUntilWords`).
+   * (`waitingUntilSaid`).
    */
   startsAt?: number;
 };
@@ -1011,6 +1012,14 @@ export function waitingUntilWords(startsAt: number, reader: "served" | "shown"):
   return BATCH_STATUS_WORDS.waitingUntil(
     reader === "served" ? servedDateTime(startsAt, TIME_OF_DAY) : formatTime(startsAt, TIME_OF_DAY),
   );
+}
+
+/**
+ * The same wait as a person's merge card says it: a fact each window words
+ * in its own language, the time in its own form.
+ */
+export function waitingUntilSaid(startsAt: number): Said {
+  return said("settleBatchWaitingUntil", { time: { time: startsAt } });
 }
 
 /**

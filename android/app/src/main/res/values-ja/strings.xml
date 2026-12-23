@@ -9069,6 +9069,16 @@
     <string name="settingsWebsiteSignInsSavedYesterday">昨日サインイン</string>
     <string name="settingsWebsiteSignInsStorage">これらはそのコンピューターのブラウザプロファイルに保管され、保護された保存場所には入りません。</string>
     <string name="settingsWebsiteSignInsUnreachable">現在 %1$s にサイトを問い合わせられませんでした。</string>
+    <plurals name="settleAgoDays">
+        <item quantity="other">%1$s日前</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="other">%1$s時間前</item>
+    </plurals>
+    <string name="settleAgoJustNow">たった今</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="other">%1$s分前</item>
+    </plurals>
     <string name="settleApprovalChanges">変更が要求されています</string>
     <string name="settleApprovalChangesBy">%1$s が変更を要求</string>
     <string name="settleApprovalDraftAsks">クリックで %1$s にレビューを依頼し、承認されたらマージします</string>
@@ -9084,6 +9094,26 @@
     <string name="settleApprovalWaitsOn">%1$s 待ち</string>
     <string name="settleApprovalWaitsOnOwners">%1$s 待ち（コードオーナー）</string>
     <string name="settleApprovalWaitsOnSomeOwners">%2$s 待ち（コードオーナー: %1$s）</string>
+    <string name="settleBatchFailed">失敗</string>
+    <string name="settleBatchInBatch">一括プルリクエストで実行中</string>
+    <string name="settleBatchLabel">一括チェック</string>
+    <string name="settleBatchNeverRan">そこで一度も実行されなかったチェック：%1$s。</string>
+    <string name="settleBatchNeverRanUnknown">そこで一度も実行されなかったチェックは不明です。</string>
+    <string name="settleBatchOpenRun">実行を開く</string>
+    <string name="settleBatchPassed">合格</string>
+    <string name="settleBatchPaused">一時停止中</string>
+    <string name="settleBatchSentBackOnce">1回差し戻し</string>
+    <string name="settleBatchSentBackSummaryOnce">一括プルリクエストから1回差し戻されました</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="other">一括プルリクエストから%1$s回差し戻されました</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">一括プルリクエストから2回差し戻されました</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="other">%1$s回差し戻し</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">2回差し戻し</string>
+    <string name="settleBatchWaiting">待機中</string>
+    <string name="settleBatchWaitingUntil">一括チェック待ち。次の一括プルリクエストは %1$s に始まります</string>
     <string name="settleBranchOpenElsewhere">マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください</string>
     <string name="settleCannotMerge">マージできません：%1$s</string>
     <string name="settleCare">慎重さ：%1$s</string>
@@ -9092,24 +9122,58 @@
     <string name="settleChangeDraftUnanswered">準備完了にする要求に応答がなく、まだドラフトのままです</string>
     <string name="settleChecksLabel">チェック</string>
     <string name="settleChecksNotRead">未取得</string>
+    <string name="settleChecksQueuedFor">CI のキューで%1$s待機中</string>
+    <string name="settleChecksRestAfter">%1$s（%2$s後に終了） · 開始 %4$s · 取得 %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · 取得 %2$s</string>
+    <string name="settleChecksRestFor">%1$s（%2$s経過） · 開始 %4$s · 取得 %3$s</string>
+    <string name="settleChecksRestIn">%1$s（所要 %2$s） · 開始 %4$s · 取得 %3$s</string>
+    <string name="settleChecksRestRead">取得 %1$s</string>
+    <string name="settleChecksRestStarted">開始 %2$s · 取得 %1$s</string>
     <string name="settleCouldNotDiscard">破棄できませんでした：%1$s</string>
     <string name="settleDiscardedPullOpen">破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%1$s</string>
     <string name="settleDiscardedPullOpenThen">破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%2$s。%1$s</string>
     <string name="settleDiscarding">破棄中</string>
     <string name="settleDiscardingAfterTurn">担当の乗組員が今の作業を終えたら破棄します</string>
+    <plurals name="settleDurationHours">
+        <item quantity="other">%1$s時間 %2$s分</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="other">%1$s分</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">1分未満</string>
     <string name="settleFollowupDeferred">このマージ後、あなたが開始を押すのを待ちます</string>
     <string name="settleFollowupDeferredSentence">このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。</string>
     <string name="settleFollowupFilingVerdict">一等航海士の判断: %1$s</string>
     <string name="settleIntoBranch">%1$s へ</string>
     <string name="settleLinesGenerated">生成ファイル %1$s</string>
     <string name="settleLinesGeneratedRest">生成ファイルで %1$s</string>
+    <string name="settleLinesRest">+%1$s 行追加 · −%2$s 行削除</string>
     <string name="settleMerging">マージ中</string>
     <string name="settleMergingAfterTurn">担当の乗組員が今の作業を終えたらマージします</string>
     <string name="settleMergingChange">%1$s をマージ中</string>
     <string name="settleMergingChangeAfterTurn">担当の乗組員が今の作業を終えたら %1$s をマージします</string>
+    <string name="settleOverrideLabel">保留の解除</string>
     <string name="settleProjectAddressChanged">プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。</string>
+    <string name="settleQueuedFor">%1$s待機中</string>
+    <string name="settleReviewBlocked">ブロック</string>
+    <string name="settleReviewEarlier">以前のバージョンで合格</string>
+    <string name="settleReviewFindings">指摘あり</string>
+    <string name="settleReviewLabel">レビュー</string>
+    <string name="settleReviewOpen">進行中</string>
+    <string name="settleReviewPassed">合格</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s。</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · リスク %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · リスク %2$s。</string>
+    <string name="settleReviewRestEnd">%1$s。</string>
+    <string name="settleReviewRestRisk">%2$s · リスク %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · リスク %1$s。</string>
+    <string name="settleReviewUncovered">提示中のバージョン %1$s には適用されません。</string>
+    <string name="settleRunRest">%2$s で依頼した実行 %3$s をアプリが見守っています。取得：%1$s</string>
+    <string name="settleRunningFor">%1$s実行中</string>
     <string name="settleVerdictBaselineBlocked">メインブランチでも壊れている</string>
     <string name="settleVerdictFailsOnMain">メインブランチでも失敗</string>
+    <string name="settleVerdictMainLine">メインブランチでのこのチェックの最新の実行も %2$s で失敗しました（取得：%1$s）。そのため失敗はこの変更の外にあります。アプリはメインブランチでのこのチェックの実行を見守っています。</string>
     <string name="settleVerdictMissing">未診断</string>
     <string name="settleVerdictOwnRegression">この変更が原因</string>
     <string name="settleVerdictSuspectedFlake">断続的な失敗の疑い</string>
@@ -9456,6 +9520,7 @@
         <item quantity="other">失敗 %1$s件</item>
     </plurals>
     <string name="taskChecksIncomplete">取得が不完全</string>
+    <string name="taskChecksMergedOutside">アプリの外でマージ済み</string>
     <string name="taskChecksNeedsDecision">判断が必要</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="other">判断が必要 %1$s件</item>
@@ -9464,8 +9529,10 @@
     <plurals name="taskChecksNeutralCount">
         <item quantity="other">中立 %1$s件</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">プルリクエストはまだありません</string>
     <string name="taskChecksNone">チェックなし</string>
     <string name="taskChecksNoneReported">報告なし</string>
+    <string name="taskChecksOtherVersion">このバージョンでは未取得</string>
     <string name="taskChecksOutOfDate">最新ではない</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="other">最新ではない %1$s件</item>

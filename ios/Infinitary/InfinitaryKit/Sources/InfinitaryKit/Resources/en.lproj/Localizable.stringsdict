@@ -4611,6 +4611,118 @@
       <string>%2$@ shows %1$ld numbers, and peak crew always leads. Press one on the picture to change it.</string>
     </dict>
   </dict>
+  <key>settleAgoDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ldd ago</string>
+      <key>other</key>
+      <string>%1$ldd ago</string>
+    </dict>
+  </dict>
+  <key>settleAgoHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ldh ago</string>
+      <key>other</key>
+      <string>%1$ldh ago</string>
+    </dict>
+  </dict>
+  <key>settleAgoMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ldm ago</string>
+      <key>other</key>
+      <string>%1$ldm ago</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackSummaryTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Sent back from its batch %1$ld times</string>
+      <key>other</key>
+      <string>Sent back from its batch %1$ld times</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>sent back %1$ld times</string>
+      <key>other</key>
+      <string>sent back %1$ld times</string>
+    </dict>
+  </dict>
+  <key>settleDurationHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ldh %2$@m</string>
+      <key>other</key>
+      <string>%1$ldh %2$@m</string>
+    </dict>
+  </dict>
+  <key>settleDurationMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ldm</string>
+      <key>other</key>
+      <string>%1$ldm</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

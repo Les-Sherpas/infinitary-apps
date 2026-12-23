@@ -204,6 +204,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | on pace / empty (allowance verdicts) | в норме / исчерпан | "исчерпан через 2 ч", "исчерпан сейчас". |
 | Only this time (secrets approval button) | Только в этот раз | Gives the secret to one run. |
 | out of reach | вне досягаемости | Replaces offline and unreachable. |
+| Override (a merge card's state where your words pass a hold) | Исключение | An exception your words make to a hold. |
 | packages (software an update installs) | зависимости | "Пакет" names a batch; Infinitary's Ubuntu package is "пакет Infinitary для Ubuntu". |
 | pair / paired (a device) | сопряжение / сопряжённый | "Сопряжённые устройства", "без повторного сопряжения". |
 | panel | панель | Feminine. |

@@ -182,6 +182,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | On demand / Hard / Normal / Simple (a task's level), Difficulty | 按需 / 困难 / 普通 / 简单, 难度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 仅此一次 | Gives the secret to one run. |
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
+| Override (a merge card's state where your words pass a hold) | 越过暂缓 | Names what your words do: pass a hold (暂缓). |
 | Overruled (the Wrapped number) | 推翻建议 | |
 | pace (the crew's work, to a budget) | 控制工作节奏 | 按你设定的金额控制工作节奏. |
 | panel | 面板 | |

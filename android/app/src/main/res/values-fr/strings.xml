@@ -9645,6 +9645,22 @@
     <string name="settingsWebsiteSignInsSavedYesterday">connecté hier</string>
     <string name="settingsWebsiteSignInsStorage">Ils restent dans le profil de navigateur de cet ordinateur, et non dans le stockage protégé.</string>
     <string name="settingsWebsiteSignInsUnreachable">Impossible de demander ses sites à %1$s pour l’instant.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">il y a %1$s j</item>
+        <item quantity="many">il y a %1$s j</item>
+        <item quantity="other">il y a %1$s j</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">il y a %1$s h</item>
+        <item quantity="many">il y a %1$s h</item>
+        <item quantity="other">il y a %1$s h</item>
+    </plurals>
+    <string name="settleAgoJustNow">à l’instant</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">il y a %1$s min</item>
+        <item quantity="many">il y a %1$s min</item>
+        <item quantity="other">il y a %1$s min</item>
+    </plurals>
     <string name="settleApprovalChanges">modifications demandées</string>
     <string name="settleApprovalChangesBy">modifications demandées par %1$s</string>
     <string name="settleApprovalDraftAsks">votre clic demande une revue à %1$s, puis fusionne une fois qu’ils approuvent</string>
@@ -9660,6 +9676,30 @@
     <string name="settleApprovalWaitsOn">attend %1$s</string>
     <string name="settleApprovalWaitsOnOwners">attend %1$s (propriétaires du code)</string>
     <string name="settleApprovalWaitsOnSomeOwners">attend %2$s (propriétaires du code : %1$s)</string>
+    <string name="settleBatchFailed">échouée</string>
+    <string name="settleBatchInBatch">dans une exécution groupée</string>
+    <string name="settleBatchLabel">Vérification groupée</string>
+    <string name="settleBatchNeverRan">Jamais exécutées là-bas : %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">On ne sait pas quelles vérifications n’ont jamais été exécutées là-bas.</string>
+    <string name="settleBatchOpenRun">Ouvrir l’exécution</string>
+    <string name="settleBatchPassed">réussie</string>
+    <string name="settleBatchPaused">en pause</string>
+    <string name="settleBatchSentBackOnce">renvoyée une fois</string>
+    <string name="settleBatchSentBackSummaryOnce">Renvoyée de son lot une fois</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">Renvoyée de son lot %1$s fois</item>
+        <item quantity="many">Renvoyée de son lot %1$s fois</item>
+        <item quantity="other">Renvoyée de son lot %1$s fois</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Renvoyée de son lot deux fois</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">renvoyée %1$s fois</item>
+        <item quantity="many">renvoyée %1$s fois</item>
+        <item quantity="other">renvoyée %1$s fois</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">renvoyée deux fois</string>
+    <string name="settleBatchWaiting">en attente</string>
+    <string name="settleBatchWaitingUntil">En attente de la vérification groupée ; le prochain lot démarre à %1$s</string>
     <string name="settleBranchOpenElsewhere">la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d\'abord ce dossier sur une autre branche</string>
     <string name="settleCannotMerge">Fusion impossible : %1$s</string>
     <string name="settleCare">Soin : %1$s</string>
@@ -9668,24 +9708,62 @@
     <string name="settleChangeDraftUnanswered">la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon</string>
     <string name="settleChecksLabel">Vérifications</string>
     <string name="settleChecksNotRead">pas encore lues</string>
+    <string name="settleChecksQueuedFor">en attente dans la file de sa CI depuis %1$s</string>
+    <string name="settleChecksRestAfter">%1$s après %2$s · début %4$s · lecture %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · lecture %2$s</string>
+    <string name="settleChecksRestFor">%1$s depuis %2$s · début %4$s · lecture %3$s</string>
+    <string name="settleChecksRestIn">%1$s en %2$s · début %4$s · lecture %3$s</string>
+    <string name="settleChecksRestRead">lecture %1$s</string>
+    <string name="settleChecksRestStarted">début %2$s · lecture %1$s</string>
     <string name="settleCouldNotDiscard">Abandon impossible : %1$s</string>
     <string name="settleDiscardedPullOpen">Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : %1$s</string>
     <string name="settleDiscardedPullOpenThen">Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : %2$s. %1$s</string>
     <string name="settleDiscarding">Abandon en cours</string>
     <string name="settleDiscardingAfterTurn">Abandon dès que son équipier aura fini ce qu’il fait</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$s h %2$s min</item>
+        <item quantity="many">%1$s h %2$s min</item>
+        <item quantity="other">%1$s h %2$s min</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$s min</item>
+        <item quantity="many">%1$s min</item>
+        <item quantity="other">%1$s min</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">moins d’1 min</string>
     <string name="settleFollowupDeferred">après cette fusion, attend que vous appuyiez sur Démarrer</string>
     <string name="settleFollowupDeferredSentence">Elle attend cette fusion, puis que vous appuyiez sur Démarrer. Elle ne retarde pas cette fusion.</string>
     <string name="settleFollowupFilingVerdict">Avis de votre second : %1$s</string>
     <string name="settleIntoBranch">vers %1$s</string>
     <string name="settleLinesGenerated">%1$s générées</string>
     <string name="settleLinesGeneratedRest">%1$s dans des fichiers générés</string>
+    <string name="settleLinesRest">+%1$s ajoutées · −%2$s supprimées</string>
     <string name="settleMerging">Fusion en cours</string>
     <string name="settleMergingAfterTurn">Fusion dès que son équipier aura fini ce qu’il fait</string>
     <string name="settleMergingChange">Fusion de %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusion de %1$s dès que son équipier aura fini ce qu’il fait</string>
+    <string name="settleOverrideLabel">Dérogation</string>
     <string name="settleProjectAddressChanged">L’adresse du projet a changé. Affichez une nouvelle carte de fusion.</string>
+    <string name="settleQueuedFor">en attente depuis %1$s</string>
+    <string name="settleReviewBlocked">bloquée</string>
+    <string name="settleReviewEarlier">réussie sur une version antérieure</string>
+    <string name="settleReviewFindings">constats</string>
+    <string name="settleReviewLabel">Revue</string>
+    <string name="settleReviewOpen">en cours</string>
+    <string name="settleReviewPassed">réussie</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · risque %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · risque %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · risque %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · risque %1$s.</string>
+    <string name="settleReviewUncovered">Elle ne couvre pas %1$s, la version proposée.</string>
+    <string name="settleRunRest">Exécution %3$s demandée sur %2$s, que l’app surveille ; lue %1$s</string>
+    <string name="settleRunningFor">en cours depuis %1$s</string>
     <string name="settleVerdictBaselineBlocked">Cassé aussi sur la branche principale</string>
     <string name="settleVerdictFailsOnMain">Échoue aussi sur la branche principale</string>
+    <string name="settleVerdictMainLine">La dernière exécution de cette vérification sur la branche principale a aussi échoué, sur %2$s, lue %1$s : l’échec est donc extérieur à cette modification ; l’app surveille l’exécution de la branche principale.</string>
     <string name="settleVerdictMissing">Pas encore diagnostiqué</string>
     <string name="settleVerdictOwnRegression">Causé par cette modification</string>
     <string name="settleVerdictSuspectedFlake">Échec intermittent présumé</string>
@@ -10054,6 +10132,7 @@
         <item quantity="other">%1$s échouées</item>
     </plurals>
     <string name="taskChecksIncomplete">lecture incomplète</string>
+    <string name="taskChecksMergedOutside">fusionnée en dehors de l’app</string>
     <string name="taskChecksNeedsDecision">en attente de décision</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s en attente de décision</item>
@@ -10066,8 +10145,10 @@
         <item quantity="many">%1$s neutres</item>
         <item quantity="other">%1$s neutres</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">pas encore de demande de tirage</string>
     <string name="taskChecksNone">aucune vérification</string>
     <string name="taskChecksNoneReported">aucune signalée</string>
+    <string name="taskChecksOtherVersion">pas lues pour cette version</string>
     <string name="taskChecksOutOfDate">obsolète</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s obsolète</item>

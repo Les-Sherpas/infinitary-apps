@@ -5,11 +5,20 @@
  * authoring.
  */
 export function feedRelativeAge(at: number, now = Date.now()): string {
+  const age = relativeAge(at, now);
+  return age.unit === "now" ? "now" : `${age.count}${age.unit}`;
+}
+
+/** `feedRelativeAge` as its unit and count, for a reader that words them itself. */
+export function relativeAge(
+  at: number,
+  now = Date.now(),
+): { unit: "now" } | { unit: "m" | "h" | "d"; count: number } {
   const seconds = Math.max(0, Math.floor((now - at) / 1_000));
-  if (seconds < 60) return "now";
+  if (seconds < 60) return { unit: "now" };
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 60) return { unit: "m", count: minutes };
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
+  if (hours < 24) return { unit: "h", count: hours };
+  return { unit: "d", count: Math.floor(hours / 24) };
 }

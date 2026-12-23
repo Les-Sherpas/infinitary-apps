@@ -178,6 +178,19 @@ export const CHECK_WORDS: Words<NonNullable<TaskDeliveryView["ci"]>> = {
   merged: "merged outside the app",
 };
 
+/**
+ * `CHECK_WORDS` as facts a person's window words in its own language, for a
+ * merge card whose checks were saved as one word before readings kept each
+ * check. The English constants stay as the crew reads them.
+ */
+export const CHECK_SAID: Readonly<Record<NonNullable<TaskDeliveryView["ci"]>, SaidPart>> = {
+  green: saidPart("taskChecksPassed"),
+  red: saidPart("taskChecksFailed"),
+  pending: saidPart("taskChecksRunning"),
+  "no-pr": saidPart("taskChecksNoPullRequest"),
+  merged: saidPart("taskChecksMergedOutside"),
+};
+
 /** What the checks say of a run started by hand, by its state (INF-594). */
 export const RUN_CHECK_WORDS: Words<RunChecks["state"]> = {
   running: CHECK_WORDS.pending,
@@ -197,6 +210,13 @@ export const RUN_WATCH_WORDS = {
 } as const;
 
 export const CHECKS_NOT_READ_WORDS = "not read yet";
+export const CHECKS_NOT_READ_SAID: SaidPart = saidPart("settleChecksNotRead");
+
+/** `RUN_WATCH_WORDS` with how long the run has waited or run, as a fact. */
+export const RUN_WATCH_SAID = {
+  queued: "settleQueuedFor",
+  running: "settleRunningFor",
+} as const;
 
 /**
  * The merge card's Batch check cell (INF-3208): a change's place in its
@@ -230,6 +250,37 @@ export const BATCH_CHECK_WORDS = {
 } as const;
 
 /**
+ * `BATCH_CHECK_WORDS` as facts each window words in its own language. The
+ * English constants stay as the crew reads them.
+ */
+export const BATCH_CHECK_SAID = {
+  label: said("settleBatchLabel"),
+  states: {
+    waiting: saidPart("settleBatchWaiting"),
+    "in-batch": saidPart("settleBatchInBatch"),
+    paused: saidPart("settleBatchPaused"),
+    passed: saidPart("settleBatchPassed"),
+    failed: saidPart("settleBatchFailed"),
+  },
+  run: said("settleBatchOpenRun"),
+  sentBack: (count: number): SaidPart =>
+    count === 1
+      ? saidPart("settleBatchSentBackOnce")
+      : count === 2
+        ? saidPart("settleBatchSentBackTwice")
+        : saidPart("settleBatchSentBackTimes", { count }),
+  sentBackSummary: (count: number): SaidPart =>
+    count === 1
+      ? saidPart("settleBatchSentBackSummaryOnce")
+      : count === 2
+        ? saidPart("settleBatchSentBackSummaryTwice")
+        : saidPart("settleBatchSentBackSummaryTimes", { count }),
+  neverRan: (checks: readonly string[]): SaidPart =>
+    saidPart("settleBatchNeverRan", { checks: checks.join(", ") }),
+  neverRanUnknown: saidPart("settleBatchNeverRanUnknown"),
+} as const;
+
+/**
  * The task record's Pull requests row (INF-2490): one line per pull request
  * on a task with more than one, its state and the one whose merge closes it.
  */
@@ -247,6 +298,14 @@ export const PULL_REQUEST_WORDS = {
  */
 export function changeLinesWords(added: number, deleted: number): string {
   return `+${formatNumber(added)} added · −${formatNumber(deleted)} deleted`;
+}
+
+/** The same counts and words as a fact each window words in its own language. */
+export function changeLinesSaid(added: number, deleted: number): SaidPart {
+  return saidPart("settleLinesRest", {
+    added: formatNumber(added),
+    deleted: formatNumber(deleted),
+  });
 }
 
 /**
@@ -305,6 +364,22 @@ export const REVIEW_WORDS: Words<"pass" | "findings" | "blocked"> = {
  * read an earlier version, so a screen never shows it as a plain pass.
  */
 export const REVIEW_EARLIER_WORDS = "passed at an earlier version";
+
+/**
+ * A merge card's Review state as facts each window words in its own
+ * language; `REVIEW_WORDS` and `REVIEW_EARLIER_WORDS` stay as the crew
+ * reads them.
+ */
+export const REVIEW_SAID = {
+  label: said("settleReviewLabel"),
+  verdicts: {
+    pass: saidPart("settleReviewPassed"),
+    findings: saidPart("settleReviewFindings"),
+    blocked: saidPart("settleReviewBlocked"),
+  },
+  earlier: saidPart("settleReviewEarlier"),
+  open: saidPart("settleReviewOpen"),
+} as const;
 
 /**
  * A pass a takeover carries from the task whose review earned it, at the

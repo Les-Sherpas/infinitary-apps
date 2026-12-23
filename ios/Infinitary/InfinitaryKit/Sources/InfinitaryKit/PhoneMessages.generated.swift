@@ -8495,6 +8495,10 @@ public enum PhoneMessages {
     public static func `settingsWebsiteSignInsSavedYesterday`() -> String { PhoneWords.format("settingsWebsiteSignInsSavedYesterday", []) }
     public static func `settingsWebsiteSignInsStorage`() -> String { PhoneWords.format("settingsWebsiteSignInsStorage", []) }
     public static func `settingsWebsiteSignInsUnreachable`(`computer`: String) -> String { PhoneWords.format("settingsWebsiteSignInsUnreachable", [`computer`]) }
+    public static func `settleAgoDays`(`count`: Int) -> String { PhoneWords.format("settleAgoDays", [`count`]) }
+    public static func `settleAgoHours`(`count`: Int) -> String { PhoneWords.format("settleAgoHours", [`count`]) }
+    public static func `settleAgoJustNow`() -> String { PhoneWords.format("settleAgoJustNow", []) }
+    public static func `settleAgoMinutes`(`count`: Int) -> String { PhoneWords.format("settleAgoMinutes", [`count`]) }
     public static func `settleApprovalChanges`() -> String { PhoneWords.format("settleApprovalChanges", []) }
     public static func `settleApprovalChangesBy`(`who`: String) -> String { PhoneWords.format("settleApprovalChangesBy", [`who`]) }
     public static func `settleApprovalDraftAsks`(`who`: String) -> String { PhoneWords.format("settleApprovalDraftAsks", [`who`]) }
@@ -8510,6 +8514,22 @@ public enum PhoneMessages {
     public static func `settleApprovalWaitsOn`(`who`: String) -> String { PhoneWords.format("settleApprovalWaitsOn", [`who`]) }
     public static func `settleApprovalWaitsOnOwners`(`who`: String) -> String { PhoneWords.format("settleApprovalWaitsOnOwners", [`who`]) }
     public static func `settleApprovalWaitsOnSomeOwners`(`owners`: String, `who`: String) -> String { PhoneWords.format("settleApprovalWaitsOnSomeOwners", [`owners`, `who`]) }
+    public static func `settleBatchFailed`() -> String { PhoneWords.format("settleBatchFailed", []) }
+    public static func `settleBatchInBatch`() -> String { PhoneWords.format("settleBatchInBatch", []) }
+    public static func `settleBatchLabel`() -> String { PhoneWords.format("settleBatchLabel", []) }
+    public static func `settleBatchNeverRan`(`checks`: String) -> String { PhoneWords.format("settleBatchNeverRan", [`checks`]) }
+    public static func `settleBatchNeverRanUnknown`() -> String { PhoneWords.format("settleBatchNeverRanUnknown", []) }
+    public static func `settleBatchOpenRun`() -> String { PhoneWords.format("settleBatchOpenRun", []) }
+    public static func `settleBatchPassed`() -> String { PhoneWords.format("settleBatchPassed", []) }
+    public static func `settleBatchPaused`() -> String { PhoneWords.format("settleBatchPaused", []) }
+    public static func `settleBatchSentBackOnce`() -> String { PhoneWords.format("settleBatchSentBackOnce", []) }
+    public static func `settleBatchSentBackSummaryOnce`() -> String { PhoneWords.format("settleBatchSentBackSummaryOnce", []) }
+    public static func `settleBatchSentBackSummaryTimes`(`count`: Int) -> String { PhoneWords.format("settleBatchSentBackSummaryTimes", [`count`]) }
+    public static func `settleBatchSentBackSummaryTwice`() -> String { PhoneWords.format("settleBatchSentBackSummaryTwice", []) }
+    public static func `settleBatchSentBackTimes`(`count`: Int) -> String { PhoneWords.format("settleBatchSentBackTimes", [`count`]) }
+    public static func `settleBatchSentBackTwice`() -> String { PhoneWords.format("settleBatchSentBackTwice", []) }
+    public static func `settleBatchWaiting`() -> String { PhoneWords.format("settleBatchWaiting", []) }
+    public static func `settleBatchWaitingUntil`(`time`: String) -> String { PhoneWords.format("settleBatchWaitingUntil", [`time`]) }
     public static func `settleBranchOpenElsewhere`() -> String { PhoneWords.format("settleBranchOpenElsewhere", []) }
     public static func `settleCannotMerge`(`problem`: String) -> String { PhoneWords.format("settleCannotMerge", [`problem`]) }
     public static func `settleCare`(`care`: String) -> String { PhoneWords.format("settleCare", [`care`]) }
@@ -8518,24 +8538,54 @@ public enum PhoneMessages {
     public static func `settleChangeDraftUnanswered`() -> String { PhoneWords.format("settleChangeDraftUnanswered", []) }
     public static func `settleChecksLabel`() -> String { PhoneWords.format("settleChecksLabel", []) }
     public static func `settleChecksNotRead`() -> String { PhoneWords.format("settleChecksNotRead", []) }
+    public static func `settleChecksQueuedFor`(`duration`: String) -> String { PhoneWords.format("settleChecksQueuedFor", [`duration`]) }
+    public static func `settleChecksRestAfter`(`counts`: String, `duration`: String, `read`: String, `started`: String) -> String { PhoneWords.format("settleChecksRestAfter", [`counts`, `duration`, `read`, `started`]) }
+    public static func `settleChecksRestCounts`(`counts`: String, `read`: String) -> String { PhoneWords.format("settleChecksRestCounts", [`counts`, `read`]) }
+    public static func `settleChecksRestFor`(`counts`: String, `duration`: String, `read`: String, `started`: String) -> String { PhoneWords.format("settleChecksRestFor", [`counts`, `duration`, `read`, `started`]) }
+    public static func `settleChecksRestIn`(`counts`: String, `duration`: String, `read`: String, `started`: String) -> String { PhoneWords.format("settleChecksRestIn", [`counts`, `duration`, `read`, `started`]) }
+    public static func `settleChecksRestRead`(`read`: String) -> String { PhoneWords.format("settleChecksRestRead", [`read`]) }
+    public static func `settleChecksRestStarted`(`read`: String, `started`: String) -> String { PhoneWords.format("settleChecksRestStarted", [`read`, `started`]) }
     public static func `settleCouldNotDiscard`(`problem`: String) -> String { PhoneWords.format("settleCouldNotDiscard", [`problem`]) }
     public static func `settleDiscardedPullOpen`(`problem`: String) -> String { PhoneWords.format("settleDiscardedPullOpen", [`problem`]) }
     public static func `settleDiscardedPullOpenThen`(`followup`: String, `problem`: String) -> String { PhoneWords.format("settleDiscardedPullOpenThen", [`followup`, `problem`]) }
     public static func `settleDiscarding`() -> String { PhoneWords.format("settleDiscarding", []) }
     public static func `settleDiscardingAfterTurn`() -> String { PhoneWords.format("settleDiscardingAfterTurn", []) }
+    public static func `settleDurationHours`(`count`: Int, `minutes`: String) -> String { PhoneWords.format("settleDurationHours", [`count`, `minutes`]) }
+    public static func `settleDurationMinutes`(`count`: Int) -> String { PhoneWords.format("settleDurationMinutes", [`count`]) }
+    public static func `settleDurationUnderMinute`() -> String { PhoneWords.format("settleDurationUnderMinute", []) }
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
     public static func `settleIntoBranch`(`branch`: String) -> String { PhoneWords.format("settleIntoBranch", [`branch`]) }
     public static func `settleLinesGenerated`(`lines`: String) -> String { PhoneWords.format("settleLinesGenerated", [`lines`]) }
     public static func `settleLinesGeneratedRest`(`lines`: String) -> String { PhoneWords.format("settleLinesGeneratedRest", [`lines`]) }
+    public static func `settleLinesRest`(`added`: String, `deleted`: String) -> String { PhoneWords.format("settleLinesRest", [`added`, `deleted`]) }
     public static func `settleMerging`() -> String { PhoneWords.format("settleMerging", []) }
     public static func `settleMergingAfterTurn`() -> String { PhoneWords.format("settleMergingAfterTurn", []) }
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
+    public static func `settleOverrideLabel`() -> String { PhoneWords.format("settleOverrideLabel", []) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
+    public static func `settleQueuedFor`(`duration`: String) -> String { PhoneWords.format("settleQueuedFor", [`duration`]) }
+    public static func `settleReviewBlocked`() -> String { PhoneWords.format("settleReviewBlocked", []) }
+    public static func `settleReviewEarlier`() -> String { PhoneWords.format("settleReviewEarlier", []) }
+    public static func `settleReviewFindings`() -> String { PhoneWords.format("settleReviewFindings", []) }
+    public static func `settleReviewLabel`() -> String { PhoneWords.format("settleReviewLabel", []) }
+    public static func `settleReviewOpen`() -> String { PhoneWords.format("settleReviewOpen", []) }
+    public static func `settleReviewPassed`() -> String { PhoneWords.format("settleReviewPassed", []) }
+    public static func `settleReviewRestAt`(`head`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestAt", [`head`, `verdict`]) }
+    public static func `settleReviewRestAtEnd`(`head`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestAtEnd", [`head`, `verdict`]) }
+    public static func `settleReviewRestAtRisk`(`head`: String, `risk`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestAtRisk", [`head`, `risk`, `verdict`]) }
+    public static func `settleReviewRestAtRiskEnd`(`head`: String, `risk`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestAtRiskEnd", [`head`, `risk`, `verdict`]) }
+    public static func `settleReviewRestEnd`(`verdict`: String) -> String { PhoneWords.format("settleReviewRestEnd", [`verdict`]) }
+    public static func `settleReviewRestRisk`(`risk`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestRisk", [`risk`, `verdict`]) }
+    public static func `settleReviewRestRiskEnd`(`risk`: String, `verdict`: String) -> String { PhoneWords.format("settleReviewRestRiskEnd", [`risk`, `verdict`]) }
+    public static func `settleReviewUncovered`(`head`: String) -> String { PhoneWords.format("settleReviewUncovered", [`head`]) }
+    public static func `settleRunRest`(`age`: String, `head`: String, `run`: String) -> String { PhoneWords.format("settleRunRest", [`age`, `head`, `run`]) }
+    public static func `settleRunningFor`(`duration`: String) -> String { PhoneWords.format("settleRunningFor", [`duration`]) }
     public static func `settleVerdictBaselineBlocked`() -> String { PhoneWords.format("settleVerdictBaselineBlocked", []) }
     public static func `settleVerdictFailsOnMain`() -> String { PhoneWords.format("settleVerdictFailsOnMain", []) }
+    public static func `settleVerdictMainLine`(`age`: String, `head`: String) -> String { PhoneWords.format("settleVerdictMainLine", [`age`, `head`]) }
     public static func `settleVerdictMissing`() -> String { PhoneWords.format("settleVerdictMissing", []) }
     public static func `settleVerdictOwnRegression`() -> String { PhoneWords.format("settleVerdictOwnRegression", []) }
     public static func `settleVerdictSuspectedFlake`() -> String { PhoneWords.format("settleVerdictSuspectedFlake", []) }
@@ -8860,12 +8910,15 @@ public enum PhoneMessages {
     public static func `taskChecksFailed`() -> String { PhoneWords.format("taskChecksFailed", []) }
     public static func `taskChecksFailedCount`(`count`: Int) -> String { PhoneWords.format("taskChecksFailedCount", [`count`]) }
     public static func `taskChecksIncomplete`() -> String { PhoneWords.format("taskChecksIncomplete", []) }
+    public static func `taskChecksMergedOutside`() -> String { PhoneWords.format("taskChecksMergedOutside", []) }
     public static func `taskChecksNeedsDecision`() -> String { PhoneWords.format("taskChecksNeedsDecision", []) }
     public static func `taskChecksNeedsDecisionCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeedsDecisionCount", [`count`]) }
     public static func `taskChecksNeutral`() -> String { PhoneWords.format("taskChecksNeutral", []) }
     public static func `taskChecksNeutralCount`(`count`: Int) -> String { PhoneWords.format("taskChecksNeutralCount", [`count`]) }
+    public static func `taskChecksNoPullRequest`() -> String { PhoneWords.format("taskChecksNoPullRequest", []) }
     public static func `taskChecksNone`() -> String { PhoneWords.format("taskChecksNone", []) }
     public static func `taskChecksNoneReported`() -> String { PhoneWords.format("taskChecksNoneReported", []) }
+    public static func `taskChecksOtherVersion`() -> String { PhoneWords.format("taskChecksOtherVersion", []) }
     public static func `taskChecksOutOfDate`() -> String { PhoneWords.format("taskChecksOutOfDate", []) }
     public static func `taskChecksOutOfDateCount`(`count`: Int) -> String { PhoneWords.format("taskChecksOutOfDateCount", [`count`]) }
     public static func `taskChecksPassed`() -> String { PhoneWords.format("taskChecksPassed", []) }
@@ -17901,6 +17954,10 @@ extension PhoneWords {
         "settingsWebsiteSignInsSavedYesterday": [],
         "settingsWebsiteSignInsStorage": [],
         "settingsWebsiteSignInsUnreachable": ["computer"],
+        "settleAgoDays": ["count"],
+        "settleAgoHours": ["count"],
+        "settleAgoJustNow": [],
+        "settleAgoMinutes": ["count"],
         "settleApprovalChanges": [],
         "settleApprovalChangesBy": ["who"],
         "settleApprovalDraftAsks": ["who"],
@@ -17916,6 +17973,22 @@ extension PhoneWords {
         "settleApprovalWaitsOn": ["who"],
         "settleApprovalWaitsOnOwners": ["who"],
         "settleApprovalWaitsOnSomeOwners": ["owners", "who"],
+        "settleBatchFailed": [],
+        "settleBatchInBatch": [],
+        "settleBatchLabel": [],
+        "settleBatchNeverRan": ["checks"],
+        "settleBatchNeverRanUnknown": [],
+        "settleBatchOpenRun": [],
+        "settleBatchPassed": [],
+        "settleBatchPaused": [],
+        "settleBatchSentBackOnce": [],
+        "settleBatchSentBackSummaryOnce": [],
+        "settleBatchSentBackSummaryTimes": ["count"],
+        "settleBatchSentBackSummaryTwice": [],
+        "settleBatchSentBackTimes": ["count"],
+        "settleBatchSentBackTwice": [],
+        "settleBatchWaiting": [],
+        "settleBatchWaitingUntil": ["time"],
         "settleBranchOpenElsewhere": [],
         "settleCannotMerge": ["problem"],
         "settleCare": ["care"],
@@ -17924,24 +17997,54 @@ extension PhoneWords {
         "settleChangeDraftUnanswered": [],
         "settleChecksLabel": [],
         "settleChecksNotRead": [],
+        "settleChecksQueuedFor": ["duration"],
+        "settleChecksRestAfter": ["counts", "duration", "read", "started"],
+        "settleChecksRestCounts": ["counts", "read"],
+        "settleChecksRestFor": ["counts", "duration", "read", "started"],
+        "settleChecksRestIn": ["counts", "duration", "read", "started"],
+        "settleChecksRestRead": ["read"],
+        "settleChecksRestStarted": ["read", "started"],
         "settleCouldNotDiscard": ["problem"],
         "settleDiscardedPullOpen": ["problem"],
         "settleDiscardedPullOpenThen": ["followup", "problem"],
         "settleDiscarding": [],
         "settleDiscardingAfterTurn": [],
+        "settleDurationHours": ["count", "minutes"],
+        "settleDurationMinutes": ["count"],
+        "settleDurationUnderMinute": [],
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
         "settleIntoBranch": ["branch"],
         "settleLinesGenerated": ["lines"],
         "settleLinesGeneratedRest": ["lines"],
+        "settleLinesRest": ["added", "deleted"],
         "settleMerging": [],
         "settleMergingAfterTurn": [],
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
+        "settleOverrideLabel": [],
         "settleProjectAddressChanged": [],
+        "settleQueuedFor": ["duration"],
+        "settleReviewBlocked": [],
+        "settleReviewEarlier": [],
+        "settleReviewFindings": [],
+        "settleReviewLabel": [],
+        "settleReviewOpen": [],
+        "settleReviewPassed": [],
+        "settleReviewRestAt": ["head", "verdict"],
+        "settleReviewRestAtEnd": ["head", "verdict"],
+        "settleReviewRestAtRisk": ["head", "risk", "verdict"],
+        "settleReviewRestAtRiskEnd": ["head", "risk", "verdict"],
+        "settleReviewRestEnd": ["verdict"],
+        "settleReviewRestRisk": ["risk", "verdict"],
+        "settleReviewRestRiskEnd": ["risk", "verdict"],
+        "settleReviewUncovered": ["head"],
+        "settleRunRest": ["age", "head", "run"],
+        "settleRunningFor": ["duration"],
         "settleVerdictBaselineBlocked": [],
         "settleVerdictFailsOnMain": [],
+        "settleVerdictMainLine": ["age", "head"],
         "settleVerdictMissing": [],
         "settleVerdictOwnRegression": [],
         "settleVerdictSuspectedFlake": [],
@@ -18266,12 +18369,15 @@ extension PhoneWords {
         "taskChecksFailed": [],
         "taskChecksFailedCount": ["count"],
         "taskChecksIncomplete": [],
+        "taskChecksMergedOutside": [],
         "taskChecksNeedsDecision": [],
         "taskChecksNeedsDecisionCount": ["count"],
         "taskChecksNeutral": [],
         "taskChecksNeutralCount": ["count"],
+        "taskChecksNoPullRequest": [],
         "taskChecksNone": [],
         "taskChecksNoneReported": [],
+        "taskChecksOtherVersion": [],
         "taskChecksOutOfDate": [],
         "taskChecksOutOfDateCount": ["count"],
         "taskChecksPassed": [],
@@ -19103,6 +19209,13 @@ extension PhoneWords {
         "settingsUsageCostPointTooFew": "count",
         "settingsUsageWrappedRoom": "count",
         "settingsUsageWrappedRoomOrbit": "count",
+        "settleAgoDays": "count",
+        "settleAgoHours": "count",
+        "settleAgoMinutes": "count",
+        "settleBatchSentBackSummaryTimes": "count",
+        "settleBatchSentBackTimes": "count",
+        "settleDurationHours": "count",
+        "settleDurationMinutes": "count",
         "shareNotesCount": "count",
         "shareNotesTab": "count",
         "shareVotesClosed": "count",

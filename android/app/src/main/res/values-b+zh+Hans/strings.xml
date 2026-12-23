@@ -9069,6 +9069,16 @@
     <string name="settingsWebsiteSignInsSavedYesterday">昨天登录</string>
     <string name="settingsWebsiteSignInsStorage">它们保存在那台电脑的浏览器配置文件中，不在受保护的存储中。</string>
     <string name="settingsWebsiteSignInsUnreachable">暂时无法向 %1$s 询问它的网站。</string>
+    <plurals name="settleAgoDays">
+        <item quantity="other">%1$s 天前</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="other">%1$s 小时前</item>
+    </plurals>
+    <string name="settleAgoJustNow">刚刚</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="other">%1$s 分钟前</item>
+    </plurals>
     <string name="settleApprovalChanges">已要求修改</string>
     <string name="settleApprovalChangesBy">%1$s 要求修改</string>
     <string name="settleApprovalDraftAsks">你的点击会请 %1$s 审查，他们批准后合并</string>
@@ -9084,6 +9094,26 @@
     <string name="settleApprovalWaitsOn">等待 %1$s</string>
     <string name="settleApprovalWaitsOnOwners">等待 %1$s（代码所有者）</string>
     <string name="settleApprovalWaitsOnSomeOwners">等待 %2$s（代码所有者：%1$s）</string>
+    <string name="settleBatchFailed">未通过</string>
+    <string name="settleBatchInBatch">正在随这批改动运行</string>
+    <string name="settleBatchLabel">批量检查</string>
+    <string name="settleBatchNeverRan">在那里从未运行：%1$s。</string>
+    <string name="settleBatchNeverRanUnknown">不清楚哪些检查在那里从未运行。</string>
+    <string name="settleBatchOpenRun">打开这次运行</string>
+    <string name="settleBatchPassed">已通过</string>
+    <string name="settleBatchPaused">已暂停</string>
+    <string name="settleBatchSentBackOnce">退回过一次</string>
+    <string name="settleBatchSentBackSummaryOnce">从这批改动中退回过一次</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="other">从这批改动中退回过 %1$s 次</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">从这批改动中退回过两次</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="other">退回过 %1$s 次</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">退回过两次</string>
+    <string name="settleBatchWaiting">等待中</string>
+    <string name="settleBatchWaitingUntil">正在等待批量检查；下一批在 %1$s 开始</string>
     <string name="settleBranchOpenElsewhere">要合并进的分支在另一个文件夹中打开着——请先把那个文件夹切换到其他分支</string>
     <string name="settleCannotMerge">无法合并：%1$s</string>
     <string name="settleCare">%1$s把关</string>
@@ -9092,24 +9122,58 @@
     <string name="settleChangeDraftUnanswered">标为就绪的请求没有得到回应，它仍显示为草稿</string>
     <string name="settleChecksLabel">检查</string>
     <string name="settleChecksNotRead">尚未读取</string>
+    <string name="settleChecksQueuedFor">已在 CI 队列中等待 %1$s</string>
+    <string name="settleChecksRestAfter">%1$s，运行 %2$s后结束 · %4$s 开始 · %3$s 读取</string>
+    <string name="settleChecksRestCounts">%1$s · %2$s 读取</string>
+    <string name="settleChecksRestFor">%1$s，已持续 %2$s · %4$s 开始 · %3$s 读取</string>
+    <string name="settleChecksRestIn">%1$s，用时 %2$s · %4$s 开始 · %3$s 读取</string>
+    <string name="settleChecksRestRead">%1$s 读取</string>
+    <string name="settleChecksRestStarted">%2$s 开始 · %1$s 读取</string>
     <string name="settleCouldNotDiscard">无法丢弃：%1$s</string>
     <string name="settleDiscardedPullOpen">已丢弃。它的拉取请求在项目托管处仍处于打开状态：%1$s</string>
     <string name="settleDiscardedPullOpenThen">已丢弃。它的拉取请求在项目托管处仍处于打开状态：%2$s。%1$s</string>
     <string name="settleDiscarding">正在丢弃</string>
     <string name="settleDiscardingAfterTurn">等它的船员做完手头的事，就丢弃</string>
+    <plurals name="settleDurationHours">
+        <item quantity="other">%1$s小时 %2$s分</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="other">%1$s分</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">不到 1 分</string>
     <string name="settleFollowupDeferred">合并后，等待你按下开始</string>
     <string name="settleFollowupDeferredSentence">等待这次合并，然后等待你按下开始。它不会拖住这次合并。</string>
     <string name="settleFollowupFilingVerdict">大副的判断：%1$s</string>
     <string name="settleIntoBranch">合入 %1$s</string>
     <string name="settleLinesGenerated">生成文件 %1$s</string>
     <string name="settleLinesGeneratedRest">生成文件中 %1$s</string>
+    <string name="settleLinesRest">新增 +%1$s 行 · 删除 −%2$s 行</string>
     <string name="settleMerging">正在合并</string>
     <string name="settleMergingAfterTurn">等它的船员做完手头的事，就合并</string>
     <string name="settleMergingChange">正在合并 %1$s</string>
     <string name="settleMergingChangeAfterTurn">等它的船员做完手头的事，就合并 %1$s</string>
+    <string name="settleOverrideLabel">越过暂缓</string>
     <string name="settleProjectAddressChanged">项目地址已更改。请显示一张新的合并卡片。</string>
+    <string name="settleQueuedFor">已排队 %1$s</string>
+    <string name="settleReviewBlocked">受阻</string>
+    <string name="settleReviewEarlier">已在较早的版本中通过</string>
+    <string name="settleReviewFindings">有待修复</string>
+    <string name="settleReviewLabel">审查</string>
+    <string name="settleReviewOpen">进行中</string>
+    <string name="settleReviewPassed">已通过</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s。</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · 风险 %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · 风险 %2$s。</string>
+    <string name="settleReviewRestEnd">%1$s。</string>
+    <string name="settleReviewRestRisk">%2$s · 风险 %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · 风险 %1$s。</string>
+    <string name="settleReviewUncovered">它不涵盖待合并的版本 %1$s。</string>
+    <string name="settleRunRest">在 %2$s 请求的运行 %3$s，应用正在关注；%1$s读取</string>
+    <string name="settleRunningFor">已运行 %1$s</string>
     <string name="settleVerdictBaselineBlocked">主分支上也已损坏</string>
     <string name="settleVerdictFailsOnMain">主分支上也未通过</string>
+    <string name="settleVerdictMainLine">主分支上这项检查最新的一次运行也未通过，版本 %2$s，%1$s读取，所以失败与这个改动无关；应用会关注主分支上的这项检查。</string>
     <string name="settleVerdictMissing">尚未诊断</string>
     <string name="settleVerdictOwnRegression">由本次改动导致</string>
     <string name="settleVerdictSuspectedFlake">疑似偶发失败</string>
@@ -9456,6 +9520,7 @@
         <item quantity="other">%1$s 项未通过</item>
     </plurals>
     <string name="taskChecksIncomplete">读取不完整</string>
+    <string name="taskChecksMergedOutside">已在应用之外合并</string>
     <string name="taskChecksNeedsDecision">需要决定</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="other">%1$s 项需要决定</item>
@@ -9464,8 +9529,10 @@
     <plurals name="taskChecksNeutralCount">
         <item quantity="other">%1$s 项中性</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">还没有拉取请求</string>
     <string name="taskChecksNone">没有检查</string>
     <string name="taskChecksNoneReported">未报告任何检查</string>
+    <string name="taskChecksOtherVersion">未针对这个版本读取</string>
     <string name="taskChecksOutOfDate">已过时</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="other">%1$s 项已过时</item>

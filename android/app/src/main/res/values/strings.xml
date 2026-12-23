@@ -9357,6 +9357,19 @@
     <string name="settingsWebsiteSignInsSavedYesterday">signed in yesterday</string>
     <string name="settingsWebsiteSignInsStorage">They stay in that computer\'s browser profile, not in protected storage.</string>
     <string name="settingsWebsiteSignInsUnreachable">%1$s could not be asked for its sites right now.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">%1$sd ago</item>
+        <item quantity="other">%1$sd ago</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">%1$sh ago</item>
+        <item quantity="other">%1$sh ago</item>
+    </plurals>
+    <string name="settleAgoJustNow">just now</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">%1$sm ago</item>
+        <item quantity="other">%1$sm ago</item>
+    </plurals>
     <string name="settleApprovalChanges">changes requested</string>
     <string name="settleApprovalChangesBy">changes requested by %1$s</string>
     <string name="settleApprovalDraftAsks">your click asks %1$s, then merges once they approve</string>
@@ -9372,6 +9385,28 @@
     <string name="settleApprovalWaitsOn">waits on %1$s</string>
     <string name="settleApprovalWaitsOnOwners">waits on %1$s (code owners)</string>
     <string name="settleApprovalWaitsOnSomeOwners">waits on %2$s (code owners: %1$s)</string>
+    <string name="settleBatchFailed">failed</string>
+    <string name="settleBatchInBatch">in a batch run</string>
+    <string name="settleBatchLabel">Batch check</string>
+    <string name="settleBatchNeverRan">Never ran there: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Which checks never ran there is not known.</string>
+    <string name="settleBatchOpenRun">Open the run</string>
+    <string name="settleBatchPassed">passed</string>
+    <string name="settleBatchPaused">paused</string>
+    <string name="settleBatchSentBackOnce">sent back once</string>
+    <string name="settleBatchSentBackSummaryOnce">Sent back from its batch once</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">Sent back from its batch %1$s times</item>
+        <item quantity="other">Sent back from its batch %1$s times</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Sent back from its batch twice</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">sent back %1$s times</item>
+        <item quantity="other">sent back %1$s times</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">sent back twice</string>
+    <string name="settleBatchWaiting">waiting</string>
+    <string name="settleBatchWaitingUntil">Waiting for the batch check; the next batch starts at %1$s</string>
     <string name="settleBranchOpenElsewhere">the branch it merges into is open in another folder - switch that folder to another branch first</string>
     <string name="settleCannotMerge">Cannot merge: %1$s</string>
     <string name="settleCare">%1$s rigor</string>
@@ -9380,24 +9415,60 @@
     <string name="settleChangeDraftUnanswered">the ready request got no answer, and it still reads as a draft</string>
     <string name="settleChecksLabel">Checks</string>
     <string name="settleChecksNotRead">not read yet</string>
+    <string name="settleChecksQueuedFor">waiting in its CI\'s queue for %1$s</string>
+    <string name="settleChecksRestAfter">%1$s after %2$s · started %4$s · read %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · read %2$s</string>
+    <string name="settleChecksRestFor">%1$s for %2$s · started %4$s · read %3$s</string>
+    <string name="settleChecksRestIn">%1$s in %2$s · started %4$s · read %3$s</string>
+    <string name="settleChecksRestRead">read %1$s</string>
+    <string name="settleChecksRestStarted">started %2$s · read %1$s</string>
     <string name="settleCouldNotDiscard">Could not discard: %1$s</string>
     <string name="settleDiscardedPullOpen">Discarded. Its pull request is still open where the project lives: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Discarded. Its pull request is still open where the project lives: %2$s. %1$s</string>
     <string name="settleDiscarding">Discarding</string>
     <string name="settleDiscardingAfterTurn">Discarding once its crewmate finishes what it is doing</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$sh %2$sm</item>
+        <item quantity="other">%1$sh %2$sm</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$sm</item>
+        <item quantity="other">%1$sm</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">under 1m</string>
     <string name="settleFollowupDeferred">after this merges, waits for your Start</string>
     <string name="settleFollowupDeferredSentence">It waits for this to merge, then for your Start. It does not hold this merge up.</string>
     <string name="settleFollowupFilingVerdict">Your first mate’s verdict: %1$s</string>
     <string name="settleIntoBranch">into %1$s</string>
     <string name="settleLinesGenerated">%1$s generated</string>
     <string name="settleLinesGeneratedRest">%1$s in generated files</string>
+    <string name="settleLinesRest">+%1$s added · −%2$s deleted</string>
     <string name="settleMerging">Merging</string>
     <string name="settleMergingAfterTurn">Merging once its crewmate finishes what it is doing</string>
     <string name="settleMergingChange">Merging %1$s</string>
     <string name="settleMergingChangeAfterTurn">Merging %1$s once its crewmate finishes what it is doing</string>
+    <string name="settleOverrideLabel">Override</string>
     <string name="settleProjectAddressChanged">The project address changed. Show a new merge card.</string>
+    <string name="settleQueuedFor">queued for %1$s</string>
+    <string name="settleReviewBlocked">blocked</string>
+    <string name="settleReviewEarlier">passed at an earlier version</string>
+    <string name="settleReviewFindings">findings</string>
+    <string name="settleReviewLabel">Review</string>
+    <string name="settleReviewOpen">open</string>
+    <string name="settleReviewPassed">passed</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · risk %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · risk %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · risk %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · risk %1$s.</string>
+    <string name="settleReviewUncovered">It does not cover %1$s, the version on offer.</string>
+    <string name="settleRunRest">Requested run %3$s at %2$s, which the app watches; read %1$s</string>
+    <string name="settleRunningFor">running for %1$s</string>
     <string name="settleVerdictBaselineBlocked">Broken on main too</string>
     <string name="settleVerdictFailsOnMain">Fails on main too</string>
+    <string name="settleVerdictMainLine">Main\'s newest run of this check failed too, at %2$s, read %1$s, so the failure is outside this change; the app watches main\'s run of it.</string>
     <string name="settleVerdictMissing">Not diagnosed yet</string>
     <string name="settleVerdictOwnRegression">Caused by this change</string>
     <string name="settleVerdictSuspectedFlake">Suspected intermittent failure</string>
@@ -9755,6 +9826,7 @@
         <item quantity="other">%1$s failed</item>
     </plurals>
     <string name="taskChecksIncomplete">reading incomplete</string>
+    <string name="taskChecksMergedOutside">merged outside the app</string>
     <string name="taskChecksNeedsDecision">needs a decision</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s needs a decision</item>
@@ -9765,8 +9837,10 @@
         <item quantity="one">%1$s neutral</item>
         <item quantity="other">%1$s neutral</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">no pull request yet</string>
     <string name="taskChecksNone">no checks</string>
     <string name="taskChecksNoneReported">none reported</string>
+    <string name="taskChecksOtherVersion">not read for this version</string>
     <string name="taskChecksOutOfDate">out of date</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s out of date</item>

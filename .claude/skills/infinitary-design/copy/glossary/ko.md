@@ -177,6 +177,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | On demand / Hard / Normal / Simple (a task's level), Difficulty | 온디맨드 / 어려움 / 보통 / 간단, 난이도 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 이번만 | Gives the secret to one run. |
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
+| Override (a merge card's state where your words pass a hold) | 보류 넘기기 | Names what your words do: pass a hold (보류). |
 | Overruled (the Wrapped number) | 추천 변경 | |
 | pace (the crew's work, to a budget) | 작업 속도를 조절하다 | "정한 금액에 맞춰 작업 속도를 조절해요". |
 | panel | 패널 | |

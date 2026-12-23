@@ -5763,6 +5763,146 @@
       <string>Вид %2$@ показывает %1$ld числа, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
     </dict>
   </dict>
+  <key>settleAgoDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld дн. назад</string>
+      <key>few</key>
+      <string>%1$ld дн. назад</string>
+      <key>many</key>
+      <string>%1$ld дн. назад</string>
+      <key>other</key>
+      <string>%1$ld дн. назад</string>
+    </dict>
+  </dict>
+  <key>settleAgoHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ч назад</string>
+      <key>few</key>
+      <string>%1$ld ч назад</string>
+      <key>many</key>
+      <string>%1$ld ч назад</string>
+      <key>other</key>
+      <string>%1$ld ч назад</string>
+    </dict>
+  </dict>
+  <key>settleAgoMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld мин назад</string>
+      <key>few</key>
+      <string>%1$ld мин назад</string>
+      <key>many</key>
+      <string>%1$ld мин назад</string>
+      <key>other</key>
+      <string>%1$ld мин назад</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackSummaryTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Возвращено из пакета %1$ld раз</string>
+      <key>few</key>
+      <string>Возвращено из пакета %1$ld раза</string>
+      <key>many</key>
+      <string>Возвращено из пакета %1$ld раз</string>
+      <key>other</key>
+      <string>Возвращено из пакета %1$ld раза</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>возвращено %1$ld раз</string>
+      <key>few</key>
+      <string>возвращено %1$ld раза</string>
+      <key>many</key>
+      <string>возвращено %1$ld раз</string>
+      <key>other</key>
+      <string>возвращено %1$ld раза</string>
+    </dict>
+  </dict>
+  <key>settleDurationHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ч %2$@ мин</string>
+      <key>few</key>
+      <string>%1$ld ч %2$@ мин</string>
+      <key>many</key>
+      <string>%1$ld ч %2$@ мин</string>
+      <key>other</key>
+      <string>%1$ld ч %2$@ мин</string>
+    </dict>
+  </dict>
+  <key>settleDurationMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld мин</string>
+      <key>few</key>
+      <string>%1$ld мин</string>
+      <key>many</key>
+      <string>%1$ld мин</string>
+      <key>other</key>
+      <string>%1$ld мин</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

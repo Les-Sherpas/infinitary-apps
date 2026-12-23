@@ -9645,6 +9645,22 @@
     <string name="settingsWebsiteSignInsSavedYesterday">login ontem</string>
     <string name="settingsWebsiteSignInsStorage">Eles ficam no perfil de navegador desse computador, não no armazenamento protegido.</string>
     <string name="settingsWebsiteSignInsUnreachable">Não foi possível perguntar a %1$s quais são os sites dele agora.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">há %1$s d</item>
+        <item quantity="many">há %1$s d</item>
+        <item quantity="other">há %1$s d</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">há %1$s h</item>
+        <item quantity="many">há %1$s h</item>
+        <item quantity="other">há %1$s h</item>
+    </plurals>
+    <string name="settleAgoJustNow">agora mesmo</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">há %1$s min</item>
+        <item quantity="many">há %1$s min</item>
+        <item quantity="other">há %1$s min</item>
+    </plurals>
     <string name="settleApprovalChanges">mudanças solicitadas</string>
     <string name="settleApprovalChangesBy">mudanças pedidas por %1$s</string>
     <string name="settleApprovalDraftAsks">seu clique pede revisão a %1$s e mescla quando aprovarem</string>
@@ -9660,6 +9676,30 @@
     <string name="settleApprovalWaitsOn">aguarda %1$s</string>
     <string name="settleApprovalWaitsOnOwners">aguarda %1$s (donos do código)</string>
     <string name="settleApprovalWaitsOnSomeOwners">aguarda %2$s (donos do código: %1$s)</string>
+    <string name="settleBatchFailed">com falha</string>
+    <string name="settleBatchInBatch">em uma execução do lote</string>
+    <string name="settleBatchLabel">Verificação em lote</string>
+    <string name="settleBatchNeverRan">Nunca executadas lá: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Não se sabe quais verificações nunca foram executadas lá.</string>
+    <string name="settleBatchOpenRun">Abrir a execução</string>
+    <string name="settleBatchPassed">aprovada</string>
+    <string name="settleBatchPaused">pausada</string>
+    <string name="settleBatchSentBackOnce">devolvida uma vez</string>
+    <string name="settleBatchSentBackSummaryOnce">Devolvida do lote uma vez</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">Devolvida do lote %1$s vez</item>
+        <item quantity="many">Devolvida do lote %1$s vezes</item>
+        <item quantity="other">Devolvida do lote %1$s vezes</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Devolvida do lote duas vezes</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">devolvida %1$s vez</item>
+        <item quantity="many">devolvida %1$s vezes</item>
+        <item quantity="other">devolvida %1$s vezes</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">devolvida duas vezes</string>
+    <string name="settleBatchWaiting">esperando</string>
+    <string name="settleBatchWaitingUntil">Aguardando a verificação em lote; início do próximo lote: %1$s</string>
     <string name="settleBranchOpenElsewhere">o branch em que ele é mesclado está aberto em outra pasta - mude essa pasta para outro branch primeiro</string>
     <string name="settleCannotMerge">Não é possível mesclar: %1$s</string>
     <string name="settleCare">Cuidado %1$s</string>
@@ -9668,24 +9708,62 @@
     <string name="settleChangeDraftUnanswered">o pedido para marcá-lo como pronto ficou sem resposta, e ele ainda aparece como rascunho</string>
     <string name="settleChecksLabel">Verificações</string>
     <string name="settleChecksNotRead">ainda não lidas</string>
+    <string name="settleChecksQueuedFor">aguardando na fila do seu CI há %1$s</string>
+    <string name="settleChecksRestAfter">%1$s após %2$s · início %4$s · leitura %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · leitura %2$s</string>
+    <string name="settleChecksRestFor">%1$s há %2$s · início %4$s · leitura %3$s</string>
+    <string name="settleChecksRestIn">%1$s em %2$s · início %4$s · leitura %3$s</string>
+    <string name="settleChecksRestRead">leitura %1$s</string>
+    <string name="settleChecksRestStarted">início %2$s · leitura %1$s</string>
     <string name="settleCouldNotDiscard">Não foi possível descartar: %1$s</string>
     <string name="settleDiscardedPullOpen">Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %2$s. %1$s</string>
     <string name="settleDiscarding">Descartando</string>
     <string name="settleDiscardingAfterTurn">Descartando assim que o tripulante terminar o que está fazendo</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$s h %2$s min</item>
+        <item quantity="many">%1$s h %2$s min</item>
+        <item quantity="other">%1$s h %2$s min</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$s min</item>
+        <item quantity="many">%1$s min</item>
+        <item quantity="other">%1$s min</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">menos de 1 min</string>
     <string name="settleFollowupDeferred">depois desta mesclagem, aguarda você pressionar Iniciar</string>
     <string name="settleFollowupDeferredSentence">Aguarda esta mesclagem e depois que você pressione Iniciar. Não segura esta mesclagem.</string>
     <string name="settleFollowupFilingVerdict">Parecer do seu imediato: %1$s</string>
     <string name="settleIntoBranch">para %1$s</string>
     <string name="settleLinesGenerated">%1$s geradas</string>
     <string name="settleLinesGeneratedRest">%1$s em arquivos gerados</string>
+    <string name="settleLinesRest">+%1$s adicionadas · −%2$s excluídas</string>
     <string name="settleMerging">Mesclando</string>
     <string name="settleMergingAfterTurn">Mesclando assim que o tripulante terminar o que está fazendo</string>
     <string name="settleMergingChange">Mesclando %1$s</string>
     <string name="settleMergingChangeAfterTurn">Mesclando %1$s assim que o tripulante terminar o que está fazendo</string>
+    <string name="settleOverrideLabel">Exceção</string>
     <string name="settleProjectAddressChanged">O endereço do projeto mudou. Mostre um novo cartão de mesclagem.</string>
+    <string name="settleQueuedFor">na fila há %1$s</string>
+    <string name="settleReviewBlocked">bloqueada</string>
+    <string name="settleReviewEarlier">aprovada em uma versão anterior</string>
+    <string name="settleReviewFindings">com apontamentos</string>
+    <string name="settleReviewLabel">Revisão</string>
+    <string name="settleReviewOpen">em andamento</string>
+    <string name="settleReviewPassed">aprovada</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · risco %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · risco %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · risco %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · risco %1$s.</string>
+    <string name="settleReviewUncovered">Ela não cobre %1$s, a versão oferecida.</string>
+    <string name="settleRunRest">Execução %3$s solicitada em %2$s, que o app acompanha; lida %1$s</string>
+    <string name="settleRunningFor">em execução há %1$s</string>
     <string name="settleVerdictBaselineBlocked">Quebrado também no branch principal</string>
     <string name="settleVerdictFailsOnMain">Falha também no branch principal</string>
+    <string name="settleVerdictMainLine">A execução mais recente desta verificação no branch principal também falhou, em %2$s, lida %1$s, então a falha está fora desta alteração; o app acompanha a execução do branch principal.</string>
     <string name="settleVerdictMissing">Ainda sem diagnóstico</string>
     <string name="settleVerdictOwnRegression">Causado por esta alteração</string>
     <string name="settleVerdictSuspectedFlake">Suspeita de falha intermitente</string>
@@ -10054,6 +10132,7 @@
         <item quantity="other">%1$s com falha</item>
     </plurals>
     <string name="taskChecksIncomplete">leitura incompleta</string>
+    <string name="taskChecksMergedOutside">mesclada fora do app</string>
     <string name="taskChecksNeedsDecision">precisa de uma decisão</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s precisa de uma decisão</item>
@@ -10066,8 +10145,10 @@
         <item quantity="many">%1$s neutras</item>
         <item quantity="other">%1$s neutras</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">ainda sem solicitação de pull</string>
     <string name="taskChecksNone">sem verificações</string>
     <string name="taskChecksNoneReported">nenhuma relatada</string>
+    <string name="taskChecksOtherVersion">não lidas para esta versão</string>
     <string name="taskChecksOutOfDate">desatualizada</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s desatualizada</item>

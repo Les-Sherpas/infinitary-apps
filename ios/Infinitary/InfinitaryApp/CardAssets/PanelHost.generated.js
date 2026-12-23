@@ -279102,6 +279102,437 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} could not be asked for its sites right now.`;
   }
+  function settleAgoDays(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قبل ${count} ي`;
+          case "one":
+            return `قبل ${count} ي`;
+          case "two":
+            return `قبل ${count} ي`;
+          case "few":
+            return `قبل ${count} ي`;
+          case "many":
+            return `قبل ${count} ي`;
+          default:
+            return `قبل ${count} ي`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `před ${count} d`;
+          case "few":
+            return `před ${count} d`;
+          case "many":
+            return `před ${count} d`;
+          default:
+            return `před ${count} d`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vor ${count} T.`;
+          default:
+            return `vor ${count} T.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hace ${count} d`;
+          case "many":
+            return `hace ${count} d`;
+          default:
+            return `hace ${count} d`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `il y a ${count} j`;
+          case "many":
+            return `il y a ${count} j`;
+          default:
+            return `il y a ${count} j`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}日前`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}일 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} d temu`;
+          case "few":
+            return `${count} d temu`;
+          case "many":
+            return `${count} d temu`;
+          default:
+            return `${count} d temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `há ${count} d`;
+          case "many":
+            return `há ${count} d`;
+          default:
+            return `há ${count} d`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} дн. назад`;
+          case "few":
+            return `${count} дн. назад`;
+          case "many":
+            return `${count} дн. назад`;
+          default:
+            return `${count} дн. назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} ngày trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 天前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count}ð áĝö ~~]`;
+          default:
+            return `[${count}ð áĝö ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮d ago‬`;
+          default:
+            return `${count}‮d ago‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count}d ago`;
+      default:
+        return `${count}d ago`;
+    }
+  }
+  function settleAgoHours(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قبل ${count} س`;
+          case "one":
+            return `قبل ${count} س`;
+          case "two":
+            return `قبل ${count} س`;
+          case "few":
+            return `قبل ${count} س`;
+          case "many":
+            return `قبل ${count} س`;
+          default:
+            return `قبل ${count} س`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `před ${count} h`;
+          case "few":
+            return `před ${count} h`;
+          case "many":
+            return `před ${count} h`;
+          default:
+            return `před ${count} h`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vor ${count} Std.`;
+          default:
+            return `vor ${count} Std.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hace ${count} h`;
+          case "many":
+            return `hace ${count} h`;
+          default:
+            return `hace ${count} h`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `il y a ${count} h`;
+          case "many":
+            return `il y a ${count} h`;
+          default:
+            return `il y a ${count} h`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}時間前`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}시간 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} godz. temu`;
+          case "few":
+            return `${count} godz. temu`;
+          case "many":
+            return `${count} godz. temu`;
+          default:
+            return `${count} godz. temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `há ${count} h`;
+          case "many":
+            return `há ${count} h`;
+          default:
+            return `há ${count} h`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ч назад`;
+          case "few":
+            return `${count} ч назад`;
+          case "many":
+            return `${count} ч назад`;
+          default:
+            return `${count} ч назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} giờ trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 小时前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 小時前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count}ĥ áĝö ~~]`;
+          default:
+            return `[${count}ĥ áĝö ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮h ago‬`;
+          default:
+            return `${count}‮h ago‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count}h ago`;
+      default:
+        return `${count}h ago`;
+    }
+  }
+  function settleAgoJustNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل قليل`;
+      case "cs":
+        return `právě teď`;
+      case "de":
+        return `gerade eben`;
+      case "es":
+        return `justo ahora`;
+      case "fr":
+        return `à l’instant`;
+      case "ja":
+        return `たった今`;
+      case "ko":
+        return `방금`;
+      case "pl":
+        return `przed chwilą`;
+      case "pt-BR":
+        return `agora mesmo`;
+      case "ru":
+        return `только что`;
+      case "vi":
+        return `vừa xong`;
+      case "zh-Hans":
+        return `刚刚`;
+      case "zh-Hant":
+        return `剛剛`;
+      case "en-XA":
+        return `[ĵûšţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮just now‬`;
+    }
+    return `just now`;
+  }
+  function settleAgoMinutes(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قبل ${count} د`;
+          case "one":
+            return `قبل ${count} د`;
+          case "two":
+            return `قبل ${count} د`;
+          case "few":
+            return `قبل ${count} د`;
+          case "many":
+            return `قبل ${count} د`;
+          default:
+            return `قبل ${count} د`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `před ${count} min`;
+          case "few":
+            return `před ${count} min`;
+          case "many":
+            return `před ${count} min`;
+          default:
+            return `před ${count} min`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vor ${count} Min.`;
+          default:
+            return `vor ${count} Min.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hace ${count} min`;
+          case "many":
+            return `hace ${count} min`;
+          default:
+            return `hace ${count} min`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `il y a ${count} min`;
+          case "many":
+            return `il y a ${count} min`;
+          default:
+            return `il y a ${count} min`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}分前`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}분 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min temu`;
+          case "few":
+            return `${count} min temu`;
+          case "many":
+            return `${count} min temu`;
+          default:
+            return `${count} min temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `há ${count} min`;
+          case "many":
+            return `há ${count} min`;
+          default:
+            return `há ${count} min`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} мин назад`;
+          case "few":
+            return `${count} мин назад`;
+          case "many":
+            return `${count} мин назад`;
+          default:
+            return `${count} мин назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phút trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 分钟前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 分鐘前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count}ɱ áĝö ~~]`;
+          default:
+            return `[${count}ɱ áĝö ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮m ago‬`;
+          default:
+            return `${count}‮m ago‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count}m ago`;
+      default:
+        return `${count}m ago`;
+    }
+  }
   function settleApprovalChanges() {
     switch (currentLanguage()) {
       case "ar":
@@ -279638,6 +280069,762 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `waits on ${who} (code owners: ${owners})`;
   }
+  function settleBatchFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل`;
+      case "cs":
+        return `selhala`;
+      case "de":
+        return `fehlgeschlagen`;
+      case "es":
+        return `fallida`;
+      case "fr":
+        return `échouée`;
+      case "ja":
+        return `失敗`;
+      case "ko":
+        return `실패`;
+      case "pl":
+        return `niezaliczona`;
+      case "pt-BR":
+        return `com falha`;
+      case "ru":
+        return `не пройдена`;
+      case "vi":
+        return `thất bại`;
+      case "zh-Hans":
+        return `未通过`;
+      case "zh-Hant":
+        return `未通過`;
+      case "en-XA":
+        return `[ƒáîļéð ~~]`;
+      case "ar-XB":
+        return `‮failed‬`;
+    }
+    return `failed`;
+  }
+  function settleBatchInBatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد تشغيل الدفعة`;
+      case "cs":
+        return `v běhu dávky`;
+      case "de":
+        return `in einem Bündellauf`;
+      case "es":
+        return `en una ejecución del lote`;
+      case "fr":
+        return `dans une exécution groupée`;
+      case "ja":
+        return `一括プルリクエストで実行中`;
+      case "ko":
+        return `일괄 실행 중`;
+      case "pl":
+        return `w przebiegu pakietu`;
+      case "pt-BR":
+        return `em uma execução do lote`;
+      case "ru":
+        return `в прогоне пакета`;
+      case "vi":
+        return `đang chạy theo lô`;
+      case "zh-Hans":
+        return `正在随这批改动运行`;
+      case "zh-Hant":
+        return `正在隨批次執行`;
+      case "en-XA":
+        return `[îñ á ƀáţçĥ ŕûñ ~~~~~]`;
+      case "ar-XB":
+        return `‮in a batch run‬`;
+    }
+    return `in a batch run`;
+  }
+  function settleBatchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فحص الدفعة`;
+      case "cs":
+        return `Kontrola dávky`;
+      case "de":
+        return `Sammelprüfung`;
+      case "es":
+        return `Comprobación del lote`;
+      case "fr":
+        return `Vérification groupée`;
+      case "ja":
+        return `一括チェック`;
+      case "ko":
+        return `일괄 검사`;
+      case "pl":
+        return `Kontrola pakietu`;
+      case "pt-BR":
+        return `Verificação em lote`;
+      case "ru":
+        return `Проверка пакета`;
+      case "vi":
+        return `Kiểm tra lô`;
+      case "zh-Hans":
+        return `批量检查`;
+      case "zh-Hant":
+        return `批次檢查`;
+      case "en-XA":
+        return `[Ɓáţçĥ çĥéçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Batch check‬`;
+    }
+    return `Batch check`;
+  }
+  function settleBatchNeverRan(input2) {
+    const checks = input2.checks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعمل هناك قط: ${checks}.`;
+      case "cs":
+        return `Tam nikdy neproběhly: ${checks}.`;
+      case "de":
+        return `Dort nie gelaufen: ${checks}.`;
+      case "es":
+        return `Nunca se ejecutaron allí: ${checks}.`;
+      case "fr":
+        return `Jamais exécutées là-bas : ${checks}.`;
+      case "ja":
+        return `そこで一度も実行されなかったチェック：${checks}。`;
+      case "ko":
+        return `그곳에서 한 번도 실행되지 않은 검사: ${checks}.`;
+      case "pl":
+        return `Nigdy tam nie uruchomiono: ${checks}.`;
+      case "pt-BR":
+        return `Nunca executadas lá: ${checks}.`;
+      case "ru":
+        return `Там так и не запускались: ${checks}.`;
+      case "vi":
+        return `Chưa từng chạy ở đó: ${checks}.`;
+      case "zh-Hans":
+        return `在那里从未运行：${checks}。`;
+      case "zh-Hant":
+        return `在那裡從未執行：${checks}。`;
+      case "en-XA":
+        return `[Ñéṽéŕ ŕáñ ţĥéŕé: ${checks}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Never ran there: ‬${checks}‮.‬`;
+    }
+    return `Never ran there: ${checks}.`;
+  }
+  function settleBatchNeverRanUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يُعرف أيّ الفحوصات لم تعمل هناك قط.`;
+      case "cs":
+        return `Není známo, které kontroly tam nikdy neproběhly.`;
+      case "de":
+        return `Welche Überprüfungen dort nie gelaufen sind, ist nicht bekannt.`;
+      case "es":
+        return `No se sabe qué comprobaciones nunca se ejecutaron allí.`;
+      case "fr":
+        return `On ne sait pas quelles vérifications n’ont jamais été exécutées là-bas.`;
+      case "ja":
+        return `そこで一度も実行されなかったチェックは不明です。`;
+      case "ko":
+        return `그곳에서 한 번도 실행되지 않은 검사는 알 수 없어요.`;
+      case "pl":
+        return `Nie wiadomo, których kontroli nigdy tam nie uruchomiono.`;
+      case "pt-BR":
+        return `Não se sabe quais verificações nunca foram executadas lá.`;
+      case "ru":
+        return `Неизвестно, какие проверки там так и не запускались.`;
+      case "vi":
+        return `Không rõ kiểm tra nào chưa từng chạy ở đó.`;
+      case "zh-Hans":
+        return `不清楚哪些检查在那里从未运行。`;
+      case "zh-Hant":
+        return `不清楚哪些檢查在那裡從未執行。`;
+      case "en-XA":
+        return `[Ŵĥîçĥ çĥéçķš ñéṽéŕ ŕáñ ţĥéŕé îš ñöţ ķñöŵñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which checks never ran there is not known.‬`;
+    }
+    return `Which checks never ran there is not known.`;
+  }
+  function settleBatchOpenRun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح التشغيل`;
+      case "cs":
+        return `Otevřít běh`;
+      case "de":
+        return `Lauf öffnen`;
+      case "es":
+        return `Abrir la ejecución`;
+      case "fr":
+        return `Ouvrir l’exécution`;
+      case "ja":
+        return `実行を開く`;
+      case "ko":
+        return `실행 열기`;
+      case "pl":
+        return `Otwórz przebieg`;
+      case "pt-BR":
+        return `Abrir a execução`;
+      case "ru":
+        return `Открыть запуск`;
+      case "vi":
+        return `Mở lượt chạy`;
+      case "zh-Hans":
+        return `打开这次运行`;
+      case "zh-Hant":
+        return `開啟這次執行`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ŕûñ ~~~~]`;
+      case "ar-XB":
+        return `‮Open the run‬`;
+    }
+    return `Open the run`;
+  }
+  function settleBatchPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح`;
+      case "cs":
+        return `prošla`;
+      case "de":
+        return `erfolgreich`;
+      case "es":
+        return `superada`;
+      case "fr":
+        return `réussie`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `zaliczona`;
+      case "pt-BR":
+        return `aprovada`;
+      case "ru":
+        return `пройдена`;
+      case "vi":
+        return `đã đạt`;
+      case "zh-Hans":
+        return `已通过`;
+      case "zh-Hant":
+        return `已通過`;
+      case "en-XA":
+        return `[þáššéð ~~]`;
+      case "ar-XB":
+        return `‮passed‬`;
+    }
+    return `passed`;
+  }
+  function settleBatchPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا`;
+      case "cs":
+        return `pozastavena`;
+      case "de":
+        return `pausiert`;
+      case "es":
+        return `en pausa`;
+      case "fr":
+        return `en pause`;
+      case "ja":
+        return `一時停止中`;
+      case "ko":
+        return `일시 정지됨`;
+      case "pl":
+        return `wstrzymana`;
+      case "pt-BR":
+        return `pausada`;
+      case "ru":
+        return `на паузе`;
+      case "vi":
+        return `đang tạm dừng`;
+      case "zh-Hans":
+        return `已暂停`;
+      case "zh-Hant":
+        return `已暫停`;
+      case "en-XA":
+        return `[þáûšéð ~~]`;
+      case "ar-XB":
+        return `‮paused‬`;
+    }
+    return `paused`;
+  }
+  function settleBatchSentBackOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع مرة واحدة`;
+      case "cs":
+        return `vrácena jednou`;
+      case "de":
+        return `einmal zurückgeschickt`;
+      case "es":
+        return `devuelto una vez`;
+      case "fr":
+        return `renvoyée une fois`;
+      case "ja":
+        return `1回差し戻し`;
+      case "ko":
+        return `한 번 돌려보내짐`;
+      case "pl":
+        return `odesłano raz`;
+      case "pt-BR":
+        return `devolvida uma vez`;
+      case "ru":
+        return `возвращено один раз`;
+      case "vi":
+        return `bị gửi trả lại một lần`;
+      case "zh-Hans":
+        return `退回过一次`;
+      case "zh-Hant":
+        return `退回過一次`;
+      case "en-XA":
+        return `[šéñţ ƀáçķ öñçé ~~~~~]`;
+      case "ar-XB":
+        return `‮sent back once‬`;
+    }
+    return `sent back once`;
+  }
+  function settleBatchSentBackSummaryOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع من دفعته مرة واحدة`;
+      case "cs":
+        return `Vrácena ze své dávky jednou`;
+      case "de":
+        return `Einmal aus seinem Bündel zurückgeschickt`;
+      case "es":
+        return `Devuelto de su lote una vez`;
+      case "fr":
+        return `Renvoyée de son lot une fois`;
+      case "ja":
+        return `一括プルリクエストから1回差し戻されました`;
+      case "ko":
+        return `일괄 끌어오기 요청에서 한 번 돌려보내짐`;
+      case "pl":
+        return `Odesłano z pakietu raz`;
+      case "pt-BR":
+        return `Devolvida do lote uma vez`;
+      case "ru":
+        return `Возвращено из пакета один раз`;
+      case "vi":
+        return `Bị gửi trả lại từ lô một lần`;
+      case "zh-Hans":
+        return `从这批改动中退回过一次`;
+      case "zh-Hant":
+        return `從批次退回過一次`;
+      case "en-XA":
+        return `[Šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ öñçé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent back from its batch once‬`;
+    }
+    return `Sent back from its batch once`;
+  }
+  function settleBatchSentBackSummaryTimes(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُرجع من دفعته ${count} مرة`;
+          case "one":
+            return `أُرجع من دفعته ${count} مرة`;
+          case "two":
+            return `أُرجع من دفعته ${count} مرة`;
+          case "few":
+            return `أُرجع من دفعته ${count} مرات`;
+          case "many":
+            return `أُرجع من دفعته ${count} مرة`;
+          default:
+            return `أُرجع من دفعته ${count} مرة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Vrácena ze své dávky ${count}krát`;
+          case "few":
+            return `Vrácena ze své dávky ${count}krát`;
+          case "many":
+            return `Vrácena ze své dávky ${count}krát`;
+          default:
+            return `Vrácena ze své dávky ${count}krát`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count}-mal aus seinem Bündel zurückgeschickt`;
+          default:
+            return `${count}-mal aus seinem Bündel zurückgeschickt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Devuelto de su lote ${count} vez`;
+          case "many":
+            return `Devuelto de su lote ${count} veces`;
+          default:
+            return `Devuelto de su lote ${count} veces`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Renvoyée de son lot ${count} fois`;
+          case "many":
+            return `Renvoyée de son lot ${count} fois`;
+          default:
+            return `Renvoyée de son lot ${count} fois`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `一括プルリクエストから${count}回差し戻されました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `일괄 끌어오기 요청에서 ${count}번 돌려보내짐`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Odesłano z pakietu ${count} raz`;
+          case "few":
+            return `Odesłano z pakietu ${count} razy`;
+          case "many":
+            return `Odesłano z pakietu ${count} razy`;
+          default:
+            return `Odesłano z pakietu ${count} razy`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Devolvida do lote ${count} vez`;
+          case "many":
+            return `Devolvida do lote ${count} vezes`;
+          default:
+            return `Devolvida do lote ${count} vezes`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Возвращено из пакета ${count} раз`;
+          case "few":
+            return `Возвращено из пакета ${count} раза`;
+          case "many":
+            return `Возвращено из пакета ${count} раз`;
+          default:
+            return `Возвращено из пакета ${count} раза`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Bị gửi trả lại từ lô ${count} lần`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `从这批改动中退回过 ${count} 次`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `從批次退回過 ${count} 次`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ ${count} ţîɱéš ~~~~~~~~~~~]`;
+          default:
+            return `[Šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ ${count} ţîɱéš ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Sent back from its batch ‬${count}‮ times‬`;
+          default:
+            return `‮Sent back from its batch ‬${count}‮ times‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Sent back from its batch ${count} times`;
+      default:
+        return `Sent back from its batch ${count} times`;
+    }
+  }
+  function settleBatchSentBackSummaryTwice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع من دفعته مرتين`;
+      case "cs":
+        return `Vrácena ze své dávky dvakrát`;
+      case "de":
+        return `Zweimal aus seinem Bündel zurückgeschickt`;
+      case "es":
+        return `Devuelto de su lote dos veces`;
+      case "fr":
+        return `Renvoyée de son lot deux fois`;
+      case "ja":
+        return `一括プルリクエストから2回差し戻されました`;
+      case "ko":
+        return `일괄 끌어오기 요청에서 두 번 돌려보내짐`;
+      case "pl":
+        return `Odesłano z pakietu dwa razy`;
+      case "pt-BR":
+        return `Devolvida do lote duas vezes`;
+      case "ru":
+        return `Возвращено из пакета дважды`;
+      case "vi":
+        return `Bị gửi trả lại từ lô hai lần`;
+      case "zh-Hans":
+        return `从这批改动中退回过两次`;
+      case "zh-Hant":
+        return `從批次退回過兩次`;
+      case "en-XA":
+        return `[Šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ ţŵîçé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent back from its batch twice‬`;
+    }
+    return `Sent back from its batch twice`;
+  }
+  function settleBatchSentBackTimes(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُرجع ${count} مرة`;
+          case "one":
+            return `أُرجع ${count} مرة`;
+          case "two":
+            return `أُرجع ${count} مرة`;
+          case "few":
+            return `أُرجع ${count} مرات`;
+          case "many":
+            return `أُرجع ${count} مرة`;
+          default:
+            return `أُرجع ${count} مرة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vrácena ${count}krát`;
+          case "few":
+            return `vrácena ${count}krát`;
+          case "many":
+            return `vrácena ${count}krát`;
+          default:
+            return `vrácena ${count}krát`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count}-mal zurückgeschickt`;
+          default:
+            return `${count}-mal zurückgeschickt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `devuelto ${count} vez`;
+          case "many":
+            return `devuelto ${count} veces`;
+          default:
+            return `devuelto ${count} veces`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `renvoyée ${count} fois`;
+          case "many":
+            return `renvoyée ${count} fois`;
+          default:
+            return `renvoyée ${count} fois`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}回差し戻し`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}번 돌려보내짐`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `odesłano ${count} raz`;
+          case "few":
+            return `odesłano ${count} razy`;
+          case "many":
+            return `odesłano ${count} razy`;
+          default:
+            return `odesłano ${count} razy`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `devolvida ${count} vez`;
+          case "many":
+            return `devolvida ${count} vezes`;
+          default:
+            return `devolvida ${count} vezes`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `возвращено ${count} раз`;
+          case "few":
+            return `возвращено ${count} раза`;
+          case "many":
+            return `возвращено ${count} раз`;
+          default:
+            return `возвращено ${count} раза`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `bị gửi trả lại ${count} lần`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `退回过 ${count} 次`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `退回過 ${count} 次`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[šéñţ ƀáçķ ${count} ţîɱéš ~~~~~~]`;
+          default:
+            return `[šéñţ ƀáçķ ${count} ţîɱéš ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮sent back ‬${count}‮ times‬`;
+          default:
+            return `‮sent back ‬${count}‮ times‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `sent back ${count} times`;
+      default:
+        return `sent back ${count} times`;
+    }
+  }
+  function settleBatchSentBackTwice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع مرتين`;
+      case "cs":
+        return `vrácena dvakrát`;
+      case "de":
+        return `zweimal zurückgeschickt`;
+      case "es":
+        return `devuelto dos veces`;
+      case "fr":
+        return `renvoyée deux fois`;
+      case "ja":
+        return `2回差し戻し`;
+      case "ko":
+        return `두 번 돌려보내짐`;
+      case "pl":
+        return `odesłano dwa razy`;
+      case "pt-BR":
+        return `devolvida duas vezes`;
+      case "ru":
+        return `возвращено дважды`;
+      case "vi":
+        return `bị gửi trả lại hai lần`;
+      case "zh-Hans":
+        return `退回过两次`;
+      case "zh-Hant":
+        return `退回過兩次`;
+      case "en-XA":
+        return `[šéñţ ƀáçķ ţŵîçé ~~~~~]`;
+      case "ar-XB":
+        return `‮sent back twice‬`;
+    }
+    return `sent back twice`;
+  }
+  function settleBatchWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منتظر`;
+      case "cs":
+        return `čeká`;
+      case "de":
+        return `wartend`;
+      case "es":
+        return `en espera`;
+      case "fr":
+        return `en attente`;
+      case "ja":
+        return `待機中`;
+      case "ko":
+        return `대기 중`;
+      case "pl":
+        return `oczekuje`;
+      case "pt-BR":
+        return `esperando`;
+      case "ru":
+        return `ожидает`;
+      case "vi":
+        return `đang chờ`;
+      case "zh-Hans":
+        return `等待中`;
+      case "zh-Hant":
+        return `等待中`;
+      case "en-XA":
+        return `[ŵáîţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮waiting‬`;
+    }
+    return `waiting`;
+  }
+  function settleBatchWaitingUntil(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار فحص الدفعة؛ تبدأ الدفعة التالية في ${time2}`;
+      case "cs":
+        return `Čeká na kontrolu dávky; další dávka začíná v ${time2}`;
+      case "de":
+        return `Wartet auf die Sammelprüfung; das nächste Bündel startet um ${time2}`;
+      case "es":
+        return `Esperando la comprobación del lote; inicio del próximo lote: ${time2}`;
+      case "fr":
+        return `En attente de la vérification groupée ; le prochain lot démarre à ${time2}`;
+      case "ja":
+        return `一括チェック待ち。次の一括プルリクエストは ${time2} に始まります`;
+      case "ko":
+        return `일괄 검사를 기다려요. 다음 일괄 실행은 ${time2}에 시작해요`;
+      case "pl":
+        return `Czeka na kontrolę pakietu; następny pakiet startuje o ${time2}`;
+      case "pt-BR":
+        return `Aguardando a verificação em lote; início do próximo lote: ${time2}`;
+      case "ru":
+        return `Ждёт проверки пакета; следующий пакет начнётся в ${time2}`;
+      case "vi":
+        return `Đang chờ kiểm tra lô; lô tiếp theo bắt đầu lúc ${time2}`;
+      case "zh-Hans":
+        return `正在等待批量检查；下一批在 ${time2} 开始`;
+      case "zh-Hant":
+        return `正在等待批次檢查；下一個批次在 ${time2} 開始`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƀáţçĥ çĥéçķ; ţĥé ñéẋţ ƀáţçĥ šţáŕţš áţ ${time2} ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the batch check; the next batch starts at ‬${time2}`;
+    }
+    return `Waiting for the batch check; the next batch starts at ${time2}`;
+  }
   function settleBranchOpenElsewhere() {
     switch (currentLanguage()) {
       case "ar":
@@ -279920,6 +281107,269 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `not read yet`;
   }
+  function settleChecksQueuedFor(input2) {
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار دوره في طابور CI منذ ${duration2}`;
+      case "cs":
+        return `čeká ve frontě svého CI již ${duration2}`;
+      case "de":
+        return `wartet seit ${duration2} in der Warteschlange seiner CI`;
+      case "es":
+        return `esperando en la cola de su CI desde hace ${duration2}`;
+      case "fr":
+        return `en attente dans la file de sa CI depuis ${duration2}`;
+      case "ja":
+        return `CI のキューで${duration2}待機中`;
+      case "ko":
+        return `CI 대기열에서 ${duration2} 대기 중`;
+      case "pl":
+        return `czeka w kolejce swojego CI od ${duration2}`;
+      case "pt-BR":
+        return `aguardando na fila do seu CI há ${duration2}`;
+      case "ru":
+        return `ждёт в очереди своей CI уже ${duration2}`;
+      case "vi":
+        return `đã chờ trong hàng đợi CI được ${duration2}`;
+      case "zh-Hans":
+        return `已在 CI 队列中等待 ${duration2}`;
+      case "zh-Hant":
+        return `已在 CI 佇列中等待 ${duration2}`;
+      case "en-XA":
+        return `[ŵáîţîñĝ îñ îţš ÇÎ'š ǫûéûé ƒöŕ ${duration2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting in its CI's queue for ‬${duration2}`;
+    }
+    return `waiting in its CI's queue for ${duration2}`;
+  }
+  function settleChecksRestAfter(input2) {
+    const counts = input2.counts;
+    const duration2 = input2.duration;
+    const read = input2.read;
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${counts} بعد ${duration2} · البدء ${started} · القراءة ${read}`;
+      case "cs":
+        return `${counts} po ${duration2} · začátek ${started} · načteno ${read}`;
+      case "de":
+        return `${counts} nach ${duration2} · gestartet ${started} · gelesen ${read}`;
+      case "es":
+        return `${counts} tras ${duration2} · inicio ${started} · lectura ${read}`;
+      case "fr":
+        return `${counts} après ${duration2} · début ${started} · lecture ${read}`;
+      case "ja":
+        return `${counts}（${duration2}後に終了） · 開始 ${started} · 取得 ${read}`;
+      case "ko":
+        return `${counts} · ${duration2} 후 종료 · ${started} 시작 · ${read} 읽음`;
+      case "pl":
+        return `${counts} po ${duration2} · start ${started} · odczyt ${read}`;
+      case "pt-BR":
+        return `${counts} após ${duration2} · início ${started} · leitura ${read}`;
+      case "ru":
+        return `${counts} через ${duration2} · начало ${started} · прочитано ${read}`;
+      case "vi":
+        return `${counts} sau ${duration2} · bắt đầu ${started} · đọc ${read}`;
+      case "zh-Hans":
+        return `${counts}，运行 ${duration2}后结束 · ${started} 开始 · ${read} 读取`;
+      case "zh-Hant":
+        return `${counts}，執行 ${duration2}後結束 · ${started} 開始 · ${read} 讀取`;
+      case "en-XA":
+        return `[${counts} áƒţéŕ ${duration2} · šţáŕţéð ${started} · ŕéáð ${read} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${counts}‮ after ‬${duration2}‮ · started ‬${started}‮ · read ‬${read}`;
+    }
+    return `${counts} after ${duration2} · started ${started} · read ${read}`;
+  }
+  function settleChecksRestCounts(input2) {
+    const counts = input2.counts;
+    const read = input2.read;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${counts} · القراءة ${read}`;
+      case "cs":
+        return `${counts} · načteno ${read}`;
+      case "de":
+        return `${counts} · gelesen ${read}`;
+      case "es":
+        return `${counts} · lectura ${read}`;
+      case "fr":
+        return `${counts} · lecture ${read}`;
+      case "ja":
+        return `${counts} · 取得 ${read}`;
+      case "ko":
+        return `${counts} · ${read} 읽음`;
+      case "pl":
+        return `${counts} · odczyt ${read}`;
+      case "pt-BR":
+        return `${counts} · leitura ${read}`;
+      case "ru":
+        return `${counts} · прочитано ${read}`;
+      case "vi":
+        return `${counts} · đọc ${read}`;
+      case "zh-Hans":
+        return `${counts} · ${read} 读取`;
+      case "zh-Hant":
+        return `${counts} · ${read} 讀取`;
+      case "en-XA":
+        return `[${counts} · ŕéáð ${read} ~~~]`;
+      case "ar-XB":
+        return `${counts}‮ · read ‬${read}`;
+    }
+    return `${counts} · read ${read}`;
+  }
+  function settleChecksRestFor(input2) {
+    const counts = input2.counts;
+    const duration2 = input2.duration;
+    const read = input2.read;
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${counts} منذ ${duration2} · البدء ${started} · القراءة ${read}`;
+      case "cs":
+        return `${counts} již ${duration2} · začátek ${started} · načteno ${read}`;
+      case "de":
+        return `${counts} seit ${duration2} · gestartet ${started} · gelesen ${read}`;
+      case "es":
+        return `${counts} durante ${duration2} · inicio ${started} · lectura ${read}`;
+      case "fr":
+        return `${counts} depuis ${duration2} · début ${started} · lecture ${read}`;
+      case "ja":
+        return `${counts}（${duration2}経過） · 開始 ${started} · 取得 ${read}`;
+      case "ko":
+        return `${counts} · ${duration2} 경과 · ${started} 시작 · ${read} 읽음`;
+      case "pl":
+        return `${counts} od ${duration2} · start ${started} · odczyt ${read}`;
+      case "pt-BR":
+        return `${counts} há ${duration2} · início ${started} · leitura ${read}`;
+      case "ru":
+        return `${counts} уже ${duration2} · начало ${started} · прочитано ${read}`;
+      case "vi":
+        return `${counts} được ${duration2} · bắt đầu ${started} · đọc ${read}`;
+      case "zh-Hans":
+        return `${counts}，已持续 ${duration2} · ${started} 开始 · ${read} 读取`;
+      case "zh-Hant":
+        return `${counts}，已持續 ${duration2} · ${started} 開始 · ${read} 讀取`;
+      case "en-XA":
+        return `[${counts} ƒöŕ ${duration2} · šţáŕţéð ${started} · ŕéáð ${read} ~~~~~~~~]`;
+      case "ar-XB":
+        return `${counts}‮ for ‬${duration2}‮ · started ‬${started}‮ · read ‬${read}`;
+    }
+    return `${counts} for ${duration2} · started ${started} · read ${read}`;
+  }
+  function settleChecksRestIn(input2) {
+    const counts = input2.counts;
+    const duration2 = input2.duration;
+    const read = input2.read;
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${counts} خلال ${duration2} · البدء ${started} · القراءة ${read}`;
+      case "cs":
+        return `${counts} za ${duration2} · začátek ${started} · načteno ${read}`;
+      case "de":
+        return `${counts} in ${duration2} · gestartet ${started} · gelesen ${read}`;
+      case "es":
+        return `${counts} en ${duration2} · inicio ${started} · lectura ${read}`;
+      case "fr":
+        return `${counts} en ${duration2} · début ${started} · lecture ${read}`;
+      case "ja":
+        return `${counts}（所要 ${duration2}） · 開始 ${started} · 取得 ${read}`;
+      case "ko":
+        return `${counts} · ${duration2} 걸림 · ${started} 시작 · ${read} 읽음`;
+      case "pl":
+        return `${counts} w ${duration2} · start ${started} · odczyt ${read}`;
+      case "pt-BR":
+        return `${counts} em ${duration2} · início ${started} · leitura ${read}`;
+      case "ru":
+        return `${counts} за ${duration2} · начало ${started} · прочитано ${read}`;
+      case "vi":
+        return `${counts} trong ${duration2} · bắt đầu ${started} · đọc ${read}`;
+      case "zh-Hans":
+        return `${counts}，用时 ${duration2} · ${started} 开始 · ${read} 读取`;
+      case "zh-Hant":
+        return `${counts}，耗時 ${duration2} · ${started} 開始 · ${read} 讀取`;
+      case "en-XA":
+        return `[${counts} îñ ${duration2} · šţáŕţéð ${started} · ŕéáð ${read} ~~~~~~~~]`;
+      case "ar-XB":
+        return `${counts}‮ in ‬${duration2}‮ · started ‬${started}‮ · read ‬${read}`;
+    }
+    return `${counts} in ${duration2} · started ${started} · read ${read}`;
+  }
+  function settleChecksRestRead(input2) {
+    const read = input2.read;
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة ${read}`;
+      case "cs":
+        return `načteno ${read}`;
+      case "de":
+        return `gelesen ${read}`;
+      case "es":
+        return `lectura ${read}`;
+      case "fr":
+        return `lecture ${read}`;
+      case "ja":
+        return `取得 ${read}`;
+      case "ko":
+        return `${read} 읽음`;
+      case "pl":
+        return `odczyt ${read}`;
+      case "pt-BR":
+        return `leitura ${read}`;
+      case "ru":
+        return `прочитано ${read}`;
+      case "vi":
+        return `đọc ${read}`;
+      case "zh-Hans":
+        return `${read} 读取`;
+      case "zh-Hant":
+        return `${read} 讀取`;
+      case "en-XA":
+        return `[ŕéáð ${read} ~~]`;
+      case "ar-XB":
+        return `‮read ‬${read}`;
+    }
+    return `read ${read}`;
+  }
+  function settleChecksRestStarted(input2) {
+    const read = input2.read;
+    const started = input2.started;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء ${started} · القراءة ${read}`;
+      case "cs":
+        return `začátek ${started} · načteno ${read}`;
+      case "de":
+        return `gestartet ${started} · gelesen ${read}`;
+      case "es":
+        return `inicio ${started} · lectura ${read}`;
+      case "fr":
+        return `début ${started} · lecture ${read}`;
+      case "ja":
+        return `開始 ${started} · 取得 ${read}`;
+      case "ko":
+        return `${started} 시작 · ${read} 읽음`;
+      case "pl":
+        return `start ${started} · odczyt ${read}`;
+      case "pt-BR":
+        return `início ${started} · leitura ${read}`;
+      case "ru":
+        return `начало ${started} · прочитано ${read}`;
+      case "vi":
+        return `bắt đầu ${started} · đọc ${read}`;
+      case "zh-Hans":
+        return `${started} 开始 · ${read} 读取`;
+      case "zh-Hant":
+        return `${started} 開始 · ${read} 讀取`;
+      case "en-XA":
+        return `[šţáŕţéð ${started} · ŕéáð ${read} ~~~~~~]`;
+      case "ar-XB":
+        return `‮started ‬${started}‮ · read ‬${read}`;
+    }
+    return `started ${started} · read ${read}`;
+  }
   function settleCouldNotDiscard(input2) {
     const problem = input2.problem;
     switch (currentLanguage()) {
@@ -280098,6 +281548,306 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Discarding once its crewmate finishes what it is doing‬`;
     }
     return `Discarding once its crewmate finishes what it is doing`;
+  }
+  function settleDurationHours(input2) {
+    const count = formatNumber(input2.count);
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} س ${minutes} د`;
+          case "one":
+            return `${count} س ${minutes} د`;
+          case "two":
+            return `${count} س ${minutes} د`;
+          case "few":
+            return `${count} س ${minutes} د`;
+          case "many":
+            return `${count} س ${minutes} د`;
+          default:
+            return `${count} س ${minutes} د`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} h ${minutes} min`;
+          case "few":
+            return `${count} h ${minutes} min`;
+          case "many":
+            return `${count} h ${minutes} min`;
+          default:
+            return `${count} h ${minutes} min`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Std. ${minutes} Min.`;
+          default:
+            return `${count} Std. ${minutes} Min.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} h ${minutes} min`;
+          case "many":
+            return `${count} h ${minutes} min`;
+          default:
+            return `${count} h ${minutes} min`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} h ${minutes} min`;
+          case "many":
+            return `${count} h ${minutes} min`;
+          default:
+            return `${count} h ${minutes} min`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}時間 ${minutes}分`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}시간 ${minutes}분`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} godz. ${minutes} min`;
+          case "few":
+            return `${count} godz. ${minutes} min`;
+          case "many":
+            return `${count} godz. ${minutes} min`;
+          default:
+            return `${count} godz. ${minutes} min`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} h ${minutes} min`;
+          case "many":
+            return `${count} h ${minutes} min`;
+          default:
+            return `${count} h ${minutes} min`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ч ${minutes} мин`;
+          case "few":
+            return `${count} ч ${minutes} мин`;
+          case "many":
+            return `${count} ч ${minutes} мин`;
+          default:
+            return `${count} ч ${minutes} мин`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} giờ ${minutes} phút`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}小时 ${minutes}分`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}小時 ${minutes}分`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count}ĥ ${minutes}ɱ ~]`;
+          default:
+            return `[${count}ĥ ${minutes}ɱ ~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮h ‬${minutes}‮m‬`;
+          default:
+            return `${count}‮h ‬${minutes}‮m‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count}h ${minutes}m`;
+      default:
+        return `${count}h ${minutes}m`;
+    }
+  }
+  function settleDurationMinutes(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} د`;
+          case "one":
+            return `${count} د`;
+          case "two":
+            return `${count} د`;
+          case "few":
+            return `${count} د`;
+          case "many":
+            return `${count} د`;
+          default:
+            return `${count} د`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min`;
+          case "few":
+            return `${count} min`;
+          case "many":
+            return `${count} min`;
+          default:
+            return `${count} min`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Min.`;
+          default:
+            return `${count} Min.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min`;
+          case "many":
+            return `${count} min`;
+          default:
+            return `${count} min`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min`;
+          case "many":
+            return `${count} min`;
+          default:
+            return `${count} min`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}分`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}분`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min`;
+          case "few":
+            return `${count} min`;
+          case "many":
+            return `${count} min`;
+          default:
+            return `${count} min`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} min`;
+          case "many":
+            return `${count} min`;
+          default:
+            return `${count} min`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} мин`;
+          case "few":
+            return `${count} мин`;
+          case "many":
+            return `${count} мин`;
+          default:
+            return `${count} мин`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phút`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}分`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}分`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count}ɱ ~]`;
+          default:
+            return `[${count}ɱ ~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮m‬`;
+          default:
+            return `${count}‮m‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count}m`;
+      default:
+        return `${count}m`;
+    }
+  }
+  function settleDurationUnderMinute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقل من دقيقة`;
+      case "cs":
+        return `méně než 1 min`;
+      case "de":
+        return `unter 1 Min.`;
+      case "es":
+        return `menos de 1 min`;
+      case "fr":
+        return `moins d’1 min`;
+      case "ja":
+        return `1分未満`;
+      case "ko":
+        return `1분 미만`;
+      case "pl":
+        return `poniżej 1 min`;
+      case "pt-BR":
+        return `menos de 1 min`;
+      case "ru":
+        return `меньше 1 мин`;
+      case "vi":
+        return `dưới 1 phút`;
+      case "zh-Hans":
+        return `不到 1 分`;
+      case "zh-Hant":
+        return `不到 1 分`;
+      case "en-XA":
+        return `[ûñðéŕ 1ɱ ~~~]`;
+      case "ar-XB":
+        return `‮under 1m‬`;
+    }
+    return `under 1m`;
   }
   function settleFollowupDeferred() {
     switch (currentLanguage()) {
@@ -280313,6 +282063,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${lines} in generated files`;
   }
+  function settleLinesRest(input2) {
+    const added = input2.added;
+    const deleted = input2.deleted;
+    switch (currentLanguage()) {
+      case "ar":
+        return `+${added} مضافة · −${deleted} محذوفة`;
+      case "cs":
+        return `přidáno +${added} · smazáno −${deleted}`;
+      case "de":
+        return `+${added} hinzugefügt · −${deleted} gelöscht`;
+      case "es":
+        return `+${added} agregadas · −${deleted} eliminadas`;
+      case "fr":
+        return `+${added} ajoutées · −${deleted} supprimées`;
+      case "ja":
+        return `+${added} 行追加 · −${deleted} 行削除`;
+      case "ko":
+        return `+${added}줄 추가 · −${deleted}줄 삭제`;
+      case "pl":
+        return `dodano +${added} · usunięto −${deleted}`;
+      case "pt-BR":
+        return `+${added} adicionadas · −${deleted} excluídas`;
+      case "ru":
+        return `+${added} добавлено · −${deleted} удалено`;
+      case "vi":
+        return `thêm +${added} dòng · xóa −${deleted} dòng`;
+      case "zh-Hans":
+        return `新增 +${added} 行 · 删除 −${deleted} 行`;
+      case "zh-Hant":
+        return `新增 +${added} 行 · 刪除 −${deleted} 行`;
+      case "en-XA":
+        return `[+${added} áððéð · −${deleted} ðéļéţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮+‬${added}‮ added · −‬${deleted}‮ deleted‬`;
+    }
+    return `+${added} added · −${deleted} deleted`;
+  }
   function settleMerging() {
     switch (currentLanguage()) {
       case "ar":
@@ -280455,6 +282242,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Merging ${change} once its crewmate finishes what it is doing`;
   }
+  function settleOverrideLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استثناء`;
+      case "cs":
+        return `Výjimka`;
+      case "de":
+        return `Ausnahme`;
+      case "es":
+        return `Excepción`;
+      case "fr":
+        return `Dérogation`;
+      case "ja":
+        return `保留の解除`;
+      case "ko":
+        return `보류 넘기기`;
+      case "pl":
+        return `Wyjątek`;
+      case "pt-BR":
+        return `Exceção`;
+      case "ru":
+        return `Исключение`;
+      case "vi":
+        return `Ngoại lệ`;
+      case "zh-Hans":
+        return `越过暂缓`;
+      case "zh-Hant":
+        return `越過暫緩`;
+      case "en-XA":
+        return `[Öṽéŕŕîðé ~~~]`;
+      case "ar-XB":
+        return `‮Override‬`;
+    }
+    return `Override`;
+  }
   function settleProjectAddressChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -280489,6 +282311,622 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The project address changed. Show a new merge card.‬`;
     }
     return `The project address changed. Show a new merge card.`;
+  }
+  function settleQueuedFor(input2) {
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في قائمة الانتظار منذ ${duration2}`;
+      case "cs":
+        return `ve frontě ${duration2}`;
+      case "de":
+        return `seit ${duration2} eingereiht`;
+      case "es":
+        return `en cola durante ${duration2}`;
+      case "fr":
+        return `en attente depuis ${duration2}`;
+      case "ja":
+        return `${duration2}待機中`;
+      case "ko":
+        return `${duration2} 대기 중`;
+      case "pl":
+        return `w kolejce od ${duration2}`;
+      case "pt-BR":
+        return `na fila há ${duration2}`;
+      case "ru":
+        return `в очереди ${duration2}`;
+      case "vi":
+        return `đã xếp hàng ${duration2}`;
+      case "zh-Hans":
+        return `已排队 ${duration2}`;
+      case "zh-Hant":
+        return `已排入佇列 ${duration2}`;
+      case "en-XA":
+        return `[ǫûéûéð ƒöŕ ${duration2} ~~~~]`;
+      case "ar-XB":
+        return `‮queued for ‬${duration2}`;
+    }
+    return `queued for ${duration2}`;
+  }
+  function settleReviewBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت`;
+      case "cs":
+        return `blokováno`;
+      case "de":
+        return `blockiert`;
+      case "es":
+        return `bloqueada`;
+      case "fr":
+        return `bloquée`;
+      case "ja":
+        return `ブロック`;
+      case "ko":
+        return `막힘`;
+      case "pl":
+        return `zablokowana`;
+      case "pt-BR":
+        return `bloqueada`;
+      case "ru":
+        return `заблокировано`;
+      case "vi":
+        return `bị chặn`;
+      case "zh-Hans":
+        return `受阻`;
+      case "zh-Hant":
+        return `受阻`;
+      case "en-XA":
+        return `[ƀļöçķéð ~~~]`;
+      case "ar-XB":
+        return `‮blocked‬`;
+    }
+    return `blocked`;
+  }
+  function settleReviewEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجتازت في نسخة أقدم`;
+      case "cs":
+        return `prošlo v dřívější verzi`;
+      case "de":
+        return `bestanden in einer früheren Version`;
+      case "es":
+        return `superada en una versión anterior`;
+      case "fr":
+        return `réussie sur une version antérieure`;
+      case "ja":
+        return `以前のバージョンで合格`;
+      case "ko":
+        return `이전 버전에서 통과`;
+      case "pl":
+        return `zaliczona w starszej wersji`;
+      case "pt-BR":
+        return `aprovada em uma versão anterior`;
+      case "ru":
+        return `пройдено на более ранней версии`;
+      case "vi":
+        return `đã qua ở phiên bản cũ hơn`;
+      case "zh-Hans":
+        return `已在较早的版本中通过`;
+      case "zh-Hant":
+        return `已在較早的版本中通過`;
+      case "en-XA":
+        return `[þáššéð áţ áñ éáŕļîéŕ ṽéŕšîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮passed at an earlier version‬`;
+    }
+    return `passed at an earlier version`;
+  }
+  function settleReviewFindings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملاحظات`;
+      case "cs":
+        return `zjištění`;
+      case "de":
+        return `Anmerkungen`;
+      case "es":
+        return `hallazgos`;
+      case "fr":
+        return `constats`;
+      case "ja":
+        return `指摘あり`;
+      case "ko":
+        return `고칠 점 있음`;
+      case "pl":
+        return `ustalenia`;
+      case "pt-BR":
+        return `com apontamentos`;
+      case "ru":
+        return `замечания`;
+      case "vi":
+        return `phát hiện`;
+      case "zh-Hans":
+        return `有待修复`;
+      case "zh-Hant":
+        return `有待修正`;
+      case "en-XA":
+        return `[ƒîñðîñĝš ~~~]`;
+      case "ar-XB":
+        return `‮findings‬`;
+    }
+    return `findings`;
+  }
+  function settleReviewLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراجعة`;
+      case "cs":
+        return `Posouzení`;
+      case "de":
+        return `Review`;
+      case "es":
+        return `Revisión`;
+      case "fr":
+        return `Revue`;
+      case "ja":
+        return `レビュー`;
+      case "ko":
+        return `검토`;
+      case "pl":
+        return `Recenzja`;
+      case "pt-BR":
+        return `Revisão`;
+      case "ru":
+        return `Ревью`;
+      case "vi":
+        return `Rà soát`;
+      case "zh-Hans":
+        return `审查`;
+      case "zh-Hant":
+        return `審查`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ ~~]`;
+      case "ar-XB":
+        return `‮Review‬`;
+    }
+    return `Review`;
+  }
+  function settleReviewOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارية`;
+      case "cs":
+        return `probíhá`;
+      case "de":
+        return `offen`;
+      case "es":
+        return `abierta`;
+      case "fr":
+        return `en cours`;
+      case "ja":
+        return `進行中`;
+      case "ko":
+        return `진행 중`;
+      case "pl":
+        return `trwa`;
+      case "pt-BR":
+        return `em andamento`;
+      case "ru":
+        return `идёт`;
+      case "vi":
+        return `đang mở`;
+      case "zh-Hans":
+        return `进行中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[öþéñ ~~]`;
+      case "ar-XB":
+        return `‮open‬`;
+    }
+    return `open`;
+  }
+  function settleReviewPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجتازت`;
+      case "cs":
+        return `prošlo`;
+      case "de":
+        return `bestanden`;
+      case "es":
+        return `superada`;
+      case "fr":
+        return `réussie`;
+      case "ja":
+        return `合格`;
+      case "ko":
+        return `통과`;
+      case "pl":
+        return `zaliczona`;
+      case "pt-BR":
+        return `aprovada`;
+      case "ru":
+        return `пройдено`;
+      case "vi":
+        return `đã qua`;
+      case "zh-Hans":
+        return `已通过`;
+      case "zh-Hant":
+        return `已通過`;
+      case "en-XA":
+        return `[þáššéð ~~]`;
+      case "ar-XB":
+        return `‮passed‬`;
+    }
+    return `passed`;
+  }
+  function settleReviewRestAt(input2) {
+    const head2 = input2.head;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} ${head2}`;
+      case "cs":
+        return `${verdict} ${head2}`;
+      case "de":
+        return `${verdict} ${head2}`;
+      case "es":
+        return `${verdict} ${head2}`;
+      case "fr":
+        return `${verdict} ${head2}`;
+      case "ja":
+        return `${verdict} ${head2}`;
+      case "ko":
+        return `${verdict} ${head2}`;
+      case "pl":
+        return `${verdict} ${head2}`;
+      case "pt-BR":
+        return `${verdict} ${head2}`;
+      case "ru":
+        return `${verdict} ${head2}`;
+      case "vi":
+        return `${verdict} ${head2}`;
+      case "zh-Hans":
+        return `${verdict} ${head2}`;
+      case "zh-Hant":
+        return `${verdict} ${head2}`;
+      case "en-XA":
+        return `[${verdict} ${head2} ~]`;
+      case "ar-XB":
+        return `${verdict}‮ ‬${head2}`;
+    }
+    return `${verdict} ${head2}`;
+  }
+  function settleReviewRestAtEnd(input2) {
+    const head2 = input2.head;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} ${head2}.`;
+      case "cs":
+        return `${verdict} ${head2}.`;
+      case "de":
+        return `${verdict} ${head2}.`;
+      case "es":
+        return `${verdict} ${head2}.`;
+      case "fr":
+        return `${verdict} ${head2}.`;
+      case "ja":
+        return `${verdict} ${head2}。`;
+      case "ko":
+        return `${verdict} ${head2}.`;
+      case "pl":
+        return `${verdict} ${head2}.`;
+      case "pt-BR":
+        return `${verdict} ${head2}.`;
+      case "ru":
+        return `${verdict} ${head2}.`;
+      case "vi":
+        return `${verdict} ${head2}.`;
+      case "zh-Hans":
+        return `${verdict} ${head2}。`;
+      case "zh-Hant":
+        return `${verdict} ${head2}。`;
+      case "en-XA":
+        return `[${verdict} ${head2}. ~]`;
+      case "ar-XB":
+        return `${verdict}‮ ‬${head2}‮.‬`;
+    }
+    return `${verdict} ${head2}.`;
+  }
+  function settleReviewRestAtRisk(input2) {
+    const head2 = input2.head;
+    const risk = input2.risk;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} ${head2} · المخاطر ${risk}`;
+      case "cs":
+        return `${verdict} ${head2} · riziko ${risk}`;
+      case "de":
+        return `${verdict} ${head2} · Risiko ${risk}`;
+      case "es":
+        return `${verdict} ${head2} · riesgo ${risk}`;
+      case "fr":
+        return `${verdict} ${head2} · risque ${risk}`;
+      case "ja":
+        return `${verdict} ${head2} · リスク ${risk}`;
+      case "ko":
+        return `${verdict} ${head2} · 위험도 ${risk}`;
+      case "pl":
+        return `${verdict} ${head2} · ryzyko ${risk}`;
+      case "pt-BR":
+        return `${verdict} ${head2} · risco ${risk}`;
+      case "ru":
+        return `${verdict} ${head2} · риск: ${risk}`;
+      case "vi":
+        return `${verdict} ${head2} · rủi ro ${risk}`;
+      case "zh-Hans":
+        return `${verdict} ${head2} · 风险 ${risk}`;
+      case "zh-Hant":
+        return `${verdict} ${head2} · 風險：${risk}`;
+      case "en-XA":
+        return `[${verdict} ${head2} · ŕîšķ ${risk} ~~~]`;
+      case "ar-XB":
+        return `${verdict}‮ ‬${head2}‮ · risk ‬${risk}`;
+    }
+    return `${verdict} ${head2} · risk ${risk}`;
+  }
+  function settleReviewRestAtRiskEnd(input2) {
+    const head2 = input2.head;
+    const risk = input2.risk;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} ${head2} · المخاطر ${risk}.`;
+      case "cs":
+        return `${verdict} ${head2} · riziko ${risk}.`;
+      case "de":
+        return `${verdict} ${head2} · Risiko ${risk}.`;
+      case "es":
+        return `${verdict} ${head2} · riesgo ${risk}.`;
+      case "fr":
+        return `${verdict} ${head2} · risque ${risk}.`;
+      case "ja":
+        return `${verdict} ${head2} · リスク ${risk}。`;
+      case "ko":
+        return `${verdict} ${head2} · 위험도 ${risk}.`;
+      case "pl":
+        return `${verdict} ${head2} · ryzyko ${risk}.`;
+      case "pt-BR":
+        return `${verdict} ${head2} · risco ${risk}.`;
+      case "ru":
+        return `${verdict} ${head2} · риск: ${risk}.`;
+      case "vi":
+        return `${verdict} ${head2} · rủi ro ${risk}.`;
+      case "zh-Hans":
+        return `${verdict} ${head2} · 风险 ${risk}。`;
+      case "zh-Hant":
+        return `${verdict} ${head2} · 風險：${risk}。`;
+      case "en-XA":
+        return `[${verdict} ${head2} · ŕîšķ ${risk}. ~~~~]`;
+      case "ar-XB":
+        return `${verdict}‮ ‬${head2}‮ · risk ‬${risk}‮.‬`;
+    }
+    return `${verdict} ${head2} · risk ${risk}.`;
+  }
+  function settleReviewRestEnd(input2) {
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict}.`;
+      case "cs":
+        return `${verdict}.`;
+      case "de":
+        return `${verdict}.`;
+      case "es":
+        return `${verdict}.`;
+      case "fr":
+        return `${verdict}.`;
+      case "ja":
+        return `${verdict}。`;
+      case "ko":
+        return `${verdict}.`;
+      case "pl":
+        return `${verdict}.`;
+      case "pt-BR":
+        return `${verdict}.`;
+      case "ru":
+        return `${verdict}.`;
+      case "vi":
+        return `${verdict}.`;
+      case "zh-Hans":
+        return `${verdict}。`;
+      case "zh-Hant":
+        return `${verdict}。`;
+      case "en-XA":
+        return `[${verdict}. ~]`;
+      case "ar-XB":
+        return `${verdict}‮.‬`;
+    }
+    return `${verdict}.`;
+  }
+  function settleReviewRestRisk(input2) {
+    const risk = input2.risk;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} · المخاطر ${risk}`;
+      case "cs":
+        return `${verdict} · riziko ${risk}`;
+      case "de":
+        return `${verdict} · Risiko ${risk}`;
+      case "es":
+        return `${verdict} · riesgo ${risk}`;
+      case "fr":
+        return `${verdict} · risque ${risk}`;
+      case "ja":
+        return `${verdict} · リスク ${risk}`;
+      case "ko":
+        return `${verdict} · 위험도 ${risk}`;
+      case "pl":
+        return `${verdict} · ryzyko ${risk}`;
+      case "pt-BR":
+        return `${verdict} · risco ${risk}`;
+      case "ru":
+        return `${verdict} · риск: ${risk}`;
+      case "vi":
+        return `${verdict} · rủi ro ${risk}`;
+      case "zh-Hans":
+        return `${verdict} · 风险 ${risk}`;
+      case "zh-Hant":
+        return `${verdict} · 風險：${risk}`;
+      case "en-XA":
+        return `[${verdict} · ŕîšķ ${risk} ~~~]`;
+      case "ar-XB":
+        return `${verdict}‮ · risk ‬${risk}`;
+    }
+    return `${verdict} · risk ${risk}`;
+  }
+  function settleReviewRestRiskEnd(input2) {
+    const risk = input2.risk;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${verdict} · المخاطر ${risk}.`;
+      case "cs":
+        return `${verdict} · riziko ${risk}.`;
+      case "de":
+        return `${verdict} · Risiko ${risk}.`;
+      case "es":
+        return `${verdict} · riesgo ${risk}.`;
+      case "fr":
+        return `${verdict} · risque ${risk}.`;
+      case "ja":
+        return `${verdict} · リスク ${risk}。`;
+      case "ko":
+        return `${verdict} · 위험도 ${risk}.`;
+      case "pl":
+        return `${verdict} · ryzyko ${risk}.`;
+      case "pt-BR":
+        return `${verdict} · risco ${risk}.`;
+      case "ru":
+        return `${verdict} · риск: ${risk}.`;
+      case "vi":
+        return `${verdict} · rủi ro ${risk}.`;
+      case "zh-Hans":
+        return `${verdict} · 风险 ${risk}。`;
+      case "zh-Hant":
+        return `${verdict} · 風險：${risk}。`;
+      case "en-XA":
+        return `[${verdict} · ŕîšķ ${risk}. ~~~]`;
+      case "ar-XB":
+        return `${verdict}‮ · risk ‬${risk}‮.‬`;
+    }
+    return `${verdict} · risk ${risk}.`;
+  }
+  function settleReviewUncovered(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تشمل ${head2}، النسخة المعروضة.`;
+      case "cs":
+        return `Neplatí pro nabízenou verzi ${head2}.`;
+      case "de":
+        return `Es gilt nicht für ${head2}, die angebotene Version.`;
+      case "es":
+        return `No cubre ${head2}, la versión propuesta.`;
+      case "fr":
+        return `Elle ne couvre pas ${head2}, la version proposée.`;
+      case "ja":
+        return `提示中のバージョン ${head2} には適用されません。`;
+      case "ko":
+        return `제안된 버전 ${head2}에는 적용되지 않아요.`;
+      case "pl":
+        return `Nie obejmuje ${head2}, czyli proponowanej wersji.`;
+      case "pt-BR":
+        return `Ela não cobre ${head2}, a versão oferecida.`;
+      case "ru":
+        return `Оно не распространяется на предложенную версию ${head2}.`;
+      case "vi":
+        return `Lượt rà soát không áp dụng cho ${head2}, phiên bản đang đề xuất.`;
+      case "zh-Hans":
+        return `它不涵盖待合并的版本 ${head2}。`;
+      case "zh-Hant":
+        return `它不涵蓋待合併的版本 ${head2}。`;
+      case "en-XA":
+        return `[Îţ ðöéš ñöţ çöṽéŕ ${head2}, ţĥé ṽéŕšîöñ öñ öƒƒéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It does not cover ‬${head2}‮, the version on offer.‬`;
+    }
+    return `It does not cover ${head2}, the version on offer.`;
+  }
+  function settleRunRest(input2) {
+    const age = input2.age;
+    const head2 = input2.head;
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التشغيل المطلوب ${run} على ${head2}، ويراقبه التطبيق؛ قُرئ ${age}`;
+      case "cs":
+        return `Vyžádaný běh ${run} na ${head2}, který aplikace sleduje; načteno ${age}`;
+      case "de":
+        return `Angeforderter Lauf ${run} bei ${head2}, den die App beobachtet; gelesen ${age}`;
+      case "es":
+        return `Ejecución ${run} solicitada en ${head2}, que la app vigila; leída ${age}`;
+      case "fr":
+        return `Exécution ${run} demandée sur ${head2}, que l’app surveille ; lue ${age}`;
+      case "ja":
+        return `${head2} で依頼した実行 ${run} をアプリが見守っています。取得：${age}`;
+      case "ko":
+        return `${head2}에서 요청한 실행 ${run}, 앱이 지켜보고 있어요. ${age} 읽음`;
+      case "pl":
+        return `Zlecony przebieg ${run} na ${head2}, który aplikacja obserwuje; odczyt ${age}`;
+      case "pt-BR":
+        return `Execução ${run} solicitada em ${head2}, que o app acompanha; lida ${age}`;
+      case "ru":
+        return `Запрошенный запуск ${run} на ${head2}, за которым следит приложение; прочитано ${age}`;
+      case "vi":
+        return `Lượt chạy ${run} được yêu cầu tại ${head2}, ứng dụng đang theo dõi; đọc ${age}`;
+      case "zh-Hans":
+        return `在 ${head2} 请求的运行 ${run}，应用正在关注；${age}读取`;
+      case "zh-Hant":
+        return `在 ${head2} 請求的執行 ${run}，Infinitary 正在關注；${age}讀取`;
+      case "en-XA":
+        return `[Ŕéǫûéšţéð ŕûñ ${run} áţ ${head2}, ŵĥîçĥ ţĥé áþþ ŵáţçĥéš; ŕéáð ${age} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Requested run ‬${run}‮ at ‬${head2}‮, which the app watches; read ‬${age}`;
+    }
+    return `Requested run ${run} at ${head2}, which the app watches; read ${age}`;
+  }
+  function settleRunningFor(input2) {
+    const duration2 = input2.duration;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد التشغيل منذ ${duration2}`;
+      case "cs":
+        return `běží ${duration2}`;
+      case "de":
+        return `laufend seit ${duration2}`;
+      case "es":
+        return `en ejecución durante ${duration2}`;
+      case "fr":
+        return `en cours depuis ${duration2}`;
+      case "ja":
+        return `${duration2}実行中`;
+      case "ko":
+        return `${duration2} 실행 중`;
+      case "pl":
+        return `w toku od ${duration2}`;
+      case "pt-BR":
+        return `em execução há ${duration2}`;
+      case "ru":
+        return `выполняется ${duration2}`;
+      case "vi":
+        return `đang chạy được ${duration2}`;
+      case "zh-Hans":
+        return `已运行 ${duration2}`;
+      case "zh-Hant":
+        return `已執行 ${duration2}`;
+      case "en-XA":
+        return `[ŕûññîñĝ ƒöŕ ${duration2} ~~~~]`;
+      case "ar-XB":
+        return `‮running for ‬${duration2}`;
+    }
+    return `running for ${duration2}`;
   }
   function settleVerdictBaselineBlocked() {
     switch (currentLanguage()) {
@@ -280559,6 +282997,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Fails on main too‬`;
     }
     return `Fails on main too`;
+  }
+  function settleVerdictMainLine(input2) {
+    const age = input2.age;
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل أحدث تشغيل لهذا الفحص على الفرع الرئيسي أيضًا، عند ${head2}، وقُرئ ${age}، لذا فالفشل خارج هذا التغيير؛ يراقب التطبيق تشغيله على الفرع الرئيسي.`;
+      case "cs":
+        return `Nejnovější běh této kontroly na hlavní větvi také selhal, na ${head2}, načteno ${age}, takže selhání leží mimo tuto změnu; aplikace běh na hlavní větvi sleduje.`;
+      case "de":
+        return `Der neueste Lauf dieser Überprüfung auf dem Hauptbranch ist ebenfalls fehlgeschlagen, bei ${head2}, gelesen ${age}; der Fehler liegt also außerhalb dieser Änderung. Die App beobachtet den Lauf auf dem Hauptbranch.`;
+      case "es":
+        return `La ejecución más reciente de esta comprobación en la rama principal también falló, en ${head2}, leída ${age}, así que el fallo está fuera de este cambio; la app vigila la ejecución de la rama principal.`;
+      case "fr":
+        return `La dernière exécution de cette vérification sur la branche principale a aussi échoué, sur ${head2}, lue ${age} : l’échec est donc extérieur à cette modification ; l’app surveille l’exécution de la branche principale.`;
+      case "ja":
+        return `メインブランチでのこのチェックの最新の実行も ${head2} で失敗しました（取得：${age}）。そのため失敗はこの変更の外にあります。アプリはメインブランチでのこのチェックの実行を見守っています。`;
+      case "ko":
+        return `기본 분기에서 이 검사의 최신 실행도 ${head2}에서 실패했어요(${age} 읽음). 그래서 이 실패는 이 변경과 무관해요. 앱이 기본 분기의 이 검사 실행을 지켜봐요.`;
+      case "pl":
+        return `Najnowszy przebieg tej kontroli na gałęzi głównej też się nie powiódł, na ${head2}, odczyt ${age}, więc błąd leży poza tą zmianą; aplikacja obserwuje przebieg na gałęzi głównej.`;
+      case "pt-BR":
+        return `A execução mais recente desta verificação no branch principal também falhou, em ${head2}, lida ${age}, então a falha está fora desta alteração; o app acompanha a execução do branch principal.`;
+      case "ru":
+        return `Последний запуск этой проверки на основной ветке тоже не прошёл, на ${head2}, прочитано ${age}, так что сбой вне этого изменения; приложение следит за запуском на основной ветке.`;
+      case "vi":
+        return `Lượt chạy mới nhất của kiểm tra này trên nhánh chính cũng thất bại, tại ${head2}, đọc ${age}, nên lỗi nằm ngoài thay đổi này; ứng dụng đang theo dõi lượt chạy đó trên nhánh chính.`;
+      case "zh-Hans":
+        return `主分支上这项检查最新的一次运行也未通过，版本 ${head2}，${age}读取，所以失败与这个改动无关；应用会关注主分支上的这项检查。`;
+      case "zh-Hant":
+        return `主分支上這項檢查最新的一次執行也未通過，版本 ${head2}，${age}讀取，所以失敗與這項變更無關；Infinitary 會關注主分支上的這項檢查。`;
+      case "en-XA":
+        return `[Ṁáîñ'š ñéŵéšţ ŕûñ öƒ ţĥîš çĥéçķ ƒáîļéð ţöö, áţ ${head2}, ŕéáð ${age}, šö ţĥé ƒáîļûŕé îš öûţšîðé ţĥîš çĥáñĝé; ţĥé áþþ ŵáţçĥéš ɱáîñ'š ŕûñ öƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Main's newest run of this check failed too, at ‬${head2}‮, read ‬${age}‮, so the failure is outside this change; the app watches main's run of it.‬`;
+    }
+    return `Main's newest run of this check failed too, at ${head2}, read ${age}, so the failure is outside this change; the app watches main's run of it.`;
   }
   function settleVerdictMissing() {
     switch (currentLanguage()) {
@@ -293023,6 +295498,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `reading incomplete`;
   }
+  function taskChecksMergedOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج خارج التطبيق`;
+      case "cs":
+        return `sloučeno mimo aplikaci`;
+      case "de":
+        return `außerhalb der App zusammengeführt`;
+      case "es":
+        return `se fusionó fuera de la app`;
+      case "fr":
+        return `fusionnée en dehors de l’app`;
+      case "ja":
+        return `アプリの外でマージ済み`;
+      case "ko":
+        return `앱 밖에서 병합됨`;
+      case "pl":
+        return `scalono poza aplikacją`;
+      case "pt-BR":
+        return `mesclada fora do app`;
+      case "ru":
+        return `слито вне приложения`;
+      case "vi":
+        return `đã gộp bên ngoài ứng dụng`;
+      case "zh-Hans":
+        return `已在应用之外合并`;
+      case "zh-Hant":
+        return `已在 Infinitary 之外合併`;
+      case "en-XA":
+        return `[ɱéŕĝéð öûţšîðé ţĥé áþþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮merged outside the app‬`;
+    }
+    return `merged outside the app`;
+  }
   function taskChecksNeedsDecision() {
     switch (currentLanguage()) {
       case "ar":
@@ -293357,6 +295867,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} neutral`;
     }
   }
+  function taskChecksNoPullRequest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد طلب سحب بعد`;
+      case "cs":
+        return `zatím bez pull requestu`;
+      case "de":
+        return `noch kein Pull Request`;
+      case "es":
+        return `aún no hay solicitud de incorporación de cambios`;
+      case "fr":
+        return `pas encore de demande de tirage`;
+      case "ja":
+        return `プルリクエストはまだありません`;
+      case "ko":
+        return `아직 끌어오기 요청 없음`;
+      case "pl":
+        return `nie ma jeszcze pull requesta`;
+      case "pt-BR":
+        return `ainda sem solicitação de pull`;
+      case "ru":
+        return `пул-реквеста пока нет`;
+      case "vi":
+        return `chưa có pull request`;
+      case "zh-Hans":
+        return `还没有拉取请求`;
+      case "zh-Hant":
+        return `還沒有 pull request`;
+      case "en-XA":
+        return `[ñö þûļļ ŕéǫûéšţ ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮no pull request yet‬`;
+    }
+    return `no pull request yet`;
+  }
   function taskChecksNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -293426,6 +295971,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮none reported‬`;
     }
     return `none reported`;
+  }
+  function taskChecksOtherVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ لهذه النسخة`;
+      case "cs":
+        return `pro tuto verzi nenačteny`;
+      case "de":
+        return `für diese Version nicht gelesen`;
+      case "es":
+        return `no leídas para esta versión`;
+      case "fr":
+        return `pas lues pour cette version`;
+      case "ja":
+        return `このバージョンでは未取得`;
+      case "ko":
+        return `이 버전에서는 읽지 않음`;
+      case "pl":
+        return `nie odczytano dla tej wersji`;
+      case "pt-BR":
+        return `não lidas para esta versão`;
+      case "ru":
+        return `не прочитаны для этой версии`;
+      case "vi":
+        return `chưa đọc cho phiên bản này`;
+      case "zh-Hans":
+        return `未针对这个版本读取`;
+      case "zh-Hant":
+        return `尚未針對這個版本讀取`;
+      case "en-XA":
+        return `[ñöţ ŕéáð ƒöŕ ţĥîš ṽéŕšîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮not read for this version‬`;
+    }
+    return `not read for this version`;
   }
   function taskChecksOutOfDate() {
     switch (currentLanguage()) {
@@ -321775,6 +324355,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsWebsiteSignInsSavedYesterday,
     settingsWebsiteSignInsStorage,
     settingsWebsiteSignInsUnreachable,
+    settleAgoDays,
+    settleAgoHours,
+    settleAgoJustNow,
+    settleAgoMinutes,
     settleApprovalChanges,
     settleApprovalChangesBy,
     settleApprovalDraftAsks,
@@ -321790,6 +324374,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleApprovalWaitsOn,
     settleApprovalWaitsOnOwners,
     settleApprovalWaitsOnSomeOwners,
+    settleBatchFailed,
+    settleBatchInBatch,
+    settleBatchLabel,
+    settleBatchNeverRan,
+    settleBatchNeverRanUnknown,
+    settleBatchOpenRun,
+    settleBatchPassed,
+    settleBatchPaused,
+    settleBatchSentBackOnce,
+    settleBatchSentBackSummaryOnce,
+    settleBatchSentBackSummaryTimes,
+    settleBatchSentBackSummaryTwice,
+    settleBatchSentBackTimes,
+    settleBatchSentBackTwice,
+    settleBatchWaiting,
+    settleBatchWaitingUntil,
     settleBranchOpenElsewhere,
     settleCannotMerge,
     settleCare,
@@ -321798,24 +324398,54 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleChangeDraftUnanswered,
     settleChecksLabel,
     settleChecksNotRead,
+    settleChecksQueuedFor,
+    settleChecksRestAfter,
+    settleChecksRestCounts,
+    settleChecksRestFor,
+    settleChecksRestIn,
+    settleChecksRestRead,
+    settleChecksRestStarted,
     settleCouldNotDiscard,
     settleDiscardedPullOpen,
     settleDiscardedPullOpenThen,
     settleDiscarding,
     settleDiscardingAfterTurn,
+    settleDurationHours,
+    settleDurationMinutes,
+    settleDurationUnderMinute,
     settleFollowupDeferred,
     settleFollowupDeferredSentence,
     settleFollowupFilingVerdict,
     settleIntoBranch,
     settleLinesGenerated,
     settleLinesGeneratedRest,
+    settleLinesRest,
     settleMerging,
     settleMergingAfterTurn,
     settleMergingChange,
     settleMergingChangeAfterTurn,
+    settleOverrideLabel,
     settleProjectAddressChanged,
+    settleQueuedFor,
+    settleReviewBlocked,
+    settleReviewEarlier,
+    settleReviewFindings,
+    settleReviewLabel,
+    settleReviewOpen,
+    settleReviewPassed,
+    settleReviewRestAt,
+    settleReviewRestAtEnd,
+    settleReviewRestAtRisk,
+    settleReviewRestAtRiskEnd,
+    settleReviewRestEnd,
+    settleReviewRestRisk,
+    settleReviewRestRiskEnd,
+    settleReviewUncovered,
+    settleRunRest,
+    settleRunningFor,
     settleVerdictBaselineBlocked,
     settleVerdictFailsOnMain,
+    settleVerdictMainLine,
     settleVerdictMissing,
     settleVerdictOwnRegression,
     settleVerdictSuspectedFlake,
@@ -322140,12 +324770,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskChecksFailed,
     taskChecksFailedCount,
     taskChecksIncomplete,
+    taskChecksMergedOutside,
     taskChecksNeedsDecision,
     taskChecksNeedsDecisionCount,
     taskChecksNeutral,
     taskChecksNeutralCount,
+    taskChecksNoPullRequest,
     taskChecksNone,
     taskChecksNoneReported,
+    taskChecksOtherVersion,
     taskChecksOutOfDate,
     taskChecksOutOfDateCount,
     taskChecksPassed,
@@ -329788,6 +332421,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsWebsiteSignInsSavedYesterday": [],
     "settingsWebsiteSignInsStorage": [],
     "settingsWebsiteSignInsUnreachable": ["computer"],
+    "settleAgoDays": ["count"],
+    "settleAgoHours": ["count"],
+    "settleAgoJustNow": [],
+    "settleAgoMinutes": ["count"],
     "settleApprovalChanges": [],
     "settleApprovalChangesBy": ["who"],
     "settleApprovalDraftAsks": ["who"],
@@ -329803,6 +332440,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleApprovalWaitsOn": ["who"],
     "settleApprovalWaitsOnOwners": ["who"],
     "settleApprovalWaitsOnSomeOwners": ["owners", "who"],
+    "settleBatchFailed": [],
+    "settleBatchInBatch": [],
+    "settleBatchLabel": [],
+    "settleBatchNeverRan": ["checks"],
+    "settleBatchNeverRanUnknown": [],
+    "settleBatchOpenRun": [],
+    "settleBatchPassed": [],
+    "settleBatchPaused": [],
+    "settleBatchSentBackOnce": [],
+    "settleBatchSentBackSummaryOnce": [],
+    "settleBatchSentBackSummaryTimes": ["count"],
+    "settleBatchSentBackSummaryTwice": [],
+    "settleBatchSentBackTimes": ["count"],
+    "settleBatchSentBackTwice": [],
+    "settleBatchWaiting": [],
+    "settleBatchWaitingUntil": ["time"],
     "settleBranchOpenElsewhere": [],
     "settleCannotMerge": ["problem"],
     "settleCare": ["care"],
@@ -329811,24 +332464,54 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleChangeDraftUnanswered": [],
     "settleChecksLabel": [],
     "settleChecksNotRead": [],
+    "settleChecksQueuedFor": ["duration"],
+    "settleChecksRestAfter": ["counts", "duration", "read", "started"],
+    "settleChecksRestCounts": ["counts", "read"],
+    "settleChecksRestFor": ["counts", "duration", "read", "started"],
+    "settleChecksRestIn": ["counts", "duration", "read", "started"],
+    "settleChecksRestRead": ["read"],
+    "settleChecksRestStarted": ["read", "started"],
     "settleCouldNotDiscard": ["problem"],
     "settleDiscardedPullOpen": ["problem"],
     "settleDiscardedPullOpenThen": ["followup", "problem"],
     "settleDiscarding": [],
     "settleDiscardingAfterTurn": [],
+    "settleDurationHours": ["count", "minutes"],
+    "settleDurationMinutes": ["count"],
+    "settleDurationUnderMinute": [],
     "settleFollowupDeferred": [],
     "settleFollowupDeferredSentence": [],
     "settleFollowupFilingVerdict": ["verdict"],
     "settleIntoBranch": ["branch"],
     "settleLinesGenerated": ["lines"],
     "settleLinesGeneratedRest": ["lines"],
+    "settleLinesRest": ["added", "deleted"],
     "settleMerging": [],
     "settleMergingAfterTurn": [],
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
+    "settleOverrideLabel": [],
     "settleProjectAddressChanged": [],
+    "settleQueuedFor": ["duration"],
+    "settleReviewBlocked": [],
+    "settleReviewEarlier": [],
+    "settleReviewFindings": [],
+    "settleReviewLabel": [],
+    "settleReviewOpen": [],
+    "settleReviewPassed": [],
+    "settleReviewRestAt": ["head", "verdict"],
+    "settleReviewRestAtEnd": ["head", "verdict"],
+    "settleReviewRestAtRisk": ["head", "risk", "verdict"],
+    "settleReviewRestAtRiskEnd": ["head", "risk", "verdict"],
+    "settleReviewRestEnd": ["verdict"],
+    "settleReviewRestRisk": ["risk", "verdict"],
+    "settleReviewRestRiskEnd": ["risk", "verdict"],
+    "settleReviewUncovered": ["head"],
+    "settleRunRest": ["age", "head", "run"],
+    "settleRunningFor": ["duration"],
     "settleVerdictBaselineBlocked": [],
     "settleVerdictFailsOnMain": [],
+    "settleVerdictMainLine": ["age", "head"],
     "settleVerdictMissing": [],
     "settleVerdictOwnRegression": [],
     "settleVerdictSuspectedFlake": [],
@@ -330153,12 +332836,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskChecksFailed": [],
     "taskChecksFailedCount": ["count"],
     "taskChecksIncomplete": [],
+    "taskChecksMergedOutside": [],
     "taskChecksNeedsDecision": [],
     "taskChecksNeedsDecisionCount": ["count"],
     "taskChecksNeutral": [],
     "taskChecksNeutralCount": ["count"],
+    "taskChecksNoPullRequest": [],
     "taskChecksNone": [],
     "taskChecksNoneReported": [],
+    "taskChecksOtherVersion": [],
     "taskChecksOutOfDate": [],
     "taskChecksOutOfDateCount": ["count"],
     "taskChecksPassed": [],
@@ -330751,6 +333437,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return wordSaid(value);
   }
   function wordSaid(fact) {
+    if (fact.m === SAID_LIST) return wordList(fact.a);
+    if (fact.m === SAID_TALLY) return wordTally(fact.a);
     if (fact.m === SAID_WORDS) {
       const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
       return typeof words2 === "string" ? words2 : void 0;
@@ -330772,6 +333460,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!line2.said) return line2.text;
     return wordSaid(line2.said) ?? line2.text;
   }
+  array(union([string(), saidSchema])).min(1);
   array(strictObject({ text: string(), said: saidSchema }));
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);

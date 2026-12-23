@@ -187,6 +187,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | On demand / Hard / Normal / Simple (a task's level), Difficulty | Theo yêu cầu / Khó / Thường / Đơn giản, Độ khó | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | Chỉ lần này | Gives the secret to one run. |
 | out of reach | ngoài tầm với | Never "ngoại tuyến" or "mất kết nối". |
+| Override (a merge card's state where your words pass a hold) | Ngoại lệ | An exception your words make to a hold. |
 | Overruled (the Wrapped number) | Đã điều chỉnh | |
 | pace (the crew's work, to a budget) | điều chỉnh nhịp làm việc | "điều chỉnh nhịp làm việc theo số tiền bạn chọn". |
 | pair / paired (a device) | ghép nối / đã ghép nối | "thiết bị đã ghép nối", "không cần ghép nối lại". |

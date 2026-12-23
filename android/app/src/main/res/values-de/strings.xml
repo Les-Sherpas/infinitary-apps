@@ -9357,6 +9357,19 @@
     <string name="settingsWebsiteSignInsSavedYesterday">gestern angemeldet</string>
     <string name="settingsWebsiteSignInsStorage">Sie bleiben im Browserprofil dieses Computers, nicht im geschützten Speicher.</string>
     <string name="settingsWebsiteSignInsUnreachable">%1$s konnte gerade nicht nach seinen Websites gefragt werden.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">vor %1$s T.</item>
+        <item quantity="other">vor %1$s T.</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">vor %1$s Std.</item>
+        <item quantity="other">vor %1$s Std.</item>
+    </plurals>
+    <string name="settleAgoJustNow">gerade eben</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">vor %1$s Min.</item>
+        <item quantity="other">vor %1$s Min.</item>
+    </plurals>
     <string name="settleApprovalChanges">Änderungen angefordert</string>
     <string name="settleApprovalChangesBy">Änderungen angefordert von %1$s</string>
     <string name="settleApprovalDraftAsks">dein Klick fragt %1$s und führt zusammen, sobald sie genehmigen</string>
@@ -9372,6 +9385,28 @@
     <string name="settleApprovalWaitsOn">wartet auf %1$s</string>
     <string name="settleApprovalWaitsOnOwners">wartet auf %1$s (Code-Verantwortliche)</string>
     <string name="settleApprovalWaitsOnSomeOwners">wartet auf %2$s (Code-Verantwortliche: %1$s)</string>
+    <string name="settleBatchFailed">fehlgeschlagen</string>
+    <string name="settleBatchInBatch">in einem Bündellauf</string>
+    <string name="settleBatchLabel">Sammelprüfung</string>
+    <string name="settleBatchNeverRan">Dort nie gelaufen: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Welche Überprüfungen dort nie gelaufen sind, ist nicht bekannt.</string>
+    <string name="settleBatchOpenRun">Lauf öffnen</string>
+    <string name="settleBatchPassed">erfolgreich</string>
+    <string name="settleBatchPaused">pausiert</string>
+    <string name="settleBatchSentBackOnce">einmal zurückgeschickt</string>
+    <string name="settleBatchSentBackSummaryOnce">Einmal aus seinem Bündel zurückgeschickt</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">%1$s-mal aus seinem Bündel zurückgeschickt</item>
+        <item quantity="other">%1$s-mal aus seinem Bündel zurückgeschickt</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Zweimal aus seinem Bündel zurückgeschickt</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">%1$s-mal zurückgeschickt</item>
+        <item quantity="other">%1$s-mal zurückgeschickt</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">zweimal zurückgeschickt</string>
+    <string name="settleBatchWaiting">wartend</string>
+    <string name="settleBatchWaitingUntil">Wartet auf die Sammelprüfung; das nächste Bündel startet um %1$s</string>
     <string name="settleBranchOpenElsewhere">der Branch, in den es zusammengeführt wird, ist in einem anderen Ordner geöffnet – wechsle dort zuerst zu einem anderen Branch</string>
     <string name="settleCannotMerge">Zusammenführen nicht möglich: %1$s</string>
     <string name="settleCare">Sorgfalt: %1$s</string>
@@ -9380,24 +9415,60 @@
     <string name="settleChangeDraftUnanswered">die Anfrage, ihn als bereit zu markieren, blieb ohne Antwort, und er ist weiter ein Entwurf</string>
     <string name="settleChecksLabel">Überprüfungen</string>
     <string name="settleChecksNotRead">noch nicht gelesen</string>
+    <string name="settleChecksQueuedFor">wartet seit %1$s in der Warteschlange seiner CI</string>
+    <string name="settleChecksRestAfter">%1$s nach %2$s · gestartet %4$s · gelesen %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · gelesen %2$s</string>
+    <string name="settleChecksRestFor">%1$s seit %2$s · gestartet %4$s · gelesen %3$s</string>
+    <string name="settleChecksRestIn">%1$s in %2$s · gestartet %4$s · gelesen %3$s</string>
+    <string name="settleChecksRestRead">gelesen %1$s</string>
+    <string name="settleChecksRestStarted">gestartet %2$s · gelesen %1$s</string>
     <string name="settleCouldNotDiscard">Verwerfen nicht möglich: %1$s</string>
     <string name="settleDiscardedPullOpen">Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %2$s. %1$s</string>
     <string name="settleDiscarding">Wird verworfen</string>
     <string name="settleDiscardingAfterTurn">Wird verworfen, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$s Std. %2$s Min.</item>
+        <item quantity="other">%1$s Std. %2$s Min.</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$s Min.</item>
+        <item quantity="other">%1$s Min.</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">unter 1 Min.</string>
     <string name="settleFollowupDeferred">nach dem Zusammenführen wartet sie auf dein Starten</string>
     <string name="settleFollowupDeferredSentence">Sie wartet, bis dies zusammengeführt ist, danach auf dein Starten. Sie hält dieses Zusammenführen nicht auf.</string>
     <string name="settleFollowupFilingVerdict">Urteil deines ersten Offiziers: %1$s</string>
     <string name="settleIntoBranch">in %1$s</string>
     <string name="settleLinesGenerated">%1$s generiert</string>
     <string name="settleLinesGeneratedRest">%1$s in generierten Dateien</string>
+    <string name="settleLinesRest">+%1$s hinzugefügt · −%2$s gelöscht</string>
     <string name="settleMerging">Wird zusammengeführt</string>
     <string name="settleMergingAfterTurn">Wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
     <string name="settleMergingChange">%1$s wird zusammengeführt</string>
     <string name="settleMergingChangeAfterTurn">%1$s wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
+    <string name="settleOverrideLabel">Ausnahme</string>
     <string name="settleProjectAddressChanged">Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.</string>
+    <string name="settleQueuedFor">seit %1$s eingereiht</string>
+    <string name="settleReviewBlocked">blockiert</string>
+    <string name="settleReviewEarlier">bestanden in einer früheren Version</string>
+    <string name="settleReviewFindings">Anmerkungen</string>
+    <string name="settleReviewLabel">Review</string>
+    <string name="settleReviewOpen">offen</string>
+    <string name="settleReviewPassed">bestanden</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · Risiko %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · Risiko %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · Risiko %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · Risiko %1$s.</string>
+    <string name="settleReviewUncovered">Es gilt nicht für %1$s, die angebotene Version.</string>
+    <string name="settleRunRest">Angeforderter Lauf %3$s bei %2$s, den die App beobachtet; gelesen %1$s</string>
+    <string name="settleRunningFor">laufend seit %1$s</string>
     <string name="settleVerdictBaselineBlocked">Auch auf dem Hauptbranch kaputt</string>
     <string name="settleVerdictFailsOnMain">Schlägt auch auf dem Hauptbranch fehl</string>
+    <string name="settleVerdictMainLine">Der neueste Lauf dieser Überprüfung auf dem Hauptbranch ist ebenfalls fehlgeschlagen, bei %2$s, gelesen %1$s; der Fehler liegt also außerhalb dieser Änderung. Die App beobachtet den Lauf auf dem Hauptbranch.</string>
     <string name="settleVerdictMissing">Noch nicht diagnostiziert</string>
     <string name="settleVerdictOwnRegression">Durch diese Änderung verursacht</string>
     <string name="settleVerdictSuspectedFlake">Vermutlich ein sporadischer Fehler</string>
@@ -9755,6 +9826,7 @@
         <item quantity="other">%1$s fehlgeschlagen</item>
     </plurals>
     <string name="taskChecksIncomplete">unvollständig gelesen</string>
+    <string name="taskChecksMergedOutside">außerhalb der App zusammengeführt</string>
     <string name="taskChecksNeedsDecision">braucht eine Entscheidung</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s braucht eine Entscheidung</item>
@@ -9765,8 +9837,10 @@
         <item quantity="one">%1$s neutral</item>
         <item quantity="other">%1$s neutral</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">noch kein Pull Request</string>
     <string name="taskChecksNone">keine Überprüfungen</string>
     <string name="taskChecksNoneReported">keine gemeldet</string>
+    <string name="taskChecksOtherVersion">für diese Version nicht gelesen</string>
     <string name="taskChecksOutOfDate">veraltet</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s veraltet</item>

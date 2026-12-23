@@ -185,6 +185,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | On demand / Hard / Normal / Simple (a task's level), Difficulty | オンデマンド / 難しい / 普通 / 簡単, 難易度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 今回のみ | Gives the secret to one run. |
 | out of reach | 連絡がつきません | Replaces offline; the short label is the same phrase. |
+| Override (a merge card's state where your words pass a hold) | 保留の解除 | Names what your words do: lift a hold (保留). |
 | Overruled (the Wrapped number) | 推奨を変更 | |
 | panel | パネル | Plain loanword. |
 | part (of a program) | パート | A program's sub-task. |

@@ -9069,6 +9069,16 @@
     <string name="settingsWebsiteSignInsSavedYesterday">đăng nhập hôm qua</string>
     <string name="settingsWebsiteSignInsStorage">Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.</string>
     <string name="settingsWebsiteSignInsUnreachable">Hiện không thể hỏi %1$s về danh sách trang của máy.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="other">%1$s ngày trước</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="other">%1$s giờ trước</item>
+    </plurals>
+    <string name="settleAgoJustNow">vừa xong</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="other">%1$s phút trước</item>
+    </plurals>
     <string name="settleApprovalChanges">yêu cầu chỉnh sửa</string>
     <string name="settleApprovalChangesBy">%1$s yêu cầu chỉnh sửa</string>
     <string name="settleApprovalDraftAsks">nhấn sẽ mời %1$s, sau đó gộp ngay khi họ phê duyệt</string>
@@ -9084,6 +9094,26 @@
     <string name="settleApprovalWaitsOn">đang chờ %1$s</string>
     <string name="settleApprovalWaitsOnOwners">đang chờ %1$s (chủ sở hữu mã)</string>
     <string name="settleApprovalWaitsOnSomeOwners">đang chờ %2$s (chủ sở hữu mã: %1$s)</string>
+    <string name="settleBatchFailed">thất bại</string>
+    <string name="settleBatchInBatch">đang chạy theo lô</string>
+    <string name="settleBatchLabel">Kiểm tra lô</string>
+    <string name="settleBatchNeverRan">Chưa từng chạy ở đó: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Không rõ kiểm tra nào chưa từng chạy ở đó.</string>
+    <string name="settleBatchOpenRun">Mở lượt chạy</string>
+    <string name="settleBatchPassed">đã đạt</string>
+    <string name="settleBatchPaused">đang tạm dừng</string>
+    <string name="settleBatchSentBackOnce">bị gửi trả lại một lần</string>
+    <string name="settleBatchSentBackSummaryOnce">Bị gửi trả lại từ lô một lần</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="other">Bị gửi trả lại từ lô %1$s lần</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Bị gửi trả lại từ lô hai lần</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="other">bị gửi trả lại %1$s lần</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">bị gửi trả lại hai lần</string>
+    <string name="settleBatchWaiting">đang chờ</string>
+    <string name="settleBatchWaitingUntil">Đang chờ kiểm tra lô; lô tiếp theo bắt đầu lúc %1$s</string>
     <string name="settleBranchOpenElsewhere">nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước</string>
     <string name="settleCannotMerge">Không thể gộp: %1$s</string>
     <string name="settleCare">Độ kỹ lưỡng %1$s</string>
@@ -9092,24 +9122,58 @@
     <string name="settleChangeDraftUnanswered">yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp</string>
     <string name="settleChecksLabel">Các kiểm tra</string>
     <string name="settleChecksNotRead">chưa đọc</string>
+    <string name="settleChecksQueuedFor">đã chờ trong hàng đợi CI được %1$s</string>
+    <string name="settleChecksRestAfter">%1$s sau %2$s · bắt đầu %4$s · đọc %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · đọc %2$s</string>
+    <string name="settleChecksRestFor">%1$s được %2$s · bắt đầu %4$s · đọc %3$s</string>
+    <string name="settleChecksRestIn">%1$s trong %2$s · bắt đầu %4$s · đọc %3$s</string>
+    <string name="settleChecksRestRead">đọc %1$s</string>
+    <string name="settleChecksRestStarted">bắt đầu %2$s · đọc %1$s</string>
     <string name="settleCouldNotDiscard">Không thể hủy bỏ: %1$s</string>
     <string name="settleDiscardedPullOpen">Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %2$s. %1$s</string>
     <string name="settleDiscarding">Đang hủy bỏ</string>
     <string name="settleDiscardingAfterTurn">Sẽ hủy bỏ ngay khi thủy thủ hoàn tất việc đang làm</string>
+    <plurals name="settleDurationHours">
+        <item quantity="other">%1$s giờ %2$s phút</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="other">%1$s phút</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">dưới 1 phút</string>
     <string name="settleFollowupDeferred">sau khi gộp, chờ bạn nhấn Bắt đầu</string>
     <string name="settleFollowupDeferredSentence">Đang chờ thay đổi này được gộp, rồi chờ bạn nhấn Bắt đầu. Không giữ lần gộp này lại.</string>
     <string name="settleFollowupFilingVerdict">Nhận định của thuyền phó: %1$s</string>
     <string name="settleIntoBranch">vào %1$s</string>
     <string name="settleLinesGenerated">%1$s được tạo tự động</string>
     <string name="settleLinesGeneratedRest">%1$s trong tệp được tạo tự động</string>
+    <string name="settleLinesRest">thêm +%1$s dòng · xóa −%2$s dòng</string>
     <string name="settleMerging">Đang gộp</string>
     <string name="settleMergingAfterTurn">Sẽ gộp ngay khi thủy thủ hoàn tất việc đang làm</string>
     <string name="settleMergingChange">Đang gộp %1$s</string>
     <string name="settleMergingChangeAfterTurn">Sẽ gộp %1$s ngay khi thủy thủ hoàn tất việc đang làm</string>
+    <string name="settleOverrideLabel">Ngoại lệ</string>
     <string name="settleProjectAddressChanged">Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.</string>
+    <string name="settleQueuedFor">đã xếp hàng %1$s</string>
+    <string name="settleReviewBlocked">bị chặn</string>
+    <string name="settleReviewEarlier">đã qua ở phiên bản cũ hơn</string>
+    <string name="settleReviewFindings">phát hiện</string>
+    <string name="settleReviewLabel">Rà soát</string>
+    <string name="settleReviewOpen">đang mở</string>
+    <string name="settleReviewPassed">đã qua</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · rủi ro %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · rủi ro %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · rủi ro %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · rủi ro %1$s.</string>
+    <string name="settleReviewUncovered">Lượt rà soát không áp dụng cho %1$s, phiên bản đang đề xuất.</string>
+    <string name="settleRunRest">Lượt chạy %3$s được yêu cầu tại %2$s, ứng dụng đang theo dõi; đọc %1$s</string>
+    <string name="settleRunningFor">đang chạy được %1$s</string>
     <string name="settleVerdictBaselineBlocked">Cũng hỏng trên nhánh chính</string>
     <string name="settleVerdictFailsOnMain">Cũng thất bại trên nhánh chính</string>
+    <string name="settleVerdictMainLine">Lượt chạy mới nhất của kiểm tra này trên nhánh chính cũng thất bại, tại %2$s, đọc %1$s, nên lỗi nằm ngoài thay đổi này; ứng dụng đang theo dõi lượt chạy đó trên nhánh chính.</string>
     <string name="settleVerdictMissing">Chưa chẩn đoán</string>
     <string name="settleVerdictOwnRegression">Do thay đổi này gây ra</string>
     <string name="settleVerdictSuspectedFlake">Nghi là lỗi không ổn định</string>
@@ -9456,6 +9520,7 @@
         <item quantity="other">%1$s thất bại</item>
     </plurals>
     <string name="taskChecksIncomplete">đọc chưa đầy đủ</string>
+    <string name="taskChecksMergedOutside">đã gộp bên ngoài ứng dụng</string>
     <string name="taskChecksNeedsDecision">cần quyết định</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="other">%1$s cần quyết định</item>
@@ -9464,8 +9529,10 @@
     <plurals name="taskChecksNeutralCount">
         <item quantity="other">%1$s trung lập</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">chưa có pull request</string>
     <string name="taskChecksNone">không có kiểm tra nào</string>
     <string name="taskChecksNoneReported">chưa có báo cáo</string>
+    <string name="taskChecksOtherVersion">chưa đọc cho phiên bản này</string>
     <string name="taskChecksOutOfDate">đã cũ</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="other">%1$s đã cũ</item>

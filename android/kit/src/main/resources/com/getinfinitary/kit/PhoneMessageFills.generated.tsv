@@ -8489,6 +8489,10 @@ settingsWebsiteSignInsSavedToday
 settingsWebsiteSignInsSavedYesterday		
 settingsWebsiteSignInsStorage		
 settingsWebsiteSignInsUnreachable	computer	
+settleAgoDays	count	count
+settleAgoHours	count	count
+settleAgoJustNow		
+settleAgoMinutes	count	count
 settleApprovalChanges		
 settleApprovalChangesBy	who	
 settleApprovalDraftAsks	who	
@@ -8504,6 +8508,22 @@ settleApprovalSignInMaySkip	state
 settleApprovalWaitsOn	who	
 settleApprovalWaitsOnOwners	who	
 settleApprovalWaitsOnSomeOwners	owners,who	
+settleBatchFailed		
+settleBatchInBatch		
+settleBatchLabel		
+settleBatchNeverRan	checks	
+settleBatchNeverRanUnknown		
+settleBatchOpenRun		
+settleBatchPassed		
+settleBatchPaused		
+settleBatchSentBackOnce		
+settleBatchSentBackSummaryOnce		
+settleBatchSentBackSummaryTimes	count	count
+settleBatchSentBackSummaryTwice		
+settleBatchSentBackTimes	count	count
+settleBatchSentBackTwice		
+settleBatchWaiting		
+settleBatchWaitingUntil	time	
 settleBranchOpenElsewhere		
 settleCannotMerge	problem	
 settleCare	care	
@@ -8512,24 +8532,54 @@ settleChangeDraftAgain
 settleChangeDraftUnanswered		
 settleChecksLabel		
 settleChecksNotRead		
+settleChecksQueuedFor	duration	
+settleChecksRestAfter	counts,duration,read,started	
+settleChecksRestCounts	counts,read	
+settleChecksRestFor	counts,duration,read,started	
+settleChecksRestIn	counts,duration,read,started	
+settleChecksRestRead	read	
+settleChecksRestStarted	read,started	
 settleCouldNotDiscard	problem	
 settleDiscardedPullOpen	problem	
 settleDiscardedPullOpenThen	followup,problem	
 settleDiscarding		
 settleDiscardingAfterTurn		
+settleDurationHours	count,minutes	count
+settleDurationMinutes	count	count
+settleDurationUnderMinute		
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
 settleIntoBranch	branch	
 settleLinesGenerated	lines	
 settleLinesGeneratedRest	lines	
+settleLinesRest	added,deleted	
 settleMerging		
 settleMergingAfterTurn		
 settleMergingChange	change	
 settleMergingChangeAfterTurn	change	
+settleOverrideLabel		
 settleProjectAddressChanged		
+settleQueuedFor	duration	
+settleReviewBlocked		
+settleReviewEarlier		
+settleReviewFindings		
+settleReviewLabel		
+settleReviewOpen		
+settleReviewPassed		
+settleReviewRestAt	head,verdict	
+settleReviewRestAtEnd	head,verdict	
+settleReviewRestAtRisk	head,risk,verdict	
+settleReviewRestAtRiskEnd	head,risk,verdict	
+settleReviewRestEnd	verdict	
+settleReviewRestRisk	risk,verdict	
+settleReviewRestRiskEnd	risk,verdict	
+settleReviewUncovered	head	
+settleRunRest	age,head,run	
+settleRunningFor	duration	
 settleVerdictBaselineBlocked		
 settleVerdictFailsOnMain		
+settleVerdictMainLine	age,head	
 settleVerdictMissing		
 settleVerdictOwnRegression		
 settleVerdictSuspectedFlake		
@@ -8854,12 +8904,15 @@ taskChecksErrorCount	count	count
 taskChecksFailed		
 taskChecksFailedCount	count	count
 taskChecksIncomplete		
+taskChecksMergedOutside		
 taskChecksNeedsDecision		
 taskChecksNeedsDecisionCount	count	count
 taskChecksNeutral		
 taskChecksNeutralCount	count	count
+taskChecksNoPullRequest		
 taskChecksNone		
 taskChecksNoneReported		
+taskChecksOtherVersion		
 taskChecksOutOfDate		
 taskChecksOutOfDateCount	count	count
 taskChecksPassed		

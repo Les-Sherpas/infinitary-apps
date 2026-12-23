@@ -6915,6 +6915,174 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
     </dict>
   </dict>
+  <key>settleAgoDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قبل %1$ld ي</string>
+      <key>one</key>
+      <string>قبل %1$ld ي</string>
+      <key>two</key>
+      <string>قبل %1$ld ي</string>
+      <key>few</key>
+      <string>قبل %1$ld ي</string>
+      <key>many</key>
+      <string>قبل %1$ld ي</string>
+      <key>other</key>
+      <string>قبل %1$ld ي</string>
+    </dict>
+  </dict>
+  <key>settleAgoHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قبل %1$ld س</string>
+      <key>one</key>
+      <string>قبل %1$ld س</string>
+      <key>two</key>
+      <string>قبل %1$ld س</string>
+      <key>few</key>
+      <string>قبل %1$ld س</string>
+      <key>many</key>
+      <string>قبل %1$ld س</string>
+      <key>other</key>
+      <string>قبل %1$ld س</string>
+    </dict>
+  </dict>
+  <key>settleAgoMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قبل %1$ld د</string>
+      <key>one</key>
+      <string>قبل %1$ld د</string>
+      <key>two</key>
+      <string>قبل %1$ld د</string>
+      <key>few</key>
+      <string>قبل %1$ld د</string>
+      <key>many</key>
+      <string>قبل %1$ld د</string>
+      <key>other</key>
+      <string>قبل %1$ld د</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackSummaryTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أُرجع من دفعته %1$ld مرة</string>
+      <key>one</key>
+      <string>أُرجع من دفعته %1$ld مرة</string>
+      <key>two</key>
+      <string>أُرجع من دفعته %1$ld مرة</string>
+      <key>few</key>
+      <string>أُرجع من دفعته %1$ld مرات</string>
+      <key>many</key>
+      <string>أُرجع من دفعته %1$ld مرة</string>
+      <key>other</key>
+      <string>أُرجع من دفعته %1$ld مرة</string>
+    </dict>
+  </dict>
+  <key>settleBatchSentBackTimes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أُرجع %1$ld مرة</string>
+      <key>one</key>
+      <string>أُرجع %1$ld مرة</string>
+      <key>two</key>
+      <string>أُرجع %1$ld مرة</string>
+      <key>few</key>
+      <string>أُرجع %1$ld مرات</string>
+      <key>many</key>
+      <string>أُرجع %1$ld مرة</string>
+      <key>other</key>
+      <string>أُرجع %1$ld مرة</string>
+    </dict>
+  </dict>
+  <key>settleDurationHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld س %2$@ د</string>
+      <key>one</key>
+      <string>%1$ld س %2$@ د</string>
+      <key>two</key>
+      <string>%1$ld س %2$@ د</string>
+      <key>few</key>
+      <string>%1$ld س %2$@ د</string>
+      <key>many</key>
+      <string>%1$ld س %2$@ د</string>
+      <key>other</key>
+      <string>%1$ld س %2$@ د</string>
+    </dict>
+  </dict>
+  <key>settleDurationMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld د</string>
+      <key>one</key>
+      <string>%1$ld د</string>
+      <key>two</key>
+      <string>%1$ld د</string>
+      <key>few</key>
+      <string>%1$ld د</string>
+      <key>many</key>
+      <string>%1$ld د</string>
+      <key>other</key>
+      <string>%1$ld د</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

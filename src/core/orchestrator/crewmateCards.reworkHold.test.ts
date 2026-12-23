@@ -304,7 +304,7 @@ describe("a reworked merge card's return (INF-6241)", () => {
     // its strip reads the new version's checks as running.
     const halfWay = at.onStage();
     expect(halfWay?.body).toMatch(
-      /data-fact="checks" data-level="waiting"[^>]*>.*?<span class="inf-foot-v">running<\/span>/,
+      /data-fact="checks" data-level="waiting"[^>]*>.*?<span class="inf-foot-v"><span data-inf-said="[^"]+">running<\/span>/,
     );
     expect(halfWay?.body).toContain(
       `Requested run 42551000001 at ${PUSHED.slice(0, 7)}, which the app watches`,

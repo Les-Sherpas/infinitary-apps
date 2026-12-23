@@ -60,6 +60,7 @@
     "other": "{count} не пройдены"
   },
   "taskChecksIncomplete": "данные неполные",
+  "taskChecksMergedOutside": "слито вне приложения",
   "taskChecksNeedsDecision": "ждёт решения",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
@@ -76,8 +77,10 @@
     "many": "{count} нейтральных",
     "other": "{count} нейтральные"
   },
+  "taskChecksNoPullRequest": "пул-реквеста пока нет",
   "taskChecksNone": "проверок нет",
   "taskChecksNoneReported": "сведений нет",
+  "taskChecksOtherVersion": "не прочитаны для этой версии",
   "taskChecksOutOfDate": "устарела",
   "taskChecksOutOfDateCount": {
     "plural": "count",

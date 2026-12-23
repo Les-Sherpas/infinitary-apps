@@ -9933,6 +9933,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">přihlášeno včera</string>
     <string name="settingsWebsiteSignInsStorage">Zůstávají v profilu prohlížeče daného počítače, ne v chráněném úložišti.</string>
     <string name="settingsWebsiteSignInsUnreachable">Od počítače %1$s se teď nepodařilo zjistit jeho weby.</string>
+    <plurals name="settleAgoDays">
+        <item quantity="one">před %1$s d</item>
+        <item quantity="few">před %1$s d</item>
+        <item quantity="many">před %1$s d</item>
+        <item quantity="other">před %1$s d</item>
+    </plurals>
+    <plurals name="settleAgoHours">
+        <item quantity="one">před %1$s h</item>
+        <item quantity="few">před %1$s h</item>
+        <item quantity="many">před %1$s h</item>
+        <item quantity="other">před %1$s h</item>
+    </plurals>
+    <string name="settleAgoJustNow">právě teď</string>
+    <plurals name="settleAgoMinutes">
+        <item quantity="one">před %1$s min</item>
+        <item quantity="few">před %1$s min</item>
+        <item quantity="many">před %1$s min</item>
+        <item quantity="other">před %1$s min</item>
+    </plurals>
     <string name="settleApprovalChanges">požadovány změny</string>
     <string name="settleApprovalChangesBy">změny požaduje %1$s</string>
     <string name="settleApprovalDraftAsks">vaše kliknutí požádá %1$s o posouzení a po schválení se sloučí</string>
@@ -9948,6 +9967,32 @@
     <string name="settleApprovalWaitsOn">čeká na %1$s</string>
     <string name="settleApprovalWaitsOnOwners">čeká na %1$s (vlastníci kódu)</string>
     <string name="settleApprovalWaitsOnSomeOwners">čeká na %2$s (vlastníci kódu: %1$s)</string>
+    <string name="settleBatchFailed">selhala</string>
+    <string name="settleBatchInBatch">v běhu dávky</string>
+    <string name="settleBatchLabel">Kontrola dávky</string>
+    <string name="settleBatchNeverRan">Tam nikdy neproběhly: %1$s.</string>
+    <string name="settleBatchNeverRanUnknown">Není známo, které kontroly tam nikdy neproběhly.</string>
+    <string name="settleBatchOpenRun">Otevřít běh</string>
+    <string name="settleBatchPassed">prošla</string>
+    <string name="settleBatchPaused">pozastavena</string>
+    <string name="settleBatchSentBackOnce">vrácena jednou</string>
+    <string name="settleBatchSentBackSummaryOnce">Vrácena ze své dávky jednou</string>
+    <plurals name="settleBatchSentBackSummaryTimes">
+        <item quantity="one">Vrácena ze své dávky %1$skrát</item>
+        <item quantity="few">Vrácena ze své dávky %1$skrát</item>
+        <item quantity="many">Vrácena ze své dávky %1$skrát</item>
+        <item quantity="other">Vrácena ze své dávky %1$skrát</item>
+    </plurals>
+    <string name="settleBatchSentBackSummaryTwice">Vrácena ze své dávky dvakrát</string>
+    <plurals name="settleBatchSentBackTimes">
+        <item quantity="one">vrácena %1$skrát</item>
+        <item quantity="few">vrácena %1$skrát</item>
+        <item quantity="many">vrácena %1$skrát</item>
+        <item quantity="other">vrácena %1$skrát</item>
+    </plurals>
+    <string name="settleBatchSentBackTwice">vrácena dvakrát</string>
+    <string name="settleBatchWaiting">čeká</string>
+    <string name="settleBatchWaitingUntil">Čeká na kontrolu dávky; další dávka začíná v %1$s</string>
     <string name="settleBranchOpenElsewhere">větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev</string>
     <string name="settleCannotMerge">Nelze sloučit: %1$s</string>
     <string name="settleCare">Důkladnost: %1$s</string>
@@ -9956,24 +10001,64 @@
     <string name="settleChangeDraftUnanswered">žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept</string>
     <string name="settleChecksLabel">Kontroly</string>
     <string name="settleChecksNotRead">zatím nenačteny</string>
+    <string name="settleChecksQueuedFor">čeká ve frontě svého CI již %1$s</string>
+    <string name="settleChecksRestAfter">%1$s po %2$s · začátek %4$s · načteno %3$s</string>
+    <string name="settleChecksRestCounts">%1$s · načteno %2$s</string>
+    <string name="settleChecksRestFor">%1$s již %2$s · začátek %4$s · načteno %3$s</string>
+    <string name="settleChecksRestIn">%1$s za %2$s · začátek %4$s · načteno %3$s</string>
+    <string name="settleChecksRestRead">načteno %1$s</string>
+    <string name="settleChecksRestStarted">začátek %2$s · načteno %1$s</string>
     <string name="settleCouldNotDiscard">Nepodařilo se zahodit: %1$s</string>
     <string name="settleDiscardedPullOpen">Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %2$s. %1$s</string>
     <string name="settleDiscarding">Zahazuje se</string>
     <string name="settleDiscardingAfterTurn">Zahodí se, až jeho člen posádky dokončí, co právě dělá</string>
+    <plurals name="settleDurationHours">
+        <item quantity="one">%1$s h %2$s min</item>
+        <item quantity="few">%1$s h %2$s min</item>
+        <item quantity="many">%1$s h %2$s min</item>
+        <item quantity="other">%1$s h %2$s min</item>
+    </plurals>
+    <plurals name="settleDurationMinutes">
+        <item quantity="one">%1$s min</item>
+        <item quantity="few">%1$s min</item>
+        <item quantity="many">%1$s min</item>
+        <item quantity="other">%1$s min</item>
+    </plurals>
+    <string name="settleDurationUnderMinute">méně než 1 min</string>
     <string name="settleFollowupDeferred">po tomto sloučení čeká na vaše „Spustit“</string>
     <string name="settleFollowupDeferredSentence">Čeká, až se tato změna sloučí, a pak na vaše „Spustit“. Toto sloučení nezdržuje.</string>
     <string name="settleFollowupFilingVerdict">Verdikt vašeho prvního důstojníka: %1$s</string>
     <string name="settleIntoBranch">do větve %1$s</string>
     <string name="settleLinesGenerated">generované: %1$s</string>
     <string name="settleLinesGeneratedRest">%1$s v generovaných souborech</string>
+    <string name="settleLinesRest">přidáno +%1$s · smazáno −%2$s</string>
     <string name="settleMerging">Slučuje se</string>
     <string name="settleMergingAfterTurn">Sloučí se, až jeho člen posádky dokončí, co právě dělá</string>
     <string name="settleMergingChange">Slučuje se %1$s</string>
     <string name="settleMergingChangeAfterTurn">%1$s se sloučí, až jeho člen posádky dokončí, co právě dělá</string>
+    <string name="settleOverrideLabel">Výjimka</string>
     <string name="settleProjectAddressChanged">Adresa projektu se změnila. Zobrazte novou kartu sloučení.</string>
+    <string name="settleQueuedFor">ve frontě %1$s</string>
+    <string name="settleReviewBlocked">blokováno</string>
+    <string name="settleReviewEarlier">prošlo v dřívější verzi</string>
+    <string name="settleReviewFindings">zjištění</string>
+    <string name="settleReviewLabel">Posouzení</string>
+    <string name="settleReviewOpen">probíhá</string>
+    <string name="settleReviewPassed">prošlo</string>
+    <string name="settleReviewRestAt">%2$s %1$s</string>
+    <string name="settleReviewRestAtEnd">%2$s %1$s.</string>
+    <string name="settleReviewRestAtRisk">%3$s %1$s · riziko %2$s</string>
+    <string name="settleReviewRestAtRiskEnd">%3$s %1$s · riziko %2$s.</string>
+    <string name="settleReviewRestEnd">%1$s.</string>
+    <string name="settleReviewRestRisk">%2$s · riziko %1$s</string>
+    <string name="settleReviewRestRiskEnd">%2$s · riziko %1$s.</string>
+    <string name="settleReviewUncovered">Neplatí pro nabízenou verzi %1$s.</string>
+    <string name="settleRunRest">Vyžádaný běh %3$s na %2$s, který aplikace sleduje; načteno %1$s</string>
+    <string name="settleRunningFor">běží %1$s</string>
     <string name="settleVerdictBaselineBlocked">Rozbité i na hlavní větvi</string>
     <string name="settleVerdictFailsOnMain">Selhává i na hlavní větvi</string>
+    <string name="settleVerdictMainLine">Nejnovější běh této kontroly na hlavní větvi také selhal, na %2$s, načteno %1$s, takže selhání leží mimo tuto změnu; aplikace běh na hlavní větvi sleduje.</string>
     <string name="settleVerdictMissing">Zatím nediagnostikováno</string>
     <string name="settleVerdictOwnRegression">Způsobeno touto změnou</string>
     <string name="settleVerdictSuspectedFlake">Podezření na občasné selhání</string>
@@ -10353,6 +10438,7 @@
         <item quantity="other">%1$s selhalo</item>
     </plurals>
     <string name="taskChecksIncomplete">načteno neúplně</string>
+    <string name="taskChecksMergedOutside">sloučeno mimo aplikaci</string>
     <string name="taskChecksNeedsDecision">vyžaduje rozhodnutí</string>
     <plurals name="taskChecksNeedsDecisionCount">
         <item quantity="one">%1$s vyžaduje rozhodnutí</item>
@@ -10367,8 +10453,10 @@
         <item quantity="many">%1$s neutrální</item>
         <item quantity="other">%1$s neutrálních</item>
     </plurals>
+    <string name="taskChecksNoPullRequest">zatím bez pull requestu</string>
     <string name="taskChecksNone">žádné kontroly</string>
     <string name="taskChecksNoneReported">žádné nehlášeny</string>
+    <string name="taskChecksOtherVersion">pro tuto verzi nenačteny</string>
     <string name="taskChecksOutOfDate">zastaralá</string>
     <plurals name="taskChecksOutOfDateCount">
         <item quantity="one">%1$s zastaralá</item>

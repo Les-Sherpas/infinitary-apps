@@ -70,6 +70,7 @@
     "other": "فشلت: {count}"
   },
   "taskChecksIncomplete": "القراءة غير مكتملة",
+  "taskChecksMergedOutside": "دُمج خارج التطبيق",
   "taskChecksNeedsDecision": "يحتاج إلى قرار",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
@@ -90,8 +91,10 @@
     "many": "محايد: {count}",
     "other": "محايد: {count}"
   },
+  "taskChecksNoPullRequest": "لا يوجد طلب سحب بعد",
   "taskChecksNone": "لا فحوصات",
   "taskChecksNoneReported": "لم يُبلَّغ عن شيء",
+  "taskChecksOtherVersion": "لم تُقرأ لهذه النسخة",
   "taskChecksOutOfDate": "قديم",
   "taskChecksOutOfDateCount": {
     "plural": "count",

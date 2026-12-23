@@ -60,6 +60,7 @@
     "other": "{count} selhalo"
   },
   "taskChecksIncomplete": "načteno neúplně",
+  "taskChecksMergedOutside": "sloučeno mimo aplikaci",
   "taskChecksNeedsDecision": "vyžaduje rozhodnutí",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
@@ -76,8 +77,10 @@
     "many": "{count} neutrální",
     "other": "{count} neutrálních"
   },
+  "taskChecksNoPullRequest": "zatím bez pull requestu",
   "taskChecksNone": "žádné kontroly",
   "taskChecksNoneReported": "žádné nehlášeny",
+  "taskChecksOtherVersion": "pro tuto verzi nenačteny",
   "taskChecksOutOfDate": "zastaralá",
   "taskChecksOutOfDateCount": {
     "plural": "count",

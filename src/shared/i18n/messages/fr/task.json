@@ -55,6 +55,7 @@
     "other": "{count} échouées"
   },
   "taskChecksIncomplete": "lecture incomplète",
+  "taskChecksMergedOutside": "fusionnée en dehors de l’app",
   "taskChecksNeedsDecision": "en attente de décision",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
@@ -69,8 +70,10 @@
     "many": "{count} neutres",
     "other": "{count} neutres"
   },
+  "taskChecksNoPullRequest": "pas encore de demande de tirage",
   "taskChecksNone": "aucune vérification",
   "taskChecksNoneReported": "aucune signalée",
+  "taskChecksOtherVersion": "pas lues pour cette version",
   "taskChecksOutOfDate": "obsolète",
   "taskChecksOutOfDateCount": {
     "plural": "count",

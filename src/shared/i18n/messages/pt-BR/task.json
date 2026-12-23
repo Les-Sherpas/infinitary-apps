@@ -55,6 +55,7 @@
     "other": "{count} com falha"
   },
   "taskChecksIncomplete": "leitura incompleta",
+  "taskChecksMergedOutside": "mesclada fora do app",
   "taskChecksNeedsDecision": "precisa de uma decisão",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
@@ -69,8 +70,10 @@
     "many": "{count} neutras",
     "other": "{count} neutras"
   },
+  "taskChecksNoPullRequest": "ainda sem solicitação de pull",
   "taskChecksNone": "sem verificações",
   "taskChecksNoneReported": "nenhuma relatada",
+  "taskChecksOtherVersion": "não lidas para esta versão",
   "taskChecksOutOfDate": "desatualizada",
   "taskChecksOutOfDateCount": {
     "plural": "count",
