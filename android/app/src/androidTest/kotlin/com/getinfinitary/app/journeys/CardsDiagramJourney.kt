@@ -23,6 +23,7 @@ import org.junit.runner.RunWith
  * scrolls the card and opens nothing; a tap on the map opens the Card diagram cover with the live map, where a pinch
  * enlarges a box, a drag moves it, Fit fits it again, a tap chooses the box, a tap on the chosen box goes into it, and
  * turning the phone keeps the box on the screen; Done closes the cover and the card's map stands where the cover left it.
+ * Then a Before and After pair's line follows a sideways drag and a drag up scrolls its card (`verifyCompareDrag`).
  */
 @RunWith(AndroidJUnit4::class)
 class CardsDiagramJourney : Journey() {
@@ -167,6 +168,7 @@ class CardsDiagramJourney : Journey() {
             picture("6-card-after-cover")
         }
         facts.requireAll()
+        verifyCompareDrag()
     }
 
     /**
@@ -175,18 +177,19 @@ class CardsDiagramJourney : Journey() {
      * card and leaves the line where it was. Data: a first mate card holding one pair with words under it, whose own
      * script writes where the line stands. Completion: the sideways drag moves the line toward where the finger rests;
      * the drag up moves the pair up the screen, the words still say where the sideways drag left the line, and no
-     * picture viewer opened.
+     * picture viewer opened. It runs inside the part's one test, as each Android journey class is one run of one test
+     * on one joined phone.
      */
-    @Test fun compareLineFollowsASidewaysDrag() {
-        launchFresh()
-        join()
-        cardTitle("Your phone is reading your Mac")
+    private fun verifyCompareDrag() {
         val fixture = home("compare-card")
         val title = fixture.getString("title")
         val pair = fixture.getString("pair")
         requireVisible(By.res("card-title").text(title), "the Before and After card", REACH_MS)
-        // The page names the pair's stage by its label; the phone's reader may put the label in either field.
-        val stage = { CardNodes.read(instrumentation).firstOrNull { it.description == pair || it.text == pair }?.bounds }
+        // Android's reader names the stage by its value words then its label ("Before 50%, After 50%, <pair>"), in
+        // either field, so the label is read as the end of the name.
+        val stage = {
+            CardNodes.read(instrumentation).firstOrNull { it.description.endsWith(pair) || it.text.endsWith(pair) }?.bounds
+        }
         val lineAt = { CardNodes.read(instrumentation).firstOrNull { it.label.startsWith("Line at ") }?.label }
         if (!CardNodes.waitUntil(20_000) { stage() != null && lineAt() == fixture.getString("line") }) {
             fail("The card never drew its pair as one picture\n${tree()}")
