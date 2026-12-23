@@ -11,6 +11,7 @@ import {
   cardActRefusedResult,
   cardArmedResult,
   cardChangedResult,
+  cardPressAgainResult,
   cardPressedResult,
   MOVE_UNANSWERED_RESULT,
   MOVING_CALL_SETUP,
@@ -23,6 +24,7 @@ import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { cardNoteOf, cardVersionOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import {
+  unversionedPress,
   type VoiceCardActResult,
   type VoiceCardHost,
   voiceCardAct,
@@ -176,6 +178,15 @@ function endOf(why: NoVoice["why"]): CallEnd {
  */
 function canArm(call: Call): boolean {
   return call.listener.held === true && call.opened?.namesTurns === true;
+}
+
+type Refusal = Extract<VoiceCardActResult, { refused: string }>;
+
+/** What the voice hears for an act that did not happen: one it mends by pressing again, or one it tells the captain. */
+function refusedWords(refusal: Refusal): string {
+  return refusal.pressAgain
+    ? cardPressAgainResult(refusal.refused)
+    : cardActRefusedResult(refusal.refused);
 }
 
 export class Calls {
@@ -543,7 +554,7 @@ export class Calls {
       call.listener.hear({ kind: "browser", callId: call.id, browser: result.effect.browser });
     const words =
       "refused" in result
-        ? cardActRefusedResult(result.refused)
+        ? refusedWords(result)
         : "changed" in result
           ? cardChangedResult(result.changed)
           : "pressed" in result
@@ -613,7 +624,7 @@ export class Calls {
     if (refusal || !acts || !arm) {
       call.opened?.session.sendResult(
         id,
-        cardActRefusedResult(refusal ?? CARD_ACT_REFUSALS.notArmed),
+        refusedWords(refusal ?? { refused: CARD_ACT_REFUSALS.notArmed }),
         true,
       );
       return;
@@ -642,23 +653,20 @@ export class Calls {
     call: Call,
     args: VoicePressArgs,
     arm: Arm | undefined,
-  ): string | undefined {
+  ): Refusal | undefined {
     const acts = this.options.cardActs;
-    if (!acts) return CARD_ACT_REFUSALS.noAnswering;
-    if (!arm) return CARD_ACT_REFUSALS.notArmed;
+    if (!acts) return { refused: CARD_ACT_REFUSALS.noAnswering };
+    if (!arm) return { refused: CARD_ACT_REFUSALS.notArmed };
     const card = acts.card(arm.cardId);
-    if (
-      call.cardId !== arm.cardId ||
-      (args.version ?? "") !== arm.version ||
-      !card ||
-      cardVersionOf(card) !== arm.version
-    )
-      return CARD_ACT_REFUSALS.changed;
+    if (call.cardId !== arm.cardId || !card || cardVersionOf(card) !== arm.version)
+      return { refused: CARD_ACT_REFUSALS.changed };
+    if (!args.version?.trim()) return unversionedPress(card);
+    if (args.version !== arm.version) return { refused: CARD_ACT_REFUSALS.changed };
     const asked = (args.button ?? "").trim();
     if (asked !== arm.button && asked.toLowerCase() !== arm.label.toLowerCase())
-      return CARD_ACT_REFUSALS.otherButton;
-    if (arm.readBack === undefined) return CARD_ACT_REFUSALS.noReadBack;
-    if (arm.heard === undefined) return CARD_ACT_REFUSALS.notHeard;
+      return { refused: CARD_ACT_REFUSALS.otherButton };
+    if (arm.readBack === undefined) return { refused: CARD_ACT_REFUSALS.noReadBack };
+    if (arm.heard === undefined) return { refused: CARD_ACT_REFUSALS.notHeard };
     return undefined;
   }
 

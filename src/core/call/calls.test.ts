@@ -957,6 +957,37 @@ describe("a call's voice answering the card in front", () => {
     calls.end(callId);
   });
 
+  // From the call replay: Gemini 2.5 native audio sent card.press with no
+  // version, or an empty one, on every press, naming the button by its words,
+  // and was told the card had changed, which left it nothing to press again with.
+  it("tells a voice whose press names no version the note's version and button ids, presses nothing, and presses once it names them", async () => {
+    const callId = await startMovingCall(RELEASE.id);
+    const unversioned = [
+      standIn.press("card.press", undefined, { button: "Ship" }),
+      standIn.press("card.press", undefined, { button: "ship", version: "" }),
+    ];
+    for (const press of unversioned) {
+      const told = await until(() => resultOf(press), "the press's result");
+      expect(told).toContain("named no card version");
+      expect(told).toContain("version offer-release-1/life-release-1");
+      expect(told).toContain('ship "Ship it"');
+      expect(told).toContain('hold "Hold the release"');
+      expect(told).not.toContain("changed");
+    }
+    expect(pressed).toEqual([]);
+
+    const again = standIn.press("card.press", undefined, {
+      button: "ship",
+      version: "offer-release-1/life-release-1",
+    });
+    await until(() => resultOf(again), "the press's result");
+    expect(resultOf(again)).toBe(cardPressedResult("Ship it"));
+    expect(pressed).toEqual([
+      { actionId: "ship", through: "voice", input: "voice", offerId: "offer-release-1" },
+    ]);
+    calls.end(callId);
+  });
+
   it("answers no card on a call whose window runs no moves, as a phone's, even when the voice calls press unoffered", async () => {
     const callId = await startCall(RELEASE.id);
     const pick = standIn.press("card.pick", undefined, { question: "day", value: "thu" });

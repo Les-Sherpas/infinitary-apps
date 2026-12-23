@@ -208,12 +208,26 @@ export function cardActRefusedResult(refusal: string): string {
   return `Nothing happened: ${refusal}. Say so in a few words.`;
 }
 
+/**
+ * What the voice hears when its press named no card version
+ * (`CARD_ACT_REFUSALS.noVersion`): nothing ran, and it presses again with the
+ * version and a button id the refusal names. It asks for no words: told to
+ * say nothing of the refusal, Gemini 2.5 native audio told the captain
+ * "I've saved it." with nothing pressed, so it forbids saying a button was
+ * pressed before a press's result says so.
+ */
+export function cardPressAgainResult(refusal: string): string {
+  return `Nothing was pressed: ${refusal}. Press again now with card.press, that version and the id of the button the captain asked for. Never say a button was pressed before a press's result says so.`;
+}
+
 /** Why an act on the card in front did not happen, served to the voice and so in English. */
 export const CARD_ACT_REFUSALS = {
   noCard: "no card is in front of the captain",
   noAnswering: "this call cannot answer cards; ask the captain to use the screen",
   changed:
     "the card in front changed since you read it. Read its new version in the card note, and ask the captain again if the change matters",
+  noVersion: (version: string, buttons: readonly { id: string; label: string }[]) =>
+    `your press named no card version. The card note gives version ${version} and ${buttons.length ? `the buttons ${buttons.map((button) => `${button.id} "${button.label}"`).join("; ")}` : "no buttons"}`,
   noButton: (id: string) => `the card in front has no button "${id}"`,
   clickOnly: (label: string) =>
     `"${label}" stays the captain's own click on the screen, even with a spoken yes`,
