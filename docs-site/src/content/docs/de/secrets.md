@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen 
 Dort kannst du ein Geheimnis hinzufügen, ersetzen und vergessen, Zugriff beenden, eine wartende Anfrage prüfen oder abbrechen und den **Nutzungsverlauf** exportieren oder löschen.
 KWallet und KeePassXC musst du weiterhin direkt am jeweiligen Bildschirm entsperren.
 Ist der Geheimnisspeicher deines ersten Offiziers GNOME Keyring unter Linux, kannst du ihn auch von dort aus entsperren oder einrichten ([Wenn Geheimnisse sich nicht öffnen lassen](#when-secrets-cannot-open)).
-Auf einem verknüpften Mac oder Windows-PC kannst du [ein Gerät für Freigaben einrichten](#when-your-computer-cannot-confirm-you), auch wenn niemand am Computer deines ersten Offiziers sitzt.
+Du kannst [dein erstes Gerät für Freigaben einrichten](#when-your-computer-cannot-confirm-you), auch von einem Linux-Computer aus, der deinen ersten Offizier steuert.
 Auf einem für Freigaben eingerichteten Mac oder Windows-PC stehen dir auch **Wert kopieren**, **Sichern und Wiederherstellen** und **Neu beginnen** zur Verfügung.
 In einem verknüpften Fenster eines Macs oder Windows-PCs, das bereits Freigaben erteilt, kannst du mit Touch ID, dem Passwort oder Windows Hello dieses Computers eine gespeicherte Entscheidung entfernen oder die Freigaben eines Geräts beenden.
 Änderungen an Geheimnissen, Zugriff und Nutzungsverlauf erscheinen in **Aktivität** mit dem Namen des Computers.
@@ -265,7 +265,7 @@ Auf einem Mac oder Windows-PC, der Freigaben erteilen kann, kannst du auch **Imm
 Wenn ein verknüpftes Fenster eines Macs oder Windows-PCs Freigaben erteilen kann, sind Entfernen und Freigaben beenden in den Geheimniseinstellungen des ersten Offiziers wieder verfügbar.
 Beantworte dort die Frage und öffne dann Geheimnisse auf dem genannten Computer, um mit dessen Touch ID, Passwort oder Windows Hello zu bestätigen.
 
-Richte das erste Gerät für Freigaben auf einem Mac oder Windows-PC ein, der deinen ersten Offizier steuert. Nutze für jedes weitere Gerät einen Computer, der schon für Freigaben eingerichtet ist:
+Nutze für das erste Gerät jeden Computer, der deinen ersten Offizier steuert und deine Identität bestätigen kann. Nimm für ein weiteres Gerät einen steuernden Mac oder Windows-PC, der bereits Freigaben erteilen kann. Ist keiner dafür eingerichtet und kann der Computer deines ersten Offiziers deine Identität nicht bestätigen, kann jeder steuernde Mac oder Windows-PC die Einrichtung bestätigen.
 
 1. Schalte in Einstellungen → **Geräte** auf diesem Computer **Gibt Geheimnisse frei** in der Zeile des Telefons, Macs oder Windows-PCs ein, das freigeben soll.
 2. Wenn die Karte erscheint, prüf, ob ihr Code mit dem übereinstimmt, den dieses Gerät zeigt.

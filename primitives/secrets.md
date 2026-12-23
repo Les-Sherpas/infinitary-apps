@@ -84,7 +84,9 @@ Platform custody, delegated custody and ephemeral adapters implement the same co
 Authenticated remote approval needs exact digest, nonce, expiry, enrollment generation and enforcing-home binding; an ordinary paired-device role alone is insufficient.
 An approving Mac or Windows PC signs each lasting choice under its own confirmation; the home checks its pairing and the signed scope, spends the challenge once and saves through the authority writer.
 Phones keep the computer-only link for those choices.
-A controlling Mac or Windows PC can confirm the first device after a code comparison; subsequent remote enrollments require the requesting computer’s current approval signature, and [Devices](../docs/devices.md)' pairing stays a separate identity ([`../docs/secrets.md`](../docs/secrets.md), "Remote decisions").
+Any controlling computer can confirm the first device after a code comparison.
+Later remote enrollments require the requesting computer’s current approval signature unless the home cannot confirm the person and no enrolled Mac or Windows PC controls it; then a controlling Mac or Windows PC can confirm locally.
+[Devices](../docs/devices.md)' pairing stays a separate identity ([`../docs/secrets.md`](../docs/secrets.md), "Remote decisions").
 
 ## Failure and recovery
 

@@ -906,7 +906,7 @@ describe("lasting decisions from approving computers", () => {
 describe("a Windows PC that approves Secrets uses for another computer", () => {
   // Headless control: Windows Hello signs one shown value for the PC's concealed clipboard only.
   it("copies after Windows Hello and clears on that PC without another home request", async () => {
-    const w = world();
+    const w = world(true);
     const hello = windowsHello();
     await w.settings.put(INPUT);
     const { approver: pc } = pcApprover(w, hello.api);

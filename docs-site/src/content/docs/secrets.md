@@ -26,7 +26,7 @@ On a computer that controls your first mate from elsewhere, **Settings**, then *
 There you can add, replace and forget a secret, end access, review or cancel a waiting request, and export or delete **Use history**.
 KWallet and KeePassXC still need you to unlock them on their own screen.
 Where your first mate's secret store is GNOME Keyring on Linux, you can also unlock it or set it up from there ([When Secrets cannot open](#when-secrets-cannot-open)).
-You can [set up an approving device](#when-your-computer-cannot-confirm-you) on a linked Mac or Windows PC even if nobody visits the computer where your first mate lives.
+You can [set up your first approving device](#when-your-computer-cannot-confirm-you) from any computer that controls your first mate, including Linux.
 An approving Mac or Windows PC also offers **Copy value**, **Backup and restore** and **Start over**.
 A linked Mac or Windows PC window already set up to approve can remove a saved decision or stop a device’s approvals with that computer’s Touch ID, password or Windows Hello.
 Changes to secrets, access and use history from another computer show in **Activity**, naming that computer.
@@ -230,7 +230,7 @@ On an approving Mac or Windows PC, you can also choose **Always allow** or **All
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
 After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
 
-To set up your first approving device, use a Mac or Windows PC that controls your first mate. For each later device, use a computer already set up to approve:
+For your first approving device, use any computer that controls your first mate and can confirm it’s you. For another device, use a controlling Mac or Windows PC already set up to approve. If none is set up and your first mate’s computer cannot confirm it’s you, any controlling Mac or Windows PC can confirm instead.
 
 1. In Settings → **Devices** on that computer, turn on **Approves secret uses** on the row of the phone, Mac or Windows PC that should approve.
 2. When the card appears, check that its code matches the one that device shows.

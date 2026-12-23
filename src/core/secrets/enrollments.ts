@@ -53,8 +53,8 @@ export type EnrollHost = {
   changed: () => void;
   /** The status line of the window this request came from. */
   say: (line: string) => void;
-  /** A Mac or Windows PC that can still control the first mate, never a phone. */
   controller: (device: string) => boolean;
+  approvingComputer: (device: string) => boolean;
   computerName: (device: string) => string | undefined;
   homeName: () => string | undefined;
   changedElsewhere?: (change: SecretChangeElsewhere) => void;
@@ -85,12 +85,38 @@ export class SecretEnrollments {
 
   constructor(private readonly host: EnrollHost) {}
 
-  /** An older window can bootstrap only while the home cannot confirm. */
-  async canAsk(owner: ProtectedSecrets, window: string, upkeep: boolean): Promise<boolean> {
-    const devices = owner.authority()?.devices;
-    if (!devices || !this.host.controller(window)) return false;
-    if (devices.length === 0) return upkeep || !(await owner.canConfirm());
-    return upkeep && devices.some((device) => device.paired === window);
+  /** An enrolled phone can sign a use, not the addition of another approver. */
+  private confirmation(
+    devices: readonly ApprovalDevice[] | undefined,
+    window: string,
+    homeConfirms: boolean,
+    upkeep: boolean,
+  ): "local" | "signed" | undefined {
+    if (!devices || !this.host.controller(window)) return;
+    if (!devices.length) return upkeep || !homeConfirms ? "local" : undefined;
+    if (!this.host.approvingComputer(window)) return;
+    if (devices.some(({ paired }) => paired === window)) return upkeep ? "signed" : undefined;
+    if (
+      !homeConfirms &&
+      !devices.some(({ paired }) => paired && this.host.approvingComputer(paired))
+    )
+      return "local";
+  }
+
+  setupView(devices: ApprovalDevice[] | undefined, homeConfirms: boolean) {
+    const window = askingView();
+    if (!window || !askingViewLists(SIGNED_SECRET_UPKEEP)) return {};
+    const setupConfirmation = this.confirmation(devices, window, homeConfirms, true);
+    return setupConfirmation ? { setupConfirmation } : {};
+  }
+
+  async canAsk(owner: ProtectedSecrets, window: string) {
+    return this.confirmation(
+      owner.authority()?.devices,
+      window,
+      await owner.canConfirm(),
+      askingViewLists(SIGNED_SECRET_UPKEEP),
+    );
   }
 
   ask(paired: string, upkeep: boolean): void {
@@ -181,9 +207,10 @@ export class SecretEnrollments {
     const asked = paired ? this.asked.get(paired) : undefined;
     const homeConfirms = await owner.canConfirm();
     const controller = asked?.window || undefined;
-    if (controller) {
-      if (!(await this.canAsk(owner, controller, !!asked?.upkeep))) return;
-    } else if (!homeConfirms) return;
+    const confirmation = controller
+      ? this.confirmation(authority.devices, controller, homeConfirms, !!asked?.upkeep)
+      : undefined;
+    if (controller ? !confirmation : !homeConfirms) return;
     if (paired && this.asked.get(paired) !== asked) return;
     if (paired) this.offeredFrom.set(input.device, paired);
     else this.offeredFrom.delete(input.device);
@@ -207,10 +234,10 @@ export class SecretEnrollments {
     const expires = this.host.now() + SECRET_REQUEST_LIFETIME_MS;
     const proposal = { rules: authority.rules, devices: next(authority.devices) };
     const signed =
-      controller && authority.devices.length
+      controller && confirmation === "signed"
         ? owner.proposeEnrollment(proposal, controller, expires)
         : undefined;
-    if (controller && authority.devices.length && !signed) return;
+    if (confirmation === "signed" && !signed) return;
     const there = controller
       ? asked?.upkeep && homeConfirms
         ? m.secretsEnrollOnComputer({ computer: this.host.computerName(controller) ?? controller })
@@ -265,13 +292,15 @@ export class SecretEnrollments {
         let saved = false;
         try {
           saved = signed
-            ? await signed.save(proof, active)
+            ? await signed.save(proof, () => active() && this.host.approvingComputer(controller))
             : !proof &&
               (await owner.saveEnrollmentConfirmedOn(
                 proposal,
                 controller,
                 authority.revision,
-                active,
+                (canConfirm) =>
+                  active() &&
+                  this.confirmation(authority.devices, controller, canConfirm, upkeep) === "local",
               )) === "stored";
         } finally {
           // The pass is spent whether the save stored, refused or threw (a throw
@@ -297,7 +326,6 @@ export class SecretEnrollments {
     this.host.changed();
   }
 
-  /** The controlling program has the pass; later setups also require its current approval key. */
   async confirm(pass: string, proof?: RemoteDecision): Promise<{ saved: boolean }> {
     const view = askingView();
     if (!view || !askingViewLists(SECRET_APPROVER_FROM_CONTROLLER) || !this.host.controller(view))
@@ -306,10 +334,6 @@ export class SecretEnrollments {
     if (!offered) return { saved: false };
     const offer = this.offers.get(offered.group);
     if (!offer || (offer.upkeep && !askingViewLists(SIGNED_SECRET_UPKEEP))) return { saved: false };
-    if (!offer.upkeep) {
-      const owner = await this.host.owner().catch(() => undefined);
-      if (!owner || (await owner.canConfirm())) return { saved: false };
-    }
     await this.host.spend(pass, proof);
     const saved = this.saved.get(pass) ?? false;
     this.saved.delete(pass);

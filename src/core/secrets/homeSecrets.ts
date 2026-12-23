@@ -71,7 +71,10 @@ export function startHomeSecrets({
       const device = devices.list().find((listed) => listed.id === id);
       return !device || approvesSecretUses(device);
     },
-    controller: approvingComputer,
+    controller: (id) => {
+      const device = deviceById(id);
+      return !!device && isControllingComputer(device) && device.abilities?.control.on !== false;
+    },
     note: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line), tone: "info" }),
   });
   workDevices.onViewDevice(() => emit("inf:secrets:changed", {}));

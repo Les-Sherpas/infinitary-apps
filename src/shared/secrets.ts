@@ -292,9 +292,8 @@ export const secretsViewSchema = z.strictObject({
   question: secretQuestionSchema.nullable().optional(),
   signedRemovalsHere: z.boolean().optional(),
   signedSettingsHere: z.boolean().optional(),
-  /**
-   * Only the window's own program knows its signer, local picker and confirmation.
-   */
+  /** The home knows which computers still control it; only the window knows its own signer. */
+  setupConfirmation: z.enum(["local", "signed"]).optional(),
   setUpHere: z.boolean().optional(),
   signedRecoveryHere: z.boolean().optional(),
   pairedCopyHere: z.boolean().optional(),
@@ -615,8 +614,8 @@ const secretApprovalsShape = {
     )
     .optional(),
   /**
-   * The first enrollment needs a fresh system confirmation. Later cards also
-   * need the asking computer's signature over the proposed authority.
+   * A challenge requires the asking computer's signature over the proposed
+   * authority. Without one its program still needs fresh system confirmation.
    */
   confirmHere: z
     .array(

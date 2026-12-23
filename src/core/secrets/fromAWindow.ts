@@ -57,13 +57,19 @@ export const ONLY_IN_ITS_OWN_WINDOW: ReadonlySet<SecretAction["kind"]> = new Set
 export function acceptsWindowAction(
   kind: SecretAction["kind"],
   window: string,
-  options: { controller?: (id: string) => boolean; approvingMac?: (id: string) => boolean },
+  options: {
+    controller?: (id: string) => boolean;
+    approvingComputer?: (id: string) => boolean;
+    approvingMac?: (id: string) => boolean;
+  },
   exchange: boolean,
 ): boolean {
   if (ONLY_IN_ITS_OWN_WINDOW.has(kind)) return false;
   if (recoveryOperation(kind))
     return (
-      exchange && askingViewLists(SIGNED_SECRET_UPKEEP) && options.controller?.(window) === true
+      exchange &&
+      askingViewLists(SIGNED_SECRET_UPKEEP) &&
+      options.approvingComputer?.(window) === true
     );
   switch (kind) {
     case "copy":

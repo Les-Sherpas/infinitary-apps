@@ -53,7 +53,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:secrets:enroll-confirm": [
     "credential",
-    "A controlling computer confirms the first device and signs each later enrollment; only that computer's program spends the pass",
+    "Only the asking computer spends the pass after fresh confirmation; a signature is optional only for first setup or when neither the home nor an enrolled controlling computer can confirm",
   ],
   "inf:secrets:decide": [
     "consent",

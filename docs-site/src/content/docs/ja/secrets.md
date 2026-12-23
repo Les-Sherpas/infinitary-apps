@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Linux と Windows では、乗組員はあなたの承認があるときだけ�
 そこでシークレットの追加、置き換え、削除、アクセスの終了、待機中のリクエストの確認や取り消し、**使用履歴**の書き出しや削除ができます。
 KWallet と KeePassXC のロック解除には引き続きそれぞれの画面が必要です。
 一等航海士のシークレット保管場所が Linux の GNOME Keyring なら、そこからロック解除や設定もできます（[シークレットが開けないとき](#when-secrets-cannot-open)）。
-一等航海士のコンピューターに誰もいなくても、連携済みの Mac または Windows PC で承認するデバイスを設定できます（[コンピューターがあなたを確認できないとき](#when-your-computer-cannot-confirm-you)）。
+一等航海士を操作できるコンピューターなら、Linux でも[最初の承認デバイスを設定](#when-your-computer-cannot-confirm-you)できます。
 承認する Mac または Windows PC では、**値をコピー**、**バックアップと復元**、**最初からやり直す** も使えます。
 承認するよう設定済みの Mac または Windows PC の連携ウィンドウでは、そのコンピューターの Touch ID、パスワード、または Windows Hello を使って、保存した判断の削除やデバイスの承認停止ができます。
 シークレット、アクセス、使用履歴の変更は、操作したコンピューター名とともに**アクティビティ**に表示されます。
@@ -265,7 +265,7 @@ Infinitary を起動するたびに、「Windows セキュリティ」でパス�
 承認できる連携済みの Mac または Windows PC のウィンドウがある場合、一等航海士のシークレット設定で削除と承認停止が再び使えます。
 そこで質問に答えてから、表示されたコンピューターのシークレットを開き、そのコンピューターの Touch ID、パスワード、または Windows Hello で確認します。
 
-最初の承認デバイスは、一等航海士を操作する Mac または Windows PC で設定します。次からは承認するよう設定済みのコンピューターを使います。
+最初の承認デバイスの設定には、一等航海士を操作でき、本人確認ができるコンピューターを使います。次のデバイスを追加するときは、一等航海士を操作できる承認設定済みの Mac または Windows PC を使います。該当するコンピューターがなく、一等航海士のコンピューターで本人確認ができない場合は、一等航海士を操作できる任意の Mac または Windows PC で確認できます。
 
 1. そのコンピューターの設定 → **デバイス** で、承認するスマートフォン、Mac、または Windows PC の行の **シークレットの使用を承認** をオンにします。
 2. カードが表示されたら、そのコードがそのデバイスに表示されるコードと一致することを確かめます。

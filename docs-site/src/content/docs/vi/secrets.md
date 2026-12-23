@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Trên một máy tính điều khiển thuyền phó của bạn từ nơi khác
 Tại đó, bạn có thể thêm, thay thế và quên một bí mật, kết thúc quyền truy cập, xem hoặc hủy một yêu cầu đang chờ, và xuất hoặc xóa **Lịch sử dùng**.
 KWallet và KeePassXC vẫn cần bạn mở khóa trên màn hình của chúng.
 Nếu kho bí mật của thuyền phó là GNOME Keyring trên Linux, bạn cũng có thể mở khóa hoặc thiết lập nó từ đó ([Khi Bí mật không mở được](#when-secrets-cannot-open)).
-Bạn có thể thiết lập thiết bị duyệt trên máy Mac hoặc PC Windows đã liên kết ngay cả khi không ai đến máy tính của thuyền phó ([Khi máy tính của bạn không thể xác nhận đó là bạn](#when-your-computer-cannot-confirm-you)).
+Bạn có thể [thiết lập thiết bị duyệt đầu tiên](#when-your-computer-cannot-confirm-you) từ bất kỳ máy tính nào điều khiển thuyền phó, kể cả máy Linux.
 Máy Mac hoặc PC Windows dùng để duyệt cũng có **Sao chép giá trị**, **Sao lưu và khôi phục** và **Bắt đầu lại**.
 Một cửa sổ Mac hoặc PC Windows đã liên kết và đã được thiết lập để duyệt có thể gỡ bỏ một quyết định đã lưu hoặc dừng việc duyệt của một thiết bị bằng Touch ID, mật khẩu hoặc Windows Hello của máy tính đó.
 Những thay đổi về bí mật, quyền truy cập và lịch sử dùng từ một máy tính khác hiển thị trong **Hoạt động**, kèm tên máy tính đó.
@@ -265,7 +265,7 @@ Trên máy Mac hoặc PC Windows đã thiết lập để duyệt, bạn cũng c
 Nếu một cửa sổ Mac hoặc PC Windows đã liên kết đã được thiết lập để duyệt, **Gỡ bỏ** và **Dừng duyệt** lại dùng được trong phần cài đặt **Bí mật** của thuyền phó.
 Sau khi trả lời câu hỏi ở đó, hãy mở **Bí mật** trên máy tính được nêu tên và xác nhận bằng Touch ID, mật khẩu hoặc Windows Hello của chính máy đó.
 
-Để thiết lập thiết bị duyệt đầu tiên, hãy dùng máy Mac hoặc PC Windows điều khiển thuyền phó của bạn. Với các thiết bị sau, hãy dùng máy tính đã được thiết lập để duyệt:
+Với thiết bị đầu tiên, hãy dùng máy tính điều khiển thuyền phó và có thể xác nhận danh tính của bạn. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó đã được thiết lập để duyệt. Nếu chưa có máy nào như vậy và máy tính của thuyền phó không thể xác nhận danh tính của bạn, bạn có thể xác nhận trên bất kỳ máy Mac hoặc máy tính Windows nào điều khiển thuyền phó.
 
 1. Trong Cài đặt → **Thiết bị** trên máy tính đó, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại, máy Mac hoặc PC Windows sẽ duyệt.
 2. Khi thẻ xuất hiện, kiểm tra rằng mã trên thẻ khớp với mã mà thiết bị đó hiển thị.

@@ -769,8 +769,9 @@ Their keyboard commands work there (`src/renderer/src/app/commandRefusals.ts`).
 The Name of a project of several repositories and a project's Tags box change the project there too; a first mate's computer without that change (`paired-project-edits.md`) is not sent them, and the press says to update Infinitary there.
 Secrets is that computer's Secrets, at the same bar as there: its list, Add secret, Replace, Forget, End access, waiting requests and Use history, with Forget's and Delete history's questions asked in this window only (`docs/secrets.md`, "From a window on another computer").
 Open Secrets and Move secrets from another tool in command search reach it here too.
-A controlling Mac or Windows PC confirms the first Approves secret uses setup itself, even when the first mate's computer has no screen (`docs/secrets.md`, "Setting up from a computer that controls it").
-An enrolled Mac or Windows PC signs the next setup, Backup and restore, Start over, Remove and Stop approvals with its own confirmation.
+Any controlling computer can confirm the first Approves secret uses setup, including a Linux computer (`docs/secrets.md`, "Setting up from a computer that controls it").
+A controlling Mac or Windows PC can confirm another setup without a signature only when the home cannot confirm the person and no enrolled Mac or Windows PC controls it.
+Otherwise an enrolled controlling Mac or Windows PC signs the next setup, as it signs Backup and restore, Start over, Remove and Stop approvals.
 That window chooses both recovery files locally and saves exported history there too.
 Copy value needs Touch ID on an enrolled Mac or Windows Hello on an enrolled PC and a first mate that supports signed copy.
 Unlock stays with the store's own prompt except for GNOME Keyring, which this window unlocks or sets up with the keyring password typed here.

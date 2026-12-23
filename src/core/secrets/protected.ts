@@ -1271,20 +1271,21 @@ export class ProtectedSecrets implements SecretsBackend {
     };
   }
 
-  /** Only the first device can bootstrap without a signature. Two simultaneous
-   * first offers must not both win, even across a change of controller. */
+  /** The unsigned exception can close while the card is open or queued,
+   * even without a new revision (local confirmation or control can return). */
   async saveEnrollmentConfirmedOn(
     next: Pick<Authority, "rules" | "devices">,
     controller: string,
     revision: number,
-    active: () => boolean,
+    allowed: (homeConfirms: boolean) => boolean,
   ) {
     const proposal = this.ready?.authority.enrollment(next, controller);
     if (!proposal) return "refused";
-    return this.writeAuthority(proposal.authority, ({ authority }) => {
-      const current = authority.authority;
-      return active() && current.devices.length === 0 && current.revision === revision;
-    });
+    return this.writeAuthority(
+      proposal.authority,
+      async ({ authority }) =>
+        authority.authority.revision === revision && allowed(await this.canConfirm()),
+    );
   }
 
   async saveAuthority(authority: Authority, proof: unknown) {
@@ -1293,11 +1294,14 @@ export class ProtectedSecrets implements SecretsBackend {
     );
   }
 
-  private async writeAuthority(authority: Authority, authorize: (ready: Ready) => boolean) {
+  private async writeAuthority(
+    authority: Authority,
+    authorize: (ready: Ready) => boolean | Promise<boolean>,
+  ) {
     return this.change(async () => {
       const ready = this.ready;
       if (!ready || !(await this.custodyCurrent())) return "unavailable";
-      if (!authorize(ready)) return "refused";
+      if (!(await authorize(ready))) return "refused";
       try {
         const saved = await ready.authority.save(authority);
         if (saved === "stored") this.endReadAccess();

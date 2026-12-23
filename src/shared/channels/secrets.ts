@@ -51,8 +51,8 @@ export const secretsChannels = {
   },
   /**
    * Setting up an approving device confirmed on a computer that controls the
-   * first mate. Only the asking program spends the pass and, after the
-   * first approver, supplies its signature over the proposed authority.
+   * first mate. Only the asking program spends the pass, with a signature
+   * over the proposed authority whenever the home sends a challenge.
    */
   "inf:secrets:enroll-confirm": {
     effect: "change",

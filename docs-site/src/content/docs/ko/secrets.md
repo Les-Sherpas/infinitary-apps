@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Linux와 Windows에서는 선원들이 선장님의 승인이 있을 때만 쓰�
 거기서 비밀 정보를 추가하고, 바꾸고, 잊을 수 있고, 접근을 끝내고, 기다리는 요청을 검토하거나 취소하고, **사용 기록**을 내보내거나 삭제할 수 있어요.
 KWallet과 KeePassXC는 여전히 해당 컴퓨터의 화면에서 잠금을 해제해야 해요.
 일등항해사의 비밀 저장소가 Linux의 GNOME Keyring이면 그곳에서도 잠금을 해제하거나 설정할 수 있어요([비밀 정보가 열리지 않을 때](#when-secrets-cannot-open)).
-일등항해사가 있는 컴퓨터에 아무도 가지 않아도 연결된 Mac이나 Windows PC에서 [승인 기기를 설정](#when-your-computer-cannot-confirm-you)할 수 있어요.
+일등항해사를 제어하는 컴퓨터라면 Linux에서도 [첫 승인 기기를 설정](#when-your-computer-cannot-confirm-you)할 수 있어요.
 승인 기기로 설정한 Mac이나 Windows PC에서는 **값 복사**, **백업 및 복원**, **처음부터 다시 시작**도 사용할 수 있어요.
 승인하도록 설정된 연결 Mac 또는 Windows PC 창에서는 그 컴퓨터의 Touch ID, 암호 또는 Windows Hello로 저장한 결정을 제거하거나 기기의 승인을 중지할 수 있어요.
 비밀 정보, 접근, 사용 기록을 변경하면 해당 컴퓨터 이름과 함께 **활동**에 표시돼요.
@@ -265,7 +265,7 @@ Infinitary를 시작할 때마다, Windows 보안에서 비밀번호를 입력�
 이미 승인하도록 설정된 연결 Mac 또는 Windows PC 창이 있으면 일등항해사의 비밀 정보 설정에서 제거와 승인 중지를 다시 사용할 수 있어요.
 거기서 질문에 답한 뒤, 표시된 컴퓨터의 비밀 정보를 열고 그 컴퓨터의 Touch ID, 암호 또는 Windows Hello로 확인하세요.
 
-첫 승인 기기는 일등항해사를 제어하는 Mac이나 Windows PC에서 설정하세요. 그다음 기기부터는 이미 승인 기기로 설정한 컴퓨터를 사용하세요.
+첫 승인 기기는 일등항해사를 제어하고 본인 확인을 할 수 있는 컴퓨터에서 설정하세요. 기기를 더 추가하려면 일등항해사를 제어하며 이미 승인을 설정한 Mac이나 Windows PC를 사용하세요. 그런 컴퓨터가 없고 일등항해사가 있는 컴퓨터에서 본인 확인을 할 수 없다면 일등항해사를 제어하는 어느 Mac이나 Windows PC에서든 확인할 수 있어요.
 
 1. 그 컴퓨터의 설정 → **기기**에서 승인할 휴대폰, Mac 또는 Windows PC 줄의 **비밀 정보 사용 승인**을 켜세요.
 2. 카드가 나타나면 카드의 코드가 그 기기에 표시된 코드와 같은지 확인하세요.

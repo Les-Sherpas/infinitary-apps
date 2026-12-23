@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Sur un ordinateur qui contrôle votre second depuis ailleurs, **Réglages**, pui
 Vous pouvez y ajouter, remplacer et oublier un secret, mettre fin à un accès, examiner ou annuler une demande en attente, et exporter ou supprimer l’**Historique d’utilisation**.
 Vous devez toujours déverrouiller KWallet et KeePassXC sur l’écran de l’ordinateur où ils fonctionnent.
 Si le stockage des secrets de votre second est GNOME Keyring sous Linux, vous pouvez aussi le déverrouiller ou le configurer depuis là ([Quand Secrets ne s'ouvre pas](#when-secrets-cannot-open)).
-Vous pouvez [configurer un appareil pour approuver](#when-your-computer-cannot-confirm-you) depuis un Mac ou un PC Windows lié, même si personne ne se rend sur l’ordinateur de votre second.
+Vous pouvez [configurer votre premier appareil pour les approbations](#when-your-computer-cannot-confirm-you) depuis tout ordinateur qui contrôle votre second, même sous Linux.
 Un Mac ou un PC Windows configuré pour approuver propose aussi **Copier la valeur**, **Sauvegarde et restauration** et **Tout recommencer**.
 Dans une fenêtre liée d’un Mac ou d’un PC Windows déjà configuré pour approuver, vous pouvez retirer une décision enregistrée ou arrêter les approbations d’un appareil avec Touch ID, le mot de passe ou Windows Hello de cet ordinateur.
 Les changements de secrets, d’accès ou d’historique apparaissent dans **Activité**, avec le nom de l’ordinateur.
@@ -265,7 +265,7 @@ Sur un Mac ou un PC Windows configuré pour approuver, vous pouvez aussi choisir
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
 Répondez à la question, puis ouvrez Secrets sur l’ordinateur nommé et confirmez avec son Touch ID, son mot de passe ou Windows Hello.
 
-Pour configurer votre premier appareil d’approbation, utilisez un Mac ou un PC Windows qui contrôle votre second. Pour chaque appareil suivant, utilisez un ordinateur déjà configuré pour approuver :
+Pour le premier appareil, utilisez un ordinateur qui contrôle votre second et peut confirmer votre identité. Pour en ajouter un autre, utilisez un Mac ou un PC Windows qui contrôle votre second et peut déjà approuver les utilisations. Si aucun n’est configuré et que l’ordinateur de votre second ne peut pas confirmer votre identité, vous pouvez confirmer sur tout Mac ou PC Windows qui le contrôle.
 
 1. Dans Réglages → **Appareils** sur cet ordinateur, activez **Approuve l’utilisation des secrets** sur la ligne du téléphone, du Mac ou du PC Windows qui doit approuver.
 2. Quand la carte apparaît, vérifiez que son code correspond à celui qu’affiche cet appareil.

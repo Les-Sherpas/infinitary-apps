@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ description: 保存船員需要的密碼和金鑰，在卡片上允許每一次�
 你可以在那裡新增、取代和忘記機密，結束存取，審查或取消等待中的請求，以及匯出或刪除**使用紀錄**。
 KWallet 和 KeePassXC 仍需在各自的螢幕上解鎖。
 如果大副的機密儲存區是 Linux 上的 GNOME Keyring，你也可以在那裡解鎖或設定它（[機密無法開啟時](#when-secrets-cannot-open)）。
-即使沒有人前往大副的電腦，也能在連結的 Mac 或 Windows PC 上設定核准裝置（[當你的電腦無法確認是你時](#when-your-computer-cannot-confirm-you)）。
+你可以在任何能控制大副的電腦上[設定第一台核准裝置](#when-your-computer-cannot-confirm-you)，包括 Linux 電腦。
 已設定為可核准的 Mac 或 Windows PC 也能**複製值**、**備份與還原**和**重新開始**。
 在已設定為可核准的連結 Mac 或 Windows PC 視窗中，可用這台電腦的 Touch ID、密碼或 Windows Hello 移除已儲存的決定，或停止裝置的核准權限。
 機密、存取權和使用紀錄的變更會顯示在**動態**中，並寫明使用的電腦。
@@ -265,7 +265,7 @@ Infinitary 使用它們時不會問你，因為登入或加入帶有金鑰的伺
 如果已設定可核准的連結 Mac 或 Windows PC 視窗，大副的機密設定中會重新提供移除和停止核准。
 先在那裡回答問題，再在指定的電腦上開啟機密，用該電腦的 Touch ID、密碼或 Windows Hello 確認。
 
-請在控制大副的 Mac 或 Windows PC 上設定第一台核准裝置。之後請使用已設定為可核准的電腦：
+設定第一台核准裝置時，請使用能控制大副並確認你身分的任一台電腦。新增其他裝置時，請使用能控制大副且已設定核准功能的 Mac 或 Windows PC。如果沒有這樣的電腦，而大副的電腦也無法確認你的身分，你就可以在任一台能控制大副的 Mac 或 Windows PC 上確認。
 
 1. 在那台電腦的設定 → **裝置** 裡，開啟要核准的手機、Mac 或 Windows PC 那一列的 **核准使用機密**。
 2. 卡片出現後，確認卡片上的代碼和該裝置顯示的代碼一致。

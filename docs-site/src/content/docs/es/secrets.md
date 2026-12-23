@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ En una computadora que controla a tu primer oficial desde otro lugar, **Configur
 Ahí puedes agregar, reemplazar y olvidar un secreto, terminar un acceso, revisar o cancelar una petición en espera, y exportar o eliminar el **Historial de uso**.
 Para desbloquear KWallet o KeePassXC, aún debes usar la pantalla de la computadora donde se ejecutan.
 Si el almacén de secretos de tu primer oficial es GNOME Keyring en Linux, también puedes desbloquearlo o configurarlo desde allí ([Cuando Secretos no se abre](#when-secrets-cannot-open)).
-Puedes [configurar un dispositivo para aprobar](#when-your-computer-cannot-confirm-you) desde una Mac o una PC con Windows vinculada aunque nadie esté en la computadora de tu primer oficial.
+Puedes [configurar tu primer dispositivo de aprobación](#when-your-computer-cannot-confirm-you) desde cualquier computadora que controle a tu primer oficial, incluso con Linux.
 Una Mac o una PC con Windows configurada para aprobar también ofrece **Copiar valor**, **Copia de seguridad y restauración** y **Empezar de nuevo**.
 Una ventana enlazada de una Mac o una PC con Windows ya configurada para aprobar te permite quitar una decisión guardada o detener las aprobaciones de un dispositivo con Touch ID, la contraseña o Windows Hello de esa computadora.
 Los cambios en secretos, accesos e historial de uso aparecen en **Actividad** con el nombre de la computadora.
@@ -265,7 +265,7 @@ En una Mac o PC con Windows configurada para aprobar, también puedes elegir **P
 Si una ventana enlazada de Mac o de PC con Windows ya puede aprobar, Quitar y Dejar de aprobar vuelven a estar disponibles en Secretos del primer oficial.
 Responde la pregunta allí y abre Secretos en la computadora indicada para confirmar con su Touch ID, contraseña o Windows Hello.
 
-Para configurar tu primer dispositivo de aprobación, usa una Mac o una PC con Windows que controle a tu primer oficial. Para cada dispositivo adicional, usa una computadora ya configurada para aprobar:
+Para el primer dispositivo, usa cualquier computadora que controle a tu primer oficial y pueda confirmar tu identidad. Para agregar otro, usa una Mac o PC con Windows que controle a tu primer oficial y ya tenga configuradas las aprobaciones. Si ninguna las tiene y la computadora de tu primer oficial no puede confirmar tu identidad, puedes confirmar en cualquier Mac o PC con Windows que lo controle.
 
 1. En Configuración → **Dispositivos** en esa computadora, activa **Aprueba usos de secretos** en la fila del teléfono, Mac o PC con Windows que debe aprobar.
 2. Cuando aparezca la tarjeta, comprueba que su código coincide con el que muestra ese dispositivo.

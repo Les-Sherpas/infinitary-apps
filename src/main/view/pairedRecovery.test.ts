@@ -35,6 +35,7 @@ import { PairedRecovery } from "./pairedRecovery";
 
 const air = "studio-air";
 const pc = "travel-pc";
+const phone = "work-phone";
 const changes = [SECRET_APPROVER_FROM_CONTROLLER, SIGNED_SECRET_UPKEEP];
 const from = <T>(view: string, work: () => T) => asAView(work, { view, changes });
 const keyPair = () => generateKeyPairSync("ec", { namedCurve: "prime256v1" });
@@ -50,12 +51,20 @@ const entry = {
 };
 
 type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
-async function fixture(canConfirm = true) {
+async function fixture(canConfirm = true, linux = false) {
   const custody = disposableCustody();
   const dir = scratchDir("remote-upkeep-");
   const cards: Raised[] = [];
   const feed: SecretChangeElsewhere[] = [];
-  const state = { active: true, confirmed: true, homePrompts: 0, localPrompts: 0, now: Date.now() };
+  const state = {
+    canConfirm,
+    pcControls: true,
+    active: true,
+    confirmed: true,
+    homePrompts: 0,
+    localPrompts: 0,
+    now: Date.now(),
+  };
   const options = {
     open: (initialize: boolean) =>
       ProtectedSecrets.open({
@@ -65,10 +74,10 @@ async function fixture(canConfirm = true) {
         now: () => state.now,
         environment: () => ({}),
         authentication: {
-          available: async () => canConfirm,
+          available: async () => state.canConfirm,
           confirm: async () => {
             state.homePrompts++;
-            return canConfirm;
+            return state.canConfirm;
           },
         },
       }),
@@ -78,7 +87,9 @@ async function fixture(canConfirm = true) {
     raise: (card: Raised) => {
       cards.push(card);
     },
-    controller: (id: string) => state.active && [air, pc].includes(id),
+    controller: (id: string) => state.active && (id === air || (id === pc && state.pcControls)),
+    approvingComputer: (id: string) =>
+      state.active && ((id === air && !linux) || (id === pc && state.pcControls)),
     changedElsewhere: (event: SecretChangeElsewhere) => {
       feed.push(event);
     },
@@ -95,7 +106,7 @@ async function fixture(canConfirm = true) {
   };
   const local = disposableCustody();
   const approver = new MacApprover({
-    host: () => ({ custody: local, authentication: auth }),
+    host: () => (linux ? undefined : { custody: local, authentication: auth }),
     authentication: () => auth,
     label: () => "Studio Air",
     home: () => "Office computer",
@@ -114,7 +125,11 @@ async function fixture(canConfirm = true) {
     if (paired === air) await approver.refresh();
     else
       await from(paired, () =>
-        settings.enroll({ device: `${paired}-key`, key: publicKey(keyPair()), label: "Travel PC" }),
+        settings.enroll({
+          device: `${paired}-key`,
+          key: publicKey(keyPair()),
+          label: paired === phone ? "Work phone" : "Travel PC",
+        }),
       );
     await approver.refresh();
     const [shown] = approver.shown([cards.at(-1)]) as [Raised];
@@ -180,7 +195,7 @@ async function fixture(canConfirm = true) {
 }
 
 // Headless control: the first remote approver needs fresh local confirmation on
-// a controlling computer, later ones its current signature, each spent once.
+// a controlling computer. Once that computer approves, it must sign each new enrollment.
 it("binds the first confirmation and the next signature on both kinds of home", async () => {
   for (const available of [true, false]) {
     const f = await fixture(available);
@@ -200,6 +215,56 @@ it("binds the first confirmation and the next signature on both kinds of home", 
       { kind: "approver", window: air, device: "Travel PC" },
     ]);
     expect(f.state.homePrompts).toBe(0);
+  }
+});
+
+// Headless setup: a Linux controller can confirm the first phone without an
+// approval key. It cannot sign a use or confirm another enrollment.
+it("offers first setup with a system confirmation alone on either kind of home", async () => {
+  for (const available of [false, true]) {
+    const f = await fixture(available, true);
+    const here = async () =>
+      f.approver.upkeepHere(await f.fromAir(() => f.settings.view()), air, true, true, true);
+    expect((await here()).setUpHere).toBe(true);
+    const press = await f.ask(phone);
+    expect(await press()).toEqual({});
+    expect(f.state.localPrompts).toBe(1);
+    expect((await f.settings.view()).devices.map((d) => d.paired)).toEqual([phone]);
+    expect((await here()).setUpHere).toBeUndefined();
+    const denied = await f.fromAir(() => f.settings.action({ kind: "ask-phone", paired: pc }));
+    expect(denied.phones).toEqual([]);
+    expect(f.state.homePrompts).toBe(0);
+  }
+});
+
+// The phone-only fallback depends on both computers' capabilities, not
+// connectivity. Either capability can return without changing the saved keys.
+it("allows a controlling Mac to confirm only while neither home nor an enrolled computer can", async () => {
+  for (const first of [phone, pc]) {
+    for (const change of ["none", "home", "computer"]) {
+      const f = await fixture(false);
+      const confirmFirst = await f.ask(first);
+      expect(await confirmFirst()).toEqual({});
+      f.state.pcControls = false;
+      const before = await f.fromAir(() => f.settings.view());
+      expect((await f.approver.upkeepHere(before, air, true, true, true)).setUpHere).toBe(true);
+      const press = await f.ask(air);
+      if (change === "home") f.state.canConfirm = true;
+      if (change === "computer") f.state.pcControls = true;
+      const saved = change === "none" || (change === "computer" && first === phone);
+      expect(await press(), `${first}: ${change}`).toEqual(
+        saved ? {} : { refusal: SECRET_DEVICE_WORDS.unchanged },
+      );
+      expect((await f.settings.view()).devices.map((d) => d.paired)).toEqual(
+        saved ? [first, air] : [first],
+      );
+      expect(f.state.homePrompts).toBe(0);
+      const next = await f.fromAir(() =>
+        f.settings.action({ kind: "ask-phone", paired: "second-phone" }),
+      );
+      expect(next.phones).toEqual(saved ? [{ paired: "second-phone", state: "waiting" }] : []);
+      expect(next.setupConfirmation).toBe(saved ? "signed" : undefined);
+    }
   }
 });
 

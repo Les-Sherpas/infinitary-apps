@@ -108,7 +108,7 @@ export type MacApproverOptions = {
   invoke: (channel: CoreInvokeChannel, args: unknown[]) => Promise<unknown>;
   /** Whether this Mac approves, or which waiting brings hand kept keys, changed, so the window's cards are shown again. */
   changed?: () => void;
-  /** The first setup uses the controller's own system confirmation before it holds a key. */
+  /** A controller can confirm setup before it holds a key. */
   authentication?: () => FreshAuthentication | undefined;
 };
 
@@ -703,7 +703,7 @@ export class MacApprover {
     };
   }
 
-  /** An older home delegates first setup only when it cannot confirm locally. */
+  /** An older home delegates setup only when it cannot confirm locally. */
   async upkeepHere(
     view: SecretsView,
     paired: string,
@@ -715,10 +715,9 @@ export class MacApprover {
     const canSetUp =
       firstSetup &&
       view.availability === "available" &&
-      (view.devices.length
+      (signed && view.setupConfirmation === "signed"
         ? enrolled
-        : !!this.signer() &&
-          (signed || (!!view.allows && view.allows !== "here")) &&
+        : (signed ? view.setupConfirmation === "local" : !!view.allows && view.allows !== "here") &&
           (await this.canSetUp()));
     return {
       ...(canSetUp ? { setUpHere: true } : {}),

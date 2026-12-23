@@ -137333,6 +137333,13 @@
           "signedSettingsHere": {
             "type": "boolean"
           },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
+          },
           "setUpHere": {
             "type": "boolean"
           },
@@ -138363,6 +138370,13 @@
           },
           "signedSettingsHere": {
             "type": "boolean"
+          },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
           },
           "setUpHere": {
             "type": "boolean"
@@ -139909,6 +139923,13 @@
           },
           "signedSettingsHere": {
             "type": "boolean"
+          },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
           },
           "setUpHere": {
             "type": "boolean"

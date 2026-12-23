@@ -16,7 +16,7 @@ export type RecoveryHost = {
   /** The controller's options (`SecretsSettingsOptions`, where each is described). */
   options: {
     recovery?: HostSecretsRecovery;
-    controller?: (id: string) => boolean;
+    approvingComputer?: (id: string) => boolean;
     changed: () => void;
   };
   /** The protected owner, opened (and set up, with `initialize`) when it is not open yet. */
@@ -50,7 +50,7 @@ export class SecretsRecovery {
     if (!askingViewLists(SIGNED_SECRET_UPKEEP)) return !!this.host.options.recovery;
     return owner
       .approvers()
-      .some(({ paired }) => !!paired && this.host.options.controller?.(paired));
+      .some(({ paired }) => !!paired && this.host.options.approvingComputer?.(paired));
   }
 
   async fromWindow(

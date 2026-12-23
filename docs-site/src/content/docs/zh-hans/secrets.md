@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ description: 保存船员需要的密码和密钥，在卡片上逐次允许每�
 你可以在那里添加、替换和忘记机密，结束访问，查看或取消等待中的请求，以及导出或删除**使用历史记录**。
 KWallet 和 KeePassXC 仍需在运行它们的电脑屏幕上解锁。
 如果大副的机密存储是 Linux 上的 GNOME Keyring，你也可以在那里解锁或设置它（[机密无法打开时](#when-secrets-cannot-open)）。
-即使没人去大副所在的电脑前，你也可以在已连接的 Mac 或 Windows 电脑上[设置批准设备](#when-your-computer-cannot-confirm-you)。
+你可以在任何能控制大副的电脑上[设置第一台批准设备](#when-your-computer-cannot-confirm-you)，包括 Linux 电脑。
 已设为批准设备的 Mac 或 Windows 电脑还提供**复制值**、**备份与恢复**和**重新开始**。
 在已设置为可批准的关联 Mac 或 Windows PC 窗口中，可用这台电脑的触控 ID、密码或 Windows Hello 移除已保存的决定，或停止设备的批准权限。
 对机密、访问权限和使用历史记录的更改会显示在**动态**中，并写明所用的电脑。
@@ -265,7 +265,7 @@ Infinitary 使用它们时不会询问，因为登录或添加带密钥的服务
 如果已设置可批准的关联 Mac 或 Windows PC 窗口，大副的机密设置中会重新提供移除和停止批准。
 先在那里回答问题，再在指定的电脑上打开机密，用该电脑的触控 ID、密码或 Windows Hello 确认。
 
-设置第一台批准设备时，请使用能控制大副的 Mac 或 Windows 电脑。之后每添加一台设备，都要使用已设为批准设备的电脑：
+设置第一台批准设备时，请使用能控制大副并确认你身份的任意电脑。添加其他设备时，请使用能控制大副且已设置批准功能的 Mac 或 Windows 电脑。如果没有这样的电脑，而大副所在的电脑也无法确认你的身份，你就可以在任意一台能控制大副的 Mac 或 Windows 电脑上确认。
 
 1. 在那台电脑的设置 → **设备**中，打开要进行批准的手机、Mac 或 Windows PC 所在行的**批准机密使用**。
 2. 卡片出现后，确认卡片上的代码与该设备显示的代码一致。

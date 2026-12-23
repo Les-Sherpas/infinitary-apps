@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "df6e4589b9ae7cc9"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "7bacae5829cafaa7"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
     "d07749d460084ffb"
   "#signed-in-sites":
@@ -61,7 +61,7 @@ Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois 
 Ali você pode adicionar, substituir e esquecer um segredo, encerrar um acesso, revisar ou cancelar um pedido em espera, e exportar ou excluir o **Histórico de uso**.
 Você ainda precisa desbloquear o KWallet e o KeePassXC na tela do computador onde eles rodam.
 Se o armazenamento de segredos do seu imediato for o GNOME Keyring no Linux, você também pode desbloqueá-lo ou configurá-lo de lá ([Quando Segredos não abre](#when-secrets-cannot-open)).
-Você pode [configurar um dispositivo para aprovar](#when-your-computer-cannot-confirm-you) em um Mac ou PC com Windows vinculado, mesmo que ninguém vá até o computador do seu imediato.
+Você pode [configurar o primeiro dispositivo para aprovações](#when-your-computer-cannot-confirm-you) em qualquer computador que controle seu imediato, inclusive com Linux.
 Um Mac ou PC com Windows configurado para aprovar também oferece **Copiar valor**, **Backup e restauração** e **Começar do zero**.
 Em uma janela vinculada de um Mac ou PC com Windows já configurado para aprovar, você pode remover uma decisão salva ou parar as aprovações de um dispositivo usando o Touch ID, a senha ou o Windows Hello desse computador.
 Mudanças nos segredos, acessos e histórico de uso aparecem em **Atividade** com o nome do computador.
@@ -265,7 +265,7 @@ Em um Mac ou PC com Windows configurado para aprovar, você também pode escolhe
 Se uma janela vinculada de Mac ou de PC com Windows já pode aprovar, Remover e Parar aprovações voltam a ficar disponíveis nos Ajustes de Segredos do imediato.
 Responda à pergunta ali e abra Segredos no computador indicado para confirmar com o Touch ID, a senha ou o Windows Hello dele.
 
-Para configurar o primeiro dispositivo que aprova, use um Mac ou PC com Windows que controle seu imediato. Para cada dispositivo seguinte, use um computador já configurado para aprovar:
+Para o primeiro dispositivo, use qualquer computador que controle seu imediato e possa confirmar sua identidade. Para adicionar outro, use um Mac ou PC com Windows que controle seu imediato e já esteja configurado para aprovar. Se nenhum estiver configurado e o computador do seu imediato não puder confirmar sua identidade, você pode confirmar em qualquer Mac ou PC com Windows que controle seu imediato.
 
 1. Em Ajustes → **Dispositivos** nesse computador, ative **Aprova usos de segredos** na linha do celular, Mac ou PC com Windows que deve aprovar.
 2. Quando o cartão aparecer, verifique se o código dele é igual ao que esse dispositivo mostra.
