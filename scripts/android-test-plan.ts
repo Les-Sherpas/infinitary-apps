@@ -216,6 +216,8 @@ export const ANDROID_LANE_FILES = [
   ".github/workflows/android-release-launch.yml",
   "scripts/android-test-plan.ts",
   "scripts/affected-android.ts",
+  "scripts/android-words.ts",
+  "scripts/words-diff.ts",
   "scripts/android-part-times.json",
   "scripts/android-journeys.ts",
   "scripts/android-instrument.ts",
@@ -256,10 +258,13 @@ export type JourneyReach = { parts: string[]; why: string[] };
  * The journey parts a change reaches, in `parts` order: a part's own test file reaches that part, a path a part owns
  * reaches the parts that own it, any other JVM test reaches none, and any other path `androidPath` reads, such as the app's
  * code, a shared journey helper, the build or a generator, reaches every part. An unreadable change reaches every part.
+ * `words` holds the parts each regenerated words file the chooser could read reaches (scripts/android-words.ts), which
+ * stand in for that file's own reach.
  */
 export function journeyReach(
   paths: readonly string[] | undefined,
   parts: readonly AndroidPartRow[] = ANDROID_PARTS,
+  words: ReadonlyMap<string, readonly string[]> = new Map(),
 ): JourneyReach {
   const every = (why: string): JourneyReach => ({ parts: onDefault(parts).map((part) => part.name), why: [why] });
   if (paths === undefined) return every("The change could not be read, so every part runs.");
@@ -267,6 +272,12 @@ export function journeyReach(
   const why: string[] = [];
   for (const path of paths) {
     if (!androidPath(path)) continue;
+    const reads = words.get(path);
+    if (reads) {
+      for (const part of reads) reached.add(part);
+      why.push(reads.length ? `${path} changes words ${reads.join(", ")} read.` : `${path} changes only words no part's code calls.`);
+      continue;
+    }
     const own = parts.find((part) => journeyFile(part) === path);
     if (own) {
       reached.add(own.name);
