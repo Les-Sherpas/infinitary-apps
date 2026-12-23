@@ -1187,6 +1187,7 @@ function renderLineWait(facts: LineWaitFacts): string {
     ...(room ? { lineRoom: room } : {}),
     ...(disk ? { disk } : {}),
   };
+  // i18n-exempt: instructions served to the first mate
   const tasks = movable.length === 1 ? "1 task" : `${movable.length} tasks`;
   return [
     movable.length > 0

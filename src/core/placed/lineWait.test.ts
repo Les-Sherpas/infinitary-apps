@@ -95,7 +95,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     await line.forTask("c0ffee01").claim({ pid: 118, demand: ASK.demand });
     clock.now += 1_000;
     line.observe(reading.observation, processes, now());
-    const waiting = await line.forTask("479823ee").claim({
+    await line.forTask("479823ee").claim({
       ...ASK,
       demand: { ...ASK.demand, cpu: 8 },
     });
@@ -203,7 +203,12 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
 
 // INF-7916 part 2: an offer is for a run still waiting and room still available
 // when the move check answers, not when it began.
-it.each(["nothing changes", "source starts", "destination fills", "destination goes stale"] as const)(
+it.each([
+  "nothing changes",
+  "source starts",
+  "destination fills",
+  "destination goes stale",
+] as const)(
   "rechecks the line after move preflight and stays quiet when the %s",
   async (change) => {
     const dir = scratchDir("line-wait-preflight-");
@@ -397,7 +402,8 @@ it("offers every long wait in a computer's line on one card, each destination as
       task: (id) => ({ key: keys.get(id) ?? id, taskState: "open" }),
       takesWork: () => true,
       // The third task's move checks fail at first, as while its crewmate holds a browser.
-      moveDestinations: async (task, computers) => (task !== "7a5c7a5c" || thirdMoves ? computers : []),
+      moveDestinations: async (task, computers) =>
+        task !== "7a5c7a5c" || thirdMoves ? computers : [],
       kept: (taskId) => kept.has(taskId),
       snapshot: view,
       notify,
@@ -438,9 +444,11 @@ it("offers every long wait in a computer's line on one card, each destination as
     now += 1;
     watch.observe(view());
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(2));
-    expect(notify.mock.calls[1]?.[0].facts.movable.map(({ key }: { key: string }) => key)).toEqual(
-      ["INF-10094", "INF-10101", "INF-10102"],
-    );
+    expect(notify.mock.calls[1]?.[0].facts.movable.map(({ key }: { key: string }) => key)).toEqual([
+      "INF-10094",
+      "INF-10101",
+      "INF-10102",
+    ]);
 
     // Hours on, with nothing new, or with only a task the captain kept, the line stays quiet.
     now += 4 * WAIT;
@@ -470,7 +478,9 @@ it("wakes nobody for a line whose every task that could move is kept", async () 
     groupExists: () => true,
   });
   const notify = vi.fn();
-  const checks = vi.fn(async (_task: string, computers: { computerId: string | null }[]) => computers);
+  const checks = vi.fn(
+    async (_task: string, computers: { computerId: string | null; label: string }[]) => computers,
+  );
   try {
     await line.forTask("c0ffee01").claim({ pid: 118, demand: ASK.demand });
     line.observe(reading.observation, rows, now);
