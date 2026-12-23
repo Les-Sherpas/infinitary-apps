@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { type NetworkInterfaceInfo, userInfo } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { type TestInfo, test } from "@playwright/test";
 import electronPath from "electron";
 import { type HomeConnection, startConnection } from "../../src/core/connection/connection";
@@ -315,6 +315,8 @@ export function user(model?: MockProviderServer) {
     ? join(homeDir, ".config")
     : join(homeDir, "Library", "Application Support");
   const dataDir = join(appData, DEV_USER_DATA_FOLDER, "work");
+  // The app data folder is there before the work folder, as the home folder was.
+  mkdirSync(dirname(dataDir), { recursive: true });
   if (model) signedInClaudeHome(homeDir);
   const { manager, asked, agentPid } = writeWorkServiceManager(homeDir, SYSTEMD);
   return {
