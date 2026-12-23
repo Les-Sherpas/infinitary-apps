@@ -17,7 +17,9 @@ name: android
 # Without them every job downloads its plugins and libraries from public repositories, any of which can answer a burst
 # with 429 Too Many Requests, and even with them Gradle asks again for a file it recorded missing once a day has passed,
 # so every job's builds give a refused download minutes to recover.
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.affected && inputs.parts == '' && 'android · affected request' || 'android' }}
+# A request of no named parts that runs the journeys takes the affected or the whole-request title, so a tmp/ branch's
+# guard finds it (scripts/phone-repeat-request.ts); every other run keeps the workflow's name.
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == '' && inputs.journeys && (inputs.affected && 'android · affected request' || 'android · whole request') || 'android' }}
 on:
   workflow_dispatch:
     inputs:
@@ -221,6 +223,10 @@ jobs:
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # The repeat guard reads the branch's earlier runs and their jobs.
+    permissions:
+      actions: read
+      contents: read
     outputs:
       jobs: ${{ steps.choose.outputs.jobs }}
       count: ${{ steps.choose.outputs.count }}
@@ -300,6 +306,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
+      # Fix 4 of the Dec 22 daily velocity review: on a tmp/ branch, a request of no named parts is refused while the
+      # branch's newest such request failed, before any emulator job starts (docs/testing.md, "A retry after a failed
+      # phone request"). The checks job and the release bundle's launch do not wait on it.
+      - id: repeat-guard
+        name: Refuse a repeat whole request after a failure
+        if: github.event_name == 'workflow_dispatch' && inputs.parts == '' && startsWith(github.ref, 'refs/heads/tmp/')
+        env:
+          CHECK: android
+          BRANCH: ${{ github.ref_name }}
+          RUNS_TOKEN: ${{ github.token }}
+        run: node scripts/phone-repeat-request.ts
       - id: choose
         env:
           BASE: ${{ inputs.base || 'origin/main' }}
