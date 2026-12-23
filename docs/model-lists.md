@@ -74,6 +74,7 @@ Each computer refreshes it on its own clock.
 | OpenRouter | Pi's catalog | - |
 
 Claude ships Haiku 5.5 (`claude-haiku-5-5`) as its low starter; Sonnet 5.5 remains medium, Opus 5.5 high and Fable 5.2 premium.
+Claude's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK`: Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6, which `CLAUDE_MODELS` names and which list in no level, and moving the high and medium starters to them is a captain call; `CLAUDE_MODELS` keeps naming both starters, since seeding runs only over the models served.
 Copilot's starters are the same Claude rows as Copilot serves them - Fable 5.1 premium, Opus 5.5 high, Sonnet 5.5 medium - with no low row: the captain left out Haiku 4.5 (INF-560).
 Copilot's Fable 5.1 is in `HELD_BACK`: Pi 1.10.0 bundles Fable 5.2 there, which lists in no level, and moving the premium starter to it is a captain call.
 Copilot's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK` too: pi.dev's overlay serves Opus 5.6 and Sonnet 5.6 there, which list in no level, and moving the high and medium starters to them is a captain call.
