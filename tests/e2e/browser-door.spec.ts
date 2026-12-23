@@ -11,9 +11,11 @@ import { openDatabase } from "../../src/core/storage/db";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices } from "./deviceFixtures";
+import { dictationCap, voiceSettled } from "./dictation";
 import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { encodePng } from "./pictureFixtures";
+import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
@@ -23,8 +25,9 @@ import { pressKey } from "./windowKeys";
  * opening the first mate in a browser: + A browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
  * shows the first mate's window, answers a card and runs a card's own
- * script and loads its picture from a frame the door serves it, and its
- * Settings leaves out what only the desktop program does; Remove cuts it off at
+ * script and loads its picture from a frame the door serves it, and it
+ * offers no dictation and its Settings leaves out what only the desktop
+ * program does; Remove cuts it off at
  * once; another origin, an unpaired key and a removed key are each refused
  * before any frame; and a page still holding a removed browser's key says it
  * is not paired. Settings is driven by keys (docs/keyboard.md).
@@ -162,6 +165,12 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBe(48);
+
+    // The main window offers no dictation in a browser: the page says no recognizer runs here, so
+    // the message box's hint never names the dictation key.
+    await voiceSettled(tab);
+    await expect(promptInput(tab)).toHaveAttribute("placeholder", /.+/);
+    expect(await promptInput(tab).getAttribute("placeholder")).not.toContain(dictationCap());
 
     // Settings in the browser leaves out what only the desktop program does: no dictation, Dock,
     // update or Start at login of its own, which the first mate's computer leads, and no overlay key.
