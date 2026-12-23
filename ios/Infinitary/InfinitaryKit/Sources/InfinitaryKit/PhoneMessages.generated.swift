@@ -1209,6 +1209,7 @@ public enum PhoneMessages {
     public static func `cardSinceSeenApproved`(`when`: String) -> String { PhoneWords.format("cardSinceSeenApproved", [`when`]) }
     public static func `cardSinceSeenChose`(`button`: String, `when`: String) -> String { PhoneWords.format("cardSinceSeenChose", [`button`, `when`]) }
     public static func `cardSinceSeenSaw`(`when`: String) -> String { PhoneWords.format("cardSinceSeenSaw", [`when`]) }
+    public static func `cardSkipStripCallLine`(`number`: String, `version`: String) -> String { PhoneWords.format("cardSkipStripCallLine", [`number`, `version`]) }
     public static func `cardSkipStripExempt`(`count`: Int, `names`: String, `place`: String) -> String { PhoneWords.format("cardSkipStripExempt", [`count`, `names`, `place`]) }
     public static func `cardSkipStripFailedCheck`() -> String { PhoneWords.format("cardSkipStripFailedCheck", []) }
     public static func `cardSkipStripHeading`(`place`: String) -> String { PhoneWords.format("cardSkipStripHeading", [`place`]) }
@@ -2957,6 +2958,7 @@ public enum PhoneMessages {
     public static func `mergeButtonOnceApproved`() -> String { PhoneWords.format("mergeButtonOnceApproved", []) }
     public static func `mergeButtonPullRequest`() -> String { PhoneWords.format("mergeButtonPullRequest", []) }
     public static func `mergeButtonSendForReview`() -> String { PhoneWords.format("mergeButtonSendForReview", []) }
+    public static func `mergeButtonSkippingRules`() -> String { PhoneWords.format("mergeButtonSkippingRules", []) }
     public static func `mergeButtonWhenChecksPass`() -> String { PhoneWords.format("mergeButtonWhenChecksPass", []) }
     public static func `mergeContinues`() -> String { PhoneWords.format("mergeContinues", []) }
     public static func `mergeDirectionAsk`(`id`: String) -> String { PhoneWords.format("mergeDirectionAsk", [`id`]) }
@@ -3003,6 +3005,20 @@ public enum PhoneMessages {
     public static func `mergeRepairValidationLine`(`proof`: String, `repair`: String, `review`: String) -> String { PhoneWords.format("mergeRepairValidationLine", [`proof`, `repair`, `review`]) }
     public static func `mergeReviewChangesRunbook`(`who`: String) -> String { PhoneWords.format("mergeReviewChangesRunbook", [`who`]) }
     public static func `mergeReviewChangesRunbookUnnamed`() -> String { PhoneWords.format("mergeReviewChangesRunbookUnnamed", []) }
+    public static func `mergeRuleCodeQuality`() -> String { PhoneWords.format("mergeRuleCodeQuality", []) }
+    public static func `mergeRuleCodeReview`() -> String { PhoneWords.format("mergeRuleCodeReview", []) }
+    public static func `mergeRuleCodeScanning`() -> String { PhoneWords.format("mergeRuleCodeScanning", []) }
+    public static func `mergeRuleCommitEmail`() -> String { PhoneWords.format("mergeRuleCommitEmail", []) }
+    public static func `mergeRuleCommitMessage`() -> String { PhoneWords.format("mergeRuleCommitMessage", []) }
+    public static func `mergeRuleDeployments`() -> String { PhoneWords.format("mergeRuleDeployments", []) }
+    public static func `mergeRuleFiles`() -> String { PhoneWords.format("mergeRuleFiles", []) }
+    public static func `mergeRuleLinearHistory`() -> String { PhoneWords.format("mergeRuleLinearHistory", []) }
+    public static func `mergeRuleMergeQueue`() -> String { PhoneWords.format("mergeRuleMergeQueue", []) }
+    public static func `mergeRuleReview`() -> String { PhoneWords.format("mergeRuleReview", []) }
+    public static func `mergeRuleSignatures`() -> String { PhoneWords.format("mergeRuleSignatures", []) }
+    public static func `mergeRuleStatusChecks`() -> String { PhoneWords.format("mergeRuleStatusChecks", []) }
+    public static func `mergeRuleUpdate`() -> String { PhoneWords.format("mergeRuleUpdate", []) }
+    public static func `mergeRuleWorkflows`() -> String { PhoneWords.format("mergeRuleWorkflows", []) }
     public static func `mergeSentForReview`(`change`: String, `place`: String, `who`: String) -> String { PhoneWords.format("mergeSentForReview", [`change`, `place`, `who`]) }
     public static func `mergeSentForReviewUnnamed`(`change`: String, `place`: String) -> String { PhoneWords.format("mergeSentForReviewUnnamed", [`change`, `place`]) }
     public static func `mergeSetByFirstMate`() -> String { PhoneWords.format("mergeSetByFirstMate", []) }
@@ -10010,6 +10026,7 @@ extension PhoneWords {
         "cardSinceSeenApproved": ["when"],
         "cardSinceSeenChose": ["button", "when"],
         "cardSinceSeenSaw": ["when"],
+        "cardSkipStripCallLine": ["number", "version"],
         "cardSkipStripExempt": ["count", "names", "place"],
         "cardSkipStripFailedCheck": [],
         "cardSkipStripHeading": ["place"],
@@ -11758,6 +11775,7 @@ extension PhoneWords {
         "mergeButtonOnceApproved": [],
         "mergeButtonPullRequest": [],
         "mergeButtonSendForReview": [],
+        "mergeButtonSkippingRules": [],
         "mergeButtonWhenChecksPass": [],
         "mergeContinues": [],
         "mergeDirectionAsk": ["id"],
@@ -11804,6 +11822,20 @@ extension PhoneWords {
         "mergeRepairValidationLine": ["proof", "repair", "review"],
         "mergeReviewChangesRunbook": ["who"],
         "mergeReviewChangesRunbookUnnamed": [],
+        "mergeRuleCodeQuality": [],
+        "mergeRuleCodeReview": [],
+        "mergeRuleCodeScanning": [],
+        "mergeRuleCommitEmail": [],
+        "mergeRuleCommitMessage": [],
+        "mergeRuleDeployments": [],
+        "mergeRuleFiles": [],
+        "mergeRuleLinearHistory": [],
+        "mergeRuleMergeQueue": [],
+        "mergeRuleReview": [],
+        "mergeRuleSignatures": [],
+        "mergeRuleStatusChecks": [],
+        "mergeRuleUpdate": [],
+        "mergeRuleWorkflows": [],
         "mergeSentForReview": ["change", "place", "who"],
         "mergeSentForReviewUnnamed": ["change", "place"],
         "mergeSetByFirstMate": [],

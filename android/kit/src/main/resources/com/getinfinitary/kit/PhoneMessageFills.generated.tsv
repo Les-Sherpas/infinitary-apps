@@ -1203,6 +1203,7 @@ cardSignInAgainNotNow
 cardSinceSeenApproved	when	
 cardSinceSeenChose	button,when	
 cardSinceSeenSaw	when	
+cardSkipStripCallLine	number,version	
 cardSkipStripExempt	count,names,place	count
 cardSkipStripFailedCheck		
 cardSkipStripHeading	place	
@@ -2951,6 +2952,7 @@ mergeButtonFailedChecks
 mergeButtonOnceApproved		
 mergeButtonPullRequest		
 mergeButtonSendForReview		
+mergeButtonSkippingRules		
 mergeButtonWhenChecksPass		
 mergeContinues		
 mergeDirectionAsk	id	
@@ -2997,6 +2999,20 @@ mergeRepairValidationLabel
 mergeRepairValidationLine	proof,repair,review	
 mergeReviewChangesRunbook	who	
 mergeReviewChangesRunbookUnnamed		
+mergeRuleCodeQuality		
+mergeRuleCodeReview		
+mergeRuleCodeScanning		
+mergeRuleCommitEmail		
+mergeRuleCommitMessage		
+mergeRuleDeployments		
+mergeRuleFiles		
+mergeRuleLinearHistory		
+mergeRuleMergeQueue		
+mergeRuleReview		
+mergeRuleSignatures		
+mergeRuleStatusChecks		
+mergeRuleUpdate		
+mergeRuleWorkflows		
 mergeSentForReview	change,place,who	
 mergeSentForReviewUnnamed	change,place	
 mergeSetByFirstMate		
