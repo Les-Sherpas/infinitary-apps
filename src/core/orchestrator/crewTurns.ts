@@ -14,7 +14,6 @@ import {
   turnRefusalWords,
 } from "@shared/plainProblem";
 import { isPlanCritique } from "@shared/planCritique";
-import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { HandoverFile } from "@shared/work";
 import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
@@ -32,6 +31,7 @@ import { gitFailure } from "../workspace/git";
 import { installSaid } from "../workspace/installText";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { AccountRefusals } from "./accountRefusals";
+import { computerOfTask, openTasksOn, tellConnectionBack } from "./crewConnection";
 import type { CrewCore } from "./crewCore";
 import { servesDirections } from "./crewDirections";
 import { isStandingNotice } from "./crewFacts";
@@ -47,7 +47,7 @@ import { HeldWords } from "./heldWords";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { checkBackAsk, checkBackAskOnce } from "./jobWakes";
-import { connectionBackWake, outageFailedWake, type SameComputer } from "./outageWakes";
+import { outageFailedWake, type SameComputer } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";
 import {
   BACKLOG_STEER_LINE,
@@ -1115,7 +1115,7 @@ export class CrewTurns {
     // A lost connection is told once per computer (docs/inbox.md, "A
     // computer that cannot reach the provider"), and so is its end: the
     // first turn there that goes through.
-    const machine = this.computerOfTask(task.id);
+    const machine = computerOfTask(this.core, task.id);
     const outages = this.core.ladder.computerOutages;
     const answeredThere = !providerError && !paused && !cut;
     const connectionBack = answeredThere ? outages.answered(machine, task.id) : undefined;
@@ -1129,7 +1129,7 @@ export class CrewTurns {
     const sameComputer: SameComputer | undefined = computerOutage?.first
       ? {
           computer,
-          tasks: this.openTasksOn(machine).filter((other) => other.id !== task.id),
+          tasks: openTasksOn(this.core, machine).filter((other) => other.id !== task.id),
         }
       : undefined;
     if (answeredThere && outage.failures > 0)
@@ -1139,7 +1139,7 @@ export class CrewTurns {
         outage.since,
         connectionBack?.spokenFor === true,
       );
-    if (connectionBack?.ended) this.tellConnectionBack(task, computer, connectionBack.ended);
+    if (connectionBack?.ended) tellConnectionBack(this.core, task, computer, connectionBack.ended);
     // A refusal is told once per account and words (docs/inbox.md, "The
     // same refusal on one account"); a turn that went through ends that.
     // A model's typed refusal belongs to its conversation, never the
@@ -1604,43 +1604,6 @@ export class CrewTurns {
       this.deliverPendingToTask(task);
     else if (!task.turn.busy && !task.turn.closing) void this.runTurn(task, CONTEXT_CONTINUE_TEXT);
   }
-
-  /** The computer a task runs on, as the task record names it. */
-  private computerOfTask(taskId: string): string {
-    const record = this.core.options.tasks.get(taskId);
-    return record ? this.core.moves.computerOf(record) : RUNS_ON_THIS_MAC;
-  }
-
-  /** The open work tasks on one computer, oldest first. */
-  private openTasksOn(computer: string): { id: string; title: string }[] {
-    return this.core.options.tasks
-      .listActive()
-      .filter((record) => record.kind === "work" && this.core.moves.computerOf(record) === computer)
-      .map((record) => ({ id: record.id, title: record.title }));
-  }
-
-  /**
-   * A turn went through on a computer whose lost connection the first mate
-   * heard about: the other lanes that failed there are due now and go on,
-   * and the first mate hears it once, naming them (docs/inbox.md, "A
-   * computer that cannot reach the provider").
-   */
-  private tellConnectionBack(
-    task: TaskRuntime,
-    computer: string | undefined,
-    ended: readonly string[],
-  ): void {
-    const wentOn: { id: string; title: string }[] = [];
-    for (const id of ended) {
-      const record = this.core.options.tasks.get(id);
-      if (!record || TaskService.isClosed(record)) continue;
-      this.core.options.inbox.retryNow(id);
-      this.core.watch.deliverLane(id);
-      wentOn.push({ id, title: record.title });
-    }
-    this.core.hooks().notifyOp(connectionBackWake(task, computer, wentOn), "agent", task.id);
-  }
-
 
   /**
    * Deliver the task lane's due rows as the crewmate's next turn: the
