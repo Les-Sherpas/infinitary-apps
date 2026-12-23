@@ -255,6 +255,8 @@ describe("INF-1117: scope snapshots follow changes and context lifetime", () => 
       false,
     );
     expect((await next()).project_scopes).toBeUndefined();
+    // Reattached on a new conversation, which has read no scope yet.
+    session.sessionId = "fm-session-reattached";
     await agent.rebind("scope-test-account");
     expect((await next()).project_scopes).toEqual(snapshot("not set"));
     const other = await repos.setup({ kind: "init", name: "website" });
@@ -570,6 +572,34 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     const next = await turn(fixture, "and then?");
     expect(next).not.toHaveProperty("recovery");
     expect(next).not.toHaveProperty("repos");
+  });
+
+  // INF-16813's approved plan, part 2: "Keep the delivery view when the
+  // session resumes the same conversation id and its client transcript is
+  // intact. Still reset for a new id (a renewal, a move, a context
+  // recovery), a fresh start and an app restart."
+  it("keeps what the conversation read across a reopen of the same id, and serves it whole on a new id or a rewritten transcript", async () => {
+    const fixture = setup({
+      seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
+    });
+    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    expect((await turn(fixture, "hello")).delivery).toBe(DELIVERY_COMPLETE);
+
+    await fixture.agent.rebind("second-account");
+    const reopened = await turn(fixture, "after the reopen");
+    expect(reopened.delivery).toBe(DELIVERY_CHANGES);
+    for (const name of SAVED) expect(reopened).not.toHaveProperty(name);
+
+    fixture.session.sessionId = "fm-session-renewed";
+    await fixture.agent.rebind("third-account");
+    const renewed = await turn(fixture, "in the new conversation");
+    expect(renewed.delivery).toBe(DELIVERY_COMPLETE);
+    expect(renewed).toHaveProperty("repos");
+
+    expect(await fixture.agent.releaseConversation()).toBe(true);
+    const rewritten = await turn(fixture, "after the sweep");
+    expect(rewritten.delivery).toBe(DELIVERY_COMPLETE);
+    expect(rewritten).toHaveProperty("repos");
   });
 
   it("steers the recovery into a turn a fold interrupts, and never redelivers it as the captain's words", async () => {

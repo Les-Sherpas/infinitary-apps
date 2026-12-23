@@ -95,6 +95,9 @@ async function world(options: { logins?: number } = {}) {
     ),
   ];
   const firstmateClaudeSessions: string[] = [];
+  /** The Pi session file the first mate's seat resumes from, once a test names one. */
+  const firstmate: { sessionFile?: string } = {};
+  const logged: string[] = [];
   /** How many times a pass asked where the Claude client's files are, to list them. */
   const listings = { count: 0 };
   const db = openInMemoryDatabase();
@@ -219,6 +222,7 @@ async function world(options: { logins?: number } = {}) {
       return claudeConfigDirs;
     },
     firstmateClaudeSessions: () => firstmateClaudeSessions,
+    firstmateSessionFile: () => firstmate.sessionFile,
     conversations: {
       busy: (reader) => busy.has(reader),
       release: async (reader) => {
@@ -234,7 +238,7 @@ async function world(options: { logins?: number } = {}) {
     runs: { rewrite: (scrub) => store.rewriteRuns(scrub) },
     inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
     now: () => clock.now,
-    log: () => {},
+    log: (line) => logged.push(line),
   });
   deleteNow = (label) => saved.deleteNow(label);
 
@@ -317,6 +321,8 @@ async function world(options: { logins?: number } = {}) {
     claudeConfigDir,
     claudeConfigDirs,
     firstmateClaudeSessions,
+    firstmate,
+    logged,
     listings,
     root,
     claudeWork,
@@ -742,6 +748,7 @@ describe("words from outside in saved conversations", () => {
       "ls Invoices/October",
     );
     w.lettingGo.push(() => appendFile(firstmateFile, `${closing}\n`));
+    w.firstmate.sessionFile = firstmateFile;
 
     w.clock.now += 6 * DAY;
     const writes = [writeFileSync, appendFileSync, copyFileSync].map((call) => vi.mocked(call));
@@ -834,6 +841,101 @@ describe("words from outside in saved conversations", () => {
     // The pass takes several turns, so each coming lands at several of its moments.
     expect(cases).toBeGreaterThan(comings.length * files.length * 4);
   }, 60_000);
+
+  // INF-16813's approved plan, part 2: the sweep let go of the first mate's
+  // conversation whenever any of its saved conversations held words past
+  // their days, so each hour a month-old read came due its next turn opened
+  // the conversation again and read the whole context again. "Release only
+  // when the live conversation's own file needs the rewrite."
+  it("rewrite an earlier first mate conversation without letting go of the live one", async () => {
+    const w = await world();
+    const old = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const earlierFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    w.append(earlierFile, w.piTurn("call-1", old.text));
+    w.clock.now += 20 * DAY;
+    const recent = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const liveFile = join(w.paths.firstmateSessionsDir, "2026-10-10T08-30-00-000Z_4e7a.jsonl");
+    w.append(liveFile, w.piTurn("call-2", recent.text));
+    w.firstmate.sessionFile = liveFile;
+    // A live Claude session of the first mate's, whose own transcript holds nothing due.
+    const liveSession = "7a1f03c2-1ae0-4fc3-b4e1-3c8a17807411";
+    w.firstmateClaudeSessions.push(liveSession);
+    const liveTranscript = join(
+      w.claudeConfigDir,
+      "projects",
+      encodeClaudeProjectDir(join(w.root, "worktrees", "000004d2")),
+      `${liveSession}.jsonl`,
+    );
+    w.append(liveTranscript, JSON.stringify({ type: "user", sessionId: liveSession }));
+    const live = [liveFile, liveTranscript].map((file) => readFileSync(file, "utf8"));
+
+    w.clock.now += 11 * DAY;
+    await w.saved.sweep();
+
+    expect(readFileSync(earlierFile, "utf8")).toContain(NOTE);
+    expect(readFileSync(earlierFile, "utf8")).not.toContain(LENA.subject);
+    expect([liveFile, liveTranscript].map((file) => readFileSync(file, "utf8"))).toEqual(live);
+    expect(w.released).toEqual([]);
+    expect(w.logged).toEqual([
+      `[outside-data] ${FIRSTMATE_READER}: rewrote 1 earlier conversation files and kept its conversation open`,
+    ]);
+  });
+
+  it("let go of the first mate's live conversation when its own transcript holds words past their days, and log it", async () => {
+    const w = await world();
+    const read = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const liveSession = "7a1f03c2-1ae0-4fc3-b4e1-3c8a17807411";
+    w.firstmateClaudeSessions.push(liveSession);
+    const liveTranscript = join(
+      w.claudeConfigDir,
+      "projects",
+      encodeClaudeProjectDir(join(w.root, "worktrees", "000004d2")),
+      `${liveSession}.jsonl`,
+    );
+    w.append(
+      liveTranscript,
+      JSON.stringify({
+        type: "user",
+        message: {
+          role: "user",
+          content: [
+            { tool_use_id: "toolu_01", type: "tool_result", content: read.text, is_error: false },
+          ],
+        },
+        uuid: "20a0d61d-9631-49d0-aff2-69f6f2579bd7",
+        timestamp: new Date(w.clock.now).toISOString(),
+        sessionId: liveSession,
+      }),
+    );
+
+    w.clock.now += 31 * DAY;
+    await w.saved.sweep();
+
+    expect(readFileSync(liveTranscript, "utf8")).toContain(NOTE);
+    expect(readFileSync(liveTranscript, "utf8")).not.toContain(LENA.subject);
+    expect(w.released).toEqual([FIRSTMATE_READER]);
+    expect(w.logged).toEqual([
+      `[outside-data] ${FIRSTMATE_READER}: let go of its conversation to rewrite 1 of its files (1 due)`,
+    ]);
+  });
 
   // INF-14728: a busy first mate is visited again each minute, so the pass
   // asks whether its conversation is working before it lists anything.

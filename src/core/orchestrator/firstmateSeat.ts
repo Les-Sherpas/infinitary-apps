@@ -114,8 +114,13 @@ type FirstmateSeatHost = {
     commands: boolean,
   ): ReturnType<typeof buildFirstmateTools>;
   sequences(): ServedSequences;
-  /** A new session read no context of this app's: the next input is complete. */
+  /** The conversation behind the session changed: the next input is complete. */
   contextChanged(): void;
+  /**
+   * A session opened on this conversation (`seatIdentity`): the same
+   * conversation keeps what it read, and another one reads it all again.
+   */
+  sessionOpened(conversation: string): void;
   onSessionEvent(event: SessionEvent): void;
   /** One delivery attempt of the first mate's inbox lane. */
   drain(): Promise<void>;
@@ -429,9 +434,11 @@ export class FirstmateSeat {
       session.dispose();
       throw new Error(QUIT_STOPPED_ATTACH);
     }
-    // A session opened here - new, resumed or replaced - has read no
-    // context this app can vouch for: its next input is complete.
-    this.host.contextChanged();
+    // A session resumed on the conversation the delivery view was read in
+    // keeps that view; a new id (a fresh start, a move, a context recovery,
+    // a client with no transcript) reads the whole context again, and a
+    // renewal below resets it too.
+    this.host.sessionOpened(seatIdentity(binding.backend, session.sessionId));
     writer = session;
     this.rememberResume(session);
     this.unsubscribe = session.subscribe((event) => this.host.onSessionEvent(event));
@@ -504,6 +511,7 @@ export class FirstmateSeat {
     this.rememberResume(session);
     this.noteRenewal(renewal, backend, seat);
     const renewed = { ...seat, identity: seatIdentity(backend, session.sessionId) };
+    this.host.sessionOpened(renewed.identity);
     this.boundSeat = renewed;
     this.announceMove(renewed);
   }

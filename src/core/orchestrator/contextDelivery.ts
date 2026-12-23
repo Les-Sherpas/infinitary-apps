@@ -11,8 +11,10 @@ import { createHash } from "node:crypto";
  * (`input_read`), never when an input is built or queued, so an unread
  * steer or a failed turn sends its changes again. Each read applies its
  * own changes in read order, which is how the model read them; a fold,
- * a new session or anything else that leaves the view uncertain resets it,
- * and the next input is complete again.
+ * a new conversation or anything else that leaves the view uncertain resets
+ * it, and the next input is complete again. A session reopened on the same
+ * conversation, its transcript as the model read it, keeps the view
+ * (`attach`): what that conversation read is still in it.
  */
 
 /** One section of a context: rows by a stable id, or one value. */
@@ -48,6 +50,8 @@ export const DELIVERY_CHANGES = "changes";
 export class ContextDelivery {
   /** The model's view, undefined when the next input must be complete. */
   private view: View | undefined;
+  /** The conversation whose reads the view holds. */
+  private conversation: string | undefined;
   private offers = new Map<string, Offer>();
   private expected = new Map<string, Offer[]>();
 
@@ -62,6 +66,19 @@ export class ContextDelivery {
    */
   reset(): void {
     this.view = undefined;
+  }
+
+  /**
+   * A session opened on `conversation`: the view stays when it is the one
+   * the view was read in, and is forgotten otherwise. Inputs sent to another
+   * conversation are dropped with it, so none of their reads lands here.
+   */
+  attach(conversation: string): void {
+    if (conversation === this.conversation) return;
+    this.conversation = conversation;
+    this.view = undefined;
+    this.offers.clear();
+    this.expected.clear();
   }
 
   /**

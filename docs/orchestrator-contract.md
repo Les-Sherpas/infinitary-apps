@@ -270,7 +270,8 @@ Each input the first mate is served opens with one context, and a context carrie
   An unread steer, a failed turn or a refused delivery sends its changes again in the next input.
   Two inputs built before either was read are applied in the order they were read.
 - **A new conversation starts complete.**
-  A fold of the conversation, a restart and a new session each reset the view, so the next context is complete again.
+  A fold of the conversation, a restart, a session on a new conversation id (a fresh start, a renewal, a move or a context recovery) and a rewrite of the conversation's files by the sweep for words from outside each reset the view, so the next context is complete again.
+  A session reopened on the same conversation id, such as after an account change, a model change or Retry, keeps the view: that conversation still holds what it read (`ContextDelivery.attach`; `contextDelivery.bounded.test.ts` runs every order of six such events).
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
   `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `backlog`, `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes`, `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `captain_time_zone`, `captain_language` and `self_source`.
