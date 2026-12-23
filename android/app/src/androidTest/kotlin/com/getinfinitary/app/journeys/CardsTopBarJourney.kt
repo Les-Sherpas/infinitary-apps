@@ -175,13 +175,12 @@ class CardsTopBarJourney : CardLayoutJourney() {
             ?: return listOf("full screen: no scroller for ${card.title} before $step")
         val area = scroll.visibleBounds
         val travel = area.height() / if (up) 3 else 6
-        // The finger goes down on a line of the scroller's own words, so the drag scrolls them rather than landing on the
-        // card's foot below them; the line sits in the half the drag leaves from, with the travel's room ahead of it.
+        // The finger goes down on a line of the scroller's own words standing whole in the half the drag leaves from, so
+        // the drag scrolls the words rather than landing on the card's foot, and the line has the travel's room ahead of it.
         val line = scroll.findObjects(By.text(Pattern.compile("\\S.{3,}"))).firstOrNull { node ->
             val at = runCatching { node.visibleBounds }.getOrNull() ?: return@firstOrNull false
             at.height() > 0 && at.left >= area.left && at.right <= area.right &&
-                if (up) at.top > area.centerY() && at.bottom < area.bottom - dp(8f)
-                else at.top > area.top + dp(8f) && at.bottom < area.centerY()
+                at.top > area.top + dp(8f) && at.bottom < area.bottom - dp(8f) && (at.centerY() > area.centerY()) == up
         } ?: return listOf("full screen: no line of the words stood in view before $step")
         val words = line.text
         val before = line.visibleBounds

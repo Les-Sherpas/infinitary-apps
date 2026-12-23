@@ -110,15 +110,16 @@ extension PhoneJourney {
             return ["full screen: the top bar was \(up ? "away" : "there") before \(step)"]
         }
         let travel = (scroll.frame.height * (up ? 1.0 / 3 : 1.0 / 6)).rounded()
-        let from: CGFloat = up ? 0.75 : 0.35
+        // The finger goes down on a line of the words standing whole in the half the drag leaves from, so the drag
+        // scrolls the words rather than landing on the card's foot, and the line has the travel's room ahead of it.
         let line = body.staticTexts.allElementsBoundByIndex.first { element in
             let frame = element.frame
-            return frame.height > 0 && (up ? frame.minY > scroll.frame.midY : frame.minY > scroll.frame.minY + 100)
-                && frame.maxY < scroll.frame.maxY - travel - 20
+            return frame.height > 0 && frame.minY > scroll.frame.minY + 8 && frame.maxY < scroll.frame.maxY - 8
+                && (up ? frame.midY > scroll.frame.midY : frame.midY < scroll.frame.midY)
         }
         guard let line else { return ["full screen: no line of the words stood in view before \(step)"] }
         let before = line.frame.minY
-        let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+        let start = line.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: up ? -travel : travel)),
                     withVelocity: XCUIGestureVelocity(rawValue: 300), thenHoldForDuration: 0.6)
         waitForSteadyTarget(scroll)
