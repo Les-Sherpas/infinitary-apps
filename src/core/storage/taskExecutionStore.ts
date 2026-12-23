@@ -168,6 +168,7 @@ export function withTurn<T extends object>(
 
 export class TaskExecutionStore {
   private present = false;
+  private hasStays = false;
 
   constructor(private readonly db: AppDatabase) {}
 
@@ -182,6 +183,23 @@ export class TaskExecutionStore {
     return this.present;
   }
 
+  /**
+   * Whether the table has its stay columns yet (`addTaskStays`): a migration
+   * test writes a task through an older schema, where no stay is numbered.
+   */
+  private numbered(): boolean {
+    this.hasStays ||=
+      this.exists() &&
+      Boolean(
+        prepared(
+          this.db,
+          // i18n-exempt: SQL, never shown to a person
+          "SELECT 1 FROM pragma_table_info('task_execution') WHERE name = 'stay'",
+        ).get(),
+      );
+    return this.hasStays;
+  }
+
   get(taskId: string): TaskExecution {
     if (!this.exists()) return NO_EXECUTION;
     const row = prepared(this.db, "SELECT * FROM task_execution WHERE task_id = ?").get(taskId) as
@@ -193,7 +211,7 @@ export class TaskExecutionStore {
   /** Each named task's stay and the computer it is on, in one read; a task with no row has none. */
   staysOf(taskIds: readonly string[]): Map<string, { stay: number; stayOn: string | null }> {
     const stays = new Map<string, { stay: number; stayOn: string | null }>();
-    if (!this.exists() || taskIds.length === 0) return stays;
+    if (!this.numbered() || taskIds.length === 0) return stays;
     const rows = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
@@ -291,6 +309,7 @@ export class TaskExecutionStore {
    * stay for good.
    */
   advanceStay(taskId: string, on: string | null): number {
+    if (!this.numbered()) return 0;
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT INTO task_execution (task_id) VALUES (?) ON CONFLICT DO NOTHING").run(
       taskId,
