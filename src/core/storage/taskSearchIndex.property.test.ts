@@ -370,7 +370,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
 
   // A lab run on a real record found single steps of 1.4 s: tasks holding
   // megabytes of pasted logs, written whole on the main thread.
-  it("stops a step at the end of the task or change whose words pass the step bound", () => {
+  it("stops a fill step after the part that passes the step bound and a catch-up after the change that does", () => {
     const w = world();
     const log = "The release check ran on the Mac and the batch held at the journey step. ";
     const report = log.repeat(Math.ceil(40_000 / log.length));

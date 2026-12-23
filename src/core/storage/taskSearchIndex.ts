@@ -154,10 +154,10 @@ export const TASK_SEARCH_FILL_TASKS = 25;
 /** Queued changes one catch-up step reads. */
 export const TASK_SEARCH_DRAIN_ROWS = 200;
 /**
- * Characters of words one step writes before it stops at the end of a part:
- * on a real record of 22,000 tasks a step of them took about 10 ms, so a
- * step stays under the freeze line (docs/freeze-recorder.md) however long
- * the tasks it reaches are.
+ * Characters of words one step writes before it stops at the end of a part,
+ * so a long task no longer makes one step long: on a real record of 22,000
+ * tasks a step took about 9 ms at the median. A step can still pass the
+ * freeze line (docs/freeze-recorder.md) when SQLite checkpoints or merges.
  */
 export const TASK_SEARCH_STEP_MAX_CHARS = 50_000;
 /**
