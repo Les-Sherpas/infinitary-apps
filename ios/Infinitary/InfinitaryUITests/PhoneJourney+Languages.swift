@@ -144,30 +144,31 @@ extension PhoneJourney {
         picture("language-ar-plan-chart")
     }
 
-    /// The Batches panel on the Panels tab and the card its Show button puts up on Home, each pictured once drawn. Each
-    /// word is read before any is held, so a page still in English leaves both pictures. Arabic's panel is pictured in
-    /// light and dark, which the release note's hero picture pair is cut from.
+    /// The Batches panel on the Panels tab and the card its Show button puts up on Home, each pictured once its words are
+    /// read: the card's page is in the accessibility tree before it paints, and its picture waits for the table it
+    /// draws last. Each word is read before any is held, so a page still in English leaves both pictures. Arabic's panel
+    /// is pictured in light and dark, which the release note's hero picture pair is cut from.
     private func verifyBatchesPanel(in tag: String, words: [String: String]) async throws {
         tab("panels")
         let header = app.buttons["panel-header-batches-panel"]
         XCTAssertTrue(header.waitForPresence(timeout: 30), app.debugDescription)
         let panel = app.webViews["panel-body-batches-panel"]
         XCTAssertTrue(panel.buttons.firstMatch.waitForPresence(timeout: 60), "The Batches panel draws its controls: \(app.debugDescription)")
-        if tag == "ar" { try await appearances("language-ar-panels", showing: header) } else { picture("language-\(tag)-panels") }
         let controls = try [("startNow", "Start now"), ("pause", "Pause")].map { (id, what) -> (what: String, expected: String, shown: Bool) in
             let expected = try XCTUnwrap(words[id])
             return (what: what, expected: expected, shown: panel.buttons[expected].waitForPresence(timeout: 10))
         }
         let panelWords = panel.buttons.allElementsBoundByIndex.map(\.label)
+        if tag == "ar" { try await appearances("language-ar-panels", showing: header) } else { picture("language-\(tag)-panels") }
         tapOnPhone(app.buttons["panel-button-batches-panel-open"], repeatDiscarded: false)
         let card = app.otherElements["panel-card-batches-panel-details"]
         XCTAssertTrue(card.waitForPresence(timeout: 20), app.debugDescription)
         let body = app.webViews["panel-card-body-batches-panel-details"]
         XCTAssertTrue(body.staticTexts.firstMatch.waitForPresence(timeout: 30), "The Batches card draws: \(app.debugDescription)")
-        picture("language-\(tag)-batches-card")
         let change = try XCTUnwrap(words["change"])
         let column = body.descendants(matching: .any).matching(NSPredicate(format: "label == %@", change)).firstMatch.waitForPresence(timeout: 10)
         let cardWords = body.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label)
+        picture("language-\(tag)-batches-card")
         tapOnPhone(app.buttons["panel-card-hide"], repeatDiscarded: false)
         XCTAssertTrue(card.waitForAbsence(timeout: 10), app.debugDescription)
         for control in controls {
