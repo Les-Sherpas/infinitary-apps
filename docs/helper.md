@@ -1409,7 +1409,7 @@ An explicit computer stays the captain's choice; Automatic chooses separately fo
   The retry asks that computer for the working copy it already made and opens the conversation it already holds, so nothing there is made twice, and the brief reaches the crewmate only from a start that finished.
   A start Automatic placed whose working copy went unconfirmed keeps its order and checks it again as before (below, "Automatic starts"), and a typed loss there counts as one all the same; an unconfirmed reply in between keeps the loss already counted.
   A task the first mate or the captain started from the backlog keeps that go, whenever its computer comes back, and is a started backlog task again once it starts; neither the loss nor the recovery wakes the first mate.
-  The same start losing the same computer again at the same step is Could not start, naming the step, and the first mate hears it once (`queued-start-failed`); an Automatic start keeps its order for the Start that tries again; a start that finishes, or fails for another reason, forgets the step.
+  The same start losing the same computer again at the same step is Could not start, naming the step, and the first mate hears it once (`queued-start-failed`); an Automatic start whose working copy began keeps its order for the Start that tries again, while one lost before anything was prepared lets its choice go, as below ("Automatic starts"); a start that finishes, or fails for another reason, forgets the step.
   The feed says "api's next task waits for Mac mini.
   It never runs on this computer instead." once, a day later "Mac mini has been out of reach for a day. api's next task still waits." and "To run it here instead, set api to run on this computer.", and "api's next task started on Mac mini." when it starts.
   A computer connected on an older Infinitary that takes no new work (`Computers.takesNoWorkUntilUpdated`) is not out of reach: the wait says "api's next task waits for Mac mini.
@@ -1510,7 +1510,7 @@ A part that starts on an earlier part's approved version (`TaskGraph.approvedBas
 `AutomaticPlacement` refuses every other computer that runs work (`approvedBaseReaders`, read inside `commitPlacement` like the basis), whatever its room or the decision model's pick, and the decision model is never offered one.
 While none of those can take the part, out of reach or full, it waits in line with the ordinary wait words, and each refused computer reads "the task can start only on another computer"; once the earlier part merges, no approved version holds it and Automatic compares every computer again.
 A queued task's first start from the ready sweep waits for the first mate's go before any placement (`docs/task-graph.md`, "A queued task's go"); a standing direction about which computer runs work, or when, reaches an Automatic task through the computer question, so while Automatic reads the hours (`readsHours`) the first mate names a computer in `update_task runs_on` only when the captain names one for that task.
-A task's first committed computer wins over every later project edit, including a committed home selection represented by null, until the person at that computer says Not now to its start (below).
+A task's first committed computer wins over every later project edit, including a committed home selection represented by null, until the person at that computer says Not now to its start or a start that prepared nothing lets it go (below).
 If routing names no model for the home, it can still qualify when its local runtime serves a default model of its own.
 It ranks after every computer whose routing names a model, and it needs room like any other.
 Chosen, it takes that existing unrouted home start without a commitment, since a commitment names its model, so it reserves no pending demand.
@@ -1557,6 +1557,8 @@ A computer whose reading covers less than a second and leaves it short of proces
 `TaskService.placement.commitPlacement` evaluates all durable pending commitments and writes the choice and stable preparation order in one transaction before asynchronous preparation.
 Commitment records one bounded historical snapshot with the chosen computer, model, demand, candidate reading ages, pending capacity and typed rejection reasons.
 `preparationStarted` is written before work begins; a closed unsent commitment can be released without guessing.
+A start that fails before `preparationStarted` and returns the task to the backlog (Could not start, or a held start back on request) clears the commitment and its computer in the same write (`TaskStarts.returnStart`), so the task reads as never started: its Runs on can change, the computer move check points at Runs on, and Automatic's next start chooses afresh rather than among only the computer that refused it.
+Once preparation began, that computer may hold work for the order, so a failed start keeps the order for the Start that tries again.
 A missing preparation reply keeps the reservation and computer across retries and restarts, and reconciles the same preparation order.
 The helper journals `preparation-unknown` before starting preparation; it returns `preparation-failed` only when its first attempt has demonstrably ended.
 A failed replay after restart keeps the same order uncertain rather than treating a second failure as proof that the first attempt ended.
@@ -1635,7 +1637,7 @@ Task Details show the chosen computer and a brief reason, or a waiting task's wa
 A computer refused for an inherited system or chip reads what it runs and what the task was held to, such as "Mac mini: Intel, while this task was held to Apple silicon, inherited from this computer."
 Settings, Devices names each computer's chip on its row, from what it said at pairing (`chipWords`, `src/shared/deviceNames.ts`).
 `TaskDetail.placement` carries the bounded snapshot.
-`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention, until a Not now clears the commitment (above).
+`v_placements_v1` exposes the historical snapshot, omitting the private preparation origin, through the existing declared, granted, read-only SQL surface and follows the task row's retention, until a Not now or a start that prepared nothing clears the commitment (above, "Automatic starts").
 Live resource refreshes still write no task, database or panel-store history.
 No live migration, automatic sign-ins, enforcement, GPU admission or continuous history is introduced.
 
@@ -1675,7 +1677,7 @@ The first mate sets it only from the captain's words, never by judging, and only
   A started task stays where it started unless the captain moves it (below, "Moving a started task"), or the hours a standing direction gives its computer end (below, "When the hours in a direction end").
   Start again and a stronger-model retry carry the ask to the new task, as they carry `autonomy_ask` (`workShape`).
 - **Refusals, in plain words.**
-  `TaskPlacement.runsOnRefusal` refuses a started task ("has started, so it finishes where it started, on Mac mini."), the personal workspace, a project kept on this Mac only, a review, and a device id that is not a computer that runs work on the list; `update_task` then changes nothing, and `spawn_crewmate` starts nothing ("Nothing was spawned.").
+  `TaskPlacement.runsOnRefusal` refuses a started task, one with a conversation, a branch or a crewmate ("has started, so it finishes where it started, on Mac mini."), a task whose Automatic choice stands because its start is under way or its preparation began ("keeps the computer its last start chose, so it starts on Mac mini."), the personal workspace, a project kept on this Mac only, a review, and a device id that is not a computer that runs work on the list; `update_task` then changes nothing, and `spawn_crewmate` starts nothing ("Nothing was spawned.").
   A move to another project or under another parent in the same `update_task` lands first, in the same transaction, so the ask is judged, and its words written, where the task lands.
 - **A task with no project** (FI3-1496's plan, direction A) starts on the computer the captain named, in a working copy of this Mac's default workspace sent there first (above, "Its working copies").
   Merging its change brings the branch home and merges it into this Mac's default workspace, as a task here merges, so the next task with no project, on either computer, starts from that merge.
@@ -1698,6 +1700,7 @@ The app asks a move itself only when the hours a standing direction gives a comp
 
 - **What may move.**
   Started work with a working copy of its own moves; the personal workspace, work in a project's own folder and an independent review do not (`ComputerMoveEligibility.moveBlocker`).
+  A task that has not started, with no conversation, branch or standing Automatic choice, is refused with a pointer to `update_task runs_on`, which sets where it starts.
   A computer that runs work takes a move only when it takes work on the home's contract major (`PlacedSessions.takesMoves`); an older one is named with "Update it first."
   A destination must be in reach and must serve the task's own model through a signed-in account of its own (`ComputerMoveEligibility.destinationRefusal`); the task changes model on the way only when its model left every level, as the conversation it opens there routes again (`docs/routing.md`, "A model that left every level").
   Its allowance for that model must not be spent: where the account that would serve it there reads a spent allowance that does not keep going on credits, as routing reads a named model there (`docs/routing.md`, "Choosing a model"), the move is refused, offered by no line wait, and its words name when the allowance resets, or that no reading says (`spentWhereServed`, `src/core/routing/spentAllowance.ts`); an allowance with no reading still takes the move.

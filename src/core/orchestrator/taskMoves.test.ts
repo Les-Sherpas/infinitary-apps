@@ -32,6 +32,7 @@ import {
 import { pngImage } from "../../../tests/helpers/images";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { keepImages } from "../attachments";
+import { seatTool } from "../axi/appToolWords";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { CrewMachines } from "../placed/crewMachines";
 import type { SessionSpec } from "../session/session";
@@ -224,7 +225,7 @@ describe("a started task's move", () => {
     });
     const review = started(h, "review", { shape: { kind: "review" } });
     const refusals: Record<string, string> = {
-      queued: `${handle(queued)} is ${describeStatus(queued)}; only started work moves to another computer.`,
+      queued: `${handle(queued)} has not started, so it starts where its Runs on says; change that with ${seatTool("update_task")} runs_on.`,
       dropped: `${handle(dropped)} is ${describeStatus(dropped)}; only started work moves to another computer.`,
       bare: `${handle(bare)} has no working copy of its own to move.`,
       mine: `${handle(mine)} builds in your personal workspace, which stays on ${HERE.this}.`,
