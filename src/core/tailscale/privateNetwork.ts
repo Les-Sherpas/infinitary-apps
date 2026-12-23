@@ -6,6 +6,7 @@ import {
 } from "@shared/tailscale";
 import { interfacesFromAddresses, offeredAddresses } from "../connection/addresses";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import { ownInterval, type Repeat } from "../restClock";
 import { readStandIns, type StandIns } from "../standIns";
 import { type ClientTailscaleDialer, createViewTailscaleDialer } from "./clientDialer";
 
@@ -76,19 +77,24 @@ export function tailscaleReport(
     : [status];
 }
 
-/** Calls `changed` once each time `read` answers differently, looking every `everyMs`. */
+/**
+ * Calls `changed` once each time `read` answers differently, looking every
+ * `everyMs` on `repeat`. The work helper passes its rest clock
+ * (docs/architecture.md, "The rest clock"). A window keeps its own interval:
+ * a window that only controls another computer has no other look on the
+ * clock, whose five-second step would wake it three times as often.
+ */
 export function followPrivateNetwork(
   read: () => boolean,
   changed: () => void,
+  repeat: Repeat = ownInterval,
   everyMs: number = PRIVATE_NETWORK_LOOK_MS,
 ): () => void {
   let last = read();
-  const timer = setInterval(() => {
+  return repeat(everyMs, () => {
     const now = read();
     if (now === last) return;
     last = now;
     changed();
-  }, everyMs);
-  timer.unref?.();
-  return () => clearInterval(timer);
+  });
 }
