@@ -634,13 +634,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
 
   // The captain's ask on a held batch's repair: "cut whatever is redundant
   // in the repair's path back to the batch ... and we simply rely on them
-  // being covered by the batch's checks run". A pushed branch built on a
-  // batch's version runs its checkout and its base step, nothing else, so it
-  // passes in about a minute; every check it skips runs in the batch's own
-  // run (batch-checks.yml), the release notes included. A pull request and a
-  // request never name a batch version, so they run as before.
-  it("runs only the base step on a branch built on a batch's version", () => {
+  // being covered by the batch's checks run", except pnpm check (INF-16542's
+  // fix 5): a fix that broke the raw-words ledger passed and held its batch.
+  it("runs only the base step and the code checks' pnpm check on a batch's version", () => {
     const held = "c".repeat(40);
+    const checked = ["pnpm install --frozen-lockfile", "pnpm check"];
+    const setup = ["pnpm", "setup-node", "node-headers", "electron-download"];
     for (const id of [...BRANCH_CHECK, PARTS, WIDE, "journeys-list"]) {
       const steps = loadCi().jobs[id]?.steps ?? [];
       const ran = steps.filter(
@@ -657,10 +656,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
             },
           }) === true,
       );
+      const base = [BRANCH_CHECKOUT, "Find the change's base"];
       expect(
-        ran.map((step) => step.name ?? step.uses?.replace(/@.*/, "")),
+        ran.map((step) => step.name ?? step.run ?? step.uses?.replace(/.*\/|@.*/g, "")),
         id,
-      ).toEqual([BRANCH_CHECKOUT, "Find the change's base"]);
+      ).toEqual(id === "code-checks" ? [...base, ...setup, ...checked] : base);
     }
     // The base step is the shared action, so no job runs a script of its own,
     // and no machine counts parts there, so however wide the change, no
@@ -679,7 +679,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         .flatMap((id) =>
           id === PARTS ? AT_ONCE.map(() => id) : id === "browser-tests" ? [id, id, id] : [id],
         )
-        .map((id) => [id, [fetched]]),
+        .map((id) => [id, id === "code-checks" ? [fetched, ...checked] : [fetched]]),
     );
     // The batch's own run reads the notes and the phone contract flag from
     // the main version the batch left, which the check skips here.
