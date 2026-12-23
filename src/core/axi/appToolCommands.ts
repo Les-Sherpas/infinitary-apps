@@ -1105,7 +1105,10 @@ export function verbCallTemplate(
   dropped?: TemplateDrop[],
 ): string {
   const parts = [commandName, verb];
-  const collect = dropped && ((drop: Omit<TemplateDrop, "command" | "verb">) => dropped.push({ command: commandName, verb, ...drop }));
+  const collect =
+    dropped &&
+    ((drop: Omit<TemplateDrop, "command" | "verb">) =>
+      dropped.push({ command: commandName, verb, ...drop }));
   const bracketed: string[] = [];
   // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
   // version of each tool, which may predate the field.
@@ -1125,7 +1128,8 @@ export function verbCallTemplate(
     const flags: string[] = [];
     if (shown && field.flat) {
       // A small object shows its flag per field, which needs no JSON quoting in the shell.
-      for (const entry of field.flat) flags.push(`${entry.flag} ${templatePlaceholder(entry, true, collect)}`);
+      for (const entry of field.flat)
+        flags.push(`${entry.flag} ${templatePlaceholder(entry, true, collect)}`);
     } else if (shown && field.kind === "json") {
       const shape = shapeText(field.schema);
       // A shape past the cap, such as a story's or a card action's, is help's to give whole.

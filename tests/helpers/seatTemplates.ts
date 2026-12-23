@@ -1,5 +1,5 @@
-import { appCommandLines, splitAppCommands } from "../../src/core/axi/appToolSwitch";
 import type { TemplateDrop } from "../../src/core/axi/appToolCommands";
+import { appCommandLines, splitAppCommands } from "../../src/core/axi/appToolSwitch";
 import { seatCommandsNote } from "../../src/core/axi/seatCommands";
 import { crewmateToolsFor } from "../../src/core/pi/crewmateTaskTools";
 import { firstmateTools } from "./firstmateTools";

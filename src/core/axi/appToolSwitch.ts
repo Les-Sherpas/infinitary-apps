@@ -1,7 +1,12 @@
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
 import { estimateTokens } from "../routing/capability";
-import { firstSentence, type JsonSchema, type TemplateDrop, verbCallTemplate } from "./appToolCommands";
+import {
+  firstSentence,
+  type JsonSchema,
+  type TemplateDrop,
+  verbCallTemplate,
+} from "./appToolCommands";
 import {
   APP_TOOL_COMMANDS,
   type AppToolVerbDef,
