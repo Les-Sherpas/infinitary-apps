@@ -1345,6 +1345,7 @@ The home's own working copies and each computer's that runs work go by the same 
   The read uses the project's folder as it stands, which can have moved again since the task started.
   Out of reach, this Mac reads what it brought last.
   Another branch the crewmate checked out there to deliver (INF-2490) comes home to the task's own ref for it, `refs/infinitary/checked-out/<task>`, so a branch of the same name here never moves; `open_change` reads and, on a plain Git host, sends it from there.
+  A contributor review's update the crewmate pushed to the contributor's repository is read from the host's own ref of the pull request's head instead, fetched here before a repair declaration's lineage read (docs/forge.md, "A requested merge").
   A story is prepared for the branch the working copy there has checked out, and at its commit, as one here is (`PlacedCopies.checkoutThere`).
   The home asks a computer for its checkout, or for another branch, only on the current work major; an older computer must update before sending another branch.
 - **Opening, checking and merging** stay this Mac's, with its own sign-in: a crewmate there calls `open_change`, `check_change`, `show_merge_card` and `download_artifact` as one here does, and the home does each (`inf:work:open-change`, `inf:work:check-change`, `inf:work:show-merge-card`, `inf:work:download-artifact`).
