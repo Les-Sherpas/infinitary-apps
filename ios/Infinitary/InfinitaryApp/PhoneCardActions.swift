@@ -403,7 +403,7 @@ extension PhoneCardPane {
     func runMenuDirectAction(_ action: PhoneJSON) {
         if !card.isPast, let secrets, let use = secrets.use(card: card.id, answers: host.reading["answers"].list) {
             let choice = secrets.choice(action["id"].text, for: use)
-            if let words = choice.notice(computer: session.mac.name) {
+            if let words = choice.notice(computer: session.mac.name, approvers: secrets.approvals?.approvers) {
                 host.notice = words
             } else if choice == .deny && secrets.shares(card: card.id) {
                 choose(action)

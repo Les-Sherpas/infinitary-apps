@@ -17,9 +17,9 @@ source:
   "#saved-decisions":
     "7da78f952c1c3a02"
   "#always-allowed":
-    "65d799da637712b9"
+    "8d60a801a9ee8e4c"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "5a6f3b0d1431ae7a"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -27,7 +27,7 @@ source:
   "#use-history-and-backups":
     "8b1cc02571e16440"
   "#when-your-computer-cannot-confirm-you":
-    "260e35764261a344"
+    "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
@@ -179,8 +179,7 @@ Ce qui la reçoit peut la garder ou l’envoyer : choisissez ceci uniquement pou
 Ouvrez la ligne du secret dans Réglages → **Secrets** et appuyez sur **Vous demande** pour passer à **Toujours autorisée** ; votre ordinateur vous demande de confirmer.
 Sa ligne affiche alors « Toujours autorisée » avant sa dernière utilisation.
 Appuyez sur **Toujours autorisée** pour revenir en arrière : la ligne demande « Demander avant de l’utiliser ? », puis votre ordinateur vous demande de confirmer.
-Vous ne l’activez que dans Infinitary sur l’ordinateur où vit votre second.
-Sur un ordinateur qui ne peut pas confirmer votre identité, un Mac ou un PC Windows qui approuve l’utilisation des secrets peut revenir en arrière, comme il peut **Retirer** une décision.
+Sur un Mac ou un PC Windows associé qui approuve l’utilisation des secrets, vous pouvez aussi activer ou désactiver cette option, retirer une décision enregistrée ou arrêter les approbations.
 
 Une utilisation de plusieurs secrets ne s’exécute sans carte que si chacun est sur Toujours autorisée.
 Toujours autorisée est votre accord pour que l’équipage utilise ce secret et pour ce qu’il dépense ; tout le reste de ce que fait l’exécution, comme envoyer, déployer ou publier, demande toujours.
@@ -200,7 +199,7 @@ Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vo
 
 Dès lors, la carte d’une demande sur le téléphone propose **Seulement cette fois** et **Pas maintenant**, ainsi que **Autoriser pour cette tâche** quand la carte le propose.
 Chaque autorisation demande Face ID, Touch ID ou le code du téléphone.
-Une décision qui autorise toujours une exécution, ou l’autorise pendant 10 minutes, ne se prend que sur votre ordinateur.
+Vous pouvez autoriser l’utilisation pour 10 minutes ou de façon permanente et confirmer sur ce Mac ou PC Windows, même si l’ordinateur de votre second n’a pas d’écran.
 Un Mac qui contrôle votre second depuis ailleurs peut aussi approuver des utilisations, configuré de la même façon depuis sa ligne.
 Un PC Windows le peut aussi, avec Windows Hello pour chaque autorisation.
 Si Windows Hello n’est pas configuré sur ce PC, sa ligne indique de le configurer d’abord là-bas ; votre mot de passe Windows n’approuve jamais à sa place.
@@ -261,6 +260,7 @@ Après chaque démarrage d’Infinitary, il apparaît dès que vous cliquez sur 
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
 Une utilisation couverte par une décision enregistrée, ou dont tous les secrets sont sur Toujours autorisée, s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.
+Sur un Mac ou un PC Windows configuré pour approuver, vous pouvez aussi choisir **Toujours autoriser** ou **Autoriser pendant 10 minutes** si la carte le propose, ou activer ou désactiver **Toujours autorisée** pour une clé.
 Si une fenêtre liée d’un Mac ou d’un PC Windows peut déjà approuver, Retirer et Arrêter les approbations sont de nouveau disponibles dans les réglages Secrets du second.
 Répondez à la question, puis ouvrez Secrets sur l’ordinateur nommé et confirmez avec son Touch ID, son mot de passe ou Windows Hello.
 

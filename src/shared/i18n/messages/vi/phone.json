@@ -104,6 +104,7 @@
   "phoneCardsAddPhotos": "Thêm ảnh",
   "phoneCardsAnswerRequiredFirst": "Hãy trả lời tất cả các câu hỏi bắt buộc trước.",
   "phoneCardsApprovalAsks": "Mỗi lần nhấn Cho phép tại đây sẽ yêu cầu {confirmation}.",
+  "phoneCardsApprovalComputer": "Dùng máy Mac hoặc PC Windows đã thiết lập để duyệt việc sử dụng bí mật.",
   "phoneCardsApprovalOnDevices": "{computer} không thể xác nhận đó là bạn, nên hãy cho phép lần này trên {devices}.",
   "phoneCardsApprovalStillWaiting": "{computer} chưa chấp nhận quyết định này. Yêu cầu sử dụng vẫn đang chờ.",
   "phoneCardsApprovalTurnOn": "Để cho phép tại đây, hãy bật Duyệt việc dùng bí mật trong Cài đặt. Bạn cũng có thể cho phép trên {computer}.",

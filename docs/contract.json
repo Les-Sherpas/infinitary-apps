@@ -135039,7 +135039,11 @@
                   },
                   "allows": {
                     "type": "string",
-                    "const": "task"
+                    "enum": [
+                      "task",
+                      "always",
+                      "short"
+                    ]
                   }
                 },
                 "required": [
@@ -135076,6 +135080,16 @@
               "invalidated",
               "unavailable",
               "unknown"
+            ]
+          },
+          "notKept": {
+            "type": "string",
+            "enum": [
+              "changed",
+              "locked",
+              "unavailable",
+              "late",
+              "unconfirmed"
             ]
           }
         },
@@ -135466,6 +135480,9 @@
             ]
           },
           "signedRemovalsHere": {
+            "type": "boolean"
+          },
+          "signedSettingsHere": {
             "type": "boolean"
           },
           "setUpHere": {
@@ -136491,6 +136508,9 @@
             ]
           },
           "signedRemovalsHere": {
+            "type": "boolean"
+          },
+          "signedSettingsHere": {
             "type": "boolean"
           },
           "setUpHere": {
@@ -138031,6 +138051,9 @@
             ]
           },
           "signedRemovalsHere": {
+            "type": "boolean"
+          },
+          "signedSettingsHere": {
             "type": "boolean"
           },
           "setUpHere": {

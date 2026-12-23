@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Fotos hinzufügen";
 "phoneCardsAnswerRequiredFirst" = "Beantworte zuerst jede Pflichtfrage.";
 "phoneCardsApprovalAsks" = "Jedes „Erlauben“ hier fragt nach %1$@.";
+"phoneCardsApprovalComputer" = "Verwende einen Mac oder Windows-PC, der Geheimnisse freigeben kann.";
 "phoneCardsApprovalOnDevices" = "%1$@ kann nicht bestätigen, dass du es bist. Erlaube es darum einmal auf %2$@.";
 "phoneCardsApprovalStillWaiting" = "%1$@ hat diese Entscheidung nicht angenommen. Die Nutzung wartet weiter.";
 "phoneCardsApprovalTurnOn" = "Um hier zu erlauben, schalte in den Einstellungen „Gibt Geheimnisse frei“ ein. Du kannst auch auf %1$@ erlauben.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Den zugehörigen Wiederherstellungsschlüssel wählen";
 "secretsKeySaveMessage" = "Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.";
 "secretsKeySaveTitle" = "Separaten Wiederherstellungsschlüssel sichern";
+"secretsMacConfirmAlways" = "%1$@ Verwendungen auf %2$@ und deren Geheimnisse für jedes Programm immer erlauben";
 "secretsMacConfirmBring" = "einem Programm einmal aufbewahrte Schlüssel geben, um Geheimnisse auf %1$@ zu übernehmen";
+"secretsMacConfirmShort" = "diesen Lesezugriff auf %1$@ für höchstens %2$@ Minuten oder %3$@ Zugriffe erlauben, je nachdem, was zuerst eintritt";
 "secretsMacHomeCannotConfirm" = "%2$@ kann nicht bestätigen, dass du es bist. Erlaube diese Nutzung darum auf %1$@.";
 "secretsMacSaveOnHomeTask" = "Speichere eine Entscheidung auf %1$@. Dieser Computer kann nur für dieses Mal oder für diese Aufgabe erlauben.";
 "secretsMoveReasonApprovers" = "Die Geheimnisse und freigebenden Geräte deines ersten Offiziers auf %1$@ übertragen, so versiegelt, dass nur %1$@ sie öffnen kann.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ hat %2$@ zu Geheimnisse hinzugefügt.";
 "secretsWindowApprover" = "%1$@ hat bestätigt, dass %2$@ Nutzungen von Geheimnisse freigibt.";
 "secretsWindowCancelled" = "%1$@ hat die wartende Anfrage für %2$@ abgebrochen.";
+"secretsWindowDecision" = "Auf %1$@ bestätigt: %2$@";
 "secretsWindowEnded" = "%1$@ hat den Zugriff auf %2$@ beendet.";
 "secretsWindowForgot" = "%1$@ hat %2$@ in Geheimnisse vergessen.";
 "secretsWindowHistory" = "%1$@ hat den Nutzungsverlauf von Geheimnisse gelöscht.";
+"secretsWindowNamedDecision" = "Auf %1$@ bestätigt: %3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ hat %2$@ in Geheimnisse ersetzt.";
 "sentFilePasted" = "Eingefügter Text";
 "sentPictureGone" = "Die gespeicherte Kopie ist nicht mehr da";

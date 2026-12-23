@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "加入照片";
 "phoneCardsAnswerRequiredFirst" = "請先回答每個必答問題。";
 "phoneCardsApprovalAsks" = "在這裡每次按「允許」都會要求%1$@。";
+"phoneCardsApprovalComputer" = "請在已設定為可核准密鑰使用的 Mac 或 Windows 電腦上操作。";
 "phoneCardsApprovalOnDevices" = "%1$@ 無法確認是你本人，請在 %2$@ 上允許這一次。";
 "phoneCardsApprovalStillWaiting" = "%1$@ 沒有接受這個決定。這次使用仍在等待中。";
 "phoneCardsApprovalTurnOn" = "若要在這裡允許，請到「設定」開啟「核准使用機密」。你也可以在 %1$@ 上允許。";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "選擇它另外存放的復原金鑰";
 "secretsKeySaveMessage" = "請將這把金鑰和封存檔分開保管。同時擁有兩者的人就能讀取儲存的機密。金鑰無法重設。";
 "secretsKeySaveTitle" = "儲存另外存放的復原金鑰";
+"secretsMacConfirmAlways" = "允許在 %2$@ 上使用 %1$@ 次，並一律允許任何程式使用這些密鑰";
 "secretsMacConfirmBring" = "在 %1$@ 上帶入機密時，把保存的金鑰交給程式一次";
+"secretsMacConfirmShort" = "允許在 %1$@ 上進行此讀取，最多 %2$@ 分鐘或 %3$@ 次，以先到者為準";
 "secretsMacHomeCannotConfirm" = "%2$@ 無法確認是你本人，請在 %1$@ 上允許這次使用。";
 "secretsMacSaveOnHomeTask" = "請在 %1$@ 上儲存決定。這台電腦只能允許僅此一次或在此任務中允許。";
 "secretsMoveReasonApprovers" = "把你的大副的機密和核准裝置搬到 %1$@，密封後只有 %1$@ 能打開。";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ 在機密中新增了 %2$@。";
 "secretsWindowApprover" = "%1$@ 確認了 %2$@ 可以核准機密的使用。";
 "secretsWindowCancelled" = "%1$@ 取消了對 %2$@ 的待處理請求。";
+"secretsWindowDecision" = "已在 %1$@ 上確認：%2$@";
 "secretsWindowEnded" = "%1$@ 結束了對 %2$@ 的存取。";
 "secretsWindowForgot" = "%1$@ 在機密中忘記了 %2$@。";
 "secretsWindowHistory" = "%1$@ 刪除了機密的使用歷史紀錄。";
+"secretsWindowNamedDecision" = "已在 %1$@ 上確認：%3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ 在機密中取代了 %2$@。";
 "sentFilePasted" = "貼上的文字";
 "sentPictureGone" = "已儲存的副本不見了";

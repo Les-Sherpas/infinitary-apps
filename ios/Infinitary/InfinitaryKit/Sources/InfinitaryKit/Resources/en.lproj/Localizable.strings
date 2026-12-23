@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Add photos";
 "phoneCardsAnswerRequiredFirst" = "Answer each required question first.";
 "phoneCardsApprovalAsks" = "Each Allow here asks for %1$@.";
+"phoneCardsApprovalComputer" = "Use a Mac or Windows PC set up to approve secret uses.";
 "phoneCardsApprovalOnDevices" = "%1$@ cannot confirm it is you, so allow this once on %2$@.";
 "phoneCardsApprovalStillWaiting" = "%1$@ did not accept this decision. The use is still waiting.";
 "phoneCardsApprovalTurnOn" = "To allow here, turn on Approves secret uses in Settings. You can also allow on %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Choose its separate recovery key";
 "secretsKeySaveMessage" = "Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset.";
 "secretsKeySaveTitle" = "Save the separate recovery key";
+"secretsMacConfirmAlways" = "allow the selected uses (%1$@) on %2$@ and always allow their secrets for any program";
 "secretsMacConfirmBring" = "give kept keys to a program once to bring secrets on %1$@";
+"secretsMacConfirmShort" = "allow this read on %1$@ for up to %2$@ minutes or %3$@ uses, whichever comes first";
 "secretsMacHomeCannotConfirm" = "%2$@ cannot confirm it is you, so allow this use on %1$@.";
 "secretsMacSaveOnHomeTask" = "Save a decision on %1$@. This computer can allow only this time or for this task.";
 "secretsMoveReasonApprovers" = "Move your first mate's Secrets and approving devices to %1$@, sealed so only %1$@ can open them.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ added %2$@ to Secrets.";
 "secretsWindowApprover" = "%1$@ confirmed that %2$@ approves Secrets uses.";
 "secretsWindowCancelled" = "%1$@ cancelled the waiting request for %2$@.";
+"secretsWindowDecision" = "Confirmed on %1$@: %2$@";
 "secretsWindowEnded" = "%1$@ ended access to %2$@.";
 "secretsWindowForgot" = "%1$@ forgot %2$@ in Secrets.";
 "secretsWindowHistory" = "%1$@ deleted the Secrets use history.";
+"secretsWindowNamedDecision" = "Confirmed on %1$@: %3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ replaced %2$@ in Secrets.";
 "sentFilePasted" = "Pasted text";
 "sentPictureGone" = "Its saved copy is gone";

@@ -4426,6 +4426,7 @@
     <string name="phoneCardsAddPhotos">إضافة صور</string>
     <string name="phoneCardsAnswerRequiredFirst">أجب عن كل سؤال مطلوب أولًا.</string>
     <string name="phoneCardsApprovalAsks">كل «سماح» هنا يطلب %1$s.</string>
+    <string name="phoneCardsApprovalComputer">استخدم جهاز Mac أو كمبيوتر Windows مُعدًا للموافقة على استخدام الأسرار.</string>
     <string name="phoneCardsApprovalOnDevices">لا يستطيع %1$s التأكد من أنك أنت، لذا اسمح بهذا مرة واحدة على %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">لم يقبل %1$s هذا القرار. لا يزال الاستخدام بالانتظار.</string>
     <string name="phoneCardsApprovalTurnOn">للسماح من هنا، فعّل «يوافق على استخدام الأسرار» في الإعدادات. يمكنك أيضًا السماح على %1$s.</string>
@@ -6421,6 +6422,7 @@
     <string name="secretsKeyOpenTitle">اختيار مفتاح الاسترداد المنفصل الخاص به</string>
     <string name="secretsKeySaveMessage">احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.</string>
     <string name="secretsKeySaveTitle">حفظ مفتاح الاسترداد المنفصل</string>
+    <string name="secretsMacConfirmAlways">السماح بـ %1$s من الاستخدامات على %2$s والسماح دائمًا لأي برنامج باستخدام أسرارها</string>
     <string name="secretsMacConfirmBring">إعطاء مفاتيح محفوظة لبرنامج مرة واحدة لجلب الأسرار على %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="zero">السماح مرة واحدة بـ %1$s استخدام للأسرار على %2$s</item>
@@ -6430,6 +6432,7 @@
         <item quantity="many">السماح مرة واحدة بـ %1$s استخدامًا للأسرار على %2$s</item>
         <item quantity="other">السماح مرة واحدة بـ %1$s استخدام للأسرار على %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">السماح بهذه القراءة على %1$s لمدة %2$s دقيقة أو %3$s من الاستخدامات، أيهما أسبق</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="zero">السماح بـ %1$s استخدام للأسرار لمهامها على %2$s</item>
         <item quantity="one">السماح باستخدام واحد للأسرار لمهمته على %2$s</item>
@@ -6502,9 +6505,11 @@
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>
     <string name="secretsWindowApprover">أكّد %1$s أن %2$s يوافق على استخدامات الأسرار.</string>
     <string name="secretsWindowCancelled">ألغى %1$s الطلب المنتظر لـ %2$s.</string>
+    <string name="secretsWindowDecision">تأكيد على %1$s: %2$s</string>
     <string name="secretsWindowEnded">أنهى %1$s الوصول إلى %2$s.</string>
     <string name="secretsWindowForgot">نسي %1$s ‏%2$s في الأسرار.</string>
     <string name="secretsWindowHistory">حذف %1$s سجل استخدام الأسرار.</string>
+    <string name="secretsWindowNamedDecision">تأكيد على %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">استبدل %1$s ‏%2$s في الأسرار.</string>
     <string name="sentFilePasted">نص ملصق</string>
     <string name="sentPictureGone">لم تعد نسختها المحفوظة موجودة</string>

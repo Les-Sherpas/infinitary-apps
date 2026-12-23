@@ -104,6 +104,7 @@
   "phoneCardsAddPhotos": "加入照片",
   "phoneCardsAnswerRequiredFirst": "請先回答每個必答問題。",
   "phoneCardsApprovalAsks": "在這裡每次按「允許」都會要求{confirmation}。",
+  "phoneCardsApprovalComputer": "請在已設定為可核准密鑰使用的 Mac 或 Windows 電腦上操作。",
   "phoneCardsApprovalOnDevices": "{computer} 無法確認是你本人，請在 {devices} 上允許這一次。",
   "phoneCardsApprovalStillWaiting": "{computer} 沒有接受這個決定。這次使用仍在等待中。",
   "phoneCardsApprovalTurnOn": "若要在這裡允許，請到「設定」開啟「核准使用機密」。你也可以在 {computer} 上允許。",

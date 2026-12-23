@@ -3766,6 +3766,7 @@
     <string name="phoneCardsAddPhotos">加入照片</string>
     <string name="phoneCardsAnswerRequiredFirst">請先回答每個必答問題。</string>
     <string name="phoneCardsApprovalAsks">在這裡每次按「允許」都會要求%1$s。</string>
+    <string name="phoneCardsApprovalComputer">請在已設定為可核准密鑰使用的 Mac 或 Windows 電腦上操作。</string>
     <string name="phoneCardsApprovalOnDevices">%1$s 無法確認是你本人，請在 %2$s 上允許這一次。</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s 沒有接受這個決定。這次使用仍在等待中。</string>
     <string name="phoneCardsApprovalTurnOn">若要在這裡允許，請到「設定」開啟「核准使用機密」。你也可以在 %1$s 上允許。</string>
@@ -5411,10 +5412,12 @@
     <string name="secretsKeyOpenTitle">選擇它另外存放的復原金鑰</string>
     <string name="secretsKeySaveMessage">請將這把金鑰和封存檔分開保管。同時擁有兩者的人就能讀取儲存的機密。金鑰無法重設。</string>
     <string name="secretsKeySaveTitle">儲存另外存放的復原金鑰</string>
+    <string name="secretsMacConfirmAlways">允許在 %2$s 上使用 %1$s 次，並一律允許任何程式使用這些密鑰</string>
     <string name="secretsMacConfirmBring">在 %1$s 上帶入機密時，把保存的金鑰交給程式一次</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="other">在 %2$s 上允許一次 %1$s 次機密使用</item>
     </plurals>
+    <string name="secretsMacConfirmShort">允許在 %1$s 上進行此讀取，最多 %2$s 分鐘或 %3$s 次，以先到者為準</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="other">在 %2$s 上於各自任務中允許 %1$s 次機密使用</item>
     </plurals>
@@ -5462,9 +5465,11 @@
     <string name="secretsWindowAdded">%1$s 在機密中新增了 %2$s。</string>
     <string name="secretsWindowApprover">%1$s 確認了 %2$s 可以核准機密的使用。</string>
     <string name="secretsWindowCancelled">%1$s 取消了對 %2$s 的待處理請求。</string>
+    <string name="secretsWindowDecision">已在 %1$s 上確認：%2$s</string>
     <string name="secretsWindowEnded">%1$s 結束了對 %2$s 的存取。</string>
     <string name="secretsWindowForgot">%1$s 在機密中忘記了 %2$s。</string>
     <string name="secretsWindowHistory">%1$s 刪除了機密的使用歷史紀錄。</string>
+    <string name="secretsWindowNamedDecision">已在 %1$s 上確認：%3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s 在機密中取代了 %2$s。</string>
     <string name="sentFilePasted">貼上的文字</string>
     <string name="sentPictureGone">已儲存的副本不見了</string>

@@ -144,8 +144,7 @@ What receives it can keep or send it, so choose this only for a key with a spend
 Open the secret's row in Settings → **Secrets** and press **Asks you** to switch it to **Always allowed**; your computer asks you to confirm.
 Its row then reads "Always allowed" before its last use.
 Press **Always allowed** to switch it back: the row asks "Ask before it is used?", then your computer asks you to confirm.
-You turn it on only in Infinitary on the computer where your first mate lives.
-On a computer that cannot confirm you, a Mac or Windows PC that approves secret uses can switch it back, as it can **Remove** a decision.
+You can also turn it on or off, remove a saved decision or stop approvals from a linked Mac or Windows PC set up to approve secret uses.
 
 A use with several secrets runs with no card only when every one is Always allowed.
 A secret's Always allowed is your yes to the crew using it and what that spends; anything else the run does, such as sending, deploying or publishing, still asks.
@@ -165,7 +164,7 @@ You can allow a use from your iPhone or iPad while you are away from your comput
 
 From then on, a request's card on the phone offers **Only this time** and **Not now**, and **Allow for this task** when the card offers it.
 Each Allow asks for Face ID, Touch ID or the phone's passcode.
-A decision that always allows a run, or allows it for 10 minutes, is made only on your computer.
+On an approving Mac or Windows PC, choose **Always allow** or **Allow for 10 minutes** and confirm there, even if the computer where your first mate lives has no screen.
 A Mac that controls your first mate from elsewhere can approve uses too, set up the same way from its row.
 So can a Windows PC, with Windows Hello for each Allow.
 If Windows Hello is not set up on that PC, its row says to set it up there first; your Windows password never approves in its place.
@@ -226,6 +225,7 @@ After each start of Infinitary, it appears once you press OK in Windows Security
 **Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
 A use a saved decision covers, or whose secrets are all Always allowed, still runs.
 If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use from there, once or for its task, and **Add secret** and **Move from another tool** stay on.
+On an approving Mac or Windows PC, you can also choose **Always allow** or **Allow for 10 minutes** when offered, or turn **Always allowed** on or off for a key.
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
 After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
 

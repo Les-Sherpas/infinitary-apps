@@ -71,7 +71,12 @@ import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownLis
 import { personalSnapshotSchema } from "@shared/personal/manifest";
 import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferences";
 import type { SecretBringInput } from "@shared/secretBring";
-import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
+import {
+  SECRET_COPY_WORDS,
+  type SecretsView,
+  secretActionSchema,
+  secretEntryInputSchema,
+} from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
 import {
@@ -132,6 +137,7 @@ const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
+const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
 /** One list of own styles and themes, kept there (docs/view.md, "Your own styles and themes"). */
@@ -971,6 +977,11 @@ export class ViewBackend {
       typeof rawArgs[1] === "string"
     ) {
       const answered = await this.approver.act(rawArgs[0], rawArgs[1], rawArgs[3]);
+      // A stale button can survive reconnecting to a home that no longer lists its format.
+      if (answered?.reason === "older") {
+        void this.approver.refresh();
+        return { refusal: answered.refusal } as InvokeResponse<C>;
+      }
       if (answered) return answered as InvokeResponse<C>;
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.
@@ -1143,9 +1154,34 @@ export class ViewBackend {
           channel === "inf:secrets:view" ||
           channel === "inf:secrets:entry")
       ) {
-        const view = answer as SecretsView;
+        let view = answer as SecretsView;
+        // Add secret already had the person pick the setting. Confirm only the question
+        // for that newly written key, not a question left on another row.
+        if (
+          channel === "inf:secrets:entry" &&
+          view.saved &&
+          view.question?.about.kind === "always" &&
+          view.question.about.ref === view.saved.ref &&
+          view.question.removal?.request.startsWith("always-on:") &&
+          listsChange(homeChanges, SIGNED_SECRET_SETTINGS) &&
+          secretEntryInputSchema.parse(args[0]).alwaysAllowed
+        ) {
+          const { saved, question } = view;
+          const input = { kind: "answer" as const, pass: question.confirm.pass };
+          const changed =
+            (await this.approver.answerRemoval(input)) ??
+            ((await this.link.invoke("inf:secrets:action", [input])) as SecretsView);
+          view = {
+            ...changed,
+            saved,
+            ...(!changed.alwaysAllowed?.includes(saved.ref)
+              ? { message: m.settingsSecretsSavedStillAsks() }
+              : {}),
+          };
+        }
         const here = pairedCopy && (await this.approver.canCopy(view, paired));
         const copied = pairedCopy?.copied;
+        const signs = signedRemovals && (await this.approver.canSignRemoval(view, paired));
         // A home that cannot confirm the person lets this computer confirm setting up an approver there.
         const setUpHere =
           setUp && !!view.allows && view.allows !== "here" && (await this.approver.canSetUp());
@@ -1153,7 +1189,10 @@ export class ViewBackend {
           ...view,
           ...(setUpHere ? { setUpHere: true } : {}),
           ...(signedRemovals
-            ? { signedRemovalsHere: await this.approver.canSignRemoval(view, paired) }
+            ? {
+                signedRemovalsHere: signs,
+                signedSettingsHere: signs && listsChange(homeChanges, SIGNED_SECRET_SETTINGS),
+              }
             : {}),
           ...(here ? { pairedCopyHere: true } : {}),
           ...(copied ? { copied } : {}),

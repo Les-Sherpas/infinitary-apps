@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Dodaj zdjęcia";
 "phoneCardsAnswerRequiredFirst" = "Najpierw odpowiedz na każde wymagane pytanie.";
 "phoneCardsApprovalAsks" = "Każde „Zezwól” tutaj wymaga potwierdzenia: %1$@.";
+"phoneCardsApprovalComputer" = "Użyj Maca lub komputera z Windows skonfigurowanego do zatwierdzania użycia sekretów.";
 "phoneCardsApprovalOnDevices" = "Komputer %1$@ nie może potwierdzić, że to ty, więc zezwól na to raz tutaj: %2$@.";
 "phoneCardsApprovalStillWaiting" = "Komputer %1$@ nie przyjął tej decyzji. Użycie nadal czeka.";
 "phoneCardsApprovalTurnOn" = "Aby zezwalać tutaj, włącz „Zatwierdza użycia sekretów” w Ustawieniach. Możesz też zezwolić na komputerze %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Wybierz jego osobny klucz odzyskiwania";
 "secretsKeySaveMessage" = "Przechowuj ten klucz osobno od archiwum. Każdy, kto ma jedno i drugie, może odczytać zapisane sekrety. Klucza nie da się zresetować.";
 "secretsKeySaveTitle" = "Zapisz osobny klucz odzyskiwania";
+"secretsMacConfirmAlways" = "zezwolić na %1$@ użyć na komputerze %2$@ i zawsze zezwalać wszystkim programom na używanie tych sekretów";
 "secretsMacConfirmBring" = "przekazać raz zachowane klucze programowi, aby przenieść sekrety na komputerze %1$@";
+"secretsMacConfirmShort" = "zezwolić na ten odczyt na komputerze %1$@ przez %2$@ min lub do %3$@ użyć, zależnie od tego, co nastąpi wcześniej";
 "secretsMacHomeCannotConfirm" = "Komputer %2$@ nie może potwierdzić, że to ty, więc zezwól na to użycie tutaj: %1$@.";
 "secretsMacSaveOnHomeTask" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.";
 "secretsMoveReasonApprovers" = "Przenieś Sekrety twojego pierwszego oficera i zatwierdzające urządzenia na urządzenie %1$@, zapieczętowane tak, aby mogło je otworzyć tylko urządzenie %1$@.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";
 "secretsWindowApprover" = "Komputer %1$@ potwierdził, że urządzenie %2$@ zatwierdza użycia sekretów.";
 "secretsWindowCancelled" = "Komputer %1$@ anulował oczekującą prośbę o sekret %2$@.";
+"secretsWindowDecision" = "Potwierdzono na komputerze %1$@: %2$@";
 "secretsWindowEnded" = "Komputer %1$@ zakończył dostęp do sekretu %2$@.";
 "secretsWindowForgot" = "Komputer %1$@ usunął sekret %2$@ z Sekretów.";
 "secretsWindowHistory" = "Komputer %1$@ usunął historię użyć sekretów.";
+"secretsWindowNamedDecision" = "Potwierdzono na komputerze %1$@: %3$@ — %2$@";
 "secretsWindowReplaced" = "Komputer %1$@ zastąpił sekret %2$@ w Sekretach.";
 "sentFilePasted" = "Wklejony tekst";
 "sentPictureGone" = "Zapisanej kopii już nie ma";

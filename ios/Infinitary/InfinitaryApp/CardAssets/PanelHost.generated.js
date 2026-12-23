@@ -146975,6 +146975,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save the separate recovery key`;
   }
+  function secretsMacConfirmAlways(input2) {
+    const count = input2.count;
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بـ ${count} من الاستخدامات على ${home} والسماح دائمًا لأي برنامج باستخدام أسرارها`;
+      case "cs":
+        return `povolit vybraná použití (${count}) na počítači ${home} a vždy povolit všem programům používat příslušné tajné údaje`;
+      case "de":
+        return `${count} Verwendungen auf ${home} und deren Geheimnisse für jedes Programm immer erlauben`;
+      case "es":
+        return `permitir ${count} usos en ${home} y permitir siempre sus secretos para cualquier programa`;
+      case "fr":
+        return `autoriser ${count} utilisations sur ${home} et toujours autoriser leurs secrets pour tout programme`;
+      case "ja":
+        return `${home} で ${count} 件の使用を許可し、すべてのプログラムによるこれらのシークレットの使用を常に許可する`;
+      case "ko":
+        return `${home}에서 ${count}건의 사용을 허용하고 모든 프로그램에서 이 비밀을 항상 사용하도록 허용`;
+      case "pl":
+        return `zezwolić na ${count} użyć na komputerze ${home} i zawsze zezwalać wszystkim programom na używanie tych sekretów`;
+      case "pt-BR":
+        return `permitir ${count} usos em ${home} e sempre permitir os respectivos segredos para qualquer programa`;
+      case "ru":
+        return `разрешить операции (${count}) на компьютере ${home} и всегда разрешать любым программам использовать эти секреты`;
+      case "vi":
+        return `cho phép ${count} lượt dùng trên ${home} và luôn cho phép mọi chương trình dùng các bí mật này`;
+      case "zh-Hans":
+        return `允许在 ${home} 上使用 ${count} 次，并始终允许任何程序使用这些密钥`;
+      case "zh-Hant":
+        return `允許在 ${home} 上使用 ${count} 次，並一律允許任何程式使用這些密鑰`;
+      case "en-XA":
+        return `[áļļöŵ ţĥé šéļéçţéð ûšéš (${count}) öñ ${home} áñð áļŵáýš áļļöŵ ţĥéîŕ šéçŕéţš ƒöŕ áñý þŕöĝŕáɱ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮allow the selected uses (‬${count}‮) on ‬${home}‮ and always allow their secrets for any program‬`;
+    }
+    return `allow the selected uses (${count}) on ${home} and always allow their secrets for any program`;
+  }
   function secretsMacConfirmBring(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -147143,6 +147180,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `allow ${count} Secrets uses once on ${home}`;
     }
+  }
+  function secretsMacConfirmShort(input2) {
+    const home = input2.home;
+    const minutes = input2.minutes;
+    const uses = input2.uses;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بهذه القراءة على ${home} لمدة ${minutes} دقيقة أو ${uses} من الاستخدامات، أيهما أسبق`;
+      case "cs":
+        return `povolit toto čtení na počítači ${home} na dobu ${minutes} minut nebo do dosažení počtu použití ${uses}, podle toho, co nastane dříve`;
+      case "de":
+        return `diesen Lesezugriff auf ${home} für höchstens ${minutes} Minuten oder ${uses} Zugriffe erlauben, je nachdem, was zuerst eintritt`;
+      case "es":
+        return `permitir esta lectura en ${home} durante ${minutes} minutos o ${uses} usos, lo que ocurra primero`;
+      case "fr":
+        return `autoriser cette lecture sur ${home} pendant ${minutes} minutes ou ${uses} utilisations au maximum, selon la première limite atteinte`;
+      case "ja":
+        return `${home} でこの読み取りを ${minutes} 分間または ${uses} 回のいずれか早い方まで許可する`;
+      case "ko":
+        return `${home}에서 이 읽기를 ${minutes}분 또는 ${uses}회 중 먼저 도달하는 한도까지 허용`;
+      case "pl":
+        return `zezwolić na ten odczyt na komputerze ${home} przez ${minutes} min lub do ${uses} użyć, zależnie od tego, co nastąpi wcześniej`;
+      case "pt-BR":
+        return `permitir esta leitura em ${home} por ${minutes} minutos ou ${uses} usos, o que ocorrer primeiro`;
+      case "ru":
+        return `разрешить это чтение на компьютере ${home} на ${minutes} мин или до ${uses} обращений, что наступит раньше`;
+      case "vi":
+        return `cho phép lượt đọc này trên ${home} trong ${minutes} phút hoặc ${uses} lượt dùng, tùy giới hạn nào đến trước`;
+      case "zh-Hans":
+        return `允许在 ${home} 上进行此读取，最多 ${minutes} 分钟或 ${uses} 次，以先到者为准`;
+      case "zh-Hant":
+        return `允許在 ${home} 上進行此讀取，最多 ${minutes} 分鐘或 ${uses} 次，以先到者為準`;
+      case "en-XA":
+        return `[áļļöŵ ţĥîš ŕéáð öñ ${home} ƒöŕ ûþ ţö ${minutes} ɱîñûţéš öŕ ${uses} ûšéš, ŵĥîçĥéṽéŕ çöɱéš ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮allow this read on ‬${home}‮ for up to ‬${minutes}‮ minutes or ‬${uses}‮ uses, whichever comes first‬`;
+    }
+    return `allow this read on ${home} for up to ${minutes} minutes or ${uses} uses, whichever comes first`;
   }
   function secretsMacConfirmTask(input2) {
     const count = formatNumber(input2.count);
@@ -148943,6 +149018,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} cancelled the waiting request for ${secret}.`;
   }
+  function secretsWindowDecision(input2) {
+    const computer = input2.computer;
+    const decision = input2.decision;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأكيد على ${computer}: ${decision}`;
+      case "cs":
+        return `Potvrzeno na počítači ${computer}: ${decision}`;
+      case "de":
+        return `Auf ${computer} bestätigt: ${decision}`;
+      case "es":
+        return `Confirmado en ${computer}: ${decision}`;
+      case "fr":
+        return `Confirmation sur ${computer} : ${decision}`;
+      case "ja":
+        return `${computer} で確認済み：${decision}`;
+      case "ko":
+        return `${computer}에서 확인함: ${decision}`;
+      case "pl":
+        return `Potwierdzono na komputerze ${computer}: ${decision}`;
+      case "pt-BR":
+        return `Confirmado em ${computer}: ${decision}`;
+      case "ru":
+        return `Подтверждено на компьютере ${computer}: ${decision}`;
+      case "vi":
+        return `Đã xác nhận trên ${computer}: ${decision}`;
+      case "zh-Hans":
+        return `已在 ${computer} 上确认：${decision}`;
+      case "zh-Hant":
+        return `已在 ${computer} 上確認：${decision}`;
+      case "en-XA":
+        return `[Çöñƒîŕɱéð öñ ${computer}: ${decision} ~~~~~]`;
+      case "ar-XB":
+        return `‮Confirmed on ‬${computer}‮: ‬${decision}`;
+    }
+    return `Confirmed on ${computer}: ${decision}`;
+  }
   function secretsWindowEnded(input2) {
     const computer = input2.computer;
     const secret = input2.secret;
@@ -149052,6 +149164,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${computer}‮ deleted the Secrets use history.‬`;
     }
     return `${computer} deleted the Secrets use history.`;
+  }
+  function secretsWindowNamedDecision(input2) {
+    const computer = input2.computer;
+    const decision = input2.decision;
+    const secret = input2.secret;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأكيد على ${computer}: ${secret} — ${decision}`;
+      case "cs":
+        return `Potvrzeno na počítači ${computer}: ${secret} — ${decision}`;
+      case "de":
+        return `Auf ${computer} bestätigt: ${secret} — ${decision}`;
+      case "es":
+        return `Confirmado en ${computer}: ${secret} — ${decision}`;
+      case "fr":
+        return `Confirmation sur ${computer} : ${secret} — ${decision}`;
+      case "ja":
+        return `${computer} で確認済み：${secret} — ${decision}`;
+      case "ko":
+        return `${computer}에서 확인함: ${secret} — ${decision}`;
+      case "pl":
+        return `Potwierdzono na komputerze ${computer}: ${secret} — ${decision}`;
+      case "pt-BR":
+        return `Confirmado em ${computer}: ${secret} — ${decision}`;
+      case "ru":
+        return `Подтверждено на компьютере ${computer}: ${secret} — ${decision}`;
+      case "vi":
+        return `Đã xác nhận trên ${computer}: ${secret} — ${decision}`;
+      case "zh-Hans":
+        return `已在 ${computer} 上确认：${secret} — ${decision}`;
+      case "zh-Hant":
+        return `已在 ${computer} 上確認：${secret} — ${decision}`;
+      case "en-XA":
+        return `[Çöñƒîŕɱéð öñ ${computer}: ${secret} — ${decision} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Confirmed on ‬${computer}‮: ‬${secret}‮ — ‬${decision}`;
+    }
+    return `Confirmed on ${computer}: ${secret} — ${decision}`;
   }
   function secretsWindowReplaced(input2) {
     const computer = input2.computer;
@@ -291051,8 +291201,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsKeyOpenTitle,
     secretsKeySaveMessage,
     secretsKeySaveTitle,
+    secretsMacConfirmAlways,
     secretsMacConfirmBring,
     secretsMacConfirmRows,
+    secretsMacConfirmShort,
     secretsMacConfirmTask,
     secretsMacHomeCannotConfirm,
     secretsMacSaveOnHomeTask,
@@ -291090,9 +291242,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsWindowAdded,
     secretsWindowApprover,
     secretsWindowCancelled,
+    secretsWindowDecision,
     secretsWindowEnded,
     secretsWindowForgot,
     secretsWindowHistory,
+    secretsWindowNamedDecision,
     secretsWindowReplaced,
     sentFilePasted,
     sentPictureGone,
@@ -298354,8 +298508,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsKeyOpenTitle": [],
     "secretsKeySaveMessage": [],
     "secretsKeySaveTitle": [],
+    "secretsMacConfirmAlways": ["count", "home"],
     "secretsMacConfirmBring": ["home"],
     "secretsMacConfirmRows": ["count", "home"],
+    "secretsMacConfirmShort": ["home", "minutes", "uses"],
     "secretsMacConfirmTask": ["count", "home"],
     "secretsMacHomeCannotConfirm": ["devices", "home"],
     "secretsMacSaveOnHomeTask": ["home"],
@@ -298393,9 +298549,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsWindowAdded": ["computer", "secret"],
     "secretsWindowApprover": ["computer", "device"],
     "secretsWindowCancelled": ["computer", "secret"],
+    "secretsWindowDecision": ["computer", "decision"],
     "secretsWindowEnded": ["computer", "secret"],
     "secretsWindowForgot": ["computer", "secret"],
     "secretsWindowHistory": ["computer"],
+    "secretsWindowNamedDecision": ["computer", "decision", "secret"],
     "secretsWindowReplaced": ["computer", "secret"],
     "sentFilePasted": [],
     "sentPictureGone": [],

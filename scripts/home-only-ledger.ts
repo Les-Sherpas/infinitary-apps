@@ -1,7 +1,6 @@
 import type { Reason } from "./second-copies.ts";
 
 export const PARTS = [
-  "lasting-yeses",
   "secrets-upkeep",
   "dictation-everywhere",
   "prompts-reach-you",
@@ -29,7 +28,6 @@ const policy: Entry[] = [
 ];
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
 const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
-const lastingYeses: Entry[] = [{ count: 1, kind: "opens", part: "lasting-yeses" }];
 const olderHandover: Entry[] = [
   {
     count: 1,
@@ -93,7 +91,6 @@ export const LEDGER: Ledger = {
   "secret:start-over": secrets,
   "secret:ask-phone": secrets,
   "secret:cancel-phone": secrets,
-  "secret:always-on": lastingYeses,
 
   "arrival:home-move": olderHandover,
   "arrival:standby-keep": olderHandover,

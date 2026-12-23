@@ -4162,6 +4162,7 @@
     <string name="phoneCardsAddPhotos">Добавить фото</string>
     <string name="phoneCardsAnswerRequiredFirst">Сначала ответьте на все обязательные вопросы.</string>
     <string name="phoneCardsApprovalAsks">Каждое нажатие «Разрешить» здесь запрашивает %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Используйте Mac или ПК с Windows, настроенный для подтверждения использования секретов.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s не может подтвердить, что это вы, поэтому разрешите это один раз на %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Компьютер %1$s не принял это решение. Запрос на использование всё ещё ждёт.</string>
     <string name="phoneCardsApprovalTurnOn">Чтобы разрешать здесь, включите «Одобряет использование секретов» в Настройках. Разрешить можно и на компьютере %1$s.</string>
@@ -6017,6 +6018,7 @@
     <string name="secretsKeyOpenTitle">Выберите отдельный ключ восстановления</string>
     <string name="secretsKeySaveMessage">Храните этот ключ отдельно от архива. Любой, у кого есть и то и другое, может прочитать сохранённые секреты. Сбросить ключ нельзя.</string>
     <string name="secretsKeySaveTitle">Сохранить отдельный ключ восстановления</string>
+    <string name="secretsMacConfirmAlways">разрешить операции (%1$s) на компьютере %2$s и всегда разрешать любым программам использовать эти секреты</string>
     <string name="secretsMacConfirmBring">передать сохранённые ключи программе один раз, чтобы перенести секреты на компьютере %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">разрешить один раз %1$s использование Секретов на компьютере %2$s</item>
@@ -6024,6 +6026,7 @@
         <item quantity="many">разрешить один раз %1$s использований Секретов на компьютере %2$s</item>
         <item quantity="other">разрешить один раз %1$s использования Секретов на компьютере %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">разрешить это чтение на компьютере %1$s на %2$s мин или до %3$s обращений, что наступит раньше</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">разрешить %1$s использование Секретов для его задачи на компьютере %2$s</item>
         <item quantity="few">разрешить %1$s использования Секретов для их задач на компьютере %2$s</item>
@@ -6086,9 +6089,11 @@
     <string name="secretsWindowAdded">Компьютер %1$s добавил %2$s в Секреты.</string>
     <string name="secretsWindowApprover">Компьютер %1$s подтвердил, что %2$s одобряет использование Секретов.</string>
     <string name="secretsWindowCancelled">Компьютер %1$s отменил ожидающий запрос для %2$s.</string>
+    <string name="secretsWindowDecision">Подтверждено на компьютере %1$s: %2$s</string>
     <string name="secretsWindowEnded">Компьютер %1$s закрыл доступ к %2$s.</string>
     <string name="secretsWindowForgot">Компьютер %1$s удалил %2$s из Секретов.</string>
     <string name="secretsWindowHistory">Компьютер %1$s удалил историю использования Секретов.</string>
+    <string name="secretsWindowNamedDecision">Подтверждено на компьютере %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">Компьютер %1$s заменил %2$s в Секретах.</string>
     <string name="sentFilePasted">Вставленный текст</string>
     <string name="sentPictureGone">Сохранённой копии больше нет</string>
