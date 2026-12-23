@@ -5236,6 +5236,23 @@
     <string name="recordCareCareful">Cuidadoso</string>
     <string name="recordCareDefault">Padrão</string>
     <string name="recordCareQuick">Rápido</string>
+    <string name="recordChecksFailed">As verificações falharam.</string>
+    <string name="recordChecksFailedOnBranch">As verificações do branch %1$s falharam.</string>
+    <string name="recordChecksFailedOnBranchRound">As verificações do branch %1$s falharam; rodada registrada: %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">As verificações da solicitação de pull %1$s falharam.</string>
+    <string name="recordChecksFailedOnPullRequestRound">As verificações da solicitação de pull %1$s falharam; rodada registrada: %2$s.</string>
+    <string name="recordChecksFailedRound">As verificações falharam; rodada registrada: %1$s.</string>
+    <string name="recordChecksMergedOutside">A solicitação de pull foi mesclada fora do app.</string>
+    <string name="recordChecksMergedOutsideNamed">A solicitação de pull %1$s foi mesclada fora do app.</string>
+    <string name="recordChecksPassed">As verificações passaram.</string>
+    <string name="recordChecksPassedOnBranch">As verificações do branch %1$s passaram.</string>
+    <string name="recordChecksPassedOnPullRequest">As verificações da solicitação de pull %1$s passaram.</string>
+    <string name="recordChecksRead">Verificações: %1$s.</string>
+    <string name="recordChecksReadOnBranch">Verificações do branch %1$s: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">Verificações da solicitação de pull %1$s: %2$s.</string>
+    <string name="recordChecksRunning">As verificações estão em execução.</string>
+    <string name="recordChecksRunningOnBranch">As verificações do branch %1$s estão em execução.</string>
+    <string name="recordChecksRunningOnPullRequest">As verificações da solicitação de pull %1$s estão em execução.</string>
     <string name="recordClosedAllFinished">tudo o que está dentro dela terminou</string>
     <string name="recordClosedAnswered">respondida</string>
     <string name="recordClosedBeforeStart">Você fechou esta tarefa antes de ela começar.</string>
@@ -9229,8 +9246,95 @@
     <string name="taskBrowserStoppedIdle">parou após 30 minutos sem uso</string>
     <string name="taskBrowserStoppedQuit">parou quando o Infinitary foi fechado</string>
     <string name="taskBrowserStoppedTaskClosed">parou quando a tarefa foi encerrada</string>
+    <string name="taskChecksAllowedToFail">falha permitida</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="one">falha permitida: %1$s</item>
+        <item quantity="many">falha permitida: %1$s</item>
+        <item quantity="other">falha permitida: %1$s</item>
+    </plurals>
+    <string name="taskChecksCancelled">cancelado</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="one">cancelado: %1$s</item>
+        <item quantity="many">cancelado: %1$s</item>
+        <item quantity="other">cancelado: %1$s</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">não iniciou</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="one">não iniciou: %1$s</item>
+        <item quantity="many">não iniciou: %1$s</item>
+        <item quantity="other">não iniciou: %1$s</item>
+    </plurals>
+    <string name="taskChecksError">erro</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="one">erro: %1$s</item>
+        <item quantity="many">erro: %1$s</item>
+        <item quantity="other">erro: %1$s</item>
+    </plurals>
+    <string name="taskChecksFailed">com falha</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="one">com falha: %1$s</item>
+        <item quantity="many">com falha: %1$s</item>
+        <item quantity="other">com falha: %1$s</item>
+    </plurals>
+    <string name="taskChecksIncomplete">leitura incompleta</string>
+    <string name="taskChecksNeedsDecision">precisa de uma decisão</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="one">precisa de uma decisão: %1$s</item>
+        <item quantity="many">precisa de uma decisão: %1$s</item>
+        <item quantity="other">precisa de uma decisão: %1$s</item>
+    </plurals>
+    <string name="taskChecksNeutral">neutro</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="one">neutro: %1$s</item>
+        <item quantity="many">neutro: %1$s</item>
+        <item quantity="other">neutro: %1$s</item>
+    </plurals>
+    <string name="taskChecksNone">sem verificações</string>
+    <string name="taskChecksNoneReported">nenhuma relatada</string>
+    <string name="taskChecksOutOfDate">desatualizado</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="one">desatualizado: %1$s</item>
+        <item quantity="many">desatualizado: %1$s</item>
+        <item quantity="other">desatualizado: %1$s</item>
+    </plurals>
+    <string name="taskChecksPassed">aprovado</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="one">aprovado: %1$s</item>
+        <item quantity="many">aprovado: %1$s</item>
+        <item quantity="other">aprovado: %1$s</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">obrigatória, não relatada</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="one">obrigatória, não relatada: %1$s</item>
+        <item quantity="many">obrigatória, não relatada: %1$s</item>
+        <item quantity="other">obrigatória, não relatada: %1$s</item>
+    </plurals>
+    <string name="taskChecksRunning">em execução</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="one">em execução: %1$s</item>
+        <item quantity="many">em execução: %1$s</item>
+        <item quantity="other">em execução: %1$s</item>
+    </plurals>
+    <string name="taskChecksSkipped">pulado</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="one">pulado: %1$s</item>
+        <item quantity="many">pulado: %1$s</item>
+        <item quantity="other">pulado: %1$s</item>
+    </plurals>
+    <string name="taskChecksTimedOut">tempo esgotado</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="one">tempo esgotado: %1$s</item>
+        <item quantity="many">tempo esgotado: %1$s</item>
+        <item quantity="other">tempo esgotado: %1$s</item>
+    </plurals>
+    <string name="taskChecksUnreadable">não é possível ler todas as verificações: %1$s</string>
     <string name="taskChecksWaitingForBatch">aguardando seu lote</string>
+    <string name="taskChecksWaitingToStart">aguardando início</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="one">aguardando início: %1$s</item>
+        <item quantity="many">aguardando início: %1$s</item>
+        <item quantity="other">aguardando início: %1$s</item>
+    </plurals>
     <string name="taskFilesListen">Ouvir</string>
     <string name="taskFilesNone">Nenhum cartão desta tarefa tem ainda um arquivo, imagem, gravação ou clipe de som.</string>
     <string name="taskFilesOpenPicture">Abrir imagem: %1$s</string>

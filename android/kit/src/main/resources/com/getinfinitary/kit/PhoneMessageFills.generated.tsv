@@ -4512,6 +4512,23 @@ recordCardPutAside
 recordCareCareful		
 recordCareDefault		
 recordCareQuick		
+recordChecksFailed		
+recordChecksFailedOnBranch	change	
+recordChecksFailedOnBranchRound	change,round	
+recordChecksFailedOnPullRequest	change	
+recordChecksFailedOnPullRequestRound	change,round	
+recordChecksFailedRound	round	
+recordChecksMergedOutside		
+recordChecksMergedOutsideNamed	change	
+recordChecksPassed		
+recordChecksPassedOnBranch	change	
+recordChecksPassedOnPullRequest	change	
+recordChecksRead	tally	
+recordChecksReadOnBranch	change,tally	
+recordChecksReadOnPullRequest	change,tally	
+recordChecksRunning		
+recordChecksRunningOnBranch	change	
+recordChecksRunningOnPullRequest	change	
 recordClosedAllFinished		
 recordClosedAnswered		
 recordClosedBeforeStart		
@@ -8125,8 +8142,39 @@ taskBrowserStoppedGone
 taskBrowserStoppedIdle		
 taskBrowserStoppedQuit		
 taskBrowserStoppedTaskClosed		
+taskChecksAllowedToFail		
+taskChecksAllowedToFailCount	count	count
+taskChecksCancelled		
+taskChecksCancelledCount	count	count
+taskChecksDidNotStart		
+taskChecksDidNotStartCount	count	count
+taskChecksError		
+taskChecksErrorCount	count	count
+taskChecksFailed		
+taskChecksFailedCount	count	count
+taskChecksIncomplete		
+taskChecksNeedsDecision		
+taskChecksNeedsDecisionCount	count	count
+taskChecksNeutral		
+taskChecksNeutralCount	count	count
+taskChecksNone		
+taskChecksNoneReported		
+taskChecksOutOfDate		
+taskChecksOutOfDateCount	count	count
+taskChecksPassed		
+taskChecksPassedCount	count	count
 taskChecksRequiredNotReported		
+taskChecksRequiredNotReportedCount	count	count
+taskChecksRunning		
+taskChecksRunningCount	count	count
+taskChecksSkipped		
+taskChecksSkippedCount	count	count
+taskChecksTimedOut		
+taskChecksTimedOutCount	count	count
+taskChecksUnreadable	problem	
 taskChecksWaitingForBatch		
+taskChecksWaitingToStart		
+taskChecksWaitingToStartCount	count	count
 taskFilesListen		
 taskFilesNone		
 taskFilesOpenPicture	alt	

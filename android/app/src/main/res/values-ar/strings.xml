@@ -5776,6 +5776,23 @@
     <string name="recordCareCareful">متأنٍّ</string>
     <string name="recordCareDefault">افتراضي</string>
     <string name="recordCareQuick">سريع</string>
+    <string name="recordChecksFailed">فشلت الفحوصات.</string>
+    <string name="recordChecksFailedOnBranch">فشلت فحوصات الفرع %1$s.</string>
+    <string name="recordChecksFailedOnBranchRound">فشلت فحوصات الفرع %1$s، الجولة المسجّلة %2$s.</string>
+    <string name="recordChecksFailedOnPullRequest">فشلت فحوصات طلب السحب %1$s.</string>
+    <string name="recordChecksFailedOnPullRequestRound">فشلت فحوصات طلب السحب %1$s، الجولة المسجّلة %2$s.</string>
+    <string name="recordChecksFailedRound">فشلت الفحوصات، الجولة المسجّلة %1$s.</string>
+    <string name="recordChecksMergedOutside">دُمج طلب السحب خارج التطبيق.</string>
+    <string name="recordChecksMergedOutsideNamed">دُمج طلب السحب %1$s خارج التطبيق.</string>
+    <string name="recordChecksPassed">نجحت الفحوصات.</string>
+    <string name="recordChecksPassedOnBranch">نجحت فحوصات الفرع %1$s.</string>
+    <string name="recordChecksPassedOnPullRequest">نجحت فحوصات طلب السحب %1$s.</string>
+    <string name="recordChecksRead">الفحوصات: %1$s.</string>
+    <string name="recordChecksReadOnBranch">فحوصات الفرع %1$s: %2$s.</string>
+    <string name="recordChecksReadOnPullRequest">فحوصات طلب السحب %1$s: %2$s.</string>
+    <string name="recordChecksRunning">الفحوصات قيد التشغيل.</string>
+    <string name="recordChecksRunningOnBranch">فحوصات الفرع %1$s قيد التشغيل.</string>
+    <string name="recordChecksRunningOnPullRequest">فحوصات طلب السحب %1$s قيد التشغيل.</string>
     <string name="recordClosedAllFinished">انتهى كل ما تحتها</string>
     <string name="recordClosedAnswered">تمت الإجابة</string>
     <string name="recordClosedBeforeStart">أغلقت هذه المهمة قبل أن تبدأ.</string>
@@ -10054,8 +10071,137 @@
     <string name="taskBrowserStoppedIdle">أُوقف بعد 30 دقيقة دون استخدام</string>
     <string name="taskBrowserStoppedQuit">توقف عند إغلاق Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">أُوقف عند إغلاق المهمة</string>
+    <string name="taskChecksAllowedToFail">مسموح بفشلها</string>
+    <plurals name="taskChecksAllowedToFailCount">
+        <item quantity="zero">مسموح بفشلها: %1$s</item>
+        <item quantity="one">مسموح بفشلها: %1$s</item>
+        <item quantity="two">مسموح بفشلها: %1$s</item>
+        <item quantity="few">مسموح بفشلها: %1$s</item>
+        <item quantity="many">مسموح بفشلها: %1$s</item>
+        <item quantity="other">مسموح بفشلها: %1$s</item>
+    </plurals>
+    <string name="taskChecksCancelled">أُلغيت</string>
+    <plurals name="taskChecksCancelledCount">
+        <item quantity="zero">أُلغيت: %1$s</item>
+        <item quantity="one">أُلغيت: %1$s</item>
+        <item quantity="two">أُلغيت: %1$s</item>
+        <item quantity="few">أُلغيت: %1$s</item>
+        <item quantity="many">أُلغيت: %1$s</item>
+        <item quantity="other">أُلغيت: %1$s</item>
+    </plurals>
+    <string name="taskChecksDidNotStart">لم يبدأ</string>
+    <plurals name="taskChecksDidNotStartCount">
+        <item quantity="zero">لم يبدأ: %1$s</item>
+        <item quantity="one">لم يبدأ: %1$s</item>
+        <item quantity="two">لم يبدأ: %1$s</item>
+        <item quantity="few">لم يبدأ: %1$s</item>
+        <item quantity="many">لم يبدأ: %1$s</item>
+        <item quantity="other">لم يبدأ: %1$s</item>
+    </plurals>
+    <string name="taskChecksError">خطأ</string>
+    <plurals name="taskChecksErrorCount">
+        <item quantity="zero">خطأ: %1$s</item>
+        <item quantity="one">خطأ: %1$s</item>
+        <item quantity="two">خطأ: %1$s</item>
+        <item quantity="few">خطأ: %1$s</item>
+        <item quantity="many">خطأ: %1$s</item>
+        <item quantity="other">خطأ: %1$s</item>
+    </plurals>
+    <string name="taskChecksFailed">فشلت</string>
+    <plurals name="taskChecksFailedCount">
+        <item quantity="zero">فشلت: %1$s</item>
+        <item quantity="one">فشلت: %1$s</item>
+        <item quantity="two">فشلت: %1$s</item>
+        <item quantity="few">فشلت: %1$s</item>
+        <item quantity="many">فشلت: %1$s</item>
+        <item quantity="other">فشلت: %1$s</item>
+    </plurals>
+    <string name="taskChecksIncomplete">القراءة غير مكتملة</string>
+    <string name="taskChecksNeedsDecision">يحتاج إلى قرار</string>
+    <plurals name="taskChecksNeedsDecisionCount">
+        <item quantity="zero">يحتاج إلى قرار: %1$s</item>
+        <item quantity="one">يحتاج إلى قرار: %1$s</item>
+        <item quantity="two">يحتاج إلى قرار: %1$s</item>
+        <item quantity="few">يحتاج إلى قرار: %1$s</item>
+        <item quantity="many">يحتاج إلى قرار: %1$s</item>
+        <item quantity="other">يحتاج إلى قرار: %1$s</item>
+    </plurals>
+    <string name="taskChecksNeutral">محايد</string>
+    <plurals name="taskChecksNeutralCount">
+        <item quantity="zero">محايد: %1$s</item>
+        <item quantity="one">محايد: %1$s</item>
+        <item quantity="two">محايد: %1$s</item>
+        <item quantity="few">محايد: %1$s</item>
+        <item quantity="many">محايد: %1$s</item>
+        <item quantity="other">محايد: %1$s</item>
+    </plurals>
+    <string name="taskChecksNone">لا فحوصات</string>
+    <string name="taskChecksNoneReported">لم يُبلَّغ عن شيء</string>
+    <string name="taskChecksOutOfDate">قديم</string>
+    <plurals name="taskChecksOutOfDateCount">
+        <item quantity="zero">قديم: %1$s</item>
+        <item quantity="one">قديم: %1$s</item>
+        <item quantity="two">قديم: %1$s</item>
+        <item quantity="few">قديم: %1$s</item>
+        <item quantity="many">قديم: %1$s</item>
+        <item quantity="other">قديم: %1$s</item>
+    </plurals>
+    <string name="taskChecksPassed">نجحت</string>
+    <plurals name="taskChecksPassedCount">
+        <item quantity="zero">نجحت: %1$s</item>
+        <item quantity="one">نجحت: %1$s</item>
+        <item quantity="two">نجحت: %1$s</item>
+        <item quantity="few">نجحت: %1$s</item>
+        <item quantity="many">نجحت: %1$s</item>
+        <item quantity="other">نجحت: %1$s</item>
+    </plurals>
     <string name="taskChecksRequiredNotReported">مطلوب، لم يُبلَّغ عنه</string>
+    <plurals name="taskChecksRequiredNotReportedCount">
+        <item quantity="zero">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+        <item quantity="one">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+        <item quantity="two">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+        <item quantity="few">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+        <item quantity="many">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+        <item quantity="other">مطلوب، لم يُبلَّغ عنه: %1$s</item>
+    </plurals>
+    <string name="taskChecksRunning">قيد التشغيل</string>
+    <plurals name="taskChecksRunningCount">
+        <item quantity="zero">قيد التشغيل: %1$s</item>
+        <item quantity="one">قيد التشغيل: %1$s</item>
+        <item quantity="two">قيد التشغيل: %1$s</item>
+        <item quantity="few">قيد التشغيل: %1$s</item>
+        <item quantity="many">قيد التشغيل: %1$s</item>
+        <item quantity="other">قيد التشغيل: %1$s</item>
+    </plurals>
+    <string name="taskChecksSkipped">متخطّى</string>
+    <plurals name="taskChecksSkippedCount">
+        <item quantity="zero">متخطّى: %1$s</item>
+        <item quantity="one">متخطّى: %1$s</item>
+        <item quantity="two">متخطّى: %1$s</item>
+        <item quantity="few">متخطّى: %1$s</item>
+        <item quantity="many">متخطّى: %1$s</item>
+        <item quantity="other">متخطّى: %1$s</item>
+    </plurals>
+    <string name="taskChecksTimedOut">انتهت مهلته</string>
+    <plurals name="taskChecksTimedOutCount">
+        <item quantity="zero">انتهت مهلته: %1$s</item>
+        <item quantity="one">انتهت مهلته: %1$s</item>
+        <item quantity="two">انتهت مهلته: %1$s</item>
+        <item quantity="few">انتهت مهلته: %1$s</item>
+        <item quantity="many">انتهت مهلته: %1$s</item>
+        <item quantity="other">انتهت مهلته: %1$s</item>
+    </plurals>
+    <string name="taskChecksUnreadable">تعذّرت قراءة كل الفحوصات: %1$s</string>
     <string name="taskChecksWaitingForBatch">بانتظار دفعتها</string>
+    <string name="taskChecksWaitingToStart">بانتظار بدء التشغيل</string>
+    <plurals name="taskChecksWaitingToStartCount">
+        <item quantity="zero">بانتظار بدء التشغيل: %1$s</item>
+        <item quantity="one">بانتظار بدء التشغيل: %1$s</item>
+        <item quantity="two">بانتظار بدء التشغيل: %1$s</item>
+        <item quantity="few">بانتظار بدء التشغيل: %1$s</item>
+        <item quantity="many">بانتظار بدء التشغيل: %1$s</item>
+        <item quantity="other">بانتظار بدء التشغيل: %1$s</item>
+    </plurals>
     <string name="taskFilesListen">استمع</string>
     <string name="taskFilesNone">لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.</string>
     <string name="taskFilesOpenPicture">فتح الصورة: %1$s</string>
